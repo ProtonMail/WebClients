@@ -691,6 +691,9 @@
       "Set access level": [
         "Aseta käyttöoikeustaso"
       ],
+      "Set expiration time": [
+        "Aseta tuhoutumisaika"
+      ],
       "Set extra password": [
         "Aseta lisäsalasana"
       ],
@@ -2023,9 +2026,6 @@
       ],
       "Expires in": [
         "Erääntymiseen:"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Erääntymiseen: ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "Erääntyy ${ formattedDate }"
@@ -4077,6 +4077,9 @@
       "Tier/Status": [
         "Taso"
       ],
+      "Time": [
+        "Aika"
+      ],
       "Title": [
         "Nimi"
       ],
@@ -4782,6 +4785,34 @@
         "Vaalea"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } t",
+        "${ hours } t"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 t",
+        "${ hoursInt }.5 t"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } tunti",
+        "${ hours } tuntia"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 tuntia",
+        "${ hoursInt }.5 tuntia"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuutti",
+        "${ minutes } minuuttia"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME }-osoitteet"
@@ -5185,9 +5216,6 @@
       ],
       "Select the default domain for aliases": [
         "Valitse aliaksille oletusverkkotunnus"
-      ],
-      "Set access level": [
-        "Aseta käyttöoikeustaso"
       ],
       "Set extra password": [
         "Aseta lisäsalasana"

@@ -355,9 +355,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivera ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Aktivera offlineläge"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktivera detta alias för att ta emot e-post skickat till detta alias"
       ],
@@ -622,6 +619,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Ta bort alla utlöpta länkar (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Ta bort utgångsdatum"
+      ],
       "Remove link": [
         "Ta bort länk"
       ],
@@ -679,6 +679,9 @@
       "Saving": [
         "Sparar"
       ],
+      "Scan QR code from the current page": [
+        "Skanna QR-kod från nuvarande sida"
+      ],
       "Section name": [
         "Namn på sektion"
       ],
@@ -700,8 +703,17 @@
       "Set access level": [
         "Ställ in åtkomstnivå"
       ],
+      "Set expiration": [
+        "Ställ in utgång"
+      ],
+      "Set expiration time": [
+        "Ställ in utgångstid"
+      ],
       "Set extra password": [
         "Ställ in extralösenord"
+      ],
+      "Set up offline access": [
+        "Ställ in offlineåtkomst"
       ],
       "Setup 2FA": [
         "Konfigurera 2FA"
@@ -735,6 +747,9 @@
       ],
       "Show more": [
         "Visa mer"
+      ],
+      "Show passwords": [
+        "Visa lösenord"
       ],
       "Sign in in the app instead": [
         "Logga in i appen istället"
@@ -1137,6 +1152,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Kunde inte hämta användarinbjudningar för valvet ”${ vaultName }”."
+      ],
+      "Could not scan this page.": [
+        "Kunde inte skanna denna sida."
       ],
       "Could not validate addresses at the moment.": [
         "Kunde inte validera adresser just nu."
@@ -1706,9 +1724,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } valda"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Det här hindrar inte tittare från att komma över lösenord på andra sätt."
-      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } vill dela ett objekt med en grupp du administrerar."
       ],
@@ -1775,6 +1790,9 @@
       "(Empty)": [
         "(Tom)"
       ],
+      "2FA secret key added.": [
+        "Hemlig nyckel för 2FA tillagd."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dagar att prova premiumfunktioner gratis. Endast under din första vecka med ${ BRAND_NAME }."
       ],
@@ -1783,6 +1801,9 @@
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "En ny version av ${ PASS_APP_NAME } är tillgänglig. Uppdatera den för att ta del av de senaste funktionerna och buggfixarna."
+      ],
+      "Access expires in ${ remaining }": [
+        "Åtkomst löper ut om ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Åtkomst bekräftad"
@@ -1810,9 +1831,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Åtkomsttoken, som används tillsammans med ${ passCliLink }, gör att du kan automatisera CI/CD eller ge din AI-agent begränsad åtkomst till vad den behöver för att köra sitt jobb."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Få åtkomst till ${ PASS_SHORT_APP_NAME } data om du förlorar internetanslutningen eller om ${ BRAND_NAME } servrar är oåtkomliga."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Lägg till en betalningsmetod så att din prenumeration fortsätter när din provperiod slutar."
@@ -2126,8 +2144,8 @@
       "Expires in": [
         "Löper ut om"
       ],
-      "Expires in ${ remainingTime }": [
-        "Löper ut om ${ remainingTime }"
+      "Expires in ${ remaining }": [
+        "Löper ut om ${ remaining }"
       ],
       "Expires on ${ formattedDate }": [
         "Löper ut den ${ formattedDate }"
@@ -2209,9 +2227,6 @@
       "Import the CSV file below.": [
         "Importera CSV-filen nedan."
       ],
-      "Important:": [
-        "Viktig:"
-      ],
       "Imported on ${ date }": [
         "Importerad den ${ date }"
       ],
@@ -2288,6 +2303,9 @@
       "Item successfully unpinned": [
         "Objekt lossat"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Behåll tillgång till din ${ PASS_SHORT_APP_NAME } data när du är offline eller när ${ BRAND_NAME } servrar inte kan nås."
+      ],
       "Latest breach on ${ formattedDate }": [
         "Senaste intrång den ${ formattedDate }"
       ],
@@ -2307,7 +2325,7 @@
         "Laddar"
       ],
       "Loading ${ PASS_APP_NAME }": [
-        "Laddar in ${ PASS_APP_NAME }"
+        "Laddar ${ PASS_APP_NAME }"
       ],
       "Log out of any existing session:": [
         "Logga ut från varje befintlig session:"
@@ -2326,6 +2344,9 @@
       ],
       "Medium Priority": [
         "Medium prioritet"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Medlemmar kommer att förlora åtkomst den ${ expirationDate }"
       ],
       "Monitoring settings successfully updated": [
         "Övervakningsinställningar uppdaterades"
@@ -2414,6 +2435,9 @@
       "Only aliases are shown": [
         "Endast alias visas"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Tillämpas endast för medlemmar som inte är administratörer. Administratörer behåller sin åtkomst på obestämd tid."
+      ],
       "Only cards are shown": [
         "Endast kort visas"
       ],
@@ -2455,6 +2479,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Lösenordslås har registrerats. Använd den för att låsa upp ${ PASS_APP_NAME }"
+      ],
+      "Passwords hidden": [
+        "Lösenord dolda"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Lösenord som är äldre än ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } vecka tas bort automatiskt från historiken.",
@@ -2917,6 +2944,10 @@
       "Unverified": [
         "Overifierad"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Uppdaterade ${ updated } av ${ payload.targetCount } medlem",
+        "Uppdaterade ${ updated } av ${ payload.targetCount } medlemmar"
+      ],
       "Updated item": [
         "Uppdaterade objekt"
       ],
@@ -2969,12 +3000,6 @@
       "Viewer": [
         "Läsare"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Tittare kan fortfarande autofylla lösenord, men kommer inte att se dem i ${ PASS_APP_NAME }. Det här avskräcker tillfälligt tittande och minskar risken för oavsiktlig avslöjning."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Tittare kan fortfarande autofylla. Redigerare och administratörer ser alltid lösenord."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problem att synkronisera data till ditt lokala lagringsutrymme. Se till att du har tillräckligt med diskutrymme för att ${ PASS_SHORT_APP_NAME } ska fungera smidigt."
       ],
@@ -3000,6 +3025,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "När du skickar ett e-postmeddelande från detta alias kommer e-postmeddelandet att visa ${ emailSender } som avsändare."
       ],
+      "When should members lose access?": [
+        "När ska medlemmar förlora åtkomst?"
+      ],
       "You are about to create:": [
         "Du är på väg att skapa:"
       ],
@@ -3018,8 +3046,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nu använda ditt andra lösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Du kan aktivera offlineläget när som helst i ${ BRAND_NAME } Pass inställningar"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Du kan ställa in offlineläget när som helst i ${ PASS_APP_NAME } inställningar"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan inte ändra brevlådorna för detta alias."
@@ -3097,6 +3125,9 @@
       ],
       "You're invited to a vault.": [
         "Du är inbjuden till ett valv."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Din åtkomst kommer att tas bort den ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Ditt konto är begränsat eftersom din organisation har tvingat tvåfaktorsautentisering. Aktivera tvåfaktorsautentisering i dina kontoinställningar eller kontakta din administratör."
@@ -3259,6 +3290,12 @@
       ],
       "A-Z": [
         "A-Ö"
+      ],
+      "Access expires": [
+        "Åtkomst löper ut"
+      ],
+      "Access settings": [
+        "Åtkomstinställningar"
       ],
       "Access tokens": [
         "Åtkomsttoken"
@@ -3466,6 +3503,9 @@
       ],
       "Custom": [
         "Anpassad"
+      ],
+      "Custom date…": [
+        "Anpassat datum …"
       ],
       "Custom expiration (minutes)": [
         "Anpassad utgång (minuter)"
@@ -3698,6 +3738,15 @@
       "Imported on : ": [
         "Importerad den : "
       ],
+      "In 1 day": [
+        "Om 1 dag"
+      ],
+      "In 1 month": [
+        "Om 1 månad"
+      ],
+      "In 1 week": [
+        "Om 1 vecka"
+      ],
       "In the past week": [
         "Under senaste veckan"
       ],
@@ -3850,6 +3899,9 @@
       ],
       "Middle name": [
         "Mellannamn"
+      ],
+      "Mixed": [
+        "Blandad"
       ],
       "Modified": [
         "Ändrad"
@@ -4070,6 +4122,9 @@
       "Routing Number": [
         "Clearingnummer"
       ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
+      ],
       "Second password": [
         "Andra lösenord"
       ],
@@ -4093,6 +4148,9 @@
       ],
       "Seed Phrase": [
         "Säkerhetsfras"
+      ],
+      "Select a date": [
+        "Välj ett datum"
       ],
       "Select a domain": [
         "Välj en domän"
@@ -4225,6 +4283,9 @@
       ],
       "Tier/Status": [
         "Nivå/status"
+      ],
+      "Time": [
+        "Tid"
       ],
       "Title": [
         "Rubrik"
@@ -4966,6 +5027,34 @@
         "Ljus"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } timme",
+        "${ hours } timmar"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 t",
+        "${ hoursInt }.5 t"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } timme",
+        "${ hours } timmar"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 timme",
+        "${ hoursInt }.5 timmar"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minut",
+        "${ minutes } minuter"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME }-adresser"
@@ -5151,9 +5240,6 @@
       "Domain ownership verification": [
         "Domänägarskapverifiering"
       ],
-      "Enable offline mode": [
-        "Aktivera offlineläge"
-      ],
       "Encrypted import": [
         "Krypterad import"
       ],
@@ -5195,9 +5281,6 @@
       ],
       "Hidden vaults": [
         "Dolda valv"
-      ],
-      "Hide passwords from viewers?": [
-        "Göm lösenord från tittare?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-alias"
@@ -5248,7 +5331,7 @@
         "Lämna valv?"
       ],
       "Loading breaches...": [
-        "Laddar in intrång …"
+        "Laddar intrång …"
       ],
       "Low disk space": [
         "Lågt diskutrymme"
@@ -5431,8 +5514,8 @@
       "Select the default domain for aliases": [
         "Välj standarddomänen för alias"
       ],
-      "Set access level": [
-        "Ställ in åtkomstnivå"
+      "Set expiration time": [
+        "Ställ in utgångstid"
       ],
       "Set extra password": [
         "Ställ in extralösenord"
@@ -5442,6 +5525,9 @@
       ],
       "Set up 2FA for more security": [
         "Konfigurera 2FA för mer säkerhet"
+      ],
+      "Set up offline access": [
+        "Ställ in offlineåtkomst"
       ],
       "Settings": [
         "Inställningar"
@@ -5825,6 +5911,9 @@
       "No password manager selected": [
         "Ingen lösenordshanterare vald"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Ingen QR-kod hittades. Se till att den är synlig på sidan och försök igen."
+      ],
       "No results": [
         "Inga resultat"
       ],
@@ -5899,6 +5988,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Detta objekt delas för närvarande. Att flytta det till annat valv kommer ta bort åtkomst för alla andra användare."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Denna QR-kod är inte en 2FA-kod. Öppna sidan med din 2FA, ställ in QR-kod och försök igen."
       ],
       "Title is required": [
         "Rubrik är obligatoriskt"

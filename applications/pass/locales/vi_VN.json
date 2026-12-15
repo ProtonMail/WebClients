@@ -667,6 +667,9 @@
       "Set access level": [
         "Thiết lập cấp độ truy cập"
       ],
+      "Set expiration time": [
+        "Đặt thời gian hết hạn"
+      ],
       "Set extra password": [
         "Thiết lập mật khẩu bổ sung"
       ],
@@ -1970,9 +1973,6 @@
       ],
       "Expires in": [
         "Hết hạn trong"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Hết hạn trong ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "Hết hạn vào ${ formattedDate }"
@@ -3907,6 +3907,9 @@
       "Tier/Status": [
         "Hạng/Trạng thái"
       ],
+      "Time": [
+        "Thời gian"
+      ],
       "Title": [
         "Tiêu đề"
       ],
@@ -4595,6 +4598,28 @@
         "Sáng"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } giờ"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 giờ"
+      ],
+      "${ minutes } min": [
+        "${ minutes } phút"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } giờ"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 giờ"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } phút"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } địa chỉ"
@@ -5003,9 +5028,6 @@
       ],
       "Select the default domain for aliases": [
         "Chọn miền mặc định cho các biệt danh"
-      ],
-      "Set access level": [
-        "Thiết lập cấp độ truy cập"
       ],
       "Set extra password": [
         "Thiết lập mật khẩu bổ sung"

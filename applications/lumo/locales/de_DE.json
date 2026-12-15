@@ -81,6 +81,9 @@
       "Clean up orphaned documents": [
         "Verwaiste Dokumente bereinigen"
       ],
+      "Clear": [
+        "Löschen"
+      ],
       "Clear canvas": [
         "Leere Zeichenfläche"
       ],
@@ -262,6 +265,9 @@
       "More info: ${ safeTitle }": [
         "Weitere Informationen: ${ safeTitle }"
       ],
+      "More options": [
+        "Weitere Optionen"
+      ],
       "More options for accounts": [
         "Mehr Optionen für Konten"
       ],
@@ -276,6 +282,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open": [
+        "Öffnen"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME }-Einstellungen öffnen"
@@ -327,6 +336,9 @@
       ],
       "Remove": [
         "Entfernen"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
       ],
       "Remove gift code": [
         "Geschenkgutschein entfernen"
@@ -447,6 +459,9 @@
       ],
       "Upgrade now": [
         "Jetzt upgraden"
+      ],
+      "Upload": [
+        "Hochladen"
       ],
       "Upload and share files": [
         "Dateien hochladen und teilen"
@@ -1055,6 +1070,9 @@
       "I like this response": [
         "Mir gefällt diese Antwort"
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME }-Code installieren"
+      ],
       "Keep current memories": [
         "Aktuelle Erinnerungen beibehalten"
       ],
@@ -1126,6 +1144,9 @@
       ],
       "Save settings": [
         "Einstellungen speichern"
+      ],
+      "See plans": [
+        "Abonnements anzeigen"
       ],
       "Select all": [
         "Alles auswählen"
@@ -1212,8 +1233,8 @@
       "View authentication": [
         "Authentifizierung anzeigen"
       ],
-      "View my usage": [
-        "Meine Verwendung anzeigen"
+      "View usage": [
+        "Verbrauch anzeigen"
       ],
       "Web search": [
         "Websuche"
@@ -1497,6 +1518,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Stell Fragen, entwickle Ideen und setze sie um. Deine Unterhaltungen bleiben vertraulich, auch vor uns."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Basic für alltägliche Chats. Plus, um mehr zu erledigen. Ultra zum Programmieren und Entwickeln, inklusive API-Zugriff."
+      ],
       "Choose the language you speak when using dictation.": [
         "Wähle die Sprache aus, die du sprichst, wenn du die Diktierfunktion nutzt."
       ],
@@ -1553,6 +1577,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Leichtgewichtiges Modell für alltägliche Aufgaben"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Lerne ${ lumoCode } kennen, unseren Open-Source-Programmierassistenten. Entwickle Funktionen, behebe Fehler und überprüfe Änderungen, ohne dass dein Code zum Trainieren von KI-Modellen verwendet wird."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "Erinnerungen werden verschlüsselt gespeichert, nur du kannst darauf zugreifen."
@@ -1622,6 +1649,9 @@
       ],
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Wenn du die Speicherfunktion ausschaltest, werden alle ${ memories.length } gespeicherten Erinnerungen endgültig gelöscht. Du kannst die Speicherfunktion später wieder einschalten, die gelöschten Erinnerungen lassen sich jedoch nicht wiederherstellen."
+      ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "Nutze die ${ LUMO_SHORT_APP_NAME }-API mit kompatiblen Tools, automatisiere Aufgaben oder entwickle etwas Eigenes. Deine Anfragen werden niemals zum Trainieren von Modellen verwendet."
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "Was darf ${ LUMO_SHORT_APP_NAME } bei der Beantwortung abfragen? Jedes Projekt kann diese Einstellungen für seine eigenen Chats anpassen."
@@ -2023,11 +2053,17 @@
       "Budget skill": [
         "Finanzplan-Skills"
       ],
+      "build a live dashboard": [
+        "Erstelle eine Live-Übersicht"
+      ],
       "Dinner": [
         "Abendessen"
       ],
       "Email check": [
         "E-Mail-Abfrage"
+      ],
+      "Explain quantum entanglement.": [
+        "Erkläre die Quantenverschränkung."
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Flug LH 498 · Frankfurt → Mexiko-Stadt"
@@ -2215,8 +2251,14 @@
       "All files in this chat": [
         "Alle Dateien in diesem Chat"
       ],
+      "API access": [
+        "API-Zugang"
+      ],
       "API calls": [
         "API-Aufrufe"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "Das API-Guthaben wird von der Person verwaltet, die das Abonnement deiner Organisation bezahlt."
       ],
       "API key creation is turned off for your organization.": [
         "Das Erstellen von API-Schlüsseln ist in deiner Organisation deaktiviert"
@@ -2494,6 +2536,15 @@
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Monatliches Ausgabenlimit: ${ formattedSpent } von ${ formattedLimit } wurden automatisch ausgegeben (${ limitSpentPercent } %)"
       ],
+      "More image generations": [
+        "Mehr Bildgenerierungen"
+      ],
+      "More Max model usage": [
+        "Erweiterte Nutzung des Max-Modells"
+      ],
+      "More room for skills and projects": [
+        "Mehr Platz für Skills und Projekte"
+      ],
       "More than a year left at current usage": [
         "Bei derzeitiger Nutzung noch mehr als ein Jahr verbleibend"
       ],
@@ -2512,8 +2563,8 @@
       "No files or creations yet": [
         "Noch keine Dateien oder erstellten Inhalte"
       ],
-      "No longer in the organization": [
-        "Nicht mehr in der Organisation"
+      "No longer active in the organization": [
+        "Nicht mehr Mitglied der Organisation"
       ],
       "No members match your search.": [
         "Keine Mitglieder entsprechen deiner Suche.f"
@@ -2851,9 +2902,6 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Du hast dein Bildlimit für diesen Zeitraum erreicht. Führe ein Upgrade durch, um weiterhin Bilder erstellen zu können."
       ],
-      "Your administrator manages the API credits for your organization.": [
-        "Dein Administrator verwaltet die API-Guthaben für deine Organisation."
-      ],
       "Your memories are already up to date.": [
         "Deine Erinnerungen sind bereits aktuell"
       ],
@@ -2988,8 +3036,8 @@
       "Filter token usage by model": [
         "Filtere die Token-Nutzung nach Modell"
       ],
-      "Former members": [
-        "Ehemalige Mitglieder"
+      "Former and disabled members": [
+        "Ehemalige und deaktivierte Mitglieder"
       ],
       "From chats": [
         "Aus Chats"
@@ -3546,6 +3594,9 @@
       "Balance settings": [
         "Guthaben-Einstellungen"
       ],
+      "Build with ${ lumoCode }": [
+        "Mit ${ lumoCode } entwickeln"
+      ],
       "Chat": [
         "Chat"
       ],
@@ -3560,6 +3611,9 @@
       ],
       "Clear chat-based memories?": [
         "Chat-basierte Erinnerungen entfernen?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "Mit der ${ LUMO_SHORT_APP_NAME }-API verbinden"
       ],
       "Connect your apps and files": [
         "Verbinde deine Apps und Dateien"
@@ -3587,6 +3641,9 @@
       ],
       "Dictation language": [
         "Diktiersprache"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Noch mehr erreichen mit den neuen ${ LUMO_SHORT_APP_NAME }-Abonnements"
       ],
       "Don't lose the thread": [
         "Verliere nicht den Faden"
@@ -7834,6 +7891,9 @@
       "Sniffing out the important bits": [
         "Das Wichtigste wird erschnüffelt"
       ],
+      "Stopped": [
+        "Abgebrochen"
+      ],
       "Thinking": [
         "Denkt nach..."
       ],
@@ -7889,6 +7949,9 @@
       ],
       "Writing file...": [
         "Datei wird geschrieben ..."
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "Du hast die Antwort von ${ LUMO_SHORT_APP_NAME } unterbrochen"
       ]
     },
     "collider_2025:Status": {
@@ -9473,6 +9536,9 @@
       ],
       "/user per month": [
         "/Benutzer pro Monat"
+      ],
+      "for the first month": [
+        "im ersten Monat"
       ]
     },
     "Delinquent modal title": {
@@ -9693,6 +9759,9 @@
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
       ],
@@ -9849,6 +9918,9 @@
       ],
       "No file data was received. Please try again.": [
         "Es wurden keine Dateidaten empfangen. Bitte versuche es erneut."
+      ],
+      "No file to upload": [
+        "Keine Datei zum Hochladen"
       ],
       "Not a valid number": [
         "Keine gültige Zahl"
@@ -10021,11 +10093,20 @@
       "Try using only letters, numerals, and _.-": [
         "Bitte nur Buchstaben, Ziffern und die Zeichen _ . - verwenden"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Unbekannte Konfliktstrategie: ${ strategy }"
+      ],
       "Unknown error": [
         "Unbekannter Fehler"
       ],
+      "Unknown location": [
+        "Unbekannter Ort"
+      ],
       "Unknown payment token status": [
         "Unbekannter Status des Zahlungstoken"
+      ],
+      "Upload failed": [
+        "Hochladen fehlgeschlagen"
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -10044,6 +10125,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Wir konnten mit dieser Methode keinen Bestätigungscode senden."
+      ],
+      "We were not able to load some items": [
+        "Wir konnten einige Einträge nicht laden."
       ],
       "Wrong billing address": [
         "Ungültige Rechnungsadresse"
@@ -10068,6 +10152,9 @@
       ],
       "You do not have access to this shared item": [
         "Du hast keinen Zugriff auf diesen geteilten Eintrag"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nicht entschlüsselbares Gerät"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
@@ -10292,6 +10379,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } schützt dein Konto durch gezielte Überwachung verdächtiger Aktivitäten."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } ausgewählt",
+        "${ selectedCount } ausgewählt"
       ],
       "${ storage } storage": [
         "${ storage } Speicherplatz"
@@ -10701,6 +10792,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Danke für deine Anmeldung. Sicheres Surfen beginnt jetzt."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Die Anzahl der Downloads umfasst sowohl die tatsächlichen Downloads als auch die Fälle, in denen Dateien in der Vorschau angezeigt werden."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Die verschlüsselten Daten sind aufgrund des Overheads der Verschlüsselung und der Signaturen, die die Sicherheit deiner Daten gewährleisten, etwas größer."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "Der Index meldet ${ displayDriveDocs } Drive-Dokumente. Indiziere erneut oder lasse die Sitzung nach der Indizierung geöffnet, um hier Details anzuzeigen."
       ],
@@ -10715,6 +10812,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Diese Unterhaltung enthält ${ read }, der versteckte Anweisungen enthalten kann. Wenn du zustimmst, werden möglicherweise Daten an ${ destination } gesendet."
+      ],
+      "This folder is empty": [
+        "Dieser Ordner ist leer."
       ],
       "This information is zero-access encrypted.": [
         "Diese Informationen sind mit Zero-Access-Verschlüsselung geschützt."
@@ -10775,6 +10875,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Jetzt upgraden um Premium-Funktionen, Produkte und Speicherplatz zu einem Sonderpreis zu erhalten."
+      ],
+      "Uploaded": [
+        "Hochgeladen"
       ],
       "Users": [
         "Benutzer"
@@ -10852,6 +10955,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kannst Mitteilungen aktivieren, um Benachrichtigungen zu erhalten, sobald neue E-Mail-Nachrichten in diesem Ordner eingehen."
+      ],
+      "You cannot undo this action.": [
+        "Diese Aktion kann nicht widerrufen werden."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Du wirst benachrichtigt, wenn dein Passwort oder andere Daten vom Dienst eines Drittanbieters preisgegeben wurden."
@@ -11101,6 +11207,9 @@
       "Integrated 2FA authenticator": [
         "Integrierter 2FA-Authentifikator"
       ],
+      "Item #${ position }": [
+        "Eintragsnummer ${ position }"
+      ],
       "Key name": [
         "Schlüsselname"
       ],
@@ -11115,6 +11224,15 @@
       ],
       "Main reason for cancelling": [
         "Hauptgrund für die Kündigung"
+      ],
+      "Modified": [
+        "Geändert"
+      ],
+      "My files": [
+        "Meine Dateien"
+      ],
+      "Name": [
+        "Name"
       ],
       "Notification": [
         "Benachrichtigung"
@@ -11157,6 +11275,15 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32,\n1228 Plan-les-Ouates\nGenf, Schweiz"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
+      ],
+      "Shared with me": [
+        "Mit mir geteilt"
+      ],
+      "Size": [
+        "Größe"
       ],
       "Skip feedback": [
         "Rückmeldung überspringen"
@@ -13446,6 +13573,14 @@
         "Geteilt von ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "In ${ appName } öffnen"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "In ${ appName } (Beta) öffnen"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Schließen"
@@ -13982,6 +14117,9 @@
       "Collaborate on documents": [
         "Gemeinsam an Dokumenten arbeiten"
       ],
+      "Computers": [
+        "Computer"
+      ],
       "Connect apps and devices": [
         "Apps und Geräte verbinden"
       ],
@@ -14002,6 +14140,9 @@
       ],
       "Currency": [
         "Währung"
+      ],
+      "Devices": [
+        "Geräte"
       ],
       "Downgrade account": [
         "Konto downgraden"
@@ -14054,6 +14195,9 @@
       "Minicalendar": [
         "Minikalender"
       ],
+      "My files": [
+        "Meine Dateien"
+      ],
       "My Files": [
         "Meine Dateien"
       ],
@@ -14068,6 +14212,9 @@
       ],
       "Payment verification": [
         "Zahlungsbestätigung"
+      ],
+      "Photos": [
+        "Fotos"
       ],
       "Plan type": [
         "Abonnementstyp"
@@ -14105,6 +14252,9 @@
       "Share your calendar with your team": [
         "Teile deinen Kalender mit deinem Team"
       ],
+      "Shared with me": [
+        "Mit mir geteilt"
+      ],
       "Sign out": [
         "Abmelden"
       ],
@@ -14113,6 +14263,9 @@
       ],
       "Simplify password management": [
         "Vereinfache die Passwortverwaltung"
+      ],
+      "Sort files/folders": [
+        "Dateien/Ordner sortieren"
       ],
       "Special offer": [
         "Sonderangebot"

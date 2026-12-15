@@ -3726,11 +3726,17 @@
       "The Beginning": [
         "Η Αρχή"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Το έγγραφο δεν μπορεί να επεξεργαστεί αυτή τη στιγμή. Παρακαλούμε ανανεώστε τη σελίδα."
+      ],
       "The document could not be created.": [
         "Απέτυχε η δημιουργία του εγγράφου."
       ],
       "The document could not be loaded.": [
         "Απέτυχε η φόρτωση του εγγράφου."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Το έγγραφο δεν είναι προσωρινά διαθέσιμο, επομένως δεν είναι δυνατή η επεξεργασία του. Παρακαλούμε δοκιμάστε ξανά σε λίγα λεπτά."
       ],
       "The editor could not be loaded.": [
         "Δεν ήταν δυνατή η φόρτωση του προγράμματος επεξεργασίας."
@@ -3860,6 +3866,9 @@
       ],
       "Warning": [
         "Προειδοποίηση"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Δεν είναι δυνατή η σύνδεση με τον διακομιστή αυτή τη στιγμή, επομένως το έγγραφο δεν μπορεί να επεξεργαστεί. Θα προσπαθήσουμε να επανασυνδεθούμε όταν επιστρέψετε σε αυτή τη σελίδα."
       ],
       "We'll get back to you shortly.": [
         "Θα επικοινωνήσουμε μαζί σας σύντομα."
@@ -4278,6 +4287,9 @@
       ],
       "Reveal password": [
         "Εμφάνιση κωδικού"
+      ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
       ],
       "Select ${ document.name }": [
         "Επιλογή ${ document.name }"
@@ -7094,6 +7106,9 @@
       ],
       "Are you trying to sign in?": [
         "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Can't connect": [
+        "Αδυναμία σύνδεσης"
       ],
       "Cancel subscription?": [
         "Ακύρωση συνδρομής;"

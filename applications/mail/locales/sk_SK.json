@@ -670,7 +670,7 @@
         "Získať aplikáciu"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the browser extension": [
         "Získať rozšírenie prehliadača"
@@ -1429,7 +1429,7 @@
         "Nastaviť čas pre vypršanie platnosti"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -1751,9 +1751,6 @@
       ],
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Pomocou myši môžete zmeniť veľkosť zobrazenia. Ak používate klávesnicu, môžete na zmenu veľkosti použiť klávesy so šípkami vľavo a vpravo."
-      ],
-      "Use “${ label }” setting": [
-        "Použite nastavenie “${ label }”"
       ],
       "Verify": [
         "Overiť"
@@ -2321,6 +2318,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problém"
       ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
+      ],
       "Application problem": [
         "Problém aplikácie"
       ],
@@ -2445,6 +2445,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikáty z predchádzajúcich importov sa preskočia. Import môžete vrátiť späť alebo importovať staršie emaily v nastaveniach Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Najskôr sa načítajú vaše najnovšie emaily. Emaily, ktoré ste už načítali, sa nebudú kopírovať znovu."
       ]
@@ -3475,7 +3478,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -4033,7 +4036,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -4110,6 +4113,9 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ],
+      "for the first month": [
+        "za prvý mesiac"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4222,7 +4228,7 @@
         "Automatické vymazanie emailov presunutých do koša a spamu pred viac ako 30 dňami."
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Automatically sort your incoming messages before they reach your inbox.": [
         "Automatické triedenie prichádzajúcich správ pred ich doručením do schránky."
@@ -4232,6 +4238,12 @@
       ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Zabráňte spoločnosti Google v profilovaní vašej osoby. Gmail nemá prehľad o tom, čo robíte v aplikácii ${ MAIL_APP_NAME }"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiac plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiace plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Najprv nakonfigurujte túto možnosť, aby ste aktivovali svoju organizáciu a prispôsobili svoju emailovú adresu."
@@ -4273,10 +4285,10 @@
         "Dostatok miesta na roky emailov, príloh a ďalších súborov."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -4292,6 +4304,9 @@
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Dostávajte upozornenia, keď dôjde k úniku vášho hesla alebo iných údajov zo služieb tretích strán."
+      ],
+      "Google can't profile you here": [
+        "Google vás tu nemôže profilovať"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Pomôžte svojmu tímu bezpečne ukladať heslá k citlivým obchodným a klientskym informáciám."
@@ -4326,6 +4341,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Nové emaily od ${ senderEmailAddress } nebudú doručené a budú trvalo zmazané."
       ],
+      "No ads, no trackers": [
+        "Žiadne reklamy ani sledovače"
+      ],
       "No ads. No trackers": [
         "Žiadne reklamy. Žiadne sledovacie nástroje"
       ],
@@ -4337,6 +4355,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Čítajte, odpovedajte a majte prehľad o Gmaile z aplikácie ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Nové správy z Gmailu dostávajte v ${ MAIL_APP_NAME }. Staré emaily zostanú v Gmaile."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Kliknite pravým tlačidlom myši na email a vyberte možnosť „Presunúť do“ alebo ho pretiahnite do inej kategórie. Podobné emaily sa tam v budúcnosti zaradia automaticky."
@@ -4497,6 +4518,9 @@
       "Your account and data recovery methods are set.": [
         "Váš účet a metódy obnovy údajov sú nastavené."
       ],
+      "Your emails come with you": [
+        "Vaše emaily idú s vami"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Váš bezplatný ${ MAIL_APP_NAME } účet má obmedzenú kapacitu úložiska, preto naimportujeme len ${ newUserStorageText } vašich najnovších správ z Gmailu"
       ],
@@ -4646,7 +4670,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -4654,10 +4678,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "Easy switch": {
@@ -4687,7 +4711,7 @@
         "Popis zmien:"
       ],
       "LOCATION:": [
-        "UMIESTNENIE:"
+        "MIESTO:"
       ],
       "NOTE:": [
         "POZNÁMKA:"
@@ -5683,7 +5707,7 @@
         "Skúste používať iba písmená, číslice a _.-"
       ],
       "Unable to load VPN dashboard. Please check your connection and try again.": [
-        "Nie je možné načítať VPN nástenku. Skontrolujte vaše pripojenie a skúste to znova, prosím."
+        "Nie je možné načítať nástenku VPN. Skontrolujte pripojenie a skúste to znova, prosím."
       ],
       "Unexpected error, we can't import the contacts": [
         "Neočakávaná chyba, nemôžeme importovať kontakty"
@@ -5768,6 +5792,9 @@
       ],
       "You must set a name": [
         "Musíte nastaviť meno"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
       ],
       "You reached the maximum number of connected addresses": [
         "Dosiahli ste maximálny počet pripojených adries"
@@ -6202,7 +6229,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Security key": [
         "Bezpečnostný kľúč"
@@ -7739,7 +7766,7 @@
         "Požiadajte svojho správcu, aby zvýšil úroveň plánu alebo odstránil stránku z bočného panela stránok Rezervácií v ${ CALENDAR_APP_NAME }."
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar.": [
-        "Požiadajte svojho správcu, aby zvýšil úroveň plánu alebo odstránil stránku z bočného panela stránok Rezervácií."
+        "Požiadajte správcu o zvýšenie úrovne plánu alebo o odstránenie stránky z bočného panela Stránky rezervácií."
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Najmenej ${ BETTER_PASSWORD_LENGTH } znakov"
@@ -8132,7 +8159,7 @@
         "Duplicitný kľúč bol aktualizovaný"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
         "Jednoduchá správa a odhlásenie sa z odberu informačných bulletinov a emailových zoznamov."
@@ -8510,7 +8537,7 @@
         "Je lepšie, ak máte:"
       ],
       "It’s best to use a VPN at all times. But here’s when cybersecurity threats can be the highest:": [
-        "Najlepšie je vždy používať VPN sieť. Tu však môžu byť hrozby kybernetickej bezpečnosti najvyššie:"
+        "Najlepšie je používať VPN neustále. Kybernetické hrozby však môžu byť najväčšie v týchto situáciách:"
       ],
       "JCB logo": [
         "JCB logo"
@@ -9356,7 +9383,7 @@
         "Niektoré vlády blokujú alebo obmedzujú prístup na určité webové stránky. VPN pomáha obísť cenzúru a zároveň zachováva súkromie vašich aktivít a identity."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
-        "Niektoré webové lokality a stravovacie služby blokujú obsah podľa regiónov. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
+        "Niektoré webové lokality a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Je nám ľúto, táto správa neexistuje, alebo jej už vypršala platnosť."
@@ -9677,7 +9704,7 @@
         "do priečinka ${ destinationElement }."
       ],
       "To add a new booking page, ask your admin to upgrade your plan.": [
-        "Ak chcete pridať novú rezervačnú stránku, požiadajte svojho správcu, aby zvýšil úroveň vášho plánu."
+        "Ak chcete pridať novú rezervačnú stránku, požiadajte správcu o zvýšenie úrovne plánu."
       ],
       "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
         "Ak chcete pridať novú stránku rezervácií, odstráňte existujúcu z bočného panela stránok rezervácií v ${ CALENDAR_APP_NAME }."
@@ -11010,6 +11037,12 @@
       "Confirm password": [
         "Potvrďte heslo"
       ],
+      "Connect and import": [
+        "Pripojiť a importovať"
+      ],
+      "Connect only": [
+        "Iba pripojiť"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -11208,6 +11241,9 @@
       "Forwards to": [
         "Preposielať na"
       ],
+      "Free trial": [
+        "Bezplatná skúšobná verzia"
+      ],
       "Frequency": [
         "Frekvencia"
       ],
@@ -11340,8 +11376,11 @@
       "Let our AI help with this request": [
         "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
+      "Limited-time offer": [
+        "Časovo obmedzená ponuka"
+      ],
       "Location": [
-        "Poloha"
+        "Miesto"
       ],
       "Log performance": [
         "Výkonnosť zaznamenávania"
@@ -11594,6 +11633,9 @@
       ],
       "Row": [
         "Riadok"
+      ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
       ],
       "Search in": [
         "Hľadať v"
@@ -11868,14 +11910,6 @@
         "Pre"
       ]
     },
-    "Label to change view layout": {
-      "Column": [
-        "Stĺpec"
-      ],
-      "Row": [
-        "Riadok"
-      ]
-    },
     "Label, credit card": {
       "Postal code": [
         "PSČ"
@@ -12020,7 +12054,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -12167,7 +12201,7 @@
         "Kôš"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "Unsubscribed": [
         "Odhlásené"
@@ -14018,9 +14052,6 @@
       "Choose up to three": [
         "Vyberte najviac tri možnosti"
       ],
-      "Choose your inbox layout": [
-        "Vyberte si rozloženie doručenej pošty"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Vymazanie odstránených a nevyžiadaných emailov po 30 dňoch."
       ],
@@ -14164,9 +14195,6 @@
       ],
       "You are all set!": [
         "Všetko je nastavené!"
-      ],
-      "You can change this anytime in settings.": [
-        "Toto môžete kedykoľvek zmeniť v Nastaveniach."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Vaša doména ${ domain } a predplatné ${ subscriptionName } sú pripravené na používanie."
@@ -15153,7 +15181,7 @@
     },
     "plus_block": {
       "As a **${ currentPlanTitle }** subscriber, you can unlock **${ unlockPlanTitle }** and more ${ BRAND_NAME } services by upgrading to **${ upsellPlanTitle }**.": [
-        "Ako predplatiteľ **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
+        "S predplatným **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
         "Viac služieb ${ BRAND_NAME }.${ br }Jedno jednoduché predplatné."
@@ -16133,6 +16161,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Pozrite sa, čo je súčasťou predplatného a začnite využívať výhody."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Kliknutím na ${ driveLogo } uložíte prílohy emailov šifrovane do ${ DRIVE_SHORT_APP_NAME }."
+      ],
       "Discover your subscription benefits": [
         "Spoznajte výhody vášho predplatného"
       ],
@@ -16141,6 +16172,9 @@
       ],
       "Keep your inbox this tidy": [
         "Udržte si takýto poriadok v doručenej pošte"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novinka: ukladanie príloh do ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Naplánovať odoslanie"
@@ -16741,9 +16775,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "Súbor „${ name }“ bol uložený do ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } konverzácia bola vymazaná",
         "${ count } konverzácie boli vymazané",
@@ -17508,7 +17539,7 @@
         "Nie je možné pridať viac adries"
       ],
       "Cannot create more Booking pages": [
-        "Nemožno vytvoriť viac rezervačných stránok"
+        "Nie je možné vytvoriť ďalšie rezervačné stránky"
       ],
       "Captcha": [
         "CAPTCHA"
@@ -17916,7 +17947,7 @@
         "Distribučných zoznamov"
       ],
       "Make a secure connection your default": [
-        "Nastavte zabezpečené pripojenie ako východzie"
+        "Nastavte zabezpečené pripojenie ako predvolené"
       ],
       "Make Categories work better for you": [
         "Vylepšite si prácu s kategóriami"
@@ -18270,7 +18301,7 @@
         "Odoslanie pôvodnej správy"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -18462,13 +18493,13 @@
         "Vitajte ${ userName }"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "What can a VPN protect you from?": [
         "Pred čím vás môže VPN ochrániť?"
       ],
       "What is a VPN?": [
-        "Čo to je VPN?"
+        "Čo je VPN?"
       ],
       "When is it most important to use a VPN?": [
         "Kedy je najdôležitejšie používať VPN?"
@@ -19165,10 +19196,10 @@
     },
     "Weekly recurring event, frequency (times)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
-        "Každý ${ interval } týždeň v ${ multipleDaysString }, ${ timesString }",
-        "Každé ${ interval } týždne v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }"
+        "Každý ${ interval } týždeň, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždne, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňa, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňov, vždy: ${ multipleDaysString }, ${ timesString }"
       ],
       "Every ${ interval } week on all days, ${ timesString }": [
         "Každý ${ interval } týždeň vo všetky dni, ${ timesString }",

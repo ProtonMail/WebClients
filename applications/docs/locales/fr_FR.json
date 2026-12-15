@@ -3729,11 +3729,17 @@
       "The Beginning": [
         "Début"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Le document ne peut pas être modifié pour le moment. Veuillez actualiser la page."
+      ],
       "The document could not be created.": [
         "Le document n'a pas pu être créé."
       ],
       "The document could not be loaded.": [
         "Le document n'a pas pu être chargé."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Le document est temporairement indisponible et ne peut donc pas être modifié. Nous vous invitons à réessayer dans quelques minutes."
       ],
       "The editor could not be loaded.": [
         "L'éditeur n'a pas pu être chargé."
@@ -3863,6 +3869,9 @@
       ],
       "Warning": [
         "Attention"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Nous ne pouvons pas joindre le serveur pour le moment, le document ne peut donc pas être modifié. Une nouvelle tentative de connexion aura lieu à votre retour sur cette page."
       ],
       "We'll get back to you shortly.": [
         "Nous vous recontacterons prochainement."
@@ -4281,6 +4290,9 @@
       ],
       "Reveal password": [
         "Afficher le mot de passe"
+      ],
+      "Scrollable content": [
+        "Contenu défilable"
       ],
       "Select ${ document.name }": [
         "Sélectionner ${ document.name }"
@@ -7097,6 +7109,9 @@
       ],
       "Are you trying to sign in?": [
         "Tentez-vous de vous connecter ?"
+      ],
+      "Can't connect": [
+        "Impossible de se connecter"
       ],
       "Cancel subscription?": [
         "Annuler l'abonnement ?"

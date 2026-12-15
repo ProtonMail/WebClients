@@ -609,9 +609,6 @@
       "Open": [
         "Deschidere"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Deschidere ${ attachment.name } în ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "Deschidere ${ name }"
       ],
@@ -1283,6 +1280,13 @@
       ],
       "Website access problem": [
         "Problemă accesare site web"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "un utilizator",
+        "${ users } utilizatori",
+        "${ users } de utilizatori"
       ]
     },
     "Collapsible tooltip": {
@@ -2266,9 +2270,6 @@
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
       ],
-      "Could not upload the file": [
-        "Fișierul nu s-a putut încărca."
-      ],
       "Couldn’t admit participant. Try again.": [
         "Participantul nu s-a putut admite. Reîncercați."
       ],
@@ -2289,6 +2290,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "Nu s-a putut porni testul microfonului."
+      ],
+      "Couldn’t upload the file.": [
+        "Nu s-a putut încărca fișierul."
       ],
       "Creating documents in non-folders is not allowed": [
         "Crearea de documente în non-foldere nu este permisă."
@@ -2391,9 +2395,6 @@
       ],
       "File has no revision": [
         "Fișierul nu are nicio revizie."
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Fișierele mai mari de ${ maxSize } nu pot fi atașate"
       ],
       "Host not changed. Try again.": [
         "Gazdă neschimbată. Reîncercați."
@@ -2531,6 +2532,9 @@
       ],
       "Not a valid number": [
         "Nu este un număr valid"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Nu există spațiu suficient în ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Spațiu de stocare insuficient pentru înregistrare. Eliberați spațiu și reîncercați."
@@ -2697,6 +2701,9 @@
       "This file has no version available to download": [
         "Acest fișier nu are nicio versiune disponibilă pentru descărcare."
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Acest fișier este prea mare. Fișierele pot avea o dimensiune maximă de ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Acest fișier este prea mare. Alegeți unul mai mic de ${ maxMegabytes } MiB."
       ],
@@ -2807,6 +2814,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Microfonul este ocupat. Închideți celelalte aplicații sau file web care îl folosesc, apoi reîncercați."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Trimiteți fișierele prea repede. Așteptați puțin și reîncercați."
       ]
     },
     "Error message": {
@@ -3735,9 +3745,6 @@
       "Reactions": [
         "Reacții"
       ],
-      "Ready to send": [
-        "Gata de trimis"
-      ],
       "Reconnected": [
         "Reconectat"
       ],
@@ -3855,6 +3862,9 @@
       "Sign in": [
         "înregistrați-vă"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Conectați-vă și reintrați în apel pentru a partaja fișiere."
+      ],
       "Something went wrong. Please try again.": [
         "Ceva nu a funcționat. Reîncercați."
       ],
@@ -3918,8 +3928,8 @@
       "This conversation started before you joined.": [
         "Această conversație a început înainte de a vă alătura."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Acest fișier este prea mare pentru a fi descărcat aici. Deschideți-l în ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Acest fișier depășește ${ limit } și nu poate fi descărcat în cadrul apelului."
       ],
       "This file is too large to preview": [
         "Acest fișier este prea mare pentru a fi examinat."
@@ -4521,6 +4531,9 @@
       "Screen share": [
         "Partajare ecran"
       ],
+      "Scrollable content": [
+        "Conținut derulabil"
+      ],
       "Selected Camera": [
         "Cameră selectată"
       ],
@@ -4912,6 +4925,9 @@
       "A way to contact you": [
         "Modalitate de contactare"
       ],
+      "Add a caption...": [
+        "Adăugați un titlu..."
+      ],
       "E.g., ": [
         "Ex.: "
       ],
@@ -5113,6 +5129,14 @@
       ],
       "Verification successful": [
         "Verificare reușită"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/lună"
+      ],
+      "/user per month": [
+        "/utilizator pe lună"
       ]
     },
     "Table header": {

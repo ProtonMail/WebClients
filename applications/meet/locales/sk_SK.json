@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "hovorí"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Váš vlastný náhľad. Ak ho chcete presunúť do iného rohu, použite klávesy so šípkami alebo naň ťuknite."
       ]
     },
     "Accessibility announcement": {
@@ -297,6 +300,9 @@
       "Chat with us": [
         "Komunikácia s nami"
       ],
+      "Clear whiteboard": [
+        "Vymazať tabuľu"
+      ],
       "Close": [
         "Zatvoriť"
       ],
@@ -538,7 +544,7 @@
         "Opustiť"
       ],
       "Leave meeting": [
-        "Opustiť schôdzku"
+        "Opustiť schôdzu"
       ],
       "Live captions": [
         "Živé titulky"
@@ -605,9 +611,6 @@
       ],
       "Open": [
         "Otvoriť"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Otvoriť súbor ${ attachment.name } v ${ DRIVE_APP_NAME }"
       ],
       "Open ${ name }": [
         "Otvoriť súbor ${ name }"
@@ -969,11 +972,23 @@
       "View": [
         "Zobraziť"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Zobraziť prezentáciu účastníka ${ presenterName }"
+      ],
       "View invoice": [
         "Zobraziť faktúru"
       ],
       "View security details": [
         "Zobraziť podrobnosti o zabezpečení"
+      ],
+      "View the presentation": [
+        "Zobraziť prezentáciu"
+      ],
+      "View whiteboard": [
+        "Zobraziť tabuľu"
+      ],
+      "View your presentation": [
+        "Zobraziť vašu prezentáciu"
       ],
       "Virtual backgrounds": [
         "Virtuálne pozadia"
@@ -1185,6 +1200,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problém"
       ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
+      ],
       "Application problem": [
         "Problém aplikácie"
       ],
@@ -1268,6 +1286,14 @@
       ],
       "Website access problem": [
         "Problém s prístupom k stránke"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } používateľ",
+        "${ users } používatelia",
+        "${ users } používateľov",
+        "${ users } používateľov"
       ]
     },
     "Collapsible tooltip": {
@@ -1555,7 +1581,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -2083,7 +2109,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -2251,9 +2277,6 @@
       "Could not unlock this item": [
         "Túto položku sa nepodarilo odomknúť"
       ],
-      "Could not upload the file": [
-        "Súbor sa nepodarilo nahrať"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Účastníka sa nepodarilo prijať. Skúste to znova."
       ],
@@ -2376,9 +2399,6 @@
       ],
       "File has no revision": [
         "Súbor nemá žiadnu revíziu"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Súbory väčšie ako ${ maxSize } nie je možné priložiť"
       ],
       "Host not changed. Try again.": [
         "Hostiteľ sa nezmenil. Skúste to znova."
@@ -2842,7 +2862,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Security key": [
         "Bezpečnostný kľúč"
@@ -3010,6 +3030,9 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: náhľad v nízkom rozlíšení"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "Práve hovoria: ${ firstSpeakerName } a ${ secondSpeakerName }"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Schôdza je takmer plná"
       ],
@@ -3067,6 +3090,9 @@
       "${ participantName } left": [
         "Odchod účastníka: ${ participantName }"
       ],
+      "${ participantName } started the whiteboard": [
+        "Účastník ${ participantName } spustil tabuľu"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (vy) prezentuje"
       ],
@@ -3112,11 +3138,17 @@
       "1 reply draft": [
         "1 koncept odpovede"
       ],
+      "A participant is presenting": [
+        "Účastník prezentuje"
+      ],
       "A participant joined": [
         "Účastník sa pripojil"
       ],
       "A participant left": [
         "Účastník odišiel"
+      ],
+      "A participant started the whiteboard": [
+        "Účastník spustil tabuľu"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
@@ -3293,7 +3325,7 @@
         "Stiahnuť aktuálne záznamy"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Edit email address": [
         "Upraviť emailovú adresu"
@@ -3355,6 +3387,9 @@
       "Everyone has been disconnected from the call.": [
         "Všetci účastníci boli od hovoru odpojení."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Celý obsah tabule sa vymaže pre všetkých na schôdzi."
+      ],
       "Expires in ${ formattedCountdown }": [
         "Vyprší o ${ formattedCountdown }"
       ],
@@ -3365,7 +3400,7 @@
         "Nepodarilo sa použiť vlastné pozadie"
       ],
       "Failed to update meeting name": [
-        "Aktualizácia názvu schôdzky zlyhala"
+        "Názov schôdze sa nepodarilo aktualizovať"
       ],
       "Failed to update meeting schedule": [
         "Nepodarilo sa aktualizovať čas schôdze"
@@ -3395,10 +3430,10 @@
         "Stiahnuť aplikáciu pre počítač"
       ],
       "Host": [
-        "Hostiteľ"
+        "Organizátor"
       ],
       "Host has another meeting in progress": [
-        "Hostiteľ má práve prebiehajúcu ďalšiu schôdzku"
+        "Hostiteľ má práve prebiehajúcu ďalšiu schôdzu"
       ],
       "Host has disabled live captions for this meeting.": [
         "Organizátor deaktivoval živé titulky pre túto schôdzu."
@@ -3509,7 +3544,7 @@
         "Schôdza sa dešifruje.."
       ],
       "Meeting link": [
-        "Odkaz na schôdzku"
+        "Odkaz na schôdzu"
       ],
       "Meeting locked. No new participants can join.": [
         "Schôdza je uzamknutá. Noví účastníci sa už nemôžu pripojiť."
@@ -3557,7 +3592,7 @@
         "Stlmiť mikrofón"
       ],
       "My meetings": [
-        "Moje schôdzky"
+        "Moje schôdze"
       ],
       "My rooms": [
         "Moje miestnosti"
@@ -3614,7 +3649,7 @@
         "V pracovnej alebo školskej sieti požiadajte IT oddelenie, aby povolilo hovory ${ MEET_APP_NAME }"
       ],
       "Only meetings you created appear here": [
-        "Tu sa zobrazia len vami vytvorené schôdzky"
+        "Tu sa zobrazia len vami vytvorené schôdze"
       ],
       "Open the window you want to share, then try again.": [
         "Otvorte okno, ktoré chcete zdieľať, a potom to skúste znova."
@@ -3660,6 +3695,15 @@
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Na čo najlepší zážitok povoľte prístup k zariadeniam: ${ microphoneLinkButton }${ andString }${ cameraLinkButton }, prosím."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Pre čo najlepší zážitok povoľte prístup ku kamere, prosím."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Pre čo najlepší zážitok povoľte prístup k mikrofónu a kamere, prosím."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Pre čo najlepší zážitok povoľte prístup k mikrofónu, prosím."
       ],
       "Please open the document to view it.": [
         "Ak si chcete dokument pozrieť, otvorte ho, prosím."
@@ -3708,9 +3752,6 @@
       ],
       "Reactions": [
         "Reakcie"
-      ],
-      "Ready to send": [
-        "Pripravené na odoslanie"
       ],
       "Reconnected": [
         "Znova pripojené"
@@ -3877,6 +3918,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Organizátor momentálne nie je v schôdzi. Počty účastníkov sa opäť zhodnú, keď sa organizátor pripojí."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Schôdza sa ukončí pre všetkých účastníkov a tabuľa sa vymaže."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Tabuľa je plná. Ak chcete pridať nové tvary, niektoré vymažte."
       ],
@@ -3888,9 +3932,6 @@
       ],
       "This conversation started before you joined.": [
         "Táto konverzácia sa začala ešte predtým, ako ste sa pripojili."
-      ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Tento súbor je príliš veľký na stiahnutie tu. Otvorte ho v ${ DRIVE_APP_NAME }."
       ],
       "This file is too large to preview": [
         "Tento súbor je príliš veľký na zobrazenie náhľadu"
@@ -3905,7 +3946,7 @@
         "Tento odkaz sa otvorí na novej karte. Pokračujte, iba ak tejto stránke dôverujete."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
-        "Táto schôdzka má časové obmedzenie. Hovor sa čoskoro ukončí."
+        "Táto schôdza má časové obmedzenie. Hovor sa čoskoro ukončí."
       ],
       "This meeting has a waiting room": [
         "Táto schôdza má čakáreň"
@@ -3917,7 +3958,7 @@
         "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, požiadajte organizátora o ukončenie a opätovné spustenie schôdze."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
-        "Táto schôdzka dosiahla časový limit bezplatného balíka. Prejdite na vyšší balík, aby ste si v budúcnosti mohli predĺžiť dĺžku schôdzí."
+        "Táto schôdza dosiahla časový limit bezplatného balíka. Prejdite na vyšší balík, aby ste si v budúcnosti mohli predĺžiť dĺžku schôdzí."
       ],
       "This meeting reached the time limit.": [
         "Táto schôdza dosiahla časový limit."
@@ -3951,6 +3992,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Ak sa chcete pripojiť, použite iný prehliadač alebo zariadenie, prípadne aplikáciu ${ MEET_APP_NAME } vo vašom telefóne."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Na posun ťahajte nástrojom Ruka alebo počas ťahania podržte medzerník"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Na naplánovanie udalosti budete potrebovať **bezplatný účet ${ BRAND_NAME }**, aby sme mohli udalosť uložiť. Zaberie to len pár sekúnd."
@@ -4116,6 +4160,12 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Na schôdzi už nie je nikto okrem vás. Po vašom odchode sa tabuľa vymaže."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Tabuľu už nemá otvorenú nikto okrem vás. Po vašom odchode sa vymaže."
       ]
     },
     "Keyboard key": {
@@ -4124,6 +4174,12 @@
       ],
       "Ctrl": [
         "Ctrl"
+      ],
+      "Delete": [
+        "Vymazať"
+      ],
+      "Shift": [
+        "Shift"
       ]
     },
     "Keyboard shortcut": {
@@ -4132,11 +4188,67 @@
       ]
     },
     "Keyboard shortcut name": {
+      "Arrow": [
+        "Šípka"
+      ],
+      "Delete": [
+        "Vymazať"
+      ],
+      "Diamond": [
+        "Kosoštvorec"
+      ],
+      "Draw": [
+        "Kreslenie"
+      ],
+      "Ellipse": [
+        "Elipsa"
+      ],
+      "Eraser": [
+        "Guma"
+      ],
+      "Frame tool": [
+        "Nástroj Rámček"
+      ],
+      "Hand": [
+        "Ruka"
+      ],
+      "Laser pointer": [
+        "Laserové ukazovadlo"
+      ],
+      "Line": [
+        "Čiara"
+      ],
+      "Rectangle": [
+        "Obdĺžnik"
+      ],
+      "Redo": [
+        "Znovu"
+      ],
       "Select all": [
         "Vybrať všetko"
       ],
+      "Selection": [
+        "Výber"
+      ],
       "Text": [
         "Text"
+      ],
+      "Undo": [
+        "Späť"
+      ],
+      "Zoom in": [
+        "Priblížiť"
+      ],
+      "Zoom out": [
+        "Oddialiť"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Akcie"
+      ],
+      "Tools": [
+        "Nástroje"
       ]
     },
     "Label": {
@@ -4152,7 +4264,7 @@
       "${ numberOfStars } star": [
         "${ numberOfStars } hviezdička",
         "${ numberOfStars } hviezdičky",
-        "${ numberOfStars } hviezdičiek",
+        "${ numberOfStars } hviezdičky",
         "${ numberOfStars } hviezdičiek"
       ],
       "Add optional details": [
@@ -4296,6 +4408,9 @@
       "everyone": [
         "všetci"
       ],
+      "Fill": [
+        "Výplň"
+      ],
       "Google Calendar": [
         "Kalendár Google"
       ],
@@ -4419,6 +4534,9 @@
       "Screen share": [
         "Zdieľanie obrazovky"
       ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
+      ],
       "Selected Camera": [
         "Vybraná kamera"
       ],
@@ -4478,6 +4596,9 @@
       ],
       "Whiteboard": [
         "Tabuľa"
+      ],
+      "Whiteboard menu": [
+        "Ponuka tabule"
       ],
       "Your password (admin)": [
         "Vaše heslo (správca)"
@@ -4637,7 +4758,7 @@
     },
     "meet_2025 Action": {
       "Leave meeting": [
-        "Opustiť schôdzku"
+        "Opustiť schôdzu"
       ],
       "Stay in the meeting": [
         "Zostať v schôdzi"
@@ -5016,6 +5137,14 @@
         "Overenie prebehlo úspešne"
       ]
     },
+    "Suffix": {
+      "/month": [
+        "/mesiac"
+      ],
+      "/user per month": [
+        "/používateľ mesačne"
+      ]
+    },
     "Table header": {
       "Actions": [
         "Akcie"
@@ -5112,6 +5241,9 @@
       "Chat": [
         "Chat"
       ],
+      "Clear whiteboard?": [
+        "Vymazať tabuľu?"
+      ],
       "Constants": [
         "Konštanty"
       ],
@@ -5138,6 +5270,9 @@
       ],
       "Display": [
         "Obrazovka"
+      ],
+      "End meeting for everyone?": [
+        "Ukončiť schôdzu pre všetkých?"
       ],
       "Epoch": [
         "Epoch"
@@ -5201,6 +5336,9 @@
       ],
       "Launching Meeting...": [
         "Spúšťa sa schôdza..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Odísť a vymazať tabuľu?"
       ],
       "Local Participant": [
         "Miestny účastník"

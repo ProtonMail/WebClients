@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Fareyi ya da klavyedeki sağ ve sol ok tuşlarını kullanarak görünümün boyutunu değiştirebilirsiniz."
       ],
-      "Use “${ label }” setting": [
-        "\"${ label }\" ayarı kullanılsın"
-      ],
       "Verify": [
         "Doğrula"
       ],
@@ -2404,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Önceki içe aktarmalardan gelen yinelenen öğeler atlanacak. Easy Switch ayarlarından işlemi geri alabilir veya daha eski e-postaları içe aktarabilirsiniz."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Önce en yeni e-postalarınız içe aktarılır. Daha önce içe aktardığınız e-postalar yeniden kopyalanmaz."
       ]
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Google tarafından profilinizin çıkarılmasını engelleyin. Gmail ${ MAIL_APP_NAME } üzerinde yaptıklarınızı göremez"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Parolanız veya diğer verileriniz üçüncü taraf bir hizmet tarafından açığa çıkarsa bildirim alın."
       ],
+      "Google can't profile you here": [
+        "Google burada sizinle ilgili profil oluşturamaz"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ekibinizin önemli kuruluş ve müşteri bilgilerine ait parolaları güvenli bir şekilde kaydetmesini sağlayın."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "${ senderEmailAddress } adresinden gelen yeni e-postalar teslim edilmeyip kalıcı olarak silinecek."
       ],
+      "No ads, no trackers": [
+        "Reklam yok, izleyici yok"
+      ],
       "No ads. No trackers": [
         "Reklam yok. Etkinlik izleyici yok"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } üzerinden Gmail e-postalarını okuyun, yanıtlayın ve güncel kalın"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Yeni Gmail iletilerini ${ MAIL_APP_NAME } uygulamasında alın. Eski e-postalarınız Gmail’de kalır."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Bir e-postaya sağ tıklayın ve “Şuraya taşı” seçeneğini seçin ya da e-postayı sürükleyip başka bir kategoriye bırakın. Bundan sonra benzer e-postalar otomatik olarak oraya taşınır."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Hesabınızı ve verilerinizi kurtarma yöntemleri ayarlandı."
+      ],
+      "Your emails come with you": [
+        "E-postalarınız sizinle birlikte gelir"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğundan güncel Gmail iletilerinizin yalnızca ${ newUserStorageText } kadarını içe aktaracağız."
@@ -10634,6 +10653,12 @@
       "Confirm password": [
         "Parolayı onayla"
       ],
+      "Connect and import": [
+        "Bağlan ve içe aktar"
+      ],
+      "Connect only": [
+        "Yalnızca bağlan"
+      ],
       "Contacts": [
         "Kişiler"
       ],
@@ -10832,6 +10857,9 @@
       "Forwards to": [
         "Şuraya iletiyor"
       ],
+      "Free trial": [
+        "Ücretsiz deneme"
+      ],
       "Frequency": [
         "Yinelenme"
       ],
@@ -10963,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+      ],
+      "Limited-time offer": [
+        "Sınırlı süreli teklif"
       ],
       "Location": [
         "Konum"
@@ -11218,6 +11249,9 @@
       ],
       "Row": [
         "Satır"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ],
       "Search in": [
         "Şurada ara"
@@ -11490,14 +11524,6 @@
       ],
       "To": [
         "Kime"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Sütun"
-      ],
-      "Row": [
-        "Satır"
       ]
     },
     "Label, credit card": {
@@ -13542,9 +13568,6 @@
       "Choose up to three": [
         "En fazla üç tane seçin"
       ],
-      "Choose your inbox layout": [
-        "Gelen kutusu yerleşiminizi seçin"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Silinmiş ve istenmeyen e-postaları 30 gün sonra temizleyin."
       ],
@@ -13688,9 +13711,6 @@
       ],
       "You are all set!": [
         "Her şey tamam!"
-      ],
-      "You can change this anytime in settings.": [
-        "Bunu istediğiniz zaman ayarlar bölümünden değiştirebilirsiniz."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "${ domain } etki alanınız ve ${ subscriptionName } aboneliğiniz kullanılmaya hazır."
@@ -16167,9 +16187,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "\"${ name }\" dosyası ${ DRIVE_APP_NAME } üzerine kaydedildi"
-      ],
       "${ count } conversation deleted": [
         "${ count } yazışma silindi",
         "${ count } yazışma silindi"

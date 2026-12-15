@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "hablando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Su autorretrato. Use las teclas de flecha o tóquelo para moverlo a otra esquina."
       ]
     },
     "Accessibility announcement": {
@@ -602,9 +605,6 @@
       ],
       "Open": [
         "Abrir"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Abrir ${ attachment.name } en ${ DRIVE_APP_NAME }"
       ],
       "Open ${ name }": [
         "Abrir ${ name }"
@@ -1274,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problema de acceso web"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuario",
+        "${ users } usuarios"
       ]
     },
     "Collapsible tooltip": {
@@ -2257,9 +2263,6 @@
       "Could not unlock this item": [
         "No se pudo desbloquear este elemento"
       ],
-      "Could not upload the file": [
-        "No se pudo cargar el archivo"
-      ],
       "Couldn’t admit participant. Try again.": [
         "No se pudo admitir al participante. Intente de nuevo."
       ],
@@ -2280,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "No se pudo iniciar la prueba del micrófono."
+      ],
+      "Couldn’t upload the file.": [
+        "No se pudo cargar el archivo."
       ],
       "Creating documents in non-folders is not allowed": [
         "No se permite crear documentos en elementos que no sean carpetas"
@@ -2382,9 +2388,6 @@
       ],
       "File has no revision": [
         "El archivo no tiene revisión"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Los archivos más grandes que ${ maxSize } no se pueden adjuntar"
       ],
       "Host not changed. Try again.": [
         "Anfitrión no cambiado. Intente de nuevo."
@@ -2521,6 +2524,9 @@
       ],
       "Not a valid number": [
         "Número no válido"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No hay suficiente almacenamiento en su ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "No hay almacenamiento suficiente para grabar. Libere espacio e intente de nuevo."
@@ -2687,6 +2693,9 @@
       "This file has no version available to download": [
         "Este archivo no tiene una versión disponible para descargar"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Este archivo es demasiado grande. Los archivos pueden ser hasta ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Este archivo es demasiado grande. Elija otro menor a ${ maxMegabytes } MB."
       ],
@@ -2797,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El micrófono está ocupado. Cierre otras aplicaciones o pestañas que lo estén usando e intente de nuevo."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Está enviando archivos muy rápido. Espere un momento e intente de nuevo."
       ]
     },
     "Error message": {
@@ -2999,6 +3011,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: vista previa de baja resolución"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } y ${ secondSpeakerName } son los hablantes activos"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Reunión casi llena."
@@ -3710,9 +3725,6 @@
       "Reactions": [
         "Reacciones"
       ],
-      "Ready to send": [
-        "Listo para enviarse"
-      ],
       "Reconnected": [
         "Reconectado"
       ],
@@ -3830,6 +3842,9 @@
       "Sign in": [
         "Inicie sesión"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Inicie sesión y vuelva a unirse a la llamada para compartir archivos"
+      ],
       "Something went wrong. Please try again.": [
         "Algo salió mal. Intente de nuevo."
       ],
@@ -3893,8 +3908,8 @@
       "This conversation started before you joined.": [
         "Esta conversación comenzó antes de que se uniera."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Este archivo es demasiado grande para descargarlo aquí. Ábralo en ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Este archivo supera ${ limit } y no puede descargarse en la llamada."
       ],
       "This file is too large to preview": [
         "Este archivo es demasiado grande para previsualizarlo."
@@ -4495,6 +4510,9 @@
       "Screen share": [
         "Compartir pantalla"
       ],
+      "Scrollable content": [
+        "Contenido desplazable"
+      ],
       "Selected Camera": [
         "Cámara seleccionada"
       ],
@@ -4881,6 +4899,9 @@
       "A way to contact you": [
         "Una forma de contactarle"
       ],
+      "Add a caption...": [
+        "Añadir una descripción"
+      ],
       "E.g., ": [
         "Ej., "
       ],
@@ -5081,6 +5102,14 @@
       ],
       "Verification successful": [
         "Verificación completada"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mes"
+      ],
+      "/user per month": [
+        "/usuario al mes"
       ]
     },
     "Table header": {

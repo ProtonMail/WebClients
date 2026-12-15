@@ -694,6 +694,9 @@
       "Set access level": [
         "设置访问级别"
       ],
+      "Set expiration time": [
+        "设置过期时间"
+      ],
       "Set extra password": [
         "设置额外密码"
       ],
@@ -2042,9 +2045,6 @@
       ],
       "Expires in": [
         "到期于"
-      ],
-      "Expires in ${ remainingTime }": [
-        "在 ${ remainingTime } 后过期"
       ],
       "Expires on ${ formattedDate }": [
         "过期于 ${ formattedDate }"
@@ -4093,6 +4093,9 @@
       "Tier/Status": [
         "级别/状态"
       ],
+      "Time": [
+        "时间"
+      ],
       "Title": [
         "标题"
       ],
@@ -4799,6 +4802,28 @@
         "浅色主题"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } 小时"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 小时"
+      ],
+      "${ minutes } min": [
+        "${ minutes } 分钟"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } 小时"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 小时"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } 分钟"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } 个地址"
@@ -4976,9 +5001,6 @@
       ],
       "Domain ownership verification": [
         "域名所有权验证"
-      ],
-      "Enable offline mode": [
-        "启用离线模式"
       ],
       "Encrypted import": [
         "已加密导入"
@@ -5231,9 +5253,6 @@
       ],
       "Select the default domain for aliases": [
         "为别名选择默认域"
-      ],
-      "Set access level": [
-        "设置访问级别"
       ],
       "Set extra password": [
         "设置额外密码"

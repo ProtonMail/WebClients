@@ -606,9 +606,6 @@
       "Open": [
         "Öppna"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Öppna ${ attachment.name } i ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "Öppna ${ name }"
       ],
@@ -841,7 +838,7 @@
         "Hoppa över till huvudinnehåll"
       ],
       "Speaker": [
-        "Högtalare"
+        "Talare"
       ],
       "Special Offer": [
         "Specialerbjudande"
@@ -1277,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problem med åtkomst till webbplats"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } användare",
+        "${ users } användare"
       ]
     },
     "Collapsible tooltip": {
@@ -2260,9 +2263,6 @@
       "Could not unlock this item": [
         "Kunde inte låsa upp detta objekt"
       ],
-      "Could not upload the file": [
-        "Kunde inte ladda upp filen"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Kunde inte tillåta deltagare. Försök igen."
       ],
@@ -2283,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "Kunde inte starta mikrofontestet."
+      ],
+      "Couldn’t upload the file.": [
+        "Kunde inte ladda upp filen."
       ],
       "Creating documents in non-folders is not allowed": [
         "Upprättande av dokument utanför mappar är inte tillåtet"
@@ -2385,9 +2388,6 @@
       ],
       "File has no revision": [
         "Fil har ingen version"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Filer större än ${ maxSize } kan inte bifogas"
       ],
       "Host not changed. Try again.": [
         "Värd ändrades inte. Försök igen."
@@ -2524,6 +2524,9 @@
       ],
       "Not a valid number": [
         "Inte ett giltigt nummer"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Inte tillräckligt lagringsutrymme i din ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Inte tillräckligt med lagringsutrymme för att spela in. Frigör utrymme och försök igen."
@@ -2690,6 +2693,9 @@
       "This file has no version available to download": [
         "Denna fil har ingen version tillgänglig att ladda ner"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Denna fil är för stor. Filer kan vara upp till ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Denna filen är för stor. Välj en som är under ${ maxMegabytes } MB."
       ],
@@ -2800,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Du skickar filer för fort. Vänta ett ögonblick och försök igen."
       ]
     },
     "Error message": {
@@ -3004,7 +3013,7 @@
         "${ fileName }: lågupplöst förhandsgranskning"
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
-        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva högtalarna"
+        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva talarna"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Möte nästan fullt"
@@ -3471,10 +3480,10 @@
         "Laddar inspelningar …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Loading…": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -3716,9 +3725,6 @@
       "Reactions": [
         "Reaktioner"
       ],
-      "Ready to send": [
-        "Redo att skicka"
-      ],
       "Reconnected": [
         "Anslöt igen"
       ],
@@ -3836,6 +3842,9 @@
       "Sign in": [
         "Logga in"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Logga in och gå med i samtalet på nytt för att dela filer"
+      ],
       "Something went wrong. Please try again.": [
         "Någonting gick fel. Försök igen."
       ],
@@ -3899,8 +3908,8 @@
       "This conversation started before you joined.": [
         "Den här konversationen började innan du gick med."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Denna fil är för stor för att laddas ner här. Öppna den i ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Filen är över ${ limit } och kan inte laddas ned i samtalet."
       ],
       "This file is too large to preview": [
         "Denna fil är för stor för att förhandsgranska"
@@ -4501,6 +4510,9 @@
       "Screen share": [
         "Skärmdelning"
       ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
+      ],
       "Selected Camera": [
         "Vald kamera"
       ],
@@ -4887,6 +4899,9 @@
       "A way to contact you": [
         "Ett sätt att kontakta dig"
       ],
+      "Add a caption...": [
+        "Lägg till en bildtext …"
+      ],
       "E.g., ": [
         "T.ex., "
       ],
@@ -4900,7 +4915,7 @@
         "Hitta …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Meeting name, e.g. team sync, project update, etc": [
         "Mötesnamn, t.ex. teamsynkronisering, projektuppdatering etc."
@@ -5087,6 +5102,14 @@
       ],
       "Verification successful": [
         "Verifiering lyckades"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/månad"
+      ],
+      "/user per month": [
+        "/användare per månad"
       ]
     },
     "Table header": {

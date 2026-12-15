@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Ενεργοποίηση ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Ενεργοποίηση λειτουργίας εκτός σύνδεσης"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Ενεργοποιήστε αυτό το ψευδώνυμο για να λαμβάνετε μηνύματα ηλεκτρονικού ταχυδρομείου που αποστέλλονται σε αυτό το ψευδώνυμο"
       ],
@@ -697,6 +694,9 @@
       "Saving passkey...": [
         "Αποθήκευση κλειδιού πρόσβασης..."
       ],
+      "Scan QR code from the current page": [
+        "Σαρώστε τον κωδικό QR από την τρέχουσα σελίδα"
+      ],
       "Section name": [
         "Όνομα ενότητας"
       ],
@@ -718,8 +718,17 @@
       "Set access level": [
         "Ορισμός επιπέδου πρόσβασης"
       ],
+      "Set expiration": [
+        "Ορισμός λήξης"
+      ],
+      "Set expiration time": [
+        "Ορισμός χρόνου λήξης"
+      ],
       "Set extra password": [
         "Ορισμός επιπλέον κωδικού πρόσβασης"
+      ],
+      "Set up offline access": [
+        "Ρύθμιση πρόσβασης εκτός σύνδεσης"
       ],
       "Setup 2FA": [
         "Ρύθμιση 2FA"
@@ -750,6 +759,9 @@
       ],
       "Show more": [
         "Εμφάνιση περισσότερων"
+      ],
+      "Show passwords": [
+        "Εμφάνιση κωδικών πρόσβασης"
       ],
       "Sign back in": [
         "Συνδεθείτε ξανά"
@@ -1173,6 +1185,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Δεν ήταν δυνατή η ανάκτηση προσκλήσεων χρηστών για την κρύπτη \"${ vaultName }\""
+      ],
+      "Could not scan this page.": [
+        "Δεν ήταν δυνατή η σάρωση αυτής της σελίδας."
       ],
       "Could not validate addresses at the moment.": [
         "Δεν ήταν δυνατή η επικύρωση διευθύνσεων αυτήν τη στιγμή."
@@ -1948,9 +1963,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } επιλεγμένα"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Αυτό δεν εμποδίζει τους θεατές από το να αποκτήσουν κωδικούς πρόσβασης με άλλα μέσα."
-      ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } από ${ total } (${ percentage }%)"
       ],
@@ -2045,6 +2057,9 @@
       "2FA code copied to clipboard": [
         "Ο κωδικός 2FA αντιγράφηκε στο πρόχειρο"
       ],
+      "2FA secret key added.": [
+        "Προστέθηκε το μυστικό κλειδί 2FA."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 ημέρες για να δοκιμάσετε δωρεάν premium δυνατότητες. Μόνο κατά την πρώτη εβδομάδα χρησιμοποιώντας το ${ BRAND_NAME }."
       ],
@@ -2086,9 +2101,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Τα διακριτικά πρόσβασης, που χρησιμοποιούνται μαζί με το ${ passCliLink }, σας επιτρέπουν να αυτοματοποιήσετε CI/CD ή να δώσετε στον AI πράκτορά σας περιορισμένη πρόσβαση σε ότι χρειάζεται για να εκτελέσει την εργασία του."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Αποκτήστε πρόσβαση στα δεδομένα σας στο ${ PASS_SHORT_APP_NAME } εάν χάσετε τη σύνδεση στο διαδίκτυο ή εάν οι διακομιστές του ${ BRAND_NAME } δεν είναι προσβάσιμοι."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Αποκτήστε πρόσβαση στους κωδικούς πρόσβασής σας εν κινήσει με τις εφαρμογές μας για κινητά."
@@ -2438,9 +2450,6 @@
       "Expires in": [
         "Λήγει σε"
       ],
-      "Expires in ${ remainingTime }": [
-        "Λήγει σε ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Λήγει στις ${ formattedDate }"
       ],
@@ -2527,9 +2536,6 @@
       "Import the CSV file below.": [
         "Εισαγάγετε το παρακάτω αρχείο CSV."
       ],
-      "Important:": [
-        "Σημαντικό:"
-      ],
       "Imported on ${ date }": [
         "Εισήχθη στις ${ date }"
       ],
@@ -2599,6 +2605,9 @@
       ],
       "Item successfully unpinned": [
         "Το στοιχείο ξεκαρφιτσώθηκε επιτυχώς"
+      ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Διατηρήστε την πρόσβαση στα δεδομένα σας ${ PASS_SHORT_APP_NAME } όταν είστε εκτός σύνδεσης ή όταν δεν είναι δυνατή η πρόσβαση στους διακομιστές ${ BRAND_NAME }."
       ],
       "Latest breach on ${ formattedDate }": [
         "Τελευταία παραβίαση στις ${ formattedDate }"
@@ -3072,6 +3081,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Απλώς χρησιμοποιήστε το ${ emailBold } την επόμενη φορά που θα χρειαστείτε ένα ψευδώνυμο: αυτό θα δημιουργηθεί ${ automaticallyBold } την πρώτη φορά που θα λάβει κάποιο email. Για πιο λεπτομερή έλεγχο, μπορείτε επιπλέον να ορίσετε ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Ορισμένα μέλη έχουν ημερομηνία λήξης πρόσβασης"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Η έναρξη του ${ PASS_APP_NAME } εκτός διαδικτύου θα απαιτήσει τον κωδικό πρόσβασής σας για το ${ BRAND_NAME }."
       ],
@@ -3338,12 +3350,6 @@
       "Viewer": [
         "Πρόγραμμα προβολής"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Οι θεατές μπορούν ακόμα να χρησιμοποιούν την αυτόματη συμπλήρωση κωδικών πρόσβασης, αλλά δε θα τους βλέπουν στο ${ PASS_APP_NAME }. Αυτό αποθαρρύνει την περιστασιακή προβολή και μειώνει τον κίνδυνο ακούσιας αποκάλυψης."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Οι θεατές μπορούν ακόμα να χρησιμοποιούν την αυτόματη συμπλήρωση. Οι συντάκτες και οι διαχειριστές βλέπουν πάντα τους κωδικούς πρόσβασης."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Αντιμετωπίζουμε προβλήματα συγχρονισμού δεδομένων στον τοπικό σας χώρο αποθήκευσης. Βεβαιωθείτε ότι έχετε αρκετό χώρο στο δίσκο για να λειτουργεί ομαλά το ${ PASS_SHORT_APP_NAME }."
       ],
@@ -3387,8 +3393,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Τώρα μπορείτε να χρησιμοποιήσετε τον δεύτερο κωδικό πρόσβασής σας για πρόσβαση στο ${ PASS_SHORT_APP_NAME } εκτός σύνδεσης"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Μπορείτε να ενεργοποιήσετε τη λειτουργία εκτός σύνδεσης ανά πάσα στιγμή στις ρυθμίσεις του ${ BRAND_NAME } Pass"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Μπορείτε να βάλετε τη ρύθμιση πρόσβασης εκτός σύνδεσης οποιαδήποτε στιγμή στις ρυθμίσεις του ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Δεν μπορείτε να αλλάξετε τα γραμματοκιβώτια για αυτό το ψευδώνυμο."
@@ -3635,6 +3641,9 @@
       "A-Z": [
         "Α-Ω"
       ],
+      "Access settings": [
+        "Ρυθμίσεις πρόσβασης"
+      ],
       "Access tokens": [
         "Διακριτικά πρόσβασης"
       ],
@@ -3857,6 +3866,9 @@
       "Custom": [
         "Προσαρμοσμένο"
       ],
+      "Custom date…": [
+        "Προσαρμοσμένη ημερομηνία…"
+      ],
       "Custom expiration (minutes)": [
         "Προσαρμοσμένη λήξη (λεπτά)"
       ],
@@ -4069,6 +4081,12 @@
       ],
       "Imported on : ": [
         "Εισαγωγή στο : "
+      ],
+      "In 1 day": [
+        "Σε 1 ημέρα"
+      ],
+      "In 1 week": [
+        "Σε 1 εβδομάδα"
       ],
       "In the past week": [
         "Την τελευταία εβδομάδα"
@@ -4448,6 +4466,9 @@
       "Save passkeys": [
         "Αποθήκευση κλειδιών πρόσβασης"
       ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
+      ],
       "Second password": [
         "Δεύτερος κωδικός πρόσβασης"
       ],
@@ -4588,6 +4609,9 @@
       ],
       "Tier/Status": [
         "Βαθμίδα/Κατάσταση"
+      ],
+      "Time": [
+        "Ώρα"
       ],
       "Title": [
         "Τίτλος"
@@ -5309,6 +5333,34 @@
         "Φωτεινό"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } ώ",
+        "${ hours } ώ"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 ώ",
+        "${ hoursInt }.5 ώ"
+      ],
+      "${ minutes } min": [
+        "${ minutes } λ.",
+        "${ minutes } λ."
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } ώρα",
+        "${ hours } ώρες"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }μιση ώρα",
+        "${ hoursInt }μιση ώρες"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } λεπτό",
+        "${ minutes } λεπτά"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } διευθύνσεις"
@@ -5506,9 +5558,6 @@
       "Email": [
         "Διεύθυνση ηλεκτρονικού ταχυδρομείου"
       ],
-      "Enable offline mode": [
-        "Ενεργοποίηση λειτουργίας εκτός σύνδεσης"
-      ],
       "Encrypted import": [
         "Κρυπτογραφημένη εισαγωγή"
       ],
@@ -5580,9 +5629,6 @@
       ],
       "Hide my email": [
         "Απόκρυψη της διεύθυνσης ηλεκτρονικού ταχυδρομείου μου"
-      ],
-      "Hide passwords from viewers?": [
-        "Απόκρυψη κωδικών πρόσβασης από τους θεατές;"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email ψευδώνυμα"
@@ -5849,9 +5895,6 @@
       "Select your password manager": [
         "Επιλέξτε τον διαχειριστή κωδικών πρόσβασης"
       ],
-      "Set access level": [
-        "Ορισμός επιπέδου πρόσβασης"
-      ],
       "Set extra password": [
         "Ορισμός επιπλέον κωδικού πρόσβασης"
       ],
@@ -5860,6 +5903,9 @@
       ],
       "Set up 2FA for more security": [
         "Ρυθμίστε το 2FA για περισσότερη ασφάλεια"
+      ],
+      "Set up offline access": [
+        "Ρύθμιση πρόσβασης εκτός σύνδεσης"
       ],
       "Settings": [
         "Ρυθμίσεις"
@@ -6265,6 +6311,9 @@
       "No password manager selected": [
         "Δεν έχει επιλεγεί διαχειριστής κωδικών πρόσβασης"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Δε βρέθηκε κωδικός QR. Βεβαιωθείτε ότι είναι ορατός στη σελίδα και δοκιμάστε ξανά."
+      ],
       "No results": [
         "Δεν υπάρχουν αποτελέσματα"
       ],
@@ -6330,6 +6379,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Αυτό το στοιχείο είναι κοινόχρηστο. Αν μεταφερθεί σε άλλη κρύπτη, όλοι οι υπόλοιποι χρήστες θα χάσουν την πρόσβασή τους σε αυτό."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Αυτός ο κωδικός QR δεν είναι κωδικός 2FA. Ανοίξτε τη σελίδα που περιέχει τον κωδικό QR για τη ρύθμιση του 2FA και δοκιμάστε ξανά."
       ],
       "Title is required": [
         "Απαιτείται τίτλος"

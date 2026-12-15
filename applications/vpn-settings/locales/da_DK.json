@@ -168,8 +168,14 @@
       "Mnemonic": [
         "Huskeord"
       ],
+      "Onboarding checklist": [
+        "Tjekliste til onboarding"
+      ],
       "One-time code": [
         "Engangskode"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional prøveversion"
       ],
       "Password reminder": [
         "Adgangskodepåmindelse"
@@ -705,6 +711,9 @@
       ],
       "Done": [
         "Udført"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Download"
@@ -1474,6 +1483,9 @@
       "Support": [
         "Støtte"
       ],
+      "Switch": [
+        "Skift"
+      ],
       "Switch account": [
         "Skift konto"
       ],
@@ -1558,14 +1570,8 @@
       "Upgrade to Business": [
         "Opgrader til Business"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Opgrader for at aktivere ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Opgrader til Professional"
-      ],
-      "Upgrade to view all": [
-        "Opgrader for at se alle"
       ],
       "Upgrade your plan": [
         "Opgradér dit abonnement"
@@ -1674,6 +1680,9 @@
       ],
       "Yes": [
         "Ja"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ],
       "Your server will be provisioned in the next days": [
         "Din server vil blive etableret i løbet af de næste dage."
@@ -3691,6 +3700,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Det ser ud til, at din fil mangler headeroplysningen '${ options.fieldName }'."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Brugere på dit abonnement kan kun inviteres via e-mail. Fjern kolonnen \"Password\" og prøv igen."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Vi fandt fejl i flere rækker under import, gennemse venligst din CSV-fil."
       ]
@@ -3871,15 +3883,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "E-mails der er sendt til ${ connectedAddressText } vil nu blive vist i ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktiver ${ PROTON_SENTINEL_NAME } for at få adgang til disse funktioner"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktiver detaljerede begivenheder og ${ PROTON_SENTINEL_NAME }for at tilgå disse funktioner"
-      ],
-      "Enable detailed events to access these features": [
-        "Aktiver detaljerede begivenheder for at tilgå disse funktioner"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Tilskynd til brug af to-faktor-godkendelse i din organisation for ekstra sikkerhed."
@@ -5063,9 +5066,6 @@
       "Failed to update detailed monitoring.": [
         "Opdatering af detaljeret overvågning mislykkedes."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Filen er for stor. Logoet skal være 30 KB eller mindre."
-      ],
       "Folder name cannot be empty.": [
         "Mappenavn må ikke være tomt."
       ],
@@ -5379,12 +5379,6 @@
       ],
       "The email addresses do not match": [
         "E-mailadresserne stemmer ikke overens"
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Filen er for stor, maksimumsstørrelsen er ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Filen er for lille, minimumsstørrelsen er ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Mappenavnet er ikke gyldigt. Vælg venligst et andet navn."
@@ -5730,9 +5724,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Bed din administrator aktivere konto-monitorering."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Aktivér kontimonitorering for at indlæse denne event."
       ],
       "Error: ${ errorMessage }": [
         "Fejl: ${ errorMessage }"
@@ -6276,9 +6267,6 @@
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Brug denne enheds fingeraftryk, ansigt, PIN eller skærmlås"
       ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Bekræft din identitet med en fysisk U2F- eller FIDO2-sikkerhedsnøgle"
-      ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Du har nået det maksimale antal af ${ maxSecurityKeyLength } sikkerhedsnøgle.",
         "Du har nået det maksimale antal af ${ maxSecurityKeyLength } sikkerhedsnøgler."
@@ -6518,6 +6506,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Bedste tilbud"
       ],
@@ -6586,6 +6577,9 @@
       ],
       "Status": [
         "Status"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "User": [
         "Bruger"
@@ -7039,6 +7033,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, men kan gendannes med dine ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% rabat"
       ],
@@ -7189,6 +7187,10 @@
         "${ remainingAddresses.length } adresse mere",
         "${ remainingAddresses.length } adresser mere"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultat fundet",
         "${ resultsCount } resultater fundet"
@@ -7319,6 +7321,9 @@
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "En servicekonto er en digital identitet, som tilhører din organisation rettere end en enkelt bruger. Brug den til at automatisere ${ BRAND_NAME }-tjenester igennem CLI-værktøjet eller API'et. Ingen kan logge ind på en servicekonto – den agererer kun igennem adgangstokens."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruger er en konto, der er knyttet til et enkelt brugernavn, en enkelt postkasse og en enkelt person"
@@ -8574,6 +8579,12 @@
       "No single sign-on": [
         "Ingen single sign-on"
       ],
+      "None selected": [
+        "Ingen valgte"
+      ],
+      "Not detected correctly? Choose your provider from the list.": [
+        "Er det ikke rigtigt registeret? Vælg din udbyder fra listen."
+      ],
       "Number of dedicated servers in the organization": [
         "Antal dedikerede servere i organisationen"
       ],
@@ -8745,9 +8756,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Vent indtil dine ændringer er synkroniseret med serveren."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "Plus ${ numOfBreaches } yderligere"
       ],
       "Plus or Visionary subscription required": [
         "Plus- eller Visionary abonnement påkrævet"
@@ -8965,6 +8973,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Log ind på ${ MAIL_APP_NAME } for at aktivere din adresse"
+      ],
+      "Sign-in approved": [
+        "Login godkendt"
       ],
       "Sign-in complete": [
         "Login fuldført"
@@ -9226,9 +9237,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Dette vil permanent slette data og alle e-mailadresser tilknyttet denne bruger."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Dette vil permanent slette din konto og alle data, der er knyttet til den. Du vil ikke kunne genaktivere denne konto."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Dette vil afvise enheden **${ name }**, der forsøgte at logge ind på din ${ BRAND_NAME }-konto den **${ date }**."
       ],
@@ -9385,9 +9393,6 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unikt ID genereret af din identitetsudbyder, normalt i form af en URL, der indeholder identitetsudbyderens navn (f.eks. https://idp.example.com/XXXXX)."
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Medmindre du logger ud eller ændrer din adgangskode, forbliver din session aktiv. Sessioner udløber efter 60 dages inaktivitet."
-      ],
       "Unlock your organization key to create service accounts and assign managers.": [
         "Lås op for dine organisationsnøgler for at oprette servicekonti og tildele managers."
       ],
@@ -9423,12 +9428,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Opgrader for at låse op for ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Opgradér dit abonnement til ${ firstPlanNames } eller ${ lastPlanName } for at få adgang til ${ PROTON_SENTINEL_NAME } for organisationer."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Opgradér dit abonnement til ${ firstPlanNames } eller ${ lastPlanName } for at få adgang til ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload your completed CSV file to create accounts": [
         "Upload din udfyldte CSV-fil for at oprette konti"
@@ -9490,9 +9489,6 @@
       "Verify domain": [
         "Bekræft domæne"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Bekræft din identitet med en tidsbaseret engangsadgangskode fra en godkendelsesapp"
-      ],
       "Verifying your payment": [
         "Bekræfter din betaling"
       ],
@@ -9501,6 +9497,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer er kopieret til udklipsholder"
+      ],
+      "View request": [
+        "Se anmodning"
       ],
       "View VPN session details for your organization.": [
         "Se VPN-sessionsdetaljer for din organisation."
@@ -9909,6 +9908,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Dine ${ VPN_APP_NAME } og ${ MAIL_APP_NAME } konti er forbundet. Hvis du vil slette dem begge, skal du logge ind på ${ loginLink } og slette din konto der."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Din konto har mindst én forfalden faktura. Din adgang vil snart blive begrænset. ${ payInvoiceLink }"
       ],
@@ -9944,6 +9946,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Din gratis prøveperiode inkluderer 1 dedikeret server."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Din information er sikker hos os. Vi kontakter dig kun når det er nødvendigt for at levere vores tjenester."
@@ -10751,6 +10756,9 @@
       "Last name": [
         "Efternavn"
       ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
       "Level for NetShield blocker filtering": [
         "Niveau for NetShield-blokkerfiltrering"
       ],
@@ -11026,6 +11034,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ],
       "Search": [
         "Søg"
@@ -12021,9 +12032,6 @@
       "Approve": [
         "Godkend"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Godkend kun, hvis du har bekræftet denne anmodning med brugeren. Derefter angiver de en ny adgangskode."
-      ],
       "Approve password reset?": [
         "Godkend nulstilling af adgangskoden?"
       ],
@@ -12316,6 +12324,10 @@
       "${ n } custom email domain": [
         "${ n } brugerdefineret e-maildomæne",
         "${ n } brugerdefinerede e-maildomæner"
+      ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
       ],
       "${ n } email address": [
         "${ n } e-mailadresse",
@@ -12728,6 +12740,9 @@
       "Unlimited folders, labels, and filters": [
         "Ubegrænsede mapper, etiketter og filtre"
       ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
+      ],
       "Unlimited labels": [
         "Ubegrænsede etiketter"
       ],
@@ -12862,6 +12877,9 @@
       ],
       "For next-level password management and identity protection.": [
         "For avanceret adgangskodehåndtering og identitetsbeskyttelse."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Hvis du sletter din konto, mister du alle fordelene ved ${ visionary }-abonnementet, og det vil ikke være tilgængeligt, hvis du opretter en ny konto."
@@ -13939,12 +13957,6 @@
       "File in PNG or JPEG format": [
         "Fil i PNG- eller JPEG-format"
       ],
-      "File not larger than 30 KB": [
-        "Filen er ikke større end 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Kvadratisk billede på mindst 128 pixels"
-      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Brugere vil se dit logo i stedet for ${ BRAND_NAME }-ikonet, når de er logget ind på vores webapps."
       ]
@@ -14022,10 +14034,41 @@
         "${ upsellPlanTitle } abonnement"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } brugerkonto",
         "${ n } brugerkonti"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } enhed",
+        "${ PASS_BASIC_DEVICES } enheder"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } boks",
+        "${ PASS_BASIC_VAULTS } bokse"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
       ],
       "Activity log": [
         "Aktivitetslog"
@@ -14036,11 +14079,52 @@
       "Advanced account protection": [
         "Avanceret kontobeskyttelse"
       ],
+      "Detailed activity logs": [
+        "Detaljeret aktivitetslogs"
+      ],
+      "Enterprise policies": [
+        "Enterprise-politikker"
+      ],
       "File attachments (up to 10GB)": [
         "Filvedhæftninger (op til 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Eller bliv på ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratis for evigt: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
+      ],
       "Team policies": [
         "Team-policer"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Opgrader til ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14621,7 +14705,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please select the main reason": [
         "Vælg venligst hovedårsagen"
@@ -15975,11 +16059,6 @@
       ],
       "Unknown": [
         "Ukendt"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Giver dig mulighed for at tilføje en Zoom-videokonference til enhver af dine kalenderbegivenheder"
       ]
     },
     "session_recovery:available:action": {
@@ -18092,9 +18171,6 @@
       "Account and password": [
         "Konto og adgangskode"
       ],
-      "Account monitor": [
-        "Kontoovervågning"
-      ],
       "Account recovery": [
         "Kontogendannelse"
       ],
@@ -18121,6 +18197,9 @@
       ],
       "Activate user": [
         "Aktiver bruger"
+      ],
+      "Activity": [
+        "Aktivitet"
       ],
       "Activity monitor": [
         "Aktivitetsovervågning"
@@ -18246,6 +18325,9 @@
       "Are you sure?": [
         "Er du sikker?"
       ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
       "Ask your emergency contacts for help": [
         "Spørg dine nødkontakter om hjælp"
       ],
@@ -18350,9 +18432,6 @@
       ],
       "Connected emails": [
         "Forbundne e-mails"
-      ],
-      "Connection status": [
-        "Forbindelsesstatus"
       ],
       "Contact us": [
         "Kontakt os"
@@ -18524,9 +18603,6 @@
       "Deploy via PowerShell": [
         "Rul ud via PowerShell"
       ],
-      "Description": [
-        "Beskrivelse"
-      ],
       "Details": [
         "Detaljer"
       ],
@@ -18565,6 +18641,9 @@
       ],
       "Domain names": [
         "Domænenavne"
+      ],
+      "Domain provider": [
+        "Domæneudbyder"
       ],
       "Don't show again?": [
         "Vis ikke igen?"
@@ -18853,6 +18932,9 @@
       "Name": [
         "Navn"
       ],
+      "Need help?": [
+        "Har du brug for hjælp?"
+      ],
       "Network error": [
         "Netværksfejl"
       ],
@@ -18867,9 +18949,6 @@
       ],
       "No events": [
         "Ingen begivenheder"
-      ],
-      "No events yet": [
-        "Ingen events endnu"
       ],
       "Notifications": [
         "Notifikationer"
@@ -19084,8 +19163,8 @@
       "Security and compliance": [
         "Sikkerhed og compliance"
       ],
-      "Security and privacy": [
-        "Sikkerhed og privatliv"
+      "Security logs": [
+        "Sikkerhedslogge"
       ],
       "Select a plan": [
         "Vælg et abonnement"
@@ -19101,9 +19180,6 @@
       ],
       "Send new invite?": [
         "Send ny invitation?"
-      ],
-      "Service": [
-        "Tjeneste"
       ],
       "Service accounts": [
         "Servicekonti"
@@ -19158,6 +19234,9 @@
       ],
       "Sign out": [
         "Log ud"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
       ],
       "Sign-in protection": [
         "Beskyttelse ved log-ind"
@@ -19626,9 +19705,6 @@
       "Edit label names": [
         "Rediger etikettenavne"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Når detaljerede begivenheder aktiveres, registreres IP-adressen for hver begivenhed."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL-adresse til slutpunkt fra identitetsudbyder (f.eks. https://idp.example.com/sso/saml)"
       ],
@@ -19673,12 +19749,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Ikke alle oplysninger på listen blev afsløret for alle brugere"
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "Oprindelses-internetudbyder (ISP)"
-      ],
-      "Origin IP address": [
-        "Oprindelses-IP-adresse"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Original IP-adresse og Internetudbyder (ISP)"

@@ -590,6 +590,9 @@
       "No, I won't attend": [
         "Nem, nem megyek"
       ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
+      ],
       "No, thanks": [
         "Köszönöm, nem"
       ],
@@ -938,6 +941,9 @@
       "Yes, I'll attend": [
         "Igen, ott leszek"
       ],
+      "Yes, it was me": [
+        "Igen, én voltam"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt",
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt"
@@ -1031,6 +1037,9 @@
       ],
       "Domains": [
         "Domain nevek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ],
       "Users": [
         "Felhasználók"
@@ -1245,6 +1254,9 @@
     "Bug category": {
       "Application problem": [
         "Probléma az alkalmazással"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -1637,6 +1649,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -3415,6 +3430,9 @@
       "Invalid public key file": [
         "Érvénytelen nyilvános kulcs fájl"
       ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
+      ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
       ],
@@ -4236,6 +4254,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Alkalmazás"
+      ],
       "Contacts": [
         "Névjegyek"
       ],
@@ -4259,6 +4280,9 @@
       ],
       "Security Center": [
         "Biztonsági központ"
+      ],
+      "Time": [
+        "Idő"
       ],
       "Username": [
         "Felhasználónév"
@@ -4639,6 +4663,9 @@
         "${ groupCounts } csoport található",
         "${ groupCounts } csoport található"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licenc"
       ],
@@ -4668,6 +4695,10 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } címke található a Gmailben",
         "${ providerFoldersNumLocalized } címke található a Gmailben"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } a(z) ${ providerCalendars.length } naptárból",
@@ -5419,6 +5450,9 @@
       "Setting up your new address…": [
         "Új e-mail cím beállítása..."
       ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Egyes kormányok letiltják vagy korlátozzák a hozzáférést bizonyos weboldalakhoz. A VPN segít megkerülni a cenzúrát, miközben megőrzi az Ön tevékenysége és személyazonossága privát jellegét."
       ],
@@ -5576,6 +5610,9 @@
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
         "Próbálja ki a ${ BRAND_NAME } új funkcióit, frissítéseit és termékeit mielőtt azok elérhetővé válnak a nyilvánosság számára. Ez újra fogja tölteni az alkalmazást"
       ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
       "Upgrade anytime to bring over the rest": [
         "Frissítsen bármikor a többi áthozatalához"
       ],
@@ -5602,6 +5639,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "A verziószám sikeresen másolva a vágólapra"
+      ],
+      "View request": [
+        "Kérelem megtekintése"
       ],
       "Visa Secure logo": [
         "Visa biztonsági logó"
@@ -6263,6 +6303,9 @@
       "Extended address": [
         "Bővebb cím"
       ],
+      "Extremely Satisfied": [
+        "Kiemelkedően Elégedett"
+      ],
       "First name": [
         "Keresztnév"
       ],
@@ -6702,6 +6745,9 @@
       "Pay invoice": [
         "Számla kifizetése"
       ],
+      "Pay it": [
+        "Fizetés"
+      ],
       "Reactivate now": [
         "Újraaktiválás most"
       ],
@@ -6852,6 +6898,18 @@
       "${ n } participant": [
         "${ n } résztvevő",
         "${ n } résztvevő"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
@@ -7503,6 +7561,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ],
       "Unlimited labels": [
         "Korlátlan számú címke"
@@ -8532,6 +8593,9 @@
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
       "MM/YY": [
         "HH/ÉÉ"
       ],
@@ -8554,6 +8618,9 @@
         "Az előfizetés megújul ${ renewPriceStr }, de bármikor lemondhatja."
       ],
       "Tax ${ rate }%": [
+        "${ rate }% adó"
+      ],
+      "Taxes ${ rate }%": [
         "${ rate }% adó"
       ],
       "terms and conditions": [
@@ -8962,6 +9029,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -10429,6 +10499,9 @@
       "Are you sure?": [
         "Biztos benne?"
       ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
       "Auto-deletion is active": [
         "Az automatikus törlés aktív"
       ],
@@ -10927,11 +11000,17 @@
       "Sign out": [
         "Kijelentkezés"
       ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
       "Simplify email distribution": [
         "Egyszerűsítse az e-mail terjesztést"
       ],
       "Simplify password management": [
         "Egyszerűsítse a jelszókezelést"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
       ],
       "Start a new import": [
         "Új importálás indítása"
@@ -10983,6 +11062,9 @@
       ],
       "Verification failed": [
         "Az ellenőrzés sikertelen"
+      ],
+      "Verify your password": [
+        "Jelszó megerősítése"
       ],
       "Verifying your card...": [
         "Kártya ellenőrzése..."
@@ -11057,6 +11139,14 @@
     "Title (number of minutes/hours/days/weeks)": {
       "Choose a number": [
         "Válasszon egy számot"
+      ]
+    },
+    "Title header for keys table": {
+      "Created": [
+        "Létrehozva"
+      ],
+      "Expires": [
+        "Lejár"
       ]
     },
     "Title; create calendar modal": {

@@ -994,6 +994,9 @@
       "Manage subscription": [
         "구독 관리"
       ],
+      "Manage subscriptions": [
+        "구독 관리"
+      ],
       "Manage users/addresses": [
         "사용자 및 주소 관리"
       ],
@@ -1522,14 +1525,8 @@
       "Upgrade to Business": [
         "Business로 업그레이드"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "${ PROTON_SENTINEL_NAME }을 활성화하려면 업그레이드"
-      ],
       "Upgrade to Professional": [
         "Professional로 업그레이드"
-      ],
-      "Upgrade to view all": [
-        "업그레이드하여 모두 보기"
       ],
       "Upgrade your plan": [
         "플랜 업그레이드"
@@ -3773,15 +3770,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "${ connectedAddressText }(으)로 보내진 이메일은 이제 ${ MAIL_APP_NAME }에서 보여집니다."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "이 기능에 접근하려면 ${ PROTON_SENTINEL_NAME }을 활성화해 주세요."
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "이 기능들을 이용하려면 상세한 이벤트와 ${ PROTON_SENTINEL_NAME }를 활성화하세요."
-      ],
-      "Enable detailed events to access these features": [
-        "이 기능들을 사용하려면 상세한 이벤트를 활성화해야 합니다."
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "보한 강화를 위해 조직에서 2단계 인증 사용을 권장하도록 설정해 보세요."
       ],
@@ -4950,9 +4938,6 @@
       "Failed to update detailed monitoring.": [
         "자세한 모니터링 업데이트에 오류가 발생했습니다."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "파일이 너무 큽니다. 로고는 30KB 이하여야 합니다."
-      ],
       "Folder name cannot be empty.": [
         "폴더 이름은 비워둘 수 없습니다."
       ],
@@ -5252,12 +5237,6 @@
       ],
       "The email addresses do not match": [
         "이메일 주소가 일치하지 않습니다."
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "파일이 너무 큽니다. 최대 크기는 ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS } 입니다."
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "파일이 너무 작습니다. 최소 크기는 ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS } 입니다"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "폴더 이름이 유효하지 않습니다. 다른 이름을 사용해 주세요."
@@ -5596,9 +5575,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "관리자에게 계정 모니터링 사용 설정을 요청하세요."
-      ],
-      "Enable account monitor to start loading event.": [
-        "이벤트를 로드하기 시작하려면 계정 모니터를 활성화하세요."
       ],
       "Error: ${ errorMessage }": [
         "오류: ${ errorMessage }"
@@ -6116,9 +6092,6 @@
       ],
       "Touch your security key to continue.": [
         "계속하려면 보안 키를 터치하세요."
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "물리적 U2F 또는 FIDO2 보안 키로 신원을 확인하세요"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "최대 ${ maxSecurityKeyLength }개 보안 키 개수에 도달했습니다."
@@ -7408,6 +7381,15 @@
       "By turning this on, you’ll only be able to sign in with your username **${ username }**.": [
         "활성화 시 사용자 이름인 **${ username }**(으)로만 로그인할 수 있습니다."
       ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**(으)로만 로그인할 수 있습니다."
+      ],
       "Can you access your active session?": [
         "활성 세션에 접근할 수 있습니까?"
       ],
@@ -8356,6 +8338,12 @@
       "No single sign-on": [
         "싱글 사인 온 없음"
       ],
+      "None selected": [
+        "선택되지 않음"
+      ],
+      "Not detected correctly? Choose your provider from the list.": [
+        "정확하게 감지되지 않았다면? 리스트에서 사용 중인 플랫폼을 찾아보세요."
+      ],
       "Number of dedicated servers in the organization": [
         "조직의 전용 서버 수"
       ],
@@ -8523,9 +8511,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "사용자의 변경이 서버에 동기화 될 때 까지 기다려 주세요."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "Plus ${ numOfBreaches } 이상"
       ],
       "Plus or Visionary subscription required": [
         "Plus 또는 Visionary 구독 필요함"
@@ -9004,9 +8989,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "이 사용자와 관련된 데이터와 모든 이메일 주소가 영구적으로 삭제됩니다."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "사용자의 계정 및 계정과 연결된 모든 정보가 영구 삭제되며, 이 계정을 다시 활성화할 수 없게 됩니다."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "이 작업은 **${ date }**에 사용자의 ${ BRAND_NAME } 계정에 로그인 시도한 기기 **${ name }**을(를) 거부합니다."
       ],
@@ -9058,6 +9040,9 @@
       "To continue to ${ product }": [
         "${ product }(으)로 계속하기"
       ],
+      "To continuously improve our services, we sometimes collect data to monitor the proper functioning of our applications. **This information is not shared with any 3rd-party services.**": [
+        "서비스의 지속적인 개선과 애플리케이션의 적절한 기능을 모니터링하기 위해 당사에서 동의하에 데이터를 수집할 수 있습니다. **해당 정보는 제3자 서비스와 공유되지 않습니다.**"
+      ],
       "To create your first user group, go to": [
         "첫 사용자 그룹을 생성하려면,"
       ],
@@ -9072,6 +9057,15 @@
       ],
       "To ensure the highest possible security of your account, disable **Recovery by email**.": [
         "최상의 계정 보안 상태를 유지하기 위해, **이메일로 복구**를 비활성화하세요."
+      ],
+      "To ensure the highest possible security of your account, disable **Recovery by phone**.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **이메일로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
       ],
       "To fight spam and abuse, please verify you are human.": [
         "스팸과 남용의 방지를 위해 사람임을 확인해 주세요."
@@ -9148,9 +9142,6 @@
       "Unknown app": [
         "알 수 없는 앱"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "계정에서 로그아웃하거나 비밀번호를 변경하지 않는 한, 세션은 활성 상태로 유지됩니다. 세션은 60일 동안 활동이 없으면 만료됩니다."
-      ],
       "Unsaved changes": [
         "저장되지 않은 변경 사항"
       ],
@@ -9186,12 +9177,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "${ monitorLink } 잠금을 해제하려면 업그레이드하세요"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "조직용 ${ PROTON_SENTINEL_NAME }에 접근하려면 ${ firstPlanNames } 또는 ${ lastPlanName }(으)로 업그레이드하세요."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "${ PROTON_SENTINEL_NAME }에 접근하려면 ${ firstPlanNames } 또는 ${ lastPlanName }(으)로 업그레이드하세요."
       ],
       "Upload your completed CSV file to create accounts": [
         "계정을 생성하려면 완료된 CSV 파일을 업로드해주세요"
@@ -9252,9 +9237,6 @@
       ],
       "Verify domain": [
         "도메인 소유권 인증"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "인증 앱에서 실시간 일회용 비밀번호로 신원을 확인하세요"
       ],
       "Verifying your payment": [
         "결제 수단을 인증하는 중"
@@ -9378,6 +9360,15 @@
       ],
       "When sign-in is restricted, only your email **${ primaryEmail }** can be used to sign in. Your other addresses can’t be linked back to your account, even if someone knows them.": [
         "로그인이 제한된 경우 이메일 **${ primaryEmail }**만 로그인에 사용할 수 있습니다. 다른 이메일 주소는 심지어 타인이 알고 있는 경우에도 불구하고 사용자의 계정과 연결될 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
       ],
       "When you cancel, your subscription won't be renewed, but you can still enjoy plan benefits until the end of the subscription period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "취소하면 사용자의 구독이 갱신되지 않지만 여전히 구독 종료 기간까지 플랜 혜택을 계속 누릴 수 있습니다. 종료 이후부터는 ${ BRAND_NAME } 무료 플랜으로 자동 다운그레이드될 예정입니다."
@@ -9699,6 +9690,9 @@
       ],
       "Your organization's emails are protected with end-to-end encryption using the organization key. This fingerprint can be used to verify that all administrators in your account have the same key.": [
         "조직의 이메일은 조직 키를 사용한 종단 간 암호화로 보호됩니다. 이 지문은 계정의 모든 관리자가 같은 키를 가지고 있는지 확인할 수 있습니다."
+      ],
+      "Your other email addresses won’t work for sign-in until you turn this off.": [
+        "다른 이메일 주소는 이 기능을 끄기 전까지는 로그인에 사용할 수 없습니다."
       ],
       "Your payment details are protected with TLS encryption and Swiss privacy laws.": [
         "결제 정보는 TLS 암호화와 스위스의 보안 법에 의해 보호되고 있습니다."
@@ -10139,6 +10133,9 @@
       ],
       "Code is 6 digits without spaces": [
         "코드는 공백 없이 6자리에요."
+      ],
+      "Collect anonymous usage diagnostics": [
+        "익명 사용 진단 수집"
       ],
       "Colors": [
         "색상"
@@ -10838,6 +10835,9 @@
       ],
       "To: ${ toEmail }": [
         "받는 사람: ${ toEmail }"
+      ],
+      "Total": [
+        "합계"
       ],
       "Two-password mode": [
         "2차 비밀번호 모드"
@@ -11634,9 +11634,6 @@
       ],
       "Approve": [
         "승인"
-      ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "이 사용자가 정말 요청했는지 확인 후 승인하십시오. 승인 시 해당 사용자는 새로운 비밀번호를 설정하게 됩니다."
       ],
       "Approve password reset?": [
         "비밀번호 재설정을 승인합니까?"
@@ -12867,6 +12864,9 @@
       "1-2 emails per month": [
         "매월 1-2개 이메일"
       ],
+      "1-4 emails per year": [
+        "연간 1-4개 이메일"
+      ],
       "2-4 emails per year": [
         "연간 2-4개 이메일"
       ],
@@ -13503,12 +13503,6 @@
       ],
       "File in PNG or JPEG format": [
         "PNG 또는 JPEG 형식"
-      ],
-      "File not larger than 30 KB": [
-        "30KB 미만의 파일"
-      ],
-      "Square image of at least 128 pixels": [
-        "최소 128 픽셀의 정사각형 이미지"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "다른 사용자가 웹 앱에 로그인했을 때 사용자의 ${ BRAND_NAME } 아이콘 대신 로고를 보게 됩니다."
@@ -15518,11 +15512,6 @@
       ],
       "No tokens": [
         "토큰 없음"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Zoom 영상 회의를 캘린더 이벤트에 추가할 수 있도록 합니다"
       ]
     },
     "session_recovery:available:action": {
@@ -17570,9 +17559,6 @@
       "Account and password": [
         "계정 및 비밀번호"
       ],
-      "Account monitor": [
-        "계정 모니터링"
-      ],
       "Account recovery": [
         "계정 복구"
       ],
@@ -17599,6 +17585,9 @@
       ],
       "Activate user": [
         "사용자 활성화"
+      ],
+      "Activity": [
+        "활동"
       ],
       "Activity monitor": [
         "활동 모니터링"
@@ -17831,9 +17820,6 @@
       "Connected emails": [
         "연결된 이메일"
       ],
-      "Connection status": [
-        "연결 상태"
-      ],
       "Contact us": [
         "문의"
       ],
@@ -17996,9 +17982,6 @@
       "Deploy via PowerShell": [
         "PowerShell로 배포"
       ],
-      "Description": [
-        "설명"
-      ],
       "Details": [
         "세부 사항"
       ],
@@ -18037,6 +18020,9 @@
       ],
       "Domain names": [
         "도메인 이름"
+      ],
+      "Domain provider": [
+        "도메인 제공자"
       ],
       "Don't show again?": [
         "다음부터 표시하지 않을까요?"
@@ -18320,6 +18306,9 @@
       "Name": [
         "이름"
       ],
+      "Need help?": [
+        "도움이 필요한가요?"
+      ],
       "Network error": [
         "네트워크 오류"
       ],
@@ -18334,9 +18323,6 @@
       ],
       "No events": [
         "일정 없음"
-      ],
-      "No events yet": [
-        "이벤트 없음"
       ],
       "Notifications": [
         "알림"
@@ -18530,6 +18516,9 @@
       "Restore administrator privileges": [
         "관리자 권한 복구"
       ],
+      "Restrict sign-in?": [
+        "로그인을 제한하시겠습니까?"
+      ],
       "Reverse charge not supported": [
         "매입자 납부제도(Reverse charge)가 지원되지 않습니다."
       ],
@@ -18551,8 +18540,8 @@
       "Security and compliance": [
         "보안 및 규정 준수"
       ],
-      "Security and privacy": [
-        "보안 및 개인정보 보호"
+      "Security logs": [
+        "보안 로그"
       ],
       "Select a plan": [
         "플랜 선택"
@@ -18568,9 +18557,6 @@
       ],
       "Send new invite?": [
         "새로운 초대 보내기?"
-      ],
-      "Service": [
-        "서비스"
       ],
       "Service accounts": [
         "서비스 계정"
@@ -19095,9 +19081,6 @@
       "Edit label names": [
         "라벨 이름 편집"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "상세한 이벤트 기록을 활성화하면 각 이벤트의 IP 주소가 기록됩니다."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "사용자의 인증 제공자로 부터 받은 엔드포인트 URL (예: https://idp.example.com/sso/saml)"
       ],
@@ -19142,12 +19125,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "여기에 나열된 모든 정보가 모든 사용자에게 공개된 것은 아닙니다."
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "발신 인터넷 제공사업자 (ISP)"
-      ],
-      "Origin IP address": [
-        "발신 IP 주소"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "출처 IP 주소 및 인터넷 서비스 제공자(ISP)"

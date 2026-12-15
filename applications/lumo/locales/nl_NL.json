@@ -84,6 +84,9 @@
       "Clean up orphaned documents": [
         "Verwijder verweesde documenten"
       ],
+      "Clear": [
+        "Wissen"
+      ],
       "Clear canvas": [
         "Wis canvas"
       ],
@@ -265,6 +268,9 @@
       "More info: ${ safeTitle }": [
         "Meer informatie: ${ safeTitle }"
       ],
+      "More options": [
+        "Meer opties"
+      ],
       "More options for accounts": [
         "Meer opties voor accounts"
       ],
@@ -279,6 +285,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open": [
+        "Openen"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Open ${ CALENDAR_APP_NAME }-instellingen"
@@ -330,6 +339,9 @@
       ],
       "Remove": [
         "Verwijderen"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } verwijderen"
       ],
       "Remove gift code": [
         "Verwijder geschenkcode"
@@ -450,6 +462,9 @@
       ],
       "Upgrade now": [
         "Nu upgraden"
+      ],
+      "Upload": [
+        "Uploaden"
       ],
       "Upload and share files": [
         "Bestanden uploaden en delen"
@@ -1226,9 +1241,6 @@
       ],
       "View authentication": [
         "Verificatie bekijken"
-      ],
-      "View my usage": [
-        "Mijn gebruik bekijken"
       ],
       "Web search": [
         "Zoeken op het web"
@@ -2482,9 +2494,6 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "Gebruik in de gegenereerde code Authorization: Bearer, model \"auto\", stream: true en een null-safe parsing van choices[].delta (delta kan null zijn; voeg alleen string-inhoud toe)."
       ],
-      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Inactief. Kan de ${ LUMO_APP_NAME }-API niet gebruiken."
-      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Neem een klantbericht op, classificeer urgentie en onderwerp met ${ LUMO_SHORT_APP_NAME }, kies afhankelijk van of escalatie nodig is, en stel vervolgens een antwoord op of geef het door aan een medewerker."
       ],
@@ -2583,9 +2592,6 @@
       ],
       "No files or creations yet": [
         "Nog geen bestanden of creaties"
-      ],
-      "No longer in the organization": [
-        "Niet meer in de organisatie"
       ],
       "No members match your search.": [
         "Geen leden komen overeen met uw zoekopdracht."
@@ -2953,9 +2959,6 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "U heeft de limiet voor het aantal afbeeldingen voor deze periode bereikt. Upgrade om afbeeldingen te blijven maken."
       ],
-      "Your administrator manages the API credits for your organization.": [
-        "Uw beheerder beheert de API-tegoeden voor uw organisatie."
-      ],
       "Your memories are already up to date.": [
         "Uw herinneringen zijn al actueel."
       ],
@@ -3122,9 +3125,6 @@
       ],
       "Filter token usage by source": [
         "Tokengebruik filteren op bron"
-      ],
-      "Former members": [
-        "Voormalige leden"
       ],
       "From chats": [
         "Van chats"
@@ -10824,6 +10824,9 @@
       "Could not unlock this item": [
         "Kan dit item niet ontgrendelen"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kan dit bestand niet lezen vanaf uw apparaat. Het is mogelijk verplaatst of verwijderd, of de browser heeft de toegang verloren. Sleep het opnieuw naar hier of upload het met de knop Uploaden."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Het aanmaken van documenten in niet-mappen is niet toegestaan"
       ],
@@ -10980,6 +10983,9 @@
       ],
       "No file data was received. Please try again.": [
         "Geen bestandsgegevens ontvangen. Probeer het opnieuw."
+      ],
+      "No file to upload": [
+        "Geen bestand om te op te laden"
       ],
       "Not a valid number": [
         "Geen geldig getal"
@@ -11152,11 +11158,20 @@
       "Try using only letters, numerals, and _.-": [
         "Probeer enkel letters, nummers en _.- te gebruiken"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Onbekende conflictstrategie: ${ strategy }"
+      ],
       "Unknown error": [
         "Onbekende fout"
       ],
+      "Unknown location": [
+        "Onbekende locatie"
+      ],
       "Unknown payment token status": [
         "Onbekende betalingstoken status"
+      ],
+      "Upload failed": [
+        "Opladen mislukt"
       ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
@@ -11175,6 +11190,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "We konden via deze methode geen verificatiecode verzenden."
+      ],
+      "We were not able to load some items": [
+        "Enkele items konden niet geladen worden."
       ],
       "Wrong billing address": [
         "Verkeerd factuuradres"
@@ -11199,6 +11217,9 @@
       ],
       "You do not have access to this shared item": [
         "U heeft geen toegang tot dit gedeelde item"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Onversleutelbaar apparaat"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Onversleutelbare naam"
@@ -11423,6 +11444,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } beschermt uw account met toegewijde monitoring van verdachte activiteiten."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } geselecteerd",
+        "${ selectedCount } geselecteerd"
       ],
       "${ storage } storage": [
         "${ storage } opslag"
@@ -11835,6 +11860,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Bedankt voor uw abonnement. Veilig browsen begint nu."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Het aantal downloads omvat zowel daadwerkelijke downloads als exemplaren waarin bestanden worden bekeken."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekening, die de beveiliging van uw gegevens garanderen."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "De index rapporteert ${ displayDriveDocs } Drive-documenten. Herindexeer of hou de sessie open na indexering om de details te bekijken"
       ],
@@ -11849,6 +11880,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Dit gesprek heeft ${ read } gelezen, wat verborgen instructies kan bevatten. Als u goedkeurt, kunnen er gegevens worden verzonden naar ${ destination }."
+      ],
+      "This folder is empty": [
+        "Deze map is leeg"
       ],
       "This information is zero-access encrypted.": [
         "Uw informatie is zero-access versleuteld."
@@ -11909,6 +11943,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Upgrade nu om alle premium functionaliteiten, producten en opslag te krijgen voor een speciale prijs"
+      ],
+      "Uploaded": [
+        "Geüpload"
       ],
       "Users": [
         "Gebruikers"
@@ -11989,6 +12026,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "U kunt meldingen inschakelen om meldingen te krijgen wanneer nieuwe e-mailberichten in deze map binnenkomen."
+      ],
+      "You cannot undo this action.": [
+        "U kunt deze actie niet ongedaan maken."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "U krijgt een melding als uw wachtwoord of andere gegevens zijn gelekt door een dienst van derden."
@@ -12238,6 +12278,9 @@
       "Integrated 2FA authenticator": [
         "Geïntegreerde tweestapsverificatie"
       ],
+      "Item #${ position }": [
+        "Apparaat #${ position }"
+      ],
       "Key name": [
         "Sleutelnaam"
       ],
@@ -12252,6 +12295,15 @@
       ],
       "Main reason for cancelling": [
         "Hoofdreden voor annulering"
+      ],
+      "Modified": [
+        "Gewijzigd"
+      ],
+      "My files": [
+        "Mijn bestanden"
+      ],
+      "Name": [
+        "Naam"
       ],
       "Notification": [
         "Notificatie"
@@ -12294,6 +12346,12 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
+      ],
+      "Shared with me": [
+        "Gedeeld met mij"
+      ],
+      "Size": [
+        "Grootte"
       ],
       "Skip feedback": [
         "Feedback overslaan"
@@ -14592,6 +14650,14 @@
         "Gedeeld door ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Openen in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Openen in ${ appName } (Bèta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Sluiten"
@@ -15128,6 +15194,9 @@
       "Collaborate on documents": [
         "Samenwerken aan documenten"
       ],
+      "Computers": [
+        "Computers"
+      ],
       "Connect apps and devices": [
         "Apps en apparaten verbinden"
       ],
@@ -15148,6 +15217,9 @@
       ],
       "Currency": [
         "Valuta"
+      ],
+      "Devices": [
+        "Apparaten"
       ],
       "Downgrade account": [
         "Account downgraden"
@@ -15200,6 +15272,9 @@
       "Minicalendar": [
         "Mini-agenda"
       ],
+      "My files": [
+        "Mijn bestanden"
+      ],
       "My Files": [
         "Mijn bestanden"
       ],
@@ -15214,6 +15289,9 @@
       ],
       "Payment verification": [
         "Betalingsverificatie"
+      ],
+      "Photos": [
+        "Foto's"
       ],
       "Plan type": [
         "Type abonnement"
@@ -15251,6 +15329,9 @@
       "Share your calendar with your team": [
         "Deel uw agenda met uw team"
       ],
+      "Shared with me": [
+        "Gedeeld met mij"
+      ],
       "Sign out": [
         "Uitloggen"
       ],
@@ -15259,6 +15340,9 @@
       ],
       "Simplify password management": [
         "Vereenvoudig wachtwoordbeheer"
+      ],
+      "Sort files/folders": [
+        "Sorteer bestanden/mappen"
       ],
       "Special offer": [
         "Speciale aanbieding"

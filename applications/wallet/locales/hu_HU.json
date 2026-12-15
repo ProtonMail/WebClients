@@ -467,6 +467,9 @@
       "Domains": [
         "Domain nevek"
       ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
+      ],
       "Users": [
         "Felhasználók"
       ],
@@ -859,6 +862,9 @@
       "Application problem": [
         "Probléma az alkalmazással"
       ],
+      "Authenticator problem": [
+        "Azonosító hiba"
+      ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
       ],
@@ -1086,6 +1092,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -2274,6 +2283,9 @@
       "Invalid postal code": [
         "Érvénytelen irányítószám"
       ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
+      ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
       ],
@@ -2566,6 +2578,9 @@
     "Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe írási segéd"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licenc"
@@ -3384,6 +3399,18 @@
         "${ n } résztvevő",
         "${ n } résztvevő"
       ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
+      ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
         "Akár ${ n } megbeszélés naponta"
@@ -3767,6 +3794,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ],
       "Unlimited labels": [
         "Korlátlan számú címke"
@@ -4324,6 +4354,9 @@
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
       "MM/YY": [
         "HH/ÉÉ"
       ],
@@ -4346,6 +4379,9 @@
         "Az előfizetés megújul ${ renewPriceStr }, de bármikor lemondhatja."
       ],
       "Tax ${ rate }%": [
+        "${ rate }% adó"
+      ],
+      "Taxes ${ rate }%": [
         "${ rate }% adó"
       ],
       "terms and conditions": [
@@ -4597,6 +4633,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -5217,6 +5256,9 @@
       ],
       "Simplify password management": [
         "Egyszerűsítse a jelszókezelést"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
       ],
       "Summary": [
         "Összegzés"

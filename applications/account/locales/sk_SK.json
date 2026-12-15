@@ -383,6 +383,15 @@
       "${ BRAND_NAME } shop": [
         "Obchod ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 dní"
+      ],
+      "7d": [
+        "7 dní"
+      ],
       "About ${ name }": [
         "O ${ name }"
       ],
@@ -1299,7 +1308,7 @@
         "Získať aplikáciu"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the browser extension": [
         "Získať rozšírenie prehliadača"
@@ -2058,7 +2067,7 @@
         "Nastaviť nové heslo"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -2107,6 +2116,9 @@
       ],
       "Show less": [
         "Zobraziť menej"
+      ],
+      "Show load history for ${ ip }": [
+        "Zobraziť históriu zaťaženia pre IP adresu ${ ip }"
       ],
       "Show more": [
         "Zobraziť viac"
@@ -2194,6 +2206,9 @@
       ],
       "Start live chat": [
         "Spustiť živý chat"
+      ],
+      "Start over": [
+        "Začať odznova"
       ],
       "Start subscription": [
         "Začať predplatné"
@@ -2339,14 +2354,8 @@
       "Upgrade to connect": [
         "Pre pripojenie navýšte úroveň"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Upgradovať pre využívanie programu ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Navýšiť úroveň na Professional"
-      ],
-      "Upgrade to view all": [
-        "Upgradovať na zobrazenie všetkého"
       ],
       "Upgrade your plan": [
         "Inovujte svoj plán"
@@ -3557,6 +3566,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problém"
       ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
+      ],
       "Application problem": [
         "Problém aplikácie"
       ],
@@ -3698,6 +3710,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikáty z predchádzajúcich importov sa preskočia. Import môžete vrátiť späť alebo importovať staršie emaily v nastaveniach Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Najskôr sa načítajú vaše najnovšie emaily. Emaily, ktoré ste už načítali, sa nebudú kopírovať znovu."
       ]
@@ -4768,7 +4783,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -5326,7 +5341,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -5438,6 +5453,9 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ],
+      "for the first month": [
+        "za prvý mesiac"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5618,6 +5636,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "Vďaka komplexnému šifrovaniu od spoločnosti ${ BRAND_NAME } máte prístup k svojim dátam len vy. Nastavte si možnosti obnovenia ešte dnes, aby ste o ne nikdy neprišli."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Vďaka end-to-end šifrovaniu v ${ BRAND_NAME } môže vaše údaje pri strate hesla odomknúť iba správca."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } v ${ DRIVE_APP_NAME } vám umožňuje spolupracovať s ostatnými v zabezpečenom, šifrovanom prostredí."
       ],
@@ -5646,7 +5667,7 @@
         "Automatické vymazanie emailov presunutých do koša a spamu pred viac ako 30 dňami."
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Automatically sort your incoming messages before they reach your inbox.": [
         "Automatické triedenie prichádzajúcich správ pred ich doručením do schránky."
@@ -5665,6 +5686,12 @@
       ],
       "Bring over your files and folders from another provider.": [
         "Preneste si svoje súbory a priečinky od iného poskytovateľa."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiac plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiace plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Vytvorte si dôveryhodnú a rozpoznateľnú značku pomocou profesionálnych emailových adries vo vašej vlastnej doméne."
@@ -5699,15 +5726,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Emaily odoslané na adresu ${ connectedAddressText } sa teraz zobrazia v ${ MAIL_APP_NAME }."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Povoľte ${ PROTON_SENTINEL_NAME } pre prístup k týmto funkciám"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Pre prístup k týmto funkciám povoľte podrobné udalosti a ${ PROTON_SENTINEL_NAME }"
-      ],
-      "Enable detailed events to access these features": [
-        "Povolením podrobných udalostí získate prístup k týmto funkciám"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Podporujte používanie dvojstupňového overenia vo vašej organizácii pre vyššiu bezpečnosť."
       ],
@@ -5718,10 +5736,10 @@
         "Dostatok miesta na roky emailov, príloh a ďalších súborov."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -5737,6 +5755,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "Získajte kredity v hodnote až ${ credits } pozvaním priateľov do ${ BRAND_NAME }."
+      ],
+      "Google can't profile you here": [
+        "Google vás tu nemôže profilovať"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Pomôžte svojmu tímu bezpečne ukladať heslá k citlivým obchodným a klientskym informáciám."
@@ -5777,6 +5798,9 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Väčšinu problémov je možné vyriešiť za pár minút pomocou našich podrobných návodov."
       ],
+      "No ads, no trackers": [
+        "Žiadne reklamy ani sledovače"
+      ],
       "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
         "Žiadne reklamy, žiadne sledovanie. Používajte Gmail v ${ BRAND_NAME }. Nič sa tam neupravuje ani nemaže."
       ],
@@ -5797,6 +5821,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Čítajte, odpovedajte a majte prehľad o Gmaile z aplikácie ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Nové správy z Gmailu dostávajte v ${ MAIL_APP_NAME }. Staré emaily zostanú v Gmaile."
       ],
       "Refer ${ BRAND_NAME } for Business to your network. You earn credits, and they get ${ refereeRewardAmount } off a yearly subscription. Earn up to ${ maxRewardAmount } in total.": [
         "Odporučte službu ${ BRAND_NAME } for Business svojim známym. Vy získate kredity a oni dostanú zľavu ${ refereeRewardAmount } z ročného predplatného. Celkovo môžete získať až ${ maxRewardAmount }."
@@ -5821,6 +5848,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Týmto spôsobom znovu získate prístup k svojmu ${ BRAND_NAME } účtu, avšak vaše šifrované údaje sa tým neobnovia."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Umožní vám to znova získať prístup k účtu ${ BRAND_NAME }, ak zabudnete heslo."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Umožní vám to znova získať prístup k účtu ${ BRAND_NAME }."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "K tomu môže dôjsť, ak boli zrušené oprávnenia alebo ste si zmenili heslo."
@@ -5935,6 +5968,9 @@
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "Do jedného externého účtu ste pripojili adresu v ${ MAIL_APP_NAME }."
+      ],
+      "Your emails come with you": [
+        "Vaše emaily idú s vami"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Váš bezplatný ${ MAIL_APP_NAME } účet má obmedzenú kapacitu úložiska, preto naimportujeme len ${ newUserStorageText } vašich najnovších správ z Gmailu"
@@ -6385,7 +6421,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -6393,10 +6429,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "Duration": {
@@ -6413,7 +6449,7 @@
         "30 minút"
       ],
       "30m": [
-        "30m"
+        "30 min"
       ],
       "60 minutes": [
         "60 minút"
@@ -6546,7 +6582,7 @@
         "Popis zmien:"
       ],
       "LOCATION:": [
-        "UMIESTNENIE:"
+        "MIESTO:"
       ],
       "NOTE:": [
         "POZNÁMKA:"
@@ -7538,6 +7574,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Suma nižšia ako minimum (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Správca zamietol resetovanie hesla"
+      ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "Došlo k neznámej chybe. Obnovte stránku a skúste to znovu, prosím."
       ],
@@ -7703,6 +7742,9 @@
       "Enter 6 digits": [
         "Zadajte 6 číslic"
       ],
+      "Enter a whole number": [
+        "Zadajte celé číslo"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Zadajte používateľské meno bez domény (@príklad.com)"
       ],
@@ -7805,8 +7847,8 @@
       "File has no revision": [
         "Súbor nemá žiadnu revíziu"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Súbor je príliš veľký. Vaše logo musí mať 30 KB alebo menej."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Súbor je príliš veľký. Vaše logo musí mať 10 MB alebo menej."
       ],
       "Filter with this name already exists": [
         "Filter s týmto názvom už existuje"
@@ -8180,6 +8222,9 @@
       "Process aborted": [
         "Proces prerušený"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Súbory na obnovenie nie je možné použiť, pretože váš účet nemá aktívny súbor na obnovenie. Skúste namiesto toho iný spôsob obnovenia."
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "Odstránený duplicitný príjemca: ${ joinedRecipients }",
         "Odstránení duplicitní príjemcovia: ${ joinedRecipients }",
@@ -8230,6 +8275,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "Platnosť relácie skončila. Obnovte stránku, prosím."
+      ],
+      "Sign in again to create your address": [
+        "Ak chcete vytvoriť adresu, znova sa prihláste."
       ],
       "Signature is missing": [
         "Chýba podpis"
@@ -8321,12 +8369,6 @@
       "The email addresses do not match": [
         "Emailové adresy sa nezhodujú"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Súbor je príliš veľký, maximálna veľkosť je ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Súbor je príliš malý, minimálna veľkosť je ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "Názov priečinka je neplatný. Zvoľte prosím iný názov."
       ],
@@ -8369,11 +8411,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "Nahratý súbor nezodpovedá originálu. Skúste to znova, prosím."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Nahraný súbor nie je súbor na obnovenie ani súkromný kľúč. Skontrolujte ho a skúste to znova, prosím."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Na vašom externom účte je príliš veľa priečinkov. Upravte import na zmazanie niektorých priečinkov, prosím."
       ],
       "There was an error, please try again.": [
         "Vyskytla sa chyba, skúste to znova, prosím."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Tieto súbory na obnovenie sa nezhodujú s aktuálnymi údajmi na obnovenie vášho účtu. Môžu byť zastarané alebo patriť inému účtu. Skúste namiesto toho iný spôsob obnovenia."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Tento kód alebo odkaz už nie je platný. Skúste to znova, prosím."
@@ -8425,6 +8473,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Táto fráza vám neumožňuje obnoviť váš účet. Môžete si vygenerovať novú, aby ste mali istotu, že si účet budete môcť v budúcnosti obnoviť."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Tento súbor na obnovenie sa nezhoduje s aktuálnymi údajmi na obnovenie vášho účtu. Môže byť zastaraný alebo patriť inému účtu. Skúste namiesto toho iný spôsob obnovenia."
       ],
       "This service account no longer exists.": [
         "Tento servisný účet už neexistuje."
@@ -8525,6 +8576,9 @@
       "Wrong billing address": [
         "Nesprávna fakturačná adresa"
       ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Nesprávna obnovovacia fráza. Skúste to znova alebo vytvorte novú."
+      ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Zlá obnovovacia fráza. Skúste to znovu, alebo použite inú metódu obnovenia."
       ],
@@ -8579,6 +8633,9 @@
       "You must set a name": [
         "Musíte nastaviť meno"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Na vytvorenie SMTP tokenu na odosielanie správ musíte mať aktívnu adresu vlastnej domény."
       ],
@@ -8596,6 +8653,9 @@
       ],
       "Your import will not be processed.": [
         "Váš import nebude spracovaný."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Vaše heslo spravuje vaša organizácia. Ak ho chcete resetovať, kontaktujte správcu."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Vaše heslo sa nepodarilo resetovať. Skúste to znovu, prosím."
@@ -8766,9 +8826,6 @@
       ],
       "Check your internet connection and try again.": [
         "Skontrolujte pripojenie na internet a skúste to znova."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Aktivujte monitor účtu, aby sa začalo nahrávanie udalosti."
       ],
       "Error: ${ errorMessage }": [
         "Chyba: ${ errorMessage }"
@@ -9439,7 +9496,7 @@
         "Pri každom použití bezpečnostného kľúča so zariadením ${ BRAND_NAME } zadajte svoj PIN, ak to kľúč podporuje. Toto platí len pre kľúče, pre ktoré je nastavený PIN."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Insert your security key into your device.": [
         "Vložte bezpečnostný kľúč do vášho zariadenia."
@@ -9473,9 +9530,6 @@
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Použite odtlačok prsta, rozpoznanie tváre, PIN alebo uzamknutie obrazovky tohto zariadenia"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Overte svoju identitu fyzickým bezpečnostným kľúčom U2F alebo FIDO2"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Dosiahli ste maximálnu dĺžku ${ maxSecurityKeyLength } bezpečnostného kľúča.",
@@ -10917,6 +10971,9 @@
       "${ planName } expires today.": [
         "${ planName } skončí dnes."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "Plán ${ planTitle } je dostupný len pre nové účty."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } pre organizácie je pokročilý program na ochranu účtu založený sofistikovanými systémami umelej inteligencie (AI) a špecialistami, ktorí nepretržite pracujú na ochranu vašej organizácie pred nechcenými útočníkmi a bezpečnostnými hrozbami."
       ],
@@ -11123,6 +11180,9 @@
       ],
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Samotný telefón na obnovenie vám neumožňuje obnoviť šifrované údaje** po resetovaní hesla."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Vaša obnovovacia fráza a súbor pre obnovenie prestanú platiť:** nové si môžete vygenerovať neskôr."
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } ďalšia",
@@ -11396,6 +11456,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Suma nižšia ako minimum (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Správca zamietol resetovanie vášho hesla. Ak problém pretrváva, kontaktujte správcu."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Emailový alias funguje ako emailová adresa, ale znižuje množstvo spamu a udržuje vašu skutočnú emailovú adresu a identitu skrytú."
@@ -12103,7 +12166,7 @@
         "Vzhľadom na end-to-end šifrovanie si môžete resetovať heslo, ale ${ DataLockedText }, kým nepoužijete ${ DataRecoveryOptionsLink }:"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Each domain can only have one SPF (TXT) record. If you want to keep the existing SPF (TXT) record, you can add ${ spf } to your current record (put it after ${ spfValue }).": [
         "Každá doména môže mať iba jeden SPF (TXT) záznam. Ak chcete zachovať existujúci SPF (TXT) záznam, môžete k existujúcemu záznamu pridať ${ spf } (vložte ho za ${ spfValue })."
@@ -12565,7 +12628,7 @@
         "Ak je táto možnosť povolená, členovia organizácie budú môcť okrem trezorov zdieľať aj jednotlivé položky."
       ],
       "If keyboard shortcuts are enabled, you can use the following keys for quick actions or to jump to different views. ${ metaKey } + K is always enabled.": [
-        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. ${ metaKey } + K je vždy povolená."
+        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. Skratka ${ metaKey } + K je vždy povolená."
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Ak je to možné, pri prihlásení použite zariadenie alebo prehliadač, v ktorom ste sa už predtým prihlásili."
@@ -12791,6 +12854,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Už len potvrďte váš výber a my urobíme zbytok."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Nechajte túto stránku otvorenú. Po schválení správcom si budete môcť nastaviť nové heslo."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Udržujte svoje informácie v bezpečí a súkromí pomocou týchto návodov a tipov."
@@ -13098,6 +13164,9 @@
       "No users to display": [
         "Nie sú žiadni používatelia na zobrazenie"
       ],
+      "None selected": [
+        "Nevybraté"
+      ],
       "Not a valid URL": [
         "Neplatný odkaz"
       ],
@@ -13367,9 +13436,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Počkajte prosím, kým sa vaše zmeny nesynchronizujú so serverom."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "A ${ numOfBreaches } ďalšie"
       ],
       "Plus or Visionary subscription required": [
         "Je vyžadované predplatné Plus alebo Visionary"
@@ -14130,9 +14196,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Týmto natrvalo vymažete dáta a všetky emailové adresy spojené s týmto používateľom."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Týmto sa natrvalo vymaže váš účet a všetky jeho údaje. Tento účet už nebude možné znovu reaktivovať."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Tým zamietnete zariadenie **${ name }**, ktoré sa **${ date }** pokúsilo prihlásiť k vášmu ${ BRAND_NAME } účtu."
       ],
@@ -14352,9 +14415,6 @@
       "Unknown app": [
         "Neznáma aplikácia"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Kým sa neodhlásite z vášho účtu alebo nezmeníte heslo, vaša relácia zostane aktívna. Relácia vyprší po 60 dňoch nečinnosti."
-      ],
       "Unlock streaming with VPN Plus.": [
         "Odomknite streamovanie s VPN Plus."
       ],
@@ -14411,12 +14471,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Zvýšte úroveň pre prístup k ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Navýšte svoj plán na ${ firstPlanNames } alebo ${ lastPlanName }, aby ste získali prístup k ${ PROTON_SENTINEL_NAME } pre organizácie."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Navýšte svoj plán na ${ firstPlanNames } alebo ${ lastPlanName }, aby ste získali prístup k ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload picture": [
         "Nahrať obrázok"
@@ -14499,9 +14553,6 @@
       "Verify domain": [
         "Overiť doménu"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Overenie totožnosti pomocou časového jednorazového hesla z aplikácie autentifikátora"
-      ],
       "Verifying your payment": [
         "Overujeme vašu platbu"
       ],
@@ -14582,6 +14633,9 @@
       ],
       "We generated a strong password for you": [
         "Vygenerovali sme pre vás silné heslo"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Dôrazne odporúčame mať viacero serverov na rôznych miestach, aby bola zabezpečená redundancia."
       ],
       "We just sent you a new link.": [
         "Práve sme vám zaslali nový odkaz."
@@ -15233,6 +15287,12 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Vaša organizácia deaktivovala vytváranie osobných prístupových tokenov. Pred pridaním servisných účtov ho povoľte."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Váš účet spravuje vaša organizácia. Pošlite tento potvrdzovací kód správcovi svojej organizácie na schválenie resetovania hesla."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Váš email na obnovenie spravuje vaša organizácia. Ak ho chcete zmeniť, kontaktujte správcu."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Vaša organizácia používa jednotné prihlásenie (SSO). Stlačte tlačidlo Prihlásiť sa a pokračujte prostredníctvom vášho poskytovateľa SSO."
@@ -15999,6 +16059,9 @@
       "10 VPN devices": [
         "10 VPN zariadení"
       ],
+      "12 words, separated by spaces": [
+        "12 slov oddelených medzerami"
+      ],
       "15 extra email addresses": [
         "15 ďalších emailových adries"
       ],
@@ -16257,6 +16320,12 @@
       "Autosuggest": [
         "Automatické navrhovanie"
       ],
+      "Average": [
+        "Priemer"
+      ],
+      "Average load": [
+        "Priemerné zaťaženie"
+      ],
       "Awarded": [
         "Ocenený"
       ],
@@ -16268,6 +16337,9 @@
       ],
       "Billable licenses": [
         "Licencie, za ktoré sa účtuje poplatok"
+      ],
+      "Billed": [
+        "Fakturované"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "Účtované ${ priceYearly } každých 12 mesiacov."
@@ -16386,6 +16458,9 @@
       "Common passwords": [
         "Bežné heslá"
       ],
+      "Companies": [
+        "Firmy"
+      ],
       "Company": [
         "Spoločnosť"
       ],
@@ -16433,6 +16508,12 @@
       ],
       "Confirm second password": [
         "Potvrďte druhé heslo"
+      ],
+      "Connect and import": [
+        "Pripojiť a importovať"
+      ],
+      "Connect only": [
+        "Iba pripojiť"
       ],
       "Contacts": [
         "Kontakty"
@@ -16746,6 +16827,9 @@
       "Free": [
         "Free"
       ],
+      "Free trial": [
+        "Bezplatná skúšobná verzia"
+      ],
       "Free VPN included": [
         "Vrátane Free VPN"
       ],
@@ -16923,6 +17007,9 @@
       "Licenses usage": [
         "Využitie licencií"
       ],
+      "Limited-time offer": [
+        "Časovo obmedzená ponuka"
+      ],
       "Link label (optional)": [
         "Štítok odkazu (voliteľné)"
       ],
@@ -16961,6 +17048,9 @@
       ],
       "Managed Companies": [
         "Spravované spoločnosti"
+      ],
+      "Managed service provider (MSP)": [
+        "Poskytovateľ riadených služieb (MSP)"
       ],
       "Managers": [
         "Manažéri"
@@ -17106,6 +17196,9 @@
       "Notifications": [
         "Notifikácie"
       ],
+      "Now": [
+        "Teraz"
+      ],
       "Numbers": [
         "Čísla"
       ],
@@ -17195,6 +17288,9 @@
       ],
       "Payment terms": [
         "Platobné podmienky"
+      ],
+      "Peak load": [
+        "Maximálne zaťaženie"
       ],
       "Pending": [
         "Čaká na spracovanie"
@@ -17342,6 +17438,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
       ],
       "Search": [
         "Hľadať"
@@ -18063,7 +18162,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -18146,6 +18245,9 @@
       "Reactivate subscription": [
         "Obnoviť predplatné"
       ],
+      "Recovery settings": [
+        "Nastavenia obnovenia"
+      ],
       "Request an invite": [
         "Požiadať o pozvánku"
       ],
@@ -18180,7 +18282,7 @@
         "Problémy s prihlásením?"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "Upgrade your plan": [
         "Prejsť na vyšší plán"
@@ -18830,8 +18932,8 @@
       "Approve": [
         "Schváliť"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Schvaľujte iba vtedy, ak ste si túto žiadosť overili priamo u používateľa. Potom si nastaví nové heslo."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Schváľte iba vtedy, ak ste túto žiadosť overili priamo s používateľom. Používateľ sa odhlási zo všetkých zariadení a potom si nastaví nové heslo"
       ],
       "Approve password reset?": [
         "Schváliť resetovanie hesla?"
@@ -21424,11 +21526,8 @@
       "File in PNG or JPEG format": [
         "Súbor vo formáte PNG alebo JPEG"
       ],
-      "File not larger than 30 KB": [
-        "Súbor menší než 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Štvorcový obrázok s veľkosťou najmenej 128 pixelov"
+      "Square image": [
+        "Štvorcový obrázok"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Používatelia uvidia vaše logo namiesto ikony ${ BRAND_NAME }, keď sa prihlásia do našich webových aplikácií."
@@ -22793,7 +22892,7 @@
     },
     "plus_block": {
       "As a **${ currentPlanTitle }** subscriber, you can unlock **${ unlockPlanTitle }** and more ${ BRAND_NAME } services by upgrading to **${ upsellPlanTitle }**.": [
-        "Ako predplatiteľ **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
+        "S predplatným **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
         "Viac služieb ${ BRAND_NAME }.${ br }Jedno jednoduché predplatné."
@@ -22803,6 +22902,16 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Navýšiť na ${ upsellPlanTitle }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Nepodarilo sa vygenerovať kľúče. Ak chcete aktivovať postkvantovú ochranu, dokončite generovanie nových postkvantových šifrovacích kľúčov."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Nepodarilo sa vygenerovať kľúče adries. Ak chcete aktivovať postkvantovú ochranu, dokončite generovanie nových postkvantových šifrovacích kľúčov pre každú adresu."
       ]
     },
     "PQC compatibility warning": {
@@ -22816,6 +22925,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } a vyberte „Vygenerovať chýbajúce kľúče“."
+      ],
       "Couldn't enable post-quantum protection": [
         "Nepodarilo sa aktivovať postkvantovú ochranu"
       ],
@@ -22828,11 +22940,26 @@
       "Enabling post-quantum protection...": [
         "Povoľovanie postkvantovej ochrany..."
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Zadajte obnovovaciu frázu, ak ju chcete naďalej používať s novými kľúčmi. Ak tento krok preskočíte, budete musieť vytvoriť novú."
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Prejsť do ${ encryptionAndKeysSettingsTitle }"
       ],
+      "I don't have it, create a new one": [
+        "Nemám ju, vytvoriť novú"
+      ],
+      "Keep recovery phrase": [
+        "Ponechať obnovovaciu frázu"
+      ],
+      "Keep your current recovery phrase?": [
+        "Ponechať aktuálnu obnovovaciu frázu?"
+      ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Skúste to znova, prosím. Ak to nepomôže, kontaktujte náš tím zákazníckej podpory."
+      ],
+      "Post-quantum protection is on": [
+        "Postkvantová ochrana je zapnutá"
       ]
     },
     "pqc-optin: Action": {
@@ -22841,6 +22968,14 @@
       ],
       "Got it": [
         "Rozumiem"
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Váš účet je teraz chránený šifrovacími kľúčmi odolnými voči kvantovým počítačom."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Obnovovaciu frázu sa nepodarilo aktualizovať. Nastavte si novú v sekcii ${ recoverySettingsLink }."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22852,6 +22987,9 @@
       ],
       "Opting into post-quantum protection": [
         "Rozhodnutie pre postkvantovú ochranu"
+      ],
+      "Updating recovery phrase": [
+        "Aktualizuje sa obnovovacia fráza"
       ]
     },
     "Primary timezone": {
@@ -24275,9 +24413,6 @@
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "Pridať do ${ CALENDAR_APP_NAME }"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Umožňuje pridať videokonferenciu Zoom k akejkoľvek udalosti v kalendári"
       ]
     },
     "session_recovery:available:action": {
@@ -27628,6 +27763,9 @@
       "Activate your email": [
         "Aktivovovať váš email"
       ],
+      "Activity": [
+        "Aktivita"
+      ],
       "Activity monitor": [
         "Monitor aktivity"
       ],
@@ -27811,6 +27949,9 @@
       "Are you trying to sign in?": [
         "Pokúšate sa prihlásiť?"
       ],
+      "Ask your administrator to approve": [
+        "Požiadajte správcu o schválenie"
+      ],
       "Ask your emergency contacts for help": [
         "Požiadajte o pomoc osoby uvedené vo vašom zozname kontaktov pre núdzové situácie"
       ],
@@ -27955,6 +28096,9 @@
       "Composing": [
         "Zostavovanie"
       ],
+      "Compromised passwords": [
+        "Prelomené heslá"
+      ],
       "Configure Always-on VPN device profile": [
         "Nastaviť profil zariadenia s vždy zapnutou VPN"
       ],
@@ -28006,9 +28150,6 @@
       "Connecting...": [
         "Pripájanie..."
       ],
-      "Connection status": [
-        "Stav pripojenia"
-      ],
       "Contact us": [
         "Kontaktujte nás"
       ],
@@ -28049,6 +28190,9 @@
         "Vytvoriť účet"
       ],
       "Create Gateway": [
+        "Vytvoriť bránu"
+      ],
+      "Create gateway": [
         "Vytvoriť bránu"
       ],
       "Create group": [
@@ -28237,9 +28381,6 @@
       "Deploy via PowerShell": [
         "Nasadiť cez PowerShell"
       ],
-      "Description": [
-        "Popis"
-      ],
       "Desktop": [
         "Počítač"
       ],
@@ -28359,6 +28500,9 @@
       ],
       "Edit filter": [
         "Upraviť filter"
+      ],
+      "Edit gateway": [
+        "Upraviť bránu"
       ],
       "Edit Gateway ${ currentName }": [
         "Upraviť bránu ${ currentName }"
@@ -28807,6 +28951,9 @@
       "Manage passwords & vaults": [
         "Spravovať heslá a trezory"
       ],
+      "Managers": [
+        "Správcovia"
+      ],
       "Messages": [
         "Správy"
       ],
@@ -28890,9 +29037,6 @@
       ],
       "No events": [
         "Žiadne udalosti"
-      ],
-      "No events yet": [
-        "Zatiaľ žiadne udalosti"
       ],
       "No need to empty the trash": [
         "Kôš nie je potrebné vyprázdniť"
@@ -29080,6 +29224,9 @@
       "Recovery file": [
         "Súbor pre obnovenie"
       ],
+      "Recovery options": [
+        "Možnosti obnovenia"
+      ],
       "Recovery phrase": [
         "Obnovovacia fráza"
       ],
@@ -29137,6 +29284,9 @@
       "Reports": [
         "Hlásenia"
       ],
+      "Request denied": [
+        "Žiadosť bola zamietnutá"
+      ],
       "Request new code": [
         "Vyžiadať nový kód"
       ],
@@ -29183,7 +29333,7 @@
         "Ušetrite čas:"
       ],
       "Schedule meetings in one click": [
-        "Naplánujte si schôdzky jedným kliknutím"
+        "Naplánujte schôdze jedným kliknutím"
       ],
       "Schedule send:": [
         "Naplánovať odoslanie:"
@@ -29199,9 +29349,6 @@
       ],
       "Security and compliance": [
         "Bezpečnosť a dodržiavanie predpisov"
-      ],
-      "Security and privacy": [
-        "Bezpečnosť a súkromie"
       ],
       "Security logs": [
         "Bezpečnostné protokoly"
@@ -29239,9 +29386,6 @@
       "Send new invite?": [
         "Odoslať novú pozvánku?"
       ],
-      "Service": [
-        "Služba"
-      ],
       "Service accounts": [
         "Servisné účty"
       ],
@@ -29264,7 +29408,7 @@
         "Nastaviť názov organizácie"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set up ${ protonDuoPlanName }": [
         "Nastaviť ${ protonDuoPlanName }"
@@ -29678,7 +29822,7 @@
         "Slabé heslá"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "What are you migrating?": [
         "Čo presúvate?"
@@ -30022,9 +30166,6 @@
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Povoliť/zakázať notifikácie pre počítače a mobilné zariadenia pre „${ labelName }“"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Povolením podrobných udalostí sa zaznamenáva IP adresa pre každú udalosť."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Adresa URL koncového bodu od poskytovateľa identity (napr. https://idp.example.com/sso/saml)"
       ],
@@ -30088,17 +30229,14 @@
       "Not all information listed here was exposed for all users.": [
         "Nie všetky informácie, ktoré sú tu uvedené, boli sprístupnené všetkým používateľom."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Pôvodný poskytovateľ internetových služieb (ISP)"
-      ],
-      "Origin IP address": [
-        "Pôvodná IP adresa"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Zdrojová IP adresa a poskytovateľ internetových služieb (ISP)"
       ],
       "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
         "Pozastavené, aby zostalo miesto pre nové emaily. Vaše úložisko je takmer plné. Napriek tomu môžete pokračovať."
+      ],
+      "People who trust you to request access to their account": [
+        "Ľudia, ktorí vám dôverujú, že môžete požiadať o prístup k ich účtu"
       ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Znovu sa prihláste do svojho účtu ${ providerName }, aby ste mohli začať s migráciou"
@@ -31517,10 +31655,10 @@
     },
     "Weekly recurring event, frequency (times)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
-        "Každý ${ interval } týždeň v ${ multipleDaysString }, ${ timesString }",
-        "Každé ${ interval } týždne v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }"
+        "Každý ${ interval } týždeň, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždne, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňa, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňov, vždy: ${ multipleDaysString }, ${ timesString }"
       ],
       "Every ${ interval } week on all days, ${ timesString }": [
         "Každý ${ interval } týždeň vo všetky dni, ${ timesString }",

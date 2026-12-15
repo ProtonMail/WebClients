@@ -2994,6 +2994,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3055,6 +3058,12 @@
       ],
       "${ planName } expires today.": [
         "${ planName } міне сёння."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
       ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } выбраны",
@@ -3626,6 +3635,9 @@
       "Sign-in approved": [
         "Уваход ухвалены"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Сінхранізацыя некаторых рэдагаванняў займае больш часу, чым чакалася."
       ],
@@ -3754,6 +3766,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "У мэтах барацьбы са спамам і іншымі злоўжываннямі, нам неабходна пераканацца, што вы чалавек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Сістэма перыядычна будзе прасіць вас увесці пароль, каб вы не забылі яго. З цягам часу колькасць такіх запытаў будзе скарачацца."
@@ -4215,6 +4230,9 @@
       ],
       "Reveal password": [
         "Паказаць пароль"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ],
       "Select ${ document.name }": [
         "Выберыце ${ document.name }"
@@ -7163,6 +7181,9 @@
       "Are you trying to sign in?": [
         "Вы спрабуеце ўвайсці?"
       ],
+      "Can't connect": [
+        "Немагчыма падключыцца"
+      ],
       "Cancel subscription?": [
         "Скасаваць падпіску?"
       ],
@@ -7210,6 +7231,9 @@
       ],
       "Decline invitation?": [
         "Адхіліць запрашэнне?"
+      ],
+      "Delete older revisions?": [
+        "Выдаліць больш старую рэдакцыю?"
       ],
       "Delete permanently": [
         "Выдаліць незваротна"
@@ -7530,6 +7554,9 @@
       "Change shared item settings": [
         "Змяніць налады абагуленага элемента"
       ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
       ],
@@ -7544,6 +7571,9 @@
       ],
       "Shared with end-to-end encryption": [
         "Абагулена з дапамогай скразнога шыфравання"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ],
       "This link has expired. Please extend expiration date": [
         "Гэта спасылка пратэрмінавана. Пашырце тэрмін яе дзеяння"

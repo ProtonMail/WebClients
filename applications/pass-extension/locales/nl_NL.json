@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } inschakelen"
       ],
-      "Enable offline mode": [
-        "Offlinemodus inschakelen"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Schakel deze alias in om e-mails te ontvangen die naar deze alias verzonden worden"
       ],
@@ -717,6 +714,9 @@
       ],
       "Set access level": [
         "Stel toegangsniveau in"
+      ],
+      "Set expiration time": [
+        "Stel vervaltijd in"
       ],
       "Set extra password": [
         "Stel uw extra wachtwoord in"
@@ -1948,9 +1948,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } geselecteerd"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Dit voorkomt niet dat kijkers wachtwoorden op andere manieren kunnen ophalen."
-      ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } van ${ total } (${ percentage }%)"
       ],
@@ -2086,9 +2083,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Met toegangstokens, gebruikt in combinatie met ${ passCliLink }, kunt u CI/CD automatiseren of uw AI-agent toegang geven tot wat hij nodig heeft om zijn werk uit te voeren."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Krijg toegang tot uw ${ PASS_SHORT_APP_NAME }-gegevens als u geen internetverbinding hebt of als de servers van ${ BRAND_NAME } onbereikbaar zijn."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Krijg onderweg toegang tot uw wachtwoorden met onze mobiele apps."
@@ -2438,9 +2432,6 @@
       "Expires in": [
         "Verloopt over"
       ],
-      "Expires in ${ remainingTime }": [
-        "Verloopt over ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Verloopt op ${ formattedDate }"
       ],
@@ -2526,9 +2517,6 @@
       ],
       "Import the CSV file below.": [
         "Importeer het CSV-bestand hieronder."
-      ],
-      "Important:": [
-        "Belangrijk:"
       ],
       "Imported on ${ date }": [
         "Geïmporteerd op ${ date }"
@@ -3338,12 +3326,6 @@
       "Viewer": [
         "Bekijken"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Lezers kunnen wachtwoorden nog steeds automatisch invullen, maar zien ze niet in ${ PASS_APP_NAME }. Dit ontmoedigt toevallig meekijken en verkleint het risico op onbedoelde openbaarmaking."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Kijkers kunnen nog steeds automatisch invullen. Bewerkers en beheerders zien altijd wachtwoorden."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "We hebben moeite met het synchroniseren van gegevens naar uw lokale opslag. Zorg ervoor dat u voldoende schijfruimte heeft voor ${ PASS_SHORT_APP_NAME } om soepel te werken."
       ],
@@ -3386,9 +3368,6 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "U kunt nu uw tweede wachtwoord gebruiken om ${ PASS_SHORT_APP_NAME } offline te openen"
-      ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "U kunt de offlinemodus op elk moment inschakelen in de instellingen van ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "U kan het postvak IN voor deze alias niet veranderen."
@@ -4589,6 +4568,9 @@
       "Tier/Status": [
         "Rang/Status"
       ],
+      "Time": [
+        "Tijd"
+      ],
       "Title": [
         "Titel"
       ],
@@ -5309,6 +5291,34 @@
         "Licht"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } u",
+        "${ hours } u"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 u",
+        "${ hoursInt },5 u"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } uur",
+        "${ hours } uren"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 uur",
+        "${ hoursInt },5 uren"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuut",
+        "${ minutes } minuten"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } adressen"
@@ -5506,9 +5516,6 @@
       "Email": [
         "E-mailadres"
       ],
-      "Enable offline mode": [
-        "Offlinemodus inschakelen"
-      ],
       "Encrypted import": [
         "Versleutelde import"
       ],
@@ -5580,9 +5587,6 @@
       ],
       "Hide my email": [
         "Verberg mijn e-mail"
-      ],
-      "Hide passwords from viewers?": [
-        "Wachtwoorden verbergen voor kijkers?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-aliassen"
@@ -5848,9 +5852,6 @@
       ],
       "Select your password manager": [
         "Selecteer uw wachtwoordbeheerder"
-      ],
-      "Set access level": [
-        "Stel toegangsniveau in"
       ],
       "Set extra password": [
         "Stel uw extra wachtwoord in"

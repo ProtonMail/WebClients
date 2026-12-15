@@ -20,6 +20,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Ajouter ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Ajouter ${ count } fichier",
+        "Ajouter ${ count } fichiers"
+      ],
       "Add ${ name }": [
         "Ajouter ${ name }"
       ],
@@ -83,6 +87,12 @@
       ],
       "Clean up orphaned documents": [
         "Nettoyer les documents orphelins"
+      ],
+      "Clear": [
+        "Effacer"
+      ],
+      "Clear all": [
+        "Tout effacer"
       ],
       "Clear canvas": [
         "Effacer le fond"
@@ -193,6 +203,9 @@
       "Forgot password?": [
         "Mot de passe oublié ?"
       ],
+      "Forward": [
+        "Transférer"
+      ],
       "Get ${ planOrAppName }": [
         "Essayez ${ planOrAppName }"
       ],
@@ -232,6 +245,9 @@
       "Hide more benefits": [
         "Masquer plus d'avantages"
       ],
+      "Hide selected files": [
+        "Masquer les fichiers sélectionnés"
+      ],
       "Import emails, calendars, contacts": [
         "Importer des messages, calendriers et contacts"
       ],
@@ -246,6 +262,9 @@
       ],
       "Keep paused": [
         "Laisser en suspens"
+      ],
+      "Keep uploading": [
+        "Poursuivre l'importation"
       ],
       "Manage advanced account protections": [
         "Gérer les protections avancées du compte"
@@ -265,6 +284,9 @@
       "More info: ${ safeTitle }": [
         "Plus d'informations : ${ safeTitle }"
       ],
+      "More options": [
+        "Plus d'options"
+      ],
       "More options for accounts": [
         "Plus d'options pour les comptes"
       ],
@@ -280,8 +302,14 @@
       "OK": [
         "OK"
       ],
+      "Open": [
+        "Ouvrir"
+      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Ouvrir les paramètres de ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Ouvrir ${ row.name }"
       ],
       "Open conversation": [
         "Ouvrir la conversation"
@@ -330,6 +358,9 @@
       ],
       "Remove": [
         "Retirer"
+      ],
+      "Remove ${ file.name }": [
+        "Retirer ${ file.name }"
       ],
       "Remove gift code": [
         "Retirer le code-cadeau"
@@ -415,8 +446,14 @@
       "Sign out of all accounts": [
         "Se déconnecter de tous les comptes"
       ],
+      "Sort by ${ sortLabel }": [
+        "Trier par ${ sortLabel }"
+      ],
       "Special Offer": [
         "Offre spéciale"
+      ],
+      "Stop uploading": [
+        "Arrêter l'importation"
       ],
       "Submit": [
         "Envoyer"
@@ -450,6 +487,9 @@
       ],
       "Upgrade now": [
         "Changer d'abonnement"
+      ],
+      "Upload": [
+        "Importer"
       ],
       "Upload and share files": [
         "Importer et partager des fichiers"
@@ -1061,6 +1101,9 @@
       "I like this response": [
         "Cette réponse me convient."
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "Installer ${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "Keep current memories": [
         "Conserver les souvenirs actuels"
       ],
@@ -1132,6 +1175,9 @@
       ],
       "Save settings": [
         "Enregistrer les paramètres"
+      ],
+      "See plans": [
+        "Voir les abonnements"
       ],
       "Select all": [
         "Tout sélectionner"
@@ -1227,8 +1273,8 @@
       "View authentication": [
         "Voir l'authentification"
       ],
-      "View my usage": [
-        "Voir mon utilisation"
+      "View usage": [
+        "Voir l'utilisation"
       ],
       "Web search": [
         "Recherche web"
@@ -1512,6 +1558,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Posez des questions, explorez des idées et passez à l'action. Vos conversations restent privées, même pour nous."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Basic pour les discussions de tous les jours. Plus pour en faire davantage. Ultra pour coder et créer, avec accès à l'API inclus."
+      ],
       "Choose the language you speak when using dictation.": [
         "Choisissez la langue que vous parlez lorsque vous utilisez la dictée."
       ],
@@ -1571,6 +1620,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Modèle léger pour les tâches quotidiennes"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Découvrez ${ lumoCode }, notre agent de code open source. Créez des fonctionnalités, corrigez des bugs et passez en revue des modifications, sans que votre code serve à entraîner l'IA."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "Vos souvenirs sont stockés de manière cryptée, vous seul pouvez y accéder."
@@ -1641,6 +1693,9 @@
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Désactiver la mémoire entraînera la suppression définitive des ${ memories.length } souvenirs enregistrés. Vous pourrez réactiver la mémoire plus tard, mais les souvenirs supprimés ne seront pas restaurés."
       ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "Utilisez l'API ${ LUMO_SHORT_APP_NAME } avec des outils compatibles, automatisez des tâches ou développez votre propre projet. Vos requêtes ne servent jamais à entraîner des modèles."
+      ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "Ce que ${ LUMO_SHORT_APP_NAME } peut consulter pour répondre. Chaque projet peut modifier ces paramètres pour ses propres discussions."
       ],
@@ -1687,6 +1742,9 @@
       ],
       "Automatic top-up could not be saved. Please try again.": [
         "L'enregistrement de la recharge automatique n'a pas abouti. Veuillez réessayer."
+      ],
+      "Chats can't be saved on this device, possibly because its storage for this app is full. They are still synced to your account.": [
+        "Les conversations ne peuvent pas être enregistrées sur cet appareil, peut-être faute d'espace de stockage pour cette application. Elles restent synchronisées avec votre compte."
       ],
       "Could not download this file.": [
         "Ce fichier n'a pas pu être téléchargé."
@@ -1739,8 +1797,14 @@
       "File \"${ file.name }\" (${ fileSizeFormatted }) exceeds the ${ maxSizeFormatted } limit. Link a Drive folder to your project to work with larger files.": [
         "Le fichier « ${ file.name } » (${ fileSizeFormatted }) dépasse la limite de ${ maxSizeFormatted }. Associez un dossier Drive à votre projet pour travailler avec des fichiers plus volumineux."
       ],
+      "File \"${ file.name }\" is not supported.": [
+        "Le fichier « ${ file.name } » n'est pas pris en charge."
+      ],
       "File \"${ file.name }\" is too large (${ fileSizeFormatted }). Maximum allowed size is ${ maxSizeFormatted }.": [
         "Le fichier \"${ file.name }\" est trop volumineux (${ fileSizeFormatted }). La taille maximale autorisée est de ${ maxSizeFormatted }."
+      ],
+      "File \"${ file.name }\" is too large. Maximum allowed size is ${ maxSize }.": [
+        "Le fichier « ${ file.name } » est trop volumineux. La taille maximale autorisée est de ${ maxSize }."
       ],
       "File uploaded but failed to add to knowledge base": [
         "Le fichier a été importé mais n'a pas pu être ajouté à la base de connaissances"
@@ -1808,6 +1872,9 @@
       "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
         "Le montant du rechargement doit être un nombre entier compris entre ${ formattedMinAmount } et ${ formattedMaxAmount }."
       ],
+      "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for higher chat limits, extended history, access to advanced AI models, and more.": [
+        "Passez à ${ LUMO_SHORT_APP_NAME } Plus pour des limites de discussion plus élevées, un historique étendu, l'accès à des modèles d'IA avancés, et bien plus encore."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited chats, extended history, access to advanced AI models, and more.": [
         "Passez à ${ LUMO_SHORT_APP_NAME } Plus pour des chats illimités, un historique étendu, l'accès à des modèles d'IA avancés, et bien plus encore."
       ],
@@ -1816,6 +1883,9 @@
       ],
       "You've reached a usage limit. Please try again later.": [
         "Vous avez atteint une limite d'utilisation. Veuillez réessayer ultérieurement."
+      ],
+      "You've reached your limit for now. Try again later.": [
+        "Vous avez atteint votre limite pour le moment. Veuillez réessayer plus tard."
       ],
       "Your chats can't be saved right now. Anything you write will be lost if you reload the page.": [
         "Pour l'instant, vos conversations ne peuvent pas être enregistrées. Tout ce que vous écrivez sera perdu si vous actualisez la page."
@@ -1878,6 +1948,21 @@
       "Sign up for free to work with larger files.": [
         "Inscrivez-vous afin de travailler avec des fichiers plus volumineux en toute liberté."
       ],
+      "Switch to ${ canSwitchTo } or try again later.": [
+        "Passez à ${ canSwitchTo } ou réessayez plus tard."
+      ],
+      "Switch to ${ canSwitchTo }, try again later, or talk to your admin about a higher plan.": [
+        "Passez à ${ canSwitchTo }, réessayez plus tard ou demandez à votre admin un abonnement supérieur."
+      ],
+      "Talk to your admin about a higher plan.": [
+        "Contactez votre administrateur pour obtenir un abonnement supérieur."
+      ],
+      "Try again later, or talk to your admin about a higher plan.": [
+        "Réessayez plus tard ou demandez un forfait supérieur à votre administrateur."
+      ],
+      "Try again later.": [
+        "Veuillez réessayer plus tard."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Mettez à jour votre abonnement vers ${ LUMO_SHORT_APP_NAME } Plus afin de travailler avec des fichiers plus volumineux."
       ],
@@ -1889,6 +1974,9 @@
       ],
       "We've switched you to ${ selectedModelLabel }, which is still available. ${ fallbackUpsellMessage }": [
         "Vous utilisez désormais ${ selectedModelLabel }, qui reste disponible. ${ fallbackUpsellMessage }"
+      ],
+      "We've switched you to ${ switchedTo }, which is still available.": [
+        "Vous utilisez désormais ${ switchedTo }, qui est toujours disponible."
       ],
       "You've sent too many requests in a short time. Wait a moment and try again.": [
         "Vous avez envoyé trop de requêtes en peu de temps. Patientez un instant, puis réessayez."
@@ -1939,6 +2027,9 @@
       ],
       "You've reached your Apertus 1.5 limit": [
         "Vous avez atteint la limite d'Apertus 1.5"
+      ],
+      "You've reached your limit for now": [
+        "Vous avez atteint votre limite pour le moment"
       ]
     },
     "collider_2025: Failure": {
@@ -2044,11 +2135,17 @@
       "Budget skill": [
         "Compétence budget"
       ],
+      "build a live dashboard": [
+        "crée un tableau de bord en temps réel"
+      ],
       "Dinner": [
         "Restaurant"
       ],
       "Email check": [
         "Vérification d'e-mail"
+      ],
+      "Explain quantum entanglement.": [
+        "Explique l'intrication quantique."
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Vol AF 178 · Paris → Mexico"
@@ -2130,6 +2227,9 @@
       "${ characterCount } character processed": [
         "${ characterCount } caractère traité",
         "${ characterCount } caractères traités"
+      ],
+      "${ DRIVE_SHORT_APP_NAME } is still loading. Try again in a moment.": [
+        "${ DRIVE_SHORT_APP_NAME } est encore en cours de chargement. Réessayez dans quelques instants."
       ],
       "${ DRIVE_SHORT_APP_NAME } storage not set up yet": [
         "L'espace de stockage pour ${ DRIVE_SHORT_APP_NAME } n'est pas encore configuré."
@@ -2251,8 +2351,14 @@
       "All files in this chat": [
         "Tous les fichiers contenus dans cette discussion"
       ],
+      "API access": [
+        "Accès API"
+      ],
       "API calls": [
         "Appels d'API"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "Les crédits d'API sont gérés par la personne qui paie l'abonnement de votre organisation."
       ],
       "API key creation is turned off for your organization.": [
         "La création de clés d'API est désactivée pour votre organisation."
@@ -2349,6 +2455,9 @@
       ],
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "Les outils personnalisés sont des fonctions de votre propre code, décrites au format de fonction OpenAI ${ functionTool }. Vous pouvez les combiner avec des outils côté serveur dans une même requête."
+      ],
+      "Daily usage by source and token type": [
+        "Utilisation quotidienne par source et type de jeton"
       ],
       "Data needed: ${ missing }": [
         "Données nécessaires : ${ missing }"
@@ -2482,9 +2591,6 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "Dans le code généré, utilisez Authorization: Bearer, le modèle « auto », stream: true, et l'analyse null-safe de choices[].delta (delta peut être null ; ajoutez uniquement le contenu textuel)."
       ],
-      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Inactif. Impossible d'utiliser l'API ${ LUMO_APP_NAME }."
-      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Traitez un message client, déterminez son niveau d'urgence et son sujet à l'aide de ${ LUMO_SHORT_APP_NAME }, décidez s'il doit être transmis à un niveau supérieur, puis rédigez une réponse ou transférez-le à un humain."
       ],
@@ -2563,6 +2669,15 @@
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Limite de dépenses mensuelle : ${ formattedSpent } sur ${ formattedLimit } ont été dépensés automatiquement (${ limitSpentPercent } %)"
       ],
+      "More image generations": [
+        "Plus de générations d'images"
+      ],
+      "More Max model usage": [
+        "Plus d'utilisation du modèle Max"
+      ],
+      "More room for skills and projects": [
+        "Plus de place pour les compétences et les projets"
+      ],
       "More than a year left at current usage": [
         "Il reste plus d'un an au rythme actuel"
       ],
@@ -2584,8 +2699,8 @@
       "No files or creations yet": [
         "Aucun fichier ou création pour le moment"
       ],
-      "No longer in the organization": [
-        "Ne fait plus partie de l'organisation"
+      "No longer active in the organization": [
+        "N'est plus actif dans l'organisation"
       ],
       "No members match your search.": [
         "Aucun membre ne correspond à votre recherche."
@@ -2773,6 +2888,9 @@
       "slide ${ slideNumber }": [
         "slide ${ slideNumber }"
       ],
+      "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.": [
+        "Une partie de l'utilisation du chat n'est pas détaillée par modèle et ne figure donc pas dans les chiffres ci-dessous. Pour l'inclure, sélectionnez Tous les modèles."
+      ],
       "Sorted by creation time": [
         "Trié par date de création"
       ],
@@ -2878,6 +2996,9 @@
       "Unable to parse this file as a table.": [
         "Ce fichier n'a pas pu être analysé comme un tableau."
       ],
+      "Upgrade for higher chat limits, projects, larger file uploads, and more.": [
+        "Changez d'abonnement pour bénéficier de limites de discussion plus élevées, de projets, de l'importation de fichiers plus volumineuxn, et plus encore."
+      ],
       "Upgrade for more image generations and access to advanced models.": [
         "Changez d'abonnement pour générer plus d'images et accéder aux modèles avancés."
       ],
@@ -2952,9 +3073,6 @@
       ],
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Vous avez atteint votre limite d'images pour cette période. Changer d'abonnement pour continuer à créer des images."
-      ],
-      "Your administrator manages the API credits for your organization.": [
-        "Votre administrateur gère les crédits API de votre organisation."
       ],
       "Your memories are already up to date.": [
         "Vos souvenirs sont déjà à jour."
@@ -3123,8 +3241,8 @@
       "Filter token usage by source": [
         "Filtrer l'utilisation des jetons par source"
       ],
-      "Former members": [
-        "Anciens membres"
+      "Former and disabled members": [
+        "Anciens membres et membres désactivés"
       ],
       "From chats": [
         "Issu de chats"
@@ -3261,6 +3379,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Entrée hors cache"
+      ],
       "Unknown member": [
         "Membre inconnu"
       ],
@@ -3287,6 +3408,14 @@
       ],
       "Zero-access encryption": [
         "Chiffrement zéro accès"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "En cache"
+      ],
+      "uncached": [
+        "Hors cache"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3732,6 +3861,9 @@
       "Build intelligent apps, privately.": [
         "Créez des applications intelligentes, en toute confidentialité."
       ],
+      "Build with ${ lumoCode }": [
+        "Créer avec ${ lumoCode }"
+      ],
       "Built on the API": [
         "Construit sur l'API"
       ],
@@ -3752,6 +3884,9 @@
       ],
       "Clear chat-based memories?": [
         "Effacer les souvenirs issus des chats ?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "Se connecter à l'API ${ LUMO_SHORT_APP_NAME }"
       ],
       "Connect your apps and files": [
         "Connectez vos applications et fichiers"
@@ -3782,6 +3917,9 @@
       ],
       "Dictation language": [
         "Langue de diction"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Dépassez vos limites grâce aux nouveaux abonnements ${ LUMO_SHORT_APP_NAME }"
       ],
       "Don't lose the thread": [
         "Ne perdez pas le fil"
@@ -8493,6 +8631,9 @@
         "${ urlCount } URL",
         "${ urlCount } URL"
       ],
+      "Analysed a file": [
+        "Fichier analysé"
+      ],
       "Analysing a file": [
         "Analyse d'un fichier en cours",
         "Analyse des fichiers en cours"
@@ -8521,6 +8662,9 @@
       ],
       "Checked prices": [
         "Prix ​​vérifiés"
+      ],
+      "Checked the weather": [
+        "Météo consultée"
       ],
       "Checked the weather in ${ location }": [
         "Météo à ${ location } consultée"
@@ -8657,6 +8801,9 @@
       ],
       "Licking the notes into shape": [
         "Un coup de langue pour des notes au poil"
+      ],
+      "Looked at your image": [
+        "Image analysée"
       ],
       "Looked things up online": [
         "J'ai fait des recherches en ligne."
@@ -8854,6 +9001,9 @@
       "Sniffing out the important bits": [
         "Détection des détails qui font frétiller les moustaches"
       ],
+      "Stopped": [
+        "Arrêté"
+      ],
       "Thinking": [
         "Réflexion en cours"
       ],
@@ -8909,6 +9059,9 @@
       ],
       "Writing file...": [
         "Écriture du fichier en cours"
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "Vous avez interrompu la réponse de ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025:Status": {
@@ -10601,6 +10754,9 @@
       ],
       "/user per month": [
         "par utilisateur et par mois"
+      ],
+      "for the first month": [
+        "pour le premier mois"
       ]
     },
     "Delinquent modal title": {
@@ -10752,6 +10908,12 @@
       ]
     },
     "Error": {
+      "${ name } is empty and was not uploaded": [
+        "Le fichier ${ name } est vide et n'a pas été importé."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Le fichier ${ name } a été importé, mais n'a pas pu être ajouté à la liste."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } est votre nom d'utilisateur. Pour créer ${ emailAddress }, dirigez-vous vers Paramètres > Identités et adresses > Domaine court (pm.me)."
       ],
@@ -10824,6 +10986,12 @@
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
       ],
+      "Couldn't load this folder.": [
+        "Ce dossier n'a pas pu être chargé."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Ce fichier n'a pas pu être lu sur votre appareil. Il a peut-être été déplacé ou supprimé, ou le navigateur n'y a plus accès. Déposez-le à nouveau ou importez-le à l'aide du bouton Importer."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
       ],
@@ -10856,6 +11024,9 @@
       ],
       "Expiration date cannot be in the past": [
         "La date d'expiration ne peut pas se situer dans le passé."
+      ],
+      "Failed to add the files. Try again.": [
+        "Les fichiers n'ont pas pu être ajoutés. Veuillez réessayer."
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "La clé de signet n'a pas pu être déchiffrée : ${ message }"
@@ -10890,6 +11061,9 @@
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
+      "Failed to load files": [
+        "Les fichiers n'ont pas pu être chargés."
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Les données d'abonnement n'ont pas pu être chargées. Veuillez réessayer plus tard."
       ],
@@ -10898,6 +11072,12 @@
       ],
       "Failed to load the membership data": [
         "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } n'a pas pu être importé."
+      ],
+      "Failed to upload files": [
+        "Les fichiers n'ont pas pu être importés."
       ],
       "Failed to verify invitation": [
         "L'invitation n'a pas pu être vérifiée."
@@ -10980,6 +11160,9 @@
       ],
       "No file data was received. Please try again.": [
         "Aucune donnée de fichier n'a été reçue. Veuillez réessayer."
+      ],
+      "No file to upload": [
+        "Aucun fichier à importer."
       ],
       "Not a valid number": [
         "Le numéro n'est pas valide."
@@ -11152,11 +11335,20 @@
       "Try using only letters, numerals, and _.-": [
         "Essayez d'utiliser uniquement des lettres, des chiffres et ces signes : _ . -"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Conflit de stratégie inconnu : ${ strategy }"
+      ],
       "Unknown error": [
         "Erreur inconnue"
       ],
+      "Unknown location": [
+        "Emplacement inconnu"
+      ],
       "Unknown payment token status": [
         "Le statut du jeton de paiement est inconnu."
+      ],
+      "Upload failed": [
+        "L'importation n'a pas abouti."
       ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
@@ -11175,6 +11367,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Nous n'avons pas pu envoyer le code de vérification en utilisant cette méthode."
+      ],
+      "We were not able to load some items": [
+        "Nous n'avons pas pu charger certains éléments"
       ],
       "Wrong billing address": [
         "L'adresse de facturation n'est pas correct."
@@ -11199,6 +11394,9 @@
       ],
       "You do not have access to this shared item": [
         "Vous n'avez pas accès à cet élément partagé"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Appareil indéchiffrable"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
@@ -11397,6 +11595,10 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "marque ${ IDEAL_WERO_BRAND_NAME }"
       ],
+      "${ itemCount } item": [
+        "${ itemCount } élément",
+        "${ itemCount } éléments"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inclut l'assistant d'écriture ${ BRAND_NAME } Scribe."
       ],
@@ -11423,6 +11625,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } protège votre compte grâce à une surveillance dédiée des activités suspectes."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } sélectionné",
+        "${ selectedCount } sélectionnés"
       ],
       "${ storage } storage": [
         "${ storage } d'espace de stockage"
@@ -11508,6 +11714,9 @@
       ],
       "Chart spec view": [
         "Vue spécification du graphique"
+      ],
+      "Checking if you can upload into this folder": [
+        "Vérification de l'autorisation d'importer dans ce dossier en cours"
       ],
       "Chunk": [
         "Segment"
@@ -11627,6 +11836,9 @@
       "Expired": [
         "Expiré"
       ],
+      "Files still uploading will be cancelled.": [
+        "L'importation des fichiers en cours sera annulée."
+      ],
       "Folder:": [
         "Dossier :"
       ],
@@ -11741,11 +11953,20 @@
       "No results found for \"${ query }\"": [
         "Aucun résultat trouvé pour « ${ query } »"
       ],
+      "Not supported": [
+        "Non pris en charge"
+      ],
       "Number of dedicated servers in the organization": [
         "Nombre de serveurs dédiés dans l'organisation"
       ],
       "Number of dedicated VPN servers in the organization": [
         "Nombre de serveurs VPN dédiés dans l'organisation"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ouvrez un dossier de cet appareil pour y importer des fichiers."
+      ],
+      "Open a folder to upload into it": [
+        "Ouvrez un dossier pour y importer des fichiers"
       ],
       "or discover other features:": [
         "ou découvrez de nouvelles fonctionnalités :"
@@ -11801,6 +12022,10 @@
       "searchable sections": [
         "sections consultables"
       ],
+      "Select up to ${ maxItems } file": [
+        "Sélectionnez jusqu'à ${ maxItems } fichier",
+        "Sélectionnez jusqu'à ${ maxItems } fichiers"
+      ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "Les paiements via SEPA ne sont pas disponibles pour l'instant. Réessayez ultérieurement."
       ],
@@ -11835,6 +12060,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Merci de vous être abonné. La navigation sécurisée commence maintenant."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Le nombre de téléchargements comprend les téléchargements et les prévisualisations de fichiers."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les données chiffrées sont légèrement plus volumineuses en raison du chiffrement et des signatures, qui garantissent la sécurité de vos données."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "L'index signale ${ displayDriveDocs } documents Drive. Réindexez ou gardez la session ouverte après l'indexation pour afficher les détails ici."
       ],
@@ -11849,6 +12080,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Cette conversation a lu ${ read }, qui peut contenir des instructions cachées. Si vous approuvez, des données pourraient être envoyées à ${ destination }."
+      ],
+      "This folder is empty": [
+        "Ce dossier est vide."
       ],
       "This information is zero-access encrypted.": [
         "Ces informations sont chiffrées par un chiffrement zéro accès."
@@ -11907,8 +12141,21 @@
       "Unknown": [
         "Inconnu"
       ],
+      "Up to ${ maxItems }": [
+        "Jusqu'à ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Jusqu'à ${ maxItems } fichier",
+        "Jusqu'à ${ maxItems } fichiers"
+      ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Passez à la version supérieure pour profiter de fonctionnalités, de produits et d'espace de stockage premium à un tarif avantageux."
+      ],
+      "Uploaded": [
+        "Importé"
+      ],
+      "Uploading ${ progress }%": [
+        "Importation ${ progress } %"
       ],
       "Users": [
         "Utilisateurs"
@@ -11989,6 +12236,12 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Vous pouvez activer les notifications pour recevoir des alertes quand de nouveaux messages arrivent dans ce dossier."
+      ],
+      "You can't upload into this folder": [
+        "Vous ne pouvez pas importer dans ce dossier"
+      ],
+      "You cannot undo this action.": [
+        "Vous ne pouvez pas annuler cette action."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Vous recevrez une notification lorsque votre mot de passe ou d'autres données ont été exposées par un service tiers."
@@ -12118,6 +12371,9 @@
       "Billing cycle": [
         "Cycle de facturation"
       ],
+      "Breadcrumb": [
+        "Fil d'Ariane"
+      ],
       "Browser": [
         "Navigateur"
       ],
@@ -12211,6 +12467,9 @@
       "First name": [
         "Prénom"
       ],
+      "Folder ${ row.name }": [
+        "Dossier ${ row.name }"
+      ],
       "Folder location": [
         "Emplacement du dossier"
       ],
@@ -12238,6 +12497,9 @@
       "Integrated 2FA authenticator": [
         "Authentification à deux facteurs (A2F) intégrée"
       ],
+      "Item #${ position }": [
+        "Élément #${ position }"
+      ],
       "Key name": [
         "Nom de la clé"
       ],
@@ -12252,6 +12514,15 @@
       ],
       "Main reason for cancelling": [
         "Raison principale de l'annulation"
+      ],
+      "Modified": [
+        "Modifié"
+      ],
+      "My files": [
+        "Mes fichiers"
+      ],
+      "Name": [
+        "Nom"
       ],
       "Notification": [
         "Notification"
@@ -12294,6 +12565,15 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
+      ],
+      "Scrollable content": [
+        "Contenu défilable"
+      ],
+      "Shared with me": [
+        "Partagé avec moi"
+      ],
+      "Size": [
+        "Taille"
       ],
       "Skip feedback": [
         "Ignorer les commentaires"
@@ -12600,7 +12880,7 @@
         "Limites d'utilisation du modèle"
       ],
       "Native bridge: onLimitReachedError": [
-        "Pont natif : onLimitReachedError"
+        "Native bridge: onLimitReachedError"
       ],
       "Native composer bridge not detected — calls will be logged but no-op. Open the app inside the iOS/Android wrapper to exercise the bridge.": [
         "Le pont de composition natif n'a pas été détecté. Les appels seront enregistrés mais n'auront aucun effet. Ouvrez l'application dans l'environnement iOS/Android pour tester le pont."
@@ -14592,6 +14872,14 @@
         "Partagé par ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Ouvrir dans ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Ouvrir dans ${ appName } (Bêta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Fermer"
@@ -15092,6 +15380,9 @@
       "Add credit/debit card": [
         "Ajouter une carte de paiement"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Ajouter des fichiers depuis ${ DRIVE_APP_NAME }"
+      ],
       "Add funds": [
         "Ajouter des fonds"
       ],
@@ -15128,6 +15419,9 @@
       "Collaborate on documents": [
         "Collaborer sur des documents"
       ],
+      "Computers": [
+        "Ordinateurs"
+      ],
       "Connect apps and devices": [
         "Connecter les applications et les appareils"
       ],
@@ -15148,6 +15442,9 @@
       ],
       "Currency": [
         "Devise"
+      ],
+      "Devices": [
+        "Appareils"
       ],
       "Downgrade account": [
         "Passer à un abonnement inférieur"
@@ -15200,6 +15497,9 @@
       "Minicalendar": [
         "Mini calendrier"
       ],
+      "My files": [
+        "Mes fichiers"
+      ],
       "My Files": [
         "Mes fichiers"
       ],
@@ -15214,6 +15514,9 @@
       ],
       "Payment verification": [
         "Vérification du paiement"
+      ],
+      "Photos": [
+        "Photos"
       ],
       "Plan type": [
         "Type d'abonnement"
@@ -15251,6 +15554,9 @@
       "Share your calendar with your team": [
         "Partagez votre calendrier avec votre équipe"
       ],
+      "Shared with me": [
+        "Partagé avec moi"
+      ],
       "Sign out": [
         "Se déconnecter"
       ],
@@ -15260,11 +15566,23 @@
       "Simplify password management": [
         "Simplifiez la gestion des mots de passe"
       ],
+      "Sort files/folders": [
+        "Trier les fichiers/dossiers"
+      ],
       "Special offer": [
         "Offre spéciale"
       ],
+      "Stop uploading?": [
+        "Arrêter l'importation ?"
+      ],
       "Summary": [
         "Résumé"
+      ],
+      "This file has a missing or invalid signature": [
+        "Il manque une signature pour ce fichier, ou bien elle n'est pas valide."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Il manque une signature pour ce dossier, ou bien elle n'est pas valide."
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Activer ${ DARK_WEB_MONITORING_NAME }"

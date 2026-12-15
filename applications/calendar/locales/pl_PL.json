@@ -131,6 +131,9 @@
       "Cancel subscription": [
         "Anuluj subskrypcję"
       ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
       "Cancel trial and pay": [
         "Anuluj wersję próbną i zapłać"
       ],
@@ -758,6 +761,9 @@
       "Resume indexing": [
         "Wznów indeksowanie"
       ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
+      ],
       "Save": [
         "Zapisz"
       ],
@@ -1333,6 +1339,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "bf2023: Title": {
@@ -4057,6 +4068,9 @@
       "You must set a name": [
         "Musisz wpisać nazwę"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
+      ],
       "Your import will not be processed.": [
         "Twój import nie zostanie przetworzony."
       ],
@@ -4642,6 +4656,9 @@
       "Security Center": [
         "Centrum zabezpieczeń"
       ],
+      "Time": [
+        "Czas"
+      ],
       "Username": [
         "Nazwa użytkownika"
       ]
@@ -5137,6 +5154,9 @@
       "${ storage } storage": [
         "${ storage } przestrzeni dyskowej"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
       "${ updated } contact updated successfully.": [
         "Kontakt został zaktualizowany.",
         "Zaktualizowano ${ updated } kontakty.",
@@ -5190,6 +5210,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpieczne połączenie jest niezbędne podczas pracy zdalnej. VPN chroni firmowe dane przed cyfrowymi zagrożeniami i zapewnia prywatność pracy."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Użytkownikiem jest konto skojarzone z nazwą użytkownika, skrzynką pocztową lub osobą"
@@ -6255,6 +6278,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numer wersji został skopiowany do schowka"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -11816,6 +11842,9 @@
       ],
       "Are you sure?": [
         "Czy na pewno?"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ],
       "Auto-deletion is active": [
         "Automatyczne usuwanie jest aktywne"

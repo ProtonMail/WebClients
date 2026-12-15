@@ -1752,12 +1752,6 @@
       "Upgrade to Business": [
         "升級企業版"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "升級以啟用${ PROTON_SENTINEL_NAME }"
-      ],
-      "Upgrade to view all": [
-        "升級以瀏覽全部"
-      ],
       "Upgrade your plan": [
         "升級您的方案"
       ],
@@ -4768,15 +4762,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "電子郵件傳送至 ${ connectedAddressText } 將顯示於 ${ MAIL_APP_NAME }。"
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "啟用${ PROTON_SENTINEL_NAME }以存取此功能"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "啟用詳細記錄${ PROTON_SENTINEL_NAME }以存取此功能"
-      ],
-      "Enable detailed events to access these features": [
-        "啟用行程記錄以存取此功能"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "在您的組織中鼓勵使用雙重身分驗證，以獲得額外的安全保護。"
       ],
@@ -6636,9 +6621,6 @@
       "Failed to update detailed monitoring.": [
         "無法更新詳細監控。"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "檔案太大了。您的標誌必須為 30 KB 或更小。"
-      ],
       "Filter with this name already exists": [
         "已經有一個相同名稱的篩選器"
       ],
@@ -7047,12 +7029,6 @@
       "The email addresses do not match": [
         "電子郵件位址不相符"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "這個檔案太大了，最大為 ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "這個檔案太小了，最小大小為 ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "此資料夾名稱無法使用。請換另一個名稱。"
       ],
@@ -7405,9 +7381,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "請聯絡您的管理員以啟用帳號監控。"
-      ],
-      "Enable account monitor to start loading event.": [
-        "啟用帳號監控工具以開始載入事件。"
       ],
       "Error: ${ errorMessage }": [
         "錯誤：${ errorMessage }"
@@ -8043,9 +8016,6 @@
       ],
       "This will delete all security keys linked to your account.": [
         "此將刪除所有與帳戶關連的安全金鑰。"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "使用實體 U2F 或 FIDO2 金鑰來確保您的身份"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "您已達到最高上限 ${ maxSecurityKeyLength } 的安全金鑰。"
@@ -10904,6 +10874,9 @@
       "No single sign-on": [
         "無單一登入"
       ],
+      "None selected": [
+        "未選取任何項目"
+      ],
       "Not a valid URL": [
         "無效的網址"
       ],
@@ -11113,9 +11086,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "請等待您的變更與伺服器同步。"
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "及${ numOfBreaches }更多"
       ],
       "Plus or Visionary subscription required": [
         "需為 Plus 或 Visionary 訂購授權"
@@ -11708,9 +11678,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "這將會永久刪除與此使者相關聯的資料與所有電郵位址。"
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "這將永久刪除您的帳號以及其一切的資料。您將無法重新啟用此帳號。"
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "此將拒絕嘗試於**${ date }**登入至${ BRAND_NAME }帳號的裝置**${ name }**。"
       ],
@@ -11861,9 +11828,6 @@
       "Unknown app": [
         "不明的應用程式"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "除非您登出您的帳號或更改您的密碼，您的工作階段將保持使用。工作階段閒置 60 天後逾期。"
-      ],
       "Unlock streaming with VPN Plus.": [
         "使用 VPN Plus 解鎖串流。"
       ],
@@ -11899,12 +11863,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "升級以解鎖 ${ monitorLink }。"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "升級您的方案至 ${ firstPlanNames } 或 ${ lastPlanName } 以存取適用於組織的 ${ PROTON_SENTINEL_NAME }。"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "升級您的方案至 ${ firstPlanNames } 或 ${ lastPlanName } 以存取 ${ PROTON_SENTINEL_NAME }。"
       ],
       "Upload picture": [
         "上傳照片"
@@ -11971,9 +11929,6 @@
       ],
       "Verify domain": [
         "驗證網域"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "使用身份驗證應用程式生成基於時間的一次性密碼 (OTP) 來確保您的身份"
       ],
       "Verifying your payment": [
         "正在驗證您的付款"
@@ -17890,12 +17845,6 @@
       "File in PNG or JPEG format": [
         "PNG 或 JPEG 格式檔案"
       ],
-      "File not larger than 30 KB": [
-        "檔案大小不可超過 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "至少 128 像素的正方形圖片"
-      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "當使用者登入我們的網頁應用程式時，他們將會看到您的標誌，而不是 ${ BRAND_NAME } 圖示。"
       ]
@@ -19175,6 +19124,9 @@
       "Outlook": [
         "Outlook"
       ],
+      "Unknown": [
+        "未知"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -20347,11 +20299,6 @@
       ],
       "to be deleted": [
         "將被刪除"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "允許您將 Zoom 視訊會議新增至您的任何行行事曆事件中"
       ]
     },
     "session_recovery:available:action": {
@@ -23168,6 +23115,9 @@
       "Activate your email": [
         "啟用您的電子郵件"
       ],
+      "Activity": [
+        "活動"
+      ],
       "Activity monitor": [
         "活動監控"
       ],
@@ -23465,9 +23415,6 @@
       "Connected emails": [
         "已連線的電子郵件"
       ],
-      "Connection status": [
-        "連線狀態"
-      ],
       "Contact us": [
         "聯絡我們"
       ],
@@ -23653,9 +23600,6 @@
       ],
       "Deny access to user?": [
         "拒絕使用者存取?"
-      ],
-      "Description": [
-        "描述說明"
       ],
       "Desktop": [
         "電腦版應用程式"
@@ -24206,9 +24150,6 @@
       "No events": [
         "沒有活動"
       ],
-      "No events yet": [
-        "目前無事件"
-      ],
       "No need to empty the trash": [
         "不用清空垃圾桶"
       ],
@@ -24470,9 +24411,6 @@
       "Security and compliance": [
         "安全與合規性"
       ],
-      "Security and privacy": [
-        "安全與隱私"
-      ],
       "Security logs": [
         "安全記錄檔"
       ],
@@ -24505,9 +24443,6 @@
       ],
       "Send new invite?": [
         "寄送新邀請?"
-      ],
-      "Service": [
-        "服務"
       ],
       "Session management": [
         "工作階段管理"
@@ -25145,9 +25080,6 @@
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "為「${ labelName }」啟用/停用電腦與行動裝置通知"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "替每項行程詳啟用細行程以記錄IP地址"
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "來自身分提供商(例如 e.g. https://idp.example.com/sso/saml)端點網址"
       ],
@@ -25195,12 +25127,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "此處列出的資訊並非所有使用者的資訊皆已遭外洩。"
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "來源網際網路服務提供商 (ISP)"
-      ],
-      "Origin IP address": [
-        "來源 IP 位址"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "來源 IP 位址和網際網路服務供應商 (ISP)"

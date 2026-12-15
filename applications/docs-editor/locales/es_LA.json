@@ -441,6 +441,12 @@
       "Comments": [
         "Comentarios"
       ],
+      "Copied by ${ name }": [
+        "Copiado por ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copiado de otro documento. Solo quien lo copió garantiza su autoría y fecha."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Más cómodo para la vista por la noche. Actívelo en el menú del documento, en Tema."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Resaltar"
       ],
+      "Importing document…": [
+        "Importando el documento…"
+      ],
       "Importing Excel file...": [
         "Importando archivo de Excel..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Cargando"
+      ],
+      "Loading document…": [
+        "Cargando el documento…"
       ],
       "Loading emoji…": [
         "Cargando emoji…"
@@ -637,6 +649,9 @@
       ],
       "Resize outline": [
         "Redimensionar contorno"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ],
       "Search emoji": [
         "Buscar emoji"
@@ -1389,6 +1404,20 @@
         "derecha"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Ordenar filtro por columna"
+      ],
+      "Sort table by column": [
+        "Ordenar tabla por columna"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Aplicar"
@@ -1616,6 +1645,9 @@
       "Remove filter": [
         "Eliminar filtro"
       ],
+      "Sort range": [
+        "Ordenar rango"
+      ],
       "Sort sheet": [
         "Ordenar hoja"
       ],
@@ -1632,6 +1664,9 @@
       ],
       "column ${ columnLetter }": [
         "columna ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Ordenar rango por"
       ],
       "Sort sheet by": [
         "Ordenar hoja por"
@@ -2220,6 +2255,9 @@
       ],
       "Paste": [
         "Pegar"
+      ],
+      "Resize filter menu": [
+        "Cambiar tamaño del menú de filtros"
       ],
       "Select all": [
         "Seleccionar todo"

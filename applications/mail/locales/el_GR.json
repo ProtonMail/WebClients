@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Χρησιμοποιήστε το ποντίκι σας για να αλλάξετε το μέγεθος της προβολής. Εάν χρησιμοποιείτε το πληκτρολόγιό σας, μπορείτε να χρησιμοποιήσετε τα πλήκτρα αριστερού και δεξιού βέλους για να αλλάξετε το μέγεθος."
       ],
-      "Use “${ label }” setting": [
-        "Χρησιμοποιήστε τη ρύθμιση “${ label }”"
-      ],
       "Verify": [
         "Επαλήθευση"
       ],
@@ -2404,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Τα διπλότυπα από προηγούμενες εισαγωγές θα παραλειφθούν. Μπορείτε να αναιρέσετε την ενέργεια ή να εισαγάγετε παλαιότερα μηνύματα ηλεκτρονικού ταχυδρομείου μέσω των ρυθμίσεων του Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Τα πιο πρόσφατα ηλεκτρονικά μηνύματά σας θα εισαχθούν πρώτα. Τα ηλεκτρονικά μηνύματα που έχετε ήδη εισαγάγει δε θα αντιγραφούν ξανά."
       ]
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/χρήστη ανά μήνα"
+      ],
+      "for the first month": [
+        "για τον πρώτο μήνα"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Αποκλείστε την ικανότητα της Google να δημιουργήσει το προφίλ σας. Το Gmail δεν μπορεί να δει τι κάνετε στο ${ MAIL_APP_NAME }"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Ρυθμίστε πρώτα αυτό για να ενεργοποιήσετε τον οργανισμό σας και να προσαρμόσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Λάβετε ειδοποίηση εάν ο κωδικός πρόσβασής σας ή άλλα δεδομένα διαρρεύσουν από υπηρεσία τρίων."
       ],
+      "Google can't profile you here": [
+        "Η Google δεν μπορεί να δημιουργήσει προφίλ για εσάς εδώ"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Βοηθήστε την ομάδα σας να αποθηκεύει με ασφάλεια κωδικούς πρόσβασης σε ευαίσθητες επιχειρηματικές και πελατειακές πληροφορίες."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Νέα μηνύματα από ${ senderEmailAddress } δεν θα αποσταλούν και θα διαγραφούν οριστικά."
       ],
+      "No ads, no trackers": [
+        "Χωρίς διαφημίσεις, χωρίς ιχνηλάτες"
+      ],
       "No ads. No trackers": [
         "Χωρίς διαφημίσεις. Χωρίς ιχνηλάτες"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Διαβάστε, απαντήστε και μείνετε ενημερωμένοι στο Gmail μέσα από το ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Λάβετε νέα μηνύματα Gmail στο ${ MAIL_APP_NAME }. Τα παλιά σας ηλεκτρονικά μηνύματα παραμένουν στο Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Κάντε δεξί κλικ σε ένα email και επιλέξτε \"Μετακίνηση σε\" ή σύρετέ το και αποθέστε το σε άλλη κατηγορία. Παρόμοια μηνύματα θα ταξινομούνται αυτόματα εκεί στο μέλλον."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Οι μέθοδοι ανάκτησης του λογαριασμού και των δεδομένων σας έχουν οριστεί."
+      ],
+      "Your emails come with you": [
+        "Τα μηνύματα ηλεκτρονικού ταχυδρομείου σας έρχονται μαζί σας"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο ${ newUserStorageText } από τα πιο πρόσφατα μηνύματά σας στο Gmail"
@@ -10634,6 +10653,12 @@
       "Confirm password": [
         "Επιβεβαίωση κωδικού πρόσβασης"
       ],
+      "Connect and import": [
+        "Σύνδεση και εισαγωγή"
+      ],
+      "Connect only": [
+        "Σύνδεση μόνο"
+      ],
       "Contacts": [
         "Επαφές"
       ],
@@ -10832,6 +10857,9 @@
       "Forwards to": [
         "Προώθηση σε"
       ],
+      "Free trial": [
+        "Δωρεάν δοκιμή"
+      ],
       "Frequency": [
         "Συχνότητα"
       ],
@@ -10963,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
+      "Limited-time offer": [
+        "Προσφορά περιορισμένου χρόνου"
       ],
       "Location": [
         "Τοποθεσία"
@@ -11218,6 +11249,9 @@
       ],
       "Row": [
         "Γραμμή"
+      ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
       ],
       "Search in": [
         "Αναζήτηση σε"
@@ -11490,14 +11524,6 @@
       ],
       "To": [
         "Έως"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Στήλη"
-      ],
-      "Row": [
-        "Σειρά"
       ]
     },
     "Label, credit card": {
@@ -13542,9 +13568,6 @@
       "Choose up to three": [
         "Επίλεξε έως τρία"
       ],
-      "Choose your inbox layout": [
-        "Επιλογή διάταξης εισερχομένων"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Διαγράψτε τα διαγραμμένα και ανεπιθύμητα μηνύματα ηλεκτρονικού ταχυδρομείου μετά από 30 ημέρες."
       ],
@@ -13688,9 +13711,6 @@
       ],
       "You are all set!": [
         "Είστε έτοιμοι!"
-      ],
-      "You can change this anytime in settings.": [
-        "Μπορείτε να το αλλάξετε αυτό οποιαδήποτε στιγμή στις ρυθμίσεις."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Ο τομέας ${ domain } και η ${ subscriptionName } συνδρομή σας είναι έτοιμα για χρήση."
@@ -16167,9 +16187,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "Το \"${ name }\" αποθηκεύτηκε στο ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } συνομιλία διαγράφηκε",
         "${ count } συνομιλίες διαγράφηκαν"

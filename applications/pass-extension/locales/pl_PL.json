@@ -673,6 +673,9 @@
       "Set access level": [
         "Ustaw uprawnienia"
       ],
+      "Set expiration time": [
+        "Ustaw czas wygaśnięcia"
+      ],
       "Set extra password": [
         "Ustaw dodatkowe hasło"
       ],
@@ -2154,9 +2157,6 @@
       ],
       "Expires in": [
         "Wygasa za"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Wygasa za ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "Wygasa dnia ${ formattedDate }"
@@ -4220,6 +4220,9 @@
       "Tier/Status": [
         "Poziom / status"
       ],
+      "Time": [
+        "Czas"
+      ],
       "Title": [
         "Tytuł"
       ],
@@ -4894,6 +4897,46 @@
         "Jasny"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } godz.",
+        "${ hours } godz.",
+        "${ hours } godz.",
+        "${ hours } godz."
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 godz.",
+        "${ hoursInt },5 godz.",
+        "${ hoursInt },5 godz.",
+        "${ hoursInt },5 godz."
+      ],
+      "${ minutes } min": [
+        "${ minutes } minuta",
+        "${ minutes } minuty",
+        "${ minutes } minut",
+        "${ minutes } minuty"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } godzina",
+        "${ hours } godziny",
+        "${ hours } godzin",
+        "${ hours } godziny"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 godziny",
+        "${ hoursInt },5 godziny",
+        "${ hoursInt },5 godziny",
+        "${ hoursInt },5 godziny"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuta",
+        "${ minutes } minuty",
+        "${ minutes } minut",
+        "${ minutes } minuty"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "Adresy ${ BRAND_NAME }"
@@ -5335,9 +5378,6 @@
       ],
       "Select the default domain for aliases": [
         "Wybierz domyślną domenę dla aliasów"
-      ],
-      "Set access level": [
-        "Ustaw uprawnienia"
       ],
       "Set extra password": [
         "Ustaw dodatkowe hasło"

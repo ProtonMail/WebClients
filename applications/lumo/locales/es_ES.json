@@ -84,6 +84,9 @@
       "Clean up orphaned documents": [
         "Limpiar documentos huérfanos"
       ],
+      "Clear": [
+        "Borrar"
+      ],
       "Clear canvas": [
         "Limpiar lienzo"
       ],
@@ -265,6 +268,9 @@
       "More info: ${ safeTitle }": [
         "Más información: ${ safeTitle }"
       ],
+      "More options": [
+        "Más opciones"
+      ],
       "More options for accounts": [
         "Más opciones para las cuentas"
       ],
@@ -279,6 +285,9 @@
       ],
       "OK": [
         "Aceptar"
+      ],
+      "Open": [
+        "Abierto"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Abrir la configuración de ${ CALENDAR_APP_NAME }"
@@ -330,6 +339,9 @@
       ],
       "Remove": [
         "Eliminar"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
       ],
       "Remove gift code": [
         "Eliminar el código de regalo"
@@ -450,6 +462,9 @@
       ],
       "Upgrade now": [
         "Cambiar de plan"
+      ],
+      "Upload": [
+        "Cargar"
       ],
       "Upload and share files": [
         "Cargar y compartir archivos"
@@ -724,6 +739,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema con la consola de administración"
       ],
       "Application problem": [
         "Problema con la aplicación"
@@ -1054,6 +1072,9 @@
       "I like this response": [
         "Me gusta esta respuesta"
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "Instalar Código ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Keep current memories": [
         "Conservar los recuerdos actuales"
       ],
@@ -1125,6 +1146,9 @@
       ],
       "Save settings": [
         "Guardar ajustes"
+      ],
+      "See plans": [
+        "Ver planes"
       ],
       "Select all": [
         "Seleccionar todo"
@@ -1220,8 +1244,8 @@
       "View authentication": [
         "Ver autenticación"
       ],
-      "View my usage": [
-        "Ver mi uso"
+      "View usage": [
+        "Ver uso"
       ],
       "Web search": [
         "Búsqueda web"
@@ -1505,6 +1529,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Haz preguntas, explora ideas y saca adelante tus tareas. Tus conversaciones siguen siendo privadas, incluso para nosotros."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Básico para conversaciones cotidianas. Plus para ser más productivo. Ultra para codificación y construcción, con acceso API incluido."
+      ],
       "Choose the language you speak when using dictation.": [
         "Elige el idioma que hablas al usar el dictado."
       ],
@@ -1564,6 +1591,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Modelo ligero para tareas cotidianas"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Conozca ${ lumoCode }, nuestro agente de programación de código abierto. Construya funcionalidades, corrija errores y revise cambios sin que su código sea utilizado para entrenar IA."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "Los recuerdos se almacenan cifrados, solo tú puedes acceder a ellos."
@@ -1633,6 +1663,9 @@
       ],
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Si desactivas la memoria, se eliminarán permanentemente los ${ memories.length } recuerdos guardados. Podrás volver a activar la memoria más tarde, pero los recuerdos eliminados no se podrán recuperar."
+      ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "Utilice la API ${ LUMO_SHORT_APP_NAME } con herramientas compatibles, automatice tareas o construya algo propio. Sus solicitudes nunca se usan para entrenar modelos."
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "Lo que ${ LUMO_SHORT_APP_NAME } puede consultar al responder. Cada proyecto puede modificar estos ajustes para sus propios chats."
@@ -1801,6 +1834,9 @@
       "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
         "El importe de la recarga debe ser una cantidad entera comprendida entre ${ formattedMinAmount } y ${ formattedMaxAmount }."
       ],
+      "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for higher chat limits, extended history, access to advanced AI models, and more.": [
+        "Ascienda a ${ LUMO_SHORT_APP_NAME } Plus para tener límites mayores en sus conversaciones, históricos más amplios, acceso a modelos avanzados de IA y más."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited chats, extended history, access to advanced AI models, and more.": [
         "Contrata ${ LUMO_SHORT_APP_NAME } Plus para chats ilimitados, historial extendido, acceso a modelos avanzados de IA y mucho más."
       ],
@@ -1809,6 +1845,9 @@
       ],
       "You've reached a usage limit. Please try again later.": [
         "Has alcanzado un límite de uso. Inténtalo de nuevo más tarde."
+      ],
+      "You've reached your limit for now. Try again later.": [
+        "Por ahora ha alcanzado su límite. Inténtelo más tarde."
       ],
       "Your chats can't be saved right now. Anything you write will be lost if you reload the page.": [
         "Ahora mismo no se pueden guardar tus chats. Lo que escribas se perderá si recargas la página."
@@ -1871,6 +1910,21 @@
       "Sign up for free to work with larger files.": [
         "Regístrate gratis para trabajar con archivos más grandes."
       ],
+      "Switch to ${ canSwitchTo } or try again later.": [
+        "Cambie ${ canSwitchTo } o inténtelo más tarde."
+      ],
+      "Switch to ${ canSwitchTo }, try again later, or talk to your admin about a higher plan.": [
+        "Cambie a ${ canSwitchTo }, inténtelo más tarde, o hable con su administrador acerca de un mejor plan."
+      ],
+      "Talk to your admin about a higher plan.": [
+        "Hable con su administrador sobre un mejor plan."
+      ],
+      "Try again later, or talk to your admin about a higher plan.": [
+        "Intente más tarde o hable con su administrador acerca de un mejor plan."
+      ],
+      "Try again later.": [
+        "Intente más tarde."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Actualiza a ${ LUMO_SHORT_APP_NAME } Plus para trabajar con archivos grandes."
       ],
@@ -1882,6 +1936,9 @@
       ],
       "We've switched you to ${ selectedModelLabel }, which is still available. ${ fallbackUpsellMessage }": [
         "Te hemos cambiado a ${ selectedModelLabel }, que sigue disponible. ${ fallbackUpsellMessage }"
+      ],
+      "We've switched you to ${ switchedTo }, which is still available.": [
+        "Lo hemos cambiado a ${ switchedTo }, que aún está disponible."
       ],
       "You've sent too many requests in a short time. Wait a moment and try again.": [
         "Has enviado demasiadas solicitudes en poco tiempo. Espera un momento e inténtalo de nuevo."
@@ -1932,6 +1989,9 @@
       ],
       "You've reached your Apertus 1.5 limit": [
         "Has alcanzado tu límite de Apertus 1.5"
+      ],
+      "You've reached your limit for now": [
+        "Por ahora ha alcanzado su límite"
       ]
     },
     "collider_2025: Failure": {
@@ -2037,11 +2097,17 @@
       "Budget skill": [
         "Habilidad de presupuesto"
       ],
+      "build a live dashboard": [
+        "Construya un panel de control en directo"
+      ],
       "Dinner": [
         "Cena"
       ],
       "Email check": [
         "Revisión de correo"
+      ],
+      "Explain quantum entanglement.": [
+        "Explica el enlazamiento cuántico"
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Vuelo AF 178 · París → Ciudad de México"
@@ -2112,6 +2178,9 @@
       ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "\"${ fileName }\" tiene varias hojas. Selecciona las hojas que incluir en el contexto de la conversación."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "«${ tokenToDelete.Name }» dejará de funcionar inmediatamente. Esta acción no se puede deshacer."
       ],
       "${ calculatedCount } number was calculated from your material.": [
         "${ calculatedCount } número se calculó a partir de tu material.",
@@ -2201,6 +2270,10 @@
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
         "Un flujo de trabajo que carga una carpeta de archivos PDF, extrae texto, le pide a ${ LUMO_SHORT_APP_NAME } que resuma cada archivo y escribe un resumen en Markdown por documento."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Queda aproximadamente ${ estimatedDays } día con el uso actual",
+        "Quedan aproximadamente ${ estimatedDays } días con el uso actual"
+      ],
       "Access ${ DRIVE_APP_NAME }": [
         "Acceder a ${ DRIVE_APP_NAME }"
       ],
@@ -2237,8 +2310,17 @@
       "All files in this chat": [
         "Todos los archivos de este chat"
       ],
+      "API access": [
+        "Acceso API"
+      ],
       "API calls": [
         "Llamadas a la API"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "Los créditos de la API son manejados por la persona que paga por su plan en la organización."
+      ],
+      "API key creation is turned off for your organization.": [
+        "La creación de claves de API está desactivada para tu organización."
       ],
       "API key management is not available for your account at the moment.": [
         "La administración de claves de API no está disponible para tu cuenta en este momento."
@@ -2251,6 +2333,9 @@
       ],
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
         "Pide al administrador de tu organización que asigne una licencia de ${ LUMO_SHORT_APP_NAME } a tu cuenta para usar la API."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Pide al administrador de tu organización que te asigne una licencia de ${ LUMO_SHORT_APP_NAME } para crear claves de API."
       ],
       "Ask your organization's admin to assign you a seat.": [
         "Consulte con el administrador de su organización para asignarle un lugar."
@@ -2330,8 +2415,14 @@
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "Las herramientas personalizadas son funciones de tu propio código, descritas en el formato de función de OpenAI ${ functionTool }. Puedes combinarlas con herramientas del lado del servidor en una misma solicitud."
       ],
+      "Daily usage by source and token type": [
+        "Uso diario por origen y tipo de token"
+      ],
       "Data needed: ${ missing }": [
         "Datos necesarios: ${ missing }"
+      ],
+      "Days are in UTC.": [
+        "Los días se muestran en UTC."
       ],
       "Describe a workflow in plain language and get a graph plus runnable code. Sign in to use this feature.": [
         "Describe un flujo de trabajo con un lenguaje sencillo y obtén un gráfico además de código ejecutable. Inicia sesión para usar esta función."
@@ -2380,6 +2471,15 @@
       ],
       "Excluded": [
         "Excluido"
+      ],
+      "Expired ${ date }": [
+        "Caducó el ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Caduca el ${ date }"
+      ],
+      "Expires today": [
+        "Caduca hoy"
       ],
       "Expires tomorrow": [
         "Caduca mañana"
@@ -2450,9 +2550,6 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "En el código generado, usa Authorization: Bearer, model \"auto\", stream: true y un análisis seguro de nulos de choices[].delta (delta puede ser null; solo añade el contenido de texto)."
       ],
-      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Inactiva. No puede utilizar la API ${ LUMO_APP_NAME }."
-      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Ingesta el mensaje de un cliente, clasifica la urgencia y el tema con ${ LUMO_SHORT_APP_NAME }, bifurca según si requiere escalación y, a continuación, redacta un borrador de respuesta o derívalo a un agente humano."
       ],
@@ -2464,6 +2561,9 @@
       ],
       "Last 30 days": [
         "Últimos 30 días"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "menos de ${ formattedMinimum } créditos"
       ],
       "Less than one day left at current usage": [
         "Menos de un día restante con el uso actual"
@@ -2513,6 +2613,12 @@
       "Monitor your API balance, tokens, and spending controls.": [
         "Supervisa tu saldo de API, tus tokens y los controles de gasto."
       ],
+      "Monitor your API token usage.": [
+        "Supervisa el uso de tokens de la API."
+      ],
+      "Monitor your API usage.": [
+        "Supervisa el uso de la API."
+      ],
       "Monitor your balance, usage, spending controls, and access.": [
         "Supervisa tu saldo, tu uso, los controles de gasto y el acceso."
       ],
@@ -2521,6 +2627,15 @@
       ],
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Límite de gasto mensual: ${ formattedSpent } de ${ formattedLimit } comprados automáticamente (${ limitSpentPercent }%)"
+      ],
+      "More image generations": [
+        "Más generación de imágenes"
+      ],
+      "More Max model usage": [
+        "Más utilización del modelo Max"
+      ],
+      "More room for skills and projects": [
+        "Más espacio para habilidades y proyectos"
       ],
       "More than a year left at current usage": [
         "Queda más de un año con el uso actual"
@@ -2543,8 +2658,8 @@
       "No files or creations yet": [
         "Todavía no hay archivos ni creaciones"
       ],
-      "No longer in the organization": [
-        "Ya no pertenece a la organización"
+      "No longer active in the organization": [
+        "Ya no está activo en la organización"
       ],
       "No members match your search.": [
         "Ningún miembro coincide con tu búsqueda."
@@ -2732,6 +2847,9 @@
       "slide ${ slideNumber }": [
         "diapositiva ${ slideNumber }"
       ],
+      "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.": [
+        "Parte del uso del chat no se desglosa por modelo, así que no se incluye en las cifras de abajo. Selecciona «Todos los modelos» para incluirlo."
+      ],
       "Sorted by creation time": [
         "Ordenado por fecha de creación"
       ],
@@ -2837,6 +2955,9 @@
       "Unable to parse this file as a table.": [
         "No se puede analizar este archivo como una tabla."
       ],
+      "Upgrade for higher chat limits, projects, larger file uploads, and more.": [
+        "Ascienda para tener límites más altos de conversaciones, cargas de archivos más grandes y más."
+      ],
       "Upgrade for more image generations and access to advanced models.": [
         "Mejora para obtener más generaciones de imágenes y acceder a modelos avanzados."
       ],
@@ -2912,9 +3033,6 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Has llegado al límite de imágenes de este periodo. Mejora tu plan para seguir creando imágenes."
       ],
-      "Your administrator manages the API credits for your organization.": [
-        "Tu administrador gestiona los créditos de API de tu organización."
-      ],
       "Your memories are already up to date.": [
         "Tus recuerdos ya están actualizados."
       ],
@@ -2926,6 +3044,9 @@
       ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Tu organización no ha permitido el acceso a la API para tu cuenta. Contacta con el administrador de tu organización para solicitar acceso."
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Tu organización ha desactivado la creación de claves de API. Ponte en contacto con tu administrador."
       ],
       "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
         "El plan de su organización no incluye ${ LUMO_SHORT_APP_NAME }"
@@ -3079,8 +3200,8 @@
       "Filter token usage by source": [
         "Filtro de uso de token por fuente"
       ],
-      "Former members": [
-        "Miembros anteriores"
+      "Former and disabled members": [
+        "Antiguos miembros y miembros desactivados"
       ],
       "From chats": [
         "Desde los chats"
@@ -3217,6 +3338,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Entrada sin caché"
+      ],
       "Unknown member": [
         "Miembro desconocido"
       ],
@@ -3243,6 +3367,14 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "en caché"
+      ],
+      "uncached": [
+        "sin caché"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3652,6 +3784,9 @@
       "API overview": [
         "Resumen de la API"
       ],
+      "API usage": [
+        "Uso de la API"
+      ],
       "API usage & balance": [
         "Uso y saldo de la API"
       ],
@@ -3685,6 +3820,9 @@
       "Build intelligent apps, privately.": [
         "Crea aplicaciones inteligentes y privadas."
       ],
+      "Build with ${ lumoCode }": [
+        "Construir con ${ lumoCode }"
+      ],
       "Built on the API": [
         "Creado con la API"
       ],
@@ -3705,6 +3843,9 @@
       ],
       "Clear chat-based memories?": [
         "¿Borrar los recuerdos basados en chats?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "Conectarse a la API ${ LUMO_SHORT_APP_NAME }"
       ],
       "Connect your apps and files": [
         "Conecta tus aplicaciones y archivos"
@@ -3730,8 +3871,14 @@
       "Delete all data": [
         "Eliminar todos los datos"
       ],
+      "Delete API key?": [
+        "¿Eliminar la clave de API?"
+      ],
       "Dictation language": [
         "Idioma del dictado"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Haga más con los nuevos planes ${ LUMO_SHORT_APP_NAME }"
       ],
       "Don't lose the thread": [
         "No pierdas el hilo"
@@ -8804,6 +8951,9 @@
       "Sniffing out the important bits": [
         "Olfateando los datos importantes"
       ],
+      "Stopped": [
+        "Detenido"
+      ],
       "Thinking": [
         "Pensando"
       ],
@@ -8859,6 +9009,9 @@
       ],
       "Writing file...": [
         "Escribiendo archivo..."
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "Usted detuvo la respuesta de ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025:Status": {
@@ -10551,6 +10704,9 @@
       ],
       "/user per month": [
         "/usuario por mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Delinquent modal title": {
@@ -10774,6 +10930,9 @@
       "Could not unlock this item": [
         "No se ha podido desbloquear este elemento"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No se ha podido leer este archivo de tu dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Arrástralo de nuevo o cárgalo con el botón Cargar."
+      ],
       "Creating documents in non-folders is not allowed": [
         "No se permite crear documentos en elementos que no son carpetas"
       ],
@@ -10794,6 +10953,9 @@
       ],
       "Enter 6 digits": [
         "Introduce 6 dígitos."
+      ],
+      "Enter a whole number": [
+        "Introduce un número entero"
       ],
       "Enter your username without the domain (@example.com)": [
         "Introduce tu nombre de usuario sin el dominio (@ejemplo.com)"
@@ -10927,6 +11089,9 @@
       ],
       "No file data was received. Please try again.": [
         "No se han recibido datos del archivo. Inténtalo de nuevo."
+      ],
+      "No file to upload": [
+        "No hay ningún archivo para cargar"
       ],
       "Not a valid number": [
         "No es un número válido."
@@ -11099,11 +11264,20 @@
       "Try using only letters, numerals, and _.-": [
         "Utiliza solo letras, números y _.-"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estrategia de conflicto desconocida: ${ strategy }"
+      ],
       "Unknown error": [
         "Error desconocido"
       ],
+      "Unknown location": [
+        "Ubicación desconocida"
+      ],
       "Unknown payment token status": [
         "Estado del token de pago desconocido"
+      ],
+      "Upload failed": [
+        "Error al cargar"
       ],
       "Username must begin with a letter or digit": [
         "El nombre de usuario debe comenzar con una letra o un número."
@@ -11122,6 +11296,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "No hemos podido enviar un código de verificación con este método."
+      ],
+      "We were not able to load some items": [
+        "No pudimos cargar algunos elementos"
       ],
       "Wrong billing address": [
         "Dirección de facturación incorrecta"
@@ -11146,6 +11323,9 @@
       ],
       "You do not have access to this shared item": [
         "No tienes acceso a este elemento compartido"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indescifrable"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
@@ -11370,6 +11550,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } protege tu cuenta con monitoreo dedicado de actividades sospechosas."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionado",
+        "${ selectedCount } seleccionados"
       ],
       "${ storage } storage": [
         "${ storage } de almacenamiento"
@@ -11782,6 +11966,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Gracias por suscribirte. La navegación segura comienza ahora."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recuento de descargas incluye las descargas reales y las instancias en las que se obtiene una vista previa de los archivos."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "El tamaño de los datos cifrados es ligeramente mayor debido al espacio adicional necesario para cifrado y firmas, los cuales aseguran la seguridad de tus datos."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "El índice informa de ${ displayDriveDocs } documentos de Drive. Vuelve a indexar o mantén la sesión abierta después de indexar para ver los detalles aquí."
       ],
@@ -11796,6 +11986,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Esta conversación ha leído ${ read }, que puede contener instrucciones ocultas. Si lo apruebas, los datos podrían enviarse a ${ destination }."
+      ],
+      "This folder is empty": [
+        "Esta carpeta está vacía."
       ],
       "This information is zero-access encrypted.": [
         "Esta información está cifrada con acceso cero."
@@ -11856,6 +12049,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Pasa a un plan superior ahora para obtener funciones premium, productos y almacenamiento a un precio especial."
+      ],
+      "Uploaded": [
+        "Cargado"
       ],
       "Users": [
         "Usuarios"
@@ -11936,6 +12132,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puedes activar las notificaciones para recibir alertas cuando lleguen mensajes de correo electrónico nuevos a esta carpeta."
+      ],
+      "You cannot undo this action.": [
+        "No se puede deshacer esta acción."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Recibe notificaciones si tu contraseña u otro dato fue filtrado desde un servicio de terceros."
@@ -12185,6 +12384,9 @@
       "Integrated 2FA authenticator": [
         "Autenticador de 2FA integrado"
       ],
+      "Item #${ position }": [
+        "Elemento #${ position }"
+      ],
       "Key name": [
         "Nombre de la clave"
       ],
@@ -12199,6 +12401,15 @@
       ],
       "Main reason for cancelling": [
         "Motivo principal de la cancelación"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Name": [
+        "Nombre"
       ],
       "Notification": [
         "Notificación"
@@ -12241,6 +12452,15 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
+      ],
+      "Scrollable content": [
+        "Contenido desplegable"
+      ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
+      "Size": [
+        "Tamaño"
       ],
       "Skip feedback": [
         "Omitir comentarios"
@@ -12524,6 +12744,9 @@
       ],
       "Locked": [
         "Bloqueado"
+      ],
+      "Low balance (4 credits)": [
+        "Saldo bajo (4 créditos)"
       ],
       "max": [
         "máx."
@@ -14536,6 +14759,14 @@
         "Compartido por ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Abrir en ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir en ${ appName } (Beta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Cerrar"
@@ -15072,6 +15303,9 @@
       "Collaborate on documents": [
         "Colabora en documentos"
       ],
+      "Computers": [
+        "Ordenadores"
+      ],
       "Connect apps and devices": [
         "Conectar aplicaciones y dispositivos"
       ],
@@ -15092,6 +15326,9 @@
       ],
       "Currency": [
         "Moneda"
+      ],
+      "Devices": [
+        "Dispositivos"
       ],
       "Downgrade account": [
         "Pasar a un plan inferior"
@@ -15144,6 +15381,9 @@
       "Minicalendar": [
         "Minicalendario"
       ],
+      "My files": [
+        "Mis archivos"
+      ],
       "My Files": [
         "Mis archivos"
       ],
@@ -15158,6 +15398,9 @@
       ],
       "Payment verification": [
         "Verificación del pago"
+      ],
+      "Photos": [
+        "Fotos"
       ],
       "Plan type": [
         "Tipo de plan"
@@ -15195,6 +15438,9 @@
       "Share your calendar with your team": [
         "Comparte tu calendario con tu equipo"
       ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
       "Sign out": [
         "Cerrar sesión"
       ],
@@ -15203,6 +15449,9 @@
       ],
       "Simplify password management": [
         "Simplifica la gestión de contraseñas"
+      ],
+      "Sort files/folders": [
+        "Ordenar archivos/carpetas"
       ],
       "Special offer": [
         "Oferta especial"

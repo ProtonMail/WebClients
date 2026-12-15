@@ -1832,12 +1832,6 @@
       "Upgrade to Business": [
         "ビジネスへのアップグレード"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "アップグレードして ${ PROTON_SENTINEL_NAME } を有効にしてください"
-      ],
-      "Upgrade to view all": [
-        "すべて表示するにはアップグレードしてください"
-      ],
       "Upgrade your plan": [
         "プランをアップグレード"
       ],
@@ -4671,6 +4665,9 @@
       ],
       "/user per month": [
         "/ 毎月 (1 ユーザーあたり)"
+      ],
+      "for the first month": [
+        "最初の1か月間"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4902,15 +4899,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "${ connectedAddressText }宛てに送信されたメールが${ MAIL_APP_NAME }に表示されるようになります。"
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "これらの機能にアクセスするには ${ PROTON_SENTINEL_NAME } を有効にしてください"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "これらの機能にアクセスするには、詳細イベントと ${ PROTON_SENTINEL_NAME } を有効にしてください"
-      ],
-      "Enable detailed events to access these features": [
-        "それらの機能にアクセスするために予定の詳細を有効にする"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "セキュリティを強化するために、組織内で2要素認証の使用を推奨します。"
@@ -6849,8 +6837,8 @@
       "File has no revision": [
         "ファイルに修正はありません"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "ファイルが大きすぎます。ロゴは 30 KB 以下である必要があります。"
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "ファイルが大きすぎます。ロゴは10 MB以下にしてください。"
       ],
       "Filter with this name already exists": [
         "この名前のフィルターが既に存在します"
@@ -7308,12 +7296,6 @@
       "The email addresses do not match": [
         "メールアドレスが一致しません"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "ファイルが大きすぎます。最大サイズは ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS } です"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "ファイルが小さすぎます。最小サイズは ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS } です"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "このフォルダー名は無効です。別の名前を選択してください。"
       ],
@@ -7735,9 +7717,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "管理者様にアカウントモニターを有効にするよう依頼してください。"
-      ],
-      "Enable account monitor to start loading event.": [
-        "予定の読み込みを開始するには、アカウントモニターを有効にしてください。"
       ],
       "Error: ${ errorMessage }": [
         "エラー: ${ errorMessage }"
@@ -8397,9 +8376,6 @@
       ],
       "Touch your security key to continue.": [
         "続行するにはセキュリティキーにタッチしてください。"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "物理的な U2F または FIDO2 セキュリティキーで認証します"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "セキュリティキーの最大数である ${ maxSecurityKeyLength } に達しました。"
@@ -9588,6 +9564,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } の有効期限は本日です。"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } は新規アカウントでのみ利用できます。"
       ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "組織向け${ PROTON_SENTINEL_NAME } は、高度な AI システムとスペシャリストを活用した高度なアカウント保護プログラムで、お客様の組織を悪者やセキュリティの脅威から保護するために 24 時間体制で稼働しています。"
@@ -11380,6 +11359,9 @@
       "No single sign-on": [
         "シングルサインオンなし"
       ],
+      "None selected": [
+        "選択なし"
+      ],
       "Not a valid URL": [
         "有効な URL ではありません"
       ],
@@ -11601,9 +11583,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "変更がサーバーで同期されるまでお待ちください。"
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "さらに ${ numOfBreaches } 件以上"
       ],
       "Plus or Visionary subscription required": [
         "PLUS または VISIONARY プランが必要です"
@@ -12235,9 +12214,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "データとこのユーザーに関連付けられているすべてのメールアドレスが永久的に削除されます。"
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "この操作により、アカウントとすべてのデータが完全に削除されます。削除後に、このアカウントを再度有効化することはできません。"
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "この操作により、**${ date } **にあなたの ${ BRAND_NAME } アカウントにサインインしようとしたデバイス **${ name }** が拒否されます。"
       ],
@@ -12415,9 +12391,6 @@
       "Unknown app": [
         "不明なアプリ"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "アカウントからサインアウトするか、パスワードを変更しない限り、セッションはアクティブなままです。セッションは非アクティブになってから 60 日後に期限切れになります。"
-      ],
       "Unlock streaming with VPN Plus.": [
         "VPN Plusでストリーミングのロックを解除。"
       ],
@@ -12456,12 +12429,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "${ monitorLink }をアンロックするには、アップグレードしてください。"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "組織向けの${ PROTON_SENTINEL_NAME }にアクセスするには、${ firstPlanNames }または${ lastPlanName }にアップグレードしてください。"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "${ PROTON_SENTINEL_NAME }を利用するには、${ firstPlanNames }または${ lastPlanName }をアップグレードしてください。"
       ],
       "Upload picture": [
         "写真をアップロード"
@@ -12528,9 +12495,6 @@
       ],
       "Verify domain": [
         "ドメインを検証"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "認証アプリのタイムベースドワンタイムパスワードで認証します"
       ],
       "Verifying your payment": [
         "支払いを検証しています"
@@ -14291,6 +14255,9 @@
       "Deals, offers, and marketing emails": [
         "お得な情報、特別オファー、マーケティングメール"
       ],
+      "Dedicated servers": [
+        "専用サーバー"
+      ],
       "Default email address": [
         "既定のメールアドレス"
       ],
@@ -14690,6 +14657,9 @@
       "Manage categories": [
         "カテゴリーを管理"
       ],
+      "Managed service provider (MSP)": [
+        "マネージドサービスプロバイダー(MSP)"
+      ],
       "Managers": [
         "管理者"
       ],
@@ -15049,6 +15019,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "ジュネーブ、1228 Plan-les-Ouates、Route de la Galaise 32"
+      ],
+      "Scrollable content": [
+        "スクロール可能なコンテンツ"
       ],
       "Search": [
         "検索"
@@ -18616,11 +18589,8 @@
       "File in PNG or JPEG format": [
         "PNG または JPEG 形式のファイル"
       ],
-      "File not larger than 30 KB": [
-        "ファイルは30KB以下"
-      ],
-      "Square image of at least 128 pixels": [
-        "128ピクセル以上の正方形の画像"
+      "Square image": [
+        "正方形の画像"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "ユーザーがウェブアプリにサインインすると、${ BRAND_NAME } アイコンの代わりにロゴが表示されます。"
@@ -21241,11 +21211,6 @@
       ],
       "Unknown": [
         "不明"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "どのカレンダーイベントにもZoomビデオ会議の追加を許可"
       ]
     },
     "session_recovery:available:action": {
@@ -24099,6 +24064,9 @@
       "Activate your email": [
         "メールの有効化"
       ],
+      "Activity": [
+        "アクティビティ"
+      ],
       "Activity monitor": [
         "アクティビティモニター"
       ],
@@ -24149,6 +24117,9 @@
       ],
       "Add filter": [
         "フィルターを追加"
+      ],
+      "Add new servers": [
+        "新しいサーバーを追加"
       ],
       "Add PayPal payment method": [
         "PayPal 支払いの追加"
@@ -24372,6 +24343,9 @@
       "Composing": [
         "作成"
       ],
+      "Compromised passwords": [
+        "漏洩したパスワード"
+      ],
       "Confirm": [
         "確認"
       ],
@@ -24398,9 +24372,6 @@
       ],
       "Connected emails": [
         "接続されているメール"
-      ],
-      "Connection status": [
-        "接続状況"
       ],
       "Contact us": [
         "お問い合わせ"
@@ -24440,6 +24411,9 @@
       ],
       "Create Gateway": [
         "ゲートウェイ作成"
+      ],
+      "Create gateway": [
+        "ゲートウェイを作成"
       ],
       "Create group": [
         "グループを作成"
@@ -24594,9 +24568,6 @@
       "Deny access to user?": [
         "ユーザーのアクセスを拒否しますか？"
       ],
-      "Description": [
-        "説明"
-      ],
       "Desktop": [
         "デスクトップ"
       ],
@@ -24707,6 +24678,9 @@
       ],
       "Edit filter": [
         "フィルター編集"
+      ],
+      "Edit gateway": [
+        "ゲートウェイを編集"
       ],
       "Edit Gateway ${ currentName }": [
         "ゲートウェイ ${ currentName } を編集します"
@@ -25170,9 +25144,6 @@
       "No events": [
         "予定がありません"
       ],
-      "No events yet": [
-        "予定はまだありません"
-      ],
       "No need to empty the trash": [
         "ゴミ箱を空にする必要はありません"
       ],
@@ -25437,9 +25408,6 @@
       "Security and compliance": [
         "セキュリティとコンプライアンス"
       ],
-      "Security and privacy": [
-        "セキュリティとプライバシー"
-      ],
       "Security logs": [
         "セキュリティログ"
       ],
@@ -25472,9 +25440,6 @@
       ],
       "Send new invite?": [
         "新しい招待を送信しますか？"
-      ],
-      "Service": [
-        "サービス"
       ],
       "Service accounts": [
         "サービスアカウント"
@@ -26142,9 +26107,6 @@
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "「${ labelName }」のデスクトップおよびモバイル通知を有効/無効にする"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "詳細イベントを有効にすると、各イベントの IP アドレスが記録されます。"
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "ユーザー情報プロバイダーからのエンドポイントURL(例：https://idp.example.com/sso/saml)"
       ],
@@ -26195,12 +26157,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "ここに記載されているすべての情報がすべてのユーザーに公開されたわけではありません。"
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "発信元インターネットサービスプロバイダ (ISP)"
-      ],
-      "Origin IP address": [
-        "発信元IPアドレス"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "発信元IPアドレスおよびインターネットサービスプロバイダ (ISP)"

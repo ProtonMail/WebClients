@@ -62,6 +62,9 @@
       "Clean up orphaned documents": [
         "Vyčistit opuštěné dokumenty"
       ],
+      "Clear": [
+        "Smazat"
+      ],
       "Clear canvas": [
         "Vyčistit plátno"
       ],
@@ -227,6 +230,9 @@
       "More info: ${ safeTitle }": [
         "Více informací: ${ safeTitle }"
       ],
+      "More options": [
+        "Více možností"
+      ],
       "More options for accounts": [
         "Další možnosti účtů"
       ],
@@ -241,6 +247,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open": [
+        "Otevřít"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otevřít nastavení ${ CALENDAR_APP_NAME }"
@@ -397,6 +406,9 @@
       ],
       "Upgrade now": [
         "Navýšit nyní"
+      ],
+      "Upload": [
+        "Nahrát"
       ],
       "Upload and share files": [
         "Nahrát a sdílet soubory"
@@ -4957,6 +4969,9 @@
       "Missing signature": [
         "Chybí podpis"
       ],
+      "No file to upload": [
+        "Žádný soubor k nahrání"
+      ],
       "Not a valid number": [
         "Neplatné číslo"
       ],
@@ -5050,11 +5065,20 @@
       "Try using only letters, numerals, and _.-": [
         "Zkuste používat pouze písmena, číslice a _.-"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznámá strategie řešení konfliktů: ${ strategy }"
+      ],
       "Unknown error": [
         "Neznámá chyba"
       ],
+      "Unknown location": [
+        "Neznámé umístění"
+      ],
       "Unknown payment token status": [
         "Neznámý stav platebního tokenu"
+      ],
+      "Upload failed": [
+        "Nahrávání selhalo"
       ],
       "Username must begin with a letter or digit": [
         "Uživatelské jméno musí začínat písmenem nebo číslicí"
@@ -5068,11 +5092,17 @@
       "We couldn’t send a verification code using this method.": [
         "Pomocí této metody se nám nepodařilo odeslat ověřovací kód."
       ],
+      "We were not able to load some items": [
+        "Některé položky se nám nepodařilo načíst"
+      ],
       "Wrong billing address": [
         "Nesprávná fakturační adresa"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Špatná obnovovací fráze. Zkuste znovu použít další obnovovací metodu."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nerozšifrovatelné zařízení"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovatelný název"
@@ -5282,6 +5312,12 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } chrání váš účet pomocí dedikovaného sledování podezřelých aktivit."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybrány",
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybráno"
       ],
       "${ storage } storage": [
         "${ storage } úložiště"
@@ -5628,11 +5664,20 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Děkujeme vám za přihlášení k odběru. Bezpečné prohlížení začíná nyní."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stahování zahrnuje jak skutečná stažení, tak případy, kdy jsou soubory zobrazeny v náhledu."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrovaná data jsou o něco větší kvůli režii šifrování a podpisů, které zajišťují bezpečnost vašich dat."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "Index hlásí ${ displayDriveDocs } dokumentů Drive. Buď proveďte znovu indexování a nebo po indexování nechte relaci otevřenou pro zobrazení detailů zde."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Proces ověření otevře novou kartu prohlížeče. Vypněte prosím blokování vyskakovacích oken."
+      ],
+      "This folder is empty": [
+        "Tato složka je prázdná"
       ],
       "This information is zero-access encrypted.": [
         "Tyto informace jsou šifrovány s nulovým přístupem."
@@ -5678,6 +5723,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Navyšte tarif nyní a získejte tím prémiové funkce, produkty a úložiště za speciální cenu"
+      ],
+      "Uploaded": [
+        "Nahrané"
       ],
       "Users": [
         "Uživatelé"
@@ -5750,6 +5798,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Můžete zapnout upozornění abyste obdrželi oznámení v případě, že do této složky přijde nový e-mail."
+      ],
+      "You cannot undo this action.": [
+        "Tuto akci nemůžete vzít zpět."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Nechte se upozornit, pokud vaše heslo nebo jiná data uniknou ze služby třetí strany."
@@ -5987,6 +6038,9 @@
       "Integrated 2FA authenticator": [
         "Integrované ověřování 2FA"
       ],
+      "Item #${ position }": [
+        "Položka č. ${ position }"
+      ],
       "Key name": [
         "Název klíče"
       ],
@@ -5998,6 +6052,15 @@
       ],
       "Main reason for cancelling": [
         "Hlavní důvod zrušení"
+      ],
+      "Modified": [
+        "Upraveno"
+      ],
+      "My files": [
+        "Moje soubory"
+      ],
+      "Name": [
+        "Jméno"
       ],
       "Notification": [
         "Oznámení"
@@ -6040,6 +6103,12 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ženeva"
+      ],
+      "Shared with me": [
+        "Sdíleno se mnou"
+      ],
+      "Size": [
+        "Velikost"
       ],
       "Skip feedback": [
         "Přeskočit zpětnou vazbu"
@@ -8059,6 +8128,14 @@
         "Sdílel/a ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otevřít v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otevřít v ${ appName } (Beta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Zavřít"
@@ -8594,6 +8671,9 @@
       "Collaborate on documents": [
         "Spolupracovat na dokumentech"
       ],
+      "Computers": [
+        "Počítače"
+      ],
       "Connect apps and devices": [
         "Připojit aplikace a zařízení"
       ],
@@ -8614,6 +8694,9 @@
       ],
       "Currency": [
         "Měna"
+      ],
+      "Devices": [
+        "Zařízení"
       ],
       "Downgrade account": [
         "Snížit úroveň účtu"
@@ -8666,6 +8749,9 @@
       "Minicalendar": [
         "Minikalendář"
       ],
+      "My files": [
+        "Moje soubory"
+      ],
       "My Files": [
         "Moje soubory"
       ],
@@ -8680,6 +8766,9 @@
       ],
       "Payment verification": [
         "Ověřování platby"
+      ],
+      "Photos": [
+        "Fotky"
       ],
       "Processing...": [
         "Zpracovávání..."
@@ -8714,6 +8803,9 @@
       "Share your calendar with your team": [
         "Sdílet kalendář se svým týmem"
       ],
+      "Shared with me": [
+        "Sdíleno se mnou"
+      ],
       "Sign out": [
         "Odhlásit se"
       ],
@@ -8722,6 +8814,9 @@
       ],
       "Simplify password management": [
         "Zjednodušení správy hesel"
+      ],
+      "Sort files/folders": [
+        "Seřadit soubory/složky"
       ],
       "Summary": [
         "Shrnutí"

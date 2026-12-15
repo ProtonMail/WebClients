@@ -586,6 +586,9 @@
       "Set access level": [
         "Elérési szint megadása"
       ],
+      "Set expiration time": [
+        "Időkorlát megadása"
+      ],
       "Set extra password": [
         "Extra jelszó beállítása"
       ],
@@ -1700,9 +1703,6 @@
       ],
       "Expires in": [
         "Lejár"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Lejár: ${ remainingTime }"
       ],
       "Exporting your data...": [
         "Adatok exportálása..."
@@ -3440,6 +3440,9 @@
       "Tier/Status": [
         "Szint/Állapot"
       ],
+      "Time": [
+        "Idő"
+      ],
       "Title": [
         "Cím"
       ],
@@ -4046,6 +4049,34 @@
         "Világos"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } ó",
+        "${ hours } ó"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 ó",
+        "${ hoursInt }.5 ó"
+      ],
+      "${ minutes } min": [
+        "${ minutes } perc",
+        "${ minutes } perc"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } óra",
+        "${ hours } óra"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 óra",
+        "${ hoursInt }.5 óra"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } perc",
+        "${ minutes } perc"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } cím"
@@ -4392,9 +4423,6 @@
       ],
       "Select the default domain for aliases": [
         "Válassza ki az e-mail álnevek alapértelmezett domain nevét"
-      ],
-      "Set access level": [
-        "Elérési szint megadása"
       ],
       "Set extra password": [
         "Extra jelszó beállítása"

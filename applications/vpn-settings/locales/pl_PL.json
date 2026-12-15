@@ -152,6 +152,9 @@
       "Cancel subscription": [
         "Anuluj subskrypcję"
       ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
       "Cancel trial and pay": [
         "Anuluj wersję próbną i zapłać"
       ],
@@ -917,6 +920,9 @@
       "Review recovery options": [
         "Przejrzyj opcje odzyskiwania"
       ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
+      ],
       "Revoke": [
         "Unieważnij"
       ],
@@ -1186,12 +1192,6 @@
       ],
       "Upgrade to Business": [
         "Ulepsz do planu Business"
-      ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Ulepsz plan, aby włączyć ${ PROTON_SENTINEL_NAME }"
-      ],
-      "Upgrade to view all": [
-        "Ulepsz konto, aby zobaczyć wszystko"
       ],
       "Upgrade your plan": [
         "Ulepsz plan"
@@ -1746,6 +1746,11 @@
         "Oferta nie jest dostępna w obecnym planie. Możesz jednak uzyskać ${ discountPercentage } zniżki na plan ${ plan.Title } przy subskrypcji na ${ cycle } miesiące.",
         "Oferta nie jest dostępna w obecnym planie. Możesz jednak uzyskać ${ discountPercentage } zniżki na plan ${ plan.Title } przy subskrypcji na ${ cycle } miesięcy.",
         "Oferta nie jest dostępna w obecnym planie. Możesz jednak uzyskać ${ discountPercentage } zniżki na plan ${ plan.Title } przy subskrypcji na ${ cycle } miesiąca."
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "bf2023: Title": {
@@ -3378,15 +3383,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Wiadomości wysyłane na adres ${ connectedAddressText } będą teraz pojawiać się w ${ MAIL_APP_NAME }."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Włącz ${ PROTON_SENTINEL_NAME }, aby uzyskać dostęp do tych funkcji"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Włącz szczegółowe logi i ${ PROTON_SENTINEL_NAME }, aby uzyskać dostęp do tych funkcji"
-      ],
-      "Enable detailed events to access these features": [
-        "Włącz szczegółowe logi, aby uzyskać dostęp do tych funkcji"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Aby zapewnić dodatkowe bezpieczeństwo, zachęcaj do korzystania z uwierzytelniania dwustopniowego w organizacji."
       ],
@@ -4552,9 +4548,6 @@
       "Failed to update detailed monitoring.": [
         "Nie udało się zaktualizować szczegółowego monitoringu."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Plik jest zbyt duży. Maksymalny rozmiar pliku to 30 kB."
-      ],
       "Folder name cannot be empty.": [
         "Nazwa folderu nie może być pusta."
       ],
@@ -4846,12 +4839,6 @@
       "The email addresses do not match": [
         "Adresy e-mail nie pasują do siebie"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Plik jest zbyt duży. Maksymalna rozdzielczość logo to ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Plik jest zbyt mały. Minimalna rozdzielczość logo to ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "Nazwa folderu jest nieprawidłowa. Wpisz inną nazwę."
       ],
@@ -4971,6 +4958,9 @@
       ],
       "You must set a name": [
         "Musisz wpisać nazwę"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ],
       "Your account or organization has an overdue invoice. Please pay all unpaid invoices.": [
         "Twoje konto lub organizacja posiada obecnie zaległe faktury. Ureguluj wszystkie zobowiązania."
@@ -5144,9 +5134,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Poproś administratora o włączenie zabezpieczenia."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Włącz monitorowanie konta, aby rozpocząć ładowanie wydarzeń."
       ],
       "Error: ${ errorMessage }": [
         "Błąd: ${ errorMessage }"
@@ -5665,9 +5652,6 @@
       "This will delete all security keys linked to your account.": [
         "Spowoduje to usunięcie wszystkich kluczy bezpieczeństwa powiązanych z kontem."
       ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Zweryfikuj swoją tożsamość za pomocą fizycznego klucza bezpieczeństwa U2F lub FIDO2"
-      ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Osiągnięto maksymalną liczbę ${ maxSecurityKeyLength } klucza bezpieczeństwa.",
         "Osiągnięto maksymalną liczbę ${ maxSecurityKeyLength } kluczy bezpieczeństwa.",
@@ -5965,6 +5949,9 @@
       ],
       "Status": [
         "Status"
+      ],
+      "Time": [
+        "Czas"
       ],
       "User": [
         "Użytkownik"
@@ -6631,6 +6618,9 @@
       "${ storage } storage": [
         "${ storage } przestrzeni dyskowej"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
       "${ total } user found": [
         "Znaleziono ${ total } użytkownika",
         "Znaleziono ${ total } użytkowników",
@@ -6726,6 +6716,9 @@
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Numer telefonu może zostać użyty do weryfikacji tylko jednego konta ${ BRAND_NAME }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Użytkownikiem jest konto skojarzone z nazwą użytkownika, skrzynką pocztową lub osobą"
@@ -7855,6 +7848,9 @@
       "No single sign-on": [
         "Brak logowania SSO"
       ],
+      "None selected": [
+        "Nic nie wybrano"
+      ],
       "Number of dedicated servers in the organization": [
         "Liczba dedykowanych serwerów organizacji"
       ],
@@ -8022,9 +8018,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Poczekaj na synchronizację zmian z serwerem."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "+${ numOfBreaches } więcej"
       ],
       "Plus or Visionary subscription required": [
         "Subskrypcja planu Plus lub Visionary jest wymagana"
@@ -8476,9 +8469,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Spowoduje to trwałe usunięcie danych i wszystkich adresów skojarzonych z użytkownikiem."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Ta czynność spowoduje trwałe usunięcie konta. Nie będziesz mógł reaktywować tego konta."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Odrzuci to urządzenie **${ name }**, które próbowało zalogować się na konto ${ BRAND_NAME } **${ date }**."
       ],
@@ -8605,9 +8595,6 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unikalny identyfikator wygenerowany przez dostawcę tożsamości zazwyczaj w formie adresu URL zawierającego nazwę dostawcy tożsamości (np. https://idp.przyklad.pl/XXXXX)."
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Jeśli nie wylogujesz się lub nie zmienisz hasła, sesje pozostaną aktywne i wygasną po 60 dniach nieaktywności."
-      ],
       "Unsaved changes": [
         "Niezapisane zmiany"
       ],
@@ -8634,12 +8621,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Ulepsz plan, aby odblokować ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Ulepsz swój plan do ${ firstPlanNames } lub ${ lastPlanName }, aby uzyskać dostęp do programu ${ PROTON_SENTINEL_NAME } dla organizacji."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Ulepsz swój plan do ${ firstPlanNames } lub ${ lastPlanName }, aby uzyskać dostęp do ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload your completed CSV file to create accounts": [
         "Prześlij uzupełniony plik CSV, aby utworzyć użytkowników"
@@ -8689,9 +8670,6 @@
       "Verify domain": [
         "Zweryfikuj domenę"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Zweryfikuj swoją tożsamość za pomocą kodu z aplikacji uwierzytelniającej"
-      ],
       "Verifying your payment": [
         "Weryfikowanie płatności"
       ],
@@ -8700,6 +8678,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numer wersji został skopiowany do schowka"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ],
       "View VPN session details for your organization.": [
         "Wyświetl szczegóły sesji VPN dla swojej organizacji."
@@ -12815,12 +12796,6 @@
       "File in PNG or JPEG format": [
         "Plik w formacie PNG lub JPEG"
       ],
-      "File not larger than 30 KB": [
-        "Maksymalny rozmiar pliku to 30 kB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Kwadratowy obraz o boku co najmniej 128 pikseli"
-      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Użytkownicy zobaczą logo zamiast ikony ${ BRAND_NAME } po zalogowaniu się do aplikacji internetowej."
       ]
@@ -14804,11 +14779,6 @@
       ],
       "to be deleted": [
         "do usunięcia"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Umożliwia dodanie wideokonferencji Zoom do wydarzenia w kalendarzu"
       ]
     },
     "session_recovery:available:action": {
@@ -16933,9 +16903,6 @@
       "Account and password": [
         "Konto i hasło"
       ],
-      "Account monitor": [
-        "Monitor konta"
-      ],
       "Account recovery": [
         "Odzyskiwanie konta"
       ],
@@ -16962,6 +16929,9 @@
       ],
       "Activate user": [
         "Aktywuj użytkownika"
+      ],
+      "Activity": [
+        "Aktywność"
       ],
       "Activity monitor": [
         "Monitor aktywności"
@@ -17077,6 +17047,9 @@
       "Are you sure?": [
         "Czy na pewno?"
       ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
+      ],
       "Ask your emergency contacts for help": [
         "Poproś swoje kontakty alarmowe o pomoc"
       ],
@@ -17169,9 +17142,6 @@
       ],
       "Connected emails": [
         "Połączone adresy e-mail"
-      ],
-      "Connection status": [
-        "Status połączenia"
       ],
       "Contact us": [
         "Skontaktuj się z nami"
@@ -17322,9 +17292,6 @@
       ],
       "Deny access to user?": [
         "Odmówić dostępu do użytkownika?"
-      ],
-      "Description": [
-        "Opis"
       ],
       "Details": [
         "Szczegóły"
@@ -17653,9 +17620,6 @@
       "No events": [
         "Brak zdarzeń"
       ],
-      "No events yet": [
-        "Brak wydarzeń"
-      ],
       "Notifications": [
         "Powiadomienia"
       ],
@@ -17851,8 +17815,8 @@
       "Security and compliance": [
         "Bezpieczeństwo i zgodność"
       ],
-      "Security and privacy": [
-        "Bezpieczeństwo i prywatność"
+      "Security logs": [
+        "Logi bezpieczeństwa"
       ],
       "Select a plan": [
         "Wybierz plan"
@@ -17868,9 +17832,6 @@
       ],
       "Send new invite?": [
         "Wysłać nowe zaproszenie?"
-      ],
-      "Service": [
-        "Usługa"
       ],
       "Session management": [
         "Zarządzanie sesją"
@@ -18347,9 +18308,6 @@
       "Edit label names": [
         "Edytuj nazwy etykiet"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Włączenie szczegółowych logów zapisze adres IP każdego zdarzenia."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Adres URL punktu końcowego od dostawcy tożsamości (np. https://idp.przyklad.pl/sso/saml)"
       ],
@@ -18391,12 +18349,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Nie wszystkie wymienione tutaj informacje zostały ujawnione wszystkim użytkownikom."
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "Dostawca Internetu (ISP)"
-      ],
-      "Origin IP address": [
-        "Adres IP"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Adres IP i dostawca Internetu (ISP)"

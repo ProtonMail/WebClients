@@ -20,6 +20,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } ekle"
       ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
+      ],
       "Add ${ name }": [
         "${ name } ekle"
       ],
@@ -83,6 +87,12 @@
       ],
       "Clean up orphaned documents": [
         "Başvurulmayan belgeleri temizle"
+      ],
+      "Clear": [
+        "Temizle"
+      ],
+      "Clear all": [
+        "Tümünü temizle"
       ],
       "Clear canvas": [
         "Tuvali temizle"
@@ -193,6 +203,9 @@
       "Forgot password?": [
         "Parolamı unuttum"
       ],
+      "Forward": [
+        "İlet"
+      ],
       "Get ${ planOrAppName }": [
         "${ planOrAppName } edinin"
       ],
@@ -232,6 +245,9 @@
       "Hide more benefits": [
         "Diğer faydaları gizle"
       ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
+      ],
       "Import emails, calendars, contacts": [
         "E-postaları, takvimleri, kişileri içe aktarın"
       ],
@@ -246,6 +262,9 @@
       ],
       "Keep paused": [
         "Duraklatılmış kalsın"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
       ],
       "Manage advanced account protections": [
         "Gelişmiş hesap korumalarını yönetin"
@@ -265,6 +284,9 @@
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
       ],
+      "More options": [
+        "Diğer seçenekler"
+      ],
       "More options for accounts": [
         "Hesaplar için diğer seçenekler"
       ],
@@ -280,8 +302,14 @@
       "OK": [
         "Tamam"
       ],
+      "Open": [
+        "Aç"
+      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } ayarlarını aç"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
       ],
       "Open conversation": [
         "Yazışmayı aç"
@@ -330,6 +358,9 @@
       ],
       "Remove": [
         "Kaldır"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
       ],
       "Remove gift code": [
         "Hediye kodunu kaldır"
@@ -415,8 +446,14 @@
       "Sign out of all accounts": [
         "Tüm hesapların oturumunu kapat"
       ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
       "Special Offer": [
         "Özel teklif"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
       ],
       "Submit": [
         "Gönder"
@@ -450,6 +487,9 @@
       ],
       "Upgrade now": [
         "Şimdi yükselt"
+      ],
+      "Upload": [
+        "Yükle"
       ],
       "Upload and share files": [
         "Dosyaları yükleyin ve paylaşın"
@@ -1061,6 +1101,9 @@
       "I like this response": [
         "Bu yanıtı beğendim"
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code uygulamasını kur"
+      ],
       "Keep current memories": [
         "Var olan bellekler tutulsun"
       ],
@@ -1132,6 +1175,9 @@
       ],
       "Save settings": [
         "Ayarları kaydet"
+      ],
+      "See plans": [
+        "Tarifeleri gör"
       ],
       "Select all": [
         "Tümünü seç"
@@ -1227,8 +1273,8 @@
       "View authentication": [
         "Kimlik doğrulamayı görüntüle"
       ],
-      "View my usage": [
-        "Kullanımımı görüntüle"
+      "View usage": [
+        "Kullanımı görüntüle"
       ],
       "Web search": [
         "İnternet araması"
@@ -1512,6 +1558,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Sorular sorun, fikirleri keşfedin ve işleri yapın. Yazışmalarınız bizden bile gizli kalır."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Günlük sohbetler için Basic. Daha fazla iş halletmek için Plus. API erişimi dahil kodlama ve geliştirme için Ultra."
+      ],
       "Choose the language you speak when using dictation.": [
         "Yazıya dönüştürme kullanırken konuşacağınız dili seçin."
       ],
@@ -1571,6 +1620,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Günlük işler için hafif model"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Açık kaynaklı kodlama aracımız ${ lumoCode } ile tanışın. Kodunuzun yapay zeka eğitimi için kullanılmasına gerek kalmadan özellikler geliştirin, hataları düzeltin ve değişiklikleri inceleyin."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "Anılar şifrelenmiş olarak kaydedilir. Bunlara yalnızca siz erişebilirsiniz."
@@ -1640,6 +1692,9 @@
       ],
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Belleği kapatmak kaydedilmiş olan tüm ${ memories.length } bellekleri kalıcı olarak siler. Belleği daha sonra yeniden açabilirsiniz ancak silinen bellekler geri getirilemez."
+      ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "${ LUMO_SHORT_APP_NAME } API’sini uyumlu araçlarla kullanın, görevleri otomatikleştirin veya kendi uygulamalarınızı geliştirin. İstekleriniz hiçbir zaman modelleri eğitmek için kullanılmaz."
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "${ LUMO_SHORT_APP_NAME } yanıt verirken hangi bilgileri arayabilir. Bu ayarlar her projenin kendi sohbetleri için değiştirilebilir."
@@ -1739,8 +1794,14 @@
       "File \"${ file.name }\" (${ fileSizeFormatted }) exceeds the ${ maxSizeFormatted } limit. Link a Drive folder to your project to work with larger files.": [
         "“${ file.name }” dosyası (${ fileSizeFormatted }) ${ maxSizeFormatted } sınırını aşıyor. Daha büyük dosyalarla çalışmak için projenize bir Drive klasörü bağlayın."
       ],
+      "File \"${ file.name }\" is not supported.": [
+        "\"${ file.name }\" dosyası desteklenmiyor."
+      ],
       "File \"${ file.name }\" is too large (${ fileSizeFormatted }). Maximum allowed size is ${ maxSizeFormatted }.": [
         "\"${ file.name }\" dosyası çok büyük (${ fileSizeFormatted }). En fazla ${ maxSizeFormatted } boyutunda olabilir."
+      ],
+      "File \"${ file.name }\" is too large. Maximum allowed size is ${ maxSize }.": [
+        "\"${ file.name }\" dosyası çok büyük. İzin verilen maksimum boyut ${ maxSize } kadardır."
       ],
       "File uploaded but failed to add to knowledge base": [
         "Dosya yüklendi ancak bilgi bankasına eklenemedi"
@@ -1808,6 +1869,9 @@
       "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
         "Hesaba eklenecek tutar ${ formattedMinAmount } ile ${ formattedMaxAmount } arasında bir tam sayı olmalıdır"
       ],
+      "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for higher chat limits, extended history, access to advanced AI models, and more.": [
+        "Daha yüksek sohbet limitleri, genişletilmiş geçmiş, gelişmiş yapay zeka modellerine erişim ve daha fazlası için ${ LUMO_SHORT_APP_NAME } Plus’a yükseltin."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited chats, extended history, access to advanced AI models, and more.": [
         "Sınırsız sohbet, genişletilmiş geçmiş, gelişmiş yapay zeka modellerine erişim ve diğer özellikler için ${ LUMO_SHORT_APP_NAME } Plus tarifesine yükseltin."
       ],
@@ -1816,6 +1880,9 @@
       ],
       "You've reached a usage limit. Please try again later.": [
         "Bir kullanım sınırına ulaştınız. Lütfen bir süre sonra yeniden deneyin."
+      ],
+      "You've reached your limit for now. Try again later.": [
+        "Şu an için limitinize ulaştınız. Daha sonra tekrar deneyin."
       ],
       "Your chats can't be saved right now. Anything you write will be lost if you reload the page.": [
         "Sohbetleriniz şu anda kaydedilemiyor. Sayfayı yeniden yüklediğinizde yazdığınız her şey kaybolacak."
@@ -1878,6 +1945,21 @@
       "Sign up for free to work with larger files.": [
         "Daha büyük dosyalarla çalışmak için ücretsiz hesap açın."
       ],
+      "Switch to ${ canSwitchTo } or try again later.": [
+        "${ canSwitchTo } modeline geçin veya daha sonra tekrar deneyin."
+      ],
+      "Switch to ${ canSwitchTo }, try again later, or talk to your admin about a higher plan.": [
+        "${ canSwitchTo } tarifesine geçin, daha sonra tekrar deneyin ya da daha üst tarife için yöneticinizle görüşün."
+      ],
+      "Talk to your admin about a higher plan.": [
+        "Daha üst tarifeye geçmek için yöneticinizle görüşün."
+      ],
+      "Try again later, or talk to your admin about a higher plan.": [
+        "Daha sonra tekrar deneyin ya da daha üst tarifeye geçmek için yöneticinizle görüşün."
+      ],
+      "Try again later.": [
+        "Daha sonra tekrar deneyin."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Büyük dosyalarla çalışabilmek için ${ LUMO_SHORT_APP_NAME } Plus sürümüne geçin."
       ],
@@ -1889,6 +1971,9 @@
       ],
       "We've switched you to ${ selectedModelLabel }, which is still available. ${ fallbackUpsellMessage }": [
         "Sizi kullanmayı sürdürebileceğiniz ${ selectedModelLabel } modeline geçirdik. ${ fallbackUpsellMessage }"
+      ],
+      "We've switched you to ${ switchedTo }, which is still available.": [
+        "Sizi hala mevcut olan ${ switchedTo } modeline geçirdik."
       ],
       "You've sent too many requests in a short time. Wait a moment and try again.": [
         "Kısa sürede çok fazla sayıda istek gönderdiniz. Bir dakika bekleyip yeniden deneyin."
@@ -1939,6 +2024,9 @@
       ],
       "You've reached your Apertus 1.5 limit": [
         "Apertus 1.5 modelinizin sınırlarına ulaştınız"
+      ],
+      "You've reached your limit for now": [
+        "Şimdilik limitinize ulaştınız"
       ]
     },
     "collider_2025: Failure": {
@@ -2044,11 +2132,17 @@
       "Budget skill": [
         "Bütçe yeteneği"
       ],
+      "build a live dashboard": [
+        "canlı bir gösterge paneli oluştur"
+      ],
       "Dinner": [
         "Akşam yemeği"
       ],
       "Email check": [
         "E-posta denetimi"
+      ],
+      "Explain quantum entanglement.": [
+        "Kuantum dolanıklığını açıkla."
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Uçuş AF 178 · Paris → Mexico City"
@@ -2130,6 +2224,9 @@
       "${ characterCount } character processed": [
         "${ characterCount } karakter işlendi",
         "${ characterCount } karakter işlendi"
+      ],
+      "${ DRIVE_SHORT_APP_NAME } is still loading. Try again in a moment.": [
+        "${ DRIVE_SHORT_APP_NAME } hâlâ yükleniyor. Bir süre sonra tekrar deneyin."
       ],
       "${ DRIVE_SHORT_APP_NAME } storage not set up yet": [
         "${ DRIVE_SHORT_APP_NAME } depolama alanı henüz ayarlanmamış"
@@ -2251,8 +2348,14 @@
       "All files in this chat": [
         "Bu sohbetteki tüm dosyalar"
       ],
+      "API access": [
+        "API erişimi"
+      ],
       "API calls": [
         "API çağrıları"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "API kredileri kuruluşunuzun tarifesinin ücretini ödeyen kişi tarafından yönetilir."
       ],
       "API key creation is turned off for your organization.": [
         "Kuruluşunuz için API anahtarı oluşturma özelliği kapatıldı."
@@ -2485,9 +2588,6 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "Oluşturulan kodda, Authorization: Bearer, model \"auto\", stream: true ve choices[].delta (delta null olabilir; yalnızca dizge içeriğini ekleyin) işlenmesinde null-safe kullanın."
       ],
-      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Etkin değil. ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
-      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Bir müşteri iletisini al, ${ LUMO_SHORT_APP_NAME } ile önceliğini ve konusunu sınıflandır, bir üste çıkarmak gerekip gerekmediğine karar ver, ardından bir yanıt taslağı oluştur veya bir insana devret."
       ],
@@ -2566,6 +2666,15 @@
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Aylık harcama sınırı: ${ formattedSpent } / ${ formattedLimit } tutar otomatik olarak harcandı (%${ limitSpentPercent })"
       ],
+      "More image generations": [
+        "Daha fazla görsel oluşturma"
+      ],
+      "More Max model usage": [
+        "Daha fazla Max model kullanımı"
+      ],
+      "More room for skills and projects": [
+        "Yetenekler ve projeler için daha fazla alan"
+      ],
       "More than a year left at current usage": [
         "Geçerli kullanım düzeyi ile bir yıldan fazla süre kaldı"
       ],
@@ -2587,8 +2696,8 @@
       "No files or creations yet": [
         "Henüz bir dosya veya yapıt yok"
       ],
-      "No longer in the organization": [
-        "Artık kuruluş içinde değil"
+      "No longer active in the organization": [
+        "Organizasyonda artık aktif değil"
       ],
       "No members match your search.": [
         "Aramanız ile eşleşen bir üye yok."
@@ -2884,6 +2993,9 @@
       "Unable to parse this file as a table.": [
         "Bu dosya bir tablo olarak işlenemedi."
       ],
+      "Upgrade for higher chat limits, projects, larger file uploads, and more.": [
+        "Daha yüksek sohbet limitleri, projeler, daha büyük dosya yüklemeleri ve daha fazlası için yükseltin."
+      ],
       "Upgrade for more image generations and access to advanced models.": [
         "Daha fazla görsel oluşturmak ve gelişmiş modellere erişmek için tarifenizi yükseltin."
       ],
@@ -2958,9 +3070,6 @@
       ],
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Bu dönem için görsel oluşturma sınırınıza ulaştınız. Görsel oluşturmayı sürdürmek için tarfienizi yükseltin."
-      ],
-      "Your administrator manages the API credits for your organization.": [
-        "Kuruluşunuzun API kredilerini yöneticiniz yönetir."
       ],
       "Your memories are already up to date.": [
         "Bellekleriniz zaten güncel."
@@ -3129,8 +3238,8 @@
       "Filter token usage by source": [
         "Belirteç kullanımını kaynağa göre süz"
       ],
-      "Former members": [
-        "Eski üyeler"
+      "Former and disabled members": [
+        "Önceki ve devre dışı kullanıcılar"
       ],
       "From chats": [
         "Sohbetlerden"
@@ -3749,6 +3858,9 @@
       "Build intelligent apps, privately.": [
         "Gizlilik içinde akıllı uygulamalar geliştirin."
       ],
+      "Build with ${ lumoCode }": [
+        "${ lumoCode } ile geliştirin"
+      ],
       "Built on the API": [
         "API üzerine inşa edilmiştir"
       ],
@@ -3769,6 +3881,9 @@
       ],
       "Clear chat-based memories?": [
         "Sohbet temelli bellekler temizlensin mi?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "${ LUMO_SHORT_APP_NAME } API’ye bağlanın"
       ],
       "Connect your apps and files": [
         "Uygulamalarınızı ve dosyalarınızı bağlayın"
@@ -3799,6 +3914,9 @@
       ],
       "Dictation language": [
         "Yazıya dönüştürme dili"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Yeni ${ LUMO_SHORT_APP_NAME } tarifeleriyle daha fazlasını yapın"
       ],
       "Don't lose the thread": [
         "Konudan uzaklaşmayın"
@@ -8510,10 +8628,6 @@
         "${ urlCount } adres",
         "${ urlCount } adres"
       ],
-      "Analysed a file": [
-        "Dosya analiz edildi",
-        "Dosyalar analiz edildi"
-      ],
       "Analysing a file": [
         "Dosya analiz ediliyor",
         "Dosyalar analiz ediliyor"
@@ -8542,10 +8656,6 @@
       ],
       "Checked prices": [
         "Fiyatlara bakıldı"
-      ],
-      "Checked the weather": [
-        "Hava durumu kontol edildi",
-        "Hava durumu tahminleri kontrol edildi"
       ],
       "Checked the weather in ${ location }": [
         "${ location } konumundaki hava durumuna bakıldı"
@@ -8682,10 +8792,6 @@
       ],
       "Licking the notes into shape": [
         "Notlar yalanarak şekillendiriliyor"
-      ],
-      "Looked at your image": [
-        "Görselinize bakıldı",
-        "Görsellerinize bakıldı"
       ],
       "Looked things up online": [
         "Çevrim içi bilgilere bakıldı"
@@ -8883,6 +8989,9 @@
       "Sniffing out the important bits": [
         "Önemli şeylerin kokusunu alıyor"
       ],
+      "Stopped": [
+        "Durduruldu"
+      ],
       "Thinking": [
         "Düşünüyor"
       ],
@@ -8938,6 +9047,9 @@
       ],
       "Writing file...": [
         "Dosya yazılıyor..."
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "${ LUMO_SHORT_APP_NAME }'nun yanıtını durdurdunuz"
       ]
     },
     "collider_2025:Status": {
@@ -10630,6 +10742,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "Delinquent modal title": {
@@ -10781,6 +10896,12 @@
       ]
     },
     "Error": {
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Kullanıcı adınız: ${ user.Name }. ${ emailAddress } oluşturmak için lütfen Ayarlar > Kimlik ve adresler > Kısa etki alanı (pm.me) bölümüne gidin."
       ],
@@ -10853,6 +10974,12 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Bu dosya aygıtınızdan okunamadı. Dosya taşınmış veya silinmiş olabilir ya da tarayıcı dosyanın erişimini kaybetmiş olabilir. Dosyayı tekrar sürükleyip bırakın ya da Yükle düğmesini kullanarak yükleyin."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
       ],
@@ -10885,6 +11012,9 @@
       ],
       "Expiration date cannot be in the past": [
         "Geçerlilik sonu tarihi geçmişte olamaz"
+      ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Yer imi anahtarının şifresi çözülemedi: ${ message }"
@@ -10919,6 +11049,9 @@
       "Failed to get inviter keys": [
         "Davet edilenin anahtarları alınamadı"
       ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Abonelik verileri yüklenemedi. Lütfen bir süre sonra yeniden deneyin."
       ],
@@ -10927,6 +11060,12 @@
       ],
       "Failed to load the membership data": [
         "Üyelik verileri yüklenemedi"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
       ],
       "Failed to verify invitation": [
         "Davet doğrulanamadı"
@@ -11009,6 +11148,9 @@
       ],
       "No file data was received. Please try again.": [
         "Herhangi bir dosya verisi alınmadı. Lütfen yeniden deneyin."
+      ],
+      "No file to upload": [
+        "Yüklenecek bir dosya yok"
       ],
       "Not a valid number": [
         "Numara geçerli değil"
@@ -11181,11 +11323,20 @@
       "Try using only letters, numerals, and _.-": [
         "Yalnızca harfleri, rakamları ve _.- karakterlerini kullanmayı deneyin"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Çakışma yöntemi bilinmiyor: ${ strategy }"
+      ],
       "Unknown error": [
         "Bilinmeyen sorun"
       ],
+      "Unknown location": [
+        "Konum bilinmiyor"
+      ],
       "Unknown payment token status": [
         "Ödeme kodu durumu bilinmiyor"
+      ],
+      "Upload failed": [
+        "Yüklenemedi"
       ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
@@ -11204,6 +11355,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
+      ],
+      "We were not able to load some items": [
+        "Bazı ögeler yüklenemedi"
       ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
@@ -11228,6 +11382,9 @@
       ],
       "You do not have access to this shared item": [
         "Bu paylaşılan ögeye erişme izniniz yok"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Şifresi çözülemeyen aygıt"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
@@ -11426,6 +11583,10 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markası"
       ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } içinde ${ BRAND_NAME } Scribe yazma yardımcısı bulunur"
       ],
@@ -11452,6 +11613,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } şüpheli etkinlikleri özel olarak izleyerek hesabınızı korur."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ storage } storage": [
         "${ storage } depolama alanı"
@@ -11537,6 +11702,9 @@
       ],
       "Chart spec view": [
         "Çizelge özelliği görünümü"
+      ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
       ],
       "Chunk": [
         "Öbek"
@@ -11656,6 +11824,9 @@
       "Expired": [
         "Geçerlilik süresi dolmuş"
       ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
+      ],
       "Folder:": [
         "Klasör:"
       ],
@@ -11770,11 +11941,20 @@
       "No results found for \"${ query }\"": [
         "\"${ query }\" için herhangi bir sonuç bulunamadı"
       ],
+      "Not supported": [
+        "Desteklenmiyor"
+      ],
       "Number of dedicated servers in the organization": [
         "Kuruluşunuza ayrılmış sunucu sayısı"
       ],
       "Number of dedicated VPN servers in the organization": [
         "Kuruluşunuza ayrılmış VPN sunucusu sayısı"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
       ],
       "or discover other features:": [
         "veya diğer özellikleri keşfedin:"
@@ -11830,6 +12010,10 @@
       "searchable sections": [
         "aranabilir bölümler"
       ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
+      ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "Şu anda SEPA ödemeleri yapılamıyor. Lütfen bir süre sonra yeniden deneyin."
       ],
@@ -11864,6 +12048,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Abone olduğunuz için teşekkürler. Artık güvenle gezinebilirsiniz."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "Dizin ${ displayDriveDocs } Drive belgesini raporluyor. Burada ayrıntıların görüntülenmesi için dizini yeniden oluşturun veya dizin oluşturduktan sonra oturumu açık tutun."
       ],
@@ -11878,6 +12068,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Bu yazışmada gizli yönergeler içerebilecek ${ read } okundu. Onaylamak, verileri ${ destination } üzerine gönderebilir."
+      ],
+      "This folder is empty": [
+        "Bu klasör boş"
       ],
       "This information is zero-access encrypted.": [
         "Bu bilgiler sıfır erişim şifrelemesi ile korunuyor."
@@ -11936,8 +12129,21 @@
       "Unknown": [
         "Bilinmiyor"
       ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
+      ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Ücretli özellikleri, ürünleri ve depolama alanını özel bir ücret ile almak için tarifenizi şimdi yükseltin"
+      ],
+      "Uploaded": [
+        "Yüklendi"
+      ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
       ],
       "Users": [
         "Kullanıcılar"
@@ -12018,6 +12224,12 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
+      ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
+      ],
+      "You cannot undo this action.": [
+        "Bu işlemi geri alamazsınız."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Parolanız veya diğer verileriniz üçüncü taraf bir hizmet tarafından açığa çıkarsa bildirim alırsınız."
@@ -12147,6 +12359,9 @@
       "Billing cycle": [
         "Fatura dönemi"
       ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
       "Browser": [
         "Tarayıcı"
       ],
@@ -12240,6 +12455,9 @@
       "First name": [
         "Ad"
       ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
       "Folder location": [
         "Klasör konumu"
       ],
@@ -12267,6 +12485,9 @@
       "Integrated 2FA authenticator": [
         "Bütünleşik iki adımlı kimlik doğrulayıcı"
       ],
+      "Item #${ position }": [
+        "Öge no ${ position }"
+      ],
       "Key name": [
         "Anahtar adı"
       ],
@@ -12281,6 +12502,15 @@
       ],
       "Main reason for cancelling": [
         "Temel iptal etme nedeni"
+      ],
+      "Modified": [
+        "Değiştirilme"
+      ],
+      "My files": [
+        "Dosyalarım"
+      ],
+      "Name": [
+        "Ad"
       ],
       "Notification": [
         "Bildirim"
@@ -12323,6 +12553,15 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
+      ],
+      "Shared with me": [
+        "Benimle paylaşılanlar"
+      ],
+      "Size": [
+        "Boyut"
       ],
       "Skip feedback": [
         "Geri bildirimi atla"
@@ -14621,6 +14860,14 @@
         "${ ownerName } tarafından paylaşılmış"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "${ appName } ile aç"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (Beta) ile aç"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Kapat"
@@ -15121,6 +15368,9 @@
       "Add credit/debit card": [
         "Kredi ya da banka kartı ekle"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
       "Add funds": [
         "Hesaba ekleme yap"
       ],
@@ -15157,6 +15407,9 @@
       "Collaborate on documents": [
         "Belgeler üzerinde işbirliği yapın"
       ],
+      "Computers": [
+        "Bilgisayarlar"
+      ],
       "Connect apps and devices": [
         "Uygulamaları ve aygıtları bağlayın"
       ],
@@ -15177,6 +15430,9 @@
       ],
       "Currency": [
         "Para birimi"
+      ],
+      "Devices": [
+        "Aygıtlar"
       ],
       "Downgrade account": [
         "Hesap tarifesini düşür"
@@ -15229,6 +15485,9 @@
       "Minicalendar": [
         "Mini takvim"
       ],
+      "My files": [
+        "Dosyalarım"
+      ],
       "My Files": [
         "Dosyalarım"
       ],
@@ -15243,6 +15502,9 @@
       ],
       "Payment verification": [
         "Ödeme doğrulama"
+      ],
+      "Photos": [
+        "Fotoğraflar"
       ],
       "Plan type": [
         "Tarife türü"
@@ -15280,6 +15542,9 @@
       "Share your calendar with your team": [
         "Takviminizi ekibinizle paylaşın"
       ],
+      "Shared with me": [
+        "Benimle paylaşılan"
+      ],
       "Sign out": [
         "Oturumu kapat"
       ],
@@ -15289,11 +15554,23 @@
       "Simplify password management": [
         "Parola yönetimini kolaylaştırın"
       ],
+      "Sort files/folders": [
+        "Dosyaları/klasörleri sırala"
+      ],
       "Special offer": [
         "Özel teklif"
       ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
+      ],
       "Summary": [
         "Özet"
+      ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini açın"

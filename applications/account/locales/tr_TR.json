@@ -127,6 +127,9 @@
       "Connected addresses": [
         "Bağlı adresler"
       ],
+      "Connected apps": [
+        "Bağlı uygulamalar"
+      ],
       "Connection events": [
         "Bağlantı işlemleri"
       ],
@@ -147,6 +150,9 @@
       ],
       "Desktop and mobile apps": [
         "Bilgisayar ve mobil uygulamalar"
+      ],
+      "Digital legacy": [
+        "Dijital miras"
       ],
       "Downgrade to Free": [
         "Free tarifesine düşür"
@@ -349,6 +355,9 @@
       "Trusted contact": [
         "Güvenilir kişi"
       ],
+      "Trusted contacts": [
+        "Güvenilir kişiler"
+      ],
       "Upgrade plan": [
         "Tarifeyi yükselt"
       ],
@@ -407,8 +416,14 @@
       "Activate": [
         "Kullanıma al"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME } etkinleştir"
+      ],
       "Activate ${ user.Name }@pm.me": [
         "${ user.Name }@pm.me adresini kullanıma al"
+      ],
+      "Activate free trial": [
+        "Ücretsiz denemeyi etkinleştir"
       ],
       "Activate organization key": [
         "Kuruluş anahtarını kullanıma al"
@@ -826,6 +841,9 @@
       ],
       "Create account": [
         "Hesap aç"
+      ],
+      "Create an email address": [
+        "E-posta adresi oluşturun"
       ],
       "Create calendar": [
         "Takvim ekle"
@@ -1336,6 +1354,9 @@
       ],
       "Go to folder": [
         "Klasöre git"
+      ],
+      "Go to inbox": [
+        "Gelen kutusuna git"
       ],
       "Go to label": [
         "Etikete git"
@@ -1907,6 +1928,9 @@
       "Review": [
         "İncele"
       ],
+      "Review & create": [
+        "Gözden geçir ve oluştur"
+      ],
       "Review changes": [
         "Değişiklikleri inceleyin"
       ],
@@ -2086,6 +2110,9 @@
       ],
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
+      ],
+      "Set up emergency access": [
+        "Acil durum erişimini ayarla"
       ],
       "Set up recovery": [
         "Kurtarmayı kur"
@@ -2354,14 +2381,8 @@
       "Upgrade to connect": [
         "Bağlantı kurmak için tarifenizi yükseltin"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "${ PROTON_SENTINEL_NAME } özelliğini açmak için tarifenizi yükseltin"
-      ],
       "Upgrade to Professional": [
         "Professional tarifesine yükselt"
-      ],
-      "Upgrade to view all": [
-        "Tümünü görüntülemek için tarifenizi yükseltin"
       ],
       "Upgrade your plan": [
         "Tarifenizi yükseltin"
@@ -2530,6 +2551,9 @@
     "Action for user session": {
       "Revoke": [
         "Kapat"
+      ],
+      "Revoke session of ${ appName }": [
+        "${ appName } oturumunu iptal et"
       ]
     },
     "Action in trial plan": {
@@ -3674,6 +3698,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Önceki içe aktarmalardan gelen yinelenen öğeler atlanacak. Easy Switch ayarlarından işlemi geri alabilir veya daha eski e-postaları içe aktarabilirsiniz."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Önce en yeni e-postalarınız içe aktarılır. Daha önce içe aktardığınız e-postalar yeniden kopyalanmaz."
       ]
@@ -5396,6 +5423,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5568,6 +5598,13 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "${ BRAND_NAME } uçtan uca şifrelemesi, verilerinize yalnızca sizin erişebilmenizi sağlar. Erişimi asla kaybetmeyeceğinizden emin olmak için şimdi kurtarma seçeneklerini ayarlayın."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } uçtan uca şifreleme özelliği sayesinde parolanızı kaybettiğinizde verilerinizin kilidini yalnızca yöneticiniz açabilir."
+      ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz kullanın. Bugün sadece ${ plan.todayPrice }.",
+        "${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz kullanın. Bugün sadece ${ plan.todayPrice }."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME }, ${ DRIVE_APP_NAME } ile diğer kişilerle güvenli, şifrelenmiş bir ortamda birlikte çalışın."
       ],
@@ -5585,6 +5622,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "${ DRIVE_APP_NAME } üzerine klasörler ve dosyalar ekleyerek bunları görüntülemeleri veya düzenlemeleri için ekip arkadaşarınızı davet edin."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "${ CALENDAR_APP_NAME } etkinliklerine video konferans bağlantıları ekle"
       ],
       "Also included": [
         "Ayrıca şunlar da bulunur"
@@ -5616,14 +5656,27 @@
       "Bring over your files and folders from another provider.": [
         "Dosyalarınızı ve klasörlerinizi başka bir hizmet sağlayıcıdan buraya aktarın."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Taşıma yardımcısı sayesinde birkaç adımda ekibinizin e-postalarını, takvimlerini ve kişilerini ${ BRAND_NAME } hizmetlerine taşıyın."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Kendi etki alanınızı kullanan profesyonel e-posta adresleriyle güven ve marka bilinirliği sağlayın."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "${ BRAND_NAME } Hesabınızı başka bir hizmete bağlayın."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM uygulamanızı, sitenizi, yazıcılarınızı ve diğer şeyleri bağlayın."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Hesabınıza erişmek için hangi kimlik bilgilerinin kullanılabileceğini kontrol edin."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Tek tıklamayla Zoom görüşmesi oluşturun ve etkinliğinize katılım bilgilerini ekleyin."
@@ -5648,15 +5701,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "${ connectedAddressText } adresine gönderilen e-postalar artık ${ MAIL_APP_NAME } üzerinde görünecek."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Bu özelliklere erişmek için ${ PROTON_SENTINEL_NAME } özelliğini açın"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Bu özelliklere erişmek için ayrıntılı etkinlikler ve ${ PROTON_SENTINEL_NAME } özelliklerini açın"
-      ],
-      "Enable detailed events to access these features": [
-        "Bu özelliklere erişmek için ayrıntılı etkinlikler özelliğini açın"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Ek güvenlik için kuruluşunuzda iki adımlı doğrulamanın kullanılmasını sağlayın."
@@ -5687,6 +5731,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "Arkadaşlarınızı ${ BRAND_NAME } kullanmaya davet ederek ${ credits } krediye kadar hediye kazanın."
+      ],
+      "Google can't profile you here": [
+        "Google burada sizinle ilgili profil oluşturamaz"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ekibinizin önemli kuruluş ve müşteri bilgilerine ait parolaları güvenli bir şekilde kaydetmesini sağlayın."
@@ -5724,8 +5771,14 @@
       "Methods that include both password reset and data recovery.": [
         "Hem parola sıfırlama hem de verileri kurtarmayı içeren yöntemler."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Saldırılara karşı izleme ve gelişmiş savunma."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Adım adım rehberlerimiz ile çoğu sorun birkaç dakika içinde çözülebilir."
+      ],
+      "No ads, no trackers": [
+        "Reklam yok, izleyici yok"
       ],
       "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
         "Reklamsız, izlemesiz. Gmail adresinizi ${ BRAND_NAME } ile kullanın. Gmail üzerinde bir şey değiştirilmez veya silinmez."
@@ -5745,11 +5798,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Bağlantı kesildiğinde ${ BRAND_NAME } üzerinden ${ address.Email } adresiyle artık e-posta gönderip alamayacaksınız. Bu adrese gönderilen e-postalar Gmail üzerine ulaşacak ancak ${ MAIL_APP_NAME } üzerine ulaşmayacak."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Hesabınıza erişimi koruyun ve şüpheli etkinlikler konusunda uyarı alın."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } üzerinden Gmail e-postalarını okuyun, yanıtlayın ve güncel kalın"
       ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Yeni Gmail iletilerini ${ MAIL_APP_NAME } uygulamasında alın. Eski e-postalarınız Gmail’de kalır."
+      ],
       "Refer ${ BRAND_NAME } for Business to your network. You earn credits, and they get ${ refereeRewardAmount } off a yearly subscription. Earn up to ${ maxRewardAmount } in total.": [
         "${ BRAND_NAME } for Business hizmetini çevrenize önerin. Siz kredi kazanırsınız onlar ise yıllık abonelik ücretinden ${ refereeRewardAmount } indirim alırlar. Toplamda ${ maxRewardAmount } kadar kazanabilirsiniz."
+      ],
+      "Review where and how your account has been used.": [
+        "Hesabınızın nerede ve nasıl kullanıldığını inceleyin."
       ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "Eklemek istediğiniz kategorileri ve her bir kategori için anlık bildirim almak isteyip istemediğinizi seçin."
@@ -5760,6 +5822,12 @@
       "Set up auto-forwarding to redirect incoming emails to another email address.": [
         "Gelen e-postaları başka bir e-posta adresine iletmek için otomatik iletmeyi ayarlayın."
       ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Hata günlüklerini ${ BRAND_NAME } ile paylaşın"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Performans verilerini ve kullanım istatistiklerini ${ BRAND_NAME } ile paylaşın"
+      ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Paylaşılan takvimler ile zamanlamayı eşitlemeyi ve planlamayı kolaylaştırın."
       ],
@@ -5769,8 +5837,17 @@
       "The link to sign out on all your devices has expired. Try signing in again to receive a new one.": [
         "Tüm aygıtlarınızdaki oturumları kapatma bağlantısının geçerlilik süresi dolmuş. Yeni bir bağlantı almak için yeniden oturum açmayı deneyin."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Ardından ${ monthlyPrice }/ay. İstediğiniz zaman iptal edebilirsiniz."
+      ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Bu işlem ${ BRAND_NAME } hesabınıza yeniden erişmenizi sağlar ancak şifrelenmiş verilerinizi kurtarmaz."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Bu sayede parolanızı kaybettiğinizde ${ BRAND_NAME } hesabınıza yeniden erişebilirsiniz."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Bu sayede ${ BRAND_NAME } hesabınıza yeniden erişim sağlayabilirsiniz."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Bu durum izinler kaldırılmışsa veya parolanız değiştirilmişse ortaya çıkabilir."
@@ -5806,6 +5883,9 @@
       "Track the status and activity of your referrals": [
         "Önerilerinizin etkinliklerini ve durumunu izleyin"
       ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "İlk Plus özelliğinizi deneyin: Alışveriş, bültenler ya da ihtiyacınız olan her şey için ek bir e-posta adresi oluşturun."
+      ],
       "Unlock 15 GB of storage for just ${ config.offerPrice }.": [
         "Yalnızca ${ config.offerPrice } ile 15 GB depolama alanı edinin."
       ],
@@ -5838,6 +5918,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Aramızdan ayrıldığınız için üzgünüz. Vakit ayırıp iptal etme nedeninizi paylaşırsanız çok seviniriz. Geri bildiriminiz ${ BRAND_NAME } hizmetlerini herkes için daha iyi yapmamıza yardımcı olur."
+      ],
+      "Where you're signed in": [
+        "Oturum açtığınız yer"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Acil durum erişimi sayesinde size bir şey olması durumunda verilerinizin ne olacağına karar verin ve siz erişemediğinizde ${ BRAND_NAME } Hesabınıza güvenli bir şekilde erişebilecek güvenilir kişiler seçin."
       ],
       "With new email categories, only important messages land in your primary inbox. Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
         "Yeni e-posta kategorileri ile yalnızca önemli iletiler birincil gelen kutunuza düşer. Kategoriler istenmeyen ileti süzgeçleri gibi çalışır. ${ MAIL_APP_NAME } e-postalarınızı asla okumaz ve verilerinizi paylaşmaz."
@@ -5879,6 +5965,9 @@
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "${ MAIL_APP_NAME } uygulamasına bir dış hesap adresi bağladınız."
+      ],
+      "Your emails come with you": [
+        "E-postalarınız sizinle birlikte gelir"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğundan güncel Gmail iletilerinizin yalnızca ${ newUserStorageText } kadarını içe aktaracağız."
@@ -7731,8 +7820,8 @@
       "File has no revision": [
         "Dosyanın bir sürümü yok"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Dosya çok büyük. Logonuzun boyutu 30 KB ya da daha küçük olmalıdır."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Dosya çok büyük. Logonuz 10 MB veya daha küçük olmalı."
       ],
       "Filter with this name already exists": [
         "Aynı adlı bir süzgeç zaten var"
@@ -8239,12 +8328,6 @@
       "The email addresses do not match": [
         "E-posta adresleri eşleşmiyor"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Dosya çok büyük. En fazla boyut ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Dosya çok küçük. En az boyut ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "Klasör adı geçersiz. Lütfen farklı bir ad seçin."
       ],
@@ -8442,6 +8525,12 @@
       ],
       "We couldn't sign you in": [
         "Oturumunuz açılamadı"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Ücretsiz denemenizi başlatamadık. Lütfen tekrar deneyin."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Kartınızı doğrulayamadık. Bilgileri kontrol edin veya başka bir kart deneyin."
       ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
@@ -8700,9 +8789,6 @@
       ],
       "Check your internet connection and try again.": [
         "İnternet bağlantınızı denetleyip yeniden deneyin."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Etkinliği yüklemeyi başlatmak için hesap izleyiciyisini açın."
       ],
       "Error: ${ errorMessage }": [
         "Hata: ${ errorMessage }"
@@ -9387,11 +9473,11 @@
       "Touch your security key to continue.": [
         "İlerlemek için güvenlik anahtarınıza dokunun."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Fiziksel U2F veya FIDO2 anahtarı kullan"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Bu aygıttaki parmak izi, yüz tanıma, PIN veya ekran kilidini kullanın"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Kimliğinizi fiziksel bir U2F ya da FIDO2 güvenlik anahtarıyla doğrulayın"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Güvenlik anahtarının olabileceği en uzun ${ maxSecurityKeyLength } değerine ulaştınız.",
@@ -9888,6 +9974,9 @@
       "Device": [
         "Aygıt"
       ],
+      "Device and app": [
+        "Aygıt ve uygulama"
+      ],
       "Domain": [
         "Etki alanı"
       ],
@@ -9905,6 +9994,9 @@
       ],
       "IP address": [
         "IP adresi"
+      ],
+      "IP, location and ISP": [
+        "IP, konum ve İSS"
       ],
       "Key type": [
         "Anahtar türü"
@@ -10563,6 +10655,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } şifreleme teknolojisi kimsenin parolanıza erişememesini sağlar. Biz bile erişemeyiz."
       ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
+        "${ BYOE_FREE_TRIAL_MONTHS } ay ücretsiz",
+        "${ BYOE_FREE_TRIAL_MONTHS } ay ücretsiz"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } etkinlikleri güvenli olarak eşitlemek ve şifrelemek için bir ${ BRAND_NAME } adresine gerek duyar. ${ claimAddressButton }."
       ],
@@ -10750,6 +10846,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } bugün sona eriyor."
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } yalnızca yeni hesaplar için geçerlidir."
       ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "Kuruluşlar için ${ PROTON_SENTINEL_NAME }, kuruluşunuzu kötü niyetli kişilerden ve güvenlik tehditlerinden korumak için 24 saat çalışan sofistike yapay zeka sistemleri ve uzmanlar tarafından desteklenen gelişmiş bir hesap koruma programıdır."
@@ -10939,6 +11038,10 @@
         "+ ${ invisibleCount } diğer",
         "+ ${ invisibleCount } diğer"
       ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "+ ${ plusAddresses } adres ve kendi etki alanınız",
+        "+ ${ plusAddresses } adres ve kendi etki alanınız"
+      ],
       "1 device per user": [
         "Her kullanıcı için 1 aygıt"
       ],
@@ -10989,6 +11092,9 @@
       ],
       "Account successfully updated": [
         "Hesap güncellendi"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "${ PROTON_SENTINEL_NAME } etkinleştirerek konumları, internet sağlayıcısını ve şüpheli etkinlikleri izlemeye başlayın."
       ],
       "Active": [
         "Etkin"
@@ -11411,6 +11517,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "${ GATEWAY_NAME_MIN } ile ${ GATEWAY_NAME_MAX } karakter arasında"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "İlk 6 ay için ${ monthlyDiscountedPriceElement } olarak faturalanır, ${ monthlyRenewalPriceElement } ile yenilenir."
@@ -12012,6 +12121,9 @@
       "Enter a password to finalize your ${ BRAND_NAME } Account and start using ${ VPN_APP_NAME } across all your devices!": [
         "${ BRAND_NAME } hesabınızı açmayı tamamlamak ve ${ VPN_APP_NAME } uygulamasını tüm aygıtlarınızda kullanmak için bir parola yazın."
       ],
+      "Enter a time-based one-time password from an app": [
+        "Bir uygulamadan zamana dayalı tek kullanımlık parolayı girin"
+      ],
       "Enter code": [
         "Kodu yazın"
       ],
@@ -12189,6 +12301,9 @@
       "Free trial": [
         "Ücretsiz deneme"
       ],
+      "Free until ${ trialEndLabel }": [
+        "${ trialEndLabel } tarihine kadar ücretsiz"
+      ],
       "Free up space or upgrade your storage to continue.": [
         "İlerlemek için depolama alanınızı boşaltın ya da tarfenizi yükseltin."
       ],
@@ -12254,6 +12369,9 @@
       ],
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Herkese açık anahtarınızı arkadaşlarınıza verin ya da çevrim içi olarak yayınlayın. Böylece isteyen herkes size uçtan uca şifrelenmiş e-posta gönderebilir!"
+      ],
+      "Gmail connected": [
+        "Gmail bağlandı"
       ],
       "Go back to **${ applicationName }** and sign in again.": [
         "**${ applicationName }** uygulamasına geri dönün ve tekrar oturum açın."
@@ -12455,6 +12573,9 @@
       "Important: Please make sure you save the recovery codes. Otherwise you can permanently lose access to your account if you lose your two-factor authentication device.": [
         "Önemli: Lütfen kurtarma kodlarını kaydettiğinize emin olun. Bu kodlar olmadan, iki adımlı doğrulama aygıtınızı kaybederseniz hesabınıza asla erişemezsiniz."
       ],
+      "Importing in the background.": [
+        "İçe aktarma arka planda devam ediyor."
+      ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ fromEmail } verileriniz ${ toEmail } içine aktarılıyor."
       ],
@@ -12632,6 +12753,9 @@
       ],
       "Let's get started by pressing the New group button above": [
         "Yukarıdaki Yeni grup düğmesine tıklayarak başlayalım"
+      ],
+      "Letters, digits, and dashes only": [
+        "Yalnızca harf, rakam ve tire"
       ],
       "Link copied to clipboard": [
         "Bağlantı panoya kopyalandı"
@@ -12840,6 +12964,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Henüz etkinlik yok. Etkinliklerin yüklenmeye başlaması için hesap izleyicisini etkinleştirin."
+      ],
       "No folder selected": [
         "Herhangi bir klasör seçilmemiş"
       ],
@@ -12876,8 +13003,14 @@
       "No single sign-on": [
         "Tek oturum açma kullanılmıyor"
       ],
+      "No spaces": [
+        "Boşluk olmadan"
+      ],
       "No users to display": [
         "Görüntülenebilecek bir kullanıcı yok"
+      ],
+      "None selected": [
+        "Hiçbir şey seçilmemiş"
       ],
       "Not a valid URL": [
         "Adres geçersiz"
@@ -12890,6 +13023,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Doğru değil mi? Listeden hizmet sağlayıcınızı seçin."
+      ],
+      "Not recorded": [
+        "Kaydedilmemiş"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Diğer ${ BRAND_NAME } hesabınızda hiçbir şey değişmez."
@@ -12959,6 +13095,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Önerilen işlemler ve yararlı bağlantılar için rehberi açın."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Kayıtları eklemek için ${ dnsSettingsLink } ayarınızı açın"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Tarayıcınızda açık olan oturumunuza gidin ve **Ayarlar → Tüm ayarlar → Kurtarma → Parola sıfırlama ayarları** bölümüne gidin."
@@ -13141,9 +13280,6 @@
       "Please wait till your changes are synced with the server.": [
         "Lütfen değişiklikleriniz sunucu ile eşitlenene kadar bekleyin."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "Ve ${ numOfBreaches } daha"
-      ],
       "Plus or Visionary subscription required": [
         "Plus veya Visionary aboneliği gerekli"
       ],
@@ -13209,6 +13345,12 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "${ BRAND_NAME } ile ilgili her konuda yardım almak için bizimle görüşün."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "${ providerName } DNS'inizi nerede ve nasıl güncelleyeceğinizi öğrenmek için ${ guideLink } bağlantısına göz atın."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "DNS'inizi nerede ve nasıl güncelleyeceğinizi öğrenmek için ${ guideLink } bağlantısına göz atın."
       ],
       "Reading connections…": [
         "Bağlantılar okunuyor…"
@@ -13393,6 +13535,9 @@
       "Session timed out": [
         "Oturum zaman aşımına uğradı"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Oturumlar 60 gün boyunca herhangi bir işlem yapılmaması durumunda sona erer."
+      ],
       "Set password": [
         "Parola ayarla"
       ],
@@ -13520,11 +13665,17 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Tek oturum açma kullanıcıları, her zaman açık olarak dayatılmış aygıtlarda oturum açamaz."
       ],
+      "Start monitoring the dark web": [
+        "Dark Web’i izlemeye başlayın"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Bu adresi kişilerinizle paylaşmaya ve çevrim içi hizmetlerde kullanmaya başlayın."
       ],
       "Start using the shorter, catchier version of your email address.": [
         "E-posta adresinizin daha kısa ve kolay sürümünü kullanmaya başlayın."
+      ],
+      "Starts with a letter": [
+        "Bir harfle başlar"
       ],
       "Step ${ step }": [
         "${ step }. adım",
@@ -13889,8 +14040,8 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Bu kullanıcı ile ilişkili tüm e-posta ve veriler kalıcı olarak silinecek."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Bu işlem, hesabınızı ve tüm verilerini kalıcı olarak siler. Bu hesabı yeniden kullanıma alamazsınız."
+      "This will permanently delete your account and all of its data.": [
+        "Bu işlem hesabınızı ve içindeki tüm verileri kalıcı olarak silecek."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Bu işlem, **${ date }** tarihinde ${ BRAND_NAME } hesabınızda oturum açmayı deneyen **${ name }** aygıtına izin vermeyecek."
@@ -14039,6 +14190,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "İnternet bağlantınızı güvenli kılmak için aygıtınıza ${ VPN_APP_NAME } uygulamasını indirip kurun ve bir sunucuya bağlanın."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Hesap hareketlerini ayrıntılı olarak izlemeye başlamak için ${ PROTON_SENTINEL_NAME } özelliğini etkinleştirin."
+      ],
       "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address.": [
         "${ toAppName } kullanabilmek için bir ${ MAIL_APP_NAME } adresiniz olmalıdır."
       ],
@@ -14108,11 +14262,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Kimlik hizmeti sağlayıcınız tarafından oluşturulan, genellikle kimlik hizmeti sağlayıcının adının bulunduğu bir adres biçimindeki benzersiz kimlik (örnek: https://idp.ornek.com/XXXXX)."
       ],
+      "Unique name": [
+        "Benzersid ad"
+      ],
       "Unknown app": [
         "Bilinmeyen uygulama"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Hesap oturumunuzu kapatmadığınız ya da parolanızı değiştirmediğiniz sürece oturumunuz açık kalır. 60 gün boyunca herhangi bir etkinlik görülmeyen oturumlar kapatılır."
       ],
       "Unlock streaming with VPN Plus.": [
         "VPN Plus ile yayın akışı hizmetlerine erişin."
@@ -14171,11 +14325,8 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "${ monitorLink } özelliğine erişmek için tarifenizi yükseltin."
       ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Kuruluşlar için ${ PROTON_SENTINEL_NAME } hizmetine erişmek için ${ firstPlanNames } ya da ${ lastPlanName } tarifesine yükseltin."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "${ PROTON_SENTINEL_NAME } hizmetine erişmek için ${ firstPlanNames } ya da ${ lastPlanName } tarifesine yükseltin."
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME } özelliğini edinmek için tarifenizi yükseltin"
       ],
       "Upload picture": [
         "Görsel yükle"
@@ -14257,9 +14408,6 @@
       ],
       "Verify domain": [
         "Etki alanını doğrula"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Kimliğinizi, kimlik doğrulama uygulamasından alacağınız zamana dayalı tek kullanımlık parola ile doğrulayın"
       ],
       "Verifying your payment": [
         "Ödemeniz doğrulanıyor"
@@ -14792,6 +14940,9 @@
       "You will NOT be able to decrypt any messages, files, and other data encrypted with this key. All data signed with this key will no longer be verified by ${ BRAND_NAME } applications.": [
         "Bu anahtarla şifrelenmiş hiçbir iletinin, dosyanın ve diğer verilerin şifresini çözemezsiniz. Bu anahtarla imzalanan hiçbir veri artık ${ BRAND_NAME } uygulamaları tarafından doğrulanamaz."
       ],
+      "You will not be able to reactivate this account.": [
+        "Bu hesabı yeniden etkinleştiremeyeceksiniz."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "Sizden tek kullanımlık kod veya güvenlik anahtarı istenmeyecek."
       ],
@@ -14874,6 +15025,9 @@
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
+      ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "Hesap hareketleriniz ${ accountMonitorLink } üzerinde görüntülenebilir."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -14977,6 +15131,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Hesabınız kuruluşunuz tarafından yönetiliyor. Parolanızın sıfırlanmasını onaylayabilmeleri için bu onay kodunu kuruluşunuzun bir yöneticisiyle paylaşın."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Kurtarma e-postanız kuruluşunuz tarafından yönetiliyor. Değiştirmek için yöneticinizle iletişime geçin."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Kuruluşunuz tek oturum açma (SSO) kullanıyor. Tek oturum açma hizmeti sağlayıcınızı kullanmak için Oturum aç üzerine basın."
       ],
@@ -14994,6 +15151,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Telefon numaranız yalnızca bu tek seferlik doğrulama için kullanılacak."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "${ DARK_WEB_MONITORING_NAME } tarifenizde yer almıyor. Yöneticinizden yükseltmesini isteyin."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "Tarifeniz 10 sürüm ve 7 gün ile sınırlıdır"
@@ -15016,6 +15176,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Zamanlanmış tarifeniz ${ renewalTime } tarihinde başlayacak ve her ay otomatik olarak yenilenecek."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "Oturumunuz, oturumu kapatana kadar veya parolanızı değiştirene kadar aktif kalır."
       ],
       "Your storage": [
         "Depolama alanınız"
@@ -15985,6 +16148,9 @@
       "Autosuggest": [
         "Otomatik öneri"
       ],
+      "Average": [
+        "Ortalama"
+      ],
       "Average load": [
         "Ortalama yük"
       ],
@@ -15999,6 +16165,9 @@
       ],
       "Billable licenses": [
         "Faturalanabilir lisanslar"
+      ],
+      "Billed": [
+        "Faturalandırıldı"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "Her 12 ayda bir ${ priceYearly } olarak faturalanır."
@@ -16117,6 +16286,9 @@
       "Common passwords": [
         "Yaygın parolalar"
       ],
+      "Companies": [
+        "Şirketler"
+      ],
       "Company": [
         "Kuruluş"
       ],
@@ -16164,6 +16336,12 @@
       ],
       "Confirm second password": [
         "İkinci parola onayı"
+      ],
+      "Connect and import": [
+        "Bağlan ve içe aktar"
+      ],
+      "Connect only": [
+        "Yalnızca bağlan"
       ],
       "Contacts": [
         "Kişiler"
@@ -16475,6 +16653,9 @@
       "Free": [
         "Free"
       ],
+      "Free trial": [
+        "Ücretsiz deneme"
+      ],
       "Free VPN included": [
         "Free VPN ile"
       ],
@@ -16483,6 +16664,9 @@
       ],
       "Gateway name": [
         "Ağ geçidi adı"
+      ],
+      "Gateway name requirements": [
+        "Ağ geçidi adı gereksinimleri"
       ],
       "Get everything in Free, plus:": [
         "Free sürümündeki her şeyin yanında:"
@@ -16652,6 +16836,9 @@
       "Licenses usage": [
         "Lisansların kullanımı"
       ],
+      "Limited-time offer": [
+        "Sınırlı süreli teklif"
+      ],
       "Link label (optional)": [
         "Bağlantı etiketi (isteğe bağlı)"
       ],
@@ -16690,6 +16877,9 @@
       ],
       "Managed Companies": [
         "Yönetilen kuruluşlar"
+      ],
+      "Managed service provider (MSP)": [
+        "Yönetilen hizmet sağlayıcı (MSP)"
       ],
       "Managers": [
         "Yöneticiler"
@@ -17077,6 +17267,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ],
       "Search": [
         "Ara"
@@ -17691,6 +17884,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "${ providerName } DNS ayarları"
+      ],
+      "Account monitor": [
+        "Hesap izleme"
+      ],
       "Activity log": [
         "Etkinlik günlüğü"
       ],
@@ -18090,6 +18289,15 @@
       ],
       "Enable detailed events": [
         "Ayrıntılı etkinlikler özelliğini aç"
+      ],
+      "Records the IP addresses for each event": [
+        "Her olay için IP adreslerini kaydeder"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "IP adreslerini, konumları, internet sağlayıcılarını ve şüpheli faaliyetleri takip edin"
+      ],
+      "Tracks all authentication attempts": [
+        "Tüm kimlik doğrulama girişimlerini takip eder"
       ]
     },
     "lumo_2026: feature": {
@@ -18522,8 +18730,8 @@
       "Approve": [
         "Onayla"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Bu isteği yalnızca kullanıcı ile doğruladıysanız onaylayın. Onayınızdan sonra parolasını değiştirebilir."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Bu talebi kullanıcıyla teyit ettiyseniz onaylayın. Bu işlem kullanıcının tüm aygıtlarından oturumunu kapatacak ve ardından yeni bir parola belirlemesini sağlayacak."
       ],
       "Approve password reset?": [
         "Parola sıfırlama onaylansın mı?"
@@ -21024,11 +21232,8 @@
       "File in PNG or JPEG format": [
         "PNG ya da JPEG biçiminde dosya"
       ],
-      "File not larger than 30 KB": [
-        "Dosya 30 KB boyutundan büyük olmamalıdır"
-      ],
-      "Square image of at least 128 pixels": [
-        "En az 128 piksel kare biçiminde görsel"
+      "Square image": [
+        "Kare resim"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Kullanıcılar internet uygulamalarımızda oturum açtıklarında ${ BRAND_NAME } simgesi yerine logonuzu görecekler."
@@ -22542,6 +22747,9 @@
       "Outlook": [
         "Outlook"
       ],
+      "Unknown": [
+        "Bilinmiyor"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -23850,9 +24058,6 @@
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "${ CALENDAR_APP_NAME } üzerine ekle"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Takvim etkinliklerinize Zoom görüntülü görüşmeleri eklemenizi sağlar"
       ]
     },
     "session_recovery:available:action": {
@@ -25437,12 +25642,23 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } aktif oturum",
+        "${ count } aktif oturum"
+      ],
+      "${ count } data breach": [
+        "${ count } veri ele geçirilme",
+        "${ count } veri ele geçirilme"
+      ],
       "${ count } person": [
         "${ count } kişi",
         "${ count } kişi"
       ],
       "... waiting": [
         "... bekliyor"
+      ],
+      "Activate": [
+        "Etkinleştir"
       ],
       "Activated": [
         "Kullanıma alındı"
@@ -25471,6 +25687,9 @@
       "Disabled": [
         "Kapalı"
       ],
+      "Enable": [
+        "Etkinleştir"
+      ],
       "Enabled": [
         "Açık"
       ],
@@ -25488,6 +25707,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Son değiştirilme ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Son etkinlik ${ date }"
+      ],
+      "No events yet": [
+        "Henüz etkinlik yok"
       ],
       "Not activated": [
         "Kullanıma alınmamış"
@@ -27017,6 +27242,9 @@
       "Account monitor": [
         "Hesap izleyici"
       ],
+      "Account monitor and security logs": [
+        "Hesap izleme ve güvenlik günlükleri"
+      ],
       "Account recovery": [
         "Hesap kurtarma"
       ],
@@ -27046,6 +27274,9 @@
       ],
       "Activate your email": [
         "E-postanızı kullanıma alın"
+      ],
+      "Activity": [
+        "Etkinlik"
       ],
       "Activity monitor": [
         "Etkinlik izleyici"
@@ -27371,6 +27602,9 @@
       "Composing": [
         "İleti oluşturma"
       ],
+      "Compromised passwords": [
+        "Açığa çıkmış parolalar"
+      ],
       "Configure Always-on VPN device profile": [
         "Her zaman açık VPN aygıt profilini yapılandır"
       ],
@@ -27422,9 +27656,6 @@
       "Connecting...": [
         "Bağlantı kuruluyor..."
       ],
-      "Connection status": [
-        "Bağlantı durumu"
-      ],
       "Contact us": [
         "Bize ulaşın"
       ],
@@ -27464,6 +27695,9 @@
       ],
       "Create Gateway": [
         "Ağ geçidi ekle"
+      ],
+      "Create gateway": [
+        "Ağ geçidi oluştur"
       ],
       "Create group": [
         "Grup oluştur"
@@ -27545,6 +27779,9 @@
       ],
       "Dashboard": [
         "Pano"
+      ],
+      "Data and privacy": [
+        "Veriler ve gizlilik"
       ],
       "Data collection": [
         "Veri toplama"
@@ -27648,9 +27885,6 @@
       ],
       "Deploy via PowerShell": [
         "PowerShell ile dağıt"
-      ],
-      "Description": [
-        "Açıklama"
       ],
       "Desktop": [
         "Bilgisayar"
@@ -27771,6 +28005,9 @@
       ],
       "Edit filter": [
         "Süzgeci düzenle"
+      ],
+      "Edit gateway": [
+        "Ağ geçidini düzenle"
       ],
       "Edit Gateway ${ currentName }": [
         "${ currentName } ağ geçidini düzenle"
@@ -28203,6 +28440,9 @@
       "Main password": [
         "Ana parola"
       ],
+      "Make a plan for your digital legacy": [
+        "Dijital mirasınız için bir plan hazırlayın"
+      ],
       "Make your business stand out": [
         "Kuruluşunuzu öne çıkarın"
       ],
@@ -28260,6 +28500,9 @@
       "More storage needed to finish your import": [
         "İçe aktarım işleminizi tamamlamak için daha fazla depolama alanı gerekli"
       ],
+      "Moving from ${ displayName }?": [
+        "${ displayName } üzerinden mi taşınıyorsunuz?"
+      ],
       "Multi-user support": [
         "Çok kullanıcı desteği"
       ],
@@ -28301,9 +28544,6 @@
       ],
       "No events": [
         "Herhangi bir etkinlik yok"
-      ],
-      "No events yet": [
-        "Henüz bir etkinlik yok"
       ],
       "No need to empty the trash": [
         "Çöp kutusunu boşaltmanıza gerek yok"
@@ -28491,6 +28731,9 @@
       "Recovery file": [
         "Kurtarma dosyası"
       ],
+      "Recovery options": [
+        "Kurtarma seçenekleri"
+      ],
       "Recovery phrase": [
         "Kurtarma ifadesi"
       ],
@@ -28572,6 +28815,9 @@
       "Restore administrator privileges": [
         "Yönetici yetkilerini geri yükle"
       ],
+      "Restrict sign-in": [
+        "Oturum açmayı kısıtla"
+      ],
       "Restrict sign-in?": [
         "Oturum açma kısıtlansın mı?"
       ],
@@ -28614,9 +28860,6 @@
       "Security and compliance": [
         "Güvenlik ve uyumluluk"
       ],
-      "Security and privacy": [
-        "Güvenlik ve gizlilik"
-      ],
       "Security logs": [
         "Güvenlik günlüğü"
       ],
@@ -28652,9 +28895,6 @@
       ],
       "Send new invite?": [
         "Yeni davet gönderilsin mi?"
-      ],
-      "Service": [
-        "Hizmet"
       ],
       "Service accounts": [
         "Hizmet hesapları"
@@ -28821,6 +29061,12 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "${ VPN_APP_NAME } uygulamasıyla aygıtlarınızı korumaya başlayın."
       ],
+      "Start your free trial": [
+        "Ücretsiz denemenizi başlatın"
+      ],
+      "Started at": [
+        "Başlangıç tarihi"
+      ],
       "State": [
         "Durum"
       ],
@@ -28835,6 +29081,9 @@
       ],
       "Stay secure and connected anywhere": [
         "Her yerde güvende ve bağlı kalın"
+      ],
+      "Storage for your import": [
+        "İçe aktarmanız için depolama alanı"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "${ passPlusPlanName } ile tüm aygıtlarınızda güvenliğinizi artırın. ${ upgradeButton }"
@@ -28911,6 +29160,9 @@
       ],
       "This sign-in request is no longer valid": [
         "Bu oturum açma isteği artık geçerli değil"
+      ],
+      "Threat protection": [
+        "Tehdit koruması"
       ],
       "Time zone": [
         "Saat dilimi"
@@ -29143,6 +29395,9 @@
       "You've successfully signed in!": [
         "Oturumunuz açıldı!"
       ],
+      "Your ${ mailPlusName } trial is on!": [
+        "${ mailPlusName } denemeniz başladı!"
+      ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "${ planName } ücretsiz deneme süreniz ${ textDate } tarihinde sonra erecek"
       ],
@@ -29190,6 +29445,9 @@
       ],
       "Your referrals": [
         "Önerileriniz"
+      ],
+      "Your sessions": [
+        "Oturumlarınız"
       ],
       "Your shorter address is now ready": [
         "Daha kısa adresiniz hazır"
@@ -29428,14 +29686,17 @@
       "Emails in your inbox are shown organized into categories": [
         "Gelen kutunuzdaki e-postalar kategorilere göre gruplanmış olarak görüntülenir"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Bu bilgileri görebilmek için ${ PROTON_SENTINEL_NAME } özelliğini etkinleştirin"
+      ],
+      "Enable detailed events to see the IP address": [
+        "IP adresini görmek için ayrıntılı olayları etkinleştirin"
+      ],
       "Enable/disable desktop and mobile notifications": [
         "Bilgisayar ve mobil bildirimleri aç/kapat"
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "\"${ labelName }\" için bilgisayar ve mobil bildirimlerini aç/kapat"
-      ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Ayrıntılı etkinlikler özelliği açıldığında, her etkinliğin IP adresi kaydedilir."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Kimlik hizmeti sağlayıcınızın uç nokta adresi (örnek: https://idp.ornek.com/sso/saml)"
@@ -29500,17 +29761,17 @@
       "Not all information listed here was exposed for all users.": [
         "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmez."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Kaynak internet hizmeti sağlayıcısı (İSS)"
-      ],
-      "Origin IP address": [
-        "Kaynak IP adresi"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Kaynak IP adresi ve internet hizmet sağlayıcısı (İSS)"
       ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Kaynak IP adresi, yaklaşık konum ve internet servis sağlayıcısı (İSS)"
+      ],
       "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
         "Yeni e-postalara yer bırakmak için duraklatıldı. Depolama alanınız neredeyse dolmak üzere. Yine de sürdürebilirsiniz."
+      ],
+      "People who trust you to request access to their account": [
+        "Hesaplarına erişim izni talep etmen için sana güvenen kişiler"
       ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Aktarımı başlatmak için ${ providerName } hesap kimliğinizi yeniden doğrulayın"

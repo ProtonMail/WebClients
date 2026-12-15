@@ -1416,6 +1416,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 问题"
       ],
+      "Admin Console problem": [
+        "管理员控制台问题"
+      ],
       "Application problem": [
         "应用程序问题"
       ],
@@ -2902,6 +2905,9 @@
       ],
       "/user per month": [
         "/用户每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3991,6 +3997,9 @@
       ],
       "You must set a name": [
         "请输入名称（必填）"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
       ],
       "You reached the maximum number of connected addresses": [
         "您已达到关联地址的最大数量"

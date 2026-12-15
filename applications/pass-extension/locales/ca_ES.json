@@ -122,7 +122,7 @@
         "Cancel·la"
       ],
       "Cancel bulk selection": [
-        "Cancel·lar la selecció múltiple"
+        "Cancel·la la selecció múltiple"
       ],
       "Cancel email change": [
         "Cancel·la el canvi de correu electrònic"
@@ -152,7 +152,7 @@
         "Neteja la cerca"
       ],
       "Clear sort filter": [
-        "Netejar el filtre d'ordenació"
+        "Neteja el filtre d'ordenació"
       ],
       "Close": [
         "Tanca"
@@ -167,7 +167,7 @@
         "Replega"
       ],
       "Collapse Pass Monitor alerts": [
-        "Plegar les alertes de Pass Monitor"
+        "Plega les alertes de Pass Monitor"
       ],
       "Configure": [
         "Configura"
@@ -194,13 +194,13 @@
         "Copia i tanca"
       ],
       "Copy card number": [
-        "Copieu el número de targeta"
+        "Copia el número de targeta"
       ],
       "Copy email": [
-        "Copieu el correu electrònic"
+        "Copia el correu electrònic"
       ],
       "Copy expiration date": [
-        "Copieu la data de caducitat"
+        "Copia la data de caducitat"
       ],
       "Copy forwarding address": [
         "Copia l'adreça de reenviament"
@@ -212,16 +212,16 @@
         "Copia l'enllaç"
       ],
       "Copy name on card": [
-        "Copieu el nom de la targeta"
+        "Copia el nom de la targeta"
       ],
       "Copy note content": [
-        "Copieu el contingut de la nota"
+        "Copia el contingut de la nota"
       ],
       "Copy password": [
         "Copia la contrasenya"
       ],
       "Copy security code": [
-        "Copieu el codi de seguretat"
+        "Copia el codi de seguretat"
       ],
       "Copy to clipboard": [
         "Copia al porta-retalls"
@@ -230,7 +230,7 @@
         "Copia el testimoni"
       ],
       "Copy username": [
-        "Copieu el nom d'usuari"
+        "Copia el nom d'usuari"
       ],
       "Create": [
         "Crear"
@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activa ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Activa el mode fora de línia"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Activeu-lo per a rebre correus electrònics enviats a aquest àlies"
       ],
@@ -431,7 +428,7 @@
         "Amaga"
       ],
       "Hide passwords": [
-        "Amagar les contrasenyes"
+        "Amaga les contrasenyes"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Com exporto les meves dades de ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
@@ -631,6 +628,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Esborra tots els enllaços caducats (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Elimineu la data de caducitat"
+      ],
       "Remove link": [
         "Esborra l'enllaç"
       ],
@@ -697,6 +697,9 @@
       "Saving passkey...": [
         "S'està desant la clau d'accés"
       ],
+      "Scan QR code from the current page": [
+        "Escaneja el codi QR de la pàgina actual"
+      ],
       "Section name": [
         "Nom de la secció"
       ],
@@ -718,8 +721,17 @@
       "Set access level": [
         "Estableix el nivell d`accés"
       ],
+      "Set expiration": [
+        "Estableix la caducitat"
+      ],
+      "Set expiration time": [
+        "Estableix el temps de caducitat"
+      ],
       "Set extra password": [
         "Estableix una contrasenya addicional"
+      ],
+      "Set up offline access": [
+        "Configurar l'accés fora de línia"
       ],
       "Setup 2FA": [
         "Configura el 2FA"
@@ -751,6 +763,9 @@
       "Show more": [
         "Mostrar més"
       ],
+      "Show passwords": [
+        "Mostra les contrasenyes"
+      ],
       "Sign back in": [
         "Torna a entrar"
       ],
@@ -764,7 +779,7 @@
         "Tanca la sessió"
       ],
       "Skip for now": [
-        "Ometeu-ho per ara"
+        "Omet per ara"
       ],
       "Start from scratch": [
         "Comença des de zero"
@@ -853,7 +868,7 @@
         "Mitjançant un enllaç segur"
       ],
       "View agent activity": [
-        "Vegeu l'activitat de l'agent"
+        "Mostra l'activitat de l'agent"
       ],
       "View app logs": [
         "Mostra els registres de l'aplicació"
@@ -944,7 +959,7 @@
         "${ count } més"
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } està disponible amb ${ unlimited }. Milloreu el pla per obtenir-hi accés immediat."
+        "${ DARK_WEB_MONITORING_NAME } està disponible amb ${ unlimited }. Milloreu el pla per a obtenir-hi accés immediat."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } està disponible amb un pla de pagament. Milloreu el pla per a accedir-hi immediatament."
@@ -1174,6 +1189,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "No s'han pogut recuperar les invitacions d'usuari per a la caixa forta «${ vaultName }»."
       ],
+      "Could not scan this page.": [
+        "No s'ha pogut escanejar aquesta pàgina."
+      ],
       "Could not validate addresses at the moment.": [
         "No s'han pogut validar les adreces en aquest moment."
       ],
@@ -1365,6 +1383,9 @@
       "Failed to update folder": [
         "No s'ha pogut actualitzar la carpeta"
       ],
+      "Failed to update members' access expiration.": [
+        "No s'ha pogut actualitzar la caducitat de l'accés dels membres."
+      ],
       "Failed to update monitoring settings": [
         "No s'han pogut actualitzar les preferències de monitoratge"
       ],
@@ -1477,10 +1498,10 @@
         "Els codis PIN no coincideixen"
       ],
       "Regex invalid": [
-        "Expressió regular no vàlida"
+        "L'expressió regular no és vàlida"
       ],
       "Regex unsafe": [
-        "Expressió regular no segura"
+        "L'expressió regular no és segura"
       ],
       "Registration failure: ${ message }": [
         "S'ha produït un error de registre: ${ message }"
@@ -1525,7 +1546,7 @@
         "L'aplicació d'escriptori ${ PASS_APP_NAME } no ha respost a temps."
       ],
       "The ${ PASS_APP_NAME } desktop app is locked, it must be unlocked.": [
-        "L'aplicació d'escriptori de ${ PASS_APP_NAME } està bloquejada, s'ha de desbloquejar."
+        "L'aplicació d'escriptori ${ PASS_APP_NAME } està bloquejada; cal desbloquejar-la."
       ],
       "The ${ PASS_APP_NAME } desktop app is not installed.": [
         "L'aplicació d'escriptori ${ PASS_APP_NAME } no està instal·lada."
@@ -1822,7 +1843,7 @@
         "Aneu a ${ passwords }."
       ],
       "Go to the settings to locate the export action.": [
-        "Aneu a les preferències per trobar l'acció d'exportació."
+        "Aneu a les preferències per a trobar l'acció d'exportació."
       ],
       "Go to ☰ → ⚙ ${ settings } → Click ${ downloadFile }.": [
         "Aneu a ☰ → ⚙ ${ settings } → Cliqueu ${ downloadFile }."
@@ -1906,7 +1927,7 @@
         "Envia"
       ],
       "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
-        "En aquesta ocasió, se us demanarà que torneu a confirmar el vostre nom d'usuari i contrasenya de ${ name }. Cliqueu ${ submit }."
+        "En aquesta ocasió, se us demanarà que torneu a confirmar el nom d'usuari i la contrasenya de ${ name }. Cliqueu ${ submit }."
       ],
       "Vault": [
         "Caixa Forta"
@@ -1947,9 +1968,6 @@
       ],
       "${ grantsByShareId.size } selected": [
         "S'ha seleccionat ${ grantsByShareId.size }"
-      ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold }. Això no impedeix que els espectadors recuperin les contrasenyes per altres mitjans."
       ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } de ${ total } (${ percentage }%)"
@@ -2045,6 +2063,9 @@
       "2FA code copied to clipboard": [
         "S'ha copiat el codi 2FA al porta-retalls"
       ],
+      "2FA secret key added.": [
+        "S'ha afegit la clau secreta de 2FA."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dies per a provar característiques prèmium de forma gratuïta. Només durant la vostra primera setmana de ${ BRAND_NAME }."
       ],
@@ -2056,6 +2077,12 @@
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
         "Es desarà una clau d'accés per a \"${ username }\" i estarà disponible als dispositius on estigui instal·lat ${ PASS_APP_NAME }."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Un usuari tècnic encara les podria extreure del seu dispositiu, així que canvieu les contrasenyes quan retireu l'accés."
+      ],
+      "Access expires in ${ remaining }": [
+        "L'accés caduca d'aquí a ${ remaining }"
       ],
       "Access successfully confirmed": [
         "S'ha confirmat l'accés."
@@ -2087,9 +2114,6 @@
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Els testimonis d'accés, utilitzats juntament amb ${ passCliLink }, permeten automatitzar el CI/CD o donar al vostre agent d'IA un accés amb abast a allò que necessita per a dur a terme la seva tasca."
       ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Accediu a les vostres dades de ${ PASS_SHORT_APP_NAME } si perdeu la connexió a Internet o si els servidors de ${ BRAND_NAME } no són accessibles."
-      ],
       "Access your passwords on the go with our mobile apps.": [
         "Accediu a les vostres contrasenyes sobre la marxa amb les nostres aplicacions mòbils."
       ],
@@ -2109,7 +2133,7 @@
         "Després d'emplenar automàticament un inici de sessió, el codi 2FA es copiarà al porta-retalls."
       ],
       "After confirming, you will need to accept a permission prompt for ${ PASS_APP_NAME }.": [
-        "Un cop ho hagueu confirmat, haureu d'acceptar una petició de permís per a ${ PASS_APP_NAME }."
+        "Un cop ho hàgiu confirmat, haureu d'acceptar una petició de permís per a ${ PASS_APP_NAME }."
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "Per seguretat, podeu eliminar el fitxer CSV que conté les contrasenyes després d'importar les dades."
@@ -2253,7 +2277,7 @@
         "Trieu una clau d'accés desada per a iniciar la sessió a ${ domain }"
       ],
       "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
-        "Trieu les caixes fortes per a \"${ token.Name }\" i configureu Lector o Editor per a cadascun. L'accés de gestor (si n'hi ha) es mostra en mode de només lectura."
+        "Trieu les caixes fortes per a «${ token.Name }» i configureu Visualitzador o Editor per a cadascun. L'accés de gestor (si n'hi ha) es mostra en mode de només lectura."
       ],
       "Close this window in order to use a security key or another passkey.": [
         "Tanqueu aquesta finestra per utilitzar una clau de seguretat o una altra clau d'accés."
@@ -2286,7 +2310,7 @@
         "S'ha aplicat el cupó."
       ],
       "Create a token to integrate ${ PASS_APP_NAME } with your scripts and tools.": [
-        "Creeu un testimoni per integrar ${ PASS_APP_NAME } amb els vostres scripts i eines."
+        "Creeu un testimoni per a integrar ${ PASS_APP_NAME } amb els vostres scripts i eines."
       ],
       "Create contact illustration": [
         "Crea la il·lustració del contacte"
@@ -2438,8 +2462,8 @@
       "Expires in": [
         "Caduca en"
       ],
-      "Expires in ${ remainingTime }": [
-        "Caduca en ${ remainingTime }"
+      "Expires in ${ remaining }": [
+        "Caduca en ${ remaining }"
       ],
       "Expires on ${ formattedDate }": [
         "Caduca el ${ formattedDate }"
@@ -2494,7 +2518,7 @@
         "L'adreça de reenviament s'ha copiat al porta-retalls. Envieu un correu electrònic a aquesta adreça i ${ Email } el rebrà."
       ],
       "Full data sync to improve app performance. Thank you for your patience.": [
-        "S'ha completat la sincronització de dades per millorar el rendiment de l'aplicació. Gràcies per la vostra paciència."
+        "S'ha completat la sincronització de dades per a millorar el rendiment de l'aplicació. Gràcies per la vostra paciència."
       ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Les contrasenyes generades s'emmagatzemaran durant un període d'${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } setmana.",
@@ -2526,9 +2550,6 @@
       ],
       "Import the CSV file below.": [
         "Importa el fitxer CSV de sota."
-      ],
-      "Important:": [
-        "Important:"
       ],
       "Imported on ${ date }": [
         "Importat el ${ date }"
@@ -2600,6 +2621,9 @@
       "Item successfully unpinned": [
         "S'ha desancorat l'element."
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Mantingueu l'accés a les vostres dades de ${ PASS_SHORT_APP_NAME } quan estigueu fora de línia o quan no es pugui accedir als servidors de ${ BRAND_NAME }."
+      ],
       "Latest breach on ${ formattedDate }": [
         "L'última infracció va ocórrer el ${ formattedDate }"
       ],
@@ -2642,6 +2666,12 @@
       "Medium Priority": [
         "Prioritat mitjana"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Els membres hi perdran l'accés el ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "S'ha actualitzat la caducitat de l'accés dels membres"
+      ],
       "Monitoring settings successfully updated": [
         "S'han actualitzat les preferències de monitoratge."
       ],
@@ -2659,7 +2689,7 @@
         "S'estan movent tots els elements de «${ payload.content.name }»"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Moure un element a una altra caixa forta farà que s'esborrin els seus enllaços segurs."
+        "Moure un element a una altra caixa forta farà que se n'esborrin els enllaços segurs."
       ],
       "Moving items": [
         "S'estan movent elements"
@@ -2741,6 +2771,9 @@
         "Només es mourà ${ count } element. Els elements de les carpetes no es mouran.",
         "Només es mouran ${ count } elements. Els elements de les carpetes no es mouran."
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Només s'aplica als membres que no són administradors. Els administradors mantenen l'accés indefinidament."
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Només es mostren els testimonis que han caducat en els darrers 30 dies. Els més antics s'eliminen automàticament."
       ],
@@ -2754,13 +2787,13 @@
         "Obriu l'extensió aquí."
       ],
       "Open the extension to unlock it": [
-        "Obriu l'extensió per desbloquejar-la"
+        "Obriu l'extensió per a desbloquejar-la"
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Obriu la configuració de Safari, busqueu $${ PASS_APP_NAME }, aneu a «Permisos» i activeu-hi els permisos de llocs web."
       ],
       "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
-        "Opcional. Trieu les caixes fortes i configureu un rol per a cadascuna: el rol de Lector és de només lectura; l'Editor pot crear, editar i eliminar elements però no pot compartir caixes fortes ni gestionar membres. Podreu canviar-ho més endavant."
+        "Opcional. Trieu les caixes fortes i configureu un rol per a cadascuna: el rol de Visualitzador és de només lectura; l'Editor pot crear, editar i eliminar elements, però no pot compartir caixes fortes ni gestionar membres. Podreu canviar-ho més endavant."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Les nostres alertes prioritzen la seguretat. Si no reconeixeu la informació compromesa, podeu ignorar aquest informe amb seguretat."
@@ -2778,10 +2811,13 @@
         "Inici de sessió amb clau d'accés"
       ],
       "Password hidden. You can still autofill it.": [
-        "Contrasenya amagada. Encara la podeu emplenar automàticament."
+        "La contrasenya està amagada. Encara la podeu emplenar automàticament."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "S'ha registrat el bloqueig de la contrasenya. Utilitzeu-lo per desbloquejar ${ PASS_APP_NAME }."
+      ],
+      "Passwords hidden": [
+        "Contrasenyes ocultes"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Les contrasenyes anteriors a ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } setmana s'esborren automàticament de l'historial.",
@@ -2920,7 +2956,7 @@
         "Manteniu aquesta finestra oberta mentre s'importen les dades. Aquest procés pot trigar uns minuts."
       ],
       "Please keep your browser open so the clipboard can be automatically cleared.": [
-        "Mantingueu el vostre navegador obert perquè el porta-retalls es pugui netejar automàticament."
+        "Mantingueu el navegador obert perquè el porta-retalls es pugui netejar automàticament."
       ],
       "Please make sure the previously active window is where you want to autotype and your cursor was focused on the login field.": [
         "Assegureu-vos que la finestra prèviament activa és on voleu escriure automàticament i que el cursor estava situat al camp d'inici de sessió."
@@ -2938,7 +2974,7 @@
         "Premeu Retorn per a copiar"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "Protegit per ${ PROTON_SENTINEL_LINK }, el nostre programa avançat de protecció del compte"
+        "Protegit per ${ PROTON_SENTINEL_LINK }, el nostre programa avançat de protecció de comptes"
       ],
       "Quickly autofill your 2FA tokens.": [
         "Empleneu automàticament els vostres testimonis 2FA amb rapidesa."
@@ -2950,7 +2986,7 @@
         "Empleneu automàticament amb rapidesa les vostres credencials desades"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
-        "Ordenat per camp (primer el títol, després el nom d'usuari o correu electrònic, el lloc web i les notes) i per la precisió de la coincidència (exacta, comença per, conté)."
+        "S'ha ordenat per camp (primer el títol, després el nom d'usuari o correu electrònic, el lloc web i les notes) i per la precisió de la coincidència (exacta, comença per, conté)."
       ],
       "Read item": [
         "Llegeix l'element"
@@ -3013,7 +3049,7 @@
         "Escanegeu per a descarregar"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Escaneja per descarregar ${ PASS_APP_NAME } per a iOS i Android"
+        "Escanegeu per a descarregar ${ PASS_APP_NAME } per a iOS i Android"
       ],
       "Secure links": [
         "Enllaços segurs"
@@ -3071,6 +3107,9 @@
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Només cal que utilitzeu ${ emailBold } la pròxima vegada que necessiteu un àlies: es crearà ${ automaticallyBold } la primera vegada que rebi un correu electrònic. Per a tenir un control més detallat, també podeu definir ${ rulesHyperLink }."
+      ],
+      "Some members have an access expiration": [
+        "Alguns membres tenen una caducitat de l'accés"
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Per a iniciar ${ PASS_APP_NAME } fora de línia, us caldrà la contrasenya de ${ BRAND_NAME }."
@@ -3178,6 +3217,9 @@
       "This mailbox will use your previous email.": [
         "Aquesta bústia de correu utilitzarà el vostre correu electrònic anterior."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Això només s'aplica als lectors; els editors i els administradors sempre poden veure les contrasenyes."
+      ],
       "This operation is irreversible.": [
         "Aquesta operació és irreversible."
       ],
@@ -3245,7 +3287,7 @@
         "Desbloquegeu ${ PASS_APP_NAME } per a accedir a les vostres claus d'accés"
       ],
       "Unlock ${ PASS_APP_NAME } to save this passkey": [
-        "Desbloquegeu ${ PASS_APP_NAME } per desar aquesta clau d'accés"
+        "Desbloquegeu ${ PASS_APP_NAME } per a desar aquesta clau d'accés"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
         "Desbloqueja ${ PASS_SHORT_APP_NAME } per biometria"
@@ -3276,6 +3318,10 @@
       ],
       "Update login": [
         "Actualitza l'inici de sessió"
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "S'ha actualitzat ${ updated } membre de ${ payload.targetCount }",
+        "S'han actualitzat ${ updated } membres de ${ payload.targetCount }"
       ],
       "Updated item": [
         "S'ha actualitzat l'element"
@@ -3336,13 +3382,10 @@
         "Codi de verificació enviat."
       ],
       "Viewer": [
-        "Lector"
+        "Visualitzador"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Els espectadors encara poden emplenar automàticament les contrasenyes, però no les veuran a ${ PASS_APP_NAME }. Això desincentiva la visualització casual i redueix el risc de divulgació accidental."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Els espectadors encara ho poden emplenar automàticament. Els editors i els administradors sempre veuen les contrasenyes."
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Els lectors encara ho poden emplenar automàticament. Tot i això, no poden veure ni copiar contrasenyes."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Estem tenint problemes per a sincronitzar les dades amb l'emmagatzematge local. Assegureu-vos que teniu prou espai al disc perquè ${ PASS_SHORT_APP_NAME } funcioni correctament."
@@ -3369,6 +3412,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Quan envieu un correu electrònic des d'aquest àlies, el correu electrònic mostrarà ${ emailSender } com a remitent."
       ],
+      "When should members lose access?": [
+        "Quan haurien de perdre l'accés els membres?"
+      ],
       "You are about to create:": [
         "Esteu a punt de crear:"
       ],
@@ -3379,16 +3425,16 @@
         "Ara podeu usar la contrasenya de ${ BRAND_NAME } per a accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
       ],
       "You can now use your backup password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Ara podeu utilitzar la vostra contrasenya de recuperació per accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
+        "Ara podeu utilitzar la contrasenya de recuperació per a accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
       ],
       "You can now use your extra password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Ara podeu utilitzar la vostra contrasenya addicional per accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
+        "Ara podeu utilitzar la contrasenya addicional per a accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
-        "Ara podeu utilitzar la vostra segona contrasenya per accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
+        "Ara podeu utilitzar la segona contrasenya per a accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Podeu activar el mode sense connexió en qualsevol moment a les preferències de ${ BRAND_NAME } Pass"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Podeu configurar l'accés fora de línia en qualsevol moment a les preferències de ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "No podeu canviar les bústies de correu per a aquest àlies."
@@ -3473,6 +3519,9 @@
       "Your ${ PASS_APP_NAME } session is locked": [
         "La vostra sessió de ${ PASS_APP_NAME } està bloquejada"
       ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Se us retirarà l'accés el ${ expirationDate }"
+      ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "El vostre compte està restringit perquè la vostra organització ha forçat l'autenticació de doble factor. Activeu l'autenticació de doble factor a la configuració del vostre compte o contacteu amb el vostre administrador."
       ],
@@ -3497,7 +3546,7 @@
     },
     "Keyboard key": {
       "SHIFT": [
-        "Majúscules"
+        "Maj"
       ],
       "V": [
         "V"
@@ -3635,6 +3684,12 @@
       "A-Z": [
         "A-Z"
       ],
+      "Access expires": [
+        "L'accés caduca"
+      ],
+      "Access settings": [
+        "Paràmetres d'accés"
+      ],
       "Access tokens": [
         "Testimonis d'accés"
       ],
@@ -3687,7 +3742,7 @@
         "Tots els elements"
       ],
       "Allow viewers to see passwords": [
-        "Permet que els lectors vegin les contrasenyes"
+        "Permet que els visualitzadors vegin les contrasenyes"
       ],
       "Alphabetical": [
         "Alfabètic"
@@ -3856,6 +3911,9 @@
       ],
       "Custom": [
         "Personalitzat"
+      ],
+      "Custom date…": [
+        "Data personalitzada…"
       ],
       "Custom expiration (minutes)": [
         "Caducitat personalitzada (minuts)"
@@ -4070,6 +4128,15 @@
       "Imported on : ": [
         "Importat en: "
       ],
+      "In 1 day": [
+        "En 1 dia"
+      ],
+      "In 1 month": [
+        "En 1 mes"
+      ],
+      "In 1 week": [
+        "En 1 setmana"
+      ],
       "In the past week": [
         "La setmana passada"
       ],
@@ -4219,6 +4286,9 @@
       ],
       "Middle name": [
         "Segon nom"
+      ],
+      "Mixed": [
+        "Barrejat"
       ],
       "Modified": [
         "Modificació"
@@ -4448,6 +4518,9 @@
       "Save passkeys": [
         "Desa les claus d'accés"
       ],
+      "Scrollable content": [
+        "Contingut desplaçable"
+      ],
       "Second password": [
         "Segona contrasenya"
       ],
@@ -4468,6 +4541,9 @@
       ],
       "Seed Phrase": [
         "Frase de recuperació"
+      ],
+      "Select a date": [
+        "Seleccioneu una data"
       ],
       "Select a domain": [
         "Selecciona un domini"
@@ -4539,7 +4615,7 @@
         "Número de la seguretat social"
       ],
       "Starts with": [
-        "Comença amb"
+        "Comença per"
       ],
       "State or province": [
         "Estat o província"
@@ -4588,6 +4664,9 @@
       ],
       "Tier/Status": [
         "Nivell/Estat"
+      ],
+      "Time": [
+        "Hora"
       ],
       "Title": [
         "Títol"
@@ -4768,7 +4847,7 @@
         "${ count } elements"
       ],
       "'Starts with' matching rule": [
-        "Regla de coincidència «Comença amb»"
+        "Regla de coincidència «Comença per»"
       ],
       "Exact (sub) domain matching rule": [
         "Regla de coincidència exacta de (sub)domini"
@@ -4903,7 +4982,7 @@
         "Descarrega"
       ],
       "Download \"${ filename }\"": [
-        "Descarrega \"${ filename }\""
+        "Descarrega «${ filename }»"
       ],
       "Download file": [
         "Descarrega el fitxer"
@@ -5029,7 +5108,7 @@
         "Cupó"
       ],
       "e.g. 60": [
-        "per exemple: 60"
+        "p. ex. 60"
       ],
       "e.g. My automation script": [
         "p. ex. El meu script d'automatització"
@@ -5124,7 +5203,7 @@
     },
     "Result": {
       "Enter a URL to check if it matches the current rule": [
-        "Introduïu un URL per comprovar si coincideix amb la regla actual"
+        "Introduïu un URL per a comprovar si coincideix amb la regla actual"
       ],
       "This URL will be blocked from autofill": [
         "Es bloquejarà l'emplenament automàtic per a aquest URL"
@@ -5309,6 +5388,34 @@
         "Clar"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } h",
+        "${ hours } h"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } hora",
+        "${ hours } hores"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 hores",
+        "${ hoursInt },5 hores"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minut",
+        "${ minutes } minuts"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "Adreces de ${ BRAND_NAME }"
@@ -5321,6 +5428,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Caducitat de l'accés"
       ],
       "Access tokens are not included in your plan": [
         "Els testimonis d'accés no s'inclouen al vostre pla"
@@ -5338,7 +5448,7 @@
         "Activitat"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Activitat de \"${ token.Name }\""
+        "Activitat de «${ token.Name }»"
       ],
       "Add custom domain": [
         "Afegeix un domini personalitzat"
@@ -5474,7 +5584,7 @@
         "Elimina el domini"
       ],
       "Delete folder \"${ name }\"?": [
-        "Voleu eliminar la carpeta \"${ name }\"?"
+        "Voleu eliminar la carpeta «${ name }»?"
       ],
       "Delete mailbox": [
         "Elimina la bústia de correu"
@@ -5483,7 +5593,7 @@
         "Voleu eliminar aquest element?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Voleu eliminar la caixa forta \"${ name }\"?"
+        "Voleu eliminar la caixa forta «${ name }»?"
       ],
       "Did you know?": [
         "Ho sabíeu?"
@@ -5505,9 +5615,6 @@
       ],
       "Email": [
         "Correu electrònic"
-      ],
-      "Enable offline mode": [
-        "Activa el mode fora de línia"
       ],
       "Encrypted import": [
         "Importació xifrada"
@@ -5580,9 +5687,6 @@
       ],
       "Hide my email": [
         "Amaga el correu electrònic"
-      ],
-      "Hide passwords from viewers?": [
-        "Voleu amagar les contrasenyes per als lectors?"
       ],
       "Hide-my-email aliases": [
         "Àlies hide-my-email"
@@ -5740,7 +5844,7 @@
         "Sense enllaços segurs compartits"
       ],
       "None of your items could be imported. See the details below.": [
-        "No s'ha pogut importar cap element vostre. Consulteu els detalls a continuació."
+        "No s'ha pogut importar cap dels vostres elements. Consulteu els detalls a continuació."
       ],
       "Not included in your plan": [
         "No s'inclou al vostre pla"
@@ -5813,7 +5917,7 @@
         "Voleu esborrar l'enllaç segur?"
       ],
       "Rename folder": [
-        "Canviar el nom de la carpeta"
+        "Canvia el nom de la carpeta"
       ],
       "Reset history for this item?": [
         "Voleu restablir l'historial d'aquest element?"
@@ -5849,8 +5953,8 @@
       "Select your password manager": [
         "Seleccioneu el gestor de contrasenyes"
       ],
-      "Set access level": [
-        "Estableix el nivell d`accés"
+      "Set expiration time": [
+        "Estableix el temps de caducitat"
       ],
       "Set extra password": [
         "Estableixi la contrasenya addicional"
@@ -5860,6 +5964,9 @@
       ],
       "Set up 2FA for more security": [
         "Configureu A2F per a més seguretat"
+      ],
+      "Set up offline access": [
+        "Configura l'accés fora de línia"
       ],
       "Settings": [
         "Preferències"
@@ -5901,7 +6008,7 @@
         "Sincronitzeu els vostres àlies de SimpleLogin"
       ],
       "Test a URL against this rule": [
-        "Comproveu un URL amb aquesta regla"
+        "Comprovació d'un URL amb aquesta regla"
       ],
       "Thank you for installing ${ PASS_APP_NAME }": [
         "Gràcies per instal·lar ${ PASS_APP_NAME }"
@@ -5934,7 +6041,7 @@
         "Milloreu el pla per a comprovar si hi ha 2FA inactius"
       ],
       "Upgrade to check for reused passwords": [
-        "Actualitza per comprovar si hi ha contrasenyes reutilitzades"
+        "Milloreu el pla per a comprovar si hi ha contrasenyes reutilitzades"
       ],
       "Upgrade your plan": [
         "Milloreu el vostre pla"
@@ -5991,7 +6098,7 @@
         "Per a quin servei voleu crear l'inici de sessió?"
       ],
       "You are ready to get the most out of ${ PASS_APP_NAME }.": [
-        "Ja ho teniu tot a punt per treure el màxim profit de ${ PASS_APP_NAME }."
+        "Ja ho teniu tot a punt per a treure el màxim profit de ${ PASS_APP_NAME }."
       ],
       "You don't have any vaults": [
         "No teniu cap caixa forta."
@@ -6107,7 +6214,7 @@
         "${ modeLabelStong } proporciona un control potent, però un sol error pot fer que l'emplenament automàtic coincideixi i empleni dades a llocs web fraudulents o de pesca de credencials."
       ],
       "${ PASS_SHORT_APP_NAME } offline mode disabled.": [
-        "S'ha deshabilitat el mode fora de línia de ${ PASS_SHORT_APP_NAME }."
+        "S'ha desactivat el mode fora de línia de ${ PASS_SHORT_APP_NAME }."
       ],
       "2 consecutive dots are not allowed": [
         "No es permet l'ús de 2 punts consecutius."
@@ -6265,6 +6372,9 @@
       "No password manager selected": [
         "No s'ha seleccionat cap gestor de contrasenyes"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "No s'ha trobat cap codi QR. Assegureu-vos que sigui visible a la pàgina i torneu-ho a provar."
+      ],
       "No results": [
         "Sense resultats"
       ],
@@ -6331,6 +6441,9 @@
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Aquest element està compartit actualment. Moure'l a una altra caixa forta hi suprimirà l'accés per a la resta d'usuaris."
       ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Aquest codi QR no és un codi 2FA. Obriu la pàgina amb el codi QR de configuració del 2FA i torneu-ho a provar."
+      ],
       "Title is required": [
         "El títol és obligatori"
       ],
@@ -6392,7 +6505,7 @@
         "Heu assolit el nombre màxim de carpetes en aquest nivell"
       ],
       "You've reached the maximum number of folders for this vault": [
-        "Heu assolit el nombre màxim de carpetes per aquesta caixa forta"
+        "Heu assolit el nombre màxim de carpetes per a aquesta caixa forta"
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "El vostre administrador us ha de crear una caixa forta abans que pugueu crear elements."

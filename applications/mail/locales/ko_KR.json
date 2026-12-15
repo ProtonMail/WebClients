@@ -375,6 +375,9 @@
       "Create alias": [
         "별칭 생성"
       ],
+      "Create an alias": [
+        "별칭 생성"
+      ],
       "Create and copy alias": [
         "별칭 생성 및 복사"
       ],
@@ -971,6 +974,9 @@
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the left": [
         "${ LUMO_SHORT_APP_NAME } 왼쪽으로 이동"
+      ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the right": [
+        "${ LUMO_SHORT_APP_NAME }를 오른쪽으로 이동"
       ],
       "Move all to archive": [
         "모든 항목을 보관함으로 이동"
@@ -1707,9 +1713,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "마우스를 이용해 크기를 조절합니다. 마우스 대신 키보드의 왼쪽, 오른쪽 방향키를 이용하여 조절할 수 있습니다."
       ],
-      "Use “${ label }” setting": [
-        "\"${ label }\" 설정값 사용"
-      ],
       "Verify": [
         "인증"
       ],
@@ -2338,6 +2341,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "기존에 불러온 항목 중 중복되는 항목은 생략됩니다. Easy Switch 설정에서 실행 취소하거나 더 오래된 이메일을 불러올 수 있습니다."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "신규 이메일을 우선적으로 불러옵니다. 이미 불러온 이메일은 다시 복사되지 않습니다."
       ]
@@ -4162,6 +4168,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "제3자 서비스로부터 비밀번호 혹은 다른 데이터가 유출되면 알림받으세요."
       ],
+      "Google can't profile you here": [
+        "Google은 여기서 회원님을 프로파일링할 수 없습니다"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "팀이 민감한 비즈니스 및 고객 정보에 대한 암호를 안전하게 저장할 수 있도록 지원하세요"
       ],
@@ -4192,6 +4201,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "${ senderEmailAddress }(으)로 부터 새 메일이 전송될 수 없으며 영구 삭제됩니다."
       ],
+      "No ads, no trackers": [
+        "광고 없음. 트래커도 없음"
+      ],
       "No ads. No trackers": [
         "광고 없음. 트래커 없음"
       ],
@@ -4203,6 +4215,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } 안에서 Gmail을 읽고, 답장하고 관리하세요."
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "새로운 Gmail 메시지를 ${ MAIL_APP_NAME }에서 수신하세요. 과거 이메일은 Gmail에 여전히 유지됩니다."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "이메일에서 우클릭하여 \"다음으로 이동\"을 선택하거나 다른 카테고리로 이동하려면 드래그 앤 드롭하세요. 유사한 이메일이 추후에 선택한 카테고리로 자동 분류됩니다."
@@ -4266,6 +4281,9 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 구독에 추가하세요."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
+        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 관리자에게 접근 권한을 요청하십시오."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "위치와 온라인 활동을 추적하는 광고주와 기타 사람들로부터의 추적을 방지하기 위해 이메일 추적기 보호 기능을 활성화하세요."
@@ -7856,6 +7874,15 @@
       "Here's what happens when you continue:": [
         "계속하면 변경되는 사항에 대해 확인하세요:"
       ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "${ LUMO_SHORT_APP_NAME }야! 내 메일함에 가장 많이 들어오는 메일과 지금 있는 폴더, 필터를 살펴보고 어떻게 정리하면 좋을지 제안해 줘. 기존에 있는 것 중 뭘 바꿔야 하고, 새로 추가하면 좋은 것도 알려줘. 계획을 먼저 말해 주고, 내가 승인하기 전에는 아무것도 이동하지 마!"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "${ LUMO_SHORT_APP_NAME }야! 나중에 자리를 비우게 될 것 같아서 자리 비움 자동 응답을 설정하고 싶어. 기간이 언제부터 언제까지인지, 뭐라고 보낼지 물어봐 줄래? 그리고 기능을 켜기 전에 메시지 내용부터 보여줘."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "${ LUMO_SHORT_APP_NAME }야! 메일함 관리에서 내가 어떻게 도와줄 수 있는지 알려줘. 어떤 일을 요청할 수 있고, 어떤 것은 도와줄 수 없어?"
+      ],
       "Hide original message": [
         "처음 메시지 숨기기"
       ],
@@ -8183,6 +8210,9 @@
       "newsletter": [
         "뉴스레터"
       ],
+      "Next time you sign in to your other account": [
+        "다음에 다른 계정으로 로그인"
+      ],
       "No action selected": [
         "선택한 액션 없음"
       ],
@@ -8473,6 +8503,9 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "문서의 공개 공유가 아직 지원되지 않습니다."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "질문 ${ questionCount }개 중 ${ questionNumber }개"
       ],
       "Quick survey": [
         "간단 설문"
@@ -8851,6 +8884,9 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "구독해 주셔서 감사합니다. 지금부터 보안 브라우징이 시작됩니다."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "한 달간 ${ emailCount }개 이하의 이메일이 존치되어 있으며 과거 이메일은 여기에 보존됩니다."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "이 페이지를 떠난다면 받은 편지함에 있는 데이터가 저장되지 않을 수 있습니다."
@@ -10450,6 +10486,9 @@
       "Forwards to": [
         "다음으로 전달:"
       ],
+      "Free trial": [
+        "무료 체험"
+      ],
       "Frequency": [
         "빈도"
       ],
@@ -10942,6 +10981,9 @@
       "Time": [
         "시간"
       ],
+      "To": [
+        "수신"
+      ],
       "To:": [
         "받는사람:"
       ],
@@ -11102,14 +11144,6 @@
       ],
       "To": [
         "받는사람"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "열"
-      ],
-      "Row": [
-        "행"
       ]
     },
     "Label, credit card": {
@@ -13013,9 +13047,6 @@
       "Choose one": [
         "하나 선택"
       ],
-      "Choose your inbox layout": [
-        "나만의 받은 편지함 레이아웃 선택"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "삭제되거나 스팸함에 보관된 이메일을 30일 후 삭제합니다."
       ],
@@ -13145,14 +13176,14 @@
       "You are all set!": [
         "모든 준비가 완료되었어요!"
       ],
-      "You can change this anytime in settings.": [
-        "언제든지 설정에서 변경할 수 있습니다."
-      ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "도메인 ${ domain }와(과) ${ subscriptionName } 구독이 준비되었습니다."
       ],
       "Your domain and subscription are ready to use.": [
         "도메인과 구독을 사용할 수 있습니다."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, 팟 캐스트 및 크리에이터"
       ]
     },
     "Onboarding Proton": {
@@ -15507,9 +15538,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "\"${ name }\"이(가) ${ DRIVE_APP_NAME }에 저장되었습니다"
-      ],
       "${ count } conversation deleted": [
         "${ count }개의 대화가 삭제되었습니다"
       ],
@@ -16686,6 +16714,9 @@
       ],
       "No-reply address detected": [
         "회신 불가 주소 감지됨"
+      ],
+      "Not opened in a while": [
+        "현재까지 열려있지 않음"
       ],
       "Notes": [
         "메모"

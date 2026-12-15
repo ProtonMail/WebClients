@@ -425,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } і ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } з ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } піша...",
         "${ usersTranslation } пішуць...",
@@ -440,6 +443,9 @@
       "Comments": [
         "Каментарыі"
       ],
+      "Copied by ${ name }": [
+        "Скапіявана ${ name }"
+      ],
       "Editing": [
         "Рэдагаванне"
       ],
@@ -452,6 +458,9 @@
       "Highlight": [
         "Вылучэнне"
       ],
+      "Importing document…": [
+        "Імпартаванне дакумента..."
+      ],
       "Importing Excel file...": [
         "Імпартаванне файла Excel..."
       ],
@@ -463,6 +472,9 @@
       ],
       "Loading": [
         "Загрузка"
+      ],
+      "Loading document…": [
+        "Загрузка дакумента…"
       ],
       "Loading emoji…": [
         "Загрузка эмодзі..."
@@ -624,6 +636,9 @@
       ],
       "Resize outline": [
         "Змяніць памер контура"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ],
       "Search emoji": [
         "Пошук эмодзі"
@@ -1374,6 +1389,14 @@
         "справа"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(ад А да Я)"
+      ],
+      "(Z → A)": [
+        "(ад Я да А)"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Прымяніць"
@@ -1601,6 +1624,9 @@
       "Remove filter": [
         "Выдаліць фільтр"
       ],
+      "Sort range": [
+        "Сартаваць дыяпазон"
+      ],
       "Sort sheet": [
         "Сартаваць аркуш"
       ],
@@ -1617,6 +1643,9 @@
       ],
       "column ${ columnLetter }": [
         "слупок ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Сартаваць дыяпазон па"
       ],
       "Sort sheet by": [
         "Сартаваць аркуш па"
@@ -2209,6 +2238,9 @@
       ],
       "Paste": [
         "Уставіць"
+      ],
+      "Resize filter menu": [
+        "Змяніць памер меню фільтра"
       ],
       "Select all": [
         "Выбраць усе"
@@ -2840,6 +2872,9 @@
       ]
     },
     "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } з ${ pages }"
+      ],
       "Back": [
         "Назад"
       ],

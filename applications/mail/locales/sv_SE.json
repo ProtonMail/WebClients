@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Använd din mus för att ändra storlek på vyn. Om du använder ditt tangentbord kan du använda piltangenterna för vänster- och höger för att ändra storlek."
       ],
-      "Use “${ label }” setting": [
-        "Använd “${ label }”-inställning"
-      ],
       "Verify": [
         "Verifiera"
       ],
@@ -2404,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikat från tidigare importer kommer att hoppas över. Ångra eller importera äldre e-postmeddelanden i inställningarna för Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dina senaste mejl kommer att importeras först. Mejl du redan har importerat kommer inte att kopieras igen."
       ]
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ],
+      "for the first month": [
+        "för den första månaden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blocka Googles möjlighet att profilera dig. Gmail kan inte se vad du gör i ${ MAIL_APP_NAME }."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månad av ${ mailPlusName }, gratis.",
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
       ],
+      "Google can't profile you here": [
+        "Google kan inte profilera dig här"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjälp ditt team att säkert lagra lösenord till känslig företags- och klientinformation."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Nya e-postmeddelanden från ${ senderEmailAddress } kommer inte att levereras och kommer att tas bort permanent."
       ],
+      "No ads, no trackers": [
+        "Inga annonser, inga spårare"
+      ],
       "No ads. No trackers": [
         "Inga annonser. Inga spårare"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Läs, svara och håll koll på Gmail inifrån ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ta emot nya Gmail-meddelanden i ${ MAIL_APP_NAME }. Dina gamla e-postmeddelanden stannar kvar i Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Högerklicka på ett e-postmeddelande och välj “Flytta till“ eller dra och släpp det till en annan kategori. Liknande e-postmeddelanden kommer att sorteras där automatiskt i framtiden."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Ditt konto och dataåterställningsmetoder är inställda."
+      ],
+      "Your emails come with you": [
+        "Dina e-postmeddelanden följer med dig"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera ${ newUserStorageText } av dina senaste Gmail-meddelanden"
@@ -8299,7 +8318,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -10634,6 +10653,12 @@
       "Confirm password": [
         "Bekräfta lösenord"
       ],
+      "Connect and import": [
+        "Anslut och importera"
+      ],
+      "Connect only": [
+        "Anslut bara"
+      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -10832,6 +10857,9 @@
       "Forwards to": [
         "Vidarebefordras till"
       ],
+      "Free trial": [
+        "Gratis provperiod"
+      ],
       "Frequency": [
         "Frekvens"
       ],
@@ -10963,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "Låt vår AI hjälpa till med denna förfrågan"
+      ],
+      "Limited-time offer": [
+        "Tidsbegränsat erbjudande"
       ],
       "Location": [
         "Plats"
@@ -11218,6 +11249,9 @@
       ],
       "Row": [
         "Rad"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ],
       "Search in": [
         "Sök i"
@@ -11490,14 +11524,6 @@
       ],
       "To": [
         "Till"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Kolumn"
-      ],
-      "Row": [
-        "Rad"
       ]
     },
     "Label, credit card": {
@@ -13542,9 +13568,6 @@
       "Choose up to three": [
         "Välj upp till tre"
       ],
-      "Choose your inbox layout": [
-        "Ändra din mejlboxs layout"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Rensa bort borttagna e-postmeddelanden och skräppost efter 30 dagar."
       ],
@@ -13688,9 +13711,6 @@
       ],
       "You are all set!": [
         "Du är klar!"
-      ],
-      "You can change this anytime in settings.": [
-        "Du kan ändra detta när som helst i Inställningar."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Din domän ${ domain } och ${ subscriptionName }-prenumeration är redo att användas."
@@ -16173,9 +16193,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "${ name } sparad till ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } konversation borttagen",
         "${ count } konversationer borttagna"

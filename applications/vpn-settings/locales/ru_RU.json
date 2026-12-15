@@ -36,11 +36,29 @@
       "Account events": [
         "События аккаунта"
       ],
+      "Audit log": [
+        "Журнал аудита"
+      ],
+      "Automatically delete data": [
+        "Автоматическое удаление данных"
+      ],
+      "Desktop and mobile apps": [
+        "Приложения для компьютеров и мобильных устройств"
+      ],
       "Join organization": [
         "Присоединиться к организации"
       ],
       "Leave group": [
         "Покинуть группу"
+      ],
+      "One-time code": [
+        "Одноразовый код"
+      ],
+      "Redeem discount code": [
+        "Воспользуйтесь промокодом"
+      ],
+      "Writing assistant": [
+        "Помощник по написанию"
       ]
     },
     "Accounts": {
@@ -871,6 +889,9 @@
       "Remove gift code": [
         "Удалить подарочный код"
       ],
+      "Remove pending server ${ serverLocation }": [
+        "Удалить ожидающий сервер ${ serverLocation }"
+      ],
       "Removed ${ memberName } as group owner": [
         "Пользователь ${ memberName } больше не является владельцем группы"
       ],
@@ -1144,6 +1165,9 @@
       "Take a tour": [
         "Ознакомительный тур"
       ],
+      "Take the survey": [
+        "Пройти опрос"
+      ],
       "Test": [
         "Проверить"
       ],
@@ -1194,12 +1218,6 @@
       ],
       "Upgrade to Business": [
         "Улучшить до Business"
-      ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Улучшение, чтобы включить ${ PROTON_SENTINEL_NAME }"
-      ],
-      "Upgrade to view all": [
-        "Улучшить, чтобы просмотреть все"
       ],
       "Upgrade your plan": [
         "Улучшить тариф"
@@ -3387,15 +3405,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Письма, отправленные на ${ connectedAddressText }, теперь будут появляться в ${ MAIL_APP_NAME }."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Включите ${ PROTON_SENTINEL_NAME } для доступа к этим функциям"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Включите подробные события и ${ PROTON_SENTINEL_NAME }, чтобы получить доступ к этим функциям."
-      ],
-      "Enable detailed events to access these features": [
-        "Включите подробные события, чтобы получить доступ к этим функциям"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Поощряйте использование двухфакторной аутентификации в вашей организации для обеспечения дополнительной безопасности."
       ],
@@ -3718,7 +3727,7 @@
         "Chrome"
       ],
       "Desktop": [
-        "Для настольных компьютеров"
+        "Для компьютеров"
       ],
       "Download for Linux": [
         "Скачать для Linux"
@@ -4558,9 +4567,6 @@
       "Failed to update detailed monitoring.": [
         "Не удалось обновить подробный мониторинг."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Файл слишком большой. Ваш логотип должен быть не менее 30 КБ."
-      ],
       "Folder name cannot be empty.": [
         "Имя папки не может быть пустым."
       ],
@@ -4851,12 +4857,6 @@
       ],
       "The email addresses do not match": [
         "Адреса электронной почты не совпадают"
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Файл слишком большой, максимальный размер должен составлять ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Файл слишком мал, минимальный размер должен составлять ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Недопустимое название папки. Пожалуйста, выберите другое название."
@@ -5150,9 +5150,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Обратитесь к администратору, чтобы включить монитор аккаунта."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Включите мониторинг аккаунта для загрузки событий."
       ],
       "Error: ${ errorMessage }": [
         "Ошибка: ${ errorMessage }"
@@ -5667,9 +5664,6 @@
       ],
       "This will delete all security keys linked to your account.": [
         "Это удалит все ключи безопасности, связанные с вашим аккаунтом."
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Подтвердите свою личность физическим ключом безопасности U2F или FIDO2"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Достигнут предел в ${ maxSecurityKeyLength } ключ безопасности.",
@@ -7738,6 +7732,9 @@
       "Low Priority": [
         "Низкий приоритет"
       ],
+      "macOS": [
+        "macOS"
+      ],
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not set up properly.": [
         "Основные почтовые службы могут отклонить или отфильтровать ваши письма в спам, если SPF/DKIM/DMARC отсутствуют или настроены неправильно."
       ],
@@ -7845,6 +7842,9 @@
       ],
       "No single sign-on": [
         "Нет единого входа"
+      ],
+      "None selected": [
+        "Ничего не выбрано"
       ],
       "Number of dedicated servers in the organization": [
         "Количество выделенных серверов в организации"
@@ -7987,6 +7987,9 @@
       "Please check your file, or try using our ${ csvTemplateButton }.": [
         "Пожалуйста, проверьте ваш файл или попробуйте использовать наш ${ csvTemplateButton }."
       ],
+      "Please ensure you're running ${ VPN_APP_NAME } desktop version ${ version } or later. ${ downloadLatest }": [
+        "Убедитесь, что вы используете версию для компьютера ${ VPN_APP_NAME } ${ version } или более позднюю. ${ downloadLatest }"
+      ],
       "Please fill in all required fields.": [
         "Заполните все обязательные поля."
       ],
@@ -8013,9 +8016,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Ожидайте пока изменения синхронизируются с сервером."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "Плюс еще ${ numOfBreaches }"
       ],
       "Plus or Visionary subscription required": [
         "Требуется подписка Plus или Visionary"
@@ -8073,6 +8073,9 @@
       ],
       "RECOMMENDED": [
         "РЕКОМЕНДУЕМЫЙ"
+      ],
+      "Recommended on trusted devices. ${ learnMoreLink }": [
+        "Рекомендуется на доверенных устройствах. ${ learnMoreLink }"
       ],
       "Recovery file downloaded": [
         "Файл восстановления скачан"
@@ -8467,9 +8470,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Это навсегда удалит данные и все адреса электронной почты, связанные с этим пользователем."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Это приведет к окончательному удалению вашего аккаунта и всех его данных. Вы не сможете повторно активировать этот аккаунт."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Это отклонит устройство **${ name }**, которое пыталось войти в ваш аккаунт ${ BRAND_NAME } **${ date }**."
       ],
@@ -8596,9 +8596,6 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Уникальный идентификатор, генерируемый поставщиком идентификационных данных, обычно в виде URL, содержащего название поставщика идентификационных данных (например, https://idp.example.com/XXXXX)."
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Пока вы не выйдете из своей учётной записи либо не измените свой пароль, ваша сессия остаётся активной. Срок действия сессий истекает после 60 дней бездействия."
-      ],
       "Unsaved changes": [
         "Несохраненные изменения"
       ],
@@ -8625,12 +8622,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Выполните улучшение, чтобы разблокировать ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Улучшите свой тариф до ${ firstPlanNames } или ${ lastPlanName }, чтобы получить доступ к ${ PROTON_SENTINEL_NAME } для организаций."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Перейдите на тариф ${ firstPlanNames } или ${ lastPlanName }, чтобы получить доступ к ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload your completed CSV file to create accounts": [
         "Загрузите завершенный файл CSV для создания учетных записей"
@@ -8679,9 +8670,6 @@
       ],
       "Verify domain": [
         "Проверить домен"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Проверьте свою личность с помощью временного одноразового пароля из приложения-аутентификаторв"
       ],
       "Verifying your payment": [
         "Подтверждение вашего платежа"
@@ -9081,6 +9069,9 @@
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "Ваш аккаунт в настоящее время настроен на применение механизма обратного начисления налога. Это не поддерживается для выбранного тарифа. Чтобы продолжить, либо удалите номер НДС из платежного адреса, либо выберите другой тариф."
+      ],
+      "Your account was created, but we couldn't finish setting up your plan.": [
+        "Ваш аккаунт создан, но не удалось завершить настройку вашего тарифа."
       ],
       "Your account was successfully updated with this promotion": [
         "Ваш аккаунт был успешно обновлен с помощью этой акции"
@@ -11484,7 +11475,7 @@
         "Выделенные серверы, оптимизированные для скорости"
       ],
       "Desktop app": [
-        "Приложение для настольного компьютера"
+        "Приложение для компьютера"
       ],
       "DNS leak prevention": [
         "Предотвращение утечки DNS"
@@ -11973,7 +11964,7 @@
         "${ VPN_APP_NAME }: Сохраняйте конфиденциальность в Интернете и получайте доступ к заблокированному контенту. Мы предлагаем свыше ${ serversAndCountries }, высокую скорость VPN-подключения, доступ к стриминговым платформам со всего мира, защиту от вирусов, блокировщик рекламы, быстрое скачивание через BitTorrent и многое другое."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Получите доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } с удобного рабочего места."
+        "Доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } прямо со своего компьютера"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
         "Доступ к содержимому стриминговых сервисов, включая Netflix, Disney+ и Prime Video, из любой точки мира"
@@ -12263,8 +12254,11 @@
       "1-2 emails per month": [
         "1-2 письма в месяц"
       ],
+      "1-4 emails per year": [
+        "1-4 электронных письма в год"
+      ],
       "2-4 emails per year": [
-        "2-4 электронных писем в год"
+        "2-4 электронных письма в год"
       ],
       "4-6 emails per year": [
         "4-6 электронных писем в год"
@@ -12752,12 +12746,6 @@
       ],
       "File in PNG or JPEG format": [
         "Файл в формате PNG или JPEG"
-      ],
-      "File not larger than 30 KB": [
-        "Файл не более 30 КБ"
-      ],
-      "Square image of at least 128 pixels": [
-        "Квадратное изображение не менее 128 пикселей"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Пользователи будут видеть ваш логотип вместо значка ${ BRAND_NAME } при входе в наши веб-приложения."
@@ -13327,6 +13315,9 @@
       ],
       "Anytown": [
         "Любой город"
+      ],
+      "billing@company.com": [
+        "billing@company.com"
       ],
       "Choose a name": [
         "Задайте название"
@@ -14717,11 +14708,6 @@
       ],
       "to be deleted": [
         "будет удален"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Позволяет добавлять видеоконференции Zoom к любым событиям календаря."
       ]
     },
     "session_recovery:available:action": {
@@ -16851,9 +16837,6 @@
       "Account and password": [
         "Аккаунт и пароль"
       ],
-      "Account monitor": [
-        "Монитор аккаунта"
-      ],
       "Account recovery": [
         "Восстановление аккаунта"
       ],
@@ -16880,6 +16863,9 @@
       ],
       "Activate user": [
         "Активировать пользователя"
+      ],
+      "Activity": [
+        "Активность"
       ],
       "Activity monitor": [
         "Монитор активности"
@@ -17088,9 +17074,6 @@
       "Connected emails": [
         "Подключенные адреса эл. почты"
       ],
-      "Connection status": [
-        "Состояние подключения"
-      ],
       "Contact us": [
         "Свяжитесь с нами"
       ],
@@ -17223,6 +17206,9 @@
       "Delete account": [
         "Удалить аккаунт"
       ],
+      "Delete from list?": [
+        "Удалить из списка?"
+      ],
       "Delete group?": [
         "Удалить группу?"
       ],
@@ -17240,9 +17226,6 @@
       ],
       "Deny access to user?": [
         "Отказать пользователю в доступе?"
-      ],
-      "Description": [
-        "Описание"
       ],
       "Details": [
         "Информация"
@@ -17571,9 +17554,6 @@
       "No events": [
         "Нет событий"
       ],
-      "No events yet": [
-        "Событий пока нет"
-      ],
       "Notifications": [
         "Уведомления"
       ],
@@ -17721,6 +17701,9 @@
       "Remove user?": [
         "Удалить пользователя?"
       ],
+      "Remove via MDM": [
+        "Удаление через MDM"
+      ],
       "Rename the gateway": [
         "Переименовать шлюз"
       ],
@@ -17769,8 +17752,8 @@
       "Security and compliance": [
         "Безопасность и соответствие стандартам"
       ],
-      "Security and privacy": [
-        "Безопасность и конфиденциальность"
+      "Security logs": [
+        "Журнал безопасности"
       ],
       "Select a plan": [
         "Выбор тарифа"
@@ -17786,9 +17769,6 @@
       ],
       "Send new invite?": [
         "Отправить новое приглашение?"
-      ],
-      "Service": [
-        "Сервис"
       ],
       "Session management": [
         "Управление сеансами"
@@ -18020,6 +18000,9 @@
       ],
       "User converted to SSO": [
         "Пользователь преобразован в SSO"
+      ],
+      "User profile": [
+        "Профиль пользователя"
       ],
       "Users": [
         "Пользователи"
@@ -18256,9 +18239,6 @@
       "Edit label names": [
         "Изменить названия ярлыков"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "При включении подробных событий записывается адрес IP для каждого события."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL конечной точки поставщика личных данных (например, https://idp.primer.com/sso/saml)."
       ],
@@ -18297,12 +18277,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Не вся перечисленная здесь информация была открыта для всех пользователей."
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "Исходный интернет-провайдер (ISP)"
-      ],
-      "Origin IP address": [
-        "Исходный IP-адрес"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Исходный IP-адрес и интернет-провайдер (ISP)"
@@ -18799,6 +18773,9 @@
       ],
       "Invitation sent, awaiting reply from the invited member": [
         "Приглашение отправлено, ожидается ответ от приглашенного участника"
+      ],
+      "Invited": [
+        "Приглашен(а)"
       ],
       "Pending": [
         "Ожидание"

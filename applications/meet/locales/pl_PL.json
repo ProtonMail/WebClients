@@ -919,6 +919,14 @@
         "Problem z dostępem do strony"
       ]
     },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } użytkownik",
+        "${ users } użytkowników",
+        "${ users } użytkowników",
+        "${ users } użytkowników"
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "Zwiń"
@@ -3318,6 +3326,14 @@
       ],
       "Verification successful": [
         "Weryfikacja powiodła się"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/ miesiąc"
+      ],
+      "/user per month": [
+        "/ użytkownika miesięcznie"
       ]
     },
     "Table header": {

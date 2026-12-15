@@ -694,6 +694,9 @@
       "Set access level": [
         "Задати рівень доступу"
       ],
+      "Set expiration time": [
+        "Вказати термін дії"
+      ],
       "Set extra password": [
         "Встановити додатковий пароль"
       ],
@@ -2073,9 +2076,6 @@
       ],
       "Expires in": [
         "Термін дії збігає через"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Термін дії завершується ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "Термін дії закінчується ${ formattedDate }"
@@ -4142,6 +4142,9 @@
       "Tier/Status": [
         "Рівень/Статус"
       ],
+      "Time": [
+        "Час"
+      ],
       "Title": [
         "Назва"
       ],
@@ -4848,6 +4851,46 @@
         "Світла"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } год",
+        "${ hours } год",
+        "${ hours } год",
+        "${ hours } год"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 год",
+        "${ hoursInt }.5 год",
+        "${ hoursInt }.5 год",
+        "${ hoursInt }.5 год"
+      ],
+      "${ minutes } min": [
+        "${ minutes } хв",
+        "${ minutes } хв",
+        "${ minutes } хв",
+        "${ minutes } хв"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } година",
+        "${ hours } години",
+        "${ hours } годин",
+        "${ hours } години"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 години",
+        "${ hoursInt }.5 години",
+        "${ hoursInt }.5 годин",
+        "${ hoursInt }.5 години"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } хвилина",
+        "${ minutes } хвилини",
+        "${ minutes } хвилин",
+        "${ minutes } хвилин"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } адрес"
@@ -5256,9 +5299,6 @@
       ],
       "Select the default domain for aliases": [
         "Виберіть типовий домен для псевдонімів"
-      ],
-      "Set access level": [
-        "Задати рівень доступу"
       ],
       "Set extra password": [
         "Встановлення додаткового пароля"

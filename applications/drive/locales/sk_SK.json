@@ -535,7 +535,7 @@
         "Získať bezpečné úložisko za ${ simplePriceString }"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the writing assistant": [
         "Získajte asistenta písania"
@@ -1048,7 +1048,7 @@
         "Nastaviť heslo alebo dátum exspirácie"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -1120,7 +1120,7 @@
         "Odhlásiť zo všetkých účtov"
       ],
       "Sign up": [
-        "Zaregistrujte sa"
+        "Zaregistrovať sa"
       ],
       "Skip": [
         "Preskočiť"
@@ -1195,7 +1195,7 @@
         "Prepnúť nastavenia"
       ],
       "Toggle subfolders of ${ itemName }": [
-        "Zobraziť/skryť podadresáre položky ${ itemName }"
+        "Zobraziť/skryť podpriečinky položky ${ itemName }"
       ],
       "Trust": [
         "Dôverovať"
@@ -1679,6 +1679,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problém"
+      ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
       ],
       "Application problem": [
         "Problém aplikácie"
@@ -2340,7 +2343,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -2898,7 +2901,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -2958,6 +2961,9 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ],
+      "for the first month": [
+        "za prvý mesiac"
       ]
     },
     "Default display name vcard": {
@@ -2997,7 +3003,7 @@
         "Zahŕňa aj"
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Available storage: ${ storageText }": [
         "Dostupné úložisko: ${ storageText }"
@@ -3036,10 +3042,10 @@
         "Dostatok miesta na roky emailov, príloh a ďalších súborov."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -3271,7 +3277,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -3279,10 +3285,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "Edit billing address form note": {
@@ -3304,7 +3310,7 @@
         "Popis zmien:"
       ],
       "LOCATION:": [
-        "UMIESTNENIE:"
+        "MIESTO:"
       ],
       "NOTE:": [
         "POZNÁMKA:"
@@ -3515,6 +3521,9 @@
       ],
       "Could not unlock this item": [
         "Túto položku sa nepodarilo odomknúť"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
       ],
       "Creating documents in non-folders is not allowed": [
         "Vytváranie dokumentov mimo zložiek nie je povolené"
@@ -4102,7 +4111,7 @@
         "Skúste používať iba písmená, číslice a _.-"
       ],
       "Unable to load VPN dashboard. Please check your connection and try again.": [
-        "Nie je možné načítať VPN nástenku. Skontrolujte vaše pripojenie a skúste to znova, prosím."
+        "Nie je možné načítať nástenku VPN. Skontrolujte pripojenie a skúste to znova, prosím."
       ],
       "Unexpected error, we can't import the contacts": [
         "Neočakávaná chyba, nemôžeme importovať kontakty"
@@ -4217,6 +4226,9 @@
       ],
       "You must set a name": [
         "Musíte nastaviť meno"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
       ],
       "You reached the maximum number of connected addresses": [
         "Dosiahli ste maximálny počet pripojených adries"
@@ -4603,7 +4615,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Security key": [
         "Bezpečnostný kľúč"
@@ -5512,7 +5524,7 @@
         "Všetky vaše kontakty budú importované až do limitu ${ maxContact }"
       ],
       "Already in this folder": [
-        "Už sa nachádza v priečinku"
+        "Už sa nachádza v tomto priečinku"
       ],
       "Already in your library": [
         "Už máte vo svojej knižnici"
@@ -5839,7 +5851,7 @@
         "Duplicitný kľúč bol aktualizovaný"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Edit email address": [
         "Upraviť emailovú adresu"
@@ -6112,7 +6124,7 @@
         "Položky presunuté do koša tu zostanú, kým nebudú odstránené"
       ],
       "It’s best to use a VPN at all times. But here’s when cybersecurity threats can be the highest:": [
-        "Najlepšie je vždy používať VPN sieť. Tu však môžu byť hrozby kybernetickej bezpečnosti najvyššie:"
+        "Najlepšie je používať VPN neustále. Kybernetické hrozby však môžu byť najväčšie v týchto situáciách:"
       ],
       "It’s easy and secure": [
         "Je to jednoduché a bezpečné"
@@ -6724,7 +6736,7 @@
         "Niektoré fotografie v tomto albume nie sú uložené na časovej osi. Vymazaním tohto albumu sa tieto fotografie natrvalo odstránia."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
-        "Niektoré webové lokality a stravovacie služby blokujú obsah podľa regiónov. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
+        "Niektoré webové lokality a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
       "Something went wrong and your import stopped. You can try to resume it.": [
         "Niečo sa pokazilo a import sa zastavil. Môžete skúsiť v ňom pokračovať."
@@ -7977,7 +7989,7 @@
         "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
       "Location": [
-        "Poloha"
+        "Miesto"
       ],
       "Location: ${ item.location }": [
         "Lokalita: ${ item.location }"
@@ -8122,6 +8134,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
       ],
       "Searchable": [
         "Vyhľadávateľné"
@@ -8388,7 +8403,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -8475,7 +8490,7 @@
         "Kôš"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "What’s this?": [
         "Čo je to?"
@@ -9969,7 +9984,7 @@
         "„${ ellipsedName }“ trvalo zmazané z koša"
       ],
       "\"${ ellipsedName }\" moved": [
-        "\"${ ellipsedName }\" presunutý"
+        "Položka „${ ellipsedName }“ bola presunutá"
       ],
       "\"${ ellipsedName }\" restored from trash": [
         "„${ ellipsedName }“ obnovené z koša"
@@ -11283,7 +11298,7 @@
     },
     "plus_block": {
       "As a **${ currentPlanTitle }** subscriber, you can unlock **${ unlockPlanTitle }** and more ${ BRAND_NAME } services by upgrading to **${ upsellPlanTitle }**.": [
-        "Ako predplatiteľ **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
+        "S predplatným **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
         "Viac služieb ${ BRAND_NAME }.${ br }Jedno jednoduché predplatné."
@@ -13033,7 +13048,7 @@
         "Denný motív"
       ],
       "Decline invitation?": [
-        "Odmietnuť pozvanie?"
+        "Odmietnuť pozvánku?"
       ],
       "Delete": [
         "Vymazať"
@@ -13063,7 +13078,7 @@
         "Vymazať ${ value }"
       ],
       "Delete permanently": [
-        "Navždy zmazať"
+        "Natrvalo vymazať"
       ],
       "Deleting contacts": [
         "Mazanie kontaktov"
@@ -13315,7 +13330,7 @@
         "Vytvoriť kópiu"
       ],
       "Make a secure connection your default": [
-        "Nastavte zabezpečené pripojenie ako východzie"
+        "Nastavte zabezpečené pripojenie ako predvolené"
       ],
       "Media type": [
         "Typ média"
@@ -13567,7 +13582,7 @@
         "Vyberte koniec platnosti odkazu"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -13798,7 +13813,7 @@
         "Radi si vypočujeme váš názor!"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "Welcome to ${ DRIVE_APP_NAME }": [
         "Vitajte v ${ DRIVE_APP_NAME }"
@@ -13807,7 +13822,7 @@
         "Pred čím vás môže VPN ochrániť?"
       ],
       "What is a VPN?": [
-        "Čo to je VPN?"
+        "Čo je VPN?"
       ],
       "When is it most important to use a VPN?": [
         "Kedy je najdôležitejšie používať VPN?"

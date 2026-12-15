@@ -127,6 +127,9 @@
       "Connected addresses": [
         "Direcciones conectadas"
       ],
+      "Connected apps": [
+        "Aplicaciones conectadas"
+      ],
       "Connection events": [
         "Eventos de la conexión"
       ],
@@ -147,6 +150,9 @@
       ],
       "Desktop and mobile apps": [
         "Aplicaciones de escritorio y móvil"
+      ],
+      "Digital legacy": [
+        "Legado digital"
       ],
       "Downgrade to Free": [
         "Cambiar a Free"
@@ -349,6 +355,9 @@
       "Trusted contact": [
         "Contacto de confianza"
       ],
+      "Trusted contacts": [
+        "Contactos de confianza"
+      ],
       "Upgrade plan": [
         "Actualizar plan"
       ],
@@ -384,13 +393,13 @@
         "Tienda ${ BRAND_NAME }"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Acerca de ${ name }"
@@ -407,8 +416,14 @@
       "Activate": [
         "Activar"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Activar ${ PROTON_SENTINEL_NAME }"
+      ],
       "Activate ${ user.Name }@pm.me": [
         "Activar ${ user.Name }@pm.me"
+      ],
+      "Activate free trial": [
+        "Activar prueba gratuita"
       ],
       "Activate organization key": [
         "Activar clave de la organización"
@@ -826,6 +841,9 @@
       ],
       "Create account": [
         "Crear una cuenta"
+      ],
+      "Create an email address": [
+        "Crear una dirección de correo"
       ],
       "Create calendar": [
         "Crear calendario"
@@ -1336,6 +1354,9 @@
       ],
       "Go to folder": [
         "Ir a la carpeta"
+      ],
+      "Go to inbox": [
+        "Ir a la bandeja de entrada"
       ],
       "Go to label": [
         "Ir a la etiqueta"
@@ -1907,6 +1928,9 @@
       "Review": [
         "Revisar"
       ],
+      "Review & create": [
+        "Revisar y crear"
+      ],
       "Review changes": [
         "Revisar cambios"
       ],
@@ -2086,6 +2110,9 @@
       ],
       "Set up email forwarding": [
         "Configurar el reenvío de correo electrónico"
+      ],
+      "Set up emergency access": [
+        "Configurar acceso de emergencia"
       ],
       "Set up recovery": [
         "Configurar la recuperación"
@@ -2354,14 +2381,8 @@
       "Upgrade to connect": [
         "Actualice para conectar"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Mejore para activar ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Mejorar a Professional"
-      ],
-      "Upgrade to view all": [
-        "Mejorar para ver todo"
       ],
       "Upgrade your plan": [
         "Mejore el plan"
@@ -2530,6 +2551,9 @@
     "Action for user session": {
       "Revoke": [
         "Revocar"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revocar sesión de ${ appName }"
       ]
     },
     "Action in trial plan": {
@@ -3674,6 +3698,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Se omiten los duplicados de las importaciones anteriores. Deshaga o importe correos más antiguos en los ajustes de Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Sus correos electrónicos más recientes se importarán primero. Los correos electrónicos que ya haya importado no se copiarán de nuevo."
       ]
@@ -5396,6 +5423,9 @@
       ],
       "/user per month": [
         "/usuario al mes"
+      ],
+      "for the first month": [
+        "por el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5568,6 +5598,13 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "El cifrado de extremo a extremo de ${ BRAND_NAME } significa que solo usted puede desbloquear sus datos. Configure las opciones de recuperación ahora para asegurarse de nunca perder el acceso."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "El cifrado de extremo a extremo de ${ BRAND_NAME } significa que solo su administrador puede desbloquear sus datos si pierde la contraseña."
+      ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName } gratis. ${ plan.todayPrice } hoy.",
+        "${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName } gratis. ${ plan.todayPrice } hoy."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } en ${ DRIVE_APP_NAME } le permite trabajar juntos en un entorno seguro y cifrado."
       ],
@@ -5585,6 +5622,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Agregue carpetas y archivos a ${ DRIVE_APP_NAME } e invite a los miembros del equipo a ver o editar."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Añada enlaces de videollamadas a eventos de ${ CALENDAR_APP_NAME }"
       ],
       "Also included": [
         "También incluido"
@@ -5616,14 +5656,27 @@
       "Bring over your files and folders from another provider.": [
         "Traiga sus archivos y carpetas de cualquier otro proveedor."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, gratis."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Traiga los correos de su equipo, calendarios y contactos a ${ BRAND_NAME } en pocos pasos con el asistente de migración."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Genere confianza y reconocimiento de marca con direcciones de correo profesionales en su propio dominio."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configure esto primero para activar su organización y personalizar su dirección de correo electrónico."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Conecte su cuenta de ${ BRAND_NAME } a otro servicio."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Conecte su CRM, sitio web, impresoras y mucho más."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Controle cuáles credenciales pueden usarse para acceder a su cuenta."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Cree una reunión de Zoom y agregue detalles de ingreso a su evento con un solo clic."
@@ -5648,15 +5701,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Los correos electrónicos enviados a ${ connectedAddressText } ahora aparecerán en ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Active ${ PROTON_SENTINEL_NAME } para acceder a estas funciones"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Active los eventos detallados y ${ PROTON_SENTINEL_NAME } para acceder a estas funciones"
-      ],
-      "Enable detailed events to access these features": [
-        "Active los eventos detallados para acceder a estas funciones"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Para mayor seguridad, promueva el uso de la autenticación de dos factores en su organización."
@@ -5687,6 +5731,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "Obtenga hasta ${ credits } en créditos al invitar amistades a ${ BRAND_NAME }."
+      ],
+      "Google can't profile you here": [
+        "Google no puede perfilarle aquí"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ayude a su equipo a almacenar de forma segura las contraseñas de información confidencial de la empresa y de los clientes."
@@ -5724,8 +5771,14 @@
       "Methods that include both password reset and data recovery.": [
         "Métodos que incluyen tanto el restablecimiento de contraseña como la recuperación de datos."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitoreo y defensa avanzada contra ataques."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "La mayoría de los problemas se resuelven en cuestión de minutos con nuestras guías paso a paso."
+      ],
+      "No ads, no trackers": [
+        "Sin anuncios, sin rastreadores"
       ],
       "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
         "Sin anuncios ni rastreos. Use su Gmail en ${ BRAND_NAME }. Nada allá se edita o elimina."
@@ -5745,11 +5798,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Una vez desconectada, ya no puede enviar ni recibir correos electrónicos como ${ address.Email } en ${ BRAND_NAME }. Los correos electrónicos enviados a esta dirección siguen llegando a Gmail, pero no a ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Proteja el acceso a su cuenta y reciba alertas sobre actividades sospechosas."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Lea, responda y manténgase al día con Gmail desde dentro de ${ MAIL_APP_NAME }"
       ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Reciba mensajes nuevos de Gmail en ${ MAIL_APP_NAME }. Sus correos antiguos se mantienen en Gmail."
+      ],
       "Refer ${ BRAND_NAME } for Business to your network. You earn credits, and they get ${ refereeRewardAmount } off a yearly subscription. Earn up to ${ maxRewardAmount } in total.": [
         "Recomiende ${ BRAND_NAME } for Business a sus contactos. Gane créditos y ellos obtienen un descuento de ${ refereeRewardAmount } en una suscripción anual. Gane hasta ${ maxRewardAmount } en total."
+      ],
+      "Review where and how your account has been used.": [
+        "Revise dónde y cómo su cuenta ha sido usada."
       ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "Seleccione las categorías que desea agregar y si desea recibir notificaciones push para cada categoría."
@@ -5760,6 +5822,12 @@
       "Set up auto-forwarding to redirect incoming emails to another email address.": [
         "Configure el reenvío automático para reenviar correos entrantes a otra dirección de correo."
       ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Compartir los registros de error con ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Comparta datos de rendimiento y estadísticas de uso con ${ BRAND_NAME }"
+      ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplifique la sincronización y la programación con calendarios compartidos."
       ],
@@ -5769,8 +5837,17 @@
       "The link to sign out on all your devices has expired. Try signing in again to receive a new one.": [
         "El enlace para cerrar la sesión en todos sus dispositivos expiró. Intente iniciar sesión de nuevo para recibir uno nuevo."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Después ${ monthlyPrice }/mes. Cancele cuando desee."
+      ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME } pero no recuperar sus datos ecriptados."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME } si pierde la contraseña."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME }."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Esto puede suceder si se eliminaron permisos o si cambió su contraseña."
@@ -5806,6 +5883,9 @@
       "Track the status and activity of your referrals": [
         "Rastree el estado y actividad de sus referidos"
       ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Pruebe la primera función Plus: cree una dirección de correo adicional para compras, boletines o lo que necesite."
+      ],
       "Unlock 15 GB of storage for just ${ config.offerPrice }.": [
         "Desbloquee 15 GB de almacenamiento por solo ${ config.offerPrice }."
       ],
@@ -5838,6 +5918,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Lamentamos que se vaya. Si tiene un momento, agradeceríamos mucho saber por qué desea cancelar. Sus comentarios nos ayudan a mejorar ${ BRAND_NAME } para todos."
+      ],
+      "Where you're signed in": [
+        "Donde inició sesión"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Con el acceso de emergencia, decida qué sucede con sus datos si le ocurre algo y elija contactos de confianza que puedan acceder de forma segura a su cuenta de ${ BRAND_NAME } cuando usted no pueda."
       ],
       "With new email categories, only important messages land in your primary inbox. Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
         "Con las nuevas categorías de correo electrónico, solo los mensajes importantes se muestran en su bandeja de entrada principal. Las categorías funcionan como filtros de spam. ${ MAIL_APP_NAME } nunca lee sus correos electrónicos o comparte sus datos."
@@ -5879,6 +5965,9 @@
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "Ha conectado una dirección de cuenta externa a ${ MAIL_APP_NAME }."
+      ],
+      "Your emails come with you": [
+        "Sus correos vienen con usted"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Su cuenta gratuita de ${ MAIL_APP_NAME } incluye almacenamiento limitado, así que solo importaremos ${ newUserStorageText } de sus mensajes de Gmail más recientes."
@@ -7731,8 +7820,8 @@
       "File has no revision": [
         "El archivo no tiene revisión"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Archivo demasiado grande. El logo debe ser 30 KB o menos."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Archivo demasiado grande. El logo debe ser 10 MB o menos."
       ],
       "Filter with this name already exists": [
         "Ya existe un filtro con este nombre"
@@ -8100,6 +8189,9 @@
       "Process aborted": [
         "Proceso abortado"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No se pueden usar los archivos de recuperación porque su cuenta no tiene ningún archivo de recuperación activo. Pruebe otro método de recuperación."
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "Destinatario duplicado eliminado: ${ joinedRecipients }",
         "Destinatarios duplicados eliminados: ${ joinedRecipients }"
@@ -8142,6 +8234,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "La sesión ha expirado. Actualice la página."
+      ],
+      "Sign in again to create your address": [
+        "Inicie sesión de nuevo para crear su dirección"
       ],
       "Signature is missing": [
         "Falta la firma"
@@ -8224,6 +8319,9 @@
       "The address might be misspelled": [
         "La dirección podría estar mal escrita"
       ],
+      "The administrator's approval expired before the new password was set": [
+        "La aprobación del administrador expiró antes de que la contraseña nueva fuera establecida"
+      ],
       "The amount due has changed. Please try again.": [
         "El importe a pagar ha cambiado. Intente de nuevo."
       ],
@@ -8232,12 +8330,6 @@
       ],
       "The email addresses do not match": [
         "Las direcciónes de correo electrónico no son las mismas"
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "El archivo es muy grande, el tamaño máximo es ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "El archivo es muy pequeño, el tamaño mínimo es ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "El nombre de la carpeta no es válido. Elija un nombre diferente."
@@ -8281,11 +8373,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "El archivo cargado no coincide con el original. Intente de nuevo."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El archivo cargado no es un archivo de recuperación ni una clave privada. Compruebe el archivo e intente de nuevo."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Hay demasiadas carpetas en la cuenta externa. Personalice la importación para eliminar algunas carpetas."
       ],
       "There was an error, please try again.": [
         "Ocurrió un error, intente de nuevo."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de su cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Pruebe otro método de recuperación."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Este código o enlace ya no es válido. Intente de nuevo."
@@ -8337,6 +8435,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Esta frase no puede recuperar su cuenta. Puede generar una nueva para asegurar que su cuenta pueda recuperarse en el futuro."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Este archivo de recuperación no coincide con los datos de recuperación actuales de su cuenta. Puede que esté desactualizado o que pertenezca a otra cuenta. Pruebe otro método de recuperación."
       ],
       "This service account no longer exists.": [
         "Esta cuenta de servicio ya no existe."
@@ -8428,6 +8529,12 @@
       "We couldn't sign you in": [
         "No pudimos iniciar su sesión."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "No pudimos iniciar su prueba gratuita. Intente de nuevo."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "No pudimos verificar su tarjeta. Compruebe los detalles o pruebe otra tarjeta."
+      ],
       "We couldn’t send a verification code using this method.": [
         "No pudimos enviar un código de verificación usando este método."
       ],
@@ -8436,6 +8543,9 @@
       ],
       "Wrong billing address": [
         "Dirección de facturación incorrecta"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Frase de recuperación incorrecta. Intente de nuevo o cree una."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Frase de recuperación incorrecta. Vuelva a intentarlo o use otro método de recuperación."
@@ -8682,9 +8792,6 @@
       ],
       "Check your internet connection and try again.": [
         "Compruebe su conexión a internet e intente de nuevo."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Active el monitor de cuenta para iniciar la carga de evento."
       ],
       "Error: ${ errorMessage }": [
         "Error: ${ errorMessage }"
@@ -9372,11 +9479,11 @@
       "Touch your security key to continue.": [
         "Toque su llave de seguridad para continuar."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Use una llave física U2F o FIDO2"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Use la huella dactilar, el reconocimiento facial, el PIN o el bloqueo de pantalla de este dispositivo"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Verifique su identidad con una llave de seguridad U2F o FIDO2"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Alcanzó el número máximo de ${ maxSecurityKeyLength } clave de seguridad.",
@@ -9873,6 +9980,9 @@
       "Device": [
         "Dispositivo"
       ],
+      "Device and app": [
+        "Dispositivo y aplicación"
+      ],
       "Domain": [
         "Dominio"
       ],
@@ -9890,6 +10000,9 @@
       ],
       "IP address": [
         "Dirección IP"
+      ],
+      "IP, location and ISP": [
+        "IP, ubicación e ISP"
       ],
       "Key type": [
         "Tipo de clave"
@@ -10548,6 +10661,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
       ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
+        "${ BYOE_FREE_TRIAL_MONTHS } mes gratis",
+        "${ BYOE_FREE_TRIAL_MONTHS } meses gratis"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } requiere una dirección de ${ BRAND_NAME } para la sincronización segura de eventos y cifrado. ${ claimAddressButton }."
       ],
@@ -10736,6 +10853,9 @@
       "${ planName } expires today.": [
         "${ planName } expira hoy."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } solo está disponible para cuentas nuevas."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } para organizaciones es un programa avanzado de protección de cuenta impulsado por sofisticados sistemas de IA y especialistas que trabajan las 24 horas para proteger a su organización de malos actores y amenazas de seguridad."
       ],
@@ -10917,9 +11037,16 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Su teléfono de recuperación no le permite recuperar sus datos cifrados** después de restablecer la contraseña."
       ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Su frase y archivo de recuperación ya no serán válidos:** podrá generar otros nuevos después."
+      ],
       "+ ${ invisibleCount } More": [
         "+${ invisibleCount } más",
         "+${ invisibleCount } más"
+      ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "Más ${ plusAddresses } dirección y su dominio propio",
+        "Más ${ plusAddresses } direcciones y su dominio propio"
       ],
       "1 device per user": [
         "1 dispositivo por usuario"
@@ -10971,6 +11098,9 @@
       ],
       "Account successfully updated": [
         "Cuenta actualizada"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Active ${ PROTON_SENTINEL_NAME } para comenzar a rastrear ubicaciones, proveedor de internet y actividad sospechosa."
       ],
       "Active": [
         "Activo"
@@ -11393,6 +11523,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Entre ${ GATEWAY_NAME_MIN } y ${ GATEWAY_NAME_MAX } caracteres"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Facturado por ${ monthlyDiscountedPriceElement } los primeros 6 meses, se renueva por ${ monthlyRenewalPriceElement }."
@@ -11994,6 +12127,9 @@
       "Enter a password to finalize your ${ BRAND_NAME } Account and start using ${ VPN_APP_NAME } across all your devices!": [
         "Ingrese una contraseña para finalizar su cuenta de ${ BRAND_NAME } y ¡empezar a usar ${ VPN_APP_NAME } en todos sus dispositivos!"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Ingrese una contraseña de un solo uso basada en tiempo desde una aplicación"
+      ],
       "Enter code": [
         "Ingresar código"
       ],
@@ -12171,6 +12307,9 @@
       "Free trial": [
         "Prueba gratuita"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Gratis hasta ${ trialEndLabel }"
+      ],
       "Free up space or upgrade your storage to continue.": [
         "Libere espacio o amplíe su almacenamiento para continuar."
       ],
@@ -12236,6 +12375,9 @@
       ],
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "¡Comparta su clave pública con sus amigos, o publíquela en línea, para que todo el mundo pueda enviarle un correo electrónico cifrado de extremo a extremo!"
+      ],
+      "Gmail connected": [
+        "Gmail conectado"
       ],
       "Go back to **${ applicationName }** and sign in again.": [
         "Regrese a **${ applicationName }** e inicie sesión de nuevo."
@@ -12437,6 +12579,9 @@
       "Important: Please make sure you save the recovery codes. Otherwise you can permanently lose access to your account if you lose your two-factor authentication device.": [
         "Importante: asegúrese de guardar los códigos de recuperación, de lo contrario, puede perder permanentemente el acceso a la cuenta si pierde el dispositivo de autenticación de dos factores."
       ],
+      "Importing in the background.": [
+        "Importando en segundo plano."
+      ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importando los datos de ${ fromEmail } a ${ toEmail }."
       ],
@@ -12614,6 +12759,9 @@
       ],
       "Let's get started by pressing the New group button above": [
         "Comience por pulsar el botón Grupo nuevo abajo"
+      ],
+      "Letters, digits, and dashes only": [
+        "Solo letras, dígitos y guiones"
       ],
       "Link copied to clipboard": [
         "Enlace copiado al portapapeles"
@@ -12822,6 +12970,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "No hay información sobre el dispositivo o ubicación disponible para este inicio de sesión. Confirme solo si está iniciando sesión ahora mismo."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Aún no hay eventos. Active el monitoreo de la cuenta para comenzar a cargar eventos."
+      ],
       "No folder selected": [
         "Ninguna carpeta seleccionada"
       ],
@@ -12858,8 +13009,14 @@
       "No single sign-on": [
         "Sin inicio de sesión único (SSO)"
       ],
+      "No spaces": [
+        "Sin espacios"
+      ],
       "No users to display": [
         "No hay usuarios que mostrar"
+      ],
+      "None selected": [
+        "Sin selección"
       ],
       "Not a valid URL": [
         "No es una URL válida"
@@ -12872,6 +13029,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "¿No se detectó correctamente? Elija su proveedor de la lista."
+      ],
+      "Not recorded": [
+        "No grabado"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Nada cambia en su otra cuenta de ${ BRAND_NAME }."
@@ -12941,6 +13101,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Abra la guía para ver las acciones recomendadas y los enlaces útiles."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Abra sus ${ dnsSettingsLink } para añadir los registros"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Abra su sesión activa en el navegador y vaya a **Ajustes → Todos los ajustes → Recuperación → Ajustes de restablecimiento de contraseña.**"
@@ -13123,9 +13286,6 @@
       "Please wait till your changes are synced with the server.": [
         "Espere hasta que los cambios se sincronicen con el servidor."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "Y ${ numOfBreaches } más"
-      ],
       "Plus or Visionary subscription required": [
         "Se requiere suscripción Plus o Visionary"
       ],
@@ -13191,6 +13351,12 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Contáctenos para obtener ayuda con cualquier cosa de ${ BRAND_NAME }."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Lea dónde y cómo actualizar su DNS de ${ providerName } ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Lea dónde y cómo actualizar su DNS ${ guideLink }."
       ],
       "Reading connections…": [
         "Leyendo las conexiones…"
@@ -13375,6 +13541,9 @@
       "Session timed out": [
         "Sesión agotada"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Las sesiones expiran después de 60 días de inactividad."
+      ],
       "Set password": [
         "Definir una contraseña"
       ],
@@ -13502,11 +13671,17 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Los usuarios con inicio de sesión único no pueden iniciar sesión en dispositivos con la opción siempre activa."
       ],
+      "Start monitoring the dark web": [
+        "Comenzar a monitorear la Dark Web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Comience a compartirla con sus contactos y úsela para servicios en línea."
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Use la versión más corta y atractiva de su dirección de correo."
+      ],
+      "Starts with a letter": [
+        "Comienza con una letra"
       ],
       "Step ${ step }": [
         "Paso ${ step }",
@@ -13871,8 +14046,8 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Esto eliminará permanentemente los datos y todas las direcciones asociadas a este usuario."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Esto eliminará permanentemente la cuenta y todos los datos. No podrá reactivar esta cuenta."
+      "This will permanently delete your account and all of its data.": [
+        "Esto eliminará permanentemente su cuenta y todos sus datos."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Esto rechazará el dispositivo **${ name }** que intentó iniciar sesión en su cuenta ${ BRAND_NAME } el **${ date }**."
@@ -14021,6 +14196,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Para asegurar la conexión a internet, descargue e instale la aplicación ${ VPN_APP_NAME } en el dispositivo y conéctese a un servidor."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Para comenzar a rastrear la actividad detallada de la cuenta, active ${ PROTON_SENTINEL_NAME }."
+      ],
       "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address.": [
         "Para usar ${ toAppName } necesita una dirección de ${ MAIL_APP_NAME }."
       ],
@@ -14090,11 +14268,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID único generado por el proveedor de identidad, generalmente en forma de URL que contiene el nombre del proveedor de identidad (por ejemplo, https://idp.ejemplo.com/XXXXX)."
       ],
+      "Unique name": [
+        "Nombre único"
+      ],
       "Unknown app": [
         "Aplicación desconocida"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "A menos que cierre la sesión o cambie la contraseña, la sesión permanecerá activa. Las sesiones expiran después de 60 días de inactividad."
       ],
       "Unlock streaming with VPN Plus.": [
         "Desbloquee streaming con VPN Plus."
@@ -14153,11 +14331,8 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Actualice a un mejor plan para desbloquear ${ monitorLink }."
       ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Mejores u plan a ${ firstPlanNames } o ${ lastPlanName } para obtener acceso a ${ PROTON_SENTINEL_NAME } para organizaciones."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Mejore su plan a ${ firstPlanNames } o ${ lastPlanName } para obtener acceso a ${ PROTON_SENTINEL_NAME }."
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Actualice el plan para obtener ${ PROTON_SENTINEL_NAME }"
       ],
       "Upload picture": [
         "Subir imagen"
@@ -14239,9 +14414,6 @@
       ],
       "Verify domain": [
         "Verifique el dominio"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Verifique su identidad con una clave de uso único basada en tiempo desde la aplicación de autenticación"
       ],
       "Verifying your payment": [
         "Verificando el pago"
@@ -14774,6 +14946,9 @@
       "You will NOT be able to decrypt any messages, files, and other data encrypted with this key. All data signed with this key will no longer be verified by ${ BRAND_NAME } applications.": [
         "NO podrá descifrar ningún mensaje, archivo u otros datos cifrados con esta clave. Todos los datos firmados con esta clave ya no serán verificados por las aplicaciones de ${ BRAND_NAME }."
       ],
+      "You will not be able to reactivate this account.": [
+        "No podrá reactivar esta cuenta."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "No se le pedirá un código de un solo uso ni una llave de seguridad."
       ],
@@ -14857,6 +15032,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Su acceso se restringirá pronto. ${ subscribeLink } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "La actividad de su cuenta es visible en el ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "La cuenta tiene al menos una factura atrasada. Su acceso pronto será restringido. ${ payInvoiceLink }"
       ],
@@ -14877,6 +15055,9 @@
       ],
       "Your address was connected. We're importing your emails.": [
         "Su dirección fue conectada. Estamos importando sus correos."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "La aprobación de su administrador expiró antes de que estableciera una contraseña nueva. Vuelva a comenzar y pídale al administrador que apruebe de nuevo el restablecimiento de contraseña."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Su perfil de dispositivo VPN siempre activa está listo para implementarse."
@@ -14959,6 +15140,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Su organización gestiona su cuenta. Comparta este código de confirmación con un administrador de la organización para que pueda aprobar el restablecimiento de su contraseña."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Su organización gestiona su correo de recuperación. Contacte con el administrador para cambiarlo."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "la organización usa el inicio de sesión único (SSO). Presione iniciar sesión para continuar con el proveedor de SSO."
       ],
@@ -14976,6 +15160,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El número de teléfono sólo se usará para esta verificación única."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Su plan no incluye ${ DARK_WEB_MONITORING_NAME }. Pida a su administrador actualizarlo."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "El plan está limitado a 10 versiones por hasta 7 días"
@@ -14998,6 +15185,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Su plan programado comienza el ${ renewalTime } y se renovará automáticamente cada mes."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "La sesión se mantiene activa hasta que cierre la sesión o cambie la contraseña."
       ],
       "Your storage": [
         "Su almacenamiento"
@@ -15967,6 +16157,9 @@
       "Autosuggest": [
         "Sugerencias automáticas"
       ],
+      "Average": [
+        "Promedio"
+      ],
       "Average load": [
         "Carga promedio"
       ],
@@ -15981,6 +16174,9 @@
       ],
       "Billable licenses": [
         "Licencias facturables"
+      ],
+      "Billed": [
+        "Facturada"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "Con un costo de ${ priceYearly } cada 12 meses."
@@ -16099,6 +16295,9 @@
       "Common passwords": [
         "Contraseñas comunes"
       ],
+      "Companies": [
+        "Empresas"
+      ],
       "Company": [
         "Compañía"
       ],
@@ -16146,6 +16345,12 @@
       ],
       "Confirm second password": [
         "Confirmar la segunda contraseña"
+      ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Solo conectar"
       ],
       "Contacts": [
         "Contactos"
@@ -16231,6 +16436,9 @@
       ],
       "Deals, offers, and marketing emails": [
         "Correos de promociones, ofertas y mercadeo"
+      ],
+      "Dedicated servers": [
+        "Servidores dedicados"
       ],
       "Dedicated VPN servers": [
         "Servidores VPN dedicados"
@@ -16457,6 +16665,9 @@
       "Free": [
         "Gratuito"
       ],
+      "Free trial": [
+        "Prueba gratuita"
+      ],
       "Free VPN included": [
         "VPN gratuita incluida"
       ],
@@ -16465,6 +16676,9 @@
       ],
       "Gateway name": [
         "Nombre de la puerta de enlace"
+      ],
+      "Gateway name requirements": [
+        "Requisitos del nombre de la puerta de enlace"
       ],
       "Get everything in Free, plus:": [
         "Obtenga todo lo de Free, y:"
@@ -16634,6 +16848,9 @@
       "Licenses usage": [
         "Uso de licencias"
       ],
+      "Limited-time offer": [
+        "Oferta por tiempo limitado"
+      ],
       "Link label (optional)": [
         "Etiqueta de enlace (opcional)"
       ],
@@ -16672,6 +16889,9 @@
       ],
       "Managed Companies": [
         "Empresas gestionadas"
+      ],
+      "Managed service provider (MSP)": [
+        "Proveedor de Servicios Gestionados (MSP)"
       ],
       "Managers": [
         "Gestores"
@@ -17059,6 +17279,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ],
       "Search": [
         "Buscar"
@@ -17673,6 +17896,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "Ajustes de DNS de ${ providerName }"
+      ],
+      "Account monitor": [
+        "Monitoreo de la cuenta"
+      ],
       "Activity log": [
         "Registro de actividad"
       ],
@@ -17860,7 +18089,7 @@
         "Reactivar la suscripción"
       ],
       "Recovery settings": [
-        "Configuración de recuperación"
+        "Ajustes de recuperación"
       ],
       "Request an invite": [
         "Solicitar una invitación"
@@ -18072,6 +18301,15 @@
       ],
       "Enable detailed events": [
         "Activar eventos detallados"
+      ],
+      "Records the IP addresses for each event": [
+        "Registre las direcciones IP para cada evento"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Rastree direcciones IP, ubicaciones, proveedor de internet y actividad sospechosa"
+      ],
+      "Tracks all authentication attempts": [
+        "Rastree todos los intentos de autenticación"
       ]
     },
     "lumo_2026: feature": {
@@ -18504,8 +18742,8 @@
       "Approve": [
         "Aprobar"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Apruebe solo si ha confirmado esta solicitud con el usuario. Después podrá establecer una contraseña nueva."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Apruebe la solicitud únicamente si la ha confirmado con el usuario. Esto cerrará la sesión en todos sus dispositivos y luego deberá establecer una contraseña nueva."
       ],
       "Approve password reset?": [
         "¿Aprobar restablecimiento de contraseña?"
@@ -21006,11 +21244,8 @@
       "File in PNG or JPEG format": [
         "Archivo en formato PNG o JPEG"
       ],
-      "File not larger than 30 KB": [
-        "Archivo de no más de 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Imagen cuadrada de al menos 128 pixeles"
+      "Square image": [
+        "Imagen cuadrada"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Los usuarios verán su logo en lugar del ícono de ${ BRAND_NAME } cuando inicien sesión en la app web."
@@ -22355,6 +22590,16 @@
         "Actualizar a ${ upsellPlanTitle }"
       ]
     },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "No se pudieron generar las claves. Para activar la protección postcuántica, deberá finalizar la generación de sus claves de cifrado postcuántico nuevas."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "No se pudieron generar las claves de dirección. Para activar la protección postcuántica, deberá finalizar la generación de sus claves de cifrado postcuántico nuevas para cada dirección."
+      ]
+    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Debe actualizar todas las aplicaciones de ${ BRAND_NAME }**: sus nuevas claves no funcionarán en versiones anteriores de la aplicación."
@@ -22367,7 +22612,7 @@
     },
     "PQC optin": {
       "${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "${ goToSettingsLink } y seleccione \"Generar llaves faltantes\"."
+        "${ goToSettingsLink } y seleccione «Generar claves faltantes»."
       ],
       "Couldn't enable post-quantum protection": [
         "No se ha podido activar la protección poscuántica"
@@ -22382,16 +22627,25 @@
         "Activando la protección poscuántica..."
       ],
       "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
-        "Ingrese su frase de recuperación para seguir usándola con sus nuevas claves. Si salta este paso, tendrá que crear una nueva."
+        "Ingrese su frase de recuperación para seguir usándola con sus claves nuevas. Si omite este paso, tendrá que crear una."
       ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Ir a ${ encryptionAndKeysSettingsTitle }"
       ],
       "I don't have it, create a new one": [
-        "No la tengo, crear una nueva"
+        "No la tengo, crear una"
+      ],
+      "Keep recovery phrase": [
+        "Mantener frase de recuperación"
+      ],
+      "Keep your current recovery phrase?": [
+        "¿Mantener la frase de recuperación actual?"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Inténtelo de nuevo. Si el problema persiste, póngase en contacto con nuestro equipo de soporte."
+      ],
+      "Post-quantum protection is on": [
+        "La protección postcuántica está activada"
       ]
     },
     "pqc-optin: Action": {
@@ -22403,6 +22657,9 @@
       ]
     },
     "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Su cuenta está ahora protegida con claves de cifrado de resistencia cuántica."
+      ],
       "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
         "Su frase de recuperación no se pudo actualizar. Genere una nueva en ${ recoverySettingsLink }."
       ]
@@ -22418,7 +22675,7 @@
         "Activando la protección postcuántica"
       ],
       "Updating recovery phrase": [
-        "Actualizando frase de recuperación"
+        "Actualizando la frase de recuperación"
       ]
     },
     "Primary timezone": {
@@ -22501,6 +22758,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Desconocido"
       ],
       "Yahoo": [
         "Yahoo"
@@ -23810,9 +24070,6 @@
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "Añadir a ${ CALENDAR_APP_NAME }"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Le permite agregar una videoconferencia de Zoom a cualquiera de sus eventos del calendario"
       ]
     },
     "session_recovery:available:action": {
@@ -25397,12 +25654,23 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } sesión activa",
+        "${ count } sesiones activas"
+      ],
+      "${ count } data breach": [
+        "${ count } vulneración de datos",
+        "${ count } vulneraciones de datos"
+      ],
       "${ count } person": [
         "${ count } persona",
         "${ count } personas"
       ],
       "... waiting": [
         "... esperando"
+      ],
+      "Activate": [
+        "Activar"
       ],
       "Activated": [
         "Activado"
@@ -25431,6 +25699,9 @@
       "Disabled": [
         "Desactivado"
       ],
+      "Enable": [
+        "Activar"
+      ],
       "Enabled": [
         "Activado"
       ],
@@ -25448,6 +25719,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Último cambio el ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Último evento ${ date }"
+      ],
+      "No events yet": [
+        "Aún no hay eventos"
       ],
       "Not activated": [
         "No activado"
@@ -26977,6 +27254,9 @@
       "Account monitor": [
         "Monitoreo de cuenta"
       ],
+      "Account monitor and security logs": [
+        "Monitoreo de la cuenta y registros de seguridad"
+      ],
       "Account recovery": [
         "Recuperación de cuenta"
       ],
@@ -27006,6 +27286,9 @@
       ],
       "Activate your email": [
         "Active su correo electrónico"
+      ],
+      "Activity": [
+        "Actividad"
       ],
       "Activity monitor": [
         "Monitor de actividades"
@@ -27067,6 +27350,9 @@
       ],
       "Add new company": [
         "Añadir una empresa"
+      ],
+      "Add new servers": [
+        "Añada servidores nuevos"
       ],
       "Add PayPal payment method": [
         "Agregar PayPal como método de pago"
@@ -27163,6 +27449,9 @@
       ],
       "Apply gift code": [
         "Aplicar código de regalo"
+      ],
+      "Approval expired": [
+        "Aprobación expirada"
       ],
       "Approve changes": [
         "Aprobar cambios"
@@ -27331,6 +27620,9 @@
       "Composing": [
         "Escribir"
       ],
+      "Compromised passwords": [
+        "Contraseñas comprometidas"
+      ],
       "Configure Always-on VPN device profile": [
         "Configurar perfil del dispositivo VPN siempre activa"
       ],
@@ -27382,9 +27674,6 @@
       "Connecting...": [
         "Conectando..."
       ],
-      "Connection status": [
-        "Estado de la conexión"
-      ],
       "Contact us": [
         "Contáctenos"
       ],
@@ -27423,6 +27712,9 @@
         "Crear una cuenta"
       ],
       "Create Gateway": [
+        "Crear puerta de enlace"
+      ],
+      "Create gateway": [
         "Crear puerta de enlace"
       ],
       "Create group": [
@@ -27505,6 +27797,9 @@
       ],
       "Dashboard": [
         "Panel de control"
+      ],
+      "Data and privacy": [
+        "Datos y privacidad"
       ],
       "Data collection": [
         "Recopilación de datos"
@@ -27608,9 +27903,6 @@
       ],
       "Deploy via PowerShell": [
         "Implementar mediante PowerShell"
-      ],
-      "Description": [
-        "Descripción"
       ],
       "Desktop": [
         "Escritorio"
@@ -27731,6 +28023,9 @@
       ],
       "Edit filter": [
         "Editar filtro"
+      ],
+      "Edit gateway": [
+        "Editar puerta de enlace"
       ],
       "Edit Gateway ${ currentName }": [
         "Editar puerta de enlace ${ currentName }"
@@ -28163,6 +28458,9 @@
       "Main password": [
         "Contraseña principal"
       ],
+      "Make a plan for your digital legacy": [
+        "Haga un plan para su legado digital"
+      ],
       "Make your business stand out": [
         "Haga que su negocio se destaque"
       ],
@@ -28174,6 +28472,9 @@
       ],
       "Manage passwords & vaults": [
         "Gestionar contraseñas y bóvedas"
+      ],
+      "Managers": [
+        "Gestores"
       ],
       "Messages": [
         "Mensajes"
@@ -28217,6 +28518,9 @@
       "More storage needed to finish your import": [
         "Se necesita más almacenamiento para finalizar la importación"
       ],
+      "Moving from ${ displayName }?": [
+        "¿Mudándose de ${ displayName }?"
+      ],
       "Multi-user support": [
         "Soporte multi usuario"
       ],
@@ -28258,9 +28562,6 @@
       ],
       "No events": [
         "No hay eventos"
-      ],
-      "No events yet": [
-        "Aún no hay eventos"
       ],
       "No need to empty the trash": [
         "No es necesario vaciar la papelera"
@@ -28448,6 +28749,9 @@
       "Recovery file": [
         "Archivo de recuperación"
       ],
+      "Recovery options": [
+        "Opciones de recuperación"
+      ],
       "Recovery phrase": [
         "Frase de recuperación"
       ],
@@ -28529,6 +28833,9 @@
       "Restore administrator privileges": [
         "Restaurar privilegios de administrador"
       ],
+      "Restrict sign-in": [
+        "Restringir inicio de sesión"
+      ],
       "Restrict sign-in?": [
         "¿Restringir inicio de sesión?"
       ],
@@ -28571,9 +28878,6 @@
       "Security and compliance": [
         "Seguridad y cumplimiento"
       ],
-      "Security and privacy": [
-        "Seguridad y privacidad"
-      ],
       "Security logs": [
         "Registros de seguridad"
       ],
@@ -28609,9 +28913,6 @@
       ],
       "Send new invite?": [
         "¿Enviar invitación nueva?"
-      ],
-      "Service": [
-        "Servicio"
       ],
       "Service accounts": [
         "Cuentas de servicio"
@@ -28778,6 +29079,12 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Empiece a proteger sus dispositivos con la aplicación ${ VPN_APP_NAME }."
       ],
+      "Start your free trial": [
+        "Comience su prueba gratuita"
+      ],
+      "Started at": [
+        "Iniciada en"
+      ],
       "State": [
         "Estado"
       ],
@@ -28792,6 +29099,9 @@
       ],
       "Stay secure and connected anywhere": [
         "Manténgase seguro y conectado en cualquier lugar"
+      ],
+      "Storage for your import": [
+        "Almacenamiento para su importación"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Refuerce su seguridad en todos sus dispositivos con ${ passPlusPlanName }. ${ upgradeButton }"
@@ -28868,6 +29178,9 @@
       ],
       "This sign-in request is no longer valid": [
         "Esta solicitud de inicio de sesión ya no es válida"
+      ],
+      "Threat protection": [
+        "Protección de amenazas"
       ],
       "Time zone": [
         "Zona horaria"
@@ -29100,6 +29413,9 @@
       "You've successfully signed in!": [
         "Sesión iniciada con éxito"
       ],
+      "Your ${ mailPlusName } trial is on!": [
+        "¡Su prueba de ${ mailPlusName } está activa!"
+      ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "La prueba gratuita de ${ planName } termina el ${ textDate }."
       ],
@@ -29147,6 +29463,9 @@
       ],
       "Your referrals": [
         "Sus referidos"
+      ],
+      "Your sessions": [
+        "Sus sesiones"
       ],
       "Your shorter address is now ready": [
         "Su dirección en formato más corto ya está lista."
@@ -29385,14 +29704,17 @@
       "Emails in your inbox are shown organized into categories": [
         "Los correos electrónicos en su bandeja de entrada se muestran organizados por categorías"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Active ${ PROTON_SENTINEL_NAME } para ver esta información"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Active los eventos detallados para ver la dirección IP"
+      ],
       "Enable/disable desktop and mobile notifications": [
         "Activar/desactivar las notificaciones de escritorio y teléfono"
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Activar/desactivar las notificaciones de escritorio y de teléfono para «${ labelName }»"
-      ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Al activar los eventos detallados se registrará la dirección IP para cada evento."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL de punto final del proveedor de identidad (por ejemplo, https://idp.ejemplo.com/sso/saml)"
@@ -29457,17 +29779,17 @@
       "Not all information listed here was exposed for all users.": [
         "No toda la información aquí mencionada fue expuesta para todos los usuarios."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Proveedor de servicios de Internet (ISP) de origen"
-      ],
-      "Origin IP address": [
-        "Dirección IP de origen"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Dirección IP de origen y proveedor de servicios de internet (ISP)"
       ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Dirección IP de origen, ubicación aproximada y proveedor de servicio de internet (ISP)"
+      ],
       "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
         "Pausada para dejar espacio para correos electrónicos nuevos. Puede reanudarla de todos modos."
+      ],
+      "People who trust you to request access to their account": [
+        "Las personas que confían en usted para solicitar acceso a sus cuentas"
       ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Vuelva a autenticar su cuenta de ${ providerName } para iniciar una migración"
@@ -29727,7 +30049,7 @@
     },
     "Tooltip prompt to trust keys": {
       "When receiving an email from another ${ MAIL_APP_NAME } user who does not have trusted keys in your contacts, a banner will ask if you want to enable trusted keys.": [
-        "Cuando reciba un correo de otro usuario de ${ MAIL_APP_NAME } que no tenga claves de confianza en los contactos, aparecerá un aviso le preguntando si quiere activar las claves de confianza."
+        "Cuando reciba un correo de otro usuario de ${ MAIL_APP_NAME } que no tenga claves de confianza en los contactos, aparecerá un aviso preguntándole si desea activar las claves de confianza."
       ]
     },
     "Tooltip sign external messages": {

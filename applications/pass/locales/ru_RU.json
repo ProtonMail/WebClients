@@ -679,6 +679,9 @@
       "Set access level": [
         "Установить уровень доступа"
       ],
+      "Set expiration time": [
+        "Установите срок действия"
+      ],
       "Set extra password": [
         "Установить дополнительный пароль"
       ],
@@ -2093,9 +2096,6 @@
       "Expires in": [
         "Истекает через"
       ],
-      "Expires in ${ remainingTime }": [
-        "Истекает через ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Истекает ${ formattedDate }"
       ],
@@ -2176,9 +2176,6 @@
       ],
       "Import the CSV file below.": [
         "Импортируйте файл CSV ниже."
-      ],
-      "Important:": [
-        "Важно:"
       ],
       "Imported on ${ date }": [
         "Импортировано ${ date }"
@@ -4158,6 +4155,9 @@
       "Tier/Status": [
         "Уровень/Статус"
       ],
+      "Time": [
+        "Время"
+      ],
       "Title": [
         "Заголовок"
       ],
@@ -4905,6 +4905,46 @@
         "Светлая"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } ч",
+        "${ hours } ч",
+        "${ hours } ч",
+        "${ hours } ч"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 ч",
+        "${ hoursInt }.5 ч",
+        "${ hoursInt }.5 ч",
+        "${ hoursInt }.5 ч"
+      ],
+      "${ minutes } min": [
+        "${ minutes } мин",
+        "${ minutes } мин",
+        "${ minutes } мин",
+        "${ minutes } мин"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } час",
+        "${ hours } часа",
+        "${ hours } часов",
+        "${ hours } часов"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 часа",
+        "${ hoursInt }.5 часа",
+        "${ hoursInt }.5 часов",
+        "${ hoursInt }.5 часов"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } минута",
+        "${ minutes } минуты",
+        "${ minutes } минут",
+        "${ minutes } минута"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } адресов"
@@ -5088,9 +5128,6 @@
       ],
       "Domain ownership verification": [
         "Проверка владения доменом"
-      ],
-      "Enable offline mode": [
-        "Включить режим офлайн"
       ],
       "Encrypted import": [
         "Зашифрованный импорт"
@@ -5355,9 +5392,6 @@
       ],
       "Select the default domain for aliases": [
         "Выберите домен по умолчанию для псевдонимов"
-      ],
-      "Set access level": [
-        "Задать уровень доступа"
       ],
       "Set extra password": [
         "Установить дополнительный пароль"

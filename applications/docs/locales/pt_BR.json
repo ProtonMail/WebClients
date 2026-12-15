@@ -3024,6 +3024,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "A tecnologia de criptografia da ${ BRAND_NAME } significa que ninguém pode acessar sua senha - nem mesmo nós."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "${ count } comentário ou sugestão não pôde ser copiado e foi excluído da cópia.",
+        "${ count } comentários ou sugestões não puderam ser copiados e foram excluídos da cópia."
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } dia",
         "${ daysRemaining } dias"
@@ -3051,8 +3055,8 @@
         "${ planName } expira hoje."
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
-        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+        "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
+        "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } selecionado",
@@ -3343,7 +3347,7 @@
         "Tudo que está incluso no ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Tido no ${ planOrAppName }, plus:"
+        "Tudo que está incluso no ${ planOrAppName }, mais:"
       ],
       "Failing signatures will be re-signed by you": [
         "As assinaturas que não forem aceitas serão assinadas novamente por você"
@@ -3528,6 +3532,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ops! Esta planilha não consegue salvar suas edições mais recentes, por isso pausamos a edição para evitar que você perca seu trabalho."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Comentários e sugestões abertos são copiados em seu nome; cada um deles indica seu autor original, cuja identidade não pode ser verificada."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Abra o guia para ver as ações recomendadas e os links úteis."
@@ -4275,6 +4282,9 @@
       "Reveal password": [
         "Mostrar senha"
       ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
+      ],
       "Select ${ document.name }": [
         "Selecione ${ document.name }"
       ],
@@ -4507,7 +4517,7 @@
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
@@ -4516,13 +4526,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -4531,13 +4541,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -4548,13 +4558,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ]
     },
     "mail_signup_2024: Info": {
@@ -7000,7 +7010,7 @@
         "Preferência salva"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
@@ -7090,6 +7100,9 @@
       ],
       "Are you trying to sign in?": [
         "Você está tentando iniciar sessão?"
+      ],
+      "Can't connect": [
+        "Não é possível conectar"
       ],
       "Cancel subscription?": [
         "Cancelar assinatura?"
@@ -7688,7 +7701,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {

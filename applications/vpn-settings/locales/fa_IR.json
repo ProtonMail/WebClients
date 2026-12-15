@@ -3707,9 +3707,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "این کار برای همیشه داده‌ها و همه رایانشانی‌های مرتبط با این کاربر را حذف خواهد کرد."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "با این کار حساب شما و همه داده‌های آن برای همیشه حذف می‌شود. شما نمی‌توانید این حساب را مجدد فعال کنید."
-      ],
       "This will replace your temporary password. You will use it to access your ${ BRAND_NAME } Account in the future.": [
         "این جایگزین گذرواژه موقت شما خواهد شد. از آن برای دسترسی به حساب ${ BRAND_NAME } خود در آینده استفاده خواهید کرد."
       ],
@@ -3751,9 +3748,6 @@
       ],
       "Unable to verify recovery file signature. Please contact support.": [
         "اعتبار سنجی امضای فایل بازیابی ممکن نیست. لطفا با پشتیبانی تماس بگیرید."
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "تا زمانی که از حساب خود خارج نشوید یا گذرواژه خود را تغییر ندهید، نشست شما فعال خواهد ماند. نشست‌ها پس از 60 روز عدم فعالیت منقضی می‌شوند."
       ],
       "Unsupported file": [
         "فایل پشتیبانی نشده"
@@ -6489,6 +6483,9 @@
       "Activate organization key": [
         "کلید سازمان را فعال کنید"
       ],
+      "Activity": [
+        "فعالیت"
+      ],
       "Add address": [
         "افزودن نشانی"
       ],
@@ -6626,9 +6623,6 @@
       ],
       "Delete user?": [
         "حذف کاربر?"
-      ],
-      "Description": [
-        "شرح"
       ],
       "Device": [
         "دستگاه"
@@ -6841,8 +6835,8 @@
       "Restore administrator privileges": [
         "بازیابی امتیازات مدیر"
       ],
-      "Security and privacy": [
-        "امنیت و حریم خصوصی"
+      "Security logs": [
+        "گزارشات امنیتی"
       ],
       "Select a plan": [
         "یک طرح انتخاب کنید"

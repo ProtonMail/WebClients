@@ -915,6 +915,14 @@
         "Проблема с доступом к сайту"
       ]
     },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } пользователь",
+        "${ users } пользователя",
+        "${ users } пользователей",
+        "${ users } пользователей"
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "Свернуть"
@@ -3290,6 +3298,14 @@
       ],
       "Verification successful": [
         "Проверка прошла успешно"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/месяц"
+      ],
+      "/user per month": [
+        "/за пользователя в месяц"
       ]
     },
     "Table header": {

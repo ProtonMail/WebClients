@@ -531,6 +531,9 @@
       "Minimize preview": [
         "Minimér forhåndsvisning"
       ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
+      ],
       "More info": [
         "Mere info"
       ],
@@ -984,6 +987,9 @@
       "Meeting timer": [
         "Mødetimer"
       ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
+      ],
       "More options": [
         "Flere indstillinger"
       ],
@@ -1188,6 +1194,12 @@
       ],
       "Website access problem": [
         "Adgangsproblem på websted"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } bruger",
+        "${ users } brugere"
       ]
     },
     "Collapsible tooltip": {
@@ -3021,6 +3033,9 @@
       "Attention required": [
         "Opmærksomhed påkrævet"
       ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Lyden stoppede med at fungere. Du kan ikke høre andre og andre kan ikke høre dig."
+      ],
       "Author is not provided on public link": [
         "Forfatter er ikke angivet på offentligt link"
       ],
@@ -4059,6 +4074,9 @@
       "Leave meeting options": [
         "Forlad mødeindstillinger"
       ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
       "Library background": [
         "Biblioteks-baggrund"
       ],
@@ -4154,6 +4172,9 @@
       ],
       "Screen share": [
         "Skærmdeling"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ],
       "Selected Camera": [
         "Valgt kamera"
@@ -4548,7 +4569,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Reply...": [
         "Svar..."
@@ -4726,6 +4747,14 @@
       ],
       "Verification successful": [
         "Bekræftelse gennemført"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/måned"
+      ],
+      "/user per month": [
+        "/bruger pr. måned"
       ]
     },
     "Table header": {

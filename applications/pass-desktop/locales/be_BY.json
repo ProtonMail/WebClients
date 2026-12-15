@@ -373,9 +373,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Уключыць ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Уключыць рэжым па-за сеткай"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Уключыць гэты псеўданім і зноў пачаць атрымліваць лісты, якія адпраўляюцца на яго"
       ],
@@ -729,6 +726,9 @@
       ],
       "Set access level": [
         "Задаць узровень доступу"
+      ],
+      "Set expiration time": [
+        "Задаць тэрмін дзеяння"
       ],
       "Set extra password": [
         "Задаць дадатковы пароль"
@@ -1168,6 +1168,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Не ўдалося атрымаць запрашэнні карыстальніка для сховішча \"${ vaultName }\""
+      ],
+      "Could not scan this page.": [
+        "Немагчыма сканіраваць гэту старонку."
       ],
       "Could not validate addresses at the moment.": [
         "У дадзены момант не ўдаецца праверыць адрасы."
@@ -1788,9 +1791,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } выбрана"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Гэта не перашкаджае праглядальнікам атрымліваць паролі іншымі спосабамі."
-      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } хоча абагуліць элемент з групай, якую вы адмініструеце."
       ],
@@ -2202,9 +2202,6 @@
       "Expires in": [
         "Тэрмін дзеяння міне"
       ],
-      "Expires in ${ remainingTime }": [
-        "Тэрмін дзеяння міне праз ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Тэрмін дзеяння міне ${ formattedDate }"
       ],
@@ -2297,9 +2294,6 @@
       ],
       "Import the CSV file below.": [
         "Імпартуйце файл CSV ніжэй."
-      ],
-      "Important:": [
-        "Важна:"
       ],
       "Imported on ${ date }": [
         "Імпартавана ${ date }"
@@ -2722,7 +2716,7 @@
         "Прачытаць элемент"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключэнне"
       ],
       "Reconnecting": [
         "Перападключэнне"
@@ -3071,12 +3065,6 @@
       ],
       "Viewer": [
         "Праглядальнік"
-      ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Праглядальнікі ўсё яшчэ могуць аўтазапаўняць паролі, але не змогуць бачыць іх у ${ PASS_APP_NAME }. Гэта перашкаджае выпадковаму прагляданню і змяншае рызыку выпадковага раскрыцця."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Праглядальнікі ўсё яшчэ могуць аўтазапаўняць паролі. Рэдактары і адміністратары заўсёды могуць бачыць іх."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Узніклі праблемы сінхранізацыі даных з вашым лакальным сховішчам. Пераканайцеся, што ў вас дастаткова месца на дыску для бесперабойнай працы ${ PASS_SHORT_APP_NAME }."
@@ -3676,6 +3664,9 @@
       "Email or username": [
         "Электронная пошта або імя карыстальніка"
       ],
+      "Email suggestions": [
+        "Прапановы электроннай пошты"
+      ],
       "Empty trash": [
         "Ачысціць сметніцу"
       ],
@@ -4234,6 +4225,9 @@
       "Routing Number": [
         "Ідэнтыфікацыйны нумар банка"
       ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
+      ],
       "Second password": [
         "Другі пароль"
       ],
@@ -4401,6 +4395,9 @@
       ],
       "Tier/Status": [
         "Узровень/статус"
+      ],
+      "Time": [
+        "Час"
       ],
       "Title": [
         "Назва"
@@ -5158,6 +5155,46 @@
         "Светлая"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } гадз",
+        "${ hours } гадз",
+        "${ hours } гадз",
+        "${ hours } г"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 г",
+        "${ hoursInt },5 г",
+        "${ hoursInt },5 г",
+        "${ hoursInt },5 г"
+      ],
+      "${ minutes } min": [
+        "${ minutes } хв",
+        "${ minutes } хв",
+        "${ minutes } хв",
+        "${ minutes } хв"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } гадзіна",
+        "${ hours } гадзіны",
+        "${ hours } гадзін",
+        "${ hours } гадзін"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 гадзіны",
+        "${ hoursInt },5 гадзіны",
+        "${ hoursInt },5 гадзіны",
+        "${ hoursInt },5 гадзіны"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } хвіліна",
+        "${ minutes } хвіліны",
+        "${ minutes } хвілін",
+        "${ minutes } хвілін"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "Адрасы ${ BRAND_NAME }"
@@ -5345,9 +5382,6 @@
       "Domain ownership verification": [
         "Праверка ўладальніка дамена"
       ],
-      "Enable offline mode": [
-        "Уключэнне рэжыму па-за сеткай"
-      ],
       "Encrypted import": [
         "Зашыфраванае імпартаванне"
       ],
@@ -5389,9 +5423,6 @@
       ],
       "Hidden vaults": [
         "Схаваныя сховішчы"
-      ],
-      "Hide passwords from viewers?": [
-        "Хаваць паролі ад праглядальнікаў?"
       ],
       "Hide-my-email aliases": [
         "Псеўданімы Hide-my-email"
@@ -5635,9 +5666,6 @@
       ],
       "Select the default domain for aliases": [
         "Выберыце прадвызначаныя дамены для псеўданімаў"
-      ],
-      "Set access level": [
-        "Задаць узровень доступу"
       ],
       "Set extra password": [
         "Заданне дадатковага пароля"

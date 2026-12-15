@@ -601,10 +601,10 @@
     },
     "Addon": {
       "${ domains } additional custom domain": [
-        "${ domains } dodatna domena po meri",
-        "${ domains } dodatni domeni po meri",
-        "${ domains } dodatne domene po meri",
-        "${ domains } dodatnih domen po meri"
+        "${ domains } additional custom domain",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains"
       ],
       "${ ips } dedicated VPN server": [
         "${ ips } namenski VPN strežnik",
@@ -655,10 +655,10 @@
         "${ seats } ${ MEET_APP_NAME } licenc"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } licenca za pomočnika pri pisanju",
-        "${ seats } licenci za pomočnika pri pisanju",
-        "${ seats } licence za pomočnika pri pisanju",
-        "${ seats } licenc za pomočnika pri pisanju"
+        "${ seats } writing assistant seat",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats"
       ],
       "${ users } user": [
         "${ users } uporabnik",
@@ -1932,7 +1932,7 @@
         "Za zagotovitev najvišje možne varnosti vašega računa nastavite obnovitveno frazo."
       ],
       "To start, give your organization a name.": [
-        "Za začetek imenujte svojo organizacijo."
+        "Za začetek poimenujte svojo organizacijo."
       ],
       "Upgrade to ${ planName } to keep sharing files with edit access": [
         "Nadgradite na ${ planName } $, da boste lahko še naprej delili datoteke z dostopom za urejanje"
@@ -2275,7 +2275,7 @@
         "Fotografije ni bilo mogoče najti"
       ],
       "Please enter a valid postal code": [
-        "Prosimo vnesite veljavno poštno številko"
+        "Vnesite veljavno poštno številko"
       ],
       "Please select a country": [
         "Izberite državo."
@@ -2548,10 +2548,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabajt",
-        "Terabajta",
-        "Terabajti",
-        "Terabajtov"
+        "Terabyte",
+        "Terabytes",
+        "Terabytes",
+        "Terabytes"
       ]
     },
     "Font face option": {
@@ -3362,6 +3362,12 @@
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Dobroimetje boste prejeli 1 mesec po tem, ko se bo vaš prijatelj naročil na letni paket, in 2 meseca po tem, ko se bo naročil na mesečni paket."
       ],
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
+        "Nato boste vsak ${ renewCycle } mesec prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsaka ${ renewCycle } meseca prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsake ${ renewCycle } mesece prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsakih ${ renewCycle } mesecev prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli."
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Vaš račun ${ BRAND_NAME } je trenutno suspendiran. Po 28 dneh e-poštni predal ne bo več prejemal sporočil, vaše povezave za skupno rabo na Disku bodo blokirane in ne boste mogli nalagati novih datotek. Za nadaljnje delovanje storitve plačajte morebitne zapadle račune."
       ],
@@ -3435,7 +3441,7 @@
         "Vaše preizkusno obdobje se bo končalo čez ${ timeRemaining }."
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Prav tako izgubite dostop do ${ boldPlanTitle } možnosti:"
+        "Prav tako boste izgubite dostop do funkcij ${ boldPlanTitle }:"
       ]
     },
     "Label": {
@@ -3610,6 +3616,9 @@
       "Reveal password": [
         "Razkrij geslo"
       ],
+      "Scrollable content": [
+        "Vsebina, po kateri se lahko pomikate"
+      ],
       "Selected": [
         "Izbrano"
       ],
@@ -3632,7 +3641,7 @@
         "Močno geslo"
       ],
       "Sync with system": [
-        "Usklajeno s sistemom"
+        "Uskladi s sistemom"
       ],
       "System information": [
         "Podatki o sistemu"
@@ -4123,6 +4132,12 @@
       ],
       "Appointment scheduling": [
         "Načrtovanje sestanka"
+      ],
+      "Appointment scheduling with ${ n } booking page": [
+        "Sestanek načrtovan z ${ n } stranjo za rezervacijo",
+        "Sestanek načrtovan z ${ n } stranema za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo"
       ],
       "Auto-delete Spam and Trash": [
         "Samodejno brisanje neželene pošte in smeti"
@@ -5176,6 +5191,12 @@
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Posebno znižana cena velja prvi mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli."
       ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesec. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } meseca. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesece. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesecev. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete."
+      ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
         "Posebna znižana cena v višini ${ priceWithDiscount } velja za ${ subscriptionLength } mesec.",
         "Posebna znižana cena v višini ${ priceWithDiscount } velja za prva ${ subscriptionLength } meseca.",
@@ -5391,16 +5412,16 @@
     },
     "session_recovery:available:info": {
       "${ timeRemaining.inDays } day": [
-        "${ timeRemaining.inDays } dan",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni"
+        "${ timeRemaining.inDays } day",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days"
       ],
       "${ timeRemaining.inHours } hour": [
-        "${ timeRemaining.inHours } ura",
-        "${ timeRemaining.inHours } uri",
-        "${ timeRemaining.inHours } ure",
-        "${ timeRemaining.inHours } ur"
+        "${ timeRemaining.inHours } hour",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours"
       ],
       "Password reset request approved (${ user.Email }).": [
         "Zahteva za ponastavitev gesla je odobrena (${ user.Email })."
@@ -5409,16 +5430,16 @@
         "Za spremembo gesla, vas prosimo, da uporabite prijavljeno napravo (v sejo, kjer je bila zahteva za spremembo gesla začeta)."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dnevu.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh."
+        "This permission expires in ${ timeRemaining.inDays } day",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days"
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "To dovoljenje poteče v ${ timeRemaining.inHours } uri.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah."
+        "This permission expires in ${ timeRemaining.inHours } hour",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours"
       ],
       "This permission expires soon": [
         "To dovoljenje kmalu poteče."
@@ -5430,10 +5451,10 @@
         "Zdaj lahko spremenite svoje geslo za račun ${ boldEmail }."
       ],
       "You have ${ timeRemaining.inDays } day to reset your password.": [
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dan.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+        "You have ${ timeRemaining.inDays } day to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password."
       ],
       "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
@@ -5512,19 +5533,19 @@
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "še ${ gracePeriodHoursRemaining } ura",
-        "še ${ gracePeriodHoursRemaining } uri",
-        "še ${ gracePeriodHoursRemaining } ure",
-        "še ${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } more hour",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours"
       ],
       "If you didn’t ask to reset your password, cancel this request now.": [
         "Če niste zahtevali ponastavitve gesla, takoj prekličite to zahtevo."
       ],
       "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uro.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uri.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur."
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
         "Želimo zagotoviti, da resnično vi želite ponastaviti vaše geslo, zato počakamo 72 ur preden odobrimo zahteve. Geslo lahko spremenite v ${ boldTimeLeft }. ${ viewRequest }"
@@ -5553,10 +5574,10 @@
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining } ura",
-        "${ gracePeriodHoursRemaining } uri",
-        "${ gracePeriodHoursRemaining } ure",
-        "${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } hour",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } je sedaj na voljo."
@@ -5669,28 +5690,28 @@
     },
     "specialoffer: Countdown unit": {
       "${ days } day": [
-        "${ days } dan",
-        "${ days } dneva",
-        "${ days } dnevi",
-        "${ days } dni"
+        "${ days } day",
+        "${ days } days",
+        "${ days } days",
+        "${ days } days"
       ],
       "${ hours } hour": [
-        "${ hours } ura",
-        "${ hours } uri",
-        "${ hours } ure",
-        "${ hours } ur"
+        "${ hours } hour",
+        "${ hours } hours",
+        "${ hours } hours",
+        "${ hours } hours"
       ],
       "${ minutes } minute": [
-        "${ minutes } minuta",
-        "${ minutes } minuti",
         "${ minutes } minute",
-        "${ minutes } minut"
+        "${ minutes } minutes",
+        "${ minutes } minutes",
+        "${ minutes } minutes"
       ],
       "${ seconds } second": [
-        "${ seconds } sekunda",
-        "${ seconds } sekundi",
-        "${ seconds } sekunde",
-        "${ seconds } sekund"
+        "${ seconds } second",
+        "${ seconds } seconds",
+        "${ seconds } seconds",
+        "${ seconds } seconds"
       ]
     },
     "specialoffer: Deal details": {
@@ -5743,13 +5764,13 @@
     },
     "specialoffer: Offers": {
       "${ n } month": [
-        "${ n } mesec",
-        "${ n } meseca",
-        "${ n } meseci",
-        "${ n } mesecev"
+        "${ n } month",
+        "${ n } months",
+        "${ n } months",
+        "${ n } months"
       ],
       "/ month": [
-        "/mesec"
+        "/ mesec"
       ],
       "/month": [
         "/mesec"

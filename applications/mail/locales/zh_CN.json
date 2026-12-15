@@ -1731,9 +1731,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "使用鼠标调整视图大小。若使用键盘，可使用左右箭头键进行调整。"
       ],
-      "Use “${ label }” setting": [
-        "使用 “${ label }” 设置"
-      ],
       "Verify": [
         "验证"
       ],
@@ -2249,6 +2246,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 问题"
       ],
+      "Admin Console problem": [
+        "管理员控制台问题"
+      ],
       "Application problem": [
         "应用程序问题"
       ],
@@ -2373,6 +2373,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "来自之前导入的重复邮件将被跳过，您可以在 Easy Switch 设置中撤销或导入更早的邮件。"
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "您的最新邮件将优先导入，已导入的邮件不会再次复制。"
       ]
@@ -4026,6 +4029,9 @@
       ],
       "/user per month": [
         "/用户每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4137,6 +4143,9 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "阻止 Google 对您进行用户画像，Gmail 无法查看您在 ${ MAIL_APP_NAME } 中的操作。"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
@@ -4197,6 +4206,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "如果您的密码或其他数据从第三方服务泄露，您会收到通知。"
       ],
+      "Google can't profile you here": [
+        "Google 无法在此对您进行画像分析"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "帮助您的团队安全存储敏感业务和客户信息的密码。"
       ],
@@ -4227,6 +4239,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "来自 ${ senderEmailAddress } 的新邮件将被直接删除，不再送达。"
       ],
+      "No ads, no trackers": [
+        "无广告、无追踪"
+      ],
       "No ads. No trackers": [
         "无广告、无追踪"
       ],
@@ -4238,6 +4253,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "在 ${ MAIL_APP_NAME } 中阅读、回复并随时处理 Gmail 邮件"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "在 ${ MAIL_APP_NAME } 中接收新的 Gmail 邮件，您的旧邮件仍保留在 Gmail 中。"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "右键点击邮件并选择“移至”，或将其拖放到其他分类。今后，相似的邮件将自动归类到该分类中。"
@@ -4385,6 +4403,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "您的账户恢复方式已设置。"
+      ],
+      "Your emails come with you": [
+        "您的邮件会随您一同迁移"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "您的免费 ${ MAIL_APP_NAME } 账户存储空间有限，因此我们仅导入 ${ newUserStorageText } 的最近 Gmail 邮件"
@@ -5594,6 +5615,9 @@
       ],
       "You must set a name": [
         "请输入名称（必填）"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
       ],
       "You reached the maximum number of connected addresses": [
         "您已达到关联地址的最大数量"
@@ -10404,6 +10428,12 @@
       "Confirm password": [
         "确认密码"
       ],
+      "Connect and import": [
+        "关联并导入"
+      ],
+      "Connect only": [
+        "仅关联"
+      ],
       "Contacts": [
         "通讯录"
       ],
@@ -10602,6 +10632,9 @@
       "Forwards to": [
         "转发至"
       ],
+      "Free trial": [
+        "免费试用"
+      ],
       "Frequency": [
         "重复频率"
       ],
@@ -10733,6 +10766,9 @@
       ],
       "Let our AI help with this request": [
         "让我们的 AI 协助处理此请求"
+      ],
+      "Limited-time offer": [
+        "限时优惠"
       ],
       "Location": [
         "位置"
@@ -11260,14 +11296,6 @@
       ],
       "To": [
         "收件人"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "分列"
-      ],
-      "Row": [
-        "分行"
       ]
     },
     "Label, credit card": {
@@ -13262,9 +13290,6 @@
       "Choose up to three": [
         "最多选择三项"
       ],
-      "Choose your inbox layout": [
-        "选择收件箱布局"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "在 30 天后清除已删除邮件和垃圾邮件"
       ],
@@ -13408,9 +13433,6 @@
       ],
       "You are all set!": [
         "一切就绪！"
-      ],
-      "You can change this anytime in settings.": [
-        "您可以随时在设置中更改此项。"
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "您的域名 ${ domain } 和 ${ subscriptionName } 订阅已准备就绪！"
@@ -15257,6 +15279,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "查看订阅内容，开始享受权益。"
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "点击 ${ driveLogo }，即可将邮件附件加密保存到 ${ DRIVE_SHORT_APP_NAME }。"
+      ],
       "Discover your subscription benefits": [
         "了解订阅权益"
       ],
@@ -15265,6 +15290,9 @@
       ],
       "Keep your inbox this tidy": [
         "让收件箱保持如此整洁"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "新增：将附件保存到 ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "定时发送"
@@ -15829,9 +15857,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "“${ name }”已保存至 ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } 项会话已删除"
       ],
