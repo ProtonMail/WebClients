@@ -19,6 +19,13 @@ import { isValidPlanName } from './type-guards';
 
 export { getPlanFromIDs, hasFreePlanIDs, hasPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
 
+// Duo, Family and Pass Family always get one Meet seat per user. Other plans keep their current Meet seats,
+// capped at the plan's users: the backend lets an organization that already has fewer seats than members keep them.
+export const getMeetSeatsForPlan = (selectedPlan: SelectedPlan, currentSeats: number): number => {
+    const totalUsers = selectedPlan.getTotalUsers();
+    return isMultiUserPersonalPlan(selectedPlan.planIDs) ? totalUsers : Math.min(currentSeats, totalUsers);
+};
+
 const getMeetWithEnoughSeats = ({
     planIDs,
     toPlan,
@@ -43,19 +50,8 @@ const getMeetWithEnoughSeats = ({
     // cycle and currency don't matter here, we only care about normalizing the planIDs.
     const currentSelectedPlan = SelectedPlan.createNormalized(planIDs, plans, CYCLE.MONTHLY, getDefaultMainCurrency());
     const newSelectedPlan = currentSelectedPlan.changePlan(toPlan.Name as PLANS);
-    const maxMeetsInNewPlan = newSelectedPlan.getTotalUsers();
 
-    // For multi-user personal plans (Duo, Family, PassFamily), the meet addon seat count is locked
-    // to the number of members. Always transfer the full seat count so the user doesn't end up
-    // with fewer seats than their plan requires (e.g. 1 seat on Family should become 6).
-    if (isMultiUserPersonalPlan(toPlan.Name as PLANS)) {
-        return maxMeetsInNewPlan;
-    }
-
-    // Mirror getLumoWithEnoughSeats: transfer existing count, capped at the new plan's max.
-    // e.g. 6 meets on Family → bundle2022 (max 1): Math.min(6, 1) = 1
-    //      1 meet  on Mail   → bundle2022 (max 1): Math.min(1, 1) = 1
-    return Math.min(meetAddons, maxMeetsInNewPlan);
+    return getMeetSeatsForPlan(newSelectedPlan, meetAddons);
 };
 
 const getLumoWithEnoughSeats = ({

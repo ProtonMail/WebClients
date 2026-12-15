@@ -6,7 +6,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import { type ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
 import type { PlanIDs } from '../interface';
 import { getSupportedAddons, hasAddonFromPlanIDs, isAddonType } from '../plan/addons';
-import { clearPlanIDs } from '../planIDs';
+import { clearPlanIDs, getMeetSeatsForPlan } from '../planIDs';
 import { getPlan } from './helpers';
 import { isManagedExternally } from './helpers/external-management';
 import { getPlanIDs } from './helpers/plan-ids';
@@ -108,9 +108,15 @@ function isForbiddenMeetPlus({
             ? plansMap[meetAddonForCurrentPlan as keyof typeof plansMap]
             : undefined;
         if (currentPlan && meetAddon) {
+            const changedSubscriptionPlan = SelectedPlan.createNormalized(
+                currentPlanIDs,
+                plansMap,
+                changedSubscription.Cycle,
+                changedSubscription.Currency
+            );
             const updatedPlanIDs = {
                 ...currentPlanIDs,
-                [meetAddon.Name]: currentPlanIDs[meetAddon.Name] || 1,
+                [meetAddon.Name]: getMeetSeatsForPlan(changedSubscriptionPlan, currentPlanIDs[meetAddon.Name] || 1),
             };
             const currentPlanSelected = SelectedPlan.createNormalized(
                 updatedPlanIDs,
