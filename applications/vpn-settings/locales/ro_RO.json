@@ -87,6 +87,9 @@
       "Connected addresses": [
         "Adrese conectate"
       ],
+      "Connected apps": [
+        "Aplicații conectate"
+      ],
       "Connection events": [
         "Evenimente de conexiune"
       ],
@@ -107,6 +110,9 @@
       ],
       "Desktop and mobile apps": [
         "Aplicații pentru desktop și mobile"
+      ],
+      "Digital legacy": [
+        "Moștenire digitală"
       ],
       "Downgrade to Free": [
         "Retrogradare la gratuit"
@@ -267,6 +273,9 @@
       "Trusted contact": [
         "Contact aprobat"
       ],
+      "Trusted contacts": [
+        "Contacte de încredere"
+      ],
       "Upgrade plan": [
         "Modificare plan"
       ],
@@ -312,6 +321,9 @@
       ],
       "Activate": [
         "Activare"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Activare ${ PROTON_SENTINEL_NAME }"
       ],
       "Activate organization key": [
         "Activare chei organizație"
@@ -1288,6 +1300,9 @@
       "Review": [
         "Revizuire"
       ],
+      "Review & create": [
+        "Revizuire și creare"
+      ],
       "Review changes": [
         "Revizuire modificări"
       ],
@@ -1416,6 +1431,9 @@
       ],
       "Set up email forwarding": [
         "Setare transferare mesaje"
+      ],
+      "Set up emergency access": [
+        "Setare acces de urgență"
       ],
       "Set up recovery": [
         "Configurare recuperare"
@@ -1603,14 +1621,8 @@
       "Upgrade to Business": [
         "Trecere la Business"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Modificați planul pentru a activa ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Trecere la Professional"
-      ],
-      "Upgrade to view all": [
-        "Schimbați planul pentru a le vedea pe toate"
       ],
       "Upgrade your plan": [
         "Modificare plan"
@@ -1752,6 +1764,9 @@
     "Action for user session": {
       "Revoke": [
         "Anulare"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revocare sesiune pentru ${ appName }"
       ]
     },
     "Action subscription": {
@@ -3826,6 +3841,9 @@
       ],
       "/user per month": [
         "/utilizator pe lună"
+      ],
+      "for the first month": [
+        "pentru prima lună"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3905,6 +3923,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "Criptarea bilaterală de la ${ BRAND_NAME } înseamnă că numai dvs. vă puteți debloca datele. Configurați acum opțiunile de recuperare pentru a vă asigura că nu pierdeți niciodată accesul."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Criptarea bilaterală oferită de ${ BRAND_NAME } înseamnă că doar administratorul vă poate debloca datele dacă vă pierdeți parola."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } în ${ DRIVE_APP_NAME } vă permite să lucrați împreună cu alte persoane într-un mediu sigur și criptat."
       ],
@@ -3916,6 +3937,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Adăugați foldere și fișiere în ${ DRIVE_APP_NAME } și invitați membrii echipei să le vadă sau să le editeze."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Adăugați legături web pentru conferințe video la evenimentele din ${ CALENDAR_APP_NAME }."
       ],
       "Also included": [
         "De asemenea, inclus"
@@ -3932,14 +3956,23 @@
       "Bring over your files and folders from another provider.": [
         "Transferați-vă fișierele și folderele de la un alt furnizor."
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Transferați e-mailurile, calendarele și contactele echipei personale în ${ BRAND_NAME } în câțiva pași, folosind asistentul de migrare."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Creați încredere și recunoaștere a mărcii cu adrese de e-mail profesionale de pe propriul domeniu."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Conectați-vă contul ${ BRAND_NAME } la un alt serviciu."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Conectați-vă CRM-ul, site-ul web, imprimantele și altele."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Controlați ce date de autentificare pot fi utilizate pentru a vă accesa contul."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Creați o conferință pe Zoom și adăugați detaliile de conectare la eveniment cu un singur clic."
@@ -3958,15 +3991,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Mesajele trimise către ${ connectedAddressText } vor apărea acum în ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Activați ${ PROTON_SENTINEL_NAME } pentru a accesa aceste funcții."
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Activați evenimente detaliate și ${ PROTON_SENTINEL_NAME } pentru a accesa aceste funcții."
-      ],
-      "Enable detailed events to access these features": [
-        "Activați evenimente detaliate pentru a accesa aceste funcții."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Încurajați utilizarea autentificării cu doi factori în organizație pentru un plus de securitate."
@@ -4025,6 +4049,9 @@
       "Methods that include both password reset and data recovery.": [
         "Metode care includ atât resetarea parolei, cât și recuperarea datelor."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitorizare și apărate avansată împotriva atacurilor."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Majoritatea problemelor pot fi rezolvate în câteva minute cu ajutorul ghidurilor noastre pas cu pas."
       ],
@@ -4040,8 +4067,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "După deconectare, nu veți mai putea trimite sau primi mesaje ca ${ address.Email } în ${ BRAND_NAME }. Mesajele trimise la această adresă vor ajunge în continuare în Gmail, dar nu și în ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Protejați accesul la cont și primiți alerte privind activitățile suspecte."
+      ],
+      "Review where and how your account has been used.": [
+        "Verificați unde și cum v-a fost utilizat contul."
+      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Configurați conturi pentru toți utilizatorii și invitați-i să se alăture la ${ BRAND_NAME }."
+      ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Partajare jurnale de erori cu ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Partajare date de performanță și statistici de utilizare cu ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplificați sincronizarea și planificarea cu calendare partajate."
@@ -4051,6 +4090,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Acest lucru vă permite să redobândiți accesul la contul ${ BRAND_NAME }, dar nu vă recuperează datele criptate."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Acest lucru vă permite să vă redobândiți accesul la contul ${ BRAND_NAME } dacă vă pierdeți parola."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Acest lucru vă permite să vă redobândiți accesul la contul ${ BRAND_NAME }."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Acest lucru se poate întâmpla dacă permisiunile au fost eliminate sau parola a fost modificată."
@@ -4093,6 +4138,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ne pare rău să vă vedem plecând. Dacă aveți un moment, am aprecia foarte mult să aflăm de ce doriți să anulați. Feedback-ul dvs. ne ajută să facem ${ BRAND_NAME } mai bun pentru toată lumea."
+      ],
+      "Where you're signed in": [
+        "Unde v-ați conectat"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Prin intermediul accesului de urgență, decideți ce se vi întâmplă cu datele în cazul în care pățiți ceva și alegeți persoane de încredere care să vă poată accesa în mod securizat contul ${ BRAND_NAME } atunci când nu puteți face acest lucru."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Puteți importa evenimente în format iCal (fișier ICS). Fișierul ar trebui să aibă dimensiunea maximă de ${ MAX_IMPORT_FILE_SIZE_STRING } și să aibă până la ${ MAX_IMPORT_EVENTS_STRING } evenimente. Dacă fișierul este mai mare, împărțiți-l în fișiere mai mici."
@@ -5187,8 +5238,8 @@
       "Failed to update detailed monitoring.": [
         "Actualizarea monitorizării detaliate a eșuat."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Fișier prea mare. Fișierul trebuie să aibă maxim 30 KiB."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Fișier prea mare. Fișierul trebuie să aibă maxim 10 MiB."
       ],
       "Folder name cannot be empty.": [
         "Numele folderului nu poate fi gol."
@@ -5506,17 +5557,14 @@
       "Tab closed": [
         "Filă închisă."
       ],
+      "The administrator's approval expired before the new password was set": [
+        "Aprobarea administratorului a expirat înainte ca noua parolă să fie setată."
+      ],
       "The amount due has changed. Please try again.": [
         "Suma datorată s-a schimbat. Mai încercați."
       ],
       "The email addresses do not match": [
         "Adresele de e-mail nu se potrivesc."
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Imaginea este prea mare. Dimensiunea maximă este ${ MAX_FILE_DIMENSIONS } x ${ MAX_FILE_DIMENSIONS }."
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Imaginea este prea mică. Dimensiunea minimă este ${ MIN_FILE_DIMENSIONS } x ${ MIN_FILE_DIMENSIONS }."
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Numele folderului nu este valid. Alegeți alt nume."
@@ -5881,9 +5929,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Rugați administratorul să vă activeze monitorizarea contului."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Activați monitorizarea contului pentru a începe încărcarea evenimentului."
       ],
       "Error: ${ errorMessage }": [
         "Eroare: ${ errorMessage }"
@@ -6428,11 +6473,11 @@
       "Touch your security key to continue.": [
         "Atingeți cheia de securitate pentru a continua."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Folosire cheie fizică U2F sau FIDO2"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Folosiți amprenta, fața, PIN-ul sau blocarea ecranului dispozitivului"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Vă verificați identitatea cu o cheie fizică U2F sau FIDO2."
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Ați atins maximul de ${ maxSecurityKeyLength } cheie de securitate.",
@@ -6703,6 +6748,9 @@
       "Device": [
         "Dispozitiv"
       ],
+      "Device and app": [
+        "Dispozitiv și aplicație"
+      ],
       "Domain": [
         "Domeniu"
       ],
@@ -6714,6 +6762,9 @@
       ],
       "IP address": [
         "Adresa IP"
+      ],
+      "IP, location and ISP": [
+        "IP, loc și ISP"
       ],
       "Key type": [
         "Tip cheie"
@@ -7378,6 +7429,9 @@
       "${ planName } expires today.": [
         "${ planName } expiră astăzi."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } este disponibil doar pentru conturile noi."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } pentru organizații este un program avansat de protecție a conturilor, alimentat de sisteme de IA sofisticate și specialiști care lucrează non-stop pentru a vă proteja organizația de actori răi și amenințările de securitate."
       ],
@@ -7576,6 +7630,9 @@
       ],
       "Account successfully updated": [
         "Cont actualizat cu succes"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Activați ${ PROTON_SENTINEL_NAME } pentru a începe monitorizarea adreselor, a furnizorului de internet și a activităților suspecte."
       ],
       "active": [
         "activă"
@@ -7848,6 +7905,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Între ${ GATEWAY_NAME_MIN } și ${ GATEWAY_NAME_MAX } caractere"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Facturat cu ${ monthlyDiscountedPriceElement } pentru primele 6 luni, se reînnoiește cu ${ monthlyRenewalPriceElement }."
@@ -8305,6 +8365,9 @@
       "Ensure your organization is always protected": [
         "Asigurați-vă că organizația vă este mereu protejată"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Introduceți o parolă unică bazată pe timp, dintr-o aplicație."
+      ],
       "Enter code": [
         "Introduceți codul"
       ],
@@ -8702,6 +8765,9 @@
       "Let's get started by pressing the New group button above": [
         "Să începem apăsând butonul de grup nou de mai sus"
       ],
+      "Letters, digits, and dashes only": [
+        "Doar litere, cifre și cratime"
+      ],
       "Link copied to clipboard": [
         "Legătura a fost copiată în memorie."
       ],
@@ -8840,6 +8906,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Încă nu există evenimente. Activați monitorizarea contului pentru a începe încărcarea evenimentelor."
+      ],
       "No gateways": [
         "Nu există porți de acces"
       ],
@@ -8867,8 +8936,20 @@
       "No single sign-on": [
         "Fără conectare unică"
       ],
+      "No spaces": [
+        "Fără spații"
+      ],
+      "None selected": [
+        "Nimic selectat."
+      ],
       "Not approved yet. Approve the sign-in on your other device, then try again.": [
         "Încă neaprobată. Aprobați autentificarea pe celălalt dispozitiv și apoi reîncercați."
+      ],
+      "Not detected correctly? Choose your provider from the list.": [
+        "Nu a fost detectat corect? Alegeți furnizorul din listă."
+      ],
+      "Not recorded": [
+        "Neînregistrat"
       ],
       "Number of dedicated servers in the organization": [
         "Număr servere dedicate din organizație"
@@ -8908,6 +8989,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Deschideți ghidul pentru acțiuni recomandate și legături web utile."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Deschideți ${ dnsSettingsLink } pentru a adăuga înregistrări."
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Deschideți sesiunea activă în navigaorul web și accesați **Setări → Toate setările → Recuperare → Setări de resetare parolă.**"
@@ -9049,9 +9133,6 @@
       "Please wait till your changes are synced with the server.": [
         "Așteptați până când modificările se sincronizează cu serverul."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "Plus încă ${ numOfBreaches }"
-      ],
       "Plus or Visionary subscription required": [
         "Este necesar abonamentul „Plus” sau „Visionary”"
       ],
@@ -9105,6 +9186,12 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Trimiteți ${ mobileConfigArtifact } către fiecare Mac gestionat folosind MDM-ul."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Aflați unde și cum să actualizați DNS-ul pentru ${ providerName } ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Aflați unde și cum să vă actualizați DNS-ul ${ guideLink }."
       ],
       "Reading connections…": [
         "Se citesc conexiunile…"
@@ -9247,6 +9334,9 @@
       "Session timed out": [
         "Sesiunea a expirat"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Sesiunile expiră după 60 de zile de inactivitate."
+      ],
       "Set up a custom domain to use service accounts": [
         "Configurați un domeniu personal pentru a utiliza conturi de serviciu."
       ],
@@ -9312,8 +9402,14 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Utilizatorii cu autentificare unică (SSO) nu se pot conecta pe dispozitive cu conexiune permanentă forțată."
       ],
+      "Start monitoring the dark web": [
+        "Pornire monitorizare pe dark web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Începeți să o partajați contactelor personale și folosiți-l pentru serviciile online."
+      ],
+      "Starts with a letter": [
+        "Începe cu o literă"
       ],
       "Storage allocated to other users in this organisation": [
         "Spațiu alocat altor utilizatori din această organizație"
@@ -9548,8 +9644,8 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Acest lucru va şterge definitiv datele şi toate adresele de e-mail asociate cu acest utilizator."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Această operațiune va șterge permanent contul și toate datele sale. Nu veți mai putea reactiva acest cont."
+      "This will permanently delete your account and all of its data.": [
+        "Aceasta vă va șterge permanent contul și toate datele conținute."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Aceasta va respinge dispozitivul **${ name }** care a încercat să se conecteze la contul personal ${ BRAND_NAME } la **${ date }**."
@@ -9662,6 +9758,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Pentru a vă securiza conexiunea la internet, descărcați și instalați aplicația ${ VPN_APP_NAME } pentru dispozitivul utilizat și conectați-vă la un server."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Pentru a începe monitorizarea activității detaliate a contului, activați ${ PROTON_SENTINEL_NAME }."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Alimentați-vă contul cu credite pe care le puteți folosi pentru a vă cumpăra un plan nou sau pentru a-l reînnoi pe cel existent. Veți obține câte un credit pentru fiecare ${ i18nCurrency } cheltuit."
       ],
@@ -9710,11 +9809,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID unic generat de furnizorul de identitate, de obicei sub forma unei adrese URL care conține numele furnizorului de identitate (ex. https://idp.exemplu.com/XXXX)."
       ],
+      "Unique name": [
+        "Nume unic"
+      ],
       "Unknown app": [
         "Aplicație necunoscută"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Dacă nu vă deconectați din cont sau nu vă schimbați parola, sesiunea curentă va rămâne activă. Sesiunea expiră după 60 de zile de inactivitate."
       ],
       "Unlock your organization key to create service accounts and assign managers.": [
         "Deblocați cheia organizației pentru a crea conturi de serviciu și a desemna manageri."
@@ -9755,11 +9854,8 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Îmbunătățiți-vă planul pentru a debloca funcția ${ monitorLink }."
       ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Treceți la ${ firstPlanNames } sau ${ lastPlanName } pentru a obține acces la ${ PROTON_SENTINEL_NAME } pentru organizații."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Treceți la ${ firstPlanNames } sau ${ lastPlanName } pentru a obține acces la ${ PROTON_SENTINEL_NAME }."
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Treceți la un abonament superior pentru a obține ${ PROTON_SENTINEL_NAME }"
       ],
       "Upload your completed CSV file to create accounts": [
         "Încărcați fișierul CSV completat pentru a crea conturi"
@@ -9820,9 +9916,6 @@
       ],
       "Verify domain": [
         "Verificare domeniu"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Vă verificați identitatea cu o parolă unică temporară, generată de o aplicație de autentificare."
       ],
       "Verifying your payment": [
         "Verificare plată"
@@ -10202,6 +10295,9 @@
       "You will need a ${ BRAND_NAME } address to use ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "Veți avea nevoie de o adresă ${ BRAND_NAME } pentru a utiliza ${ MAIL_APP_NAME } și ${ CALENDAR_APP_NAME }"
       ],
+      "You will not be able to reactivate this account.": [
+        "Nu veți mai putea reactiva acest cont."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "Nu vi se va solicita un cod de unică folosință sau o cheie de securitate."
       ],
@@ -10266,6 +10362,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Accesul vă va fi restricționat în curând. ${ subscribeLink } pentru a păstra beneficiile ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } sau ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "Activitatea contului este vizibilă în ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Acest cont are cel puțin o factură restantă. În curând accesul va fi restricționat. ${ payInvoiceLink }"
       ],
@@ -10277,6 +10376,9 @@
       ],
       "Your account was successfully updated with this promotion": [
         "Contul a fost modificat cu planul din această promoție."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Aprobarea din partea administratorului a expirat înainte de a seta o parolă nouă. Luați-o de la capăt și solicitați-i să aprobe din nou resetarea parolei."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Profilul dispozitivului VPN activ permanent este gata de implementare."
@@ -10326,6 +10428,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Organizația vă gestionează contul. Comunicați acest cod de confirmare unui administrator din cadrul organizației, pentru ca acesta să poată aproba resetarea parolei."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Organizația vă gestionează adresa de e-mail pentru recuperare. Contactați administratorul pentru a o modifica."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Organizația dvs. utilizează conectarea unică (SSO). Apăsați pe Conectare pentru a continua cu furnizorul propriu de conectare unică (SSO)."
       ],
@@ -10340,6 +10445,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Numărul de telefon va fi folosit doar pentru această verificare unică."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Planul actual nu include ${ DARK_WEB_MONITORING_NAME }. Solicitați administratorului să modifice planul."
       ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Profilul personal și modificările aduse acestuia vor fi vizibile pentru ceilalți utilizatori din ${ BRAND_NAME }."
@@ -10360,6 +10468,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "Sesiunea va rămâne activă până când vă deconectații sau vă schimbați parola."
       ],
       "Your storage": [
         "Spațiu de stocare"
@@ -10898,6 +11009,9 @@
       "Date": [
         "Data"
       ],
+      "Dedicated servers": [
+        "Servere dedicate"
+      ],
       "Default language": [
         "Limba implicită"
       ],
@@ -11050,6 +11164,9 @@
       ],
       "Gateway name": [
         "Nume poartă de acces"
+      ],
+      "Gateway name requirements": [
+        "Cerințe privind numele porții de acces"
       ],
       "Get the deal": [
         "Luați oferta"
@@ -11420,6 +11537,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
       ],
+      "Scrollable content": [
+        "Conținut derulabil"
+      ],
       "Search": [
         "Căutare"
       ],
@@ -11761,6 +11881,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "Setări DNS ${ providerName }"
+      ],
+      "Account monitor": [
+        "Monitorizare cont"
+      ],
       "activity monitor": [
         "monitorizare activitate"
       ],
@@ -12102,6 +12228,15 @@
       ],
       "Enable detailed events": [
         "Activare evenimente detaliate"
+      ],
+      "Records the IP addresses for each event": [
+        "Înregistrează adresa IP pentru fiecare eveniment"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Monitorizare adrese IP, locuri, furnizorul de internet și activitatea suspectă"
+      ],
+      "Tracks all authentication attempts": [
+        "Înregistrează toate încercările de autentificare"
       ]
     },
     "lumo_2026: feature": {
@@ -12445,8 +12580,8 @@
       "Approve": [
         "Aprobare"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Aprobați doar dacă ați confirmat această solicitare cu utilizatorul. Acesta își va seta apoi o parolă nouă."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aprobați doar dacă ați confirmat această solicitare cu utilizatorul. Această acțiune îl va deconecta de pe toate dispozitivele sale, urmând ca acesta să își seteze o parolă nouă."
       ],
       "Approve password reset?": [
         "Aprobați resetarea parolei?"
@@ -14414,11 +14549,8 @@
       "File in PNG or JPEG format": [
         "Fișier în format JPEG sau PNG"
       ],
-      "File not larger than 30 KB": [
-        "Fișier nu mai mare de 30 KiB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Imagine pătrată de minim 128 pixeli"
+      "Square image": [
+        "Imagine pătrată"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Utilizatorii vor vedea logoul dvs. în loc de pictograma ${ BRAND_NAME } atunci când sunt conectați în aplicațiile noastre web."
@@ -15364,6 +15496,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Necunoscut"
       ],
       "Yahoo": [
         "Yahoo"
@@ -16581,11 +16716,6 @@
         "Necunoscut"
       ]
     },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Vă permite să adăugați o conferință video Zoom oricărui eveniment din calendar."
-      ]
-    },
     "session_recovery:available:action": {
       "Cancel password reset": [
         "Anulare resetare parolă"
@@ -17512,6 +17642,16 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } sesiune activă",
+        "${ count } sesiuni active",
+        "${ count } de sesiuni active"
+      ],
+      "${ count } data breach": [
+        "${ count } divulgare de date",
+        "${ count } divulgări de date",
+        "${ count } de divulgări de date"
+      ],
       "${ count } person": [
         "${ count } persoană",
         "${ count } persoane",
@@ -17519,6 +17659,9 @@
       ],
       "... waiting": [
         "...în așteptare"
+      ],
+      "Activate": [
+        "Activare"
       ],
       "Add a phone number": [
         "Adăugați un număr de telefon"
@@ -17541,6 +17684,9 @@
       "Disabled": [
         "Dezactivată"
       ],
+      "Enable": [
+        "Activare"
+      ],
       "Enabled": [
         "Activată"
       ],
@@ -17558,6 +17704,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Ultima modificare ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Ultimul eveniment ${ date }"
+      ],
+      "No events yet": [
+        "Încă nu există evenimente"
       ],
       "Not saved": [
         "Nesalvat"
@@ -18779,8 +18931,8 @@
       "Account and password": [
         "Cont și parolă"
       ],
-      "Account monitor": [
-        "Monitorizare cont"
+      "Account monitor and security logs": [
+        "Monitorizare cont și jurnale de securitate"
       ],
       "Account recovery": [
         "Recuperare cont"
@@ -18808,6 +18960,9 @@
       ],
       "Activate user": [
         "Activare utilizator"
+      ],
+      "Activity": [
+        "Activitate"
       ],
       "Activity monitor": [
         "Monitorizare activitate"
@@ -18846,6 +19001,9 @@
       ],
       "Add external address?": [
         "Adăugați o adresă externă?"
+      ],
+      "Add new servers": [
+        "Adăugare servere noi"
       ],
       "Add PayPal payment method": [
         "Adăugare PayPal ca metodă de plată"
@@ -18915,6 +19073,9 @@
       ],
       "Apply gift code": [
         "Aplicare cod cadou"
+      ],
+      "Approval expired": [
+        "Aprobare expirată"
       ],
       "Approve changes": [
         "Aprobare modificări"
@@ -19048,9 +19209,6 @@
       "Connected emails": [
         "Adrese conectate"
       ],
-      "Connection status": [
-        "Stare conexiune"
-      ],
       "Contact us": [
         "Contactați-ne"
       ],
@@ -19081,6 +19239,9 @@
         "Creare poartă de acces"
       ],
       "Create Gateway": [
+        "Creare poartă de acces"
+      ],
+      "Create gateway": [
         "Creare poartă de acces"
       ],
       "Create group": [
@@ -19145,6 +19306,9 @@
       ],
       "Dashboard": [
         "Panou de control"
+      ],
+      "Data and privacy": [
+        "Date și confidențialitate"
       ],
       "Data collection": [
         "Colectare de date"
@@ -19223,9 +19387,6 @@
       "Deploy via PowerShell": [
         "Implementare prin PowerShell"
       ],
-      "Description": [
-        "Descriere"
-      ],
       "Details": [
         "Detalii"
       ],
@@ -19265,6 +19426,9 @@
       "Domain names": [
         "Nume de domenii"
       ],
+      "Domain provider": [
+        "Furnizor domeniu"
+      ],
       "Don't show again?": [
         "Nu mai afișez asta?"
       ],
@@ -19303,6 +19467,9 @@
       ],
       "Edit email address": [
         "Editare adresă de e-mail"
+      ],
+      "Edit gateway": [
+        "Editare poartă de acces"
       ],
       "Edit Gateway ${ currentName }": [
         "Editare poartă de acces ${ currentName }"
@@ -19536,6 +19703,9 @@
       "Main password": [
         "Parola principală"
       ],
+      "Make a plan for your digital legacy": [
+        "Creați-vă un plan pentru moștenirea digitală"
+      ],
       "Make your business stand out": [
         "Scoateți-vă afacerea în evidență"
       ],
@@ -19544,6 +19714,9 @@
       ],
       "Minicalendar": [
         "Minicalendar"
+      ],
+      "Moving from ${ displayName }?": [
+        "Mutați din ${ displayName }?"
       ],
       "Multi-user support": [
         "Suport utilizatori multipli"
@@ -19560,6 +19733,9 @@
       "Name": [
         "Nume"
       ],
+      "Need help?": [
+        "Doriți ajutor?"
+      ],
       "Network error": [
         "Eroare de rețea"
       ],
@@ -19574,9 +19750,6 @@
       ],
       "No events": [
         "Nu există evenimente"
-      ],
-      "No events yet": [
-        "Încă nu există evenimente"
       ],
       "Notifications": [
         "Notificări"
@@ -19698,6 +19871,9 @@
       "Recovery file": [
         "Fișier de recuperare"
       ],
+      "Recovery options": [
+        "Opțiuni de recuperare"
+      ],
       "Recovery phrase": [
         "Fraza de recuperare"
       ],
@@ -19770,6 +19946,9 @@
       "Restore administrator privileges": [
         "Restaurare privilegii administrator"
       ],
+      "Restrict sign-in": [
+        "Restricționare conectare"
+      ],
       "Restrict sign-in?": [
         "Restricționați autentificarea?"
       ],
@@ -19794,8 +19973,8 @@
       "Security and compliance": [
         "Securitate și conformitate"
       ],
-      "Security and privacy": [
-        "Securitate și intimitate"
+      "Security logs": [
+        "Jurnale de securitate"
       ],
       "Select a plan": [
         "Selectare plan"
@@ -19811,9 +19990,6 @@
       ],
       "Send new invite?": [
         "Trimiteți o invitație nouă?"
-      ],
-      "Service": [
-        "Serviciu"
       ],
       "Service accounts": [
         "Conturi de serviciu"
@@ -19920,6 +20096,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Începeți să vă protejați dispozitivele cu aplicația ${ VPN_APP_NAME }."
       ],
+      "Started at": [
+        "Începută la"
+      ],
       "State": [
         "Stat"
       ],
@@ -19972,6 +20151,9 @@
       ],
       "Third-party apps and services": [
         "Aplicații și servicii terțe"
+      ],
+      "Threat protection": [
+        "Protecție împotriva amenințărilor"
       ],
       "To preview this spreadsheet, download it.": [
         "Pentru a examina această foaie de calcul, descărcați-o."
@@ -20171,6 +20353,9 @@
       "Your referrals": [
         "Persoane recomandate"
       ],
+      "Your sessions": [
+        "Sesiuni personale"
+      ],
       "Your shorter address is now ready": [
         "Adresa scurtă este pregătită acum"
       ],
@@ -20340,8 +20525,11 @@
       "Edit label names": [
         "Editare nume etichete"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Activarea evenimentelor detaliate înregistrează adresa IP pentru fiecare eveniment."
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Permiteți-i lui ${ PROTON_SENTINEL_NAME } să vadă aceste informații."
+      ],
+      "Enable detailed events to see the IP address": [
+        "Activați evenimentele detaliate pentru a vedea adresa IP."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Adresa URL a punctului final de la furnizorul de identitate (ex. https://idp.exemplu.com/sso/saml)"
@@ -20388,14 +20576,14 @@
       "Not all information listed here was exposed for all users.": [
         "Nu toate informațiile afișate aici au fost expuse pentru toți utilizatorii."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Origine furnizor de servicii de internet (ISP)"
-      ],
-      "Origin IP address": [
-        "Adresa IP de origine"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Adresa IP de origine și furnizorul de servicii de internet (ISP)."
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Adresa IP de origine, locul aproximativ și furnizorul de servicii de internet (ISP)."
+      ],
+      "People who trust you to request access to their account": [
+        "Persoane care au încredere în să le solicitați acces la contul lor."
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Salvați o frază de 12 cuvinte pentru a debloca instantaneu contul și datele criptate dacă ați uitat parola."

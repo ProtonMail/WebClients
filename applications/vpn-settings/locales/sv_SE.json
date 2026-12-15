@@ -87,6 +87,9 @@
       "Connected addresses": [
         "Anslutna adresser"
       ],
+      "Connected apps": [
+        "Anslutna appar"
+      ],
       "Connection events": [
         "Anslutningshändelser"
       ],
@@ -107,6 +110,9 @@
       ],
       "Desktop and mobile apps": [
         "Appar för stationär dator och mobil"
+      ],
+      "Digital legacy": [
+        "Digitalt arv"
       ],
       "Downgrade to Free": [
         "Nedgradera till Free"
@@ -267,6 +273,9 @@
       "Trusted contact": [
         "Betrodd kontakt"
       ],
+      "Trusted contacts": [
+        "Betrodda kontakter"
+      ],
       "Upgrade plan": [
         "Uppgradera paket"
       ],
@@ -296,13 +305,13 @@
         "${ BRAND_NAME }-butik"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Om ${ name }"
@@ -312,6 +321,9 @@
       ],
       "Activate": [
         "Aktivera"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Aktivera ${ PROTON_SENTINEL_NAME }"
       ],
       "Activate organization key": [
         "Aktivera organisationsnyckel"
@@ -1288,6 +1300,9 @@
       "Review": [
         "Granska"
       ],
+      "Review & create": [
+        "Granska & skapa"
+      ],
       "Review changes": [
         "Granska ändringar"
       ],
@@ -1417,6 +1432,9 @@
       "Set up email forwarding": [
         "Ställ in vidarebefordran av e-post"
       ],
+      "Set up emergency access": [
+        "Ställ in nödåtkomst"
+      ],
       "Set up recovery": [
         "Ställ in återställning"
       ],
@@ -1442,7 +1460,7 @@
         "Visa alla"
       ],
       "Show load history for ${ ip }": [
-        "Visa laddningshistorik för ${ ip }"
+        "Visa belastningshistorik för ${ ip }"
       ],
       "Show more": [
         "Visa mer"
@@ -1603,14 +1621,8 @@
       "Upgrade to Business": [
         "Uppgradera till Business"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Uppgradera för att aktivera ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Uppgradera till Professional"
-      ],
-      "Upgrade to view all": [
-        "Uppgradera för att visa alla"
       ],
       "Upgrade your plan": [
         "Uppgradera ditt paket"
@@ -1752,6 +1764,9 @@
     "Action for user session": {
       "Revoke": [
         "Återkalla"
+      ],
+      "Revoke session of ${ appName }": [
+        "Återkalla session för ${ appName }"
       ]
     },
     "Action subscription": {
@@ -3799,6 +3814,9 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ],
+      "for the first month": [
+        "för den första månaden"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3878,6 +3896,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "${ BRAND_NAME }s end-to-end-kryptering innebär att endast du kan låsa upp dina data. Konfigurera återställningsalternativ nu för att se till att du aldrig förlorar åtkomsten."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME }s end-to-end-kryptering innebär att endast din administratör kan låsa upp din data om du förlorar ditt lösenord."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } i ${ DRIVE_APP_NAME } låter dig arbeta tillsammans med andra i en säker, krypterad miljö."
       ],
@@ -3889,6 +3910,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Lägg till mappar och filer i ${ DRIVE_APP_NAME } och bjud in gruppmedlemmar att visa eller redigera."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Lägg till videokonferenslänkar till ${ CALENDAR_APP_NAME } händelser"
       ],
       "Also included": [
         "Även inkluderat"
@@ -3905,14 +3929,23 @@
       "Bring over your files and folders from another provider.": [
         "För över dina filer och mappar från en annan leverantör."
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Flytta teamets e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med hjälp av migreringsassistenten."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Bygg förtroende och varumärkesigenkänning med professionella e-postadresser på din egen domän."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Anslut ditt ${ BRAND_NAME } konto till en annan tjänst."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Anslut din CRM, webbplats, skrivare och mer."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Kontrollera vilka inloggningsuppgifter som kan användas för att nå ditt konto."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Skapa ett Zoom-möte och lägg till anslutningsdetaljer till ditt evenemang med ett klick."
@@ -3931,15 +3964,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "E-post skickat till ${ connectedAddressText } kommer nu visas i ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktivera ${ PROTON_SENTINEL_NAME } för att komma åt dessa funktioner"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktivera detaljerade händelser och ${ PROTON_SENTINEL_NAME } för att komma åt dessa funktioner"
-      ],
-      "Enable detailed events to access these features": [
-        "Aktivera detaljerade händelser för att komma åt dessa funktioner"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Uppmuntra användningen av tvåfaktorsautentisering i din organisation för extra säkerhet."
@@ -3998,6 +4022,9 @@
       "Methods that include both password reset and data recovery.": [
         "Metoder som inkluderar både lösenordsåterställning och dataåterställning."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Övervakning och avancerat försvar mot attacker."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "De flesta problem kan lösas på några minuter med våra steg-för-steg-guider."
       ],
@@ -4013,8 +4040,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "När den har kopplats bort kommer du inte längre att kunna skicka eller ta emot e-post som ${ address.Email } i ${ BRAND_NAME }. E-postmeddelanden som skickas till den här adressen kommer fortfarande att hamna i Gmail, men inte i ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Skydda åtkomst till ditt konto och bli varnad om misstänkt aktivitet."
+      ],
+      "Review where and how your account has been used.": [
+        "Granska var och hur ditt konto har använts."
+      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Ställ in konton för alla användare och bjud in dem att gå med i ${ BRAND_NAME }."
+      ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Dela felloggar med ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Dela prestandadata och användningsstatistik med ${ BRAND_NAME }"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Förenkla synkronisering och schemaläggning med delade kalendrar."
@@ -4024,6 +4063,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto men återställer inte dina krypterade data."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto om du förlorar ditt lösenord."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Detta kan hända om behörigheter togs bort eller ditt lösenord har ändrats."
@@ -4066,6 +4111,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
+      ],
+      "Where you're signed in": [
+        "Var du är inloggad"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Med nödtillgång kan du bestämma vad som ska hända med din data om något händer dig, samt välja betrodda kontakter som på ett säkert sätt kan få åtkomst till ditt ${ BRAND_NAME }-konto när du själv inte kan göra det."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Du kan importera händelser i iCal-format (ICS-fil). Filen bör ha en maximal storlek på ${ MAX_IMPORT_FILE_SIZE_STRING } och ha upp till ${ MAX_IMPORT_EVENTS_STRING } händelser. Om din fil är större, dela upp den i mindre filer."
@@ -5149,8 +5200,8 @@
       "Failed to update detailed monitoring.": [
         "Misslyckades att uppdatera detaljerad övervakning."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Fil för stor. Din logga måste vara 30 KB eller mindre."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Fil för stor. Din logga måste vara 10 MB eller mindre."
       ],
       "Folder name cannot be empty.": [
         "Mappnamn kan inte vara tomt."
@@ -5468,12 +5519,6 @@
       ],
       "The email addresses do not match": [
         "E-postadresserna matchar inte"
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Filen är för stor, största storlek är ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Filen är för liten, minsta storlek är ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Mappnamnet är ogiltigt. Välj ett annat namn."
@@ -5837,9 +5882,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Be din administratör att aktivera kontoövervakning."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Aktivera kontoövervakare för att starta ladda händelse."
       ],
       "Error: ${ errorMessage }": [
         "Fel: ${ errorMessage }"
@@ -6380,11 +6422,11 @@
       "Touch your security key to continue.": [
         "Tryck din säkerhetsnyckel för att fortsätta."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Använd en fysisk U2F eller FIDO2 nyckel"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Använd den här enhetens fingeravtryck, ansikte, PIN-kod eller skärmlås"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Bekräfta din identitet med en fysisk U2F eller FIDO2 säkerhetsnyckel"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Du har nått det maximala antalet av ${ maxSecurityKeyLength } säkerhetsnyckel.",
@@ -6646,6 +6688,9 @@
       "Device": [
         "Enhet"
       ],
+      "Device and app": [
+        "Enhet och app"
+      ],
       "Domain": [
         "Domän"
       ],
@@ -6657,6 +6702,9 @@
       ],
       "IP address": [
         "IP-adress"
+      ],
+      "IP, location and ISP": [
+        "IP, plats och internetleverantör"
       ],
       "Key type": [
         "Nyckeltyp"
@@ -7292,6 +7340,9 @@
       "${ planName } expires today.": [
         "${ planName } löper ut idag."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } är endast tillgängligt för nya konton."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } för organisationer är ett avancerat kontoskyddsprogram som drivs av sofistikerade AI-system och specialister som arbetar dygnet runt för att skydda din organisation från dåliga aktörer och säkerhetshot."
       ],
@@ -7476,6 +7527,9 @@
       ],
       "Account successfully updated": [
         "Kontot har uppdaterats"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Aktivera ${ PROTON_SENTINEL_NAME } för att börja spåra platser, internetleverantörer, och misstänksam aktivitet."
       ],
       "active": [
         "aktiv"
@@ -7741,6 +7795,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Mellan ${ GATEWAY_NAME_MIN } och ${ GATEWAY_NAME_MAX } tecken"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Faktureras med ${ monthlyDiscountedPriceElement } för de första 6 månaderna, förnyas till ${ monthlyRenewalPriceElement }."
@@ -8192,6 +8249,9 @@
       "Ensure your organization is always protected": [
         "Se till att din organisation alltid är skyddad"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Ange ett tidsbaserat engångslösenord från en app"
+      ],
       "Enter code": [
         "Ange kod"
       ],
@@ -8587,6 +8647,9 @@
       "Let's get started by pressing the New group button above": [
         "Låt oss komma igång genom att trycka på knappen ”Ny grupp” ovan"
       ],
+      "Letters, digits, and dashes only": [
+        "Endast bokstäver, siffror och bindestreck"
+      ],
       "Link copied to clipboard": [
         "Länk kopierad till urklipp"
       ],
@@ -8615,7 +8678,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -8725,6 +8788,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Inga händelser än. Aktivera kontoövervakare för att börja ladda händelser."
+      ],
       "No gateways": [
         "Inga gateways"
       ],
@@ -8752,8 +8818,20 @@
       "No single sign-on": [
         "Ingen enkel inloggning"
       ],
+      "No spaces": [
+        "Inga mellanslag"
+      ],
+      "None selected": [
+        "Inget valt"
+      ],
       "Not approved yet. Approve the sign-in on your other device, then try again.": [
         "Inte godkänd än. Godkänn inloggningen på din andra enhet och försök sedan igen."
+      ],
+      "Not detected correctly? Choose your provider from the list.": [
+        "Inte identifierad korrekt? Välj din leverantör från listan."
+      ],
+      "Not recorded": [
+        "Inte registrerad"
       ],
       "Number of dedicated servers in the organization": [
         "Antal dedikerade servrar i organisationen"
@@ -8793,6 +8871,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Öppna guiden för rekommenderade åtgärder och användbara länkar."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Öppna dina ${ dnsSettingsLink } för att lägga till posterna"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Öppna din aktiva session i webbläsaren och gå till **Inställningar → Alla inställningar → Återställning → Inställningar för lösenordsåterställning.**"
@@ -8930,9 +9011,6 @@
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "Plus ${ numOfBreaches } till"
-      ],
       "Plus or Visionary subscription required": [
         "Plus- eller Visionary-prenumeration krävs"
       ],
@@ -8986,6 +9064,12 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Läs om var och hur du uppdaterar DNS för ${ providerName } ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Läs om var och hur du uppdaterar din DNS ${ guideLink }."
       ],
       "Reading connections…": [
         "Läser anslutningar …"
@@ -9128,6 +9212,9 @@
       "Session timed out": [
         "Session timeout"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Sessioner löper ut efter 60 dagar av inaktivitet."
+      ],
       "Set up a custom domain to use service accounts": [
         "Ställ in en anpassad domän för att använda tjänstekonton"
       ],
@@ -9192,8 +9279,14 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "SSO-användare kan inte logga in på enheter där ”alltid-på” är tvingande."
       ],
+      "Start monitoring the dark web": [
+        "Börja övervaka mörka webben"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Börja dela den med kontakter och använd den för onlinetjänster."
+      ],
+      "Starts with a letter": [
+        "Börjar med en bokstav"
       ],
       "Storage allocated to other users in this organisation": [
         "Lagringsutrymme tilldelad andra användare i denna organisation"
@@ -9428,8 +9521,8 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Detta kommer ta bort data och alla e-postadresser permanent som är associerad med denna användare."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Detta kommer att ta bort ditt konto och all dess data permanent. Du kommer inte att kunna återaktivera detta konto."
+      "This will permanently delete your account and all of its data.": [
+        "Det här tar permanent bort ditt konto och all dess data."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Detta kommer avvisa enheten **${ name }** som försökte logga in på ditt ${ BRAND_NAME }-konto den **${ date }**."
@@ -9542,6 +9635,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "För att säkra din internetanslutning, ladda ner och installera ${ VPN_APP_NAME }-applikationen för din enhet och anslut till en server."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "För att börja spåra detaljerad kontoaktivitet, aktivera ${ PROTON_SENTINEL_NAME }."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Fyll på ditt konto med krediter som du kan använda för att prenumerera på en ny plan eller förnya din nuvarande plan. Du får en kredit för varje ${ i18nCurrency } som spenderas."
       ],
@@ -9590,11 +9686,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unikt ID genererat av din identitetsleverantör, vanligtvis i form av en URL som innehåller identitetsleverantörens namn (t.ex. https://idp.exempel.se/XXXXX)."
       ],
+      "Unique name": [
+        "Unikt namn"
+      ],
       "Unknown app": [
         "Okänd app"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Om du inte loggar ut från ditt konto eller ändrar ditt lösenord kommer din session att förbli aktiv. Sessioner löper ut efter 60 dagars inaktivitet."
       ],
       "Unlock your organization key to create service accounts and assign managers.": [
         "Lås upp din organisationsnyckel för att skapa tjänstekonton och tilldela managers."
@@ -9635,11 +9731,8 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Uppgradera för att låsa upp ${ monitorLink }."
       ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Uppgradera ditt paket till ${ firstPlanNames } eller ${ lastPlanName } för att få åtkomst till ${ PROTON_SENTINEL_NAME } för organisationer."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Uppgradera ditt paket till ${ firstPlanNames } eller ${ lastPlanName } för att få åtkomst till ${ PROTON_SENTINEL_NAME }."
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Uppgradera ditt paket för att få ${ PROTON_SENTINEL_NAME }"
       ],
       "Upload your completed CSV file to create accounts": [
         "Ladda upp din färdiga CSV-fil för att skapa konton"
@@ -9700,9 +9793,6 @@
       ],
       "Verify domain": [
         "Verifiera domän"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Bekräfta din identitet med ett tidsbaserat engångslösenord från en autentiseringsapp"
       ],
       "Verifying your payment": [
         "Verifierar din betalning"
@@ -10073,6 +10163,9 @@
       "You will need a ${ BRAND_NAME } address to use ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "Du behöver en ${ BRAND_NAME }-adress för att använda ${ MAIL_APP_NAME } och ${ CALENDAR_APP_NAME }"
       ],
+      "You will not be able to reactivate this account.": [
+        "Du kommer inte att kunna aktivera ditt konto igen."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "Du kommer inte att tillfrågas om en engångskod eller en säkerhetsnyckel."
       ],
@@ -10135,6 +10228,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "Din kontoaktivitet är synlig i den ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
       ],
@@ -10195,6 +10291,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Din organisation hanterar ditt konto. Dela denna bekräftelsekod med en administratör för din organisation så de kan godkänna din lösenordsåterställning."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Din organisation hanterar din e-postadress för återställning. Kontakta din administratör för att ändra den."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Din organisation använder enkel inloggning (SSO). Tryck på “Logga in“ för att fortsätta med din SSO-leverantör."
       ],
@@ -10209,6 +10308,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ditt telefonnummer kommer endast att användas för denna engångsverifiering."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Ditt paket inkluderar inte ${ DARK_WEB_MONITORING_NAME }. Be din administratör att uppgradera."
       ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Din profil och ändringar i den kommer att vara synliga för andra ${ BRAND_NAME }-användare."
@@ -10228,6 +10330,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Ditt schemalagda paket startar den ${ renewalTime } och kommer förnyas automatiskt varje månad."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "Din session förblir aktiv tills du loggar ut eller ändrar ditt lösenord."
       ],
       "Your storage": [
         "Ditt lagringsutrymme"
@@ -10758,6 +10863,9 @@
       "Date": [
         "Datum"
       ],
+      "Dedicated servers": [
+        "Dedikerade servrar"
+      ],
       "Default language": [
         "Standardspråk"
       ],
@@ -10910,6 +11018,9 @@
       ],
       "Gateway name": [
         "Gatewaynamn"
+      ],
+      "Gateway name requirements": [
+        "Krav för gateway-namn"
       ],
       "Get the deal": [
         "Ta del av erbjudandet"
@@ -11280,6 +11391,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
+      ],
       "Search": [
         "Sök"
       ],
@@ -11620,6 +11734,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "${ providerName } DNS inställningar"
+      ],
+      "Account monitor": [
+        "Kontoövervakning"
+      ],
       "activity monitor": [
         "aktivitetsövervakare"
       ],
@@ -11960,6 +12080,15 @@
       ],
       "Enable detailed events": [
         "Aktivera detaljerade händelser"
+      ],
+      "Records the IP addresses for each event": [
+        "Registrerar IP-adresserna för varje händelse"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Spåra IP-adresser, platser, internetleverantör och misstänkt aktivitet"
+      ],
+      "Tracks all authentication attempts": [
+        "Spårar alla autentiseringsförsök"
       ]
     },
     "lumo_2026: feature": {
@@ -12285,8 +12414,8 @@
       "Approve": [
         "Godkänn"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Godkänn bara om du har bekräftat den här begäran med användaren. De ställer sedan in ett nytt lösenord."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Godkänn endast om du har bekräftat denna begäran med användaren. Detta kommer att logga ut användaren från alla dennes enheter, och användaren kommer sedan att ställa in ett nytt lösenord."
       ],
       "Approve password reset?": [
         "Godkänn lösenordsåterställning?"
@@ -14216,11 +14345,8 @@
       "File in PNG or JPEG format": [
         "Fil i PNG- eller JPEG-format"
       ],
-      "File not larger than 30 KB": [
-        "Fil inte större än 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Fyrkantig bild på minst 128 pixlar"
+      "Square image": [
+        "Fyrkantig bild"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Användare kommer att se din logga istället för ${ BRAND_NAME }-ikonen när de är inloggade på våra webbappar."
@@ -15158,6 +15284,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Okänd"
       ],
       "Yahoo": [
         "Yahoo"
@@ -16359,11 +16488,6 @@
         "Okänd"
       ]
     },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Låter dig lägga till en Zoom-videokonferens till alla dina kalenderhändelser"
-      ]
-    },
     "session_recovery:available:action": {
       "Cancel password reset": [
         "Avbryt lösenordsåterställning"
@@ -17264,12 +17388,23 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } aktiv session",
+        "${ count } aktiva sessioner"
+      ],
+      "${ count } data breach": [
+        "${ count } dataintrång",
+        "${ count } dataintrång"
+      ],
       "${ count } person": [
         "${ count } person",
         "${ count } personer"
       ],
       "... waiting": [
         "… väntar"
+      ],
+      "Activate": [
+        "Aktivera"
       ],
       "Add a phone number": [
         "Lägg till ett telefonnummer"
@@ -17292,6 +17427,9 @@
       "Disabled": [
         "Inaktiverad"
       ],
+      "Enable": [
+        "Aktivera"
+      ],
       "Enabled": [
         "Aktiverad"
       ],
@@ -17309,6 +17447,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Senast ändrad ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Senaste händelse ${ date }"
+      ],
+      "No events yet": [
+        "Inga händelser ännu"
       ],
       "Not saved": [
         "Inte sparat"
@@ -18501,8 +18645,8 @@
       "Account and password": [
         "Konto och lösenord"
       ],
-      "Account monitor": [
-        "Kontoövervakning"
+      "Account monitor and security logs": [
+        "Kontoövervakning och säkerhetsloggar"
       ],
       "Account recovery": [
         "Kontoåterställning"
@@ -18530,6 +18674,9 @@
       ],
       "Activate user": [
         "Aktivera användare"
+      ],
+      "Activity": [
+        "Aktivitet"
       ],
       "Activity monitor": [
         "Aktivitetsövervakare"
@@ -18567,6 +18714,9 @@
       ],
       "Add external address?": [
         "Lägg till extern adress?"
+      ],
+      "Add new servers": [
+        "Lägg till nya servrar"
       ],
       "Add PayPal payment method": [
         "Lägg till PayPal betalningsmetod"
@@ -18636,6 +18786,9 @@
       ],
       "Apply gift code": [
         "Tillämpa presentkod"
+      ],
+      "Approval expired": [
+        "Godkännande har löpt ut"
       ],
       "Approve changes": [
         "Godkänn ändringar"
@@ -18769,9 +18922,6 @@
       "Connected emails": [
         "Ansluten e-post"
       ],
-      "Connection status": [
-        "Anslutningsstatus"
-      ],
       "Contact us": [
         "Kontakta oss"
       ],
@@ -18801,6 +18951,9 @@
         "Skapa en ny gateway"
       ],
       "Create Gateway": [
+        "Skapa gateway"
+      ],
+      "Create gateway": [
         "Skapa gateway"
       ],
       "Create group": [
@@ -18865,6 +19018,9 @@
       ],
       "Dashboard": [
         "Adminpanel"
+      ],
+      "Data and privacy": [
+        "Data och integritet"
       ],
       "Data collection": [
         "Datainsamling"
@@ -18942,9 +19098,6 @@
       "Deploy via PowerShell": [
         "Distribuera via PowerShell"
       ],
-      "Description": [
-        "Beskrivning"
-      ],
       "Details": [
         "Detaljer"
       ],
@@ -18984,6 +19137,9 @@
       "Domain names": [
         "Domännamn"
       ],
+      "Domain provider": [
+        "Domänleverantör"
+      ],
       "Don't show again?": [
         "Visa inte igen?"
       ],
@@ -19022,6 +19178,9 @@
       ],
       "Edit email address": [
         "Redigera e-postadress"
+      ],
+      "Edit gateway": [
+        "Redigera gateway"
       ],
       "Edit Gateway ${ currentName }": [
         "Redigera gateway ${ currentName }"
@@ -19253,6 +19412,9 @@
       "Main password": [
         "Huvudlösenord"
       ],
+      "Make a plan for your digital legacy": [
+        "Gör en plan för ditt digitala arv"
+      ],
       "Make your business stand out": [
         "Få ditt företag att sticka ut"
       ],
@@ -19261,6 +19423,9 @@
       ],
       "Minicalendar": [
         "Minikalender"
+      ],
+      "Moving from ${ displayName }?": [
+        "Flyttar från ${ displayName }?"
       ],
       "Multi-user support": [
         "Stöd för flera användare"
@@ -19277,6 +19442,9 @@
       "Name": [
         "Namn"
       ],
+      "Need help?": [
+        "Behöver du hjälp?"
+      ],
       "Network error": [
         "Nätverksfel"
       ],
@@ -19291,9 +19459,6 @@
       ],
       "No events": [
         "Inga händelser"
-      ],
-      "No events yet": [
-        "Inga händelser ännu"
       ],
       "Notifications": [
         "Aviseringar"
@@ -19415,6 +19580,9 @@
       "Recovery file": [
         "Återställningsfil"
       ],
+      "Recovery options": [
+        "Återställningsalternativ"
+      ],
       "Recovery phrase": [
         "Återställningsfras"
       ],
@@ -19487,6 +19655,9 @@
       "Restore administrator privileges": [
         "Återställ administratörsrättigheter"
       ],
+      "Restrict sign-in": [
+        "Begränsa inloggning"
+      ],
       "Restrict sign-in?": [
         "Begränsa inloggning?"
       ],
@@ -19511,8 +19682,8 @@
       "Security and compliance": [
         "Säkerhet och efterlevnad"
       ],
-      "Security and privacy": [
-        "Säkerhet och integritet"
+      "Security logs": [
+        "Säkerhetsloggar"
       ],
       "Select a plan": [
         "Välj ett paket"
@@ -19528,9 +19699,6 @@
       ],
       "Send new invite?": [
         "Skicka ny inbjudan?"
-      ],
-      "Service": [
-        "Tjänst"
       ],
       "Service accounts": [
         "Tjänstekonton"
@@ -19637,6 +19805,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Börja skydda dina enheter med ${ VPN_APP_NAME }-appen."
       ],
+      "Started at": [
+        "Startade den"
+      ],
       "State": [
         "Tillstånd"
       ],
@@ -19688,6 +19859,9 @@
       ],
       "Third-party apps and services": [
         "Tredjepartsappar och tjänster"
+      ],
+      "Threat protection": [
+        "Skydd mot hot"
       ],
       "To preview this spreadsheet, download it.": [
         "För att förhandsgranska detta kalkylblad, ladda ner det."
@@ -19890,6 +20064,9 @@
       "Your referrals": [
         "Dina hänvisningar"
       ],
+      "Your sessions": [
+        "Dina sessioner"
+      ],
       "Your shorter address is now ready": [
         "Din kortare adress är redo nu"
       ],
@@ -20059,8 +20236,11 @@
       "Edit label names": [
         "Redigera etikettnamn"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Vid aktivering av detaljerade händelser registreras IP-adressen för varje händelse."
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Aktivera ${ PROTON_SENTINEL_NAME } för att se denna information"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Aktivera detaljerade händelser för att se IP-adressen"
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Ändpunkts-URL från identitetsleverantör (t.ex. https://idp.exempel.se/sso/saml)"
@@ -20107,14 +20287,14 @@
       "Not all information listed here was exposed for all users.": [
         "All information som anges här har inte exponerats för alla användare."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Ursprunglig internetleverantör (ISP)"
-      ],
-      "Origin IP address": [
-        "Ursprunglig IP-adress"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Ursprunglig IP-adress och Internetleverantör (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Ursprunglig IP-adress, ungefärlig plats och internetleverantör"
+      ],
+      "People who trust you to request access to their account": [
+        "Personer som ger dig förtroendet att begära åtkomst till deras konto"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Spara den 12 ord långa frasen för att låsa upp ditt konto och dina krypterade data omedelbart om du har glömt ditt lösenord"
@@ -20123,7 +20303,7 @@
         "Spara en krypteringsfil för säkerhetskopiering i denna webbläsare för att återställa dina data efter en lösenordsåterställning"
       ],
       "Save an encryption backup file to recover your data after a password reset": [
-        "Spara en krypteringsfil för säkerhetskopiering för att återställa dina data efter en lösenordsåterställning"
+        "Spara en krypterad säkerhetskopia för att kunna återställa dina data efter en lösenordsåterställning"
       ],
       "Sets the following footer in the emails you send: ${ signature } The link points to your referral link. The footer will appear below your signature. You can personalize your signature anytime in the settings.": [
         "Ställer in följande sidfot för e-posten du skickar: ${ signature } Länken pekar på din hänvisningslänk. Sidfoten kommer att visas under din signatur. Du kan personifiera din signatur när som helst i inställningarna."

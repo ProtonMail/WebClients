@@ -295,6 +295,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-butikk"
       ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 d"
+      ],
+      "7d": [
+        "7 d"
+      ],
       "About ${ name }": [
         "Om ${ name }"
       ],
@@ -1432,6 +1441,9 @@
       "Show all": [
         "Vis alle"
       ],
+      "Show load history for ${ ip }": [
+        "Vis belastningshistorikk for ${ ip }"
+      ],
       "Show more": [
         "Vis mer"
       ],
@@ -1591,14 +1603,8 @@
       "Upgrade to Business": [
         "Oppgrader til Business"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Oppgrader for å aktivere ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Oppgrader til Professional"
-      ],
-      "Upgrade to view all": [
-        "Oppgrader for å vise alle"
       ],
       "Upgrade your plan": [
         "Oppgrader planen din"
@@ -1629,6 +1635,9 @@
       ],
       "Use authentication code": [
         "Bruk autentiseringskode"
+      ],
+      "Use for SSO only": [
+        "Bruk kun for SSO"
       ],
       "Use group sending permissions": [
         "Bruk tillatelser for gruppesending"
@@ -2373,6 +2382,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
       ],
       "Application problem": [
         "Applikasjonsproblem"
@@ -3781,6 +3793,9 @@
       ],
       "/user per month": [
         "/bruker per måned"
+      ],
+      "for the first month": [
+        "for den første måneden"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3860,6 +3875,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "${ BRAND_NAME }s ende-til-ende-kryptering betyr at bare du kan låse opp dataene dine. Konfigurer gjenopprettingsalternativer nå for å sikre at du aldri mister tilgang."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } sin ende-til-ende-kryptering betyr at bare administratoren kan låse opp dataene hvis du mister passordet ditt."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } i ${ DRIVE_APP_NAME } lar deg samarbeide med andre i et sikkert og kryptert miljø."
       ],
@@ -3913,15 +3931,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "E-poster sendt til ${ connectedAddressText } vil nå vises i ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktiver ${ PROTON_SENTINEL_NAME } for å få tilgang til disse funksjonene"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Aktiver detaljerte hendelser og ${ PROTON_SENTINEL_NAME } for å få tilgang til disse funksjonene"
-      ],
-      "Enable detailed events to access these features": [
-        "Aktiver detaljerte hendelser for å få tilgang til disse funksjonene"
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Oppmuntre bruken av tofaktorautentisering i organisasjonen din for ekstra sikkerhet."
@@ -4006,6 +4015,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Dette lar deg få tilgang til ${ BRAND_NAME }-kontoen din igjen, men gjenoppretter ikke de krypterte dataene dine."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Dette lar deg få tilgang til ${ BRAND_NAME }-kontoen din igjen hvis du mister passordet ditt."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Dette gjør at du kan få tilgang til ${ BRAND_NAME }-kontoen din igjen."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Dette kan skje hvis tillatelser ble fjernet eller passordet ditt ble endret."
@@ -4106,6 +4121,26 @@
       ],
       "Disable address?": [
         "Deaktivere adresse?"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresser til private brukere kan ikke konverteres. Deaktiver dem før du fortsetter."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alle adresser på ${ domainName } blir eksterne adresser. De vil ikke lenger sende eller motta e-post, og ende-til-ende-kryptering vil bli slått av for dem. Brukere kan fortsatt logge på med SSO."
+      ],
+      "Converting addresses": [
+        "Konverterer adresser"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Konverterer adressene på ${ domainName } til eksterne adresser."
+      ],
+      "Use domain for SSO only?": [
+        "Vil du bruke domenet kun for SSO?"
+      ],
+      "Use for SSO only": [
+        "Bruk kun for SSO"
       ]
     },
     "dollar_offer": {
@@ -5075,6 +5110,9 @@
       "Enter 6 digits": [
         "Skriv inn 6 sifre"
       ],
+      "Enter a whole number": [
+        "Angi et heltall"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Skriv inn brukernavnet ditt uten domenet (@eksempel.com)"
       ],
@@ -5108,8 +5146,8 @@
       "Failed to update detailed monitoring.": [
         "Kunne ikke oppdatere detaljert overvåking."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Filen er for stor. Logoen må være 30 kB eller mindre."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Filen er for stor. Logoen må være 10 MB eller mindre."
       ],
       "Folder name cannot be empty.": [
         "Mappenavn kan ikke være tomt."
@@ -5353,6 +5391,9 @@
       "Process aborted": [
         "Prosessen ble avbrutt"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Gjenopprettingsfiler kan ikke brukes fordi kontoen din ikke har noen aktiv gjenopprettingsfil. Prøv en annen gjenopprettingsmetode i stedet."
+      ],
       "Request timed out": [
         "Forespørselen ble tidsavbrutt"
       ],
@@ -5425,12 +5466,6 @@
       "The email addresses do not match": [
         "E-postadressene samsvarer ikke"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Filen er for stor, maksimal størrelse er ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Filen er for liten, minimumsstørrelsen er ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "Mappenavnet er ikke gyldig. Velg et annet navn."
       ],
@@ -5464,11 +5499,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "Totalsummen kunne ikke beregnes. Endre beløpet for å prøve på nytt."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Den opplastede filen er ikke en gjenopprettingsfil eller en privat nøkkel. Sjekk filen og prøv igjen."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Det er for mange mapper i din eksterne konto. Tilpass importen for å slette noen mapper."
       ],
       "There was an error, please try again.": [
         "Det oppstod en feil. Prøv igjen."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Disse gjenopprettingsfilene samsvarer ikke med kontoens gjeldende gjenopprettingsdata. De kan være utdaterte eller tilhøre en annen konto. Prøv en annen gjenopprettingsmetode i stedet."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Denne koden eller koblingen er ikke lenger gyldig. Prøv igjen."
@@ -5499,6 +5540,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Denne frasen kan ikke gjenopprette kontoen din. Du kan generere en ny for å sikre at kontoen kan gjenopprettes i fremtiden."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Denne gjenopprettingsfilen samsvarer ikke med kontoens gjeldende gjenopprettingsdata. Den kan være utdatert eller tilhøre en annen konto. Prøv en annen gjenopprettingsmetode i stedet."
       ],
       "This service account no longer exists.": [
         "Denne tjenestekontoen finnes ikke lenger."
@@ -5544,6 +5588,9 @@
       ],
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Opplastede filer er ikke gyldige private nøkler. Verifiser og prøv på nytt."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Bruk en e-post på et domene som er konfigurert for SSO"
       ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
@@ -5781,9 +5828,6 @@
       ],
       "Ask your administrator to enable Account monitor.": [
         "Be administratoren din om å aktivere kontoovervåking."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Aktiver kontoovervåking for å starte innlasting av hendelse."
       ],
       "Error: ${ errorMessage }": [
         "Feil: ${ errorMessage }"
@@ -6323,9 +6367,6 @@
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Bruk enhetens fingeravtrykk, ansiktsgjenkjenning, PIN-kode eller skjermlås"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Bekreft din identitet med en fysisk U2F eller FIDO2-sikkerhetsnøkkel"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Du har nådd maksimalt ${ maxSecurityKeyLength } sikkerhetsnøkkel.",
@@ -7095,6 +7136,18 @@
         "${ calendarsToBeMergedCount } sammenslått kalender",
         "${ calendarsToBeMergedCount } sammenslåtte kalendere"
       ],
+      "${ count } group": [
+        "${ count } gruppe",
+        "${ count } grupper"
+      ],
+      "${ count } user": [
+        "${ count } bruker",
+        "${ count } brukere"
+      ],
+      "${ count } user connected": [
+        "${ count } bruker koblet til",
+        "${ count } brukere koblet til"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } land aktivert",
         "${ countriesCount } land aktivert"
@@ -7220,6 +7273,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } utløper i dag."
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } er kun tilgjengelig for nye kontoer."
       ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } for organisasjoner er et avansert kontobeskyttelsesprogram drevet av sofistikerte KI-systemer og spesialister som jobber døgnet rundt for å beskytte din organisasjon mot dårlige aktører og sikkerhetstrusler."
@@ -8522,6 +8578,9 @@
       "Live chat": [
         "Direkte chat"
       ],
+      "Load history is still being collected.": [
+        "Belastningshistorikken samles fortsatt inn."
+      ],
       "Loading": [
         "Laster"
       ],
@@ -8678,8 +8737,14 @@
       "No single sign-on": [
         "Ingen enkel pålogging"
       ],
+      "None selected": [
+        "Ingen valgt"
+      ],
       "Not approved yet. Approve the sign-in on your other device, then try again.": [
         "Ikke godkjent ennå. Godkjenn påloggingen på din andre enhet, og prøv deretter igjen."
+      ],
+      "Not detected correctly? Choose your provider from the list.": [
+        "Ikke funnet riktig? Velg leverandøren fra listen."
       ],
       "Number of dedicated servers in the organization": [
         "Antall dedikerte servere i organisasjonen"
@@ -8856,9 +8921,6 @@
       "Please wait till your changes are synced with the server.": [
         "Vent til endringene dine er synkronisert med serveren."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "Pluss ${ numOfBreaches } til"
-      ],
       "Plus or Visionary subscription required": [
         "Plus eller Visionary-abonnement kreves"
       ],
@@ -8912,6 +8974,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Send ${ mobileConfigArtifact } til alle administrerte Mac-er som bruker MDM-en din."
+      ],
+      "Reading connections…": [
+        "Leser forbindelser…"
       ],
       "Recently used servers:": [
         "Nylig brukte servere:"
@@ -9351,9 +9416,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Dette vil permanent slette all data og alle e-postadresser tilknyttet denne brukeren."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Dette vil permanent slette kontoen og alle tilhørende data. Du kan ikke aktivere denne kontoen på nytt senere."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Dette vil avvise enheten **${ name }** som prøvde å logge på ${ BRAND_NAME }-kontoen din den **${ date }**."
       ],
@@ -9436,7 +9498,7 @@
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
         "For å holde kontoen din trygg, vil vi forsikre oss om at det virkelig er du som prøver å logge på."
@@ -9516,9 +9578,6 @@
       "Unknown app": [
         "Ukjent app"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Med mindre du logger av kontoen din eller endrer passordet ditt, vil økten din forbli aktiv. Økter utløper etter 60 dager med inaktivitet."
-      ],
       "Unlock your organization key to create service accounts and assign managers.": [
         "Lås opp organisasjonsnøkkelen din for å opprette tjenestekontoer og tildele administratorer."
       ],
@@ -9533,6 +9592,9 @@
       ],
       "Unverified email address.": [
         "Ikke verifisert e-postadresse."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Oppdater e-postadressen ${ userName } bruker til å logge inn med SSO, for eksempel etter at den er endret hos identitetsleverandøren din. Den nye e-postadressen legges også til i brukerens adresser."
       ],
       "Upgrade anytime to bring over the rest": [
         "Oppgrader når som helst for å få med deg resten"
@@ -9554,12 +9616,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Oppgrader for å låse opp ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Oppgrader planen din til ${ firstPlanNames } eller ${ lastPlanName } for å få tilgang til ${ PROTON_SENTINEL_NAME } for organisasjoner."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Oppgrader planen din til ${ firstPlanNames } eller ${ lastPlanName } for å få tilgang til ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload your completed CSV file to create accounts": [
         "Last opp din fullførte CSV-fil for å opprette kontoer"
@@ -9621,9 +9677,6 @@
       "Verify domain": [
         "Verifiser domene"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Bekreft identiteten din med et tidsbasert engangspassord fra en autentiseringsapp"
-      ],
       "Verifying your payment": [
         "Verifiserer betalingen din"
       ],
@@ -9677,6 +9730,9 @@
       ],
       "We generated a strong password for you": [
         "Vi genererte et sterkt passord for deg"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Vi anbefaler sterkt å ha flere servere på ulike steder for å sikre redundans."
       ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "Vi overvåker det mørke nettet for tilfeller der din personlige informasjon (som en e-postadresse eller passord brukt på en tredjepartsside) lekkes eller kompromitteres."
@@ -10112,6 +10168,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Organisasjonen administrerer kontoen din. Del denne bekreftelseskoden med en administrator for organisasjonen din, slik at de kan godkjenne tilbakestillingen av passordet ditt."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Organisasjonen administrerer gjenopprettingsadressen din. Kontakt administratoren din for å endre det."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Organisasjonen bruker enkel pålogging (SSO). Trykk på 'logg på' for å fortsette med SSO-leverandøren."
       ],
@@ -10404,6 +10463,9 @@
       "Access tokens": [
         "Tilgangstokener"
       ],
+      "Access:": [
+        "Tilgang:"
+      ],
       "Account credit": [
         "Kontokreditt"
       ],
@@ -10499,6 +10561,9 @@
       ],
       "Automatic email forwarding": [
         "Automatisk videresending av e-post"
+      ],
+      "Average load": [
+        "Gjennomsnittlig belastning"
       ],
       "Awarded": [
         "Belønnet"
@@ -10652,6 +10717,9 @@
       ],
       "Current email": [
         "Nåværende e-post"
+      ],
+      "Current load": [
+        "Nåværende belastning"
       ],
       "Custom domain": [
         "Egendefinert domene"
@@ -11020,6 +11088,9 @@
       "Notification email address": [
         "E-postadresse for varsling"
       ],
+      "Now": [
+        "Nå"
+      ],
       "Numbers": [
         "Tall"
       ],
@@ -11076,6 +11147,9 @@
       ],
       "Payment method": [
         "Betalingsmåte"
+      ],
+      "Peak load": [
+        "Toppbelastning"
       ],
       "Pending": [
         "Ventende"
@@ -11181,6 +11255,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Rullbart innhold"
       ],
       "Search": [
         "Søk"
@@ -11874,6 +11951,14 @@
       "5x Plus usage": [
         "5x Plus bruk"
       ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
+      ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
       ],
@@ -12116,6 +12201,9 @@
       "Change password": [
         "Endre passord"
       ],
+      "Change SSO email": [
+        "Endre SSO-e-post"
+      ],
       "Convert to SSO": [
         "Konverter til SSO"
       ],
@@ -12176,8 +12264,8 @@
       "Approve": [
         "Godkjenn"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Godkjenn bare hvis du har bekreftet denne forespørselen med brukeren. De vil da sette et nytt passord."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Godkjenn bare hvis du har bekreftet denne forespørselen med brukeren. Dette vil logge dem ut av alle enhetene deres, og de vil deretter angi et nytt passord."
       ],
       "Approve password reset?": [
         "Godkjenne tilbakestilling av passord?"
@@ -14107,11 +14195,8 @@
       "File in PNG or JPEG format": [
         "Fil i PNG- eller JPEG-format"
       ],
-      "File not larger than 30 KB": [
-        "Fil ikke større enn 30KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Kvadratisk bilde på minst 128 piksler"
+      "Square image": [
+        "Firkantet bilde"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Brukere vil se logoen din i stedet for ${ BRAND_NAME }-ikonet når de er logget på nettappene våre."
@@ -16244,11 +16329,6 @@
         "Ukjent"
       ]
     },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Lar deg legge til en Zoom-videokonferanse til alle kalenderhendelsene dine"
-      ]
-    },
     "session_recovery:available:action": {
       "Cancel password reset": [
         "Avbryt tilbakestilling av passord"
@@ -17404,6 +17484,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
       "Got it": [
         "Skjønner"
       ],
@@ -17416,6 +17502,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Administrer abonnementet ditt på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnementer"
       ],
@@ -17424,6 +17513,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -18055,11 +18147,17 @@
       "Domain deleted": [
         "Domene slettet"
       ],
+      "Domain is now used for SSO only": [
+        "Domenet blir nå kun brukt for SSO"
+      ],
       "Invitation resent": [
         "Invitasjon sendt på nytt"
       ],
       "Sessions revoked": [
         "Øktene opphevet"
+      ],
+      "SSO email updated": [
+        "SSO-e-post oppdatert"
       ],
       "User deleted": [
         "Bruker slettet"
@@ -18368,9 +18466,6 @@
       "Account and password": [
         "Konto og passord"
       ],
-      "Account monitor": [
-        "Kontoovervåking"
-      ],
       "Account recovery": [
         "Kontogjenoppretting"
       ],
@@ -18397,6 +18492,9 @@
       ],
       "Activate user": [
         "Aktiver bruker"
+      ],
+      "Activity": [
+        "Aktivitet"
       ],
       "Activity monitor": [
         "Aktivitetsovervåking"
@@ -18588,6 +18686,9 @@
       "Change second password": [
         "Endre andre passord"
       ],
+      "Change SSO email": [
+        "Endre SSO-e-post"
+      ],
       "Choose a deployment method": [
         "Velg en distribusjonsmetode"
       ],
@@ -18633,9 +18734,6 @@
       "Connected emails": [
         "Tilkoblede e-poster"
       ],
-      "Connection status": [
-        "Tilkoblingsstatus"
-      ],
       "Contact us": [
         "Kontakt oss"
       ],
@@ -18665,6 +18763,9 @@
         "Opprett en ny gateway"
       ],
       "Create Gateway": [
+        "Opprett gateway"
+      ],
+      "Create gateway": [
         "Opprett gateway"
       ],
       "Create group": [
@@ -18806,9 +18907,6 @@
       "Deploy via PowerShell": [
         "Utrull via PowerShell"
       ],
-      "Description": [
-        "Beskrivelse"
-      ],
       "Details": [
         "Detaljer"
       ],
@@ -18848,6 +18946,9 @@
       "Domain names": [
         "Domenenavn"
       ],
+      "Domain provider": [
+        "Domeneleverandør"
+      ],
       "Don't show again?": [
         "Ikke vis igjen?"
       ],
@@ -18886,6 +18987,9 @@
       ],
       "Edit email address": [
         "Rediger e-postadresse"
+      ],
+      "Edit gateway": [
+        "Rediger gateway"
       ],
       "Edit Gateway ${ currentName }": [
         "Rediger gateway ${ currentName }"
@@ -19141,6 +19245,9 @@
       "Name": [
         "Navn"
       ],
+      "Need help?": [
+        "Trenger du hjelp?"
+      ],
       "Network error": [
         "Nettverksfeil"
       ],
@@ -19155,9 +19262,6 @@
       ],
       "No events": [
         "Ingen hendelser"
-      ],
-      "No events yet": [
-        "Ingen hendelser ennå"
       ],
       "Notifications": [
         "Varsler"
@@ -19279,6 +19383,9 @@
       "Recovery file": [
         "Gjenopprettingsfil"
       ],
+      "Recovery options": [
+        "Gjenopprettingsalternativer"
+      ],
       "Recovery phrase": [
         "Gjenopprettingsfrase"
       ],
@@ -19375,8 +19482,8 @@
       "Security and compliance": [
         "Sikkerhet og samsvar"
       ],
-      "Security and privacy": [
-        "Sikkerhet og personvern"
+      "Security logs": [
+        "Sikkerhetslogger"
       ],
       "Select a plan": [
         "Velg en plan"
@@ -19392,9 +19499,6 @@
       ],
       "Send new invite?": [
         "Sende ny invitasjon?"
-      ],
-      "Service": [
-        "Tjeneste"
       ],
       "Service accounts": [
         "Tjenestekontoer"
@@ -19920,9 +20024,6 @@
       "Edit label names": [
         "Rediger navn på etiketter"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Aktivering av detaljerte hendelser registrerer IP-adressen for hver hendelse."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL-adresse for endepunkt fra identitetsleverandøren (f.eks. https://idp.eksempel.com/sso/saml)."
       ],
@@ -19968,14 +20069,11 @@
       "Not all information listed here was exposed for all users.": [
         "Ikke all informasjon som er oppført her ble eksponert for alle brukere."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Opprinnelig Internett-leverandør (ISP)"
-      ],
-      "Origin IP address": [
-        "Opprinnelses-IP-adresse"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Opprinnelse IP-adresse og Internett-leverandør (ISP)"
+      ],
+      "People who trust you to request access to their account": [
+        "Folk som stoler på at du ber om tilgang til kontoen deres"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Lagre en setning på 12 ord for å låse opp kontoen din og krypterte data umiddelbart hvis du glemmer passordet ditt"
