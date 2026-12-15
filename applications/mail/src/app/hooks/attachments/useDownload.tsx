@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
+import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
@@ -17,6 +18,7 @@ import { useGetMessage } from '@proton/mail-message/hooks/message/useGetMessage'
 import { updateAttachment } from '@proton/mail-message/store/attachments/attachmentsActions';
 import type { DecryptedAttachment } from '@proton/mail-message/store/attachments/attachmentsTypes';
 import type { MessageKeys, MessageStateWithData, OutsideKey } from '@proton/mail-message/store/messages/messagesTypes';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 import { getAttachments } from '@proton/shared/lib/mail/messages';
@@ -43,6 +45,7 @@ const useSyncedMessageKeys = () => {
 
 export const useDownload = () => {
     const api = useApi();
+    const silentApi = useSilentApi();
     const getAttachment = useGetAttachment();
     const dispatch = useMailDispatch();
     const getMessageKeys = useSyncedMessageKeys();
@@ -53,7 +56,12 @@ export const useDownload = () => {
     };
 
     const getDownload = useCallback(
-        async (message: MessageStateWithData, attachment: Attachment, outsideKey?: MessageKeys) => {
+        async (
+            message: MessageStateWithData,
+            attachment: Attachment,
+            outsideKey?: MessageKeys,
+            downloadApi: Api = api
+        ) => {
             if (!outsideKey) {
                 const messageKeys = await getMessageKeys(message.localID);
                 return formatDownload(
@@ -61,7 +69,7 @@ export const useDownload = () => {
                     message.verification,
                     messageKeys,
                     onUpdateAttachment,
-                    api,
+                    downloadApi,
                     getAttachment,
                     message.data.Flags
                 );
@@ -71,7 +79,7 @@ export const useDownload = () => {
                     message.verification,
                     outsideKey,
                     onUpdateAttachment,
-                    api,
+                    downloadApi,
                     getAttachment,
                     message.data.Flags
                 );
@@ -101,10 +109,24 @@ export const useDownload = () => {
      */
     const prepareForDrive = useCallback(
         async (message: MessageStateWithData, attachment: Attachment, outsideKey?: MessageKeys) => {
-            const download = await getDownload(message, attachment, outsideKey);
+            let mailRequestError: unknown;
+            // Silent, as the save shows its own error message when Mail's request fails
+            const downloadApi: Api = async (config) => {
+                try {
+                    return await silentApi(config);
+                } catch (error) {
+                    mailRequestError = error;
+                    throw error;
+                }
+            };
+            const download = await getDownload(message, attachment, outsideKey, downloadApi);
+            // formatDownload takes a request error with a body for a decryption failure
+            if (mailRequestError) {
+                throw mailRequestError;
+            }
             return getDriveFileFromDownload(download);
         },
-        [getDownload]
+        [getDownload, silentApi]
     );
 
     return { handleDownload, confirmDownloadModal, prepareForDrive };
