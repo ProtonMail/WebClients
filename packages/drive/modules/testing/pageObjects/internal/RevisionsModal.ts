@@ -90,6 +90,14 @@ export class RevisionsModal extends BaseModal {
         return revisionTime ?? '';
     }
 
+    /** Verifies the number of previous versions listed below the current one, across all date categories. */
+    async verifyPreviousRevisionsCount(count: number) {
+        await this.driver.expect.visible(this.currentRevision, { message: 'Current version should be visible' });
+        await this.driver.expect.count(this.previousRevisons.getByRole('listitem'), count, {
+            message: `There should be ${count} previous version(s)`,
+        });
+    }
+
     async verifyDeletedRevision(time: string) {
         await this.driver.expect.count(this.getPreviousRevisionListItem(time), 0, {
             message: 'Revision should be deleted',
