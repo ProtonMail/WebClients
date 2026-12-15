@@ -168,6 +168,15 @@ $fixed-composer-inline-inset: var(--lumo-space-32);
 		outline: none !important;
 		box-shadow: none !important;
 
+		@supports (field-sizing: content) {
+			/* stylelint-disable-next-line property-no-unknown -- Stylelint 15 predates field-sizing. */
+			field-sizing: content;
+
+			// Match the autosize fallback's eight rows plus the textarea's p-1 padding.
+			max-block-size: calc(8lh + 2 * var(--lumo-space-4));
+			overflow-y: auto;
+		}
+
 		// Keep mobile editing at 16px to avoid browser zoom on focus.
 		@include im.media('<=small') {
 			font-size: 1rem;

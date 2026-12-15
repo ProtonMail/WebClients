@@ -1,13 +1,12 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 
-import { getDecryptingLabel, useDecryptingText } from '../../../../../hooks/useDecryptingText';
 import { useLumoDispatch, useLumoSelector } from '../../../../../redux/hooks';
 import { pullMessageRequest } from '../../../../../redux/slices/core/messages';
 import type { Message, MessageId } from '../../../../../types';
 import { isEmptyMessagePriv } from '../../../../../types';
+import { MessageSkeleton } from '../../../../ConversationSkeleton';
 import { LumoIcon } from '../../../../LumoIcon/LumoIcon';
 
 /**
@@ -18,31 +17,23 @@ import { LumoIcon } from '../../../../LumoIcon/LumoIcon';
 export const isAwaitingDecryption = (message: Message): boolean =>
     !message.placeholder && message.status !== 'failed' && isEmptyMessagePriv(message);
 
-const DecryptingIndicator = () => {
-    const reducedMotion = useReducedMotion();
-    const displayText = useDecryptingText(reducedMotion);
-
-    return (
-        <output
-            className="decrypting-message flex flex-row flex-nowrap items-center gap-2 py-2 lumo-body-medium lumo-color-glyph-mid"
-            aria-busy="true"
-            aria-label={getDecryptingLabel()}
-        >
-            <LumoIcon name="LockKeyhole" size={16} className="shrink-0" aria-hidden="true" />
-            <span className="lumo-font-mono text-ellipsis" aria-hidden="true">
-                {displayText}
-            </span>
-        </output>
-    );
-};
+/** Announce a pending body independently of the skeleton's layout. */
+export const MessageDecryptingStatus = () => (
+    <output className="sr-only" aria-busy="true" aria-label={c('collider_2025:Info').t`Decrypting message`} />
+);
 
 /** Inline placeholder for one message whose body is still loading, or failed to load, once the conversation is shown. */
-export const DecryptingMessage = ({ messageId }: { messageId: MessageId }) => {
+export const DecryptingMessage = ({ messageId, role }: { messageId: MessageId; role: Message['role'] }) => {
     const dispatch = useLumoDispatch();
     const failure = useLumoSelector((state) => state.messageLoadFailures[messageId]);
 
     if (!failure) {
-        return <DecryptingIndicator />;
+        return (
+            <>
+                <MessageDecryptingStatus />
+                <MessageSkeleton role={role} />
+            </>
+        );
     }
 
     return (

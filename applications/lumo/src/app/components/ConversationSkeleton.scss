@@ -1,0 +1,110 @@
+.conversation-message-skeleton {
+	&__content {
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	&__line {
+		min-block-size: 1lh;
+	}
+
+	&--user &__lines {
+		min-block-size: 3.25rem;
+	}
+
+	&--reserved {
+		block-size: 100%;
+		padding-block-end: var(--lumo-space-24);
+		container: conversation-skeleton / size;
+	}
+
+	&--reserved:not(.conversation-message-skeleton--user) &__content {
+		padding-block-end: 1.875rem;
+	}
+
+	&--reserved &__lines {
+		--full-stripe-height: max(0px, calc(100% - 1lh));
+		--stripe-start: 0px;
+
+		position: relative;
+		flex: 1;
+		min-block-size: 0;
+
+		// Keep the fade distance independent of the reserved height.
+		mask-image: linear-gradient(
+			to bottom,
+			#000 calc(var(--stripe-start) + 1lh),
+			rgb(0 0 0 / 0.8) calc(var(--stripe-start) + 8lh)
+		);
+
+		@supports (block-size: round(down, 2rem, 1rem)) {
+			--full-stripe-height: max(0px, calc(round(down, 100%, 1lh) - 1lh));
+		}
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			inset-inline-start: 0;
+			background: var(--lumo-control-brand-fill);
+			opacity: 0.05;
+		}
+
+		&::before {
+			inset-block-start: 0;
+			inset-inline-end: 0;
+			block-size: var(--full-stripe-height);
+			mask:
+				linear-gradient(to bottom, transparent calc(0.5lh - 0.5rem), #000 0 calc(0.5lh + 0.5rem), transparent 0) center
+					top / calc(100% - 0.5rem) 1lh no-repeat space,
+				radial-gradient(ellipse 0.25rem 0.5rem at left 0.25rem top 0.5lh, #000 93%, transparent) left top / 100% 1lh
+					no-repeat space,
+				radial-gradient(ellipse 0.25rem 0.5rem at right 0.25rem top 0.5lh, #000 93%, transparent) left top / 100% 1lh
+					no-repeat space;
+		}
+
+		&::after {
+			inset-block-start: calc(var(--full-stripe-height) + (1lh - 1rem) / 2);
+			inline-size: 68%;
+			block-size: 1rem;
+			border-radius: var(--lumo-radius-4);
+		}
+	}
+
+	&--reserved#{&}--user &__lines {
+		--stripe-area: max(1lh, calc(100% - 2 * var(--lumo-space-16)));
+		--stripe-start: calc((100% - var(--stripe-area)) / 2);
+
+		@supports (block-size: round(nearest, 2rem, 1rem)) {
+			--stripe-area: max(1lh, round(nearest, calc(100% - 2 * var(--lumo-space-16)), 1lh));
+		}
+
+		&::before {
+			inset-inline: var(--lumo-space-16);
+			inset-block-start: var(--stripe-start);
+			block-size: calc(var(--stripe-area) - 1lh);
+		}
+
+		&::after {
+			inset-inline-start: var(--lumo-space-16);
+			inset-block-start: calc(var(--stripe-start) + var(--stripe-area) - (1lh + 1rem) / 2);
+			inline-size: var(--last-stripe-width, 68%);
+		}
+	}
+
+	&__loader {
+		color: var(--lumo-control-brand-fill);
+	}
+}
+
+@container conversation-skeleton (max-height: 4rem) {
+	.conversation-message-skeleton--user {
+		.conversation-message-skeleton__content {
+			inline-size: min(100%, 11rem);
+		}
+
+		.conversation-message-skeleton__lines {
+			--last-stripe-width: calc(100% - 2 * var(--lumo-space-16));
+		}
+	}
+}

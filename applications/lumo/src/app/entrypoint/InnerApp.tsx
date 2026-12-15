@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 
-import ConversationSkeleton from '../components/ConversationSkeleton';
+import { ConversationDecrypting } from '../components/Conversation/ConversationDecrypting';
 import { CodeOnboardingProvider } from '../features/codeOnboarding/CodeOnboardingProvider';
 import { DesktopAppOnboardingProvider } from '../features/desktopAppOnboarding/DesktopAppOnboardingProvider';
 import { DesktopOnboardingProvider } from '../features/desktopOnboarding/DesktopOnboardingProvider';
@@ -91,7 +91,10 @@ export function InnerApp() {
                                             fallback={
                                                 <Switch>
                                                     <Route exact path="/" render={() => null} />
-                                                    <Route path="/c/:conversationId" component={ConversationSkeleton} />
+                                                    <Route
+                                                        path="/c/:conversationId"
+                                                        component={ConversationDecrypting}
+                                                    />
                                                     <Route component={PageLoading} />
                                                 </Switch>
                                             }

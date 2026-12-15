@@ -131,7 +131,7 @@ it.each([false, true])(
     }
 );
 
-it('shows a decrypting state until the message body is loaded', () => {
+it('shows a skeleton and exposes decryption status until the message body is loaded', () => {
     const shallowMessage: Message = {
         id: 'message-2',
         conversationId: 'conversation-1',
@@ -154,13 +154,15 @@ it('shows a decrypting state until the message body is loaded', () => {
         isGenerating: false,
     };
     const { rerender } = render(<MessageComponent {...props} />);
-    expect(screen.getByRole('status', { name: 'Decrypting message' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('skeleton-loader').length).toBeGreaterThan(0);
+    expect(screen.getByRole('status', { name: 'Decrypting message' })).toHaveAttribute('aria-busy', 'true');
 
     const decryptedMessage: Message = {
         ...shallowMessage,
         blocks: [{ type: 'text', content: 'Decrypted answer' }],
     };
     rerender(<MessageComponent {...props} message={decryptedMessage} messageChain={[decryptedMessage]} />);
+    expect(screen.queryByTestId('skeleton-loader')).not.toBeInTheDocument();
     expect(screen.queryByRole('status', { name: 'Decrypting message' })).not.toBeInTheDocument();
     expect(screen.getByText('Decrypted answer')).toBeInTheDocument();
 });
@@ -196,7 +198,7 @@ it('offers a retry when the message body failed to load', () => {
             isGenerating={false}
         />
     );
-    expect(screen.queryByRole('status', { name: 'Decrypting message' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('skeleton-loader')).not.toBeInTheDocument();
     expect(screen.getByText("This message couldn't be loaded.")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));

@@ -1,12 +1,26 @@
 import React, { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import type { HandleEditMessage, HandleRegenerateMessage } from '../../../hooks/useLumoActions';
 import type { SiblingInfo } from '../../../hooks/usePreferredSiblings';
+import type { MessageLoadFailureMap } from '../../../redux/slices/messageLoadFailures';
 import type { Attachment, ConversationId, Message } from '../../../types';
+import { Role } from '../../../types';
+import { MessageSkeleton } from '../../ConversationSkeleton';
+import { ConversationDecrypting } from '../ConversationDecrypting';
 import { ScrollToBottomButton } from './ScrollToBottomButton/ScrollToBottomButton';
 import { prepareSelectedContentForCopy } from './clipboard';
+import { isLongTranscript } from './estimateMessageHeight';
 import { AnswerNowButtonContainerContext } from './message/AssistantMessage/AnswerNowNotice';
+import { MessageDecryptingStatus, isAwaitingDecryption } from './message/DecryptingMessage/DecryptingMessage';
 import { MessageComponent } from './message/MessageComponent';
+import { useMessageHeightMetrics } from './useMessageHeightMetrics';
+import { useVirtualMessageChain } from './useVirtualMessageChain';
+import type { ReadingPosition } from './virtualMessageChainAnchor';
+import { readReadingAnchor } from './virtualMessageChainAnchor';
+import { END_THRESHOLD } from './virtualMessageChainViewport';
+
+import './MessageChainComponent.scss';
 
 export type MessageChainComponentProps = {
     messageChainRef: React.MutableRefObject<HTMLDivElement | null>;
@@ -24,6 +38,8 @@ export type MessageChainComponentProps = {
     /** Extra classes for the scrollable message container (e.g. top spacing in minimal mode). */
     className?: string;
     conversationId?: ConversationId;
+    messageLoadFailures?: MessageLoadFailureMap;
+    virtualizeLongHistory?: boolean;
 };
 
 interface ScrollState {
@@ -51,7 +67,8 @@ const useAutoScroll = (
     messageChainRef: React.MutableRefObject<HTMLDivElement | null>,
     messageChain: Message[],
     isGenerating?: boolean,
-    conversationId?: ConversationId
+    conversationId?: ConversationId,
+    enabled = true
 ) => {
     const [scrollState, dispatch] = useReducer(scrollReducer, {
         userHasScrolledUp: false,
@@ -220,17 +237,17 @@ const useAutoScroll = (
         const wasGenerating = previousGeneratingRef.current;
         previousGeneratingRef.current = isGenerating;
 
-        if (isGenerating && !wasGenerating) {
+        if (enabled && isGenerating && !wasGenerating) {
             isInitialScrollPendingRef.current = false;
             clearInitialScrollIdleTimer();
             resumeFollowing();
             scrollToBottom(true);
         }
-    }, [clearInitialScrollIdleTimer, isGenerating, resumeFollowing, scrollToBottom]);
+    }, [clearInitialScrollIdleTimer, enabled, isGenerating, resumeFollowing, scrollToBottom]);
 
     useEffect(() => {
         const container = messageChainRef.current;
-        if (!container) return;
+        if (!enabled || !container) return;
 
         lastObservedScrollTopRef.current = container.scrollTop;
         container.addEventListener('scroll', handleScroll, { passive: true });
@@ -298,30 +315,31 @@ const useAutoScroll = (
             window.removeEventListener('pointerup', handlePointerUp);
             window.removeEventListener('pointercancel', handlePointerUp);
         };
-    }, [handleScroll, markUserScrolledUp, messageChainRef]);
+    }, [enabled, handleScroll, markUserScrolledUp, messageChainRef]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
+        if (!enabled) return;
         isInitialScrollPendingRef.current = true;
-        clearInitialScrollIdleTimer();
 
         return () => {
+            scrollPollGenerationRef.current++;
             clearInitialScrollIdleTimer();
             if (initialScrollRafRef.current !== null) {
                 cancelAnimationFrame(initialScrollRafRef.current);
                 initialScrollRafRef.current = null;
             }
         };
-    }, [clearInitialScrollIdleTimer, conversationId]);
+    }, [clearInitialScrollIdleTimer, conversationId, enabled]);
 
     // Scroll before paint when the chain changes (new messages from remote / IDB).
     useLayoutEffect(() => {
-        tryAutoScroll();
-    }, [conversationId, lastMessageId, messageChain.length, tryAutoScroll]);
+        if (enabled) tryAutoScroll();
+    }, [conversationId, enabled, lastMessageId, messageChain.length, tryAutoScroll]);
 
     // Full message bodies, markdown, and images load after the chain length stabilizes.
     useEffect(() => {
         const container = messageChainRef.current;
-        if (!container) {
+        if (!enabled || !container) {
             return;
         }
 
@@ -336,14 +354,7 @@ const useAutoScroll = (
         });
 
         return () => observer.disconnect();
-    }, [conversationId, messageChainRef, scheduleAutoScroll]);
-
-    useEffect(() => {
-        return () => {
-            // Cancel any in-progress poll loop on unmount.
-            scrollPollGenerationRef.current++;
-        };
-    }, []);
+    }, [conversationId, enabled, messageChainRef, scheduleAutoScroll]);
 
     return {
         userHasScrolledUp: scrollState.userHasScrolledUp,
@@ -366,6 +377,8 @@ export const MessageChainComponent = ({
     composerContainerRef,
     className,
     conversationId,
+    messageLoadFailures,
+    virtualizeLongHistory = false,
 }: MessageChainComponentProps) => {
     const newMessageRef = useRef<HTMLDivElement | null>(null);
     const [answerNowButtonContainer, setAnswerNowButtonContainer] = useState<HTMLDivElement | null>(null);
@@ -397,11 +410,67 @@ export const MessageChainComponent = ({
         return () => ownerDocument.removeEventListener('copy', handleCopy);
     }, [messageChainRef]);
 
+    const { sampleRef, layout } = useMessageHeightMetrics(virtualizeLongHistory);
+    // Keep the virtual layout after the switch, including on shorter sibling paths.
+    const [virtualStart, setVirtualStart] = useState<ReadingPosition>();
+    const initialPosition = virtualizeLongHistory ? virtualStart : undefined;
+    const isVirtual = initialPosition !== undefined;
+    const shouldStart =
+        virtualizeLongHistory && !isVirtual && !!layout && isLongTranscript(messageChain, layout.metrics, isGenerating);
+    const hasShownFullTranscript = useRef(false);
+    const wasGenerating = useRef(isGenerating);
+    // On first open, settle the rendering mode before mounting rows.
+    const isSizing = virtualizeLongHistory && (!layout || (shouldStart && !hasShownFullTranscript.current));
+
+    useLayoutEffect(() => {
+        const startsReply = isGenerating && !wasGenerating.current;
+        wasGenerating.current = isGenerating;
+        if (!shouldStart) {
+            if (!isSizing && !isVirtual) hasShownFullTranscript.current = true;
+            return;
+        }
+
+        // An already-open transcript keeps its full rows for this commit so its anchor can be read before they unmount.
+        const scroll = messageChainRef.current;
+        const anchor =
+            !isSizing &&
+            !startsReply &&
+            scroll &&
+            scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop > END_THRESHOLD
+                ? readReadingAnchor(scroll, messageChain, scroll.getBoundingClientRect().top)
+                : undefined;
+        setVirtualStart(anchor ?? { kind: 'following' });
+    }, [isGenerating, isSizing, isVirtual, messageChain, messageChainRef, shouldStart]);
+
+    const [isPrinting, setIsPrinting] = useState(false);
+
+    useEffect(() => {
+        if (!isVirtual) return;
+        const beforePrint = () => flushSync(() => setIsPrinting(true));
+        const afterPrint = () => setIsPrinting(false);
+
+        window.addEventListener('beforeprint', beforePrint);
+        window.addEventListener('afterprint', afterPrint);
+        return () => {
+            window.removeEventListener('beforeprint', beforePrint);
+            window.removeEventListener('afterprint', afterPrint);
+        };
+    }, [isVirtual]);
+
+    const virtual = useVirtualMessageChain(
+        messageChain,
+        messageChainRef,
+        initialPosition,
+        !!isGenerating,
+        isPrinting,
+        layout
+    );
     const { userHasScrolledUp, resumeAutoScroll } = useAutoScroll(
         messageChainRef,
         messageChain,
         isGenerating,
-        conversationId
+        conversationId,
+        !isSizing && !isVirtual && !shouldStart
     );
     const [hasNewContentBelow, setHasNewContentBelow] = useState(false);
     const hasNewContentBelowRef = useRef(false);
@@ -414,7 +483,7 @@ export const MessageChainComponent = ({
             hasNewContentBelowRef.current = next;
             setHasNewContentBelow(next);
         };
-        if (!isGenerating) {
+        if (isVirtual || !isGenerating) {
             updateIndicator(false);
             return;
         }
@@ -450,9 +519,32 @@ export const MessageChainComponent = ({
                 cancelAnimationFrame(frame);
             }
         };
-    }, [isGenerating, messageChainRef]);
+    }, [isGenerating, isVirtual, messageChainRef]);
 
-    const showScrollIndicator = userHasScrolledUp || hasNewContentBelow;
+    /** Render the same content for visible rows and the inert measurement slot. */
+    const renderMessage = (message: Message, index: number, isMeasuring = false) => (
+        <MessageComponent
+            message={message}
+            handleRegenerateMessage={handleRegenerateMessage}
+            handleEditMessage={handleEditMessage}
+            siblingInfo={getSiblingInfo(message)}
+            messageChainRef={messageChainRef}
+            sourcesContainerRef={sourcesContainerRef}
+            handleOpenSources={handleOpenSources}
+            handleOpenFiles={handleOpenFiles}
+            handleOpenFilePreview={handleOpenFilePreview}
+            messageChain={messageChain}
+            newMessageRef={!isMeasuring && index === messageChain.length - 2 ? newMessageRef : undefined}
+            isLastMessage={index === messageChain.length - 1}
+            isGenerating={isGenerating || false}
+            onRetryPanelToggle={onRetryPanelToggle}
+        />
+    );
+    const virtualRows = isVirtual ? virtual.virtualizer.getVirtualItems() : [];
+    const visibleRange = isVirtual ? virtual.virtualizer.range : null;
+    const mountedIndexes = new Set(virtualRows.map((item) => item.index));
+    const isOpening = isVirtual && !virtual.isPositioned && messageChain.length > 0;
+    const showScrollIndicator = isVirtual ? virtual.showScrollIndicator : userHasScrolledUp || hasNewContentBelow;
     const showAnswerNow = Boolean(isGenerating && messageChain[messageChain.length - 1]?.answerNowPrompt);
 
     return (
@@ -460,36 +552,110 @@ export const MessageChainComponent = ({
             <div className="relative flex flex-column flex-nowrap flex-1 min-h-0 reset4print">
                 <div
                     ref={messageChainRef}
-                    className={`lumo-message-chain flex-1 min-h-0 px-8 overflow-y-auto reset4print${className ? ` ${className}` : ''}`}
+                    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to focus the transcript to scroll it.
+                    tabIndex={isVirtual ? 0 : undefined}
+                    data-rendering-mode={isPrinting ? 'print' : isVirtual ? 'virtual' : 'full'}
+                    data-rendering-total={messageChain.length}
+                    data-rendering-mounted={isSizing ? 0 : isVirtual ? virtualRows.length : messageChain.length}
+                    data-rendering-first-row={visibleRange ? visibleRange.startIndex + 1 : undefined}
+                    data-rendering-last-row={visibleRange ? visibleRange.endIndex + 1 : undefined}
+                    data-rendering-measured={isVirtual ? virtual.virtualizer.itemSizeCache.size : undefined}
+                    data-rendering-positioned={isVirtual ? virtual.isPositioned : undefined}
+                    data-rendering-seeking={isVirtual ? virtual.renderedDuringSeek !== null : undefined}
+                    className={`lumo-message-chain flex-1 min-h-0 px-8 overflow-y-auto reset4print${isVirtual ? ' lumo-message-chain--virtual' : ''}${className ? ` ${className}` : ''}`}
                 >
-                    {messageChain.map((message, index) => {
-                        const isLastMessage = index === messageChain.length - 1;
-
-                        return (
-                            <div key={message.id}>
-                                <MessageComponent
-                                    message={message}
-                                    handleRegenerateMessage={handleRegenerateMessage}
-                                    handleEditMessage={handleEditMessage}
-                                    siblingInfo={getSiblingInfo(message)}
-                                    messageChainRef={messageChainRef}
-                                    sourcesContainerRef={sourcesContainerRef}
-                                    handleOpenSources={handleOpenSources}
-                                    handleOpenFiles={handleOpenFiles}
-                                    handleOpenFilePreview={handleOpenFilePreview}
-                                    messageChain={messageChain}
-                                    newMessageRef={index === messageChain.length - 2 ? newMessageRef : undefined}
-                                    isLastMessage={isLastMessage}
-                                    isGenerating={isGenerating || false}
-                                    onRetryPanelToggle={onRetryPanelToggle}
-                                />
+                    {virtualizeLongHistory && (
+                        <div className="lumo-message-chain__sizing" aria-hidden="true">
+                            <span ref={sampleRef} className="lumo-body-medium">
+                                0
+                            </span>
+                        </div>
+                    )}
+                    {isSizing ? null : isVirtual ? (
+                        <>
+                            <div
+                                ref={virtual.columnRef}
+                                className="lumo-message-chain__virtual-list"
+                                data-positioned={virtual.isPositioned}
+                            >
+                                {virtual.virtualizer.measurementsCache.map((item) => {
+                                    const message = messageChain[item.index];
+                                    const measuredWidth = virtual.getMeasuredWidth(message);
+                                    if (!isPrinting && !mountedIndexes.has(item.index)) {
+                                        return (
+                                            <div
+                                                key={`gap-${message.id}`}
+                                                className="lumo-message-chain__gap"
+                                                data-measured-at-width={measuredWidth}
+                                                aria-hidden="true"
+                                                style={{ blockSize: item.size }}
+                                            >
+                                                <MessageSkeleton role={message.role} reserved />
+                                                {virtual.messageToMeasure === message && (
+                                                    <div
+                                                        ref={virtual.setMeasurementElement}
+                                                        className="lumo-message-chain__virtual-row lumo-message-chain__measurement"
+                                                    >
+                                                        {renderMessage(message, item.index, true)}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        );
+                                    }
+                                    const isVisible =
+                                        visibleRange &&
+                                        item.index >= visibleRange.startIndex &&
+                                        item.index <= visibleRange.endIndex;
+                                    // A failed body load renders a real retry control and can grow with its copy.
+                                    const isDecrypting =
+                                        isAwaitingDecryption(message) && !messageLoadFailures?.[message.id];
+                                    const isPlaceholder =
+                                        !isPrinting &&
+                                        (isDecrypting ||
+                                            (virtual.renderedDuringSeek !== null &&
+                                                message.role !== Role.User &&
+                                                !isVisible &&
+                                                !virtual.renderedDuringSeek.has(message.id) &&
+                                                !(isGenerating && item.index === messageChain.length - 1)));
+                                    return (
+                                        <div
+                                            key={isPlaceholder ? `placeholder-${message.id}` : item.key}
+                                            ref={isPlaceholder ? undefined : virtual.virtualizer.measureElement}
+                                            className="lumo-message-chain__virtual-row"
+                                            data-index={item.index}
+                                            data-measured-at-width={measuredWidth}
+                                            data-scroll-placeholder={isPlaceholder || undefined}
+                                            style={isPlaceholder ? { blockSize: item.size } : undefined}
+                                        >
+                                            {isPlaceholder ? (
+                                                <>
+                                                    {isDecrypting && <MessageDecryptingStatus />}
+                                                    <MessageSkeleton role={message.role} reserved />
+                                                </>
+                                            ) : (
+                                                renderMessage(message, item.index)
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
-                        );
-                    })}
+                            {isOpening && (
+                                <div className="lumo-message-chain__loading">
+                                    <ConversationDecrypting />
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                        messageChain.map((message, index) => (
+                            <div key={message.id} className="lumo-message-chain__row" data-index={index}>
+                                {renderMessage(message, index)}
+                            </div>
+                        ))
+                    )}
                 </div>
 
                 <ScrollToBottomButton
-                    onClick={resumeAutoScroll}
+                    onClick={isVirtual ? virtual.scrollToLatest : resumeAutoScroll}
                     show={showScrollIndicator && !showAnswerNow}
                     composerContainerRef={composerContainerRef}
                     floatingContent={<div ref={setAnswerNowButtonContainer} />}

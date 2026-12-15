@@ -112,7 +112,7 @@ const MessageComponentPure = ({
                 data-message-role={message.role}
                 data-message-id={message.id}
             >
-                <DecryptingMessage messageId={message.id} />
+                <DecryptingMessage messageId={message.id} role={message.role} />
             </ChatContainerItem>
         );
     }

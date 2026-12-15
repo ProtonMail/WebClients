@@ -1,0 +1,84 @@
+@media screen {
+	@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 200px) {
+		// Keep the newest row measurable while the reply grows.
+		.lumo-message-chain > .lumo-message-chain__row:not(:empty, :last-child) {
+			content-visibility: auto;
+			contain-intrinsic-block-size: auto 200px;
+		}
+	}
+}
+
+.lumo-message-chain--virtual {
+	overflow-anchor: none;
+
+	// The virtualizer measures whole rows. Skipped Markdown blocks would make those heights depend on scroll position.
+	.lumo-message-chain__virtual-row .content-visibility-auto {
+		content-visibility: visible;
+		contain-intrinsic-size: none;
+	}
+}
+
+.lumo-message-chain__virtual-list,
+.lumo-message-chain__sizing {
+	// Match ChatContainerItem so the observed column has the actual message width at every text size.
+	max-inline-size: 45rem;
+	margin-inline: auto;
+}
+
+.lumo-message-chain__sizing {
+	block-size: 0;
+	overflow: hidden;
+	visibility: hidden;
+
+	> span {
+		display: block;
+		inline-size: 1ch;
+		white-space: nowrap;
+	}
+}
+
+.lumo-message-chain__virtual-row {
+	display: flow-root;
+}
+
+.lumo-message-chain__gap {
+	position: relative;
+	overflow: clip;
+	pointer-events: none;
+}
+
+.lumo-message-chain__measurement {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	visibility: hidden;
+}
+
+@media screen {
+	.lumo-message-chain__virtual-list[data-positioned='false'] {
+		visibility: hidden;
+	}
+
+	.lumo-message-chain__loading {
+		position: absolute;
+		display: flex;
+		inset: 0;
+		padding-inline: 2rem;
+		pointer-events: none;
+	}
+}
+
+@media print {
+	.lumo-message-chain__virtual-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.lumo-message-chain__loading {
+		display: none;
+	}
+}
+
+.lumo-message-chain__virtual-row[data-scroll-placeholder] {
+	overflow: hidden;
+}
