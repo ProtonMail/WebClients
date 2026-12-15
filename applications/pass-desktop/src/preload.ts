@@ -33,6 +33,11 @@ const contextBridgeApi: ContextBridgeApi = {
 
     /** client */
     setAppState: (state) => invoke('client:setAppState', state),
+    onCheckAutoLock: (check) =>
+        handler('client:checkAutoLock', async (requestId) => {
+            await check().catch(noop);
+            return invoke('client:autoLockChecked', requestId);
+        }),
 
     /* system */
     onSystemWake: (callback) => handler('system:wake', callback),

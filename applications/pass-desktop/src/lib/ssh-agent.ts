@@ -12,7 +12,7 @@ import { ssh_agent_napi } from 'proton-pass-desktop-native';
 import { store } from '../store';
 import logger from '../utils/logger';
 import { isWindows } from '../utils/platform';
-import { isClientBooted } from './client';
+import { checkAutoLock, isClientBooted } from './client';
 import { setupIpcHandler } from './ipc';
 
 declare module './ipc' {
@@ -63,6 +63,7 @@ const onStart = (getWindow: () => MaybeNull<BrowserWindow>) => () =>
                 const window = getWindow();
                 if (!window) throw new Error('Could not find window for lock check');
 
+                if (isReady()) await checkAutoLock(window);
                 if (isReady()) return true;
                 showWindowInForeground(window);
                 await (readyLock ??= waitUntil(isReady, 100, 60_000).finally(() => (readyLock = null)));

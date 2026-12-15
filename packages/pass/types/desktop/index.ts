@@ -53,6 +53,7 @@ export type ContextBridgeApi = {
 
     navigate: (href: string) => Promise<void>;
     setAppState: (state: AppState) => void;
+    onCheckAutoLock: (check: () => Promise<void>) => () => void;
 
     canCheckPresence: () => Promise<boolean>;
     checkPresence: (reason?: string) => Promise<void>;

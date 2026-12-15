@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { Mock } from 'vitest';
 
 import type { ContextBridgeApi, MacOSBridge } from '@proton/pass/types/desktop';
+import { awaiter } from '@proton/pass/utils/fp/promises';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 
 import { XPC_RESPONSE } from './lib/native-macos';
@@ -23,12 +24,14 @@ const ipcEmit = (channel: string, arg: unknown) => {
     return listener({}, arg);
 };
 
+let bridge: ContextBridgeApi;
 let macos: MacOSBridge;
 
 beforeAll(async () => {
     (globalThis as { BUILD_TARGET?: string }).BUILD_TARGET = 'darwin';
     await import('./preload');
-    macos = ((contextBridge.exposeInMainWorld as Mock).mock.calls[0][1] as ContextBridgeApi).macos!;
+    bridge = (contextBridge.exposeInMainWorld as Mock).mock.calls[0][1] as ContextBridgeApi;
+    macos = bridge.macos!;
 });
 
 beforeEach(() => {
@@ -85,5 +88,28 @@ describe('MacOS bridge', () => {
 
         await ipcEmit('native-macos:requestItemIcon', { requestId, shareId: 's4', itemId: 'i4' });
         expect(ipcInvoke).toHaveBeenCalledWith(resChannel, requestId, null);
+    });
+});
+
+describe('Auto-lock check', () => {
+    test('replies once the renderer is done checking', async () => {
+        const requestId = uniqueId();
+        const check = awaiter<void>();
+        bridge.onCheckAutoLock(() => check);
+
+        const reply = ipcEmit('client:checkAutoLock', requestId);
+        expect(ipcInvoke).not.toHaveBeenCalledWith('client:autoLockChecked', requestId);
+
+        check.resolve();
+        await reply;
+        expect(ipcInvoke).toHaveBeenCalledWith('client:autoLockChecked', requestId);
+    });
+
+    test('replies even when the check fails', async () => {
+        const requestId = uniqueId();
+        bridge.onCheckAutoLock(() => Promise.reject(new Error('boom')));
+
+        await ipcEmit('client:checkAutoLock', requestId);
+        expect(ipcInvoke).toHaveBeenCalledWith('client:autoLockChecked', requestId);
     });
 });
