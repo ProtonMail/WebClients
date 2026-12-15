@@ -303,6 +303,53 @@ describe('DomainModal domain provider', () => {
             expect(screen.queryByRole('link', { name: /DNS settings/ })).not.toBeInTheDocument();
         }
     );
+
+    describe('Cloudflare proxy warning', () => {
+        const queryProxyWarning = () => screen.queryByText(/Switch off the proxy status of these records to DNS Only/);
+
+        it('warns on the DKIM step only when the lookup finds Cloudflare', async () => {
+            mockLookupZoneManager(domain.ID, ZoneManager.CLOUDFLARE);
+            renderWithProviders(<DomainModal open domain={domain} />);
+
+            expect(await findProviderSelect()).toHaveTextContent('Cloudflare');
+            fireEvent.click(screen.getByTitle('MX'));
+            expect(queryProxyWarning()).not.toBeInTheDocument();
+
+            fireEvent.click(screen.getByTitle('DKIM'));
+            expect(queryProxyWarning()).toBeInTheDocument();
+        });
+
+        it('warns when Cloudflare is chosen over an unknown provider', async () => {
+            mockLookupZoneManager(domain.ID, 'unknown-provider');
+            renderWithProviders(<DomainModal open domain={domain} />);
+
+            await chooseProvider('Cloudflare');
+            fireEvent.click(screen.getByTitle('DKIM'));
+
+            expect(queryProxyWarning()).toBeInTheDocument();
+        });
+
+        it('does not warn when another provider is chosen over a detected Cloudflare', async () => {
+            mockLookupZoneManager(domain.ID, ZoneManager.CLOUDFLARE);
+            renderWithProviders(<DomainModal open domain={domain} />);
+
+            await chooseProvider('Other');
+            expect(await findProviderSelect()).toHaveTextContent('Other');
+            fireEvent.click(screen.getByTitle('DKIM'));
+
+            expect(queryProxyWarning()).not.toBeInTheDocument();
+        });
+
+        it('does not warn for another detected provider', async () => {
+            mockLookupZoneManager(domain.ID, ZoneManager.OVH);
+            renderWithProviders(<DomainModal open domain={domain} />);
+
+            expect(await findProviderSelect()).toHaveTextContent('OVH');
+            fireEvent.click(screen.getByTitle('DKIM'));
+
+            expect(queryProxyWarning()).not.toBeInTheDocument();
+        });
+    });
 });
 
 describe('DomainModal Easy Switch for Business', () => {

@@ -13,6 +13,8 @@ import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { DnsRecord } from '@proton/shared/lib/domains/dnsRecords';
+import { getZoneManagerDetails } from '@proton/shared/lib/domains/zoneManagerDetails';
+import { ZoneManager } from '@proton/shared/lib/domains/zoneManagers';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import { DKIM_STATE } from '@proton/shared/lib/interfaces/Domain';
@@ -21,9 +23,21 @@ interface Props {
     domain: Partial<Domain>;
     records: DnsRecord[];
     dnsSettingsLink?: ReactNode;
+    zoneManager?: ZoneManager;
 }
 
-const DKIMSection = ({ domain, records, dnsSettingsLink }: Props) => {
+const CloudflareProxyAlert = () => {
+    const { name: cloudflareName } = getZoneManagerDetails(ZoneManager.CLOUDFLARE);
+
+    return (
+        <Alert className="mt-4 mb-0" type="warning">
+            {c('Warning')
+                .t`Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${cloudflareName}.`}
+        </Alert>
+    );
+};
+
+const DKIMSection = ({ domain, records, dnsSettingsLink, zoneManager }: Props) => {
     const { createNotification } = useNotifications();
     const handleCopy = () => createNotification({ text: c('Success').t`Value copied to clipboard` });
     const State = domain?.DKIM?.State ?? DKIM_STATE.DKIM_STATE_DEFAULT;
@@ -56,6 +70,7 @@ const DKIMSection = ({ domain, records, dnsSettingsLink }: Props) => {
                     .t`Please add all 3 of the following CNAME records. Note: DNS records can take several hours to update.`}
             </p>
             {dnsSettingsLink}
+            {zoneManager === ZoneManager.CLOUDFLARE && <CloudflareProxyAlert />}
             <Table responsive="cards" className="mt-4">
                 <TableHeader>
                     <TableRow>
