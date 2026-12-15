@@ -19,7 +19,6 @@ export const getGenericConfiguration = ({
     planParameters,
     freePlan,
     signupParameters,
-    isNewB2BPlanEnabled,
 }: {
     theme: SignupV2Theme;
     audience: Audience.B2C | Audience.B2B;
@@ -30,7 +29,6 @@ export const getGenericConfiguration = ({
     planParameters: PlanParameters | undefined;
     plansMap?: PlansMap;
     isLargeViewport: boolean;
-    isNewB2BPlanEnabled: boolean;
 }): SignupConfiguration => {
     const logo = <ProtonLogo color={theme.dark ? 'invert' : 'brand'} />;
 
@@ -43,7 +41,6 @@ export const getGenericConfiguration = ({
         signupParameters,
         freePlan,
         canUseBYOE: false,
-        isNewB2BPlanEnabled,
     });
 
     return {

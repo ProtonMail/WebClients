@@ -252,7 +252,6 @@ export function useAccessiblePlans({
     const isLumoSettingsApp = app === APPS.PROTONLUMO;
     const isMeetSettingsApp = app === APPS.PROTONMEET;
     const isGenericSettingsApp = app === APPS.PROTONACCOUNT;
-    const isNewB2BPlanEnabled = useFlag('NewProtonBusinessBundlePlans');
     const isPassSimpleLoginLifetimeEnabled = useFlag('PassSimpleLoginLifetimeOffer');
     const isLumoPlans2026Enabled = useFlag('LumoPlans2026');
     const showsLumoPlans2026 = isLumoSettingsApp && isLumoPlans2026Enabled;
@@ -376,7 +375,7 @@ export function useAccessiblePlans({
     const meetB2BPlans = filterPlans([
         hasMeet(subscription) ? null : plansMap[PLANS.MEET_BUSINESS],
         plansMap[PLANS.BUNDLE_PRO_2024],
-        isNewB2BPlanEnabled ? plansMap[PLANS.BUNDLE_BIZ_2025] : null,
+        plansMap[PLANS.BUNDLE_BIZ_2025],
     ]);
 
     // Workspace Standard and Workspace Premium
@@ -425,9 +424,7 @@ export function useAccessiblePlans({
             return genericB2BPlans;
         }
 
-        const plans = isNewB2BPlanEnabled
-            ? [plansMap[PLANS.MAIL_PRO], plansMap[PLANS.BUNDLE_PRO_2024], plansMap[PLANS.BUNDLE_BIZ_2025]]
-            : [plansMap[PLANS.MAIL_PRO], plansMap[PLANS.MAIL_BUSINESS], plansMap[PLANS.BUNDLE_PRO_2024]];
+        const plans = [plansMap[PLANS.MAIL_PRO], plansMap[PLANS.BUNDLE_PRO_2024], plansMap[PLANS.BUNDLE_BIZ_2025]];
 
         return filterPlans(plans);
     })();
@@ -611,8 +608,6 @@ const PlanSelection = (props: Props) => {
     // to always true.
     const renderCycleSelector = isFreeSubscription || trial || isPassSettingsApp;
 
-    const isNewB2BPlanEnabled = useFlag('NewProtonBusinessBundlePlans');
-
     const maximumCycle: Cycle | undefined = getMaximumCycle(maybeMaximumCycle, audience, app, currency);
 
     const cycleSelectorOptions = getCycleSelectorOptions();
@@ -667,9 +662,7 @@ const PlanSelection = (props: Props) => {
             ? [PLANS.MAIL]
             : b2cRecommendedPlans;
 
-    const b2bRecommendedPlans = [PLANS.BUNDLE_PRO, PLANS.BUNDLE_PRO_2024].concat(
-        isNewB2BPlanEnabled ? [PLANS.BUNDLE_BIZ_2025] : []
-    );
+    const b2bRecommendedPlans = [PLANS.BUNDLE_PRO, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025];
     const hasRecommended = new Set<Audience>();
 
     const getRequiresDedicatedServer = (plan: Plan) => {

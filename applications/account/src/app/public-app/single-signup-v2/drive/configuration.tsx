@@ -239,7 +239,6 @@ export const getDriveConfiguration = ({
     audience,
     toApp,
     signupParameters,
-    isNewB2BPlanEnabled,
 }: {
     hideFreePlan: boolean;
     audience: Audience.B2B | Audience.B2C;
@@ -250,7 +249,6 @@ export const getDriveConfiguration = ({
     freePlan: FreePlanDefault;
     toApp: typeof APPS.PROTONDRIVE | typeof APPS.PROTONDOCS;
     signupParameters?: { trial?: boolean };
-    isNewB2BPlanEnabled: boolean;
 }): SignupConfiguration => {
     const logo = <DriveLogo />;
     const title = c('drive_signup_2024: Info').t`Secure cloud storage that gives you control of your data`;
@@ -298,7 +296,7 @@ export const getDriveConfiguration = ({
                 type: 'best' as const,
                 guarantee: true,
             },
-            isNewB2BPlanEnabled && {
+            {
                 plan: PLANS.BUNDLE_BIZ_2025,
                 subsection: (
                     <FeatureListPlanCardSubSection
@@ -321,7 +319,7 @@ export const getDriveConfiguration = ({
                 guarantee: true,
                 interactive: false as const,
             },
-        ].filter(isTruthy),
+        ],
         [Audience.B2C]: [
             !hideFreePlan && {
                 plan: PLANS.FREE,
@@ -446,7 +444,7 @@ export const getDriveConfiguration = ({
                     pathname: ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
                 },
                 title: c('mail_signup_2024: title').t`For businesses`,
-                defaultPlan: isNewB2BPlanEnabled ? PLANS.BUNDLE_PRO_2024 : PLANS.DRIVE_BUSINESS,
+                defaultPlan: PLANS.BUNDLE_PRO_2024,
             },
         ],
         features,
@@ -461,7 +459,7 @@ export const getDriveConfiguration = ({
         defaults: {
             plan: (() => {
                 if (audience === Audience.B2B) {
-                    return isNewB2BPlanEnabled ? PLANS.BUNDLE_PRO_2024 : PLANS.DRIVE_BUSINESS;
+                    return PLANS.BUNDLE_PRO_2024;
                 }
                 return PLANS.BUNDLE;
             })(),

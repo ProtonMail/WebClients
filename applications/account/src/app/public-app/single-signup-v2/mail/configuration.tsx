@@ -267,7 +267,6 @@ export const getMailConfiguration = ({
     signupParameters: { mode, hideFreePlan, invite },
     signupParameters,
     canUseBYOE,
-    isNewB2BPlanEnabled,
 }: {
     freePlan: FreePlanDefault;
     audience: Audience.B2B | Audience.B2C;
@@ -277,7 +276,6 @@ export const getMailConfiguration = ({
     planParameters: PlanParameters | undefined;
     plansMap?: PlansMap;
     canUseBYOE: boolean;
-    isNewB2BPlanEnabled: boolean;
 }): SignupConfiguration => {
     const logo = <MailLogo />;
 
@@ -320,22 +318,6 @@ export const getMailConfiguration = ({
                 type: 'standard' as const,
                 guarantee: true,
             },
-            !isNewB2BPlanEnabled && {
-                plan: PLANS.MAIL_BUSINESS,
-                subsection: (
-                    <FeatureListPlanCardSubSection
-                        description={c('mail_signup_2024: Info').t`Enhanced security and premium features for teams`}
-                        features={
-                            <PlanCardFeatureList
-                                {...planCardFeatureProps}
-                                features={getMailEssentialsFeatures(plansMap?.[PLANS.MAIL_BUSINESS], freePlan)}
-                            />
-                        }
-                    />
-                ),
-                type: 'standard' as const,
-                guarantee: true,
-            },
             {
                 plan: PLANS.BUNDLE_PRO_2024,
                 subsection: (
@@ -352,7 +334,7 @@ export const getMailConfiguration = ({
                 type: 'best' as const,
                 guarantee: true,
             },
-            isNewB2BPlanEnabled && {
+            {
                 plan: PLANS.BUNDLE_BIZ_2025,
                 subsection: (
                     <FeatureListPlanCardSubSection
@@ -374,7 +356,7 @@ export const getMailConfiguration = ({
                 guarantee: true,
                 interactive: false as const,
             },
-        ].filter(isTruthy),
+        ],
         [Audience.B2C]: [
             !hideFreePlan && {
                 plan: PLANS.FREE,
@@ -501,25 +483,6 @@ export const getMailConfiguration = ({
                     type: 'standard' as const,
                     guarantee: true,
                 },
-                !isNewB2BPlanEnabled && {
-                    plan: PLANS.MAIL_BUSINESS,
-                    subsection: (
-                        <FeatureListPlanCardSubSection
-                            description={c('mail_signup_2024: Info')
-                                .t`Enhanced security and premium features for teams`}
-                            features={
-                                <PlanCardFeatureList
-                                    {...planCardFeatureProps}
-                                    features={getPorkbunFeatures(plansMap?.[PLANS.MAIL_BUSINESS])}
-                                    icon={true}
-                                    tooltip={true}
-                                />
-                            }
-                        />
-                    ),
-                    type: 'best' as const,
-                    guarantee: true,
-                },
                 {
                     plan: PLANS.BUNDLE_PRO_2024,
                     subsection: (
@@ -536,10 +499,10 @@ export const getMailConfiguration = ({
                             }
                         />
                     ),
-                    type: isNewB2BPlanEnabled ? ('best' as const) : ('standard' as const),
+                    type: 'best' as const,
                     guarantee: true,
                 },
-                isNewB2BPlanEnabled && {
+                {
                     plan: PLANS.BUNDLE_BIZ_2025,
                     subsection: (
                         <FeatureListPlanCardSubSection
@@ -558,7 +521,7 @@ export const getMailConfiguration = ({
                     type: 'standard' as const,
                     guarantee: true,
                 },
-            ].filter(isTruthy),
+            ],
             [Audience.B2C]: [],
         };
     }
@@ -621,7 +584,7 @@ export const getMailConfiguration = ({
         defaults: {
             plan: (() => {
                 if (invite?.type === 'porkbun') {
-                    return isNewB2BPlanEnabled ? PLANS.BUNDLE_PRO_2024 : PLANS.MAIL_BUSINESS;
+                    return PLANS.BUNDLE_PRO_2024;
                 }
                 if (audience === Audience.B2B) {
                     return PLANS.BUNDLE_PRO_2024;

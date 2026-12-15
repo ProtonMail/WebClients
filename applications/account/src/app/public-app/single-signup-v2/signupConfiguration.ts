@@ -24,7 +24,6 @@ export const getSignupConfiguration = ({
     signupParameters,
     viewportWidth,
     theme,
-    isNewB2BPlanEnabled,
     isLumoPlans2026Enabled,
 }: {
     toApp?: APP_NAMES;
@@ -33,7 +32,6 @@ export const getSignupConfiguration = ({
     audience: Audience.B2B | Audience.B2C;
     viewportWidth: any; // todo lazy
     theme: SignupV2Theme;
-    isNewB2BPlanEnabled: boolean;
     isLumoPlans2026Enabled: boolean;
 }) => {
     const planIDs = model.optimistic.planIDs || model.subscriptionData.planIDs;
@@ -50,7 +48,6 @@ export const getSignupConfiguration = ({
             hideFreePlan: signupParameters.hideFreePlan,
             toApp,
             signupParameters,
-            isNewB2BPlanEnabled,
         });
     }
     if (toApp === APPS.PROTONMAIL || toApp === APPS.PROTONCALENDAR) {
@@ -63,7 +60,6 @@ export const getSignupConfiguration = ({
             isLargeViewport: viewportWidth['>=large'],
             freePlan: model.freePlan,
             canUseBYOE: toApp === APPS.PROTONMAIL,
-            isNewB2BPlanEnabled,
         });
     }
     if (getIsPassApp(toApp)) {
@@ -114,7 +110,6 @@ export const getSignupConfiguration = ({
             freePlan: model.freePlan,
             audience,
             planParameters: model.planParameters,
-            isNewB2BPlanEnabled,
             isLumoPlans2026Enabled,
             signupParameters,
         });
@@ -125,7 +120,6 @@ export const getSignupConfiguration = ({
             defaultPlan: signupParameters.defaultPlan,
             plansMap: model.plansMap,
             isLargeViewport: viewportWidth['>=large'],
-            isNewB2BPlanEnabled,
         });
     }
 
@@ -145,6 +139,5 @@ export const getSignupConfiguration = ({
         planParameters: model.planParameters,
         plansMap: model.plansMap,
         isLargeViewport: viewportWidth['>=large'],
-        isNewB2BPlanEnabled,
     });
 };

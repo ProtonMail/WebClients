@@ -452,7 +452,6 @@ enum PaymentsFeatureFlag {
     EnableIdeal = 'EnableIdeal',
     LumoMultiSubscriptions = 'LumoMultiSubscriptions',
     LumoPlans2026 = 'LumoPlans2026',
-    NewProtonBusinessBundlePlans = 'NewProtonBusinessBundlePlans',
     PaymentsOffers = 'PaymentsOffers',
     PaypalKrw = 'PaypalKrw',
     SepaPayments = 'SepaPayments',

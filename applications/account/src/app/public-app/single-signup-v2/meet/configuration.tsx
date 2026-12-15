@@ -223,12 +223,10 @@ export const getMeetConfiguration = ({
     defaultPlan,
     plansMap,
     isLargeViewport,
-    isNewB2BPlanEnabled,
 }: {
     defaultPlan?: string;
     plansMap?: PlansMap;
     isLargeViewport: boolean;
-    isNewB2BPlanEnabled: boolean;
 }): SignupConfiguration => {
     const logo = <MeetLogo variant="wordmark-only" />;
     const appName = MEET_APP_NAME;
@@ -283,7 +281,7 @@ export const getMeetConfiguration = ({
                 guarantee: true,
                 defaultPlan: PLANS.BUNDLE_PRO_2024,
             },
-            isNewB2BPlanEnabled && {
+            {
                 plan: PLANS.BUNDLE_BIZ_2025,
                 subsection: (
                     <CustomizeFeatureSubSection
