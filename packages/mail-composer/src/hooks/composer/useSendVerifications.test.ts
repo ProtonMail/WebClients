@@ -36,9 +36,11 @@ const mockAddresses: Pick<Address, 'ID' | 'Email' | 'Signature' | 'Flags'>[] = [
 
 const createMessage = (
     recipientEmailAddresses: string[],
-    sender: Recipient = { Name: 'Sender', Address: mockAddresses[0].Email }
+    sender: Recipient = { Name: 'Sender', Address: mockAddresses[0].Email },
+    MIMEType?: MIME_TYPES
 ) => ({
     data: {
+        ...(MIMEType && { MIMEType }),
         Sender: sender,
         ToList: recipientEmailAddresses.map((emailAddress, i) => ({ Address: emailAddress, Name: `test-${i}` })),
         CCList: [],
@@ -853,7 +855,11 @@ describe('useSendVerifications', () => {
             };
             const extendedVerifications = await setup();
             const BYOESender = mockAddresses[1];
-            const message = createMessage([recipient1, recipient2], { Address: BYOESender.Email, Name: 'BYOESender' });
+            const message = createMessage(
+                [recipient1, recipient2],
+                { Address: BYOESender.Email, Name: 'BYOESender' },
+                MIME_TYPES.DEFAULT
+            );
             const mapSendInfo = { [recipient1]: cachedPreferences1, [recipient2]: cachedPreferences2 };
             const { mapSendPrefs } = await extendedVerifications(message, mapSendInfo);
 
@@ -869,6 +875,52 @@ describe('useSendVerifications', () => {
             // sanity checks
             expect(mapSendPrefs[recipient1].encrypt).toBe(false);
             expect(mapSendPrefs[recipient1].isPublicKeyPinned).toBe(false);
+        });
+
+        describe('BYOE sender with cached prefs', () => {
+            const BYOESender = { Address: mockAddresses[1].Email, Name: 'BYOESender' };
+            const getCachedSendInfo = (
+                pgpScheme: PACKAGE_TYPE,
+                mimeType: MIME_TYPES,
+                isInternal = false
+            ): SendInfo => ({
+                sendPreferences: {
+                    sign: isInternal,
+                    encrypt: isInternal,
+                    isPublicKeyPinned: false,
+                    hasApiKeys: false,
+                    hasPinnedKeys: false,
+                    pgpScheme,
+                    mimeType,
+                    encryptionDisabled: false,
+                    isInternal,
+                },
+                contactSignatureInfo: { isVerified: undefined, creationTime: undefined },
+                loading: false,
+                emailValidation: true,
+            });
+
+            it.each([
+                { from: MIME_TYPES.DEFAULT, to: MIME_TYPES.PLAINTEXT },
+                { from: MIME_TYPES.PLAINTEXT, to: MIME_TYPES.DEFAULT },
+            ])('should update the MIME type if the message was switched from $from to $to', async ({ from, to }) => {
+                const externalRecipient = 'external.deleted@test.email'; // PGP/MIME signing forces the MIME type
+                const internalRecipient = 'internal.pinned@test.email';
+                const mapSendInfo = {
+                    [externalRecipient]: getCachedSendInfo(PACKAGE_TYPE.SEND_PGP_MIME, MIME_TYPES.MIME),
+                    [internalRecipient]: getCachedSendInfo(PACKAGE_TYPE.SEND_PM, from, true),
+                };
+                const message = createMessage([externalRecipient, internalRecipient], BYOESender, to);
+
+                const extendedVerifications = await setup();
+                const { mapSendPrefs } = await extendedVerifications(message, mapSendInfo);
+
+                expect(mapSendPrefs[externalRecipient]).toStrictEqual(mapSendInfo[externalRecipient].sendPreferences);
+                expect(mapSendPrefs[internalRecipient]).toStrictEqual({
+                    ...mapSendInfo[internalRecipient].sendPreferences,
+                    mimeType: to,
+                });
+            });
         });
     });
 });
