@@ -2,9 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { markChatMessagesAsSeen } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { selectMeetingName } from '@proton/meet/store/slices/currentMeeting';
@@ -24,6 +22,7 @@ import { MotionModeSetting } from '@proton/theme/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { SecurityShield } from '../../atoms/SecurityShield/SecurityShield';
+import { SearchOpenButton } from '../../atoms/SideBar/SearchOpenButton';
 import { SideBar } from '../../atoms/SideBar/SideBar';
 import { SideBarTitle } from '../../atoms/SideBar/SideBarTitle';
 import { useChatMessage } from '../../hooks/bridges/useChatMessage';
@@ -262,15 +261,6 @@ export const Chat = () => {
                             <SecurityShield title={c('Info').t`End-to-end encryption is active for this chat.`} />
 
                             <SideBarTitle className="text-semibold text-3xl m-0">{c('Title').t`Chat`}</SideBarTitle>
-                            <Button
-                                className="search-open-button p-0 ml-2 flex items-center justify-center"
-                                shape="ghost"
-                                size="small"
-                                onClick={() => setIsSearchOn(!isSearchOn)}
-                                aria-label={c('Alt').t`Open chat message search`}
-                            >
-                                <IcMagnifier size={6} />
-                            </Button>
                         </div>
                     )}
                     {isSearchOn && (
@@ -282,6 +272,14 @@ export const Chat = () => {
                         />
                     )}
                 </div>
+            }
+            headerActions={
+                !isSearchOn && (
+                    <SearchOpenButton
+                        aria-label={c('Alt').t`Open chat message search`}
+                        onClick={() => setIsSearchOn(true)}
+                    />
+                )
             }
         >
             <section

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { MEETING_CONTROLS_TOOLBAR_ID } from '../../constants';
+import { SearchOpenButton } from './SearchOpenButton';
 import { SideBar } from './SideBar';
 import { SideBarTitle } from './SideBarTitle';
 
@@ -104,6 +105,25 @@ describe('SideBar', () => {
         fireEvent.keyDown(screen.getByRole('button', { name: 'In portal' }), { key: 'Escape' });
 
         expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('places the header actions right before the close button', () => {
+        render(
+            <SideBar
+                onClose={vi.fn()}
+                aria-label="Chat"
+                header={<SideBarTitle>Chat</SideBarTitle>}
+                headerActions={<SearchOpenButton aria-label="Open chat message search" onClick={vi.fn()} />}
+            >
+                <p>No messages</p>
+            </SideBar>
+        );
+        const panel = within(screen.getByRole('complementary', { name: 'Chat' }));
+
+        expect(panel.getAllByRole('button')).toEqual([
+            panel.getByRole('button', { name: 'Open chat message search' }),
+            panel.getByRole('button', { name: 'Close' }),
+        ]);
     });
 
     it('restores focus to the opener on close', () => {
