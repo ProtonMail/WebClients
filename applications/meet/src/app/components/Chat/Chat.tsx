@@ -291,8 +291,8 @@ export const Chat = () => {
             >
                 {!isSearchOn && hasNoMessages && (
                     <div
-                        className="flex flex-column items-center justify-center my-auto mx-auto w-custom"
-                        style={{ width: '12.8125rem' }}
+                        className="flex flex-column items-center justify-center my-auto mx-auto w-full max-w-custom"
+                        style={{ '--max-w-custom': '17.5rem' }}
                     >
                         <img
                             className="w-custom h-custom mb-2"
@@ -310,8 +310,8 @@ export const Chat = () => {
                 )}
                 {isSearchOn && filteredMeetingRoomUpdates.length === 0 && (
                     <div
-                        className="flex flex-column items-center justify-center my-auto mx-auto w-custom"
-                        style={{ width: '12.8125rem' }}
+                        className="flex flex-column items-center justify-center my-auto mx-auto w-full max-w-custom"
+                        style={{ '--max-w-custom': '17.5rem' }}
                     >
                         <img
                             className="w-custom h-custom mb-2"
