@@ -1,0 +1,10 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "outDir": "./dist-web",
+        "rootDir": ".",
+        "types": ["@proton/types", "global-types-monorepo", "webpack-env", "node"]
+    },
+    "files": ["web.ts"],
+    "include": []
+}

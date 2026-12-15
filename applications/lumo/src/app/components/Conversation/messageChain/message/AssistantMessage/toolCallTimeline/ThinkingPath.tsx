@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { clsx } from 'clsx';
 import { c, msgid } from 'ttag';
 
+import { parseSearchResults } from '@proton/lumo-api-client/core/search-results';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { ASK_USER_QUESTIONS_TOOL_NAME } from '../../../../../../features/client-tools/askUserQuestionsTool/askUserQuestionsTool';
@@ -665,19 +666,6 @@ const FinalStep = ({ stopped }: { stopped: boolean }) => {
     );
 };
 
-interface WebSearchResult {
-    title: string;
-    url: string;
-    description: string;
-    snippets?: string[];
-    ref?: number;
-}
-
-interface WebSearchResults {
-    results: WebSearchResult[];
-    total_count?: number;
-}
-
 interface ImageToolResult {
     status: string;
     info?: string;
@@ -758,18 +746,6 @@ const parseWebExtractResult = (result: string): WebExtractResult | null => {
     return null;
 };
 
-const parseWebSearchResults = (result: string): WebSearchResults | null => {
-    try {
-        const parsed = JSON.parse(result);
-        if (parsed.results && Array.isArray(parsed.results)) {
-            return { ...parsed, results: parsed.results.filter(hasUrl) } as WebSearchResults;
-        }
-    } catch {
-        // Not valid JSON or not web search format
-    }
-    return null;
-};
-
 const parseImageToolResult = (result: string): ImageToolResult | null => {
     try {
         const parsed = JSON.parse(result);
@@ -843,7 +819,7 @@ const ToolCallStep = ({
     const iconName = knowledge?.readsChat ? 'MessageSquareText' : getToolCallIcon(toolCall);
 
     const hasDetails = result && result.trim().length > 0;
-    const webSearchResults = hasDetails && toolCall.name === 'web_search' ? parseWebSearchResults(result) : null;
+    const webSearchResults = hasDetails && toolCall.name === 'web_search' ? parseSearchResults(result) : null;
     const imageToolResult =
         hasDetails &&
         (toolCall.name === 'describe_image' || toolCall.name === 'generate_image' || toolCall.name === 'edit_image')
