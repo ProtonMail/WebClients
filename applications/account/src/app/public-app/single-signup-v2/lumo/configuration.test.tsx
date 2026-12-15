@@ -13,7 +13,6 @@ const getConfiguration = (audience: Audience.B2B | Audience.B2C, isLumoPlans2026
         freePlan: FREE_PLAN,
         audience,
         planParameters: undefined,
-        isNewB2BPlanEnabled: true,
         isLumoPlans2026Enabled,
     });
 };
@@ -108,7 +107,6 @@ describe('getLumoConfiguration', () => {
                     freePlan: FREE_PLAN,
                     audience: Audience.B2C,
                     planParameters: undefined,
-                    isNewB2BPlanEnabled: true,
                     isLumoPlans2026Enabled: true,
                 }).defaults;
             };
@@ -138,7 +136,6 @@ describe('getLumoConfiguration', () => {
                 freePlan: FREE_PLAN,
                 audience: Audience.B2C,
                 planParameters: undefined,
-                isNewB2BPlanEnabled: true,
                 isLumoPlans2026Enabled: false,
             });
 

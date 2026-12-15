@@ -112,8 +112,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -122,63 +122,6 @@ describe('useAccessiblePlans', () => {
     it('should render duo plan', () => {
         mockUseFlag.mockImplementation((flag: string) => {
             if (flag === 'DuoPlan') {
-                return true;
-            }
-            return false;
-        });
-
-        const plans = getLongTestPlans();
-
-        const props: AccessiblePlansHookProps = {
-            selectedProductPlans: {
-                b2c: PLANS.MAIL,
-                b2b: PLANS.MAIL_PRO,
-                family: PLANS.FAMILY,
-            },
-            subscription: FREE_SUBSCRIPTION,
-            plans,
-            currency: 'USD',
-            app: APPS.PROTONMAIL,
-            paymentStatus: {
-                CountryCode: 'CH',
-                VendorStates: {} as any,
-            },
-            user: buildUser({ Currency: 'CHF' }),
-            audience: Audience.B2C,
-            multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(FREE_SUBSCRIPTION),
-        };
-
-        const { result } = renderHook(() => useAccessiblePlans(props));
-
-        expect(result.current).toMatchObject({
-            enabledProductB2CPlans: [
-                getPlanByName(plans, PLANS.MAIL, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.VPN2024, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.DRIVE, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.PASS, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.LUMO, 'USD', undefined, false),
-            ],
-            IndividualPlans: [
-                getPlanByName(plans, PLANS.MAIL, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.BUNDLE, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.DUO, 'USD', undefined, false),
-            ],
-            FamilyPlans: [
-                getPlanByName(plans, PLANS.DUO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.FAMILY, 'USD', undefined, false),
-            ],
-            B2BPlans: [
-                getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
-            ],
-            isVpnSettingsApp: false,
-        });
-    });
-
-    it('should render new B2B plans when NewProtonBusinessBundlePlans flag is enabled', () => {
-        mockUseFlag.mockImplementation((flag: string) => {
-            if (flag === 'NewProtonBusinessBundlePlans') {
                 return true;
             }
             return false;
@@ -278,8 +221,8 @@ describe('useAccessiblePlans', () => {
             FamilyPlans: [getPlanByName(plans, PLANS.DUO, 'BRL'), getPlanByName(plans, PLANS.FAMILY, 'BRL')],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD'),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD'),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD'),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD'),
             ],
             isVpnSettingsApp: false,
         });
@@ -333,8 +276,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -388,8 +331,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -450,8 +393,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -506,8 +449,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -562,8 +505,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });
@@ -614,8 +557,8 @@ describe('useAccessiblePlans', () => {
             ],
             B2BPlans: [
                 getPlanByName(plans, PLANS.MAIL_PRO, 'USD', undefined, false),
-                getPlanByName(plans, PLANS.MAIL_BUSINESS, 'USD', undefined, false),
                 getPlanByName(plans, PLANS.BUNDLE_PRO_2024, 'USD', undefined, false),
+                getPlanByName(plans, PLANS.BUNDLE_BIZ_2025, 'USD', undefined, false),
             ],
             isVpnSettingsApp: false,
         });

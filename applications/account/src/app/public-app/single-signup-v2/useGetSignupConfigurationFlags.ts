@@ -9,7 +9,6 @@ export const useGetSignupConfigurationFlags = () => {
     return async () => {
         await getUnleashReadyPromise(unleashClient).catch(noop);
         return {
-            isNewB2BPlanEnabled: unleashClient.isEnabled('NewProtonBusinessBundlePlans'),
             isLumoPlans2026Enabled: unleashClient.isEnabled('LumoPlans2026'),
         };
     };

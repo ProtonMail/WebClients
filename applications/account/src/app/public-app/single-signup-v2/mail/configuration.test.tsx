@@ -17,7 +17,7 @@ vi.mock('@proton/unleash/standaloneClient', () => ({
 
 const trialTooltipLabel = 'More info: Add-on with free trial';
 
-const renderPorkbunCard = (plan: PLANS, isNewB2BPlanEnabled: boolean) => {
+const renderPorkbunCard = (plan: PLANS) => {
     const signupParameters = getSignupParameters({
         partner: 'porkbun',
         visionarySignupEnabled: false,
@@ -32,7 +32,6 @@ const renderPorkbunCard = (plan: PLANS, isNewB2BPlanEnabled: boolean) => {
         isLargeViewport: true,
         planParameters: undefined,
         canUseBYOE: false,
-        isNewB2BPlanEnabled,
     });
     const card = planCards[Audience.B2B].find((card) => card.plan === plan);
 
@@ -45,19 +44,15 @@ describe('getMailConfiguration for the Porkbun signup', () => {
             mockIsEnabled.mockImplementation((flag: string) => flag === MailFeatureFlag.ScribeToLumo);
         });
 
-        it.each([
-            [PLANS.MAIL_PRO, true],
-            [PLANS.MAIL_BUSINESS, false],
-            [PLANS.BUNDLE_PRO_2024, true],
-        ])('lists no writing assistant on the %s card', (plan, isNewB2BPlanEnabled) => {
-            renderPorkbunCard(plan, isNewB2BPlanEnabled);
+        it.each([PLANS.MAIL_PRO, PLANS.BUNDLE_PRO_2024])('lists no writing assistant on the %s card', (plan) => {
+            renderPorkbunCard(plan);
 
             expect(screen.getByText('Secure personal and shared calendar')).toBeInTheDocument();
             expect(screen.queryByText(/writing assistant/)).not.toBeInTheDocument();
         });
 
         it('lists the Lumo writing assistant on the Workspace Premium card without a free trial', () => {
-            renderPorkbunCard(PLANS.BUNDLE_BIZ_2025, true);
+            renderPorkbunCard(PLANS.BUNDLE_BIZ_2025);
 
             expect(screen.getByText('Lumo writing assistant')).toBeInTheDocument();
             expect(screen.queryByRole('button', { name: trialTooltipLabel })).not.toBeInTheDocument();
@@ -69,16 +64,14 @@ describe('getMailConfiguration for the Porkbun signup', () => {
             mockIsEnabled.mockReturnValue(false);
         });
 
-        it.each([
-            [PLANS.MAIL_PRO, true],
-            [PLANS.MAIL_BUSINESS, false],
-            [PLANS.BUNDLE_PRO_2024, true],
-            [PLANS.BUNDLE_BIZ_2025, true],
-        ])('lists the Scribe writing assistant with a free trial on the %s card', (plan, isNewB2BPlanEnabled) => {
-            renderPorkbunCard(plan, isNewB2BPlanEnabled);
+        it.each([PLANS.MAIL_PRO, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025])(
+            'lists the Scribe writing assistant with a free trial on the %s card',
+            (plan) => {
+                renderPorkbunCard(plan);
 
-            expect(screen.getByText('Proton Scribe writing assistant')).toBeInTheDocument();
-            expect(screen.getByRole('button', { name: trialTooltipLabel })).toBeInTheDocument();
-        });
+                expect(screen.getByText('Proton Scribe writing assistant')).toBeInTheDocument();
+                expect(screen.getByRole('button', { name: trialTooltipLabel })).toBeInTheDocument();
+            }
+        );
     });
 });

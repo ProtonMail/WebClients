@@ -223,7 +223,6 @@ const SingleSignupContainerV2 = ({
     const getKtActivation = useGetAccountKTActivation();
     const { APP_NAME } = useConfig();
     const visionarySignupEnabled = useFlag('VisionarySignup');
-    const isNewB2BPlanEnabled = useFlag('NewProtonBusinessBundlePlans');
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
     const getIsPassB2BAutoTrialEnabled = useGetPassB2BAutoTrialEnabled(toApp);
     const getSignupConfigurationFlags = useGetSignupConfigurationFlags();
@@ -315,7 +314,6 @@ const SingleSignupContainerV2 = ({
             viewportWidth,
             theme,
             model: defaultSignupModel,
-            isNewB2BPlanEnabled,
             isLumoPlans2026Enabled,
         });
 
@@ -369,7 +367,6 @@ const SingleSignupContainerV2 = ({
             viewportWidth,
             theme,
             model,
-            isNewB2BPlanEnabled,
             isLumoPlans2026Enabled,
         }),
         model.session?.multiSubscriptionContext

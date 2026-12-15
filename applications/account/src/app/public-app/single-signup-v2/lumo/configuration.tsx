@@ -28,7 +28,7 @@ import {
     getWebSearchAccess,
     getZeroAccessEncryption,
 } from '@proton/payments-hooks/features/lumo';
-import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { APPS, BRAND_NAME, LUMO_APP_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -246,7 +246,6 @@ export const getLumoConfiguration = ({
     freePlan,
     audience,
     planParameters,
-    isNewB2BPlanEnabled,
     isLumoPlans2026Enabled,
     signupParameters,
 }: {
@@ -255,7 +254,6 @@ export const getLumoConfiguration = ({
     freePlan: FreePlanDefault;
     audience: Audience.B2B | Audience.B2C;
     planParameters: PlanParameters | undefined;
-    isNewB2BPlanEnabled: boolean;
     isLumoPlans2026Enabled: boolean;
     signupParameters?: { trial?: boolean };
 }): SignupConfiguration => {
@@ -286,42 +284,23 @@ export const getLumoConfiguration = ({
                 type: 'standard' as const,
                 guarantee: true,
             },
-            isNewB2BPlanEnabled
-                ? {
-                      plan: PLANS.BUNDLE_BIZ_2025,
-                      subsection: (
-                          <FeatureListPlanCardSubSection
-                              description={c('lumo_signup_2025: Info')
-                                  .t`Protect your entire business. Get ${LUMO_SHORT_APP_NAME} Professional with all ${BRAND_NAME} for Business apps and premium features.`}
-                              features={
-                                  <PlanCardFeatureList
-                                      {...planCardFeatureProps}
-                                      features={getCustomMailFeatures(plansMap?.[PLANS.BUNDLE_BIZ_2025], freePlan)}
-                                  />
-                              }
-                          />
-                      ),
-                      type: 'best' as const,
-                      guarantee: true,
-                  }
-                : {
-                      plan: PLANS.BUNDLE_PRO_2024,
-                      addons: { [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 1 },
-                      subsection: (
-                          <FeatureListPlanCardSubSection
-                              description={c('lumo_signup_2025: Info')
-                                  .t`Protect your entire business. Get ${LUMO_SHORT_APP_NAME} Professional with all ${BRAND_NAME} for Business apps and premium features.`}
-                              features={
-                                  <PlanCardFeatureList
-                                      {...planCardFeatureProps}
-                                      features={getCustomMailFeatures(plansMap?.[PLANS.BUNDLE_PRO_2024], freePlan)}
-                                  />
-                              }
-                          />
-                      ),
-                      type: 'best' as const,
-                      guarantee: true,
-                  },
+            {
+                plan: PLANS.BUNDLE_BIZ_2025,
+                subsection: (
+                    <FeatureListPlanCardSubSection
+                        description={c('lumo_signup_2025: Info')
+                            .t`Protect your entire business. Get ${LUMO_SHORT_APP_NAME} Professional with all ${BRAND_NAME} for Business apps and premium features.`}
+                        features={
+                            <PlanCardFeatureList
+                                {...planCardFeatureProps}
+                                features={getCustomMailFeatures(plansMap?.[PLANS.BUNDLE_BIZ_2025], freePlan)}
+                            />
+                        }
+                    />
+                ),
+                type: 'best' as const,
+                guarantee: true,
+            },
             {
                 subsection: <LetsTalkSubSection app="lumo" signupParameters={signupParameters} mode="logos" />,
                 type: 'standard' as const,
@@ -388,16 +367,10 @@ export const getLumoConfiguration = ({
             }
 
             if (audience === Audience.B2B) {
-                return isNewB2BPlanEnabled
-                    ? {
-                          plan: PLANS.BUNDLE_BIZ_2025,
-                          cycle: CYCLE.YEARLY,
-                      }
-                    : {
-                          plan: PLANS.BUNDLE_PRO_2024,
-                          addons: { [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 1 },
-                          cycle: CYCLE.YEARLY,
-                      };
+                return {
+                    plan: PLANS.BUNDLE_BIZ_2025,
+                    cycle: CYCLE.YEARLY,
+                };
             }
 
             return {
