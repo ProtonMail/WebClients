@@ -318,6 +318,9 @@
       "Continue": [
         "Працягнуць"
       ],
+      "Continue without it": [
+        "Працягнуць як ёсць"
+      ],
       "Copy address": [
         "Скапіяваць адрас"
       ],
@@ -602,9 +605,6 @@
       ],
       "Open": [
         "Адкрыць"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Адкрыць ${ attachment.name } у ${ DRIVE_APP_NAME }"
       ],
       "Open ${ name }": [
         "Адкрыць ${ name }"
@@ -975,6 +975,9 @@
       "View whiteboard": [
         "Паглядзець дошку"
       ],
+      "View your presentation": [
+        "Паглядзець вашу прэзентацыю"
+      ],
       "Virtual backgrounds": [
         "Віртуальныя фоны"
       ],
@@ -995,6 +998,16 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Працягнуць як ёсць"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Працягнуць як ёсць"
       ]
     },
     "Action: Sheets": {
@@ -1258,6 +1271,14 @@
       ],
       "Website access problem": [
         "Праблема з доступам да вэб-сайта"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } карыстальнік",
+        "${ users } карыстальнікі",
+        "${ users } карыстальнікаў",
+        "${ users } карыстальнікаў"
       ]
     },
     "Collapsible tooltip": {
@@ -2223,9 +2244,6 @@
       "Could not unlock this item": [
         "Немагчыма разблакіраваць гэты элемент"
       ],
-      "Could not upload the file": [
-        "Немагчыма запампаваць файл"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Немагчыма прыняць удзельніка. Паўтарыце спробу."
       ],
@@ -2881,6 +2899,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3252,6 +3273,9 @@
       "Get a secure meeting link then add it to your calendar": [
         "Атрымайце бяспечную спасылку на сустрэчу, а потым дадайце яе ў свой каляндар"
       ],
+      "Get the desktop app": [
+        "Атрымаць праграму для працоўнага стала"
+      ],
       "Host": [
         "Арганізатар"
       ],
@@ -3546,9 +3570,6 @@
       "Reactions": [
         "Рэакцыі"
       ],
-      "Ready to send": [
-        "Гатова да адпраўкі"
-      ],
       "Reconnected": [
         "Перападключана"
       ],
@@ -3743,6 +3764,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "У мэтах барацьбы са спамам і іншымі злоўжываннямі, нам неабходна пераканацца, што вы чалавек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Вам спатрэбіцца **бясплатны ўліковы запіс ${ BRAND_NAME }**, каб запланаваць падзею і захаваць падзею. Гэта не зойме шмат часу."
@@ -4256,6 +4280,9 @@
       "Screen share": [
         "Абагульванне экрана"
       ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
+      ],
       "Selected Camera": [
         "Выбраная камера"
       ],
@@ -4643,6 +4670,9 @@
       "A way to contact you": [
         "Спосаб сувязі з вамі"
       ],
+      "Add a caption...": [
+        "Дадаць цітры..."
+      ],
       "E.g., ": [
         "Напрыклад, "
       ],
@@ -4847,6 +4877,14 @@
         "Праверка паспяхова выканана"
       ]
     },
+    "Suffix": {
+      "/month": [
+        "/месяц"
+      ],
+      "/user per month": [
+        "/карыстальніка ў месяц"
+      ]
+    },
     "Table header": {
       "Actions": [
         "Дзеянні"
@@ -4942,6 +4980,9 @@
       ],
       "Chat": [
         "Чат"
+      ],
+      "Clear whiteboard?": [
+        "Ачысціць дошку?"
       ],
       "Constants": [
         "Канстанты"
@@ -5071,6 +5112,9 @@
       ],
       "No camera detected": [
         "Камера не выяўлена"
+      ],
+      "No microphone detected": [
+        "Мікрафон не выяўлены"
       ],
       "No one is waiting": [
         "Ніхто не чакае"

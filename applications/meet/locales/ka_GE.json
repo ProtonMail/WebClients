@@ -904,6 +904,12 @@
         "ვებგვერდთან წვდომის პრობლემა"
       ]
     },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } მომხმარებელი",
+        "${ users } მომხმარებელი"
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "ჩაკეცვა"
@@ -3259,6 +3265,14 @@
       ],
       "Verification successful": [
         "გადამოწმება წარმატებულია"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/თვე"
+      ],
+      "/user per month": [
+        "/მომხმარებელი თვეში"
       ]
     },
     "Table header": {

@@ -120,7 +120,7 @@
         "S'ha aplicat el fons fosc de ${ BRAND_NAME }"
       ],
       "Disconnected from the meeting": [
-        "Desconnectat de la reunió"
+        "S'ha desconnectat de la reunió"
       ],
       "Library background applied": [
         "S'ha aplicat el fons de biblioteca"
@@ -606,9 +606,6 @@
       "Open": [
         "Obre"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Obriu ${ attachment.name } a ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "Obre ${ name }"
       ],
@@ -707,10 +704,10 @@
         "Esborra ${ name }"
       ],
       "Remove attachment": [
-        "Eliminar el fitxer adjunt"
+        "Esborra l'adjunt"
       ],
       "Remove from favorites": [
-        "Suprimeix dels favorits"
+        "Suprimeix dels preferits"
       ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Esborra la reacció ${ emoji }, ${ identities.length } reacció",
@@ -976,7 +973,7 @@
         "Visualitza la presentació"
       ],
       "View whiteboard": [
-        "Visualitza la pissarra"
+        "Mostra la pissarra"
       ],
       "View your presentation": [
         "Visualitzeu la vostra presentació"
@@ -1277,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problema d'acces a la web"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuari",
+        "${ users } usuaris"
       ]
     },
     "Collapsible tooltip": {
@@ -2260,9 +2263,6 @@
       "Could not unlock this item": [
         "No s'ha pogut desbloquejar aquest element"
       ],
-      "Could not upload the file": [
-        "No s'ha pogut carregar el fitxer"
-      ],
       "Couldn’t admit participant. Try again.": [
         "No s'ha pogut admetre el participant. Torneu-ho a provar."
       ],
@@ -2283,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "No s'ha pogut iniciar la prova del micròfon."
+      ],
+      "Couldn’t upload the file.": [
+        "No s'ha pogut carregar el fitxer."
       ],
       "Creating documents in non-folders is not allowed": [
         "No es permet crear documents dins d'elements que no siguin carpetes"
@@ -2351,7 +2354,7 @@
         "No s'ha pogut desxifrar la clau de sessió"
       ],
       "Failed to get invitee keys": [
-        "No s'han pogut obtenir les claus del convidat"
+        "No s'han pogut obtenir les claus de la persona convidada"
       ],
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
@@ -2385,9 +2388,6 @@
       ],
       "File has no revision": [
         "El fitxer no té cap revisió"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "No es poden adjuntar fitxers de més de ${ maxSize }"
       ],
       "Host not changed. Try again.": [
         "No s'ha pogut canviar l'amfitrió. Torneu-ho a provar."
@@ -2524,6 +2524,9 @@
       ],
       "Not a valid number": [
         "Número no vàlid"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No hi ha prou espai d'emmagatzematge al vostre ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "No hi ha prou espai d'emmagatzematge per a enregistrar. Allibereu-ne i torneu-ho a provar."
@@ -2690,6 +2693,9 @@
       "This file has no version available to download": [
         "Aquest fitxer no té cap versió disponible per a descarregar"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Aquest fitxer és massa gran. Els fitxers poden fer fins a ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Aquest fitxer és massa gran. Trieu-ne un de menys de ${ maxMegabytes } MB."
       ],
@@ -2800,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Esteu enviant fitxers massa ràpid. Espereu un moment i torneu-ho a provar."
       ]
     },
     "Error message": {
@@ -3060,7 +3069,7 @@
         "${ participantName } ha marxat"
       ],
       "${ participantName } started the whiteboard": [
-        "${ participantName } ha sortit a la pissarra"
+        "${ participantName } ha iniciat la pissarra"
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (vós) està presentant"
@@ -3171,7 +3180,7 @@
         "Es requereix la vostra atenció"
       ],
       "Audio stopped working. You can’t hear others and they can’t hear you.": [
-        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells no us poden sentir."
+        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells tampoc no us poden sentir."
       ],
       "Author is not provided on public link": [
         "No s'ha proporcionat l'autor a l'enllaç públic"
@@ -3351,7 +3360,7 @@
         "Tothom ha estat desconnectat de la trucada."
       ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
-        "Tot el que hi ha a la pissarra s'esborrarà per a tothom a la reunió."
+        "Tot el que hi ha a la pissarra s'eliminarà per a tothom a la reunió."
       ],
       "Expires in ${ formattedCountdown }": [
         "Caduca el ${ formattedCountdown }"
@@ -3450,7 +3459,7 @@
         "Carregant ${ appName }"
       ],
       "Loading attachment": [
-        "S'està carregant el fitxer adjunt"
+        "S'està carregant l'adjunt"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "S'està carregant el calendari, espereu. Se us redirigirà a la nostra plataforma de planificació Calendly en una pestanya nova."
@@ -3660,7 +3669,7 @@
         "Habiliteu l'accés al ${ microphoneLinkButton }${ andString }a la ${ cameraLinkButton } per a una experiència òptima."
       ],
       "Please enable access to your camera for the best experience.": [
-        "Permeteu l'accés a la càmera per obtenir la millor experiència."
+        "Permeteu l'accés a la càmera per a obtenir la millor experiència."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
         "Permeteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
@@ -3716,11 +3725,8 @@
       "Reactions": [
         "Reaccions"
       ],
-      "Ready to send": [
-        "Preparat per a enviar"
-      ],
       "Reconnected": [
-        "Reconnectat"
+        "S'ha reconnectat"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
         "La reconnexió no ha funcionat. Comproveu la connexió a internet i uniu-vos-hi de nou."
@@ -3836,6 +3842,9 @@
       "Sign in": [
         "Inicieu la sessió"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Inicieu sessió i torneu a unir-vos a la trucada per compartir fitxers"
+      ],
       "Something went wrong. Please try again.": [
         "Alguna cosa ha anat malament. Torneu-ho a provar."
       ],
@@ -3899,8 +3908,8 @@
       "This conversation started before you joined.": [
         "Aquesta conversa ha començat abans que us hi uníssiu."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Aquest fitxer és massa gran per descarregar-lo aquí. Obriu-lo a ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Aquest fitxer supera ${ limit } i no es pot descarregar durant la trucada."
       ],
       "This file is too large to preview": [
         "Aquest fitxer és massa gran per a previsualitzar-lo."
@@ -3963,7 +3972,7 @@
         "Per a unir-vos-hi, utilitzeu un altre navegador o dispositiu, o bé l'aplicació ${ MEET_APP_NAME } del vostre telèfon."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
-        "Per moure-us, arrossegueu amb l'eina de la mà o mantingueu premuda la tecla Espai mentre arrossegueu"
+        "Per a moure-us, arrossegueu amb l'eina de la mà o manteniu premuda la tecla Espai mentre arrossegueu"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Per programar un esdeveniment, necessitareu **un compte gratuït de ${ BRAND_NAME }** perquè puguem desar l'esdeveniment. Només us portarà uns segons."
@@ -4134,7 +4143,7 @@
         "Sou l'última persona de la reunió. Quan sortiu, es netejarà la pissarra."
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
-        "Sou l'última persona a la pissarra. Quan sortiu, s'esborrarà."
+        "Sou l'última persona amb la pissarra. Quan sortiu, s'eliminarà."
       ]
     },
     "Keyboard key": {
@@ -4194,7 +4203,7 @@
         "Refer"
       ],
       "Select all": [
-        "Seleccionar-ho tot"
+        "Selecciona-ho tot"
       ],
       "Selection": [
         "Selecció"
@@ -4203,13 +4212,13 @@
         "Text"
       ],
       "Undo": [
-        "Desfer"
+        "Desfés"
       ],
       "Zoom in": [
-        "Apropar"
+        "Apropa"
       ],
       "Zoom out": [
-        "Allunyar"
+        "Allunya"
       ]
     },
     "Keyboard shortcut section name": {
@@ -4500,6 +4509,9 @@
       ],
       "Screen share": [
         "Compartició de pantalla"
+      ],
+      "Scrollable content": [
+        "Contingut desplaçable"
       ],
       "Selected Camera": [
         "Càmera seleccionada"
@@ -4887,6 +4899,9 @@
       "A way to contact you": [
         "Una manera de contactar amb tu"
       ],
+      "Add a caption...": [
+        "Afegir un subtítol..."
+      ],
       "E.g., ": [
         "Ex., "
       ],
@@ -5087,6 +5102,14 @@
       ],
       "Verification successful": [
         "Èxit de verificació"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mes"
+      ],
+      "/user per month": [
+        "/usuari per mes"
       ]
     },
     "Table header": {
@@ -5424,7 +5447,7 @@
         "Títol"
       ],
       "To preview this spreadsheet, download it.": [
-        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+        "Per a previsualitzar aquest full de càlcul, descarregueu-lo."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."

@@ -606,9 +606,6 @@
       "Open": [
         "Άνοιγμα"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Άνοιγμα του ${ attachment.name } στο ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "Άνοιγμα ${ name }"
       ],
@@ -1277,6 +1274,12 @@
       ],
       "Website access problem": [
         "Πρόβλημα πρόσβασης ιστοσελίδας"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } χρήστης",
+        "${ users } χρήστες"
       ]
     },
     "Collapsible tooltip": {
@@ -2260,9 +2263,6 @@
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
       ],
-      "Could not upload the file": [
-        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Δεν ήταν δυνατή η προσθήκη συμμετέχοντος. Δοκιμάστε ξανά."
       ],
@@ -2385,9 +2385,6 @@
       ],
       "File has no revision": [
         "Το αρχείο δεν έχει αναθεώρηση"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Δεν είναι δυνατή η επισύναψη αρχείων μεγαλύτερων από ${ maxSize }"
       ],
       "Host not changed. Try again.": [
         "Ο οικοδεσπότης δεν άλλαξε. Προσπαθήστε ξανά."
@@ -2524,6 +2521,9 @@
       ],
       "Not a valid number": [
         "Μη έγκυρος αριθμός"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στη συσκευή σας ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Δεν υπάρχει αρκετός αποθηκευτικός χώρος για την ηχογράφηση. Ελευθερώστε χώρο και δοκιμάστε ξανά."
@@ -2690,6 +2690,9 @@
       "This file has no version available to download": [
         "Αυτό το αρχείο δεν έχει διαθέσιμη έκδοση για λήψη"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο. Τα αρχεία μπορούν να έχουν μέγεθος έως ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Αυτό το αρχείο είναι πολύ μεγάλο. Επιλέξτε ένα μικρότερο από ${ maxMegabytes } MB."
       ],
@@ -2800,6 +2803,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Το μικρόφωνό σας είναι απασχολημένο. Κλείστε άλλες εφαρμογές ή καρτέλες που το χρησιμοποιούν και δοκιμάστε ξανά."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Στέλνεις αρχεία πολύ γρήγορα. Περίμενε λίγο και δοκίμασε ξανά."
       ]
     },
     "Error message": {
@@ -3716,9 +3722,6 @@
       "Reactions": [
         "Αντιδράσεις"
       ],
-      "Ready to send": [
-        "Έτοιμο για αποστολή"
-      ],
       "Reconnected": [
         "Επανασυνδέθηκε"
       ],
@@ -3836,6 +3839,9 @@
       "Sign in": [
         "Σύνδεση"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Συνδεθείτε και επανέλθετε στην κλήση για να κοινοποιήσετε αρχεία"
+      ],
       "Something went wrong. Please try again.": [
         "Κάτι πήγε στραβά. Παρακαλούμε δοκιμάστε ξανά."
       ],
@@ -3898,9 +3904,6 @@
       ],
       "This conversation started before you joined.": [
         "Αυτή η συζήτηση ξεκίνησε πριν από τη συμμετοχή σας."
-      ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Αυτό το αρχείο είναι πολύ μεγάλο για λήψη εδώ. Ανοίξτε το στο ${ DRIVE_APP_NAME }."
       ],
       "This file is too large to preview": [
         "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
@@ -4501,6 +4504,9 @@
       "Screen share": [
         "Κοινή χρήση οθόνης"
       ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
+      ],
       "Selected Camera": [
         "Επιλεγμένη Κάμερα"
       ],
@@ -4887,6 +4893,9 @@
       "A way to contact you": [
         "Ένας τρόπος να επικοινωνήσουμε μαζί σας"
       ],
+      "Add a caption...": [
+        "Προσθήκη λεζάντας..."
+      ],
       "E.g., ": [
         "Για παράδειγμα, "
       ],
@@ -5087,6 +5096,14 @@
       ],
       "Verification successful": [
         "Επιτυχία επαλήθευσης"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/μήνα"
+      ],
+      "/user per month": [
+        "/χρήστη ανά μήνα"
       ]
     },
     "Table header": {

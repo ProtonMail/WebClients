@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "falando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sua própria imagem. Use as teclas de seta ou toque nela para movê-la para outro canto."
       ]
     },
     "Accessibility announcement": {
@@ -602,9 +605,6 @@
       ],
       "Open": [
         "Abrir"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Abrir ${ attachment.name } no ${ DRIVE_APP_NAME }"
       ],
       "Open ${ name }": [
         "Abrir ${ name }"
@@ -1274,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problema de acesso ao site"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuário",
+        "${ users } usuários"
       ]
     },
     "Collapsible tooltip": {
@@ -2257,9 +2263,6 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
-      "Could not upload the file": [
-        "Não foi possível enviar o arquivo"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Não foi possível admitir participante. Tenta novamente."
       ],
@@ -2280,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "Não foi possível iniciar o teste do microfone."
+      ],
+      "Couldn’t upload the file.": [
+        "Não foi possível enviar o arquivo"
       ],
       "Creating documents in non-folders is not allowed": [
         "Não é permitido criar documentos dentro de itens que não sejam pastas"
@@ -2382,9 +2388,6 @@
       ],
       "File has no revision": [
         "O arquivo não possui revisão"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Arquivos maiores que ${ maxSize } não podem ser anexados"
       ],
       "Host not changed. Try again.": [
         "Anfitrião não alterado. Tente novamente."
@@ -3713,9 +3716,6 @@
       "Reactions": [
         "Reações"
       ],
-      "Ready to send": [
-        "Pronto para enviar"
-      ],
       "Reconnected": [
         "Reconectado"
       ],
@@ -3895,9 +3895,6 @@
       ],
       "This conversation started before you joined.": [
         "Esta conversa começou antes de você entrar."
-      ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Este arquivo é grande demais para ser baixado aqui. Abra-o no ${ DRIVE_APP_NAME }."
       ],
       "This file is too large to preview": [
         "Este arquivo é muito grande para visualizar"
@@ -4498,6 +4495,9 @@
       "Screen share": [
         "Compartilhamento de tela"
       ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
+      ],
       "Selected Camera": [
         "Câmera selecionada"
       ],
@@ -4884,6 +4884,9 @@
       "A way to contact you": [
         "Uma maneira de entrar em contato com você"
       ],
+      "Add a caption...": [
+        "Adicionar uma legenda..."
+      ],
       "E.g., ": [
         "Ex., "
       ],
@@ -5080,10 +5083,18 @@
         "Endereço de e-mail copiado para a área de transferência"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mês"
+      ],
+      "/user per month": [
+        "/usuário por mês"
       ]
     },
     "Table header": {
@@ -5525,7 +5536,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {

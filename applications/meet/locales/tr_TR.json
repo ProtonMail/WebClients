@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "konuşuyor"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sizin görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
       ]
     },
     "Accessibility announcement": {
@@ -602,9 +605,6 @@
       ],
       "Open": [
         "Aç"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "${ attachment.name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
       ],
       "Open ${ name }": [
         "${ name } aç"
@@ -1274,6 +1274,12 @@
       ],
       "Website access problem": [
         "Site erişim sorunu"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } kullanıcı",
+        "${ users } kullanıcı"
       ]
     },
     "Collapsible tooltip": {
@@ -2257,9 +2263,6 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
-      "Could not upload the file": [
-        "Dosya yüklenemedi"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Katılımcı kabul edilemedi. Yeniden deneyin."
       ],
@@ -2280,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "Mikrofon denemesi başlatılamadı."
+      ],
+      "Couldn’t upload the file.": [
+        "Dosya yüklenemedi."
       ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
@@ -2382,9 +2388,6 @@
       ],
       "File has no revision": [
         "Dosyanın bir sürümü yok"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "${ maxSize } değerinden daha büyük dosyalar eklenemez"
       ],
       "Host not changed. Try again.": [
         "Görüşme sahibi değişmedi. Yeniden deneyin."
@@ -2521,6 +2524,9 @@
       ],
       "Not a valid number": [
         "Numara geçerli değil"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Yeterli ${ DRIVE_APP_NAME } depolama alanınız yok."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Kayıt için yeterli depolama alanı yok. Yer açıp yeniden deneyin."
@@ -2687,6 +2693,9 @@
       "This file has no version available to download": [
         "Bu dosyanın indirilebilecek bir sürümü yok"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Bu dosya çok büyük. Dosyalar en fazla ${ maxSize } boyutunda olabilir."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Bu dosya çok büyük. ${ maxMegabytes } MB boyutundan küçük bir dosya seçin."
       ],
@@ -2797,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Mikrofonunuz meşgul. Bunu kullanarak diğer uygulamaları veya sekmeleri kapatın ve yeniden deneyin."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Dosyaları çok hızlı gönderiyorsunuz. Bir dakika bekleyin ve tekrar deneyin."
       ]
     },
     "Error message": {
@@ -2999,6 +3011,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: düşük çözünürlüklü ön izleme"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } ve ${ secondSpeakerName } etkin konuşmacılar"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Görüşme neredeyse dolu"
@@ -3710,9 +3725,6 @@
       "Reactions": [
         "Tepkiler"
       ],
-      "Ready to send": [
-        "Gönderilmeye hazır"
-      ],
       "Reconnected": [
         "Yeniden bağlandı"
       ],
@@ -3830,6 +3842,9 @@
       "Sign in": [
         "Oturum aç"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Oturum açın ve görüşmeye yeniden katılın ve dosya paylaşın"
+      ],
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
       ],
@@ -3893,8 +3908,8 @@
       "This conversation started before you joined.": [
         "Bu görüşme siz katılmadan önce başlamıştı."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Bu dosya buradan indirilemeyecek kadar büyük. Lütfen dosyayı ${ DRIVE_APP_NAME } uygulamasında açın."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Bu dosya ${ limit } değerini aşıyor ve bu çağrı sırasında indirilemez."
       ],
       "This file is too large to preview": [
         "Bu dosya ön izleme için çok büyük"
@@ -4495,6 +4510,9 @@
       "Screen share": [
         "Ekran paylaşımı"
       ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
+      ],
       "Selected Camera": [
         "Seçilmiş kamera"
       ],
@@ -4881,6 +4899,9 @@
       "A way to contact you": [
         "Sizinle iletişim kurmak için bir yol"
       ],
+      "Add a caption...": [
+        "Başlık ekleyin..."
+      ],
       "E.g., ": [
         "Örneğin, "
       ],
@@ -5081,6 +5102,14 @@
       ],
       "Verification successful": [
         "Doğrulandı"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/ay"
+      ],
+      "/user per month": [
+        "/kullanıcı aylık"
       ]
     },
     "Table header": {

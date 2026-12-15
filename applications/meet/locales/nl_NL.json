@@ -606,9 +606,6 @@
       "Open": [
         "Openen"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "${ attachment.name } openen in ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "${ name } openen"
       ],
@@ -1277,6 +1274,12 @@
       ],
       "Website access problem": [
         "Probleem met toegang tot website"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } gebruiker",
+        "${ users } gebruikers"
       ]
     },
     "Collapsible tooltip": {
@@ -2260,9 +2263,6 @@
       "Could not unlock this item": [
         "Kan dit item niet ontgrendelen"
       ],
-      "Could not upload the file": [
-        "Kan het bestand niet uploaden"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Kan de deelnemer niet toelaten. Probeer het opnieuw."
       ],
@@ -2385,9 +2385,6 @@
       ],
       "File has no revision": [
         "Bestand heeft geen revisie"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Bestanden groter dan ${ maxSize } kunnen niet worden bijgevoegd"
       ],
       "Host not changed. Try again.": [
         "Host niet verandert. Probeer opnieuw."
@@ -3716,9 +3713,6 @@
       "Reactions": [
         "Reacties"
       ],
-      "Ready to send": [
-        "Klaar om te verzenden"
-      ],
       "Reconnected": [
         "Opnieuw verbonden"
       ],
@@ -3898,9 +3892,6 @@
       ],
       "This conversation started before you joined.": [
         "Dit gesprek is gestart voordat u deelnam."
-      ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Dit bestand is te groot om hier te downloaden. Open het in ${ DRIVE_APP_NAME }."
       ],
       "This file is too large to preview": [
         "Dit bestand is te groot om het te kunnen tonen"
@@ -5087,6 +5078,14 @@
       ],
       "Verification successful": [
         "Verificatie gelukt"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/maand"
+      ],
+      "/user per month": [
+        "/gebruiker per maand"
       ]
     },
     "Table header": {

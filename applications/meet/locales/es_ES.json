@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "hablando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Vista de usted mismo. Utilice las teclas de flechas o presiónela para moverla a otra esquina."
       ]
     },
     "Accessibility announcement": {
@@ -291,6 +294,9 @@
       "Chat with us": [
         "Chatea con nosotros"
       ],
+      "Clear whiteboard": [
+        "Borrar pizarra"
+      ],
       "Close": [
         "Cerrar"
       ],
@@ -444,6 +450,9 @@
       "End meeting for all": [
         "Finalizar la reunión para todos"
       ],
+      "Export image": [
+        "Exportar imagen"
+      ],
       "Fail audio output pin": [
         "Simular error al fijar la salida de audio"
       ],
@@ -596,9 +605,6 @@
       ],
       "Open": [
         "Abierto"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Abrir ${ attachment.name } en ${ DRIVE_APP_NAME }"
       ],
       "Open ${ name }": [
         "Abrir ${ name }"
@@ -954,11 +960,23 @@
       "View": [
         "Ver"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Ver la presentación de ${ presenterName }"
+      ],
       "View invoice": [
         "Ver la factura"
       ],
       "View security details": [
         "Ver detalles de seguridad"
+      ],
+      "View the presentation": [
+        "Ver la presentación"
+      ],
+      "View whiteboard": [
+        "Ver pizarra"
+      ],
+      "View your presentation": [
+        "Ver tu presentación"
       ],
       "Virtual backgrounds": [
         "Fondos virtuales"
@@ -1170,6 +1188,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Admin Console problem": [
+        "Problema con la consola de administración"
+      ],
       "Application problem": [
         "Problema con la aplicación"
       ],
@@ -1253,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problema de acceso al sitio web"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuario",
+        "${ users } usuarios"
       ]
     },
     "Collapsible tooltip": {
@@ -2236,9 +2263,6 @@
       "Could not unlock this item": [
         "No se ha podido desbloquear este elemento"
       ],
-      "Could not upload the file": [
-        "No se pudo cargar el archivo"
-      ],
       "Couldn’t admit participant. Try again.": [
         "No se ha podido admitir al participante. Inténtalo de nuevo."
       ],
@@ -2259,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "No se ha podido iniciar la prueba del micrófono."
+      ],
+      "Couldn’t upload the file.": [
+        "No se pudo subir el archivo"
       ],
       "Creating documents in non-folders is not allowed": [
         "No se permite crear documentos en elementos que no son carpetas"
@@ -2361,9 +2388,6 @@
       ],
       "File has no revision": [
         "El archivo no tiene ninguna revisión"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Los archivos de más de ${ maxSize } no se pueden adjuntar"
       ],
       "Host not changed. Try again.": [
         "No se ha cambiado el anfitrión. Inténtalo de nuevo."
@@ -2500,6 +2524,9 @@
       ],
       "Not a valid number": [
         "No es un número válido."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No hay suficiente espacio de almacenamiento en tu ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "No hay espacio de almacenamiento suficiente para grabar. Libera espacio e inténtalo de nuevo."
@@ -2666,6 +2693,9 @@
       "This file has no version available to download": [
         "Este archivo no tiene ninguna versión disponible para descargar"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Este archivo es muy grande. Archivos pueden ser esta ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Este archivo está demasiado grande. Seleccione uno de menos de ${ maxMegabytes } MB."
       ],
@@ -2776,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Tu micrófono está ocupado. Cierra las demás aplicaciones o pestañas que lo estén usando e inténtalo de nuevo."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Usted está enviando archivos muy rápido. Espere un momento y trate de nuevo."
       ]
     },
     "Error message": {
@@ -2979,6 +3012,9 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: vista previa de baja resolución"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } y ${ secondSpeakerName } son los oradores activos"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Conferencia casi llena"
       ],
@@ -3032,6 +3068,9 @@
       "${ participantName } left": [
         "${ participantName } salió"
       ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha iniciado la pizarra"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (tú) está presentando"
       ],
@@ -3071,11 +3110,17 @@
       "1 reply draft": [
         "1 borrador de respuesta"
       ],
+      "A participant is presenting": [
+        "Un participante está presentando"
+      ],
       "A participant joined": [
         "Un participante se unió"
       ],
       "A participant left": [
         "Un participante salió"
+      ],
+      "A participant started the whiteboard": [
+        "Un participante ha iniciado la pizarra"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número telefónico solo puede utilizarse para verificar una cuenta de ${ BRAND_NAME }."
@@ -3313,6 +3358,9 @@
       ],
       "Everyone has been disconnected from the call.": [
         "Se ha desconectado a todo el mundo de la llamada."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Todo lo que haya en la pizarra se eliminará para todos los participantes de la reunión."
       ],
       "Expires in ${ formattedCountdown }": [
         "Caduca en ${ formattedCountdown }"
@@ -3620,6 +3668,15 @@
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Activa el acceso a tu ${ microphoneLinkButton }${ andString }${ cameraLinkButton } para la mejor experiencia."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Activa el acceso a la cámara para tener la mejor experiencia."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Activa el acceso al micrófono y a la cámara para tener la mejor experiencia."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Activa el acceso al micrófono para tener la mejor experiencia."
+      ],
       "Please open the document to view it.": [
         "Abre el documento para verlo."
       ],
@@ -3667,9 +3724,6 @@
       ],
       "Reactions": [
         "Reacciones"
-      ],
-      "Ready to send": [
-        "Listo para enviarse"
       ],
       "Reconnected": [
         "Reconectado"
@@ -3788,6 +3842,9 @@
       "Sign in": [
         "Iniciar sesión"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Inicie sesión y únase otra a la llamada para compartir archivos"
+      ],
       "Something went wrong. Please try again.": [
         "Algo falló. Por favor, intente de nuevo."
       ],
@@ -3836,6 +3893,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "El anfitrión no está en la reunión en este momento. Los recuentos de participantes volverán a coincidir cuando el anfitrión se una."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La reunión finalizará para todos los participantes y la pizarra se eliminará."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "La pizarra está llena. Elimina algunas formas para añadir otras nuevas."
       ],
@@ -3848,8 +3908,8 @@
       "This conversation started before you joined.": [
         "Esta conversación ha empezado antes de que te unieras."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "El archivo es demasiado grande para descargarlo aquí. Ábralo en ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Este archivo es más grande a ${ limit } y no puede ser descargado en la llamada."
       ],
       "This file is too large to preview": [
         "Este archivo es demasiado grande para previsualizarlo."
@@ -3910,6 +3970,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Para unirse, utilice un navegador o dispositivo diferente, o la app ${ MEET_APP_NAME } en su teléfono."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Para desplazarte, arrastra con la herramienta de mano o mantén pulsada la barra espaciadora mientras arrastras"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Para programar un evento necesitarás **una cuenta gratuita de ${ BRAND_NAME }** para guardarlo. Esto solo toma algunos segundos."
@@ -4075,6 +4138,95 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Tu número de teléfono se utilizará solo para esta verificación única."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Eres el último en la reunión. Al salir, se eliminará la pizarra."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Eres el último que tiene abierta la pizarra. Al salir, se eliminará."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Supr"
+      ],
+      "Shift": [
+        "Mayús"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Flecha"
+      ],
+      "Delete": [
+        "Eliminar"
+      ],
+      "Diamond": [
+        "Rombo"
+      ],
+      "Draw": [
+        "Dibujar"
+      ],
+      "Ellipse": [
+        "Elipse"
+      ],
+      "Eraser": [
+        "Goma de borrar"
+      ],
+      "Frame tool": [
+        "Herramienta de marco"
+      ],
+      "Hand": [
+        "Mano"
+      ],
+      "Laser pointer": [
+        "Puntero láser"
+      ],
+      "Line": [
+        "Línea"
+      ],
+      "Rectangle": [
+        "Rectángulo"
+      ],
+      "Redo": [
+        "Rehacer"
+      ],
+      "Select all": [
+        "Seleccionar todo"
+      ],
+      "Selection": [
+        "Selección"
+      ],
+      "Text": [
+        "Texto"
+      ],
+      "Undo": [
+        "Deshacer"
+      ],
+      "Zoom in": [
+        "Acercar"
+      ],
+      "Zoom out": [
+        "Alejar"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acciones"
+      ],
+      "Tools": [
+        "Herramientas"
       ]
     },
     "Label": {
@@ -4232,6 +4384,9 @@
       "everyone": [
         "todos"
       ],
+      "Fill": [
+        "Relleno"
+      ],
       "Google Calendar": [
         "Calendario de Google"
       ],
@@ -4355,6 +4510,9 @@
       "Screen share": [
         "Compartir pantalla"
       ],
+      "Scrollable content": [
+        "Contenido desplegable"
+      ],
       "Selected Camera": [
         "Cámara seleccionada"
       ],
@@ -4414,6 +4572,9 @@
       ],
       "Whiteboard": [
         "Pizarra"
+      ],
+      "Whiteboard menu": [
+        "Menú de la pizarra"
       ],
       "Your password (admin)": [
         "Tu contraseña (admin)"
@@ -4738,6 +4899,9 @@
       "A way to contact you": [
         "Una forma de contactarte"
       ],
+      "Add a caption...": [
+        "Añade una descripción..."
+      ],
       "E.g., ": [
         "P. ej., "
       ],
@@ -4940,6 +5104,14 @@
         "Verificación completada"
       ]
     },
+    "Suffix": {
+      "/month": [
+        "/mes"
+      ],
+      "/user per month": [
+        "/usuario por mes"
+      ]
+    },
     "Table header": {
       "Actions": [
         "Acciones"
@@ -5036,6 +5208,9 @@
       "Chat": [
         "Chat"
       ],
+      "Clear whiteboard?": [
+        "¿Borrar pizarra?"
+      ],
       "Constants": [
         "Constantes"
       ],
@@ -5062,6 +5237,9 @@
       ],
       "Display": [
         "Pantalla"
+      ],
+      "End meeting for everyone?": [
+        "¿Finalizar la reunión para todos?"
       ],
       "Epoch": [
         "Epoch"
@@ -5123,6 +5301,9 @@
       ],
       "Launching Meeting...": [
         "Iniciando reunión..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "¿Salir y eliminar la pizarra?"
       ],
       "Local Participant": [
         "Participante local"

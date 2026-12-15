@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "spricht"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Deine Selbstansicht. Verwende die Pfeiltasten oder tippe darauf, um sie in eine andere Ecke zu verschieben."
       ]
     },
     "Accessibility announcement": {
@@ -584,9 +587,6 @@
       ],
       "Open": [
         "Öffnen"
-      ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "${ attachment.name } in ${ DRIVE_APP_NAME } öffnen"
       ],
       "Open ${ name }": [
         "${ name } öffnen"
@@ -1224,6 +1224,12 @@
       ],
       "Website access problem": [
         "Zugriffsproblem auf eine Website"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } Benutzer",
+        "${ users } Benutzer"
       ]
     },
     "Collapsible tooltip": {
@@ -2198,9 +2204,6 @@
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
       ],
-      "Could not upload the file": [
-        "Datei konnte nicht hochgeladen werden"
-      ],
       "Couldn’t admit participants. Try again.": [
         "Die Teilnehmer konnten nicht zugelassen werden. Bitte versuche es erneut."
       ],
@@ -2314,9 +2317,6 @@
       ],
       "File has no revision": [
         "Datei hat keine Versionen"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Dateien mit einer Größe von mehr als ${ maxSize } können nicht angehängt werden."
       ],
       "If you think this was a mistake, try joining again.": [
         "Wenn du glaubst, dass das ein Fehler war, versuche erneut beizutreten."
@@ -2870,6 +2870,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: Vorschau in niedriger Auflösung"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } und ${ secondSpeakerName } sprechen gerade"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Meeting fast voll"
@@ -3527,9 +3530,6 @@
       "Reactions": [
         "Reaktionen"
       ],
-      "Ready to send": [
-        "Bereit zum Senden"
-      ],
       "Reconnected": [
         "Erneut verbunden"
       ],
@@ -3700,9 +3700,6 @@
       ],
       "This conversation started before you joined.": [
         "Diese Unterhaltung begann, bevor du beigetreten bist."
-      ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Diese Datei ist zu groß, um sie hier herunterzuladen. Öffne sie daher in ${ DRIVE_APP_NAME }."
       ],
       "This file is too large to preview": [
         "Die Datei ist zu groß, um in der Vorschau angezeigt zu werden."
@@ -4180,6 +4177,9 @@
       ],
       "Screen share": [
         "Bildschirmfreigabe"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ],
       "Selected Camera": [
         "Ausgewählte Kamera"
@@ -4755,6 +4755,14 @@
       ],
       "Verification successful": [
         "Verifizierung erfolgreich"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/Monat"
+      ],
+      "/user per month": [
+        "/Benutzer pro Monat"
       ]
     },
     "Table header": {

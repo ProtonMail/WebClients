@@ -606,9 +606,6 @@
       "Open": [
         "Apri"
       ],
-      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
-        "Apri ${ attachment.name } in ${ DRIVE_APP_NAME }"
-      ],
       "Open ${ name }": [
         "Apri ${ name }"
       ],
@@ -1277,6 +1274,12 @@
       ],
       "Website access problem": [
         "Problema di accesso al sito web"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } utente",
+        "${ users } utenti"
       ]
     },
     "Collapsible tooltip": {
@@ -2260,9 +2263,6 @@
       "Could not unlock this item": [
         "Impossibile sbloccare questo elemento."
       ],
-      "Could not upload the file": [
-        "Impossibile caricare il file"
-      ],
       "Couldn’t admit participant. Try again.": [
         "Impossibile ammettere il partecipante. Riprova."
       ],
@@ -2270,7 +2270,7 @@
         "Impossibile ammettere partecipanti. Riprova."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Impossibile ammettere il partecipante. Riprova."
+        "Impossibile rifiutare il partecipante. Riprova."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Impossibile riprodurre la registrazione su questi altoparlanti."
@@ -2283,6 +2283,9 @@
       ],
       "Couldn’t start the microphone test.": [
         "Impossibile avviare il test del microfono."
+      ],
+      "Couldn’t upload the file.": [
+        "Impossibile caricare il file."
       ],
       "Creating documents in non-folders is not allowed": [
         "Non è permesso creare documenti al di fuori delle cartelle"
@@ -2385,9 +2388,6 @@
       ],
       "File has no revision": [
         "Il file non ha revisioni"
-      ],
-      "Files larger than ${ maxSize } cannot be attached": [
-        "Non è possibile allegare file di dimensioni superiori a ${ maxSize }"
       ],
       "Host not changed. Try again.": [
         "Organizzatore non cambiato. Riprova."
@@ -2524,6 +2524,9 @@
       ],
       "Not a valid number": [
         "Numero non valido"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Spazio di archiviazione insufficiente nel tuo ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Spazio di archiviazione insufficiente per la registrazione. Liberare spazio e riprovare."
@@ -2690,6 +2693,9 @@
       "This file has no version available to download": [
         "Non è disponibile alcuna versione di questo file da scaricare"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Questo file è troppo grande. I file possono avere una dimensione massima di ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Questo file è troppo grande. Scegline uno di dimensioni inferiori a ${ maxMegabytes } MB."
       ],
@@ -2800,6 +2806,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Il microfono è già in uso in un'altra applicazione o tab. Chiudila e riprova."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Stai inviando file troppo velocemente. Attendi un momento e riprova."
       ]
     },
     "Error message": {
@@ -3716,9 +3725,6 @@
       "Reactions": [
         "Reazioni"
       ],
-      "Ready to send": [
-        "Pronto per l’invio"
-      ],
       "Reconnected": [
         "Riconnesso"
       ],
@@ -3836,6 +3842,9 @@
       "Sign in": [
         "Accedi"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Accedi nuovamente e rientra nella chiamata per condividere i file."
+      ],
       "Something went wrong. Please try again.": [
         "Si è verificato un errore. Riprova."
       ],
@@ -3899,8 +3908,8 @@
       "This conversation started before you joined.": [
         "This conversation started before you joined."
       ],
-      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
-        "Questo file è troppo grande per essere scaricato qui. Aprilo in ${ DRIVE_APP_NAME }."
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Questo file supera il limite di ${ limit } e non può essere scaricato durante la chiamata."
       ],
       "This file is too large to preview": [
         "Questo file è troppo grande per l'anteprima"
@@ -4501,6 +4510,9 @@
       "Screen share": [
         "Condivisione schermo"
       ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
+      ],
       "Selected Camera": [
         "Webcam selezionata"
       ],
@@ -4887,6 +4899,9 @@
       "A way to contact you": [
         "Un modo per contattarti"
       ],
+      "Add a caption...": [
+        "Aggiungi una didascalia..."
+      ],
       "E.g., ": [
         "Ad es "
       ],
@@ -5087,6 +5102,14 @@
       ],
       "Verification successful": [
         "Verifica riuscita"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mese"
+      ],
+      "/user per month": [
+        "/utente al mese"
       ]
     },
     "Table header": {

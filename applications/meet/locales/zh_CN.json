@@ -986,6 +986,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 问题"
       ],
+      "Admin Console problem": [
+        "管理员控制台问题"
+      ],
       "Application problem": [
         "应用程序问题"
       ],
@@ -1069,6 +1072,11 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } 位用户"
       ]
     },
     "Collapsible tooltip": {
@@ -1998,6 +2006,9 @@
       "Couldn’t start the microphone test.": [
         "无法测试麦克风。"
       ],
+      "Couldn’t upload the file.": [
+        "无法上传文件."
+      ],
       "Creating documents in non-folders is not allowed": [
         "不允许在非文件夹中创建文档"
       ],
@@ -2124,6 +2135,9 @@
       "Not a valid number": [
         "无效号码"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "您的 ${ DRIVE_APP_NAME } 存储空间不足."
+      ],
       "Only admins can convert external invitations": [
         "只有管理员可以转换外部邀请"
       ],
@@ -2220,6 +2234,9 @@
       "This file has no version available to download": [
         "此文件没有可下载的版本"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "这个文件太大. 文件最大为 ${ maxSize }."
+      ],
       "This file name is too long. Rename the image and try again.": [
         "文件名过长，请重命名图片后重试。"
       ],
@@ -2294,6 +2311,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "您的麦克风正忙，请关闭正在使用它的其他应用或标签页，然后重试。"
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "您发送文件过快. 请稍候再重试."
       ]
     },
     "Error message": {
@@ -3713,6 +3733,9 @@
       "A way to contact you": [
         "您的联系方式"
       ],
+      "Add a caption...": [
+        "添加说明文字…"
+      ],
       "E.g., ": [
         "例如："
       ],
@@ -3909,6 +3932,14 @@
       ],
       "Verification successful": [
         "验证成功"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/月"
+      ],
+      "/user per month": [
+        "/用户每月"
       ]
     },
     "Table header": {

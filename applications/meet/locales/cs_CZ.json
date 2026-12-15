@@ -915,6 +915,14 @@
         "Problém s přístupem k webové stránce"
       ]
     },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } uživatel",
+        "${ users } uživatelé",
+        "${ users } uživatelů",
+        "${ users } uživatelů"
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "Sbalit"
@@ -3293,6 +3301,14 @@
       ],
       "Verification successful": [
         "Ověření proběhlo úspěšně"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/měsíc"
+      ],
+      "/user per month": [
+        "/uživatel měsíčně"
       ]
     },
     "Table header": {

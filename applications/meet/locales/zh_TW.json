@@ -913,6 +913,11 @@
         "網站存取問題"
       ]
     },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } 位使用者"
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "收合"
@@ -3465,6 +3470,14 @@
       ],
       "Verification successful": [
         "驗證成功"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/月"
+      ],
+      "/user per month": [
+        "/ 每使用者每月"
       ]
     },
     "Table header": {
