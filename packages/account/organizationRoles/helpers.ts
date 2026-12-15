@@ -105,3 +105,57 @@ export const canEditRole = ({ role, ...context }: RoleActionContext & { role: Pi
 
 /** Assign or unassign, predefined roles included. */
 export const canAssignRole = (context: RoleActionContext) => canActOnRole('account.role.assign', context);
+
+/** Duplicate a role, predefined roles included. The copy only keeps the permissions a custom role can hold. */
+export const canDuplicateRole = (context: RoleActionContext) => canActOnRole('account.role.create', context);
+
+/** The permissions a copy of the role keeps: those of the catalog a custom role can hold. */
+export const getCustomRolePermissions = (permissions: string[], catalog: PermissionCatalogEntry[]): string[] => {
+    const assignable = new Set(catalog.filter(isAssignableToCustomRole).map(({ Permission }) => Permission));
+    return permissions.filter((permission) => assignable.has(permission));
+};
+
+const ROLE_NAME_MAX_LENGTH = 191;
+
+// The backend rule for role names (CreateRoleInput): Latin letters, digits and single spaces between words
+const ROLE_NAME_PATTERN = /^[\p{Script=Latin}0-9]+(?: [\p{Script=Latin}0-9]+)*$/u;
+
+export const isValidRoleName = (name: string) => name.length <= ROLE_NAME_MAX_LENGTH && ROLE_NAME_PATTERN.test(name);
+
+const ENGLISH_PREDEFINED_ROLE_NAMES: Record<PREDEFINED_ROLE_NAME, string> = {
+    [PREDEFINED_ROLE_NAME.OWNER]: 'Organization Admin',
+    [PREDEFINED_ROLE_NAME.USER_ADMIN]: 'User Admin',
+    [PREDEFINED_ROLE_NAME.SECURITY_ADMIN]: 'Security Admin',
+};
+
+const normalizeSpaces = (name: string) => name.replace(/\s+/g, ' ').trim();
+
+/** "Copy of <name>" in the user's language, or in English when the translation breaks the backend name rule. */
+const getCopyName = (role: RoleIdentity): string => {
+    const translatedName = getTranslatedRoleName(role);
+    // translator: Name of a copy of an admin role. Use only Latin letters, digits and spaces, or the English name is used
+    const translated = normalizeSpaces(c('Admin role name').t`Copy of ${translatedName}`);
+    if (ROLE_NAME_PATTERN.test(translated)) {
+        return translated;
+    }
+    const predefinedName = getPredefinedRoleName(role);
+    const englishName =
+        (predefinedName && ENGLISH_PREDEFINED_ROLE_NAMES[predefinedName as PREDEFINED_ROLE_NAME]) || role.Name;
+    return `Copy of ${englishName}`;
+};
+
+/**
+ * The name of a copy of a role: "Copy of <name>", or "Copy of <name> 2", "3"… when taken. Names are compared ignoring
+ * case, as the backend does, and cut to fit its maximum length.
+ */
+export const getDuplicateRoleName = (role: RoleIdentity, existingNames: string[]): string => {
+    const copyName = getCopyName(role);
+    const taken = new Set(existingNames.map((name) => name.toLowerCase()));
+    for (let number = 1; ; number++) {
+        const suffix = number === 1 ? '' : ` ${number}`;
+        const name = `${copyName.slice(0, ROLE_NAME_MAX_LENGTH - suffix.length).trimEnd()}${suffix}`;
+        if (!taken.has(name.toLowerCase())) {
+            return name;
+        }
+    }
+};

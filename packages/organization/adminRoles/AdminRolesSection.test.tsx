@@ -1,10 +1,15 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { duplicateOrganizationRole } from '@proton/account/organizationRoleDetails/actions';
 import { useOrganizationRoleDetails } from '@proton/account/organizationRoleDetails/hooks';
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
+import { useNotifications } from '@proton/app-context/useNotifications';
+import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import {
     type OrganizationRoleDetail,
     PERMISSION_FLAGS,
+    type PermissionCatalogEntry,
     PREDEFINED_ROLE_NAME,
     ROLE_SOURCE,
     ROLE_TYPE,
@@ -14,6 +19,16 @@ import AdminRolesSection from './AdminRolesSection';
 
 vi.mock('@proton/account/organizationRoleDetails/hooks', () => ({ useOrganizationRoleDetails: vi.fn() }));
 vi.mock('@proton/account/permissionCatalog/hooks', () => ({ usePermissionCatalog: vi.fn() }));
+vi.mock('@proton/account/userPermissions/hooks', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    useUserPermissions: vi.fn(),
+    useAdminRolesUI: vi.fn(),
+}));
+vi.mock('@proton/account/organizationRoleDetails/actions', () => ({
+    duplicateOrganizationRole: vi.fn((args) => ({ type: 'duplicate', args })),
+}));
+vi.mock('@proton/redux-shared-store/sharedProvider', () => ({ useDispatch: vi.fn() }));
+vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: vi.fn() }));
 vi.mock('./RoleHoldersList', () => ({
     __esModule: true,
     default: ({ roleID, source }: { roleID: string; source: ROLE_SOURCE }) => (
@@ -73,11 +88,50 @@ const helpdesk = buildDetail({
     permissions: ['account.user.read', 'account.user.update', 'account.group.read'],
 });
 
-const renderSection = (details: OrganizationRoleDetail[] | undefined, loading = false) => {
+const roleManager = ['account.role.create'];
+
+const dispatch = vi.fn();
+const createNotification = vi.fn();
+
+const catalog: PermissionCatalogEntry[] = [
+    { Permission: 'account.user.read', PermissionFlags: 0 as PERMISSION_FLAGS },
+    { Permission: 'account.user.update', PermissionFlags: 0 as PERMISSION_FLAGS },
+    { Permission: 'account.group.update', PermissionFlags: 0 as PERMISSION_FLAGS },
+    { Permission: 'account.role.update', PermissionFlags: PERMISSION_FLAGS.CANNOT_ASSIGN_TO_CUSTOM_ROLE },
+];
+
+const renderSection = (
+    details: OrganizationRoleDetail[] | undefined,
+    loading = false,
+    {
+        catalog,
+        actorPermissions = [],
+        adminRolesUIState = AdminRolesUIState.Enabled,
+    }: {
+        catalog?: PermissionCatalogEntry[];
+        actorPermissions?: string[];
+        adminRolesUIState?: AdminRolesUIState;
+    } = {}
+) => {
     vi.mocked(useOrganizationRoleDetails).mockReturnValue([details, loading]);
-    vi.mocked(usePermissionCatalog).mockReturnValue([[], false]);
+    vi.mocked(usePermissionCatalog).mockReturnValue([catalog ?? [], false]);
+    vi.mocked(useUserPermissions).mockReturnValue([{ Permissions: actorPermissions } as any, false]);
+    vi.mocked(useAdminRolesUI).mockReturnValue([adminRolesUIState, false]);
+    vi.mocked(useDispatch).mockReturnValue(dispatch);
+    vi.mocked(useNotifications).mockReturnValue({ createNotification } as any);
     return render(<AdminRolesSection />);
 };
+
+// The notification text is JSX, with the role name in bold
+const getNotificationText = () => {
+    const [notification] = createNotification.mock.calls.at(-1) ?? [];
+    return notification && render(notification.text).container.textContent;
+};
+
+beforeEach(() => {
+    dispatch.mockReset();
+    createNotification.mockReset();
+});
 
 describe('AdminRolesSection', () => {
     it('shows a loader while the roles load', () => {
@@ -153,19 +207,53 @@ describe('AdminRolesSection', () => {
     });
 
     it('shows the permission count out of the catalog total once the catalog is there', () => {
-        vi.mocked(useOrganizationRoleDetails).mockReturnValue([[helpdesk], false]);
-        vi.mocked(usePermissionCatalog).mockReturnValue([
-            [
-                { Permission: 'account.user.read', PermissionFlags: 0 as PERMISSION_FLAGS },
-                { Permission: 'account.user.update', PermissionFlags: 0 as PERMISSION_FLAGS },
-                { Permission: 'account.group.update', PermissionFlags: 0 as PERMISSION_FLAGS },
-                { Permission: 'account.role.update', PermissionFlags: PERMISSION_FLAGS.CANNOT_ASSIGN_TO_CUSTOM_ROLE },
-            ],
-            false,
-        ]);
-
-        render(<AdminRolesSection />);
+        renderSection([helpdesk], false, { catalog });
 
         expect(screen.getByRole('button', { name: '1/3 permissions' })).toHaveTextContent('1/3');
+    });
+
+    describe('row menu', () => {
+        const allPermissions = [...roleManager, ...helpdesk.Permissions];
+
+        const openMenu = (index = 0) => fireEvent.click(screen.getAllByRole('button', { name: 'Actions' })[index]);
+
+        it('offers Duplicate on predefined roles, the owner role included, and on custom roles', () => {
+            for (const role of [owner, userAdmin, helpdesk]) {
+                const { unmount } = renderSection([role], false, { catalog, actorPermissions: allPermissions });
+                openMenu();
+                expect(screen.getByText('Duplicate')).toBeInTheDocument();
+                unmount();
+            }
+        });
+
+        it('shows no menu without the catalog', () => {
+            renderSection([helpdesk], false, { actorPermissions: allPermissions });
+
+            expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+        });
+
+        it('shows no menu without the permissions or when admin roles are disabled', () => {
+            const { unmount } = renderSection([helpdesk], false, { catalog, actorPermissions: [] });
+            expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+            unmount();
+
+            renderSection([helpdesk], false, {
+                catalog,
+                actorPermissions: allPermissions,
+                adminRolesUIState: AdminRolesUIState.Disabled,
+            });
+            expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+        });
+
+        it('duplicates the role and names the copy in a notification', async () => {
+            dispatch.mockResolvedValue('Copy of Helpdesk');
+            renderSection([helpdesk], false, { catalog, actorPermissions: allPermissions });
+
+            openMenu();
+            fireEvent.click(screen.getByText('Duplicate'));
+
+            await waitFor(() => expect(getNotificationText()).toBe('Copy of Helpdesk created'));
+            expect(duplicateOrganizationRole).toHaveBeenCalledWith({ detail: helpdesk, catalog });
+        });
     });
 });
