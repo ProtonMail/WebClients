@@ -13,6 +13,7 @@ import { ApiContext } from '@proton/app-context/apiContext';
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
+import { makeEntitlements } from '@proton/payments/testing/makeEntitlements';
 import { getPaymentStatusState, getSubscriptionState } from '@proton/payments/testing/redux-state';
 import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import { APPS, CONTACT_CARD_TYPE } from '@proton/shared/lib/constants';
@@ -128,6 +129,7 @@ export const getStoreWrapper = (preloadedState?: ExtendedRenderOptions['preloade
             userInvitations: getModelState([]),
             plans: getModelState({ plans: [], freePlan: FREE_PLAN }),
             entitlementCatalog: getModelState(buildEntitlementCatalog()),
+            entitlements: getModelState(makeEntitlements()),
             features: {},
             importerConfig: getModelState({} as ApiEnvironmentConfig),
             ...preloadedState,
