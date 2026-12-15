@@ -7,6 +7,7 @@
     "type": "module",
     "exports": {
         "./billing/getBillingPageAvailability": "./src/billing/getBillingPageAvailability.ts",
+        "./dashboard/widgetApi": "./src/dashboard/widgetApi.ts",
         "./dashboard/widgetContract": "./src/dashboard/widgetContract.ts",
         "./dashboard/widgetStubs": "./src/dashboard/widgetStubs.ts",
         "./organization/getAccessControlPageAvailability": "./src/organization/getAccessControlPageAvailability.ts",
