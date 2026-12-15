@@ -25,12 +25,22 @@ vi.mock('./PaymentSummary', () => ({
     ),
 }));
 
+const applyCodeErrors = vi.hoisted((): string[] => []);
+
 vi.mock('./GiftCodeSummary', () => ({
     __esModule: true,
     default: ({ coupon, onApplyCode, onRemoveCode }: any) => (
         <>
             {coupon && <span>{`${coupon.code}: ${coupon.discount} ${coupon.currency}`}</span>}
-            <button onClick={() => onApplyCode('GIFT10')}>apply code</button>
+            <button
+                onClick={() =>
+                    onApplyCode('GIFT10').catch((error: Error) => {
+                        applyCodeErrors.push(error.message);
+                    })
+                }
+            >
+                apply code
+            </button>
             <button onClick={() => onRemoveCode()}>remove code</button>
         </>
     ),
@@ -187,6 +197,29 @@ describe('VPN Step1 selection', () => {
         expect(payments.selectPlan).toHaveBeenCalledWith(
             expect.objectContaining({ cycle: CYCLE.YEARLY, coupon: 'GIFT10' })
         );
+    });
+
+    it('calls the code invalid when the check applies the default intro coupon instead', async () => {
+        applyCodeErrors.length = 0;
+        payments.selectNewPlan.mockImplementationOnce(async () => ({
+            ...options.checkResult,
+            Coupon: { Code: COUPON_CODES.VPNINTRO449349, Description: '' },
+        }));
+        render();
+
+        await userEvent.click(await screen.findByText('apply code'));
+
+        await waitFor(() => expect(applyCodeErrors).toEqual(['Invalid code']));
+    });
+
+    it('accepts a code the check applies', async () => {
+        applyCodeErrors.length = 0;
+        render();
+
+        await userEvent.click(await screen.findByText('apply code'));
+
+        await waitFor(() => expect(payments.selectNewPlan).toHaveBeenCalled());
+        expect(applyCodeErrors).toEqual([]);
     });
 
     it('checks the selection without a code when the code is removed', async () => {

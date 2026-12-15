@@ -14,6 +14,7 @@ import {
     getAutoCoupon,
     getCodes,
     getAppliedOffer,
+    getFallbackCoupon,
     getSoonestEndingSubscription,
     getSubscriptionPlanTitle,
     getSubscriptionPlanTitles,
@@ -26,7 +27,7 @@ import {
 } from './helpers';
 import { isManagedExternally } from './helpers/external-management';
 import { getPlanIDs } from './helpers/plan-ids';
-import type { Subscription } from './interface';
+import type { Subscription, SubscriptionEstimation } from './interface';
 
 describe('getSubscriptionPlanTitle', () => {
     it('should return plan title and name for a paid user with subscription', () => {
@@ -594,6 +595,92 @@ describe('getAutoCoupon', () => {
                 getAutoCoupon({ planIDs: { [PLANS.VPN2024]: 1 }, cycle: CYCLE.YEARLY, currency, trial: true })
             ).toBeUndefined();
         });
+    });
+});
+
+describe('getFallbackCoupon', () => {
+    const refusedCheck = (
+        requestData: Partial<SubscriptionEstimation['requestData']> = {},
+        response: Partial<Pick<SubscriptionEstimation, 'Coupon' | 'Gift' | 'OfferName'>> = {}
+    ): Pick<SubscriptionEstimation, 'Coupon' | 'Gift' | 'OfferName' | 'requestData'> => ({
+        Coupon: null,
+        ...response,
+        requestData: {
+            Plans: { [PLANS.VPN2024]: 1 },
+            Cycle: CYCLE.YEARLY,
+            Currency: 'PLN',
+            Codes: [COUPON_CODES.VPN_INTRO_2025],
+            ...requestData,
+        },
+    });
+
+    it('falls back to VPNINTRO449349 when the coupon of a VPN Plus 12 months check is refused', () => {
+        expect(getFallbackCoupon(refusedCheck())).toBe(COUPON_CODES.VPNINTRO449349);
+    });
+
+    it('falls back to VPNINTRO449349 when the coupon of a VPN Plus 24 months check is refused', () => {
+        expect(getFallbackCoupon(refusedCheck({ Cycle: CYCLE.TWO_YEARS }))).toBe(COUPON_CODES.VPNINTRO449349);
+    });
+
+    it('falls back to VPNPASSINTRO2026 when the coupon of a VPN + Pass 12 months check is refused', () => {
+        expect(getFallbackCoupon(refusedCheck({ Plans: { [PLANS.VPN_PASS_BUNDLE]: 1 } }))).toBe(
+            COUPON_CODES.VPNPASSINTRO2026
+        );
+    });
+
+    it('falls back when an unknown code is refused', () => {
+        expect(getFallbackCoupon(refusedCheck({ Codes: ['NOSUCHCOUPON'] }))).toBe(COUPON_CODES.VPNINTRO449349);
+    });
+
+    it('keeps the result when the requested coupon applied', () => {
+        expect(
+            getFallbackCoupon(
+                refusedCheck(
+                    {},
+                    {
+                        Coupon: {
+                            Code: COUPON_CODES.VPN_INTRO_2025,
+                            Description: 'Intro',
+                            MaximumRedemptionsPerUser: 1,
+                        },
+                    }
+                )
+            )
+        ).toBeUndefined();
+    });
+
+    it('has no fallback for a monthly VPN Plus check, which has no default coupon', () => {
+        expect(getFallbackCoupon(refusedCheck({ Cycle: CYCLE.MONTHLY }))).toBeUndefined();
+    });
+
+    it('has no fallback for a plan without a default coupon', () => {
+        expect(getFallbackCoupon(refusedCheck({ Plans: { [PLANS.MAIL]: 1 } }))).toBeUndefined();
+    });
+
+    it('has no fallback for a trial check', () => {
+        expect(getFallbackCoupon(refusedCheck({ IsTrial: true }))).toBeUndefined();
+    });
+
+    it('has no fallback when an offer applied', () => {
+        expect(getFallbackCoupon(refusedCheck({ Offer: 'SUMMITDEAL' }, { OfferName: 'SUMMITDEAL' }))).toBeUndefined();
+    });
+
+    it('has no fallback when a gift code applied', () => {
+        expect(getFallbackCoupon(refusedCheck({}, { Gift: 500 }))).toBeUndefined();
+    });
+
+    it('has no fallback when no code was requested', () => {
+        expect(getFallbackCoupon(refusedCheck({ Codes: [] }))).toBeUndefined();
+    });
+
+    it('falls back to the default alone when a refused coupon was sent before it, as the backend then applies neither', () => {
+        expect(
+            getFallbackCoupon(refusedCheck({ Codes: [COUPON_CODES.VPN_INTRO_2025, COUPON_CODES.VPNINTRO449349] }))
+        ).toBe(COUPON_CODES.VPNINTRO449349);
+    });
+
+    it('has no fallback when the default coupon itself was refused, so it never checks it twice', () => {
+        expect(getFallbackCoupon(refusedCheck({ Codes: [COUPON_CODES.VPNINTRO449349] }))).toBeUndefined();
     });
 });
 
