@@ -567,6 +567,9 @@
       "New": [
         "Új"
       ],
+      "New chat": [
+        "Új csevegés"
+      ],
       "New document": [
         "Új dokumentum"
       ],
@@ -593,6 +596,9 @@
       ],
       "No sensitive data": [
         "Nincsenek érzékeny adatok"
+      ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
       ],
       "Not now": [
         "Most nem"
@@ -978,6 +984,9 @@
       "What do I get?": [
         "Mit tartalmaz?"
       ],
+      "Yes, it was me": [
+        "Igen, én voltam"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt",
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt"
@@ -1047,6 +1056,9 @@
       ],
       "Domains": [
         "Domain nevek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ],
       "Users": [
         "Felhasználók"
@@ -1207,6 +1219,9 @@
     "Bug category": {
       "Application problem": [
         "Probléma az alkalmazással"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -1421,6 +1436,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -3005,6 +3023,9 @@
       "Invalid URL": [
         "Érvénytelen URL cím"
       ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
+      ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
       ],
@@ -3698,6 +3719,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Alkalmazás"
+      ],
       "Contacts": [
         "Névjegyek"
       ],
@@ -3712,6 +3736,9 @@
       ],
       "Security Center": [
         "Biztonsági központ"
+      ],
+      "Time": [
+        "Idő"
       ],
       "Username": [
         "Felhasználónév"
@@ -4098,6 +4125,9 @@
         "${ groupCounts } csoport található",
         "${ groupCounts } csoport található"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licenc"
       ],
@@ -4127,6 +4157,10 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } címke található a Gmailben",
         "${ providerFoldersNumLocalized } címke található a Gmailben"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } a(z) ${ providerCalendars.length } naptárból",
@@ -4863,6 +4897,9 @@
       "Shared link not found": [
         "A megosztott hivatkozás nem található"
       ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
       "Signature check will be ignored": [
         "Az aláírás-ellenőrzés figyelmen kívül lesz hagyva"
       ],
@@ -5017,6 +5054,9 @@
       "Unfortunately, it appears that the file or some of its data cannot be decrypted.": [
         "Sajnos úgy tűnik, hogy a fájl vagy egyes adatai nem fejthetők vissza."
       ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
       "Unsaved changes": [
         "Nem mentett módosítások"
       ],
@@ -5058,6 +5098,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "A verziószám sikeresen másolva a vágólapra"
+      ],
+      "View request": [
+        "Kérelem megtekintése"
       ],
       "Visa Secure logo": [
         "Visa biztonsági logó"
@@ -5562,6 +5605,9 @@
       "Extended address": [
         "Bővebb cím"
       ],
+      "Extremely Satisfied": [
+        "Kiemelkedően Elégedett"
+      ],
       "File": [
         "Fájl"
       ],
@@ -6003,6 +6049,9 @@
       "Pay invoice": [
         "Számla kifizetése"
       ],
+      "Pay it": [
+        "Fizetés"
+      ],
       "Photos": [
         "Fényképek"
       ],
@@ -6155,6 +6204,18 @@
       "${ n } participant": [
         "${ n } résztvevő",
         "${ n } résztvevő"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
@@ -6818,6 +6879,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ],
       "Unlimited labels": [
         "Korlátlan számú címke"
@@ -7690,6 +7754,9 @@
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
       "MM/YY": [
         "HH/ÉÉ"
       ],
@@ -7712,6 +7779,9 @@
         "Az előfizetés megújul ${ renewPriceStr }, de bármikor lemondhatja."
       ],
       "Tax ${ rate }%": [
+        "${ rate }% adó"
+      ],
+      "Taxes ${ rate }%": [
         "${ rate }% adó"
       ],
       "terms and conditions": [
@@ -8103,6 +8173,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -9361,6 +9434,9 @@
       "Are you sure?": [
         "Biztos benne?"
       ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
       "Auto-deletion is active": [
         "Az automatikus törlés aktív"
       ],
@@ -9872,6 +9948,9 @@
       "Sign out": [
         "Kijelentkezés"
       ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
       "Simplify email distribution": [
         "Egyszerűsítse az e-mail terjesztést"
       ],
@@ -9889,6 +9968,9 @@
       ],
       "Sort files/folders": [
         "Fájlok és mappák rendezése"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
       ],
       "Start a new import": [
         "Új importálás indítása"
@@ -9968,6 +10050,9 @@
       "Verification failed": [
         "Az ellenőrzés sikertelen"
       ],
+      "Verify your password": [
+        "Jelszó megerősítése"
+      ],
       "Verifying your card...": [
         "Kártya ellenőrzése..."
       ],
@@ -10039,6 +10124,14 @@
       ],
       "Your shorter address is now ready": [
         "A rövidebb címe elkészült"
+      ]
+    },
+    "Title header for keys table": {
+      "Created": [
+        "Létrehozva"
+      ],
+      "Expires": [
+        "Lejár"
       ]
     },
     "Today icon tooltip in mini calendar": {

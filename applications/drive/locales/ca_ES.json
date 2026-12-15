@@ -876,7 +876,7 @@
         "Esborra de l'àlbum"
       ],
       "Remove from favorites": [
-        "Suprimeix dels favorits"
+        "Suprimeix dels preferits"
       ],
       "Remove gift code": [
         "Esborra el codi de regal"
@@ -2911,6 +2911,9 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Default display name vcard": {
@@ -3581,7 +3584,7 @@
         "No se n'han pogut obtenir els detalls. Torneu-ho a provar més tard."
       ],
       "Failed to get invitee keys": [
-        "No s'han pogut obtenir les claus del convidat"
+        "No s'han pogut obtenir les claus de la persona convidada"
       ],
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
@@ -7911,6 +7914,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
       ],
+      "Scrollable content": [
+        "Contingut desplaçable"
+      ],
       "Searchable": [
         "Cercable"
       ],
@@ -9577,7 +9583,7 @@
         "Personalitzeu la vostra signatura de correu electrònic amb logos, imatges, icones de xarxes socials, enllaços als detalls de contacte, etc."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu, per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
+        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Evita que ${ BRAND_NAME } o tercers accedeixin als missatges. Les úniques persones que poden llegir els missatges són el remitent i el destinatari previst."
@@ -10740,10 +10746,10 @@
     },
     "Payments.Saved payment method details": {
       "Apple Pay - card ending in ${ Last4 }": [
-        "Apple Pay - targeta acabada en ${ Last4 }"
+        "Apple Pay: targeta acabada en ${ Last4 }"
       ],
       "Bank transfer - ${ iban }": [
-        "Transferència bancària - ${ iban }"
+        "Transferència bancària: ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - targeta acabada en ${ Last4 }"

@@ -847,7 +847,7 @@
         "Перабудаваць індэкс"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -2947,6 +2947,9 @@
       ],
       "/user per month": [
         "/карыстальніка ў месяц"
+      ],
+      "for the first month": [
+        "за першы месяц"
       ]
     },
     "Default display name vcard": {
@@ -4207,6 +4210,9 @@
       "You must set a name": [
         "Вы павінны задаць назву"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
+      ],
       "You reached the maximum number of connected addresses": [
         "Вы дасягнулі абмежавання па колькасці падключаных адрасоў"
       ],
@@ -4772,6 +4778,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5310,6 +5319,12 @@
         "У Gmail знойдзена ${ providerFoldersNumLocalized } меткі",
         "У Gmail знойдзена ${ providerFoldersNumLocalized } метак",
         "У Gmail знойдзена ${ providerFoldersNumLocalized } метак"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } каляндар з ${ providerCalendars.length }",
@@ -6652,6 +6667,9 @@
       "Signature check will be ignored": [
         "Праверка подпісу была праігнаравана"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Некаторыя ўрады блакіруюць або абмяжоўваюць доступ да пэўных вэб-сайтаў. VPN дапамагае абысці цэнзуру, захоўваючы вашу актыўнасць і асобу ў таямніцы."
       ],
@@ -6855,6 +6873,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "У мэтах барацьбы са спамам і іншымі злоўжываннямі, нам неабходна пераканацца, што вы чалавек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it's still best to download files only from trusted sources. ": [
         "${ DRIVE_APP_NAME } можа сканіраваць вашы файлы з захаваннем прыватнасці і блакіраваць шкодныя файлы, каб дапамагчы абараніць вас. Аднак, лепш спампоўваць файлы толькі з надзейных крыніц. "
@@ -8042,6 +8063,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Жэнева"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ],
       "Searchable": [
         "Даступна для пошуку"
@@ -13835,6 +13859,9 @@
       "Change shared item settings": [
         "Змяніць налады абагуленага элемента"
       ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
       "Customize import to reduce the number of folders": [
         "Наладзьце імпартаванне, каб паменшыць колькасць папак"
       ],
@@ -13894,6 +13921,9 @@
       ],
       "Show side panel": [
         "Паказаць бакавую панэль"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Сістэмныя падпапкі будуць адлюстроўвацца ў якасці асобных папак у ${ MAIL_APP_NAME }"
