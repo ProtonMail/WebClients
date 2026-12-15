@@ -192,11 +192,29 @@ export const useSendVerifications = (
             await Promise.all(
                 recipientEmails.map(async (email) => {
                     if (isBYOESender && !hasOnlyInternalRecipients) {
-                        // Skip re-fetch and verifications if the sender address is BYOE and external recipients are involved, since send preferences
-                        // are overridden as the message is sent externally (see `getMaybeAlteredSendInfoForBYOE`).
-                        // We might miss some send pref updates as a result, but since encryption is ultimately disabled,
-                        // this should not be disruptive for the user.
-                        mapSendPrefs[email] = trustedMapSendInfo[email]?.sendPreferences;
+                        // Skip re-fetch and verifications if a BYOE sender and external recipients are involved.
+                        // We want to use the cached send preferences, which the lock icons reflect when all recipients use e2ee
+                        // (even though the message will fail to send because of that).
+                        // Otherwise, the lock icons are hidden (see `getMaybeAlteredSendInfoForBYOE`), so avoiding fetching
+                        // last-minute contact or key changes will not be disruptive for the user.
+                        const trustedSendPreferences = trustedMapSendInfo[email]?.sendPreferences;
+                        if (trustedSendPreferences) {
+                            // The MIME type is still derived again from the cached encryption preferences, since switching between plain text
+                            // and HTML in the composer does not update the cached one, and using the outdated type can cause data loss.
+                            const cachedEncryptionPrefs = await getEncryptionPreferences({
+                                email,
+                                lifetime: Infinity,
+                                contactEmailsMap: contactsMap,
+                            });
+                            const { mimeType } = getSendPreferences(cachedEncryptionPrefs, message.data);
+                            // Only the MIME type is taken, to prevent last-minute encryption pref changes from removing e2ee for a
+                            // recipient (causing the message to go out unencrypted, contradicting the original locks).
+                            // If the PGP scheme changed meanwhile via e.g. a sign preference change in a contact, the MIME type might
+                            // not fit it: sending then fails when building the packages, which is preferable to sending outdated content.
+                            mapSendPrefs[email] = { ...trustedSendPreferences, mimeType };
+                        } else {
+                            mapSendPrefs[email] = undefined;
+                        }
                     } else {
                         let sendPreferences;
                         // We need to retrieve the most recent encryption preferences (thus bypassing & updating the cache), to avoid missing any of the latest legitimate changes
