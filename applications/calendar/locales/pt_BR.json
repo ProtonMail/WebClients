@@ -3041,6 +3041,9 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ],
+      "for the first month": [
+        "pelo primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -6667,8 +6670,8 @@
         "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
-        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+        "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
+        "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "Um novo início de sessão na sua conta da ${ BRAND_NAME } precisa da sua aprovação."
@@ -7472,6 +7475,9 @@
       ],
       "Let our AI help with this request": [
         "Deixe nossa IA ajudar com esta solicitação"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "label": {
@@ -7749,7 +7755,7 @@
         "Acesso à API com um crédito ${ credit } ao mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
@@ -7758,13 +7764,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -7773,13 +7779,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -7798,13 +7804,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ]
     },
     "Mail import summary": {
@@ -11620,7 +11626,7 @@
         "Preferências salvas"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Undo in progress": [
         "Desfazer em andamento"
@@ -12987,7 +12993,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {

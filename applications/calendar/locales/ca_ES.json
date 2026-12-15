@@ -3041,6 +3041,9 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4166,7 +4169,7 @@
         "La vostra connexió de Zoom ha caducat. Torneu a connectar-vos per continuar."
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
-        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
+        "Necessiteu una adreça de ${ BRAND_NAME } per a importar el correu electrònic, els calendaris i els contactes."
       ]
     },
     "error": {
@@ -6350,7 +6353,7 @@
         "Utilitzem 3-D Secure per protegir els vostres pagaments."
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per continuar."
+        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per a completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per a continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Us redireccionarem a PayPal en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu bloquejadors emergents, inhabiliteu-los per continuar."
@@ -7472,6 +7475,9 @@
       ],
       "Let our AI help with this request": [
         "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Scrollable content": [
+        "Contingut desplaçable"
       ]
     },
     "label": {
@@ -8197,10 +8203,10 @@
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -9864,7 +9870,7 @@
         "Aviat se us redirigirà a PayPal per verificar el vostre pagament."
       ],
       "You will soon be redirected to verify your payment.": [
-        "Aviat se us redirigirà per verificar el vostre pagament."
+        "Aviat se us redirigirà per a verificar el pagament."
       ],
       "Your payment is still being processed": [
         "Encara s'està processant el pagament."
@@ -9963,10 +9969,10 @@
     },
     "Payments.Saved payment method details": {
       "Apple Pay - card ending in ${ Last4 }": [
-        "Apple Pay - targeta acabada en ${ Last4 }"
+        "Apple Pay: targeta acabada en ${ Last4 }"
       ],
       "Bank transfer - ${ iban }": [
-        "Transferència bancària - ${ iban }"
+        "Transferència bancària: ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - targeta acabada en ${ Last4 }"

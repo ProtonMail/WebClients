@@ -1622,6 +1622,9 @@
       ],
       "Website access problem": [
         "Probleem met toegang tot website"
+      ],
+      "Admin Console problem": [
+        "Probleem met de beheerconsole"
       ]
     },
     "Button": {
@@ -4580,7 +4583,7 @@
         "Deze browser ondersteunt geen beveiligingssleutels. Probeer een andere browser."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere aanmeldmethode."
+        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere inlogmethode."
       ]
     },
     "fido2: Info": {
@@ -6681,7 +6684,7 @@
         "Onbekende app"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Schrijfassistent-plekken worden niet langer verkocht."
+        "Plekken voor de schrijfassistent worden niet langer verkocht."
       ],
       "You have an open invoice ${ payInvoiceLink }": [
         "U heeft een openstaande factuur ${ payInvoiceLink }"
@@ -11062,10 +11065,10 @@
         "Uw abonnement was gekocht met een iOS-app. Om wijzigingen te maken of uw betaalgegevens bij te werken, moet u naar de Apple App Store gaan."
       ],
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "Voor de Apple App Store: meld u aan bij uw Apple App Store-account en selecteer vervolgens ${ subscriptions }."
+        "Voor de Apple App Store: log in bij uw Apple App Store-account en selecteer vervolgens ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "Voor Google Play: meld u aan bij uw Play Store-account en druk vervolgens op ${ subscriptions }."
+        "Voor Google Play: log in bij uw Play Store-account en druk vervolgens op ${ subscriptions }."
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
         "Beheer uw abonnementen in Google Play en de Apple App Store"

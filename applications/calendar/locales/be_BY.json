@@ -720,7 +720,7 @@
         "Паўторна падпісаць"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -3081,6 +3081,9 @@
       ],
       "/user per month": [
         "/карыстальніка ў месяц"
+      ],
+      "for the first month": [
+        "за першы месяц"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4236,6 +4239,9 @@
       ],
       "Meeting not created. Try again.": [
         "Сустрэча не створана. Паўтарыце спробу."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
       ]
     },
     "error": {
@@ -4866,6 +4872,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6824,6 +6833,18 @@
       ],
       "Unknown app": [
         "Невядомая праграма"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ]
     },
     "info": {
@@ -7603,6 +7624,9 @@
       ],
       "Let our AI help with this request": [
         "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ]
     },
     "label": {
@@ -13063,6 +13087,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ]
     },
     "tooltip": {
