@@ -22,12 +22,11 @@ export const usePostQuantumOptInAvailability = () => {
     const dispatch = useDispatch();
     const [user] = useUser();
     const [userSettings] = useUserSettings();
-    const [loading, withLoading] = useLoading();
+    const hasOptedIn = !!userSettings?.Flags?.SupportPgpV6Keys;
     const isSelfAndPrivateUser = user.isSelf && user.isPrivate;
+    const [loading, withLoading] = useLoading(!hasOptedIn && isSelfAndPrivateUser);
     // Unavailable until checked, so the opt-in is never offered before the checks pass
     const [hasIncompatibleState, setHasIncompatibleState] = useState(true);
-
-    const hasOptedIn = !!userSettings?.Flags?.SupportPgpV6Keys;
 
     useEffect(() => {
         if (hasOptedIn || !isSelfAndPrivateUser) {

@@ -11,6 +11,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
+import useSearchParamsEffect from '@proton/components/hooks/useSearchParamsEffect';
 import { IcLink } from '@proton/icons/icons/IcLink';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 
@@ -25,6 +26,21 @@ const PostQuantumKeysOptInSection = () => {
     const { createNotification } = useNotifications();
     const [userKeys = [], loadingUserKeys] = useUserKeys();
     const [addresses = [], loadingAddressesKeys] = useAddressesKeys();
+
+    // Opens the opt-in from a link, e.g. Mail's spotlight
+    useSearchParamsEffect(
+        (params) => {
+            if (loading || params.get('action') !== 'enable-post-quantum-protection') {
+                return;
+            }
+            if (canOptIn) {
+                showOptInModal({});
+            }
+            params.delete('action');
+            return params;
+        },
+        [loading, canOptIn]
+    );
 
     if (loading || loadingUserKeys || loadingAddressesKeys) {
         return <Loader />;

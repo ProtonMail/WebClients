@@ -14,7 +14,7 @@ import useFeature from '@proton/features/useFeature';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { selectComposersCount } from '@proton/mail-composer/store/composers/composerSelectors';
 import { usePostQuantumOptInAvailability } from '@proton/settings/containers/keys/PostQuantumKeysOptInSection/usePostQuantumOptInAvailability';
-import { SECOND } from '@proton/shared/lib/constants';
+import { APPS, SECOND } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
@@ -67,7 +67,7 @@ const usePostQuantumSpotlight = () => {
         },
         onEnable: () => {
             closeForGood();
-            goToSettings('/encryption-keys#pqc-optin');
+            goToSettings('/encryption-keys?action=enable-post-quantum-protection#pqc-optin', APPS.PROTONMAIL, true);
         },
     };
 };

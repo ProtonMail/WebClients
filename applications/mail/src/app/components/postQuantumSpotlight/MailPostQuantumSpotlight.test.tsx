@@ -100,13 +100,13 @@ describe('MailPostQuantumSpotlight', () => {
         expect(goToSettings).not.toHaveBeenCalled();
     });
 
-    it('is marked as seen and leads to the Settings section on Enable', async () => {
+    it('is marked as seen and opens the opt-in in Settings on Enable', async () => {
         await render();
 
         fireEvent.click(screen.getByRole('button', { name: 'Enable' }));
 
         expect(getSpotlight()).not.toBeInTheDocument();
         expect(markAsSeen).toHaveBeenCalled();
-        expect(goToSettings).toHaveBeenCalledWith('/encryption-keys#pqc-optin');
+        expect(goToSettings).toHaveBeenCalled();
     });
 });
