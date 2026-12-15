@@ -2,6 +2,10 @@
 // rules are imported as a raw string and injected there instead of into the document. Proton's
 // custom properties still inherit across the shadow boundary, so they resolve as usual.
 
+// Shared by the picker and its category headers so they read as one surface. More opaque than Meet's
+// menus, so emojis scrolling under a header label show only as a dimmed hint.
+$picker-background: color-mix(in srgb, var(--background-norm) 90%, transparent);
+
 // emoji-mart applies this to both the host and the picker body.
 :host {
 	--border-radius: 2rem;
@@ -17,23 +21,36 @@
 	--color-b: var(--text-weak);
 	--color-c: var(--text-hint);
 
-	border: 1px solid var(--border-norm);
+	border: 1px solid var(--border-card);
 	color: var(--text-norm);
-	background-color: var(--background-norm);
+	background-color: $picker-background;
+	backdrop-filter: blur(24px);
 
 	// Keeps the emoji grid from bleeding past the rounded corners.
 	overflow: hidden;
 }
 
-// Category headers, e.g. "Frequently used".
-.sticky {
-	color: var(--text-hint);
-	background-color: var(--background-norm);
+// Lets the category headers size themselves to the scroll area in `cqi`.
+.scroll {
+	container-type: inline-size;
 }
 
-// emoji-mart draws the thumb's padding in the picker background color.
+// Category headers, e.g. "Frequently used". emoji-mart insets them by the scroll area's start padding
+// and sizes them to the emoji grid, so they are stretched edge to edge with the label kept in place.
+.sticky {
+	margin-inline-start: calc(-1 * var(--padding));
+	padding-inline-start: calc(var(--padding) + var(--padding-small));
+	inline-size: calc(100cqi + var(--padding));
+	color: var(--text-hint);
+	background-color: $picker-background;
+	backdrop-filter: blur(24px);
+}
+
+// emoji-mart draws the thumb's padding as a border. Keep it transparent and clip the fill to the
+// padding box so the blurred background shows around the thumb.
 .scroll::-webkit-scrollbar-thumb {
-	border-color: var(--background-norm);
+	border-color: transparent;
+	background-clip: padding-box;
 }
 
 // Category icons above the emoji grid. Their resting and hover colors come from the palette above.
@@ -60,7 +77,7 @@
 	}
 
 	input[type='search'] {
-		border: 1px solid var(--border-norm);
+		border: 1px solid var(--border-card);
 		border-radius: 9999px;
 		color: var(--text-norm);
 		background-color: transparent;
