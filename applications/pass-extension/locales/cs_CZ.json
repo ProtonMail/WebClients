@@ -661,6 +661,9 @@
       "Set access level": [
         "Nastavit úroveň přístupu"
       ],
+      "Set expiration time": [
+        "Nastavit čas vypršení platnosti"
+      ],
       "Set extra password": [
         "Nastavte dodatečné heslo"
       ],
@@ -2158,9 +2161,6 @@
       ],
       "Expires in": [
         "Vyprší za"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Vyprší za ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "Vyprší ${ formattedDate }"
@@ -4227,6 +4227,9 @@
       "Tier/Status": [
         "Úroveň/stav"
       ],
+      "Time": [
+        "Čas"
+      ],
       "Title": [
         "Název"
       ],
@@ -4910,6 +4913,46 @@
         "Světlý"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } h",
+        "${ hours } h",
+        "${ hours } h",
+        "${ hours } h"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 h",
+        "${ hoursInt }.5 h",
+        "${ hoursInt }.5 h",
+        "${ hoursInt }.5 h"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min",
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } hodina",
+        "${ hours } hodiny",
+        "${ hours } hodin",
+        "${ hours } hodin"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 hodiny",
+        "${ hoursInt }.5 hodiny",
+        "${ hoursInt }.5 hodiny",
+        "${ hoursInt }.5 hodiny"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuta",
+        "${ minutes } minuty",
+        "${ minutes } minut",
+        "${ minutes } minut"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } adresy"
@@ -5087,9 +5130,6 @@
       ],
       "Email": [
         "E-mail"
-      ],
-      "Enable offline mode": [
-        "Aktivovat offline režim"
       ],
       "Encrypted import": [
         "Šifrovaný import"
@@ -5357,9 +5397,6 @@
       ],
       "Select the default domain for aliases": [
         "Vyberte výchozí doménu pro aliasy"
-      ],
-      "Set access level": [
-        "Nastavit úroveň přístupu"
       ],
       "Set extra password": [
         "Nastavte dodatečné heslo"

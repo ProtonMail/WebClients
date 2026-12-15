@@ -658,6 +658,9 @@
       "Set access level": [
         "წვდომის დონის დაყენება"
       ],
+      "Set expiration time": [
+        "ვადის დაყენება"
+      ],
       "Set extra password": [
         "დამატებითი პაროლის დაყენება"
       ],
@@ -2065,9 +2068,6 @@
       ],
       "Expires in": [
         "ვადა"
-      ],
-      "Expires in ${ remainingTime }": [
-        "ვადა ${ remainingTime }"
       ],
       "Expires on ${ formattedDate }": [
         "ვადა იწურება ${ formattedDate }"
@@ -4059,6 +4059,9 @@
       "Tier/Status": [
         "დონე/სტატუსი"
       ],
+      "Time": [
+        "დრო"
+      ],
       "Title": [
         "სათაური"
       ],
@@ -4720,6 +4723,34 @@
         "ღია"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } საათი",
+        "${ hours } საათი"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 სთ",
+        "${ hoursInt }.5 სთ"
+      ],
+      "${ minutes } min": [
+        "${ minutes } წთ",
+        "${ minutes } წთ"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } საათი",
+        "${ hours } საათი"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 საათი",
+        "${ hoursInt }.5 საათი"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } წუთი",
+        "${ minutes } წუთი"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } მისამართი"
@@ -5135,9 +5166,6 @@
       ],
       "Select the default domain for aliases": [
         "აირჩიეთ ნაგულისხმევი დომენი ფსევდონიმებისთვის"
-      ],
-      "Set access level": [
-        "წვდომის დონის დაყენება"
       ],
       "Set extra password": [
         "დამატებითი პაროლის დაყენება"

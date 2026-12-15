@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activare ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Activare mod local"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Activare acest alias pentru a primi mesajele trimise către acesta"
       ],
@@ -631,6 +628,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Eliminare toate legăturile web expirate (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Eliminare dată de expirare"
+      ],
       "Remove link": [
         "Eliminare legătură web"
       ],
@@ -697,6 +697,9 @@
       "Saving passkey...": [
         "Se salvează cheia de acces..."
       ],
+      "Scan QR code from the current page": [
+        "Scanați codul QR de pe pagina curentă"
+      ],
       "Section name": [
         "Nume secțiune"
       ],
@@ -718,8 +721,17 @@
       "Set access level": [
         "Setare nivel de acces"
       ],
+      "Set expiration": [
+        "Setare expirare"
+      ],
+      "Set expiration time": [
+        "Setare timp expirare"
+      ],
       "Set extra password": [
         "Setare parolă suplimentară"
+      ],
+      "Set up offline access": [
+        "Setare acces local"
       ],
       "Setup 2FA": [
         "Setare A2F"
@@ -750,6 +762,9 @@
       ],
       "Show more": [
         "Afișare mai mult"
+      ],
+      "Show passwords": [
+        "Afișare parole"
       ],
       "Sign back in": [
         "Reconectare"
@@ -1181,6 +1196,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Nu s-au putut prelua invitațiile utilizatorului pentru seiful „${ vaultName }”."
       ],
+      "Could not scan this page.": [
+        "Această pagină nu a putut fi scanată."
+      ],
       "Could not validate addresses at the moment.": [
         "Adresele nu s-au putut valida momentan."
       ],
@@ -1373,6 +1391,9 @@
       ],
       "Failed to update folder": [
         "Nu s-a reușit actualizarea folderului."
+      ],
+      "Failed to update members' access expiration.": [
+        "Actualizarea datei de expirare a accesului membrilor a eșuat."
       ],
       "Failed to update monitoring settings": [
         "Actualizarea setărilor de monitorizare a eșuat."
@@ -1969,9 +1990,6 @@
       "${ grantsByShareId.size } selected": [
         "Selectate: ${ grantsByShareId.size }"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Acest lucru nu îi împiedică pe spectatori să obțină parolele prin alte mijloace."
-      ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } din ${ total } (${ percentage }%)"
       ],
@@ -2073,6 +2091,9 @@
       "2FA code copied to clipboard": [
         "Codul de A2F s-a copiat în memorie."
       ],
+      "2FA secret key added.": [
+        "Cheia secretă de A2F a fost adăugată."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "Aveți 7 zile de încercare gratuită a funcțiilor premium. Valabil doar pentru prima săptămână de utilizare a ${ BRAND_NAME }."
       ],
@@ -2084,6 +2105,12 @@
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
         "Va fi salvată o cheie de acces pentru „${ username }” și va fi disponibilă pe dispozitivele pe care este instalat ${ PASS_APP_NAME }."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Un utilizator care are cunoștințe tehnice le-ar putea totuși extrage de pe dispozitivul său, așa că schimbați parolele atunci când eliminați accesul."
+      ],
+      "Access expires in ${ remaining }": [
+        "Accesul expiră peste ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Acces confirmat."
@@ -2114,9 +2141,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Codurile de acces, utilizate împreună cu ${ passCliLink }, vă permit să automatizați CI/CD sau să acordați agentului de inteligență artificială acces limitat la ceea ce are nevoie pentru a-și executa sarcina."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Accesați ${ PASS_SHORT_APP_NAME } dacă pierdeți conexiunea la internet sau dacă serverele ${ BRAND_NAME } nu sunt accesibile."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accesați parolele din mers cu aplicațiile mobile."
@@ -2466,8 +2490,8 @@
       "Expires in": [
         "Expiră peste"
       ],
-      "Expires in ${ remainingTime }": [
-        "Expiră peste ${ remainingTime }"
+      "Expires in ${ remaining }": [
+        "Expiră peste ${ remaining }"
       ],
       "Expires on ${ formattedDate }": [
         "Expiră la data de ${ formattedDate }"
@@ -2557,9 +2581,6 @@
       "Import the CSV file below.": [
         "Importați mai jos fișierul CSV."
       ],
-      "Important:": [
-        "Important:"
-      ],
       "Imported on ${ date }": [
         "Importat la ${ date }"
       ],
@@ -2631,6 +2652,9 @@
       "Item successfully unpinned": [
         "Fixarea elementului s-a anulat."
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Păstrați accesul la datele personale din ${ PASS_SHORT_APP_NAME } când nu aveți conexiune sau când serverele ${ BRAND_NAME } nu pot fi accesate."
+      ],
       "Latest breach on ${ formattedDate }": [
         "Ultima breșă: ${ formattedDate }"
       ],
@@ -2672,6 +2696,12 @@
       ],
       "Medium Priority": [
         "Prioritate medie"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Membrii vor pierde accesul la data de ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Expirarea accesului membrilor a fost actualizată"
       ],
       "Monitoring settings successfully updated": [
         "Setările monitorizării s-au actualizat,"
@@ -2775,6 +2805,9 @@
         "Se vor muta doar ${ count } articole. Articolele din foldere nu vor fi mutate.",
         "Se vor muta doar ${ count } de articole. Articolele din foldere nu vor fi mutate."
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Se aplică doar membrilor care nu sunt administratori. Administratorii își păstrează accesul pe termen nelimitat."
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Sunt afișate doar codurile de acces care au expirat în ultimele 30 de zile. Cele mai vechi sunt șterse automat."
       ],
@@ -2816,6 +2849,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Blocarea cu parolă s-a înregistrat. Folosiți-o pentru a debloca ${ PASS_APP_NAME }."
+      ],
+      "Passwords hidden": [
+        "Parole ascunse"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Parolele mai vechi de ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } săptămână sunt șterse automat din istoric.",
@@ -3107,6 +3143,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Pur și simplu utilizați ${ emailBold } data viitoare când aveți nevoie de un alias: va fi creat ${ automaticallyBold } prima dată când primește un mesaj. Pentru a avea un control mai precis, puteți defini și ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Unii membri au o dată de expirare a accesului"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Pentru pornirea ${ PASS_APP_NAME } în mod local, va fi necesară parola ${ BRAND_NAME }."
       ],
@@ -3214,6 +3253,9 @@
       "This mailbox will use your previous email.": [
         "Acest cont va folosi adresa anterioară de e-mail."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Aceasta se aplică doar cu drept de vizualizare, editorii și administratorii pot vedea întotdeauna parolele."
+      ],
       "This operation is irreversible.": [
         "Această operație nu este reversibilă."
       ],
@@ -3313,6 +3355,11 @@
       "Update login": [
         "Actualizare autentificare"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Membri actualizați: ${ updated } din ${ payload.targetCount }",
+        "Membri actualizați: ${ updated } din ${ payload.targetCount }",
+        "Membri actualizați: ${ updated } din ${ payload.targetCount }"
+      ],
       "Updated item": [
         "Articol actualizat."
       ],
@@ -3375,11 +3422,8 @@
       "Viewer": [
         "Utilizator"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Utilizatorii cu drept de vizualizare pot în continuare să completeze automat parolele, dar nu le vor vedea în ${ PASS_APP_NAME }. Acest lucru descurajează vizualizarea ocazională și reduce riscul unei dezvăluiri accidentale."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Utilizatorii cu drept de vizualizare pot folosi în continuare completarea automată. Editorii și administratorii văd întotdeauna parolele."
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Ce cu drept de vizualizare pot folosi în continuare completarea automată. Cu toate acestea, ei nu pot vedea sau copia parolele."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Există probleme la sincronizarea datelor cu stocarea locală. Asigurați-vă că aveți suficient spațiu pe disc pentru ca ${ PASS_SHORT_APP_NAME } să funcționeze fără probleme."
@@ -3407,6 +3451,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Când trimiteți un mesaj de pe acest alias, acesta va afișa ${ emailSender } ca expeditor."
       ],
+      "When should members lose access?": [
+        "Când ar trebui ca membrii să-și piardă accesul?"
+      ],
       "You are about to create:": [
         "Sunteți pe cale să creați:"
       ],
@@ -3425,8 +3472,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Acum vă puteți folosi parola secundară pentru a accesa ${ PASS_SHORT_APP_NAME } în mod deconectat."
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Puteți activa oricând accesul local în setările din ${ BRAND_NAME } Pass"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Puteți seta accesul local oricând în setările din ${ PASS_APP_NAME }."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Nu se poate modifica adresa reală pentru acest alias."
@@ -3512,6 +3559,9 @@
       ],
       "Your ${ PASS_APP_NAME } session is locked": [
         "Sesiunea ${ PASS_APP_NAME } este blocată."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Accesul va fi eliminat la data de ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Contul este restricționat deoarece organizația a impus autentificarea cu doi factori. Activați autentificarea cu doi factori în setările contului sau contactați administratorul."
@@ -3688,6 +3738,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "Accesul expiră"
+      ],
+      "Access settings": [
+        "Setări acces"
       ],
       "Access tokens": [
         "Coduri de acces"
@@ -3911,6 +3967,9 @@
       "Custom": [
         "Personalizat"
       ],
+      "Custom date…": [
+        "Dată personalizată…"
+      ],
       "Custom expiration (minutes)": [
         "Expirare personalizată (minute)"
       ],
@@ -4124,6 +4183,15 @@
       "Imported on : ": [
         "Importat la data: "
       ],
+      "In 1 day": [
+        "Peste o zi"
+      ],
+      "In 1 month": [
+        "Peste o lună"
+      ],
+      "In 1 week": [
+        "Peste o săptămână"
+      ],
       "In the past week": [
         "În ultima săptămână"
       ],
@@ -4273,6 +4341,9 @@
       ],
       "Middle name": [
         "Nume mijlociu"
+      ],
+      "Mixed": [
+        "Mixt"
       ],
       "Modified": [
         "Modificat"
@@ -4502,6 +4573,9 @@
       "Save passkeys": [
         "Salvare chei de acces"
       ],
+      "Scrollable content": [
+        "Conținut derulabil"
+      ],
       "Second password": [
         "Parola secundară"
       ],
@@ -4522,6 +4596,9 @@
       ],
       "Seed Phrase": [
         "Fraza de bază"
+      ],
+      "Select a date": [
+        "Selectați o dată"
       ],
       "Select a domain": [
         "Selectare domeniu"
@@ -4642,6 +4719,9 @@
       ],
       "Tier/Status": [
         "Rang/Stare"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Title": [
         "Titlu"
@@ -5368,6 +5448,40 @@
         "Albă"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } h",
+        "${ hours } h",
+        "${ hours } h"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } oră",
+        "${ hours } ore",
+        "${ hours } de ore"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 ore",
+        "${ hoursInt },5 ore",
+        "${ hoursInt },5 de ore"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minut",
+        "${ minutes } minute",
+        "${ minutes } de minute"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } adrese"
@@ -5380,6 +5494,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Expirare acces"
       ],
       "Access tokens are not included in your plan": [
         "Tokenurile de acces nu sunt incluse în planul actual"
@@ -5566,9 +5683,6 @@
       "Email": [
         "E-mail"
       ],
-      "Enable offline mode": [
-        "Activare mod local"
-      ],
       "Encrypted import": [
         "Importare criptată"
       ],
@@ -5640,9 +5754,6 @@
       ],
       "Hide my email": [
         "Ascundere adresă e-mail"
-      ],
-      "Hide passwords from viewers?": [
-        "Ascundeți parolele pentru spectatori?"
       ],
       "Hide-my-email aliases": [
         "Aliasuri hide-my-email"
@@ -5913,8 +6024,8 @@
       "Select your password manager": [
         "Selectați managerul de parole"
       ],
-      "Set access level": [
-        "Setare nivel de acces"
+      "Set expiration time": [
+        "Setare timp de expirare"
       ],
       "Set extra password": [
         "Setare parolă suplimentară"
@@ -5924,6 +6035,9 @@
       ],
       "Set up 2FA for more security": [
         "Setați A2F pentru mai multă securitate"
+      ],
+      "Set up offline access": [
+        "Setare acces local"
       ],
       "Settings": [
         "Setări"
@@ -6340,6 +6454,9 @@
       "No password manager selected": [
         "Nu a fost selectat niciun manager de parole."
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Nu s-a găsit un cop QR. Asigurați-vă că este vizibil pe pagină și reîncercați."
+      ],
       "No results": [
         "Nu sunt rezultate"
       ],
@@ -6405,6 +6522,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Articolul este partajat. Dacă îl mutați în alt seif, ceilalți utilizatori nu-l vor mai putea accesa."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Acest cod QR nu este un cod de A2F. Deschideți pagina de setare A2F cu codul QR și reîncercați."
       ],
       "Title is required": [
         "Titlul este obligatoriu."

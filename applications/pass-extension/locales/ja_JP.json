@@ -352,9 +352,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } を有効にする"
       ],
-      "Enable offline mode": [
-        "オフラインモードを有効にする"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "エイリアスを有効にして、このエイリアスに送信されたメールを受信する"
       ],
@@ -672,6 +669,9 @@
       ],
       "Set access level": [
         "アクセスレベルの設定"
+      ],
+      "Set expiration time": [
+        "有効期限を設定"
       ],
       "Set extra password": [
         "追加のパスワードを設定する"
@@ -1778,9 +1778,6 @@
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "アクセストークンは${ passCliLink }と併用することで、CI/CDを自動化したり、AIエージェントに業務の実行に必要なスコープ付きアクセス権を付与したりできます。"
       ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "インターネットに接続できない場合や、${ BRAND_NAME } のサーバーに接続できない場合でも、${ PASS_SHORT_APP_NAME } のデータにアクセスできます。"
-      ],
       "Access your passwords on the go with our mobile apps.": [
         "モバイルアプリで外出先からパスワードにアクセス。"
       ],
@@ -2110,9 +2107,6 @@
       ],
       "Expires in": [
         "有効期限"
-      ],
-      "Expires in ${ remainingTime }": [
-        "${ remainingTime } で期限が切れます"
       ],
       "Expires on ${ formattedDate }": [
         "${ formattedDate }に有効期限切れ"
@@ -2962,9 +2956,6 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "セカンドパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました"
-      ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "${ BRAND_NAME } Passの設定で、いつでもオフラインモードを有効にできます"
       ],
       "You cannot change the mailboxes for this alias.": [
         "このエイリアスのメールボックスを変更することはできません。"
@@ -3990,6 +3981,9 @@
       "Save passkeys": [
         "パスキーを保存する"
       ],
+      "Scrollable content": [
+        "スクロール可能なコンテンツ"
+      ],
       "Second password": [
         "セカンドパスワード"
       ],
@@ -4127,6 +4121,9 @@
       ],
       "Tier/Status": [
         "階級/ステータス"
+      ],
+      "Time": [
+        "時間"
       ],
       "Title": [
         "タイトル"
@@ -4787,6 +4784,28 @@
         "ライト"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } 時間"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 時間"
+      ],
+      "${ minutes } min": [
+        "${ minutes } 分"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } 時間"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 時間"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } 分"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } アドレス"
@@ -5219,9 +5238,6 @@
       ],
       "Select the default domain for aliases": [
         "エイリアスの既定のドメインを選択してください"
-      ],
-      "Set access level": [
-        "アクセスレベルの設定"
       ],
       "Set extra password": [
         "追加のパスワードを設定する"

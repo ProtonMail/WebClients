@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activa ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Activar el modo sin conexión"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Activar este alias para recibir correos enviados al mismo"
       ],
@@ -697,6 +694,9 @@
       "Saving passkey...": [
         "Guardando la clave de acceso..."
       ],
+      "Scan QR code from the current page": [
+        "Escanear el código QR de la página actual"
+      ],
       "Section name": [
         "Nombre de la sección"
       ],
@@ -717,6 +717,9 @@
       ],
       "Set access level": [
         "Configurar el nivel de acceso"
+      ],
+      "Set expiration time": [
+        "Establecer el tiempo de expiración"
       ],
       "Set extra password": [
         "Configurar la contraseña adicional"
@@ -1173,6 +1176,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "No se han podido recuperar las invitaciones de usuario para la caja fuerte «${ vaultName }»."
+      ],
+      "Could not scan this page.": [
+        "No se ha podido escanear esta página."
       ],
       "Could not validate addresses at the moment.": [
         "No se han podido validar las direcciones por el momento."
@@ -1948,9 +1954,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } seleccionados"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Esto no impide que los visualizadores obtengan las contraseñas por otros medios."
-      ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } de ${ total } (${ percentage }%)"
       ],
@@ -2045,6 +2048,9 @@
       "2FA code copied to clipboard": [
         "Se ha copiado el código 2FA al portapapeles"
       ],
+      "2FA secret key added.": [
+        "Se ha añadido la clave secreta de 2FA."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "Prueba gratis las funciones premium durante 7 días, solo durante tu primera semana en ${ BRAND_NAME }."
       ],
@@ -2086,9 +2092,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Los tokens de acceso, que se usan junto con ${ passCliLink }, te permiten automatizar la CI/CD o darle a tu agente de IA un acceso acotado a lo que necesita para ejecutar sus tareas."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Activa el modo sin conexión para acceder a tus datos de ${ PASS_SHORT_APP_NAME } si pierdes la conexión a internet o si no se puede establecer contacto con los servidores de ${ BRAND_NAME }."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accede a tus contraseñas sobre la marcha con nuestras aplicaciones móviles."
@@ -2438,9 +2441,6 @@
       "Expires in": [
         "Expira en"
       ],
-      "Expires in ${ remainingTime }": [
-        "Expira en ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Caduca el ${ formattedDate }"
       ],
@@ -2526,9 +2526,6 @@
       ],
       "Import the CSV file below.": [
         "Importa el archivo CSV a continuación."
-      ],
-      "Important:": [
-        "Importante:"
       ],
       "Imported on ${ date }": [
         "Importado el ${ date }"
@@ -3338,12 +3335,6 @@
       "Viewer": [
         "Lector"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Los visualizadores aún podrán rellenar automáticamente las contraseñas, pero no las verán en ${ PASS_APP_NAME }. Esto desalienta la visualización casual y reduce el riesgo de divulgación accidental."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Los visualizadores aún pueden rellenar automáticamente. Los editores y administradores siempre ven las contraseñas."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Estamos teniendo problemas en sincronizar los datos a tu almacenamiento local. Asegúrate de tener suficiente espacio en el disco para que ${ PASS_SHORT_APP_NAME } funcione correctamente."
       ],
@@ -3386,9 +3377,6 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ya puedes usar tu segunda contraseña para acceder a ${ PASS_SHORT_APP_NAME } en modo local"
-      ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Puedes activar el modo sin conexión en cualquier momento en los ajustes de ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "No puedes cambiar los buzones para este alias."
@@ -4448,6 +4436,9 @@
       "Save passkeys": [
         "Guardar las claves de acceso"
       ],
+      "Scrollable content": [
+        "Contenido desplegable"
+      ],
       "Second password": [
         "Segunda contraseña"
       ],
@@ -4588,6 +4579,9 @@
       ],
       "Tier/Status": [
         "Nivel/Estado"
+      ],
+      "Time": [
+        "Fecha"
       ],
       "Title": [
         "Título"
@@ -5309,6 +5303,34 @@
         "Claro"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } h",
+        "${ hours } h"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 h",
+        "${ hoursInt },5 h"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } hora",
+        "${ hours } horas"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 horas",
+        "${ hoursInt },5 horas"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuto",
+        "${ minutes } minutos"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "Direcciones de ${ BRAND_NAME }"
@@ -5506,9 +5528,6 @@
       "Email": [
         "Correo electrónico"
       ],
-      "Enable offline mode": [
-        "Activar el modo sin conexión"
-      ],
       "Encrypted import": [
         "Importación cifrada"
       ],
@@ -5580,9 +5599,6 @@
       ],
       "Hide my email": [
         "Ocultar mi correo electrónico"
-      ],
-      "Hide passwords from viewers?": [
-        "¿Ocultar las contraseñas a los visualizadores?"
       ],
       "Hide-my-email aliases": [
         "Alias de hide-my-email"
@@ -5848,9 +5864,6 @@
       ],
       "Select your password manager": [
         "Selecciona tu gestor de contraseñas"
-      ],
-      "Set access level": [
-        "Configurar el nivel de acceso"
       ],
       "Set extra password": [
         "Configurar la contraseña adicional"
@@ -6265,6 +6278,9 @@
       "No password manager selected": [
         "No has seleccionado ningún gestor de contraseñas."
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "No se ha encontrado ningún código QR. Asegúrate de que esté visible en la página e inténtalo de nuevo."
+      ],
       "No results": [
         "Sin resultados"
       ],
@@ -6330,6 +6346,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Este elemento está compartido actualmente. Si lo mueves a otra caja fuerte, se eliminará el acceso para todos los demás usuarios."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Este código QR no es un código de 2FA. Abre la página con el código QR de configuración de tu 2FA e inténtalo de nuevo."
       ],
       "Title is required": [
         "Título no puede estar vacío"

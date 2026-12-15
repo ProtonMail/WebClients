@@ -370,9 +370,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivér ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Aktivér offline-tilstand"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktiver dette alias for at modtage mails sendt til dette alias"
       ],
@@ -685,6 +682,9 @@
       "Save": [
         "Gem"
       ],
+      "Save as new": [
+        "Gem som ny"
+      ],
       "Save passkey": [
         "Gem adgangsnøgle"
       ],
@@ -714,6 +714,9 @@
       ],
       "Set access level": [
         "Angiv adgangsniveau"
+      ],
+      "Set expiration time": [
+        "Indstil udløbstidspunkt"
       ],
       "Set extra password": [
         "Indstil ekstra adgangskode"
@@ -933,6 +936,9 @@
       "${ count } more": [
         "${ count } mere",
         "${ count } mere"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } er tilgængeligt med ${ unlimited }. Opgrader for at få adgang øjeblikkeligt."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } er tilgængeligt med et betalt abonnement. Opgradér for øjeblikkelig adgang."
@@ -1933,8 +1939,8 @@
         "${ forwardedEmailsCount } videresendt",
         "${ forwardedEmailsCount } videresendte"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Dette forhindrer ikke seere fra at få adgang til adgangskoder på andre måder."
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } valgte"
       ],
       "${ imported } of ${ total } (${ percentage }%)": [
         "${ imported } ud af ${ total } (${ percentage }%)"
@@ -2072,11 +2078,11 @@
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Adgangstokens, sammen med ${ passCliLink }, giver dig mulighed for at automatisere CI/CD eller give din AI-agent begrænset adgang til det den skal bruge for at køre sit job."
       ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Tilgå din ${ PASS_SHORT_APP_NAME }-data, hvis du mister internetforbindelsen, eller hvis ${ BRAND_NAME }-serverne ikke kan nås."
-      ],
       "Access your passwords on the go with our mobile apps.": [
         "Tilgå dine adgangskoder på farten med vores mobil-apps."
+      ],
+      "Add ${ domain }?": [
+        "Tilføj ${ domain }?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Tilføj en betalingsmetode for at sikre, at dit abonnement fortsætter når din prøveperiode slutter."
@@ -2234,6 +2240,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Vælg en gemt adgangsnøgle til at logge ind på ${ domain }"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Vælg bokse for \"${ token.Name }\", og angiv enten Seer eller Redaktør for hvert enkelt. Adgang som Administrator (hvis relevant) vises som skrivebeskyttet."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Luk dette vindue for at bruge en sikkerhedsnøgle eller en anden adgangsnøgle."
       ],
@@ -2245,6 +2254,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Tillykke, din adgang er blevet bekræftet"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Kontakt din administrator for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
       ],
       "Copied to clipboard": [
         "Kopieret til udklipsholder"
@@ -2414,9 +2426,6 @@
       "Expires in": [
         "Udløber om"
       ],
-      "Expires in ${ remainingTime }": [
-        "Udløber om ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Udløber den ${ formattedDate }"
       ],
@@ -2482,6 +2491,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Få ubegrænsede aliasser, eksklusive funktioner, og støt os ved at abonnere på Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Få et ubegrænset antal aliasser, gør brug af eksklusive funktioner og lås op for premium ${ BRAND_NAME }-tjenester ved at opgradere til ${ unlimited }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Her finder du alle de nødvendige oplysninger, der skal til, for at du kan komme i gang."
       ],
@@ -2499,9 +2511,6 @@
       ],
       "Import the CSV file below.": [
         "Importér CSV-filen nedenfor."
-      ],
-      "Important:": [
-        "Vigtigt:"
       ],
       "Imported on ${ date }": [
         "Importeret ${ date }"
@@ -2673,6 +2682,9 @@
       "No network connection": [
         "Ingen internetforbindelse"
       ],
+      "No vault access": [
+        "Ingen adgang til boksen"
+      ],
       "No vaults available.": [
         "Ingen tilgængelige bokse."
       ],
@@ -2725,6 +2737,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Åbn Safari-indstillingerne, find ${ PASS_APP_NAME }, gå til \"Tilladelser\", og aktivér webstedstilladelser."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Valgfrit. Vælg bokse, og tildel en rolle til hvert enkelt: Seer har kun læseadgang; Redaktør kan oprette, redigere og slette elementer, men kan ikke dele arkiver eller administrere medlemmer. Du kan ændre dette senere."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Vores advarsler prioriterer sikkerhed. Hvis du ikke genkender nogen af de kompromitterede oplysninger, kan du roligt ignorere denne rapport."
@@ -3130,6 +3145,9 @@
       "This feature is not supported in your plan. Contact your admin to gain access.": [
         "Denne funktion understøttes ikke i dit abonnement. Kontakt din administrator for at få adgang."
       ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Denne funktion er ikke inkluderet i dit abonnement. Opgrader for at få adgang til den i din organisation."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Denne funktion kræver, at desktop-appen ${ PASS_APP_NAME } er installeret og kører under opsætningen."
       ],
@@ -3196,6 +3214,9 @@
       "Unconfigured": [
         "Ikke konfigureret"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Ubegrænset antal aliasser, 2FA, overvågning af det mørke net"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Ubegrænset hide-my-email-aliasser og avanceret alias-styring"
       ],
@@ -3253,6 +3274,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Opgrader til et betalt abonnement for at oprette flere bokse."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Opgrader dit abonnement for at oprette adgangstokens og bruge ${ PASS_APP_NAME } programmatisk."
+      ],
       "Use biometrics to unlock": [
         "Brug biometri til oplåsning"
       ],
@@ -3292,12 +3316,6 @@
       ],
       "Viewer": [
         "Seer"
-      ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Seere kan stadig autofylde adgangskoder, men kan ikke se dem i ${ PASS_APP_NAME }. Dette afholder folk fra at se adgangskoder unødvendigt, og reducerer risikoen for at lække dem ved en fejl."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Seere kan stadig autofylde. Redaktører og administrator kan altid se adgangskoder."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problemer med at synkronisere data til dit lokale lager. Sørg for, at du har tilstrækkelig diskplads til, at ${ PASS_SHORT_APP_NAME } kan fungere optimalt."
@@ -3341,9 +3359,6 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nu bruge din anden adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }"
-      ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Du kan slå offline-tilstand til når som helst i ${ BRAND_NAME } Pass-indstillinger"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan ikke ændre postkasserne for dette alias"
@@ -3881,6 +3896,9 @@
       "Email or username": [
         "E-mail eller brugernavn"
       ],
+      "Email suggestions": [
+        "E-mailforslag"
+      ],
       "Empty trash": [
         "Tøm papirkurv"
       ],
@@ -4021,6 +4039,9 @@
       ],
       "Imported on : ": [
         "Importeret : "
+      ],
+      "In the past week": [
+        "I den forløbne uge"
       ],
       "Include numbers": [
         "Inkluder tal"
@@ -4397,6 +4418,9 @@
       "Save passkeys": [
         "Gem adgangsnøgler"
       ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
+      ],
       "Second password": [
         "Anden adgangskode"
       ],
@@ -4537,6 +4561,9 @@
       ],
       "Tier/Status": [
         "Niveau/Status"
+      ],
+      "Time": [
+        "Tid"
       ],
       "Title": [
         "Titel"
@@ -4745,6 +4772,33 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Avanceret kontobeskyttelse"
+      ],
+      "Command line interface (CLI)": [
+        "Kommandolinjegrænseflade (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaljeret aktivitetslogs"
+      ],
+      "Enterprise policies": [
+        "Enterprise-politikker"
+      ],
+      "File attachment": [
+        "Filvedhæftning"
+      ],
+      "Folders and subfolders": [
+        "Mapper og undermapper"
+      ],
+      "Group sharing": [
+        "Gruppedeling"
+      ],
+      "SIEM integration": [
+        "SIEM-integration"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
       ]
     },
     "Notification": {
@@ -4909,6 +4963,11 @@
         "Du kan lukke dette vindue, når du har gemt filen."
       ]
     },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Få ${ planName }"
+      ]
+    },
     "Permission": {
       "Will require a permission from your browser": [
         "Vil kræve en tilladelse fra din browser"
@@ -5003,7 +5062,7 @@
         "Vælg en boks"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Retype \"${ name }\" to confirm deletion": [
         "Indtast \"${ name }\" igen for at bekræfte sletning"
@@ -5226,6 +5285,34 @@
         "Lys"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours }. time",
+        "${ hours } timer"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 t",
+        "${ hoursInt },5 t"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } time",
+        "${ hours } timer"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 time",
+        "${ hoursInt },5 timer"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minut",
+        "${ minutes } minutter"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } adresser"
@@ -5238,6 +5325,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Adgangstokens er ikke inkluderet i dit abonnement"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Adgangstokens kræver ${ PASS_APP_NAME } Plus"
@@ -5420,9 +5510,6 @@
       "Email": [
         "E-mail"
       ],
-      "Enable offline mode": [
-        "Aktivér offline-tilstand"
-      ],
       "Encrypted import": [
         "Krypteret import"
       ],
@@ -5494,9 +5581,6 @@
       ],
       "Hide my email": [
         "Skjul min e-mailadresse"
-      ],
-      "Hide passwords from viewers?": [
-        "Skjul adgangskoder fra seere?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-aliasser"
@@ -5656,6 +5740,9 @@
       "None of your items could be imported. See the details below.": [
         "Ingen af dine elementer kunne importeres. Se detaljerne nedenfor."
       ],
+      "Not included in your plan": [
+        "Ikke inkluderet i dit abonnement"
+      ],
       "Open pagination": [
         "Åbn sidenummerering"
       ],
@@ -5760,9 +5847,6 @@
       "Select your password manager": [
         "Vælg din adgangskodeadministrator"
       ],
-      "Set access level": [
-        "Angiv adgangsniveau"
-      ],
       "Set extra password": [
         "Indstil ekstra adgangskode"
       ],
@@ -5829,6 +5913,9 @@
       "Unlock ${ brandNameJSX }": [
         "Lås op for ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Lås op for Pass Plus"
+      ],
       "Unverified": [
         "Ikke verificeret"
       ],
@@ -5838,8 +5925,14 @@
       "Upgrade to check for compromised passwords": [
         "Opgrader for at tjekke for kompromitterede adgangskoder"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Opgrader for at kontrollere, om der er inaktive 2FA'er"
+      ],
       "Upgrade to check for reused passwords": [
         "Opgrader for at tjekke for genbrugte adgangskoder"
+      ],
+      "Upgrade your plan": [
+        "Opgrader dit abonnement"
       ],
       "Upload": [
         "Upload"
@@ -6016,6 +6109,9 @@
       ],
       "A description of the problem is required": [
         "En beskrivelse af problemet er påkrævet"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Adgangstoken er oprettet, men det var ikke muligt at tildele visse tilladelser til boksen. Brug Administrer adgang til boks for at prøve igen."
       ],
       "Addresses already invited.": [
         "Adresser allerede inviteret."
