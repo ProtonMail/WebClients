@@ -329,9 +329,8 @@ allowBuilds:
     protobufjs: false
     ttag-cli: false
 
+# The Docs package sync job copies the Lexical patches from the matching @proton-docs/docs-editor release.
 patchedDependencies:
-    # The seven Lexical patches are the same as @proton-docs/docs-editor's, which needs them applied.
-    # The `lexical` one is with the unscoped packages below.
     # A sublist made by indenting starts at 1, as before 0.42.0. Without it, it starts where its
     # parent list does.
     '@lexical/list@0.54.0': patches/@lexical__list@0.54.0.patch
