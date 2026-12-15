@@ -81,7 +81,8 @@ export const useMemberActions = ({
         useMemberRoleAssignmentRetry();
     const api = useSilentApi();
     const dispatch = useDispatch();
-    const [{ permissions }] = useUserPermissions();
+    const [userPermission] = useUserPermissions();
+    const { permissions } = userPermission;
 
     const {
         passOnboardingSpotlights: { setupOrgSpotlight },
@@ -149,11 +150,26 @@ export const useMemberActions = ({
     const aiSeatsRemaining = MaxAI > UsedAI;
     const lumoSeatsRemaining = MaxLumo > UsedLumo;
 
+    /**
+     * No domain a new user's address could be created on. An unverified domain counts as none: the create modal
+     * would open onto an empty domain list. Organizations whose users bring their own email, and those that invite
+     * existing Proton users, need no domain. An admin who cannot read the domains gets an empty list, which says
+     * nothing about the organization, so they are left as before. Not concluded while the domains are loading.
+     */
+    const hasNoVerifiedMailDomain =
+        !loadingOrganization &&
+        !loadingCustomDomains &&
+        !useEmail &&
+        !canInviteProtonUsers &&
+        userPermission.canReadDomains &&
+        verifiedMailDomains.length === 0;
+
     const disableAddUserButton =
         loadingSubscriptions ||
         loadingOrganization ||
         loadingCustomDomains ||
         permissions === null ||
+        hasNoVerifiedMailDomain ||
         (organization?.UsedMembers || 0) >= (organization?.MaxMembers || 0);
 
     const hasReachedInvitationLimit = organization?.InvitationsRemaining === 0;
@@ -469,6 +485,7 @@ export const useMemberActions = ({
         useEmail,
         hasExternalMemberCapableB2BPlan,
         disableAddUserButton,
+        hasNoVerifiedMailDomain,
         showAddAddress,
         canInviteProtonUsers,
         disableInviteUserButton,

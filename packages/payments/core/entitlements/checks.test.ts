@@ -74,6 +74,22 @@ describe('isMailB2C', () => {
     });
 });
 
+describe('isMailB2B', () => {
+    it.each([PLANS.MAIL_PRO, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)('returns true for %s', (plan) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isMailB2B).toBe(true);
+    });
+
+    it.each([PLANS.MAIL, PLANS.BUNDLE, PLANS.PASS_PRO, PLANS.VPN2024] as const)('returns false for %s', (plan) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isMailB2B).toBe(false);
+    });
+
+    it('returns false when Mail and business come from different subscriptions', () => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.MAIL, PLANS.PASS_PRO] }).isMailB2B).toBe(
+            false
+        );
+    });
+});
+
 describe('isPassB2B', () => {
     const passBusinessCatalog = buildEntitlementCatalog({
         [PLANS.PASS_BUSINESS]: [EntitlementName.Business, EntitlementName.FlagsPass],

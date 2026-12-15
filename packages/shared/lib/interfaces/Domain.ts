@@ -56,6 +56,16 @@ export enum DMARC_STATE {
     DMARC_STATE_RELAXED = 4, // 4 also good, but additionally indicates relaxed DKIM
 }
 
+/** Mirrors the API's domain type. */
+export enum DOMAIN_TYPE {
+    /** A domain Proton owns and offers to everyone, e.g. pm.me */
+    PROTON = 1,
+    /** A subdomain of a Proton apex claimed by an organization, e.g. acme.onproton.me */
+    PROTON_SUB = 2,
+    /** A domain the organization owns and connected itself, e.g. acme.com */
+    CUSTOM = 3,
+}
+
 export interface Domain {
     ID: string;
     DomainName: string;
@@ -79,6 +89,7 @@ export interface Domain {
         'dark-web-monitoring': boolean;
         'external-address': boolean;
     };
+    Type: DOMAIN_TYPE;
 }
 
 export interface DomainRegistrar {

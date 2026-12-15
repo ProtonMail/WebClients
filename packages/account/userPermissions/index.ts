@@ -7,7 +7,12 @@ import { getInitialModelState } from '@proton/redux-utilities/initialModelState'
 import type { ModelState } from '@proton/redux-utilities/initialModelState/interface';
 import { getUserPermissions } from '@proton/shared/lib/api/userPermissions';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import { type OrgPermissions, PERMISSIONS, type UserPermission } from '@proton/shared/lib/interfaces/UserPermission';
+import {
+    type OrgPermissions,
+    PERMISSIONS,
+    type Permission,
+    type UserPermission,
+} from '@proton/shared/lib/interfaces/UserPermission';
 
 import { serverEvent } from '../eventLoop';
 import { canFetchOrganization } from '../organization/helper';
@@ -19,6 +24,8 @@ const name = 'userPermissions';
 export interface ExtendedUserPermission extends UserPermission {
     permissions: OrgPermissions | null;
     role: number;
+    /** Can read the organization's domains: has a domain read permission, is the owner, or is a self-admin whose permissions endpoint failed. */
+    canReadDomains: boolean;
 }
 
 export interface UserPermissionsState extends UserState {
@@ -42,18 +49,27 @@ export const getOrgPermissions = (
 
 export const EMPTY_ORG_PERMISSIONS: OrgPermissions = getOrgPermissions([], false);
 
+const domainReadPermissions: Permission[] = ['account.sso_config.read', 'account.domain.read'];
+
+// Reads the resolved org permission map rather than the raw `Permissions` array, because only the map
+// carries the grant-all shortcuts: the org owner role, and the self-admin fallback when the endpoint fails
+const withCanReadDomains = (model: Omit<Model, 'canReadDomains'>): Model => ({
+    ...model,
+    canReadDomains: domainReadPermissions.some((permission) => model.permissions?.[permission] === true),
+});
+
 const modelThunk = createAsyncModelThunk<Model, UserPermissionsState, ProtonThunkArguments>(`${name}/fetch`, {
     miss: async ({ extraArgument, dispatch }) => {
         const user = await dispatch(userThunk());
         const isLegacyAdmin = user.isAdmin && user.isSelf;
         const permissions = getOrgPermissions([], isLegacyAdmin);
-        const defaultValue = {
+        const defaultValue = withCanReadDomains({
             Roles: [],
             Permissions: [],
             ShowAdminRolesUI: false,
             permissions,
             role: user.Role,
-        };
+        });
         if (!canFetchOrganization(user)) {
             return defaultValue;
         }
@@ -61,7 +77,7 @@ const modelThunk = createAsyncModelThunk<Model, UserPermissionsState, ProtonThun
             const Permission = await extraArgument.api<UserPermission>(getUserPermissions());
             const isOwner = Permission.Roles.some(isOwnerRole);
             const permissions = getOrgPermissions(Permission.Permissions, isOwner);
-            return { ...Permission, permissions, role: user.Role };
+            return withCanReadDomains({ ...Permission, permissions, role: user.Role });
         } catch {
             // If the endpoint fails, fall back to the safe legacy-admin default rather than leaving
             // `permissions` at null forever, which would make every `permissions === null` loading
@@ -78,6 +94,7 @@ const defaultUserPermissions: Model = {
     Roles: [],
     Permissions: [],
     ShowAdminRolesUI: false,
+    canReadDomains: false,
 };
 
 const initialState = getInitialModelState<Model>(defaultUserPermissions);

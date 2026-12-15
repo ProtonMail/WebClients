@@ -16,9 +16,9 @@ import { getModelState } from '../testing/getModelState';
 import { userReducer } from '../user';
 import { userKeysReducer } from '../userKeys';
 import { userPermissionsReducer } from '../userPermissions';
-import { disableDomainMail, disableMailOfConvertedDomains } from './actions';
+import { createDomain, disableDomainMail, disableMailOfConvertedDomains } from './actions';
 import type { DomainsState } from './index';
-import { domainsReducer } from './index';
+import { domainsReducer, upsertDomain } from './index';
 
 const { conversionStarts } = vi.hoisted(() => {
     const conversionStarts: (boolean | undefined)[] = [];
@@ -143,5 +143,44 @@ describe('disableDomainMail', () => {
         await store.dispatch(disableMailOfConvertedDomains({ domains: [flaggedDomain] }));
 
         expect(getFlagRequests()).toEqual([{ AllowedForMail: false }]);
+    });
+});
+
+const createdDomain = { ID: 'domain-id', DomainName: 'acme.onproton.me' } as Domain;
+
+/**
+ * Dispatches plain actions straight through and runs thunks with `run`, which stands in for everything the
+ * organization refetch does.
+ */
+const buildDispatch = (run: () => Promise<unknown>) =>
+    vi.fn((action: unknown) => (typeof action === 'function' ? run() : action)) as any;
+
+const runCreateDomain = (dispatch: any, api: any) =>
+    createDomain({ name: 'acme.onproton.me' })(dispatch, vi.fn() as any, { api } as any);
+
+describe('createDomain', () => {
+    it('returns the created domain and adds it to the list', async () => {
+        const api = vi.fn().mockResolvedValue({ Domain: createdDomain });
+        const dispatch = buildDispatch(() => Promise.resolve({}));
+
+        await expect(runCreateDomain(dispatch, api)).resolves.toEqual(createdDomain);
+        expect(dispatch).toHaveBeenCalledWith(upsertDomain(createdDomain));
+    });
+
+    it('reports a successful creation as a success even when refreshing the organization fails', async () => {
+        // The domain exists and its name is taken by the time the refetch runs. Rejecting here would report a
+        // creation that cannot be retried as a failure.
+        const api = vi.fn().mockResolvedValue({ Domain: createdDomain });
+        const dispatch = buildDispatch(() => Promise.reject(new Error('Failed to fetch organization')));
+
+        await expect(runCreateDomain(dispatch, api)).resolves.toEqual(createdDomain);
+    });
+
+    it('still fails when the domain itself could not be created', async () => {
+        const api = vi.fn().mockRejectedValue({ status: 409, data: { Code: 2500 } });
+        const dispatch = buildDispatch(() => Promise.resolve({}));
+
+        await expect(runCreateDomain(dispatch, api)).rejects.toMatchObject({ status: 409 });
+        expect(dispatch).not.toHaveBeenCalled();
     });
 });

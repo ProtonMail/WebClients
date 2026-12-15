@@ -12,6 +12,7 @@ import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
+import useCanClaimProtonSubdomain from '../../../../containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
 import ModalTwoContent from '../../../modalTwo/ModalContent';
 import ModalTwoHeader from '../../../modalTwo/ModalHeader';
 import B2BOnboardingFeatureItem from '../B2BOnboardingFeatureItem';
@@ -24,6 +25,7 @@ interface Props {
 
 const OnboardingDiscoverFeaturesStep = ({ onClose }: Props) => {
     const [entitlements] = useEntitlementChecksForOrgAndUser();
+    const { isAvailable: hasProtonSubdomainOption } = useCanClaimProtonSubdomain();
     const { APP_NAME } = useConfig();
     const api = useApi();
 
@@ -47,7 +49,9 @@ const OnboardingDiscoverFeaturesStep = ({ onClose }: Props) => {
     // In case we are in account, we need to display the feature list in a different order
     const parentApp = getAppFromPathnameSafe(window.location.pathname);
 
-    const allFeatures = getFeatures(entitlements, handleOnClickFeatureCTA).filter((feature) => feature.canShowFeature);
+    const allFeatures = getFeatures(entitlements, handleOnClickFeatureCTA, hasProtonSubdomainOption).filter(
+        (feature) => feature.canShowFeature
+    );
 
     // Remove sections having no features
     const allSections = getSections(APP_NAME, parentApp).filter((section) => section.featuresList.length != 0);

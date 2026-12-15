@@ -32,6 +32,18 @@ export const queryAvailableDomains = (Type?: string) => ({
     params: { Type },
 });
 
+/**
+ * Advisory check, run once when the admin submits the subdomain name. It takes no lock and reserves nothing:
+ * `addDomain` re-runs every check under the organization lock and stays the authority.
+ *
+ * `Name` is the full name, for example `acme.onproton.me`, as for `addDomain`.
+ */
+export const querySubdomainAvailable = (Name: string) => ({
+    url: 'domains/subdomain/available',
+    method: 'get',
+    params: { Name },
+});
+
 export const queryPremiumDomains = () => ({
     url: 'domains/premium',
     method: 'get',

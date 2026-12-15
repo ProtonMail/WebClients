@@ -35,6 +35,7 @@ import {
     DKIM_STATE,
     DMARC_STATE,
     DOMAIN_STATE,
+    DOMAIN_TYPE,
     MX_STATE,
     SPF_STATE,
     VERIFY_STATE,
@@ -67,6 +68,16 @@ const STEPS = {
 };
 
 const DNS_RECORD_STEPS = [STEPS.VERIFY, STEPS.MX, STEPS.SPF, STEPS.DKIM, STEPS.DMARC];
+
+const ALL_STEPS = [STEPS.DOMAIN, STEPS.VERIFY, STEPS.ADDRESSES, STEPS.MX, STEPS.SPF, STEPS.DKIM, STEPS.DMARC];
+
+/**
+ * A Proton subdomain is created verified, and its DNS is managed by Proton, so the ownership and record steps have
+ * nothing to show and nothing to act on.
+ */
+const PROTON_SUBDOMAIN_STEPS = [STEPS.DOMAIN, STEPS.ADDRESSES];
+
+const getSteps = (domain?: Domain) => (domain?.Type === DOMAIN_TYPE.PROTON_SUB ? PROTON_SUBDOMAIN_STEPS : ALL_STEPS);
 
 export const verifyDomain = (domain?: Domain) => {
     if (domain?.VerifyState === VERIFY_STATE.VERIFY_STATE_DEFAULT) {
@@ -128,9 +139,10 @@ interface BreadcrumbsOptions {
     domain?: Domain;
     domainStepModel: DomainStepModel;
     domainAddresses: DomainAddress[];
+    steps: number[];
 }
 
-const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: BreadcrumbsOptions) => {
+const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses, steps }: BreadcrumbsOptions) => {
     const domainState = domain?.State || DOMAIN_STATE.DOMAIN_STATE_DEFAULT;
     const verifyState = domainStepModel.verify.state;
     const mxState = domainStepModel.mx.state;
@@ -143,6 +155,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
 
     return [
         {
+            step: STEPS.DOMAIN,
             label: c('Label in domain modal').t`Domain`,
             disabled: false,
             icon:
@@ -156,6 +169,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
                 ),
         },
         {
+            step: STEPS.VERIFY,
             label: c('Label in domain modal').t`Verify`,
             disabled: !domain,
             icon:
@@ -169,6 +183,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
                 ),
         },
         {
+            step: STEPS.ADDRESSES,
             label: c('Label in domain modal').t`Addresses`,
             disabled: !verified,
             icon: !domainAddresses?.length ? null : (
@@ -181,6 +196,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
             ),
         },
         {
+            step: STEPS.MX,
             label: 'MX',
             disabled: !verified,
             icon:
@@ -194,6 +210,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
                 ),
         },
         {
+            step: STEPS.SPF,
             label: 'SPF',
             disabled: !verified,
             icon:
@@ -207,11 +224,13 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
                 ),
         },
         {
+            step: STEPS.DKIM,
             label: 'DKIM',
             disabled: !verified,
             icon: dkimState === DKIM_STATE.DKIM_STATE_DEFAULT ? null : dkimIcon,
         },
         {
+            step: STEPS.DMARC,
             label: 'DMARC',
             disabled: !verified,
             icon:
@@ -224,7 +243,7 @@ const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: Breadcrumb
                     />
                 ),
         },
-    ];
+    ].filter((breadcrumb) => steps.includes(breadcrumb.step));
 };
 
 interface Props extends ModalProps {
@@ -255,7 +274,10 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
     const handleError = useErrorHandler();
     const [loading, withLoading] = useLoading();
     const [domainName, updateDomainName] = useState(domainModel?.DomainName || '');
-    const { step, next, goTo } = useStep();
+    const { step, goTo } = useStep();
+    const steps = getSteps(domainModel);
+    const isLastStep = steps[steps.length - 1] === step;
+    const next = () => goTo(steps[Math.min(steps.indexOf(step) + 1, steps.length - 1)]);
     const { validator, onFormSubmit } = useFormErrors();
 
     const handleClose = async () => {
@@ -333,8 +355,8 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
         if (step === STEPS.ADDRESSES) {
             return {
                 section: <AddressesSection onClose={handleClose} />,
-                submit: undefined,
-                onSubmit: next,
+                submit: isLastStep ? c('Action').t`Done` : undefined,
+                onSubmit: isLastStep ? rest.onClose : next,
             };
         }
 
@@ -389,7 +411,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
         }
     }, [customDomains]);
 
-    const breadcrumbs = getBreadcrumbs({ domain: domainModel, domainStepModel, domainAddresses });
+    const breadcrumbs = getBreadcrumbs({ domain: domainModel, domainStepModel, domainAddresses, steps });
 
     return (
         <ModalTwo as={Form} onSubmit={onSubmit} className="domain-modal" {...rest}>
@@ -397,13 +419,16 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
             <ModalTwoContent>
                 <div className="overflow-x-auto">
                     <ButtonGroup className="mb-4">
-                        {breadcrumbs.map(({ label, disabled, icon }, index) => (
+                        {breadcrumbs.map(({ step: breadcrumbStep, label, disabled, icon }) => (
                             <Button
                                 icon
                                 key={label}
-                                className={clsx(['flex flex-nowrap items-center', index === step && 'is-selected'])}
+                                className={clsx([
+                                    'flex flex-nowrap items-center',
+                                    breadcrumbStep === step && 'is-selected',
+                                ])}
                                 disabled={disabled}
-                                onClick={() => goTo(index)}
+                                onClick={() => goTo(breadcrumbStep)}
                                 title={label}
                             >
                                 {disabled ? null : icon}

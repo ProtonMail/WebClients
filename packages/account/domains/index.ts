@@ -16,17 +16,11 @@ import { type UpdateCollectionV6, updateCollectionV6 } from '@proton/shared/lib/
 import updateCollection from '@proton/shared/lib/helpers/updateCollection';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
-import type { Permission } from '@proton/shared/lib/interfaces/UserPermission';
 import { removeById } from '@proton/utils/removeById';
 import { upsertById } from '@proton/utils/upsertById';
 
 import { serverEvent } from '../eventLoop';
-import {
-    type ExtendedUserPermission,
-    type UserPermissionsState,
-    userPermissionsFulfilled,
-    userPermissionsThunk,
-} from '../userPermissions';
+import { type UserPermissionsState, userPermissionsFulfilled, userPermissionsThunk } from '../userPermissions';
 
 const name = 'domains' as const;
 
@@ -44,12 +38,6 @@ type Model = NonNullable<SliceState['value']>;
 
 export const selectDomains = (state: DomainsState) => state.domains;
 
-const domainReadPermissions: Permission[] = ['account.sso_config.read', 'account.domain.read'];
-
-// Reads the resolved org permission map rather than the raw `Permissions` array, because only the map
-// carries the grant-all shortcuts: the org owner role, and the self-admin fallback when the endpoint fails
-const canFetch = (userPermission: ExtendedUserPermission) =>
-    domainReadPermissions.some((permission) => userPermission.permissions?.[permission] === true);
 const freeDomains: Domain[] = [];
 
 const initialState: SliceState = {
@@ -124,7 +112,7 @@ const slice = createSlice({
         };
 
         builder.addCase(userPermissionsFulfilled, (state, action) => {
-            handleAccessChange(state, canFetch(action.payload));
+            handleAccessChange(state, action.payload.canReadDomains);
         });
 
         builder.addCase(serverEvent, (state, action) => {
@@ -162,7 +150,7 @@ const modelThunk = (options?: {
                 value: freeDomains,
                 type: ValueType.dummy,
             };
-            if (!canFetch(userPermission)) {
+            if (!userPermission.canReadDomains) {
                 return defaultValue;
             }
             try {
@@ -220,7 +208,7 @@ export const domainsEventLoopV6Thunk = ({
 }): ThunkAction<Promise<void>, DomainsState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch) => {
         const userPermission = await dispatch(userPermissionsThunk());
-        if (!canFetch(userPermission)) {
+        if (!userPermission.canReadDomains) {
             return;
         }
         await updateCollectionAsyncV6({

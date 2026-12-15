@@ -14,8 +14,11 @@ import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import useCanClaimProtonSubdomain from '../../../containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
 import ModalTwo from '../../modalTwo/Modal';
+import OnboardingCreateSubdomainStep from './steps/OnboardingCreateSubdomainStep';
 import OnboardingDiscoverFeaturesStep from './steps/OnboardingDiscoverFeaturesStep';
+import OnboardingDomainChoiceStep from './steps/OnboardingDomainChoiceStep';
 import OnboardingSetupOrgStep from './steps/OnboardingSetupOrgStep';
 import OnboardingTrialStep from './steps/OnboardingTrialStep';
 
@@ -25,6 +28,8 @@ enum B2B_ONBOARDING_STEPS {
     LOADING = 'LOADING',
     TRIAL = 'TRIAL',
     ORG_SETUP = 'ORG_SETUP',
+    DOMAIN_CHOICE = 'DOMAIN_CHOICE',
+    CREATE_SUBDOMAIN = 'CREATE_SUBDOMAIN',
     DISCOVER_FEATURES = 'DISCOVER_FEATURES',
 }
 
@@ -42,12 +47,41 @@ const B2BOnboardingModal = (props: Props) => {
     const [step, setStep] = useState<B2B_ONBOARDING_STEPS>(B2B_ONBOARDING_STEPS.LOADING);
     const orgSetupRef = useRef(false);
     const telemetrySentRef = useRef(false);
-    const [forceModalSize, setForceModalSize] = useState(false);
     const { welcomeFlags, setDone: setWelcomeFlagsDone } = useWelcomeFlags();
     const { hasAtLeastOneB2BTrial } = useTrialInfo();
     const b2bOnboardingDisabled = useFlag('B2BOnboardingDisabled');
     const [entitlements] = useEntitlementChecksForOrgAndUser();
     const b2bOnboardingEnabled = !b2bOnboardingDisabled && entitlements.hasB2BOnboarding;
+    const protonSubdomain = useCanClaimProtonSubdomain();
+
+    /**
+     * Whether to ask about a domain is decided once the organization is set up, with fresh data: reading it from
+     * whatever the hook answered while the modal was still on an earlier step, or treating "still loading" as "not
+     * eligible", would skip the question for organizations that should see it. Until the answer is in, the modal
+     * waits on its loading step.
+     */
+    const [decidingDomainChoice, setDecidingDomainChoice] = useState(false);
+
+    const decideDomainChoice = () => {
+        setDecidingDomainChoice(true);
+        setStep(B2B_ONBOARDING_STEPS.LOADING);
+    };
+
+    useEffect(() => {
+        if (!decidingDomainChoice || protonSubdomain.loading) {
+            return;
+        }
+
+        setDecidingDomainChoice(false);
+        // The question is about the organization's first domain: one that already has a domain keeps the previous
+        // flow, as does one that cannot claim a subdomain.
+        const hasNoDomainYet = (organization?.UsedDomains ?? 0) === 0;
+        setStep(
+            protonSubdomain.canClaim && hasNoDomainYet
+                ? B2B_ONBOARDING_STEPS.DOMAIN_CHOICE
+                : B2B_ONBOARDING_STEPS.DISCOVER_FEATURES
+        );
+    }, [decidingDomainChoice, protonSubdomain.loading, protonSubdomain.canClaim, organization]);
 
     const handleClose = () => {
         props?.onClose?.();
@@ -73,9 +107,11 @@ const B2BOnboardingModal = (props: Props) => {
             return;
         }
 
-        const hasOrganizationKey = hasOrganizationSetupWithKeys(organization);
-        const nextStep = hasOrganizationKey ? B2B_ONBOARDING_STEPS.DISCOVER_FEATURES : B2B_ONBOARDING_STEPS.ORG_SETUP;
-        setStep(nextStep);
+        if (hasOrganizationSetupWithKeys(organization)) {
+            decideDomainChoice();
+        } else {
+            setStep(B2B_ONBOARDING_STEPS.ORG_SETUP);
+        }
     };
 
     // Show a loader while org is loading, then show the initial step that the user should actually see:
@@ -87,16 +123,16 @@ const B2BOnboardingModal = (props: Props) => {
         if (!loadingOrganization && !orgSetupRef.current) {
             const hasOrganizationKey = hasOrganizationSetupWithKeys(organization);
 
-            const initialStep = (() => {
-                // Show trial step first for B2B trial users
-                if (hasAtLeastOneB2BTrial && props.source === 'onboarding') {
-                    return B2B_ONBOARDING_STEPS.TRIAL;
-                }
-                // Then show org setup or features based on org state
-                return hasOrganizationKey ? B2B_ONBOARDING_STEPS.DISCOVER_FEATURES : B2B_ONBOARDING_STEPS.ORG_SETUP;
-            })();
+            // Show trial step first for B2B trial users
+            if (hasAtLeastOneB2BTrial && props.source === 'onboarding') {
+                setStep(B2B_ONBOARDING_STEPS.TRIAL);
+            } else if (hasOrganizationKey) {
+                // Then the domain question if the organization is offered it, otherwise the features list
+                decideDomainChoice();
+            } else {
+                setStep(B2B_ONBOARDING_STEPS.ORG_SETUP);
+            }
 
-            setStep(initialStep);
             orgSetupRef.current = true;
         }
     }, [organization, loadingOrganization, hasAtLeastOneB2BTrial, props.source]);
@@ -122,7 +158,7 @@ const B2BOnboardingModal = (props: Props) => {
         <ModalTwo
             {...props}
             onClose={handleClose}
-            size={step === B2B_ONBOARDING_STEPS.DISCOVER_FEATURES || forceModalSize ? 'xlarge' : 'medium'}
+            size={step === B2B_ONBOARDING_STEPS.DISCOVER_FEATURES ? 'xlarge' : 'medium'}
             className="b2b-onboarding-modal"
         >
             {step === B2B_ONBOARDING_STEPS.LOADING && <Loader />}
@@ -130,9 +166,19 @@ const B2BOnboardingModal = (props: Props) => {
                 <OnboardingTrialStep onNext={handleNextFromTrial} />
             )}
             {step === B2B_ONBOARDING_STEPS.ORG_SETUP && !loadingOrganization && (
-                <OnboardingSetupOrgStep
+                <OnboardingSetupOrgStep onNextStep={decideDomainChoice} />
+            )}
+            {step === B2B_ONBOARDING_STEPS.DOMAIN_CHOICE && !loadingOrganization && (
+                <OnboardingDomainChoiceStep
+                    onClaimSubdomain={() => setStep(B2B_ONBOARDING_STEPS.CREATE_SUBDOMAIN)}
                     onNextStep={() => setStep(B2B_ONBOARDING_STEPS.DISCOVER_FEATURES)}
-                    onChangeModalSize={(val: boolean) => setForceModalSize(val)}
+                    onExit={handleClose}
+                />
+            )}
+            {step === B2B_ONBOARDING_STEPS.CREATE_SUBDOMAIN && !loadingOrganization && (
+                <OnboardingCreateSubdomainStep
+                    onBack={() => setStep(B2B_ONBOARDING_STEPS.DOMAIN_CHOICE)}
+                    onNextStep={() => setStep(B2B_ONBOARDING_STEPS.DISCOVER_FEATURES)}
                 />
             )}
             {step === B2B_ONBOARDING_STEPS.DISCOVER_FEATURES && !loadingOrganization && (

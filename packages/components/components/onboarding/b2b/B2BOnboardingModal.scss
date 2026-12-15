@@ -1,7 +1,6 @@
 @use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/lib/em' as *;
 @use '~@proton/styles/scss/lib/rem' as *;
-@use '~@proton/styles/scss/specifics/placeholder-loading';
 
 .b2b-onboarding-modal {
 	&.modal-two-dialog--xlarge {
@@ -27,28 +26,5 @@
 
 	&-list {
 		max-inline-size: rem(470);
-
-		&.is-loading {
-			pointer-events: none;
-
-			.b2b-onboarding-modal-loading-element,
-			.b2b-onboarding-modal-loading-element-square {
-				min-inline-size: 6em;
-				color: var(--text-weak);
-
-				&::before {
-					@extend %item-loading-pseudo;
-					@extend %placeholder-loading;
-
-					inline-size: 100%;
-				}
-			}
-
-			.b2b-onboarding-modal-loading-element-square {
-				&::before {
-					aspect-ratio: 1/1;
-				}
-			}
-		}
 	}
 }

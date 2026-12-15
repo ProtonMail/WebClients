@@ -37,6 +37,26 @@ const entitlementsWithoutGroups = createEntitlementResolverForOrgAndUser({
 
 describe('b2b onboarding helpers', () => {
     describe('getFeatures', () => {
+        describe('the custom domain item', () => {
+            const getCustomDomain = (hasProtonSubdomainOption?: boolean) =>
+                getFeatures(entitlementsWithGroups, undefined, hasProtonSubdomainOption).find(
+                    (feature) => feature.id === 'custom-domain'
+                )!;
+
+            it('keeps its copy for organizations that are not offered a Proton subdomain', () => {
+                expect(getCustomDomain().title).toBe('Connect your custom domain');
+                expect(getCustomDomain(false).description).toContain('Configure this first');
+            });
+
+            it('offers both ways to get a domain when a Proton subdomain is an option', () => {
+                const feature = getCustomDomain(true);
+
+                expect(feature.title).toBe('Set up your email domain');
+                expect(feature.description).toContain('Proton subdomain');
+                expect(feature.description).not.toContain('Configure this first');
+            });
+        });
+
         it('should return all features', () => {
             const features = getFeatures(entitlementsWithGroups).filter((f) => f.canShowFeature);
             const featuresIDs = features.map((f) => f.id);

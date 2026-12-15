@@ -6,11 +6,12 @@ import Alert from '@proton/components/components/alert/Alert';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
+import { BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getZoneManagerOptions } from '@proton/shared/lib/domains/zoneManagerDetails';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
+import { DOMAIN_TYPE } from '@proton/shared/lib/interfaces/Domain';
 
 import DomainEasySwitchFeature from './DomainEasySwitchFeature';
 import type { DomainProvider } from './domainProvider';
@@ -39,14 +40,24 @@ const DomainSection = ({
     onProviderChange,
     olesProvider,
 }: Props) => {
+    // A Proton subdomain is not a domain the organization owns, so it did not go through "add a domain you own".
+    const isProtonSubdomain = domain?.Type === DOMAIN_TYPE.PROTON_SUB;
+
     return (
         <>
             <Alert className="mb-4">
-                {c('Label for adding a new custom domain')
-                    .t`Add a domain that you own to your ${MAIL_APP_NAME} account.`}
-                <div>
-                    <Href href={getKnowledgeBaseUrl('/custom-domain')}>{c('Link').t`Learn more`}</Href>
-                </div>
+                {isProtonSubdomain ? (
+                    c('Label for a Proton subdomain')
+                        .t`This subdomain is provided by ${BRAND_NAME}, and its DNS records are managed for you.`
+                ) : (
+                    <>
+                        {c('Label for adding a new custom domain')
+                            .t`Add a domain that you own to your ${MAIL_APP_NAME} account.`}
+                        <div>
+                            <Href href={getKnowledgeBaseUrl('/custom-domain')}>{c('Link').t`Learn more`}</Href>
+                        </div>
+                    </>
+                )}
             </Alert>
             {domain?.ID ? (
                 <InputFieldTwo label={c('Label').t`Domain name`} as="div">
@@ -69,7 +80,7 @@ const DomainSection = ({
                 <Alert className="mb-4" type="warning">{c('Domain modal')
                     .t`'www' subdomains are typically not used for email. Are you sure you want to use this domain value?`}</Alert>
             ) : null}
-            {isLookupEnabled && domain?.ID ? (
+            {isLookupEnabled && domain?.ID && !isProtonSubdomain ? (
                 <div className="max-w-custom" style={{ '--max-w-custom': '32em' }}>
                     {olesProvider ? (
                         <div className="mb-4">
