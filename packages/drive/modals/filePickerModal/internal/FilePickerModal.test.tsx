@@ -151,7 +151,7 @@ describe('FilePickerModal', () => {
             await open(withFolder);
 
             await picker.pickFile('Documents');
-            await driver.expect.count(driver.root.getByRole('button', { name: /^\d+ selected$/ }), 0);
+            await driver.expect.count(picker.selectionToggle, 0);
 
             await picker.openFolderButton('Documents').click();
             await driver.expect.visible(picker.row('inside.pdf'));
@@ -168,6 +168,23 @@ describe('FilePickerModal', () => {
 
             await picker.sortBy('Size');
             expect((await picker.rowTexts()).map((text) => text.slice(0, 7))).toEqual(['big.txt', 'small.t']);
+        });
+
+        it('lists the computers from their tab, and goes back to My files', async () => {
+            const { drive } = createDrive(files('report'), { devices: ['MacBook Pro'] });
+            renderWithDrive(<FilePickerModalHost />, { drive });
+            await driver.root.getByText('Open').click();
+            await picker.waitForOpened();
+            await driver.expect.visible(picker.row('report.pdf'));
+
+            await picker.chooseLocation('Computers');
+
+            await driver.expect.visible(picker.row('MacBook Pro'));
+            await driver.expect.count(picker.row('report.pdf'), 0);
+
+            await picker.chooseLocation('My files');
+
+            await driver.expect.visible(picker.row('report.pdf'));
         });
 
         it('shows an empty folder', async () => {
