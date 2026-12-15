@@ -8,7 +8,6 @@ import { getOrganizationRoles } from '@proton/shared/lib/api/organizationRoles';
 import type { OrganizationRole } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import type { UserState } from '../user';
-import { isOwnerRoleSyncEnabled } from './helpers';
 
 const name = 'organizationRoles' as const;
 
@@ -23,11 +22,6 @@ export const selectOrganizationRoles = (state: OrganizationRolesState) => state[
 
 const modelThunk = createAsyncModelThunk<Model, OrganizationRolesState, ProtonThunkArguments>(`${name}/fetch`, {
     miss: async ({ extraArgument }) => {
-        const unleashClient = extraArgument.unleashClient;
-        const isEnabled = isOwnerRoleSyncEnabled(unleashClient) || (unleashClient?.isEnabled('AdminRoleMVP') ?? false);
-        if (!isEnabled) {
-            return [];
-        }
         const { Roles } = await extraArgument.api<{ Roles: OrganizationRole[] }>(getOrganizationRoles());
         return Roles;
     },

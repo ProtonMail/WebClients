@@ -35,16 +35,6 @@ export const isOrgKeyRequired = (role: RoleIdentity): boolean =>
 
 export const isOwnerRole = (role: RoleIdentity): boolean => getPredefinedRoleName(role) === PREDEFINED_ROLE_NAME.OWNER;
 
-export const getIsOrganizationOwner = ({
-    isAdminRoleMVPEnabled,
-    isAdmin,
-    roles,
-}: {
-    isAdminRoleMVPEnabled: boolean;
-    isAdmin: boolean;
-    roles: OrganizationRole[];
-}): boolean => (isAdminRoleMVPEnabled ? roles.some(isOwnerRole) : isAdmin);
-
 export const hasUserSourcedOwnerRole = (roles: RoleAssignment[]): boolean =>
     roles.some(({ Role, Source }) => Source === ROLE_SOURCE.USER && isOwnerRole(Role));
 
