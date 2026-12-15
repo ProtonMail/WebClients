@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Verwende deine Maus, um die Größe der Ansicht zu ändern. Wenn du deine Tastatur verwendest, kannst du die Größe mit den Pfeiltasten „Pfeil links“ und „Pfeil rechts“ ändern."
       ],
-      "Use “${ label }” setting": [
-        "Einstellung \"${ label }\" verwenden"
-      ],
       "Verify": [
         "Verifizieren"
       ],
@@ -2404,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikate aus früheren Importen werden übersprungen. In den „Easy Switch“-Einstellungen kannst du den Import widerrufen oder ältere E-Mails importieren."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dein neuesten E-Mails werden zuerst importiert. E-Mails, die bereits importiert wurden, werden nicht erneut kopiert."
       ]
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/Benutzer pro Monat"
+      ],
+      "for the first month": [
+        "im ersten Monat"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Verhindere, dass Google ein Profil von dir erstellt. Gmail kann nicht sehen, was du in ${ MAIL_APP_NAME } machst"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monat lang ${ mailPlusName } kostenlos.",
+        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monate lang ${ mailPlusName } kostenlos."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfiguriere dies zuerst, um deine Organisation zu aktivieren und deine E-Mail-Adresse anzupassen."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Lass dich benachrichtigen, wenn dein Passwort oder andere Daten von einem Service eines Drittanbieters preisgegeben wurden."
       ],
+      "Google can't profile you here": [
+        "Hier hat Google keine Möglichkeit, ein Nutzerprofil von dir zu erstellen"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hilf deinem Team, Passwörter zu sensiblen Geschäfts- und Kundeninformationen sicher zu speichern."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Neue E-Mails von „${ senderEmailAddress }“ werden nicht zugestellt und dauerhaft gelöscht."
       ],
+      "No ads, no trackers": [
+        "Keine Werbung, keine Tracker"
+      ],
       "No ads. No trackers": [
         "Keine Werbung. Keine Tracker"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Lies, antworte und behalte den Überblick über Gmail innerhalb von ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Empfange neue Gmail-Nachrichten direkt in ${ MAIL_APP_NAME }. Deine bisherigen E-Mails verbleiben dabei in Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Klicke mit der rechten Maustaste auf eine E-Mail und wähle „Verschieben nach“ aus, oder ziehe sie per Drag-and-drop in eine andere Kategorie. Ähnliche E-Mails werden künftig automatisch dorthin sortiert."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Dein Konto und die Methoden zur Datenwiederherstellung sind festgelegt."
+      ],
+      "Your emails come with you": [
+        "Deine E-Mails werden übernommen"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Dein kostenloses ${ MAIL_APP_NAME }-Konto enthält begrenzten Speicherplatz, darum können wir nur ${ newUserStorageText } deiner aktuellsten Gmail-Nachrichten importieren."
@@ -10631,6 +10650,12 @@
       "Confirm password": [
         "Passwort bestätigen"
       ],
+      "Connect and import": [
+        "Verbinden und importieren"
+      ],
+      "Connect only": [
+        "Nur verbinden"
+      ],
       "Contacts": [
         "Kontakte"
       ],
@@ -10829,6 +10854,9 @@
       "Forwards to": [
         "Leitet weiter an"
       ],
+      "Free trial": [
+        "Kostenlose Testversion"
+      ],
       "Frequency": [
         "Häufigkeit"
       ],
@@ -10960,6 +10988,9 @@
       ],
       "Let our AI help with this request": [
         "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
+      ],
+      "Limited-time offer": [
+        "Zeitlich befristetes Angebot"
       ],
       "Location": [
         "Ort"
@@ -11215,6 +11246,9 @@
       ],
       "Row": [
         "Zeile"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ],
       "Search in": [
         "Suchen in"
@@ -11487,14 +11521,6 @@
       ],
       "To": [
         "An"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Spalte"
-      ],
-      "Row": [
-        "Zeile"
       ]
     },
     "Label, credit card": {
@@ -13539,9 +13565,6 @@
       "Choose up to three": [
         "Wähle bis zu drei"
       ],
-      "Choose your inbox layout": [
-        "Wähle das Layout deines Posteingangs"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Lösche gelöschte und Spam-E-Mails nach 30 Tagen."
       ],
@@ -13685,9 +13708,6 @@
       ],
       "You are all set!": [
         "Du bist startklar!"
-      ],
-      "You can change this anytime in settings.": [
-        "Du kannst das jederzeit in den Einstellungen ändern."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Deine Domain ${ domain } und dein ${ subscriptionName } Abonnement sind jetzt bereit."
@@ -16164,9 +16184,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "Datei \"${ name }\" wurde in ${ DRIVE_APP_NAME } gespeichert"
-      ],
       "${ count } conversation deleted": [
         "${ count } Unterhaltung gelöscht",
         "${ count } Unterhaltungen gelöscht"

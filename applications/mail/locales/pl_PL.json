@@ -192,6 +192,9 @@
       "Cancel subscription": [
         "Anuluj subskrypcję"
       ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
       "Cancel trial and pay": [
         "Anuluj wersję próbną i zapłać"
       ],
@@ -364,6 +367,9 @@
         "Utwórz nową etykietę"
       ],
       "Create alias": [
+        "Utwórz alias"
+      ],
+      "Create an alias": [
         "Utwórz alias"
       ],
       "Create and copy alias": [
@@ -1254,6 +1260,9 @@
       "Revert to original display": [
         "Przywróć oryginalny widok"
       ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
+      ],
       "Run on ${ BRAND_NAME } servers": [
         "Włącz na serwerach ${ BRAND_NAME }"
       ],
@@ -1685,9 +1694,6 @@
       ],
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Użyj myszy, aby zmienić rozmiar widoku. Jeśli używasz klawiatury, możesz użyć lewego i prawego klawisza strzałki."
-      ],
-      "Use “${ label }” setting": [
-        "Użyj ustawienia „${ label }”"
       ],
       "Verify": [
         "Zweryfikuj"
@@ -2134,6 +2140,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "bf2023: Title": {
@@ -4177,6 +4188,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Otrzymaj powiadomienie o wycieku swojego hasła i innych danych przez usługi stron trzecich."
       ],
+      "Google can't profile you here": [
+        "Tutaj Google nie może Cię profilować"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Pomóż zespołowi bezpiecznie przechowywać hasła do poufnych danych firmowych i informacji o klientach."
       ],
@@ -4188,6 +4202,9 @@
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Dodawaj linki do spotkań w zaproszeniach na wydarzenia."
+      ],
+      "Lightweight model for everyday tasks": [
+        "Lekki model do codziennych zadań"
       ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Trwa scalanie kontaktów... Proces może potrwać kilka minut. Kiedy się zakończy, możesz zamknąć okno."
@@ -5401,6 +5418,9 @@
       "You must set a name": [
         "Musisz wpisać nazwę"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
+      ],
       "You've reached the maximum character number. Please shorten your message.": [
         "Osiągnięto maksymalną liczbę znaków. Skróć wiadomość."
       ],
@@ -6266,6 +6286,9 @@
       "Tell us more": [
         "Napisz więcej"
       ],
+      "Time": [
+        "Czas"
+      ],
       "Username": [
         "Nazwa użytkownika"
       ]
@@ -6977,6 +7000,9 @@
         "${ subscription.UnreadMessageCount } nieprzeczytanych",
         "${ subscription.UnreadMessageCount } nieprzeczytanych"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
       "${ total } conversation": [
         "${ total } wątek",
         "${ total } wątki",
@@ -7081,6 +7107,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpieczne połączenie jest niezbędne podczas pracy zdalnej. VPN chroni firmowe dane przed cyfrowymi zagrożeniami i zapewnia prywatność pracy."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Użytkownikiem jest konto skojarzone z nazwą użytkownika, skrzynką pocztową lub osobą"
@@ -7322,6 +7351,9 @@
       "Balance from your previous subscription": [
         "Środki z poprzedniej subskrypcji"
       ],
+      "Based only on which emails you've opened.": [
+        "Wyłącznie na podstawie tego, które wiadomości e-mail zostały przez Ciebie otwarte"
+      ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "Skróty klawiszowe podstawowej nawigacji i akcji są zawsze włączone."
       ],
@@ -7363,6 +7395,9 @@
       ],
       "Center": [
         "Wyśrodkuj"
+      ],
+      "Change a display setting": [
+        "Zmień ustawienia wyświetlania"
       ],
       "Change display setting": [
         "Zmień nazwę widoku"
@@ -7862,6 +7897,12 @@
       "Here is my availability:": [
         "Oto moja dostępność:"
       ],
+      "Here's what happens when you continue:": [
+        "Oto co się stanie, jeśli będziesz kontynuować:"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej, ${ LUMO_SHORT_APP_NAME }, przeszukaj moje e-maile z ostatnich 7 dni i powiedz mi, na które z nich naprawdę muszę odpowiedzieć. Podaj mi w skrócie, o co chodzi w każdym z nich, a pomijaj wszystko, co mogę zignorować."
+      ],
       "Hide original message": [
         "Ukryj oryginalną wiadomość"
       ],
@@ -8003,6 +8044,9 @@
       "Key fingerprint": [
         "Odcisk klucza"
       ],
+      "Label ${ emails } as ${ names }": [
+        "Oznacz ${ emails } do ${ names }"
+      ],
       "Label all imported messages as": [
         "Oznacz wszystkie zaimportowane wiadomości etykietą"
       ],
@@ -8051,6 +8095,9 @@
       "Low Priority": [
         "Niski priorytet"
       ],
+      "Make ${ MAIL_APP_NAME } your default email application.": [
+        "Ustaw ${ MAIL_APP_NAME } jako domyślną aplikację pocztową."
+      ],
       "Manage your folders": [
         "Zarządzaj folderami"
       ],
@@ -8074,6 +8121,9 @@
       ],
       "Mark the whole of ${ place } as read": [
         "Oznacz całość ${ place } jako przeczytane"
+      ],
+      "Mark the whole of ${ place } as unread": [
+        "Oznacz całość ${ place } jako nieprzeczytane"
       ],
       "Mastercard SecureCode logo": [
         "Logo Mastercard SecureCode"
@@ -8441,6 +8491,9 @@
       "Public sharing of documents is not yet supported.": [
         "Publiczne udostępnianie dokumentów nie jest obsługiwane."
       ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pytanie ${ questionNumber } z ${ questionCount }"
+      ],
       "Quickly spot": [
         "Szybkie wykrywanie"
       ],
@@ -8761,6 +8814,9 @@
       ],
       "Surveillance": [
         "Inwigilacja"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "Odpowiedzi w ankiecie nie są szyfrowane end-to-end, dlatego prosimy nie podawać żadnych poufnych informacji."
       ],
       "Symbols (#$&)": [
         "Znaki specjalne (#$&)"
@@ -9176,6 +9232,9 @@
       "Upload picture": [
         "Prześlij obraz"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Przesyłanie ${ announced.name } do ${ DRIVE_SHORT_APP_NAME }"
+      ],
       "Uppercase and lowercase letters": [
         "Wielkie i małe litery"
       ],
@@ -9205,6 +9264,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numer wersji został skopiowany do schowka"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -9607,6 +9669,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Darmowa wersja próbna została pomyślnie przekonwertowana na miesięczną subskrypcję. Data odnowienia to ${ nextBillingDate }."
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Twoje konto Gmail łączy się z adresem ${ MAIL_APP_NAME }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Biuletyny z Gmaila są teraz pogrupowane według nadawców, oddzielone od poczty osobistej. Możesz je przeglądać, zachowywać lub zrezygnować z nich w jednym miejscu."
@@ -10051,6 +10116,9 @@
       "Active filter:": [
         "Aktywny filtr:"
       ],
+      "Add a booking page to your email and let people pick a time that works.": [
+        "Dodaj formularz rezerwacji do swojej wiadomości e-mail i pozwól odbiorcom wybrać dogodny termin."
+      ],
       "Add email address": [
         "Dodaj adres e-mail"
       ],
@@ -10363,6 +10431,9 @@
       "Enable filter": [
         "Włącz filtr"
       ],
+      "Encrypt": [
+        "Szyfruj"
+      ],
       "Encrypt emails": [
         "Zaszyfruj wiadomości"
       ],
@@ -10416,6 +10487,9 @@
       ],
       "Forwards to": [
         "Przekaż do"
+      ],
+      "Free trial": [
+        "Darmowa wersja próbna"
       ],
       "Frequency": [
         "Częstotliwość"
@@ -10533,6 +10607,9 @@
       ],
       "Let our AI help with this request": [
         "Niech nasze AI pomoże w tej sprawie"
+      ],
+      "Limited-time offer": [
+        "Oferta ograniczona czasowo"
       ],
       "Location": [
         "Lokalizacja"
@@ -11035,14 +11112,6 @@
         "Do"
       ]
     },
-    "Label to change view layout": {
-      "Column": [
-        "Kolumna"
-      ],
-      "Row": [
-        "Wiersz"
-      ]
-    },
     "Label, credit card": {
       "Postal code": [
         "Kod pocztowy"
@@ -11125,6 +11194,9 @@
       ],
       "Add formatting, links or images": [
         "Dodaj formatowanie, linki lub obrazy"
+      ],
+      "Advanced auto-reply options": [
+        "Zaawansowane opcje automatycznej odpowiedzi"
       ],
       "All mail": [
         "Wszystkie wiadomości"
@@ -12994,6 +13066,9 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } zapewnia koniec śledzenia w Internecie."
       ],
+      "A friend, family member or colleague": [
+        "Przyjaciel, członek rodziny lub współpracownik"
+      ],
       "Activate premium features": [
         "Aktywuj funkcje premium"
       ],
@@ -13006,11 +13081,17 @@
       "Advanced encryption": [
         "Zaawansowane szyfrowanie"
       ],
+      "AI tools": [
+        "Narzędzia AI"
+      ],
       "An online ad": [
         "Reklama online"
       ],
       "Android": [
         "Android"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Kolejna prywatna usługa pocztowa (np. Tuta)"
       ],
       "Anytime, anywhere access": [
         "Dostęp zawsze i wszędzie"
@@ -13020,9 +13101,6 @@
       ],
       "browser": [
         "przeglądarka"
-      ],
-      "Choose your inbox layout": [
-        "Wybierz układ skrzynki odbiorczej"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "Usuwaj wiadomości z kosza i spamu po 30 dniach."
@@ -13048,14 +13126,26 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Uzyskaj dostęp do poczty e-mail w dowolnym momencie i zoptymalizuj korzystanie z urządzeń mobilnych, pobierz naszą aplikację ${ mobileAppAppStoreLink } lub ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Do pracy lub w ramach mojej działalności"
+      ],
       "Get notified if your password is compromised.": [
         "Otrzymaj powiadomienie, jeśli Twoje hasło zostanie naruszone."
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Skąd dowiedziałeś/aś się o ${ BRAND_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Korzystam z innych aplikacji marki ${ BRAND_NAME } lub chcę mieć je wszystkie w jednym miejscu"
       ],
       "Industry-leading spam protection": [
         "Najlepsza w branży ochrona antyspamowa"
       ],
       "iOS": [
         "iOS"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Zachowaj mój obecny adres e-mail, używaj ${ BRAND_NAME } w przypadku kont internetowych i newsletterów"
       ],
       "Let's get started": [
         "Rozpocznij"
@@ -13111,17 +13201,20 @@
       "Where privacy is default.": [
         "Gdzie prywatność jest domyślna."
       ],
+      "Which email did you use before?": [
+        "Z jakiego adresu e-mail korzystałeś/aś wcześniej?"
+      ],
       "You are all set!": [
         "Wszystko gotowe!"
-      ],
-      "You can change this anytime in settings.": [
-        "Możesz zmienić to w dowolnym momencie w ustawieniach."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Twoja domena ${ domain } i subskrypcja ${ subscriptionName } są gotowe do użycia."
       ],
       "Your domain and subscription are ready to use.": [
         "Twoja domena i subskrypcja są gotowe do użycia."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast lub twórca treści"
       ]
     },
     "Onboarding Proton": {
@@ -14972,6 +15065,9 @@
       "Keep your inbox this tidy": [
         "Dbaj o porządek w swojej skrzynce odbiorczej"
       ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nowość: zapisywanie załączników w aplikacji ${ DRIVE_APP_NAME }"
+      ],
       "Schedule send": [
         "Zaplanuj wysyłanie"
       ],
@@ -16277,6 +16373,9 @@
       "Are you sure?": [
         "Czy na pewno?"
       ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
+      ],
       "Attachments": [
         "Zawiera załącznik"
       ],
@@ -16711,6 +16810,9 @@
       ],
       "Make a secure connection your default": [
         "Ustaw bezpieczne połączenie jako domyślne"
+      ],
+      "Make Categories work better for you": [
+        "Wykorzystaj w pełni możliwości kategorii"
       ],
       "Make your inbox your own": [
         "Dostosuj swoją skrzynkę odbiorczą do własnych potrzeb"

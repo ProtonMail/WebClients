@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Bruk musen for å endre størrelsen på visningen. Bruker du tastaturet, kan du bruke venstre og høyre piltast for å endre størrelsen."
       ],
-      "Use “${ label }” setting": [
-        "Bruk “${ label }”-innstilling"
-      ],
       "Verify": [
         "Verifiser"
       ],
@@ -2277,6 +2274,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
       ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
+      ],
       "Application problem": [
         "Applikasjonsproblem"
       ],
@@ -2401,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikater fra tidligere importer vil bli hoppet over. Angre eller importer eldre e-poster i Easy Switch-innstillingene."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dine nyeste e-poster blir importert først. E-poster du allerede har importert vil ikke bli kopiert igjen."
       ]
@@ -4058,6 +4061,9 @@
       ],
       "/user per month": [
         "/bruker per måned"
+      ],
+      "for the first month": [
+        "for den første måneden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4173,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blokker Googles mulighet til å profilere deg. Gmail kan ikke se hva du gjør i ${ MAIL_APP_NAME }"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurer dette først for å aktivere organisasjonen din og tilpasse e-postadressen din."
       ],
@@ -4233,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Bli varslet hvis passordet ditt eller andre data ble lekket fra en tredjepartstjeneste."
       ],
+      "Google can't profile you here": [
+        "Google kan ikke profilere deg her"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Hjelp teamet ditt med å lagre passord til sensitiv forretnings- og klientinformasjon på en sikker måte."
       ],
@@ -4264,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Nye e-postmeldinger fra ${ senderEmailAddress } vil ikke leveres og slettes permanent."
       ],
+      "No ads, no trackers": [
+        "Ingen annonser, ingen sporere"
+      ],
       "No ads. No trackers": [
         "Ingen annonser. Ingen sporere"
       ],
@@ -4275,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Les, svar og hold deg oppdatert på Gmail fra ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Motta nye Gmail-meldinger i ${ MAIL_APP_NAME }. De gamle e-postene dine forblir i Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Høyreklikk på en e-post og velg \"Flytt til\", eller dra og slipp den i en annen kategori. Lignende e-poster vil bli sortert der automatisk i fremtiden."
@@ -4426,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Dine konto- og datagjenopprettingsmetoder er angitt."
+      ],
+      "Your emails come with you": [
+        "E-postene dine blir med deg"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Din gratis ${ MAIL_APP_NAME }-konto har begrenset lagringsplass, så vi importerer bare ${ newUserStorageText } av de nyeste Gmail-meldingene dine."
@@ -7479,7 +7501,7 @@
         "Er du sikker på at du vil slette denne meldingen permanent?"
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
-        "Be administratoren din om å oppgradere planen eller fjerne en side fra sidefeltet for bestillingssider i ${ CALENDAR_APP_NAME }."
+        "Be administratoren om å oppgradere abonnementet, eller fjern en side fra sidepanelet «Bestillingssider» i ${ CALENDAR_APP_NAME }."
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar.": [
         "Be administratoren din om å oppgradere planen eller fjerne en side fra sidefeltet for bestillingssider."
@@ -9369,7 +9391,7 @@
         "For å legge til en ny bestillingsside, be administratoren om å oppgradere planen din."
       ],
       "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
-        "For å legge til en ny bestillingsside, fjern en besillingsside fra sidemenyen i ${ CALENDAR_APP_NAME }."
+        "For å legge til en ny bestillingsside må du fjerne en eksisterende fra sidepanelet «Bestillingssider» i ${ CALENDAR_APP_NAME }."
       ],
       "To add a new booking page, remove an existing one from the Booking pages sidebar.": [
         "For å legge til en ny bestillingsside, fjern en eksisterende fra sidefeltet for bestillingssider."
@@ -9387,7 +9409,7 @@
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "For å hjelpe deg med å huske passordet ditt, ber vi deg om å skrive det inn med jevne mellomrom. Vi ber deg færre ganger over tid."
@@ -10631,6 +10653,12 @@
       "Confirm password": [
         "Bekreft passord"
       ],
+      "Connect and import": [
+        "Koble til og importer"
+      ],
+      "Connect only": [
+        "Kun koble til"
+      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -10829,6 +10857,9 @@
       "Forwards to": [
         "Videresendes til"
       ],
+      "Free trial": [
+        "Gratis prøveperiode"
+      ],
       "Frequency": [
         "Frekvens"
       ],
@@ -10960,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "La vår KI hjelpe med denne forespørselen"
+      ],
+      "Limited-time offer": [
+        "Tidsbegrenset tilbud"
       ],
       "Location": [
         "Plassering"
@@ -11215,6 +11249,9 @@
       ],
       "Row": [
         "Rad"
+      ],
+      "Scrollable content": [
+        "Rullbart innhold"
       ],
       "Search in": [
         "Søk i"
@@ -11487,14 +11524,6 @@
       ],
       "To": [
         "Til"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Kolonne"
-      ],
-      "Row": [
-        "Rad"
       ]
     },
     "Label, credit card": {
@@ -11901,6 +11930,14 @@
       ],
       "5x Plus usage": [
         "5x Plus bruk"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -13531,9 +13568,6 @@
       "Choose up to three": [
         "Velg opptil tre"
       ],
-      "Choose your inbox layout": [
-        "Velg oppsett for innboksen"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Tøm slettede e-poster og søppelpost etter 30 dager."
       ],
@@ -13677,9 +13711,6 @@
       ],
       "You are all set!": [
         "Du er klar!"
-      ],
-      "You can change this anytime in settings.": [
-        "Du kan endre dette når som helst i innstillinger."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Domenet ditt ${ domain } og ${ subscriptionName }-abonnementet er klart til bruk."
@@ -15783,6 +15814,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
       "Got it": [
         "Skjønner"
       ],
@@ -15795,6 +15832,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Administrer abonnementet ditt på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnementer"
       ],
@@ -15803,6 +15843,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -16144,9 +16187,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "\"${ name }\" lagret i ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } samtale slettet",
         "${ count } samtaler slettet"

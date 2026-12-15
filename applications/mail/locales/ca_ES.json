@@ -1232,7 +1232,7 @@
         "Esborra el temps de caducitat"
       ],
       "Remove from favorites": [
-        "Suprimeix dels favorits"
+        "Suprimeix dels preferits"
       ],
       "Remove from list": [
         "Esborra de la llista"
@@ -1741,9 +1741,6 @@
       ],
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Utilitzeu el ratolí per redimensionar la vista. Si esteu utilitzant el teclat, podeu utilitzar les tecles d'esquerra i dreta per redimensionar."
-      ],
-      "Use “${ label }” setting": [
-        "Utilitza la preferència \"${ label }\""
       ],
       "Verify": [
         "Verifica"
@@ -2404,8 +2401,11 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "S'ometran els duplicats d'importacions anteriors. Desfeu o importeu correus electrònics més antics a les preferències d'Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Els vostres correus electrònics més recents s'importaran primer. Els que ja heu importat no es tornaran a copiar."
+        "Els correus electrònics més recents s'importaran primer. Els que ja heu importat no es tornaran a copiar."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Bloquegeu la capacitat de Google de crear el vostre perfil. Gmail no podrà veure què feu a ${ MAIL_APP_NAME }"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName }, gratis."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureu això primer per activar la vostra organització i personalitzar la vostra adreça de correu."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Rebeu una notificació si la vostra contrasenya o altres dades s'han filtrat d'un servei de tercers."
       ],
+      "Google can't profile you here": [
+        "Google no pot crear un perfil vostre aquí"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ajudeu el vostre equip a emmagatzemar de manera segura les contrasenyes d'informació confidencial de l'empresa i dels clients."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Els correus nous de ${ senderEmailAddress } no s'entregaran i seran eliminats permanentment."
       ],
+      "No ads, no trackers": [
+        "Sense anuncis ni rastrejadors"
+      ],
       "No ads. No trackers": [
         "Sense anuncis. Sense rastrejadors"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Llegiu, responeu i estigueu al dia de Gmail des de ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Rebeu els missatges nous de Gmail a ${ MAIL_APP_NAME }. Els correus electrònics antics es queden a Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Feu clic amb el botó dret en un correu i seleccioneu «Moure a» o arrossegueu-lo i deixeu-lo anar en una altra categoria. En el futur, els correus similars s'hi classificaran automàticament."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "El compte i els mètodes de recuperació de dades estan definits."
+      ],
+      "Your emails come with you": [
+        "Els vostres correus electrònics us acompanyen"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "El vostre compte gratuït de ${ MAIL_APP_NAME } ve amb emmagatzematge limitat, de manera que només importarem ${ newUserStorageText } dels vostres missatges més recents de Gmail"
@@ -5026,7 +5045,7 @@
         "No s'ha pogut xifrar l'adjunt. Torneu-ho a provar."
       ],
       "Failed to get invitee keys": [
-        "No s'han pogut obtenir les claus del convidat"
+        "No s'han pogut obtenir les claus de la persona convidada"
       ],
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
@@ -7578,7 +7597,7 @@
         "Canvieu com s'agrupa el vostre correu"
       ],
       "Change your list density": [
-        "Canvia la densitat de la vostra llista"
+        "Canvieu la densitat de la llista"
       ],
       "Change your mailbox layout": [
         "Canviar el disseny de la vostra bústia de correu"
@@ -8416,7 +8435,7 @@
         "La majoria de les xarxes wifi públiques són segures, però algunes no tenen seguretat, la qual cosa us exposa a amenaces cibernètiques. Una VPN xifra el vostre trànsit, mantenint-vos protegit."
       ],
       "Move ${ emails }": [
-        "Moveu ${ emails }"
+        "Mou ${ emails }"
       ],
       "Move ${ emails } to ${ destination }": [
         "Mou ${ emails } a ${ destination }"
@@ -10634,6 +10653,12 @@
       "Confirm password": [
         "Confirmeu la contrasenya"
       ],
+      "Connect and import": [
+        "Connecta i importa"
+      ],
+      "Connect only": [
+        "Només connecta"
+      ],
       "Contacts": [
         "Contactes"
       ],
@@ -10832,6 +10857,9 @@
       "Forwards to": [
         "Reenvia a"
       ],
+      "Free trial": [
+        "Prova gratuïta"
+      ],
       "Frequency": [
         "Freqüència"
       ],
@@ -10839,7 +10867,7 @@
         "De"
       ],
       "From date": [
-        "Des de"
+        "Des de la data"
       ],
       "From time": [
         "Des de les"
@@ -10963,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Limited-time offer": [
+        "Oferta per temps limitat"
       ],
       "Location": [
         "Ubicació"
@@ -11219,6 +11250,9 @@
       "Row": [
         "Fila"
       ],
+      "Scrollable content": [
+        "Contingut desplaçable"
+      ],
       "Search in": [
         "Cerca a"
       ],
@@ -11271,7 +11305,7 @@
         "Data d'inici"
       ],
       "Starts with": [
-        "Comença amb"
+        "Comença per"
       ],
       "State": [
         "Estat"
@@ -11490,14 +11524,6 @@
       ],
       "To": [
         "Per a"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Columna"
-      ],
-      "Row": [
-        "Fila"
       ]
     },
     "Label, credit card": {
@@ -12104,7 +12130,7 @@
     },
     "Message": {
       "'Starts with' matching rule": [
-        "Regla de coincidència «Comença amb»"
+        "Regla de coincidència «Comença per»"
       ],
       "Exact (sub) domain matching rule": [
         "Regla de coincidència exacta de (sub)domini"
@@ -13090,7 +13116,7 @@
         "Personalitzeu la vostra signatura de correu electrònic amb logos, imatges, icones de xarxes socials, enllaços als detalls de contacte, etc."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu, per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
+        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Evita que ${ BRAND_NAME } o tercers accedeixin als missatges. Les úniques persones que poden llegir els missatges són el remitent i el destinatari previst."
@@ -13542,9 +13568,6 @@
       "Choose up to three": [
         "Trieu-ne fins a tres"
       ],
-      "Choose your inbox layout": [
-        "Trieu el disseny de la safata d'entrada"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Esborra els correus eliminats i el correu brossa després de 30 dies."
       ],
@@ -13618,7 +13641,7 @@
         "Comencem"
       ],
       "Make ${ BRAND_NAME } my main email": [
-        "Fer que ${ BRAND_NAME } sigui el meu correu electrònic principal"
+        "Fes que ${ BRAND_NAME } sigui el meu correu electrònic principal"
       ],
       "Make the most of your paid plan.": [
         "Aprofiteu al màxim el vostre pla de pagament."
@@ -13688,9 +13711,6 @@
       ],
       "You are all set!": [
         "Ja està tot a punt!"
-      ],
-      "You can change this anytime in settings.": [
-        "Ho podeu canviar en qualsevol moment a les preferències."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "El vostre domini ${ domain } i la subscripció a ${ subscriptionName } ja estan disponibles."
@@ -13924,7 +13944,7 @@
         "Repeteix setmanalment"
       ],
       "Yes, don't show again": [
-        "Sí, no ho torneu a mostrar"
+        "Sí, no ho tornis a mostrar"
       ]
     },
     "Option group": {
@@ -14358,10 +14378,10 @@
     },
     "Payments.Saved payment method details": {
       "Apple Pay - card ending in ${ Last4 }": [
-        "Apple Pay - targeta acabada en ${ Last4 }"
+        "Apple Pay: targeta acabada en ${ Last4 }"
       ],
       "Bank transfer - ${ iban }": [
-        "Transferència bancària - ${ iban }"
+        "Transferència bancària: ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - targeta acabada en ${ Last4 }"
@@ -14607,7 +14627,7 @@
         "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Agraeix al meu company de feina l'ajuda en un projecte”"
       ],
       "Tell ${ subject } what to write. Example: “Write a cover letter for an internship”": [
-        "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Escriure una carta de presentació per a unes pràctiques”"
+        "Digueu-li a ${ subject } què ha d'escriure. Exemple: «Escriu una carta de presentació per a unes pràctiques»"
       ],
       "Tell ${ subject } what to write. Example: “Write a follow-up email to a client”": [
         "Digueu-li a ${ subject } què ha d'escriure. Exemple: «Escriu un correu electrònic de seguiment a un client»"
@@ -16167,9 +16187,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "«${ name }» s'ha desat a ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "S'ha eliminat ${ count } conversa",
         "S'han eliminat ${ count } converses"
@@ -16347,7 +16364,7 @@
         "Les converses de ${ sendersList } es mouran a ${ folder }"
       ],
       "Copied '${ code }' to clipboard": [
-        "S'ha copiat '${ code }' al porta-retalls"
+        "S'ha copiat «${ code }» al porta-retalls"
       ],
       "Copied to clipboard": [
         "S'ha copiat al porta-retalls."
@@ -17683,7 +17700,7 @@
         "Per a"
       ],
       "To preview this spreadsheet, download it.": [
-        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+        "Per a previsualitzar aquest full de càlcul, descarregueu-lo."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."

@@ -669,6 +669,9 @@
       "Hide": [
         "Elrejtés"
       ],
+      "Hide ${ title }": [
+        "${ title } elrejtése"
+      ],
       "Hide advanced PGP settings": [
         "Haladó PGP beállítások elrejtése"
       ],
@@ -795,6 +798,9 @@
       ],
       "Least read": [
         "Legkevésbé olvasott"
+      ],
+      "Let's go": [
+        "Gyerünk"
       ],
       "Load": [
         "Betöltés"
@@ -979,6 +985,9 @@
       "Never show": [
         "Elrejtés"
       ],
+      "New chat": [
+        "Új csevegés"
+      ],
       "New message": [
         "Új üzenet"
       ],
@@ -1008,6 +1017,9 @@
       ],
       "No, I won't attend": [
         "Nem, nem megyek"
+      ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
       ],
       "Not now": [
         "Most nem"
@@ -1537,6 +1549,10 @@
       "Unsubscribe": [
         "Leiratkozás"
       ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Leiratkozás ${ selectedCount } hírlevélről",
+        "Leiratkozás ${ selectedCount } hírlevélről"
+      ],
       "Unsubscribed": [
         "Leiratkozás kész"
       ],
@@ -1660,6 +1676,12 @@
       "Yes, I'll attend": [
         "Igen, ott leszek"
       ],
+      "Yes, it was me": [
+        "Igen, én voltam"
+      ],
+      "Yes, organize it": [
+        "Igen, rendezze"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt",
         "Egyszerre nem küldhet el több mint ${ maxAttachments } vCard névjegyfájlt"
@@ -1688,14 +1710,26 @@
         "Üzenetek keresése"
       ]
     },
+    "Action Modal": {
+      "Trust key": [
+        "Kulcs megjelölése megbízhatóként",
+        "Kulcsok megjelölése megbízhatóként"
+      ]
+    },
     "Action: rename folder": {
       "Rename ${ folder } to…": [
         "A(z) ${ folder } mappa átnevezése…"
       ]
     },
     "Actions": {
+      "Got it": [
+        "Értem"
+      ],
       "Next": [
         "Következő"
+      ],
+      "Not now": [
+        "Ne most"
       ],
       "Set up categories": [
         "Kategóriák beállítása"
@@ -1778,6 +1812,9 @@
       ],
       "Domains": [
         "Domain nevek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ],
       "Users": [
         "Felhasználók"
@@ -2028,6 +2065,9 @@
     "Bug category": {
       "Application problem": [
         "Probléma az alkalmazással"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -2519,6 +2559,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -3944,11 +3987,14 @@
         "Névjegyek egyesítése. Ez eltarthat néhány percig. A folyamat befejezésekor bezárhatja ezt az ablakot."
       ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
-        "A ${ senderEmailAddress } és ${ otherSendersCount } másik címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek.",
-        "A ${ senderEmailAddress } és ${ otherSendersCount } más címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
+        "A(z) ${ senderEmailAddress } és ${ otherSendersCount } másik címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek.",
+        "A(z) ${ senderEmailAddress } és ${ otherSendersCount } más címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
       ],
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "A ${ senderEmailAddress } címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
+      ],
+      "No ads, no trackers": [
+        "Nincsnek hirdetések, nincsenek nyomkövetők"
       ],
       "No folders": [
         "Nincsenek mappák"
@@ -4613,6 +4659,9 @@
       "Invalid URL": [
         "Érvénytelen URL cím"
       ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
+      ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
       ],
@@ -4863,8 +4912,8 @@
         "A befizetendő összeg megváltozott. Kérjük próbálja meg újra."
       ],
       "The attachment could not be decrypted.\nIf you have the corresponding private key, you will still be able to decrypt\nthe file with a program such as GnuPG.": [
-        "A csatolt fájlt visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG.",
-        "Néhány csatolt fájlt visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG."
+        "A melléklet visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG.",
+        "Néhány melléklet visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG."
       ],
       "The email addresses do not match": [
         "Az e-mail címek nem egyeznek"
@@ -5462,6 +5511,9 @@
       "Has attachments": [
         "Mellékletet tartalmaz"
       ],
+      "Read": [
+        "Olvasott"
+      ],
       "Reset": [
         "Visszaállítás"
       ]
@@ -5781,6 +5833,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Alkalmazás"
+      ],
       "Contacts": [
         "Névjegyek"
       ],
@@ -5816,6 +5871,9 @@
       ],
       "Tell us more": [
         "Mondjon többet"
+      ],
+      "Time": [
+        "Idő"
       ],
       "Username": [
         "Felhasználónév"
@@ -6305,6 +6363,9 @@
         "${ groupCounts } csoport található",
         "${ groupCounts } csoport található"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
       "${ MAIL_APP_NAME } can protect your business as well.": [
         "A ${ MAIL_APP_NAME } képes megvédeni üzletét is."
       ],
@@ -6378,6 +6439,10 @@
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } e-mail az elmúlt hónapban",
         "${ receivedMessagesCount } e-mail az elmúlt hónapban"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } a(z) ${ providerCalendars.length } naptárból",
@@ -6491,6 +6556,10 @@
       ],
       "Account successfully updated": [
         "A fiók sikeresen frissítve"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktiválja a ${ MAIL_APP_NAME }-t, hogy az ${ count } domain nevére e-maileket fogadhasson.",
+        "Aktiválja a ${ MAIL_APP_NAME }-t, hogy a(z) ${ count } domain nevére e-maileket fogadhasson."
       ],
       "Activation in progress": [
         "A bekapcsolás folyamatban"
@@ -6786,6 +6855,9 @@
       "Copy your referral link": [
         "Ajánló hivatkozás másolása"
       ],
+      "Couldn't save": [
+        "Sikertelen mentés"
+      ],
       "Country code": [
         "Országkód"
       ],
@@ -6802,6 +6874,9 @@
       "Create a folder such as “${ suggestedFolderName }“ to keep all your online receipts in one place.": [
         "Csináljon egy mappát például \"${ suggestedFolderName }\" névvel, hogy minden online visszaigazolását egy helyen tárolja."
       ],
+      "Create a label": [
+        "Címke létrehozása"
+      ],
       "Create a label for the imported messages, a time range for this import, and the folders you would like to import.": [
         "Hozzon létre egy címkét az importált levelekhez, válassza ki a kívánt idő intervallumot és adja meg az importálandó mappákat."
       ],
@@ -6817,6 +6892,9 @@
       ],
       "Create filter": [
         "Szűrő létrehozása"
+      ],
+      "Create folder": [
+        "Mappa létrehozása"
       ],
       "Create in": [
         "Létrehozás itt"
@@ -7088,6 +7166,9 @@
       "Forgot password?": [
         "Elfelejtette a jelszavát?"
       ],
+      "forward": [
+        "továbbít"
+      ],
       "Found ${ count } contact": [
         "${ count } névjegy illeszkedik",
         "${ count } névjegy illeszkedik"
@@ -7311,11 +7392,20 @@
       "Manage your labels": [
         "Címkék kezelése"
       ],
+      "Mark ${ emails } as read": [
+        "${ emails } e-mail megjelölése olvasottként"
+      ],
       "Mark ${ emails } as unread": [
         "${ emails } e-mail megjelölése olvasottként"
       ],
       "Mark all as read": [
         "Összes megjelölése olvasottként"
+      ],
+      "Mark all as unread": [
+        "Mindet olvasatlanként jelöl"
+      ],
+      "Mark as read": [
+        "Megjelölés olvasottként"
       ],
       "Mastercard SecureCode logo": [
         "Mastercard Biztonsági Kód logó"
@@ -7639,6 +7729,9 @@
       "Public sharing of documents is not yet supported.": [
         "A dokumentum nyilvános megosztása még nem támogatott."
       ],
+      "Quick survey": [
+        "Gyors felmérés"
+      ],
       "Quickly spot": [
         "Gyorsabb észrevenni"
       ],
@@ -7700,11 +7793,17 @@
       "Rename folder": [
         "Mappa átnevezése"
       ],
+      "Rename label": [
+        "Címke átnevezése"
+      ],
       "Rename this folder": [
         "Mappa átnevezése"
       ],
       "reply": [
         "válasz"
+      ],
+      "reply all": [
+        "válasz mindenkinek"
       ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
         "Az adathalász kísérletként megjelölt üzeneteket a rendszer hozzánk továbbítja, hogy kiértékelhessük és fejleszthessük a szűrőinket. Ebben az esetben az üzenet teljes szövegéhez hozzáférhetünk."
@@ -7842,6 +7941,9 @@
       "Show original message": [
         "Eredeti üzenet megjelenítése"
       ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
       "Snooze messages for later so they are top of your inbox when you want": [
         "Némítsa el az üzeneteket későbbre, hogy a beérkezett üzenetek tetején legyenek, amikor szeretné"
       ],
@@ -7941,6 +8043,10 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Köszönjük a feliratkozást! A biztonságos böngészés most kezdődik."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Ez nagyjából ${ emailCount } e-maillel kevesebb havonta, a korábbi e-mailek megmaradnak.",
+        "Ez nagyjából ${ emailCount } e-maillel kevesebb havonta, a korábbi e-mailek megmaradnak."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "A piszkozatba beírt adatok nem kerülnek elmentésre, ha elhagyja az oldalt."
@@ -8197,6 +8303,9 @@
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "Ebben a böngészőben nem érhetőek el a tárolási lehetőségek, az üzenetek tartalmának kereséséhez szükségünk van erre a hozzáférésre."
       ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
       "Unlock message": [
         "Üzenet feloldása"
       ],
@@ -8214,6 +8323,9 @@
       ],
       "Unsupported file": [
         "Ismeretlen file"
+      ],
+      "Update filter": [
+        "Szűrő módosítása"
       ],
       "Updating message content search...": [
         "Üzenetek tartalmában való keresés frissítése..."
@@ -8305,6 +8417,9 @@
       "Version number successfully copied to clipboard": [
         "A verziószám sikeresen másolva a vágólapra"
       ],
+      "View request": [
+        "Kérelem megtekintése"
+      ],
       "Visa Secure logo": [
         "Visa biztonsági logó"
       ],
@@ -8319,6 +8434,10 @@
       ],
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "Megakadályoztuk, hogy a következő hirdetők és szervezetek lássák, mikor nyitja meg ezt az e-mailt, milyen eszközt használ, és hol tartózkodik."
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "${ count } hírlevél áthozva és csoportosítva feladók szerint. Tekintse meg, ki hány hírlevelet küld, hogy megtartsa, áthelyezze vagy leiratkozzon egy kattintással.",
+        "${ count } hírlevél áthozva és csoportosítva feladók szerint. Tekintse meg, ki hány hírlevelet küld, hogy megtartsa, áthelyezze vagy leiratkozzon egy kattintással."
       ],
       "We cannot enable message content search in this browser.": [
         "Ebben a böngészőben nem tudjuk engedélyezni az üzenetek tartalmának keresését."
@@ -8566,6 +8685,10 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "Nem kerül felszámításra, ha ${ trialEndsOnFormatted } előtt lemondja."
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Nem fog tudni e-maileket fogadni az ${ count } domain nevére, amíg nem aktiválja a ${ MAIL_APP_NAME }-t. Ezt megteheti a Beállítások -> Domain nevek menüben.",
+        "Nem fog tudni e-maileket fogadni a(z) ${ count } domain nevére, amíg nem aktiválja a ${ MAIL_APP_NAME }-t. Ezt megteheti a Beállítások -> Domain nevek menüben."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "A levél tartalmazza a \"${ attachmentsFoundKeyword }\" kifejezést, de nem csatolt mellékletet. Biztos, hogy elküldi így a levelet?"
       ],
@@ -8582,6 +8705,17 @@
       ],
       "You've reached the maximum number of addresses in the contact group.": [
         "Elérte a névjegy csoportban lehetséges címek maximális számát."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name } levelezési listáról iratkozott le, a korábbi levelek megmaradnak."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount } levelezési listáról iratkozott le, a korábbi levelek megmaradnak.",
+        "${ unsubscribedCount } levelezési listáról iratkozott le, a korábbi levelek megmaradnak."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount } levelezési listáról iratkozott le.",
+        "${ unsubscribedCount } levelezési listáról iratkozott le."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "A ${ BRAND_NAME } fiókja jelenleg fel van függesztve. 28 nap múlva az e-mailek nem fognak megérkezni a fiókjába, a Drive megosztások kikapcsolásra kerülnek, és nem lesz lehetősége új fájlokat feltölteni. A szolgáltatások rendes folytatásához rendezzen minden fennálló számlát."
@@ -9139,11 +9273,20 @@
       "Cleaned": [
         "Megtisztítva"
       ],
+      "Clear logs": [
+        "Logok törlése"
+      ],
       "Code is 6 digits without spaces": [
         "A kód hatjegyű, szóközök nélkül"
       ],
       "Colors": [
         "Színek"
+      ],
+      "Column": [
+        "Oszlop"
+      ],
+      "Comfortable": [
+        "Kényelmes"
       ],
       "Compact": [
         "Tömör"
@@ -9162,6 +9305,9 @@
       ],
       "Confirm password": [
         "Jelszó megerősítése"
+      ],
+      "Connect and import": [
+        "Csatlakozás és importálás"
       ],
       "Contacts": [
         "Névjegyek"
@@ -9216,6 +9362,9 @@
       ],
       "Display name": [
         "Megjelenített név"
+      ],
+      "Document ID": [
+        "Dokumentum ID"
       ],
       "Don't ask again": [
         "Ne kérdezze újra"
@@ -9283,6 +9432,9 @@
       "Extended address": [
         "Bővebb cím"
       ],
+      "Extremely Satisfied": [
+        "Kiemelkedően Elégedett"
+      ],
       "Failed to create folder ${ newFolderName }": [
         "Nem sikerült létrehozni a(z) ${ newFolderName } mappát"
       ],
@@ -9312,6 +9464,9 @@
       ],
       "Forwards to": [
         "Továbbít:"
+      ],
+      "Free trial": [
+        "Ingyenes próba"
       ],
       "Frequency": [
         "Gyakoriság"
@@ -9345,6 +9500,9 @@
       ],
       "Go to Updates": [
         "Ugrás a frissítésekhez"
+      ],
+      "Has attachments": [
+        "Mellékletet tartalmaz"
       ],
       "Hide password": [
         "Jelszó elrejtése"
@@ -9418,6 +9576,9 @@
       "Layout": [
         "Elrendezés"
       ],
+      "Limited-time offer": [
+        "Korlátozott időre szóló ajánlat"
+      ],
       "Location": [
         "Hely"
       ],
@@ -9478,6 +9639,9 @@
       "Navigation": [
         "Navigáció"
       ],
+      "New name": [
+        "Új név"
+      ],
       "New password": [
         "Új jelszó"
       ],
@@ -9504,6 +9668,9 @@
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
         "Az értesítések le vannak tiltva. Az engedélyezéshez módosítsa a böngésző beállításait."
+      ],
+      "One-time codes": [
+        "Egyszer használatos kód"
       ],
       "Operating system": [
         "Operációs rendszer"
@@ -9589,8 +9756,14 @@
       "Read": [
         "Olvasott"
       ],
+      "Read / export": [
+        "Olvas / exportál"
+      ],
       "Recipient": [
         "Címzett"
+      ],
+      "Refresh logs": [
+        "Logok frissítése"
       ],
       "Region": [
         "Régió"
@@ -9607,11 +9780,17 @@
       "Remove Zoom video conference": [
         "Zoom videókonferencia eltávolítása"
       ],
+      "Return on": [
+        "Visszatérés"
+      ],
       "Reveal password": [
         "Jelszó felfedése"
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Row": [
+        "Sor"
       ],
       "Search in": [
         "Keresés:"
@@ -9838,11 +10017,6 @@
         "Címzett"
       ]
     },
-    "Label to change view layout": {
-      "Row": [
-        "Sor"
-      ]
-    },
     "Label, credit card": {
       "Postal code": [
         "Irányítószám"
@@ -10060,6 +10234,9 @@
       ],
       "Pay invoice": [
         "Számla kifizetése"
+      ],
+      "Pay it": [
+        "Fizetés"
       ],
       "Privacy policy": [
         "Adatvédelmi irányelvek"
@@ -10289,6 +10466,18 @@
       "${ n } participant": [
         "${ n } résztvevő",
         "${ n } résztvevő"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
@@ -10924,6 +11113,9 @@
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
       ],
+      "Unlimited items": [
+        "Korlátlan elem"
+      ],
       "Unlimited labels": [
         "Korlátlan számú címke"
       ],
@@ -11341,6 +11533,20 @@
         "${ n } saját e-mail domain név használata"
       ]
     },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail az elmúlt 30 napban. Nem nyitotta meg.",
+        "${ count } e-mail az elmúlt 30 napban. Nem nyitotta meg."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail az elmúlt 30 napban. Gyakran megnyitotta.",
+        "${ count } e-mail az elmúlt 30 napban. Gyakran megnyitotta."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta.",
+        "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta."
+      ]
+    },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "Most már használhatja az új ${ CALENDAR_APP_NAME }-t. ${ link }"
@@ -11533,6 +11739,9 @@
       ],
       "Protect your accounts": [
         "Védje meg a fiókját"
+      ],
+      "Skip for now": [
+        "Most kihagyom"
       ]
     },
     "Onboarding modal": {
@@ -11554,6 +11763,9 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "A ${ protectionFromTrackersTitle } azt jelenti, hogy Önt többé nem követik az interneten."
       ],
+      "A friend, family member or colleague": [
+        "Egy barát, családtag vagy munkatárs"
+      ],
       "Activate premium features": [
         "Prémium jellemzők aktiválása"
       ],
@@ -11565,6 +11777,9 @@
       ],
       "Advanced encryption": [
         "Fejlett titkosítás"
+      ],
+      "AI tools": [
+        "AI-eszközök"
       ],
       "Android": [
         "Android"
@@ -11602,6 +11817,9 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Hogy bármikor hozzáférjen az e-mailhez és optimalizált mobil élményt kapjon, töltse le a ${ mobileAppAppStoreLink } vagy ${ mobileAppGooglePlayLink } alkalmazásunkat."
       ],
+      "For work or my business": [
+        "Munkához vagy az üzletemhez"
+      ],
       "Get notified if your password is compromised.": [
         "Értesítést kap, ha a jelszava kiszivárog."
       ],
@@ -11626,6 +11844,9 @@
       "None, this is my first email": [
         "Nincs, ez az első e-mailem"
       ],
+      "Others (tell us)": [
+        "Más (ossza meg velünk)"
+      ],
       "Outlook or Hotmail": [
         "Outlook vagy Hotmail"
       ],
@@ -11643,6 +11864,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Kezdje el használni az e-mail címe rövidebb, frappánsabb változatát."
+      ],
+      "Tell us in a few words": [
+        "Mondja el nekünk néhány szóban"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "A kezdéshez válasszon egy megjelenített nevet. Ezt fogják látni az emberek, ha e-mailt küld nekik, ha meghívja őket egy eseményre vagy megoszt velük egy fájlt."
@@ -11919,6 +12143,9 @@
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
       "MM/YY": [
         "HH/ÉÉ"
       ],
@@ -11941,6 +12168,9 @@
         "Az előfizetés megújul ${ renewPriceStr }, de bármikor lemondhatja."
       ],
       "Tax ${ rate }%": [
+        "${ rate }% adó"
+      ],
+      "Taxes ${ rate }%": [
         "${ rate }% adó"
       ],
       "terms and conditions": [
@@ -12380,6 +12610,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -14322,6 +14555,9 @@
       "Are you sure?": [
         "Biztos benne?"
       ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
       "Attachments": [
         "Mellékletek"
       ],
@@ -14594,6 +14830,9 @@
       "Filter name cannot contain only spaces": [
         "Szűrő név nem tartalmazhat csak szóközöket"
       ],
+      "Filter on": [
+        "Szűrés"
+      ],
       "Filter on...": [
         "Szűrés..."
       ],
@@ -14688,6 +14927,10 @@
       "Insert contacts": [
         "Névjegy beszúrása"
       ],
+      "Insert image": [
+        "Kép beillesztése",
+        "Képek beillesztése"
+      ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
       ],
@@ -14708,6 +14951,9 @@
       ],
       "Load remote content": [
         "Távoli tartalom betöltése"
+      ],
+      "Loading...": [
+        "Betöltés..."
       ],
       "Mailing list": [
         "Levelezőlista",
@@ -15079,6 +15325,9 @@
       "Sign out": [
         "Kijelentkezés"
       ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
       "Simplify email distribution": [
         "Egyszerűsítse az e-mail terjesztést"
       ],
@@ -15093,6 +15342,9 @@
       ],
       "Snooze:": [
         "Szüneteltetés:"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
       ],
       "Start a new import": [
         "Új importálás indítása"
@@ -15179,6 +15431,9 @@
       "Verification failed": [
         "Az ellenőrzés sikertelen"
       ],
+      "Verify your password": [
+        "Jelszó megerősítése"
+      ],
       "Verifying your card...": [
         "Kártya ellenőrzése..."
       ],
@@ -15251,6 +15506,14 @@
       ],
       "Your shorter address is now ready": [
         "A rövidebb címe elkészült"
+      ]
+    },
+    "Title header for keys table": {
+      "Created": [
+        "Létrehozva"
+      ],
+      "Expires": [
+        "Lejár"
       ]
     },
     "Today icon tooltip in mini calendar": {

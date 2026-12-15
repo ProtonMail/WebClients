@@ -142,10 +142,10 @@
         "Kot načrtovano"
       ],
       "At most ${ maxContacts } contact is allowed per contact group": [
-        "Največ ${ maxContacts } stik je dovoljen na skupino stikov.",
-        "Največ ${ maxContacts } stika sta dovoljena na skupino stikov.",
-        "Največ ${ maxContacts } stiki so dovoljeni na skupino stikov.",
-        "Največ ${ maxContacts } stikov je dovoljenih na skupino stikov."
+        "At most ${ maxContacts } contact is allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group"
       ],
       "Attach screenshot(s)": [
         "Priloži posnetke zaslona"
@@ -806,6 +806,9 @@
       ],
       "Least read": [
         "Najmanj brano"
+      ],
+      "Let's go": [
+        "Gremo!"
       ],
       "Load": [
         "Naloži"
@@ -1669,10 +1672,10 @@
         "Da, udeležil/-a se bom"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stikoma ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče."
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts"
       ],
       "Your desktop app free trial ends in 2 days. ${ upgradeButton }": [
         "Brezplačni preizkus namizne aplikacije poteče čez 2 dni. ${ upgradeButton }"
@@ -1696,6 +1699,14 @@
     "action": {
       "Search messages": [
         "Išči sporočila"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Zaupaj ključu",
+        "Zaupaj ključema",
+        "Zaupaj ključem",
+        "Zaupaj ključem"
       ]
     },
     "Action: rename folder": {
@@ -1765,10 +1776,10 @@
     },
     "Addon": {
       "${ domains } additional custom domain": [
-        "${ domains } dodatna domena po meri",
-        "${ domains } dodatni domeni po meri",
-        "${ domains } dodatne domene po meri",
-        "${ domains } dodatnih domen po meri"
+        "${ domains } additional custom domain",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains"
       ],
       "${ ips } dedicated VPN server": [
         "${ ips } namenski VPN strežnik",
@@ -1819,10 +1830,10 @@
         "${ seats } ${ MEET_APP_NAME } licenc"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } licenca za pomočnika pri pisanju",
-        "${ seats } licenci za pomočnika pri pisanju",
-        "${ seats } licence za pomočnika pri pisanju",
-        "${ seats } licenc za pomočnika pri pisanju"
+        "${ seats } writing assistant seat",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats"
       ],
       "${ users } user": [
         "${ users } uporabnik",
@@ -3855,6 +3866,9 @@
       ],
       "/user per month": [
         "/uporabnik na mesec"
+      ],
+      "for the first month": [
+        "za prvi mesec"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3882,10 +3896,10 @@
         "Vsak dan, ${ timesString }"
       ],
       "Every ${ interval } day, ${ timesString }": [
-        "Vsak ${ interval } dan, ${ timesString }",
-        "Vsak ${ interval }. dan, ${ timesString }",
-        "Vsake ${ interval } dni, ${ timesString }",
-        "Vsakih ${ interval } dni, ${ timesString }"
+        "Every ${ interval } day, ${ timesString }",
+        "Every ${ interval } days, ${ timesString }",
+        "Every ${ interval } days, ${ timesString }",
+        "Every ${ interval } days, ${ timesString }"
       ]
     },
     "Daily recurring event, frequency (until)": {
@@ -3893,10 +3907,10 @@
         "Vsak dan, ${ untilString }"
       ],
       "Every ${ interval } day, ${ untilString }": [
-        "Vsak ${ interval } dan, ${ untilString }",
-        "Vsaka ${ interval } dni, ${ untilString }",
-        "Vsake ${ interval } dni, ${ untilString }",
-        "Vsakih ${ interval } dni, ${ untilString }"
+        "Every ${ interval } day, ${ untilString }",
+        "Every ${ interval } days, ${ untilString }",
+        "Every ${ interval } days, ${ untilString }",
+        "Every ${ interval } days, ${ untilString }"
       ]
     },
     "Date label": {
@@ -4108,7 +4122,7 @@
         "Za uvoz stikov iz Googla ali Outlooka ${ easySwitchLink }."
       ],
       "To start, give your organization a name.": [
-        "Za začetek imenujte svojo organizacijo."
+        "Za začetek poimenujte svojo organizacijo."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Vključite zaščito pred e-poštnimi sledilniki, da oglaševalcem in ostalim preprečite zbiranje podatkov o vaši lokaciji in spletni dejavnosti."
@@ -4167,6 +4181,24 @@
       "You can now send emails from ${ BRAND_NAME } using this address.": [
         "Zdaj lahko s tega naslova pošiljate e-pošto iz ${ BRAND_NAME }."
       ],
+      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
+        "Preusmerjate ${ numAddressesOrSync } naslov Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslova Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslove Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslovov Gmail v ${ MAIL_APP_NAME }."
+      ],
+      "You're forwarding emails from ${ forwardingCount } Gmail address. By connecting it, you'll be able to both receive and reply in ${ MAIL_APP_NAME }": [
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslova. Če ga povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če ju povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če jih povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če jih povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto."
+      ],
+      "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslova Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslove Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslovov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov."
+      ],
       "Your account and data recovery methods are set and 2FA is enabled.": [
         "Vaš račun in načini obnovitve podatkov so nastavljeni in 2FA je omogočen."
       ],
@@ -4178,6 +4210,18 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Vaš brezplačni račun ${ MAIL_APP_NAME } ima omejeno shrambo, zato bomo uvozili le vaša najnovejša e-poštna sporočila iz Gmaila."
+      ],
+      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslov Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslova Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslove Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslovov Gmail."
+      ],
+      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslov Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslova Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslove Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslovov Gmail"
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ustvarili ste že 10 vzdevkov. Zagotovite si neomejeno število vzdevkov in 500 GB shrambe s paketom ${ BRAND_NAME } Unlimited."
@@ -4374,7 +4418,7 @@
     },
     "Email body for response to invitation": {
       "${ emailAddress } accepted your invitation to ${ eventTitle }": [
-        "${ emailAddress } sprejel vaše vabilo na ${ eventTitle }"
+        "${ emailAddress } je sprejel/a vaše vabilo na ${ eventTitle }"
       ],
       "${ emailAddress } declined your invitation to ${ eventTitle }": [
         "${ emailAddress } zavrnil vaše vabilo na ${ eventTitle }"
@@ -4926,7 +4970,7 @@
         "Dopolnite podatke o plačilu"
       ],
       "Please enter a valid postal code": [
-        "Prosimo vnesite veljavno poštno številko"
+        "Vnesite veljavno poštno številko"
       ],
       "Please fix the highlighted conflict to proceed.": [
         "Pred nadaljevanjem razrešite označeni spor.",
@@ -4935,7 +4979,7 @@
         "Pred nadaljevanjem razrešite označene spore."
       ],
       "Please provide either a first name, a last name or a display name": [
-        "Prosimo, vpišite ime, priimek ali prikazno ime."
+        "Vpišite ime, priimek ali prikazno ime."
       ],
       "Please select a category and what went wrong with the generated text": [
         "Izberite kategorijo in navedite, kaj je narobe z ustvarjenim besedilom"
@@ -5244,10 +5288,10 @@
         "Javno povezavo lahko posodobite samo za lastne datoteke"
       ],
       "You can't send a mail to more than ${ maxContacts } recipient": [
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemniku.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikoma.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikom.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikom."
+        "You can't send a mail to more than ${ maxContacts } recipient",
+        "You can't send a mail to more than ${ maxContacts } recipients",
+        "You can't send a mail to more than ${ maxContacts } recipients",
+        "You can't send a mail to more than ${ maxContacts } recipients"
       ],
       "You cannot open more than ${ maxActiveComposer } composer window at a time": [
         "Hkrati je lahko odprto največ ${ maxActiveComposer } okence urejevalnika",
@@ -5739,10 +5783,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabajt",
-        "Terabajta",
-        "Terabajti",
-        "Terabajtov"
+        "Terabyte",
+        "Terabytes",
+        "Terabytes",
+        "Terabytes"
       ]
     },
     "Filter": {
@@ -6574,10 +6618,10 @@
         "${ contactsCount } najdenih stikov"
       ],
       "${ contactsLength } contact": [
-        "${ contactsLength } stik",
-        "${ contactsLength } stika",
-        "${ contactsLength } stiki",
-        "${ contactsLength } stikov"
+        "${ contactsLength } contact",
+        "${ contactsLength } contacts",
+        "${ contactsLength } contacts",
+        "${ contactsLength } contacts"
       ],
       "${ count } email → ${ dest }": [
         "${ count } sporočilo → ${ dest }",
@@ -6769,10 +6813,10 @@
         "${ selectedCalendarsTotal } od ${ providerCalendars.length } koledarjev"
       ],
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
-        "${ selectedContactsLength }/${ contactsLength } izbran stik",
-        "${ selectedContactsLength }/${ contactsLength } izbrana stika",
-        "${ selectedContactsLength }/${ contactsLength } izbrani stiki",
-        "${ selectedContactsLength }/${ contactsLength } izbranih stikov"
+        "${ selectedContactsLength }/${ contactsLength } contact selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } izbrana mapa",
@@ -9126,6 +9170,12 @@
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Dobroimetje boste prejeli 1 mesec po tem, ko se bo vaš prijatelj naročil na letni paket, in 2 meseca po tem, ko se bo naročil na mesečni paket."
       ],
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
+        "Nato boste vsak ${ renewCycle } mesec prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsaka ${ renewCycle } meseca prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsake ${ renewCycle } mesece prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsakih ${ renewCycle } mesecev prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli."
+      ],
       "You've reached the maximum number of addresses in the contact group(s):": [
         "Dosegli ste največje število naslovov v skupini(ah) stikov:"
       ],
@@ -9229,7 +9279,7 @@
         "Vaše preizkusno obdobje se bo končalo čez ${ timeRemaining }."
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Prav tako izgubite dostop do ${ boldPlanTitle } možnosti:"
+        "Prav tako boste izgubite dostop do funkcij ${ boldPlanTitle }:"
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Do urejenega poštnega predala vas loči le nekaj klikov."
@@ -9264,16 +9314,16 @@
     },
     "Info: partial": {
       "${ selectedFoldersCount } folder selected": [
-        "${ selectedFoldersCount } izbrana mapa",
-        "${ selectedFoldersCount } izbrani mapi",
-        "${ selectedFoldersCount } izbrane mape",
-        "${ selectedFoldersCount } izbranih map"
+        "${ selectedFoldersCount } folder selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected"
       ],
       "${ selectedFoldersCount } label selected": [
-        "${ selectedFoldersCount } izbrana oznaka",
-        "${ selectedFoldersCount } izbrani oznaki",
-        "${ selectedFoldersCount } izbrane oznake",
-        "${ selectedFoldersCount } izbranih oznak"
+        "${ selectedFoldersCount } label selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected"
       ]
     },
     "Info; access rights for shared calendar": {
@@ -10253,6 +10303,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ženeva"
       ],
+      "Scrollable content": [
+        "Vsebina, po kateri se lahko pomikate"
+      ],
       "Search in": [
         "Išči v"
       ],
@@ -10320,7 +10373,7 @@
         "Možnosti naročnine"
       ],
       "Sync with system": [
-        "Usklajeno s sistemom"
+        "Uskladi s sistemom"
       ],
       "System information": [
         "Podatki o sistemu"
@@ -10482,14 +10535,6 @@
       ],
       "To": [
         "Za"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Stolpec"
-      ],
-      "Row": [
-        "Vrstica"
       ]
     },
     "Label, credit card": {
@@ -11103,10 +11148,10 @@
     },
     "Monthly recurring event, frequency (times)": {
       "Every ${ interval } month ${ onDayString }, ${ timesString }": [
-        "Vsak ${ interval } mesec, ${ onDayString }, ${ timesString }",
-        "Vsaka ${ interval } meseca, ${ onDayString }, ${ timesString }",
-        "Vsake ${ interval } mesece, ${ onDayString }, ${ timesString }",
-        "Vsakih ${ interval } mesecev, ${ onDayString }, ${ timesString }"
+        "Every ${ interval } month ${ onDayString }, ${ timesString }",
+        "Every ${ interval } months ${ onDayString }, ${ timesString }",
+        "Every ${ interval } months ${ onDayString }, ${ timesString }",
+        "Every ${ interval } months ${ onDayString }, ${ timesString }"
       ],
       "Monthly ${ onDayString }, ${ timesString }": [
         "Mesečno ${ onDayString }, ${ timesString }"
@@ -11114,10 +11159,10 @@
     },
     "Monthly recurring event, frequency (until)": {
       "Every ${ interval } month ${ onDayString }, ${ untilString }": [
-        "Vsak ${ interval } mesec, ${ onDayString }, ${ untilString }",
-        "Vsaka ${ interval } meseca, ${ onDayString }, ${ untilString }",
-        "Vsake ${ interval } mesece, ${ onDayString }, ${ untilString }",
-        "Vsakih ${ interval } mesecev, ${ onDayString }, ${ untilString }"
+        "Every ${ interval } month ${ onDayString }, ${ untilString }",
+        "Every ${ interval } months ${ onDayString }, ${ untilString }",
+        "Every ${ interval } months ${ onDayString }, ${ untilString }",
+        "Every ${ interval } months ${ onDayString }, ${ untilString }"
       ],
       "Monthly ${ onDayString }, ${ untilString }": [
         "Mesečno ${ onDayString }, ${ untilString }"
@@ -11454,6 +11499,12 @@
       ],
       "Appointment scheduling": [
         "Načrtovanje sestanka"
+      ],
+      "Appointment scheduling with ${ n } booking page": [
+        "Sestanek načrtovan z ${ n } stranjo za rezervacijo",
+        "Sestanek načrtovan z ${ n } stranema za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo"
       ],
       "Auto-delete Spam and Trash": [
         "Samodejno brisanje neželene pošte in smeti"
@@ -12432,6 +12483,9 @@
       "Next": [
         "Naslednji"
       ],
+      "Outlook or Hotmail": [
+        "Outlook ali Hotmail"
+      ],
       "Protection from trackers": [
         "Zaščita pred sledilniki"
       ],
@@ -12872,6 +12926,12 @@
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Posebno znižana cena velja prvi mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli."
+      ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesec. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } meseca. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesece. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesecev. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first ${ subscriptionLength } month.": [
         "Posebna znižana cena v višini ${ priceWithDiscount } velja za ${ subscriptionLength } mesec.",
@@ -13684,16 +13744,16 @@
     },
     "session_recovery:available:info": {
       "${ timeRemaining.inDays } day": [
-        "${ timeRemaining.inDays } dan",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni"
+        "${ timeRemaining.inDays } day",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days"
       ],
       "${ timeRemaining.inHours } hour": [
-        "${ timeRemaining.inHours } ura",
-        "${ timeRemaining.inHours } uri",
-        "${ timeRemaining.inHours } ure",
-        "${ timeRemaining.inHours } ur"
+        "${ timeRemaining.inHours } hour",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours"
       ],
       "Password reset request approved (${ user.Email }).": [
         "Zahteva za ponastavitev gesla je odobrena (${ user.Email })."
@@ -13702,16 +13762,16 @@
         "Za spremembo gesla, vas prosimo, da uporabite prijavljeno napravo (v sejo, kjer je bila zahteva za spremembo gesla začeta)."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dnevu.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh."
+        "This permission expires in ${ timeRemaining.inDays } day",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days"
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "To dovoljenje poteče v ${ timeRemaining.inHours } uri.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah."
+        "This permission expires in ${ timeRemaining.inHours } hour",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours"
       ],
       "This permission expires soon": [
         "To dovoljenje kmalu poteče."
@@ -13723,10 +13783,10 @@
         "Zdaj lahko spremenite svoje geslo za račun ${ boldEmail }."
       ],
       "You have ${ timeRemaining.inDays } day to reset your password.": [
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dan.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+        "You have ${ timeRemaining.inDays } day to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password."
       ],
       "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
@@ -13805,19 +13865,19 @@
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "še ${ gracePeriodHoursRemaining } ura",
-        "še ${ gracePeriodHoursRemaining } uri",
-        "še ${ gracePeriodHoursRemaining } ure",
-        "še ${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } more hour",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours"
       ],
       "If you didn’t ask to reset your password, cancel this request now.": [
         "Če niste zahtevali ponastavitve gesla, takoj prekličite to zahtevo."
       ],
       "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uro.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uri.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur."
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
         "Želimo zagotoviti, da resnično vi želite ponastaviti vaše geslo, zato počakamo 72 ur preden odobrimo zahteve. Geslo lahko spremenite v ${ boldTimeLeft }. ${ viewRequest }"
@@ -13846,10 +13906,10 @@
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining } ura",
-        "${ gracePeriodHoursRemaining } uri",
-        "${ gracePeriodHoursRemaining } ure",
-        "${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } hour",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } je sedaj na voljo."
@@ -13976,28 +14036,28 @@
     },
     "specialoffer: Countdown unit": {
       "${ days } day": [
-        "${ days } dan",
-        "${ days } dneva",
-        "${ days } dnevi",
-        "${ days } dni"
+        "${ days } day",
+        "${ days } days",
+        "${ days } days",
+        "${ days } days"
       ],
       "${ hours } hour": [
-        "${ hours } ura",
-        "${ hours } uri",
-        "${ hours } ure",
-        "${ hours } ur"
+        "${ hours } hour",
+        "${ hours } hours",
+        "${ hours } hours",
+        "${ hours } hours"
       ],
       "${ minutes } minute": [
-        "${ minutes } minuta",
-        "${ minutes } minuti",
         "${ minutes } minute",
-        "${ minutes } minut"
+        "${ minutes } minutes",
+        "${ minutes } minutes",
+        "${ minutes } minutes"
       ],
       "${ seconds } second": [
-        "${ seconds } sekunda",
-        "${ seconds } sekundi",
-        "${ seconds } sekunde",
-        "${ seconds } sekund"
+        "${ seconds } second",
+        "${ seconds } seconds",
+        "${ seconds } seconds",
+        "${ seconds } seconds"
       ]
     },
     "specialoffer: Deal details": {
@@ -14056,13 +14116,13 @@
     },
     "specialoffer: Offers": {
       "${ n } month": [
-        "${ n } mesec",
-        "${ n } meseca",
-        "${ n } meseci",
-        "${ n } mesecev"
+        "${ n } month",
+        "${ n } months",
+        "${ n } months",
+        "${ n } months"
       ],
       "/ month": [
-        "/mesec"
+        "/ mesec"
       ],
       "/month": [
         "/mesec"
@@ -15298,10 +15358,10 @@
         "Pomočnik pri pisanju ${ BRAND_NAME } Scribe"
       ],
       "${ emailsCount } email address": [
-        "${ emailsCount } e-poštni naslov",
-        "${ emailsCount } e-poštna naslova",
-        "${ emailsCount } e-poštni naslovi",
-        "${ emailsCount } e-poštnih naslovov"
+        "${ emailsCount } email address",
+        "${ emailsCount } email addresses",
+        "${ emailsCount } email addresses",
+        "${ emailsCount } email addresses"
       ],
       "${ feature } is now active": [
         "${ feature } je zdaj aktivna"
@@ -15782,6 +15842,12 @@
       ],
       "Insert contacts": [
         "Vstavi stike"
+      ],
+      "Insert image": [
+        "Vstavi sliko",
+        "Vstavi sliki",
+        "Vstavi slike",
+        "Vstavi slike"
       ],
       "Invalid verification code": [
         "Neveljavna koda za preverjanje"
@@ -16880,40 +16946,40 @@
     },
     "Weekly recurring event, frequency (times)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
-        "Vsak ${ interval } teden v ${ multipleDaysString }, ${ timesString }",
-        "Vsaka ${ interval } tedna v ${ multipleDaysString }, ${ timesString }",
-        "Vsake ${ interval } tedne v ${ multipleDaysString }, ${ timesString }",
-        "Vsakih ${ interval } tednov v ${ multipleDaysString }, ${ timesString }"
+        "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ timesString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ timesString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ timesString }"
       ],
       "Every ${ interval } week on all days, ${ timesString }": [
-        "Vsak ${ interval } teden vsak dan, ${ timesString }",
-        "Vsaka ${ interval } tedna vsak dan, ${ timesString }",
-        "Vsake ${ interval } tedne vsak dan, ${ timesString }",
-        "Vsakih ${ interval } tednov vsak dan, ${ timesString }"
+        "Every ${ interval } week on all days, ${ timesString }",
+        "Every ${ interval } weeks on all days, ${ timesString }",
+        "Every ${ interval } weeks on all days, ${ timesString }",
+        "Every ${ interval } weeks on all days, ${ timesString }"
       ],
       "Every ${ interval } week on Friday, ${ timesString }": [
-        "Vsak ${ interval } teden v petek, ${ timesString }",
-        "Vsaka ${ interval } tedna v petek, ${ timesString }",
-        "Vsake ${ interval } tedne v petek, ${ timesString }",
-        "Vsakih ${ interval } tednov v petek, ${ timesString }"
+        "Every ${ interval } week on Friday, ${ timesString }",
+        "Every ${ interval } weeks on Friday, ${ timesString }",
+        "Every ${ interval } weeks on Friday, ${ timesString }",
+        "Every ${ interval } weeks on Friday, ${ timesString }"
       ],
       "Every ${ interval } week on Saturday, ${ timesString }": [
-        "Vsak ${ interval } teden v soboto, ${ timesString }",
-        "Vsaka ${ interval } tedna v soboto, ${ timesString }",
-        "Vsake ${ interval } tedne v soboto, ${ timesString }",
-        "Vsakih ${ interval } tednov v soboto, ${ timesString }"
+        "Every ${ interval } week on Saturday, ${ timesString }",
+        "Every ${ interval } weeks on Saturday, ${ timesString }",
+        "Every ${ interval } weeks on Saturday, ${ timesString }",
+        "Every ${ interval } weeks on Saturday, ${ timesString }"
       ],
       "Every ${ interval } week on Thursday, ${ timesString }": [
-        "Vsak ${ interval } teden v četrtek, ${ timesString }",
-        "Vsaka ${ interval } tedna v četrtek, ${ timesString }",
-        "Vsake ${ interval } tedne v četrtek, ${ timesString }",
-        "Vsakih ${ interval } tednov v četrtek, ${ timesString }"
+        "Every ${ interval } week on Thursday, ${ timesString }",
+        "Every ${ interval } weeks on Thursday, ${ timesString }",
+        "Every ${ interval } weeks on Thursday, ${ timesString }",
+        "Every ${ interval } weeks on Thursday, ${ timesString }"
       ],
       "Every ${ interval } week on Wednesday, ${ timesString }": [
-        "Vsak ${ interval } teden v sredo, ${ timesString }",
-        "Vsaka ${ interval } tedna v sredo, ${ timesString }",
-        "Vsake ${ interval } tedne v sredo, ${ timesString }",
-        "Vsakih ${ interval } tednov v sredo, ${ timesString }"
+        "Every ${ interval } week on Wednesday, ${ timesString }",
+        "Every ${ interval } weeks on Wednesday, ${ timesString }",
+        "Every ${ interval } weeks on Wednesday, ${ timesString }",
+        "Every ${ interval } weeks on Wednesday, ${ timesString }"
       ],
       "Weekly on ${ multipleDaysString }, ${ timesString }": [
         "Tedensko ob ${ multipleDaysString }, ${ timesString }"
@@ -16945,58 +17011,58 @@
     },
     "Weekly recurring event, frequency (until)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ untilString }": [
-        "Vsak ${ interval } teden v ${ multipleDaysString }, ${ untilString }",
-        "Vsaka ${ interval } tedna v ${ multipleDaysString }, ${ untilString }",
-        "Vsake ${ interval } tedne v ${ multipleDaysString }, ${ untilString }",
-        "Vsakih ${ interval } tednov v ${ multipleDaysString }, ${ untilString }"
+        "Every ${ interval } week on ${ multipleDaysString }, ${ untilString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ untilString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ untilString }",
+        "Every ${ interval } weeks on ${ multipleDaysString }, ${ untilString }"
       ],
       "Every ${ interval } week on all days, ${ untilString }": [
-        "Vsak ${ interval } teden vsak dan, ${ untilString }",
-        "Vsaka ${ interval } tedna vsak dan, ${ untilString }",
-        "Vsake ${ interval } tedne vsak dan, ${ untilString }",
-        "Vsakih ${ interval } tednov vsak dan, ${ untilString }"
+        "Every ${ interval } week on all days, ${ untilString }",
+        "Every ${ interval } weeks on all days, ${ untilString }",
+        "Every ${ interval } weeks on all days, ${ untilString }",
+        "Every ${ interval } weeks on all days, ${ untilString }"
       ],
       "Every ${ interval } week on Friday, ${ untilString }": [
-        "Vsak ${ interval } teden v petek, ${ untilString }",
-        "Vsaka ${ interval } tedna v petek, ${ untilString }",
-        "Vsake ${ interval } tedne v petek, ${ untilString }",
-        "Vsakih ${ interval } tednov v petek, ${ untilString }"
+        "Every ${ interval } week on Friday, ${ untilString }",
+        "Every ${ interval } weeks on Friday, ${ untilString }",
+        "Every ${ interval } weeks on Friday, ${ untilString }",
+        "Every ${ interval } weeks on Friday, ${ untilString }"
       ],
       "Every ${ interval } week on Monday, ${ untilString }": [
-        "Vsak ${ interval } teden v ponedeljek, ${ untilString }",
-        "Vsaka ${ interval } tedna v ponedeljek, ${ untilString }",
-        "Vsake ${ interval } tedne v ponedeljek, ${ untilString }",
-        "Vsakih ${ interval } tednov v ponedeljek, ${ untilString }"
+        "Every ${ interval } week on Monday, ${ untilString }",
+        "Every ${ interval } weeks on Monday, ${ untilString }",
+        "Every ${ interval } weeks on Monday, ${ untilString }",
+        "Every ${ interval } weeks on Monday, ${ untilString }"
       ],
       "Every ${ interval } week on Saturday, ${ untilString }": [
-        "Vsak ${ interval } teden v soboto, ${ untilString }",
-        "Vsaka ${ interval } tedna v soboto, ${ untilString }",
-        "Vsake ${ interval } tedne v soboto, ${ untilString }",
-        "Vsakih ${ interval } tednov v soboto, ${ untilString }"
+        "Every ${ interval } week on Saturday, ${ untilString }",
+        "Every ${ interval } weeks on Saturday, ${ untilString }",
+        "Every ${ interval } weeks on Saturday, ${ untilString }",
+        "Every ${ interval } weeks on Saturday, ${ untilString }"
       ],
       "Every ${ interval } week on Sunday, ${ untilString }": [
-        "Vsak ${ interval } teden v nedeljo, ${ untilString }",
-        "Vsaka ${ interval } tedna v nedeljo, ${ untilString }",
-        "Vsake ${ interval } tedne v nedeljo, ${ untilString }",
-        "Vsakih ${ interval } tednov v nedeljo, ${ untilString }"
+        "Every ${ interval } week on Sunday, ${ untilString }",
+        "Every ${ interval } weeks on Sunday, ${ untilString }",
+        "Every ${ interval } weeks on Sunday, ${ untilString }",
+        "Every ${ interval } weeks on Sunday, ${ untilString }"
       ],
       "Every ${ interval } week on Thursday, ${ untilString }": [
-        "Vsak ${ interval } teden v četrtek, ${ untilString }",
-        "Vsaka ${ interval } tedna v četrtek, ${ untilString }",
-        "Vsake ${ interval } tedne v četrtek, ${ untilString }",
-        "Vsakih ${ interval } tednov v četrtek, ${ untilString }"
+        "Every ${ interval } week on Thursday, ${ untilString }",
+        "Every ${ interval } weeks on Thursday, ${ untilString }",
+        "Every ${ interval } weeks on Thursday, ${ untilString }",
+        "Every ${ interval } weeks on Thursday, ${ untilString }"
       ],
       "Every ${ interval } week on Tuesday, ${ untilString }": [
-        "Vsak ${ interval } teden v torek, ${ untilString }",
-        "Vsaka ${ interval } tedna v torek, ${ untilString }",
-        "Vsake ${ interval } tedne v torek, ${ untilString }",
-        "Vsakih ${ interval } tednov v torek, ${ untilString }"
+        "Every ${ interval } week on Tuesday, ${ untilString }",
+        "Every ${ interval } weeks on Tuesday, ${ untilString }",
+        "Every ${ interval } weeks on Tuesday, ${ untilString }",
+        "Every ${ interval } weeks on Tuesday, ${ untilString }"
       ],
       "Every ${ interval } week on Wednesday, ${ untilString }": [
-        "Vsak ${ interval } teden v sredo, ${ untilString }",
-        "Vsaka ${ interval } tedna v sredo, ${ untilString }",
-        "Vsake ${ interval } tedne v sredo, ${ untilString }",
-        "Vsakih ${ interval } tednov v sredo, ${ untilString }"
+        "Every ${ interval } week on Wednesday, ${ untilString }",
+        "Every ${ interval } weeks on Wednesday, ${ untilString }",
+        "Every ${ interval } weeks on Wednesday, ${ untilString }",
+        "Every ${ interval } weeks on Wednesday, ${ untilString }"
       ],
       "Weekly on ${ multipleDaysString }, ${ untilString }": [
         "Tedensko ob ${ multipleDaysString }, ${ untilString }"
@@ -17062,10 +17128,10 @@
     },
     "Yearly recurring event, frequency (times)": {
       "Every ${ interval } year, ${ timesString }": [
-        "Vsako ${ interval } leto, ${ timesString }",
-        "Vsaki ${ interval } leti, ${ timesString }",
-        "Vsake ${ interval } leta, ${ timesString }",
-        "Vsakih ${ interval } let, ${ timesString }"
+        "Every ${ interval } year, ${ timesString }",
+        "Every ${ interval } years, ${ timesString }",
+        "Every ${ interval } years, ${ timesString }",
+        "Every ${ interval } years, ${ timesString }"
       ],
       "Yearly, ${ timesString }": [
         "Letno, ${ timesString }"
@@ -17073,10 +17139,10 @@
     },
     "Yearly recurring event, frequency (until)": {
       "Every ${ interval } year, ${ untilString }": [
-        "Vsako ${ interval } leto, ${ untilString }",
-        "Vsaki ${ interval } leti, ${ untilString }",
-        "Vsake ${ interval } leta, ${ untilString }",
-        "Vsakih ${ interval } let, ${ untilString }"
+        "Every ${ interval } year, ${ untilString }",
+        "Every ${ interval } years, ${ untilString }",
+        "Every ${ interval } years, ${ untilString }",
+        "Every ${ interval } years, ${ untilString }"
       ],
       "Yearly, ${ untilString }": [
         "Letno, ${ untilString }"

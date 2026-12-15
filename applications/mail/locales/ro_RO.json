@@ -1747,9 +1747,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Utilizați mouse-ul pentru a redimensiona vizualizarea. Dacă folosiți tastatura, puteți utiliza tastele săgeată stânga și dreapta pentru redimensionare."
       ],
-      "Use “${ label }” setting": [
-        "Utilizare setarea „${ label }”"
-      ],
       "Verify": [
         "Verifică"
       ],
@@ -2426,6 +2423,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatele din importările anterioare vor fi omise. Anulați sau importați e-mailurile mai vechi în setările din Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Cele mai recente e-mailuri vor fi importate primele. Cele importate deja nu vor mai fi copiate."
       ]
@@ -4087,6 +4087,9 @@
       ],
       "/user per month": [
         "/utilizator pe lună"
+      ],
+      "for the first month": [
+        "pentru prima lună"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4206,6 +4209,11 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blocați capacitatea Google de a vă analiza profilul. Gmail nu poate vedea ce faceți în ${ MAIL_APP_NAME }."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
       ],
@@ -4266,6 +4274,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Primiți notificări dacă parola sau alte date v-au fost divulgate de la un serviciu terță parte."
       ],
+      "Google can't profile you here": [
+        "Google nu vă poate face profilul aici"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ajutați-vă echipa să stocheze în siguranță parolele pentru informațiile private despre afaceri și clienți."
       ],
@@ -4298,6 +4309,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Mesajele noi de la ${ senderEmailAddress } nu vor fi livrate și vor fi șterse permanent."
       ],
+      "No ads, no trackers": [
+        "Fără reclame. Fără monitorizare."
+      ],
       "No ads. No trackers": [
         "Fără reclame. Fără instrumente de urmărire."
       ],
@@ -4309,6 +4323,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Citiți, răspundeți și rămâneți deasupra lui Gmail direct din ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Primiți mesaje noi din Gmail în ${ MAIL_APP_NAME }. Vechile e-mailuri vă rămân în Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Faceți clic dreapta pe un e-mail și selectați „Mutare în” sau glisați și plasați-l într-o altă categorie. Mesajele similare vor fi mutate automat acolo în viitor."
@@ -4464,6 +4481,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Metodele de recuperare a contului și datelor sunt setate."
+      ],
+      "Your emails come with you": [
+        "E-mailurile vă urmează"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Contul gratuit ${ MAIL_APP_NAME } are un spațiu de stocare limitat, așa că se vor importa doar ${ newUserStorageText } dintre cele mai recente mesaje din Gmail."
@@ -10825,6 +10845,12 @@
       "Confirm password": [
         "Confirmare parolă"
       ],
+      "Connect and import": [
+        "Conectare și importare"
+      ],
+      "Connect only": [
+        "Doar conectare"
+      ],
       "Contacts": [
         "Contacte"
       ],
@@ -11023,6 +11049,9 @@
       "Forwards to": [
         "Transferare către"
       ],
+      "Free trial": [
+        "Probare gratuită"
+      ],
       "Frequency": [
         "Frecvența"
       ],
@@ -11154,6 +11183,9 @@
       ],
       "Let our AI help with this request": [
         "Lăsați IA să vă ajute cu această solicitare"
+      ],
+      "Limited-time offer": [
+        "Ofertă limitată"
       ],
       "Location": [
         "Loc"
@@ -11409,6 +11441,9 @@
       ],
       "Row": [
         "Rânduri"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
       ],
       "Search in": [
         "Căutare în"
@@ -11681,14 +11716,6 @@
       ],
       "To": [
         "Către"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Coloane"
-      ],
-      "Row": [
-        "Rânduri"
       ]
     },
     "Label, credit card": {
@@ -13783,9 +13810,6 @@
       "Choose up to three": [
         "Alegeți maxim trei"
       ],
-      "Choose your inbox layout": [
-        "Alegeți aspectul interfeței"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Goliți mesajele șterse și cele nedorite după 30 de zile."
       ],
@@ -13929,9 +13953,6 @@
       ],
       "You are all set!": [
         "Totul este pregătit!"
-      ],
-      "You can change this anytime in settings.": [
-        "Puteți modifica oricând aceasta în setări."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Domeniul ${ domain } și abonamentul ${ subscriptionName } sunt pregătite de utilizare."
@@ -16460,9 +16481,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "„${ name }” s-a salvat în ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "Conversații șterse: ${ count }",
         "Conversații șterse: ${ count }",

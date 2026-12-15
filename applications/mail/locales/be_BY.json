@@ -1201,7 +1201,7 @@
         "Нядаўна атрыманыя"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -1748,9 +1748,6 @@
       ],
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Выкарыстоўвайце мышку, каб змяніць памер акна прагляду. Калі выкарыстоўваеце клавіятуру, то можаце змяняць памер стрэлкамі ўлева/управа."
-      ],
-      "Use “${ label }” setting": [
-        "Выкарыстоўваць налады “${ label }”"
       ],
       "Verify": [
         "Спраўдзіць"
@@ -4096,6 +4093,9 @@
       ],
       "/user per month": [
         "/карыстальніка ў месяц"
+      ],
+      "for the first month": [
+        "за першы месяц"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4219,6 +4219,12 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Не давайце магчымасці Google ствараць ваш профіль. Gmail больш не зможа бачыць, што вы робіце ў ${ MAIL_APP_NAME }"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяц карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцы карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Спачатку сканфігурыруйце гэтыя функцыі для актывацыі сваёй арганізацыі, а потым наладзьце адрас сваёй электроннай пошты."
       ],
@@ -4279,6 +4285,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Атрымлівайце апавяшчэнні, калі адбываецца ўцечка вашага пароля або іншых даных са старонняга сэрвісу."
       ],
+      "Google can't profile you here": [
+        "Google не можа стварыць ваш профіль тут."
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Дапамажыце сваёй камандзе бяспечна захоўваць паролі да важных дзелавых і кліенцкіх звестак."
       ],
@@ -4312,6 +4321,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Новыя лісты ад ${ senderEmailAddress } не будуць дастаўляцца, а замест гэтага будуць незваротна выдаляцца."
       ],
+      "No ads, no trackers": [
+        "Без рэкламы і праграм сачэння"
+      ],
       "No ads. No trackers": [
         "Без рэкламы і праграм сачэння"
       ],
@@ -4323,6 +4335,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Чытайце, адказвайце і будзьце ў курсе таго, што адбываецца ў Gmail з дапамогай ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Атрымлівайце новыя паведамленні Gmail у ${ MAIL_APP_NAME }. Вашы старыя лісты застануцца ў Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Націсніце правай кнопкай мышы па лісту і выберыце \"Перамясціць у\" або перацягніце яго ў іншую катэгорыю. Аналагічныя лісты будуць сартавацца там у будучыні."
@@ -4482,6 +4497,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Спосабы аднаўлення вашага ўліковага запісу зададзены."
+      ],
+      "Your emails come with you": [
+        "Вашы лісты заўсёды з вамі"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "У вашага бясплатнага ўліковага запісу ${ MAIL_APP_NAME } абмежаваная ёмістасць сховішча і таму, удалося імпартаваць толькі ${ newUserStorageText } вашых апошніх паведамленняў з паштовай скрыні Gmail"
@@ -4980,6 +4998,9 @@
       ],
       "Could not unlock this item": [
         "Немагчыма разблакіраваць гэты элемент"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Не ўдалося захаваць далучэнне ў ${ DRIVE_APP_NAME }. Паспрабуйце зноў."
       ],
       "Creating documents in non-folders is not allowed": [
         "Стварэнне дакументаў па-за іх межамі забаронена"
@@ -5742,6 +5763,9 @@
       ],
       "You must set a name": [
         "Вы павінны задаць назву"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
       ],
       "You reached the maximum number of connected addresses": [
         "Вы дасягнулі абмежавання па колькасці падключаных адрасоў"
@@ -6648,6 +6672,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7328,6 +7355,12 @@
         "${ receivedMessagesCount } лістоў у мінулым месяцы",
         "${ receivedMessagesCount } лістоў у мінулым месяцы"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } каляндар з ${ providerCalendars.length }",
         "${ selectedCalendarsTotal } календары з ${ providerCalendars.length }",
@@ -7777,6 +7810,9 @@
       ],
       "Changed your mind? Find it under ${ unsubscribedLink }.": [
         "Перадумалі? Знайдзіце яго ў ${ unsubscribedLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Правераная падтрымка ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Праверка кантакту ${ progress } з ${ max }..."
@@ -8299,6 +8335,15 @@
       ],
       "Here's what happens when you continue:": [
         "Вось што адбудзецца, калі вы працягнеце:"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Паглядзі, што часцей за ўсё прыходзіць у маю паштовую скрыню, якія папкі і фільтры ў мяне ўжо ёсць, а потым парай спосаб падтрымання парадку: што змяніць або дадаць у тых рэчах, якія ў мяне ўжо ёсць. Спачатку давай абмяркуем план без ніякіх дзеянняў. Не варта нічога перамяшчаць пакуль я не дам згоду на гэта."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Я пакідаю офіс і хачу наладзіць адказ «Няма на месцы». Спытай мяне пра даты і што там павінна быць напісана, а потым пакажы мне само паведамленне перад яго ўключэннем."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Раскажы мне, як ты можаш дапамагчы мне з маёй паштовай скрыняй. Што я магу цябе папрасіць зрабіць, а з чым ты не зможаш мне дапамагчы?"
       ],
       "Hide original message": [
         "Схаваць арыгінальнае паведамленне"
@@ -9086,6 +9131,9 @@
       "Saved at ${ dateString }": [
         "Захавана ${ dateString }"
       ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Захавана ў ${ DRIVE_SHORT_APP_NAME }"
+      ],
       "Saved yesterday": [
         "Захавана ўчора"
       ],
@@ -9224,6 +9272,9 @@
       "Sign-in approved": [
         "Уваход ухвалены"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
       "Snooze emails": [
         "Адкласці лісты"
       ],
@@ -9334,6 +9385,12 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Дзякуй, што падпісаліся. Зараз пачнецца бяспечны прагляд."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Гэта прыкладна менш на ${ emailCount } ліст у месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лісты ў месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лістоў у месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лістоў у месяц, а папярэднія лісты застануцца тут."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "Калі вы пакінеце гэту старонку, то ўведзеныя вамі даныя могуць не захавацца ў чарнавіку."
@@ -9577,6 +9634,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "У мэтах барацьбы са спамам і іншымі злоўжываннямі, нам неабходна пераканацца, што вы чалавек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Сістэма перыядычна будзе прасіць вас увесці пароль, каб вы не забылі яго. З цягам часу колькасць такіх запытаў будзе скарачацца."
@@ -10103,6 +10163,12 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "З вас не будзе спаганяцца плата, калі вы скасуеце да ${ trialEndsOnFormatted }."
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Вы не будзеце атрымліваць лісты на ${ count } ваш дамен, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашы дамены, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашых даменаў, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашых даменаў, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "Вы напісалі “${ attachmentsFoundKeyword }\", але не дадалі далучэнне. Вы ўсё роўна хочаце адправіць паведамленне?"
       ],
@@ -10141,6 +10207,18 @@
       ],
       "You've unsubscribed from ${ name }.": [
         "Вы былі адпісаны ад ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спіса рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спіс рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісы рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісаў рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісаў рассылкі."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Ваш уліковы запіс ${ BRAND_NAME } у цяперашні час прыпынены. На 29 дзень лісты больш не будуць трапляць у вашу паштовую скрыню, а абагуленыя спасылкі на воблачным дыску будуць заблакіраваны, і вы больш не зможаце запампоўваць новыя файлы. Для ўзнаўлення звычайнага абслугоўвання, аплаціце ўсе неаплачаныя рахункі."
@@ -10837,6 +10915,12 @@
       "Confirm password": [
         "Пацвердзіць пароль"
       ],
+      "Connect and import": [
+        "Падключыць і імпартаваць"
+      ],
+      "Connect only": [
+        "Толькі падключэнне"
+      ],
       "Contacts": [
         "Кантакты"
       ],
@@ -11035,6 +11119,9 @@
       "Forwards to": [
         "Перасылаць на"
       ],
+      "Free trial": [
+        "Бясплатная пробная версія"
+      ],
       "Frequency": [
         "Перыядычнасць"
       ],
@@ -11166,6 +11253,9 @@
       ],
       "Let our AI help with this request": [
         "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
+      ],
+      "Limited-time offer": [
+        "Часовая прапанова"
       ],
       "Location": [
         "Месцазнаходжанне"
@@ -11421,6 +11511,9 @@
       ],
       "Row": [
         "Радкамі"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ],
       "Search in": [
         "Шукаць у"
@@ -11693,14 +11786,6 @@
       ],
       "To": [
         "Каму"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Слупкамі"
-      ],
-      "Row": [
-        "Радкамі"
       ]
     },
     "Label, credit card": {
@@ -13779,6 +13864,9 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } азначае, што за вамі больш не будуць сачыць у інтэрнэце."
       ],
+      "A friend, family member or colleague": [
+        "Сябры, удзельнікі сямейнай групы або калегі"
+      ],
       "A review or article": [
         "Рэцэнзія або артыкул"
       ],
@@ -13818,14 +13906,14 @@
       "browser": [
         "браўзер"
       ],
+      "Choose all that apply": [
+        "Выбраць усё, што прымяніма"
+      ],
       "Choose one": [
         "Выберыце што-небудзь"
       ],
       "Choose up to three": [
         "Выберыце да трох"
-      ],
-      "Choose your inbox layout": [
-        "Выберыце макет для папкі Уваходныя"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "Выдаленне перамешчаных у сметніцу лістоў і спаму пасля 30 дзён."
@@ -13851,6 +13939,9 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Для доступу да электроннай пошты ў любы час і аптымізацыі працы, спампуйце нашу праграму ${ mobileAppAppStoreLink } або ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Для працы або майго бізнесу"
+      ],
       "Get notified if your password is compromised.": [
         "Атрымлівайце апавяшчэнні, калі ваш пароль будзе скампраметаваны."
       ],
@@ -13869,6 +13960,9 @@
       "I need a new email address": [
         "Мне патрэбны новы адрас электроннай пошты"
       ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Я карыстаюся іншымі праграмамі ${ BRAND_NAME } або хачу, каб яны былі ўсе ў адным месцы"
+      ],
       "I want an inbox without ads or spam": [
         "Я хачу паштовую скрыню без рэкламы або спама"
       ],
@@ -13880,6 +13974,9 @@
       ],
       "iOS": [
         "iOS"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Пакінуць мой бягучы адрас электроннай пошты і выкарыстоўваць ${ BRAND_NAME } для ўліковых запісаў у інтэрнэце і рассылак"
       ],
       "Let's get started": [
         "Давайце пачнём"
@@ -13926,6 +14023,9 @@
       "Tell us in a few words": [
         "Раскажыце нам у некалькіх словах"
       ],
+      "This is my first email": [
+        "Гэта мой першы адрас электроннай пошты."
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Для таго, каб пачаць працу выберыце бачнае імя. Менавіта яго ўбачаць карыстальнікі, калі вы адправіце ім ліст, запрашэнне на падзею або абагулены файл."
       ],
@@ -13938,17 +14038,20 @@
       "Where privacy is default.": [
         "Дзе прыватнасць з'яўляецца звычайнай справай."
       ],
+      "Which email did you use before?": [
+        "Якой электроннай поштай вы карысталіся да гэтага?"
+      ],
       "You are all set!": [
         "Усё гатова!"
-      ],
-      "You can change this anytime in settings.": [
-        "Вы можаце змяніць свой выбар у любы час у наладах."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Ваш дамен ${ domain } і падпіска ${ subscriptionName } гатовыя да выкарыстання."
       ],
       "Your domain and subscription are ready to use.": [
         "Ваш дамен і падпіска гатовыя да выкарыстання."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, падкаст або стваральнік"
       ]
     },
     "Onboarding Proton": {
@@ -15901,6 +16004,9 @@
       "Keep your inbox this tidy": [
         "Падтрыманне парадку ў вашай паштовай скрыні"
       ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Новае, захоўвайце далучэнні ў ${ DRIVE_APP_NAME }"
+      ],
       "Schedule send": [
         "Запланаваць адпраўку"
       ],
@@ -16488,9 +16594,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "Файл «${ name }» захаваны ў ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "Выдалена ${ count } размова",
         "Выдалена ${ count } размовы",
@@ -18310,6 +18413,9 @@
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "Аўтаматычна пераключацца паміж вашымі пажаданымі тэмамі для дня і ночы згодна з начным і дзённым рэжымам вашай сістэмы."
       ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
       "Customize import to reduce the number of folders": [
         "Наладзьце імпартаванне, каб паменшыць колькасць папак"
       ],
@@ -18363,6 +18469,9 @@
       ],
       "Show side panel": [
         "Паказаць бакавую панэль"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Сістэмныя падпапкі будуць адлюстроўвацца ў якасці асобных папак у ${ MAIL_APP_NAME }"

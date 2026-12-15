@@ -1722,9 +1722,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "マウスを使うことで表示のサイズを変更することができます。キーボードを使っている場合は、左矢印キーと右矢印キーを使ってサイズを変更することができます。"
       ],
-      "Use “${ label }” setting": [
-        "「${ label }」を使用"
-      ],
       "Verify": [
         "検証"
       ],
@@ -4008,6 +4005,9 @@
       ],
       "/user per month": [
         "/ 毎月 (1 ユーザーあたり)"
+      ],
+      "for the first month": [
+        "最初の1か月間"
       ]
     },
     "Daily recurring event, frequency": {
@@ -10965,6 +10965,9 @@
       "Row": [
         "行表示"
       ],
+      "Scrollable content": [
+        "スクロール可能なコンテンツ"
+      ],
       "Search in": [
         "検索対象"
       ],
@@ -11236,14 +11239,6 @@
       ],
       "To": [
         "宛先"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "列"
-      ],
-      "Row": [
-        "行"
       ]
     },
     "Label, credit card": {
@@ -13179,9 +13174,6 @@
       "Choose up to three": [
         "最大3つまで選択してください"
       ],
-      "Choose your inbox layout": [
-        "メールボックス画面の表示"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "30 日放っておいた迷惑メールや削除されたメールを、自動的に完全に削除しましょう。"
       ],
@@ -13322,9 +13314,6 @@
       ],
       "You are all set!": [
         "準備完了です！"
-      ],
-      "You can change this anytime in settings.": [
-        "これは設定のページでいつでも変更できます。"
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "あなたのドメイン ${ domain } と ${ subscriptionName } サブスクリプションを使用する準備ができました。"
@@ -15744,9 +15733,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "「${ name }」を ${ DRIVE_APP_NAME } に保存しました"
-      ],
       "${ count } conversation deleted": [
         "${ count } 件の会話が削除されました"
       ],

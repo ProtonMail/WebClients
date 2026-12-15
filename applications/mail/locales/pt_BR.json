@@ -1742,9 +1742,6 @@
       "Use your mouse to resize the view. If you're using your keyboard, you can use left and right arrow keys to resize.": [
         "Use o mouse para redimensionar a visualização. Se estiver usando o teclado, você pode usar as teclas de seta para a esquerda e para a direita para redimensionar."
       ],
-      "Use “${ label }” setting": [
-        "Usar configuração “${ label }”"
-      ],
       "Verify": [
         "Verificar"
       ],
@@ -2404,6 +2401,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatas de importações anteriores serão puladas. Desfaça ou importe e-mails mais antigos nas configurações do Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Seus e-mails mais recentes serão importados primeiro. Os e-mails que você já importou não serão copiados novamente."
       ]
@@ -4061,6 +4061,9 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ],
+      "for the first month": [
+        "pelo primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4176,6 +4179,10 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Bloqueie a capacidade do Google de criar um perfil seu. O Gmail não pode ver o que você faz no ${ MAIL_APP_NAME }"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } mês de ${ mailPlusName } gratuitamente.",
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName } gratuitamente."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
       ],
@@ -4236,6 +4243,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Seja notificado caso sua senha ou outros dados sejam vazados de um serviço de terceiros."
       ],
+      "Google can't profile you here": [
+        "O Google não pode criar um perfil sobre você aqui"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Auxilie sua equipe a armazenar de forma segura as senhas relacionadas a informações sensíveis da empresa e dos clientes."
       ],
@@ -4267,6 +4277,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Novos e-mails de ${ senderEmailAddress } não serão entregues e serão excluídos permanentemente."
       ],
+      "No ads, no trackers": [
+        "Sem anúncios, sem rastreadores"
+      ],
       "No ads. No trackers": [
         "Sem anúncios. Sem rastreadores"
       ],
@@ -4278,6 +4291,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Leia, responda e fique por dentro do Gmail de dentro do ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Receba novas mensagens do Gmail no ${ MAIL_APP_NAME }. Seus e-mails antigos permanecem no Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Clique com o botão direito em um e-mail e selecione \"Mover para\" ou arraste e solte-o em outra categoria. E-mails semelhantes serão organizados lá automaticamente no futuro."
@@ -4429,6 +4445,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Sua conta e métodos de recuperação de dados estão definidos."
+      ],
+      "Your emails come with you": [
+        "Seus e-mails vêm com você"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Sua conta gratuita do ${ MAIL_APP_NAME } tem espaço de armazenamento limitado, por isso importaremos apenas ${ newUserStorageText } de suas mensagens mais recentes do Gmail"
@@ -7157,8 +7176,8 @@
         "${ receivedMessagesCount } e-mails no mês passado"
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
-        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+        "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
+        "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendário",
@@ -7986,7 +8005,7 @@
         "Tudo que está incluso no ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Tido no ${ planOrAppName }, plus:"
+        "Tudo que está incluso no ${ planOrAppName }, mais:"
       ],
       "Expand logs": [
         "Expandir registros"
@@ -8539,7 +8558,7 @@
         "Não suportado por esse navegador"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Nada muda na sua outra ${ BRAND_NAME } conta."
+        "Nada muda na sua outra conta da ${ BRAND_NAME }."
       ],
       "Number of dedicated servers in the organization": [
         "Número de servidores dedicados na organização"
@@ -10285,7 +10304,7 @@
         "Nova mensagem"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Abrir ${ LUMO_SHORT_APP_NAME } / focar no campo de entrada"
+        "Abrir ${ LUMO_SHORT_APP_NAME } / entrada de foco"
       ],
       "Open command panel": [
         "Abrir painel de comandos"
@@ -10634,6 +10653,12 @@
       "Confirm password": [
         "Confirmar senha"
       ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Conectar apenas"
+      ],
       "Contacts": [
         "Contatos"
       ],
@@ -10832,6 +10857,9 @@
       "Forwards to": [
         "Encaminhar para"
       ],
+      "Free trial": [
+        "Avaliação gratuita"
+      ],
       "Frequency": [
         "Frequência"
       ],
@@ -10963,6 +10991,9 @@
       ],
       "Let our AI help with this request": [
         "Deixe nossa IA ajudar com esta solicitação"
+      ],
+      "Limited-time offer": [
+        "Oferta por tempo limitado"
       ],
       "Location": [
         "Localização"
@@ -11218,6 +11249,9 @@
       ],
       "Row": [
         "Linha"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ],
       "Search in": [
         "Procurar em"
@@ -11490,14 +11524,6 @@
       ],
       "To": [
         "Para"
-      ]
-    },
-    "Label to change view layout": {
-      "Column": [
-        "Coluna"
-      ],
-      "Row": [
-        "Linha"
       ]
     },
     "Label, credit card": {
@@ -11914,7 +11940,7 @@
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
@@ -11923,13 +11949,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -11938,13 +11964,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -11955,13 +11981,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ]
     },
     "Mail import summary": {
@@ -13542,9 +13568,6 @@
       "Choose up to three": [
         "Selecione até três"
       ],
-      "Choose your inbox layout": [
-        "Escolha o layout da sua caixa de entrada"
-      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Limpe e-mails excluídos e spam após 30 dias."
       ],
@@ -13688,9 +13711,6 @@
       ],
       "You are all set!": [
         "Tudo pronto!"
-      ],
-      "You can change this anytime in settings.": [
-        "Você pode alterar isso a qualquer momento em configurações."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Seu domínio ${ domain } e a assinatura ${ subscriptionName } estão prontos para uso."
@@ -16173,9 +16193,6 @@
       ]
     },
     "Success": {
-      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
-        "\"${ name }\" salvo no ${ DRIVE_APP_NAME }"
-      ],
       "${ count } conversation deleted": [
         "${ count } conversa excluída",
         "${ count } conversas excluídas"
@@ -16472,7 +16489,7 @@
         "Preferências salvas"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Public key trusted": [
         "Chave pública confiável"
@@ -18264,7 +18281,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {
