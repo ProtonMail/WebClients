@@ -9,8 +9,8 @@ export const getAdminRolesPageAvailability = ({
     // The backend still checks `account.user.read` on the roles endpoints; `account.role.read` is the permission meant
     // for it, and only the Organization Admin holds it for now.
     permissions: Pick<OrgPermissions, 'account.role.read'>;
-    // `useAdminRolesUI()` is not `Hidden`. `Disabled` counts too: after a downgrade, roles keep applying and stay
-    // visible, only changing them is locked.
+    // `useAdminRolesUI()` is not `Hidden`. `Disabled` (no admin roles entitlement) still shows the page while roles
+    // other than Owner are assigned in the organization, for example after a downgrade.
     isAdminRolesUIShown: boolean;
     isCustomAdminRolesEnabled: boolean;
 }) => ({

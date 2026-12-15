@@ -59,6 +59,7 @@ export type Flags = {
     isReferralProgramEnabled: boolean;
     isReferralBusinessEnabled: boolean;
     isMemberResetEnabled: boolean;
+    isCustomAdminRolesEnabled: boolean;
 };
 
 export type OrganizationSettingsRouterParams = {
@@ -68,6 +69,8 @@ export type OrganizationSettingsRouterParams = {
     memberships: GroupMembershipReturn[] | undefined;
     groups: Group[] | undefined;
     permissions: OrgPermissions;
+    // `useAdminRolesUI()` is `Enabled`
+    isAdminRolesUIShown: boolean;
 };
 
 export type GeneralRouterParams = {

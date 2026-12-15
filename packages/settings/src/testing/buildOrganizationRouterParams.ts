@@ -28,6 +28,7 @@ export const defaultFlags: Flags = {
     isServiceAccountsEnabled: false,
     isCategoryViewEnabled: false,
     isLumoApiEnabled: false,
+    isCustomAdminRolesEnabled: false,
 };
 
 export const buildOrganizationWithKeys = (overrides: Partial<OrganizationExtended> = {}): OrganizationExtended =>
@@ -88,6 +89,7 @@ export const buildOrganizationRouterParams = ({
         memberships: undefined,
         groups: undefined,
         permissions: getOrgPermissions([], true),
+        isAdminRolesUIShown: false,
         flags: defaultFlags,
         ...rest,
     };
