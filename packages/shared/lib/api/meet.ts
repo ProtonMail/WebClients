@@ -1,4 +1,10 @@
-import type { MeetingPayload, ParticipantPermissions, WaitingRoomState } from '../interfaces/Meet';
+import type {
+    MeetingPayload,
+    OpenBreakoutsPayload,
+    ParticipantPermissions,
+    UpdateBreakoutAssignmentsPayload,
+    WaitingRoomState,
+} from '../interfaces/Meet';
 
 export const queryParticipants = (meetingLinkName: string) => {
     return {
@@ -173,4 +179,32 @@ export const toggleWaitingRoom = (meetingLinkName: string, data: { WaitingRoom: 
     method: 'put',
     url: `meet/v1/meetings/links/${meetingLinkName}/waiting-room`,
     data,
+});
+
+export const getBreakoutsCall = (meetingLinkName: string) => ({
+    method: 'get',
+    url: `meet/v1/meetings/links/${meetingLinkName}/breakouts`,
+});
+
+export const openBreakoutsCall = (meetingLinkName: string, data: OpenBreakoutsPayload) => ({
+    method: 'post',
+    url: `meet/v1/meetings/links/${meetingLinkName}/breakouts`,
+    data,
+});
+
+export const updateBreakoutAssignmentsCall = (meetingLinkName: string, data: UpdateBreakoutAssignmentsPayload) => ({
+    method: 'put',
+    url: `meet/v1/meetings/links/${meetingLinkName}/breakouts/assignments`,
+    data,
+});
+
+export const sendBreakoutAnnouncementCall = (meetingLinkName: string, data: { EncryptedMessage: string }) => ({
+    method: 'post',
+    url: `meet/v1/meetings/links/${meetingLinkName}/breakouts/announcements`,
+    data,
+});
+
+export const closeBreakoutsCall = (meetingLinkName: string) => ({
+    method: 'post',
+    url: `meet/v1/meetings/links/${meetingLinkName}/breakouts/close`,
 });

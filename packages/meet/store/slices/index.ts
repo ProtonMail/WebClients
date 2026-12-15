@@ -1,4 +1,5 @@
 import { backgroundReducer } from './backgroundSlice';
+import { breakoutRoomsReducer } from './breakoutRoomsSlice';
 import { chatAndReactionsReducer } from './chatAndReactionsSlice';
 import { connectionReducer } from './connectionSlice';
 import { cpuLoadReducer } from './cpuLoadSlice';
@@ -26,6 +27,7 @@ import { whiteboardReducer } from './whiteboardSlice';
 
 export const meetReducers = {
     ...backgroundReducer,
+    ...breakoutRoomsReducer,
     ...chatAndReactionsReducer,
     ...connectionReducer,
     ...cpuLoadReducer,

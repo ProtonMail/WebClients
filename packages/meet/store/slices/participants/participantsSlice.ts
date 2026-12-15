@@ -48,6 +48,18 @@ const slice = createSlice({
         mergeParticipantsMap: (state, action: PayloadAction<Record<string, ParticipantEntity>>) => {
             state.participantsMap = { ...state.participantsMap, ...action.payload };
         },
+        // Someone who leaves from a breakout room sends no LiveKit event to the main room, so only the list
+        // tells they are gone. Main room entries leave on participantDisconnected instead, and one that just
+        // connected can be missing from a list read before it joined.
+        participantsFetched: (state, action: PayloadAction<ParticipantEntity[]>) => {
+            const fetched = Object.fromEntries(
+                action.payload.map((participant) => [participant.ParticipantUUID, participant])
+            );
+            const kept = Object.entries(state.participantsMap).filter(
+                ([identity, participant]) => !participant.InBreakout || identity in fetched
+            );
+            state.participantsMap = { ...Object.fromEntries(kept), ...fetched };
+        },
         mergeParticipantDecryptedNameMap: (state, action: PayloadAction<Record<string, string>>) => {
             state.participantDecryptedNameMap = { ...state.participantDecryptedNameMap, ...action.payload };
         },
@@ -84,6 +96,7 @@ export const {
     setLocalParticipantColorIndex,
     setIsGuestAdmin,
     mergeParticipantsMap,
+    participantsFetched,
     mergeParticipantDecryptedNameMap,
     removeParticipantFromMap,
     resetParticipantMaps,

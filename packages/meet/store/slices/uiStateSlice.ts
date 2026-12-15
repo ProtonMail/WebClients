@@ -2,6 +2,7 @@ import type { PayloadAction, UnknownAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
 import type { MeetState } from '../rootReducer';
+import { currentBreakoutRoomChanged } from './breakoutRoomsSlice';
 import { roomJoined } from './connectionSlice';
 import { ParticipantsLayouts, SpotlightSources, setParticipantsLayout, setSpotlightSource } from './layoutSlice';
 import { closeWhiteboard } from './whiteboardSlice';
@@ -14,6 +15,7 @@ export enum MeetingSideBars {
     MeetingDetails = 'MeetingDetails',
     Backgrounds = 'Backgrounds',
     WhiteboardShortcuts = 'WhiteboardShortcuts',
+    BreakoutRooms = 'BreakoutRooms',
 }
 
 export enum PopUpControls {
@@ -65,6 +67,7 @@ interface UIState {
         [MeetingSideBars.MeetingDetails]: boolean;
         [MeetingSideBars.Backgrounds]: boolean;
         [MeetingSideBars.WhiteboardShortcuts]: boolean;
+        [MeetingSideBars.BreakoutRooms]: boolean;
     };
     popupState: Record<PopUpControls, boolean>;
     permissionPromptStatus: PermissionPromptStatus;
@@ -88,6 +91,7 @@ const initialState: UIState = {
         [MeetingSideBars.MeetingDetails]: false,
         [MeetingSideBars.Backgrounds]: false,
         [MeetingSideBars.WhiteboardShortcuts]: false,
+        [MeetingSideBars.BreakoutRooms]: false,
     },
     popupState: {
         [PopUpControls.Microphone]: false,
@@ -227,6 +231,13 @@ const slice = createSlice({
     extraReducers: (builder) => {
         builder.addCase(roomJoined, (state) => {
             state.joinError = null;
+        });
+        // The meeting can only be ended from the main room, so a confirmation left open there must not come back
+        // when the participant returns from a breakout room
+        builder.addCase(currentBreakoutRoomChanged, (state, action) => {
+            if (action.payload !== null) {
+                state.popupState[PopUpControls.EndMeeting] = false;
+            }
         });
         builder.addMatcher(takesWhiteboardOffStage, (state) => {
             state.sideBarState[MeetingSideBars.WhiteboardShortcuts] = false;

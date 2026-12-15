@@ -75,18 +75,30 @@ export const requestSessionToken = async (
 export const requestMeetingInfo = (api: Api, meetingLinkName: string, silence?: boolean | number[]) =>
     api<MeetingInfoResponse>({ ...queryMeetingInfo(meetingLinkName), ...(silence && { silence }) });
 
+export type AccessTokenTarget =
+    | { breakoutRoomName: string; returnToMain?: never }
+    | { returnToMain: true; breakoutRoomName?: never };
+
 export const requestAccessToken = (
     api: Api,
     {
         meetingLinkName,
         encryptedDisplayName,
+        target,
         silence,
-    }: { meetingLinkName: string; encryptedDisplayName: string; silence?: boolean | number[] }
+    }: {
+        meetingLinkName: string;
+        encryptedDisplayName: string;
+        target?: AccessTokenTarget;
+        silence?: boolean | number[];
+    }
 ) =>
     api<AccessTokenResponse>({
         ...queryMeetAccessToken(meetingLinkName),
         data: {
             EncryptedDisplayName: encryptedDisplayName,
+            ...(target?.breakoutRoomName !== undefined && { BreakoutRoomName: target.breakoutRoomName }),
+            ...(target?.returnToMain && { ReturnToMain: true }),
         },
         ...(silence && { silence }),
     });

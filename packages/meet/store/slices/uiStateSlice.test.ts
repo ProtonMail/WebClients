@@ -3,17 +3,21 @@ import { describe, expect, it } from 'vitest';
 
 import { resetMeetingState } from '../resetMeetingState';
 import type { MeetState } from '../rootReducer';
+import { currentBreakoutRoomChanged } from './breakoutRoomsSlice';
 import { roomJoined, selectJoinedRoom, selectJoiningInProgress, setJoiningInProgress } from './connectionSlice';
 import { meetReducers } from './index';
 import {
     MeetingSideBars,
+    PopUpControls,
     clearChatFocusedMessage,
     openChatAtMessage,
     resetUiState,
     selectChatFocusedMessageId,
     selectJoinError,
+    selectPopupState,
     selectSideBarState,
     setJoinError,
+    togglePopupState,
     toggleSideBarState,
     uiStateReducer,
 } from './uiStateSlice';
@@ -159,6 +163,28 @@ describe('uiStateSlice', () => {
             expect(selectJoinError(state)).toBeNull();
             expect(selectJoinedRoom(state)).toBe(true);
             expect(selectJoiningInProgress(state)).toBe(false);
+        });
+    });
+
+    describe('popups on a breakout room change', () => {
+        it('closes the end meeting confirmation when the participant enters a breakout room, and leaves it closed back in main', () => {
+            const store = createStore();
+            store.dispatch(togglePopupState(PopUpControls.EndMeeting));
+
+            store.dispatch(currentBreakoutRoomChanged('room-a'));
+            expect(selectPopupState(store.getState())[PopUpControls.EndMeeting]).toBe(false);
+
+            store.dispatch(currentBreakoutRoomChanged(null));
+            expect(selectPopupState(store.getState())[PopUpControls.EndMeeting]).toBe(false);
+        });
+
+        it('keeps the screen share warning open, which becomes a leave confirmation in a breakout room', () => {
+            const store = createStore();
+            store.dispatch(togglePopupState(PopUpControls.ScreenShareLeaveWarning));
+
+            store.dispatch(currentBreakoutRoomChanged('room-a'));
+
+            expect(selectPopupState(store.getState())[PopUpControls.ScreenShareLeaveWarning]).toBe(true);
         });
     });
 });

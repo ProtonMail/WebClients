@@ -30,27 +30,36 @@ export const deriveEncryptionKeyFromSessionKey = async (sessionKey: SessionKey) 
     return encryptionKey;
 };
 
-export const encryptMetadataWithKey = async (key: CryptoKey, data: string) => {
-    const encryptedData = await encryptData(
-        key,
-        utf8StringToUint8Array(data),
-        utf8StringToUint8Array('metadata.meet.proton')
-    );
+const encryptStringWithKey = async (key: CryptoKey, data: string, context: string) => {
+    const encryptedData = await encryptData(key, utf8StringToUint8Array(data), utf8StringToUint8Array(context));
 
     return encryptedData.toBase64();
 };
 
-export const decryptMetadataWithKey = async (key: CryptoKey, encryptedData: string) => {
-    const encryptedDataUint8Array = Uint8Array.fromBase64(encryptedData);
-
-    const decryptedData = await decryptData(
-        key,
-        encryptedDataUint8Array,
-        utf8StringToUint8Array('metadata.meet.proton')
-    );
+const decryptStringWithKey = async (key: CryptoKey, encryptedData: string, context: string) => {
+    const decryptedData = await decryptData(key, Uint8Array.fromBase64(encryptedData), utf8StringToUint8Array(context));
 
     return uint8ArrayToUtf8String(decryptedData);
 };
+
+export const encryptMetadataWithKey = (key: CryptoKey, data: string) =>
+    encryptStringWithKey(key, data, 'metadata.meet.proton');
+
+export const decryptMetadataWithKey = (key: CryptoKey, encryptedData: string) =>
+    decryptStringWithKey(key, encryptedData, 'metadata.meet.proton');
+
+// Breakout labels and announcements each get their own context, so the server can't show one as the other or as the meeting name
+export const encryptBreakoutLabelWithKey = (key: CryptoKey, label: string) =>
+    encryptStringWithKey(key, label, 'breakoutlabel.meet.proton');
+
+export const decryptBreakoutLabelWithKey = (key: CryptoKey, encryptedLabel: string) =>
+    decryptStringWithKey(key, encryptedLabel, 'breakoutlabel.meet.proton');
+
+export const encryptBreakoutAnnouncementWithKey = (key: CryptoKey, message: string) =>
+    encryptStringWithKey(key, message, 'breakoutannouncement.meet.proton');
+
+export const decryptBreakoutAnnouncementWithKey = (key: CryptoKey, encryptedMessage: string) =>
+    decryptStringWithKey(key, encryptedMessage, 'breakoutannouncement.meet.proton');
 
 export const encryptDisplayNameWithKey = async (key: CryptoKey, data: string) => {
     const encryptedData = await encryptData(

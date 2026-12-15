@@ -367,6 +367,7 @@ enum MeetFeatureFlag {
     MeetBackgroundEffectsOnMobileBrowsers = 'MeetBackgroundEffectsOnMobileBrowsers',
     MeetBlurMulticlassPersonConfidenceBoost = 'MeetBlurMulticlassPersonConfidenceBoost',
     MeetBlurPersonConfidenceBoost = 'MeetBlurPersonConfidenceBoost',
+    MeetBreakoutRooms = 'MeetBreakoutRooms',
     MeetChatFileSharing = 'MeetChatFileSharing',
     MeetChatMentions = 'MeetChatMentions',
     MeetChatThreads = 'MeetChatThreads',

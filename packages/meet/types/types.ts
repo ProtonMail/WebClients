@@ -97,6 +97,8 @@ export interface ParticipantEntity {
     CanPublishData?: ParticipantCapabilityPermission;
     IsAdmin?: ParticipantCapabilityPermission;
     IsHost?: ParticipantCapabilityPermission;
+    InBreakout?: boolean;
+    BreakoutRoomName?: string | null;
 }
 
 export type MLSGroupState = {
