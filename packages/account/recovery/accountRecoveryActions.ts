@@ -40,7 +40,8 @@ export const updateRecoveryEmailValue = ({
 }): ThunkAction<Promise<UserSettings>, RequiredState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch, getState, extra) => {
         const accountRecoveryData = selectAccountRecovery(getState());
-        const disableEmailReset = accountRecoveryData.isSentinelEnabled && accountRecoveryData.emailRecovery.hasReset;
+        const disableEmailReset =
+            accountRecoveryData.hasSentinelRecoveryRules && accountRecoveryData.emailRecovery.hasReset;
 
         const api = extra.api;
 
@@ -93,7 +94,8 @@ export const updateRecoveryPhoneValue = ({
 }): ThunkAction<Promise<UserSettings>, RequiredState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch, getState, extra) => {
         const accountRecoveryData = selectAccountRecovery(getState());
-        const disablePhoneReset = accountRecoveryData.isSentinelEnabled && accountRecoveryData.phoneRecovery.hasReset;
+        const disablePhoneReset =
+            accountRecoveryData.hasSentinelRecoveryRules && accountRecoveryData.phoneRecovery.hasReset;
 
         const api = extra.api;
 

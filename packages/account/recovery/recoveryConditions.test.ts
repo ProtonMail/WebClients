@@ -21,7 +21,7 @@ const getInput = ({
     loading: false,
     overallStatus: 'incomplete',
     isDataRecoveryAvailable: true,
-    isSentinelUser: false,
+    hasSentinelRecoveryRules: false,
     hasKeysToReactivate: false,
     hasDismissedRecoverDataCard: false,
     mnemonic: {
@@ -111,10 +111,14 @@ describe('deriveRecoveryConditions', () => {
         ],
         [
             'sentinel-phrase-missing for Sentinel users without a phrase',
-            { isSentinelUser: true, overallStatus: 'complete' },
+            { hasSentinelRecoveryRules: true, overallStatus: 'complete' },
             ['sentinel-phrase-missing'],
         ],
-        ['nothing for Sentinel users with a phrase', { isSentinelUser: true, mnemonic: { isMnemonicSet: true } }, []],
+        [
+            'nothing for Sentinel users with a phrase',
+            { hasSentinelRecoveryRules: true, mnemonic: { isMnemonicSet: true } },
+            [],
+        ],
     ])('gives %s', (_, input, expected) => {
         expect(deriveRecoveryConditions(getInput(input))).toEqual(expected);
     });
@@ -168,7 +172,7 @@ describe('selectRecoveryConditions', () => {
         overallStatus: 'complete',
         hasKeysToReactivate: true,
         dataRecovery: { isDataRecoveryAvailable: true },
-        sentinelData: { isSentinelUser: false },
+        sentinelData: { hasSentinelRecoveryRules: false },
         mnemonicData: {
             isMnemonicAvailable: true,
             isMnemonicSet: false,

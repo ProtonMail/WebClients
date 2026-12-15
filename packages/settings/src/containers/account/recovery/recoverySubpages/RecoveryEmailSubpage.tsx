@@ -7,7 +7,7 @@ import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFie
 import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { useUser } from '@proton/account/user/hooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
@@ -29,7 +29,7 @@ import SentinelBadge from './shared/SentinelBadge';
 const RecoveryEmailSubpage = () => {
     const theme = useTheme();
     const isDarkTheme = theme.information.dark;
-    const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }, loadingHasSentinelRecoveryRules] = useHasSentinelRecoveryRules();
     const [maybeIsEditingRecoveryEmail, setIsEditingRecoveryEmail] = useState(false);
     const accountRecovery = useUpdateAccountRecovery();
     const [user] = useUser();
@@ -38,7 +38,7 @@ const RecoveryEmailSubpage = () => {
 
     const { emailRecovery, loading } = accountRecovery.data;
 
-    if (loading || loadingIsSentinelUser) {
+    if (loading || loadingHasSentinelRecoveryRules) {
         return <Loader />;
     }
 
@@ -151,7 +151,7 @@ const RecoveryEmailSubpage = () => {
                                     .t`Your organization manages your recovery email. Contact your administrator to change it.`}
                             </p>
                         )}
-                        {isSentinelUser && !emailRecovery.value && (
+                        {hasSentinelRecoveryRules && !emailRecovery.value && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Warning}
@@ -159,7 +159,7 @@ const RecoveryEmailSubpage = () => {
                             />
                         )}
 
-                        {isSentinelUser && emailRecovery.value && emailRecovery.hasReset && (
+                        {hasSentinelRecoveryRules && emailRecovery.value && emailRecovery.hasReset && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Danger}
@@ -167,7 +167,7 @@ const RecoveryEmailSubpage = () => {
                                     .t`To ensure the highest possible security of your account, disable **Recovery by email**.`}
                             />
                         )}
-                        {isSentinelUser && emailRecovery.value && !emailRecovery.hasReset && (
+                        {hasSentinelRecoveryRules && emailRecovery.value && !emailRecovery.hasReset && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Success}

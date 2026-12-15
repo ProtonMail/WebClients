@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import ConfirmDisableSessionRecoveryModal from '@proton/account-recovery/recovery/ConfirmDisableSessionRecoveryModal';
 import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import {
     selectAvailableRecoveryMethods,
     selectSessionRecoveryData,
@@ -38,7 +38,7 @@ import RecoveryWarning from './shared/RecoveryWarning';
 export const SessionRecoverySubpage = () => {
     const theme = useTheme();
     const isDarkTheme = theme.information.dark;
-    const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }, loadingHasSentinelRecoveryRules] = useHasSentinelRecoveryRules();
     const { sendRecoverySettingEnabled } = useRecoverySettingsTelemetry();
     const dispatch = useDispatch();
 
@@ -83,7 +83,7 @@ export const SessionRecoverySubpage = () => {
         }
     };
 
-    if (loadingIsSentinelUser || loadingSessionRecoveryData) {
+    if (loadingHasSentinelRecoveryRules || loadingSessionRecoveryData) {
         return <Loader />;
     }
 
@@ -153,7 +153,9 @@ export const SessionRecoverySubpage = () => {
                             label={
                                 <SettingsToggleRow.Label data-testid="account:recovery:signedInReset">
                                     {c('session_recovery:settings:action').t`Allow password reset from settings`}
-                                    {isSentinelUser && <IcShieldExclamationFilled className="color-warning shrink-0" />}
+                                    {hasSentinelRecoveryRules && (
+                                        <IcShieldExclamationFilled className="color-warning shrink-0" />
+                                    )}
                                 </SettingsToggleRow.Label>
                             }
                             toggle={
@@ -164,7 +166,7 @@ export const SessionRecoverySubpage = () => {
                                     onChange={({ target: { checked } }) => {
                                         if (!hasRecoveryMethod && !checked) {
                                             createNotification({
-                                                text: isSentinelUser
+                                                text: hasSentinelRecoveryRules
                                                     ? c('session_recovery:settings:info')
                                                           .t`To disallow password reset from settings, you must save your recovery phrase.`
                                                     : c('session_recovery:settings:info')
@@ -196,7 +198,7 @@ export const SessionRecoverySubpage = () => {
                                 </Button>
                             </div>
                         )}
-                        {!isSessionRecoveryEnabled && !isSentinelUser && <RecoveryWarning />}
+                        {!isSessionRecoveryEnabled && !hasSentinelRecoveryRules && <RecoveryWarning />}
                     </DashboardCardContent>
                 </DashboardCard>
                 <LastChanged

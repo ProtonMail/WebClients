@@ -11,7 +11,7 @@ import {
 } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import { getMetaOutgoingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/helper';
 import type { MetaIncomingDelegatedAccess } from '@proton/account/delegatedAccess/shared/outgoing/interface';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
@@ -186,7 +186,7 @@ export const OutgoingRecoveryContactSettings = ({
     passwordResetOptionRequiredWarning?: ReactNode;
 }) => {
     const controller = useOutgoingController();
-    const [{ isSentinelUser }] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }] = useHasSentinelRecoveryRules();
     const showLockedDataWarning = useShouldShowLockedDataWarning();
 
     if (!controller.outgoingDelegatedAccess.isAvailable) {
@@ -198,7 +198,7 @@ export const OutgoingRecoveryContactSettings = ({
         controller.outgoingDelegatedAccess.recoveryContacts.hasAccess &&
         !controller.outgoingDelegatedAccess.recoveryContacts.hasReachedLimit;
     // Non-sentinel users need to have a recovery method
-    const addRecoveryContactDisabled = userHasNoAccountRecoveryMethodSet && !isSentinelUser;
+    const addRecoveryContactDisabled = userHasNoAccountRecoveryMethodSet && !hasSentinelRecoveryRules;
     const addRecoveryContact = () => {
         controller.notify({ type: 'add', value: 'recovery-contact' });
     };
@@ -211,7 +211,7 @@ export const OutgoingRecoveryContactSettings = ({
         <>
             {canAddRecoveryContact &&
                 userHasNoAccountRecoveryMethodSet &&
-                !isSentinelUser &&
+                !hasSentinelRecoveryRules &&
                 controller.outgoingDelegatedAccess.recoveryContacts.items.length === 0 && (
                     <DashboardCard>{passwordResetOptionRequiredWarning}</DashboardCard>
                 )}
