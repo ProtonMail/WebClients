@@ -676,6 +676,9 @@
       "Set access level": [
         "設定存取層級"
       ],
+      "Set expiration time": [
+        "設定到期時間"
+      ],
       "Set extra password": [
         "設定第二密碼"
       ],
@@ -1974,9 +1977,6 @@
       ],
       "Expires in": [
         "於 到期"
-      ],
-      "Expires in ${ remainingTime }": [
-        "將於${ remainingTime }過期"
       ],
       "Expires on ${ formattedDate }": [
         "將於 ${ formattedDate } 過期"
@@ -3971,6 +3971,9 @@
       "Tier/Status": [
         "等級/狀態"
       ],
+      "Time": [
+        "時間"
+      ],
       "Title": [
         "標題"
       ],
@@ -4662,6 +4665,28 @@
         "淺色"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours }小時"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5小時"
+      ],
+      "${ minutes } min": [
+        "${ minutes }分鐘"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours }小時"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5小時"
+      ],
+      "${ minutes } minute": [
+        "${ minutes }分鐘"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } 個電郵位址"
@@ -5049,9 +5074,6 @@
       ],
       "Select the default domain for aliases": [
         "選取別名的預設網域"
-      ],
-      "Set access level": [
-        "設定存取層級"
       ],
       "Set extra password": [
         "設定第二密碼"

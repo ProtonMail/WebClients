@@ -367,9 +367,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Ative o ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Ativar modo ''off-line''"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Ative este alias para receber e-mails enviados para este alias."
       ],
@@ -700,6 +697,9 @@
       "Saving": [
         "A guardar"
       ],
+      "Scan QR code from the current page": [
+        "Digitalizar código QR da página atual"
+      ],
       "Section name": [
         "Nome da secção"
       ],
@@ -721,8 +721,14 @@
       "Set access level": [
         "Definir o nível de acesso"
       ],
+      "Set expiration time": [
+        "Definir tempo de expiração"
+      ],
       "Set extra password": [
         "Defina uma palavra-passe adicional"
+      ],
+      "Set up offline access": [
+        "Configurar o acesso ''off-line''"
       ],
       "Setup 2FA": [
         "Configurar 2FA"
@@ -1161,6 +1167,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Não foi possível recuperar os convites para o cofre «${ vaultName }»."
+      ],
+      "Could not scan this page.": [
+        "Não foi possível digitalizar esta página."
       ],
       "Could not validate addresses at the moment.": [
         "Não foi possível validar os endereços neste momento."
@@ -1815,6 +1824,9 @@
       "(Empty)": [
         "(Vazio)"
       ],
+      "2FA secret key added.": [
+        "Adicionada chave secreta da 2FA."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dias para experimentar gratuitamente as funcionalidades premium. Apenas durante a sua primeira semana com a ${ BRAND_NAME }."
       ],
@@ -1850,9 +1862,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Os tokens de acesso, utilizados em conjunto com o ${ passCliLink }, permitem-lhe automatizar CI/CD ou conceder ao seu agente de IA um acesso delimitado ao que necessita para executar o seu trabalho."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Aceda aos seus dados do ${ PASS_SHORT_APP_NAME } se perder a ligação à Internet ou se os servidores ${ BRAND_NAME } não estiverem acessíveis."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Adicione um método de pagamento, e assim, a sua subscrição continua quando o teste terminar."
@@ -2157,9 +2166,6 @@
       "Expires in": [
         "Expira em"
       ],
-      "Expires in ${ remainingTime }": [
-        "Expira em ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Expira em ${ formattedDate }"
       ],
@@ -2246,9 +2252,6 @@
       "Import the CSV file below.": [
         "Importe o ficheiro CSV abaixo."
       ],
-      "Important:": [
-        "Importante:"
-      ],
       "Imported on ${ date }": [
         "Importado em ${ date }"
       ],
@@ -2324,6 +2327,9 @@
       ],
       "Item successfully unpinned": [
         "O item foi desfixado."
+      ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Mantenha o acesso aos seus dados do ${ PASS_SHORT_APP_NAME } quando estiver ''off-line'' ou quando não for possível contactar os servidores do ${ BRAND_NAME }."
       ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "O atalho de teclado só pode ser utilizado dentro da aplicação desktop ${ PASS_APP_NAME } e ao visualizar um item de início de sessão"
@@ -3013,12 +3019,6 @@
       "Viewer": [
         "Visualizador"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Os visualizadores ainda podem autopreencher as palavras-passe, mas não as irá ver no ${ PASS_APP_NAME }. Isto desencoraja a visualização casual e reduz o risco de divulgação acidental."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Os visualizadores ainda podem autopreencher. Os editores e os administradores veem sempre as palavras-passe."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Estamos a ter problemas em sincronizar os dados para o seu armazenamento local. Assegure-se que tem espaço suficiente no disco para o ${ PASS_SHORT_APP_NAME } funcionar corretamente."
       ],
@@ -3062,8 +3062,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Agora pode utilizar a sua segunda palavra-passe adicional para aceder ao ${ PASS_SHORT_APP_NAME } ''off-line''"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Pode ativar o modo ''off-line'' a qualquer momento nas definições do ${ BRAND_NAME } Pass"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Pode configurar o acesso ''off-line'' em qualquer altura nas definições do ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Não pode alterar as caixas de correio para este alias."
@@ -4147,6 +4147,9 @@
       "Routing Number": [
         "Número de roteamento"
       ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
+      ],
       "Second password": [
         "Segunda palavra-passe"
       ],
@@ -4314,6 +4317,9 @@
       ],
       "Tier/Status": [
         "Nível/Estado"
+      ],
+      "Time": [
+        "Hora"
       ],
       "Title": [
         "Título"
@@ -5058,6 +5064,34 @@
         "Claro"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } h",
+        "${ hours } h"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 h",
+        "${ hoursInt }.5 h"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } hora",
+        "${ hours } horas"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 hora.",
+        "${ hoursInt }.5 horas."
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuto",
+        "${ minutes } minutos"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } endereços"
@@ -5243,9 +5277,6 @@
       "Domain ownership verification": [
         "Verificação da propriedade do domínio"
       ],
-      "Enable offline mode": [
-        "Ativar modo de ''off-line''"
-      ],
       "Encrypted import": [
         "Importação encriptada"
       ],
@@ -5287,9 +5318,6 @@
       ],
       "Hidden vaults": [
         "Cofres ocultos"
-      ],
-      "Hide passwords from viewers?": [
-        "Ocultar palavras-passe dos visualizadores?"
       ],
       "Hide-my-email aliases": [
         "Pseudónimos hide-my-email"
@@ -5522,9 +5550,6 @@
       "Select the default domain for aliases": [
         "Selecione o domínio predefinido para os aliases"
       ],
-      "Set access level": [
-        "Definir o nível de acesso"
-      ],
       "Set extra password": [
         "Defina uma palavra-passe adicional"
       ],
@@ -5533,6 +5558,9 @@
       ],
       "Set up 2FA for more security": [
         "Configure a autenticação A2F para mais segurança"
+      ],
+      "Set up offline access": [
+        "Configurar o acesso ''off-line''"
       ],
       "Settings": [
         "Definições"
@@ -5903,6 +5931,9 @@
       "No password manager selected": [
         "Nenhum gestor de palavras-passe selecionado"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Não foi encontrado nenhum código QR. Certifique-se de que está visível na página e tente novamente."
+      ],
       "No results": [
         "Sem resultados"
       ],
@@ -5977,6 +6008,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Este item está atualmente partilhado. Movê-lo para outro cofre removerá o acesso de todos os outros utilizadores."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "O código QR não é um código de 2FA. Abra a página com o código QR da configuração de 2FA e tente novamente."
       ],
       "Title is required": [
         "O título é obrigatório."

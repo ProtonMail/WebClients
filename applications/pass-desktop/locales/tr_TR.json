@@ -373,9 +373,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini aç"
       ],
-      "Enable offline mode": [
-        "Çevrim dışı kipi aç"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Bu takma adı kullanıma alarak bu takma ada gönderilen e-postaları alın"
       ],
@@ -652,6 +649,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Geçerlilik süresi geçmiş tüm bağlantıları kaldır (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Geçerlilik süresini kaldır"
+      ],
       "Remove link": [
         "Bağlantıyı kaldır"
       ],
@@ -709,6 +709,9 @@
       "Saving": [
         "Kaydediliyor"
       ],
+      "Scan QR code from the current page": [
+        "Bu sayfadaki karekodu tarayın"
+      ],
       "Section name": [
         "Bölüm adı"
       ],
@@ -730,8 +733,17 @@
       "Set access level": [
         "Erişim düzeyini ayarla"
       ],
+      "Set expiration": [
+        "Geçerlilik süresini ayarla"
+      ],
+      "Set expiration time": [
+        "Geçerlilik süresi ayarla"
+      ],
       "Set extra password": [
         "Ek parolayı ayarla"
+      ],
+      "Set up offline access": [
+        "Çevrimdışı erişimi ayarla"
       ],
       "Setup 2FA": [
         "İki adımlı doğrulama kur"
@@ -765,6 +777,9 @@
       ],
       "Show more": [
         "Daha fazla görüntüle"
+      ],
+      "Show passwords": [
+        "Parolaları görüntüle"
       ],
       "Sign in in the app instead": [
         "Bunun yerine uygulamada oturum açın"
@@ -1174,6 +1189,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "\"${ vaultName }\" kasası için kullanıcı davetleri alınamadı"
       ],
+      "Could not scan this page.": [
+        "Bu sayfa taranamadı."
+      ],
       "Could not validate addresses at the moment.": [
         "Adresler şu anda doğrulanamıyor."
       ],
@@ -1370,6 +1388,9 @@
       ],
       "Failed to update folder": [
         "Klasör güncellenemedi"
+      ],
+      "Failed to update members' access expiration.": [
+        "Üyelerin erişim süreleri güncellenemedi."
       ],
       "Failed to update monitoring settings": [
         "İzleme ayarları güncellenemedi"
@@ -1767,9 +1788,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } seçilmiş"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Bu önlem, izleyicilerin parolaları başka yollarla almasını engellemez."
-      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail }, bir ögeyi yönettiğiniz bir grupla paylaşmak istiyor."
       ],
@@ -1836,6 +1854,9 @@
       "(Empty)": [
         "(Boş)"
       ],
+      "2FA secret key added.": [
+        "2FA gizli anahtarı eklendi."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 gün boyunca ücretli özellikleri ücretsiz olarak deneyin. Yalnızca ${ BRAND_NAME } ile ilk haftanızda."
       ],
@@ -1844,6 +1865,12 @@
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "Yeni bir ${ PASS_APP_NAME } sürümü yayınlanmış. Son özellikler ile hata düzeltmelerini almak için güncelleyin."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Teknik bilgisi olan bir kullanıcı bunları aygıtından yine de çıkarabilir. Bu nedenle erişim iznini kaldırdığınızda parolaları değiştirin."
+      ],
+      "Access expires in ${ remaining }": [
+        "Erişim süresi ${ remaining } içinde sona erecek"
       ],
       "Access successfully confirmed": [
         "Erişim onaylandı"
@@ -1871,9 +1898,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "${ passCliLink } ile kullanılan erişim kodları CI/CD otomatikleştirmesini veya yapay zeka aracınıza işini yürütmesi için gerekenlere kapsamlı erişimi vermenizi sağlar."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "İnternet bağlantınızı kaybederseniz veya ${ BRAND_NAME } sunucularına ulaşılamıyorsa ${ PASS_SHORT_APP_NAME } verilerinize erişin."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Deneme süreniz sona erdiğinde aboneliğinizin sürmesi için bir ödeme yöntemi ekleyin."
@@ -2184,8 +2208,8 @@
       "Expires in": [
         "Geçerlilik sonu"
       ],
-      "Expires in ${ remainingTime }": [
-        "${ remainingTime } sonra geçerlilik süresi dolacak"
+      "Expires in ${ remaining }": [
+        "${ remaining } içinde süresi dolacak"
       ],
       "Expires on ${ formattedDate }": [
         "${ formattedDate } zamanında geçerlilik süresi dolacak"
@@ -2279,9 +2303,6 @@
       "Import the CSV file below.": [
         "Aşağıdan CSV dosyasını içe aktarın."
       ],
-      "Important:": [
-        "Önemli"
-      ],
       "Imported on ${ date }": [
         "${ date } tarihinde içe aktarıldı"
       ],
@@ -2358,6 +2379,9 @@
       "Item successfully unpinned": [
         "Ögenin sabitlemesi kaldırıldı"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Çevrimdışı olduğunuzda veya ${ BRAND_NAME } sunucularına erişilemediğinde ${ PASS_SHORT_APP_NAME } verilerinize erişmeye devam edin."
+      ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "Klavye kısayolu yalnızca ${ PASS_APP_NAME } bilgisayar uygulaması içinden ve bir oturum açma ögesi görüntülenirken kullanılabilir."
       ],
@@ -2402,6 +2426,12 @@
       ],
       "Medium Priority": [
         "Orta öncelik"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Üyeler erişim haklarını ${ expirationDate } tarihinde kaybedecekler"
+      ],
+      "Members' access expiration updated": [
+        "Üyelerin erişim sürelerinin sona erme tarihleri güncellendi"
       ],
       "Monitoring settings successfully updated": [
         "İzleme ayarları güncellendi"
@@ -2493,6 +2523,9 @@
       "Only aliases are shown": [
         "Yalnızca takma adlar görüntüleniyor"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Bu kural yalnızca yönetici olmayan üyeler için geçerlidir. Yöneticiler erişim haklarını süresiz olarak korurlar."
+      ],
       "Only cards are shown": [
         "Yalnızca kartlar görüntüleniyor"
       ],
@@ -2537,6 +2570,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Parola ile kilitleme kullanıma alındı. ${ PASS_APP_NAME } uygulamasının kilidini açmak için kullanabilirsiniz"
+      ],
+      "Passwords hidden": [
+        "Parolalar gizli"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } haftadan eski parolalar geçmişten otomatik olarak silinir.",
@@ -2812,6 +2848,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Bir dahaki sefere bir takma ada gerek duyduğunuzda ${ emailBold } adresini kullanın: İlk kez bir e-posta aldığında ${ automaticallyBold } oluşturulur. Daha ayrıntılı bir denetim için, ${ rulesHyperLink } de tanımlayabilirsiniz."
       ],
+      "Some members have an access expiration": [
+        "Bazı üyelerin erişim süresi sona erdi"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME } uygulamasını çevrim dışı başlatmak için ${ BRAND_NAME } parolanız gerekecek."
       ],
@@ -2924,6 +2963,9 @@
       "This mailbox will use your previous email.": [
         "Bu e-posta kutusu önceki e-posta adresinizi kullanacak."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Bu durum yalnızca görüntüleyiciler için geçerli. Düzenleyiciler ve yöneticiler parolaları her zaman görebilir."
+      ],
       "This operation is irreversible.": [
         "Bu işlem geri alınamaz."
       ],
@@ -3017,6 +3059,10 @@
       "Unverified": [
         "Doğrulanmamış"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ payload.targetCount } üyeden ${ updated } güncellendi",
+        "${ payload.targetCount } üyeden ${ updated } güncellendi"
+      ],
       "Updated item": [
         "Güncellenen öge"
       ],
@@ -3069,11 +3115,8 @@
       "Viewer": [
         "Görüntüleyici"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "İzleyiciler parolaları otomatik olarak doldurmayı sürdürebilir. Ancak bunları ${ PASS_APP_NAME } içinde göremezler. Bu, önlem sıradan görüntülemeyi engeller ve yanlışlıkla açığa çıkma riskini azaltır."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "İzleyiciler otomatik doldurmayı sürdürebilir. Düzenleyiciler ve yöneticiler parolaları her zaman görür."
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Görüntüleyiciler otomatik doldurabilirler. Ancak parolaları göremez veya kopyalayamazlar."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Verileri yerel depolamanızla eşitlerken sorun çıktı. ${ PASS_SHORT_APP_NAME } uygulamasının sorunsuz çalışması için lütfen yeterli boş disk alanınızın olduğundan emin olun."
@@ -3100,6 +3143,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Bu takma addan gönderilecek e-postaların göndericisi olarak ${ emailSender } görüntülenecek."
       ],
+      "When should members lose access?": [
+        "Üyelerin erişim hakları ne zaman kaldırılmalı?"
+      ],
       "You are about to create:": [
         "Şunu oluşturmak üzeresiniz:"
       ],
@@ -3118,8 +3164,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Artık ikinci parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "${ BRAND_NAME } Pass ayarlarından istediğiniz zaman çevrim dışı kipi açabilirsiniz"
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Çevrimdışı erişimi ${ PASS_APP_NAME } ayarlarından istediğiniz zaman ayarlayabilirsiniz"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Bu takma adın e-posta kutularını değiştiremezsiniz."
@@ -3197,6 +3243,9 @@
       ],
       "You're invited to a vault.": [
         "Bir kasaya davet edildiniz."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Erişiminiz ${ expirationDate } tarihinde kaldırılacak"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Kuruluşunuz iki adımlı doğrulama kullanılmasını zorunlu kıldığından hesabınız kısıtlandı. Lütfen hesap ayarlarınızdan iki adımlı doğrulamayı açın ya da yöneticinizle görüşün."
@@ -3368,6 +3417,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "Erişim süresi doluyor"
+      ],
+      "Access settings": [
+        "Erişim ayarları"
       ],
       "Access tokens": [
         "Erişim kodları"
@@ -3578,6 +3633,9 @@
       ],
       "Custom": [
         "Özel"
+      ],
+      "Custom date…": [
+        "Özel tarih…"
       ],
       "Custom expiration (minutes)": [
         "Özel geçerlilik süresi sonu (dakika)"
@@ -3822,6 +3880,15 @@
       "Imported on : ": [
         "Şu zamanda içe aktarıldı: "
       ],
+      "In 1 day": [
+        "1 gün içinde"
+      ],
+      "In 1 month": [
+        "1 ay içinde"
+      ],
+      "In 1 week": [
+        "1 hafta içinde"
+      ],
       "In the past week": [
         "Geçen haftada"
       ],
@@ -3980,6 +4047,9 @@
       ],
       "Middle name": [
         "İkinci ad"
+      ],
+      "Mixed": [
+        "Karma"
       ],
       "Modified": [
         "Değiştirilme"
@@ -4212,6 +4282,9 @@
       "Routing Number": [
         "Şube kodu"
       ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
+      ],
       "Second password": [
         "İkinci parola"
       ],
@@ -4244,6 +4317,9 @@
       ],
       "Seed Phrase": [
         "Tohum ifadesi"
+      ],
+      "Select a date": [
+        "Tarih seç"
       ],
       "Select a domain": [
         "Bir etki alanı seçin"
@@ -4379,6 +4455,9 @@
       ],
       "Tier/Status": [
         "Kademe/Durum"
+      ],
+      "Time": [
+        "Saat"
       ],
       "Title": [
         "Başlık"
@@ -5126,12 +5205,43 @@
         "Açık"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } s",
+        "${ hours } s"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 s",
+        "${ hoursInt }.5 s"
+      ],
+      "${ minutes } min": [
+        "${ minutes } dk",
+        "${ minutes } dk"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } saat",
+        "${ hours } saat"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 saat",
+        "${ hoursInt }.5 saat"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } dakika",
+        "${ minutes } dakika"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } adresleri"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Erişim geçerlilik süresi"
       ],
       "Access tokens are not included in your plan": [
         "Erişim kodları tarifenizde bulunmuyor"
@@ -5311,9 +5421,6 @@
       "Domain ownership verification": [
         "Etki alanı sahipliği doğrulaması"
       ],
-      "Enable offline mode": [
-        "Çevrim dışı kip açılıyor"
-      ],
       "Encrypted import": [
         "Şifrelenmiş içe aktarma"
       ],
@@ -5355,9 +5462,6 @@
       ],
       "Hidden vaults": [
         "Gizli kasalar"
-      ],
-      "Hide passwords from viewers?": [
-        "Parolalar izleyenlerden gizlensin mi?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email takma adları"
@@ -5594,8 +5698,8 @@
       "Select the default domain for aliases": [
         "Takma adlar için varsayılan etki alanını seçin"
       ],
-      "Set access level": [
-        "Erişim düzeyini ayarla"
+      "Set expiration time": [
+        "Geçerlilik süresini ayarla"
       ],
       "Set extra password": [
         "Ek parolayı ayarla"
@@ -5605,6 +5709,9 @@
       ],
       "Set up 2FA for more security": [
         "Güvenliği artırmak için iki adımlı doğrulamayı açın"
+      ],
+      "Set up offline access": [
+        "Çevrimdışı erişimi ayarla"
       ],
       "Settings": [
         "Ayarlar"
@@ -5994,6 +6101,9 @@
       "No password manager selected": [
         "Herhangi bir parola yöneticisi seçilmemiş"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Karekod bulunamadı. Kodun sayfada görünür durumda olduğundan emin olun ve tekrar deneyin."
+      ],
       "No results": [
         "Herhangi bir sonuç bulunamadı"
       ],
@@ -6068,6 +6178,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Bu öge şu anda paylaşılıyor. Başka bir kasaya taşırsanız diğer kullanıcıların erişimi kaldırılacak."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Bu karekod 2FA kodu değil. 2FA kurulum için karekodun bulunduğu sayfayı açın ve tekrar deneyin."
       ],
       "Title is required": [
         "Başlığın yazılması zorunludur"

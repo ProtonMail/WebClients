@@ -538,6 +538,9 @@
       "Saving": [
         "Shranjevanje"
       ],
+      "Scan QR code from the current page": [
+        "Optično preberi kodo QR s trenutne strani"
+      ],
       "Section name": [
         "Ime razdelka"
       ],
@@ -558,6 +561,9 @@
       ],
       "Set access level": [
         "Nastavite raven dostopa"
+      ],
+      "Set expiration time": [
+        "Nastavi čas poteka"
       ],
       "Set extra password": [
         "Nastavite dodatno geslo"
@@ -805,6 +811,9 @@
       ],
       "Could not resolve share members": [
         "Članov v skupni rabi ni bilo mogoče razrešiti"
+      ],
+      "Could not scan this page.": [
+        "Te strani ni mogoče optično prebrati."
       ],
       "Could not validate addresses at the moment.": [
         "Naslovov trenutno ni mogoče preveriti."
@@ -1175,10 +1184,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabajt",
-        "Terabajta",
-        "Terabajti",
-        "Terabajtov"
+        "Terabyte",
+        "Terabytes",
+        "Terabytes",
+        "Terabytes"
       ]
     },
     "Font face option": {
@@ -1271,6 +1280,9 @@
       ],
       "(Empty)": [
         "(Prazno)"
+      ],
+      "2FA secret key added.": [
+        "Skrivni ključ 2FA je dodan."
       ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "Sedem dni, da brezplačno preizkusite premijske funkcije. Samo v prvem tednu ${ BRAND_NAME }."
@@ -1412,9 +1424,6 @@
       ],
       "Expires in": [
         "Poteče v"
-      ],
-      "Expires in ${ remainingTime }": [
-        "Poteče ${ remainingTime }"
       ],
       "Extra password successfully removed": [
         "Dodatno geslo je bilo uspešno odstranjeno"
@@ -2621,6 +2630,9 @@
       "Reveal password": [
         "Razkrij geslo"
       ],
+      "Scrollable content": [
+        "Vsebina, po kateri se lahko pomikate"
+      ],
       "Second password": [
         "Drugo geslo"
       ],
@@ -2734,6 +2746,9 @@
       ],
       "Theme": [
         "Tema"
+      ],
+      "Time": [
+        "Čas"
       ],
       "Title": [
         "Naslov"
@@ -3173,6 +3188,46 @@
         "Svetla"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } ura",
+        "${ hours } uri",
+        "${ hours } ure",
+        "${ hours } ur"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min",
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } ura",
+        "${ hours } uri",
+        "${ hours } ure",
+        "${ hours } ur"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure",
+        "${ hoursInt },5 ure"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuta",
+        "${ minutes } minuti",
+        "${ minutes } minute",
+        "${ minutes } minut"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } naslovov"
@@ -3483,9 +3538,6 @@
       "Select the default domain for aliases": [
         "Izberite privzeto domeno za vzdevke"
       ],
-      "Set access level": [
-        "Nastavite raven dostopa"
-      ],
       "Set extra password": [
         "Nastavite dodatno geslo"
       ],
@@ -3745,6 +3797,9 @@
       "No password manager selected": [
         "Izbran ni noben upravitelj gesel"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Kode QR ni mogoče najti. Poskrbite, da je vidna na strani in poskusite znova."
+      ],
       "No results": [
         "Ni rezultatov"
       ],
@@ -3780,6 +3835,9 @@
       ],
       "This email address will no longer be monitored for data breaches.": [
         "Ta e-poštni naslov ne bo več nadzorovan zaradi kršitev varstva podatkov."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Ta QR koda ni koda za 2FA. Odprite stran s QR kodo za nastavitev 2FA in poskusite znova."
       ],
       "Title is required": [
         "Naslov je obvezen"

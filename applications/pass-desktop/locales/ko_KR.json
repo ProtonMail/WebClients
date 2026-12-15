@@ -340,6 +340,9 @@
       "Done": [
         "완료"
       ],
+      "Download for Linux": [
+        "Linux용 다운로드"
+      ],
       "Download for macOS": [
         "macOS용 다운로드"
       ],
@@ -523,6 +526,9 @@
       "Move all items": [
         "모든 항목 이동"
       ],
+      "Move folder": [
+        "폴더 이동"
+      ],
       "Move to": [
         "다음으로 이동"
       ],
@@ -558,6 +564,12 @@
       ],
       "Open navigation": [
         "탐색 열기"
+      ],
+      "Open platform selection dropdown": [
+        "플랫폼 선택 드롭다운 열기"
+      ],
+      "Open the browser again": [
+        "다시 브라우저로 열기"
       ],
       "Organize vaults": [
         "금고 정리"
@@ -673,6 +685,9 @@
       "Saving": [
         "저장 중"
       ],
+      "Scan QR code from the current page": [
+        "현재 페이지에서 QR 코드 스캔"
+      ],
       "Section name": [
         "섹션 이름"
       ],
@@ -693,6 +708,9 @@
       ],
       "Set access level": [
         "접근 수준 설정"
+      ],
+      "Set expiration time": [
+        "만료 시간 설정"
       ],
       "Set extra password": [
         "추가 비밀번호 설정"
@@ -729,6 +747,9 @@
       ],
       "Show more": [
         "더보기"
+      ],
+      "Sign in in the app instead": [
+        "앱에서 대신 로그인"
       ],
       "Sign in with ${ BRAND_NAME }": [
         "${ BRAND_NAME }에 로그인"
@@ -887,6 +908,9 @@
       ]
     },
     "Description": {
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME }은 ${ unlimited } 플랜으로 이용할 수 있습니다. 업그레이드하는 즉시 접근할 수 있습니다."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME }은 유료 플랜으로 이용할 수 있습니다. 업그레이드하는 즉시 접근할 수 있습니다."
       ],
@@ -1092,6 +1116,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "\"${ vaultName }\" 금고에 대한 사용자 초대를 찾을 수 없습니다."
       ],
+      "Could not scan this page.": [
+        "이 페이지를 스캔할 수 없습니다."
+      ],
       "Could not validate addresses at the moment.": [
         "현재 주소를 확인할 수 없습니다."
       ],
@@ -1226,6 +1253,9 @@
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
         "\"${ payload.content.name }\"에서 모든 항목을 이동하는데 실패했습니다."
+      ],
+      "Failed to move folder": [
+        "폴더 이동 실패"
       ],
       "Failed to move items": [
         "항목 이동 실패"
@@ -1720,6 +1750,9 @@
       "(Empty)": [
         "(비어 있음)"
       ],
+      "2FA secret key added.": [
+        "2단계 인증 비밀 키 추가됨."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7일 동안 프리미엄 기능을 무료로 사용하실 수 있습니다. ${ BRAND_NAME } 첫 주 사용에 한합니다."
       ],
@@ -1888,6 +1921,9 @@
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "비밀번호 ${ compromised.progress.total }개 중 ${ compromised.progress.completed }개 확인 중"
       ],
+      "Choose how you want to sign in": [
+        "로그인 방법을 선택하세요"
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "삭제를 하려면 추가 비밀번호를 확인하십시오."
       ],
@@ -2044,9 +2080,6 @@
       "Expires in": [
         "만료:"
       ],
-      "Expires in ${ remainingTime }": [
-        "${ remainingTime }에 만료"
-      ],
       "Expires on ${ formattedDate }": [
         "${ formattedDate }에 만료"
       ],
@@ -2070,6 +2103,9 @@
       ],
       "Folder \"${ payload.folder.name }\" created": [
         "폴더 \"${ payload.folder.name }\" 생성됨"
+      ],
+      "Folder \"${ payload.folder.name }\" moved": [
+        "폴더 \"${ payload.folder.name }\" 이(가) 이동되었습니다"
       ],
       "Folder deleted": [
         "폴더 삭제됨"
@@ -2103,6 +2139,9 @@
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Pass Plus를 구독하여 제한 없이 별칭을 사용하고, 특전 기능을 이용하면서 저희를 지원해 주세요."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "무제한 별칭을 받고, 독점 기능을 누리며, ${ BRAND_NAME } 프리미엄 서비스를 모두 잠금 해제하려면 ${ unlimited }로 업그레이드하세요."
       ],
       "here": [
         "여기"
@@ -2265,6 +2304,9 @@
       ],
       "Moving items": [
         "항목 이동 중"
+      ],
+      "Moving items to another vault will erase their secure links.": [
+        "항목을 다른 금고로 이동하면 이 항목의 모든 안전한 링크가 삭제됩니다."
       ],
       "Moving items to trash": [
         "항목을 휴지통으로 이동 중"
@@ -2554,6 +2596,9 @@
       "Scan to download": [
         "스캔하여 다운로드"
       ],
+      "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
+        "스캔하여 iOS 및 Android용 ${ PASS_APP_NAME }를 다운로드하세요"
+      ],
       "Secure links": [
         "안전한 링크"
       ],
@@ -2604,6 +2649,9 @@
       ],
       "Shared item invitation": [
         "공유된 항목 초대"
+      ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "방금 열린 브라우저 창에서 로그인하고 확인하세요. ${ PASS_APP_NAME }가 작업이 완료되면 자동으로 선택됩니다."
       ],
       "Sign in to your account": [
         "계정에 로그인하세요"
@@ -2683,6 +2731,9 @@
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "${ PASS_APP_NAME }를 사용할 때 추가 비밀번호가 요구됩니다. 사용자의 ${ BRAND_NAME } 비밀번호의 추가적인 비밀번호가 됩니다."
       ],
+      "The folder is already here": [
+        "이미 폴더가 여기 존재합니다."
+      ],
       "The following ${ totalIgnored } item could not be imported:": [
         "다음 ${ totalIgnored }개 항목은 불러올 수 없습니다:"
       ],
@@ -2691,6 +2742,9 @@
       ],
       "The secure link has been removed": [
         "안전한 링크가 삭제되었습니다."
+      ],
+      "The sign in was not confirmed in time.": [
+        "로그인이 제때 확인되지 않았습니다."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "붙여넣으려는 텍스트는 ${ maxLength } 문자의 최대 허용 길이보다 깁니다."
@@ -2848,12 +2902,6 @@
       "Viewer": [
         "보기"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "뷰어는 비밀번호를 자동 완성할 수 있으나 ${ PASS_APP_NAME }에서 볼 수는 없습니다. 이를 통해 타인이 화면을 쉽게 엿보지 못하도록 방지하여 민감한 정보가 우발적으로 노출될 위험을 줄여줍니다."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "뷰어는 계속 자동 완성할 수 있습니다. 편집자 및 관리자는 비밀번호를 볼 수 있습니다."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "사용자의 로컬 스토리지로 데이터를 동기화 하는데 문제가 있습니다. ${ PASS_SHORT_APP_NAME }가 원활히 동기화할 수 있도록 저장 공간이 여유 있는지 확인하세요."
       ],
@@ -2871,6 +2919,9 @@
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "활성화하면 인터넷 연결이 끊기거나 ${ BRAND_NAME } 서버에 접속할 수 없을 때도 ${ PASS_SHORT_APP_NAME } 데이터에 접근할 수 있습니다."
+      ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "금고 사이로 항목을 이동할 때 각 항목에 대해 이동된 마지막 50개의 수정 사항이 유지됩니다."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "이 별칭에서 이메일을 전송하면, 이메일 전송자가 ${ emailSender }(으)로 표시됩니다."
@@ -2982,6 +3033,9 @@
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "조직에서 ${ PASS_APP_NAME }에 대한 액세스 권한을 보호해야 합니다"
+      ],
+      "Your session could not be authorized.": [
+        "사용자 세션을 승인할 수 없습니다."
       ]
     },
     "Keyboard key": {
@@ -3662,11 +3716,17 @@
       "LinkedIn account": [
         "LinkedIn 계정"
       ],
+      "Linux": [
+        "Linux"
+      ],
       "Login": [
         "로그인"
       ],
       "Logins": [
         "로그인"
+      ],
+      "macOS": [
+        "macOS"
       ],
       "Mailboxes": [
         "메일함"
@@ -4115,6 +4175,9 @@
       "Tier/Status": [
         "등급/상태"
       ],
+      "Time": [
+        "시간"
+      ],
       "Title": [
         "제목"
       ],
@@ -4256,6 +4319,9 @@
       "WiFi network": [
         "WiFi 네트워크"
       ],
+      "Windows": [
+        "Windows"
+      ],
       "Work details": [
         "작업 세부 정보"
       ],
@@ -4343,6 +4409,33 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "향상된 계정 보호 기능"
+      ],
+      "Command line interface (CLI)": [
+        "명령줄 인터페이스 (CLI)"
+      ],
+      "Detailed activity logs": [
+        "더 섬세한 활동 로그"
+      ],
+      "Enterprise policies": [
+        "엔터프라이즈 정책"
+      ],
+      "File attachment": [
+        "파일 첨부"
+      ],
+      "Folders and subfolders": [
+        "폴더 및 하위 폴더"
+      ],
+      "Group sharing": [
+        "그룹 공유"
+      ],
+      "SIEM integration": [
+        "SIEM 통합"
+      ],
+      "SSH agent": [
+        "SSH 에이전트"
+      ],
+      "SSO and SCIM": [
+        "SSO 및 SCIM"
       ]
     },
     "Notification": {
@@ -4493,6 +4586,11 @@
       ],
       "You can attach files to items for a better organization": [
         "더 나은 조직을 위해 항목에 파일 첨부가 가능합니다."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "${ planName } 구독"
       ]
     },
     "PassOnboardingOffer": {
@@ -4821,6 +4919,28 @@
         "라이트"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours }시간"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5시간"
+      ],
+      "${ minutes } min": [
+        "${ minutes }분"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours }시간"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5시간"
+      ],
+      "${ minutes } minute": [
+        "${ minutes }분"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME } 주소"
@@ -4842,6 +4962,9 @@
       ],
       "Activity for \"${ token.Name }\"": [
         "\"${ token.Name }\"의 활동"
+      ],
+      "Add an account": [
+        "계정 추가"
       ],
       "Add custom domain": [
         "커스텀 도메인 추가"
@@ -4999,9 +5122,6 @@
       "Domain ownership verification": [
         "도메인 소유권 인증"
       ],
-      "Enable offline mode": [
-        "오프라인 모드 활성화"
-      ],
       "Encrypted import": [
         "암호화된 불러오기"
       ],
@@ -5035,14 +5155,14 @@
       "Get mobile and desktop apps": [
         "모바일 및 데스크톱 앱 다운로드"
       ],
+      "Get mobile apps": [
+        "모바일 앱 받기"
+      ],
       "Get Started": [
         "시작하기"
       ],
       "Hidden vaults": [
         "숨겨진 금고"
-      ],
-      "Hide passwords from viewers?": [
-        "뷰어로부터 비밀번호를 숨기시겠습니까?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email 별칭"
@@ -5118,6 +5238,9 @@
       ],
       "Modified": [
         "수정됨"
+      ],
+      "Move \"${ folderName }\" to": [
+        "\"${ folderName }\"을(를) 다음 위치로 이동:"
       ],
       "Move ${ count } item to ${ target }": [
         "${ count }개의 항목을 ${ target }(으)로 이동"
@@ -5260,9 +5383,6 @@
       "Select the default domain for aliases": [
         "별칭에 대한 기본 도메인 선택"
       ],
-      "Set access level": [
-        "접근 수준 설정"
-      ],
       "Set extra password": [
         "추가 비밀번호 설정"
       ],
@@ -5289,6 +5409,12 @@
       ],
       "Shared via": [
         "다음으로 공유됨:"
+      ],
+      "Sign in timed out": [
+        "로그인 시간 초과"
+      ],
+      "Signing you in": [
+        "로그인하는 중"
       ],
       "Something went wrong": [
         "문제가 발생했습니다"
@@ -5604,6 +5730,9 @@
       "Move to trash": [
         "휴지통으로 이동"
       ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "여기로 폴더를 이동하면 최대 폴더 중첩 수준을 초과하게 됩니다."
+      ],
       "No items": [
         "항목 없음"
       ],
@@ -5615,6 +5744,9 @@
       ],
       "No password manager selected": [
         "선택된 비밀번호 관리자 없음"
+      ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "QR 코드를 인식할 수 없습니다. 페이지에서 QR 코드가 인식되는지 여부를 확인한 다음 다시 시도하십시오."
       ],
       "No results": [
         "결과 없음"
@@ -5691,6 +5823,9 @@
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "이 항목은 현재 공유되는 중 입니다. 다른 금고로 이동하면 모든 다른 사용자의 접근 권한이 없어집니다."
       ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "이 QR 코드는 2단계 인증 코드가 아닙니다. 2단계 인증 설정 QR 코드로 페이지를 열고 다시 시도하세요."
+      ],
       "Title is required": [
         "필수 필드"
       ],
@@ -5711,6 +5846,9 @@
       ],
       "Verification code is required": [
         "인증 코드는 필수입니다"
+      ],
+      "You can't move a folder into itself or its subfolders": [
+        "폴더 자체나 하위 폴더로 이동할 수 없습니다."
       ],
       "You have reached the limit of members who can access this item.": [
         "이 항목을 접근할 수 있는 최대 구성원 수에 도달했습니다."
