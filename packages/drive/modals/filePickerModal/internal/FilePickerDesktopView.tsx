@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import CollapsingBreadcrumbs from '@proton/components/components/collapsingBreadcrumbs/CollapsingBreadcrumbs';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
+import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -460,7 +461,9 @@ export const FilePickerDesktopView = (props: FilePickerViewProps) => {
                 onClose={() => setSelectedListOpen(false)}
                 originalPlacement="top-start"
                 availablePlacements={['top-start']}
-                size={{ width: '21.25rem', maxWidth: '21.25rem' }}
+                // Dynamic height: the default keeps the height measured at opening, so removing files left an empty
+                // area where the content's bottom scroll shadow showed.
+                size={{ width: '21.25rem', maxWidth: '21.25rem', height: DropdownSizeUnit.Dynamic }}
                 // Removing a file keeps the list open to remove more. A click outside still closes it, and
                 // "Clear all" closes it by emptying it.
                 autoClose={false}

@@ -66,7 +66,7 @@ const toPickedFile = ({
     size,
     modificationTime,
     hasSignatureIssues,
-}: FilePickerItem): PickedFile => ({
+}: PickedFile): PickedFile => ({
     uid,
     name,
     mediaType,
@@ -75,13 +75,21 @@ const toPickedFile = ({
     hasSignatureIssues,
 });
 
+/** A picked file as the picker keeps it: with its revision, so the selected list shows its thumbnail. */
+type SelectedFile = PickedFile & { revisionUid?: string };
+
+const toSelectedFile = (item: FilePickerItem): SelectedFile => ({
+    ...toPickedFile(item),
+    revisionUid: item.revisionUid,
+});
+
 /** Adds files to a selection, up to `maxItems`. */
-const addPickedUpToLimit = (next: Map<string, PickedFile>, items: FilePickerItem[], maxItems: number | undefined) => {
+const addPickedUpToLimit = (next: Map<string, SelectedFile>, items: FilePickerItem[], maxItems: number | undefined) => {
     for (const item of items) {
         if (maxItems !== undefined && next.size >= maxItems && !next.has(item.uid)) {
             break;
         }
-        next.set(item.uid, toPickedFile(item));
+        next.set(item.uid, toSelectedFile(item));
     }
     return next;
 };
@@ -104,7 +112,7 @@ export const useFilePickerModalState = ({
     const [items, setItems] = useState<Items>({ status: 'loading', items: [] });
     const [reloadCount, setReloadCount] = useState(0);
     const [sort, setSort] = useState<FilePickerSort>({ field: 'name', direction: 'asc' });
-    const [selection, setSelection] = useState<Map<string, PickedFile>>(() => new Map());
+    const [selection, setSelection] = useState<Map<string, SelectedFile>>(() => new Map());
     // The selection as it is when the user confirms: the confirm dialog keeps the callbacks of the render that opened
     // it, and a file may be picked by an upload that ends while the dialog is open.
     const selectionRef = useRef(selection);
@@ -239,7 +247,7 @@ export const useFilePickerModalState = ({
     // Where a Shift range starts: the last file picked by a plain or Ctrl/Cmd click, like the Drive explorer.
     const rangeAnchorRef = useRef<string | undefined>(undefined);
 
-    const addUpToLimit = (next: Map<string, PickedFile>, items: FilePickerItem[]) =>
+    const addUpToLimit = (next: Map<string, SelectedFile>, items: FilePickerItem[]) =>
         addPickedUpToLimit(next, items, maxItems);
 
     /** Adds or removes one file: the checkbox, Space, and Ctrl/Cmd + click. */
@@ -255,7 +263,7 @@ export const useFilePickerModalState = ({
                 return next;
             }
             if (!multiple) {
-                return new Map([[row.uid, toPickedFile(row)]]);
+                return new Map([[row.uid, toSelectedFile(row)]]);
             }
             return addUpToLimit(new Map(current), [row]);
         });
@@ -272,7 +280,7 @@ export const useFilePickerModalState = ({
         rangeAnchorRef.current = row.uid;
         setSelection((current) => {
             if (!multiple) {
-                return new Map([[row.uid, toPickedFile(row)]]);
+                return new Map([[row.uid, toSelectedFile(row)]]);
             }
             const next = new Map(current);
             selectableRows.forEach((other) => next.delete(other.uid));
@@ -324,7 +332,7 @@ export const useFilePickerModalState = ({
             setSelection((current) =>
                 multiple
                     ? addPickedUpToLimit(new Map(current), [item], maxItems)
-                    : new Map([[item.uid, toPickedFile(item)]])
+                    : new Map([[item.uid, toSelectedFile(item)]])
             );
         },
         [accept, multiple, maxItems]
@@ -414,7 +422,7 @@ export const useFilePickerModalState = ({
             isPickingRef.current = true;
             setPicking(true);
             try {
-                await onPick([...selectionRef.current.values()], { signal: controller.signal });
+                await onPick([...selectionRef.current.values()].map(toPickedFile), { signal: controller.signal });
             } catch {
                 // Closed meanwhile: the user left, so there is nothing to tell. `onClose` is shared with a picker the
                 // user may have opened again since, so it must not run either.
