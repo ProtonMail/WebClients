@@ -819,7 +819,7 @@
         "Eliminar registo"
       ],
       "Delete security key ${ keyName }": [
-        "Eliminar o código de segurança ${ keyName }"
+        "Eliminar a chave de segurança ${ keyName }"
       ],
       "Delete token “${ token.Name }”": [
         "Eliminar token “${ token.Name }”"
@@ -1002,7 +1002,7 @@
         "Editar o número de telefone"
       ],
       "Edit security key ${ keyName }": [
-        "Edite o código de segurança ${ keyName }"
+        "Editar a chave de segurança ${ keyName }"
       ],
       "Edit servers": [
         "Editar servidores"
@@ -1482,7 +1482,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next month": [
         "Mês seguinte"
@@ -8834,25 +8834,25 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "Something went wrong registering your security key. Please try again.": [
         "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "This security key is already registered to your account.": [
-        "Este código de segurança já está registado para a sua conta."
+        "Esta chave de segurança já está registada na sua conta."
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
-        "O seu dispositivo não conseguiu concluir o pedido do código de segurança. Tente novamente, ou registe o código a partir de outro dispositivo."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou registe a chave a partir de outro dispositivo."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
@@ -8869,22 +8869,22 @@
         "Tem a certeza que deseja eliminar a chave de segurança ${ name }?"
       ],
       "Enter your PIN each time you use your security key with ${ BRAND_NAME }, when the key supports it. This only applies to keys that have a PIN set up.": [
-        "Insira o seu CÓDIGO de cada vez que utiliza o seu código de segurança com o ${ BRAND_NAME }, quando o código o suportar. Isto aplica-se apenas aos códigos que têm um CÓDIGO configurado."
+        "Insira o seu PIN de cada vez que utiliza a sua chave de segurança com o ${ BRAND_NAME }, quando a chave o suportar. Isto aplica-se apenas às chaves que têm um PIN configurado."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Insert your security key into your device.": [
         "Insira a sua chave de segurança no seu dispositivo."
       ],
       "PIN requirement for security keys disabled": [
-        "Requisito de CÓDIGO para os códigos de segurança desativado"
+        "Requisito de PIN para as chaves de segurança desativado"
       ],
       "PIN requirement for security keys enabled": [
-        "CÓDIGO necessário para os códigos de segurança ativado"
+        "Requisito de PIN para as chaves de segurança ativado"
       ],
       "Require PIN for security key": [
-        "CÓDIGO necessário para a chave de segurança"
+        "Exigir PIN para a chave de segurança"
       ],
       "Security key": [
         "Chave de segurança"
@@ -8899,14 +8899,14 @@
         "Esta ação elimina todas as chaves de segurança associadas à sua conta."
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Utilize a impressão digital, o rosto, o CÓDIGO ou o bloqueio de ecrã deste dispositivo"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
-        "Atingiu o máximo de ${ maxSecurityKeyLength } código de segurança.",
-        "Atingiu o máximo de ${ maxSecurityKeyLength } códigos de segurança."
+        "Atingiu o máximo de ${ maxSecurityKeyLength } chave de segurança.",
+        "Atingiu o máximo de ${ maxSecurityKeyLength } chaves de segurança."
       ],
       "Your two-factor authentication key is ready to use.": [
         "A sua chave de autenticação de dois fatores está pronta para a sua utilização."
@@ -8942,8 +8942,8 @@
     },
     "fido2: Warning": {
       "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
-        "Com mais de ${ maxReliableSecurityKeyLength } código de segurança, o início de sessão pode falhar nas versões mais antigas do macOS e do iOS, por exemplo, no Safari e no Firefox. Se isso acontecer, remova os códigos que já não utiliza.",
-        "Com mais de ${ maxReliableSecurityKeyLength } códigos de segurança, o início de sessão pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova os códigos que já não utiliza."
+        "Com mais de ${ maxReliableSecurityKeyLength } chave de segurança, o início de sessão pode falhar nas versões mais antigas do macOS e do iOS, por exemplo, no Safari e no Firefox. Se isso acontecer, remova as chaves que já não utiliza.",
+        "Com mais de ${ maxReliableSecurityKeyLength } chaves de segurança, o início de sessão pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova as chaves que já não utiliza."
       ]
     },
     "file size format": {
@@ -12989,7 +12989,7 @@
         "Isto recusará o acesso a **${ email }**. Tem a certeza de que quer continuar?"
       ],
       "This will disable two-factor authentication, including both the authenticator app and security key methods.": [
-        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e os códigos de segurança."
+        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e as chaves de segurança."
       ],
       "This will disable your current recovery phrase. You won't be able to use it to access your account or decrypt your data.": [
         "Isto irá desativar a sua frase de recuperação atual. Não será possível utilizá-la para aceder à sua conta ou desencriptar os seus dados."
@@ -13751,7 +13751,7 @@
         "Não poderá reativar esta conta."
       ],
       "You will not be asked for a one-time code or a security key.": [
-        "Não lhe será pedido um código único ou um código de segurança."
+        "Não lhe será pedido um código único ou uma chave de segurança."
       ],
       "You will regain complete or partial access to your encrypted data.": [
         "Irá recuperar o acesso completo ou parcial aos seus dados encriptados."
@@ -16917,7 +16917,7 @@
         "Segundo fator ativado (aplicação de autenticação)"
       ],
       "Second factor enabled (security key)": [
-        "Segundo fator ativado (código de segurança)"
+        "Segundo fator ativado (chave de segurança)"
       ],
       "Sign in blocked (due to abuse)": [
         "Início de sessão bloqueado (devido a abuso)"
@@ -21142,7 +21142,7 @@
     },
     "pqc-optin: Info": {
       "Your account is now protected by quantum-resistant encryption keys.": [
-        "A sua conta não está protegida por chaves de encriptação resistentes à computação quântica."
+        "A sua conta está agora protegida por chaves de encriptação resistentes à computação quântica."
       ],
       "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
         "Não foi possível atualizar a sua frase de recuperação. Configure uma nova em ${ recoverySettingsLink }."
@@ -25780,7 +25780,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Ask your administrator to approve": [
         "Peça ao seu administrador para aprovar"
@@ -27839,7 +27839,7 @@
         "Copie e cole esse URL no campo ID da entidade do seu fornecedor de identidade."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"
@@ -28642,7 +28642,7 @@
         "Utilizador SSO do seu fornecedor de identidade"
       ],
       "User has enabled two-factor authentication with a security key.": [
-        "O utilizador ativou a autenticação de dois fatores com um código de segurança."
+        "O utilizador ativou a autenticação de dois fatores com uma chave de segurança."
       ],
       "User has enabled two-factor authentication with an authenticator app and a security key.": [
         "O utilizador ativou a autenticação de dois fatores com uma aplicação de autenticação e uma chave de segurança."

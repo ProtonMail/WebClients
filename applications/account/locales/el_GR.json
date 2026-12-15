@@ -1935,7 +1935,7 @@
         "Επιλογές αναθεώρησης"
       ],
       "Review policies": [
-        "Πολιτικές αξιολόγησης"
+        "Έλεγχος πολιτικών"
       ],
       "Review recovery options": [
         "Εξέταση επιλογών ανάκτησης"
@@ -8609,6 +8609,9 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Η έγκριση του διαχειριστή έληξε πριν οριστεί ο νέος κωδικός πρόσβασης"
       ]
     },
     "error": {
@@ -12938,7 +12941,7 @@
         "Δεν υπάρχουν ενεργοποιημένες χώρες"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No folder selected": [
         "Δεν επιλέχθηκε φάκελος"
@@ -15179,6 +15182,9 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Η έγκριση από τον διαχειριστή σας έληξε προτού ορίσετε νέο κωδικό πρόσβασης. Ξεκινήστε από την αρχή και ζητήστε από τον διαχειριστή σας να εγκρίνει ξανά την επαναφορά του κωδικού πρόσβασής σας."
       ]
     },
     "info": {
@@ -17655,6 +17661,9 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Dedicated servers": [
+        "Αποκλειστικοί διακομιστές"
       ]
     },
     "label": {
@@ -29395,6 +29404,12 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Add new servers": [
+        "Προσθήκη νέων διακομιστών"
+      ],
+      "Approval expired": [
+        "Η έγκριση έληξε"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
