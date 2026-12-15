@@ -61,6 +61,15 @@ struct LoginListView: View {
         self.onResult = onResult
     }
 
+    private func loadLogins() async {
+        do {
+            try await viewModel.loadLogins()
+            viewModel.filterLogins(searchTerm: searchTerm)
+        } catch {
+            onResult(.failure(error))
+        }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             switch viewModel.state {
@@ -81,10 +90,7 @@ struct LoginListView: View {
             case let .error(error):
                 Spacer()
                 RetryableErrorView(error: error) {
-                    Task {
-                        await viewModel.loadLogins()
-                        viewModel.filterLogins(searchTerm: searchTerm)
-                    }
+                    Task { await loadLogins() }
                 }
                 Spacer()
             }
@@ -96,10 +102,7 @@ struct LoginListView: View {
         .frame(width: viewWidth, height: 500)
         .animation(.default, value: viewModel.state)
         .animation(.default, value: viewModel.collection)
-        .task {
-            await viewModel.loadLogins()
-            viewModel.filterLogins(searchTerm: searchTerm)
-        }
+        .task { await loadLogins() }
         .onChange(of: searchTerm) { _, newSearchTerm in
             viewModel.filterLogins(searchTerm: newSearchTerm)
         }

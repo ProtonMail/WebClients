@@ -38,6 +38,7 @@ enum AutoFillError: LocalizedError, CustomDebugStringConvertible {
     case failedToParseBase64ImageUrl(shareId: String, itemId: String)
     case passkeyNotFound(String)
     case passkeysDisabled
+    case hostLocked
 
     var debugDescription: String {
         switch self {
@@ -82,6 +83,9 @@ enum AutoFillError: LocalizedError, CustomDebugStringConvertible {
 
         case .passkeysDisabled:
             "Passkeys disabled by organization policy"
+
+        case .hostLocked:
+            "Host app locked"
         }
     }
 

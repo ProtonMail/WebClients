@@ -3,6 +3,7 @@ import type { Maybe } from '../../types/utils';
 import type { Store } from '../../types/worker/storage';
 import { isObject } from '../../utils/object/is-object';
 import { encodedGetter, encodedSetter } from '../../utils/store';
+import { getEpoch } from '../../utils/time/epoch';
 import type { OfflineComponents, OfflineConfig } from '../cache/crypto';
 import { AUTH_MODE } from './flags';
 import { LockMode } from './lock/types';
@@ -206,6 +207,12 @@ export const createAuthStore = (store: Store) => {
         getLockTTL: (): Maybe<number> => store.get(PASS_LOCK_TTL_KEY),
         setLockLastExtendTime: (extendTime: Maybe<number>): void => store.set(PASS_LOCK_EXTEND_TIME_KEY, extendTime),
         getLockLastExtendTime: (): Maybe<number> => store.get(PASS_LOCK_EXTEND_TIME_KEY),
+        isLockExpired: (): boolean => {
+            const ttl = authStore.getLockTTL();
+            const lastExtendTime = authStore.getLockLastExtendTime();
+            if (authStore.getLockMode() === LockMode.NONE || !ttl || lastExtendTime === undefined) return false;
+            return getEpoch() - lastExtendTime > ttl;
+        },
 
         setDesktopLockVerifier: (v: Maybe<string>) => store.set(PASS_DESKTOP_LOCK_VERIFIER_KEY, v),
         getDesktopLockVerifier: (): Maybe<string> => store.get(PASS_DESKTOP_LOCK_VERIFIER_KEY),

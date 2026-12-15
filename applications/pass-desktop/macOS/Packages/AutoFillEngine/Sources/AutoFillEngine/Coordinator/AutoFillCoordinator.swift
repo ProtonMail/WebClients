@@ -114,6 +114,9 @@ private extension AutoFillCoordinator {
                 case let .success(action):
                     handle(action)
 
+                case .failure(AutoFillError.hostLocked):
+                    showLoginListView(isPasskeyRegistration: isPasskeyRegistration)
+
                 case let .failure(error):
                     handle(error)
                 }
@@ -138,9 +141,12 @@ private extension AutoFillCoordinator {
 private extension AutoFillCoordinator {
     func autofillWithoutInteraction(for request: any ASCredentialRequest) async {
         await withHostAppState { state in
-            if state.isUnlocked {
-                handle(request)
-            } else {
+            do {
+                guard state.isUnlocked else { throw ASExtensionError(.userInteractionRequired) }
+                try await handleCredentialRequest(context: context, request: request)
+            } catch {
+                // No UI to show errors or wait for an unlock (the host may have locked since
+                // its state was read): let macOS fall back to the interactive flow
                 context.cancelRequest(withError: ASExtensionError(.userInteractionRequired))
             }
         }
@@ -170,25 +176,31 @@ private extension AutoFillCoordinator {
     }
 
     func handle(_ request: ASCredentialRequest) {
-        perform { [weak self] in
+        performRetryingWhenLocked { [weak self] in
             guard let self else { return }
             try await handleCredentialRequest(context: context, request: request)
         }
     }
 
     func handle(_ action: AutoFillAction) {
+        performRetryingWhenLocked { [weak self] in
+            guard let self else { return }
+            try await handleAutoFillAction(context: context, action: action)
+        }
+    }
+
+    func performRetryingWhenLocked(block: @escaping () async throws -> Void) {
         perform { [weak self] in
             guard let self else { return }
             do {
-                try await handleAutoFillAction(context: context, action: action)
+                try await block()
             } catch {
-                // The host may have quit or locked since the login list was shown: wait for it and retry
                 guard let state = try? await hostAppBridge.getHostState(), !state.isUnlocked else {
                     throw error
                 }
                 showHostStatusView { [weak self] _ in
                     guard let self else { return }
-                    handle(action)
+                    performRetryingWhenLocked(block: block)
                 }
             }
         }

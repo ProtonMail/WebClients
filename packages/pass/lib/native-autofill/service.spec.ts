@@ -63,6 +63,7 @@ describe('createNativeAutofillService', () => {
         getItems: Mock;
         getItemIcon: Mock;
         getPolicy: Mock;
+        isLocked: Mock;
         onItemAutofilled: Mock;
         savePasskey: Mock;
     };
@@ -113,6 +114,7 @@ describe('createNativeAutofillService', () => {
             getItems: vi.fn(() => []),
             getItemIcon: vi.fn(),
             getPolicy: vi.fn(() => ALLOW_ALL),
+            isLocked: vi.fn(() => false),
             onItemAutofilled: vi.fn(),
             savePasskey: vi.fn(),
         };
@@ -253,6 +255,41 @@ describe('createNativeAutofillService', () => {
             await initTestService({ supported: true });
             await focus();
             expect(macos.indexLogins).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('lock TTL expired', () => {
+        test('serves nothing while the lock TTL has expired', async () => {
+            const item = createLogin({ urls: ['https://proton.me'] });
+            datasource.getItem.mockReturnValue(item);
+            datasource.getItems.mockReturnValue([item]);
+            datasource.isLocked.mockReturnValue(true);
+            const svc = await initTestService({ supported: true });
+
+            expect(svc.onItemsRequested()).toEqual([]);
+            expect(svc.onCredsRequested(item.shareId, item.itemId)).toBeNull();
+            expect(await svc.onItemIconRequested(item.shareId, item.itemId)).toBeNull();
+            svc.onItemAutofilled(item.shareId, item.itemId, 'https://other.me');
+            expect(datasource.onItemAutofilled).not.toHaveBeenCalled();
+            expect(await svc.onPasskeyCreated(item.shareId, item.itemId, {} as NativePasskeyCreation)).toBe(false);
+            expect(datasource.savePasskey).not.toHaveBeenCalled();
+        });
+
+        test('reports the host as locked when refusing a request', async () => {
+            const { onItemsRequested } = await initTestService({ supported: true });
+            AppStateManager.setStatus(AppStatus.READY);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(true, false);
+
+            datasource.isLocked.mockReturnValue(true);
+            onItemsRequested();
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(false, false);
+        });
+
+        test('keeps reporting the host as locked on status updates', async () => {
+            datasource.isLocked.mockReturnValue(true);
+            await initTestService({ supported: true });
+            AppStateManager.setStatus(AppStatus.READY);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(false, false);
         });
     });
 

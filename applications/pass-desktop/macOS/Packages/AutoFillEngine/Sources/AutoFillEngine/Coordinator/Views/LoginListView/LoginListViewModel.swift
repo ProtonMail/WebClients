@@ -118,7 +118,7 @@ final class LoginListViewModel {
 }
 
 extension LoginListViewModel {
-    func loadLogins() async {
+    func loadLogins() async throws {
         if case .loaded = state {
             return
         }
@@ -128,6 +128,8 @@ extension LoginListViewModel {
             }
             allLogins = try await getAllLogins()
             state = .loaded(isEmpty: allLogins.isEmpty)
+        } catch AutoFillError.hostLocked {
+            throw AutoFillError.hostLocked
         } catch {
             state = .error(error.localizedDescription)
         }
@@ -160,6 +162,10 @@ extension LoginListViewModel {
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
         let bridgedLogins = try await hostAppBridge.requestLoginItems()
+
+        if bridgedLogins.isEmpty, try await !hostAppBridge.getHostState().isUnlocked {
+            throw AutoFillError.hostLocked
+        }
 
         if isPasskeyRegistrationMode {
             return bridgedLogins.map { LoginUiModel(bridged: $0, matchScore: 0) }

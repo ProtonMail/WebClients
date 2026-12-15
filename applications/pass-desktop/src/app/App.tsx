@@ -198,6 +198,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                           totpDisabled: selectOrgTOTPDisabled(store.getState()),
                           passkeyDisabled: selectOrgPasskeyDisabled(store.getState()),
                       }),
+                      isLocked: authStore.isLockExpired,
                       onItemAutofilled: async (item, update) => {
                           if (update) await store.asyncDispatch(itemEdit, update);
                           store.dispatch(itemAutofilled(item));
