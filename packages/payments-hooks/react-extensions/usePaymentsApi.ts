@@ -39,6 +39,7 @@ import type {
     PaymentsApi,
 } from '@proton/payments/core/interface';
 import { normalizeGuardResult } from '@proton/payments/core/subscription/guard';
+import { getFallbackCoupon } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
@@ -65,6 +66,26 @@ const checkProduct = (data: CheckSubscriptionData) => {
             ValidateGuards: data.ValidateGuards,
         },
     };
+};
+
+const checkWithFallbackCoupon = async (
+    refusedCheck: SubscriptionEstimation,
+    fallbackCoupon: string,
+    check: (data: CheckSubscriptionData) => Promise<SubscriptionEstimation>
+): Promise<SubscriptionEstimation> => {
+    try {
+        const fallbackCheck = await check({
+            ...refusedCheck.requestData,
+            CouponCode: fallbackCoupon,
+            Codes: [fallbackCoupon],
+        });
+        return fallbackCheck.Coupon ? fallbackCheck : refusedCheck;
+    } catch (error: any) {
+        if (error?.name === 'AbortError') {
+            throw error;
+        }
+        return refusedCheck;
+    }
 };
 
 const useMultiCheckCache = () => {
@@ -313,7 +334,13 @@ export const usePaymentsApi = (
                     requestData: data,
                 };
 
-                return enrichedCheckResponse;
+                const fallbackCoupon = getFallbackCoupon(enrichedCheckResponse);
+                if (!fallbackCoupon) {
+                    return enrichedCheckResponse;
+                }
+                return await checkWithFallbackCoupon(enrichedCheckResponse, fallbackCoupon, (fallbackData) =>
+                    checkSubscription(fallbackData, requestOptions)
+                );
             } catch (error: any) {
                 if (error?.data?.Code === PAYMENTS_API_ERROR_CODES.VAT_REVERSE_CHARGE_NOT_SUPPORTED) {
                     throw new VatReverseChargeNotSupportedError();

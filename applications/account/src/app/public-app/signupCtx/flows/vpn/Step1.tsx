@@ -941,7 +941,7 @@ const Step1 = ({
                         const checkResult = await checkSelectionWithCoupon(code);
                         setCouponCode(code);
 
-                        if (!checkResult.Coupon) {
+                        if (checkResult.Coupon?.Code.toLowerCase() !== code.toLowerCase()) {
                             throw new Error(c('Notification').t`Invalid code`);
                         }
                     }}

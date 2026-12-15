@@ -86,6 +86,11 @@ const createDeferred = <T,>() => {
     return { promise, resolve };
 };
 
+const applyingRequestedCoupon = (data: { Codes?: string[] }) =>
+    buildCheckResult({
+        Coupon: data.Codes?.[0] ? { Code: data.Codes[0], Description: '', MaximumRedemptionsPerUser: null } : null,
+    });
+
 /** Mimics the real api client: a request whose signal gets aborted rejects instead of resolving. */
 const respondWith = (signal: AbortSignal | undefined, result: Promise<SubscriptionEstimation>) =>
     new Promise<SubscriptionEstimation>((resolve, reject) => {
@@ -551,8 +556,8 @@ describe('PaymentsContext VAT number', () => {
 
     it('checks the available plans along with the selection, each with its own coupon', async () => {
         const pending = createDeferred<SubscriptionEstimation>();
-        checkSubscription.mockImplementation((_data, { signal, silence } = {}) =>
-            respondWith(signal, silence ? Promise.resolve(buildCheckResult()) : pending.promise)
+        checkSubscription.mockImplementation((data, { signal, silence } = {}) =>
+            respondWith(signal, silence ? Promise.resolve(applyingRequestedCoupon(data)) : pending.promise)
         );
         const { getContext } = renderContext({ paymentStatus });
 
@@ -588,6 +593,9 @@ describe('PaymentsContext VAT number', () => {
     });
 
     it('leaves the selection out of the available plans, as its own check caches its price', async () => {
+        checkSubscription.mockImplementation((data, { signal } = {}) =>
+            respondWith(signal, Promise.resolve(applyingRequestedCoupon(data)))
+        );
         const { getContext } = renderContext({ paymentStatus });
 
         await act(() =>

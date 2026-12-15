@@ -672,6 +672,28 @@ export const getAutoCoupon = ({
     return coupon || undefined;
 };
 
+export const getFallbackCoupon = ({
+    Coupon,
+    Gift,
+    OfferName,
+    requestData,
+}: Pick<SubscriptionEstimation, 'Coupon' | 'Gift' | 'OfferName' | 'requestData'>): string | undefined => {
+    const requestedCodes = requestData.Codes ?? [];
+    const requestedCouponWasRefused =
+        requestedCodes.length > 0 && !Coupon && !Gift && !OfferName && !requestData.IsTrial;
+    if (!requestedCouponWasRefused) {
+        return;
+    }
+
+    const defaultCoupon = getAutoCoupon({
+        planIDs: requestData.Plans,
+        cycle: requestData.Cycle,
+        currency: requestData.Currency,
+    });
+    const otherCodeWasRequested = requestedCodes.some((code) => code !== defaultCoupon);
+    return defaultCoupon && otherCodeWasRequested ? defaultCoupon : undefined;
+};
+
 export function notHigherThanAvailableOnBackend(planIDs: PlanIDs, plansMap: PlansMap, cycle: CYCLE): CYCLE {
     const plan = getPlanFromIDs(planIDs, plansMap);
     if (!plan) {
