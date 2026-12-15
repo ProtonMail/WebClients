@@ -32,6 +32,7 @@ type NativeAutofillServiceOptions = {
         getItems: () => LoginItem[];
         getItemIcon: (item: LoginItem) => Promise<Maybe<string>>;
         getPolicy: () => NativeAutofillPolicy;
+        isLocked: () => boolean;
         onItemAutofilled: (item: UniqueItem, update?: ItemEditIntent<'login'>) => void;
         savePasskey: (update: ItemEditIntent<'login'>) => Promise<boolean>;
     };
@@ -53,23 +54,35 @@ export const createNativeAutofillService = ({
     let lastStatus: Maybe<AppStatus>;
 
     const notifyHostState = (status: AppStatus) =>
-        bridge.macos?.notifyHostState(clientReady(status), datasource.getPolicy().passkeyDisabled);
+        bridge.macos?.notifyHostState(
+            clientReady(status) && !datasource.isLocked(),
+            datasource.getPolicy().passkeyDisabled
+        );
+
+    const isLocked = (): boolean => {
+        const locked = datasource.isLocked();
+        if (locked) void bridge.macos?.notifyHostState(false, datasource.getPolicy().passkeyDisabled);
+        return locked;
+    };
 
     const onCredentialsRequested = (shareId: ShareId, itemId: ItemId): MaybeNull<NativeAutofillCredentials> => {
+        if (isLocked()) return null;
         const item = datasource.getItem(shareId, itemId);
         if (!item) logger.error(`[NativeAutofill] item ${logId(itemId)} in ${logId(shareId)} not found`);
         return item ? intoNativeAutofillCredentials(item, datasource.getPolicy()) : null;
     };
 
     const onItemsRequested = (): NativeAutofillLogin[] =>
-        intoNativeAutofillLogins(datasource.getItems(), datasource.getPolicy());
+        isLocked() ? [] : intoNativeAutofillLogins(datasource.getItems(), datasource.getPolicy());
 
     const onItemIconRequested = async (shareId: ShareId, itemId: ItemId): Promise<MaybeNull<string>> => {
+        if (isLocked()) return null;
         const item = datasource.getItem(shareId, itemId);
         return item ? ((await datasource.getItemIcon(item)) ?? null) : null;
     };
 
     const onItemAutofilled = (shareId: ShareId, itemId: ItemId, autofilledUrl?: MaybeNull<string>): void => {
+        if (isLocked()) return;
         const item = datasource.getItem(shareId, itemId);
         if (!item) return;
 
@@ -105,6 +118,7 @@ export const createNativeAutofillService = ({
         itemId: ItemId,
         passkey: NativePasskeyCreation
     ): Promise<boolean> => {
+        if (isLocked()) return false;
         if (datasource.getPolicy().passkeyDisabled) {
             logger.warn('[NativeAutofill] passkey creation blocked by organization policy');
             return false;
