@@ -3024,6 +3024,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "No se pudo copiar ${ count } comentario o sugerencia y quedó fuera de la copia.",
+        "No se pudieron copiar ${ count } comentarios o sugerencias y quedaron fuera de la copia."
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } día",
         "${ daysRemaining } días"
@@ -3529,6 +3533,9 @@
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "¡Ups! Esta hoja de cálculo no puede guardar sus últimas ediciones así que hemos pausado la edición para evitar que pierda su trabajo."
       ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Los comentarios y sugerencias abiertos se copian a su nombre, mostrando cada uno su autor original, quien no puede ser verificado."
+      ],
       "Open the guide for recommended actions and helpful links.": [
         "Abra la guía para ver las acciones recomendadas y los enlaces útiles."
       ],
@@ -3722,11 +3729,17 @@
       "The Beginning": [
         "El inicio"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "No se puede editar el documento ahora. Actualice la página."
+      ],
       "The document could not be created.": [
         "No se pudo crear el documento."
       ],
       "The document could not be loaded.": [
         "No se pudo cargar el documento."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "El documento no está disponible actualmente por lo que no se puede editar. Intente de nuevo en unos minutos."
       ],
       "The editor could not be loaded.": [
         "No se pudo cargar el editor."
@@ -3856,6 +3869,9 @@
       ],
       "Warning": [
         "Advertencia"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "No podemos conectarnos al servidor en este momento, por lo que no se puede editar el documento. Intentaremos restablecer la conexión cuando vuelva a esta página."
       ],
       "We'll get back to you shortly.": [
         "Le contactaremos en breve."
@@ -4137,6 +4153,9 @@
       "Continue cancelling": [
         "Continuar cancelación"
       ],
+      "Copy comments and suggestions": [
+        "Copiar comentarios y sugerencias"
+      ],
       "Could you please let us know which provider?": [
         "¿Podría indicarnos cuál proveedor?"
       ],
@@ -4271,6 +4290,9 @@
       ],
       "Reveal password": [
         "Mostrar contraseña"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ],
       "Select ${ document.name }": [
         "Seleccione ${ document.name }"
@@ -7087,6 +7109,9 @@
       ],
       "Are you trying to sign in?": [
         "¿Está intentando iniciar sesión?"
+      ],
+      "Can't connect": [
+        "No se puede conectar"
       ],
       "Cancel subscription?": [
         "¿Cancelar suscripción?"

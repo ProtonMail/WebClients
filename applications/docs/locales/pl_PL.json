@@ -67,6 +67,9 @@
       "Cancel subscription": [
         "Anuluj subskrypcję"
       ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
       "Change my access": [
         "Zmień mój dostęp"
       ],
@@ -423,6 +426,9 @@
       ],
       "Restoring...": [
         "Przywracanie..."
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ],
       "Save": [
         "Zapisz"
@@ -790,6 +796,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "BF2024: Deal details": {
@@ -2601,6 +2612,9 @@
       "Password ends with": [
         "Hasło kończy się na"
       ],
+      "Time": [
+        "Czas"
+      ],
       "Username": [
         "Nazwa użytkownika"
       ]
@@ -2673,6 +2687,9 @@
       "${ planName } expires today.": [
         "Plan ${ planName } wygaśnie dzisiaj."
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } maskuje Twój adres IP, dzięki czemu strony internetowe nie mogą Cię zidentyfikować."
       ],
@@ -2702,6 +2719,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpieczne połączenie jest niezbędne podczas pracy zdalnej. VPN chroni firmowe dane przed cyfrowymi zagrożeniami i zapewnia prywatność pracy."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Użytkownikiem jest konto skojarzone z nazwą użytkownika, skrzynką pocztową lub osobą"
@@ -3293,6 +3313,9 @@
       ],
       "View only": [
         "Tylko do odczytu"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ],
       "VPN IP": [
         "Adres IP VPN"
@@ -6375,6 +6398,9 @@
       ],
       "Are you sure?": [
         "Czy na pewno?"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ],
       "Cancel subscription?": [
         "Anulować subskrypcję?"

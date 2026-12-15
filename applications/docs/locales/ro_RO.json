@@ -3761,11 +3761,17 @@
       "The Beginning": [
         "Începutul"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Documentul nu poate fi editat în acest moment. Împrospătați pagina."
+      ],
       "The document could not be created.": [
         "Documentul nu a putut fi creat."
       ],
       "The document could not be loaded.": [
         "Documentul nu a putut fi încărcat."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Documentul este temporar indisponibil, așa că nu poate fi editat. Reîncercați peste câteva minute."
       ],
       "The editor could not be loaded.": [
         "Editorul nu s-a putut încărca."
@@ -3895,6 +3901,9 @@
       ],
       "Warning": [
         "Avertizare"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "În acest moment nu se poate accesa serverul, așa că documentul nu poate fi editat. Se va încerca reconectarea când veți reveni pe această pagină."
       ],
       "We'll get back to you shortly.": [
         "Vom reveni în curând."
@@ -4315,6 +4324,9 @@
       ],
       "Reveal password": [
         "Afișare parolă"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
       ],
       "Select ${ document.name }": [
         "Selectare ${ document.name }"
@@ -7216,6 +7228,9 @@
       ],
       "Are you trying to sign in?": [
         "Încercați să vă autentificați?"
+      ],
+      "Can't connect": [
+        "Nu se poate conecta"
       ],
       "Cancel subscription?": [
         "Anulare abonament?"

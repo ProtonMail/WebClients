@@ -3464,7 +3464,7 @@
         "Laddar dokument …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -3531,7 +3531,7 @@
         "Hoppsan! Det här kalkylbladet kan inte spara dina senaste redigeringar, så vi har pausat redigeringen för att förhindra att du förlorar ditt arbete."
       ],
       "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
-        "Öppna kommentarer och förslag kopieras i ditt namn, där den ursprungliga upphovspersonen anges – en uppgift som dock inte går att verifiera."
+        "Öppna kommentarer och förslag kopieras i ditt namn, och var och en visar sin ursprungliga författare, som inte kan verifieras."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Öppna guiden för rekommenderade åtgärder och användbara länkar."
@@ -3726,11 +3726,17 @@
       "The Beginning": [
         "Början"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Dokumentet kan inte redigeras just nu. Uppdatera sidan."
+      ],
       "The document could not be created.": [
         "Dokumentet kunde inte skapas."
       ],
       "The document could not be loaded.": [
         "Dokumentet kunde inte laddas."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Dokumentet är tillfälligt otillgängligt, så det kan inte redigeras. Försök igen om några minuter."
       ],
       "The editor could not be loaded.": [
         "Redigeraren kunde inte laddas."
@@ -3860,6 +3866,9 @@
       ],
       "Warning": [
         "Varning"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Vi kan inte nå servern just nu, så dokumentet kan inte redigeras. Vi försöker ansluta igen när du är tillbaka på den här sidan."
       ],
       "We'll get back to you shortly.": [
         "Vi återkommer snart till dig."
@@ -4278,6 +4287,9 @@
       ],
       "Reveal password": [
         "Visa lösenord"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ],
       "Select ${ document.name }": [
         "Välj ${ document.name }"
@@ -7094,6 +7106,9 @@
       ],
       "Are you trying to sign in?": [
         "Försöker du logga in?"
+      ],
+      "Can't connect": [
+        "Kan inte ansluta"
       ],
       "Cancel subscription?": [
         "Avsluta prenumeration?"

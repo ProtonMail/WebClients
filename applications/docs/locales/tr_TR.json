@@ -3726,11 +3726,17 @@
       "The Beginning": [
         "Başlangıç"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Belge şu anda düzenlenemiyor. Lütfen sayfayı yenileyin."
+      ],
       "The document could not be created.": [
         "Belge oluşturulamadı."
       ],
       "The document could not be loaded.": [
         "Belge yüklenemedi."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Belge geçici olarak erişilemez durumda olduğundan düzenlenemiyor. Lütfen birkaç dakika sonra tekrar deneyin."
       ],
       "The editor could not be loaded.": [
         "Düzenleyici yüklenemedi."
@@ -3860,6 +3866,9 @@
       ],
       "Warning": [
         "Uyarı"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Şu anda sunucuya bağlanamıyoruz bu yüzden belge düzenlenemiyor. Bu sayfaya geri döndüğünüzde yeniden bağlanmayı deneyeceğiz."
       ],
       "We'll get back to you shortly.": [
         "Size en kısa sürede geri dönüş yapacağız."
@@ -4278,6 +4287,9 @@
       ],
       "Reveal password": [
         "Parolayı görüntüle"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ],
       "Select ${ document.name }": [
         "${ document.name } belgesini seç"
@@ -7094,6 +7106,9 @@
       ],
       "Are you trying to sign in?": [
         "Oturum açmaya mı çalışıyorsunuz?"
+      ],
+      "Can't connect": [
+        "Bağlanılamıyor"
       ],
       "Cancel subscription?": [
         "Abonelik iptal edilsin mi?"

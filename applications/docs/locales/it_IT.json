@@ -3726,11 +3726,17 @@
       "The Beginning": [
         "L'inizio"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Il documento non può essere modificato in questo momento. Aggiorna la pagina."
+      ],
       "The document could not be created.": [
         "Non è stato possibile creare il documento."
       ],
       "The document could not be loaded.": [
         "Impossibile caricare il documento."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Il documento è temporaneamente non disponibile, quindi non può essere modificato. Riprova tra qualche minuto."
       ],
       "The editor could not be loaded.": [
         "Impossibile caricare l'editor."
@@ -3860,6 +3866,9 @@
       ],
       "Warning": [
         "Spazio esaurito"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Impossibile raggiungere il server in questo momento, quindi il documento non può essere modificato. Verrà effettuato un tentativo di riconnessione quando tornerai su questa pagina."
       ],
       "We'll get back to you shortly.": [
         "Ti risponderemo a breve."
@@ -4278,6 +4287,9 @@
       ],
       "Reveal password": [
         "Mostra la password"
+      ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
       ],
       "Select ${ document.name }": [
         "Seleziona ${ document.name }"
@@ -7094,6 +7106,9 @@
       ],
       "Are you trying to sign in?": [
         "Stai cercando di accedere?"
+      ],
+      "Can't connect": [
+        "Impossibile connettersi"
       ],
       "Cancel subscription?": [
         "Vuoi annullare l'abbonamento?"

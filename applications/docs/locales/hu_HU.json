@@ -298,6 +298,9 @@
       "Next month": [
         "Következő hónap"
       ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
+      ],
       "No, thanks": [
         "Köszönöm, nem"
       ],
@@ -562,6 +565,9 @@
       ],
       "Word count": [
         "Szavak száma"
+      ],
+      "Yes, it was me": [
+        "Igen, én voltam"
       ]
     },
     "Addon": {
@@ -605,6 +611,9 @@
       ],
       "Domains": [
         "Domain nevek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ],
       "Users": [
         "Felhasználók"
@@ -690,6 +699,9 @@
     "Bug category": {
       "Application problem": [
         "Probléma az alkalmazással"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -858,6 +870,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -2334,6 +2349,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Alkalmazás"
+      ],
       "Domain": [
         "Domain név"
       ],
@@ -2342,6 +2360,9 @@
       ],
       "Password ends with": [
         "Jelszó ezzel végződik:"
+      ],
+      "Time": [
+        "Idő"
       ],
       "Username": [
         "Felhasználónév"
@@ -2395,6 +2416,9 @@
       "${ DOCS_SHORT_APP_NAME } in": [
         "${ DOCS_SHORT_APP_NAME } ben"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "A ${ PASS_SHORT_APP_NAME } élethosszig tartó szerződésnek nincs megújítási ára, ez egy egyszeri fizetés a ${ PASS_SHORT_APP_NAME } élethosszig tartó hozzáférésért."
       ],
@@ -2407,6 +2431,10 @@
       ],
       "${ planName } expires today.": [
         "${ planName } ma lejár."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "A ${ VPN_APP_NAME } maszkolja az IP-címet, így a weboldalak nem tudják azonosítani."
@@ -2816,6 +2844,9 @@
       "Shared on": [
         "Megosztás dátuma"
       ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Egyes szerkesztések szinkronizálása a vártnál tovább tart."
       ],
@@ -2913,6 +2944,9 @@
       "Undo successful": [
         "Sikeres visszavonás"
       ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
       "Update recent documents": [
         "Frissítse a legutóbbi dokumentumokat"
       ],
@@ -2933,6 +2967,9 @@
       ],
       "View only": [
         "Csak megtekintés"
+      ],
+      "View request": [
+        "Kérelem megtekintése"
       ],
       "VPN IP": [
         "VPN IP"
@@ -3354,6 +3391,9 @@
       "Pay invoice": [
         "Számla kifizetése"
       ],
+      "Pay it": [
+        "Fizetés"
+      ],
       "Reactivate now": [
         "Újraaktiválás most"
       ],
@@ -3443,6 +3483,18 @@
       "${ n } participant": [
         "${ n } résztvevő",
         "${ n } résztvevő"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
@@ -3873,6 +3925,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ],
       "Unlimited labels": [
         "Korlátlan számú címke"
@@ -4684,6 +4739,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -5529,6 +5587,9 @@
       "Are you sure?": [
         "Biztos benne?"
       ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
       "Cancel subscription?": [
         "Előfizetés lemondása?"
       ],
@@ -5754,6 +5815,9 @@
       "Sign out": [
         "Kijelentkezés"
       ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
       "Simplify email distribution": [
         "Egyszerűsítse az e-mail terjesztést"
       ],
@@ -5798,6 +5862,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Használja a(z) ${ VPN_SHORT_APP_NAME } alkalmazást az adatok védelmének biztosításához"
+      ],
+      "Verify your password": [
+        "Jelszó megerősítése"
       ],
       "VPN explained": [
         "A VPN működése"

@@ -172,6 +172,9 @@
       "Dismiss notification": [
         "Luk notifikation"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Download"
       ],
@@ -661,6 +664,9 @@
       ],
       "Word count": [
         "Antal ord"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ]
     },
     "Addon": {
@@ -2583,6 +2589,24 @@
       "The address might be misspelled": [
         "Adressen kan være stavet forkert"
       ],
+      "The comment thread wasn't deleted.": [
+        "Kommentartråden blev ikke slettet."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Kommentartråden blev ikke genåbnet."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Kommentartråden blev ikke genåbnet: den blev slettet."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Kommentartråden blev ikke markeret som løst."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Kommentartråden blev ikke markeret som løst: den blev slettet."
+      ],
+      "The comment wasn't deleted.": [
+        "Kommentaren blev ikke slettet."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Det dokument, du forsøger at konvertere, er for stort. Dette kan forekomme, hvis dokumentet har et stort antal billeder eller andre medier. Prøv igen med et mindre dokument."
       ],
@@ -2594,6 +2618,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Linket til dit element kunne ikke slettes"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Forslaget blev ikke accepteret."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Forslaget blev ikke accepteret: tråden blev slettet."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Forslaget blev ikke afvist."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Forslaget blev ikke afvist: tråden blev slettet."
+      ],
+      "The suggestion wasn't restored.": [
+        "Dit forslag blev ikke gendannet."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Forslaget blev ikke gendannet: tråden blev slettet."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Den uploadede fil matcher ikke den originale. Prøv igen."
@@ -2715,8 +2757,26 @@
       "You do not have access to this shared item": [
         "Du har ikke adgang til dette delte element"
       ],
+      "Your comment wasn't saved.": [
+        "Din kommentar blev ikke gemt."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Dine ændringer til en kommentar blev ikke gemt."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Dine ændringer blev ikke gemt: kommentaren eller dens tråd blev slettet."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Din sidste ændring er for stor til at gemme, så redigering er deaktiveret. Kopiér alt arbejde, som du skal bruge, og genindlæs siden."
+      ],
+      "Your reply wasn't saved.": [
+        "Dit svar blev ikke gemt."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Dit svar blev ikke gemt: kommentartråden blev slettet."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Dit forslag blev ikke gemt, så ingen kan acceptere eller afvise det."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Enhed, der ikke kan dekrypteres"
@@ -2888,6 +2948,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Domain": [
         "Domæne"
       ],
@@ -2896,6 +2959,9 @@
       ],
       "Password ends with": [
         "Adgangskode slutter med"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "Username": [
         "Brugernavn"
@@ -2943,6 +3009,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }s krypteringsteknologi betyder, at ingen kan få adgang til din adgangskode - ikke engang os."
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } giver dig mulighed for at samarbejde i realtid med end-to-end-kryptering, der giver komplet privatliv. Opret en kopi for at begynde at redigere, eller bed ejeren om redigeringsadgang."
       ],
@@ -2964,6 +3034,10 @@
       ],
       "${ planName } expires today.": [
         "${ planName } udløber i dag."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
       ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } valgt",
@@ -3002,6 +3076,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "En sikker forbindelse er afgørende, når der arbejdes eksternt. En VPN beskytter virksomhedsdata mod cybertrusler og holder dit arbejde privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruger er en konto, der er knyttet til et enkelt brugernavn, en enkelt postkasse og en enkelt person"
@@ -3533,6 +3610,9 @@
       "Show table of contents": [
         "Vis indholdsfortegnelsen"
       ],
+      "Sign-in approved": [
+        "Login godkendt"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Nogle redigeringer tager længere tid at synkronisere end forventet."
       ],
@@ -3702,6 +3782,9 @@
       "View only": [
         "Kun visning"
       ],
+      "View request": [
+        "Se anmodning"
+      ],
       "VPN IP": [
         "VPN-IP"
       ],
@@ -3725,6 +3808,9 @@
       ],
       "What do you want to do?": [
         "Hvad ønsker du at gøre?"
+      ],
+      "What you wrote:": [
+        "Det du skrev:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Når dialogen åbner, ændr \"Destination\" til \"Gem til PDF\", tryk derefter på Gem."
@@ -3823,6 +3909,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Dit ${ plan }-abonnement vil blive erstattet af ${ PASS_SHORT_APP_NAME } Lifetime. Den resterende del af dit abonnement vil blive tilføjet til din konto. ${ PASS_SHORT_APP_NAME } livstidsaftalen har ingen fornyelsespris, det er en engangsbetaling for livstidsadgang til ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Din konto har mindst én forfalden faktura. Din adgang vil snart blive begrænset. ${ payInvoiceLink }"
       ],
@@ -3846,6 +3935,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Din e-mail vil kun blive brugt til denne engangsbekræftelse."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Dine oplysninger blev fundet ${ displayedDate }"
@@ -4048,6 +4140,9 @@
       "Integrated 2FA authenticator": [
         "Integreret 2FA-godkendelsesværktøj"
       ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
       "Loading": [
         "Indlæser"
       ],
@@ -4110,6 +4205,9 @@
       ],
       "Reveal password": [
         "Vis adgangskode"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ],
       "Select ${ document.name }": [
         "Vælg ${ document.name }"
@@ -4546,6 +4644,10 @@
         "${ n } brugerdefineret e-maildomæne",
         "${ n } brugerdefinerede e-maildomæner"
       ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
+      ],
       "${ n } email address": [
         "${ n } e-mailadresse",
         "${ n } e-mailadresser/aliaser"
@@ -4923,6 +5025,9 @@
       "Unlimited folders, labels, and filters": [
         "Ubegrænsede mapper, etiketter og filtre"
       ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
+      ],
       "Unlimited labels": [
         "Ubegrænsede etiketter"
       ],
@@ -5048,6 +5153,9 @@
       ],
       "For next-level password management and identity protection.": [
         "For avanceret adgangskodehåndtering og identitetsbeskyttelse."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Betal én gang, beskyt dine adgangskoder og identitet for evigt."
@@ -5404,6 +5512,9 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Da dette dokument befandt sig i en delt mappe, er det kun mappens ejer, der kan gendanne det"
       ],
+      "Document deleted permanently": [
+        "Dokument slettet permanent"
+      ],
       "Document moved to trash": [
         "Dokument flyttet til papirkurven"
       ],
@@ -5695,10 +5806,33 @@
         "Sikker deling af boks, element og link"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } brugerkonto",
         "${ n } brugerkonti"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
       ],
       "Activity log": [
         "Aktivitetslog"
@@ -5712,8 +5846,34 @@
       "File attachments (up to 10GB)": [
         "Filvedhæftninger (op til 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Team-policer"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -5847,7 +6007,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please select the main reason": [
         "Vælg venligst hovedårsagen"
@@ -6828,6 +6988,9 @@
       "Are you sure?": [
         "Er du sikker?"
       ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
       "Cancel subscription?": [
         "Opsig abonnement?"
       ],
@@ -7091,6 +7254,9 @@
       ],
       "Sign out": [
         "Log ud"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
       ],
       "Simplify email distribution": [
         "Forenkl e-maildistribution"
