@@ -99,7 +99,7 @@ export const Settings = () => {
             paddingClassName="px-4 py-4"
             header={
                 <div className="flex items-center">
-                    <SideBarTitle className="text-xl text-semibold">{c('Title').t`Settings`}</SideBarTitle>
+                    <SideBarTitle>{c('Title').t`Settings`}</SideBarTitle>
                 </div>
             }
         >

@@ -78,7 +78,7 @@ export const Backgrounds = () => {
             paddingClassName="px-4 py-4"
             header={
                 <div className="flex items-center">
-                    <SideBarTitle className="text-3xl text-semibold">{c('Title').t`Backgrounds`}</SideBarTitle>
+                    <SideBarTitle>{c('Title').t`Backgrounds`}</SideBarTitle>
                 </div>
             }
         >

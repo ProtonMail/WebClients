@@ -260,7 +260,7 @@ export const Chat = () => {
                         <div className="text-semibold flex items-center">
                             <SecurityShield title={c('Info').t`End-to-end encryption is active for this chat.`} />
 
-                            <SideBarTitle className="text-semibold text-3xl m-0">{c('Title').t`Chat`}</SideBarTitle>
+                            <SideBarTitle className="m-0">{c('Title').t`Chat`}</SideBarTitle>
                         </div>
                     )}
                     {isSearchOn && (

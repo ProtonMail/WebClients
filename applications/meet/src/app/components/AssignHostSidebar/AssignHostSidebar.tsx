@@ -74,7 +74,7 @@ export const AssignHostSidebar = () => {
         >
             <div className="assign-host-sidebar flex-1 w-full flex flex-column flex-nowrap gap-4 h-full">
                 <div className="text-center flex flex-column gap-3 flex-nowrap mb-4 px-6">
-                    <SideBarTitle className="text-4xl text-semibold">{c('Title').t`Assign a new host`}</SideBarTitle>
+                    <SideBarTitle>{c('Title').t`Assign a new host`}</SideBarTitle>
                     <div className="color-hint">{c('Info')
                         .t`Select a participant to assign as the new host before you go: `}</div>
                 </div>

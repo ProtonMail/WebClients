@@ -129,7 +129,7 @@ export const WhiteboardShortcutsSideBar = () => {
             absoluteHeader={true}
             paddingClassName="py-4"
             paddingHeaderClassName="px-4"
-            header={<SideBarTitle className="text-3xl text-semibold">{c('Title').t`Keyboard shortcuts`}</SideBarTitle>}
+            header={<SideBarTitle>{c('Title').t`Keyboard shortcuts`}</SideBarTitle>}
         >
             <section
                 className="flex-1 overflow-auto min-h-0 px-4"
