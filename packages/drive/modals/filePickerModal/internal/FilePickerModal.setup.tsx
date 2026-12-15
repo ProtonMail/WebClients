@@ -1,6 +1,7 @@
 import type { ThumbnailType } from '@protontech/drive-sdk';
 
 import { type FakeVolumeConfig, createFakeDriveVolume } from '../../../modules/testing';
+import { type Device, DeviceType } from '../../../sdk';
 import { useFilePickerModal } from './FilePickerModal';
 import type { FilePickerModalOptions } from './types';
 
@@ -15,11 +16,21 @@ export const manyFiles = (count: number): FakeVolumeConfig =>
         })
     );
 
+/** A computer, as the SDK lists it. */
+const createDevice = (name: string): Device => ({
+    uid: `device-${name}`,
+    type: DeviceType.MacOS,
+    name: { ok: true, value: name },
+    rootFolderUid: `device-root-${name}`,
+    creationTime: new Date('2026-01-01T00:00:00Z'),
+    shareId: `device-share-${name}`,
+});
+
 /**
- * A volume with `config` in My files. Thumbnails are not served: `requestedThumbnails` lists the node UIDs the picker
- * asked thumbnails for, in order.
+ * A volume with `config` in My files, and computers named `devices`. Thumbnails are not served: `requestedThumbnails`
+ * lists the node UIDs the picker asked thumbnails for, in order.
  */
-export const createDrive = (config: FakeVolumeConfig) => {
+export const createDrive = (config: FakeVolumeConfig, { devices = [] }: { devices?: string[] } = {}) => {
     const { drive, root } = createFakeDriveVolume(config);
     const requestedThumbnails: string[] = [];
     drive.iterateThumbnails = async function* (uids: string[], _type?: ThumbnailType) {
@@ -27,6 +38,9 @@ export const createDrive = (config: FakeVolumeConfig) => {
             requestedThumbnails.push(nodeUid);
             yield { nodeUid, ok: false as const, error: 'No thumbnail in the fake' };
         }
+    };
+    drive.iterateDevices = async function* () {
+        yield* devices.map(createDevice);
     };
     return { drive, root, requestedThumbnails };
 };

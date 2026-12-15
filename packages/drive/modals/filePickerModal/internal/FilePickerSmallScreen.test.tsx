@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createHappyDomPageDriver } from '../../../modules/testing/happyDomPageDriver';
-import { FilePickerPhoneModal } from '../../../modules/testing/pageObjects';
+import { FilePickerModal } from '../../../modules/testing/pageObjects';
 import { renderWithDrive } from '../../../modules/testing/renderWithDrive';
 import { FilePickerModalHost, createDrive } from './FilePickerModal.setup';
 import type { FilePickerModalOptions } from './types';
@@ -18,7 +18,7 @@ vi.mock('@proton/components/hooks/useActiveBreakpoint', async () => {
 });
 
 const driver = createHappyDomPageDriver();
-const picker = new FilePickerPhoneModal(driver);
+const picker = new FilePickerModal(driver);
 
 const pdf = (name: string) => ({ name, mime: 'application/pdf' });
 const files = (...names: string[]) => Object.fromEntries(names.map((name) => [name, pdf(`${name}.pdf`)]));
@@ -28,10 +28,10 @@ const open = async (config: Parameters<typeof createDrive>[0], options: Partial<
     renderWithDrive(<FilePickerModalHost {...options} />, { drive });
     await driver.root.getByText('Open').click();
     await picker.waitForOpened();
-    await driver.expect.visible(picker.file(Object.values(config)[0].name));
+    await driver.expect.visible(picker.row(Object.values(config)[0].name));
 };
 
-describe('FilePickerPhoneView', () => {
+describe('FilePickerModal on a small screen', () => {
     beforeAll(() => {
         // happy-dom has no layout: the virtual list needs a viewport to render its rows.
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
@@ -53,19 +53,19 @@ describe('FilePickerPhoneView', () => {
         vi.unstubAllGlobals();
     });
 
-    it('picks a file with a tap and takes it off with another, then adds it', async () => {
+    it('picks a file and takes it off again, then adds it', async () => {
         const onPick = vi.fn();
         await open(files('report', 'notes'), { onPick });
         await picker.verifyAddEnabled(false);
 
-        await picker.tapFile('report.pdf');
+        await picker.pickFile('report.pdf');
         await picker.verifySelectedCount(1);
-        await driver.expect.checked(picker.fileButton('report.pdf'), true);
+        await driver.expect.checked(picker.checkbox('report.pdf'), true);
 
-        await picker.tapFile('report.pdf');
+        await picker.pickFile('report.pdf');
         await picker.verifyAddEnabled(false);
 
-        await picker.tapFile('notes.pdf');
+        await picker.pickFile('notes.pdf');
         await picker.verifyAddEnabled(true);
         await picker.addButton.click();
 
@@ -73,23 +73,23 @@ describe('FilePickerPhoneView', () => {
         expect(onPick.mock.calls[0][0]).toEqual([expect.objectContaining({ uid: 'volume~notes', name: 'notes.pdf' })]);
     });
 
-    it('opens a folder with a tap, and never picks it', async () => {
+    it('opens a folder, and never picks it', async () => {
         await open({ documents: { name: 'Documents', children: { inside: pdf('inside.pdf') } }, ...files('report') });
 
-        await picker.tapFolder('Documents');
+        await picker.openFolder('Documents');
 
-        await driver.expect.visible(picker.file('inside.pdf'));
+        await driver.expect.visible(picker.row('inside.pdf'));
         await driver.expect.visible(picker.modal.getByText('Documents · 1 item'));
         await driver.expect.count(picker.selectionToggle, 0);
     });
 
-    it('shows a file that accept leaves out as not supported, and a tap does nothing', async () => {
+    it('shows a file that accept leaves out as not supported, and a tap on it does nothing', async () => {
         await open({ ...files('report'), photo: { name: 'photo.png', mime: 'image/png' } }, { accept: ['image/*'] });
 
         await picker.verifyNotSupported('report.pdf');
-        await driver.expect.count(picker.fileButton('report.pdf'), 0);
+        await driver.expect.count(picker.checkbox('report.pdf'), 0);
 
-        await picker.file('report.pdf').click();
+        await picker.pickFile('report.pdf');
         await picker.verifyAddEnabled(false);
     });
 
@@ -98,27 +98,27 @@ describe('FilePickerPhoneView', () => {
         await driver.expect.visible(picker.limitLabel);
         await driver.expect.text(picker.limitLabel, 'Select up to 2 files');
 
-        await picker.tapFile('a.pdf');
-        await picker.tapFile('b.pdf');
+        await picker.pickFile('a.pdf');
+        await picker.pickFile('b.pdf');
 
-        await driver.expect.enabled(picker.fileButton('c.pdf'), false);
+        await driver.expect.enabled(picker.checkbox('c.pdf'), false);
         await driver.expect.text(picker.limitLabel, 'Up to 2');
 
-        await picker.tapFile('a.pdf');
+        await picker.pickFile('a.pdf');
 
-        await driver.expect.enabled(picker.fileButton('c.pdf'), true);
+        await driver.expect.enabled(picker.checkbox('c.pdf'), true);
     });
 
     it('is a single choice when only one file can be picked', async () => {
         await open(files('a', 'b'), { multiple: false });
 
-        await picker.tapFile('a.pdf');
-        await driver.expect.attribute(picker.file('a.pdf').getByRole('radio'), 'aria-checked', 'true');
+        await picker.pickFile('a.pdf');
+        await driver.expect.attribute(picker.row('a.pdf').getByRole('radio'), 'aria-checked', 'true');
 
-        await picker.tapFile('b.pdf');
+        await picker.pickFile('b.pdf');
 
-        await driver.expect.attribute(picker.file('a.pdf').getByRole('radio'), 'aria-checked', 'false');
-        await driver.expect.attribute(picker.file('b.pdf').getByRole('radio'), 'aria-checked', 'true');
+        await driver.expect.attribute(picker.row('a.pdf').getByRole('radio'), 'aria-checked', 'false');
+        await driver.expect.attribute(picker.row('b.pdf').getByRole('radio'), 'aria-checked', 'true');
     });
 
     it('sorts from the sort menu, and the menu shows the sort in use', async () => {
@@ -149,19 +149,37 @@ describe('FilePickerPhoneView', () => {
         renderWithDrive(<FilePickerModalHost />, { drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
-        await driver.expect.visible(picker.file('report.pdf'));
+        await driver.expect.visible(picker.row('report.pdf'));
 
         await picker.chooseLocation('Shared with me');
 
-        await driver.expect.visible(picker.file('shared.pdf'));
-        await driver.expect.count(picker.file('report.pdf'), 0);
+        await driver.expect.visible(picker.row('shared.pdf'));
+        await driver.expect.count(picker.row('report.pdf'), 0);
         await driver.expect.text(picker.locationButton, 'Shared with me');
+    });
+
+    it('lists the computers, and the title still opens the location menu from there', async () => {
+        const { drive } = createDrive(files('report'), { devices: ['MacBook Pro'] });
+        renderWithDrive(<FilePickerModalHost />, { drive });
+        await driver.root.getByText('Open').click();
+        await picker.waitForOpened();
+        await driver.expect.visible(picker.row('report.pdf'));
+
+        await picker.chooseLocation('Computers');
+
+        await driver.expect.visible(picker.row('MacBook Pro'));
+        await driver.expect.text(picker.locationButton, 'Computers');
+
+        await picker.chooseLocation('My files');
+
+        await driver.expect.visible(picker.row('report.pdf'));
+        await driver.expect.count(picker.row('MacBook Pro'), 0);
     });
 
     it('lists what is picked in the bottom bar, with a button to take a file off and to clear all', async () => {
         await open(files('a', 'b'));
-        await picker.tapFile('a.pdf');
-        await picker.tapFile('b.pdf');
+        await picker.pickFile('a.pdf');
+        await picker.pickFile('b.pdf');
 
         await picker.selectionToggle.click();
 
@@ -174,10 +192,10 @@ describe('FilePickerPhoneView', () => {
     it('counts the picks in the Add button of the footer', async () => {
         await open(files('a', 'b'));
 
-        await picker.tapFile('a.pdf');
+        await picker.pickFile('a.pdf');
         await driver.expect.visible(picker.modal.getByRole('button', { name: 'Add 1 file' }));
 
-        await picker.tapFile('b.pdf');
+        await picker.pickFile('b.pdf');
         await driver.expect.visible(picker.modal.getByRole('button', { name: 'Add 2 files' }));
     });
 });
