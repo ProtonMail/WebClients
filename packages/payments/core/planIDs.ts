@@ -19,6 +19,18 @@ import { isValidPlanName } from './type-guards';
 
 export { getPlanFromIDs, hasFreePlanIDs, hasPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
 
+const knownAddonNames: ReadonlySet<string> = new Set(Object.values(ADDON_NAMES));
+
+function getAddonQuantity(planIDs: PlanIDs, addonType: ADDON_PREFIXES): number {
+    let quantity = 0;
+    for (const name of Object.keys(planIDs) as (ADDON_NAMES | PLANS)[]) {
+        if (knownAddonNames.has(name) && isAddonType(name, addonType)) {
+            quantity += planIDs[name] ?? 0;
+        }
+    }
+    return quantity;
+}
+
 // Duo, Family and Pass Family always get one Meet seat per user. Other plans keep their current Meet seats,
 // capped at the plan's users: the backend lets an organization that already has fewer seats than members keep them.
 export const getMeetSeatsForPlan = (selectedPlan: SelectedPlan, currentSeats: number): number => {
@@ -35,19 +47,11 @@ const getMeetWithEnoughSeats = ({
     toPlan: Plan;
     plans: Plan[];
 }): number => {
-    // Count existing meet addons across all meet addon name variants
-    let meetAddons = 0;
-    for (const addonName of Object.values(ADDON_NAMES)) {
-        if (isAddonType(addonName, ADDON_PREFIXES.MEET)) {
-            meetAddons += planIDs[addonName] ?? 0;
-        }
-    }
-
+    const meetAddons = getAddonQuantity(planIDs, ADDON_PREFIXES.MEET);
     if (meetAddons === 0) {
         return 0;
     }
 
-    // cycle and currency don't matter here, we only care about normalizing the planIDs.
     const currentSelectedPlan = SelectedPlan.createNormalized(planIDs, plans, CYCLE.MONTHLY, getDefaultMainCurrency());
     const newSelectedPlan = currentSelectedPlan.changePlan(toPlan.Name as PLANS);
 
@@ -74,13 +78,7 @@ const getLumoWithEnoughSeats = ({
             ? Math.ceil(diffAddons / getPlanFeatureLimit(lumoAddon, 'MaxLumo'))
             : 0;
 
-    // let count all available lumo addons in the new planIDs selection
-    let lumoAddons = 0;
-    for (const addonName of Object.values(ADDON_NAMES)) {
-        if (isAddonType(addonName, ADDON_PREFIXES.LUMO)) {
-            lumoAddons += planIDs[addonName] ?? 0;
-        }
-    }
+    const lumoAddons = getAddonQuantity(planIDs, ADDON_PREFIXES.LUMO);
 
     const transferredLumoAddons = Math.max(lumoAddonsWithEnoughSeats, lumoAddons);
 
@@ -235,13 +233,7 @@ export const transferMember: TransferAddonFn = ({
     const memberAddonsWithEnoughCalendars =
         diffCalendars > 0 && memberAddon.MaxCalendars ? Math.ceil(diffCalendars / memberAddon.MaxCalendars) : 0;
 
-    // count all available member addons in the new planIDs selection
-    let memberAddons = 0;
-    for (const addonName of Object.values(ADDON_NAMES)) {
-        if (isAddonType(addonName, ADDON_PREFIXES.MEMBER)) {
-            memberAddons += currentPlanIDs[addonName] ?? 0;
-        }
-    }
+    let memberAddons = getAddonQuantity(currentPlanIDs, ADDON_PREFIXES.MEMBER);
 
     if (currentPlan) {
         const membersInTheCurrentPlan = getPlanFeatureLimit(currentPlan, 'MaxMembers');
@@ -302,13 +294,7 @@ export const transferScribe: TransferAddonFn = ({
             ? Math.ceil(diffAIs / getPlanFeatureLimit(scribeAddon, 'MaxAI'))
             : 0;
 
-    // let count all available Scribe addons in the new planIDs selection
-    let scribeAddons = 0;
-    for (const addonName of Object.values(ADDON_NAMES)) {
-        if (isAddonType(addonName, ADDON_PREFIXES.SCRIBE)) {
-            scribeAddons += currentPlanIDs[addonName] ?? 0;
-        }
-    }
+    const scribeAddons = getAddonQuantity(currentPlanIDs, ADDON_PREFIXES.SCRIBE);
 
     // We would apply scribeSeatsRequired as the new value of scribe addon if it wouldn't be double
     // controlled both by scribe and lumo addons. Similar to how other addons are transferred. But instead,
