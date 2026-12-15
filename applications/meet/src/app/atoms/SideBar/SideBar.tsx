@@ -119,7 +119,7 @@ export const SideBar = ({
                 {header}
 
                 <div className={clsx(header ? '' : 'ml-auto', 'shrink-0')}>
-                    <CloseButton onClose={onClose} />
+                    <CloseButton onClose={onClose} className="settings-button settings-button-icon" iconSize={5} />
                 </div>
             </div>
 

@@ -130,11 +130,6 @@ im.$media-expressions: $media-expressions;
 		}
 	}
 
-	.apps-dropdown-button,
-	.settings-button-icon {
-		border: 1px solid var(--border-card) !important;
-	}
-
 	.join-page-header-button {
 		color: var(--text-norm) !important;
 	}
@@ -142,6 +137,12 @@ im.$media-expressions: $media-expressions;
 	.logo-button {
 		background: transparent !important;
 	}
+}
+
+.meet-page-header .apps-dropdown-button,
+.meet-page-header .settings-button-icon,
+.side-bar-header-wrapper .settings-button-icon {
+	border: 1px solid var(--border-card) !important;
 }
 
 .user-initials-active {
