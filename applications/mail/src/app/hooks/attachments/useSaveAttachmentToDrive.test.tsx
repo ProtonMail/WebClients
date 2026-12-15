@@ -1,12 +1,17 @@
+import type { ReactElement } from 'react';
+import { cloneElement, isValidElement } from 'react';
+
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import type { CreateNotificationOptions } from '@proton/app-context/notifications/interfaces';
 import { mockUseNotifications } from '@proton/app-context/testing/mockUseNotifications';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { ProtonDriveError } from '@proton/drive/sdk';
 import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
-import { APPS } from '@proton/shared/lib/constants';
+import { event, initialize } from '@proton/mail-message/store/messages/read/messagesReadActions';
+import { APPS, EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
@@ -34,11 +39,13 @@ vi.mock('@proton/shared/lib/helpers/sentry', async () => ({
     traceInitiativeError: vi.fn(),
 }));
 
-const genericErrorText = "Couldn't save the attachment to Proton Drive. Try again.";
+const failedTitle = "Couldn't save to Proton Drive";
+const generalSentence = 'We hit a snag while encrypting your file.';
 
 const drive = { uid: 'drive' } as unknown as ProtonDriveClient;
 const message = { localID: 'message' } as MessageStateWithData;
 const attachment: Attachment = { ID: 'attachment', Name: 'invoice.pdf', MIMEType: 'application/pdf', Size: 3 };
+const otherAttachment: Attachment = { ID: 'other', Name: 'budget.xlsx', MIMEType: 'application/vnd.ms-excel', Size: 3 };
 const file: DriveFile = { data: new Uint8Array([1, 2, 3]), name: 'invoice.pdf', mediaType: 'application/pdf', size: 3 };
 
 // Only the stage, reason and error class reach Sentry: never the message or the cause, which can hold user data
@@ -63,6 +70,7 @@ const createDeferred = <T,>() => {
 
 describe('useSaveAttachmentToDrive', () => {
     const createNotification = vi.fn();
+    const hideNotification = vi.fn();
     const appLink = vi.fn();
     const checkDriveRoom = vi.fn();
     const showDriveFullError = vi.fn();
@@ -89,11 +97,18 @@ describe('useSaveAttachmentToDrive', () => {
         vi.mocked(useMailDrive).mockReturnValue({ drive: isDriveAvailable ? drive : null, isDriveAvailable });
         vi.mocked(useDriveRoomCheck).mockReturnValue({ checkDriveRoom, showDriveFullError });
         vi.mocked(useDownload).mockReturnValue({ prepareForDrive } as unknown as ReturnType<typeof useDownload>);
-        mockUseNotifications({ createNotification });
+        mockUseNotifications({ createNotification, hideNotification });
+        let lastNotificationID = 0;
+        createNotification.mockImplementation(() => {
+            lastNotificationID += 1;
+            return lastNotificationID;
+        });
         vi.mocked(useAppLink).mockReturnValue(appLink);
         checkDriveRoom.mockReturnValue(fits);
         prepareForDrive.mockResolvedValue(prepared);
-        return mailTestRender(<Harness />, { preloadedState: { attachmentDriveSaves: saves } });
+        const view = await mailTestRender(<Harness />, { preloadedState: { attachmentDriveSaves: saves } });
+        view.store.dispatch(initialize(message));
+        return view;
     };
 
     beforeEach(() => {
@@ -103,6 +118,35 @@ describe('useSaveAttachmentToDrive', () => {
 
     const renderSavedMessage = () => {
         render(<>{createNotification.mock.lastCall![0].text}</>);
+    };
+
+    const failedNotifications = () => {
+        return createNotification.mock.calls
+            .map(([options]) => options as CreateNotificationOptions)
+            .filter((options) => options.type === 'error' && isValidElement(options.text));
+    };
+
+    // Renders the error message as the notification container does, with its close handler
+    const renderFailedNotification = (index = 0) => {
+        const onClose = vi.fn();
+        const options = failedNotifications()[index];
+        const view = render(cloneElement(options.text as ReactElement<{ onClose?: () => void }>, { onClose }));
+        return { ...view, onClose };
+    };
+
+    const expectFailedNotification = (sentence: string) => {
+        const notifications = failedNotifications();
+        expect(notifications).toHaveLength(1);
+        expect(notifications[0].expiration).toBeUndefined();
+        const { unmount } = renderFailedNotification();
+        expect(screen.getByText(failedTitle)).toBeInTheDocument();
+        expect(screen.getByText(sentence)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+        unmount();
+    };
+
+    const failUpload = () => {
+        vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('other', new TypeError('Failed to fetch')));
     };
 
     it("gives no handler while Drive isn't available", async () => {
@@ -160,13 +204,17 @@ describe('useSaveAttachmentToDrive', () => {
         expect(createNotification).not.toHaveBeenCalled();
     });
 
-    it("doesn't upload an attachment that can't be decrypted, shows the generic error and reports nothing", async () => {
+    it("doesn't upload an attachment that can't be decrypted, shows a short error with no Try again and reports nothing", async () => {
         await setup({ prepared: { status: 'cannotSave' } });
 
         await onSaveToDrive!(attachment);
 
         expect(saveToDrive).not.toHaveBeenCalled();
-        expect(createNotification).toHaveBeenCalledWith({ text: genericErrorText, type: 'error' });
+        expect(createNotification).toHaveBeenCalledTimes(1);
+        expect(createNotification).toHaveBeenCalledWith({
+            text: "This attachment can't be saved to Proton Drive.",
+            type: 'error',
+        });
         expect(traceInitiativeError).not.toHaveBeenCalled();
     });
 
@@ -205,30 +253,29 @@ describe('useSaveAttachmentToDrive', () => {
         expect(traceInitiativeError).not.toHaveBeenCalled();
     });
 
-    it("shows Drive's own explanation for other failures, and reports them", async () => {
+    it("shows Drive's own explanation in the error message for other failures, and reports them", async () => {
         const error = new SaveToDriveError('other', new ProtonDriveError('invoice.pdf could not be saved'));
         vi.mocked(saveToDrive).mockRejectedValue(error);
         await setup();
 
         await onSaveToDrive!(attachment);
 
-        expect(createNotification).toHaveBeenCalledWith({ text: 'invoice.pdf could not be saved', type: 'error' });
+        expectFailedNotification('invoice.pdf could not be saved');
         expect(showDriveFullError).not.toHaveBeenCalled();
         expectReported('upload', 'other', 'ProtonDriveError', 'invoice.pdf');
     });
 
-    it('shows the generic error and reports it when Drive gives no explanation', async () => {
-        const error = new SaveToDriveError('other', new TypeError('Failed to fetch'));
-        vi.mocked(saveToDrive).mockRejectedValue(error);
+    it('shows the error message with the general sentence for the usual time, and reports it, when Drive gives no explanation', async () => {
+        failUpload();
         await setup();
 
         await onSaveToDrive!(attachment);
 
-        expect(createNotification).toHaveBeenCalledWith({ text: genericErrorText, type: 'error' });
+        expectFailedNotification(generalSentence);
         expectReported('upload', 'other', 'TypeError', 'Failed to fetch');
     });
 
-    it('shows the generic error and reports it when preparing fails unexpectedly', async () => {
+    it('shows the error message with the general sentence and reports it when preparing fails unexpectedly', async () => {
         const error = new Error('Unexpected invoice.pdf');
         await setup();
         prepareForDrive.mockRejectedValue(error);
@@ -236,26 +283,233 @@ describe('useSaveAttachmentToDrive', () => {
         await onSaveToDrive!(attachment);
 
         expect(saveToDrive).not.toHaveBeenCalled();
-        expect(createNotification).toHaveBeenCalledWith({ text: genericErrorText, type: 'error' });
+        expectFailedNotification(generalSentence);
         expectReported('save', 'unexpected', 'Error', 'invoice.pdf');
     });
 
     it.each([
-        ['a server error', Object.assign(new Error('Server error'), { status: 500 })],
-        ['no connection', Object.assign(new Error('Offline'), { name: 'OfflineError' })],
+        [
+            "the server's own explanation",
+            Object.assign(new Error('Server error'), {
+                status: 422,
+                data: { Code: 2501, Error: 'Attachment not found' },
+            }),
+            'Attachment not found',
+        ],
+        [
+            "that Mail couldn't get the attachment, for a server error with no explanation",
+            Object.assign(new Error('Not found'), { status: 404 }),
+            "We couldn't get the attachment from Proton Mail.",
+        ],
+        [
+            'that the servers are unreachable, for a server failure',
+            Object.assign(new Error('Server error'), { status: 500 }),
+            'Servers are unreachable. Please try again in a few minutes',
+        ],
+        [
+            'the lost connection when offline',
+            Object.assign(new Error('Offline'), { name: 'OfflineError' }),
+            'Internet connection lost',
+        ],
     ])(
-        "adds no message and reports nothing when Mail's attachment request fails with %s, and settles",
-        async (_, error) => {
+        "when Mail's attachment request fails, shows %s in the error message, reports nothing and settles",
+        async (_, error, sentence) => {
             await setup();
             prepareForDrive.mockRejectedValue(error);
 
             await expect(onSaveToDrive!(attachment)).resolves.toBeUndefined();
 
             expect(saveToDrive).not.toHaveBeenCalled();
-            expect(createNotification).not.toHaveBeenCalled();
+            expectFailedNotification(sentence);
             expect(traceInitiativeError).not.toHaveBeenCalled();
         }
     );
+
+    describe("the error message's Try again", () => {
+        it('closes the message and saves that attachment again, showing nothing until the result', async () => {
+            failUpload();
+            await setup();
+            await onSaveToDrive!(attachment);
+            const upload = createDeferred<{ drivePath: string; name: string }>();
+            vi.mocked(saveToDrive).mockReturnValue(upload.promise);
+
+            const { onClose } = renderFailedNotification();
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+            expect(onClose).toHaveBeenCalled();
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            expect(prepareForDrive).toHaveBeenLastCalledWith(message, attachment);
+            expect(saveToDrive).toHaveBeenLastCalledWith(drive, file, expect.any(Function));
+            expect(createNotification).toHaveBeenCalledTimes(1);
+
+            upload.resolve({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            await vi.waitFor(() =>
+                expect(createNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success' }))
+            );
+        });
+
+        it('saves again after the email has closed', async () => {
+            failUpload();
+            const { unmount } = await setup();
+            await onSaveToDrive!(attachment);
+            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            unmount();
+
+            renderFailedNotification();
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+            await vi.waitFor(() =>
+                expect(createNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success' }))
+            );
+            expect(saveToDrive).toHaveBeenCalledTimes(2);
+        });
+
+        it('gives each failed attachment its own message, whose Try again saves only that attachment', async () => {
+            failUpload();
+            const { store } = await setup();
+            await onSaveToDrive!(attachment);
+            await onSaveToDrive!(otherAttachment);
+            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'budget.xlsx' });
+
+            expect(failedNotifications()).toHaveLength(2);
+            renderFailedNotification(1);
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(3));
+            expect(prepareForDrive).toHaveBeenLastCalledWith(message, otherAttachment);
+            expect(store.getState().attachmentDriveSaves[attachment.ID!]?.status).toBe('failed');
+        });
+
+        it("fails again with Mail's sentence, without asking Mail or reporting it, once the email is gone from Mail", async () => {
+            failUpload();
+            const { store } = await setup();
+            await onSaveToDrive!(attachment);
+            vi.mocked(traceInitiativeError).mockClear();
+            store.dispatch(event({ ID: message.localID, Action: EVENT_ACTIONS.DELETE }));
+
+            const firstMessage = renderFailedNotification();
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+            await vi.waitFor(() => expect(failedNotifications()).toHaveLength(2));
+            firstMessage.unmount();
+
+            renderFailedNotification(1);
+            expect(screen.getByText("We couldn't get the attachment from Proton Mail.")).toBeInTheDocument();
+            expect(prepareForDrive).toHaveBeenCalledTimes(1);
+            expect(traceInitiativeError).not.toHaveBeenCalled();
+            expect(store.getState().attachmentDriveSaves[attachment.ID!]).toEqual({
+                status: 'failed',
+                notificationID: 2,
+            });
+        });
+
+        it('clicked twice, and on the attachment too, starts one save', async () => {
+            failUpload();
+            await setup();
+            await onSaveToDrive!(attachment);
+            vi.mocked(saveToDrive).mockReturnValue(createDeferred<{ drivePath: string; name: string }>().promise);
+
+            renderFailedNotification();
+            const tryAgain = screen.getByRole('button', { name: 'Try again' });
+            fireEvent.click(tryAgain);
+            fireEvent.click(tryAgain);
+            void onSaveToDrive!(attachment);
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            expect(prepareForDrive).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    describe('a retry', () => {
+        it('from the attachment closes its error message, also once the email is opened again', async () => {
+            failUpload();
+            const { unmount, rerender } = await setup();
+            await onSaveToDrive!(attachment);
+
+            unmount();
+            await rerender(<Harness />);
+            await onSaveToDrive!(attachment);
+
+            expect(hideNotification).toHaveBeenCalledWith(1);
+        });
+
+        it('that fails again shows a new error message and keeps its ID', async () => {
+            failUpload();
+            const { store } = await setup();
+
+            await onSaveToDrive!(attachment);
+            await onSaveToDrive!(attachment);
+
+            expect(failedNotifications()).toHaveLength(2);
+            expect(store.getState().attachmentDriveSaves[attachment.ID!]).toEqual({
+                status: 'failed',
+                notificationID: 2,
+            });
+        });
+    });
+
+    describe('a badly signed attachment', () => {
+        // Save on the signature warning, then the upload fails
+        const acceptAndFail = async () => {
+            failUpload();
+            const view = await setup({ prepared: { status: 'signatureInvalid', file } });
+            const saving = onSaveToDrive!(attachment);
+            fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
+            await saving;
+            return view;
+        };
+
+        it('already accepted is saved again from the error message once the email has closed, with no question', async () => {
+            const { unmount } = await acceptAndFail();
+            vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+            unmount();
+
+            renderFailedNotification();
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+        });
+
+        it('already accepted is saved again from the attachment with no question, also once the email is opened again and after failing twice', async () => {
+            const { unmount, rerender } = await acceptAndFail();
+            unmount();
+            await rerender(<Harness />);
+
+            void onSaveToDrive!(attachment);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            await vi.waitFor(() => expect(failedNotifications()).toHaveLength(2));
+            void onSaveToDrive!(attachment);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(3));
+
+            expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
+        });
+
+        it('never accepted still gets the question on a retry', async () => {
+            await setup({
+                prepared: { status: 'signatureInvalid', file },
+                saves: { attachment: { status: 'failed' } },
+            });
+
+            void onSaveToDrive!(attachment);
+
+            expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument();
+            expect(saveToDrive).not.toHaveBeenCalled();
+        });
+
+        it('never accepted, retried once the email has closed, is failed again with no message and no upload', async () => {
+            const preparing = createDeferred<PreparedDriveFile>();
+            const { store, unmount } = await setup({ saves: { attachment: { status: 'failed' } } });
+            prepareForDrive.mockReturnValue(preparing.promise);
+
+            const saving = onSaveToDrive!(attachment);
+            unmount();
+            preparing.resolve({ status: 'signatureInvalid', file });
+            await saving;
+
+            expect(store.getState().attachmentDriveSaves[attachment.ID!]).toEqual({ status: 'failed' });
+            expect(createNotification).not.toHaveBeenCalled();
+            expect(saveToDrive).not.toHaveBeenCalled();
+        });
+    });
 
     it('still shows the saved message, naming the file, when the email is left mid-save', async () => {
         const save = createDeferred<{ drivePath: string; name: string }>();
@@ -463,25 +717,25 @@ describe('useSaveAttachmentToDrive', () => {
         it.each([
             ["with Drive's explanation", new ProtonDriveError('invoice.pdf could not be saved')],
             ["without Drive's explanation", new TypeError('Failed to fetch')],
-        ])('is failed when the upload fails for another reason, %s', async (_, cause) => {
+        ])('is failed with its error message when the upload fails for another reason, %s', async (_, cause) => {
             vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('other', cause));
             const { store } = await setup();
 
             await onSaveToDrive!(attachment);
 
-            expect(saveState(store)).toEqual({ status: 'failed' });
+            expect(saveState(store)).toEqual({ status: 'failed', notificationID: 1 });
         });
 
         it.each([
             ["Mail's request for the attachment fails", Object.assign(new Error('Server error'), { status: 500 })],
             ['preparing fails unexpectedly', new Error('Unexpected')],
-        ])('is failed when %s', async (_, error) => {
+        ])('is failed with its error message when %s', async (_, error) => {
             const { store } = await setup();
             prepareForDrive.mockRejectedValue(error);
 
             await onSaveToDrive!(attachment);
 
-            expect(saveState(store)).toEqual({ status: 'failed' });
+            expect(saveState(store)).toEqual({ status: 'failed', notificationID: 1 });
         });
 
         it('after failing, a new save starts busy again', async () => {
