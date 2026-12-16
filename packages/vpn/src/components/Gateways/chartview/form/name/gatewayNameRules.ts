@@ -42,3 +42,5 @@ export const getGatewayNameRules = (name: string, otherGatewayNames: readonly st
         },
     ];
 };
+
+export const isGatewayNameValid = (rules: readonly GatewayNameRule[]) => rules.every(({ met }) => met);

@@ -54,9 +54,11 @@ const renderCard = (
                 groups: [],
                 locations,
                 provisioningDuration: '',
+                deletedInCountries: {},
                 ownedCount: 0,
                 usedCount: 0,
                 gatewayNames: [],
+                createGateway: async () => true,
             }}
         >
             <ServerLoadCard gatewayName="Office" logical={logical} server={server} timelinesState={timelinesState} />

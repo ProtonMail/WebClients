@@ -41,7 +41,7 @@ import {
 } from '../../apis/gateway';
 import { getLocationFromId } from '../../functions/gatewayHelpers';
 import { useGateways } from '../../hooks/useGateways';
-import type { Gateway, GatewayLocation, GatewayLogical, GatewayModel } from '../../types/Gateway';
+import type { Gateway, GatewayDto, GatewayLocation, GatewayLogical, GatewayModel } from '../../types/Gateway';
 import { GatewayRenameModal } from './GatewayRenameModal';
 import { GatewayServersModal } from './GatewayServersModal';
 import { GatewayUsersModal } from './GatewayUsersModal';
@@ -49,6 +49,7 @@ import { RemoveGatewayConfirmationModal } from './RemoveGatewayConfirmationModal
 import { GatewayCreateDrawer } from './chartview/GatewayCreateDrawer';
 import { GatewaysChartView } from './chartview/GatewaysChartView';
 import { GatewaysChartViewProvider } from './chartview/GatewaysChartViewContext';
+import { toGatewayModel } from './chartview/form/gatewayDto';
 import { isLogicalDeleted } from './isLogicalDeleted';
 import { GatewayModal } from './tableview/GatewayModal';
 import { GatewaysTableView } from './tableview/GatewaysTableView';
@@ -647,6 +648,23 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         });
     };
 
+    const createGatewayFromForm = async (model: GatewayDto) => {
+        const gateway = await buildGateway(toGatewayModel(model));
+
+        if (!gateway) {
+            createNotification({
+                text: c('Error').t`Impossible to create the gateway`,
+                type: 'error',
+            });
+
+            return false;
+        }
+
+        await refreshList();
+
+        return true;
+    };
+
     const chartViewContext = {
         countryOptions,
         canViewGateways,
@@ -656,7 +674,9 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         provisioningDuration,
         ownedCount: ipAddresses,
         usedCount: ipCount,
+        deletedInCountries,
         gatewayNames,
+        createGateway: createGatewayFromForm,
     };
 
     return (
