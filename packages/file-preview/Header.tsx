@@ -59,6 +59,7 @@ interface Props {
     date?: Date | string | number;
     children?: ReactNode;
     assistantButton?: ReactNode;
+    additionalAction?: ReactNode;
 }
 
 const Header = ({
@@ -81,6 +82,7 @@ const Header = ({
     date,
     children,
     assistantButton,
+    additionalAction,
 }: Props) => {
     const [isSaving, withSaving] = useLoading();
     const [saveError, setSaveError] = useState();
@@ -197,6 +199,7 @@ const Header = ({
                         )}
                     </Button>
                 )}
+                {additionalAction && <span className="hidden sm:inline-flex">{additionalAction}</span>}
                 {onDownload && (
                     <Button
                         icon

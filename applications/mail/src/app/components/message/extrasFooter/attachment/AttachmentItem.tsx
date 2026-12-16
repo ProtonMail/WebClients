@@ -6,7 +6,6 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ProgressRing } from '@proton/charts/ProgressRing';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
-import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { WithLoading } from '@proton/hooks/useLoading';
@@ -28,6 +27,7 @@ import clsx from '@proton/utils/clsx';
 
 import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
+import SaveToDriveButtonContent, { getSaveToDriveTitle } from './SaveToDriveButtonContent';
 import SaveToDriveSpotlight from './SaveToDriveSpotlight';
 
 const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
@@ -206,7 +206,7 @@ const AttachmentItem = ({
 
     const saveButtons = (
         <>
-            <Tooltip title={c('Action').t`Save to ${DRIVE_APP_NAME}`}>
+            <Tooltip title={getSaveToDriveTitle()}>
                 <button
                     ref={driveButtonRef}
                     type="button"
@@ -218,19 +218,8 @@ const AttachmentItem = ({
                     data-testid={`attachment-item:${name}--save-to-drive`}
                 >
                     <span className="message-attachmentSecondaryAction-download flex shrink-0">
-                        {saving ? (
-                            <CircleLoader className="m-auto" size="small" />
-                        ) : (
-                            // One size up, as the glyph has built-in padding and should match the download icon's size
-                            <DriveLogo
-                                variant="glyph-only"
-                                size={5}
-                                hasTitle={false}
-                                aria-hidden="true"
-                                focusable="false"
-                                className="m-auto"
-                            />
-                        )}
+                        {/* Logo one size up, as the glyph has built-in padding and should match the download icon's size */}
+                        <SaveToDriveButtonContent saving={saving} logoSize={5} loaderSize="small" />
                     </span>
                 </button>
             </Tooltip>
