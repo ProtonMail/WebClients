@@ -112,7 +112,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const meetingLinkNameRef = useRef<string>('');
 
-    const { reportMeetError, clearSentryReportErrorCounts } = useMeetErrorReporting();
+    const { reportMeetError } = useMeetErrorReporting();
 
     const {
         connectWithStunFallbackToTurnRelay,
@@ -349,7 +349,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         sendMeetingLeft('user');
         cleanupMeeting();
         clearLoaderState();
-        clearSentryReportErrorCounts();
         prepareUpsell();
     };
 

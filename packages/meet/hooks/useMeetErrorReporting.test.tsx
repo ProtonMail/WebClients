@@ -5,7 +5,6 @@ import { renderHook } from '@testing-library/react';
 
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { captureMessage, traceError } from '@proton/shared/lib/helpers/sentry';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { AnalyticsProvider } from '../contexts/AnalyticsContext';
 import { setMeetCoreErrorResolver, useMeetErrorReporting } from './useMeetErrorReporting';
@@ -15,17 +14,12 @@ vi.mock('@proton/shared/lib/helpers/sentry', () => ({
     traceError: vi.fn(),
 }));
 
-vi.mock('@proton/unleash/useFlag', () => ({
-    useFlag: vi.fn(),
-}));
-
 vi.mock('@protontech/logger', () => ({
     logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
 const captureMessageMock = vi.mocked(captureMessage);
 const traceErrorMock = vi.mocked(traceError);
-const useFlagMock = vi.mocked(useFlag);
 const loggerMock = vi.mocked(logger);
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -39,7 +33,6 @@ const expectedTags = { meetingLinkName: 'meeting-123', isWaitingRoom: true, labe
 describe('useMeetErrorReporting', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        useFlagMock.mockImplementation(() => true);
     });
 
     it('writes the report to the logger at the matching level, with the error apart from the rest of the context', () => {
@@ -65,26 +58,15 @@ describe('useMeetErrorReporting', () => {
         );
     });
 
-    it('writes to the logger even when Sentry reporting is off', () => {
-        useFlagMock.mockImplementation((flag) => flag !== 'MeetErrorReporting');
+    it('reports every occurrence of the same label', () => {
         const { result } = renderHook(() => useMeetErrorReporting(), { wrapper });
 
-        result.current.reportMeetError('Something failed', 29);
-
-        expect(loggerMock.error).toHaveBeenCalledWith('Something failed', 29, { tags: expectedTags });
-        expect(captureMessageMock).not.toHaveBeenCalled();
-    });
-
-    it('keeps writing to the logger after Sentry stops reporting the same label', () => {
-        useFlagMock.mockImplementation((flag) => flag !== 'MeetRemoveSentryEventLimit');
-        const { result } = renderHook(() => useMeetErrorReporting(), { wrapper });
-
-        for (let i = 0; i < 11; i++) {
+        for (let i = 0; i < 100; i++) {
             result.current.reportMeetError('Something failed', 29);
         }
 
-        expect(captureMessageMock).toHaveBeenCalledTimes(10);
-        expect(loggerMock.error).toHaveBeenCalledTimes(11);
+        expect(captureMessageMock).toHaveBeenCalledTimes(100);
+        expect(loggerMock.error).toHaveBeenCalledTimes(100);
     });
 
     it('tags the report with the attributes of every provider above it', () => {

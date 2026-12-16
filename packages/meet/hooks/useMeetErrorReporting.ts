@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback } from 'react';
 
 import type { LogLevel } from '@protontech/logger/types';
 import type { SeverityLevel } from '@sentry/browser';
@@ -6,12 +6,9 @@ import type { Primitive } from '@sentry/types';
 
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { captureMessage, traceError } from '@proton/shared/lib/helpers/sentry';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { useGetAnalyticsAttributes } from '../contexts/AnalyticsContext';
 import { meetingLogger } from '../utils/meetingLogger';
-
-const MAX_SAME_ERROR = 10;
 
 type MeetCoreErrorResolver = (error: unknown) => string | undefined;
 
@@ -54,9 +51,6 @@ const getReportableException = (payload: unknown) =>
     payload instanceof Error && !(payload instanceof ApiError) ? payload : undefined;
 
 export const useMeetErrorReporting = () => {
-    const shouldReportError = useFlag('MeetErrorReporting');
-    const removeSentryEventLimit = useFlag('MeetRemoveSentryEventLimit');
-    const errorCountMapRef = useRef<Map<string, number>>(new Map());
     const getAnalyticsAttributes = useGetAnalyticsAttributes();
 
     const reportMeetError = useCallback<ReportMeetError>(
@@ -81,19 +75,6 @@ export const useMeetErrorReporting = () => {
                 tags: tagsWithAnalyticsAttributes,
             });
 
-            if (!shouldReportError) {
-                return;
-            }
-
-            const currentCount = errorCountMapRef.current.get(reportLabel) ?? 0;
-
-            if (!removeSentryEventLimit && currentCount >= MAX_SAME_ERROR) {
-                // do not report the error if it has been reported too many times
-                return;
-            }
-
-            errorCountMapRef.current.set(reportLabel, currentCount + 1);
-
             const exception = getReportableException(context?.error);
 
             if (exception) {
@@ -113,12 +94,8 @@ export const useMeetErrorReporting = () => {
                 tags: tagsWithAnalyticsAttributes,
             });
         },
-        [shouldReportError, removeSentryEventLimit, getAnalyticsAttributes]
+        [getAnalyticsAttributes]
     );
 
-    const clearSentryReportErrorCounts = useCallback(() => {
-        errorCountMapRef.current.clear();
-    }, []);
-
-    return { reportMeetError, clearSentryReportErrorCounts };
+    return { reportMeetError };
 };

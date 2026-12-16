@@ -60,7 +60,7 @@ vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     sendMeetConnectionEvent: vi.fn(),
 }));
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
-    useMeetErrorReporting: () => ({ reportMeetError, clearSentryReportErrorCounts: vi.fn() }),
+    useMeetErrorReporting: () => ({ reportMeetError }),
 }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../../contexts/MediaManagementProvider/MediaManagementContext', () => ({

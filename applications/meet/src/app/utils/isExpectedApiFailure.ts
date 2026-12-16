@@ -3,25 +3,20 @@ import {
     getIs401Error,
     getIsNetworkError,
     getIsOfflineError,
-    getIsTimeoutError,
 } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 
 /**
  * Check if error is expected to avoid reporting it to Sentry.
+ *
+ * Timeouts are reported: a slow backend shows up as timeouts first, so dropping them hides incidents.
  */
 export const isExpectedApiFailure = (error: any) => {
     if (!error) {
         return false;
     }
 
-    if (
-        error.userNotified ||
-        getIsOfflineError(error) ||
-        getIsNetworkError(error) ||
-        getIsTimeoutError(error) ||
-        getIs401Error(error)
-    ) {
+    if (error.userNotified || getIsOfflineError(error) || getIsNetworkError(error) || getIs401Error(error)) {
         return true;
     }
 
