@@ -88,7 +88,7 @@ const goToApp = useAppLink();
 goToApp(getDriveNodePath(nodeUid), APPS.PROTONDRIVE, true);
 ```
 
-One exception: `@proton/drive/public/testing/*` holds test code only. Today that is `pageObjects`, the page objects the Drive and Docs e2e suites share with the Drive tests (`modules/testing/pageObjects`). It is for test suites, never for app code, and has no stability promise.
+One exception: `@proton/drive/public/testing/*` holds test code only. Today that is `pageObjects`, the page objects the Drive and Docs e2e suites share with the Drive tests (`modules/testing/pageObjects`), and `fakeDrive`, the fake Drive data the Storybook stories run on, with no server (`modules/testing`). It is for test suites and Storybook, never for app code, and has no stability promise.
 
 These import boundaries are enforced by the oxlint rule `proton/restricted-imports`, configured in `packages/oxlint-config/src/restrictedImports.ts`.
 

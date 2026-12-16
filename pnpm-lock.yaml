@@ -4934,6 +4934,9 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
+      '@proton/drive':
+        specifier: workspace:^
+        version: link:../../packages/drive
       '@proton/file-icons':
         specifier: workspace:^
         version: link:../../packages/file-icons
@@ -5031,6 +5034,9 @@ importers:
       oxlint-tsgolint:
         specifier: 'catalog:'
         version: 7.0.2009
+      path-browserify:
+        specifier: 'catalog:'
+        version: 1.0.1
       rimraf:
         specifier: 'catalog:'
         version: 6.1.4

@@ -202,6 +202,20 @@ const BASE_RESTRICTIONS: BaseRestriction[] = [
         ],
     },
     {
+        name: '@proton/drive/public/testing is for tests and Storybook only',
+        // Its fakes replace the global Drive clients (`setDriveClientsForTest`): app code must never load them.
+        appliesTo: (filename) =>
+            !/\.(test|spec)\.[jt]sx?$/.test(filename) &&
+            !filename.includes('/tests/') &&
+            !filename.includes('/applications/storybook/'),
+        patterns: [
+            {
+                group: ['@proton/drive/public/testing/*'],
+                message: '`@proton/drive/public/testing/*` is for tests and Storybook only, never for app code.',
+            },
+        ],
+    },
+    {
         name: 'chart libraries are used only inside @proton/charts',
         appliesTo: (filename) => !filename.includes('/packages/charts/'),
         patterns: [
