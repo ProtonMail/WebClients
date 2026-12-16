@@ -65,7 +65,7 @@ describe('reportSlowLoad', () => {
     expect(capture).not.toHaveBeenCalled()
   })
 
-  test('reports a slower load as one info event, one Sentry issue per slowest step, with rounded durations', () => {
+  test('reports a slower load as one info event, one Sentry issue for every slowest step, with rounded durations', () => {
     reportSlowLoad(revealedLoad())
 
     expect(capture).toHaveBeenCalledExactlyOnceWith('realtime-sdk-switch', 'Document load was slow', {
@@ -85,8 +85,17 @@ describe('reportSlowLoad', () => {
         updates: 320,
         baseStateBytes: 81_920,
       },
-      fingerprint: ['doc2-load-slow', 'bootstrap'],
+      fingerprint: ['doc2-load-slow'],
     })
+  })
+
+  test('reports slow loads with different slowest steps under one fingerprint, so Sentry groups them in one issue', () => {
+    reportSlowLoad(revealedLoad())
+    reportSlowLoad(revealedLoad({ steps: { node: 6_000, bootstrap: 900 } }))
+
+    const [first, second] = capture.mock.calls.map(([, , context]) => context!)
+    expect([first.tags!.slowestStep, second.tags!.slowestStep]).toEqual(['bootstrap', 'node'])
+    expect(second.fingerprint).toEqual(first.fingerprint)
   })
 
   test('says whether the page was hidden and the session stopped, for a public load', () => {

@@ -831,7 +831,7 @@ describe('loadDocument', () => {
               updates: BASE_UPDATES.length,
               baseStateBytes: BASE_UPDATES.length,
             },
-            fingerprint: ['doc2-load-slow', 'settle'],
+            fingerprint: ['doc2-load-slow'],
           },
         )
         const { extra } = vi.mocked(captureInitiativeMessage).mock.calls[0][2]!

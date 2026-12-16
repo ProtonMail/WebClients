@@ -50,7 +50,8 @@ export function addLoadStepBreadcrumb(step: LoaderStep, durationMs: number | und
 
 /**
  * Reports a slow load to Sentry as one info event with every step's duration, so a slow load shows even without an
- * error. One Sentry issue per slowest step, which a tag names too, so the issues count where slow loads spend their time.
+ * error. One Sentry issue for every slow load, whatever its slowest step: a tag names that step, so the issue's tag
+ * breakdown shows where slow loads spend their time.
  */
 export function reportSlowLoad(load: RevealedLoad): void {
   if (load.totalMs <= SLOW_LOAD_MS) {
@@ -74,7 +75,7 @@ export function reportSlowLoad(load: RevealedLoad): void {
       updates: load.updates,
       baseStateBytes: load.baseStateBytes,
     },
-    fingerprint: ['doc2-load-slow', slowest],
+    fingerprint: ['doc2-load-slow'],
   })
 }
 
