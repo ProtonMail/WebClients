@@ -59,6 +59,9 @@ const modelThunk = createAsyncModelThunk<Model, EligibleTrialsState, EligibleTri
                 // Use unauthenticated API since this endpoint has UNAUTH scope
                 const api = extraArgument.unauthenticatedApi?.apiCallback ?? extraArgument.api;
                 const response = await api<ListEligibleTrialsResponse>(listEligibleTrialsApi(referralIdentifier));
+                if (!Array.isArray(response?.TrialPlans) || !Array.isArray(response?.CreditCardRequiredPlans)) {
+                    return eligibleTrialsDefaultValue;
+                }
                 return {
                     trialPlans: response.TrialPlans,
                     creditCardRequiredPlans: response.CreditCardRequiredPlans,
