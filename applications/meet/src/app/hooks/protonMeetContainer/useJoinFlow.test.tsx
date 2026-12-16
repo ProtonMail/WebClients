@@ -96,7 +96,7 @@ const mockConnectWithMls = vi.fn();
 const mockGetAccessDetails = vi.fn();
 const dispatch = vi.fn();
 
-const createParams = (connectionPath: ConnectionPath): any => ({
+const createParams = (connectionPath: ConnectionPath, leave: Mock | null): any => ({
     urlMeetingLinkName: 'meeting-abc',
     urlMeetingPassword: 'pw',
     isInstantJoin: false,
@@ -113,18 +113,23 @@ const createParams = (connectionPath: ConnectionPath): any => ({
     displayName: 'Alice',
     cleanupMlsState: vi.fn(),
     disallowHealthCheck: vi.fn(),
+    leave,
     joinTelemetryDimensions: { joinSource: 'link', meetingType: 'scheduled' },
     connectionPath,
 });
 
-const renderJoinFlow = (prejoinMeetingLinkName?: string, connectionPath: ConnectionPath = 'legacy') => {
+const renderJoinFlow = (
+    prejoinMeetingLinkName?: string,
+    connectionPath: ConnectionPath = 'legacy',
+    leave: Mock | null = null
+) => {
     useMeetSelectorMock.mockImplementation((selector) => {
         if (selector === selectMeetingInfoModel) {
             return { value: prejoinMeetingLinkName ? { meetingLinkName: prejoinMeetingLinkName } : undefined };
         }
         return {};
     });
-    const params = createParams(connectionPath);
+    const params = createParams(connectionPath, leave);
     return { ...renderHook(() => useJoinFlow(params)), params };
 };
 
@@ -978,6 +983,25 @@ describe('useJoinFlow leaving the join page while an instant meeting starts', ()
 
         expect(mocks.room.disconnect).toHaveBeenCalled();
         expect(mocks.meetCoreClient.leaveMeeting).toHaveBeenCalled();
+        expect(mocks.historyPush).not.toHaveBeenCalled();
+    });
+
+    it('leaves through the meeting connection when it owns the call and the host left while connecting', async () => {
+        const leave = vi.fn().mockResolvedValue(undefined);
+        const connecting = Promise.withResolvers<unknown>();
+        mockConnectWithMls.mockReturnValue(connecting.promise);
+        const { result, unmount } = renderJoinFlow(undefined, 'class', leave);
+
+        const starting = result.current.joinInstantMeeting('Alice');
+        await waitFor(() => expect(mockConnectWithMls).toHaveBeenCalled());
+        unmount();
+        connecting.resolve({});
+        await starting;
+
+        expect(leave).toHaveBeenCalledTimes(1);
+        expect(leave).toHaveBeenCalledWith({ reason: 'leftJoinPage' });
+        expect(mocks.room.disconnect).not.toHaveBeenCalled();
+        expect(mocks.meetCoreClient.leaveMeeting).not.toHaveBeenCalled();
         expect(mocks.historyPush).not.toHaveBeenCalled();
     });
 

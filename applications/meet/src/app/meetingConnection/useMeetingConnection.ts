@@ -40,7 +40,7 @@ import { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
-import type { MlsErrorNotifications, UseMlsSessionResult } from '../hooks/protonMeetContainer/useMlsSession';
+import type { UseMlsSessionResult } from '../hooks/protonMeetContainer/useMlsSession';
 import { useShowMeetingEnded } from '../hooks/protonMeetContainer/useShowMeetingEnded';
 import { useMeetingAuthentication } from '../hooks/srp/useMeetingAuthentication';
 import type { UseKeyManagementResult } from '../hooks/useKeyManagement';
@@ -56,7 +56,7 @@ import {
     callMeetCoreWithinDeadline,
     leaveMeetingOrRestart,
 } from '../wasm/meetCoreStallRecovery';
-import { MeetingConnection, type RejoinStatus } from './MeetingConnection';
+import { MeetingConnection } from './MeetingConnection';
 import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {
     AUTOMATIC_REJOIN_RUN_LIMIT,
@@ -64,48 +64,15 @@ import {
     canStartAutomaticRejoinRun,
     recordAutomaticRejoinRunStart,
 } from './rejoinRunLimit';
+import type {
+    ConnectWithMlsParams,
+    ConnectWithMlsResult,
+    ConnectionInfo,
+    ConnectionRun,
+    LeaveOptions,
+    RejoinStatus,
+} from './types';
 import { useConnectionReactions } from './useConnectionReactions';
-
-export interface MeetingAccessDetails {
-    accessToken: string;
-    websocketUrl: string;
-}
-
-export interface ConnectWithMlsParams {
-    meetingLinkName: string;
-    meetingPassword: string;
-    displayName: string;
-    timeoutMs: number;
-    queryParticipantsCount?: boolean;
-    desiredCameraState?: boolean;
-    desiredMicrophoneState?: boolean;
-    resetParticipantsBeforeFetch?: boolean;
-    isWaitingRoom?: boolean;
-    accessDetails?: MeetingAccessDetails;
-    signal?: AbortSignal;
-    notifyMlsErrors: MlsErrorNotifications;
-    silencedAccessTokenErrors?: boolean | number[];
-}
-
-export interface ConnectionRun {
-    startHealthCheck: () => void;
-    stopHealthCheck: () => void;
-    onMlsSyncFailed: () => void;
-}
-
-type ConnectionInfo = Awaited<ReturnType<UseLiveKitConnectionResult['connectWithStunFallbackToTurnRelay']>>;
-
-export interface ConnectWithMlsResult {
-    connectionInfo: ConnectionInfo;
-    tokenFetchMs: number;
-    mlsSetupMs: number;
-    e2eeEnableMs: number;
-    livekitConnectMs: number;
-    /** Resolves once the devices initialized or their timeout passed; the connection does not wait for it. */
-    deviceInitMs: Promise<number>;
-    websocketUrl: string;
-    participantCountPromise: Promise<number | undefined>;
-}
 
 interface UseMeetingConnectionParams {
     meetingLinkRef: MutableRefObject<string | null>;
@@ -141,7 +108,7 @@ export interface UseMeetingConnectionResult {
     performFullReconnection: PerformFullReconnection;
     cancelReconnection: () => void;
     connectWithMls: (params: ConnectWithMlsParams) => Promise<ConnectWithMlsResult>;
-    stopHealthCheck: () => void;
+    leave: ((options: LeaveOptions) => Promise<void>) | null;
     connectionPath: ConnectionPath;
 }
 
@@ -357,6 +324,7 @@ export const useMeetingConnection = ({
         }
     );
 
+    // TODO MEET-1554: remove with the MeetConnectionOwner flag
     const legacyConnectionRun: ConnectionRun = {
         startHealthCheck: allowHealthCheck,
         stopHealthCheck: disallowHealthCheck,
@@ -369,8 +337,8 @@ export const useMeetingConnection = ({
     const getDisplayName = useStableCallback(() => displayName);
     const stableReportMeetError = useStableCallback(reportMeetError);
     const stableCleanupMlsState = useStableCallback(cleanupMlsState);
-    const stableShowMeetingEnded = useStableCallback(showMeetingEnded);
 
+    // TODO MEET-1554: remove with the MeetConnectionOwner flag
     const [connection] = useState(() =>
         getFlag('MeetConnectionOwner')
             ? new MeetingConnection({
@@ -382,7 +350,6 @@ export const useMeetingConnection = ({
                   connectWithMls,
                   reportMeetError: stableReportMeetError,
                   cleanupMlsState: stableCleanupMlsState,
-                  showMeetingEnded: stableShowMeetingEnded,
                   onMeetingLeft,
                   getDisplayName,
                   meetingLinkNameRef,
@@ -658,11 +625,13 @@ export const useMeetingConnection = ({
     // Keep the stable ref in sync so callbacks registered before performFullReconnection was defined
     // (e.g. useConnectionHealthCheck's onMlsFailed) always call the latest version.
     useEffect(() => {
+        // TODO MEET-1554: remove with the MeetConnectionOwner flag
         if (!connection) {
             triggerFullReconnectionRef.current = performFullReconnection;
         }
     }, [connection, performFullReconnection, triggerFullReconnectionRef]);
 
+    // TODO MEET-1554: remove with the MeetConnectionOwner flag
     if (connection) {
         return {
             isReconnecting: connection.isReconnecting,
@@ -670,7 +639,7 @@ export const useMeetingConnection = ({
             performFullReconnection: connection.rejoin,
             cancelReconnection: connection.cancelRejoin,
             connectWithMls: connection.connectWithMls,
-            stopHealthCheck: connection.stopHealthCheck,
+            leave: connection.leave,
             connectionPath: 'class',
         };
     }
@@ -681,7 +650,7 @@ export const useMeetingConnection = ({
         performFullReconnection,
         cancelReconnection,
         connectWithMls: connectWithMlsInLegacyRun,
-        stopHealthCheck: disallowHealthCheck,
+        leave: null,
         connectionPath: 'legacy',
     };
 };

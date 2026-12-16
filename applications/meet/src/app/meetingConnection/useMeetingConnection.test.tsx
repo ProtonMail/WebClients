@@ -4,13 +4,14 @@ import { useRoomContext } from '@livekit/components-react';
 import { MeetCoreErrorEnum, RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 import type { UnknownAction } from '@reduxjs/toolkit';
 import { act, renderHook } from '@testing-library/react';
-import { ConnectionError, ConnectionState } from 'livekit-client';
+import { ConnectionError, ConnectionState, DisconnectReason } from 'livekit-client';
 import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
     setIsReconnecting,
     roomJoined,
+    setJoinedRoom,
     setMlsRetrying,
     setPrejoinParticipantCount,
     setReconnectionFailed,
@@ -23,7 +24,12 @@ import {
     setUserMicrophoneIntent,
 } from '@proton/meet/store/slices/deviceManagementSlice';
 import type { DeviceManagementState } from '@proton/meet/store/slices/deviceManagementSlice/types';
-import { setPreviousMeeting, setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
+import {
+    meetAppStateReducer,
+    setIsHostEndingAtTimeLimit,
+    setPreviousMeeting,
+    setUpsellModalType,
+} from '@proton/meet/store/slices/meetAppStateSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
 import type { ConnectionPath } from '@proton/meet/telemetry/events';
@@ -39,11 +45,8 @@ import { sendMeetingLeft, trackCallJoined } from '../telemetry/meetingLeft';
 import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../wasm/meetCoreStallRecovery';
 import { MLS_CHECK_INTERVAL_MS } from './ConnectionHealthCheck';
 import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
-import {
-    type MeetingAccessDetails,
-    type UseMeetingConnectionResult,
-    useMeetingConnection,
-} from './useMeetingConnection';
+import type { LeaveOptions, MeetingAccessDetails } from './types';
+import { type UseMeetingConnectionResult, useMeetingConnection } from './useMeetingConnection';
 
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
 vi.mock('react-router-dom', () => ({ useHistory: vi.fn() }));
@@ -82,7 +85,11 @@ const waitingRoomState = (waitingRoom: boolean, canManageWaitingRoom: boolean) =
     meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: canManageWaitingRoom } } },
     currentMeeting: { navigationSeed: null, meetingPassword: 'pw' },
 });
-let storeState: { deviceManagement: DeviceManagementState } & ReturnType<typeof waitingRoomState>;
+const initialMeetAppState = meetAppStateReducer.meetAppState(undefined, { type: 'init' });
+let storeState: {
+    deviceManagement: DeviceManagementState;
+    meetAppState: typeof initialMeetAppState;
+} & ReturnType<typeof waitingRoomState>;
 const applyToStore = (...actions: UnknownAction[]) => {
     storeState = {
         ...storeState,
@@ -194,6 +201,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
         mockRoom.state = ConnectionState.Disconnected;
         storeState = {
             deviceManagement: reduceDeviceManagement(undefined, { type: 'init' }),
+            meetAppState: initialMeetAppState,
             ...waitingRoomState(false, false),
         };
         useMeetSelectorMock.mockImplementation((selector: (state: typeof storeState) => unknown) =>
@@ -1129,7 +1137,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 isOnline = false;
                 mockGetAccessDetails.mockRejectedValueOnce(offlineError);
                 const params = createParams();
-                const { result } = renderHook(() => useMeetingConnection(params));
+                const { result, unmount } = renderHook(() => useMeetingConnection(params));
 
                 const run = result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch);
                 await act(() => vi.advanceTimersByTimeAsync(2 * OFFLINE_RECHECK_MS - 1));
@@ -1148,7 +1156,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 expect(mockGetAccessDetails).toHaveBeenCalledTimes(2);
                 expect(mockDispatch).toHaveBeenCalledWith(roomJoined());
                 expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
-                result.current.stopHealthCheck();
+                unmount();
                 expect(vi.getTimerCount()).toBe(0);
             });
 
@@ -2081,14 +2089,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
         });
 
-        it('polls nothing for a connect that a stop overtook', async () => {
+        it('polls nothing for a connect that outlives the unmount', async () => {
             const liveKitConnect = createDeferred<unknown>();
             const params = createParams({ connectWithStunFallbackToTurnRelay: vi.fn(() => liveKitConnect.promise) });
-            const { result } = renderHook(() => useMeetingConnection(params));
+            const { result, unmount } = renderHook(() => useMeetingConnection(params));
 
             const connect = result.current.connectWithMls(baseConnectParams);
             await vi.waitFor(() => expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled());
-            result.current.stopHealthCheck();
+            unmount();
             liveKitConnect.resolve({ stunFailed: false, connectionAttempts: 1 });
             await act(() => connect);
             await advanceOneMlsCheck();
@@ -2156,12 +2164,12 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             await vi.waitFor(() => expect(getRejoinReasons()).toEqual(['EpochMismatch']));
         });
 
-        it('ignores an MLS sync failure of a run that was stopped', async () => {
+        it('ignores an MLS sync failure of a call that was left', async () => {
             const params = createParams();
             const { result } = renderHook(() => useMeetingConnection(params));
             await act(() => result.current.connectWithMls(baseConnectParams));
 
-            result.current.stopHealthCheck();
+            await act(() => result.current.leave!({ reason: 'user' }));
             reportMlsSyncFailed(params.handleMlsSetup);
             await advanceOneMlsCheck();
 
@@ -2198,6 +2206,409 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
             await advanceOneMlsCheck();
             expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    describe.runIf(connectionPath === 'class')('leave', () => {
+        beforeEach(() => vi.useFakeTimers());
+        afterEach(() => vi.useRealTimers());
+
+        const meetingGoneError = {
+            name: 'StatusCodeError',
+            status: 422,
+            data: { Code: 2501, Error: 'Meeting does not exist' },
+        };
+
+        const settlePendingWork = () => act(() => vi.advanceTimersByTimeAsync(0));
+
+        const createParamsTrackingMls = (overrides: Record<string, unknown> = {}) => {
+            const mlsSetupDone = { current: false };
+            return createParams({
+                mlsSetupDone,
+                handleMlsSetup: vi.fn(async () => {
+                    mlsSetupDone.current = true;
+                    return { key: 'group-key', epoch: 1n };
+                }),
+                cleanupMlsState: vi.fn(() => {
+                    mlsSetupDone.current = false;
+                }),
+                ...overrides,
+            });
+        };
+
+        const renderJoinedCall = async () => {
+            const params = createParamsTrackingMls();
+            const { result, unmount } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+            vi.clearAllMocks();
+            const leave = (options: LeaveOptions) => result.current.leave!(options);
+            return { params, result, unmount, leave };
+        };
+
+        const getUpsellModalTypes = () =>
+            mockDispatch.mock.calls
+                .map(([action]) => action)
+                .filter((action) => setUpsellModalType.match(action))
+                .map((action) => action.payload);
+
+        it.each<{ name: string; options: LeaveOptions; screen: UpsellModalTypes | undefined }>([
+            { name: 'user', options: { reason: 'user' }, screen: undefined },
+            { name: 'pageHide', options: { reason: 'pageHide' }, screen: undefined },
+            { name: 'meetingEnded', options: { reason: 'meetingEnded' }, screen: UpsellModalTypes.MeetingEnded },
+            {
+                name: 'serverDisconnected with ROOM_DELETED',
+                options: { reason: 'serverDisconnected', disconnectReason: DisconnectReason.ROOM_DELETED },
+                screen: UpsellModalTypes.MeetingEnded,
+            },
+            {
+                name: 'serverDisconnected with PARTICIPANT_REMOVED',
+                options: { reason: 'serverDisconnected', disconnectReason: DisconnectReason.PARTICIPANT_REMOVED },
+                screen: UpsellModalTypes.RemovedFromMeeting,
+            },
+            {
+                name: 'serverDisconnected with DUPLICATE_IDENTITY',
+                options: { reason: 'serverDisconnected', disconnectReason: DisconnectReason.DUPLICATE_IDENTITY },
+                screen: undefined,
+            },
+        ])(
+            '$name disconnects the room, leaves meet-core, marks the call left and stops picture-in-picture',
+            async ({ options, screen }) => {
+                const { params, leave } = await renderJoinedCall();
+
+                await act(() => leave(options));
+                await settlePendingWork();
+
+                expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+                expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+                expect(params.meetingLinkNameRef.current).toBe('');
+                expect(params.instantMeetingRef.current).toBe(false);
+                expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+                expect(params.stopPiP).toHaveBeenCalledTimes(1);
+                expect(getUpsellModalTypes()).toEqual(screen === undefined ? [] : [screen]);
+                expect(mockHistory.push.mock.calls).toEqual(screen === undefined ? [] : [['/dashboard']]);
+                expect(params.reportMeetError).not.toHaveBeenCalled();
+            }
+        );
+
+        it('leftJoinPage disconnects the room and leaves meet-core without cleaning the MLS state, marking the call left or restarting meet-core', async () => {
+            const { params, leave } = await renderJoinedCall();
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(new Promise(() => {}));
+
+            void leave({ reason: 'leftJoinPage' });
+            await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
+            expect(params.cleanupMlsState).not.toHaveBeenCalled();
+            expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.stopPiP).not.toHaveBeenCalled();
+            expect(params.reportMeetError).not.toHaveBeenCalled();
+        });
+
+        it('sends the time-limit host to the dashboard when its leave marks the call left as client initiated', async () => {
+            const { leave } = await renderJoinedCall();
+            storeState = {
+                ...storeState,
+                meetAppState: meetAppStateReducer.meetAppState(
+                    storeState.meetAppState,
+                    setIsHostEndingAtTimeLimit(true)
+                ),
+            };
+
+            await act(() => leave({ reason: 'user' }));
+            await settlePendingWork();
+
+            expect(mockHistory.push.mock.calls).toEqual([['/dashboard']]);
+            expect(mockDispatch).toHaveBeenCalledWith(setIsHostEndingAtTimeLimit(false));
+            expect(getUpsellModalTypes()).toEqual([]);
+        });
+
+        it('disconnects the room without leaving meet-core when the MLS group was not joined', async () => {
+            const params = createParamsTrackingMls();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.leave!({ reason: 'user' }));
+
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+        });
+
+        it.each<{ name: string; options: LeaveOptions; error: MeetCoreErrorEnum; isReported: boolean }>([
+            { name: 'user', options: { reason: 'user' }, error: MeetCoreErrorEnum.HttpClientError, isReported: true },
+            {
+                name: 'pageHide',
+                options: { reason: 'pageHide' },
+                error: MeetCoreErrorEnum.HttpClientError,
+                isReported: true,
+            },
+            {
+                name: 'meetingEnded',
+                options: { reason: 'meetingEnded' },
+                error: MeetCoreErrorEnum.HttpClientError,
+                isReported: false,
+            },
+            {
+                name: 'serverDisconnected',
+                options: { reason: 'serverDisconnected', disconnectReason: DisconnectReason.PARTICIPANT_REMOVED },
+                error: MeetCoreErrorEnum.WebSocketError,
+                isReported: false,
+            },
+            {
+                name: 'user',
+                options: { reason: 'user' },
+                error: MeetCoreErrorEnum.ParticipantNotFound,
+                isReported: false,
+            },
+            { name: 'user', options: { reason: 'user' }, error: MeetCoreErrorEnum.WebSocketError, isReported: false },
+            {
+                name: 'pageHide',
+                options: { reason: 'pageHide' },
+                error: MeetCoreErrorEnum.ParticipantNotFound,
+                isReported: false,
+            },
+        ])(
+            'a $name leave failing with meet-core error $error is reported: $isReported',
+            async ({ options, error, isReported }) => {
+                const { params, leave } = await renderJoinedCall();
+                mockMeetCoreClient.leaveMeeting.mockRejectedValueOnce(error);
+
+                await act(() => leave(options));
+                await settlePendingWork();
+
+                expect(params.reportMeetError.mock.calls).toEqual(
+                    isReported ? [['Failed to leave meeting', { context: { error, leaveReason: options.reason } }]] : []
+                );
+                expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
+                expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+            }
+        );
+
+        it('on pageHide starts leaving the room and meet-core in the same call, and marks the call left without waiting for them', async () => {
+            const { params, leave } = await renderJoinedCall();
+            mockRoom.disconnect.mockReturnValueOnce(new Promise(() => {}));
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(new Promise(() => {}));
+
+            const leaving = leave({ reason: 'pageHide' });
+
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.stopPiP).toHaveBeenCalledTimes(1);
+            await expect(leaving).resolves.toBeUndefined();
+        });
+
+        it('for any other reason leaves meet-core once the room is disconnected, and marks the call left after both', async () => {
+            const { leave } = await renderJoinedCall();
+            const roomDisconnect = createDeferred<void>();
+            const meetCoreLeave = createDeferred<void>();
+            mockRoom.disconnect.mockReturnValueOnce(roomDisconnect.promise);
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(meetCoreLeave.promise);
+
+            const leaving = leave({ reason: 'user' });
+            await settlePendingWork();
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+
+            roomDisconnect.resolve();
+            await settlePendingWork();
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+
+            meetCoreLeave.resolve();
+            await act(() => leaving);
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+        });
+
+        it('restarts meet-core once, reported with the leave reason, when the meet-core leave hangs', async () => {
+            const { params, leave } = await renderJoinedCall();
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(new Promise(() => {}));
+
+            const leaving = leave({ reason: 'meetingEnded' });
+            await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+            await act(() => leaving);
+
+            expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1);
+            expect(params.reportMeetError).toHaveBeenCalledWith('Meet core leaveMeeting timed out', {
+                context: { leaveReason: 'meetingEnded', timeoutMs: MEET_CORE_STALL_TIMEOUT_MS, restarted: true },
+            });
+            expect(getUpsellModalTypes()).toEqual([UpsellModalTypes.MeetingEnded]);
+        });
+
+        it.each<{ name: string; options: LeaveOptions; meetCoreLeave: () => Promise<void> }>([
+            { name: 'a user leave', options: { reason: 'user' }, meetCoreLeave: () => Promise.resolve() },
+            {
+                name: 'a meetingEnded leave',
+                options: { reason: 'meetingEnded' },
+                meetCoreLeave: () => Promise.resolve(),
+            },
+            {
+                name: 'a meetingEnded leave whose socket was already closed',
+                options: { reason: 'meetingEnded' },
+                meetCoreLeave: () => Promise.reject(MeetCoreErrorEnum.WebSocketError),
+            },
+            {
+                name: 'a user leave that fails',
+                options: { reason: 'user' },
+                meetCoreLeave: () => Promise.reject(MeetCoreErrorEnum.HttpClientError),
+            },
+        ])('does not restart meet-core after $name that settles in time', async ({ options, meetCoreLeave }) => {
+            const { leave } = await renderJoinedCall();
+            mockMeetCoreClient.leaveMeeting.mockImplementationOnce(meetCoreLeave);
+
+            await act(() => leave(options));
+            await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+
+            expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
+        });
+
+        it('does nothing again when called while it runs', async () => {
+            const { params, leave } = await renderJoinedCall();
+            const roomDisconnect = createDeferred<void>();
+            mockRoom.disconnect.mockReturnValueOnce(roomDisconnect.promise);
+
+            const firstLeave = leave({ reason: 'user' });
+            const secondLeave = leave({ reason: 'meetingEnded' });
+            roomDisconnect.resolve();
+            await act(() => Promise.all([firstLeave, secondLeave]));
+
+            expect(secondLeave).toBe(firstLeave);
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(params.stopPiP).toHaveBeenCalledTimes(1);
+            expect(getUpsellModalTypes()).toEqual([]);
+        });
+
+        it('does nothing again when called after it finished', async () => {
+            const { params, leave } = await renderJoinedCall();
+
+            await act(() => leave({ reason: 'user' }));
+            await act(() => leave({ reason: 'meetingEnded' }));
+
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(params.stopPiP).toHaveBeenCalledTimes(1);
+            expect(getUpsellModalTypes()).toEqual([]);
+        });
+
+        it('leaves again after a new join', async () => {
+            const { params, result, leave } = await renderJoinedCall();
+
+            await act(() => leave({ reason: 'user' }));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+            await act(() => leave({ reason: 'user' }));
+
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(2);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(2);
+            expect(params.stopPiP).toHaveBeenCalledTimes(2);
+        });
+
+        it('does not mark the call left when the meet-core leave finishes after the unmount', async () => {
+            const { params, unmount, leave } = await renderJoinedCall();
+            const meetCoreLeave = createDeferred<void>();
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(meetCoreLeave.promise);
+
+            const leaving = leave({ reason: 'user' });
+            await settlePendingWork();
+            unmount();
+            meetCoreLeave.resolve();
+            await act(() => leaving);
+
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.stopPiP).not.toHaveBeenCalled();
+        });
+
+        it('does not mark the next call left when its join starts before the meet-core leave finishes', async () => {
+            const { params, result, leave } = await renderJoinedCall();
+            const meetCoreLeave = createDeferred<void>();
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(meetCoreLeave.promise);
+
+            const leaving = leave({ reason: 'user' });
+            await settlePendingWork();
+            await act(() => result.current.connectWithMls(baseConnectParams));
+            mockDispatch.mockClear();
+            meetCoreLeave.resolve();
+            await act(() => leaving);
+
+            expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.stopPiP).not.toHaveBeenCalled();
+
+            await act(() => leave({ reason: 'user' }));
+
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.stopPiP).toHaveBeenCalledTimes(1);
+        });
+
+        it('stops polling meet-core and cleans up the MLS state', async () => {
+            const { params, leave } = await renderJoinedCall();
+
+            await act(() => leave({ reason: 'user' }));
+            await act(() => vi.advanceTimersByTimeAsync(2 * MLS_CHECK_INTERVAL_MS));
+
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+            expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
+            expect(params.mlsSetupDone.current).toBe(false);
+        });
+
+        it('cancels a running rejoin, which then does not rejoin', async () => {
+            const { result, leave } = await renderJoinedCall();
+            const rejoinRoomDisconnect = createDeferred<void>();
+            mockRoom.disconnect.mockReturnValueOnce(rejoinRoomDisconnect.promise);
+
+            const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+            await act(() => leave({ reason: 'user' }));
+            rejoinRoomDisconnect.resolve();
+
+            await expect(run).resolves.toBe('cancelled');
+            expect(result.current.isReconnecting()).toBe(false);
+            expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
+            expect(mockGetAccessDetails).not.toHaveBeenCalled();
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        });
+
+        it('is what a rejoin finding the meeting gone uses: one meet-core leave, the Meeting ended screen and picture-in-picture stopped', async () => {
+            const params = createParamsTrackingMls({ getParticipants: vi.fn().mockRejectedValue(meetingGoneError) });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+            await settlePendingWork();
+
+            await expect(run).resolves.toBe('failed');
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(getUpsellModalTypes()).toEqual([UpsellModalTypes.MeetingEnded]);
+            expect(mockHistory.push.mock.calls).toEqual([['/dashboard']]);
+            expect(params.stopPiP).toHaveBeenCalledTimes(1);
+            expect(result.current.isReconnecting()).toBe(false);
+            expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
+            expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
+            expect(params.reportMeetError).not.toHaveBeenCalled();
+
+            await act(() => vi.advanceTimersByTimeAsync(2 * MLS_CHECK_INTERVAL_MS));
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+        });
+
+        it('a rejoin finding the meeting gone stays reconnecting until its leave has marked the call left', async () => {
+            const params = createParamsTrackingMls({ getParticipants: vi.fn().mockRejectedValue(meetingGoneError) });
+            const { result } = renderHook(() => useMeetingConnection(params));
+            const meetCoreLeave = createDeferred<void>();
+            mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(meetCoreLeave.promise);
+
+            void result.current.performFullReconnection(RejoinReasonInfo.Other);
+            await settlePendingWork();
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(false));
+
+            meetCoreLeave.resolve();
+            await settlePendingWork();
+            const reconnectingAndJoinedRoomActions = mockDispatch.mock.calls
+                .map(([action]) => action)
+                .filter((action) => setIsReconnecting.match(action) || setJoinedRoom.match(action));
+            expect(reconnectingAndJoinedRoomActions).toEqual([
+                setIsReconnecting(true),
+                setJoinedRoom(false),
+                setIsReconnecting(false),
+            ]);
         });
     });
 });
