@@ -1,6 +1,6 @@
 import isEqual from 'lodash/isEqual';
 import type { SagaIterator } from 'redux-saga';
-import { call, delay, fork, getContext, put, select } from 'redux-saga/effects';
+import { actionChannel, call, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 
 import { MAX_MESSAGES_PER_CONVERSATION } from '../../constants/limits';
 import type { AesGcmCryptoKey } from '../../crypto/types';
@@ -11,19 +11,10 @@ import { convertNewMessageToApi } from '../../remote/conversion';
 import type { Priority } from '../../remote/scheduler';
 import type { IdMapEntry, RemoteId, RemoteMessage, ResourceType } from '../../remote/types';
 import { deserializeMessage, serializeMessage } from '../../serialization';
-import { getGenerationRecovery, removeGenerationRecovery } from '../../services/generation/recovery';
 import type { RecoveryRecord } from '../../services/generation/recovery';
-import {
-    type Conversation,
-    type Message,
-    type SerializedMessage,
-    type Space,
-    type SpaceId,
-    cleanMessage,
-    cleanSerializedMessage,
-    getSpaceDek,
-    isEmptyMessagePriv,
-} from '../../types';
+import { getGenerationRecovery, removeGenerationRecovery } from '../../services/generation/recovery';
+import type { Conversation, Message, MessageId, SerializedMessage, Space, SpaceId } from '../../types';
+import { cleanMessage, cleanSerializedMessage, getSpaceDek, isEmptyMessagePriv } from '../../types';
 import { selectConversationById, selectMessageById, selectRemoteIdFromLocal, selectSpaceById } from '../selectors';
 import type { PullAttachmentRequest } from '../slices/core/attachments';
 import { pushAttachmentRequest } from '../slices/core/attachments';
@@ -33,6 +24,7 @@ import {
     type PushMessageRequest,
     type PushMessageSuccess,
     addMessage,
+    deleteAllMessages,
     deleteMessage,
     locallyRefreshMessageFromRemoteRequest,
     pullMessageFailure,
@@ -40,6 +32,7 @@ import {
     pushMessageFailure,
     pushMessageNeedsRetry,
     pushMessageNoop,
+    pushMessageRequest,
     pushMessageSuccess,
 } from '../slices/core/messages';
 import { messageDecryptionFailed } from '../slices/messageLoadFailures';
@@ -49,6 +42,7 @@ import { considerRequestingFullAttachment } from './attachments';
 import { considerRequestingFullMessage, waitForConversation } from './conversationMessageCoordination';
 import { waitForMapping } from './idmap';
 import {
+    ClientError,
     RETRY_PUSH_EVERY_MS,
     callWithRetry,
     isClientError,
@@ -57,6 +51,11 @@ import {
     reportLocalSaveFailure,
 } from './sagaErrors';
 import { waitForSpace } from './spaces';
+
+const PARENT_MESSAGE_MAPPING_TIMEOUT_MS = 30_000;
+
+// Only messages that already attempted to upload can be resumed by a parent mapping.
+export type WaitingMessageUploads = Map<MessageId, Set<MessageId>>;
 
 /*** helpers ***/
 
@@ -197,14 +196,115 @@ export function* logPullMessageFailure({ payload: remoteMessage }: { payload: Re
 
 /*** sync: local -> remote ***/
 
-function* httpPostMessage(serializedMessage: SerializedMessage, priority: Priority): SagaIterator<IdMapEntry> {
+/**
+ * Resolves the server ID a reply needs before it can upload. If the ID is missing, an eligible
+ * parent gets an upload request and the reply waits briefly for the result.
+ *
+ * If the ID is still missing, registers the reply for a later mapping event. Returns undefined
+ * when there was no terminal failure, or throws ClientError when the parent reports one.
+ */
+function* getParentMessageRemoteId(
+    parentId: MessageId,
+    childId: MessageId,
+    priority: Priority,
+    waitingUploads: WaitingMessageUploads
+): SagaIterator<RemoteId | undefined> {
+    const mapped: RemoteId | undefined = yield select(selectRemoteIdFromLocal('message', parentId));
+    if (mapped) {
+        return mapped;
+    }
+
+    const dbApi: DbApi = yield getContext('dbApi');
+    const row: SerializedMessage | undefined = yield call([dbApi, dbApi.getMessageById], parentId);
+    const parent: Message | undefined = yield select(selectMessageById(parentId));
+
+    let failed = false;
+    // A Redux-only prompt may still be collecting attachments for its first upload.
+    if (row?.dirty && !row.deleted && parent && !parent.placeholder) {
+        // Subscribe before requesting the retry so a fast parent failure is still captured.
+        const failures = yield actionChannel(
+            (action: unknown) => pushMessageFailure.match(action) && action.payload.id === parentId
+        );
+        try {
+            yield put(pushMessageRequest({ id: parentId, priority, retryIfIdle: true }));
+            const { remoteId, failure } = yield race({
+                remoteId: call(waitForMapping, 'message', parentId),
+                failure: take(failures),
+                timeout: delay(PARENT_MESSAGE_MAPPING_TIMEOUT_MS),
+            });
+            if (remoteId) {
+                return remoteId;
+            }
+            failed = Boolean(failure);
+        } finally {
+            failures.close();
+        }
+    }
+
+    // A mapping may have arrived while reading IndexedDB or as the wait ended.
+    const latest: RemoteId | undefined = yield select(selectRemoteIdFromLocal('message', parentId));
+    if (latest) {
+        return latest;
+    }
+    // Let the parent mapping wake this reply later instead of repeatedly polling for the ID.
+    const children = waitingUploads.get(parentId) ?? new Set<MessageId>();
+    children.add(childId);
+    waitingUploads.set(parentId, children);
+    if (failed) {
+        throw new ClientError('The parent message could not be uploaded');
+    }
+}
+
+/**
+ * Removes the waiting list for a newly learned parent ID and requeues its replies in the background.
+ * A reply must still exist in Redux and be ready to upload when the mapping arrives.
+ */
+export function* resumeUploadsWaitingForParent(
+    waitingUploads: WaitingMessageUploads,
+    { payload }: ReturnType<typeof addIdMapEntry>
+): SagaIterator {
+    if (payload.type !== 'message') {
+        return;
+    }
+    const children = waitingUploads.get(payload.localId);
+    waitingUploads.delete(payload.localId);
+    for (const id of children ?? []) {
+        const child: Message | undefined = yield select(selectMessageById(id));
+        if (child && !child.placeholder) {
+            yield put(pushMessageRequest({ id, priority: 'background' }));
+        }
+    }
+}
+
+/**
+ * Removes deleted replies from their parents' waiting lists. When all messages are cleared,
+ * drops the entire in-memory index.
+ */
+export function forgetWaitingMessageUploads(
+    waitingUploads: WaitingMessageUploads,
+    action: ReturnType<typeof deleteMessage> | ReturnType<typeof deleteAllMessages>
+): void {
+    if (deleteAllMessages.match(action)) {
+        waitingUploads.clear();
+        return;
+    }
+    for (const [parentId, children] of waitingUploads) {
+        children.delete(action.payload);
+        if (!children.size) {
+            waitingUploads.delete(parentId);
+        }
+    }
+}
+
+function* httpPostMessage(
+    serializedMessage: SerializedMessage,
+    priority: Priority,
+    remoteConversationId: RemoteId,
+    remoteParentId?: RemoteId
+): SagaIterator<IdMapEntry> {
     console.log('Saga triggered: httpPostMessage', serializedMessage);
     const type: ResourceType = 'message';
-    const { id: localId, conversationId: localConversationId, parentId: localParentId } = serializedMessage;
-    const remoteConversationId: RemoteId = yield call(waitForMapping, 'conversation', localConversationId);
-    const remoteParentId: RemoteId | undefined = localParentId
-        ? yield call(waitForMapping, 'message', localParentId)
-        : undefined;
+    const { id: localId, conversationId: localConversationId } = serializedMessage;
     const messageToApi = convertNewMessageToApi(serializedMessage, remoteConversationId, remoteParentId);
     const record: RecoveryRecord | undefined = yield call(getGenerationRecovery, localConversationId);
     if (record?.message.id === localId && record.checkpoint.phase === 'completed') {
@@ -236,7 +336,10 @@ function* httpPostMessage(serializedMessage: SerializedMessage, priority: Priori
     return entry;
 }
 
-export function* pushMessage({ payload }: { payload: PushMessageRequest }): SagaIterator<any> {
+export function* pushMessage(
+    { payload }: { payload: PushMessageRequest },
+    waitingUploads: WaitingMessageUploads = new Map()
+): SagaIterator<any> {
     console.log('Saga triggered: pushMessage', payload);
     const type: ResourceType = 'message';
     const { id: localId } = payload;
@@ -301,16 +404,35 @@ export function* pushMessage({ payload }: { payload: PushMessageRequest }): Saga
 
         const serializedMessage: SerializedMessage = yield call(serializeMessageSaga, message);
 
-        // Save the message to IndexedDB with a dirty flag
-        const savedLocally: boolean = yield call(saveDirtyMessage, serializedMessage);
         const remoteId = yield select((s: LumoState) => s.idmap.local2remote[type][localId]);
         if (remoteId) {
+            // Existing messages are immutable on the server. Keep local-only updates without reopening the queue.
+            try {
+                yield call([dbApi, dbApi.updateMessage], serializedMessage, { dirty: false });
+            } catch (e) {
+                yield call(reportLocalSaveFailure, 'pushMessage', e);
+            }
             yield put(pushMessageNoop(payload));
             return;
         }
 
-        // It can only be POST, we don't edit messages for now
-        const entry = yield call(callWithRetry, httpPostMessage, [serializedMessage, priority]);
+        // Keep a local copy pending sync before waiting for any server IDs.
+        const savedLocally: boolean = yield call(saveDirtyMessage, serializedMessage);
+        const remoteConversationId: RemoteId = yield call(waitForMapping, 'conversation', message.conversationId);
+        const remoteParentId: RemoteId | undefined = message.parentId
+            ? yield call(getParentMessageRemoteId, message.parentId, localId, priority, waitingUploads)
+            : undefined;
+        if (message.parentId && !remoteParentId) {
+            // The mapping watcher requeues the reply when we learn the parent's server ID.
+            return;
+        }
+        // It can only be POST, we don't edit messages for now.
+        const entry = yield call(callWithRetry, httpPostMessage, [
+            serializedMessage,
+            priority,
+            remoteConversationId,
+            remoteParentId,
+        ]);
 
         // Clear the dirty flag unless it changed in the meantime
         const updated = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedMessage));
@@ -362,7 +484,7 @@ export function* pushMessage({ payload }: { payload: PushMessageRequest }): Saga
 export function* retryPushMessage({ payload }: { payload: PushMessageRequest }): SagaIterator<any> {
     console.log('Saga triggered: retryPushMessage', payload);
     yield delay(RETRY_PUSH_EVERY_MS);
-    yield call(pushMessage, { payload: { ...payload, priority: 'background' } });
+    yield put(pushMessageRequest({ ...payload, priority: 'background', retryIfIdle: true }));
 }
 
 /*** sync: remote -> local ***/

@@ -2028,6 +2028,82 @@ describe('Lumo Persistence Integration Tests', () => {
             }
         }, 15000);
 
+        it('retries a rejected ancestor when uploading a later reply and syncs the whole thread in order', async () => {
+            allowConsoleError = true;
+            allowConsoleWarn = true;
+            const { dispatch, dbApi, actionHistory } = await setupTestEnvironment();
+            try {
+                const space = createTestSpace();
+                const chat = createTestConversation(space.id);
+                dispatch(addSpace(space));
+                dispatch(addConversation(chat));
+                dispatch(pushSpaceRequest({ id: space.id }));
+                dispatch(pushConversationRequest({ id: chat.id }));
+                await waitForConversationSyncWithServer(dbApi, chat.id);
+                const remoteChatId = await dbApi.getRemoteIdFromLocalId('conversation', chat.id);
+
+                const parent = createTestMessage(chat.id, Role.Assistant, {
+                    content: 'Rejected answer',
+                    status: 'succeeded',
+                });
+                const child = createTestMessage(chat.id, Role.User, { content: 'Follow-up', parentId: parent.id });
+                const sibling = createTestMessage(chat.id, Role.User, {
+                    content: 'Another branch',
+                    parentId: parent.id,
+                });
+                const later = createTestMessage(chat.id, Role.Assistant, {
+                    content: 'Later answer',
+                    parentId: child.id,
+                });
+                const path = `/api/lumo/v1/conversations/${remoteChatId}/messages`;
+                mockErrorHandler.injectError(path, 'POST', 400);
+                dispatch(addMessage(parent));
+                dispatch(pushMessageRequest({ id: parent.id }));
+                await waitForCondition(async () =>
+                    actionHistory.actions.some(
+                        (action) => pushMessageFailure.match(action) && action.payload.id === parent.id
+                    )
+                );
+
+                for (const reply of [child, sibling]) {
+                    dispatch(addMessage(reply));
+                    dispatch(pushMessageRequest({ id: reply.id }));
+                }
+                for (const reply of [child, sibling]) {
+                    await waitForCondition(async () =>
+                        actionHistory.actions.some(
+                            (action) => pushMessageFailure.match(action) && action.payload.id === reply.id
+                        )
+                    );
+                    expect((await dbApi.getMessageById(reply.id))?.dirty).toBe(true);
+                    expect(await dbApi.getRemoteIdFromLocalId('message', reply.id)).toBeUndefined();
+                }
+                expect(
+                    actionHistory.actions.filter(
+                        (action) => pushMessageFailure.match(action) && action.payload.id === parent.id
+                    )
+                ).toHaveLength(2); // Initial failure plus one retry shared by both replies.
+
+                mockErrorHandler.clearError(path, 'POST');
+                dispatch(addMessage(later));
+                dispatch(pushMessageRequest({ id: later.id }));
+                await waitForMessageSyncWithServer(dbApi, later.id);
+                // This reply is outside the ancestry of the later branch and needs the parent mapping to wake it.
+                await waitForMessageSyncWithServer(dbApi, sibling.id);
+
+                const [remoteParent, remoteChild, remoteLater, remoteSibling] = await Promise.all(
+                    [parent, child, later, sibling].map(({ id }) => dbApi.getRemoteIdFromLocalId('message', id))
+                );
+                expect(remoteParent).toBeDefined();
+                expect(remoteChild).toBeDefined();
+                expect(mockDb.getMessage(remoteChild!)?.ParentID).toBe(remoteParent);
+                expect(mockDb.getMessage(remoteLater!)?.ParentID).toBe(remoteChild);
+                expect(mockDb.getMessage(remoteSibling!)?.ParentID).toBe(remoteParent);
+            } finally {
+                dispatch(stopRootSaga());
+            }
+        }, 15_000);
+
         it('should solve message conflicts', async () => {
             setRetryPushEveryMs(2000); // reduce the retry interval, default is a bit long for tests
             allowConsoleWarn = true; // http 409 will print a warning, but it's intended

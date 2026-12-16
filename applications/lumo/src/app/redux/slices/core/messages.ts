@@ -26,6 +26,7 @@ import type { LumoDispatch, LumoState } from '../../store';
 export type PushMessageRequest = {
     id: MessageId;
     priority?: Priority;
+    retryIfIdle?: true;
 };
 export type PushMessageSuccess = PushMessageRequest & {
     entry?: IdMapEntry;

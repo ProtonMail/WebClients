@@ -69,6 +69,7 @@ import { addIdMapEntry, deleteAllIdMaps } from '../slices/core/idmap';
 import {
     addMessage,
     deleteAllMessages,
+    deleteMessage,
     locallyRefreshMessageFromRemoteRequest,
     pullMessageFailure,
     pullMessageRequest,
@@ -143,8 +144,10 @@ import {
     persistMessageLimitCleared,
     persistMessageLimitReached,
 } from './messageLimit';
+import type { WaitingMessageUploads } from './messages';
 import {
     deserializeMessageSaga,
+    forgetWaitingMessageUploads,
     logPullMessageFailure,
     logPushMessageFailure,
     logPushMessageNoop,
@@ -153,6 +156,7 @@ import {
     pullMessage,
     pushMessage,
     refreshMessageFromRemote,
+    resumeUploadsWaitingForParent,
     retryPushMessage,
 } from './messages';
 import { moveConversationToSpace } from './moveConversation';
@@ -186,12 +190,18 @@ export { setRetryPushEveryMs } from './sagaErrors';
  * Wraps a saga so that calls with the same action.payload.id
  * are queued and run one-by-one.
  */
-function noRaceSameId<A extends { payload: { id: string } }>(worker: (action: A) => SagaIterator): Saga<[action: A]> {
+function noRaceSameId<A extends { payload: { id: string } }>(
+    worker: (action: A) => SagaIterator,
+    skipWhileBusy?: (action: A) => boolean
+): Saga<[action: A]> {
     const queues: Record<string, A[]> = {};
     const processing: Record<string, boolean> = {};
 
     return function* (action: A): SagaIterator {
         const id = action.payload.id;
+        if (processing[id] && skipWhileBusy?.(action)) {
+            return;
+        }
         queues[id] = queues[id] || [];
         queues[id].push(action);
 
@@ -489,6 +499,11 @@ function* initAppSaga({}: { payload: any }): SagaIterator<any> {
 export function* rootSaga(opts?: { crashIfErrors: boolean }) {
     console.log('in rootSaga');
     const crashIfErrors = opts?.crashIfErrors ?? false;
+    const waitingMessageUploads: WaitingMessageUploads = new Map();
+    const pushMessageInOrder = noRaceSameId(
+        (action: ReturnType<typeof pushMessageRequest>) => pushMessage(action, waitingMessageUploads),
+        ({ payload }) => payload.retryIfIdle === true
+    );
 
     // Needs only `dbApi`, not the master key, so the composer is locked as early as possible.
     yield spawn(loadMessageLimitReached);
@@ -497,6 +512,8 @@ export function* rootSaga(opts?: { crashIfErrors: boolean }) {
     // @formatter:off
     const watchers = ([
         function*() { yield takeEvery(addIdMapEntry, considerSavingIdMapToIdb) },
+        function*() { yield takeEvery(addIdMapEntry, resumeUploadsWaitingForParent, waitingMessageUploads) },
+        function*() { yield takeEvery([deleteMessage, deleteAllMessages], forgetWaitingMessageUploads, waitingMessageUploads) },
 
         function*() { yield takeEvery(addSpace, cleanupProjectSearchIndexOnSpaceUpdate)},
         function*() { yield takeEvery(pushSpaceRequest, noRaceSameId(pushSpace))},
@@ -530,7 +547,7 @@ export function* rootSaga(opts?: { crashIfErrors: boolean }) {
         function*() { yield takeEvery(locallyDeleteConversationFromRemoteRequest, softDeleteConversationFromRemote)},
         function*() { yield takeEvery(locallyRefreshConversationFromRemoteRequest, refreshConversationFromRemote)},
 
-        function*() { yield takeEvery(pushMessageRequest, noRaceSameId(pushMessage))},
+        function*() { yield takeEvery(pushMessageRequest, pushMessageInOrder)},
         function*() { yield takeEvery(pushMessageSuccess, logPushMessageSuccess)},
         function*() { yield takeEvery(pushMessageFailure, logPushMessageFailure)},
         function*() { yield takeEvery(pushMessageNoop, logPushMessageNoop)},
