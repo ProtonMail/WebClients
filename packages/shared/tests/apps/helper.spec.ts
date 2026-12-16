@@ -1,5 +1,40 @@
-import { getAppHref } from '../../lib/apps/helper';
+import { getAppHref, getClientID, resolveClientID } from '../../lib/apps/helper';
 import { APPS } from '../../lib/constants';
+
+describe('client ID', () => {
+    it('uses the web Lumo client in a regular browser', () => {
+        expect(getClientID(APPS.PROTONLUMO)).toBe('web-lumo');
+    });
+
+    it.each([
+        [APPS.PROTONMAIL, 'web-mail'],
+        [APPS.PROTONMEET, 'web-meet'],
+        [APPS.PROTONPASS, 'web-pass'],
+    ] as const)('uses the base client of %s for Account on an unknown platform', (host, expected) => {
+        expect(resolveClientID(APPS.PROTONACCOUNT, host)).toBe(expected);
+    });
+
+    describe.each(['macos', 'windows', 'linux'] as const)('on %s', (platform) => {
+        it.each([
+            [APPS.PROTONMAIL, APPS.PROTONLUMO, 'web-lumo'],
+            [APPS.PROTONMAIL, APPS.PROTONDRIVE, 'web-drive'],
+            [APPS.PROTONMAIL, APPS.PROTONACCOUNTLITE, 'web-account-lite'],
+            [APPS.PROTONMAIL, APPS.PROTONMAIL, `${platform}-mail`],
+            [APPS.PROTONMAIL, APPS.PROTONACCOUNT, `${platform}-mail`],
+            [APPS.PROTONMAIL, APPS.PROTONCALENDAR, `${platform}-mail`],
+            [APPS.PROTONMEET, APPS.PROTONLUMO, 'web-lumo'],
+            [APPS.PROTONMEET, APPS.PROTONCALENDAR, 'web-calendar'],
+            [APPS.PROTONMEET, APPS.PROTONMEET, `${platform}-meet`],
+            [APPS.PROTONMEET, APPS.PROTONACCOUNT, `${platform}-meet`],
+            [APPS.PROTONPASS, APPS.PROTONPASS, `${platform}-pass`],
+            [APPS.PROTONPASS, APPS.PROTONACCOUNT, `${platform}-pass`],
+            [undefined, APPS.PROTONACCOUNT, 'web-account'],
+            [undefined, APPS.PROTONLUMO, `${platform}-lumo`],
+        ] as const)('host %s resolves %s to %s', (host, app, expected) => {
+            expect(resolveClientID(app, host, platform)).toBe(expected);
+        });
+    });
+});
 
 const location = {
     hostname: 'calendar.protonmail.com',
