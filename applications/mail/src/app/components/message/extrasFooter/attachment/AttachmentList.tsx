@@ -179,6 +179,7 @@ const AttachmentList = ({
                 message={message}
                 onDownload={handlePreviewDownload}
                 outsideKey={outsideKey}
+                onSaveToDrive={showDriveSave ? handleSaveToDrive : undefined}
             />
             <div
                 className={clsx([

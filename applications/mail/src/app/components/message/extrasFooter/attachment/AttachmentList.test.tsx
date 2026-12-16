@@ -18,17 +18,22 @@ import SaveToDriveSpotlight from './SaveToDriveSpotlight';
 vi.mock('./SaveToDriveSpotlight', () => ({ __esModule: true, default: vi.fn() }));
 
 const mockPreview = vi.hoisted(() => vi.fn());
+const mockPreviewProps = vi.hoisted(() => vi.fn());
 // The real preview decrypts the attachment, which the test render can't do
 vi.mock('./AttachmentPreview', async () => {
     const { forwardRef, useImperativeHandle } = await import('react');
     return {
         __esModule: true,
-        default: forwardRef((_props, ref) => {
+        default: forwardRef((props, ref) => {
+            mockPreviewProps(props);
             useImperativeHandle(ref, () => ({ preview: mockPreview }));
             return null;
         }),
     };
 });
+const getLastPreviewProps = () => {
+    return mockPreviewProps.mock.lastCall?.[0] as { onSaveToDrive?: (attachment: Attachment) => Promise<void> };
+};
 
 const mockedSaveToDriveSpotlight = vi.mocked(SaveToDriveSpotlight);
 const getLastSpotlightProps = () => {
@@ -115,8 +120,8 @@ describe('AttachmentsList', () => {
     describe('Save to Drive', () => {
         const archive = { ID: 'ID3', Name: 'archive.zip', MIMEType: 'application/zip' } as Attachment;
 
-        const renderWithSaveHandler = (onSaveToDrive: (attachment: Attachment) => Promise<void>) => {
-            return mailTestRender(
+        const listWithSaveHandler = (onSaveToDrive: (attachment: Attachment) => Promise<void>) => {
+            return (
                 <AttachmentList
                     {...props}
                     message={{ ...props.message, messageImages: createMessageImages([]) }}
@@ -129,6 +134,10 @@ describe('AttachmentsList', () => {
             );
         };
 
+        const renderWithSaveHandler = (onSaveToDrive: (attachment: Attachment) => Promise<void>) => {
+            return mailTestRender(listWithSaveHandler(onSaveToDrive));
+        };
+
         it("hands a received attachment to the list's save handler when its Save to Drive is clicked", async () => {
             mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
             const onSaveToDrive = vi.fn(() => Promise.resolve());
@@ -137,6 +146,22 @@ describe('AttachmentsList', () => {
             fireEvent.click(getByRole('button', { name: 'Save archive.zip to Proton Drive' }));
 
             expect(onSaveToDrive).toHaveBeenCalledWith(archive);
+        });
+
+        it('passes the save action to the viewer only when Save to Drive is shown', async () => {
+            mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+            const onSaveToDrive = vi.fn(() => Promise.resolve());
+            const { rerender } = await renderWithSaveHandler(onSaveToDrive);
+
+            await act(async () => {
+                await getLastPreviewProps().onSaveToDrive?.(archive);
+            });
+            expect(onSaveToDrive).toHaveBeenCalledWith(archive);
+
+            mockUseFlag(false);
+            await rerender(listWithSaveHandler(onSaveToDrive));
+
+            expect(getLastPreviewProps().onSaveToDrive).toBeUndefined();
         });
 
         it('shows no Save to Drive button when the flag is off, even with a save handler', async () => {

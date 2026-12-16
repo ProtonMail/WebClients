@@ -117,6 +117,7 @@ interface FilePreviewProps {
     navigationControls?: ReactNode;
     signatureStatus?: ReactNode;
     signatureConfirmation?: ReactNode;
+    additionalAction?: ReactNode;
 
     /**
      * When set, shows the Lumo assistant toggle and renders the panel via `renderPanel` once opened.
@@ -394,6 +395,7 @@ const FilePreview = (
         onFavorite,
         isFavorite,
         date,
+        additionalAction,
         lumoAssistant,
     }: FilePreviewProps,
     ref: Ref<HTMLDivElement>
@@ -498,6 +500,7 @@ const FilePreview = (
                 onFavorite={onFavorite}
                 isFavorite={isFavorite}
                 date={date}
+                additionalAction={additionalAction}
                 assistantButton={
                     lumoAssistant ? (
                         <Tooltip title={c('Action').t`Toggle ${LUMO_SHORT_APP_NAME}`}>

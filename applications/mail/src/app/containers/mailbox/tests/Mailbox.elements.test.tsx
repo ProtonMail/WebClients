@@ -205,7 +205,8 @@ describe('Mailbox element list', () => {
                 totalConversations: total,
             });
 
-            expect(api).toHaveBeenNthCalledWith(3, expectedRequest);
+            // Not by position: a slow run can refetch features before the list loads
+            expect(api).toHaveBeenCalledWith(expectedRequest);
 
             const items = getItems();
             expect(items.length).toBe(DEFAULT_MAIL_PAGE_SIZE);

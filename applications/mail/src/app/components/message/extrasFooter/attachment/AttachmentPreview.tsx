@@ -10,6 +10,7 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 
 import { useDownload, usePreview } from '../../../../hooks/attachments/useDownload';
+import AttachmentPreviewSaveToDriveButton from './AttachmentPreviewSaveToDriveButton';
 
 export interface AttachmentPreviewControls {
     preview: (attachment: Attachment) => void;
@@ -25,10 +26,12 @@ interface Props {
     message: MessageStateWithData;
     onDownload: (attachment: Attachment, verificationStatus: MAIL_VERIFICATION_STATUS) => void;
     outsideKey?: OutsideKey;
+    /** Shows Save to Drive in the viewer's top bar. */
+    onSaveToDrive?: (attachment: Attachment) => Promise<void>;
 }
 
 const AttachmentPreview = (
-    { attachments, message, onDownload, outsideKey }: Props,
+    { attachments, message, onDownload, outsideKey, onSaveToDrive }: Props,
     ref: Ref<AttachmentPreviewControls | undefined>
 ) => {
     const { handlePreview: preview, confirmDownloadModal: confirmPreviewModal } = usePreview();
@@ -82,6 +85,8 @@ const AttachmentPreview = (
 
     const current = attachments.findIndex((attachment) => attachment.ID === previewing.attachment.ID) + 1;
     const total = attachments.length;
+    // The original, not the previewed copy, whose type is blanked on a badly signed file or an SVG
+    const originalAttachment = attachments[current - 1];
 
     const handleNext = () => handlePreview(attachments[current]);
     const handlePrevious = () => handlePreview(attachments[current - 2]);
@@ -103,6 +108,14 @@ const AttachmentPreview = (
                 onClose={handleClose}
                 onDownload={handleDownload}
                 downloadFeedback
+                additionalAction={
+                    onSaveToDrive && originalAttachment ? (
+                        <AttachmentPreviewSaveToDriveButton
+                            attachment={originalAttachment}
+                            onSaveToDrive={onSaveToDrive}
+                        />
+                    ) : undefined
+                }
                 ref={rootRef}
                 navigationControls={
                     <NavigationControl

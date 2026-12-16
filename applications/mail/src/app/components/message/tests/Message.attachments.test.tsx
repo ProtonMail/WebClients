@@ -25,11 +25,18 @@ import {
 } from '../../../helpers/tests/crypto';
 import { clearAll } from '../../../helpers/tests/helper';
 import { createEmbeddedImage, createMessageImages, encryptMessage } from '../../../helpers/tests/message';
+import { useSaveAttachmentToDrive } from '../../../hooks/attachments/useSaveAttachmentToDrive';
 import { addressID, body, messageID, setup, subject } from './Message.test.helpers';
 
 vi.mock('../../../drive/MailDriveProvider', async () => {
     const actual = await vi.importActual<{ useMailDrive: typeof useMailDrive }>('../../../drive/MailDriveProvider');
     return { ...actual, useMailDrive: vi.fn(actual.useMailDrive) };
+});
+vi.mock('../../../hooks/attachments/useSaveAttachmentToDrive', async () => {
+    const actual = await vi.importActual<{ useSaveAttachmentToDrive: typeof useSaveAttachmentToDrive }>(
+        '../../../hooks/attachments/useSaveAttachmentToDrive'
+    );
+    return { ...actual, useSaveAttachmentToDrive: vi.fn(actual.useSaveAttachmentToDrive) };
 });
 
 const cid = 'cid';
@@ -156,6 +163,70 @@ describe('Message attachments', () => {
             for (const { Name } of Attachments) {
                 expect(screen.getByRole('button', { name: `Save ${Name} to Proton Drive` })).toBeInTheDocument();
             }
+        });
+
+        describe('in the full-screen preview', () => {
+            const stubSave = () => {
+                mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+                const onSaveToDrive = vi.fn(() => Promise.resolve());
+                vi.mocked(useSaveAttachmentToDrive).mockReturnValue({ onSaveToDrive, confirmSaveModal: null });
+                return onSaveToDrive;
+            };
+
+            const renderMessage = (attachments: typeof Attachments) => {
+                return setup({ data: { NumAttachments: attachments.length, Attachments: attachments } }, undefined, {
+                    preloadedState: {
+                        addressKeys: getAddressKeyCache(getCompleteAddress({ ID: addressID }), [fromKeys]),
+                    },
+                });
+            };
+
+            afterEach(() => {
+                vi.mocked(useSaveAttachmentToDrive).mockReset();
+            });
+
+            it('the viewer offers Save to Drive while the file loads, and clicking it saves the shown attachment', async () => {
+                window.URL.createObjectURL = vi.fn();
+                const onSaveToDrive = stubSave();
+                await renderMessage(Attachments);
+
+                fireEvent.click(screen.getByTestId(`attachment-item:${attachment3.Name}--primary-action`));
+
+                const preview = screen.getByTestId('file-preview');
+                expect(preview.querySelector('.file-preview-image')).toBeNull();
+                fireEvent.click(within(preview).getByRole('button', { name: 'Save to Proton Drive' }));
+
+                expect(onSaveToDrive).toHaveBeenCalledWith(expect.objectContaining({ ID: attachment3.ID }));
+
+                // wait for preview to finish loading to ensure there's no pending operations using the CryptoProxy
+                await waitFor(() => expect(preview.querySelector('.file-preview-image')).toBeVisible());
+            });
+
+            it('an SVG shown as no preview saves with its own file type', async () => {
+                window.URL.createObjectURL = vi.fn();
+                const onSaveToDrive = stubSave();
+                const svg = {
+                    ...attachment3,
+                    ID: 'id4',
+                    Name: 'drawing.svg',
+                    MIMEType: 'image/svg+xml',
+                    nameSplitStart: 'drawing',
+                    nameSplitEnd: '.svg',
+                };
+                await renderMessage([attachment3, svg]);
+
+                fireEvent.click(screen.getByTestId(`attachment-item:${attachment3.Name}--primary-action`));
+                const preview = screen.getByTestId('file-preview');
+                await waitFor(() => expect(preview.querySelector('.file-preview-image')).toBeVisible());
+
+                fireEvent.click(within(preview).getByTestId('file-preview:navigation:next'));
+                await within(preview).findByTestId('file-preview:unsupported-preview-text');
+                fireEvent.click(within(preview).getByRole('button', { name: 'Save to Proton Drive' }));
+
+                expect(onSaveToDrive).toHaveBeenCalledWith(
+                    expect.objectContaining({ ID: svg.ID, Name: svg.Name, MIMEType: 'image/svg+xml' })
+                );
+            });
         });
     });
 });
