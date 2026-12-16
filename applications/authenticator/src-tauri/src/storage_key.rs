@@ -23,7 +23,9 @@ impl From<Error> for KeyringError {
     fn from(err: Error) -> Self {
         match err {
             Error::Ambiguous(_) => KeyringError::Ambiguous(err.to_string()),
-            Error::PlatformFailure(_) => KeyringError::PlatformFailure(err.to_string()),
+            Error::PlatformFailure(_) | Error::NoDefaultStore => {
+                KeyringError::PlatformFailure(err.to_string())
+            }
             Error::NoStorageAccess(_) => KeyringError::NoStorageAccess(err.to_string()),
             Error::NoEntry => KeyringError::NoEntry(err.to_string()),
             Error::BadEncoding(_) => KeyringError::BadEncoding(err.to_string()),
