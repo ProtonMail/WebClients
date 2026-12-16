@@ -347,16 +347,16 @@
         "Föreslå inte på denna webbplats"
       ],
       "Download for Linux": [
-        "Ladda ner för Linux"
+        "Ladda ned för Linux"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ],
       "Download this CSV template": [
-        "Ladda ner denna CSV-mall"
+        "Ladda ned denna CSV-mall"
       ],
       "Duplicate": [
         "Duplicera"
@@ -680,7 +680,7 @@
         "Försök igen"
       ],
       "Right click and download this CSV": [
-        "Högerklicka och ladda ner denna CSV"
+        "Högerklicka och ladda ned denna CSV"
       ],
       "Save": [
         "Spara"
@@ -1681,7 +1681,7 @@
         "Din PIN-kod togs bort av en annan ${ PASS_APP_NAME }-klient"
       ],
       "Failed to update members' access expiration.": [
-        "Det gick inte att uppdatera utgångsdatumet för medlemmars åtkomst."
+        "Misslyckades med att uppdatera utgången för medlemmarnas åtkomst."
       ]
     },
     "Error message": {
@@ -1801,7 +1801,7 @@
         "CSV..."
       ],
       "Download file": [
-        "Ladda ner fil"
+        "Ladda ned fil"
       ],
       "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
         "Skriv in ditt 1Password huvudlösenord, se till att ${ format1pux } är valt, och klicka på ${ exportData }."
@@ -2370,7 +2370,7 @@
         "Stäng inte denna flik"
       ],
       "Download pass-cli from ${ passCliLink }.": [
-        "Ladda ner pass-cli från ${ passCliLink }."
+        "Ladda ned pass-cli från ${ passCliLink }."
       ],
       "Drop file here to upload": [
         "Släpp fil här för att ladda upp"
@@ -3040,10 +3040,10 @@
         "Spara passkey"
       ],
       "Scan to download": [
-        "Skanna för att ladda ner"
+        "Skanna för att ladda ned"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Skanna för att ladda ner ${ PASS_APP_NAME } för iOS och Android"
+        "Skanna för att ladda ned ${ PASS_APP_NAME } för iOS och Android"
       ],
       "Secure links": [
         "Säkra länkar"
@@ -3529,19 +3529,19 @@
         "Din organisation kräver att du säkrar din åtkomst till ${ PASS_APP_NAME }"
       ],
       "A technical user could still extract them from their device, so change passwords when you remove access.": [
-        "En teknisk användare kunde fortfarande extrahera dem från deras enhet, så byt lösenord när du tar bort tillgången."
+        "En teknisk användare skulle fortfarande kunna extrahera dem från sin enhet, så byt lösenord när du tar bort åtkomst."
       ],
       "Members' access expiration updated": [
-        "Utgångsdatum för medlemmars åtkomst har uppdaterats"
+        "Utgången för medlemmarnas åtkomst uppdaterad"
       ],
       "Some members have an access expiration": [
-        "Vissa medlemmar har ett utgångsdatum för sin åtkomst"
+        "Vissa medlemmar har åtkomst som löper ut"
       ],
       "This only applies to viewers, editors and admins can always see passwords.": [
-        "Detta gäller bara läsare, redaktörer och administratörer kan alltid se lösenord"
+        "Detta tillämpas bara på läsare. Redaktörer och administratörer kan alltid se lösenord."
       ],
       "Viewers can still autofill. They can't however see or copy passwords.": [
-        "Läsare kan fortfarande fylla i automatiskt. De kan inte se eller kopiera lösenord."
+        "Läsare kan fortfarande fylla i automatiskt. De kan dock inte se eller kopiera lösenord."
       ]
     },
     "Keyboard key": {
@@ -3961,7 +3961,7 @@
         "Påminn mig inte igen"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Driver License": [
         "Körkort"
@@ -4979,13 +4979,13 @@
         "Vill du ta bort alla filer?"
       ],
       "Download": [
-        "Ladda ner"
+        "Ladda ned"
       ],
       "Download \"${ filename }\"": [
-        "Ladda ner “${ filename }“"
+        "Ladda ned “${ filename }“"
       ],
       "Download file": [
-        "Ladda ner fil"
+        "Ladda ned fil"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
         "På grund av en begränsning på Firefox måste ${ PASS_APP_NAME } öppnas igen i ett nytt fönster innan du kan ladda upp filer."
@@ -5003,7 +5003,7 @@
         "Filbilagor"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Om detta är aktiverat kommer alla dina filer att laddas ner när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
+        "Om detta är aktiverat kommer alla dina filer att laddas ned när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
       ],
       "If your data contains file attachments, they will not be imported.": [
         "Om dina data innehåller filbilagor kommer de inte att importeras."
@@ -5021,7 +5021,7 @@
         "Öppna nytt fönster för att ladda upp filer"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Ha tålamod medan dina filer laddas ner."
+        "Ha tålamod medan dina filer laddas ned."
       ],
       "Remove all files": [
         "Ta bort alla filer"
