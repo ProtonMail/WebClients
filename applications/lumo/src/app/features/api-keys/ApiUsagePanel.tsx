@@ -11,6 +11,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useDebugApiOrganizationMemberView, useDebugApiOrganizationView } from '../../services/apiUsageDebugStore';
+import { isNativeMobileApp } from '../../util/userAgent';
 import { ApiUsageDashboard } from './ApiUsageDashboard';
 import { canSeeBalance } from './apiKeysHelpers';
 import { useCanBuyLumoCredits } from './useCanBuyLumoCredits';
@@ -43,6 +44,8 @@ export const ApiUsagePanel = () => {
     const debugOrganizationMemberView = useDebugApiOrganizationMemberView();
     const effectiveOrgAdmin = isOrgAdmin || debugOrganizationView;
     const isOrgMember = debugOrganizationMemberView || (!effectiveOrgAdmin && userIsMember);
+    // Store rules forbid the native apps from offering web purchases.
+    const isWebPurchaseEnabled = !isNativeMobileApp();
 
     // Until the member loads, whether the user pays (and may read the balance) is unknown.
     if (memberLoading) {
@@ -54,11 +57,14 @@ export const ApiUsagePanel = () => {
             isOrgAdmin={effectiveOrgAdmin}
             showBalance={canSeeBalance(isOrgMember, member)}
             canManageBalance={
-                user.canPay && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER && entitlements.hasLumoCredits
+                isWebPurchaseEnabled &&
+                user.canPay &&
+                member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER &&
+                entitlements.hasLumoCredits
             }
             canChargeAutoTopUp={canChargeAutoTopUp(paymentMethods)}
             showAutoTopUp={showAutoTopUp}
-            canTopUp={canTopUp}
+            canTopUp={isWebPurchaseEnabled && canTopUp}
             isChatBilled={entitlements.isLumoApiB2B}
         />
     );

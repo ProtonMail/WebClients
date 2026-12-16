@@ -664,7 +664,7 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
             fixedCycle: true,
             disablePlanSelection: true,
         });
-    const showApiCreditsLink = canManageBilling && apiKeyManagement && entitlements.hasLumoApi;
+    const showApiCreditsLink = canManageBilling && apiKeyManagement && entitlements.hasLumoApi && !isNativeMobileApp();
     const businessPlan =
         entitlements.isB2B && !isBusinessLoading
             ? ({

@@ -11,6 +11,7 @@ import { MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useIsGuest } from '../../providers/IsGuestProvider';
+import { isNativeMobileApp } from '../../util/userAgent';
 import { ApiDocsPage } from './ApiDocsPage';
 import { fetchApiModels } from './apiModels';
 import { LUMO_CODE_INSTALL_COMMAND_UNIX, LUMO_CODE_INSTALL_COMMAND_WINDOWS } from './lumoApiDocs.config';
@@ -20,6 +21,7 @@ vi.mock('@proton/account/member/hook');
 vi.mock('../../hooks/useLumoFlags');
 vi.mock('../../hooks/useLumoPlan');
 vi.mock('../../providers/IsGuestProvider');
+vi.mock('../../util/userAgent', () => ({ isNativeMobileApp: vi.fn() }));
 vi.mock('../../services/apiUsageDebugStore', () => ({
     useDebugApiAccessDenied: () => false,
     useDebugApiOrganizationMemberView: () => false,
@@ -56,6 +58,7 @@ const renderTab = (
         canShowTalkToAdminLumoUpsell = false,
         isEntitlementsLoading = false,
         memberSubscriber = MEMBER_SUBSCRIBER.PAYER,
+        isNativeApp = false,
     }: {
         isGuest?: boolean;
         hasLumoApi?: boolean;
@@ -64,8 +67,10 @@ const renderTab = (
         canShowTalkToAdminLumoUpsell?: boolean;
         isEntitlementsLoading?: boolean;
         memberSubscriber?: MEMBER_SUBSCRIBER;
+        isNativeApp?: boolean;
     }
 ) => {
+    (isNativeMobileApp as Mock).mockReturnValue(isNativeApp);
     (useMember as Mock).mockReturnValue([{ Subscriber: memberSubscriber }, false]);
     (useLumoFlags as Mock).mockReturnValue({ apiKeyManagement: true });
     (useIsGuest as Mock).mockReturnValue(isGuest);
@@ -248,6 +253,15 @@ describe('ApiDocsPage access', () => {
         renderTab('', { hasLumoApi: true, isOrgAdmin: true });
 
         expect(screen.getByRole('button', { name: 'Manage balance' })).toBeVisible();
+    });
+
+    it('does not ask the administrator who pays to add credits inside the native mobile app', () => {
+        renderTab('', { hasLumoApi: true, isOrgAdmin: true, isNativeApp: true });
+
+        expect(screen.getByRole('button', { name: 'View usage' })).toBeVisible();
+        expect(screen.getByText('Check your balance')).toBeVisible();
+        expect(screen.queryByRole('button', { name: 'Manage balance' })).not.toBeInTheDocument();
+        expect(screen.queryByText(/add credits/i)).not.toBeInTheDocument();
     });
 
     it('points an administrator who does not pay to their usage, not to the balance', () => {

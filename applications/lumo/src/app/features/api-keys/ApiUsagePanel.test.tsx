@@ -12,6 +12,7 @@ import { formatUser } from '@proton/shared/lib/user/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useLumoPlan } from '../../hooks/useLumoPlan';
+import { isNativeMobileApp } from '../../util/userAgent';
 import { ApiUsageDashboard } from './ApiUsageDashboard';
 import { ApiUsagePanel } from './ApiUsagePanel';
 import { useCanBuyLumoCredits } from './useCanBuyLumoCredits';
@@ -24,6 +25,7 @@ vi.mock('../../hooks/useLumoPlan');
 vi.mock('@proton/unleash/useFlag');
 vi.mock('./ApiUsageDashboard', () => ({ ApiUsageDashboard: vi.fn(() => null) }));
 vi.mock('./useCanBuyLumoCredits');
+vi.mock('../../util/userAgent');
 
 const card = { Type: PAYMENT_METHOD_TYPES.CHARGEBEE_CARD, Autopay: Autopay.ENABLE, IsDefault: true };
 
@@ -36,6 +38,7 @@ const renderedProps = ({
     hasLumoCredits = true,
     isLumoApiB2B = false,
     memberLoading = false,
+    isNativeApp = false,
 }: {
     Role?: USER_ROLES;
     member?: { Subscriber?: MEMBER_SUBSCRIBER };
@@ -45,7 +48,9 @@ const renderedProps = ({
     hasLumoCredits?: boolean;
     isLumoApiB2B?: boolean;
     memberLoading?: boolean;
+    isNativeApp?: boolean;
 } = {}) => {
+    (isNativeMobileApp as Mock).mockReturnValue(isNativeApp);
     (useEntitlementChecksForOrgAndUser as Mock).mockReturnValue([{ hasLumoCredits, isLumoApiB2B }, false]);
     (useCanBuyLumoCredits as Mock).mockReturnValue(canBuyLumoCredits);
     (useFlag as Mock).mockImplementation((name: string) => name === 'LumoAllowAutomaticCreditTopUps' && autoTopUpFlag);
@@ -76,6 +81,10 @@ describe('ApiUsagePanel', () => {
 
     it.each([true, false])('lets the dashboard top up when the Lumo credits buyer check is %p', (canBuyLumoCredits) => {
         expect(renderedProps({ canBuyLumoCredits }).canTopUp).toBe(canBuyLumoCredits);
+    });
+
+    it('does not let the user top up or manage the balance inside the native mobile app', () => {
+        expect(renderedProps({ isNativeApp: true })).toMatchObject({ canTopUp: false, canManageBalance: false });
     });
 
     it('does not let a non-paying member manage the balance', () => {

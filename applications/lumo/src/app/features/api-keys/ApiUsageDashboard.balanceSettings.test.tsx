@@ -340,6 +340,29 @@ describe('ApiUsageDashboard balance settings', () => {
         expect(settingsRow()).toHaveTextContent('Automatic top-up off');
     });
 
+    it('does not pitch the automatic top-up to a user who cannot turn it on', async () => {
+        setup({ canManageBalance: false });
+        await waitFor(() => expect(settingsRow()).toHaveTextContent('Automatic top-up off'));
+
+        expect(settingsRow()).not.toHaveTextContent('Keep API requests running when your balance gets low.');
+    });
+
+    it('pitches the automatic top-up to a user who can turn it on', async () => {
+        setup();
+
+        await waitFor(() =>
+            expect(settingsRow()).toHaveTextContent('Keep API requests running when your balance gets low.')
+        );
+    });
+
+    it('shows an enabled automatic top-up to a user who cannot manage the balance', async () => {
+        setup({ credits: autoTopUpOn, canManageBalance: false });
+
+        await waitFor(() =>
+            expect(settingsRow()).toHaveTextContent('Adding 50 credits when your balance reaches 20 credits')
+        );
+    });
+
     it('warns when the automatic top-up cannot be charged', async () => {
         setup({ canChargeAutoTopUp: false });
         await waitForBalance();
@@ -386,6 +409,18 @@ describe('ApiUsageDashboard balance settings', () => {
         );
         expect(settingsRow()).toHaveTextContent('Automatic top-up paused');
     });
+
+    it.each([
+        ['failed', 'Failed' as const, 'Automatic top-up failed. The last payment did not go through.'],
+        ['paused', 'Paused' as const, 'Automatic top-up paused. The last payment did not go through.'],
+    ])(
+        'does not ask someone who cannot manage the balance to update the payment method (%s)',
+        async (_, Status, message) => {
+            setup({ credits: { ...autoTopUpOn, Status, Reason: 'PaymentFailed' }, canManageBalance: false });
+
+            await waitFor(() => expect(statusBanner()?.textContent?.replace(/\s+/g, ' ')).toBe(message));
+        }
+    );
 
     it('does not show a failed automatic top-up as enabled', async () => {
         setup({ credits: failedAutoTopUp() });
