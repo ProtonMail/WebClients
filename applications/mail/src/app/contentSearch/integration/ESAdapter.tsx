@@ -178,6 +178,11 @@ export class ESAdapter implements FunctionsV2 {
         this.searchAdapter.leaveSearch();
     }
 
+    /** The element list shows `page` (0-based) of `pageSize` results: their highlights load first. */
+    showPage(page: number, pageSize: number) {
+        this.searchAdapter.showPage(page, pageSize);
+    }
+
     updateESCallbacks(esCallbacks: ESCallbacks<ESBaseMessage, NormalizedSearchParams, ESMessageContent>) {
         this.esCallbacks = esCallbacks;
         this.searchAdapter.esCallbacks = esCallbacks;
