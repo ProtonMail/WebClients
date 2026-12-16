@@ -17,6 +17,7 @@ import { useInitializeApplication } from './useInitializeApplication'
 import { useCoreEventSubscription } from '~/drive-sdk/core-event-subscriber'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { HOMEPAGE_PATHS, HOMEPAGE_RECENTS_PATH } from '../__utils/homepage-paths'
+import { useHomepageChrome } from '../__utils/homepageChrome'
 import { PrivateBootScreen } from '../(document)/doc2/__components/BootScreen'
 import { EngineFallbackBoundary } from '../(document)/doc2/__components/EngineFallbackBoundary'
 
@@ -98,12 +99,14 @@ export function AppRoutes() {
 export function DocumentEnginePage() {
   const { search } = useLocation()
   const choice = useEngine({ search })
+  // The lean bootstrap's stubs: v0 doesn't run on it, whatever the flag, override or fallback pin say
+  const isLean = Boolean(useHomepageChrome())
 
-  if (!choice) {
+  if (!choice && !isLean) {
     return <PrivateBootScreen />
   }
 
-  if (choice.engine === 'v1') {
+  if (isLean || choice?.engine === 'v1') {
     return (
       <EngineFallbackBoundary visibility="private">
         <Suspense fallback={<PrivateBootScreen />}>

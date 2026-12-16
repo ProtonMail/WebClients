@@ -2,13 +2,26 @@ import { render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
+import { type HomepageChrome, HomepageChromeProvider } from '../../../__utils/homepageChrome'
 import { DocumentShell } from './DocumentShell'
 
-// The shell's parts need the whole app around them; this test only checks where the header goes
+// The shell's parts need the whole app around them; this test only checks where the header, banners and drawer go
 vi.mock('@proton/components/containers/app/PrivateAppContainer', () => ({
-  default: ({ header, children }: { header: ReactNode; children: ReactNode }) => (
+  default: ({
+    top,
+    header,
+    drawerApp,
+    children,
+  }: {
+    top: ReactNode
+    header: ReactNode
+    drawerApp: ReactNode
+    children: ReactNode
+  }) => (
     <>
+      {top}
       <header data-testid="shell-header">{header}</header>
+      {drawerApp}
       {children}
     </>
   ),
@@ -16,8 +29,8 @@ vi.mock('@proton/components/containers/app/PrivateAppContainer', () => ({
 vi.mock('@proton/components/containers/layout/PrivateMainArea', () => ({
   default: ({ children }: { children: ReactNode }) => children,
 }))
-vi.mock('@proton/components/containers/topBanners/TopBanners', () => ({ default: () => null }))
-vi.mock('@proton/components/components/drawer/DrawerApp', () => ({ default: () => null }))
+vi.mock('@proton/components/containers/topBanners/TopBanners', () => ({ default: () => <div>Proton banners</div> }))
+vi.mock('@proton/components/components/drawer/DrawerApp', () => ({ default: () => <div>Proton drawer</div> }))
 
 describe('DocumentShell', () => {
   afterEach(() => {
@@ -72,6 +85,34 @@ describe('DocumentShell', () => {
     render(<DocumentShell header="Header">Content</DocumentShell>)
 
     expect(screen.getByTestId('shell-header')).toBeEmptyDOMElement()
+    expect(screen.getByText('Content')).toBeInTheDocument()
+  })
+
+  test("has Proton's top banners and drawer, which read the bootstrap's store", () => {
+    render(<DocumentShell header="Header">Content</DocumentShell>)
+
+    expect(screen.getByText('Proton banners')).toBeInTheDocument()
+    expect(screen.getByText('Proton drawer')).toBeInTheDocument()
+  })
+
+  test("on the lean bootstrap, has its chrome's top banners and drawer instead", () => {
+    const chrome: HomepageChrome = {
+      topBanners: () => <div>Lean banners</div>,
+      appsDropdown: () => null,
+      userDropdown: () => null,
+      headerActions: () => null,
+      drawerApp: () => <div>Lean drawer</div>,
+    }
+    render(
+      <HomepageChromeProvider chrome={chrome}>
+        <DocumentShell header="Header">Content</DocumentShell>
+      </HomepageChromeProvider>,
+    )
+
+    expect(screen.getByText('Lean banners')).toBeInTheDocument()
+    expect(screen.getByText('Lean drawer')).toBeInTheDocument()
+    expect(screen.queryByText('Proton banners')).not.toBeInTheDocument()
+    expect(screen.queryByText('Proton drawer')).not.toBeInTheDocument()
     expect(screen.getByText('Content')).toBeInTheDocument()
   })
 })
