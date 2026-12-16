@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 
+import { PAYMENTS_API_ERROR_CODES } from './api-error-codes';
 import type { SubscriptionEstimation } from './subscription/interface';
 
 /**
@@ -95,3 +96,6 @@ export const getIsPurchaseRefused = (error: unknown): boolean => {
     const { status, code } = getApiError(error);
     return status === HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY && code === API_CUSTOM_ERROR_CODES.INVALID_REQUIREMENT;
 };
+
+export const getIsTrialRefused = (error: unknown): boolean =>
+    getApiError(error).code === PAYMENTS_API_ERROR_CODES.NOT_ELIGIBLE_FOR_TRIAL;
