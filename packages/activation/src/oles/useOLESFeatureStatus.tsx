@@ -4,9 +4,8 @@ import { useUser } from '@proton/account/user/hooks';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { ImportProvider } from '../interface';
 import { isOrganizationOLESEligible, isUserOLESEligible } from './eligibility';
-import { type SupportedProvider, isProviderSupported } from './providers';
+import { isProviderSupported } from './providers';
 
 const useOLESFeatureStatus = () => {
     const [user, userLoading] = useUser();
@@ -14,7 +13,6 @@ const useOLESFeatureStatus = () => {
     const [entitlements, entitlementsLoading] = useEntitlementChecksForOrgAndUser();
     const [{ permissions }, permissionsLoading] = useUserPermissions();
     const clientFlag: boolean = useFlag('OrganizationLevelEasySwitch');
-    const microsoftFlag: boolean = useFlag('Oles365');
 
     const featureSupported = isOrganizationOLESEligible({ organization, entitlements });
     const creatingEnabled = featureSupported && Boolean(clientFlag);
@@ -26,23 +24,11 @@ const useOLESFeatureStatus = () => {
     });
     const loading = userLoading || organizationLoading || entitlementsLoading || permissionsLoading;
 
-    const isProviderEnabled = (provider: string | ImportProvider): provider is SupportedProvider => {
-        if (!isProviderSupported(provider)) {
-            return false;
-        }
-
-        if (provider === ImportProvider.OUTLOOK) {
-            return microsoftFlag;
-        }
-
-        return true;
-    };
-
     return {
         featureSupported,
         creatingEnabled,
         allowedForUser,
-        isProviderEnabled,
+        isProviderEnabled: isProviderSupported,
         loading,
     } as const;
 };

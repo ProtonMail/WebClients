@@ -148,7 +148,6 @@ export enum CommonFeatureFlag {
     NewScheduleOption = 'NewScheduleOption',
     NgcUplift = 'NgcUplift',
     NgcUpliftDrive = 'NgcUpliftDrive',
-    Oles365 = 'Oles365',
     OrganizationLevelEasySwitch = 'OrganizationLevelEasySwitch',
     PassNewOnboarding = 'PassNewOnboarding',
     PassSimpleLoginLifetimeOffer = 'PassSimpleLoginLifetimeOffer',
