@@ -1,6 +1,14 @@
 import { ConnectionStateInfo } from '@proton-meet/proton-meet-core';
 import { configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
-import { ConnectionQuality, ConnectionState, EngineEvent, Room, Track, VideoQuality } from 'livekit-client';
+import {
+    ConnectionQuality,
+    ConnectionState,
+    EngineEvent,
+    Participant,
+    Room,
+    Track,
+    VideoQuality,
+} from 'livekit-client';
 import { EventEmitter } from 'node:events';
 
 import { addChatMessages } from '@proton/meet/store/slices/chatAndReactionsSlice';
@@ -537,6 +545,29 @@ describe('meetEventSim.cpuLoad', () => {
             publishedLayers: [],
             backgroundModel: null,
         });
+    });
+});
+
+describe('meetEventSim.speaking', () => {
+    let cleanup: () => void;
+
+    afterEach(() => {
+        cleanup?.();
+    });
+
+    it('makes the local participant speak at the given level, and stop at level 0', () => {
+        const localRoomParticipant = new Participant('PA_local', LOCAL_IDENTITY);
+        cleanup = init({ room: { localParticipant: localRoomParticipant } as unknown as Room });
+
+        window.meetEventSim?.speaking(0.5);
+
+        expect(localRoomParticipant.audioLevel).toBe(0.5);
+        expect(localRoomParticipant.isSpeaking).toBe(true);
+
+        window.meetEventSim?.speaking(0);
+
+        expect(localRoomParticipant.audioLevel).toBe(0);
+        expect(localRoomParticipant.isSpeaking).toBe(false);
     });
 });
 

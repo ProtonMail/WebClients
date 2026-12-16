@@ -1,0 +1,64 @@
+@use '~@proton/styles/scss/lib/easing' as *;
+
+@property --speaking-pulse {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --speaking-pulse-depth {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
+.speaking-indicator-bars {
+	> * {
+		--speaking-bar-max-height: calc(var(--speaking-indicator-size) * 7 / 24);
+
+		inline-size: var(--speaking-bar-width);
+		block-size: calc(
+			var(--speaking-bar-width) + (var(--speaking-bar-max-height) - var(--speaking-bar-width)) * var(--speaking-level)
+		);
+		background-color: currentcolor;
+		transform: scaleY(calc(1 - 0.375 * var(--speaking-pulse) * var(--speaking-pulse-depth)));
+
+		// stylelint-disable-next-line custom-property-no-missing-var-function -- names a registered property to transition
+		transition-property: block-size, --speaking-pulse-depth;
+		transition-duration: 200ms;
+		transition-timing-function: easing(ease-in);
+		animation: speaking-bar-pulse 400ms easing(ease-in-out) infinite paused;
+	}
+
+	> :nth-child(2) {
+		--speaking-bar-max-height: calc(var(--speaking-indicator-size) / 2);
+
+		animation-delay: -100ms;
+	}
+
+	> :nth-child(3) {
+		--speaking-bar-max-height: calc(var(--speaking-indicator-size) / 3);
+
+		animation-delay: -200ms;
+	}
+}
+
+// The pulse fades in and out with --speaking-pulse-depth, so the bars never jump when it starts or stops.
+.speaking-indicator--speaking .speaking-indicator-bars > * {
+	--speaking-pulse-depth: 1;
+
+	transition-duration: var(--transition-duration);
+	transition-timing-function: easing(ease-out);
+	animation-play-state: running;
+}
+
+@keyframes speaking-bar-pulse {
+	0%,
+	100% {
+		--speaking-pulse: 0;
+	}
+
+	50% {
+		--speaking-pulse: 1;
+	}
+}

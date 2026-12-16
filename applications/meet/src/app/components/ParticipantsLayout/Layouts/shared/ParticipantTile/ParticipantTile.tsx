@@ -269,7 +269,6 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                     <SpeakingIndicator
                         size={INDICATOR_SIZE_BY_SIZE[viewSize]}
                         participant={participant}
-                        indicatorSize={(2 / 3) * INDICATOR_SIZE_BY_SIZE[viewSize]}
                         stopped={!isSpeaking}
                         opacity
                     />

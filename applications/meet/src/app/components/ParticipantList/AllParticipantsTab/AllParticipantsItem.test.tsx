@@ -36,8 +36,8 @@ const renderItem = (participant: Participant) => {
     );
 };
 
-// The indicator is aria-hidden, so there is no role or name to query: the bars and the idle dots differ only in markup.
-const isShowingSpeakingBars = (container: HTMLElement) => container.querySelector('.sound-wave') !== null;
+const isShowingSpeakingBars = (container: HTMLElement) =>
+    container.querySelector('.speaking-indicator--speaking') !== null;
 
 describe('AllParticipantsItem speaking indicator', () => {
     beforeEach(() => {
