@@ -4,8 +4,16 @@
 .subscription-container {
 	background-color: var(--background-lowered);
 
+	:where(:root[data-ngc]) & {
+		background-color: var(--email-list-background-color);
+	}
+
 	.subscriptions-list-header {
 		background-color: var(--background-lowered);
+
+		:where(:root[data-ngc]) & {
+			background-color: var(--email-list-background-color);
+		}
 	}
 
 	.subscription-card {

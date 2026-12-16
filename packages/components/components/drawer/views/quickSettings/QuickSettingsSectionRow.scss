@@ -36,4 +36,29 @@
 			color: var(--link-active);
 		}
 	}
+
+	// only used by NGC
+	&-button {
+		padding-block: var(--space-1);
+		block-size: auto;
+		min-block-size: 0;
+		padding-inline: calc(var(--space-1) * 1.5);
+
+		&,
+		&:hover {
+			border-color: var(--interaction-weak-major-2);
+		}
+
+		/* stylelint-disable declaration-property-value-disallowed-list */
+		background-color: var(--interaction-ngc-secondary);
+
+		&:hover {
+			background-color: var(--interaction-ngc-secondary-hover);
+		}
+
+		&:active {
+			background-color: var(--interaction-ngc-secondary-active);
+		}
+		/* stylelint-enable declaration-property-value-disallowed-list */
+	}
 }

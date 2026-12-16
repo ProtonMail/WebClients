@@ -70,6 +70,11 @@ im.$media-expressions: $media-expressions;
 		margin-inline: -1em -0.5em;
 		margin-block-start: -0.5em;
 		border-radius: calc(var(--border-radius) * 1px);
+
+		:where(:root[data-ngc]) & {
+			border-radius: var(--border-radius-lg);
+		}
+
 		box-shadow: var(--shadow-lifted);
 		border: 1px solid var(--border-norm);
 		background: var(--background-norm);
@@ -103,6 +108,11 @@ im.$media-expressions: $media-expressions;
 		min-block-size: min(var(--min-height, 1em), var(--max-height-bounds));
 		overflow: auto;
 		border-radius: var(--border-radius-md);
+
+		:where(:root[data-ngc]) & {
+			border-radius: var(--border-radius-lg);
+		}
+
 		background-color: var(--background-norm);
 		background-image:
 			radial-gradient(farthest-side at 50% 0, var(--backdrop-norm), transparent),

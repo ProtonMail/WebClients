@@ -100,6 +100,7 @@
   --optional-bg-promotion-bw-button: var(--background-invert);
   --optional-text-promotion-bw-button: var(--text-invert);
 }
+
 :root[data-ngc],
 :root[data-ngc] .ui-standard {
   --interaction-norm-major-1: #6441e6;
@@ -119,6 +120,7 @@
   --border-weak: #e8eafc;
   --text-weak: #707070;
   --background-weak: #f6f7fe;
+  --field-norm: #e8eafc;
   --optional-navigation-current-item-background-color: var(--interaction-default-active);
   --optional-canvas-background: #f1f3fd;
   --optional-canvas-padding: calc(var(--space-1) * 2.5);
@@ -128,7 +130,9 @@
   --optional-email-list-background-color: #f9fafe;
   --optional-email-item-read-icon-background-color: #e8eafc;
   --optional-drawerappsection-background-color: rgb(197 201 248 / 0.1);
+  --optional-field-background-color: #f6f7fe;
 }
+
 :root[data-ngc] .navigation-link-header-group-control {
   --interaction-default: var(--interaction-weak);
 }

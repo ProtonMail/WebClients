@@ -3,6 +3,7 @@ import type { ElementType, ReactNode } from 'react';
 import type { PolymorphicPropsWithoutRef } from '@proton/react-polymorphic-types';
 import clsx from '@proton/utils/clsx';
 
+import './DashBoardCard.scss';
 interface DashboardCardOwnProps {
     rounded?: boolean | 'md' | 'lg' | 'xl';
 }

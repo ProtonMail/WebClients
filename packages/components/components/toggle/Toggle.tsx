@@ -5,6 +5,7 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import type { IconComponent } from '@proton/icons/component';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCross } from '@proton/icons/icons/IcCross';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 export interface ToggleProps extends DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> {
@@ -22,6 +23,7 @@ const Toggle = (
             onChange(event);
         }
     };
+    const isNGC = useIsNgc();
     const label = (Icon: IconComponent, condition: boolean) => {
         return (
             <span className="toggle-container-text" aria-hidden="true">
@@ -47,6 +49,7 @@ const Toggle = (
                     disabled && 'toggle-container--disabled',
                     checked && 'toggle-container--checked',
                     loading && 'toggle-container--loading',
+                    isNGC && 'toggle-container--ngc',
                 ])}
             >
                 <input

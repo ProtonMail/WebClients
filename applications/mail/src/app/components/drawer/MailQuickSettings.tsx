@@ -34,6 +34,7 @@ import useKeyTransparencyNotification from '@proton/components/hooks/useKeyTrans
 import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import useLoading from '@proton/hooks/useLoading';
 import type { IconComponent } from '@proton/icons/component';
+import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcColumnOne } from '@proton/icons/icons/IcColumnOne';
 import { IcColumnTwo } from '@proton/icons/icons/IcColumnTwo';
 import { IcDensityHigh } from '@proton/icons/icons/IcDensityHigh';
@@ -249,7 +250,7 @@ const MailQuickSettings = () => {
                     isNgc={isNgc}
                     action={
                         <SelectTwo
-                            unstyled
+                            unstyled={!isNgc}
                             originalPlacement="bottom-end"
                             value={defaultViewLayoutOption.value}
                             onValue={(value: VIEW_LAYOUT) => handleChangeViewLayout(value)}
@@ -260,6 +261,8 @@ const MailQuickSettings = () => {
                             disabled={isLoading('ViewLayout')}
                             loading={isLoading('ViewLayout')}
                             data-testid="mail-quick-settings:mailbox-layout-select"
+                            selectButtonClassName={clsx(isNgc && 'quickSettingsSectionRow-button')}
+                            caretIcon={isNgc ? <IcChevronDown /> : undefined}
                         >
                             {viewLayoutOptions.map((option) => {
                                 return (
@@ -286,7 +289,7 @@ const MailQuickSettings = () => {
                     isNgc={isNgc}
                     action={
                         <SelectTwo
-                            unstyled
+                            unstyled={!isNgc}
                             originalPlacement="bottom-end"
                             value={defaultDensityOption.value}
                             onValue={(value: number) => withLoadingDensity(handleChangeDensity(value))}
@@ -297,6 +300,8 @@ const MailQuickSettings = () => {
                             disabled={loadingDensity}
                             loading={loadingDensity}
                             data-testid="mail-quick-settings:mailbox-density-select"
+                            selectButtonClassName={clsx(isNgc && 'quickSettingsSectionRow-button')}
+                            caretIcon={isNgc ? <IcChevronDown /> : undefined}
                         >
                             {densityOptions.map((option) => {
                                 return (
@@ -323,7 +328,7 @@ const MailQuickSettings = () => {
                     isNgc={isNgc}
                     action={
                         <SelectTwo
-                            unstyled
+                            unstyled={!isNgc}
                             originalPlacement="bottom-end"
                             value={defaultComposerModeOption.value}
                             onValue={(value: number) => handleChangeComposerMode(value)}
@@ -334,6 +339,8 @@ const MailQuickSettings = () => {
                             disabled={isLoading('ComposerMode')}
                             loading={isLoading('ComposerMode')}
                             data-testid="mail-quick-settings:composer-size-select"
+                            selectButtonClassName={clsx(isNgc && 'quickSettingsSectionRow-button')}
+                            caretIcon={isNgc ? <IcChevronDown /> : undefined}
                         >
                             {composerSizeOptions.map((option) => {
                                 return (
