@@ -29,6 +29,7 @@ import { loadSharedWithMeAlbums } from '../../loaders/loadAlbums';
 import { useAlbumsStore } from '../../useAlbums.store';
 import { usePhotosStore } from '../../usePhotos.store';
 import { getCaptureDisplayDate } from '../../utils/getCaptureDisplayDate';
+import { getPreviewableNodeUids } from '../../utils/getPreviewableNodeUids';
 import PhotosRecoveryBanner from '../components/PhotosRecoveryBanner/PhotosRecoveryBanner';
 import { usePhotosSelection } from '../hooks/usePhotosSelection';
 import { subscribeToAlbumUploadEvents } from '../subscribeToAlbumUploadEvents';
@@ -52,6 +53,7 @@ export const PhotosLayout = () => {
         isAlbumsLoading,
         isPhotosLoading,
         handleSelectTag,
+        selectedTags,
     } = photosView;
 
     // TODO: Migrate volumeId/linkId — not yet derivable from the store alone
@@ -221,14 +223,20 @@ export const PhotosLayout = () => {
         if (!photoItem) {
             return;
         }
-        const previewableNodeUids =
-            currentPageType === AlbumsPageTypes.ALBUMSGALLERY ? albumPhotoTimelineUids : photosStore.photoTimelineUids;
+        const timelineUids =
+            currentPageType === AlbumsPageTypes.ALBUMSGALLERY ? albumPhotoTimelineUids : photoTimelineUids;
+        const previewableNodeUids = getPreviewableNodeUids(
+            timelineUids ?? [],
+            photosStore.photoItems,
+            selectedTags,
+            photoItem.nodeUid
+        );
 
         showPreviewModal({
             drive: getDriveForPhotos(),
             nodeUid: photoItem.nodeUid,
             canAskLumo: true,
-            previewableNodeUids: previewableNodeUids ? Array.from(previewableNodeUids.values()) : [],
+            previewableNodeUids,
             onNodeChange: (nodeUid: string) => setPreviewNodeUid(nodeUid),
             onClose: () => setPreviewNodeUid(undefined),
             photos: {
@@ -249,6 +257,8 @@ export const PhotosLayout = () => {
         });
     }, [
         albumPhotoTimelineUids,
+        photoTimelineUids,
+        selectedTags,
         canChangeAlbumCoverInPreview,
         currentPageType,
         onSelectCoverPreview,
