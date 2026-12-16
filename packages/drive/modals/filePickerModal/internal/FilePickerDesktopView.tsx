@@ -64,6 +64,10 @@ const LONG_DATE: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short',
 
 const isUnsupported = (row: FilePickerRow) => row.type !== NodeType.Folder && !row.isSelectable;
 
+// A folder that can't be selected  opens with a single click, with the hand cursor. One that can be selected would be selected
+// by a single click, and open with a double click like in the Drive explorer.
+const opensOnClick = (row: FilePickerRow | undefined) => row?.type === NodeType.Folder && !row.isSelectable;
+
 const NameCell = ({ row }: { row: FilePickerRow }) => {
     const isFolder = row.type === NodeType.Folder;
     // "Not supported": dimmed, no checkbox, the label stays readable.
@@ -141,7 +145,7 @@ const getCells = (getRow: (uid: string) => FilePickerRow | undefined, openFolder
             ),
         },
         {
-            // The chevron opens a folder in one click. It sits above the row's button, like the checkbox.
+            // The chevron opens a folder in one click, even one that can be picked. It sits above the row's button, like the checkbox.
             id: 'open',
             width: COLUMN_WIDTHS.chevron,
             cellProps: { className: 'justify-center relative z-up' },
@@ -201,23 +205,31 @@ const FileList = (props: FilePickerViewProps) => {
         latestSelection.current = { selectAllInFolder, clearFolderSelection };
     });
     // Runs the action on the row, if the explorer's uid is still listed.
-    const onRow = useCallback((action: (current: typeof latest.current, row: FilePickerRow) => void) => {
-        return (uid: string) => {
-            const row = latest.current.rowsByUid.get(uid);
-            if (row) {
-                action(latest.current, row);
-            }
-        };
-    }, []);
+    const onRow = useCallback(
+        (action: (current: typeof latest.current, row: FilePickerRow, event?: { type: string }) => void) => {
+            return (uid: string, event?: { type: string }) => {
+                const row = latest.current.rowsByUid.get(uid);
+                if (row) {
+                    action(latest.current, row, event);
+                }
+            };
+        },
+        []
+    );
     const handlers = useMemo(
         () => ({
             select: onRow((current, row) => current.selectItem(row)),
             toggle: onRow((current, row) => current.toggleItem(row)),
             range: onRow((current, row) => current.selectRange(row)),
-            // Double click and Enter: a folder opens, a file is picked alone.
-            open: onRow((current, row) =>
-                row.type === NodeType.Folder ? current.openFolder(row) : current.selectItem(row)
-            ),
+            // Double click and Enter: a folder opens, a file is picked alone. The double click of a folder that opens
+            // on click is skipped: its first click opened it, so it lands on a row of the opened folder.
+            open: onRow((current, row, event) => {
+                if (row.type !== NodeType.Folder) {
+                    current.selectItem(row);
+                } else if (!(opensOnClick(row) && event?.type === 'dblclick')) {
+                    current.openFolder(row);
+                }
+            }),
             // Only rendered rows load their thumbnail: the visible ones and a few around.
             render: onRow((current, row) => current.loadRowThumbnail(row)),
             openFolder: (row: FilePickerRow) => latest.current.openFolder(row),
@@ -263,11 +275,16 @@ const FileList = (props: FilePickerViewProps) => {
                 }}
                 events={{
                     onItemClick: (uid, event) => {
+                        const row = getRow(uid);
                         // A folder isn't picked, so a click must not focus it either: the table's :focus-within
                         // background would stay on it as if it were picked. Shift + click must not select the text
                         // between two rows.
-                        if (event.type === 'mousedown' && (getRow(uid)?.type === NodeType.Folder || event.shiftKey)) {
+                        if (event.type === 'mousedown' && (row?.type === NodeType.Folder || event.shiftKey)) {
                             event.preventDefault();
+                        }
+                        // The second click of a double click lands on the opened folder: only the first one opens.
+                        if (event.type === 'click' && row && opensOnClick(row) && event.detail <= 1) {
+                            handlers.openFolder(row);
                         }
                     },
                     onItemDoubleClick: handlers.open,
@@ -278,6 +295,7 @@ const FileList = (props: FilePickerViewProps) => {
                     // picks them (the selection decides what the limit allows) and the header counts them.
                     isSelectable: (uid) => Boolean(getRow(uid)?.isSelectable),
                     hasCheckbox: (uid) => Boolean(getRow(uid)?.isSelectable && !getRow(uid)?.isLimitReached),
+                    hasPointerCursor: (uid) => opensOnClick(getRow(uid)),
                     isDraggable: () => false,
                     hasContextMenu: () => false,
                 }}

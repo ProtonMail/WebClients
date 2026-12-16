@@ -135,23 +135,21 @@ describe('FilePickerModal', () => {
             ...files('report'),
         };
 
-        it('opens a folder with a double click, and picks a file with one', async () => {
+        it('opens a folder with a click, never picks it, and picks a file alone with a double click', async () => {
             await open(withFolder);
 
             await picker.openFolder('Documents');
 
             await driver.expect.visible(picker.row('inside.pdf'));
             await driver.expect.visible(picker.modal.getByRole('navigation', { name: 'Breadcrumb' }));
+            await driver.expect.count(picker.selectionToggle, 0);
 
-            await picker.openFolder('inside.pdf');
+            await picker.doubleClickRow('inside.pdf');
             await picker.verifySelectedCount(1);
         });
 
-        it('opens a folder with its chevron, and never picks a folder', async () => {
+        it('opens a folder with its chevron', async () => {
             await open(withFolder);
-
-            await picker.pickFile('Documents');
-            await driver.expect.count(picker.selectionToggle, 0);
 
             await picker.openFolderButton('Documents').click();
             await driver.expect.visible(picker.row('inside.pdf'));

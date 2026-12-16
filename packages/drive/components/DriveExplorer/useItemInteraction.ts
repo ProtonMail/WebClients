@@ -8,6 +8,11 @@ const TOUCH_DOUBLE_TAP_MS = 500;
 // mouse click in Chrome's touch emulation drifts a pixel or two.
 const TOUCH_MOVE_TOLERANCE_PX = 10;
 
+// The second click of a plain double click doesn't select: the first one did, and the item under the pointer may have
+// changed since, when a click opens a folder (the file picker). Modifier clicks keep toggling.
+const isRepeatClick = (event: React.MouseEvent) =>
+    event.detail > 1 && !event.shiftKey && !event.ctrlKey && !event.metaKey;
+
 interface UseItemInteractionParams {
     itemId: string;
     isSelected: boolean;
@@ -90,7 +95,7 @@ export const useItemInteraction = ({
                 mouseUpListenerRef.current = onMouseUp;
                 document.addEventListener('mouseup', onMouseUp, { once: true, capture: true });
             }
-            if (!isSelected || hasModifier) {
+            if ((!isSelected || hasModifier) && !isRepeatClick(event)) {
                 performSelection(event);
             }
 
@@ -111,7 +116,7 @@ export const useItemInteraction = ({
             // Shift and plain clicks are idempotent, a toggle is not.
             const wasToggledOnMouseDown = toggledOnMouseDownRef.current;
             toggledOnMouseDownRef.current = false;
-            if (!wasToggledOnMouseDown) {
+            if (!wasToggledOnMouseDown && !isRepeatClick(event)) {
                 performSelection(event);
             }
 

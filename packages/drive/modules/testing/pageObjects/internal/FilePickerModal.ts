@@ -101,7 +101,7 @@ export class FilePickerModal extends BaseModal {
 
     /**
      * Picks a file, or takes it off the picks: a click on the row, or a tap on its checkbox on a small screen. On
-     * both layouts, nothing happens for a file that can't be picked, and for a folder.
+     * both layouts, nothing happens for a file that can't be picked. Use `openFolder` for a folder.
      */
     async pickFile(name: string) {
         if (await this.isSmallScreen()) {
@@ -118,13 +118,18 @@ export class FilePickerModal extends BaseModal {
         }
     }
 
-    /** Opens a folder: a double click on the row, or a tap on a small screen. */
+    /** Opens a folder: a click on the row, or a tap on a small screen. */
     async openFolder(name: string) {
         if (await this.isSmallScreen()) {
             await this.row(name).getByRole('button').click();
         } else {
-            await this.driver.actions.doubleClick(this.activator(name));
+            await this.activator(name).click();
         }
+    }
+
+    /** Double clicks a row: opens a folder, or picks a file alone. Large screen only. */
+    async doubleClickRow(name: string) {
+        await this.driver.actions.doubleClick(this.activator(name));
     }
 
     /** Sorts by a field: its column header, or the sort menu on a small screen. */
