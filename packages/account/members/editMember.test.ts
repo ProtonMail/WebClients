@@ -40,6 +40,26 @@ const runEditMember = (memberDiff: { name?: string }) =>
         {} as ProtonThunkArguments
     );
 
+describe('editMember VPN access', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it('updates the VPN connections on the VPN business route', async () => {
+        await editMember({ member, memberDiff: { vpn: false }, memberKeyPacketPayload: null, api })(
+            dispatch as any,
+            vi.fn(),
+            {} as ProtonThunkArguments
+        );
+
+        expect(api).toHaveBeenCalledWith({
+            method: 'put',
+            url: 'vpn/v1/business/members/member-id/vpn',
+            data: { MaxVPN: 0 },
+        });
+    });
+});
+
 describe('editMember with edited roles', () => {
     beforeEach(() => {
         vi.clearAllMocks();

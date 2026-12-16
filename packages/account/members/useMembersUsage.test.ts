@@ -82,7 +82,7 @@ describe('useMembersUsage', () => {
         expect(api).toHaveBeenCalledWith(
             expect.objectContaining({
                 method: 'post',
-                url: 'vpn/v1/business/members/usage',
+                url: 'vpn/v2/business/members/usage',
                 data: { MemberIDs: ['a', 'b'] },
             })
         );

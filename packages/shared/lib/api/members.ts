@@ -86,7 +86,7 @@ export interface MembersUsageResponse {
 // VPN B2B only. Read-only POST (the request is keyed by the visible member IDs).
 export const queryMembersUsage = (memberIDs: string[]) => ({
     method: 'post',
-    url: 'vpn/v1/business/members/usage',
+    url: 'vpn/v2/business/members/usage',
     data: { MemberIDs: memberIDs },
 });
 
@@ -246,7 +246,7 @@ export const updateRolePasswordless = ({
 
 export const updateVPN = (memberID: string, MaxVPN: number) => ({
     method: 'put',
-    url: `core/v4/members/${memberID}/vpn`,
+    url: `vpn/v1/business/members/${memberID}/vpn`,
     data: { MaxVPN },
 });
 
