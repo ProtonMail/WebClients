@@ -1820,6 +1820,15 @@
       ],
       "Zoom out": [
         "缩小"
+      ],
+      "Connect your domain": [
+        "连接您的域名"
+      ],
+      "Create subdomain": [
+        "创建子域名"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
       ]
     },
     "action": {
@@ -4424,6 +4433,12 @@
       ],
       "Your emails come with you": [
         "您的邮件会随您一同迁移"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ]
     },
     "description": {
@@ -5642,6 +5657,30 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "无法保存到 ${ DRIVE_APP_NAME }"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "出错啦，请重新加载页面后重试。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "此附件无法保存到 ${ DRIVE_APP_NAME }。"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "我们无法从 ${ MAIL_APP_NAME } 获取该附件。"
+      ],
+      "We hit a snag while encrypting your file.": [
+        "加密您的文件时遇到问题。"
       ]
     },
     "error": {
@@ -9876,6 +9915,30 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "只需几步即可拥有清爽收件箱"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
+      ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ]
     },
     "info": {
@@ -11261,6 +11324,12 @@
       ],
       "Limited-time offer": [
         "限时优惠"
+      ],
+      "Domain name": [
+        "域名"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14381,6 +14450,12 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "your-organization": [
+        "your-organization"
+      ],
+      "yourdomain.com": [
+        "你的域名.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16179,6 +16254,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "您已成功取消订阅"
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "文件已安全保存到 ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }”已安全保存到 ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17503,6 +17584,21 @@
       ],
       "Your shorter address is now ready": [
         "您的较短地址现已准备就绪"
+      ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
+      ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ]
     },
     "Title header for keys table": {
@@ -18220,6 +18316,11 @@
       ],
       "Passcode:": [
         "密码："
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
       ]
     }
   }

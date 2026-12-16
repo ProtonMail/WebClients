@@ -1832,6 +1832,15 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -5715,6 +5724,18 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A sua pesquisa correspondeu a muitos resultados. Limite sua busca e tente novamente."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ocorreu um erro. Recarregue a página e tente novamente."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Este anexo não pode ser salvado no ${ DRIVE_APP_NAME }."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Não foi possível obter o anexo a partir do ${ MAIL_APP_NAME }."
       ]
     },
     "error": {
@@ -10093,6 +10114,12 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Você está a alguns cliques de distância de ter uma caixa de entrada organizada"
+      ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ]
     },
     "info": {
@@ -11489,6 +11516,12 @@
       ],
       "Scrollable content": [
         "Conteúdo deslizável"
+      ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14675,6 +14708,12 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "your-organization": [
+        "sua-organização"
+      ],
+      "yourdomain.com": [
+        "seudominio.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16543,6 +16582,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Você cancelou sua assinatura com sucesso."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }” salvado com segurança em ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17891,6 +17933,21 @@
       ],
       "Your shorter address is now ready": [
         "Seu endereço mais curto já está pronto"
+      ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Title header for keys table": {
@@ -18653,6 +18710,11 @@
       ],
       "Passcode:": [
         "Código de acesso:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }

@@ -1055,7 +1055,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next conversation": [
         "Conversa seguinte"
@@ -5592,6 +5592,18 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A sua pesquisa obteve muitas correspondências. Limite a pesquisa e tente novamente."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Não foi possível guardar no ${ DRIVE_APP_NAME }"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Este anexo não pode ser guardado no ${ DRIVE_APP_NAME }."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Não foi possível obter o anexo a partir do ${ MAIL_APP_NAME }."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Nós encontrámos um obstáculo ao encriptar o seu ficheiro."
       ]
     },
     "error": {
@@ -5982,27 +5994,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -11246,6 +11258,9 @@
       ],
       "Scrollable content": [
         "Conteúdo deslizável"
+      ],
+      "Domain name": [
+        "Nome do domínio"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11597,7 +11612,7 @@
         "O que é isto?"
       ],
       "You need to activate your calendar keys to add this event": [
-        "Tem de ativar as chaves do calendário para adicionar este evento."
+        "Tem de ativar as chaves do calendário para adicionar este evento.75\n"
       ],
       "You need to activate your calendar keys to answer this invitation": [
         "Tem de ativar as chaves do calendário para responder ao convite."
@@ -14366,6 +14381,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "yourdomain.com": [
+        "oseudomínio.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16539,7 +16557,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Attachments": [
         "Anexos"
@@ -17614,7 +17632,7 @@
         "Alterne automaticamente entre os seus temas preferidos para o dia e para a noite, em sincronia com os modos diurno e noturno do seu sistema."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"

@@ -8037,7 +8037,7 @@
         "archivos adjuntos"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos de 50 GB cada uno"
+        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos y 50 GB por archivo"
       ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Los filtros funcionan en todos los correos electrónicos, incluidos los entrantes o enviados. Cada filtro debe contener al menos un nombre, una condición y una acción."
@@ -8980,7 +8980,7 @@
         "Panel de selección"
       ],
       "Send an encrypted, password protected message to a ${ boldText } email address.": [
-        "Enviar un mensaje encriptado y protegido por contraseña a una dirección de correo electrónico que no es de ${ boldText }."
+        "Enviar un mensaje cifrado y protegido con contraseña a una dirección de correo electrónico ${ boldText }."
       ],
       "Send messages at just the right now": [
         "Envía mensajes en el momento justo"
@@ -11485,6 +11485,9 @@
       ],
       "Limited-time offer": [
         "Oferta por tiempo limitado"
+      ],
+      "Domain name": [
+        "Nombre del dominio"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14665,6 +14668,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "yourdomain.com": [
+        "tudominio.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16533,6 +16539,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "La suscripción ha sido cancelada."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Archivo grabado seguramente en ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "\"${ shownFileName }\" guardado seguramente en ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {

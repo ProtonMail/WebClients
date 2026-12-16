@@ -5612,6 +5612,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "一致する項目が多すぎるため、検索対象をより絞り込んでもう一度お試しください。"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "問題が発生しました。ページを再読み込みして、もう一度お試しください。"
       ]
     },
     "error": {
@@ -11204,6 +11207,9 @@
       ],
       "Scrollable content": [
         "スクロール可能なコンテンツ"
+      ],
+      "Domain name": [
+        "ドメイン名"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14257,6 +14263,9 @@
       ],
       "ZIP code": [
         "郵便番号"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16055,6 +16064,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "サブスクリプションが正常にキャンセルされました。"
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "ファイルを${ DRIVE_APP_NAME }に安全に保存しました"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "「${ shownFileName }」を${ DRIVE_APP_NAME }に安全に保存しました"
       ]
     },
     "Success notification": {
@@ -17376,6 +17391,9 @@
       ],
       "Your shorter address is now ready": [
         "短いアドレスの準備ができました"
+      ],
+      "Set up your email domain": [
+        "メールドメインの設定"
       ]
     },
     "Title header for keys table": {
