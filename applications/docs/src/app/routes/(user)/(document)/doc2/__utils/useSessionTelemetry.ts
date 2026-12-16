@@ -163,11 +163,22 @@ export function countUnreadableUpdate(
   metrics.docs_realtime_sdk_unreadable_updates_total.increment({ origin: snakeCase(origin), visibility })
 }
 
-/** Counts what changed from `previous` to `next`: a value it keeps counts nothing; without `previous`, all of it */
+/**
+ * Counts what changed from `previous` to `next`: a value it keeps counts nothing; without `previous`, all of it.
+ *
+ * A lost connection also says whether the page was hidden at that moment. The SDK reconnects in a background tab (until
+ * doc2 pauses it, `usePauseWhileAway`), where v0 waits for the tab to be visible: so v1 can count a loss for each drop
+ * of a tab left in the background or a device asleep, and the label tells those from the ones someone working sees. A
+ * device that wakes with the tab in front counts as visible.
+ */
 function countChanges(previous: SessionSnapshot | undefined, next: SessionSnapshot, visibility: SessionVisibility) {
   const { status, delivery, editing } = next
   if (status.name === 'reconnecting' && previous?.status.name !== 'reconnecting' && isCounted(status.condition)) {
-    metrics.docs_realtime_sdk_connection_losses_total.increment({ condition: snakeCase(status.condition), visibility })
+    metrics.docs_realtime_sdk_connection_losses_total.increment({
+      condition: snakeCase(status.condition),
+      visibility,
+      hidden: document.visibilityState === 'hidden' ? 'true' : 'false',
+    })
   }
   if (status.name === 'stopped' && previous?.status.name !== 'stopped' && isCounted(status.condition)) {
     metrics.docs_realtime_sdk_session_stops_total.increment({

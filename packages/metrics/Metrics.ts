@@ -35,7 +35,7 @@ import type { HttpsProtonMeDocsReadonlyModeDocumentsTotalV1SchemaJson } from './
 import type { HttpsProtonMeDocsRealtimeDisconnectErrorTotalV2SchemaJson } from './types/docs_realtime_disconnect_error_total_v2.schema';
 import type { HttpsProtonMeDocsRealtimeEditLatencyHistogramV1SchemaJson } from './types/docs_realtime_edit_latency_histogram_v1.schema';
 import type { HttpsProtonMeDocsRealtimeEditTimeToAckHistogramV1SchemaJson } from './types/docs_realtime_edit_time_to_ack_histogram_v1.schema';
-import type { HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson } from './types/docs_realtime_sdk_connection_losses_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV2SchemaJson } from './types/docs_realtime_sdk_connection_losses_total_v2.schema';
 import type { HttpsProtonMeDocsRealtimeSdkDeliveryTotalV1SchemaJson } from './types/docs_realtime_sdk_delivery_total_v1.schema';
 import type { HttpsProtonMeDocsRealtimeSdkEditingBlockedTotalV1SchemaJson } from './types/docs_realtime_sdk_editing_blocked_total_v1.schema';
 import type { HttpsProtonMeDocsRealtimeSdkLoadsTotalV1SchemaJson } from './types/docs_realtime_sdk_loads_total_v1.schema';
@@ -274,7 +274,7 @@ class Metrics extends MetricsBase {
 
     public docs_realtime_edit_time_to_ack_histogram: Histogram<HttpsProtonMeDocsRealtimeEditTimeToAckHistogramV1SchemaJson>;
 
-    public docs_realtime_sdk_connection_losses_total: Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson>;
+    public docs_realtime_sdk_connection_losses_total: Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV2SchemaJson>;
 
     public docs_realtime_sdk_delivery_total: Counter<HttpsProtonMeDocsRealtimeSdkDeliveryTotalV1SchemaJson>;
 
@@ -788,8 +788,8 @@ class Metrics extends MetricsBase {
             );
 
         this.docs_realtime_sdk_connection_losses_total =
-            new Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson>(
-                { name: 'docs_realtime_sdk_connection_losses_total', version: 1 },
+            new Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV2SchemaJson>(
+                { name: 'docs_realtime_sdk_connection_losses_total', version: 2 },
                 this.requestService
             );
 

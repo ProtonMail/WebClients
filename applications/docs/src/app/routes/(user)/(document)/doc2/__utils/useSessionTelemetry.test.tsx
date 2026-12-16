@@ -247,7 +247,10 @@ describe('useSessionTelemetry', () => {
       act(() => fake.setSnapshot({ delivery: 'failed' }))
 
       expect(counted()).toEqual([
-        ['docs_realtime_sdk_connection_losses_total', { condition: 'stale_base_commit', visibility: 'public' }],
+        [
+          'docs_realtime_sdk_connection_losses_total',
+          { condition: 'stale_base_commit', visibility: 'public', hidden: 'false' },
+        ],
         ['docs_realtime_sdk_delivery_total', { state: 'degraded', visibility: 'public' }],
         ['docs_realtime_sdk_session_stops_total', { condition: 'transient', retryable: 'true', visibility: 'public' }],
         ['docs_realtime_sdk_delivery_total', { state: 'failed', visibility: 'public' }],
@@ -268,6 +271,35 @@ describe('useSessionTelemetry', () => {
       act(() => fake.setSnapshot({ status: { ...reconnecting } }))
 
       expect(vi.mocked(metrics.docs_realtime_sdk_connection_losses_total.increment)).toHaveBeenCalledTimes(2)
+    })
+
+    test('a connection lost while the page is hidden counts as hidden', () => {
+      const { fake } = renderTelemetry()
+      const visibility = vi.spyOn(document, 'visibilityState', 'get')
+      const reconnecting = {
+        name: 'reconnecting',
+        condition: 'transient',
+        nextAttemptAt: 0,
+        budgetExpiresAt: 0,
+      } as const
+
+      visibility.mockReturnValue('hidden')
+      act(() => fake.setSnapshot({ status: reconnecting }))
+      act(() => fake.setSnapshot({ status: { name: 'connected' } }))
+      visibility.mockReturnValue('visible')
+      act(() => fake.setSnapshot({ status: { ...reconnecting } }))
+
+      expect(counted()).toEqual([
+        [
+          'docs_realtime_sdk_connection_losses_total',
+          { condition: 'transient', visibility: 'private', hidden: 'true' },
+        ],
+        [
+          'docs_realtime_sdk_connection_losses_total',
+          { condition: 'transient', visibility: 'private', hidden: 'false' },
+        ],
+      ])
+      visibility.mockRestore()
     })
 
     test('editing blocked counts size_locked and incomplete_base_state only, each time it starts', () => {
