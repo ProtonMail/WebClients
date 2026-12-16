@@ -285,4 +285,53 @@ describe('SearchWorker highlighting', () => {
 
         await expect(worker.highlightResults('s1', [{ id: 'm1', time: 1_700_000_000 }])).rejects.toThrow();
     });
+
+    describe('addToResultSet', () => {
+        const kindOf = async (searchId: string, id: string, time: number) => {
+            const [outcome] = await worker.highlightResults(searchId, [{ id, time }]);
+            return outcome.kind;
+        };
+
+        it('adds a message written after the search, so it highlights', async () => {
+            await write([makeMessage('m1', 'invoice one', '', undefined, 1_000)]);
+            await search('s1', 'invoice');
+
+            await write([makeMessage('m2', 'invoice two', '', undefined, 2_000)]);
+            expect(await kindOf('s1', 'm2', 2_000)).toBe('no-entry');
+
+            await worker.addToResultSet('s1', [{ id: 'm2', time: 2_000 }]);
+
+            expect(await kindOf('s1', 'm2', 2_000)).toBe('highlighted');
+            expect(await kindOf('s1', 'm1', 1_000)).toBe('highlighted');
+        });
+
+        it('keeps the set apart when a message of the same second is in the search already, and both highlight', async () => {
+            await write([makeMessage('m1', 'invoice one', '', undefined, 1_000)]);
+            await search('s1', 'invoice');
+
+            await write([makeMessage('m2', 'invoice two', '', undefined, 1_000)]);
+            await worker.addToResultSet('s1', [{ id: 'm2', time: 1_000 }]);
+
+            expect(await kindOf('s1', 'm2', 1_000)).toBe('highlighted');
+            expect(await kindOf('s1', 'm1', 1_000)).toBe('highlighted');
+        });
+
+        it('adds nothing for a message that does not match', async () => {
+            await write([makeMessage('m1', 'invoice one', '', undefined, 1_000)]);
+            await search('s1', 'invoice');
+
+            await write([makeMessage('m2', 'lunch', '', undefined, 2_000)]);
+            await worker.addToResultSet('s1', [{ id: 'm2', time: 2_000 }]);
+
+            expect(await kindOf('s1', 'm2', 2_000)).toBe('no-entry');
+        });
+
+        it('throws for a released search', async () => {
+            await write([makeMessage('m1', 'invoice one', '')]);
+            await search('s1', 'invoice');
+            worker.releaseSearch('s1');
+
+            await expect(worker.addToResultSet('s1', [{ id: 'm1', time: 1_700_000_000 }])).rejects.toThrow();
+        });
+    });
 });
