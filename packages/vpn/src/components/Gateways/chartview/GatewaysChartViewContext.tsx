@@ -20,6 +20,7 @@ interface GatewaysChartViewContextValue {
     gatewayNames: readonly string[];
     createGateway: (model: GatewayDto) => Promise<boolean>;
     editGateway: (gateway: Gateway, model: GatewayDto) => Promise<boolean>;
+    deleteGateway: (gateway: Gateway) => void;
 }
 
 const GatewaysChartViewContext = createContext<GatewaysChartViewContextValue | undefined>(undefined);

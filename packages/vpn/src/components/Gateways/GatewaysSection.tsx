@@ -736,6 +736,11 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         }
     };
 
+    const shownGateways =
+        isChartViewEnabled && !Deleted
+            ? sortedList.filter((gateway) => !gateway.Logicals.every(isLogicalDeleted))
+            : sortedList;
+
     const chartViewContext = {
         countryOptions,
         canViewGateways,
@@ -749,6 +754,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         gatewayNames,
         createGateway: createGatewayFromForm,
         editGateway: editGatewayFromForm,
+        deleteGateway: showRemoveGatewayConfirmationModal,
     };
 
     return (
@@ -784,7 +790,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                 </>
             )}
 
-            {sortedList.length ? (
+            {shownGateways.length ? (
                 <>
                     {canViewGateways && (
                         <div className="mb-4">
@@ -800,7 +806,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                     )}
 
                     {isChartViewEnabled ? (
-                        <GatewaysChartView gateways={sortedList} />
+                        <GatewaysChartView gateways={shownGateways} />
                     ) : (
                         <GatewaysTableView
                             gateways={sortedList}

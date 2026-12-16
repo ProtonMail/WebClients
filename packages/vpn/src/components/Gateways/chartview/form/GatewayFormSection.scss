@@ -1,3 +1,12 @@
-.gateway-form-section:hover {
-	box-shadow: var(--shadow-raised);
+@use '~@proton/styles/scss/lib/config' as *;
+
+.gateway-form-section {
+	&:hover {
+		box-shadow: var(--shadow-raised);
+	}
+
+	&:focus {
+		outline: 0;
+		box-shadow: 0 0 0 #{$focus-ring-size} var(--focus-ring);
+	}
 }

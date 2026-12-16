@@ -60,6 +60,7 @@ const renderCard = (
                 gatewayNames: [],
                 createGateway: async () => true,
                 editGateway: async () => true,
+                deleteGateway: () => {},
             }}
         >
             <ServerLoadCard gatewayName="Office" logical={logical} server={server} timelinesState={timelinesState} />
