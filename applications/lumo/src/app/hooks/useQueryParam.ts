@@ -29,7 +29,7 @@ export const useQueryParam = (
 ): string | null => {
     const location = useLocation();
     const history = useHistory();
-    const [paramValue, setParamValue] = useState<string | null>(null);
+    const [param, setParam] = useState<{ pathname: string; value: string } | null>(null);
     // Tracks whether we ourselves removed the param via history.replace so we don't
     // immediately wipe the state value when the effect re-fires due to the URL changing.
     const clearedByUs = useRef(false);
@@ -47,8 +47,8 @@ export const useQueryParam = (
             (readHash ? hashParams.get(paramName) : null) ?? (readSearch ? searchParams.get(paramName) : null);
 
         if (value) {
-            if (enabled) {
-                setParamValue(value);
+            if (enabled && (param?.pathname !== location.pathname || param.value !== value)) {
+                setParam({ pathname: location.pathname, value });
             }
 
             if (clearAfterRead) {
@@ -73,26 +73,16 @@ export const useQueryParam = (
 
                 history.replace(`${location.pathname}${newSearch}${newHash}`);
             }
-        } else if (paramValue !== null) {
+        } else if (param !== null) {
             if (clearedByUs.current) {
                 // We just removed the param ourselves — keep the state value for consumers.
                 clearedByUs.current = false;
             } else {
                 // The param disappeared due to external navigation — clear the value.
-                setParamValue(null);
+                setParam(null);
             }
         }
-    }, [
-        paramName,
-        clearAfterRead,
-        source,
-        enabled,
-        location.search,
-        location.pathname,
-        location.hash,
-        history,
-        paramValue,
-    ]);
+    }, [paramName, clearAfterRead, source, enabled, location.search, location.pathname, location.hash, history, param]);
 
-    return paramValue;
+    return enabled && param?.pathname === location.pathname ? param.value : null;
 };

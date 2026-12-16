@@ -14,6 +14,7 @@ import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useRetryPanel } from '../../hooks/useRetryPanel';
 import { LumoLayoutWithDrawer } from '../../layouts/LumoLayout';
 import { useArtifactPanelHostActions } from '../../providers/ArtifactPanelHostProvider';
+import type { ComposerDraftKey } from '../../providers/ComposerDraftProvider';
 import { useConversationActions } from '../../providers/ConversationActionsProvider';
 import { useRightPanel } from '../../providers/RightPanelProvider';
 import { useWebSearch } from '../../providers/WebSearchProvider';
@@ -51,6 +52,7 @@ interface ConversationComponentProps {
     canStopGeneration: boolean;
     isProcessingAttachment: boolean;
     conversation?: Conversation;
+    draftKey?: ComposerDraftKey;
     initialQuery?: string;
     prefillQuery?: string;
 }
@@ -58,6 +60,7 @@ interface ConversationComponentProps {
 // Inner layout component — can access ArtifactContext
 const ConversationLayout = ({
     conversation,
+    draftKey,
     isGenerating,
     canStopGeneration,
     isProcessingAttachment,
@@ -391,6 +394,7 @@ const ConversationLayout = ({
                                 </ComposerPreInputPortal>
                                 <ComposerComponent
                                     composerMode={ComposerMode.CONVERSATION}
+                                    draftKey={draftKey}
                                     handleSendMessage={handleSendMessage}
                                     onAbort={canStopGeneration ? handleAbort : undefined}
                                     isGenerating={isGenerating}

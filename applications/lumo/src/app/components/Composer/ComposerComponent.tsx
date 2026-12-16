@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { shallowEqual } from 'react-redux';
 
 import { clsx } from 'clsx';
@@ -23,6 +23,8 @@ import { useDriveSDK } from '../../hooks/useDriveSDK';
 import type { HandleSendMessage } from '../../hooks/useLumoActions';
 import { useMessagesLimitStatus } from '../../hooks/useResourceLimitStatus';
 import { useStagedFileAnalysisShortfall } from '../../hooks/useStagedFileAnalysisShortfall';
+import type { ComposerDraftKey } from '../../providers/ComposerDraftProvider';
+import { useComposerDrafts } from '../../providers/ComposerDraftProvider';
 import { useDragArea } from '../../providers/DragAreaProvider';
 import { useGhostChat } from '../../providers/GhostChatProvider';
 import { useIsGuest } from '../../providers/IsGuestProvider';
@@ -86,6 +88,7 @@ type ComposerComponentInnerProps = ComposerComponentProps & {
 
 export type ComposerComponentProps = {
     composerMode: ComposerMode;
+    draftKey?: ComposerDraftKey;
     handleSendMessage: HandleSendMessage;
     onAbort?: () => void;
     isGenerating?: boolean;
@@ -119,6 +122,7 @@ export type ComposerComponentProps = {
  */
 const ComposerComponentInner = ({
     composerMode,
+    draftKey,
     handleSendMessage,
     onAbort,
     isGenerating,
@@ -235,6 +239,10 @@ const ComposerComponentInner = ({
     const nativeComposerVisibilityApi = useNativeComposerHostVisibilityApi({
         hideComposer: showDrawingModal || isSheetModalOpen || isConversationClosed,
     });
+    const showWebComposer = nativeComposerVisibilityApi.showWebComposer();
+    const webDraftKey = showWebComposer ? draftKey : undefined;
+    const drafts = useComposerDrafts();
+    const editorScope = useMemo(() => ({ drafts, webDraftKey }), [drafts, webDraftKey]);
     useNativeComposerFeatureFlagsApi();
     useNativeComposerCustomLumoApi(messageChain?.[0]?.conversationId, canUseAgents);
 
@@ -323,6 +331,7 @@ const ComposerComponentInner = ({
 
     const composerInput = useComposerInput({
         onSubmitCallback: sendGenerateMessage,
+        draftKey: webDraftKey,
         isGenerating,
         isProcessingAttachment,
         isAutocompleteActiveRef,
@@ -377,6 +386,7 @@ const ComposerComponentInner = ({
         toggleDictation,
         getAudioLevel,
     } = useDictation({
+        editorScope,
         onTranscriptUpdate: handleTranscriptUpdate,
         language: dictationLanguage,
     });
@@ -446,7 +456,7 @@ const ComposerComponentInner = ({
         await handleSendMessage(currentValue, isWebSearchButtonToggled, undefined, true);
     }, [textareaRef, clear, handleSendMessage, isWebSearchButtonToggled, isChatLimitBlocked, ensureTierError]);
 
-    useEditorQuery(initialQuery, textareaRef, setValue, isProcessingAttachment, handleInitialQueryReady);
+    useEditorQuery(initialQuery, textareaRef, setValue, isProcessingAttachment, handleInitialQueryReady, editorScope);
     useEditorQuery(prefillQuery, textareaRef, setValue, isProcessingAttachment);
 
     // Handle paste events to attach images from clipboard
@@ -487,7 +497,6 @@ const ComposerComponentInner = ({
         return () => clearTimeout(timer);
     }, [pendingSketchDescription, isProcessingAttachment, setValue, sendGenerateMessage]);
 
-    const showWebComposer = nativeComposerVisibilityApi.showWebComposer();
     const showLegalDisclaimer = shouldShowLegalDisclaimer({
         canShowLegalDisclaimer: canShowLegalDisclaimer ?? false,
         canShowWebComposer: showWebComposer,

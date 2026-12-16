@@ -133,6 +133,7 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
                             </ComposerPreInputPortal>
                             <ComposerComponent
                                 composerMode={ComposerMode.NEW_CONVERSATION}
+                                draftKey={isGhostChatMode ? undefined : 'new-chat'}
                                 handleSendMessage={handleSendMessage}
                                 isProcessingAttachment={isProcessingAttachment}
                                 fixedOnSmallScreen
