@@ -26,9 +26,9 @@ It works like the editor's lightweight server, with the same differences from `p
 
 ## Lean bootstrap
 
-The lean bootstrap (`GLOSSARY.md`, Bootstrap) runs only on this Vite server, never on webpack: the account packages it signs in with ship TypeScript, which the shared webpack setup doesn't compile, so `webpack.config.ts` builds a stub in its place (`LeanBootstrappedContainer.webpack.tsx`). With `pnpm start` or `start-all`, the page only says to use Vite.
+The lean bootstrap (`GLOSSARY.md`, Bootstrap) runs on webpack and on this Vite server. The account packages it signs in with ship TypeScript, which `webpack.config.ts` has the JS loader compile.
 
-To try it, set `const leanBootstrap = true` in `src/app/routes/(user)/page.tsx` (never commit it), then start the client and the editor on Vite behind local-sso, either with `rte dev --env <env>` or, from the repo root:
+To try it, set `const leanBootstrap = true` in `src/app/routes/(user)/page.tsx` (never commit it), then start the client behind local-sso: on webpack with `pnpm start-all --applications proton-docs --api <env>.proton.black`, or on Vite, with the editor, either with `rte dev --env <env>` or, from the repo root:
 
 ```sh
 pnpm start-all --api <env>.proton.black          # local-sso only, without --applications
