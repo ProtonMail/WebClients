@@ -25,7 +25,7 @@ import { getPreferredCurrency } from '@proton/payments/core/currencies';
 import type { Currency } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
-import { getHas2025OfferCoupon, getPlanIDs } from '@proton/payments/core/subscription/helpers';
+import { getPlanIDs } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap } from '@proton/payments/core/subscription/interface';
 import { noSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
@@ -298,7 +298,7 @@ const SingleSignupContainerV2 = ({
         });
     });
 
-    const theme = getSignupV2Theme(toApp, audience, viewportWidth, urlSignupParameters, initialSearchParams);
+    const theme = getSignupV2Theme(toApp, audience, viewportWidth, initialSearchParams);
 
     const [model, setModel] = useState<SignupModelV2>(() => {
         // Add free plan
@@ -1566,7 +1566,7 @@ const SingleSignupContainerV2 = ({
                 <UnlockModal
                     {...unlockModalProps}
                     title={c('pass_signup_2023: Title').jt`More ${BRAND_NAME} services.${br}One easy subscription.`}
-                    dark={getHas2025OfferCoupon(signupParameters.coupon) ? false : theme.dark}
+                    dark={theme.dark}
                     currentPlan={model.upsell.currentPlan}
                     appName={shortProductAppName}
                     subscriptionData={model.subscriptionData}

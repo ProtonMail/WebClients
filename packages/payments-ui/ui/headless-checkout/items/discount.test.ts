@@ -1,4 +1,4 @@
-import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 
@@ -208,15 +208,15 @@ describe('createDiscountItem', () => {
         expect(result.getItem('discount').visible).toBe(true);
     });
 
-    it('should not hide discount % for a Black Friday 2025 offer', () => {
+    it('should not hide discount % for a hidden coupon', () => {
         const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
         const checkResult = makeCheckResult({
             Amount: 4788,
             AmountDue: 4488,
             Cycle: CYCLE.YEARLY,
             Coupon: {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-                Description: 'BF promo',
+                Code: 'HIDDEN',
+                Description: 'hidden promo',
                 MaximumRedemptionsPerUser: null,
             },
             CouponDiscount: -300,
@@ -226,6 +226,7 @@ describe('createDiscountItem', () => {
             planIDs: { [PLANS.MAIL]: 1 },
             plansMap,
             checkResult,
+            couponConfig: { hidden: true },
             app,
         });
 

@@ -320,7 +320,6 @@ export const AutomaticSubscriptionModal = () => {
             .filter(isTruthy);*/
 
         const eligibility = getEligibility({
-            plansMap,
             offer: {
                 plan,
                 cycle,

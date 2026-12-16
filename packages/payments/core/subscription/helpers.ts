@@ -149,32 +149,6 @@ export function getSubscriptionPlanTitles(user: UserModel, subscriptions: Subscr
     return [...new Set(planTitles)];
 }
 
-const blackFriday2025Discounts: Set<string> = new Set([
-    COUPON_CODES.BLACK_FRIDAY_2025,
-    COUPON_CODES.BLACK_FRIDAY_2025_MONTH,
-    COUPON_CODES.BLACK_FRIDAY_2025_BUNDLE,
-    COUPON_CODES.BLACK_FRIDAY_2025_LIGHTNING,
-    COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON,
-    COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON_OMNI,
-    COUPON_CODES.BLACK_FRIDAY_2025_DEALPD,
-    COUPON_CODES.BLACK_FRIDAY_2025_DEALVM,
-    COUPON_CODES.BLACK_FRIDAY_2025_TWOYEAR,
-
-    COUPON_CODES.BLACK_FRIDAY_2025_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_TWOYEAR_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_MONTH_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_BUNDLE_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_LIGHTNING_CS,
-    COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON_PROMO_CS,
-]);
-export const getHas2025OfferCoupon = (coupon: string | undefined | null): boolean => {
-    if (!coupon) {
-        return false;
-    }
-    return blackFriday2025Discounts.has(coupon?.toUpperCase());
-};
-
 export const hasMigrationDiscount = (subscription: MaybeFreeSubscription) => {
     return subscription?.CouponCode?.startsWith('MIGRATION');
 };

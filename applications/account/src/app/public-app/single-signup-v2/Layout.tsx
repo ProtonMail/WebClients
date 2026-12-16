@@ -45,7 +45,7 @@ const Layout = ({
         <div
             className={clsx(
                 'flex *:min-size-auto flex-nowrap flex-column h-full overflow-auto relative signup-v2-wrapper',
-                signupV2Theme.background === 'bf' && 'signup-v2-bg--bf2025',
+                signupV2Theme.background === 'dark' && 'signup-v2-bg--dark',
                 signupV2Theme.background === 'b2b' && 'signup-v2-bg--b2b',
                 signupV2Theme.layout.className,
                 !signupV2Theme.background && 'signup-v2-bg',

@@ -41,7 +41,7 @@ describe('useOnSelectDeal', () => {
         ref: 'offer_ref_123',
         cycle: CYCLE.YEARLY,
         planIDs: { mail2022: 1 },
-        couponCode: COUPON_CODES.BLACK_FRIDAY_2025,
+        couponCode: COUPON_CODES.ANNUALOFFER25,
     } as Deal;
 
     beforeEach(() => {
@@ -61,7 +61,7 @@ describe('useOnSelectDeal', () => {
         expect(url.startsWith('/checkout/mail2022?')).toBe(true);
         expect(params.get('cycle')).toBe(`${CYCLE.YEARLY}`);
         expect(params.get('currency')).toBe('EUR');
-        expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
+        expect(params.get('coupon')).toBe(COUPON_CODES.ANNUALOFFER25);
         expect(params.has('plan')).toBe(false);
         expect(params.get('fixedPlan')).toBe('true');
         expect(params.has('fixedCycle')).toBe(false);

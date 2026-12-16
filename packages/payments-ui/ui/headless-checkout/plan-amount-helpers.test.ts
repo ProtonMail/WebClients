@@ -34,18 +34,6 @@ describe('computePlanAmount', () => {
         expect(computePlanAmount(ctx)).toBe(898);
     });
 
-    it('should return withDiscountPerCycle for a Black Friday 2025 offer', () => {
-        const ctx = makeContext(
-            makeCheckResult({
-                Amount: 997,
-                AmountDue: 897,
-                CouponDiscount: -100,
-                Coupon: { Code: 'BF25PROMO', Description: 'BF', MaximumRedemptionsPerUser: null },
-            })
-        );
-        expect(computePlanAmount(ctx)).toBe(897);
-    });
-
     it('should return the full Amount for a non-BF visible coupon', () => {
         const ctx = makeContext(
             makeCheckResult({

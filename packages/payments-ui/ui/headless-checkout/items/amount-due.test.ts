@@ -1,4 +1,4 @@
-import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { TaxMode } from '@proton/shared/lib/payments/subscription/constants';
 
@@ -218,14 +218,14 @@ describe('createAmountDueItem', () => {
             expect(amountDue.label).toBe('Amount due');
         });
 
-        it('should prefer "Amount due" label when a BF offer also carries proration', () => {
+        it('should prefer "Amount due" label when a hidden coupon also carries proration', () => {
             const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
             const checkResult = makeCheckResult({
                 Cycle: CYCLE.YEARLY,
                 Proration: 100,
                 Coupon: {
-                    Code: COUPON_CODES.BLACK_FRIDAY_2025,
-                    Description: 'BF promo',
+                    Code: 'HIDDEN',
+                    Description: 'hidden promo',
                     MaximumRedemptionsPerUser: null,
                 },
                 CouponDiscount: -300,
@@ -235,6 +235,7 @@ describe('createAmountDueItem', () => {
                 planIDs: { [PLANS.MAIL]: 1 },
                 plansMap,
                 checkResult,
+                couponConfig: { hidden: true },
                 app,
             });
 

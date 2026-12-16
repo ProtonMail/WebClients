@@ -1,5 +1,4 @@
 import { PLANS } from '@proton/payments/core/constants';
-import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
 import { stripTrailingSlash } from '@proton/shared/lib/helpers/string';
 import { ThemeModeSetting, ThemeTypes } from '@proton/theme/constants';
 import type { ThemeSetting } from '@proton/theme/themes';
@@ -17,7 +16,6 @@ export const getThemeFromLocation = (
 ): Partial<ThemeSetting> | null => {
     const pathname = stripTrailingSlash(stripLocaleTagPrefix(location.pathname).pathname);
 
-    const hasBFCoupon = getHas2025OfferCoupon(searchParams.get('coupon')?.toUpperCase());
     const hasVisionary = searchParams.get('plan')?.toLowerCase() === PLANS.VISIONARY;
     const hasDarkTheme = searchParams.get('theme') === 'dark';
 
@@ -38,7 +36,7 @@ export const getThemeFromLocation = (
     }
 
     if (
-        (pathname.includes('signup') && (hasBFCoupon || hasVisionary || hasDarkTheme)) ||
+        (pathname.includes('signup') && (hasVisionary || hasDarkTheme)) ||
         pathname === ACCOUNT_PATHS.PASS_SIGNUP_B2B ||
         pathname === ACCOUNT_PATHS.MAIL_SIGNUP_B2B ||
         pathname === ACCOUNT_PATHS.DRIVE_SIGNUP_B2B ||

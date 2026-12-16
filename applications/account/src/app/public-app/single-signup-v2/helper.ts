@@ -5,10 +5,10 @@ import { canBuyPassLifetime } from '@proton/payments-ui/ui/subscriptions/eligibi
 import { getPaymentMethods, getSubscription } from '@proton/payments/core/api/api';
 import type { BillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import { getOptimisticCheckResult } from '@proton/payments/core/checkout';
+import type { CYCLE } from '@proton/payments/core/constants';
 import {
     type ADDON_NAMES,
     COUPON_CODES,
-    CYCLE,
     FREE_SUBSCRIPTION,
     type PAYMENT_METHOD_TYPES,
     PLANS,
@@ -33,7 +33,6 @@ import { FREE_PLAN, getFreeCheckResult } from '@proton/payments/core/subscriptio
 import {
     canStartSelfServeTrial,
     getAutoCoupon,
-    getHas2025OfferCoupon,
     getNormalCycleFromCustomCycle,
     getPlan,
 } from '@proton/payments/core/subscription/helpers';
@@ -52,7 +51,6 @@ import {
     isForbiddenModification,
     isSubscriptionCheckForbidden,
 } from '@proton/payments/core/subscription/purchase-eligibility';
-import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { isFreeSubscription, isValidPlanName } from '@proton/payments/core/type-guards';
 import { type PaymentsComponent, tracePaymentError } from '@proton/payments/sentry/capture';
 import type { ActiveSession, ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper';
@@ -229,14 +227,6 @@ const getUnlockPlanName = (toApp: APP_NAMES | undefined) => {
     return PLANS.MAIL;
 };
 
-const getSafePlan = (plansMap: PlansMap, planName: PLANS | ADDON_NAMES) => {
-    const plan = plansMap[planName];
-    if (!plan) {
-        throw new Error('Missing plan');
-    }
-    return plan;
-};
-
 const getDefaultUpsellData = ({
     plansMap,
     currentPlan,
@@ -349,34 +339,6 @@ const getUpsell = ({
         return noUpsell;
     }
 
-    const getBlackFridayUpsellData = ({
-        plan,
-        cycle = CYCLE.YEARLY,
-        coupon: couponProp,
-    }: {
-        plan: Plan;
-        cycle?: CYCLE;
-        coupon?: string;
-    }) => {
-        const bf25bundlePlans = [PLANS.BUNDLE, PLANS.DUO, PLANS.FAMILY] as (PLANS | ADDON_NAMES)[];
-        const isBundlePlan = bf25bundlePlans.includes(plan.Name);
-
-        const defaultCoupon = isBundlePlan ? COUPON_CODES.BLACK_FRIDAY_2025_BUNDLE : COUPON_CODES.BLACK_FRIDAY_2025;
-
-        return {
-            ...noUpsell,
-            plan,
-            subscriptionOptions: {
-                planIDs: {
-                    [plan.Name]: 1,
-                },
-                cycle,
-                coupon: couponProp ?? defaultCoupon,
-            },
-            mode: UpsellTypes.UPSELL,
-        };
-    };
-
     const getUpsellData = (planIDs: PlanIDs = planParameters.planIDs) => {
         return getUpsellDataHelper(planIDs, plansMap, noUpsell);
     };
@@ -400,82 +362,46 @@ const getUpsell = ({
             return getUpsellData();
         }
 
-        if (getHas2025OfferCoupon(options.coupon)) {
-            if (getHasPlusPlan(currentPlan.Name)) {
-                const isValidBundleDuoFamilyFromPlus =
-                    options.cycle === CYCLE.YEARLY &&
-                    hasSelectedPlan(planParameters.plan, [PLANS.BUNDLE, PLANS.DUO, PLANS.FAMILY]);
+        if (audience === Audience.B2B) {
+            if (getIsB2BAudienceFromPlan(planParameters.plan.Name) || getIsBundleB2BPlan(planParameters.plan.Name)) {
+                return getUpsellData();
+            }
+            return noUpsell;
+        } else {
+            if (hasSelectedPlan(planParameters.plan, [PLANS.PASS_LIFETIME]) && canBuyPassLifetime(user, subscription)) {
+                return getUpsellData();
+            }
 
-                if (isValidBundleDuoFamilyFromPlus) {
-                    return getBlackFridayUpsellData({ plan: planParameters.plan });
+            if (getHasPlusPlan(currentPlan.Name)) {
+                const selectedPlanName = planParameters.plan.Name;
+                if (hasSelectedPlan(planParameters.plan, [PLANS.PASS_FAMILY, PLANS.BUNDLE, PLANS.DUO, PLANS.FAMILY])) {
+                    return getUpsellData();
                 }
-                // Any other selected plan will give yearly bundle
-                return getBlackFridayUpsellData({ plan: getSafePlan(plansMap, PLANS.BUNDLE) });
+                if (
+                    multiSubscriptionContext.lumoMultiSubscriptions &&
+                    !needsPlusToPlusUpsell(multiSubscriptionContext, selectedPlanName)
+                ) {
+                    return noUpsell;
+                }
+                return getUpsellData({ [PLANS.BUNDLE]: 1 });
             }
 
             if (currentPlan.Name === PLANS.BUNDLE) {
-                if (options.cycle === CYCLE.YEARLY && hasSelectedPlan(planParameters.plan, [PLANS.DUO, PLANS.FAMILY])) {
-                    return getBlackFridayUpsellData({ plan: planParameters.plan });
-                }
-                return getBlackFridayUpsellData({ plan: getSafePlan(plansMap, PLANS.DUO) });
-            }
-
-            if (currentPlan.Name === PLANS.DUO) {
-                if (options.cycle === CYCLE.YEARLY && hasSelectedPlan(planParameters.plan, [PLANS.FAMILY])) {
-                    return getBlackFridayUpsellData({ plan: planParameters.plan });
-                }
-                return getBlackFridayUpsellData({ plan: getSafePlan(plansMap, PLANS.FAMILY) });
-            }
-        } else {
-            if (audience === Audience.B2B) {
-                if (
-                    getIsB2BAudienceFromPlan(planParameters.plan.Name) ||
-                    getIsBundleB2BPlan(planParameters.plan.Name)
-                ) {
+                if (hasSelectedPlan(planParameters.plan, [PLANS.DUO, PLANS.FAMILY])) {
                     return getUpsellData();
                 }
-                return noUpsell;
-            } else {
-                if (
-                    hasSelectedPlan(planParameters.plan, [PLANS.PASS_LIFETIME]) &&
-                    canBuyPassLifetime(user, subscription)
-                ) {
+                return getUpsellData({ [PLANS.DUO]: 1 });
+            }
+
+            if (currentPlan.Name === PLANS.PASS_FAMILY || currentPlan.Name === PLANS.DUO) {
+                if (hasSelectedPlan(planParameters.plan, [PLANS.DUO, PLANS.FAMILY])) {
                     return getUpsellData();
                 }
+                return getUpsellData({ [PLANS.FAMILY]: 1 });
+            }
 
-                if (getHasPlusPlan(currentPlan.Name)) {
-                    const selectedPlanName = planParameters.plan.Name;
-                    if (
-                        hasSelectedPlan(planParameters.plan, [PLANS.PASS_FAMILY, PLANS.BUNDLE, PLANS.DUO, PLANS.FAMILY])
-                    ) {
-                        return getUpsellData();
-                    }
-                    if (
-                        multiSubscriptionContext.lumoMultiSubscriptions &&
-                        !needsPlusToPlusUpsell(multiSubscriptionContext, selectedPlanName)
-                    ) {
-                        return noUpsell;
-                    }
-                    return getUpsellData({ [PLANS.BUNDLE]: 1 });
-                }
-
-                if (currentPlan.Name === PLANS.BUNDLE) {
-                    if (hasSelectedPlan(planParameters.plan, [PLANS.DUO, PLANS.FAMILY])) {
-                        return getUpsellData();
-                    }
-                    return getUpsellData({ [PLANS.DUO]: 1 });
-                }
-
-                if (currentPlan.Name === PLANS.PASS_FAMILY || currentPlan.Name === PLANS.DUO) {
-                    if (hasSelectedPlan(planParameters.plan, [PLANS.DUO, PLANS.FAMILY])) {
-                        return getUpsellData();
-                    }
-                    return getUpsellData({ [PLANS.FAMILY]: 1 });
-                }
-
-                if (getIsB2BAudienceFromPlan(currentPlan.Name) && !getIsBundleB2BPlan(planParameters.plan.Name)) {
-                    return getUpsellData({ [PLANS.BUNDLE_PRO_2024]: 1 });
-                }
+            if (getIsB2BAudienceFromPlan(currentPlan.Name) && !getIsBundleB2BPlan(planParameters.plan.Name)) {
+                return getUpsellData({ [PLANS.BUNDLE_PRO_2024]: 1 });
             }
         }
     }
@@ -619,57 +545,6 @@ export const getUpdatedPlanIDs = ({
     }
 
     // not handling visionary-downgrade because V2 signup page already catches it with the AccessModal
-};
-
-const handleBf2025LumoAddonEdgeCases = ({
-    subscription,
-    replacedPlanIDs,
-    planIDsSelectedByUser,
-    selectedCoupon,
-    plansMap,
-    currency,
-    cycle,
-}: {
-    subscription: Subscription | FreeSubscription;
-    replacedPlanIDs: PlanIDs | undefined;
-    planIDsSelectedByUser: PlanIDs | undefined;
-    selectedCoupon: string | undefined;
-    plansMap: PlansMap;
-    currency: Currency;
-    cycle: CYCLE;
-}) => {
-    const currentPlan = SelectedPlan.createFromSubscription(subscription, plansMap);
-
-    {
-        const selectedPlanByUser = getPlanNameFromIDs(planIDsSelectedByUser ?? {});
-
-        const userWantsToBuyLumo = currentPlan.getPlanName() !== PLANS.LUMO && selectedPlanByUser === PLANS.LUMO;
-
-        if (userWantsToBuyLumo && getHas2025OfferCoupon(selectedCoupon)) {
-            const userStaysOnTheSameCycleAndCurrency = currentPlan.cycle === cycle && currentPlan.currency === currency;
-            const hasYearlySubscription = currentPlan.cycle === CYCLE.YEARLY;
-
-            if (userStaysOnTheSameCycleAndCurrency && hasYearlySubscription) {
-                return COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON;
-            }
-
-            return COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON_OMNI;
-        }
-    }
-
-    {
-        const planAfterItWasSwitched = getPlanNameFromIDs(replacedPlanIDs ?? {});
-
-        const userHasLumo = currentPlan.getPlanName() === PLANS.LUMO;
-        const userSelectedNonLumo = planAfterItWasSwitched !== PLANS.LUMO;
-
-        const userWantsToBuyNonLumoPlan = userHasLumo && userSelectedNonLumo;
-        if (userWantsToBuyNonLumoPlan && getHas2025OfferCoupon(selectedCoupon)) {
-            return COUPON_CODES.BLACK_FRIDAY_2025_LUMOADDON_OMNI;
-        }
-    }
-
-    return selectedCoupon;
 };
 
 /**
@@ -890,16 +765,6 @@ export const getUserInfo = async ({
             }),
         };
     }
-
-    optionsWithSubscriptionDefaults.coupon = handleBf2025LumoAddonEdgeCases({
-        subscription: rawSubscription,
-        replacedPlanIDs: optionsWithSubscriptionDefaults.planIDs ?? {},
-        planIDsSelectedByUser: options.planIDs,
-        selectedCoupon: optionsWithSubscriptionDefaults.coupon,
-        plansMap,
-        currency: optionsWithSubscriptionDefaults.currency,
-        cycle: optionsWithSubscriptionDefaults.cycle,
-    });
 
     const replacePlanIfChangeIsForbidden = getUpdatedPlanIDs({
         organization,

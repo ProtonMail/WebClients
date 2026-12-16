@@ -24,7 +24,6 @@ import type { BillingAddressExtended } from '@proton/payments/core/billing-addre
 import { COUPON_CODES, type PLANS } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { FreeSubscription, PaymentStatus } from '@proton/payments/core/interface';
-import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { isCheckoutBlockedByStoreSubscriptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import {
@@ -33,7 +32,7 @@ import {
 } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { TelemetryMailDrivePostSignupOneDollarEvents } from '@proton/shared/lib/api/telemetry';
-import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import { isBilledUser } from '@proton/shared/lib/interfaces/User';
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
@@ -148,21 +147,6 @@ const SubscriptionModal = ({
         onUnsubscribed?.();
     };
 
-    let blurBackdrop = true;
-    let rootClassName: string | undefined;
-    if (getHas2025OfferCoupon(rest.coupon)) {
-        blurBackdrop = false;
-        if (app === APPS.PROTONVPN_SETTINGS) {
-            rootClassName = 'subscription-modal-bf-bg subscription-modal--vpn-bg';
-        } else if (app === APPS.PROTONPASS) {
-            rootClassName = 'subscription-modal-bf-bg subscription-modal--pass-bg';
-        } else if (app === APPS.PROTONDRIVE) {
-            rootClassName = 'subscription-modal-bf-bg subscription-modal--drive-bg';
-        } else {
-            rootClassName = 'subscription-modal-bf-bg subscription-modal--mail-bg';
-        }
-    }
-
     if (initialCheckRefusal !== undefined) {
         return (
             <Prompt
@@ -204,13 +188,12 @@ const SubscriptionModal = ({
 
                 const modal = (
                     <ModalTwo
-                        blurBackdrop={blurBackdrop}
+                        blurBackdrop
                         className={clsx([
                             subscriptionModalClassName,
                             isPlanSelection && 'subscription-modal--fixed-height subscription-modal--large-width',
                             isCheckout && 'subscription-modal--fixed-height subscription-modal--medium-width',
                         ])}
-                        rootClassName={rootClassName}
                         data-testid="plansModal"
                         {...modalState}
                         onClose={handleClose}

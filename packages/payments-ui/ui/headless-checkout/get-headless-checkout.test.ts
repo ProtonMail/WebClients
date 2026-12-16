@@ -1,4 +1,4 @@
-import { COUPON_CODES, CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
+import { CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Pricing } from '@proton/payments/core/interface';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
@@ -269,25 +269,7 @@ describe('createHeadlessCheckoutContextInner', () => {
             expect(context.hasInvisibleCoupon).toBe(true);
         });
 
-        it('should be true for a Black Friday 2025 coupon even without a hidden config', () => {
-            const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
-            const context = createHeadlessCheckoutContextInner({
-                planIDs: { [PLANS.MAIL]: 1 },
-                plansMap,
-                checkResult: makeCheckResult({
-                    Coupon: {
-                        Code: COUPON_CODES.BLACK_FRIDAY_2025,
-                        Description: 'BF promo',
-                        MaximumRedemptionsPerUser: null,
-                    },
-                }),
-                app,
-            });
-
-            expect(context.hasInvisibleCoupon).toBe(true);
-        });
-
-        it('should be false for a non-BF coupon', () => {
+        it('should be false for a coupon without a hidden config', () => {
             const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
             const context = createHeadlessCheckoutContextInner({
                 planIDs: { [PLANS.MAIL]: 1 },

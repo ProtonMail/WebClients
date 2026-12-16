@@ -1204,6 +1204,10 @@ describe('planSupportsIrregularCycle', () => {
         expect(planSupportsIrregularCycle({ cycle, planIDs })).toBe(true);
     });
 
+    it('should return true for VPN Plus at 15 months', () => {
+        expect(planSupportsIrregularCycle({ cycle: CYCLE.FIFTEEN, planIDs: { [PLANS.VPN2024]: 1 } })).toBe(true);
+    });
+
     it('should return true when the selected plan supports the requested irregular cycle', () => {
         const planIDs: PlanIDs = {
             [PLANS.MAIL]: 1,

@@ -1,15 +1,13 @@
-import { COUPON_CODES, CYCLE, PLANS } from '../constants';
+import { CYCLE, PLANS } from '../constants';
 import { extractSubscriptionSearchParams, getSubscriptionSearchParamsString } from './search-params';
 
 describe('extractSubscriptionSearchParams', () => {
     it('parses plan, cycle, coupon, and currency', () => {
-        const result = extractSubscriptionSearchParams(
-            `?plan=mail2022&cycle=24&coupon=${COUPON_CODES.BLACK_FRIDAY_2025}&currency=eur`
-        );
+        const result = extractSubscriptionSearchParams('?plan=mail2022&cycle=24&coupon=SAVE&currency=eur');
 
         expect(result.plan).toBe(PLANS.MAIL);
         expect(result.cycle).toBe(CYCLE.TWO_YEARS);
-        expect(result.coupon).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
+        expect(result.coupon).toBe('SAVE');
         expect(result.currency).toBe('EUR');
     });
 
@@ -88,7 +86,7 @@ describe('getSubscriptionSearchParamsString', () => {
         const search = getSubscriptionSearchParamsString({
             plan: PLANS.MAIL,
             cycle: CYCLE.YEARLY,
-            coupon: COUPON_CODES.BLACK_FRIDAY_2025,
+            coupon: 'SAVE',
             currency: 'EUR',
             fixedPlan: true,
             target: 'checkout',
@@ -97,7 +95,7 @@ describe('getSubscriptionSearchParamsString', () => {
 
         expect(params.get('plan')).toBe('mail2022');
         expect(params.get('cycle')).toBe('12');
-        expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
+        expect(params.get('coupon')).toBe('SAVE');
         expect(params.get('currency')).toBe('EUR');
         expect(params.get('fixedPlan')).toBe('true');
         expect(params.get('target')).toBe('checkout');
@@ -184,7 +182,7 @@ describe('getSubscriptionSearchParamsString', () => {
 describe('extractSubscriptionSearchParams and getSubscriptionSearchParamsString', () => {
     it('rebuilds a legacy URL into canonical params', () => {
         const parsed = extractSubscriptionSearchParams(
-            `?plan=mail2022&type=offer&edit=enable&cycle=12&coupon=${COUPON_CODES.BLACK_FRIDAY_2025}&totalMember=2&upsellRef=onboarding_banner`
+            '?plan=mail2022&type=offer&edit=enable&cycle=12&coupon=SAVE&totalMember=2&upsellRef=onboarding_banner'
         );
         const reparsed = extractSubscriptionSearchParams(getSubscriptionSearchParamsString(parsed as any));
 

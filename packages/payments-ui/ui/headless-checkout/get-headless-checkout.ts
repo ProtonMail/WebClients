@@ -7,7 +7,6 @@ import type { ADDON_PREFIXES } from '@proton/payments/core/constants';
 import type { FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
 import { getAddonType } from '@proton/payments/core/plan/addons';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
-import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
 import type {
     Subscription,
     SubscriptionCheckForbiddenReason,
@@ -168,7 +167,7 @@ export function createHeadlessCheckoutContextInner(params: GetHeadlessCheckoutPa
     const hasProration = !!checkResult.Proration;
     const hasOffer = !!checkoutUi.offerDiscount;
     const hasDiscount = !!checkResult.CouponDiscount;
-    const hasInvisibleCoupon = couponConfig?.hidden || getHas2025OfferCoupon(checkResult.Coupon?.Code ?? null);
+    const hasInvisibleCoupon = !!couponConfig?.hidden;
 
     return {
         // Original params (minus isTrial which is resolved)

@@ -5,15 +5,11 @@ import { c } from 'ttag';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import type { IconComponent } from '@proton/icons/component';
-import { IcBagPercent } from '@proton/icons/icons/IcBagPercent';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { getCheckoutUi } from '@proton/payments/core/checkout';
 import { COUPON_CODES, CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import type { PlanIDs } from '@proton/payments/core/interface';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
-import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
-import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, BRAND_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 import type { StrictPlan } from '@proton/shared/lib/payments/plan/interface';
@@ -29,8 +25,6 @@ interface Step1OfferBannerProps {
     signupParameters: SignupParameters2;
     selectedPlan: StrictPlan;
     mode: SignupMode;
-    planIDs: PlanIDs;
-    checkResult: SubscriptionEstimation;
     options: OptimisticOptions;
     app: APP_NAMES | undefined;
     hasPlanSelector: boolean;
@@ -44,8 +38,6 @@ export const Step1OfferBanner = ({
     signupParameters,
     selectedPlan,
     mode,
-    planIDs,
-    checkResult,
     options,
     app,
     hasPlanSelector,
@@ -122,33 +114,6 @@ export const Step1OfferBanner = ({
         plansMap: model.plansMap,
         checkResult: options.checkResult,
     });
-
-    const hasBFCoupon =
-        getHas2025OfferCoupon(options.checkResult.Coupon?.Code) || getHas2025OfferCoupon(signupParameters.coupon);
-
-    // Using real coupon to show the correct discount percentage
-    if (hasBFCoupon) {
-        // prevent blinking while loading another subscription/check result
-        const modelCheckout = getCheckoutUi({
-            planIDs: planIDs,
-            plansMap: model.plansMap,
-            checkResult: checkResult,
-        });
-
-        const discount = modelCheckout.discountPercent;
-
-        // BF25 ended, but affiliate coupon is still valid till January 2026. So we replace the text with the end of
-        // year promo. During BF2026, adjust these copies as needed.
-
-        //  return wrap( IcBagPercent, c('pass_signup_2023: Info').jt`Your ${discount}% Black Friday
-        // discount has been applied`
-        // );
-
-        return wrap(
-            IcBagPercent,
-            c('pass_signup_2023: Info').jt`Your ${discount}% End of Year discount has been applied`
-        );
-    }
 
     if (selectedPlan.Name === PLANS.DRIVE && options.checkResult.Coupon?.Code === COUPON_CODES.TRYDRIVEPLUS2024) {
         const title = selectedPlan.Title;

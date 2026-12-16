@@ -8,17 +8,17 @@ const testMonthlyNudgeConfig: CouponConfigMetadata = {
     hidden: true,
 };
 
-const testBf2025Config: CouponConfigMetadata = {
+const testHiddenPromoConfig: CouponConfigMetadata = {
     coupons: [
-        'BF25PROMO',
-        'BF25PROMO1M',
-        'BF25BUNDLEPROMO',
-        'BF25LIGHTNING',
-        'BF25LUMOADDON',
-        'BF25LUMOADDONPROMO',
-        'BF25DEALPD',
-        'BF25DEALVM',
-        'BF25PROMO24',
+        'TESTPROMO',
+        'TESTPROMO1M',
+        'TESTBUNDLEPROMO',
+        'TESTLIGHTNING',
+        'TESTLUMOADDON',
+        'TESTLUMOADDONPROMO',
+        'TESTDEALPD',
+        'TESTDEALVM',
+        'TESTPROMO24',
     ],
     specialCases: [
         {
@@ -32,7 +32,7 @@ const testBf2025Config: CouponConfigMetadata = {
     hideLumoAddonBanner: true,
 };
 
-const testCouponConfigs: CouponConfigMetadata[] = [testMonthlyNudgeConfig, testBf2025Config];
+const testCouponConfigs: CouponConfigMetadata[] = [testMonthlyNudgeConfig, testHiddenPromoConfig];
 
 describe('matchCouponConfig', () => {
     it('returns undefined when required props are missing', () => {
@@ -80,7 +80,7 @@ describe('matchCouponConfig', () => {
         expect(result?.hidden).toBe(testMonthlyNudgeConfig.hidden);
     });
 
-    it('matches config by special case when coupon code is missing (bf2025Config)', () => {
+    it('matches config by special case when coupon code is missing (testHiddenPromoConfig)', () => {
         const checkResult: SubscriptionEstimation = {
             Amount: 14999,
             AmountDue: 11999,
@@ -106,18 +106,18 @@ describe('matchCouponConfig', () => {
 
         const result = matchCouponConfig(config, testCouponConfigs);
         expect(result).toBeDefined();
-        expect(result?.coupons).toEqual(testBf2025Config.coupons);
-        expect(result?.hidden).toBe(testBf2025Config.hidden);
-        expect(result?.specialCases).toEqual(testBf2025Config.specialCases);
+        expect(result?.coupons).toEqual(testHiddenPromoConfig.coupons);
+        expect(result?.hidden).toBe(testHiddenPromoConfig.hidden);
+        expect(result?.specialCases).toEqual(testHiddenPromoConfig.specialCases);
     });
 
-    it('matches Black Friday 2025 coupon', () => {
+    it('matches a promo coupon', () => {
         const checkResult: SubscriptionEstimation = {
             Amount: 29999,
             AmountDue: 17999,
             Coupon: {
-                Code: 'BF25PROMO',
-                Description: 'Black Friday 2025 deal',
+                Code: 'TESTPROMO',
+                Description: 'Test promo',
                 MaximumRedemptionsPerUser: 1,
             },
             CouponDiscount: 12000,
@@ -142,18 +142,18 @@ describe('matchCouponConfig', () => {
 
         const result = matchCouponConfig(config, testCouponConfigs);
         expect(result).toBeDefined();
-        expect(result?.coupons).toContain('BF25PROMO');
+        expect(result?.coupons).toContain('TESTPROMO');
         expect(result?.hidden).toBe(true);
         expect(result?.showMigrationDiscountLossWarning).toBe(true);
     });
 
-    it('matches Black Friday 2025 bundle coupon', () => {
+    it('matches a bundle promo coupon', () => {
         const checkResult: SubscriptionEstimation = {
             Amount: 47976,
             AmountDue: 23988,
             Coupon: {
-                Code: 'BF25BUNDLEPROMO',
-                Description: 'Black Friday 2025 Bundle',
+                Code: 'TESTBUNDLEPROMO',
+                Description: 'Test bundle promo',
                 MaximumRedemptionsPerUser: 1,
             },
             CouponDiscount: 23988,
@@ -178,7 +178,7 @@ describe('matchCouponConfig', () => {
 
         const result = matchCouponConfig(config, testCouponConfigs);
         expect(result).toBeDefined();
-        expect(result?.coupons).toContain('BF25BUNDLEPROMO');
+        expect(result?.coupons).toContain('TESTBUNDLEPROMO');
         expect(result?.hidden).toBe(true);
         expect(result?.hideLumoAddonBanner).toBe(true);
     });

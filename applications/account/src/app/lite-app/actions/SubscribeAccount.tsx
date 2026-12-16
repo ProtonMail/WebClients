@@ -29,7 +29,7 @@ import { loadInitialBillingAddress } from '@proton/payments/core/billing-address
 import { CURRENCIES, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { getHas2025OfferCoupon, getUpgradedPlan, getValidCycle } from '@proton/payments/core/subscription/helpers';
+import { getUpgradedPlan, getValidCycle } from '@proton/payments/core/subscription/helpers';
 import { isCheckoutBlockedByStoreSubscriptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
@@ -396,19 +396,6 @@ const SubscribeAccount = ({
                                                 .t`Sorry, this offer is not available with your current plan.`,
                                             error: '',
                                         };
-
-                                        if (data.type === 'success') {
-                                            if (
-                                                // Ignore visionary since it doesn't require a BF coupon
-                                                !data.model.planIDs[PLANS.VISIONARY] &&
-                                                // Tried to apply the BF coupon, but the API responded without it.
-                                                getHas2025OfferCoupon(coupon?.toUpperCase()) &&
-                                                !getHas2025OfferCoupon(data.result.Coupon?.Code)
-                                            ) {
-                                                setError(offerUnavailableError);
-                                            }
-                                            return;
-                                        }
 
                                         if (data.type === 'error') {
                                             const message = getApiErrorMessage(data.error);

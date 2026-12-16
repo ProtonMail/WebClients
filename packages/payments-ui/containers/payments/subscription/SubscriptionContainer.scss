@@ -8,18 +8,6 @@ im.$media-expressions: $media-expressions;
 	margin-block-end: var(--space-8);
 }
 
-@include im.media('<=xsmall') {
-	.subscription-modal-bf-bg {
-		padding: 0;
-		background: var(--background-norm);
-
-		.subscription-modal {
-			border-radius: 0;
-			box-shadow: none;
-		}
-	}
-}
-
 .subscription-modal {
 	&--large-width {
 		--size: #{rem(1200)};
