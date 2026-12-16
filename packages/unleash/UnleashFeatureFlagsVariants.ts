@@ -14,7 +14,6 @@ export const FLAGS_WITH_VARIANT = [
     'Vpn2024AddonsExperiment',
     'MeetSpotlightType',
     'OrganizationLevelEasySwitch',
-    'VPNReferralWithoutTrial',
     'B2BAlwaysOnWindowsRelease',
     'MeetScreenShareAudioSupportedElectronVersion',
     'CheckoutCondensedAddons',
@@ -39,7 +38,6 @@ export type WebApiRateLimiterVariant = 'Config';
 export type MaxContactsImportVariant = 'Config';
 export type ShowLiteAppCheckoutV2Variant = 'A' | 'B';
 export type OrganizationLevelEasySwitchVariant = 'Config';
-export type VPNReferralWithoutTrialVariant = 'A' | 'B';
 export type B2BAlwaysOnWindowsReleaseVariant = 'version';
 export type MeetScreenShareAudioSupportedElectronVersionVariant = 'version';
 export type PingOMaticEventLoopIntervalVariant = 'Config';
@@ -80,7 +78,6 @@ type FeatureFlagVariantMap = {
     OrganizationLevelEasySwitch: VariantReturnType<OrganizationLevelEasySwitchVariant>;
     Vpn2024AddonsExperiment: VariantReturnType<EnableVpn2024AddonsExperimentVariant>;
     MeetSpotlightType: VariantReturnType<MeetSpotlightTypeVariant>;
-    VPNReferralWithoutTrial: VariantReturnType<VPNReferralWithoutTrialVariant>;
     B2BAlwaysOnWindowsRelease: VariantReturnType<B2BAlwaysOnWindowsReleaseVariant>;
     MeetScreenShareAudioSupportedElectronVersion: VariantReturnType<MeetScreenShareAudioSupportedElectronVersionVariant>;
     CheckoutCondensedAddons: VariantReturnType<CheckoutCondensedAddonsVariant>;

@@ -5,7 +5,6 @@ import { c } from 'ttag';
 
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
-import { TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { ACCOUNT_PATHS } from '../../../../accountPaths';
@@ -18,14 +17,12 @@ import { Wrapper } from './components/Layout/Wrapper';
 import PlanSelector from './components/PlanSelector/PlanSelector';
 import { getReferralSignupHrefFromPlanIDs } from './helpers/path';
 import { REFERRAL_DEFAULT_PLAN, type SupportedReferralPlans, getReferralSelectedPlan } from './helpers/plans';
-import { useIsVPNReferralWithoutTrialVariantB } from './helpers/useIsVPNPlanWithoutTrialVariant';
 
 const ReferralPlans = () => {
     const payments = usePaymentOptimistic();
     const history = useHistory();
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
-    const isVPNReferralWithoutTrialVariantB = useIsVPNReferralWithoutTrialVariantB();
 
     const referrerName = getReferrerName(searchParams);
     const [referralInfo] = useReferralInfo();
@@ -46,7 +43,6 @@ const ReferralPlans = () => {
         void payments.selectPlan(getReferralSelectedPlan(planParam as SupportedReferralPlans));
     }, [payments.initializationStatus.triggered, payments.selectedPlan.name]);
 
-    const br = <span key="br" className="md:block" />;
     return (
         <Layout>
             <Header showSignIn />
@@ -54,11 +50,7 @@ const ReferralPlans = () => {
             <Wrapper>
                 <main className="flex flex-column justify-center items-center w-full">
                     <h1 className="font-arizona text-semibold text-8xl text-center mb-4">
-                        {isVPNReferralWithoutTrialVariantB
-                            ? c('Signup').jt`Sign up and get ${referralInfo.uiData.refereeRewardAmount} in credits`
-                            : // translator: full sentence "Try Proton Drive for 14 days free, and get US$20 in credits"
-                              c('Signup')
-                                  .jt`Try ${BRAND_NAME} for ${TRIAL_DURATION_DAYS} days free,${br} and get ${referralInfo.uiData.refereeRewardAmount} in credits`}
+                        {c('Signup').jt`Sign up and get ${referralInfo.uiData.refereeRewardAmount} in credits`}
                     </h1>
 
                     <p className="mt-0 mb-10 text-center max-w-custom" style={{ '--max-w-custom': '30rem' }}>
