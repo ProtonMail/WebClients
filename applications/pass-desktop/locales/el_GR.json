@@ -902,6 +902,9 @@
       ],
       "Your password manager is not here? Request it.": [
         "Ο διαχειριστής κωδικών πρόσβασης σας δεν είναι εδώ; Ζητήστε τον."
+      ],
+      "Remove expiration date": [
+        "Αφαίρεση ημερομηνίας λήξης"
       ]
     },
     "Activity": {
@@ -1652,6 +1655,9 @@
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
         "Ο κωδικός PIN σας καταργήθηκε από μία άλλη ${ PASS_APP_NAME } εφαρμογή"
+      ],
+      "Failed to update members' access expiration.": [
+        "Απέτυχε η ενημέρωση της λήξης πρόσβασης του μέλους"
       ]
     },
     "Error message": {
@@ -3227,6 +3233,43 @@
       ],
       "Your session could not be authorized.": [
         "Δεν ήταν δυνατή η εξουσιοδότηση της συνεδρίας."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Ένας τεχνικά καταρτισμένος χρήστης θα μπορούσε ακόμα να τα εξαγάγει από τη συσκευή του, επομένως αλλάξτε τους κωδικούς πρόσβασης όταν καταργείτε την πρόσβαση."
+      ],
+      "Access expires in ${ remaining }": [
+        "Η πρόσβαση λήγει σε ${ remaining }"
+      ],
+      "Expires in ${ remaining }": [
+        "Λήγει σε ${ remaining }"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Τα μέλη θα χάσουν την πρόσβαση στις ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Η λήξη της πρόσβασης των μελών ενημερώθηκε"
+      ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Ισχύει μόνο για μέλη που δεν είναι διαχειριστές. Οι διαχειριστές διατηρούν την πρόσβασή τους επ' αόριστον."
+      ],
+      "Passwords hidden": [
+        "Κωδικοί πρόσβασης κρυμμένοι"
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Αυτό ισχύει μόνο για τους θεατές· οι συντάκτες και οι διαχειριστές μπορούν πάντα να βλέπουν τους κωδικούς πρόσβασης."
+      ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Ενημερώθηκε ${ updated } από ${ payload.targetCount } μέλος",
+        "Ενημερώθηκε ${ updated } από ${ payload.targetCount } μέλη"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Οι θεατές μπορούν ακόμα να χρησιμοποιούν την αυτόματη συμπλήρωση. Ωστόσο, δεν μπορούν να δουν ή να αντιγράψουν κωδικούς πρόσβασης."
+      ],
+      "When should members lose access?": [
+        "Πότε θα πρέπει τα μέλη να χάνουν την πρόσβαση;"
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Η πρόσβασή σας θα αφαιρεθεί στις ${ expirationDate }"
       ]
     },
     "Keyboard key": {
@@ -4580,6 +4623,18 @@
       ],
       "ZIP or Postal code": [
         "Τ.Κ. / Ταχυδρομικός κώδικας"
+      ],
+      "Access expires": [
+        "Η πρόσβαση λήγει"
+      ],
+      "In 1 month": [
+        "Σε 1 μήνα"
+      ],
+      "Mixed": [
+        "Μικτή"
+      ],
+      "Select a date": [
+        "Επιλέξτε μια ημερομηνία"
       ]
     },
     "Link": {
@@ -5796,6 +5851,12 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Πρόκειται να διαγράψετε οριστικά ${ aliasCount } ψευδώνυμο.",
         "Πρόκειται να διαγράψετε οριστικά ${ aliasCount } ψευδώνυμα."
+      ],
+      "Access expiration": [
+        "Λήξη πρόσβασης"
+      ],
+      "Set expiration time": [
+        "Ορισμός χρόνου λήξης"
       ]
     },
     "Title_cloned_item": {
