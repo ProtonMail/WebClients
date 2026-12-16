@@ -19,6 +19,15 @@ export interface NormalizedExport {
     conversations: NormalizedConversation[];
 }
 
+export interface ClaudeManifestDownload {
+    filename: string;
+    url: string;
+}
+
+export type PaperTrailUpload =
+    | { kind: 'conversations'; exportData: NormalizedExport }
+    | { kind: 'claude-manifest'; downloads: ClaudeManifestDownload[] };
+
 /** Thrown when an upload cannot be recognised or parsed as a supported AI export. */
 export class PaperTrailParseError extends Error {
     constructor(message: string) {

@@ -82,6 +82,81 @@ describe('formatPaperTrailFileReadError', () => {
 });
 
 describe('parseExportFile', () => {
+    const makeManifest = (dataFiles: unknown[]) =>
+        new File(
+            [JSON.stringify({ version: '1.0', total_files: dataFiles.length, data_files: dataFiles })],
+            'manifest.json',
+            { type: 'application/json' }
+        );
+
+    it('returns each distinct conversation download and skips metadata', async () => {
+        const first = {
+            category: 'conversations',
+            filename: 'conversations-000.zip',
+            export_url: 'https://claude.ai/export/example/download/first',
+        };
+        const second = {
+            category: 'conversations',
+            filename: 'conversations-001.zip',
+            export_url: 'https://claude.ai/export/example/download/second',
+        };
+        const manifest = makeManifest([
+            {
+                category: 'light_metadata',
+                filename: 'light_metadata-000.zip',
+                export_url: 'https://claude.ai/export/example/download/metadata',
+            },
+            first,
+            null,
+            first,
+            second,
+        ]);
+
+        await expect(parseExportFile(manifest)).resolves.toEqual({
+            kind: 'claude-manifest',
+            downloads: [
+                { filename: 'conversations-000.zip', url: 'https://claude.ai/export/example/download/first' },
+                { filename: 'conversations-001.zip', url: 'https://claude.ai/export/example/download/second' },
+            ],
+        });
+    });
+
+    it.each([
+        'javascript:alert(1)',
+        'http://claude.ai/export/example/download/file',
+        'https://claude.ai.example.com/export/example/download/file',
+        'https://example@claude.ai/export/example/download/file',
+        'https://claude.ai/export/example/download/file?redirect=https://example.com',
+        'https://claude.ai/login',
+    ])('omits an unsafe manifest link: %s', async (url) => {
+        const manifest = makeManifest([
+            { category: 'conversations', filename: 'conversations-000.zip', export_url: url },
+        ]);
+
+        await expect(parseExportFile(manifest)).resolves.toEqual({ kind: 'claude-manifest', downloads: [] });
+    });
+
+    it('recognizes an empty Claude manifest', async () => {
+        await expect(parseExportFile(makeManifest([]))).resolves.toEqual({ kind: 'claude-manifest', downloads: [] });
+    });
+
+    it('parses conversations.json inside a Claude conversation ZIP', async () => {
+        const zip = new JSZip().file(
+            'conversations.json',
+            JSON.stringify([{ name: 'Example', chat_messages: [{ sender: 'human', text: 'hello from Claude' }] }])
+        );
+        const blob = await zip.generateAsync({ type: 'blob' });
+        const file = new File([blob], 'conversations-000.zip', { type: 'application/zip' });
+
+        await expect(parseExportFile(file)).resolves.toMatchObject({
+            kind: 'conversations',
+            exportData: {
+                source: 'claude',
+                conversations: [{ title: 'Example', userPrompts: [{ text: 'hello from Claude' }] }],
+            },
+        });
+    });
+
     it('parses ChatGPT zip exports with conversations-NNN.json files', async () => {
         const zip = new JSZip();
         zip.file(
@@ -121,11 +196,16 @@ describe('parseExportFile', () => {
         const file = new File([blob], 'chatgpt-export.zip', { type: 'application/zip' });
         const result = await parseExportFile(file);
 
-        expect(result.source).toBe('chatgpt');
-        expect(result.conversations).toHaveLength(2);
-        expect(
-            result.conversations.flatMap((conversation) => conversation.userPrompts.map((prompt) => prompt.text))
-        ).toEqual(['hello from 000', 'hello from 001']);
+        expect(result).toMatchObject({
+            kind: 'conversations',
+            exportData: {
+                source: 'chatgpt',
+                conversations: [
+                    { userPrompts: [{ text: 'hello from 000' }] },
+                    { userPrompts: [{ text: 'hello from 001' }] },
+                ],
+            },
+        });
     });
 
     it('parses privacy-portal exports with nested Conversations zip files', async () => {
@@ -157,8 +237,12 @@ describe('parseExportFile', () => {
         const file = new File([blob], 'chatgpt-privacy-export.zip', { type: 'application/zip' });
         const result = await parseExportFile(file);
 
-        expect(result.source).toBe('chatgpt');
-        expect(result.conversations).toHaveLength(1);
-        expect(result.conversations[0]?.userPrompts[0]?.text).toBe('hello from nested zip');
+        expect(result).toMatchObject({
+            kind: 'conversations',
+            exportData: {
+                source: 'chatgpt',
+                conversations: [{ userPrompts: [{ text: 'hello from nested zip' }] }],
+            },
+        });
     });
 });

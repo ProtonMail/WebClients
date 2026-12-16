@@ -2,11 +2,13 @@ import { c } from 'ttag';
 
 import { isChatGptExport, parseChatGptExport } from './chatgpt';
 import { isClaudeExport, parseClaudeExport } from './claude';
-import { type NormalizedExport, PaperTrailParseError } from './types';
+import { parseClaudeManifest } from './claudeManifest';
+import type { NormalizedExport, PaperTrailUpload } from './types';
+import { PaperTrailParseError } from './types';
 import { readConversationsFromZip } from './zipConversations';
 
 export { PaperTrailParseError } from './types';
-export type { NormalizedExport, NormalizedUserPrompt } from './types';
+export type { NormalizedExport, NormalizedUserPrompt, PaperTrailUpload } from './types';
 
 const isZip = (file: File): boolean =>
     file.name.toLowerCase().endsWith('.zip') ||
@@ -33,16 +35,16 @@ export const formatPaperTrailFileReadError = (error: unknown): string => {
     return c('collider_2025:Error').t`Could not read this file.`;
 };
 
-/** Parse the raw text of a conversations.json into a normalized export. */
-export const parseExportText = (text: string): NormalizedExport => {
-    let data: unknown;
+const decodeExportJson = (text: string): unknown => {
     try {
-        data = JSON.parse(text);
+        return JSON.parse(text);
     } catch {
         // translator: Error shown when reading an uploaded conversation export or starting its analysis.
         throw new PaperTrailParseError(c('collider_2025:Error').t`The uploaded file is not valid JSON.`);
     }
+};
 
+const parseConversationExport = (data: unknown): NormalizedExport => {
     // ChatGPT is checked first: its `mapping` shape is unambiguous.
     if (isChatGptExport(data)) {
         return parseChatGptExport(data);
@@ -54,24 +56,33 @@ export const parseExportText = (text: string): NormalizedExport => {
     throw new PaperTrailParseError(c('collider_2025:Error').t`This does not look like a ChatGPT or Claude export.`);
 };
 
+/** Parse the raw text of a conversations.json into a normalized export. */
+export const parseExportText = (text: string): NormalizedExport => parseConversationExport(decodeExportJson(text));
+
 /**
- * Parse an uploaded ChatGPT or Claude export. Accepts the raw `conversations.json`
- * or the full `.zip` archive that the providers hand out.
+ * Parse an uploaded ChatGPT or Claude conversation export or Claude download manifest.
  */
-export const parseExportFile = async (file: File): Promise<NormalizedExport> => {
+export const parseExportFile = async (file: File): Promise<PaperTrailUpload> => {
+    const zip = isZip(file);
     let text: string;
     try {
-        text = isZip(file) ? await readConversationsFromZip(file) : await file.text();
+        text = zip ? await readConversationsFromZip(file) : await file.text();
     } catch (error) {
         throw new PaperTrailParseError(formatPaperTrailFileReadError(error));
     }
-    const result = parseExportText(text);
 
-    if (result.conversations.length === 0) {
+    const data = decodeExportJson(text);
+    const downloads = zip ? undefined : parseClaudeManifest(data);
+    if (downloads !== undefined) {
+        return { kind: 'claude-manifest', downloads };
+    }
+
+    const exportData = parseConversationExport(data);
+    if (exportData.conversations.length === 0) {
         // translator: Error shown when reading an uploaded conversation export or starting its analysis.
         throw new PaperTrailParseError(
             c('collider_2025:Error').t`No conversations with user messages were found in this export.`
         );
     }
-    return result;
+    return { kind: 'conversations', exportData };
 };
