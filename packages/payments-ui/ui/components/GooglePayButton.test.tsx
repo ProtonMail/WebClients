@@ -58,7 +58,7 @@ describe('GooglePayButton', () => {
         const iframeProps = vi.mocked(ChargebeeIframe).mock.lastCall![0];
         expect(iframeProps).toStrictEqual({
             type: 'google-pay',
-            googlePay,
+            processor: googlePay,
             iframeHandles,
             disabled: false,
             className: 'custom-class',

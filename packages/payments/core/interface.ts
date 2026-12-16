@@ -1,8 +1,10 @@
 import type {
-    ApplePayAuthorizedPayload,
     ApplePayAvailability,
     BinData,
     CardFormRenderMode,
+    ChargebeeButtonEvent,
+    ChargebeeButtonEventPayloads,
+    ChargebeeButtonType,
     ChargebeeSavedCardAuthorizationSuccess,
     ChargebeeSubmitDirectDebitEventPayload,
     ChargebeeSubmitEventPayload,
@@ -10,16 +12,10 @@ import type {
     ChargebeeVerifySavedCardEventPayload,
     FormValidationErrors,
     GetHeightResponse,
-    GooglePayAuthorizedPayload,
-    IdealAuthorizedPayload,
     MessageBusResponse,
     MessageBusResponseSuccess,
     PaymentIntent,
-    PaypalAuthorizedPayload,
-    SetApplePayPaymentIntentPayload,
-    SetGooglePayPaymentIntentPayload,
-    SetIdealPaymentIntentPayload,
-    SetPaypalPaymentIntentPayload,
+    SetButtonPaymentIntentPayload,
     ThreeDsChallengePayload,
 } from '@proton/chargebee/lib/types';
 import type {
@@ -327,8 +323,12 @@ export type ChargebeeIframeHandles = {
     validateSavedCreditCard: (
         payload: ChargebeeVerifySavedCardEventPayload
     ) => Promise<MessageBusResponseSuccess<ChargebeeSavedCardAuthorizationSuccess>>;
-    initializePaypal: () => Promise<any>;
-    setPaypalPaymentIntent: (payload: SetPaypalPaymentIntentPayload, abortSignal: AbortSignal) => Promise<any>;
+    initialize: (iframeType: ChargebeeButtonType) => Promise<any>;
+    setPaymentIntent: <T extends ChargebeeButtonType>(
+        iframeType: T,
+        payload: SetButtonPaymentIntentPayload<T>,
+        abortSignal?: AbortSignal
+    ) => Promise<any>;
     getHeight: () => Promise<GetHeightResponse>;
     getBin: () => Promise<MessageBusResponse<BinData | null>>;
     validateCardForm: () => Promise<MessageBusResponse<FormValidationErrors>>;
@@ -336,20 +336,15 @@ export type ChargebeeIframeHandles = {
     updateFields: () => Promise<any>;
     initializeDirectDebit: () => Promise<any>;
     submitDirectDebit: (payload: ChargebeeSubmitDirectDebitEventPayload) => Promise<MessageBusResponseSuccess<unknown>>;
-    setApplePayPaymentIntent: (payload: SetApplePayPaymentIntentPayload, abortSignal: AbortSignal) => Promise<any>;
-    initializeApplePay: () => Promise<any>;
     getApplePayCapabilities: (payload: { applePayCapabilitiesEnabled: boolean }) => Promise<ApplePayAvailability>;
-    setGooglePayPaymentIntent: (payload: SetGooglePayPaymentIntentPayload, abortSignal?: AbortSignal) => Promise<any>;
-    initializeGooglePay: () => Promise<any>;
-    initializeIdeal: () => Promise<any>;
-    setIdealPaymentIntent: (payload: SetIdealPaymentIntentPayload, abortSignal: AbortSignal) => Promise<any>;
 };
 
 export type ChargebeeIframeEvents = {
-    onPaypalAuthorized: (callback: (payload: PaypalAuthorizedPayload) => any) => RemoveEventListener;
-    onPaypalFailure: (callback: (error: any) => any) => RemoveEventListener;
-    onPaypalClicked: (callback: () => any) => RemoveEventListener;
-    onPaypalCancelled: (callback: () => any) => RemoveEventListener;
+    onMethodEvent: <E extends ChargebeeButtonEvent>(
+        iframeType: ChargebeeButtonType,
+        event: E,
+        callback: (payload: ChargebeeButtonEventPayloads[E]) => any
+    ) => RemoveEventListener;
     onThreeDsChallenge: (callback: (payload: ThreeDsChallengePayload) => any) => RemoveEventListener;
     onThreeDsSuccess: (callback: (payload: PaymentIntent) => any) => RemoveEventListener;
     onThreeDsFailure: (callback: (error: any) => any) => RemoveEventListener;
@@ -360,21 +355,6 @@ export type ChargebeeIframeEvents = {
     onUnhandledError: (
         callback: (error: any, rawError: any, messagePayload: any, checkpoints: any[]) => any
     ) => RemoveEventListener;
-
-    onApplePayAuthorized: (callback: (payload: ApplePayAuthorizedPayload) => any) => RemoveEventListener;
-    onApplePayFailure: (callback: (error: any) => any) => RemoveEventListener;
-    onApplePayClicked: (callback: () => any) => RemoveEventListener;
-    onApplePayCancelled: (callback: () => any) => RemoveEventListener;
-
-    onGooglePayAuthorized: (callback: (payload: GooglePayAuthorizedPayload) => any) => RemoveEventListener;
-    onGooglePayFailure: (callback: (error: any) => any) => RemoveEventListener;
-    onGooglePayClicked: (callback: () => any) => RemoveEventListener;
-    onGooglePayCancelled: (callback: () => any) => RemoveEventListener;
-
-    onIdealAuthorized: (callback: (payload: IdealAuthorizedPayload) => any) => RemoveEventListener;
-    onIdealFailure: (callback: (error: any) => any) => RemoveEventListener;
-    onIdealClicked: (callback: () => any) => RemoveEventListener;
-    onIdealCancelled: (callback: () => any) => RemoveEventListener;
 };
 
 type CryptocurrencyType = 'bitcoin';

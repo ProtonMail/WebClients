@@ -3,7 +3,7 @@ import type { Mock } from 'vitest';
 
 import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
 import type { PaymentVerificatorV5 } from '@proton/payments/core/createPaymentToken';
-import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
+import type { AmountAndCurrency } from '@proton/payments/core/interface';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import { apiMock } from '@proton/test-api/vitest/api';
 
@@ -12,6 +12,7 @@ import {
     getMockedWalletHandles,
     mockPaymentIntent,
     mockTokenStatus,
+    type MockedWalletHandles,
 } from './__mocks__/wallet-test-helpers';
 import { type GooglePayModalHandles, useGooglePay } from './useGooglePay';
 
@@ -33,7 +34,7 @@ const renderGooglePay = ({
     iframeLoaded = true,
     verifyPayment = vi.fn().mockResolvedValue({ PaymentToken: 'token', v: 5 }) as unknown as PaymentVerificatorV5,
 }: {
-    handles?: ChargebeeIframeHandles;
+    handles?: MockedWalletHandles;
     iframeLoaded?: boolean;
     verifyPayment?: PaymentVerificatorV5;
 } = {}) => {

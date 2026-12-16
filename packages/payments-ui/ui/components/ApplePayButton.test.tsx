@@ -58,7 +58,7 @@ describe('ApplePayButton', () => {
         const iframeProps = vi.mocked(ChargebeeIframe).mock.lastCall![0];
         expect(iframeProps).toStrictEqual({
             type: 'apple-pay',
-            applePay,
+            processor: applePay,
             iframeHandles,
             disabled: false,
             className: 'custom-class',

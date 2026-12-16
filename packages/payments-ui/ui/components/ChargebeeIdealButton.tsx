@@ -102,7 +102,7 @@ export const ChargebeeIdealButton = ({
             {renderFakeButton && <div className="flex flex-column w-full">{fakeIdealButton}</div>}
             <div className={clsx('flex flex-column w-full', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
-                    chargebeeIdeal={chargebeeIdeal}
+                    processor={chargebeeIdeal}
                     iframeHandles={iframeHandles}
                     {...props}
                     type="ideal"

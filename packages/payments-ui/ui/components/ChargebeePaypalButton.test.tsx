@@ -41,7 +41,7 @@ describe('ChargebeePaypalButton', () => {
         expect(iframeProps).toStrictEqual({
             type: 'paypal',
             width: getPaypalButtonWidth(100),
-            chargebeePaypal,
+            processor: chargebeePaypal,
             iframeHandles,
             disabled: false,
             className: 'custom-class',

@@ -9,7 +9,7 @@ import type {
     DirectDebitCustomerNameType,
 } from '@proton/chargebee/lib/types';
 import useLoading from '@proton/hooks/useLoading';
-import { type CreatePaymentIntentDirectDebitData, fetchPaymentIntentV5 } from '@proton/payments/core/api/api';
+import { type CreatePaymentIntentMethodData, fetchPaymentIntentV5 } from '@proton/payments/core/api/api';
 import {
     type ADDON_NAMES,
     PAYMENT_METHOD_TYPES,
@@ -184,7 +184,7 @@ export const useSepaDirectDebit = (
         }
 
         return withFetchingToken(async () => {
-            const payload: CreatePaymentIntentDirectDebitData = {
+            const payload: CreatePaymentIntentMethodData<PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT> = {
                 ...amountAndCurrency,
                 Payment: {
                     Type: PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT,
