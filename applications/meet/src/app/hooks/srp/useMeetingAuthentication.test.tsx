@@ -28,6 +28,31 @@ describe('useMeetingAuthentication getAccessDetails', () => {
         expect(mocks.api).toHaveBeenCalledWith(expect.objectContaining({ silence: [2502] }));
     });
 
+    it.each([
+        {
+            room: 'a breakout room',
+            target: { breakoutRoomName: 'meeting-abc-ABC123' },
+            body: { BreakoutRoomName: 'meeting-abc-ABC123' },
+        },
+        {
+            room: 'the main room from a breakout room',
+            target: { returnToMain: true as const },
+            body: { ReturnToMain: true },
+        },
+    ])('asks for a token to $room', async ({ target, body }) => {
+        const { result } = renderHook(() => useMeetingAuthentication());
+
+        await result.current.getAccessDetails({
+            meetingLinkName: 'meeting-abc',
+            encryptedDisplayName: 'encrypted-name',
+            target,
+        });
+
+        expect(mocks.api).toHaveBeenCalledWith(
+            expect.objectContaining({ data: { EncryptedDisplayName: 'encrypted-name', ...body } })
+        );
+    });
+
     it('marks its failures as coming from the access token', async () => {
         const error = Object.assign(new Error('api error'), { status: 422, data: { Code: 2011, Error: 'error' } });
         mocks.api.mockRejectedValue(error);

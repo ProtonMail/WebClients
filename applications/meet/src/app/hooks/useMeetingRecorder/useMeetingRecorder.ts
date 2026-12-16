@@ -94,6 +94,7 @@ export const useMeetingRecorder = () => {
 
     // Keep the recording identity that changes on a full reconnection.
     const localRecordingIdentityRef = useRef(room.localParticipant.identity);
+    const recordedRoomNameRef = useRef(room.name);
 
     const markRecordingStopped = () => {
         dispatch(stopLocalRecordingTimer());
@@ -144,32 +145,6 @@ export const useMeetingRecorder = () => {
             await publishRecordingStatus(RecordingStatus.Started);
         });
     });
-
-    // Update local recording state after a reconnection changes the local participant identity.
-    useEffect(() => {
-        const rebindLocalRecording = () => {
-            if (!sessionRef.current?.isActive()) {
-                return;
-            }
-            const newIdentity = room.localParticipant.identity;
-            const previousIdentity = localRecordingIdentityRef.current;
-            if (!newIdentity || newIdentity === previousIdentity) {
-                return;
-            }
-            localRecordingIdentityRef.current = newIdentity;
-            dispatch(removeParticipantRecording(previousIdentity));
-            dispatch(addParticipantRecording(newIdentity));
-            void announceRecordingToPeers();
-        };
-
-        room.on(RoomEvent.Connected, rebindLocalRecording);
-        room.on(RoomEvent.Reconnected, rebindLocalRecording);
-
-        return () => {
-            room.off(RoomEvent.Connected, rebindLocalRecording);
-            room.off(RoomEvent.Reconnected, rebindLocalRecording);
-        };
-    }, [room, dispatch, announceRecordingToPeers]);
 
     const stopRecording = useStableCallback(async (stopReason: RecordingStopReason) => {
         const session = sessionRef.current;
@@ -271,6 +246,35 @@ export const useMeetingRecorder = () => {
         }
     );
 
+    useEffect(() => {
+        const finishOrRebindLocalRecording = () => {
+            if (!sessionRef.current?.isActive()) {
+                return;
+            }
+            if (room.name !== recordedRoomNameRef.current) {
+                void finishRecording({ stopReason: 'room_switch' });
+                return;
+            }
+            const newIdentity = room.localParticipant.identity;
+            const previousIdentity = localRecordingIdentityRef.current;
+            if (!newIdentity || newIdentity === previousIdentity) {
+                return;
+            }
+            localRecordingIdentityRef.current = newIdentity;
+            dispatch(removeParticipantRecording(previousIdentity));
+            dispatch(addParticipantRecording(newIdentity));
+            void announceRecordingToPeers();
+        };
+
+        room.on(RoomEvent.Connected, finishOrRebindLocalRecording);
+        room.on(RoomEvent.Reconnected, finishOrRebindLocalRecording);
+
+        return () => {
+            room.off(RoomEvent.Connected, finishOrRebindLocalRecording);
+            room.off(RoomEvent.Reconnected, finishOrRebindLocalRecording);
+        };
+    }, [room, dispatch, announceRecordingToPeers, finishRecording]);
+
     const handleStorageFull = useStableCallback((hasWrittenData: boolean) => {
         if (hasWrittenData) {
             createNotification({
@@ -347,6 +351,7 @@ export const useMeetingRecorder = () => {
             });
 
             localRecordingIdentityRef.current = room.localParticipant.identity;
+            recordedRoomNameRef.current = room.name;
             dispatch(addParticipantRecording(room.localParticipant.identity));
             dispatch(startLocalRecordingTimer());
 

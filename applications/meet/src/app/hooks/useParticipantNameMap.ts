@@ -5,10 +5,11 @@ import type { Participant } from 'livekit-client';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { selectCurrentBreakoutRoomName, selectIsBreakoutSwitching } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
 import {
     mergeParticipantDecryptedNameMap,
-    mergeParticipantsMap,
+    participantsFetched,
     removeParticipantFromMap,
     selectParticipantDecryptedNameMap,
     selectParticipantsMap,
@@ -45,6 +46,13 @@ export const useParticipantNameMap = (meetingLinkName: string, decryptionKeyRef?
     const missingNamesFromWaitingRoomHash = useMeetSelector(selectMissingNamesFromWaitingRoomHash);
     const joinedRoom = useMeetSelector(selectJoinedRoom);
 
+    // Including the switch, as the new room's participants arrive before it records the room
+    const currentBreakoutRoomName = useMeetSelector(selectCurrentBreakoutRoomName);
+    const isBreakoutSwitching = useMeetSelector(selectIsBreakoutSwitching);
+    const isInOrEnteringBreakoutRoom = currentBreakoutRoomName !== null || isBreakoutSwitching;
+    const isInOrEnteringBreakoutRoomRef = useRef(isInOrEnteringBreakoutRoom);
+    isInOrEnteringBreakoutRoomRef.current = isInOrEnteringBreakoutRoom;
+
     const isMountedRef = useRef(true);
 
     const runningFetchRef = useRef<Promise<void> | null>(null);
@@ -63,7 +71,11 @@ export const useParticipantNameMap = (meetingLinkName: string, decryptionKeyRef?
         async (meetingLinkName: string) => {
             dispatch(setIsFetchingParticipants(true));
             try {
-                const response = await api<{ Participants: ParticipantEntity[] }>(queryParticipants(meetingLinkName));
+                // Slim-API refuses the list to someone in a breakout room, which is no error for them to see
+                const response = await api<{ Participants: ParticipantEntity[] }>({
+                    ...queryParticipants(meetingLinkName),
+                    silence: isInOrEnteringBreakoutRoomRef.current,
+                });
 
                 const participants = response.Participants;
                 const currentDecryptionKey = decryptionKeyRef?.current;
@@ -99,13 +111,7 @@ export const useParticipantNameMap = (meetingLinkName: string, decryptionKeyRef?
 
                 dispatch(setIsFetchingParticipants(false));
 
-                dispatch(
-                    mergeParticipantsMap(
-                        Object.fromEntries(
-                            participants.map((participant) => [participant.ParticipantUUID, participant])
-                        )
-                    )
-                );
+                dispatch(participantsFetched(participants));
                 dispatch(
                     mergeParticipantDecryptedNameMap(
                         Object.fromEntries(

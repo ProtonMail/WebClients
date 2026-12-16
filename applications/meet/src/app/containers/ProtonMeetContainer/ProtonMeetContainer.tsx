@@ -52,6 +52,8 @@ import { useMediaManagementContext } from '../../contexts/MediaManagementProvide
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { MeetingRecorderProvider } from '../../contexts/MeetingRecorderContext';
 import { WaitingRoomProvider } from '../../contexts/WaitingRoomContext';
+import { useBreakoutRoomsController } from '../../hooks/breakoutRooms/useBreakoutRoomsController';
+import { useBreakoutRoomsFeed } from '../../hooks/breakoutRooms/useBreakoutRoomsFeed';
 import { useIsRecordingInProgressReceiver } from '../../hooks/bridges/useIsRecordingInProgressReceiver';
 import { useRaiseHandReceiver } from '../../hooks/bridges/useRaiseHandReceiver';
 import { useJoinFlow } from '../../hooks/protonMeetContainer/useJoinFlow';
@@ -233,8 +235,10 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const {
         isReconnecting: isRejoinRunning,
+        isSwitchingRoomRef,
         websocketUrlRef,
         performFullReconnection,
+        switchRoom,
         cancelReconnection,
         connectWithMls,
         leave,
@@ -265,6 +269,9 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         joinedRoomLoggedRef,
     });
 
+    useBreakoutRoomsFeed({ decryptionKeyRef, getParticipants });
+    useBreakoutRoomsController({ switchRoom });
+
     const { cleanupMeeting } = useMeetingCleanup({
         instantMeetingRef,
         meetingLinkNameRef,
@@ -289,6 +296,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         instantMeetingRef,
         mlsSetupDone,
         isReconnecting: isRejoinRunning,
+        isSwitchingRoomRef,
+        switchRoom,
         meetingLinkRef,
         meetingLinkNameRef,
         triggerFullReconnectionRef,
@@ -495,6 +504,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         return keyProvider.getKeychainIndexInformation() ?? [];
     }, [keyProvider]);
 
+    const getDecryptionKey = useCallback(() => decryptionKeyRef.current, []);
+
     if (!isReadyToDecrypt) {
         // Same loader as the bootstrap one, so the SRP handshake reads as a continuation of app startup
         return <TrackedLoaderPage onUnmount={markPrejoinLoaderUnmount} />;
@@ -521,6 +532,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                             instantMeeting={instantMeetingRef.current}
                             assignHost={assignHost}
                             getKeychainIndexInformation={getKeychainIndexInformation}
+                            getDecryptionKey={getDecryptionKey}
                             liveKitConnectionState={liveKitConnectionState}
                             onSimulateReconnection={() => dispatch(setReconnectionFailed(true))}
                             websocketUrl={websocketUrlRef.current}

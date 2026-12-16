@@ -38,7 +38,7 @@ const RETRYABLE_LIVEKIT_CONNECTION_ERRORS: ReadonlySet<ConnectionErrorReason> = 
     ConnectionErrorReason.Cancelled,
 ]);
 
-const isRetryableRejoinError = (error: unknown) => {
+export const isRetryableJoinError = (error: unknown) => {
     if (error instanceof MeetCoreStalledError) {
         return error.restarted;
     }
@@ -111,7 +111,7 @@ export const runRejoinAttempts = async (attempt: () => Promise<void>, signal: Ab
         if (!navigator.onLine) {
             continue;
         }
-        if (!isRetryableRejoinError(lastError)) {
+        if (!isRetryableJoinError(lastError)) {
             return { status: 'failed', attempts, error: lastError, reason: 'not_retryable' };
         }
         if (onlineFailures === REJOIN_RETRY_DELAYS_MS.length) {

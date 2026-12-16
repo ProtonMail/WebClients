@@ -2,7 +2,7 @@ import { useHistory } from 'react-router-dom';
 
 import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
-import type { UnknownAction } from '@reduxjs/toolkit';
+import { type UnknownAction, configureStore } from '@reduxjs/toolkit';
 import { act, renderHook } from '@testing-library/react';
 import { ConnectionState, DisconnectReason, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
@@ -10,10 +10,18 @@ import type { Mock } from 'vitest';
 import { useApi } from '@proton/app-context/useApi';
 import { requestMeetingInfo } from '@proton/meet/api/meetSrpRequests';
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
+import { rootReducer } from '@proton/meet/store/rootReducer';
+import {
+    breakoutRoomLeft,
+    breakoutRoomsReducer,
+    breakoutSessionFetched,
+    selectCurrentBreakoutRoomName,
+} from '@proton/meet/store/slices/breakoutRoomsSlice';
 import {
     connectionReducer,
     roomJoined,
     selectJoinedRoom,
+    selectReconnectionFailed,
     setIsReconnecting,
     setJoinedRoom,
 } from '@proton/meet/store/slices/connectionSlice';
@@ -21,6 +29,7 @@ import { initialState as currentMeetingInitialState } from '@proton/meet/store/s
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import {
     meetAppStateReducer,
+    selectUpsellModalType,
     setIsHostEndingAtTimeLimit,
     setMeetingEndedReason,
     setPreviousMeeting,
@@ -29,13 +38,16 @@ import {
 import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
+import { deriveEncryptionKeyFromSessionKey, encryptBreakoutLabelWithKey } from '@proton/meet/utils/cryptoUtils';
 import { SECOND } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { LIVEKIT_RECONNECT_STALL_TIMEOUT_MS } from '../../meetingConnection/MeetingConnection';
 import { type UseMeetingConnectionResult, useMeetingConnection } from '../../meetingConnection/useMeetingConnection';
 import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
+import { useBreakoutRoomsController } from '../breakoutRooms/useBreakoutRoomsController';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { ROOM_DELETED_TOPIC, useRoomEventHandlers } from './useRoomEventHandlers';
 
@@ -78,6 +90,7 @@ const mockRoom = {
     off: vi.fn((event: RoomEvent, listener: (...args: any[]) => unknown) => {
         roomListeners.get(event)?.delete(listener);
     }),
+    state: ConnectionState.Connected,
     disconnect: vi.fn(),
     setE2EEEnabled: vi.fn(),
     prepareConnection: vi.fn(),
@@ -99,6 +112,7 @@ const createMockState = (overrides: Record<string, unknown> = {}): Record<string
     connection: connectionReducer.connection(undefined, roomJoined()),
     currentMeeting: { ...currentMeetingInitialState, meetingPassword: 'pw' },
     meetAppState: meetAppStateReducer.meetAppState(undefined, { type: 'init' }),
+    breakoutRooms: breakoutRoomsReducer.breakoutRooms(undefined, { type: 'init' }),
     ...overrides,
 });
 const notJoinedConnection = connectionReducer.connection(undefined, { type: 'init' });
@@ -110,11 +124,13 @@ const applyToStore = (action: UnknownAction) => {
         ...mockState,
         connection: connectionReducer.connection(mockState.connection, action),
         meetAppState: meetAppStateReducer.meetAppState(mockState.meetAppState, action),
+        breakoutRooms: breakoutRoomsReducer.breakoutRooms(mockState.breakoutRooms, action),
     };
 };
 const mockDispatch: Mock = vi.fn((action) =>
-    typeof action === 'function' ? action(mockDispatch, getMockState, undefined) : applyToStore(action)
+    typeof action === 'function' ? action(mockDispatch, getMockState, { api: mockApi }) : applyToStore(action)
 );
+const decryptionKeyRef: { current: CryptoKey | null } = { current: null };
 
 const renderRoomEventHandlers = () => {
     const sharedParams = {
@@ -134,7 +150,7 @@ const renderRoomEventHandlers = () => {
     const connectionParams = {
         meetingPassword: 'pw',
         displayName: 'Alice',
-        decryptionKeyRef: { current: null },
+        decryptionKeyRef,
         accessTokenRef: { current: null },
         keyProvider: { setKeyWithEpoch: vi.fn().mockResolvedValue(undefined) } as any,
         keyRotationScheduler: { schedule: vi.fn().mockResolvedValue(undefined) } as any,
@@ -153,9 +169,12 @@ const renderRoomEventHandlers = () => {
             ...sharedParams,
             joinedRoom: useMeetSelector(selectJoinedRoom),
             isReconnecting: connection.isReconnecting,
+            isSwitchingRoomRef: connection.isSwitchingRoomRef,
+            switchRoom: connection.switchRoom,
             cancelReconnection: connection.cancelReconnection,
             connectionPath: connection.connectionPath,
         });
+        useBreakoutRoomsController({ switchRoom: connection.switchRoom });
         return { ...connection, ...roomEvents };
     });
 
@@ -223,6 +242,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
         roomListeners.clear();
         flags.enabled = new Set(enabledFlags);
         mockState = createMockState();
+        decryptionKeyRef.current = null;
         vi.mocked(useRoomContext).mockReturnValue(mockRoom as any);
         vi.mocked(useHistory).mockReturnValue(mockHistory as any);
         vi.mocked(useMeetDispatch).mockReturnValue(mockDispatch);
@@ -597,6 +617,304 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             await waitForRejoinReasons([RejoinReasonInfo.WebsocketDisconnected]);
 
             expect(getMeetingLeftReasons()).toEqual([]);
+        });
+
+        describe('with breakout rooms', () => {
+            const BREAKOUT_ROOM = 'ABCDEFGHJK-0A1B2C';
+            const OTHER_BREAKOUT_ROOM = 'ABCDEFGHJK-3D4E5F';
+
+            const renderInBreakoutRoom = async () => {
+                const params = renderRoomEventHandlers();
+                await act(() => params.result.current.switchRoom(BREAKOUT_ROOM));
+                expect(mockState.breakoutRooms.currentRoomName).toBe(BREAKOUT_ROOM);
+                return params;
+            };
+
+            const disconnectAndSwitchTo = (
+                params: ReturnType<typeof renderRoomEventHandlers>,
+                reason: DisconnectReason,
+                roomName: string | null
+            ) =>
+                act(async () => {
+                    emitRoomEvent(RoomEvent.Disconnected, reason);
+                    await vi.waitFor(() => expect(mockState.breakoutRooms.currentRoomName).toBe(roomName));
+                    await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                });
+
+            it('keeps the meeting through the disconnect a room switch causes, as the switch tears the room down itself', async () => {
+                trackCallJoined(connectionPath);
+                mockRoom.disconnect.mockImplementation(async () => {
+                    emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.CLIENT_INITIATED);
+                });
+
+                const params = await renderInBreakoutRoom();
+
+                expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+                expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+                expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+                expect(params.stopPiP).not.toHaveBeenCalled();
+                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+                expect(getMeetingLeftReasons()).toEqual([]);
+            });
+
+            let decryptionKey: CryptoKey;
+            let encryptedLabel: string;
+
+            beforeAll(async () => {
+                decryptionKey = await deriveEncryptionKeyFromSessionKey({
+                    data: crypto.getRandomValues(new Uint8Array(32)),
+                    algorithm: 'aes256',
+                });
+                encryptedLabel = await encryptBreakoutLabelWithKey(decryptionKey, 'Design');
+            });
+
+            const sessionResponse = (myRoomName: string | null) => ({
+                Session: {
+                    State: 'Open',
+                    Rooms: [
+                        { RoomName: BREAKOUT_ROOM, EncryptedLabel: encryptedLabel },
+                        { RoomName: OTHER_BREAKOUT_ROOM, EncryptedLabel: encryptedLabel },
+                    ],
+                    AllowReturnToMain: false,
+                    ReturnBy: null,
+                    MyRoomName: myRoomName,
+                    Assignments: null,
+                },
+            });
+
+            const renderWithBreakoutRoomsController = () => {
+                flags.enabled.add('MeetBreakoutRooms');
+                const store = configureStore({
+                    reducer: rootReducer,
+                    middleware: (getDefaultMiddleware) =>
+                        getDefaultMiddleware({ thunk: { extraArgument: { api: mockApi } } }),
+                });
+                store.dispatch(roomJoined());
+                vi.mocked(useMeetDispatch).mockReturnValue(store.dispatch);
+                vi.mocked(useMeetSelector).mockImplementation((selector) => selector(store.getState()));
+                vi.mocked(useMeetStore).mockReturnValue(store as any);
+                return { store, params: renderRoomEventHandlers() };
+            };
+
+            beforeEach(() => {
+                mockApi.mockResolvedValue({ Session: null });
+                decryptionKeyRef.current = decryptionKey;
+            });
+
+            it.each<[string, DisconnectReason, number[], number]>([
+                ['ROOM_DELETED', DisconnectReason.ROOM_DELETED, [API_CUSTOM_ERROR_CODES.NOT_FOUND], 0],
+                [
+                    'PARTICIPANT_REMOVED',
+                    DisconnectReason.PARTICIPANT_REMOVED,
+                    [API_CUSTOM_ERROR_CODES.NOT_FOUND, API_CUSTOM_ERROR_CODES.PERMISSION_DENIED],
+                    1,
+                ],
+            ])(
+                'in a breakout room, %s sends the participant back to the main room instead of ending the meeting',
+                async (_name, reason, silencedErrors, sessionReads) => {
+                    trackCallJoined(connectionPath);
+                    const params = await renderInBreakoutRoom();
+
+                    await disconnectAndSwitchTo(params, reason, null);
+
+                    expect(mockApi).toHaveBeenCalledTimes(sessionReads);
+                    expect(mockDispatch).toHaveBeenCalledWith(breakoutRoomLeft(BREAKOUT_ROOM));
+                    expect(mockGetAccessDetails).toHaveBeenLastCalledWith(
+                        expect.objectContaining({ target: { returnToMain: true }, silence: silencedErrors })
+                    );
+                    expect(mockHandleMlsSetup).toHaveBeenLastCalledWith(
+                        'meeting-abc',
+                        'tok',
+                        'pw',
+                        false,
+                        'actionable',
+                        expect.any(Function)
+                    );
+                    expect(mockHistory.push).not.toHaveBeenCalled();
+                    expect(mockDispatch).not.toHaveBeenCalledWith(
+                        expect.objectContaining({ type: setUpsellModalType.type })
+                    );
+                    expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+                    expect(params.stopPiP).not.toHaveBeenCalled();
+                    expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+                    expect(getMeetingLeftReasons()).toEqual([]);
+                }
+            );
+
+            it('in a breakout room, PARTICIPANT_REMOVED of a move to another breakout room joins that room', async () => {
+                const params = await renderInBreakoutRoom();
+                mockApi.mockResolvedValueOnce(sessionResponse(OTHER_BREAKOUT_ROOM));
+
+                await disconnectAndSwitchTo(params, DisconnectReason.PARTICIPANT_REMOVED, OTHER_BREAKOUT_ROOM);
+
+                expect(mockGetAccessDetails).toHaveBeenLastCalledWith(
+                    expect.objectContaining({ target: { breakoutRoomName: OTHER_BREAKOUT_ROOM } })
+                );
+                expect(mockHandleMlsSetup).toHaveBeenLastCalledWith(
+                    OTHER_BREAKOUT_ROOM,
+                    'tok',
+                    'pw',
+                    false,
+                    'actionable',
+                    expect.any(Function)
+                );
+                expect(mockDispatch).toHaveBeenCalledWith(breakoutRoomLeft(BREAKOUT_ROOM));
+                expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+                expect(mockHistory.push).not.toHaveBeenCalled();
+                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+            });
+
+            it.each([
+                ['ROOM_DELETED', DisconnectReason.ROOM_DELETED],
+                ['PARTICIPANT_REMOVED', DisconnectReason.PARTICIPANT_REMOVED],
+            ])('back in the main room, %s still ends the meeting', async (_name, reason) => {
+                const params = await renderInBreakoutRoom();
+                await act(() => params.result.current.switchRoom(null));
+                mockGetAccessDetails.mockClear();
+
+                act(() => emitRoomEvent(RoomEvent.Disconnected, reason));
+                await settleLeave();
+
+                expect(mockGetAccessDetails).not.toHaveBeenCalled();
+                expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+                expect(params.meetingLinkNameRef.current).toBe('');
+            });
+
+            it('in a breakout room the breakout rooms controller follows, PARTICIPANT_REMOVED ends the call as removed from the meeting when the main room refuses the participant', async () => {
+                const { store, params } = renderWithBreakoutRoomsController();
+                await act(async () => {
+                    store.dispatch(
+                        breakoutSessionFetched({
+                            state: 'Open',
+                            rooms: [{ roomName: BREAKOUT_ROOM, label: 'Design' }],
+                            allowReturnToMain: true,
+                            returnBy: null,
+                            myRoomName: BREAKOUT_ROOM,
+                            assignments: null,
+                        })
+                    );
+                    await vi.waitFor(() => expect(selectCurrentBreakoutRoomName(store.getState())).toBe(BREAKOUT_ROOM));
+                    await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                });
+                mockGetAccessDetails.mockRejectedValueOnce({
+                    name: 'StatusCodeError',
+                    status: 422,
+                    data: {
+                        Code: API_CUSTOM_ERROR_CODES.PERMISSION_DENIED,
+                        Error: 'You must be an active participant of the meeting',
+                    },
+                });
+
+                await act(async () => {
+                    emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.PARTICIPANT_REMOVED);
+                    await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                });
+
+                expect(selectUpsellModalType(store.getState())).toBe(UpsellModalTypes.RemovedFromMeeting);
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+                expect(selectReconnectionFailed(store.getState())).toBe(false);
+                expect(params.meetingLinkNameRef.current).toBe('');
+            });
+
+            it('in a breakout room the breakout rooms controller follows, a move to another breakout room that refuses the token ends in the main room', async () => {
+                const { store, params } = renderWithBreakoutRoomsController();
+                const assignTo = (myRoomName: string) =>
+                    act(async () => {
+                        store.dispatch(
+                            breakoutSessionFetched({
+                                state: 'Open',
+                                rooms: [
+                                    { roomName: BREAKOUT_ROOM, label: 'Design' },
+                                    { roomName: OTHER_BREAKOUT_ROOM, label: 'Marketing' },
+                                ],
+                                allowReturnToMain: true,
+                                returnBy: null,
+                                myRoomName,
+                                assignments: null,
+                            })
+                        );
+                        await vi.waitFor(() => expect(mockGetAccessDetails).toHaveBeenCalled());
+                        await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                    });
+                await assignTo(BREAKOUT_ROOM);
+                expect(selectCurrentBreakoutRoomName(store.getState())).toBe(BREAKOUT_ROOM);
+                mockGetAccessDetails.mockClear();
+                mockGetAccessDetails.mockRejectedValueOnce({
+                    name: 'StatusCodeError',
+                    status: 422,
+                    data: { Code: API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, Error: 'Not assigned to this room' },
+                });
+
+                await assignTo(OTHER_BREAKOUT_ROOM);
+                await act(() => vi.waitFor(() => expect(selectCurrentBreakoutRoomName(store.getState())).toBeNull()));
+
+                expect(mockGetAccessDetails.mock.calls.map(([{ target }]) => target)).toEqual([
+                    { breakoutRoomName: OTHER_BREAKOUT_ROOM },
+                    { returnToMain: true },
+                ]);
+                expect(selectReconnectionFailed(store.getState())).toBe(false);
+                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+            });
+
+            it('in a breakout room the breakout rooms controller follows, PARTICIPANT_REMOVED of a move to another breakout room joins that room and stays there', async () => {
+                const { store, params } = renderWithBreakoutRoomsController();
+                await act(async () => {
+                    store.dispatch(
+                        breakoutSessionFetched({
+                            state: 'Open',
+                            rooms: [
+                                { roomName: BREAKOUT_ROOM, label: 'Design' },
+                                { roomName: OTHER_BREAKOUT_ROOM, label: 'Design' },
+                            ],
+                            allowReturnToMain: false,
+                            returnBy: null,
+                            myRoomName: BREAKOUT_ROOM,
+                            assignments: null,
+                        })
+                    );
+                    await vi.waitFor(() => expect(selectCurrentBreakoutRoomName(store.getState())).toBe(BREAKOUT_ROOM));
+                    await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                });
+                mockGetAccessDetails.mockClear();
+                mockApi.mockResolvedValue(sessionResponse(OTHER_BREAKOUT_ROOM));
+
+                await act(async () => {
+                    emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.PARTICIPANT_REMOVED);
+                    await vi.waitFor(() => expect(mockGetAccessDetails).toHaveBeenCalled());
+                    await vi.waitFor(() => expect(params.result.current.isReconnecting()).toBe(false));
+                });
+
+                expect(mockGetAccessDetails.mock.calls.map(([{ target }]) => target)).toEqual([
+                    { breakoutRoomName: OTHER_BREAKOUT_ROOM },
+                ]);
+                expect(selectCurrentBreakoutRoomName(store.getState())).toBe(OTHER_BREAKOUT_ROOM);
+                expect(selectReconnectionFailed(store.getState())).toBe(false);
+                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+            });
+
+            it('forgets the reason the server sent before deleting a breakout room, so the main room ending later does not show it', async () => {
+                flags.enabled.add('MeetUpsell');
+                const params = await renderInBreakoutRoom();
+                act(() =>
+                    emitRoomEvent(
+                        RoomEvent.DataReceived,
+                        new TextEncoder().encode(MeetingEndedReasons.TimeLimitExceeded),
+                        undefined,
+                        undefined,
+                        ROOM_DELETED_TOPIC
+                    )
+                );
+
+                await disconnectAndSwitchTo(params, DisconnectReason.ROOM_DELETED, null);
+                act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED));
+                await settleLeave();
+
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                expect(mockDispatch).not.toHaveBeenCalledWith(
+                    setUpsellModalType(UpsellModalTypes.MeetingExpiredHostFree)
+                );
+            });
         });
     });
 
