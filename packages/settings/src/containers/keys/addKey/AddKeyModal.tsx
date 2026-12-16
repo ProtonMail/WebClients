@@ -7,6 +7,7 @@ import { addAddressKeyAction } from '@proton/account/addressKeys/addAddressKeyAc
 import { addUserKeyAction } from '@proton/account/userKeys/addUserKeyAction';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
@@ -83,15 +84,17 @@ const AddKeyModal = ({ existingAlgorithms, target, ...rest }: Props) => {
 
     const exists = getAlgorithmExists(existingAlgorithms, keyGenConfig);
     const maybeExistsNotice = exists && (
-        <div className="border border-weak rounded-lg p-4 flex flex-nowrap items-center mb-3 mt-4">
-            <IcExclamationCircleFilled className="shrink-0 color-danger" />
-            <p className="text-sm color-weak flex-1 pl-4 my-0">
-                {getBoldFormattedText(
-                    c('Key generation')
-                        .t`You already have this key type. Unless that key has been compromised, generating **a new key may slow down your account**.`
-                )}
-            </p>
-        </div>
+        <Banner
+            className="mb-3 mt-4"
+            variant={BannerVariants.DANGER_OUTLINE}
+            icon={<IcExclamationCircleFilled />}
+            largeRadius
+        >
+            {getBoldFormattedText(
+                c('Key generation')
+                    .t`You already have this key type. Unless that key has been compromised, generating **a new key may slow down your account**.`
+            )}
+        </Banner>
     );
 
     return (
@@ -149,12 +152,14 @@ const AddKeyModal = ({ existingAlgorithms, target, ...rest }: Props) => {
                                         )}
                                         {maybeExistsNotice}
                                         {target.type === 'address' && target.hasOutgoingE2EEForwardings && (
-                                            <div className="border border-weak rounded-lg p-4 flex flex-nowrap items-center mb-3 mt-4">
-                                                <IcExclamationCircleFilled className="shrink-0 color-warning" />
-                                                <p className="text-sm color-weak flex-1 pl-4 my-0">
-                                                    {pausedForwardingNotice}
-                                                </p>
-                                            </div>
+                                            <Banner
+                                                className="mb-3 mt-4"
+                                                variant={BannerVariants.WARNING_OUTLINE}
+                                                icon={<IcExclamationCircleFilled />}
+                                                largeRadius
+                                            >
+                                                {pausedForwardingNotice}
+                                            </Banner>
                                         )}
                                     </>
                                 )}
