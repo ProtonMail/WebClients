@@ -1000,7 +1000,7 @@ patchedDependencies:
   '@lexical/rich-text@0.54.0': 001bb1cea34bbf49e45e43601d856492bdde9cc564d593d3d170376a753aa363
   '@lexical/selection@0.54.0': beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883
   '@lexical/table@0.54.0': d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84
-  '@lexical/yjs@0.54.0': 67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c
+  '@lexical/yjs@0.54.0': 52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89
   '@mlc-ai/web-llm@0.2.32': f2db861fd9b2307065c0dd450cb8471d7a1aff76a29cd7e383fb2555e831b1eb
   '@pdf-lib/standard-fonts@1.0.0': d6f2355d44f27790cc3b1497d17218c245fcceb9d07c5c7f48b7419c6d4b41f6
   '@workadventure/noise-suppression@0.2.0': 4e30a175fcdabc00fed270597b2f8e92444619880cb8b899b929e28df439ff68
@@ -2517,10 +2517,10 @@ importers:
         version: 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/yjs':
         specifier: catalog:docs
-        version: 0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+        version: 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton-docs/docs-editor':
-        specifier: 0.45.9
-        version: 0.45.9(1d9f03848bcf2cbea3e55f7694d667b2)
+        specifier: 0.45.16
+        version: 0.45.16(3ab01cc9495b907d342d55dd64cd7ba0)
       '@proton-docs/sheets-editor':
         specifier: 0.14.24
         version: 0.14.24(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
@@ -7899,7 +7899,7 @@ importers:
         version: 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@lexical/yjs':
         specifier: catalog:docs
-        version: 0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+        version: 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
@@ -18690,8 +18690,8 @@ packages:
   '@protobufjs/utf8@1.1.1':
     resolution: {integrity: sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==}
 
-  '@proton-docs/docs-editor@0.45.9':
-    resolution: {integrity: sha256-ZG0uoqXCgHwD0gJp/GxPLVQRUa/vtJzw2ZXFM6UMG5A=}
+  '@proton-docs/docs-editor@0.45.16':
+    resolution: {integrity: sha256-pXYPKAld3KWGJhTFilMz6/FqqT80vEa5STZ6DUYv09I=}
     peerDependencies:
       '@lexical/clipboard': 0.54.0
       '@lexical/code': 0.54.0
@@ -34208,7 +34208,7 @@ snapshots:
       '@lexical/table': 0.54.0(patch_hash=d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84)(@typescript/typescript6@6.0.2)
       '@lexical/text': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/yjs': 0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+      '@lexical/yjs': 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -34297,7 +34297,7 @@ snapshots:
       lexical: 0.31.2
       yjs: 13.6.27
 
-  '@lexical/yjs@0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
+  '@lexical/yjs@0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
     dependencies:
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
@@ -36276,7 +36276,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.1': {}
 
-  '@proton-docs/docs-editor@0.45.9(1d9f03848bcf2cbea3e55f7694d667b2)':
+  '@proton-docs/docs-editor@0.45.16(3ab01cc9495b907d342d55dd64cd7ba0)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@emoji-mart/data': 1.2.1
@@ -36299,7 +36299,7 @@ snapshots:
       '@lexical/table': 0.54.0(patch_hash=d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84)(@typescript/typescript6@6.0.2)
       '@lexical/text': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/yjs': 0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+      '@lexical/yjs': 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@protontech/crypto': 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
       clsx: 2.1.1
       docx: 8.5.0
