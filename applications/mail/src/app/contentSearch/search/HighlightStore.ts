@@ -22,6 +22,11 @@ export class HighlightStore {
     private readonly generations = new Map<string, number>();
     /** bumped by `clear`, for the replies of every message at once */
     private epoch = 0;
+    /**
+     * the ids a request runs for, and that request: another doesn't ask for them meanwhile. An invalidation drops
+     * them, as the reply won't be stored.
+     */
+    private readonly inFlight = new Map<string, object>();
     private preload?: { stopped: boolean };
 
     constructor(
@@ -35,9 +40,12 @@ export class HighlightStore {
         return this.records.get(id);
     }
 
-    /** Highlights those of `results` that have no record yet, in one worker call. Doesn't notify. */
-    async load(results: MessageCacheEntry[]): Promise<void> {
-        await this.request(results.filter(this.isMissing));
+    /**
+     * Highlights those of `results` that have no record yet and aren't being highlighted already, in one worker call,
+     * and returns the ids it stored a record for. Doesn't notify.
+     */
+    async load(results: MessageCacheEntry[]): Promise<string[]> {
+        return this.request(results.filter(this.isMissing));
     }
 
     /**
@@ -64,6 +72,7 @@ export class HighlightStore {
         for (const id of ids) {
             this.generations.set(id, this.generationOf(id) + 1);
             this.unhighlightable.delete(id);
+            this.inFlight.delete(id);
             if (this.records.delete(id)) {
                 dropped.push(id);
             }
@@ -79,11 +88,12 @@ export class HighlightStore {
         this.records.clear();
         this.unhighlightable.clear();
         this.generations.clear();
+        this.inFlight.clear();
         return dropped;
     }
 
     private readonly isMissing = ({ ID }: MessageCacheEntry) => {
-        return !this.records.has(ID) && !this.unhighlightable.has(ID);
+        return !this.records.has(ID) && !this.unhighlightable.has(ID) && !this.inFlight.has(ID);
     };
 
     private generationOf(id: string) {
@@ -116,11 +126,28 @@ export class HighlightStore {
         }
     }
 
-    /** Highlights `results`, and returns the ids it stored a record for. */
+    /** Like `requestUnguarded`, with `results` in flight until it is done. */
     private async request(results: MessageCacheEntry[]): Promise<string[]> {
         if (results.length === 0) {
             return [];
         }
+        const owner = {};
+        for (const { ID } of results) {
+            this.inFlight.set(ID, owner);
+        }
+        try {
+            return await this.requestUnguarded(results);
+        } finally {
+            for (const { ID } of results) {
+                if (this.inFlight.get(ID) === owner) {
+                    this.inFlight.delete(ID);
+                }
+            }
+        }
+    }
+
+    /** Highlights `results`, and returns the ids it stored a record for. */
+    private async requestUnguarded(results: MessageCacheEntry[]): Promise<string[]> {
         const epoch = this.epoch;
         const generations = new Map(
             results.map(({ ID }) => {

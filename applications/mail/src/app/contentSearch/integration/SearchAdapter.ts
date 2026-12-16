@@ -84,6 +84,8 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
     private coalescedResults?: FrameCoalescer<Parameters<ESSetResultsList<ESBaseMessage, ESMessageContent>>>;
     private readonly onHighlightsChange: () => void;
     private unsubscribeFromHighlights?: () => void;
+    /** the page the list shows, also for a search that starts later */
+    private page?: { page: number; pageSize: number };
 
     constructor({
         searchService,
@@ -177,6 +179,12 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
         return !!this.lastSearch?.containsMessage(ID);
     }
 
+    /** The list shows `page` (0-based) of `pageSize` results: the current search highlights it first. */
+    showPage(page: number, pageSize: number) {
+        this.page = { page, pageSize };
+        this.lastSearch?.showPage(page, pageSize);
+    }
+
     leaveSearch() {
         this.lastSearch?.dispose();
         this.setCurrentSearch(undefined);
@@ -193,6 +201,9 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
             this.onHighlightsChange();
         });
         this.lastSearch = search;
+        if (search && this.page) {
+            search.showPage(this.page.page, this.page.pageSize);
+        }
         this.onHighlightsChange();
     }
 }

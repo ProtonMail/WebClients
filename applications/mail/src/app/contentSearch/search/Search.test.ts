@@ -628,6 +628,71 @@ describe('Search updates', () => {
             expect(search.highlightsOf('m500')).toBeUndefined();
         });
 
+        describe('of the page the list shows', () => {
+            it('highlights it right away past the cap, with half a page on each side, and tells', async () => {
+                const results = many(700);
+                const highlightResults = highlighting();
+                const { search } = await started(results, { highlightResults });
+                await settleAll();
+                const onHighlightsChange = vi.fn();
+                search.onHighlightsChange.subscribe(onHighlightsChange);
+
+                search.showPage(12, 50);
+                await settleAll();
+
+                expect(requestedIds(highlightResults).at(-1)).toEqual(ids(results.slice(575, 675)));
+                expect(onHighlightsChange).toHaveBeenCalledWith(ids(results.slice(575, 675)));
+                expect(search.highlightsOf('m574')).toBeUndefined();
+                expect(search.highlightsOf('m674')).toBeDefined();
+                expect(search.highlightsOf('m675')).toBeUndefined();
+            });
+
+            it('highlights a page shown before the search completes with the first results, before publishing', async () => {
+                const results = many(500);
+                const highlightResults = highlighting();
+                const { search, finishInitialSearch } = searchWithUpdates(
+                    results,
+                    new Map(results.map((m) => [m.ID, m])),
+                    { highlightResults }
+                );
+                let pageHighlightedWhenPublished: boolean[] = [];
+                search.onResults.subscribe(() => {
+                    pageHighlightedWhenPublished = ['m275', 'm374'].map((id) => {
+                        return search.highlightsOf(id) !== undefined;
+                    });
+                });
+
+                search.showPage(6, 50);
+                await settle();
+                await settle();
+
+                expect(requestedIds(highlightResults)).toEqual([
+                    [...ids(results.slice(275, 375)), ...ids(results.slice(0, 200))],
+                ]);
+                expect(pageHighlightedWhenPublished).toEqual([true, true]);
+                expect(search.highlightsOf('m375')).toBeUndefined();
+
+                finishInitialSearch();
+                await search.done;
+            });
+
+            it('lets the preload go on with the rest, asking for no result twice', async () => {
+                const results = many(700);
+                const highlightResults = highlighting();
+                const { search } = await started(results, { highlightResults });
+
+                search.showPage(12, 50);
+                search.showPage(12, 50);
+                await settleAll();
+
+                const requested = requestedIds(highlightResults).flat();
+                expect(new Set(requested).size).toBe(requested.length);
+                expect(requested).toEqual(expect.arrayContaining(ids(results.slice(200, 400))));
+                expect(search.highlightsOf('m399')).toBeDefined();
+                expect(search.highlightsOf('m600')).toBeDefined();
+            });
+        });
+
         it('highlights updated and added results again before publishing them', async () => {
             const highlightResults = highlighting();
             const { search, update, cache, onResults } = await started([timed('a', 1), timed('b', 2)], {
