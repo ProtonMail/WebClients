@@ -54,7 +54,7 @@ export const ResetPassword = ({ onBack }: ForgotPasswordStepProps) => {
         <>
             <Header
                 title={c('Title').t`Reset password?`}
-                subTitle={<UserNameWithIcon username={username} />}
+                subTitle={username ? <UserNameWithIcon username={username} /> : undefined}
                 onBack={onBack}
             />
             <Content>

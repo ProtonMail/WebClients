@@ -1,10 +1,12 @@
+import { c } from 'ttag';
+
 import { AuthDeviceErrorCodes } from '@proton/shared/lib/api/authDevice';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ResetNonPrivateMemberResponse } from '@proton/shared/lib/api/reset';
 import { resetNonPrivateMember } from '@proton/shared/lib/api/reset';
 import { getUser } from '@proton/shared/lib/authentication/getUser';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
-import { getPrimaryAddress } from '@proton/shared/lib/helpers/address';
+import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/storage';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
@@ -73,9 +75,9 @@ export const createMemberRecoveryDevice = async ({
 }): Promise<DeviceData> => {
     // validate-token sends address keys without `PrivateKey`, with the API v3 `PublicKey` instead
     const primaryAddressKey: (AddressKey & { PublicKey?: string }) | undefined =
-        getPrimaryAddress(addresses)?.Keys?.[0];
+        addresses.find(getIsAddressEnabled)?.Keys?.[0];
     if (!primaryAddressKey?.PublicKey) {
-        throw new Error('Missing primary address key');
+        throw new Error(c('Error').t`Your organization manages your password. Contact your administrator to reset it.`);
     }
     return createRecoveryAuthDevice({ api, armoredPrimaryAddressPublicKey: primaryAddressKey.PublicKey });
 };
