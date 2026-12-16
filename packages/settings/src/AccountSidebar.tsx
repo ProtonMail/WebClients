@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { Loader } from '@proton/atoms/Loader/Loader';
 import Sidebar from '@proton/components/components/sidebar/Sidebar';
 import SidebarBackButton from '@proton/components/components/sidebar/SidebarBackButton';
 import SidebarList from '@proton/components/components/sidebar/SidebarList';
@@ -19,9 +18,11 @@ import { useB2BAdminNavigation } from '@proton/vpn/contexts/navigation';
 
 import { HideMsp } from './HideMsp';
 import SidebarAppsList from './SidebarAppsList';
+import SidebarNavSkeleton from './SidebarNavSkeleton';
 import SidebarListWrapper from './containers/SidebarListWrapper';
 import CalendarSettingsSidebar from './containers/calendar/CalendarSettingsSidebar';
 import type { Routes } from './routes';
+import { sidebarBackButtonSlugs } from './sidebarBackButton';
 
 interface AccountSidebarProps {
     app: APP_NAMES;
@@ -80,6 +81,7 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
             app={app}
             appsDropdown={<AppsDropdown app={app} />}
             primary={
+                sidebarBackButtonSlugs.includes(appSlug) &&
                 backButtonTitle &&
                 backButtonText && (
                     <HideMsp>
@@ -109,7 +111,7 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
             footerVariant={sidebarFooterVariant}
         >
             {adminSidebar?.loading ? (
-                <Loader />
+                <SidebarNavSkeleton />
             ) : (
                 <SidebarNav className="overflow-auto">
                     {isAdminSidebarEnabled ? (

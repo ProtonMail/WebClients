@@ -4,3 +4,9 @@
 
 @use '~@proton/styles/scss/specifics/placeholder-loading' as *;
 @use '~@proton/styles/scss/specifics/settings' as *;
+
+// The private app's loader shows its back button skeleton only on the settings of an app whose sidebar has one, which
+// privateBoot.ts marks on <html>
+html:not([data-boot-back-button]) .private-loader-back-button {
+	display: none;
+}
