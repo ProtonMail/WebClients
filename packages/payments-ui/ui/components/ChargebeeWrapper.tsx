@@ -32,6 +32,8 @@ export interface ChargebeeCardWrapperProps extends ChargebeeWrapperProps {
     suffix?: ReactNode;
     showCountry: boolean;
     creditCardDetailsRef?: Ref<HTMLDivElement>;
+    /** `expanded` shows the number, the expiry and the CVC as three separate fields, each with its label. */
+    layout?: 'default' | 'expanded';
 }
 
 export const ChargebeeCreditCardWrapper = ({
@@ -41,6 +43,7 @@ export const ChargebeeCreditCardWrapper = ({
     suffix,
     showCountry,
     creditCardDetailsRef,
+    layout = 'default',
     ...rest
 }: ChargebeeCardWrapperProps) => {
     const formWrapperRef = useRef<HTMLDivElement>(null);
@@ -52,6 +55,8 @@ export const ChargebeeCreditCardWrapper = ({
         [wide]: rootFontSize() * 25,
     });
     const isNarrow = breakpoint === narrow;
+    const isExpanded = layout === 'expanded';
+    const defaultRenderMode = isNarrow ? 'two-line' : 'one-line';
 
     const loading = chargebeeCard.processingToken;
 
@@ -96,16 +101,18 @@ export const ChargebeeCreditCardWrapper = ({
                 className={clsx('flex flex-column', !initialized && 'visibility-hidden absolute')}
                 ref={creditCardDetailsRef}
             >
-                <Label className="field-two-label field-two-label-container flex pt-3">
-                    {c('Label').t`Card details`}
-                </Label>
+                {!isExpanded && (
+                    <Label className="field-two-label field-two-label-container flex pt-3">
+                        {c('Label').t`Card details`}
+                    </Label>
+                )}
                 <ChargebeeIframe
                     type="card"
                     onInitialized={() => {
                         setInitialized(true);
                         onInitialized?.();
                     }}
-                    isNarrow={isNarrow}
+                    renderMode={isExpanded ? 'expanded' : defaultRenderMode}
                     {...rest}
                 />
                 {showCountry ? (

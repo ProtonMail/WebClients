@@ -257,7 +257,7 @@ type ChargebeeIframeProps = React.IframeHTMLAttributes<HTMLIFrameElement> & {
     applePay?: ApplePayProcessorHook;
     googlePay?: GooglePayProcessorHook;
     onInitialized?: () => void;
-    isNarrow?: boolean;
+    renderMode?: CardFormRenderMode;
     themeCode?: ThemeCode;
     width?: number | string;
     onClick?: () => void;
@@ -342,6 +342,9 @@ function useChargebeeHandles(
             invalidCardNumberMessage: c('Payments.Error').t`Invalid card number`,
             invalidCardExpiryMessage: c('Payments.Error').t`Invalid expiration date`,
             invalidCardCvcMessage: c('Payments.Error').t`Invalid security code`,
+            cardNumberLabel: c('Payments').t`Card number`,
+            cardExpiryLabel: c('Payments').t`Expiry`,
+            cardCvcLabel: c('Payments').t`CVC`,
         };
     };
 
@@ -396,13 +399,13 @@ function useChargebeeHandles(
                 throw error;
             }
         },
-        initializeCreditCard: ({ isNarrow }: InitializeCreditCardOptions) => {
+        initializeCreditCard: ({ renderMode }: InitializeCreditCardOptions) => {
             const initialization = (async () => {
                 const chargebeeInstanceConfig = await getConfig();
 
                 const config: CbIframeConfig = {
                     paymentMethodType: 'card',
-                    renderMode: isNarrow ? 'two-line' : 'one-line',
+                    renderMode,
                     cssVariables: getCssVariables(),
                     translations: getChargebeeCardTranslations(),
                     themeType,
@@ -996,7 +999,7 @@ export const ChargebeeIframe = ({
     applePay,
     googlePay,
     onInitialized,
-    isNarrow,
+    renderMode,
     themeCode,
     onClick,
     ...rest
@@ -1062,17 +1065,18 @@ export const ChargebeeIframe = ({
     };
 
     useEffect(() => {
-        if (isNarrow === undefined || !initialized) {
+        if (renderMode === undefined || !initialized) {
             return;
         }
 
+        const newRenderMode = renderMode;
         async function handleRenderModeChange() {
-            await iframeHandles.handles.changeRenderMode(isNarrow ? 'two-line' : 'one-line');
+            await iframeHandles.handles.changeRenderMode(newRenderMode);
             await updateHeight();
         }
 
         void handleRenderModeChange();
-    }, [isNarrow]);
+    }, [renderMode]);
 
     const threeDs = useThreeDsChallenge(false);
 
@@ -1104,7 +1108,7 @@ export const ChargebeeIframe = ({
 
         // The facade also initializes the processor-backed types when the selection, amount or currency changes
         if (type === 'card') {
-            await iframeHandles.handles.initializeCreditCard({ isNarrow: !!isNarrow });
+            await iframeHandles.handles.initializeCreditCard({ renderMode: renderMode ?? 'one-line' });
         } else if (type === 'saved-card') {
             await iframeHandles.handles.initializeSavedCreditCard();
         } else if (type === 'direct-debit') {

@@ -32,7 +32,7 @@ function getCardConfiguration(configInput: CbCardConfig): CbIframeConfig {
 
     const cardProps: Partial<CbCardConfig> = {};
 
-    const allowedRenderModes: CbCardConfig['renderMode'][] = ['one-line', 'two-line'];
+    const allowedRenderModes: CbCardConfig['renderMode'][] = ['one-line', 'two-line', 'expanded'];
     if (configInput.renderMode && allowedRenderModes.includes(configInput.renderMode)) {
         cardProps.renderMode = configInput.renderMode;
     }
@@ -68,6 +68,7 @@ export function setConfiguration(config: CbIframeConfig) {
     ];
 
     if (!config || !config.paymentMethodType || !allowedPaymentMethodTypes.includes(config.paymentMethodType)) {
+        // oxlint-disable-next-line no-console
         console.error('Invalid configuration type', config?.paymentMethodType);
         return;
     }
