@@ -297,6 +297,9 @@
       ],
       "slateblue": [
         "liuskeensininen"
+      ],
+      "default": [
+        "oletus"
       ]
     },
     "Confirm": {
@@ -840,6 +843,33 @@
       ],
       "Treemap": [
         "Puukarttakaavio"
+      ],
+      "Clustered Column": [
+        "Rinnakkainen pylväs"
+      ],
+      "Doughnut": [
+        "Rengas"
+      ],
+      "Hierarchy": [
+        "Hierarkia"
+      ],
+      "Line": [
+        "Viiva"
+      ],
+      "Pie": [
+        "Ympyrä"
+      ],
+      "Smooth line": [
+        "Pehmennetty viiva"
+      ],
+      "Stacked column": [
+        "Pinottu pylväs"
+      ],
+      "Stacked line": [
+        "Pinottu viiva"
+      ],
+      "Sunburst": [
+        "Säteittäinen hierarkia"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -2443,6 +2473,9 @@
       ],
       "Validation rules": [
         "Tarkistussäännöt"
+      ],
+      "Add rule": [
+        "Lisää sääntö"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2563,6 +2596,61 @@
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Koodilohkojen sisälle ei ole mahdollista tehdä ehdotuksia"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Ei mitään"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Ö)"
+      ],
+      "(Z → A)": [
+        "(Ö - A)"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Tumma"
+      ],
+      "Light": [
+        "Vaalea"
+      ],
+      "System": [
+        "Järjestelmä"
+      ],
+      "Theme": [
+        "Teema"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Sininen"
+      ],
+      "Green": [
+        "Vihreä"
+      ],
+      "Grey": [
+        "Harmaa"
+      ],
+      "Orange": [
+        "Oranssi"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "Back": [
+        "Takaisin"
+      ],
+      "Close": [
+        "Sulje"
+      ],
+      "Got it": [
+        "Selvä"
+      ],
+      "Next": [
+        "Seuraava"
       ]
     }
   }
