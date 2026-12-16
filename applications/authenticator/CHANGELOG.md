@@ -1,3 +1,9 @@
+### Version 1.1.7
+
+- Fix keyring access on KDE Plasma
+- Fix the import file picker not opening in Flatpak
+- Update dependencies
+
 ### Version 1.1.6
 
 - Add polyfill to support older WebView
