@@ -41,6 +41,15 @@ describe('collectRestrictions', () => {
         );
     });
 
+    it('keeps the drive test fakes to tests and Storybook', () => {
+        const fence = '@proton/drive/public/testing/*';
+        expect(patternGroups('/repo/applications/account/src/a.ts')).toContain(fence);
+        expect(patternGroups('/repo/packages/drive/modals/a.tsx')).toContain(fence);
+        expect(patternGroups('/repo/applications/account/src/a.test.ts')).not.toContain(fence);
+        expect(patternGroups('/repo/tests/docs/poms/DocsPage.ts')).not.toContain(fence);
+        expect(patternGroups('/repo/applications/storybook/src/stories/drive/a.stories.tsx')).not.toContain(fence);
+    });
+
     it('keeps chart libraries inside @proton/charts', () => {
         expect(patternGroups('/repo/applications/lumo/src/a.tsx')).toContain('chart.js');
         expect(patternGroups('/repo/packages/charts/src/a.tsx')).not.toContain('chart.js');

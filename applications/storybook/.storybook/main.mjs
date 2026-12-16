@@ -120,6 +120,8 @@ export default {
                     crypto: false,
                     iconv: false,
                     stream: false,
+                    // Drive's thumbnails use mime-types, which needs path, as in the Drive app
+                    path: require.resolve('path-browserify'),
                 },
             },
         };
