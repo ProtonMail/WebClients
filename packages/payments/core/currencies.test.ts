@@ -1305,6 +1305,28 @@ describe('getCurrencyFormattingConfig', () => {
             divisor: 100,
         });
     });
+
+    it.each(['CLP', 'ISK', 'MGA', 'PYG', 'VND', 'XAF', 'XOF', 'XPF'])(
+        'should use whole units for the Chargebee zero-decimal currency %s',
+        (currency) => {
+            expect(getCurrencyFormattingConfig(currency as Currency)).toEqual({
+                symbolPosition: 'prefix-nospace',
+                decimalPoints: 0,
+                divisor: 1,
+            });
+        }
+    );
+
+    it.each(['MXN', 'TWD', 'INR', 'COP', 'HUF', 'JOD'])(
+        'should use two decimals for the other currency %s',
+        (currency) => {
+            expect(getCurrencyFormattingConfig(currency as Currency)).toEqual({
+                symbolPosition: 'prefix-nospace',
+                decimalPoints: 2,
+                divisor: 100,
+            });
+        }
+    );
 });
 
 describe('isRegionalCurrency', () => {
