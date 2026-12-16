@@ -17,6 +17,7 @@ import { EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
+import { domainsActions } from '../domains';
 import { serverEvent } from '../eventLoop';
 
 const name = 'domainAddresses' as const;
@@ -66,6 +67,18 @@ const slice = createSlice({
         },
     },
     extraReducers: (builder) => {
+        // Event loop v6: an address change arrives as an update of its domain, see the v4 handler below
+        builder.addCase(domainsActions.eventLoopV6, (state, action) => {
+            for (const id of action.payload.delete) {
+                delete state[id];
+            }
+            for (const domain of action.payload.upsert) {
+                const value = state[domain.ID];
+                if (value) {
+                    value.meta.fetchedAt = 0;
+                }
+            }
+        });
         builder.addCase(serverEvent, (state, action) => {
             if (action.payload.Domains) {
                 for (const domainEvent of action.payload.Domains) {
