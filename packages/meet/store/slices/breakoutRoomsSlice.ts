@@ -9,7 +9,7 @@ import {
     sendBreakoutAnnouncementCall,
     updateBreakoutAssignmentsCall,
 } from '@proton/shared/lib/api/meet';
-import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
+import { HTTP_STATUS_CODE, SECOND } from '@proton/shared/lib/constants';
 
 import type { ReportMeetError } from '../../hooks/useMeetErrorReporting';
 import type {
@@ -51,6 +51,8 @@ export interface BreakoutRoomsState {
     switchingTo: { roomName: string | null } | null;
     leftRoomName: string | null;
     hostVisit: BreakoutHostVisit | null;
+    countdownSecondsLeft: number | null;
+    countdownTimer: number | null;
 }
 
 const initialState: BreakoutRoomsState = {
@@ -64,7 +66,11 @@ const initialState: BreakoutRoomsState = {
     switchingTo: null,
     leftRoomName: null,
     hostVisit: null,
+    countdownSecondsLeft: null,
+    countdownTimer: null,
 };
+
+export const BREAKOUT_COUNTDOWN_SECONDS = 60;
 
 const isSameSession = (previousSession: BreakoutSession | null, rooms: BreakoutRoom[]) =>
     previousSession !== null && rooms.some(({ roomName }) => roomName === previousSession.rooms[0].roomName);
@@ -162,9 +168,55 @@ const slice = createSlice({
         breakoutAnnouncementDismissed: (state) => {
             state.announcement = null;
         },
+        breakoutCountdownTicked: (state, action: PayloadAction<number | null>) => {
+            state.countdownSecondsLeft = action.payload;
+        },
+        breakoutCountdownTimerSet: (state, action: PayloadAction<number | null>) => {
+            state.countdownTimer = action.payload;
+        },
         resetBreakoutRooms: () => initialState,
     },
 });
+
+export const selectBreakoutReturnBy = (state: MeetState) => state.breakoutRooms.session?.returnBy ?? null;
+
+export const stopBreakoutCountdown =
+    (): ThunkAction<void, MeetState, unknown, UnknownAction> => (dispatch, getState) => {
+        const { countdownTimer } = getState().breakoutRooms;
+
+        if (countdownTimer) {
+            clearTimeout(countdownTimer);
+        }
+
+        dispatch(slice.actions.breakoutCountdownTimerSet(null));
+        dispatch(slice.actions.breakoutCountdownTicked(null));
+    };
+
+export const startBreakoutCountdown =
+    (): ThunkAction<void, MeetState, unknown, UnknownAction> => (dispatch, getState) => {
+        const tick = () => {
+            const returnBy = selectBreakoutReturnBy(getState());
+            const msLeft = returnBy === null ? 0 : returnBy * SECOND - getServerNow();
+            const secondsLeft = Math.ceil(msLeft / SECOND);
+
+            dispatch(
+                slice.actions.breakoutCountdownTicked(
+                    secondsLeft > 0 && secondsLeft <= BREAKOUT_COUNTDOWN_SECONDS ? secondsLeft : null
+                )
+            );
+
+            if (msLeft <= 0) {
+                dispatch(slice.actions.breakoutCountdownTimerSet(null));
+                return;
+            }
+
+            const countdownMs = BREAKOUT_COUNTDOWN_SECONDS * SECOND;
+            const msToNextTick = msLeft > countdownMs ? msLeft - countdownMs : msLeft % SECOND || SECOND;
+            dispatch(slice.actions.breakoutCountdownTimerSet(window.setTimeout(tick, msToNextTick)));
+        };
+
+        tick();
+    };
 
 type BreakoutThunk<Result> = ThunkAction<Promise<Result>, MeetState, MeetExtraThunkArguments, UnknownAction>;
 
@@ -334,6 +386,7 @@ export const selectBreakoutSwitchTarget = (state: MeetState) => state.breakoutRo
 export const selectBreakoutReceivedAnnouncements = (state: MeetState) => state.breakoutRooms.receivedAnnouncements;
 export const selectBreakoutHostVisit = (state: MeetState) => state.breakoutRooms.hostVisit;
 export const selectBreakoutLeftRoomName = (state: MeetState) => state.breakoutRooms.leftRoomName;
+export const selectBreakoutSecondsLeft = (state: MeetState) => state.breakoutRooms.countdownSecondsLeft;
 export const selectCanManageBreakoutRooms = (state: MeetState) =>
     selectIsLocalParticipantAdminOrHost(state) ||
     selectIsGuestAdmin(state) ||

@@ -3,10 +3,12 @@ import { useEffect, useRef } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { inertProps } from '@proton/atoms/helpers/inertProps';
 import TopBanner from '@proton/components/containers/topBanners/TopBanner';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcMeetRotateCamera } from '@proton/icons/icons/IcMeetRotateCamera';
 import { useMeetSelector } from '@proton/meet/store/hooks';
+import { selectIsBreakoutSwitching } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectMeetingLink } from '@proton/meet/store/slices/currentMeeting';
 import { selectParticipantSideBarOpen } from '@proton/meet/store/slices/layoutSlice';
 import { selectIsSideBarOpen } from '@proton/meet/store/slices/uiStateSlice';
@@ -29,6 +31,9 @@ import { usePresentationStartedNotice } from '../../hooks/whiteboard/usePresenta
 import { AssignHostSidebar } from '../AssignHostSidebar/AssignHostSidebar';
 import { AudioPlaybackFrozenBanner } from '../AudioPlaybackPrompt/AudioPlaybackFrozenBanner';
 import { Backgrounds } from '../Backgrounds/Backgrounds';
+import { BreakoutRoomBanners } from '../BreakoutRooms/BreakoutRoomBanners';
+import { BreakoutRoomsSidebar } from '../BreakoutRooms/BreakoutRoomsSidebar';
+import { BreakoutSwitchOverlay } from '../BreakoutRooms/BreakoutSwitchOverlay';
 import { Captions } from '../Captions/Captions';
 import { Chat } from '../Chat/Chat';
 import { MeetingDetails, WrappedMeetingDetails } from '../MeetingDetails/MeetingDetails';
@@ -95,101 +100,113 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
     const isMeetEnableAudioMixing = useFlag('MeetEnableAudioMixing');
     const isMeetEnableSpatialAudio = useFlag('MeetEnableSpatialAudio');
     const isSpatialAudioEnabled = isMeetEnableAudioMixing && isMeetEnableSpatialAudio;
+    const isBreakoutRoomsEnabled = useFlag('MeetBreakoutRooms');
+    const isSwitchingBreakoutRoom = useMeetSelector(selectIsBreakoutSwitching);
 
     return (
-        <main ref={mainContainerRef} tabIndex={-1} className="w-full h-full flex flex-column flex-nowrap outline-none">
-            {/* Visual-only: announced centrally by useConnectionAnnouncements. */}
-            {connectionStatus.phase === 'reconnecting' && (
-                <TopBanner
-                    className="bg-warning"
-                    innerClassName="flex flex-nowrap items-center justify-center gap-2 text-semibold color-invert"
-                    announce={false}
-                    data-testid={RECONNECTING_BANNER_TEST_IDS[connectionStatus.cause]}
-                >
-                    <CircleLoader
-                        srLabelHidden
-                        aria-hidden="true"
-                        className="shrink-0 w-custom h-custom"
-                        style={{ '--w-custom': '1rem', '--h-custom': '1rem' }}
-                    />
-                    <span>{c('Info').t`Connection lost. Reconnecting…`}</span>
-                </TopBanner>
-            )}
-            {connectionStatus.phase === 'reconnected' && (
-                <TopBanner
-                    className="bg-success"
-                    innerClassName="text-semibold color-invert"
-                    announce={false}
-                    data-testid="connection-banner-reconnected"
-                >
-                    {c('Info').t`Reconnected`}
-                </TopBanner>
-            )}
-            <AudioPlaybackFrozenBanner />
-            <MeetingTopBanner />
-            <div
-                className={clsx(
-                    'w-full h-full flex flex-column flex-nowrap overflow-hidden gap-4 pl-4 pr-4 pb-0 pt-4',
-                    isElectronApp && 'pt-6'
-                )}
+        <>
+            <main
+                ref={mainContainerRef}
+                tabIndex={-1}
+                className="w-full h-full flex flex-column flex-nowrap outline-none"
+                {...inertProps(isSwitchingBreakoutRoom)}
             >
-                {!isNarrowHeight && !isLargeDesktop && (
-                    <div className="flex flex-nowrap gap-2 justify-between items-center">
-                        <MeetingName classNames={{ root: 'gap-2', name: 'flex-1 text-lg text-semibold' }} />
-                        <div className="shrink-0">
-                            {isVideoEnabled && isMobile() && (
-                                <CircleButton
-                                    IconComponent={IcMeetRotateCamera}
-                                    onClick={() => {
-                                        handleRotateCamera();
-                                    }}
-                                    ariaLabel={c('Alt').t`Rotate camera`}
-                                    size={5}
-                                    buttonStyle={{
-                                        'padding-block': 0,
-                                        'padding-inline': 0,
-                                        width: '2.5rem',
-                                        height: '2.5rem',
-                                    }}
-                                />
-                            )}
-                        </div>
-                    </div>
+                {/* Visual-only: announced centrally by useConnectionAnnouncements. */}
+                {connectionStatus.phase === 'reconnecting' && (
+                    <TopBanner
+                        className="bg-warning"
+                        innerClassName="flex flex-nowrap items-center justify-center gap-2 text-semibold color-invert"
+                        announce={false}
+                        data-testid={RECONNECTING_BANNER_TEST_IDS[connectionStatus.cause]}
+                    >
+                        <CircleLoader
+                            srLabelHidden
+                            aria-hidden="true"
+                            className="shrink-0 w-custom h-custom"
+                            style={{ '--w-custom': '1rem', '--h-custom': '1rem' }}
+                        />
+                        <span>{c('Info').t`Connection lost. Reconnecting…`}</span>
+                    </TopBanner>
                 )}
+                {connectionStatus.phase === 'reconnected' && (
+                    <TopBanner
+                        className="bg-success"
+                        innerClassName="text-semibold color-invert"
+                        announce={false}
+                        data-testid="connection-banner-reconnected"
+                    >
+                        {c('Info').t`Reconnected`}
+                    </TopBanner>
+                )}
+                <AudioPlaybackFrozenBanner />
+                <MeetingTopBanner />
+                {isBreakoutRoomsEnabled && <BreakoutRoomBanners />}
                 <div
                     className={clsx(
-                        'flex flex-nowrap w-full flex-1 overflow-hidden',
-                        (participantSideBarOpen || isSideBarOpen) && isLargerThanMd ? 'gap-4' : 'gap-0'
+                        'w-full h-full flex flex-column flex-nowrap overflow-hidden gap-4 pl-4 pr-4 pb-0 pt-4',
+                        isElectronApp && 'pt-6'
                     )}
                 >
-                    <ParticipantsLayout />
-
-                    {isSideBarOpen && (
-                        <div
-                            className="h-full shrink-0 min-w-custom"
-                            style={{ flexGrow: 3, flexBasis: 0, '--min-w-custom': 'min(20rem, 100%)' }}
-                        >
-                            <ParticipantList />
-                            <Settings />
-                            <Chat />
-                            <AssignHostSidebar />
-                            <Backgrounds />
-                            {isGuest ? <MeetingDetails /> : <WrappedMeetingDetails />}
-                            <WhiteboardShortcutsSideBar />
+                    {!isNarrowHeight && !isLargeDesktop && (
+                        <div className="flex flex-nowrap gap-2 justify-between items-center">
+                            <MeetingName classNames={{ root: 'gap-2', name: 'flex-1 text-lg text-semibold' }} />
+                            <div className="shrink-0">
+                                {isVideoEnabled && isMobile() && (
+                                    <CircleButton
+                                        IconComponent={IcMeetRotateCamera}
+                                        onClick={() => {
+                                            handleRotateCamera();
+                                        }}
+                                        ariaLabel={c('Alt').t`Rotate camera`}
+                                        size={5}
+                                        buttonStyle={{
+                                            'padding-block': 0,
+                                            'padding-inline': 0,
+                                            width: '2.5rem',
+                                            height: '2.5rem',
+                                        }}
+                                    />
+                                )}
+                            </div>
                         </div>
                     )}
+                    <div
+                        className={clsx(
+                            'flex flex-nowrap w-full flex-1 overflow-hidden',
+                            (participantSideBarOpen || isSideBarOpen) && isLargerThanMd ? 'gap-4' : 'gap-0'
+                        )}
+                    >
+                        <ParticipantsLayout />
+
+                        {isSideBarOpen && (
+                            <div
+                                className="h-full shrink-0 min-w-custom"
+                                style={{ flexGrow: 3, flexBasis: 0, '--min-w-custom': 'min(20rem, 100%)' }}
+                            >
+                                <ParticipantList />
+                                <Settings />
+                                <Chat />
+                                <AssignHostSidebar />
+                                <Backgrounds />
+                                <BreakoutRoomsSidebar />
+                                {isGuest ? <MeetingDetails /> : <WrappedMeetingDetails />}
+                                <WhiteboardShortcutsSideBar />
+                            </div>
+                        )}
+                    </div>
+                    <Captions />
+                    <ParticipantControls />
+                    <ReactionStream />
+                    <AudioRenderer isSpatialAudioEnabled={isSpatialAudioEnabled} />
+                    <NoDeviceDetectedInfo />
+                    <NoDeviceDetectedModal />
+                    <NoPermissionInfo />
+                    <PermissionRequest />
+                    {isXSmallScreen && <MeetingReadyPopup meetingLink={meetingLink} closeBySlide={true} />}
+                    <RecordingInProgressModal />
                 </div>
-                <Captions />
-                <ParticipantControls />
-                <ReactionStream />
-                <AudioRenderer isSpatialAudioEnabled={isSpatialAudioEnabled} />
-                <NoDeviceDetectedInfo />
-                <NoDeviceDetectedModal />
-                <NoPermissionInfo />
-                <PermissionRequest />
-                {isXSmallScreen && <MeetingReadyPopup meetingLink={meetingLink} closeBySlide={true} />}
-                <RecordingInProgressModal />
-            </div>
-        </main>
+            </main>
+            {isBreakoutRoomsEnabled && <BreakoutSwitchOverlay />}
+        </>
     );
 };

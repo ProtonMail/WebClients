@@ -4,7 +4,7 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 
 import type { MeetState } from './rootReducer';
 import { resetBackgroundEffectStatus } from './slices/backgroundSlice';
-import { resetBreakoutRooms } from './slices/breakoutRoomsSlice';
+import { resetBreakoutRooms, stopBreakoutCountdown } from './slices/breakoutRoomsSlice';
 import { resetChatAndReactions } from './slices/chatAndReactionsSlice';
 import { resetConnection } from './slices/connectionSlice';
 import { resetCpuLoad } from './slices/cpuLoadSlice';
@@ -43,5 +43,6 @@ export const resetMeetingState =
         dispatch(resetBackgroundEffectStatus());
         dispatch(resetCpuLoad());
         dispatch(resetWhiteboard());
+        dispatch(stopBreakoutCountdown());
         dispatch(resetBreakoutRooms());
     };

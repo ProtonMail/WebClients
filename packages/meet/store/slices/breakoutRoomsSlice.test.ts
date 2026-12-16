@@ -1,8 +1,9 @@
 import type { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { configureStore } from '@reduxjs/toolkit';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
+import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
+import { HTTP_STATUS_CODE, SECOND } from '@proton/shared/lib/constants';
 
 import type { BreakoutSession, DecryptedBreakoutMetadata } from '../../utils/breakoutRooms';
 import {
@@ -12,7 +13,8 @@ import {
     deriveEncryptionKeyFromSessionKey,
     encryptBreakoutLabelWithKey,
 } from '../../utils/cryptoUtils';
-import type { MeetState } from '../rootReducer';
+import { resetMeetingState } from '../resetMeetingState';
+import { type MeetState, rootReducer } from '../rootReducer';
 import type { MeetExtraThunkArguments } from '../store';
 import {
     type BreakoutDraft,
@@ -33,6 +35,7 @@ import {
     selectBreakoutDraft,
     selectBreakoutReceivedAnnouncements,
     selectBreakoutLeftRoomName,
+    selectBreakoutSecondsLeft,
     selectBreakoutSession,
     selectBreakoutSwitchTarget,
     selectBreakoutHostVisit,
@@ -41,6 +44,8 @@ import {
     selectIsBreakoutSwitching,
     closeBreakoutSessionThunk,
     sendBreakoutAnnouncementThunk,
+    startBreakoutCountdown,
+    stopBreakoutCountdown,
     updateBreakoutAssignmentsThunk,
 } from './breakoutRoomsSlice';
 import {
@@ -55,7 +60,12 @@ const NEXT_SESSION_ROOM = 'ABCDEFGHJK-6G7H8J';
 
 const NOW_MS = 1_765_470_000_000;
 
-vi.mock('../../utils/serverNow', () => ({ getServerNow: () => NOW_MS }));
+const serverClock = vi.hoisted(() => ({ fixedMs: null as number | null }));
+
+vi.mock('../../utils/serverNow', async (importOriginal) => {
+    const { getServerNow } = await importOriginal<{ getServerNow: () => number }>();
+    return { getServerNow: () => serverClock.fixedMs ?? getServerNow() };
+});
 
 const api = vi.fn();
 const reportMeetError = vi.fn();
@@ -407,6 +417,76 @@ describe('breakoutRoomsSlice', () => {
         expect(selectIsBreakoutSwitching(store.getState())).toBe(false);
     });
 
+    describe('countdown', () => {
+        const NOW_SECONDS = 1_700_000_000;
+
+        const startInRoom = (returnBy: number | null) => {
+            const store = createStore();
+            store.dispatch(breakoutSessionFetched({ ...fetchedSession, returnBy }));
+            store.dispatch(currentBreakoutRoomChanged(ROOM_A));
+            store.dispatch(startBreakoutCountdown());
+            return store;
+        };
+
+        beforeEach(() => {
+            vi.useFakeTimers({ now: NOW_SECONDS * SECOND });
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        it('waits with one timer for the last minute, ticks through it, and stops when the rooms close', () => {
+            const store = startInRoom(NOW_SECONDS + 90);
+
+            expect(selectBreakoutSecondsLeft(store.getState())).toBeNull();
+            expect(vi.getTimerCount()).toBe(1);
+
+            vi.advanceTimersByTime(30 * SECOND);
+            expect(selectBreakoutSecondsLeft(store.getState())).toBe(60);
+
+            vi.advanceTimersByTime(59 * SECOND);
+            expect(selectBreakoutSecondsLeft(store.getState())).toBe(1);
+
+            vi.advanceTimersByTime(SECOND);
+            expect(selectBreakoutSecondsLeft(store.getState())).toBeNull();
+            expect(vi.getTimerCount()).toBe(0);
+        });
+
+        it('counts down in the main room too', () => {
+            const store = createStore();
+            store.dispatch(breakoutSessionFetched({ ...fetchedSession, returnBy: NOW_SECONDS + 30 }));
+            store.dispatch(startBreakoutCountdown());
+
+            expect(selectBreakoutSecondsLeft(store.getState())).toBe(30);
+            expect(vi.getTimerCount()).toBe(1);
+        });
+
+        it('leaves no timer behind when the meeting state is reset', () => {
+            const { dispatch } = configureStore({ reducer: rootReducer }) as unknown as {
+                dispatch: ThunkDispatch<MeetState, ProtonThunkArguments, UnknownAction>;
+            };
+            dispatch(breakoutSessionFetched({ ...fetchedSession, returnBy: NOW_SECONDS + 90 }));
+            dispatch(currentBreakoutRoomChanged(ROOM_A));
+            dispatch(startBreakoutCountdown());
+            expect(vi.getTimerCount()).toBe(1);
+
+            dispatch(resetMeetingState());
+
+            expect(vi.getTimerCount()).toBe(0);
+        });
+
+        it('clears the seconds left and the timer when stopped', () => {
+            const store = startInRoom(NOW_SECONDS + 30);
+            expect(selectBreakoutSecondsLeft(store.getState())).toBe(30);
+
+            store.dispatch(stopBreakoutCountdown());
+
+            expect(selectBreakoutSecondsLeft(store.getState())).toBeNull();
+            expect(vi.getTimerCount()).toBe(0);
+        });
+    });
+
     describe('API', () => {
         let key: CryptoKey;
 
@@ -422,6 +502,11 @@ describe('breakoutRoomsSlice', () => {
         beforeEach(() => {
             api.mockReset();
             reportMeetError.mockReset();
+            serverClock.fixedMs = NOW_MS;
+        });
+
+        afterEach(() => {
+            serverClock.fixedMs = null;
         });
 
         const sessionResponse = async () => ({

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
 import { flushSync } from 'react-dom';
 
 import { useRoomContext } from '@livekit/components-react';
@@ -11,6 +11,7 @@ import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
 import { IcMeetPhone } from '@proton/icons/icons/IcMeetPhone';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { selectCurrentBreakoutRoomName } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import {
     selectIsLocalParticipantAdmin,
     selectIsLocalParticipantHost,
@@ -21,7 +22,9 @@ import {
     MeetingSideBars,
     PopUpControls,
     selectPopupState,
+    selectScreenShareWarningEndsMeeting,
     setPopupStateValue,
+    setScreenShareWarningEndsMeeting,
     togglePopupState,
     toggleSideBarState,
 } from '@proton/meet/store/slices/uiStateSlice';
@@ -62,6 +65,7 @@ export const LeaveMeetingPopup = () => {
     const isLocalParticipantHost = useMeetSelector(selectIsLocalParticipantHost);
     const isLocalParticipantAdmin = useMeetSelector(selectIsLocalParticipantAdmin);
     const leaveMeetingAction = useLeaveMeetingAction();
+    const canEndMeetingForAll = useMeetSelector(selectCurrentBreakoutRoomName) === null;
 
     const { viewportWidth } = useActiveBreakpoint();
     const isXSmallScreen = viewportWidth.xsmall;
@@ -69,7 +73,7 @@ export const LeaveMeetingPopup = () => {
     const popupState = useMeetSelector(selectPopupState);
     const [loadingEndMeeting, withLoadingEndMeeting] = useLoading();
 
-    const [endingMeeting, setEndingMeeting] = useState(false);
+    const endingMeeting = useMeetSelector(selectScreenShareWarningEndsMeeting);
     // Whether the confirmation of the end in progress is still open: the host can cancel it while the request runs.
     const endConfirmOpenRef = useRef(false);
 
@@ -91,7 +95,7 @@ export const LeaveMeetingPopup = () => {
     const closeEndMeetingConfirm = (controls: PopUpControls) => {
         endConfirmOpenRef.current = false;
         dispatch(setPopupStateValue({ popup: controls, value: false }));
-        setEndingMeeting(false);
+        dispatch(setScreenShareWarningEndsMeeting(false));
     };
 
     const returnToMeeting = (controls: PopUpControls, reason: string) => {
@@ -193,27 +197,33 @@ export const LeaveMeetingPopup = () => {
                         <CloseButton onClose={handleClose} />
                     </div>
 
-                    <Button
-                        className="danger border-none rounded-full w-full py-4 text-semibold"
-                        onClick={() => {
-                            setEndingMeeting(true);
+                    {canEndMeetingForAll && (
+                        <>
+                            <Button
+                                className="danger border-none rounded-full w-full py-4 text-semibold"
+                                onClick={() => {
+                                    if (isLocalScreenShare) {
+                                        dispatch(setScreenShareWarningEndsMeeting(true));
+                                    }
 
-                            const action = isLocalScreenShare
-                                ? PopUpControls.ScreenShareLeaveWarning
-                                : PopUpControls.EndMeeting;
-                            dispatch(togglePopupState(action));
-                        }}
-                        disabled={loadingEndMeeting || isConnectionLost}
-                        loading={loadingEndMeeting}
-                        size="large"
-                        aria-describedby={isConnectionLost ? endMeetingBlockedReasonId : undefined}
-                    >
-                        {c('Action').t`End meeting for all`}
-                    </Button>
-                    {isConnectionLost && (
-                        <p id={endMeetingBlockedReasonId} className="m-0 text-sm color-weak text-center">
-                            {endMeetingBlockedReason}
-                        </p>
+                                    const action = isLocalScreenShare
+                                        ? PopUpControls.ScreenShareLeaveWarning
+                                        : PopUpControls.EndMeeting;
+                                    dispatch(togglePopupState(action));
+                                }}
+                                disabled={loadingEndMeeting || isConnectionLost}
+                                loading={loadingEndMeeting}
+                                size="large"
+                                aria-describedby={isConnectionLost ? endMeetingBlockedReasonId : undefined}
+                            >
+                                {c('Action').t`End meeting for all`}
+                            </Button>
+                            {isConnectionLost && (
+                                <p id={endMeetingBlockedReasonId} className="m-0 text-sm color-weak text-center">
+                                    {endMeetingBlockedReason}
+                                </p>
+                            )}
+                        </>
                     )}
                     <Button
                         className="secondary border-none rounded-full w-full py-4 text-semibold"

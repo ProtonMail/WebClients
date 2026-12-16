@@ -1,5 +1,7 @@
 import type { ConnectionStatus } from '../../../hooks/useConnectionStatus/useConnectionStatus';
 import { useBackgroundEffectAnnouncements } from './useBackgroundEffectAnnouncements';
+import { useBreakoutCountdownAnnouncements } from './useBreakoutCountdownAnnouncements';
+import { useBreakoutRoomAnnouncements } from './useBreakoutRoomAnnouncements';
 import { useCaptionsAvailabilityAnnouncements } from './useCaptionsAvailabilityAnnouncements';
 import { useChatAnnouncements } from './useChatAnnouncements';
 import { useConnectionAnnouncements } from './useConnectionAnnouncements';
@@ -28,4 +30,6 @@ export const useAnnouncementSources = ({ connectionPhase }: AnnouncementSourcesO
     useMeetingTimeoutAnnouncements();
     useBackgroundEffectAnnouncements();
     useCaptionsAvailabilityAnnouncements();
+    useBreakoutRoomAnnouncements();
+    useBreakoutCountdownAnnouncements();
 };

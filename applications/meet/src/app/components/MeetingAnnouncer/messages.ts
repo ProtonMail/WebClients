@@ -44,6 +44,16 @@ export const announcementMessages = {
 
     recordingSaved: () => c('Accessibility announcement').t`Recording saved`,
 
+    inBreakoutRoom: (roomLabel: string) => c('Accessibility announcement').t`You’re in ${roomLabel}`,
+
+    backInMainRoom: () => c('Accessibility announcement').t`You’re back in the main room`,
+
+    breakoutRoomsCloseInLessThanAMinute: () =>
+        c('Accessibility announcement').t`Breakout rooms close in less than a minute`,
+
+    breakoutRoomsCloseInLessThan10Seconds: () =>
+        c('Accessibility announcement').t`Breakout rooms close in less than 10 seconds`,
+
     mutedByHost: () => c('Accessibility announcement').t`You have been muted by the host`,
 
     cameraDisabledByHost: () => c('Accessibility announcement').t`Your camera has been turned off by the host`,

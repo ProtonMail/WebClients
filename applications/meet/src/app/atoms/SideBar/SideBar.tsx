@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import clsx from '@proton/utils/clsx';
 
-import { MEETING_CONTROLS_TOOLBAR_ID } from '../../constants';
+import { focusMeetingControlsToolbar } from '../../utils/focusMeetingControlsToolbar';
 import { isImeComposing } from '../../utils/isImeComposing';
 import { CloseButton } from '../CloseButton/CloseButton';
 
@@ -54,10 +54,7 @@ export const SideBar = ({
             if (ownerDocument.activeElement && ownerDocument.activeElement !== ownerDocument.body) {
                 return;
             }
-            ownerDocument
-                .getElementById(MEETING_CONTROLS_TOOLBAR_ID)
-                ?.querySelector<HTMLElement>('[tabindex="0"]')
-                ?.focus();
+            focusMeetingControlsToolbar(ownerDocument);
         };
     }, []);
 

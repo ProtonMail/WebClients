@@ -14,6 +14,7 @@ interface CloseButtonProps {
     tabIndex?: number;
     iconSize?: IconSize;
     variant?: 'default' | 'muted';
+    label?: string;
 }
 
 export const CloseButton = ({
@@ -23,6 +24,7 @@ export const CloseButton = ({
     tabIndex,
     iconSize = 6,
     variant = 'default',
+    label,
 }: CloseButtonProps) => {
     return (
         <Button
@@ -37,7 +39,7 @@ export const CloseButton = ({
                 ...style,
             }}
             shape="ghost"
-            aria-label={c('Alt').t`Close`}
+            aria-label={label ?? c('Alt').t`Close`}
             onClick={onClose}
             tabIndex={tabIndex}
         >

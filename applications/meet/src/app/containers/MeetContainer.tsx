@@ -6,6 +6,11 @@ import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { resetMeetingState } from '@proton/meet/store/resetMeetingState';
 import {
+    selectBreakoutReturnBy,
+    startBreakoutCountdown,
+    stopBreakoutCountdown,
+} from '@proton/meet/store/slices/breakoutRoomsSlice';
+import {
     selectExpirationTime,
     setCurrentMeeting,
     startMeetingDurationTimer,
@@ -106,6 +111,18 @@ export const MeetContainer = ({
             dispatch(stopMeetingDurationTimer());
         };
     }, [dispatch, expirationTime]);
+
+    const breakoutReturnBy = useMeetSelector(selectBreakoutReturnBy);
+
+    useEffect(() => {
+        if (breakoutReturnBy === null) {
+            return;
+        }
+        dispatch(startBreakoutCountdown());
+        return () => {
+            dispatch(stopBreakoutCountdown());
+        };
+    }, [dispatch, breakoutReturnBy]);
 
     useEffect(() => {
         // Not part of `resetMeetingState`: the post-meeting screen reads this slice after

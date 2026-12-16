@@ -12,6 +12,10 @@ import clsx from '@proton/utils/clsx';
 
 import { useMediaManagementContext } from '../../../contexts/MediaManagementProvider/MediaManagementContext';
 import { useCopyTextToClipboard } from '../../../hooks/useCopyTextToClipboard.ts';
+import {
+    InBreakoutParticipantItems,
+    useMatchingInBreakoutParticipants,
+} from '../../BreakoutRooms/InBreakoutParticipantItems';
 import { EmptyList } from '../shared/EmptyList';
 import { ParticipantListContainer } from '../shared/ParticipantListContainer';
 import { AgentParticipantsList } from './AgentParticipantsList';
@@ -34,6 +38,11 @@ export const AllParticipantsTab = ({ participants, setIsScrolled, searchExpressi
     const isWaitingRoomHost = useMeetSelector(selectIsWaitingRoomHost);
 
     const hasAgents = useHasMatchingAgents(searchExpression);
+    const inBreakoutParticipants = useMatchingInBreakoutParticipants(
+        searchExpression,
+        participants.map(({ identity }) => identity)
+    );
+    const hasNoParticipants = participants.length === 0 && inBreakoutParticipants.length === 0;
 
     const noResults = (
         <EmptyList
@@ -45,7 +54,7 @@ export const AllParticipantsTab = ({ participants, setIsScrolled, searchExpressi
 
     return (
         <div className={clsx('flex flex-column flex-nowrap h-full relative', !isWaitingRoomHost && 'pt-4')}>
-            {participants.length === 0 && !hasAgents ? (
+            {hasNoParticipants && !hasAgents ? (
                 noResults
             ) : (
                 <ParticipantListContainer
@@ -53,37 +62,41 @@ export const AllParticipantsTab = ({ participants, setIsScrolled, searchExpressi
                     setIsScrolled={setIsScrolled}
                     agentsList={hasAgents ? <AgentParticipantsList searchExpression={searchExpression} /> : undefined}
                     participantsList={
-                        participants.length === 0 ? (
+                        hasNoParticipants ? (
                             <li>{noResults}</li>
                         ) : (
-                            participants.map((participant) => {
-                                // We manage video and audio publication outside ParticipantListItem because livekit participant changes don't trigger
-                                // a rerender on the consumers.
-                                const videoPublication = Array.from(participant.trackPublications.values()).find(
-                                    (pub) => pub.kind === Track.Kind.Video && pub.source === Track.Source.Camera
-                                );
-                                const audioPublication = Array.from(participant.trackPublications.values()).find(
-                                    (pub) => pub.kind === Track.Kind.Audio && pub.source === Track.Source.Microphone
-                                );
+                            <>
+                                {participants.map((participant) => {
+                                    // We manage video and audio publication outside ParticipantListItem because livekit participant changes don't trigger
+                                    // a rerender on the consumers.
+                                    const videoPublication = Array.from(participant.trackPublications.values()).find(
+                                        (pub) => pub.kind === Track.Kind.Video && pub.source === Track.Source.Camera
+                                    );
+                                    const audioPublication = Array.from(participant.trackPublications.values()).find(
+                                        (pub) => pub.kind === Track.Kind.Audio && pub.source === Track.Source.Microphone
+                                    );
 
-                                return (
-                                    <li key={participant.identity}>
-                                        <AllParticipantsItem
-                                            participant={participant}
-                                            isMuted={!audioPublication || audioPublication.isMuted}
-                                            hasVideoPublication={
-                                                !!videoPublication && (!videoPublication.isMuted || participant.isLocal)
-                                            }
-                                            isVideoDisabled={
-                                                participant.isLocal
-                                                    ? !isVideoEnabled
-                                                    : participantsWithDisabledVideos.includes(participant.identity)
-                                            }
-                                            toggleVideo={toggleVideo}
-                                        />
-                                    </li>
-                                );
-                            })
+                                    return (
+                                        <li key={participant.identity}>
+                                            <AllParticipantsItem
+                                                participant={participant}
+                                                isMuted={!audioPublication || audioPublication.isMuted}
+                                                hasVideoPublication={
+                                                    !!videoPublication &&
+                                                    (!videoPublication.isMuted || participant.isLocal)
+                                                }
+                                                isVideoDisabled={
+                                                    participant.isLocal
+                                                        ? !isVideoEnabled
+                                                        : participantsWithDisabledVideos.includes(participant.identity)
+                                                }
+                                                toggleVideo={toggleVideo}
+                                            />
+                                        </li>
+                                    );
+                                })}
+                                <InBreakoutParticipantItems participants={inBreakoutParticipants} />
+                            </>
                         )
                     }
                 />

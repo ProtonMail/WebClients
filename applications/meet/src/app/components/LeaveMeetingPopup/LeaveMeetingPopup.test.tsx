@@ -1,11 +1,12 @@
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import NotificationsChildren from '@proton/components/containers/notifications/Children';
 import NotificationsProvider from '@proton/components/containers/notifications/Provider';
+import { breakoutRoomsReducer, currentBreakoutRoomChanged } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import {
     participantsReducer,
     setLocalParticipantIdentity,
@@ -61,6 +62,7 @@ beforeAll(() => {
 });
 
 const reconnectedReason = 'You can end the meeting for everyone once you’re reconnected.';
+const BREAKOUT_ROOM = 'meeting-link-0A1B2C';
 
 const renderOpenPopup = ({
     isConnectionLost = false,
@@ -68,15 +70,18 @@ const renderOpenPopup = ({
     popup = PopUpControls.LeaveMeeting,
     screenSharing = false,
     participantIdentities = [],
+    breakoutRoomName = null,
 }: {
     isConnectionLost?: boolean;
     handleEndMeeting?: MeetContextValues['handleEndMeeting'];
     popup?: PopUpControls | null;
     screenSharing?: boolean;
     participantIdentities?: string[];
+    breakoutRoomName?: string | null;
 } = {}) => {
     const store = configureStore({
         reducer: {
+            ...breakoutRoomsReducer,
             ...uiStateReducer,
             ...participantsReducer,
             ...sortedParticipantsReducer,
@@ -88,6 +93,7 @@ const renderOpenPopup = ({
         store.dispatch(setParticipantScreenShare('local'));
     }
     store.dispatch(setSortedParticipantIdentities(participantIdentities));
+    store.dispatch(currentBreakoutRoomChanged(breakoutRoomName));
     if (popup) {
         store.dispatch(setPopupStateValue({ popup, value: true }));
     }
@@ -117,7 +123,7 @@ const renderOpenPopup = ({
         </Provider>
     );
 
-    return { handleLeave };
+    return { handleLeave, store };
 };
 
 describe('LeaveMeetingPopup', () => {
@@ -331,5 +337,72 @@ describe('LeaveMeetingPopup', () => {
                 'This will end the meeting for all participants.'
             );
         });
+    });
+
+    it('offers no way to end the meeting for all in a breakout room', () => {
+        renderOpenPopup({ breakoutRoomName: BREAKOUT_ROOM, isConnectionLost: true });
+
+        expect(screen.queryByRole('button', { name: 'End meeting for all' })).not.toBeInTheDocument();
+        expect(screen.queryByText(reconnectedReason)).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Leave meeting' })).toBeEnabled();
+    });
+
+    it('closes the end meeting confirmation when the host is moved to a breakout room', async () => {
+        const handleEndMeeting = vi.fn();
+        const { store } = renderOpenPopup({ handleEndMeeting });
+
+        await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+        expect(screen.getByRole('dialog', { name: 'End the meeting for everyone?' })).toBeInTheDocument();
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(BREAKOUT_ROOM));
+        });
+
+        expect(screen.queryByRole('dialog', { name: 'End the meeting for everyone?' })).not.toBeInTheDocument();
+        expect(handleEndMeeting).not.toHaveBeenCalled();
+    });
+
+    it('turns the end meeting confirmation of a host sharing their screen into a leave one when moved to a breakout room', async () => {
+        const handleEndMeeting = vi.fn();
+        const { handleLeave, store } = renderOpenPopup({ handleEndMeeting, screenSharing: true });
+
+        await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+        expect(screen.getByRole('dialog', { name: 'End Meeting for everyone?' })).toBeInTheDocument();
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(BREAKOUT_ROOM));
+        });
+        const leaveConfirmation = screen.getByRole('dialog', { name: 'Leave meeting and stop sharing?' });
+        await userEvent.click(within(leaveConfirmation).getByRole('button', { name: 'Leave meeting' }));
+
+        expect(handleEndMeeting).not.toHaveBeenCalled();
+        expect(handleLeave).toHaveBeenCalled();
+    });
+
+    it('does not reopen the end meeting confirmation when the host comes back to the main room', async () => {
+        const { store } = renderOpenPopup();
+
+        await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(BREAKOUT_ROOM));
+        });
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(null));
+        });
+
+        expect(screen.queryByRole('dialog', { name: 'End the meeting for everyone?' })).not.toBeInTheDocument();
+    });
+
+    it('keeps the screen share warning a leave one when the host comes back to the main room', async () => {
+        const { store } = renderOpenPopup({ screenSharing: true });
+
+        await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(BREAKOUT_ROOM));
+        });
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged(null));
+        });
+
+        expect(screen.queryByRole('dialog', { name: 'End Meeting for everyone?' })).not.toBeInTheDocument();
+        expect(screen.getByRole('dialog', { name: 'Leave meeting and stop sharing?' })).toBeInTheDocument();
     });
 });
