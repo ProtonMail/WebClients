@@ -27,9 +27,10 @@ import { SideBar } from '../../atoms/SideBar/SideBar';
 import { SideBarTitle } from '../../atoms/SideBar/SideBarTitle';
 import { useChatMessage } from '../../hooks/bridges/useChatMessage';
 import { useChatMessageListNavigation } from '../../hooks/useChatMessageListNavigation';
-import { useMeetingRoomUpdates } from '../../hooks/useMeetingRoomUpdates';
+import { type ChatRoomUpdate, useMeetingRoomUpdates } from '../../hooks/useMeetingRoomUpdates';
 import { useMessagePlainText } from '../../hooks/useMessagePlainText';
 import { useScrollChatToMessage } from '../../hooks/useScrollChatToMessage';
+import { BreakoutAnnouncementChatItem } from '../BreakoutRooms/BreakoutAnnouncementChatItem';
 import { ChatItem } from '../ChatItem/ChatItem';
 import { ChatThread } from '../ChatItem/ChatThread';
 import { ChatMessage } from '../ChatMessage/ChatMessage';
@@ -37,6 +38,9 @@ import { SideBarSearch } from '../SideBarSearch/SideBarSearch';
 import { NewMessagePill } from './NewMessagePill';
 
 import './Chat.scss';
+
+const getUpdateKey = (item: ChatRoomUpdate) =>
+    item.type === 'announcement' ? `announcement-${item.id}` : `${item.identity}-${item.timestamp}`;
 
 interface ChatProps {
     isPictureInPicture?: boolean;
@@ -248,6 +252,13 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
 
     const hasNoMessages = !meetingRoomUpdates.length;
 
+    const renderUpdate = (item: ChatRoomUpdate) =>
+        item.type === 'announcement' ? (
+            <BreakoutAnnouncementChatItem item={item} />
+        ) : (
+            <ChatItem item={item} meetingName={meetingName} />
+        );
+
     if (!isChatOpen) {
         return null;
     }
@@ -334,12 +345,10 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
                 >
                     {isSearchOn || !isChatThreadsEnabled
                         ? filteredMeetingRoomUpdates.map((item) => (
-                              <li key={`${item.identity}-${item.timestamp}`}>
-                                  <ChatItem item={item} meetingName={meetingName} />
-                              </li>
+                              <li key={getUpdateKey(item)}>{renderUpdate(item)}</li>
                           ))
                         : threadView.map(({ root, replies, isRootMissing }) => (
-                              <li key={`${root.identity}-${root.timestamp}`}>
+                              <li key={getUpdateKey(root)}>
                                   {root.type === 'message' ? (
                                       <ChatThread
                                           rootMessage={root as MeetChatMessage}
@@ -348,7 +357,7 @@ export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
                                           isRootMissing={isRootMissing}
                                       />
                                   ) : (
-                                      <ChatItem item={root} meetingName={meetingName} />
+                                      renderUpdate(root)
                                   )}
                               </li>
                           ))}

@@ -3,6 +3,7 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { renderHook } from '@testing-library/react';
 
+import { breakoutMetadataReceived, breakoutRoomsReducer } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { chatAndReactionsReducer } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import {
     initialState as initialParticipantsState,
@@ -51,6 +52,7 @@ const createMockStore = (overrides?: { chatMessages?: MeetChatMessage[]; events?
             ...sortedParticipantsReducer,
             ...chatAndReactionsReducer,
             ...participantsReducer,
+            ...breakoutRoomsReducer,
         },
         preloadedState: {
             sortedParticipants: {
@@ -125,5 +127,36 @@ describe('useMeetingRoomUpdates', () => {
             ...mockParticipantEvents.map((item) => ({ ...item, type: 'event' as const, name: 'test' })),
             ...mockChatMessages.map((item) => ({ ...item, type: 'message' as const, name: 'test' })),
         ]);
+    });
+
+    it('places a host announcement received in the room among the messages, by the time it was sent', () => {
+        const store = createMockStore();
+        const metadata = {
+            state: 'Open' as const,
+            rooms: [{ roomName: 'ABCDEFGHJK-0A1B2C', label: 'Design' }],
+            allowReturnToMain: true,
+            returnBy: null,
+            publishedAt: 1,
+            announcement: null,
+        };
+        store.dispatch(breakoutMetadataReceived(metadata));
+        store.dispatch(
+            breakoutMetadataReceived({
+                ...metadata,
+                publishedAt: 2,
+                announcement: { id: 'announcement-1', message: 'Wrap up', sentAtMs: 1718534000 },
+            })
+        );
+
+        const { result } = renderHook(() => useMeetingRoomUpdates(), {
+            wrapper: createTestWrapper(store),
+        });
+
+        expect(result.current[0]).toEqual({
+            type: 'announcement',
+            id: 'announcement-1',
+            message: 'Wrap up',
+            timestamp: 1718534000,
+        });
     });
 });

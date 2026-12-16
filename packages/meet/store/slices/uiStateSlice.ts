@@ -80,6 +80,7 @@ interface UIState {
     joinError: JoinError | null;
     /** The Document picture-in-picture window while it is open, null while it is closed. */
     pictureInPictureWindow: { chatOpen: boolean } | null;
+    screenShareWarningEndsMeeting: boolean;
 }
 
 const initialState: UIState = {
@@ -112,6 +113,7 @@ const initialState: UIState = {
     transcriptionEnabled: false,
     joinError: null,
     pictureInPictureWindow: null,
+    screenShareWarningEndsMeeting: false,
 };
 
 const takesWhiteboardOffStage = (action: UnknownAction) =>
@@ -226,6 +228,9 @@ const slice = createSlice({
                 state.pictureInPictureWindow.chatOpen = action.payload;
             }
         },
+        setScreenShareWarningEndsMeeting: (state, action: PayloadAction<boolean>) => {
+            state.screenShareWarningEndsMeeting = action.payload;
+        },
         resetUiState: (state) => {
             state.meetingReadyPopupOpen = initialState.meetingReadyPopupOpen;
             state.showDuration = initialState.showDuration;
@@ -238,6 +243,7 @@ const slice = createSlice({
             state.participantCountMismatch = initialState.participantCountMismatch;
             state.participantCountMismatchBannerDismissed = initialState.participantCountMismatchBannerDismissed;
             state.transcriptionEnabled = initialState.transcriptionEnabled;
+            state.screenShareWarningEndsMeeting = initialState.screenShareWarningEndsMeeting;
             // Not joinError: a failed join's room disconnect also resets the ui, and its modal must stay up
             // (resetMeetingState clears it on leave).
         },
@@ -246,11 +252,12 @@ const slice = createSlice({
         builder.addCase(roomJoined, (state) => {
             state.joinError = null;
         });
-        // The meeting can only be ended from the main room, so a confirmation left open there must not come back
-        // when the participant returns from a breakout room
+        // The meeting can only be ended from the main room: entering a breakout room closes a confirmation to end it,
+        // so it does not come back on return, and turns a screen share warning opened to end it into a leave one
         builder.addCase(currentBreakoutRoomChanged, (state, action) => {
             if (action.payload !== null) {
                 state.popupState[PopUpControls.EndMeeting] = false;
+                state.screenShareWarningEndsMeeting = false;
             }
         });
         builder.addMatcher(takesWhiteboardOffStage, (state) => {
@@ -276,6 +283,7 @@ export const {
     dismissParticipantCountMismatchBanner,
     toggleTranscription,
     setJoinError,
+    setScreenShareWarningEndsMeeting,
     resetUiState,
     pictureInPictureWindowOpened,
     pictureInPictureWindowClosed,
@@ -296,6 +304,7 @@ export const selectParticipantCountMismatchBannerDismissed = (state: MeetState) 
     state.uiState.participantCountMismatchBannerDismissed;
 export const selectTranscriptionEnabled = (state: MeetState) => state.uiState.transcriptionEnabled;
 export const selectJoinError = (state: MeetState) => state.uiState.joinError;
+export const selectScreenShareWarningEndsMeeting = (state: MeetState) => state.uiState.screenShareWarningEndsMeeting;
 export const selectIsSideBarOpen = (state: MeetState) =>
     Object.values(state.uiState.sideBarState).some((value) => value);
 export const selectPictureInPictureChatOpen = (state: MeetState) =>

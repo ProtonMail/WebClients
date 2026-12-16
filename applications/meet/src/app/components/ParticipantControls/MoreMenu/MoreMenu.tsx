@@ -13,8 +13,10 @@ import { IcMeetSettings } from '@proton/icons/icons/IcMeetSettings';
 import { IcMeetTranscription } from '@proton/icons/icons/IcMeetTranscription';
 import { IcMeetWhiteboard } from '@proton/icons/icons/IcMeetWhiteboard';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
+import { IcSquares } from '@proton/icons/icons/IcSquares';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { selectCanManageBreakoutRooms } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectMeetingLink } from '@proton/meet/store/slices/currentMeeting';
 import {
     MeetingSideBars,
@@ -57,6 +59,8 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
 
     const isTranscriptionFeatureEnabled = useFlag('MeetTranscription');
     const isLiveCaptionsFeatureEnabled = useLiveCaptionsFeatureEnabled();
+    const isBreakoutRoomsEnabled = useFlag('MeetBreakoutRooms');
+    const canManageBreakoutRooms = useMeetSelector(selectCanManageBreakoutRooms);
 
     const transcriptionEnabled = useMeetSelector(selectTranscriptionEnabled);
     const meetingReadyPopupOpen = useMeetSelector(selectMeetingReadyPopupOpen);
@@ -123,6 +127,13 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
     ].filter(isTruthy);
 
     const actions: MoreMenuAction[] = [
+        isBreakoutRoomsEnabled &&
+            canManageBreakoutRooms && {
+                id: 'breakout-rooms',
+                Icon: IcSquares,
+                label: c('Action').t`Breakout rooms`,
+                onClick: () => dispatch(toggleSideBarState(MeetingSideBars.BreakoutRooms)),
+            },
         {
             id: 'settings',
             Icon: IcMeetSettings,
@@ -147,7 +158,7 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
             onClick: helpAndFeedback.openHelpAndFeedback,
         },
         ...debugActions,
-    ];
+    ].filter(isTruthy);
 
     const getVariant = () => {
         if (isOpen) {
