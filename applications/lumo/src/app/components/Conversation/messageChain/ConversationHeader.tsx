@@ -280,17 +280,17 @@ const ConversationHeaderComponent = ({ conversation, messageChain }: Props) => {
             );
         }
         return (
-            <div className="flex flex-row items-center gap-1 min-w-0 conversation-header-title-view">
+            <div className="flex flex-row flex-nowrap items-center gap-1 min-w-0 conversation-header-title-view">
                 {isProjectConversation && projectName && (
                     <>
                         <Button
                             shape="ghost"
                             onClick={handleNavigateToProject}
-                            className="py-1 px-2 flex flex-row items-center gap-1 shrink-0 project-breadcrumb"
+                            className="py-1 px-2 flex flex-row flex-nowrap items-center gap-1 min-w-0 project-breadcrumb"
                             title={c('collider_2025:Action').t`Go to project`}
                         >
-                            <LumoIcon name="Folder" size={16} />
-                            <span className="lumo-color-glyph-mid">{projectName}</span>
+                            <LumoIcon name="Folder" size={16} className="shrink-0" />
+                            <span className="text-ellipsis lumo-color-glyph-mid">{projectName}</span>
                         </Button>
                         <LumoIcon
                             name="ChevronRight"
@@ -318,7 +318,7 @@ const ConversationHeaderComponent = ({ conversation, messageChain }: Props) => {
 
     return (
         <div className="conversation-header flex flex-column flex-nowrap w-full">
-            <div className="flex flex-row justify-space-between items-center pt-2 pb-2 px-3 group-hover-opacity-container">
+            <div className="flex flex-row flex-nowrap justify-space-between items-center pt-2 pb-2 px-3 group-hover-opacity-container">
                 <div className="inline-flex flex-row flex-nowrap items-center justify-start gap-1 min-w-0">
                     <RenderTitle isEditing={isEditing} />
                     {!isGuest && <ChatDropdownMenu conversation={conversation} />}

@@ -14,6 +14,8 @@ im.$media-expressions: $media-expressions;
 }
 
 .conversation-header {
+	container: conversation-header / inline-size;
+
 	.button-for-icon {
 		&[aria-expanded] {
 			border-radius: var(--lumo-radius-8);
@@ -28,6 +30,21 @@ im.$media-expressions: $media-expressions;
 	.project-breadcrumb {
 		&:hover {
 			background-color: var(--lumo-control-fill);
+		}
+	}
+
+	// An open panel can leave a narrow chat even on a wide desktop.
+	@container conversation-header (inline-size <= 18rem) {
+		.conversation-header-title-view:has(.project-breadcrumb) .hide-on-small-screens {
+			display: none;
+		}
+	}
+
+	@container conversation-header (inline-size > 18rem) {
+		@media (width > 1024px) {
+			.project-breadcrumb {
+				max-inline-size: 50%;
+			}
 		}
 	}
 
