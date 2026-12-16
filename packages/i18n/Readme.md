@@ -22,6 +22,68 @@ Available commands:
       - type: shared extract only translations from proton-shared
 ```
 
+## Translator comments
+
+`ttag extract` turns a `translator:` comment into a `#.` note above the string in the template. It attaches the comment only when the comment comes right before the statement, the variable declaration (not an exported one) or the JSX `{…}` block that holds the `c()` call. Anywhere else, the comment is dropped without a warning, and lint does not catch it.
+
+### Do
+
+```tsx
+<dt>
+    {
+        // translator: "Apply to" is a label followed, on a new line, by a list of users
+        c('Label').t`Apply to`
+    }
+</dt>
+
+<dt>{/* translator: "Apply to" is a label followed, on a new line, by a list of users */ c('Label').t`Apply to`}</dt>
+```
+
+```ts
+// translator: number of groups, e.g. "2 groups"
+const countGroups = (count: number) => c('Info').ngettext(msgid`${count} group`, `${count} groups`, count);
+
+export const countUsers = (count: number) => {
+    // translator: number of users, e.g. "3 users"
+    return c('Info').ngettext(msgid`${count} user`, `${count} users`, count);
+};
+
+const labels = {
+    // translator: button that saves a new gateway
+    create: c('Action').t`Create gateway`,
+};
+```
+
+### Don't
+
+These comments are dropped:
+
+```tsx
+{
+    /* translator: "Apply to" is a label followed, on a new line, by a list of users */
+}
+<dt>{c('Label').t`Apply to`}</dt>;
+```
+
+```ts
+const countGroups = (count: number) =>
+    // translator: number of groups, e.g. "2 groups"
+    c('Info').ngettext(msgid`${count} group`, `${count} groups`, count);
+
+// translator: number of users, e.g. "3 users"
+export const countUsers = (count: number) => c('Info').ngettext(msgid`${count} user`, `${count} users`, count);
+
+const ranges = [/* translator: a chart range covering the last 24 hours */ c('Action').t`24h`];
+```
+
+### Check
+
+To check a file without a build, extract it and look for a `#.` line above each commented `msgid`:
+
+```sh
+packages/i18n/node_modules/.bin/ttag extract -o /tmp/check.pot path/to/File.tsx
+```
+
 ## How to setup ?
 
 You need to have a file `.env` inside the directory `<project>/env/`.
