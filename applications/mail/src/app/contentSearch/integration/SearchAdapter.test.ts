@@ -15,6 +15,7 @@ const fakeSearch = () => {
         results: undefined as any[] | undefined,
         canServe: vi.fn(() => true),
         dispose: vi.fn(),
+        showPage: vi.fn(),
     };
     return search;
 };
@@ -106,6 +107,22 @@ describe('SearchAdapter', () => {
 
             search.onHighlightsChange.notify(['a']);
             expect(onHighlightsChange).toHaveBeenCalledTimes(2);
+        });
+
+        it('shows the page the list shows on the current search, and on the next one', () => {
+            const first = searchFor('first');
+            const second = searchFor('second');
+            const { adapter, search } = adapterWith([first, second]);
+
+            adapter.showPage(2, 50);
+            search('first');
+            expect(first.showPage).toHaveBeenCalledWith(2, 50);
+
+            adapter.showPage(3, 100);
+            expect(first.showPage).toHaveBeenLastCalledWith(3, 100);
+
+            search('second');
+            expect(second.showPage).toHaveBeenCalledWith(3, 100);
         });
 
         it('moves to the highlights of a new search, and tells when the search goes away', () => {
