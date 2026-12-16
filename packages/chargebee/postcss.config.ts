@@ -1,10 +1,17 @@
-const purgeCSSPlugin = require('@fullhuman/postcss-purgecss');
+import purgeCSSPlugin from '@fullhuman/postcss-purgecss';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const config = {
+const packageFolder = path.dirname(fileURLToPath(import.meta.url));
+
+const sourcesThatUseCssClasses = ['index.html', 'src/**/*.html', 'src/**/*.ts', 'lib/**/*.ts'].map((pattern) =>
+    path.join(packageFolder, pattern)
+);
+
+export default {
     plugins: [
         purgeCSSPlugin({
-            content: ['./**/*.html'],
-            // `cb-input-label` is only added at runtime, by `renderExpandedLabels`, so no template contains it
+            content: sourcesThatUseCssClasses,
             safelist: [
                 'iframe',
                 'card-input--one-line',
@@ -16,5 +23,3 @@ const config = {
         }),
     ],
 };
-
-module.exports = config;
