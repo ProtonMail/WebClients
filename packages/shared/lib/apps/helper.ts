@@ -11,6 +11,7 @@ import {
     isElectronOnMac,
     isElectronOnWindows,
     isElectronPass,
+    isInboxApp,
     isTauriOnLinux,
     isTauriOnMac,
     isTauriOnWindows,
@@ -70,7 +71,10 @@ export const getAppHrefBundle = (to: string, toApp: APP_NAMES) => {
     return `/${path}`;
 };
 
-const getApp = (appName: APP_NAMES) => {
+type ElectronHost = typeof APPS.PROTONMAIL | typeof APPS.PROTONMEET | typeof APPS.PROTONPASS;
+type DesktopPlatform = 'windows' | 'macos' | 'linux';
+
+const getElectronHost = (): ElectronHost | undefined => {
     if (isElectronMail) {
         return APPS.PROTONMAIL;
     }
@@ -80,30 +84,43 @@ const getApp = (appName: APP_NAMES) => {
     if (isElectronMeet) {
         return APPS.PROTONMEET;
     }
-    return appName;
 };
 
-export const getClientID = (appName: APP_NAMES): string => {
-    const app = getApp(appName);
-
-    const {
-        clientID,
-        windowsClientID = clientID,
-        macosClientID = clientID,
-        linuxClientID = clientID,
-    } = APPS_CONFIGURATION[app];
-
+const getDesktopPlatform = (): DesktopPlatform | undefined => {
     if (isElectronOnWindows || isTauriOnWindows) {
-        return windowsClientID;
+        return 'windows';
     }
     if (isElectronOnMac || isTauriOnMac) {
-        return macosClientID;
+        return 'macos';
     }
     if (isElectronOnLinux || isTauriOnLinux) {
-        return linuxClientID;
+        return 'linux';
     }
-    return clientID;
 };
+
+const usesHostClient = (appName: APP_NAMES, host: ElectronHost) => {
+    switch (host) {
+        case APPS.PROTONMAIL:
+            return isInboxApp(appName);
+        case APPS.PROTONMEET:
+            return appName === APPS.PROTONMEET || appName === APPS.PROTONACCOUNT;
+        case APPS.PROTONPASS:
+            return true;
+    }
+};
+
+export const resolveClientID = (appName: APP_NAMES, host?: ElectronHost, platform?: DesktopPlatform): string => {
+    if (host && !usesHostClient(appName, host)) {
+        return APPS_CONFIGURATION[appName].clientID;
+    }
+
+    const config = APPS_CONFIGURATION[host ?? appName];
+    const desktopClientID = platform && config[`${platform}ClientID`];
+    return desktopClientID ?? config.clientID;
+};
+
+export const getClientID = (appName: APP_NAMES): string =>
+    resolveClientID(appName, getElectronHost(), getDesktopPlatform());
 
 export const isExtension = (appName: APP_NAMES): appName is ExtensionApp => {
     return EXTENSIONS[appName as keyof typeof EXTENSIONS] !== undefined;

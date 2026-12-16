@@ -31,9 +31,10 @@ export const isElectronOnSupportedApps = (app: APP_NAMES) => {
     return isElectronApp && SUPPORTED_ELECTRON_APP.includes(app);
 };
 
-export const isElectronOnInboxApps = (app: APP_NAMES) => {
-    return isElectronApp && (app === APPS.PROTONCALENDAR || app === APPS.PROTONMAIL || app === APPS.PROTONACCOUNT);
-};
+export const isInboxApp = (app: APP_NAMES) =>
+    app === APPS.PROTONCALENDAR || app === APPS.PROTONMAIL || app === APPS.PROTONACCOUNT;
+
+export const isElectronOnInboxApps = (app: APP_NAMES) => isElectronApp && isInboxApp(app);
 
 /* Electron apps built with Electron Forge will inject the `productName` and
  * `version` properties of the app's package.json in the user-agent. */
