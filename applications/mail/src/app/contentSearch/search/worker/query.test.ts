@@ -1,7 +1,7 @@
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import { Expression } from '@proton/proton-foundation-search';
 
-import { initContentSearchWasm } from '../testing/initContentSearchWasm';
+import { initContentSearchWasm } from '../../testing/initContentSearchWasm';
 import { buildQuery } from './query';
 
 // buildQuery produces a wasm `Expression`; asserting on its `toString()` keeps the tests readable

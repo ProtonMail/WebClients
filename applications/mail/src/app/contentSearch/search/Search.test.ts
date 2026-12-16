@@ -9,8 +9,8 @@ import type { MessageCacheEntry } from '../indexation/MessageCache';
 import type { ExpressionUpdates, ExpressionUpdatesListener } from '../indexation/OpenSearchSubscriptions';
 import { type Logger, LoggerProxy } from '../utils/logger';
 import { Search } from './Search';
-import type SearchWorker from './SearchWorker';
 import type { HighlightOutcome, HighlightRequest, ResultHighlights } from './highlights';
+import type SearchWorker from './worker/SearchWorker';
 
 type SearchResult = MessageCacheEntry;
 

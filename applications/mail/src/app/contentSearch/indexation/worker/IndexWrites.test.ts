@@ -7,7 +7,7 @@ import type { BlobCache } from '../../cache/BlobCache';
 import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
 import { openContentSearchDB } from '../../db/open';
 import type { Database } from '../../db/schema';
-import type { IndexReader } from '../../search/IndexReader';
+import type { IndexReader } from '../../search/worker/IndexReader';
 import type { WorkerIndexListener } from './IndexWorker';
 import { IndexWrites } from './IndexWrites';
 import type { MatchSource, OpenSearchMatcher } from './OpenSearchMatcher';

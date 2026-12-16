@@ -9,8 +9,8 @@ import type {
 } from '@proton/proton-foundation-search';
 import { SearchEventKind } from '@proton/proton-foundation-search';
 
-import type { OpenBlobTransaction } from '../crypto/EncryptedBlobTransaction';
-import { isLoadEvent } from '../utils/eventTypeGuards';
+import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
+import { isLoadEvent } from '../../utils/eventTypeGuards';
 
 /**
  * Drives one query run: answers its blob loads through `blobTxn` and hands back its result set. Whoever receives a

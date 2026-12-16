@@ -5,16 +5,16 @@ import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mai
 import type { Engine, Expression, ResultSet } from '@proton/proton-foundation-search';
 import { Document } from '@proton/proton-foundation-search';
 
-import { openContentSearchDB } from '../db/open';
-import type { Database } from '../db/schema';
-import { createMailSearchEngine } from '../engine/create';
-import { MessageCache, type MessageCacheEntry } from '../indexation/MessageCache';
-import { MailDelegate } from '../indexation/worker/MailDelegate';
-import { type IndexedTexts, toResultHighlights } from '../indexation/worker/mailHighlights';
-import { initWasm } from '../init';
+import { openContentSearchDB } from '../../db/open';
+import type { Database } from '../../db/schema';
+import { createMailSearchEngine } from '../../engine/create';
+import { MessageCache, type MessageCacheEntry } from '../../indexation/MessageCache';
+import { MailDelegate } from '../../indexation/worker/MailDelegate';
+import { initWasm } from '../../init';
+import type { HighlightOutcome, HighlightRequest } from '../highlights';
 import { IndexReader } from './IndexReader';
 import { SearchSession } from './SearchSession';
-import type { HighlightOutcome, HighlightRequest } from './highlights';
+import { type IndexedTexts, toResultHighlights } from './mailHighlights';
 import { buildQuery } from './query';
 import { getResultSetIds } from './resultSets';
 

@@ -10,7 +10,7 @@ import type { MetricService } from '../metrics/MetricService';
 import type { ContentSearchEndReason } from '../metrics/interface';
 import type { Logger } from '../utils/logger';
 import { Search, type SearchOutcome, type SubscribeToExpressionUpdates } from './Search';
-import type SearchWorker from './SearchWorker';
+import type SearchWorker from './worker/SearchWorker';
 
 const reportSearchOutcome = (search: Search, outcome: SearchOutcome, metricService: MetricService) => {
     if (outcome === 'no-index') {
@@ -170,7 +170,7 @@ export class SearchService {
         // Keep the raw worker so we can terminate it if init fails — otherwise a failed attempt
         // leaks a worker thread, and every retry would spawn another.
         const rawWorker = new Worker(
-            new URL(/* webpackChunkName: "content-search-worker" */ 'search.worker.ts', import.meta.url)
+            new URL(/* webpackChunkName: "content-search-worker" */ './worker/search.worker.ts', import.meta.url)
         );
         try {
             const worker = Comlink.wrap<SearchWorker>(rawWorker);

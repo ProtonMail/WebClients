@@ -1,7 +1,7 @@
 import type { Highlight } from '@proton/proton-foundation-search';
 
 import type { ESBaseMessage } from '../../../models/encryptedSearch';
-import { cutAtSpans, toSnippet } from '../../search/highlightedText';
+import { cutAtSpans, toSnippet } from './highlightedText';
 import { toResultHighlights } from './mailHighlights';
 
 const bytes = (text: string) => {

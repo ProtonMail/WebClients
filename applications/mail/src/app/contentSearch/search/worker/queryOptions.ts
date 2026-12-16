@@ -6,7 +6,7 @@ import {
     ScoringMethod,
 } from '@proton/proton-foundation-search';
 
-import { LOCAL_SEARCH_MAXIMUM_DISTANCE, LOCAL_SEARCH_MINIMUM_SIMILARITY } from '../engine/config';
+import { LOCAL_SEARCH_MAXIMUM_DISTANCE, LOCAL_SEARCH_MINIMUM_SIMILARITY } from '../../engine/config';
 
 /**
  * Query options for local mail search — aligned with

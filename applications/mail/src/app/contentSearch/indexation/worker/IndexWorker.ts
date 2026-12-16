@@ -6,7 +6,7 @@ import type { Engine } from '@proton/proton-foundation-search';
 import { openContentSearchDB } from '../../db/open';
 import type { Database } from '../../db/schema';
 import { createMailSearchEngine } from '../../engine/create';
-import { IndexReader } from '../../search/IndexReader';
+import { IndexReader } from '../../search/worker/IndexReader';
 import { isAbortedFrom } from '../../utils/AsyncAbort';
 import type { ExponentialBackoff } from '../../utils/ExponentialBackoff';
 import type { LogLevel } from '../../utils/logger';

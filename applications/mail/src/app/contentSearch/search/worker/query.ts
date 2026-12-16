@@ -2,7 +2,7 @@ import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mai
 import { isCategoryLabel } from '@proton/mail/helpers/location';
 import { Expression, Func, TermValue } from '@proton/proton-foundation-search';
 
-import { normalizeIndexedEmail } from '../engine/addresses';
+import { normalizeIndexedEmail } from '../../engine/addresses';
 
 /**
  * Matches the input against every address of the given attributes: its email (tag or text) and display name.

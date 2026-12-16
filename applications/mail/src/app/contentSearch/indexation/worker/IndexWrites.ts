@@ -2,7 +2,7 @@ import type { IDBPDatabase } from 'idb';
 
 import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
 import type { Database, DatabaseStores, ReadTransaction } from '../../db/schema';
-import type { IndexReader } from '../../search/IndexReader';
+import type { IndexReader } from '../../search/worker/IndexReader';
 import { isAbortedFrom } from '../../utils/AsyncAbort';
 import { BlobTxnProvider } from './BlobTxnProvider';
 import type { WorkerIndexListener } from './IndexWorker';

@@ -1,4 +1,4 @@
-import type { HighlightedText } from './highlights';
+import type { HighlightedText } from '../highlights';
 
 /** How much of the body a snippet shows before its first match, as the v1 snippet does. */
 const SNIPPET_LEAD_CHARS = 20;

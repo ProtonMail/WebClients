@@ -3,11 +3,11 @@ import type { IDBPDatabase } from 'idb';
 import type { Engine, Entry, ExportEvent, Expression, ResultSet } from '@proton/proton-foundation-search';
 import { ExportEventKind, Highlighting, SerDes } from '@proton/proton-foundation-search';
 
-import { BlobCache } from '../cache/BlobCache';
-import type { OpenBlobTransaction } from '../crypto/EncryptedBlobTransaction';
-import { EncryptedBlobTransaction } from '../crypto/EncryptedBlobTransaction';
-import type { Database } from '../db/schema';
-import { isLoadEvent } from '../utils/eventTypeGuards';
+import { BlobCache } from '../../cache/BlobCache';
+import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
+import { EncryptedBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
+import type { Database } from '../../db/schema';
+import { isLoadEvent } from '../../utils/eventTypeGuards';
 import { SearchLoop } from './SearchLoop';
 import { createLocalSearchQueryOptions } from './queryOptions';
 import { getResultSetIds } from './resultSets';
