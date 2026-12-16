@@ -516,6 +516,32 @@ describe('Settings', () => {
             expect(screen.getByRole('region', { name: 'Host settings' })).toBeInTheDocument();
             expect(screen.queryByRole('checkbox', { name: 'Allow live captions' })).not.toBeInTheDocument();
         });
+
+        it('should offer the whiteboard availability right after live captions when the whiteboard is on', () => {
+            enabledFlags.current = [...enabledFlags.current, 'MeetWhiteboard'];
+
+            render(
+                <Wrapper participantsState={hostParticipantsState}>
+                    <Settings />
+                </Wrapper>
+            );
+
+            const hostSettings = within(screen.getByRole('region', { name: 'Host settings' }));
+            expect(hostSettings.getAllByRole('checkbox').slice(-2)).toEqual([
+                hostSettings.getByRole('checkbox', { name: 'Allow live captions' }),
+                hostSettings.getByRole('checkbox', { name: 'Allow whiteboard' }),
+            ]);
+        });
+
+        it('should hide the whiteboard availability toggle when the whiteboard is off', () => {
+            render(
+                <Wrapper participantsState={hostParticipantsState}>
+                    <Settings />
+                </Wrapper>
+            );
+
+            expect(screen.queryByRole('checkbox', { name: 'Allow whiteboard' })).not.toBeInTheDocument();
+        });
     });
 
     it('should show the live captions display option', () => {

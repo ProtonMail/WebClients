@@ -3,6 +3,7 @@ import type { Dispatch, UnknownAction } from '@reduxjs/toolkit';
 import {
     type ConnectionQuality,
     type ConnectionState,
+    EngineEvent,
     type Room,
     RoomEvent,
     type SimulationScenario,
@@ -81,6 +82,7 @@ interface MeetEventSim {
     chatMessage(name?: string, message?: string, replyToId?: string, attachment?: MeetChatAttachment): void;
     sendChatMessage(message?: string, attachment?: MeetChatAttachment): Promise<boolean>;
     setLocalParticipantHost(isHost?: boolean): boolean;
+    setRoomMetadata(patch: Record<string, unknown>): void;
     setWebsocketReconnecting(isReconnecting?: boolean): void;
     setHiddenParticipants(count: number): boolean;
     setParticipantCountMismatchElapsed(milliseconds: number): boolean;
@@ -286,6 +288,14 @@ export const initMeetEventSim = ({
                 })
             );
             return true;
+        },
+
+        // LiveKit keeps the room info private and only replaces it from a server update, so the update is replayed with it.
+        setRoomMetadata(patch) {
+            type RoomInfo = Parameters<typeof room.engine.emit<EngineEvent.RoomUpdate>>[1];
+            const roomInfo = (room as unknown as { roomInfo: RoomInfo }).roomInfo.clone();
+            roomInfo.metadata = JSON.stringify({ ...(room.metadata ? JSON.parse(room.metadata) : {}), ...patch });
+            room.engine.emit(EngineEvent.RoomUpdate, roomInfo);
         },
 
         // Stays set while the real state is unchanged: the health check only dispatches when the polled state changes.

@@ -14,7 +14,7 @@ import { WhiteboardStartedPopup } from './WhiteboardStartedPopup';
 
 export const WhiteboardButton = () => {
     const dispatch = useMeetDispatch();
-    const { isAvailable, isStarted, isOpen, toggle, prefetch } = useWhiteboardControl();
+    const { isAvailable, isDisabledByHost, isStarted, isOpen, toggle, prefetch } = useWhiteboardControl();
     const startedBy = useMeetSelector(selectWhiteboardStartedBy);
     const buttonRef = useRef<HTMLButtonElement>(null);
     // A state, not a ref: the popup can appear in the same render as the button and needs the mounted element.
@@ -37,7 +37,7 @@ export const WhiteboardButton = () => {
         return () => document.removeEventListener('keydown', dismissNoticeOnEscape);
     }, [isNoticeShown, dismissNoticeOnEscape]);
 
-    if (!isAvailable || !isStarted) {
+    if (!isAvailable || !isStarted || isDisabledByHost) {
         return null;
     }
 
