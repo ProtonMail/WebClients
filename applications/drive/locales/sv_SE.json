@@ -1458,6 +1458,15 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Connect your domain": [
+        "Anslut din domän"
+      ],
+      "Create subdomain": [
+        "Skapa underdomän"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Använd en underdomän för ${ BRAND_NAME }"
       ]
     },
     "Action: Docs": {
@@ -3383,6 +3392,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
       ]
     },
     "description": {
@@ -4663,6 +4678,15 @@
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Kunde inte läsa den här filen från din enhet. Den kan ha flyttats eller tagits bort, eller så har webbläsaren förlorat åtkomst till den. Dra den på nytt, eller ladda upp den med Uppladdningsknappen."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Underdomäner för ${ BRAND_NAME } är inte tillgängliga just nu. Försök igen senare eller anslut en domän du äger."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Den underdomänen är tagen. Välj en annan."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Använd gemener, siffror och bindestreck."
       ]
     },
     "error": {
@@ -8299,6 +8323,30 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } är din. Använd den för att skapa teamadresser. Du kan ansluta din egen domän senare, när du är redo."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomäner kan inte ändras efter att de har skapats."
+      ],
+      "This name can't be changed later.": [
+        "Detta namn kan inte ändras sen."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Använd endast bokstäver, siffror och bindestreck."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan lägga till en domän eller underdomän senare under Inställningar."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du måste kontrollera domänens DNS-inställningar för att verifiera ägarskapet."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Dina e-postadresser kommer att sluta på @yoursubdomain.${ apex }. Ange ett unikt namn för din organisation nedan."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ditt teams e-postadresser kommer att sluta på:"
       ]
     },
     "info": {
@@ -9239,6 +9287,12 @@
       ],
       "Scrollable content": [
         "Skrollbart innehåll"
+      ],
+      "Domain name": [
+        "Domännamn"
+      ],
+      "Subdomain name": [
+        "Namn på underdomän"
       ]
     },
     "Label for contact group color": {
@@ -12379,6 +12433,12 @@
       ],
       "Please select the main reason": [
         "Välj huvudorsaken"
+      ],
+      "your-organization": [
+        "din-organisation"
+      ],
+      "yourdomain.com": [
+        "dindomän.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -15313,6 +15373,21 @@
       ],
       "Your import is paused to save space": [
         "Din import har pausats för att spara utrymme"
+      ],
+      "Confirm your subdomain": [
+        "Bekräfta din underdomän"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Skapa din underdomän för ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Äger du redan en domän?"
+      ],
+      "Set up your email domain": [
+        "Ställ in din e-postdomän"
+      ],
+      "Your subdomain is ready": [
+        "Din underdomän är klar"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16449,6 +16524,11 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Nedgradera till ${ passBasicPlanTitle }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
       ]
     }
   }

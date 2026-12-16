@@ -1468,6 +1468,15 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
       ]
     },
     "Action: Docs": {
@@ -3420,6 +3429,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Pentru o înrolare fără probleme a echipei la ${ BRAND_NAME }, importați-vă datele din Google, Outlook și altele."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ]
     },
     "description": {
@@ -4716,6 +4731,15 @@
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Nu s-a putut citi acest fișier de pe dispozitiv. Este posibil să fi fost mutat sau șters, ori navigatorul web a pierdut accesul la el. Trageți-l din nou în zonă sau încărcați-l folosind butonul de încărcare."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
       ]
     },
     "error": {
@@ -8529,6 +8553,30 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
+      ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ]
     },
     "info": {
@@ -9475,6 +9523,12 @@
       ],
       "Scrollable content": [
         "Conținut derulabil"
+      ],
+      "Domain name": [
+        "Nume domeniu"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ]
     },
     "Label for contact group color": {
@@ -12702,6 +12756,12 @@
       ],
       "Please select the main reason": [
         "Selectați motivul principal"
+      ],
+      "your-organization": [
+        "organizația-proprie"
+      ],
+      "yourdomain.com": [
+        "domeniuldvs.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -15702,6 +15762,21 @@
       ],
       "Your import is paused to save space": [
         "Importarea s-a suspendat pentru a salva spațiul"
+      ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
+      ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16887,6 +16962,11 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Retrogradare la ${ passBasicPlanTitle }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
       ]
     }
   }

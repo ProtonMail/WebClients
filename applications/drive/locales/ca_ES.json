@@ -1461,6 +1461,15 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Connect your domain": [
+        "Connecteu el vostre domini"
+      ],
+      "Create subdomain": [
+        "Crea un subdomini"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Feu servir un subdomini de ${ BRAND_NAME }"
       ]
     },
     "Action: Docs": {
@@ -3390,6 +3399,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Per a una incorporació fluida del vostre equip a ${ BRAND_NAME }, importeu les vostres dades de Google, Outlook i d'altres."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connecteu un domini que tingueu en propietat o reclameu un subdomini de ${ BRAND_NAME } per a activar la vostra organització immediatament."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
       ]
     },
     "description": {
@@ -4676,6 +4691,15 @@
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Els subdominis de ${ BRAND_NAME } no estan disponibles en aquest moment. Torneu-ho a provar més tard o connecteu un domini de la vostra propietat."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Aquest subdomini ja està agafat. Trieu-ne un altre."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Feu servir lletres minúscules, números i guions."
       ]
     },
     "error": {
@@ -8402,6 +8426,30 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } és vostre. Feu-lo servir per a crear adreces d'equip. Podeu connectar el vostre propi domini més endavant, quan vulgueu."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Els subdominis no es poden canviar un cop creats."
+      ],
+      "This name can't be changed later.": [
+        "Aquest nom no es pot canviar més endavant."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Feu servir només lletres, números i guions."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Podeu afegir un domini o un subdomini més endavant a les preferències."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Heu de controlar les preferències de DNS d'aquest domini per a verificar-ne la propietat."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Les vostres adreces de correu electrònic acabaran en @elvostresubdomini.${ apex }. Introduïu un nom únic per a la vostra organització a continuació."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adreces de correu electrònic del vostre equip acabaran en:"
       ]
     },
     "info": {
@@ -9345,6 +9393,12 @@
       ],
       "Scrollable content": [
         "Contingut desplaçable"
+      ],
+      "Domain name": [
+        "Nom de domini"
+      ],
+      "Subdomain name": [
+        "Nom del subdomini"
       ]
     },
     "Label for contact group color": {
@@ -12545,6 +12599,12 @@
       ],
       "Please select the main reason": [
         "Seleccioneu el motiu principal."
+      ],
+      "your-organization": [
+        "la-vostra-organització"
+      ],
+      "yourdomain.com": [
+        "elteudomini.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -15392,6 +15452,21 @@
       ],
       "Your import is paused to save space": [
         "La importació s'ha posat en pausa per a estalviar espai"
+      ],
+      "Confirm your subdomain": [
+        "Confirmeu el subdomini"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creeu el vostre subdomini de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Ja teniu un domini de la vostra propietat?"
+      ],
+      "Set up your email domain": [
+        "Configureu el vostre domini de correu electrònic"
+      ],
+      "Your subdomain is ready": [
+        "El subdomini ja està llest"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16557,6 +16632,11 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Baixeu de categoria a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
       ]
     }
   }

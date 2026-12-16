@@ -1461,6 +1461,15 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Connect your domain": [
+        "Conectar su dominio"
+      ],
+      "Create subdomain": [
+        "Crear subdominio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar un subdominio de ${ BRAND_NAME }"
       ]
     },
     "Action: Docs": {
@@ -3390,6 +3399,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Para una integración de su equipo sin complicaciones a ${ BRAND_NAME }, importe sus datos de Google, Outlook y otros."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte un dominio de su propiedad, o reclame un subdominio de ${ BRAND_NAME } para activar su organización en seguida."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo de su equipo lo usarán, como usted@sudominio.com"
       ]
     },
     "description": {
@@ -4676,6 +4691,15 @@
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "No se pudo leer este archivo desde su dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Vuelva a arrastrarlo o cárguelo con el botón «Cargar»."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles actualmente. Intente de nuevo más tarde o conecte un dominio de su propiedad."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elija otro diferente."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números y guiones."
       ]
     },
     "error": {
@@ -8390,6 +8414,30 @@
       ],
       "Importing your data from ${ fromEmail }.": [
         "Importando los datos de ${ fromEmail }."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es suyo. Úselo para crear direcciones del equipo. Puede conectar su propio dominio después cuando esté listo."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de la creación."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar después."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use solo letras, números y guiones."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puede añadir un dominio o subdominio después en Ajustes."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debe controlar los ajustes de DNS de este dominio para verificar la propiedad."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Sus direcciones de correo terminarán en @subdominio.${ apex }. Ingrese un nombre único para su organización a continuación."
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo de su equipo terminarán en:"
       ]
     },
     "info": {
@@ -9333,6 +9381,12 @@
       ],
       "Scrollable content": [
         "Contenido desplazable"
+      ],
+      "Domain name": [
+        "Nombre de dominio"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ]
     },
     "Label for contact group color": {
@@ -12533,6 +12587,12 @@
       ],
       "Please select the main reason": [
         "Seleccione el motivo principal"
+      ],
+      "your-organization": [
+        "su-organización"
+      ],
+      "yourdomain.com": [
+        "sudominio.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -15476,6 +15536,21 @@
       ],
       "Your import is paused to save space": [
         "La importación está pausada para ahorrar espacio"
+      ],
+      "Confirm your subdomain": [
+        "Confirme su subdominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Cree su subdominio de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tiene un dominio propio?"
+      ],
+      "Set up your email domain": [
+        "Configure su dominio de correo"
+      ],
+      "Your subdomain is ready": [
+        "Su subdominio está listo"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16618,6 +16693,11 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Bajar a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     }
   }
