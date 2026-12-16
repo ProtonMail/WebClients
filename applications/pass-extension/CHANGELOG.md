@@ -1,3 +1,22 @@
+### Version 1.46.0
+
+- Support scanning the page for a 2FA QR code when editing a login
+- Support sharing with an expiration date (behind feature flag)
+- Support sharing logins with the password hidden from viewers (behind feature flag)
+- Show your organization's logo (behind feature flag)
+- Show compromised passwords in the organization's Pass Monitor report (behind feature flag)
+- Suggest your account email when filling in a login's email
+- Import all identity fields from 1Password, LastPass and NordPass
+- Sort search results by relevance by default
+- Ask less often to set up offline access
+- Upgrade without signing in again (behind feature flag)
+- Fix LastPass import keeping only the first line of notes
+- Fix autosave offering to save a login again when it has a "Never" rule for the page
+- Fix passkeys not working on pages opened in a background tab
+- Make signing in from the onboarding page work the same as from the extension popup
+- Open links and the expanded Pass window in a private window when using Pass in private browsing
+- Fix "Extension options" not opening in a tab on Microsoft Edge
+
 ### Version 1.45.0
 
 - Support the Pass Basic plan for businesses
