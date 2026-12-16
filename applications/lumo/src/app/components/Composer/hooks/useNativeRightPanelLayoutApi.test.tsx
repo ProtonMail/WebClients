@@ -1,3 +1,5 @@
+import { MemoryRouter } from 'react-router-dom';
+
 import { act, renderHook } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
@@ -10,13 +12,16 @@ import { useNativeRightPanelLayoutApi } from './useNativeRightPanelLayoutApi';
 
 vi.mock('@proton/components/hooks/useActiveBreakpoint', () => ({ __esModule: true, default: vi.fn() }));
 vi.mock('../../../hooks/useIsLumoSmallScreen');
+vi.mock('../../../redux/hooks', () => ({ useLumoSelector: () => undefined }));
 vi.mock('../../../remote/nativeComposerBridgeHelpers');
 vi.mock('../../../util/userAgent');
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
-    <RightPanelProvider>
-        <ArtifactPanelHostProvider>{children}</ArtifactPanelHostProvider>
-    </RightPanelProvider>
+    <MemoryRouter>
+        <RightPanelProvider>
+            <ArtifactPanelHostProvider>{children}</ArtifactPanelHostProvider>
+        </RightPanelProvider>
+    </MemoryRouter>
 );
 
 const originalObserver = global.ResizeObserver;

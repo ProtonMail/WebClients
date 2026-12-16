@@ -6,6 +6,7 @@ import { c } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
+import type { LumoLocationState } from '../../entrypoint/lumoRoutes';
 import { ScheduledTaskRunPanel } from '../../features/schedules/components/ScheduledTaskRunPanel';
 import { useConversationPanelState } from '../../hooks/useConversationPanelState';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
@@ -112,14 +113,25 @@ const ConversationLayout = ({
     const messageLoadFailures = useLumoSelector((state) => state.messageLoadFailures);
     const space = useLumoSelector((state) => (conversation ? state.spaces[conversation.spaceId] : undefined));
     const isScheduledRun = space?.spaceType === SpaceType.Schedule;
-    const location = useLocation<{ expandedScheduleRuns?: string }>();
+    const { key, state } = useLocation<LumoLocationState>();
 
     useEffect(() => {
         // Allow navigation to the run history to open the drawer as well as expand the run list inside it.
-        if (isScheduledRun && location.state?.expandedScheduleRuns === conversation?.spaceId) {
+        if (
+            isScheduledRun &&
+            state?.rightPanelOpen === undefined &&
+            state?.expandedScheduleRuns === conversation?.spaceId
+        ) {
             showFilesDrawer();
         }
-    }, [conversation?.spaceId, isScheduledRun, location.key, location.state?.expandedScheduleRuns, showFilesDrawer]);
+    }, [
+        conversation?.spaceId,
+        isScheduledRun,
+        key,
+        state?.expandedScheduleRuns,
+        state?.rightPanelOpen,
+        showFilesDrawer,
+    ]);
 
     const { exceedsLimit: imageLimitExceeded, exceedsPageLimit: pageLimitExceeded } = useImageLimitInfo(messageChain);
     usePrefetchPdfPageImages(messageChain);
@@ -194,7 +206,7 @@ const ConversationLayout = ({
 
     const handleArtifactBackToFiles = useCallback(() => {
         closePanel();
-        showFilesDrawer();
+        showFilesDrawer({ animate: true });
     }, [closePanel, showFilesDrawer]);
 
     useEffect(() => {

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect } from 'react';
 
 import { Header } from '../components/Conversation/Header';
 import { RightPanelSlot, RightPanelSlotWithHeader } from '../components/RightPanelSlot';
@@ -22,7 +22,6 @@ interface DrawerConfig {
     title?: string;
     actionButton?: React.ReactNode;
     disabled?: boolean;
-    defaultOpened?: boolean;
 }
 
 /**
@@ -35,7 +34,7 @@ interface LumoLayoutWithDrawerProps {
 }
 
 export const LumoLayoutWithDrawer = ({ children, header, drawer }: LumoLayoutWithDrawerProps) => {
-    const { close, open, isOpen, isSmallScreen } = useRightPanel();
+    const { close, isOpen } = useRightPanel();
 
     // Extract configurations with defaults
     const headerConfig = header || {};
@@ -53,7 +52,6 @@ export const LumoLayoutWithDrawer = ({ children, header, drawer }: LumoLayoutWit
         title: drawerTitle,
         actionButton: drawerActionButton,
         disabled: withoutDrawerToggle = false,
-        defaultOpened = false,
     } = drawerConfig;
     const hasDrawerContent = Boolean(drawerContentComponent);
 
@@ -64,25 +62,6 @@ export const LumoLayoutWithDrawer = ({ children, header, drawer }: LumoLayoutWit
             close();
         }
     }, [withoutDrawerToggle, hasDrawerContent, close, isOpen]);
-
-    // Keep defaultOpened drawer behavior desktop-only. On small screens the drawer is an
-    // overlay and should stay closed unless the user opens it explicitly.
-    useLayoutEffect(() => {
-        if (withoutDrawerToggle || !hasDrawerContent) {
-            return;
-        }
-
-        if (isSmallScreen) {
-            if (defaultOpened) {
-                close();
-            }
-            return;
-        }
-
-        if (defaultOpened) {
-            open();
-        }
-    }, [defaultOpened, open, close, withoutDrawerToggle, hasDrawerContent, isSmallScreen]);
 
     return (
         <div className="lumo-layout-container relative flex-1 min-h-0 flex flex-column *:min-size-auto flex-nowrap reset4print overflow-auto radius-16">

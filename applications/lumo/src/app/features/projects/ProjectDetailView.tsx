@@ -322,7 +322,6 @@ const ProjectDetailViewInner = () => {
                     />
                 ),
                 title: c('collider_2025:Title').t`Project knowledge`,
-                defaultOpened: true,
             }}
         >
             <div className="project-detail-view p-0 m-0 flex flex-column">

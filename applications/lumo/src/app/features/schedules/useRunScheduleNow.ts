@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 
+import type { LumoLocationState } from '../../entrypoint/lumoRoutes';
 import { useScheduleService } from '../../providers/ScheduleServiceContext';
 import { useLumoSelector } from '../../redux/hooks';
 import { scheduleConversationId } from '../../services/schedules/ConversationScheduleRunRepository';
@@ -22,7 +23,7 @@ export function useRunScheduleNow(scheduleId: string) {
         service?.getSnapshot ?? getStoppedSnapshot
     );
     const [user] = useUser();
-    const history = useHistory();
+    const history = useHistory<LumoLocationState>();
     const { createNotification } = useNotifications();
     const [starting, setStarting] = useState(false);
     const inFlight = useRef(false);

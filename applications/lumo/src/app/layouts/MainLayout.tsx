@@ -37,7 +37,7 @@ const MainLayoutContent = ({ children }: Props) => {
     const chatRef = useRef<HTMLElement>(null);
     const isHomepage = !!useRouteMatch({ path: '/', exact: true });
     const { openSearchModal } = useSearchModal();
-    const { isOpen, toggle } = useRightPanel();
+    const { isOpen, motion, toggle } = useRightPanel();
     const isGuest = useIsGuest();
 
     useGuestMigrationNotification();
@@ -70,7 +70,7 @@ const MainLayoutContent = ({ children }: Props) => {
                                 {children}
                             </main>
                             <ArtifactPanelHost />
-                            {isOpen && <RightDrawer onClose={toggle} />}
+                            {(isOpen || motion === 'closing') && <RightDrawer onClose={toggle} />}
                             {!isGuest && <OfferStartupModal />}
                         </div>
                     </div>

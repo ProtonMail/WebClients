@@ -1,3 +1,11 @@
+/** State attached to a single Lumo browser history entry. */
+export interface LumoLocationState {
+    /** Schedule ID whose run history should start expanded. */
+    expandedScheduleRuns?: string;
+    /** Saved drawer visibility. If absent, the page default applies. */
+    rightPanelOpen?: boolean;
+}
+
 export const LUMO_ROUTES = {
     PRIVATE_ROUTES_PREFIX: '/u/',
     LOGIN_ROUTE: '/login',

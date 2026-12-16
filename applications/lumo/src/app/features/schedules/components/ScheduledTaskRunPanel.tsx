@@ -10,6 +10,7 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import type { ConversationArtifactDrawerEntry } from '../../../components/Conversation/artifact/conversationArtifactDrawerList';
 import { KnowledgeBasePanel } from '../../../components/Files/KnowledgeBase/KnowledgeBasePanel';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
+import type { LumoLocationState } from '../../../entrypoint/lumoRoutes';
 import { useLumoMemoSelector, useLumoSelector } from '../../../redux/hooks';
 import { selectConversationsBySpaceId, selectProvisionalAttachments } from '../../../redux/selectors';
 import type { Conversation, Message } from '../../../types';
@@ -38,7 +39,7 @@ export const ScheduledTaskRunPanel = ({
     onClose,
 }: ScheduledTaskRunPanelProps) => {
     const runControls = useRunScheduleNow(conversation.spaceId);
-    const location = useLocation<{ expandedScheduleRuns?: string }>();
+    const location = useLocation<LumoLocationState>();
     const conversations = useLumoMemoSelector(selectConversationsBySpaceId, [conversation.spaceId]);
     const currentAttachments = useLumoSelector(selectProvisionalAttachments);
     const [showRuns, setShowRuns] = useState(location.state?.expandedScheduleRuns === conversation.spaceId);
@@ -48,7 +49,7 @@ export const ScheduledTaskRunPanel = ({
 
     useEffect(() => {
         if (location.state?.expandedScheduleRuns === conversation.spaceId) setShowRuns(true);
-    }, [location.key, location.state?.expandedScheduleRuns, conversation.spaceId]);
+    }, [location.pathname, location.state?.expandedScheduleRuns, conversation.spaceId]);
 
     return (
         <KnowledgeBasePanel
@@ -126,7 +127,9 @@ export const ScheduledTaskRunPanel = ({
                                     size="small"
                                     to={{
                                         pathname: `/c/${run.id}`,
-                                        state: { ...location.state, expandedScheduleRuns: conversation.spaceId },
+                                        state: {
+                                            expandedScheduleRuns: conversation.spaceId,
+                                        } satisfies LumoLocationState,
                                     }}
                                 >
                                     <span className="flex flex-nowrap items-center gap-2 w-full lumo-body-medium">
