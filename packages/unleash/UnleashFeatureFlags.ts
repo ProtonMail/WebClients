@@ -229,6 +229,7 @@ enum DocsFeatureFlag {
     SheetsUpdateCompressionEnabled = 'SheetsUpdateCompressionEnabled',
     // SDK Migration
     DocsRealtimeSdkEnabled = 'DocsRealtimeSdkEnabled',
+    SheetsRealtimeSdkEnabled = 'SheetsRealtimeSdkEnabled',
 }
 
 enum DriveFeatureFlag {

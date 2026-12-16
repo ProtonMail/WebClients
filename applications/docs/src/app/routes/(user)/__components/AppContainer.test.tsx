@@ -3,18 +3,21 @@ import { useEffect } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter, useLocation, useNavigate } from 'react-router-dom-v5-compat'
 
-import { resetPickedEngineForTests } from '~/utils/engine'
+import { resetPickedEngineForTests, resetPickedSheetEngineForTests } from '~/utils/engine'
 
 import { AppRoutes } from './AppContainer'
 
 let mockRealtimeSdkEnabled = true
+let mockSheetsRealtimeSdkEnabled = false
 let mockVersionCookie: string | undefined
 let mockDevOrBlack = false
 let mockFlagsStatus = { flagsReady: true, flagsError: null as unknown }
 const mounts = { v0: 0, v1: 0 }
 
 vi.mock('@proton/unleash/useFlag', () => ({
-  useFlag: (name: string) => name === 'DocsRealtimeSdkEnabled' && mockRealtimeSdkEnabled,
+  useFlag: (name: string) =>
+    (name === 'DocsRealtimeSdkEnabled' && mockRealtimeSdkEnabled) ||
+    (name === 'SheetsRealtimeSdkEnabled' && mockSheetsRealtimeSdkEnabled),
 }))
 vi.mock('@proton/account/earlyAccess/versionCookie', () => ({
   get versionCookieAtLoad() {
@@ -76,7 +79,9 @@ function renderAt(url: string) {
 describe('AppRoutes: one URL, the engine picked once per load', () => {
   beforeEach(() => {
     resetPickedEngineForTests()
+    resetPickedSheetEngineForTests()
     mockRealtimeSdkEnabled = true
+    mockSheetsRealtimeSdkEnabled = false
     mockVersionCookie = undefined
     mockDevOrBlack = false
     mockFlagsStatus = { flagsReady: true, flagsError: null }
@@ -106,6 +111,42 @@ describe('AppRoutes: one URL, the engine picked once per load', () => {
     renderAt(url)
 
     expect(await screen.findByTestId('page')).toHaveTextContent(`v0 ${url}`)
+  })
+
+  describe('/sheet: v0 until v1 opens sheets', () => {
+    const SHEET = '/sheet?mode=open&volumeId=V&linkId=L'
+    afterEach(() => localStorage.removeItem('sheets-engine'))
+
+    test.each([
+      ['SheetsRealtimeSdkEnabled on', () => (mockSheetsRealtimeSdkEnabled = true)],
+      [
+        'sheets-engine v1 in dev or on black',
+        () => ((mockDevOrBlack = true), localStorage.setItem('sheets-engine', 'v1')),
+      ],
+      [
+        'sheets-engine v1 on the alpha release channel',
+        () => ((mockVersionCookie = 'alpha'), localStorage.setItem('sheets-engine', 'v1')),
+      ],
+      ['docs-engine v1 in dev or on black', () => ((mockDevOrBlack = true), localStorage.setItem('docs-engine', 'v1'))],
+    ])('%s: v0, on the same URL', async (_, set) => {
+      set()
+      try {
+        renderAt(SHEET)
+
+        expect(await screen.findByTestId('page')).toHaveTextContent(`v0 ${SHEET}`)
+        expect(mounts).toEqual({ v0: 1, v1: 0 })
+      } finally {
+        localStorage.removeItem('docs-engine')
+      }
+    })
+
+    test('waits for nothing: no boot screen, even before the flags are ready', async () => {
+      mockFlagsStatus = { flagsReady: false, flagsError: null }
+      renderAt(SHEET)
+
+      expect(screen.queryByTestId('boot-screen')).not.toBeInTheDocument()
+      expect(await screen.findByTestId('page')).toHaveTextContent(`v0 ${SHEET}`)
+    })
   })
 
   test('waits for the flags on the boot screen, then picks', async () => {

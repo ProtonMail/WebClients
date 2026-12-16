@@ -9,15 +9,19 @@ import config from '~/config'
 
 import {
   type EngineInputs,
+  type SheetEngineInputs,
   changeEngineSetting,
   chooseEngine,
+  chooseSheetEngine,
   engineForMetrics,
   getPickedEngine,
   getPickedDefaultEngine,
   isEngineOverrideHonoured,
   readEngineSetting,
   resetPickedEngineForTests,
+  resetPickedSheetEngineForTests,
   useEngine,
+  useSheetEngine,
 } from './engine'
 import { FALLBACK_STORAGE_KEY, type FallbackPin } from './engineFallback'
 
@@ -439,5 +443,86 @@ describe('the Engine setting', () => {
 
     expect(localStorage.getItem('docs-engine')).toBeNull()
     expect(reload).toHaveBeenCalledTimes(1)
+  })
+})
+
+const SHEET_USER: SheetEngineInputs = {
+  storedOverride: null,
+  isSheetsRealtimeSdkEnabled: false,
+  isDevOrBlack: false,
+  isAlphaChannel: false,
+  isSheetsOnV1Ready: true,
+}
+
+describe('chooseSheetEngine', () => {
+  test.each([
+    [{ isSheetsRealtimeSdkEnabled: true }, { engine: 'v1', reason: 'flag' }],
+    [{ isSheetsRealtimeSdkEnabled: false }, { engine: 'v0', reason: 'flag' }],
+    [
+      { isDevOrBlack: true, storedOverride: 'v1' },
+      { engine: 'v1', reason: 'override' },
+    ],
+    [
+      { isAlphaChannel: true, storedOverride: 'v1' },
+      { engine: 'v1', reason: 'override' },
+    ],
+    [
+      { isDevOrBlack: true, isSheetsRealtimeSdkEnabled: true, storedOverride: 'v0' },
+      { engine: 'v0', reason: 'override' },
+    ],
+    // beta and live ignore the override
+    [{ storedOverride: 'v1' }, { engine: 'v0', reason: 'flag' }],
+    [
+      { isDevOrBlack: true, storedOverride: 'doc2' },
+      { engine: 'v0', reason: 'flag' },
+    ],
+  ])('once v1 opens sheets, %j -> %j', (inputs, expected) => {
+    expect(chooseSheetEngine({ ...SHEET_USER, ...inputs })).toEqual(expected)
+  })
+
+  test.each([
+    { isSheetsRealtimeSdkEnabled: true },
+    { isDevOrBlack: true, storedOverride: 'v1' },
+    { isAlphaChannel: true, isSheetsRealtimeSdkEnabled: true, storedOverride: 'v1' },
+  ])('until v1 opens sheets, %j -> v0', (inputs) => {
+    expect(chooseSheetEngine({ ...SHEET_USER, ...inputs, isSheetsOnV1Ready: false })).toEqual({
+      engine: 'v0',
+      reason: 'sheet',
+    })
+  })
+})
+
+describe('useSheetEngine', () => {
+  beforeEach(() => {
+    resetPickedEngineForTests()
+    resetPickedSheetEngineForTests()
+    mockVersionCookie = undefined
+    mockFlagsStatus = { flagsReady: true, flagsError: null }
+    vi.mocked(useFlag).mockImplementation((name) => name === 'SheetsRealtimeSdkEnabled')
+    vi.mocked(isDevOrBlack).mockReturnValue(true)
+    vi.mocked(setSentryTags).mockClear()
+    vi.mocked(OpenTracer.trace).mockClear()
+    localStorage.setItem('sheets-engine', 'v1')
+  })
+
+  afterEach(() => localStorage.removeItem('sheets-engine'))
+
+  test('gives v0 whatever SheetsRealtimeSdkEnabled and sheets-engine say, as v1 opens no sheets yet', () => {
+    expect(renderHook(() => useSheetEngine()).result.current).toEqual({ engine: 'v0', reason: 'sheet' })
+  })
+
+  test('waits for nothing, so the page renders as before the flags are ready', () => {
+    mockFlagsStatus = { flagsReady: false, flagsError: null }
+
+    expect(renderHook(() => useSheetEngine()).result.current).toEqual({ engine: 'v0', reason: 'sheet' })
+  })
+
+  test("leaves the text document's pick, Sentry, the traces and the metrics alone", () => {
+    renderHook(() => useSheetEngine())
+
+    expect(getPickedEngine()).toBeUndefined()
+    expect(engineForMetrics.getPicked()).toBeUndefined()
+    expect(setSentryTags).not.toHaveBeenCalled()
+    expect(OpenTracer.trace).not.toHaveBeenCalled()
   })
 })
