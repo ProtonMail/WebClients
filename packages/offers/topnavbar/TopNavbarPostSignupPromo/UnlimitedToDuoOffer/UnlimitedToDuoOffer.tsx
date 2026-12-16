@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -35,7 +34,6 @@ export const UnlimitedToDuoOffer = () => {
     const [spotlightState, setSpotlightState] = useState(false);
 
     const openSubscriptionModal = useSubscriptionModalRaw();
-    const [subscription, loadingSubscription] = useSubscription();
     const { APP_NAME: app } = useConfig();
     const goToSettings = useSettingsLink();
     const { createNotification } = useNotifications();
@@ -80,7 +78,6 @@ export const UnlimitedToDuoOffer = () => {
         goToSettings(
             getUpgradePath({
                 user,
-                subscription,
                 app,
                 target: 'checkout',
                 ...duoOfferUpsellConfig,
@@ -117,7 +114,7 @@ export const UnlimitedToDuoOffer = () => {
         }
     };
 
-    if (loadingSubscription || spotlightConfig.loading || spotlightConfig.price === 0) {
+    if (spotlightConfig.loading || spotlightConfig.price === 0) {
         return null;
     }
 

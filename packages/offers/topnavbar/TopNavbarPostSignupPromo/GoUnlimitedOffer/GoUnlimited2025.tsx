@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -55,8 +54,6 @@ export const GoUnlimited2025 = () => {
 
     const { sendTelemetryReportGoUnlimited2025 } = useGoUnlimitedOfferTelemetry(app);
 
-    const [subscription, loadingSubscription] = useSubscription();
-
     const [user] = useUser();
 
     const goToSettings = useSettingsLink();
@@ -94,7 +91,6 @@ export const GoUnlimited2025 = () => {
             getUpgradePath(
                 {
                     user,
-                    subscription,
                     app,
                     target: 'checkout',
                     ...defaultOfferUpsellConfig,
@@ -115,7 +111,7 @@ export const GoUnlimited2025 = () => {
         }
     };
 
-    if (loadingSubscription || config.loading || config.price === 0) {
+    if (config.loading || config.price === 0) {
         return null;
     }
 

@@ -5,7 +5,7 @@ import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { getCheckoutPath } from '../checkout';
 import { PLANS } from '../constants';
 import { getPlan } from './helpers';
-import type { MaybeFreeSubscription } from './interface';
+import type { Subscription } from './interface';
 import {
     type LooseSubscriptionSearchParams,
     type SubscriptionSearchParams,
@@ -15,7 +15,7 @@ import {
 type GetUpgradePathParams = LooseSubscriptionSearchParams & {
     user?: UserModel;
     app?: APP_NAMES;
-    subscription?: MaybeFreeSubscription;
+    subscription?: Subscription;
     audience?: Audience;
     disablePlanSelection?: boolean;
 };

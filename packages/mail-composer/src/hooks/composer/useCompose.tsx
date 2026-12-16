@@ -4,7 +4,8 @@ import { useCallback } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useGetAddresses } from '@proton/account/addresses/hooks';
-import { useGetSubscription } from '@proton/account/subscription/hooks';
+import { useGetAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
+import { useGetEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useGetUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -21,9 +22,10 @@ import { isDirtyAddress } from '@proton/mail-message/helpers/addresses';
 import { useGetLocalID, useGetMessage } from '@proton/mail-message/hooks/message/useGetMessage';
 import { openDraft, updateDraftContent } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import type { MessageState, PartialMessageState } from '@proton/mail-message/store/messages/messagesTypes';
+import { getSubscriptionForApp } from '@proton/payments/core/subscription/subscription-for-app';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { forceSend } from '@proton/shared/lib/api/messages';
-import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
+import { APPS, APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
@@ -92,7 +94,8 @@ export const useCompose = ({
     // Avoid useUser for performance issues
     const getUser = useGetUser();
     const store = useComposerStore();
-    const getSubscription = useGetSubscription();
+    const getAllSubscriptions = useGetAllSubscriptions();
+    const getEntitlementCatalog = useGetEntitlementCatalog();
     const getAddresses = useGetAddresses();
     const { createNotification } = useNotifications();
     const dispatch = useComposerDispatch();
@@ -174,7 +177,11 @@ export const useCompose = ({
                     color="danger"
                     onClick={async () => {
                         const user = await getUser();
-                        const subscription = await getSubscription();
+                        const [subscriptions, entitlementCatalog] = await Promise.all([
+                            getAllSubscriptions(),
+                            getEntitlementCatalog(),
+                        ]);
+                        const subscription = getSubscriptionForApp(subscriptions, entitlementCatalog, APPS.PROTONMAIL);
                         goToSettings(getUpgradePath({ user, subscription }, upsellRef));
                     }}
                 >{c('Action').t`Upgrade`}</Button>,
