@@ -11,6 +11,11 @@ import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext
 import { MoreMenu } from './MoreMenu';
 
 const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
+const room = vi.hoisted(() => ({ metadata: undefined as string | undefined }));
+
+vi.mock('@livekit/components-react', () => ({
+    useRoomInfo: () => ({ name: 'room', metadata: room.metadata }),
+}));
 
 vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: (name: string) => flags.enabled.has(name),
@@ -81,6 +86,7 @@ const whiteboardToggle = () => within(sheet()).getByRole('checkbox', { name: 'Wh
 describe('More options Whiteboard toggle', () => {
     beforeEach(() => {
         flags.enabled = new Set(['MeetWhiteboard', 'MeetLiveCaptions']);
+        room.metadata = undefined;
     });
 
     it('comes right after Live captions', () => {
@@ -127,5 +133,28 @@ describe('More options Whiteboard toggle', () => {
         renderOpenSheet();
 
         expect(within(sheet()).queryByRole('button', { name: /whiteboard/i })).not.toBeInTheDocument();
+    });
+
+    it('stays listed but turned off, with the reason, while the host turned the whiteboard off', () => {
+        room.metadata = JSON.stringify({ whiteboard_disabled: true });
+        const store = renderOpenSheet();
+
+        expect(whiteboardToggle()).toBeDisabled();
+        expect(whiteboardToggle()).not.toBeChecked();
+        expect(whiteboardToggle()).toHaveAccessibleDescription('The host turned off the whiteboard for this meeting');
+
+        fireEvent.click(whiteboardToggle());
+
+        expect(store.getState().whiteboard.isOpen).toBe(false);
+    });
+
+    it('opens the whiteboard while only live captions are turned off by the host', () => {
+        room.metadata = JSON.stringify({ captions_disabled: true });
+        const store = renderOpenSheet();
+
+        expect(whiteboardToggle()).toBeEnabled();
+        fireEvent.click(whiteboardToggle());
+
+        expect(store.getState().whiteboard.isOpen).toBe(true);
     });
 });

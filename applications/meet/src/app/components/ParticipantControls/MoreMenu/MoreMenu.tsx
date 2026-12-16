@@ -116,6 +116,8 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
             Icon: IcMeetWhiteboard,
             label: c('Action').t`Whiteboard`,
             checked: whiteboard.isOpen,
+            disabled: whiteboard.isDisabledByHost,
+            tooltip: whiteboard.disabledReason,
             onChange: whiteboard.toggle,
         },
     ].filter(isTruthy);

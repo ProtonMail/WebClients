@@ -41,6 +41,7 @@ import { LiveCaptionsToggle } from './LiveCaptionsToggle';
 import { MirrorSelfViewToggle } from './MirrorSelfViewToggle';
 import { NoiseCancellingToggle } from './NoiseCancellingToggle';
 import { WaitingRoomToggle } from './WaitingRoomToggle';
+import { WhiteboardHostAvailabilityToggle } from './WhiteboardHostAvailabilityToggle';
 
 import './Settings.scss';
 
@@ -66,6 +67,7 @@ export const Settings = () => {
     const canPickCaptionLanguage = useFlag('MeetSaveCaptionLanguagePreference');
     const isJoinLeaveSoundsEnabled = useFlag('MeetJoinLeaveSoundsNotifications');
     const isMirrorSelfViewToggleEnabled = useFlag('MeetSelfViewMirrorToggle');
+    const isWhiteboardEnabled = useFlag('MeetWhiteboard');
 
     const [loadingLock, withLoadingLock] = useLoading();
     const [loadingBackgroundBlur, withLoadingBackgroundBlur] = useLoading();
@@ -123,6 +125,7 @@ export const Settings = () => {
                             />
                             <WaitingRoomToggle />
                             {liveCaptionsEnabled && <LiveCaptionsHostAvailabilityToggle />}
+                            {isWhiteboardEnabled && <WhiteboardHostAvailabilityToggle />}
                         </SideBarSection>
                     )}
 

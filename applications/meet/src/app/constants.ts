@@ -36,6 +36,8 @@ export const CAPTIONS_AGENT_RETRY_DELAYS_MS = [
 
 export const CAPTIONS_DISABLED_METADATA_KEY = 'captions_disabled';
 
+export const WHITEBOARD_DISABLED_METADATA_KEY = 'whiteboard_disabled';
+
 export const CHAT_MESSAGE_MAX_LENGTH = 2048;
 
 export const CHAT_ATTACHMENT_MAX_SIZE = 100 * 1024 * 1024;

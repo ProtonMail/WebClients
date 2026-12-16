@@ -1,6 +1,6 @@
 import { ConnectionStateInfo } from '@proton-meet/proton-meet-core';
 import { configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
-import { ConnectionQuality, ConnectionState, type Room, Track, VideoQuality } from 'livekit-client';
+import { ConnectionQuality, ConnectionState, EngineEvent, Room, Track, VideoQuality } from 'livekit-client';
 import { EventEmitter } from 'node:events';
 
 import { addChatMessages } from '@proton/meet/store/slices/chatAndReactionsSlice';
@@ -95,6 +95,40 @@ describe('meetEventSim.setLocalParticipantHost', () => {
 
         expect(window.meetEventSim?.setLocalParticipantHost()).toBe(false);
         expect(dispatch).not.toHaveBeenCalled();
+    });
+});
+
+describe('meetEventSim.setRoomMetadata', () => {
+    let cleanup: () => void;
+
+    afterEach(() => {
+        cleanup?.();
+    });
+
+    const createRoomWithInfo = (roomInfo: object) => {
+        const room = new Room();
+        const withClone = (info: object): object => ({ ...info, clone: () => withClone(info) });
+        room.engine.emit(EngineEvent.RoomUpdate, withClone(roomInfo) as never);
+        return room;
+    };
+
+    it('merges the patch into the room metadata as a server update would and keeps the rest of the room info', () => {
+        const room = createRoomWithInfo({ name: 'room', sid: 'RM_1', metadata: '{"captions_disabled":true}' });
+        cleanup = init({ room });
+
+        window.meetEventSim?.setRoomMetadata({ whiteboard_disabled: true });
+
+        expect(JSON.parse(room.metadata ?? '')).toEqual({ captions_disabled: true, whiteboard_disabled: true });
+        expect(room.name).toBe('room');
+    });
+
+    it('starts from empty metadata', () => {
+        const room = createRoomWithInfo({ name: 'room', sid: 'RM_1', metadata: '' });
+        cleanup = init({ room });
+
+        window.meetEventSim?.setRoomMetadata({ whiteboard_disabled: false });
+
+        expect(JSON.parse(room.metadata ?? '')).toEqual({ whiteboard_disabled: false });
     });
 });
 

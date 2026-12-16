@@ -3,6 +3,7 @@ import { selectIsWhiteboardOpen, selectIsWhiteboardStarted } from '@proton/meet/
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useWhiteboardActions } from './useWhiteboardActions';
+import { getWhiteboardDisabledByHostReason, useWhiteboardAvailability } from './useWhiteboardAvailability';
 import { loadWhiteboardModule } from './whiteboardSession';
 
 const prefetchWhiteboard = () => {
@@ -13,6 +14,7 @@ export const useWhiteboardControl = () => {
     const isOpen = useMeetSelector(selectIsWhiteboardOpen);
     const isStarted = useMeetSelector(selectIsWhiteboardStarted);
     const isWhiteboardEnabled = useFlag('MeetWhiteboard');
+    const { isWhiteboardDisabled: isDisabledByHost } = useWhiteboardAvailability();
     const { openWhiteboard, closeWhiteboard } = useWhiteboardActions();
 
     const toggle = () => {
@@ -25,6 +27,8 @@ export const useWhiteboardControl = () => {
 
     return {
         isAvailable: isWhiteboardEnabled || isOpen,
+        isDisabledByHost,
+        disabledReason: isDisabledByHost ? getWhiteboardDisabledByHostReason() : undefined,
         isOpen,
         isStarted,
         toggle,

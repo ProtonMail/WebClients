@@ -18,6 +18,11 @@ import { SideBar } from '../../atoms/SideBar/SideBar';
 import { WhiteboardButton } from './WhiteboardButton';
 
 const flags = vi.hoisted(() => ({ isWhiteboardEnabled: true }));
+const room = vi.hoisted(() => ({ metadata: undefined as string | undefined }));
+
+vi.mock('@livekit/components-react', () => ({
+    useRoomInfo: () => ({ name: 'room', metadata: room.metadata }),
+}));
 
 vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: (name: string) => name === 'MeetWhiteboard' && flags.isWhiteboardEnabled,
@@ -56,6 +61,7 @@ const openButton = () => screen.getByRole('button', { name: 'Open whiteboard' })
 describe('WhiteboardButton', () => {
     beforeEach(() => {
         flags.isWhiteboardEnabled = true;
+        room.metadata = undefined;
     });
 
     it('is not in the control bar before anyone starts the whiteboard', () => {
@@ -110,11 +116,23 @@ describe('WhiteboardButton', () => {
 
         expect(screen.queryByRole('button', { name: /whiteboard/i })).not.toBeInTheDocument();
     });
+
+    it('is not in the control bar while the host turned the whiteboard off', () => {
+        room.metadata = JSON.stringify({ whiteboard_disabled: true });
+        const store = renderButton();
+        act(() => {
+            store.dispatch(startedByMarina());
+        });
+
+        expect(screen.queryByRole('button', { name: /whiteboard/i })).not.toBeInTheDocument();
+        expect(popup()).not.toBeInTheDocument();
+    });
 });
 
 describe('the "started the whiteboard" popup', () => {
     beforeEach(() => {
         flags.isWhiteboardEnabled = true;
+        room.metadata = undefined;
     });
 
     it('tells who started the whiteboard, highlights its button and keeps focus where it was', () => {

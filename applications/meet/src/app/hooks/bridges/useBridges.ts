@@ -1,3 +1,4 @@
+import { useCloseWhiteboardWhenDisabled } from '../whiteboard/useCloseWhiteboardWhenDisabled';
 import { useWhiteboardPresence } from '../whiteboard/useWhiteboardPresence';
 import { useChat } from './useChat';
 import { useChatMessageReactionReceiver } from './useChatMessageReactionReceiver';
@@ -9,6 +10,7 @@ export const useBridges = () => {
     useParticipantEvents();
     useEmojiReactionReceiver();
     useWhiteboardPresence();
+    useCloseWhiteboardWhenDisabled();
     // No-op when MeetNewChatHandling is enabled (reactions handled in useChat).
     useChatMessageReactionReceiver();
 };
