@@ -19,6 +19,7 @@ import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { contentIndexingProgress } from '@proton/encrypted-search/esIDB/indexingProgress';
 import type { ESIndexingState } from '@proton/encrypted-search/models/interfaces';
 import { useSearchTelemetry } from '@proton/encrypted-search/useSearchTelemetry';
+import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import AddressInput from '@proton/mail-composer/components/composer/addresses/AddressInput';
 import AddressesInput from '@proton/mail-composer/components/composer/addresses/AddressesInput';
 import { getHumanLabelID, isCategoryLabel } from '@proton/mail/helpers/location';
@@ -28,6 +29,7 @@ import { validateEmailAddress } from '@proton/shared/lib/helpers/email';
 import { omit } from '@proton/shared/lib/helpers/object';
 import { changeSearchParams } from '@proton/shared/lib/helpers/url';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import { useEncryptedSearchContext } from '../../../containers/EncryptedSearchProvider';
@@ -145,6 +147,7 @@ const AdvancedSearch = ({
     const searchInputRef = useRef<HTMLInputElement>(null);
     const history = useHistory();
     const [addresses = []] = useAddresses();
+    const isNgc = useIsNgc();
 
     const breakpoints = useActiveBreakpoint();
     const isSmallViewport = breakpoints.viewportWidth['<=small'] || breakpoints.viewportWidth.medium;
@@ -265,8 +268,9 @@ const AdvancedSearch = ({
                                 type="button"
                                 data-testid="advanced-search:clear"
                                 onClick={handleClear}
+                                icon={isNgc}
                             >
-                                {c('Action').t`Clear`}
+                                {isNgc ? <IcCrossBig alt={c('Action').t`Clear search`} /> : c('Action').t`Clear`}
                             </Button>
                         ) : null
                     }

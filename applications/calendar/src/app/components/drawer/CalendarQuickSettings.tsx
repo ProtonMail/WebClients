@@ -28,9 +28,11 @@ import ShortcutsToggle from '@proton/components/containers/general/ShortcutsTogg
 import WeekStartSelector from '@proton/components/containers/general/WeekStartSelector';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
+import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
 import type { CalendarUserSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import clsx from '@proton/utils/clsx';
 
 import NukeSearchIndexButton from '../../containers/calendar/confirmationModals/NukeSearchIndexButton';
 
@@ -85,8 +87,12 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
                             view={calendarUserSettings.ViewPreference}
                             loading={loadingView}
                             onChange={(ViewPreference) => withLoadingView(handleChange({ ViewPreference }))}
-                            className="quickSettingsSectionRow-select w-auto"
-                            unstyledSelect
+                            className={clsx(
+                                'w-auto',
+                                isNgc ? 'quickSettingsSectionRow-button' : 'quickSettingsSectionRow-select'
+                            )}
+                            unstyledSelect={!isNgc}
+                            caretIcon={isNgc ? <IcChevronDown /> : undefined}
                         />
                     }
                 />
@@ -95,7 +101,15 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
                     label={c('Label').t`Week start`}
                     isNgc={isNgc}
                     action={
-                        <WeekStartSelector className="quickSettingsSectionRow-select w-auto" unstyledSelect shortText />
+                        <WeekStartSelector
+                            className={clsx(
+                                'w-auto',
+                                isNgc ? 'quickSettingsSectionRow-button' : 'quickSettingsSectionRow-select'
+                            )}
+                            unstyledSelect={!isNgc}
+                            caretIcon={isNgc ? <IcChevronDown /> : undefined}
+                            shortText
+                        />
                     }
                 />
 
@@ -130,9 +144,9 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
                         <PrimaryTimezoneSelector
                             id="primary-timezone"
                             calendarUserSettings={calendarUserSettings}
-                            className="w-auto"
+                            className={clsx('w-auto', isNgc && 'quickSettingsSectionRow-button')}
                             abbreviatedTimezone="city"
-                            unstyledSelect
+                            unstyledSelect={!isNgc}
                             selectMaxHeight="20rem"
                             data-testid="quick-settings/primary-time-zone:dropdown"
                             tooltip

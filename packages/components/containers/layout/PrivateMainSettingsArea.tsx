@@ -1,5 +1,6 @@
 import { Children, type ReactNode, cloneElement, isValidElement, useRef } from 'react';
 
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import useAppTitle from '../../hooks/useAppTitle';
@@ -9,10 +10,14 @@ import ErrorBoundary from '../app/ErrorBoundary';
 import BackToMenuButton from './BackToMenuButton';
 import PrivateMainArea from './PrivateMainArea';
 import SubSettingsSection from './SubSettingsSection';
-import { SETTINGS_CARD_MAIN_AREA_CLASS, SETTINGS_CARD_WRAPPER_CLASS } from './constants';
+import {
+    SETTINGS_CARD_MAIN_AREA_CLASS,
+    SETTINGS_CARD_MAIN_AREA_CLASS_NGC,
+    SETTINGS_CARD_WRAPPER_CLASS,
+} from './constants';
 import { getIsSubsectionAvailable } from './helper';
-import { SettingsCardMaxWidth, SettingsLayoutVariant } from './interface';
 import type { SettingsAreaConfig } from './interface';
+import { SettingsCardMaxWidth, SettingsLayoutVariant } from './interface';
 import { useFocusMainOnNavigation } from './useFocusMainOnNavigation';
 import { useScrollRestoration } from './useScrollRestoration';
 
@@ -48,6 +53,9 @@ export const PrivateMainSettingsAreaBase = ({
 }: PrivateMainSettingsAreaBaseProps) => {
     const mainAreaRef = useRef<HTMLDivElement>(null);
     const titleRef = useRef<HTMLHeadingElement>(null);
+    const isNgc = useIsNgc();
+
+    const settingsCardClass = isNgc ? SETTINGS_CARD_MAIN_AREA_CLASS_NGC : SETTINGS_CARD_MAIN_AREA_CLASS;
 
     useAppTitle(title);
 
@@ -63,10 +71,7 @@ export const PrivateMainSettingsAreaBase = ({
     });
 
     return (
-        <PrivateMainArea
-            ref={mainAreaRef}
-            className={clsx(variant === 'card' && SETTINGS_CARD_MAIN_AREA_CLASS, mainAreaClass)}
-        >
+        <PrivateMainArea ref={mainAreaRef} className={clsx(variant === 'card' && settingsCardClass, mainAreaClass)}>
             <div
                 // A new wrapper when the layout changes, so the spacing doesn't animate between pages
                 key={variant}

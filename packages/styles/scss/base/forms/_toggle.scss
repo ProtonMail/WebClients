@@ -6,6 +6,9 @@
 
 $toggle-width: em(40) !default;
 $toggle-width-button: em(24) !default;
+$toggle-width-ngc: em(44) !default;
+$toggle-height-ngc: em(24) !default;
+$toggle-width-button-ngc: em(20) !default;
 
 .toggle-label {
 	max-block-size: $toggle-width-button;
@@ -240,6 +243,73 @@ $toggle-width-button: em(24) !default;
 			&.toggle-container--checked {
 				&::before {
 					background-color: var(--interaction-norm-hover);
+				}
+			}
+		}
+	}
+
+	/**
+ * NGC
+ */
+
+	&--ngc {
+		&#{&} {
+			background-color: var(--interaction-ngc-control-strong);
+			transition: background-color 0.25s easing(ease-out-cubic);
+			inline-size: $toggle-width-ngc;
+			block-size: $toggle-height-ngc;
+			min-block-size: $toggle-height-ngc;
+			max-block-size: $toggle-height-ngc;
+			border-radius: $toggle-height-ngc;
+
+			&::before {
+				inline-size: $toggle-width-button-ngc;
+				min-block-size: $toggle-width-button-ngc;
+				max-block-size: $toggle-width-button-ngc;
+				inset-inline-start: em(2);
+				inset-block-start: em(2);
+				border-radius: $toggle-width-button-ngc;
+			}
+
+			&:hover,
+			&:focus-visible,
+			&:has(*:focus-visible) {
+				background-color: var(--interaction-ngc-control-stronger);
+			}
+
+			&::after {
+				content: none;
+			}
+
+			&:not(.toggle-container--disabled) {
+				&,
+				&:hover,
+				&:focus-within,
+				&:has(*:focus-visible) {
+					&::before {
+						background-color: var(--background-norm);
+					}
+				}
+			}
+
+			.toggle-container-text {
+				&:last-child {
+					.toggle-container-img {
+						display: none;
+					}
+				}
+			}
+
+			&.toggle-container--checked {
+				background-color: var(--interaction-norm-major-1);
+
+				&::before {
+					transform: translateX(#{$toggle-width-ngc - $toggle-width-button-ngc - em(4)});
+					@at-root {
+						[dir='rtl'] & {
+							transform: translateX(-#{$toggle-width-ngc - $toggle-width-button-ngc - em(4)});
+						}
+					}
 				}
 			}
 		}

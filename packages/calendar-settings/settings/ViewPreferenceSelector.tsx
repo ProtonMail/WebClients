@@ -12,6 +12,7 @@ interface Props {
     view: SETTINGS_VIEW;
     onChange: (view: SETTINGS_VIEW) => void;
     unstyledSelect?: boolean;
+    caretIcon?: React.ReactElement;
 }
 
 const ViewPreferenceSelector = ({
@@ -21,6 +22,7 @@ const ViewPreferenceSelector = ({
     view,
     unstyledSelect,
     onChange,
+    caretIcon,
     ...rest
 }: Props) => {
     const options = [
@@ -40,6 +42,7 @@ const ViewPreferenceSelector = ({
             value={view}
             onChange={({ value }) => onChange(+value)}
             unstyled={unstyledSelect}
+            caretIcon={caretIcon}
             {...rest}
         >
             {options.map(({ text, value }) => (

@@ -5,7 +5,9 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 interface Props {
@@ -18,7 +20,7 @@ interface Props {
 
 const MailSearchInput = ({ value, onOpen, onClearSearch, loading, adaptWidth }: Props, ref: Ref<HTMLInputElement>) => {
     const inputRef = useRef<HTMLInputElement>(null);
-
+    const isNgc = useIsNgc();
     const handleClear = () => {
         onClearSearch();
         onOpen();
@@ -31,6 +33,7 @@ const MailSearchInput = ({ value, onOpen, onClearSearch, loading, adaptWidth }: 
     };
 
     return (
+        // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
         <div className={clsx('searchbox flex pl-3 ml-0.5', adaptWidth && 'searchbox--adaptWidth')} role="search">
             <div ref={ref} className="w-full m-auto">
                 <Input
@@ -68,8 +71,9 @@ const MailSearchInput = ({ value, onOpen, onClearSearch, loading, adaptWidth }: 
                                 title={c('Action').t`Clear search`}
                                 onClick={handleClear}
                                 data-testid="clear-button"
+                                icon={isNgc}
                             >
-                                {c('Action').t`Clear`}
+                                {isNgc ? <IcCrossBig alt={c('Action').t`Clear search`} /> : c('Action').t`Clear`}
                             </Button>
                         ) : null
                     }

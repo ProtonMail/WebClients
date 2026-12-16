@@ -69,7 +69,6 @@
     --optional-promotion-background-start: rgb(138 110 255 / 0.3);
     --optional-promotion-background-end: rgb(99 61 255 / 0.1);
     --optional-promotion-secondary-color: #d783ff;
-
     --optional-bg-promotion-bw-button: var(--background-invert);
     --optional-text-promotion-bw-button: var(--text-invert);
 }
@@ -81,6 +80,8 @@
     --optional-canvas-padding: calc(var(--space-1) * 2.5);
     --optional-canvas-radius: var(--border-radius-xl);
     --optional-canvas-border: 1px solid var(--border-weak);
+    --optional-interaction-ngc-control-strong: #525252;
+    --optional-interaction-ngc-control-stronger: #5c5c5c;
     --optional-drawerappsection-background-color: rgb(255 255 255 / 0.05);
     --background-norm: #1f1f1f;
     --background-weak: #303030;
