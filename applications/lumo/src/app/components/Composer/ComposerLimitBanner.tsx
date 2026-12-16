@@ -7,7 +7,10 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useAssetsLimitStatus, useMessagesLimitStatus } from '../../hooks/useResourceLimitStatus';
 import { useGhostChat } from '../../providers/GhostChatProvider';
+import { useLumoSelector } from '../../redux/hooks';
+import { selectSpaceById } from '../../redux/selectors';
 import type { ConversationId, SpaceId } from '../../types';
+import { SpaceType } from '../../types';
 import { getIsMobileDevice } from '../../util/device';
 import { LumoIcon } from '../LumoIcon/LumoIcon';
 import { ComposerNotificationCard, type NotificationSeverity } from '../Notifications/ComposerNotificationCard';
@@ -34,6 +37,8 @@ type BannerConfig = {
 export const ComposerLimitBanner = ({ conversationId, spaceId, onOpenFiles }: Props) => {
     const history = useHistory();
     const { setGhostChatMode } = useGhostChat();
+    const space = useLumoSelector(selectSpaceById(spaceId ?? ''));
+    const newChatPath = space?.spaceType === SpaceType.Project ? `/projects/${space.id}` : '/';
     const isMobile = getIsMobileDevice();
 
     const messagesStatus = useMessagesLimitStatus(conversationId);
@@ -44,8 +49,8 @@ export const ComposerLimitBanner = ({ conversationId, spaceId, onOpenFiles }: Pr
 
     const startNewChat = useCallback(() => {
         setGhostChatMode(false);
-        history.push('/');
-    }, [history, setGhostChatMode]);
+        history.push(newChatPath);
+    }, [history, newChatPath, setGhostChatMode]);
 
     const banner: BannerConfig | null = useMemo(() => {
         if (canShowMessageLimit && messagesStatus.isAtLimit) {
