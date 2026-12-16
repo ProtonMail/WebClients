@@ -9,6 +9,7 @@ import type { Subscription } from './interface';
 import {
     appsByProductFlag,
     getProductFlagForApp,
+    getSettingsApp,
     getSubscriptionForApp,
     getSubscriptionWithAppProduct,
     getSubscriptionsCoveringApp,
@@ -203,4 +204,25 @@ describe('getSubscriptionsCoveringApp', () => {
     it('returns no subscription for an app without a product flag', () => {
         expect(coveringIds(subscriptionsWithPlanIds(PLANS.MAIL, PLANS.BUNDLE), APPS.PROTONACCOUNT)).toEqual([]);
     });
+});
+
+describe('getSettingsApp', () => {
+    it.each([
+        ['/mail/dashboard', APPS.PROTONMAIL],
+        ['/u/1/drive/storage', APPS.PROTONDRIVE],
+        ['/pass/dashboard', APPS.PROTONPASS],
+        ['/vpn/dashboard', APPS.PROTONVPN_SETTINGS],
+        ['/lumo/dashboard', APPS.PROTONLUMO],
+        ['/dashboard', APPS.PROTONACCOUNT],
+        ['/u/0/recovery', APPS.PROTONACCOUNT],
+    ] as const)('reads %s in the account app as %s', (pathname, expected) => {
+        expect(getSettingsApp(APPS.PROTONACCOUNT, pathname)).toBe(expected);
+    });
+
+    it.each([APPS.PROTONMAIL, APPS.PROTONLUMO, APPS.PROTONVPN_SETTINGS] as const)(
+        'keeps %s whatever the pathname',
+        (appName) => {
+            expect(getSettingsApp(appName, '/drive/dashboard')).toBe(appName);
+        }
+    );
 });
