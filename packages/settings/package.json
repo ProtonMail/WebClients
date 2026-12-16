@@ -8,6 +8,8 @@
         "./AccountSidebar": "./src/AccountSidebar.tsx",
         "./SettingsRoutes": "./src/SettingsRoutes.tsx",
         "./SettingsSearch": "./src/SettingsSearch.tsx",
+        "./SidebarNavSkeleton": "./src/SidebarNavSkeleton.tsx",
+        "./sidebarBackButton": "./src/sidebarBackButton.ts",
         "./containers/account/dataPrivacy/DigitalLegacyBanner": "./src/containers/account/dataPrivacy/DigitalLegacyBanner.tsx",
         "./containers/account/recovery/RecoverySettingsRouter": "./src/containers/account/recovery/RecoverySettingsRouter.tsx",
         "./containers/account/recovery/recoverySubpages/DeviceBasedRecoverySubpage": "./src/containers/account/recovery/recoverySubpages/DeviceBasedRecoverySubpage.tsx",
