@@ -8,7 +8,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 
 import {
-    getIsUpgradePageMailPlusMonthlyVariantB,
+    getIsUpgradePageMailPlusMonthlyFirst,
     getUpgradePageMailPlusMonthlyConfig,
 } from './getUpgradePageMailPlusMonthly';
 
@@ -19,14 +19,14 @@ interface Args {
     initialAudience: Audience;
 }
 
-/** Upgrade page Mail Plus monthly experiment: the B config, or undefined for today's page */
+/** Upgrade page Mail Plus monthly experiment: the MailPlusMonthlyFirst config, or undefined for today's page */
 export const useUpgradePageMailPlusMonthlyExperiment = ({ app, linkPlan, linkCycle, initialAudience }: Args) => {
     const isEnabled = useFlag('UpgradePageMailPlusMonthlyExperiment');
     const variant = useVariant('UpgradePageMailPlusMonthlyExperiment');
     const [user] = useUser();
     const [{ hasHadSubscription }, loadingPreviousSubscription] = usePreviousSubscription();
 
-    const isVariantB = getIsUpgradePageMailPlusMonthlyVariantB({
+    const isMailPlusMonthlyFirst = getIsUpgradePageMailPlusMonthlyFirst({
         isEnabled,
         variantName: variant.name,
         app,
@@ -35,9 +35,9 @@ export const useUpgradePageMailPlusMonthlyExperiment = ({ app, linkPlan, linkCyc
     });
 
     return {
-        loading: isVariantB && !!loadingPreviousSubscription,
+        loading: isMailPlusMonthlyFirst && !!loadingPreviousSubscription,
         config: getUpgradePageMailPlusMonthlyConfig({
-            isVariantB,
+            isMailPlusMonthlyFirst,
             hasHadSubscription,
             linkPlan,
             linkCycle,

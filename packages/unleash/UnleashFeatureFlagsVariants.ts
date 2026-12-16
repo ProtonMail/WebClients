@@ -51,7 +51,7 @@ export type InboxBringYourOwnEmailCleanupExperimentVariant = 'Control' | 'Treatm
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type BookmarkNudgeExperimentVariant = 'Control' | 'Treatment';
-export type UpgradePageMailPlusMonthlyExperimentVariant = 'Control' | 'B';
+export type UpgradePageMailPlusMonthlyExperimentVariant = 'Control' | 'MailPlusMonthlyFirst';
 
 /**
  * @description Union type of the list of feature flags with a variant.

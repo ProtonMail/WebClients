@@ -38,7 +38,7 @@ const defaultSelectedProductPlans: SelectedProductPlans = {
     [Audience.FAMILY]: PLANS.FAMILY,
 };
 
-const configB: UpgradePageMailPlusMonthlyConfig = {
+const mailPlusMonthlyFirstConfig: UpgradePageMailPlusMonthlyConfig = {
     recommendMailPlusMonthly: true,
     promoCoupon: COUPON_CODES.TRYMAILPLUS0724,
     initialCycle: CYCLE.MONTHLY,
@@ -134,13 +134,13 @@ describe('PlanSelection on the upgrade page', () => {
             expect(controlOrder).toEqual([PLANS.MAIL, PLANS.BUNDLE, PLANS.DUO]);
             unmount();
 
-            renderPlanSelection({ config: configB });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig });
             expect(getCardOrder('b2c-plan')).toEqual(controlOrder);
             expect(getRecommendedCards()).toEqual([PLANS.MAIL]);
         });
 
         it('highlights only the Mail Plus card as recommended', () => {
-            renderPlanSelection({ config: configB });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig });
 
             expect(getRecommendedCards()).toEqual([PLANS.MAIL]);
             expect(screen.getByTestId(PLANS.MAIL)).toHaveClass('border-primary');
@@ -150,7 +150,7 @@ describe('PlanSelection on the upgrade page', () => {
 
         it('recommends no Individual card when the first card is switched to Drive Plus', () => {
             renderPlanSelection({
-                config: configB,
+                config: mailPlusMonthlyFirstConfig,
                 selectedProductPlans: { ...defaultSelectedProductPlans, [Audience.B2C]: PLANS.DRIVE },
             });
 
@@ -159,7 +159,7 @@ describe('PlanSelection on the upgrade page', () => {
 
         it('keeps Unlimited recommended and 1 month unlabelled when the link picked a plan or cycle', () => {
             renderPlanSelection({
-                config: { ...configB, recommendMailPlusMonthly: false, initialCycle: undefined },
+                config: { ...mailPlusMonthlyFirstConfig, recommendMailPlusMonthly: false, initialCycle: undefined },
                 cycle: CYCLE.YEARLY,
             });
 
@@ -168,7 +168,7 @@ describe('PlanSelection on the upgrade page', () => {
         });
 
         it('selects the 1-month billing tab with no Recommended label and leaves 12 months unlabelled', () => {
-            renderPlanSelection({ config: configB });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig });
 
             const oneMonth = getCycleButton('1 month');
             expect(oneMonth).toHaveAttribute('aria-pressed', 'true');
@@ -177,7 +177,7 @@ describe('PlanSelection on the upgrade page', () => {
         });
 
         it('renders the tabs, billing period and currency selector in one wrapping header row', () => {
-            renderPlanSelection({ config: configB });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig });
 
             const controls = screen.getByTestId('plan-selection-header-controls');
             const tabsRoot = screen.getByRole('tablist').closest('.tabs');
@@ -192,7 +192,7 @@ describe('PlanSelection on the upgrade page', () => {
         });
 
         it('shows no product logos above the plan cards', () => {
-            renderPlanSelection({ config: configB });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig });
 
             expect(screen.queryAllByText('+')).toHaveLength(0);
         });
@@ -200,7 +200,7 @@ describe('PlanSelection on the upgrade page', () => {
         it.each(['USD', 'EUR', 'CHF'] as const)(
             "shows Mail Plus at 1 %s 'for the first month' on 1 month without waiting for the backend price",
             (currency) => {
-                renderPlanSelection({ config: configB, currency });
+                renderPlanSelection({ config: mailPlusMonthlyFirstConfig, currency });
 
                 const mailCard = screen.getByTestId(PLANS.MAIL);
                 expect(within(mailCard).queryByTestId(`price-${PLANS.MAIL}`)).not.toBeInTheDocument();
@@ -211,7 +211,7 @@ describe('PlanSelection on the upgrade page', () => {
         );
 
         it('prices Mail Plus in a regional currency with the promo coupon from the backend', () => {
-            renderPlanSelection({ config: configB, currency: 'BRL' });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig, currency: 'BRL' });
 
             const mailPrice = screen.getByTestId(`price-${PLANS.MAIL}`);
             expect(mailPrice).toHaveAttribute('data-coupon', COUPON_CODES.TRYMAILPLUS0724);
@@ -219,7 +219,7 @@ describe('PlanSelection on the upgrade page', () => {
         });
 
         it("shows Mail Plus at the regular price with '/month' on 12 months", () => {
-            renderPlanSelection({ config: configB, cycle: CYCLE.YEARLY });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig, cycle: CYCLE.YEARLY });
 
             const mailPrice = screen.getByTestId(`price-${PLANS.MAIL}`);
             expect(mailPrice).toHaveAttribute('data-coupon', '');
@@ -232,14 +232,14 @@ describe('PlanSelection on the upgrade page', () => {
             expect(controlRecommended).toEqual([PLANS.BUNDLE]);
             unmount();
 
-            renderPlanSelection({ config: configB, cycle: CYCLE.YEARLY });
+            renderPlanSelection({ config: mailPlusMonthlyFirstConfig, cycle: CYCLE.YEARLY });
             expect(getRecommendedCards()).toEqual(controlRecommended);
             expect(screen.getByTestId(PLANS.BUNDLE)).toHaveClass('border-primary');
             expect(screen.getByTestId(PLANS.MAIL)).not.toHaveClass('border-primary');
         });
 
         it("shows Mail Plus at the regular price with '/month' when there is no promo coupon", () => {
-            renderPlanSelection({ config: { ...configB, promoCoupon: undefined } });
+            renderPlanSelection({ config: { ...mailPlusMonthlyFirstConfig, promoCoupon: undefined } });
 
             const mailPrice = screen.getByTestId(`price-${PLANS.MAIL}`);
             expect(mailPrice).toHaveAttribute('data-coupon', '');
@@ -257,7 +257,7 @@ describe('PlanSelection on the upgrade page', () => {
                 );
                 unmount();
 
-                renderPlanSelection({ config: configB, audience, cycle: CYCLE.YEARLY });
+                renderPlanSelection({ config: mailPlusMonthlyFirstConfig, audience, cycle: CYCLE.YEARLY });
 
                 expect(getRecommendedCards()).toEqual(controlRecommended);
                 expect(

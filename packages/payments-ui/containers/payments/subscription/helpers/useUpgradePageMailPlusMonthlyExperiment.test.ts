@@ -39,7 +39,7 @@ vi.mock('@proton/shared/lib/helpers/desktop', () => ({
 
 const setup = ({
     isEnabled = true,
-    variantName = 'B',
+    variantName = 'MailPlusMonthlyFirst',
     isFree = true,
     hasHadSubscription = false,
     loadingPreviousSubscription = false,
@@ -77,7 +77,7 @@ beforeEach(() => {
 
 describe('useUpgradePageMailPlusMonthlyExperiment', () => {
     it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])(
-        'returns a config for a free user in B on the web in the %s dashboard',
+        'returns a config for a free user in MailPlusMonthlyFirst on the web in the %s dashboard',
         (app) => {
             expect(setup({ app })).toEqual({
                 loading: false,
@@ -94,7 +94,10 @@ describe('useUpgradePageMailPlusMonthlyExperiment', () => {
         { name: 'the flag is off', args: { isEnabled: false } },
         { name: 'the variant is Control', args: { variantName: 'Control' } },
         { name: 'the variant is disabled', args: { variantName: 'disabled' } },
-        { name: "the variant has an unknown name such as 'b'", args: { variantName: 'b' } },
+        {
+            name: "the variant has an unknown name such as 'mailplusmonthlyfirst'",
+            args: { variantName: 'mailplusmonthlyfirst' },
+        },
         { name: 'the user is paid', args: { isFree: false } },
         { name: 'the page is in the Drive dashboard', args: { app: APPS.PROTONDRIVE } },
         { name: 'the page is in the Pass dashboard', args: { app: APPS.PROTONPASS } },
@@ -109,7 +112,7 @@ describe('useUpgradePageMailPlusMonthlyExperiment', () => {
         expect(setup()).toEqual({ loading: false, config: undefined });
     });
 
-    it('keeps a free user who had a subscription before in B without the promo', () => {
+    it('keeps a free user who had a subscription before in MailPlusMonthlyFirst without the promo', () => {
         expect(setup({ hasHadSubscription: true }).config).toEqual({
             recommendMailPlusMonthly: true,
             promoCoupon: undefined,
@@ -117,7 +120,7 @@ describe('useUpgradePageMailPlusMonthlyExperiment', () => {
         });
     });
 
-    it('is loading in B while the previous subscription loads', () => {
+    it('is loading in MailPlusMonthlyFirst while the previous subscription loads', () => {
         expect(setup({ loadingPreviousSubscription: true }).loading).toBe(true);
     });
 });
