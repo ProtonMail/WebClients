@@ -35,6 +35,8 @@ export const ShowEmergencyContactsInstructions = ({ onBack }: ForgotPasswordStep
                 onBack={onBack}
             />
             <Content>
+                <p className="m-0">{c('Info')
+                    .t`If your account is managed by an organization, contact your administrator to reset your password.`}</p>
                 <div className="mt-6">
                     <p className="m-0 text-semibold text-lg">{c('Info')
                         .t`How your emergency contact can change your password for you:`}</p>

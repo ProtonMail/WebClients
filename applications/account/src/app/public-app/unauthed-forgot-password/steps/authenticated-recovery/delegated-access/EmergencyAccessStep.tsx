@@ -81,6 +81,8 @@ export const EmergencyAccessStep = ({ onBack }: ForgotPasswordStepProps) => {
                         </Scroll>
                     </div>
                 </div>
+                <p>{c('Info')
+                    .t`If your account is managed by an organization, contact your administrator to reset your password.`}</p>
                 <p className="text-semibold">{c('Info').t`Can you reach out to your contact?`}</p>
                 <YesNoButtons onYes={() => send({ type: 'decision.yes' })} onNo={() => send({ type: 'decision.no' })} />
             </Content>
