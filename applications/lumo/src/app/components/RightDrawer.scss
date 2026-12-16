@@ -11,23 +11,23 @@ im.$media-expressions: $media-expressions;
 	max-inline-size: 100%;
 	flex-shrink: 0;
 
-	// Smooth transitions for desktop
-	transition:
-		inline-size var(--lumo-duration-300) var(--lumo-easing-standard),
-		transform var(--lumo-duration-300) var(--lumo-easing-standard);
-
-	// Hardware acceleration
-	will-change: inline-size, transform;
-	backface-visibility: hidden;
-
-	// Desktop: slide in animation
-	@include im.media('>small') {
+	&--opening {
 		animation: rightDrawerSlideIn var(--lumo-duration-300) var(--lumo-easing-enter);
+	}
+
+	&--closing {
+		animation: rightDrawerSlideOut var(--lumo-duration-300) var(--lumo-easing-standard) both;
+	}
+
+	&:dir(rtl) {
+		--right-drawer-offset: -100%;
 	}
 
 	// Mobile: overlay behavior
 	@include im.media('<=small') {
 		&--overlay {
+			--right-drawer-enter-opacity: 1;
+
 			position: fixed !important;
 			inset-block-start: 0 !important;
 			inset-inline-end: 0 !important;
@@ -43,9 +43,6 @@ im.$media-expressions: $media-expressions;
 			box-shadow:
 				-2px 0 8px rgb(0 0 0 / 0.02),
 				0 0 20px rgb(0 0 0 / 0.04);
-
-			// Mobile slide-in animation from right
-			animation: rightDrawerMobileSlideIn var(--lumo-duration-300) var(--lumo-easing-enter);
 		}
 	}
 
@@ -56,7 +53,6 @@ im.$media-expressions: $media-expressions;
 		max-inline-size: 100%;
 		z-index: 100;
 		border-inline-start: none;
-		animation: rightDrawerFullscreenIn var(--lumo-duration-200) var(--lumo-easing-enter);
 	}
 }
 
@@ -91,39 +87,15 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-// Desktop slide-in animation
 @keyframes rightDrawerSlideIn {
 	from {
-		transform: translateX(100%);
-		opacity: 0;
-	}
-
-	to {
-		transform: translateX(0);
-		opacity: 1;
+		transform: translateX(var(--right-drawer-offset, 100%));
+		opacity: var(--right-drawer-enter-opacity, 0);
 	}
 }
 
-// Mobile overlay slide-in animation
-@keyframes rightDrawerMobileSlideIn {
-	from {
-		transform: translateX(100%);
-	}
-
+@keyframes rightDrawerSlideOut {
 	to {
-		transform: translateX(0);
-	}
-}
-
-// Fullscreen mode animation
-@keyframes rightDrawerFullscreenIn {
-	from {
-		opacity: 0;
-		transform: scale(0.98);
-	}
-
-	to {
-		opacity: 1;
-		transform: scale(1);
+		transform: translateX(var(--right-drawer-offset, 100%));
 	}
 }

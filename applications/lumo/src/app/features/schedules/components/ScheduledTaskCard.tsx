@@ -11,6 +11,7 @@ import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdow
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
+import type { LumoLocationState } from '../../../entrypoint/lumoRoutes';
 import { useLumoDispatch, useLumoSelector } from '../../../redux/hooks';
 import { selectLatestRunsByScheduleId } from '../../../redux/selectors';
 import { setScheduleEnabled } from '../../../redux/slices/schedules';
@@ -35,7 +36,7 @@ export const ScheduledTaskCard = ({ onDelete, onEdit, schedule, scheduleId }: Sc
     const { isRunning, isPaused } = useScheduleRunState(scheduleId);
     const runControls = useRunScheduleNow(scheduleId);
     const dispatch = useLumoDispatch();
-    const history = useHistory();
+    const history = useHistory<LumoLocationState>();
     const latestRun = useLumoSelector(selectLatestRunsByScheduleId)[scheduleId];
     const runLoading = isRunning || runControls.loading;
 

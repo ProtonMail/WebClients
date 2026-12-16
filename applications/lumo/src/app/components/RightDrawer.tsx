@@ -20,7 +20,7 @@ interface RightDrawerProps {
  * content div registered here.
  */
 export const RightDrawer = ({ className, isFullscreen, onClose }: RightDrawerProps) => {
-    const { registerContentEl, isOverlay } = useRightPanel();
+    const { registerContentEl, isSmallScreen, motion, finishMotion } = useRightPanel();
     const contentRef = useRef<HTMLDivElement>(null);
 
     // Register the content element in a layout effect instead of a ref callback.
@@ -34,15 +34,22 @@ export const RightDrawer = ({ className, isFullscreen, onClose }: RightDrawerPro
     return (
         <>
             {/* Backdrop for mobile overlay */}
-            {isOverlay && (
+            {isSmallScreen && motion !== 'closing' && (
                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
                 <div className="right-drawer-backdrop" onClick={onClose}></div>
             )}
             <aside
+                ref={(element) => {
+                    if (element) element.inert = motion === 'closing';
+                }}
+                onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget) finishMotion();
+                }}
                 className={clsx(
                     'right-drawer flex flex-column h-full overflow-hidden radius-16 lumo-bg-panel',
                     isFullscreen && 'right-drawer--fullscreen',
-                    isOverlay && 'right-drawer--overlay',
+                    isSmallScreen && 'right-drawer--overlay',
+                    motion && `right-drawer--${motion}`,
                     className
                 )}
             >
