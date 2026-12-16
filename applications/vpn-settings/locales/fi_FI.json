@@ -1371,6 +1371,27 @@
       ],
       "Zoom out": [
         "Loitonna"
+      ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 pv"
+      ],
+      "7d": [
+        "7 pv"
+      ],
+      "Actions": [
+        "Toiminnot"
+      ],
+      "Duplicate": [
+        "Luo kopio"
+      ],
+      "Select all": [
+        "Valitse kaikki"
+      ],
+      "Skip": [
+        "Ohita"
       ]
     },
     "action": {
@@ -5928,6 +5949,18 @@
       ],
       "Username": [
         "Käyttäjätunnus"
+      ],
+      "Actions": [
+        "Toiminnot"
+      ],
+      "App": [
+        "Sovellus"
+      ],
+      "Permissions": [
+        "Käyttöoikeudet"
+      ],
+      "Time": [
+        "Aika"
       ]
     },
     "Header for addresses table": {
@@ -9261,7 +9294,7 @@
         "Lisää kaikki organisaation jäsenet"
       ],
       "Add managers": [
-        "Lisää ylläpitäjiä"
+        "Lisää hallinnoijia"
       ],
       "Additional comments": [
         "Lisäkommentit"
@@ -10191,6 +10224,19 @@
       ],
       "ZIP code": [
         "Postinumero"
+      ],
+      "${ count } manager": [
+        "${ count } hallinnoija",
+        "${ count } hallinnoijaa"
+      ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Now": [
+        "Nyt"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13353,6 +13399,9 @@
       ],
       "Yahoo": [
         "Yahoo"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "Recovery Email": {
@@ -14471,6 +14520,12 @@
     "Service account status": {
       "Disabled": [
         "Pois käytöstä"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "session_recovery:available:action": {
@@ -16316,6 +16371,9 @@
       ],
       "Status": [
         "Tila"
+      ],
+      "Managers": [
+        "Hallinnoijat"
       ]
     },
     "TableHeader": {
@@ -18504,6 +18562,12 @@
       ],
       "Storage": [
         "Tallennustila"
+      ],
+      "Feature": [
+        "Ominaisuus"
+      ],
+      "Users": [
+        "Käyttäjät"
       ]
     },
     "VPN B2B cancellation reason": {

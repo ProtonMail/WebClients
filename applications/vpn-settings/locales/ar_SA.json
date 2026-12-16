@@ -44,6 +44,9 @@
       ],
       "Trusted contacts": [
         "جهات الاتصال الموثوقة"
+      ],
+      "Admin permissions": [
+        "أذونات المسؤولين"
       ]
     },
     "Accounts": {
@@ -1103,7 +1106,7 @@
         "عرض الكل"
       ],
       "Show load history for ${ ip }": [
-        "عرض سجل التحميل لـ ${ ip }"
+        "عرض سجل الأحمال لـ ${ ip }"
       ],
       "Show more": [
         "عرض المزيد"
@@ -1368,6 +1371,33 @@
       ],
       "Zoom out": [
         "تصغير"
+      ],
+      "Actions": [
+        "العمليات"
+      ],
+      "Connect your domain": [
+        "اربط نطاقك"
+      ],
+      "Create subdomain": [
+        "إنشاء نطاق فرعي"
+      ],
+      "Duplicate": [
+        "كرر"
+      ],
+      "Search users": [
+        "البحث عن مستخدمين"
+      ],
+      "Select all": [
+        "تحديد الكل"
+      ],
+      "Set up a domain": [
+        "إعداد نطاق"
+      ],
+      "Skip": [
+        "تخطي"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "استخدم نطاقاً فرعياً باسم ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3431,6 +3461,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "ضع في اعتبارك أن حذف هذا النطاق ${ domainName }، سيعطل جميع العناوين المرتبطة به."
+      ],
+      "Delete subdomain?": [
+        "حذف النطاق الفرعي؟"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "قد يستغرق الأمر بعض الوقت قبل أن تتمكن من استعادة هذا النطاق الفرعي."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "يُرجى العلم بأنه في حال حذف النطاق الفرعي ${ domainName }، فسيتم تعطيل جميع العناوين المرتبطة به."
       ]
     },
     "Delete group prompt": {
@@ -3705,6 +3744,12 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "نظرًا لأن حسابك المجاني في ${ MAIL_APP_NAME } يتضمن مساحة تخزين محدودة، فسنستورد فقط أحدث رسائل Gmail لديك."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "اربط نطاقًا تملكه، أو احصل على نطاق فرعي من ${ BRAND_NAME } لتفعيل مؤسستك فورًا."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "ستستخدمه عناوين البريد الإلكتروني الخاصة بفريقك، مثل you@yourdomain.com."
       ]
     },
     "description": {
@@ -3779,6 +3824,9 @@
     "Domain label": {
       "Verified": [
         "تم التحقق"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "نظام أسماء النطاقات (DNS) مُدار بواسطة ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -5214,6 +5262,15 @@
       ],
       "Zero keys reactivated": [
         "صفر من المفاتيح تم اعادة تفعليه"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "النطاقات الفرعية الخاصة بـ ${ BRAND_NAME } غير متاحة في الوقت الحالي. يرجى المحاولة مجدداً لاحقاً، أو ربط نطاق تمتلكه."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "هذا النطاق الفرعي محجوز. اختر نطاقاً فرعياً آخر."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "استخدم الأحرف الإنجليزية الصغيرة والأرقام والشرطات."
       ]
     },
     "error": {
@@ -6246,6 +6303,18 @@
       ],
       "Username": [
         "اسم المستخدم"
+      ],
+      "Actions": [
+        "إجراءات"
+      ],
+      "Assigned to": [
+        "مُسند إلى"
+      ],
+      "Permissions": [
+        "الأذونات"
+      ],
+      "Role": [
+        "دور"
       ]
     },
     "Header for addresses table": {
@@ -7093,7 +7162,7 @@
         "لا يمكن استخدام رقم الهاتف إلا للتحقق من حساب ${ BRAND_NAME } واحد فقط"
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
-        "تمت محاولة تسجيل الدخول إلى حسابك على ${ BRAND_NAME } باستخدام كلمة المرور الخاصة بك. يرجى تأكيد أنك الشخص الذي الفعل من (ذلك) للمتابعة."
+        "تمت محاولة تسجيل الدخول إلى حسابك على ${ BRAND_NAME } باستخدام كلمة المرور الخاصة بك. يرجى تأكيد أنك من قام بذلك للمتابعة."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "المستخدم هو حساب مرتبط باسم مستخدم واحد وصندوق بريد واحد وشخص واحد"
@@ -7600,7 +7669,7 @@
         "يؤدي تعطيل النسخ الاحتياطي للبيانات على هذا الجهاز إلى منع إلغاء قفل البيانات المشفرة تلقائيًا بعد إعادة تعيين كلمة المرور."
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "إذا واصلت استخدام الخدمة بعد انتهاء الفترة التجريبية،"
+        "تعتمد الخصومات على الأسعار الشهرية القياسية. سيتم تجديد اشتراكك بالسعر السنوي القياسي عند انتهاء دورة الفوترة."
       ],
       "Discover new features unlocked and start using them right away!": [
         "اكتشف الميزات الجديدة التي تم فتحها وابدأ في استخدامها على الفور!"
@@ -8263,7 +8332,7 @@
         "لا توجد بلدان مفعلة"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "لا تتوفر تفاصيل حول الجهاز أو الموقع لعملية تسجيل الدخول هذه. لا تؤكد العملية إلا إذا كنت أنت من الفعل من (تسجيل) الدخول الآن."
+        "لا تتوفر تفاصيل حول الجهاز أو الموقع لعملية تسجيل الدخول هذه. لا تؤكد العملية إلا إذا كنت تسجّل الدخول الآن."
       ],
       "No events yet. Enable account monitor to start loading events.": [
         "لا توجد أحداث حتى الآن. فعّل مراقبة الحساب لبدء تحميل الأحداث."
@@ -8717,7 +8786,7 @@
         "تم التسجيل"
       ],
       "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
-        "لما كان شخصاً آخر قد يكون على علم بكلمة مرورك، الفعل من (تغييرها) الآن و${ reviewSessions } للتأكد من عدم وجود أي شخص آخر لديه حق الوصول."
+        "بما أن شخصًا آخر قد يعرف كلمة مرورك، غيّرها الآن و${ reviewSessions } للتأكد من عدم وجود أي شخص آخر لديه حق الوصول."
       ],
       "Smart Routed through a different country.": [
         "موجَّه ذكيًا عبر دولة مختلفة."
@@ -9755,6 +9824,57 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "أصبح ${ subdomain } ملكًا لك. استخدمه لإنشاء عناوين بريد إلكتروني لفريقك. يمكنك ربط نطاقك الخاص لاحقًا متى كنت مستعدًا."
+      ],
+      "All users selected": [
+        "تم اختيار جميع المستخدمين"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "دور المسؤول هو مجموعة من أذونات المسؤولين التي يمكنك تعيينها لأعضاء مؤسستك."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "اربط نطاقاً مخصصاً أو استخدم نطاقاً فرعياً تابعاً لـ ${ BRAND_NAME } لإضافة مستخدمين"
+      ],
+      "Connect a custom domain to add users": [
+        "اربط نطاقاً مخصصاً لإضافة مستخدمين"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "اربط نطاقاً أو احصل على نطاق فرعي باسم ${ BRAND_NAME } لإضافة مستخدمين."
+      ],
+      "Connect a domain to add users.": [
+        "اربط نطاقاً لإضافة مستخدمين."
+      ],
+      "No users or groups selected": [
+        "لم يتم تحديد أي مستخدمين أو مجموعات"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "لا يمكن تغيير النطاقات الفرعية بعد إنشائها."
+      ],
+      "This name can't be changed later.": [
+        "لا يمكن تغيير هذا الاسم لاحقاً."
+      ],
+      "This role can't be edited": [
+        "لا يمكن تعديل هذا الدور"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "لإنشاء مجموعة المستخدمين الأولى، انتقل إلى ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "استخدم الحروف والأرقام والشرطات فقط."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "يمكنك إضافة نطاق أو نطاق فرعي لاحقاً من خلال الإعدادات."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "يجب عليك التحكم في إعدادات نظام أسماء النطاقات (DNS) الخاصة بهذا النطاق لإثبات ملكيته."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "ستنتهي عناوين بريدك الإلكتروني بـ @yoursubdomain.${ apex }. أدخل اسمًا فريدًا لمؤسستك أدناه."
+      ],
+      "Your team's email addresses will end in:": [
+        "ستنتهي عناوين البريد الإلكتروني لفريقك بـ:"
       ]
     },
     "info": {
@@ -10495,7 +10615,7 @@
         "مستوى حجب NetShield"
       ],
       "Load of ${ ip }": [
-        "تحميل ${ ip }"
+        "حِمل ${ ip }"
       ],
       "Logo": [
         "الشعار"
@@ -10966,6 +11086,15 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "All users": [
+        "جميع المستخدمين"
+      ],
+      "Specific users": [
+        "مستخدمون محددون"
+      ],
+      "Subdomain name": [
+        "اسم النطاق الفرعي"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11713,6 +11842,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "انتهت فترتك التجريبية المجانية. سيتم تعطيل الوصول إلى حسابك قريبًا. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "ألا تملك نطاقاً؟ احصل على نطاق فرعي على ${ apex } (على سبيل المثال: yourcompany.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -12623,7 +12755,7 @@
         "خصوصية غير محدودة ومساحة تخزين أكبر لما يصل إلى شخصين."
       ],
       "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
-        "أنت تستفيد حالياً من سعر ترويجي على اشتراك واحد على الأقل. إذا قمت بحذف حسابك، فستفقد جميع الأسعار الترويجية، ولن تكون متاحة لك في حال الفعل من (إنشاء) حساب جديد."
+        "أنت تستفيد حالياً من سعر ترويجي على اشتراك واحد على الأقل. إذا قمت بحذف حسابك، فستفقد جميع الأسعار الترويجية، ولن تكون متاحة لك إذا أنشأت حسابًا جديدًا."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "أوقف التشغيل للبحث فقط حسب التاريخ أو الاسم أو عنوان البريد الإلكتروني أو سطر الموضوع. لتعطيل البحث في محتوى الرسائل (وحذف الرسائل التي تم تنزيلها لتفعيل هذه الميزة)، انتقل إلى الإعدادات."
@@ -14127,6 +14259,75 @@
       ],
       "Setup incomplete": [
         "الإعداد غير مكتمل"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "سياسات وأذونا ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "التحكم في الوصول"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "مراقبة النشاط - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "مراقب النشاط - بوابات ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "مراقب النشاط - الحساب"
+      ],
+      "Admin roles": [
+        "أدوار المسؤولين"
+      ],
+      "Customization": [
+        "التخصيص"
+      ],
+      "Data retention": [
+        "الاحتفاظ بالبيانات"
+      ],
+      "Domain names": [
+        "أسماء النطاقات"
+      ],
+      "Gateways": [
+        "بوابات"
+      ],
+      "Groups": [
+        "مجموعات"
+      ],
+      "Organization key": [
+        "مفتاح المؤسسة"
+      ],
+      "Password generation rule": [
+        "قاعدة إنشاء كلمات المرور"
+      ],
+      "Pause list": [
+        "قائمة الإيقاف المؤقت"
+      ],
+      "Reports": [
+        "تقارير"
+      ],
+      "SAML configuration": [
+        "تهيئة SAML"
+      ],
+      "SCIM configuration": [
+        "تهيئة SCIM"
+      ],
+      "Security policies": [
+        "سياسات الأمان"
+      ],
+      "Service accounts": [
+        "حسابات الخدمة"
+      ],
+      "Shared servers": [
+        "خوادم مشتركة"
+      ],
+      "User keys": [
+        "مفاتيح المستخدم"
+      ],
+      "Users": [
+        "المستخدمون"
+      ],
+      "Vault ownership": [
+        "ملكية الخزنة"
       ]
     },
     "Placeholder": {
@@ -14276,6 +14477,9 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "your-organization": [
+        "مؤسستك"
       ]
     },
     "placeholder": {
@@ -19219,6 +19423,24 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Admin roles": [
+        "أدوار المسؤولين"
+      ],
+      "Confirm your subdomain": [
+        "أكّد نطاقك الفرعي"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "أنشئ نطاقك الفرعي الخاص بـ ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "هل تمتلك بالفعل نطاقاً؟"
+      ],
+      "Set up your email domain": [
+        "قم بإعداد نطاق بريدك الإلكتروني"
+      ],
+      "Your subdomain is ready": [
+        "نطاقك الفرعي جاهز"
       ]
     },
     "Title for payment methods table": {
@@ -20298,6 +20520,57 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "بعد التحقق بنجاح، لا تقم بإزالة سجل TXT هذا لأنه ضروري لتأكيد استمرار امتلاكك للنطاق."
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "يتم توفير هذا النطاق الفرعي من قِبل ${ BRAND_NAME }، وتتم إدارة سجلات DNS الخاصة به نيابةً عنك."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "تعيين"
+      ],
+      "can approve password reset": [
+        "يمكنه الموافقة على إعادة تعيين كلمة المرور"
+      ],
+      "create": [
+        "إنشاء"
+      ],
+      "delete": [
+        "حذف"
+      ],
+      "enable or disable accounts": [
+        "تفعيل الحسابات أو تعطيلها"
+      ],
+      "export": [
+        "تصدير"
+      ],
+      "impersonation": [
+        "انتحال الهوية"
+      ],
+      "read": [
+        "قراءة"
+      ],
+      "update": [
+        "تحديث"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "بريد"
+      ],
+      "Monitoring": [
+        "يراقب"
+      ],
+      "Organization settings": [
+        "إعدادات المؤسسة"
+      ],
+      "Other": [
+        "آخر"
+      ],
+      "User management": [
+        "إدارة المستخدمين"
       ]
     }
   }

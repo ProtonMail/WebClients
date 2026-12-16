@@ -293,6 +293,9 @@
       ],
       "Writing assistant": [
         "Assistente de escrita"
+      ],
+      "Admin permissions": [
+        "Permissões de administrador"
       ]
     },
     "Accounts": {
@@ -1746,6 +1749,33 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Actions": [
+        "Ações"
+      ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Duplicate": [
+        "Duplicar"
+      ],
+      "Search users": [
+        "Pesquisar usuários"
+      ],
+      "Select all": [
+        "Selecionar tudo"
+      ],
+      "Set up a domain": [
+        "Configurar um domínio"
+      ],
+      "Skip": [
+        "Ignorar"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -1761,6 +1791,9 @@
     "Action for user session": {
       "Revoke": [
         "Revogar"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revogar sessão do ${ appName }"
       ]
     },
     "Action subscription": {
@@ -3866,6 +3899,12 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Observe que se você excluir este domínio ${ domainName }, todos os endereços associados serão desativados."
+      ],
+      "Delete subdomain?": [
+        "Excluir subdomínio?"
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Observe que se você excluir este subdomínio ${ domainName }, todos os endereços associados serão desativados."
       ]
     },
     "Delete group prompt": {
@@ -4109,6 +4148,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Sua conta gratuita do ${ MAIL_APP_NAME } tem espaço de armazenamento limitado, por isso importaremos apenas seus e-mails mais recentes do Gmail."
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Compartilhe dados de desempenho e estatísticas de uso com a ${ BRAND_NAME }"
       ]
     },
     "description": {
@@ -4186,6 +4228,9 @@
     "Domain label": {
       "Verified": [
         "Verificado"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "Domínio gerenciado pela ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -5687,6 +5732,9 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ]
     },
     "error": {
@@ -6720,6 +6768,15 @@
       ],
       "Username": [
         "Nome de usuário"
+      ],
+      "Actions": [
+        "Ações"
+      ],
+      "Permissions": [
+        "Permissões"
+      ],
+      "Role": [
+        "Função"
       ]
     },
     "Header for addresses table": {
@@ -10270,6 +10327,56 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ areas } page access": [
+        "Acesso à página de ${ areas }",
+        "Acesso à páginas de ${ areas }"
+      ],
+      "${ changes } permission": [
+        "${ changes } permissão",
+        "${ changes } permissões"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permissão",
+        "${ changes }/${ total } permissões"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupo selecionado",
+        "${ groupCount } grupos selecionados"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } usuário selecionado",
+        "${ userCount } usuários selecionados"
+      ],
+      "All users selected": [
+        "Todos os usuários selecionados"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Entre ${ GATEWAY_NAME_MIN } e ${ GATEWAY_NAME_MAX } caracteres"
+      ],
+      "Connect a domain to add users.": [
+        "Conecte a um domínio para adicionar usuários."
+      ],
+      "No users or groups selected": [
+        "Nenhum usuário ou grupo selecionado"
+      ],
+      "Starts with a letter": [
+        "Começa com uma letra"
+      ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
+      "This role can't be edited": [
+        "Essa função não pode ser editada"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Para criar seu primeiro grupo, vá para ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
+      ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "A atividade da sua conta está visível no ${ accountMonitorLink }"
       ]
     },
     "info": {
@@ -11529,6 +11636,18 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "All users": [
+        "Todos os usuários"
+      ],
+      "Gateway name requirements": [
+        "Requisitos de nome de gateway"
+      ],
+      "Specific users": [
+        "Usuários específicos"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ]
     },
     "label": {
@@ -12387,6 +12506,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Sua avaliação gratuita terminou. O acesso a sua será desativada em breve. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Não tem um domínio? Revindique um subdomínio em ${ apex }. (ex. suaempresa. ${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -14903,6 +15025,69 @@
       ],
       "Setup incomplete": [
         "Configuração incompleta"
+      ],
+      "Access control": [
+        "Controle de acesso"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor de atividade - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor de conta - conta"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Domain names": [
+        "Nomes do domínio"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
+      "Organization key": [
+        "Chave da organização"
+      ],
+      "Password generation rule": [
+        "Regras de geração de senha"
+      ],
+      "Pause list": [
+        "Lista de pausa"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração de SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
+      ],
+      "Security policies": [
+        "Políticas de segurança"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
+      "Shared servers": [
+        "Servidores compartilhados"
+      ],
+      "User keys": [
+        "Chaves de usuário"
+      ],
+      "Users": [
+        "Usuários"
+      ],
+      "Vault ownership": [
+        "Proprietário do cofre"
       ]
     },
     "Placeholder": {
@@ -15067,6 +15252,9 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "your-organization": [
+        "sua-organização"
       ]
     },
     "placeholder": {
@@ -18218,6 +18406,9 @@
       ],
       "You will receive your username via SMS within a minute if you entered a valid recovery phone number.": [
         "Você receberá seu nome de usuário por SMS em um minuto se tiver inserido um número de telefone de recuperação válido."
+      ],
+      "${ roleName } created": [
+        "${ roleName } criado"
       ]
     },
     "Success message": {
@@ -19967,6 +20158,24 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
+      ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Title for payment methods table": {
@@ -20263,6 +20472,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para ver esta informação"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ative os eventos detalhados para ver o endereço de IP"
       ]
     },
     "tooltip": {
@@ -21140,6 +21355,48 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Após uma verificação bem sucedida, não remova este registro TXT, pois ele é necessário para confirmar que você continua sendo proprietário do domínio."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "atribuir"
+      ],
+      "create": [
+        "criar"
+      ],
+      "delete": [
+        "exclusão"
+      ],
+      "export": [
+        "exportar"
+      ],
+      "read": [
+        "leitura"
+      ],
+      "update": [
+        "atualizar"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitoramento"
+      ],
+      "Organization settings": [
+        "Configurações da organização"
+      ],
+      "Other": [
+        "Outros"
+      ],
+      "User management": [
+        "Gerenciamento de usuários"
       ]
     }
   }

@@ -290,6 +290,12 @@
       ],
       "Writing assistant": [
         "Βοηθός γραφής"
+      ],
+      "Admin permissions": [
+        "Δικαιώματα διαχειριστή"
+      ],
+      "Digital legacy": [
+        "Ψηφιακή κληρονομιά"
       ]
     },
     "Accounts": {
@@ -1746,6 +1752,33 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Actions": [
+        "Ενέργειες"
+      ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
+      ],
+      "Duplicate": [
+        "Αντίγραφη"
+      ],
+      "Search users": [
+        "Αναζήτηση χρηστών"
+      ],
+      "Select all": [
+        "Επιλογή όλων"
+      ],
+      "Set up a domain": [
+        "Ρύθμιση τομέα"
+      ],
+      "Skip": [
+        "Παράλειψη"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3869,6 +3902,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Λάβετε υπόψη ότι εάν διαγράψετε αυτόν τον τομέα ${ domainName }, όλες οι διευθύνσεις που σχετίζονται με αυτόν θα απενεργοποιηθούν."
+      ],
+      "Delete subdomain?": [
+        "Διαγραφή υποτομέα;"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Μπορεί να χρειαστεί λίγος χρόνος για να μπορέσετε να διεκδικήσετε ξανά αυτόν τον υποτομέα."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Λάβετε υπόψη ότι εάν διαγράψετε αυτόν τον υποτομέα ${ domainName }, όλες οι διευθύνσεις που σχετίζονται με αυτόν θα απενεργοποιηθούν."
       ]
     },
     "Delete group prompt": {
@@ -4130,6 +4172,24 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο τα πιο πρόσφατα email σας στο Gmail."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Μεταφέρετε το μηνύματα ηλεκτρονικού ταχυδρομείου, τα ημερολόγια και τις επαφές της ομάδας σας στο ${ BRAND_NAME } σε λίγα βήματα, με τη βοήθεια του βοηθού μετεγκατάστασης."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Συνδέστε τον λογαριασμό σας ${ BRAND_NAME } σε άλλη υπηρεσία."
+      ],
+      "Monitoring and advanced defense against attacks.": [
+        "Παρακολούθηση και προηγμένη άμυνα έναντι επιθέσεων."
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Μέσω της πρόσβασης έκτακτης ανάγκης, καθορίστε τι θα απογίνουν τα δεδομένα σας σε περίπτωση που σας συμβεί κάτι και επιλέξτε έμπιστα άτομα που θα μπορούν να έχουν ασφαλή πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }, όταν εσείς δεν θα είστε σε θέση να το κάνετε."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "description": {
@@ -4207,6 +4267,9 @@
     "Domain label": {
       "Verified": [
         "Επιβεβαιωμένο"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS διαχειρίζεται από το ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -5708,6 +5771,18 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Η έγκριση του διαχειριστή έληξε πριν οριστεί ο νέος κωδικός πρόσβασης"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
       ]
     },
     "error": {
@@ -6741,6 +6816,18 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
+      ],
+      "Actions": [
+        "Ενέργειες"
+      ],
+      "Assigned to": [
+        "Ανατέθηκε στον"
+      ],
+      "Permissions": [
+        "Δικαιώματα"
+      ],
+      "Role": [
+        "Ρόλος"
       ]
     },
     "Header for addresses table": {
@@ -8762,7 +8849,7 @@
         "Δεν υπάρχουν ενεργοποιημένες χώρες"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No gateways": [
         "Δεν υπάρχουν πύλες"
@@ -10318,6 +10405,108 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "${ areas } page access": [
+        "Πρόσβαση στη σελίδα ${ areas }",
+        "Πρόσβαση στις σελίδες ${ areas }"
+      ],
+      "${ changes } permission": [
+        "${ changes } άδεια",
+        "${ changes } άδειες"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } άδεια",
+        "${ changes }/${ total } άδειες"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } ομάδα επιλέχθηκε",
+        "${ groupCount } ομάδες επιλέχθηκαν"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } και ${ userPart } επιλέχθηκε",
+        "${ groupPart } και ${ userPart } επιλέχθηκαν"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } χρήστης επιλέχθηκε",
+        "${ userCount } χρήστες επιλέχθηκαν"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ενεργοποιήστε το ${ PROTON_SENTINEL_NAME } για να ξεκινήσετε την παρακολούθηση τοποθεσιών, παρόχου διαδικτύου και ύποπτης δραστηριότητας."
+      ],
+      "All users selected": [
+        "Επιλέχθηκαν όλοι οι χρήστες"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Ένας ρόλος διαχειριστή είναι μια ομάδα δικαιωμάτων διαχείρισης που μπορείτε να αναθέσετε στα μέλη του οργανισμού σας."
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Μεταξύ ${ GATEWAY_NAME_MIN } και ${ GATEWAY_NAME_MAX } χαρακτήρων"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Συνδέστε έναν προσαρμοσμένο τομέα ή χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME } για να προσθέσετε χρήστες"
+      ],
+      "Connect a custom domain to add users": [
+        "Συνδέστε έναν προσαρμοσμένο τομέα για να προσθέσετε χρήστες"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Συνδέστε έναν τομέα ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να προσθέσετε χρήστες."
+      ],
+      "Connect a domain to add users.": [
+        "Συνδέστε έναν τομέα για να προσθέσετε χρήστες."
+      ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Δεν υπάρχουν ακόμη εκδηλώσεις. Ενεργοποιήστε την παρακολούθηση λογαριασμού για να ξεκινήσετε τη φόρτωση εκδηλώσεων."
+      ],
+      "No users or groups selected": [
+        "Δεν υπάρχουν χρήστες ή ομάδες που έχουν επιλεγεί"
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Ανοίξτε τις ${ dnsSettingsLink } σας για να προσθέσετε τις εγγραφές"
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Διαβάστε πού και πώς να ενημερώσετε τα DNS του ${ providerName } ${ guideLink }."
+      ],
+      "Start monitoring the dark web": [
+        "Ξεκινήστε την παρακολούθηση του dark web"
+      ],
+      "Starts with a letter": [
+        "Ξεκινά με γράμμα"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
+      ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
+      ],
+      "This role can't be edited": [
+        "Αυτός ο ρόλος δεν μπορεί να επεξεργαστεί"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Για να δημιουργήσετε την πρώτη σας ομάδα χρηστών, μεταβείτε στο ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Η έγκριση από τον διαχειριστή σας έληξε προτού ορίσετε νέο κωδικό πρόσβασης. Ξεκινήστε από την αρχή και ζητήστε από τον διαχειριστή σας να εγκρίνει ξανά την επαναφορά του κωδικού πρόσβασής σας."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Το πρόγραμμά σας δε συμπεριλαμβάνει το ${ DARK_WEB_MONITORING_NAME }. Ζητήστε από τον διαχειριστή σας να κάνει αναβάθμιση."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ]
     },
     "info": {
@@ -11577,6 +11766,18 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "All users": [
+        "Όλοι οι χρήστες"
+      ],
+      "Dedicated servers": [
+        "Αποκλειστικοί διακομιστές"
+      ],
+      "Specific users": [
+        "Συγκεκριμένοι χρήστες"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ]
     },
     "label": {
@@ -12444,6 +12645,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Η δωρεάν δοκιμή σας έληξε. Η πρόσβαση στον λογαριασμό σας θα απενεργοποιηθεί σύντομα. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Δεν έχετε τομέα; Διεκδικήστε έναν υποτομέα στο ${ apex } (π.χ. yourcompany.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -14954,6 +15158,75 @@
       ],
       "Setup incomplete": [
         "Η ρύθμιση δεν είναι ολοκληρωμένη"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Άδειες πολιτικής του ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Έλεγχος πρόσβασης"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Παρακολούθηση δραστηριότητας - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Παρακολούθηση δραστηριότητας - Πύλες ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Παρακολούθηση δραστηριότητας - Λογαριασμός"
+      ],
+      "Admin roles": [
+        "Ρόλοι διαχειριστών"
+      ],
+      "Customization": [
+        "Προσαρμογή"
+      ],
+      "Data retention": [
+        "Διατήρηση δεδομένων"
+      ],
+      "Domain names": [
+        "Ονόματα τομέων"
+      ],
+      "Gateways": [
+        "Πύλες"
+      ],
+      "Groups": [
+        "Ομάδες"
+      ],
+      "Organization key": [
+        "Κλειδί οργανισμού"
+      ],
+      "Password generation rule": [
+        "Κανόνας δημιουργίας κωδικών πρόσβασης"
+      ],
+      "Pause list": [
+        "Παύση λίστας"
+      ],
+      "Reports": [
+        "Αναφορές"
+      ],
+      "SAML configuration": [
+        "Διαμόρφωση SAML"
+      ],
+      "SCIM configuration": [
+        "Διαμόρφωση SCIM"
+      ],
+      "Security policies": [
+        "Πολιτικές ασφαλείας"
+      ],
+      "Service accounts": [
+        "Λογαριασμοί υπηρεσίας"
+      ],
+      "Shared servers": [
+        "Κοινόχρηστοι διακομιστές"
+      ],
+      "User keys": [
+        "Κλειδιά χρήστη"
+      ],
+      "Users": [
+        "Χρήστες"
+      ],
+      "Vault ownership": [
+        "Ιδιοκτησία κρύπτης"
       ]
     },
     "Placeholder": {
@@ -15118,6 +15391,9 @@
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
       ]
     },
     "placeholder": {
@@ -17418,6 +17694,17 @@
       ],
       "Verify ${ value }": [
         "Επαλήθευση ${ value }"
+      ],
+      "${ count } active session": [
+        "${ count } ενεργή συνεδρία",
+        "${ count } ενεργές συνεδρίες"
+      ],
+      "${ count } data breach": [
+        "${ count } παραβίαση δεδομένων",
+        "${ count } παραβιάσεις δεδομένων"
+      ],
+      "Last event ${ date }": [
+        "Τελευταία εκδήλωση στις ${ date }"
       ]
     },
     "Storage": {
@@ -18258,6 +18545,9 @@
       ],
       "You will receive your username via SMS within a minute if you entered a valid recovery phone number.": [
         "Θα λάβετε το όνομα χρήστη σας μέσω SMS μέσα σε ένα λεπτό εάν εισαγάγατε έναν έγκυρο αριθμό τηλεφώνου ανάκτησης."
+      ],
+      "${ roleName } created": [
+        "${ roleName } δημιουργήθηκε"
       ]
     },
     "Success message": {
@@ -19995,6 +20285,39 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Account monitor and security logs": [
+        "Παρακολούθηση λογαριασμού και αρχεία καταγραφής ασφαλείας"
+      ],
+      "Add new servers": [
+        "Προσθήκη νέων διακομιστών"
+      ],
+      "Admin roles": [
+        "Ρόλοι διαχειριστών"
+      ],
+      "Approval expired": [
+        "Η έγκριση έληξε"
+      ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
+      ],
+      "Make a plan for your digital legacy": [
+        "Κάντε ένα σχέδιο για την ψηφιακή σας κληρονομιά"
+      ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
+      ],
+      "Started at": [
+        "Ξεκίνησε στις"
+      ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
       ]
     },
     "Title for payment methods table": {
@@ -20294,6 +20617,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ενεργοποιήστε τα λεπτομερή συμβάντα για να δείτε τη διεύθυνση IP"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Διεύθυνση IP προέλευσης, κατά προσέγγιση τοποθεσία και πάροχος υπηρεσιών διαδικτύου (ISP)"
       ]
     },
     "tooltip": {
@@ -21166,11 +21495,70 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Απενεργοποιήστε την κατάσταση proxy για αυτές τις εγγραφές, επιλέγοντας \"Μόνο DNS\" (γκρι σύννεφο), ώστε οι εγγραφές DKIM να λειτουργούν με το ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Μετά την επιτυχή επαλήθευση, μην καταργήσετε αυτήν την εγγραφή TXT, διότι απαιτείται για να επιβεβαιώσετε ότι συνεχίζετε να είστε ο ιδιοκτήτης του τομέα."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Αυτός ο υποτομέας παρέχεται από την ${ BRAND_NAME } και οι εγγραφές DNS του διαχειρίζονται για εσάς."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "εκχώρηση"
+      ],
+      "can approve password reset": [
+        "μπορεί να εγκρίνει την επαναφορά κωδικού πρόσβασης"
+      ],
+      "create": [
+        "δημιουργία"
+      ],
+      "delete": [
+        "διαγραφή"
+      ],
+      "enable or disable accounts": [
+        "ενεργοποίηση ή απενεργοποίηση λογαριασμών"
+      ],
+      "export": [
+        "εξαγωγή"
+      ],
+      "impersonation": [
+        "μίμηση"
+      ],
+      "read": [
+        "ανάγνωση"
+      ],
+      "update": [
+        "ενημέρωση"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Ηλεκτρονικό Ταχυδρομείο"
+      ],
+      "Monitoring": [
+        "Παρακολούθηση"
+      ],
+      "Organization settings": [
+        "Ρυθμίσεις οργανισμού"
+      ],
+      "Other": [
+        "Άλλο"
+      ],
+      "User management": [
+        "Διαχείριση χρηστών"
       ]
     }
   }

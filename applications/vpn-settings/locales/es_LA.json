@@ -293,6 +293,9 @@
       ],
       "Writing assistant": [
         "Asistente de escritura"
+      ],
+      "Admin permissions": [
+        "Permisos de admin"
       ]
     },
     "Accounts": {
@@ -1749,6 +1752,33 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Actions": [
+        "Acciones"
+      ],
+      "Connect your domain": [
+        "Conectar su dominio"
+      ],
+      "Create subdomain": [
+        "Crear subdominio"
+      ],
+      "Duplicate": [
+        "Duplicar"
+      ],
+      "Search users": [
+        "Buscar usuarios"
+      ],
+      "Select all": [
+        "Seleccionar todo"
+      ],
+      "Set up a domain": [
+        "Configurar un dominio"
+      ],
+      "Skip": [
+        "Omitir"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar un subdominio de ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3872,6 +3902,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Tome en cuenta que si elimina este dominio ${ domainName }, todas las direcciones asociadas serán desactivadas."
+      ],
+      "Delete subdomain?": [
+        "¿Eliminar subdominio?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Puede tomar algo de tiempo antes de que pueda reclamar este subdominio."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Tome en cuenta que si elimina este subdominio ${ domainName }, todas las direcciones asociadas serán desactivadas."
       ]
     },
     "Delete group prompt": {
@@ -4145,6 +4184,12 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Su cuenta gratuita de ${ MAIL_APP_NAME } incluye almacenamiento limitado, así que solo importaremos sus correos electrónicos de Gmail más recientes."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte un dominio de su propiedad, o reclame un subdominio de ${ BRAND_NAME } para activar su organización en seguida."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo de su equipo lo usarán, como usted@sudominio.com"
       ]
     },
     "description": {
@@ -4222,6 +4267,9 @@
     "Domain label": {
       "Verified": [
         "Verificado"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gestionado por ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -5726,6 +5774,15 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles actualmente. Intente de nuevo más tarde o conecte un dominio de su propiedad."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elija otro diferente."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números y guiones."
       ]
     },
     "error": {
@@ -6762,6 +6819,18 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "Actions": [
+        "Acciones"
+      ],
+      "Assigned to": [
+        "Asignado a"
+      ],
+      "Permissions": [
+        "Permisos"
+      ],
+      "Role": [
+        "Rol"
       ]
     },
     "Header for addresses table": {
@@ -10366,6 +10435,81 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ areas } page access": [
+        "${ areas } acceso de página",
+        "${ areas } accesos de página"
+      ],
+      "${ changes } permission": [
+        "${ changes } permiso",
+        "${ changes } permisos"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permiso",
+        "${ changes }/${ total } permisos"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupo seleccionado",
+        "${ groupCount } grupos seleccionados"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } y ${ userPart } seleccionados",
+        "${ groupPart } y ${ userPart } seleccionados"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es suyo. Úselo para crear direcciones del equipo. Puede conectar su propio dominio después cuando esté listo."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } usuario seleccionado",
+        "${ userCount } usuarios seleccionados"
+      ],
+      "All users selected": [
+        "Todos los usuarios seleccionados"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rol de administrador es un grupo de permisos de administración que puede asignar a los miembros de su organización."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conecte un dominio personalizado o use un subdominio de ${ BRAND_NAME } para añadir usuarios"
+      ],
+      "Connect a custom domain to add users": [
+        "Conecte un dominio personalizado para añadir usuarios"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Conecte un dominio o reclame un subdominio de ${ BRAND_NAME } para añadir usuarios."
+      ],
+      "Connect a domain to add users.": [
+        "Conecte un dominio para añadir usuarios."
+      ],
+      "No users or groups selected": [
+        "No se seleccionaron usuarios o grupos"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de la creación."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar después."
+      ],
+      "This role can't be edited": [
+        "No se puede editar este rol"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Para crear su primer grupo de usuarios, vaya a ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use solo letras, números y guiones."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puede añadir un dominio o subdominio después en Ajustes."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debe controlar los ajustes de DNS de este dominio para verificar la propiedad."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Sus direcciones de correo terminarán en @subdominio.${ apex }. Ingrese un nombre único para su organización a continuación."
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo de su equipo terminarán en:"
       ]
     },
     "info": {
@@ -11628,6 +11772,15 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "All users": [
+        "Todos los usuarios"
+      ],
+      "Specific users": [
+        "Usuarios específicos"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ]
     },
     "label": {
@@ -12495,6 +12648,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "La prueba gratuita ha terminado. El acceso a la cuenta pronto será desactivado. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "¿No tiene un dominio? Reclame un subdominio en ${ apex } (p. ej., suempresa.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -15005,6 +15161,75 @@
       ],
       "Setup incomplete": [
         "La configuración está incompleta."
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Políticas de permisos de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Control de acceso"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor de actividad - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor de actividad - Puertas de enlace de ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor de actividad - Cuenta"
+      ],
+      "Admin roles": [
+        "Roles de administrador"
+      ],
+      "Customization": [
+        "Personalización"
+      ],
+      "Data retention": [
+        "Conservación de datos"
+      ],
+      "Domain names": [
+        "Nombres de dominio"
+      ],
+      "Gateways": [
+        "Puertas de enlace"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
+      "Organization key": [
+        "Clave de la organización"
+      ],
+      "Password generation rule": [
+        "Regla de generación de contraseñas"
+      ],
+      "Pause list": [
+        "Lista de pausa"
+      ],
+      "Reports": [
+        "Reportes"
+      ],
+      "SAML configuration": [
+        "Configuración SAML"
+      ],
+      "SCIM configuration": [
+        "Configuración SCIM"
+      ],
+      "Security policies": [
+        "Políticas de seguridad"
+      ],
+      "Service accounts": [
+        "Cuentas de servicio"
+      ],
+      "Shared servers": [
+        "Servidores compartidos"
+      ],
+      "User keys": [
+        "Claves de usuario"
+      ],
+      "Users": [
+        "Usuarios"
+      ],
+      "Vault ownership": [
+        "Propiedad de la bóveda"
       ]
     },
     "Placeholder": {
@@ -15169,6 +15394,9 @@
       ],
       "ZIP code": [
         "Código ZIP"
+      ],
+      "your-organization": [
+        "su-organización"
       ]
     },
     "placeholder": {
@@ -18320,6 +18548,9 @@
       ],
       "You will receive your username via SMS within a minute if you entered a valid recovery phone number.": [
         "Recibirá su nombre de usuario por SMS en un minuto si ha ingresado un número de teléfono de recuperación válido."
+      ],
+      "${ roleName } created": [
+        "${ roleName } creado"
       ]
     },
     "Success message": {
@@ -20072,6 +20303,24 @@
       ],
       "Your subscriptions": [
         "Sus suscripciones"
+      ],
+      "Admin roles": [
+        "Roles de administrador"
+      ],
+      "Confirm your subdomain": [
+        "Confirme su subdominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Cree su subdominio de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tiene un dominio propio?"
+      ],
+      "Set up your email domain": [
+        "Configure su dominio de correo"
+      ],
+      "Your subdomain is ready": [
+        "Su subdominio está listo"
       ]
     },
     "Title for payment methods table": {
@@ -21249,11 +21498,70 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Su prueba finalizará el ${ textDate }. No se le cobrará si cancela antes del ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Desactive el estado de proxy de estos registros a Solo DNS (nube gris), para que los registros DKIM funcionen con ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Después de la verificación, no elimine este registro TXT ya que se necesita para confirmar que continúa siendo el propietario del dominio."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Este subdominio es proporcionado por ${ BRAND_NAME } y sus registros de DNS son gestionados por usted."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "asignar"
+      ],
+      "can approve password reset": [
+        "puede aprobar restablecimientos de contraseña"
+      ],
+      "create": [
+        "crear"
+      ],
+      "delete": [
+        "eliminar"
+      ],
+      "enable or disable accounts": [
+        "activar o desactivar cuentas"
+      ],
+      "export": [
+        "exportar"
+      ],
+      "impersonation": [
+        "suplantación"
+      ],
+      "read": [
+        "leer"
+      ],
+      "update": [
+        "actualizar"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Correo"
+      ],
+      "Monitoring": [
+        "Monitoreo"
+      ],
+      "Organization settings": [
+        "Ajustes de la organización"
+      ],
+      "Other": [
+        "Otro"
+      ],
+      "User management": [
+        "Gestión del usuario"
       ]
     }
   }

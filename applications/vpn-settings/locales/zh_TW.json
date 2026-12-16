@@ -1321,6 +1321,21 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Actions": [
+        "動作"
+      ],
+      "Duplicate": [
+        "再製"
+      ],
+      "Search users": [
+        "搜尋使用者"
+      ],
+      "Select all": [
+        "全選"
+      ],
+      "Skip": [
+        "略過"
       ]
     },
     "action": {
@@ -5815,6 +5830,12 @@
       ],
       "Username": [
         "使用者名稱"
+      ],
+      "Actions": [
+        "動作"
+      ],
+      "Permissions": [
+        "權限"
       ]
     },
     "Header for addresses table": {
@@ -8814,6 +8835,9 @@
       ],
       "Zoom meeting": [
         "Zoom 會議"
+      ],
+      "All users selected": [
+        "已選取所有使用者"
       ]
     },
     "info": {
@@ -9959,6 +9983,12 @@
       ],
       "ZIP code": [
         "郵遞區號"
+      ],
+      "All users": [
+        "所有用者"
+      ],
+      "Specific users": [
+        "指定使用者"
       ]
     },
     "label": {
@@ -15846,6 +15876,9 @@
       ],
       "You will receive your username via SMS within a minute if you entered a valid recovery phone number.": [
         "若您輸入的復原電話號碼正確，使用者名稱將會立即以SMS傳送給您 。"
+      ],
+      "${ roleName } created": [
+        "${ roleName } 已創建"
       ]
     },
     "Success message": {

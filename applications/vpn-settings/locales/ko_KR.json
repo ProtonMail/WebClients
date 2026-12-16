@@ -1647,6 +1647,21 @@
       ],
       "Zoom out": [
         "축소"
+      ],
+      "Actions": [
+        "작업"
+      ],
+      "Duplicate": [
+        "복제"
+      ],
+      "Search users": [
+        "사용자 검색"
+      ],
+      "Select all": [
+        "전체 선택"
+      ],
+      "Skip": [
+        "건너뛰기"
       ]
     },
     "action": {
@@ -6409,6 +6424,12 @@
       ],
       "Username": [
         "사용자 이름"
+      ],
+      "Actions": [
+        "동작"
+      ],
+      "Permissions": [
+        "권한"
       ]
     },
     "Header for addresses table": {
@@ -10952,6 +10973,9 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "All users": [
+        "모든 사용자"
       ]
     },
     "label": {
@@ -14079,6 +14103,9 @@
       ],
       "Setup incomplete": [
         "설치가 완료되지 않음"
+      ],
+      "Groups": [
+        "그룹"
       ]
     },
     "Placeholder": {
@@ -19985,6 +20012,11 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "인증을 성공하면, TXT 레코드를 삭제하지 마십시오. 등록된 도메인을 계속 소유하고 있는지에 대한 확인이 필요합니다."
+      ]
+    },
+    "Permission section": {
+      "Other": [
+        "기타"
       ]
     }
   }

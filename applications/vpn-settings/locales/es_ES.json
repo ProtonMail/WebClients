@@ -284,6 +284,18 @@
       ],
       "Writing assistant": [
         "Asistente de escritura"
+      ],
+      "Admin permissions": [
+        "Permisos de administrador"
+      ],
+      "Connected apps": [
+        "Aplicaciones conectadas"
+      ],
+      "Digital legacy": [
+        "Legado digital"
+      ],
+      "Trusted contacts": [
+        "Contactos de confianza"
       ]
     },
     "Accounts": {
@@ -1734,6 +1746,24 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Actions": [
+        "Acciones"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Activar ${ PROTON_SENTINEL_NAME }"
+      ],
+      "Duplicate": [
+        "Duplicar"
+      ],
+      "Select all": [
+        "Seleccionar todo"
+      ],
+      "Set up emergency access": [
+        "Configurar el acceso de emergencia"
+      ],
+      "Skip": [
+        "Omitir"
       ]
     },
     "action": {
@@ -1749,6 +1779,9 @@
     "Action for user session": {
       "Revoke": [
         "Revocar"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revocar sesión de ${ appName }"
       ]
     },
     "Action subscription": {
@@ -4090,6 +4123,36 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Tu cuenta gratuita de ${ MAIL_APP_NAME } tiene almacenamiento limitado, así que solo se importan tus correos electrónicos de Gmail más recientes."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Agregar enlaces de videoconferencia a ${ CALENDAR_APP_NAME } eventos"
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Conecta tu cuenta ${ BRAND_NAME } a otro servicio."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Controla qué credenciales se pueden usar para acceder a tu cuenta."
+      ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitorización y defensa avanzada contra ataques"
+      ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Protege el acceso a tu cuenta y recibe alertas sobre actividades sospechosas"
+      ],
+      "Review where and how your account has been used.": [
+        "Revisa dónde y cómo se ha utilizado tu cuenta."
+      ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Compartir registros de errores con ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Compartir datos de rendimiento y estadísticas de uso con ${ BRAND_NAME }"
+      ],
+      "Where you're signed in": [
+        "Donde has iniciado sesión"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Con acceso de emergencia, decide qué sucede con tus datos si te ocurre algo y elige contactos de confianza que puedan acceder de manera segura a tu cuenta ${ BRAND_NAME } cuando no puedas."
       ]
     },
     "description": {
@@ -5668,6 +5731,9 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "La aprobación del administrador caducó antes de que establecieras la nueva contraseña."
       ]
     },
     "error": {
@@ -6376,6 +6442,9 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "Tu llave de autenticación de dos factores está lista."
+      ],
+      "Use a physical U2F or FIDO2 key": [
+        "Utiliza una clave física U2F o FIDO2."
       ]
     },
     "fido2: Label": {
@@ -6695,6 +6764,24 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "Actions": [
+        "Acciones"
+      ],
+      "Assigned to": [
+        "Asignado a"
+      ],
+      "Device and app": [
+        "Dispositivo y aplicación"
+      ],
+      "IP, location and ISP": [
+        "Dirección IP, ubicación y proveedor de servicios de Internet (ISP)."
+      ],
+      "Permissions": [
+        "Permisos"
+      ],
+      "Role": [
+        "Rol"
       ]
     },
     "Header for addresses table": {
@@ -8260,7 +8347,7 @@
         "Error el obtener los registros."
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos de 50 GB cada uno"
+        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos y 50 GB por archivo"
       ],
       "Fill in user details": [
         "Rellena los datos del usuario."
@@ -10244,6 +10331,57 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ areas } page access": [
+        "${ areas } acceso a la página",
+        "${ areas } acceso a la página"
+      ],
+      "${ changes } permission": [
+        "${ changes } permiso",
+        "${ changes } permisos"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permiso",
+        "${ changes }/${ total } permisos"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Activa ${ PROTON_SENTINEL_NAME } para comenzar a rastrear ubicaciones, proveedores de internet y actividades sospechosas."
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rol de administrador es un grupo de permisos de administrador que puedes asignar a los miembros de tu organización."
+      ],
+      "Enter a time-based one-time password from an app": [
+        "Introduce una contraseña de un solo uso basada en el tiempo desde una aplicación."
+      ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Todavía no hay eventos. Activa el monitor de cuenta para empezar a cargar eventos."
+      ],
+      "Not recorded": [
+        "No grabado"
+      ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Las sesiones caducan tras 60 días de inactividad."
+      ],
+      "Start monitoring the dark web": [
+        "Comienza a monitorear la web oscura."
+      ],
+      "This role can't be edited": [
+        "Este rol no puede ser editado"
+      ],
+      "This will permanently delete your account and all of its data.": [
+        "Esto eliminará permanentemente tu cuenta y todos sus datos."
+      ],
+      "You will not be able to reactivate this account.": [
+        "No podrás reactivar esta cuenta."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "La aprobación de tu administrador caducó antes de que establecieras una nueva contraseña. Vuelve a empezar y pídele a tu administrador que apruebe de nuevo el restablecimiento de contraseña."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Tu plan no incluye ${ DARK_WEB_MONITORING_NAME }. Pídele a tu administrador que actualice la aplicación."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "Tu sesión permanecerá activa hasta que cierres sesión o cambies tu contraseña."
       ]
     },
     "info": {
@@ -11955,6 +12093,12 @@
       ],
       "Enable detailed events": [
         "Activar los eventos detallados"
+      ],
+      "Records the IP addresses for each event": [
+        "Registra las direcciones IP para cada evento."
+      ],
+      "Tracks all authentication attempts": [
+        "Registra todos los intentos de autenticación"
       ]
     },
     "lumo_2026: feature": {
@@ -14865,6 +15009,75 @@
       ],
       "Setup incomplete": [
         "La configuración está incompleta."
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } políticas de permisos"
+      ],
+      "Access control": [
+        "Control de acceso"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor de actividad - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor de actividad - ${ VPN_SHORT_APP_NAME } Puertas de enlace"
+      ],
+      "Activity monitor - Account": [
+        "Monitor de actividad - Cuenta"
+      ],
+      "Admin roles": [
+        "Roles de Administrador"
+      ],
+      "Customization": [
+        "Personalizacion"
+      ],
+      "Data retention": [
+        "Retención de datos"
+      ],
+      "Domain names": [
+        "Nombres de dominio"
+      ],
+      "Gateways": [
+        "Puertas de enlace"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
+      "Organization key": [
+        "Clave de la organización"
+      ],
+      "Password generation rule": [
+        "Reglas del generador de contraseñas"
+      ],
+      "Pause list": [
+        "Pausar lista"
+      ],
+      "Reports": [
+        "Reportes"
+      ],
+      "SAML configuration": [
+        "Configuración SAML"
+      ],
+      "SCIM configuration": [
+        "Configuración de SCIM"
+      ],
+      "Security policies": [
+        "Políticas de seguridad"
+      ],
+      "Service accounts": [
+        "Cuentas de servicios"
+      ],
+      "Shared servers": [
+        "Servidores compartidos"
+      ],
+      "User keys": [
+        "Claves de usuario"
+      ],
+      "Users": [
+        "Usuarios"
+      ],
+      "Vault ownership": [
+        "Propiedad de la bóveda"
       ]
     },
     "Placeholder": {
@@ -17322,6 +17535,26 @@
       ],
       "Verify ${ value }": [
         "Verificar ${ value }"
+      ],
+      "${ count } active session": [
+        "${ count } sesión activa",
+        "${ count } sesiones activas"
+      ],
+      "${ count } data breach": [
+        "${ count } filtración de datos",
+        "${ count } filtraciones de datos"
+      ],
+      "Activate": [
+        "Activar"
+      ],
+      "Enable": [
+        "Activar"
+      ],
+      "Last event ${ date }": [
+        "Último evento ${ date }"
+      ],
+      "No events yet": [
+        "Aún no hay eventos"
       ]
     },
     "Storage": {
@@ -19884,6 +20117,33 @@
       ],
       "Your subscriptions": [
         "Tus suscripciones"
+      ],
+      "Account monitor and security logs": [
+        "Monitor de cuentas y registros de seguridad"
+      ],
+      "Admin roles": [
+        "Roles de Administrador"
+      ],
+      "Approval expired": [
+        "Aprobación expirada"
+      ],
+      "Data and privacy": [
+        "Protección de datos"
+      ],
+      "Make a plan for your digital legacy": [
+        "Elabora un plan para tu legado digital."
+      ],
+      "Restrict sign-in": [
+        "Restringir el inicio de sesión"
+      ],
+      "Started at": [
+        "Comenzó a"
+      ],
+      "Threat protection": [
+        "Protección frente amenazas"
+      ],
+      "Your sessions": [
+        "Tus sesiones"
       ]
     },
     "Title for payment methods table": {
@@ -20180,6 +20440,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
+      ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Activa ${ PROTON_SENTINEL_NAME } para ver esta información."
+      ],
+      "Enable detailed events to see the IP address": [
+        "Activa los eventos detallados para ver las direcciones IP."
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Dirección IP de origen, ubicación aproximada y proveedor de servicios de Internet (ISP)."
       ]
     },
     "tooltip": {
@@ -21057,6 +21326,52 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Después de la verificación, no elimines este registro TXT porque se necesita para confirmar que continúas siendo el propietario del dominio."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "asignar"
+      ],
+      "can approve password reset": [
+        "puede aprobar restablecimiento de contraseña"
+      ],
+      "create": [
+        "crear"
+      ],
+      "delete": [
+        "eliminar"
+      ],
+      "enable or disable accounts": [
+        "habilitar o deshabilitar cuentas"
+      ],
+      "export": [
+        "exportar"
+      ],
+      "impersonation": [
+        "suplantación"
+      ],
+      "read": [
+        "leer"
+      ],
+      "update": [
+        "actualizar"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Correo"
+      ],
+      "Monitoring": [
+        "Monitoreo"
+      ],
+      "Organization settings": [
+        "Ajustes Organizaciones"
+      ],
+      "Other": [
+        "Otro"
+      ],
+      "User management": [
+        "Gestión de usuarios"
       ]
     }
   }

@@ -1737,6 +1737,21 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Actions": [
+        "Дзеянні"
+      ],
+      "Duplicate": [
+        "Дубліраваць"
+      ],
+      "Search users": [
+        "Пошук карыстальнікаў"
+      ],
+      "Select all": [
+        "Выбраць усе"
+      ],
+      "Skip": [
+        "Прапусціць"
       ]
     },
     "action": {
@@ -6683,6 +6698,18 @@
       ],
       "Username": [
         "Імя карыстальніка"
+      ],
+      "Actions": [
+        "Дзеянні"
+      ],
+      "Assigned to": [
+        "Прызначаны для"
+      ],
+      "Permissions": [
+        "Дазволы"
+      ],
+      "Role": [
+        "Роля"
       ]
     },
     "Header for addresses table": {
@@ -10198,6 +10225,9 @@
       ],
       "Zoom meeting": [
         "сустрэчу па Zoom"
+      ],
+      "Reading connections…": [
+        "Чытанне падключэння..."
       ]
     },
     "info": {
@@ -11469,6 +11499,12 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "All users": [
+        "Усе карыстальнікі"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ]
     },
     "label": {
@@ -14901,6 +14937,42 @@
       ],
       "Setup incomplete": [
         "Наладжванне не завершана"
+      ],
+      "Access control": [
+        "Кантроль доступу"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
+      ],
+      "Customization": [
+        "Персаналізацыя"
+      ],
+      "Data retention": [
+        "Захоўванне даных"
+      ],
+      "Domain names": [
+        "Даменныя імёны"
+      ],
+      "Gateways": [
+        "Шлюзы"
+      ],
+      "Groups": [
+        "Групы"
+      ],
+      "Pause list": [
+        "Спіс прыпыненых"
+      ],
+      "Reports": [
+        "Справаздачы"
+      ],
+      "Shared servers": [
+        "Абагуленыя серверы"
+      ],
+      "User keys": [
+        "Ключы карыстальніка"
+      ],
+      "Users": [
+        "Карыстальнікі"
       ]
     },
     "Placeholder": {
@@ -15187,6 +15259,9 @@
       ],
       "Yahoo": [
         "Yahoo"
+      ],
+      "Unknown": [
+        "Невядомы"
       ]
     },
     "Recovery Email": {
@@ -20063,6 +20138,9 @@
       ],
       "Your subscriptions": [
         "Вашы падпіскі"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
       ]
     },
     "Title for payment methods table": {
@@ -21233,6 +21311,40 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Пасля паспяховага спраўджання не выдаляйце гэты запіс TXT, бо ён неабходны для пацвярджэння таго, што вы з'яўляецеся ўладальнікам дамена."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "прызначыць"
+      ],
+      "create": [
+        "стварыць"
+      ],
+      "delete": [
+        "выдаліць"
+      ],
+      "export": [
+        "экспартаваць"
+      ],
+      "read": [
+        "прачытаць"
+      ],
+      "update": [
+        "абнавіць"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Пошта"
+      ],
+      "Monitoring": [
+        "Назіранне"
+      ],
+      "Organization settings": [
+        "Налады арганізацыі"
+      ],
+      "Other": [
+        "Іншыя"
       ]
     }
   }
