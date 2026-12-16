@@ -13,7 +13,7 @@ import useLoading from '@proton/hooks/useLoading';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
-import { ApiUsageModelStats } from './ApiUsageModelStats';
+import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
 import { formatTokenCount } from './apiKeysHelpers';
 import {
     type ApiMemberUsage,
@@ -123,13 +123,7 @@ const MemberUsageCard = ({ member, apiAccess }: { member: ApiMemberUsage; apiAcc
                     </Button>
                 </div>
             </header>
-            {isExpanded && (
-                <div className="api-usage-models-grid gap-2.5 mt-4">
-                    {member.models.map((usage) => (
-                        <ApiUsageModelStats key={usage.model} usage={usage} />
-                    ))}
-                </div>
-            )}
+            {isExpanded && <ApiUsageModelStatsGrid models={member.models} className="p-4" />}
         </article>
     );
 };

@@ -8,7 +8,6 @@ import type { FillColor } from '@proton/charts/palette';
 import { type UsageSource, getUsageSourceLabel } from './apiUsage';
 
 type TokenSeriesKey =
-    | 'apiInputTokens'
     | 'apiUncachedInputTokens'
     | 'apiCachedInputTokens'
     | 'apiOutputTokens'
@@ -20,30 +19,13 @@ export type TokenSeriesDay = Partial<Record<TokenSeriesKey, number>>;
 
 export type TokenSeries = {
     key: TokenSeriesKey;
-    source?: UsageSource;
+    source: UsageSource;
     fill: FillColor;
     /** Output is drawn in the lighter shade of its source's colour, input in the full one. */
     light: boolean;
     hatched: boolean;
     getLabel: () => string;
 };
-
-export const KEY_TOKEN_SERIES: TokenSeries[] = [
-    {
-        key: 'apiInputTokens',
-        fill: 'primary',
-        light: false,
-        hatched: false,
-        getLabel: () => c('collider_2025: Label').t`API input`,
-    },
-    {
-        key: 'apiOutputTokens',
-        fill: 'primary',
-        light: true,
-        hatched: false,
-        getLabel: () => c('collider_2025: Label').t`API output`,
-    },
-];
 
 const getSourceTokenSeries = (source: UsageSource, fill: FillColor): TokenSeries[] => [
     {
@@ -98,8 +80,8 @@ export const getSwatchClassName = (hatched: boolean) =>
 export const ApiTokenUsageLegend = ({ series }: { series: TokenSeries[] }) => (
     <div className="api-usage-chart-legend flex flex-wrap justify-end gap-3 lumo-color-glyph-mid">
         {groupTokenSeriesBySource(series).map(({ source, series: sourceSeries }) => (
-            <span key={source ?? 'key'} className="inline-flex flex-wrap items-center gap-3">
-                {source && <strong className="lumo-color-glyph">{getUsageSourceLabel(source)}</strong>}
+            <span key={source} className="inline-flex flex-wrap items-center gap-3">
+                <strong className="lumo-color-glyph">{getUsageSourceLabel(source)}</strong>
                 {sourceSeries.map(({ key, fill, light, hatched, getLabel }) => (
                     <span
                         key={key}

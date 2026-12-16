@@ -19,8 +19,11 @@ im.$media-expressions: $media-expressions;
 
 // ── Key list ──────────────────────────────────────────────────────────────────
 
+$key-card-radius: var(--lumo-radius-16);
+$key-card-inner-radius: calc(#{$key-card-radius} - var(--border-width-1));
+
 .api-keys-card-wrap {
-	border-radius: rem(10);
+	border-radius: $key-card-radius;
 	transition:
 		border-color var(--lumo-duration-150) var(--lumo-easing-standard),
 		box-shadow var(--lumo-duration-150) var(--lumo-easing-standard);
@@ -35,7 +38,7 @@ im.$media-expressions: $media-expressions;
 	gap: rem(14);
 	padding-block: rem(14);
 	border: none;
-	border-radius: rem(10);
+	border-radius: $key-card-inner-radius;
 	background-color: transparent;
 	cursor: pointer;
 	transition: background-color var(--lumo-duration-150) var(--lumo-easing-standard);
@@ -57,7 +60,7 @@ im.$media-expressions: $media-expressions;
 	}
 
 	&--open {
-		border-radius: rem(10) rem(10) 0 0;
+		border-radius: $key-card-inner-radius $key-card-inner-radius 0 0;
 	}
 }
 
@@ -70,7 +73,7 @@ im.$media-expressions: $media-expressions;
 }
 
 .api-keys-card-expanded-shell {
-	border-radius: 0 0 var(--lumo-radius-8) var(--lumo-radius-8);
+	border-radius: 0 0 $key-card-inner-radius $key-card-inner-radius;
 }
 
 .api-keys-card-icon {
@@ -270,7 +273,7 @@ im.$media-expressions: $media-expressions;
 
 .api-keys-skeleton-item {
 	block-size: rem(60);
-	border-radius: rem(10);
+	border-radius: $key-card-radius;
 	background: linear-gradient(
 		90deg,
 		var(--lumo-control-fill-mid) 25%,

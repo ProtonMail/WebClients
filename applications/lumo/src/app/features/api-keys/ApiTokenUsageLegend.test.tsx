@@ -1,13 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 
 import { fillColorVariable } from '@proton/charts/palette';
 
-import {
-    ApiTokenUsageLegend,
-    KEY_TOKEN_SERIES,
-    USAGE_TOKEN_SERIES,
-    groupTokenSeriesBySource,
-} from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES, groupTokenSeriesBySource } from './ApiTokenUsageLegend';
 
 const describeSeries = (source: 'all' | 'api' | 'chat') =>
     USAGE_TOKEN_SERIES[source].map(({ key, fill, light, hatched, getLabel }) => [
@@ -51,10 +46,6 @@ describe('groupTokenSeriesBySource', () => {
             ['chat', ['chatUncachedInputTokens', 'chatCachedInputTokens', 'chatOutputTokens']],
         ]);
     });
-
-    it('keeps series without a source in one group without a source', () => {
-        expect(groupTokenSeriesBySource(KEY_TOKEN_SERIES)).toEqual([{ source: undefined, series: KEY_TOKEN_SERIES }]);
-    });
 });
 
 const swatchColors = (container: HTMLElement) =>
@@ -86,14 +77,5 @@ describe('ApiTokenUsageLegend', () => {
             warning,
             lighter(warning),
         ]);
-    });
-
-    it('lists the series of a key without a source name', () => {
-        const { container } = render(<ApiTokenUsageLegend series={KEY_TOKEN_SERIES} />);
-
-        expect(container.textContent).toBe('API inputAPI output');
-        expect(screen.getByText('API input')).toHaveClass('api-usage-swatch');
-        expect(container.querySelector('.api-usage-swatch--hatched')).toBeNull();
-        expect(swatchColors(container)).toEqual([fillColorVariable('primary'), lighter(fillColorVariable('primary'))]);
     });
 });

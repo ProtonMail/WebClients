@@ -21,6 +21,7 @@ import {
     getSourceUsageDays,
     getUsageRows,
     getUsageSourceLabel,
+    getUsageByModel,
     shouldShowChatUsage,
     sumUsage,
 } from './apiUsage';
@@ -34,6 +35,19 @@ const row = (overrides: Partial<UsageRow>): UsageRow => ({
     Calls: 0,
     CostMicros: 0,
     ...overrides,
+});
+
+describe('getUsageByModel', () => {
+    it('lists the priced models in price list order, then the others as they come', () => {
+        const usage = ['lumo-next', 'lumo-max', 'lumo-beta', 'lumo-lite'].map((Model) => row({ Model }));
+
+        expect(getUsageByModel(usage).map(({ model }) => model)).toEqual([
+            'lumo-lite',
+            'lumo-max',
+            'lumo-next',
+            'lumo-beta',
+        ]);
+    });
 });
 
 describe('getUsageRows', () => {
@@ -401,8 +415,8 @@ describe('getApiMemberUsage', () => {
 
         expect(alice.cost).toBe(3.5);
         expect(alice.models).toEqual([
-            { model: 'lumo-max', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 0, cost: 3 },
             { model: 'lumo-lite', uncachedInputTokens: 3, cachedInputTokens: 0, outputTokens: 0, cost: 0.5 },
+            { model: 'lumo-max', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 0, cost: 3 },
         ]);
     });
 
