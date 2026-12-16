@@ -593,6 +593,16 @@
 		text-align: start;
 	}
 
+	&__manifest {
+		background: rgb(109 74 255 / 0.08);
+		text-align: start;
+	}
+
+	&__manifest-downloads {
+		padding-inline-start: 1.25rem;
+		list-style-type: disc;
+	}
+
 	&__privacy {
 		justify-content: center;
 		text-align: start;

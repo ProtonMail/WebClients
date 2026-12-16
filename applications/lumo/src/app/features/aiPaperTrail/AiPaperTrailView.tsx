@@ -24,6 +24,7 @@ import { PaperTrailReportView } from './PaperTrailReportView';
 import { LandingStage } from './landing/LandingStage';
 import { LoadingStage } from './loading/LoadingStage';
 import { parsePaperTrailAnalysis } from './parsePaperTrailReport';
+import type { NormalizedExport } from './parsers';
 import type { PaperTrailReport } from './reportTypes';
 import { useStartPaperTrail } from './useStartPaperTrail';
 import { InstructionsStage } from './wizard/InstructionsStage';
@@ -58,8 +59,8 @@ export const AiPaperTrailView = () => {
     }, []);
 
     const handleGenerateReport = useCallback(
-        (file: File) => {
-            void start(file);
+        (exportData: NormalizedExport) => {
+            void start(exportData);
         },
         [start]
     );

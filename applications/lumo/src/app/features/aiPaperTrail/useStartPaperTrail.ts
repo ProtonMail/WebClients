@@ -14,22 +14,22 @@ import type { Attachment, ConversationId } from '../../types';
 import { shouldPersistPaperTrailLocally } from '../../util/paperTrailLocalSavePreference';
 import { addRecentPaperTrailFile } from '../../util/paperTrailRecentStorage';
 import { buildPaperTrailContext } from './buildPaperTrailContext';
-import { type NormalizedExport, parseExportFile } from './parsers';
+import type { NormalizedExport } from './parsers';
 import { buildPaperTrailPrompt, getExportFilename } from './prompt';
 
-type PaperTrailStatus = 'idle' | 'parsing' | 'generating' | 'error';
+type PaperTrailStatus = 'idle' | 'generating' | 'error';
 
 interface StartResult {
     status: PaperTrailStatus;
     error?: string;
     conversationId?: ConversationId;
     importId?: string;
-    start: (file: File) => Promise<void>;
+    start: (exportData: NormalizedExport) => Promise<void>;
     reset: () => void;
 }
 
 /**
- * Orchestrates the AI Paper Trail kickoff: parse the upload, build a trimmed
+ * Orchestrates the AI Paper Trail kickoff: build a trimmed
  * user-prompts-only context, then run the analysis in a non-persisted (ghost)
  * conversation. The caller reads the JSON result from that conversation; we never
  * navigate into the chat UI.
@@ -56,22 +56,10 @@ export const useStartPaperTrail = (): StartResult => {
     }, [dispatch]);
 
     const start = useCallback(
-        async (file: File) => {
+        async (exportData: NormalizedExport) => {
             setError(undefined);
             setConversationId(undefined);
             setImportId(undefined);
-
-            // Read the upload before switching to the loading screen. That unmounts the file
-            // input; on several browsers the File handle is revoked once the input is gone.
-            let exportData: NormalizedExport;
-            try {
-                exportData = await parseExportFile(file);
-            } catch (e) {
-                setStatus('error');
-                // translator: Error shown when reading an uploaded conversation export or starting its analysis.
-                setError(e instanceof Error ? e.message : c('collider_2025:Error').t`Could not read this file.`);
-                return;
-            }
 
             setStatus('generating');
             const recentImportId = shouldPersistPaperTrailLocally()

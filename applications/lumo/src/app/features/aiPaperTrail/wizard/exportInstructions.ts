@@ -11,6 +11,7 @@ export interface PlatformExportGuide {
     provider: string;
     logo: string;
     steps: string[];
+    manifestNote?: string;
 }
 
 export const getExportPlatforms = (): PlatformExportGuide[] => [
@@ -39,5 +40,8 @@ export const getExportPlatforms = (): PlatformExportGuide[] => [
             c('collider_2025:Info').t`Under your data, click Export data`,
             c('collider_2025:Info').t`Follow the prompts to confirm the export`,
         ],
+        // translator: A manifest is a JSON file that contains links to the files in a Claude data export.
+        manifestNote: c('collider_2025:Info')
+            .t`If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.`,
     },
 ];

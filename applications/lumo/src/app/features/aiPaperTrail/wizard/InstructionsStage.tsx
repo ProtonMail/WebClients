@@ -13,7 +13,8 @@ interface Props {
 
 export const InstructionsStage = ({ onBack, onContinue }: Props) => {
     const [platform, setPlatform] = useState<ExportPlatform>('chatgpt');
-    const guide = getExportPlatforms().find((entry) => entry.id === platform) ?? getExportPlatforms()[0];
+    const platforms = getExportPlatforms();
+    const guide = platforms.find((entry) => entry.id === platform) ?? platforms[0];
 
     return (
         <PaperTrailWizardShell
@@ -30,7 +31,7 @@ export const InstructionsStage = ({ onBack, onContinue }: Props) => {
                 role="group"
                 aria-label={c('collider_2025:Label').t`AI platform`}
             >
-                {getExportPlatforms().map((entry) => {
+                {platforms.map((entry) => {
                     const isSelected = entry.id === platform;
 
                     return (
@@ -75,10 +76,13 @@ export const InstructionsStage = ({ onBack, onContinue }: Props) => {
                 })}
             </ol>
 
-            <p className="m-0 text-left lumo-color-glyph-mid">
-                {c('collider_2025:Info')
-                    .t`You’ll receive your data export as a download link to your email. This may take some time depending on the size of your export, and is not available for Business or Enterprise accounts.`}
-            </p>
+            <div className="flex flex-column gap-3 text-left lumo-color-glyph-mid">
+                <p className="m-0">
+                    {c('collider_2025:Info')
+                        .t`You’ll receive your data export as a download link to your email. This may take some time depending on the size of your export, and is not available for Business or Enterprise accounts.`}
+                </p>
+                {guide.manifestNote && <p className="m-0">{guide.manifestNote}</p>}
+            </div>
         </PaperTrailWizardShell>
     );
 };
