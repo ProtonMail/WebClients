@@ -50,6 +50,7 @@ export interface SelectTwoProps<V> extends SelectProps<V> {
     fullWidth?: boolean;
     dropdownHeading?: ReactNode;
     adaptiveForTouchScreens?: boolean;
+    selectButtonClassName?: string;
 }
 
 const defaultSize = { width: DropdownSizeUnit.Anchor, maxWidth: DropdownSizeUnit.Viewport } as const;
@@ -80,6 +81,7 @@ const SelectTwo = <V extends any>({
     fullWidth,
     dropdownHeading,
     adaptiveForTouchScreens,
+    selectButtonClassName,
     ...rest
 }: SelectTwoProps<V>) => {
     const anchorRef = useRef<HTMLButtonElement | null>(null);
@@ -208,6 +210,7 @@ const SelectTwo = <V extends any>({
                 noCaret={noDropdownCaret}
                 caretIcon={caretIcon}
                 caretClassName={caretClassName}
+                className={selectButtonClassName}
                 valueLabel={renderSelected ? undefined : getSelectedValueLabel(selectedChildren)}
                 fullWidth={fullWidth}
                 {...rest}

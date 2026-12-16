@@ -52,6 +52,11 @@ im.$media-expressions: $media-expressions;
 	&--hide &-button {
 		&.drawer-visibility-control-button {
 			background-color: var(--interaction-default);
+
+			&:hover,
+			&:focus-visible {
+				background-color: var(--interaction-default-active);
+			}
 		}
 	}
 

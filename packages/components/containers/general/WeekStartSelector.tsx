@@ -23,6 +23,7 @@ interface Props {
     unstyledSelect?: boolean;
     shortText?: boolean;
     'aria-labelledby'?: string;
+    caretIcon?: React.ReactElement;
 }
 
 const WeekStartSelector = ({
@@ -30,6 +31,7 @@ const WeekStartSelector = ({
     unstyledSelect,
     shortText = false,
     'aria-labelledby': ariaLabelledBy,
+    caretIcon,
 }: Props) => {
     const api = useApi();
     const [userSettings] = useUserSettings();
@@ -74,6 +76,7 @@ const WeekStartSelector = ({
             aria-labelledby={ariaLabelledBy}
             unstyled={unstyledSelect}
             size={{ width: DropdownSizeUnit.Dynamic }}
+            caretIcon={caretIcon}
             renderSelected={
                 shortText
                     ? (selected) => {

@@ -112,4 +112,6 @@
   --optional-canvas-padding: calc(var(--space-1) * 2.5);
   --optional-canvas-radius: var(--border-radius-xl);
   --optional-canvas-border: 1px solid var(--border-weak);
+  --optional-interaction-ngc-control-strong: #8e8e8e;
+  --optional-interaction-ngc-control-stronger: #c3c3c3;
 }
