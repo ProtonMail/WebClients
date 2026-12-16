@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Enllaços de reunió de Zoom"
+      ],
+      "Admin permissions": [
+        "Permisos d'administrador"
       ]
     },
     "Accounts": {
@@ -423,7 +426,7 @@
         "Activa ${ user.Name }@pm.me"
       ],
       "Activate free trial": [
-        "Activeu la prova gratuïta"
+        "Activa la prova gratuïta"
       ],
       "Activate organization key": [
         "Activar la clau d'organització"
@@ -843,7 +846,7 @@
         "Crea un compte"
       ],
       "Create an email address": [
-        "Creeu una adreça de correu electrònic"
+        "Crea una adreça de correu electrònic"
       ],
       "Create calendar": [
         "Crea un calendari"
@@ -2112,7 +2115,7 @@
         "Configura el reenviament de correu"
       ],
       "Set up emergency access": [
-        "Configureu l'accés d'emergència"
+        "Configura l'accés d'emergència"
       ],
       "Set up recovery": [
         "Configura la recuperació"
@@ -2536,6 +2539,30 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Actions": [
+        "Accions"
+      ],
+      "Connect your domain": [
+        "Connecteu el vostre domini"
+      ],
+      "Create subdomain": [
+        "Crea un subdomini"
+      ],
+      "Duplicate": [
+        "Duplicar"
+      ],
+      "Search users": [
+        "Cercar usuaris"
+      ],
+      "Select all": [
+        "Seleccionar-ho tot"
+      ],
+      "Set up a domain": [
+        "Configureu un domini"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Feu servir un subdomini de ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -5574,6 +5601,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Tingueu en compte que, si elimineu aquest domini ${ domainName }, es desactivaran totes les adreces associades amb ell."
+      ],
+      "Delete subdomain?": [
+        "Voleu eliminar el subdomini?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Pot passar una estona abans que pugueu tornar a reclamar aquest subdomini."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Tingueu en compte que si suprimiu aquest subdomini (${ domainName }), es desactivaran totes les adreces que hi estan associades."
       ]
     },
     "Delete group prompt": {
@@ -5602,8 +5638,8 @@
         "El xifratge d'extrem a extrem de ${ BRAND_NAME } fa que només l'administrador us pugui desbloquejar les dades si perdeu la contrasenya."
       ],
       "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, de franc. ${ plan.todayPrice } avui.",
-        "${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName }, de franc. ${ plan.todayPrice } avui."
+        "${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName } gratis. ${ plan.todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName } gratis. ${ plan.todayPrice } avui."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } al ${ DRIVE_APP_NAME } us permet treballar amb altres persones en un entorn segur i xifrat."
@@ -5988,6 +6024,12 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreça de Gmail",
         "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreces de Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connecteu un domini que tingueu en propietat o reclameu un subdomini de ${ BRAND_NAME } per a activar la vostra organització immediatament."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
       ]
     },
     "description": {
@@ -6091,6 +6133,9 @@
     "Domain label": {
       "Verified": [
         "Verificat"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gestionat per ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -8320,7 +8365,7 @@
         "És possible que l'adreça estigui mal escrita."
       ],
       "The administrator's approval expired before the new password was set": [
-        "L'aprovació de l'administrador ha caducat abans que es definís una nova contrasenya"
+        "L'aprovació de l'administrador ha caducat abans que es definís la contrasenya nova"
       ],
       "The amount due has changed. Please try again.": [
         "L'import que cal pagar ha canviat. Torneu-ho a provar."
@@ -8630,6 +8675,18 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Els subdominis de ${ BRAND_NAME } no estan disponibles en aquest moment. Torneu-ho a provar més tard o connecteu un domini de la vostra propietat."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Alguna cosa ha anat malament. Torneu a carregar la pàgina i proveu-ho de nou."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Aquest subdomini ja està agafat. Trieu-ne un altre."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Feu servir lletres minúscules, números i guions."
       ]
     },
     "error": {
@@ -10072,6 +10129,12 @@
       ],
       "Username": [
         "Nom d'usuari"
+      ],
+      "Assigned to": [
+        "Assignat a"
+      ],
+      "Role": [
+        "Rol"
       ]
     },
     "Header for addresses table": {
@@ -11097,7 +11160,7 @@
         "El compte s'ha actualitzat."
       ],
       "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
-        "Activa ${ PROTON_SENTINEL_NAME } per començar a rastrejar ubicacions, proveïdor d'internet i activitat sospitosa."
+        "Activa ${ PROTON_SENTINEL_NAME } per a començar a rastrejar ubicacions, proveïdor d'internet i activitat sospitosa."
       ],
       "Active": [
         "Actiu"
@@ -15159,7 +15222,7 @@
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
       ],
       "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
-        "El vostre pla no inclou ${ DARK_WEB_MONITORING_NAME }. Demaneu a l'administrador que l'actualitzi."
+        "El vostre pla no inclou ${ DARK_WEB_MONITORING_NAME }. Demaneu a l'administrador que millori el pla."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "El vostre pla està limitat a 10 versions durant un màxim de 7 dies"
@@ -15227,6 +15290,81 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "${ areas } page access": [
+        "Accés a la pàgina de ${ areas }",
+        "Accés a les pàgines de ${ areas }"
+      ],
+      "${ changes } permission": [
+        "${ changes } permís",
+        "${ changes } permisos"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permís",
+        "${ changes }/${ total } permisos"
+      ],
+      "${ groupCount } group selected": [
+        "S'ha seleccionat ${ groupCount } grup",
+        "S'han seleccionat ${ groupCount } grups"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "S'ha seleccionat ${ groupPart } i ${ userPart }",
+        "S'han seleccionat ${ groupPart } i ${ userPart }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } és vostre. Feu-lo servir per a crear adreces d'equip. Podeu connectar el vostre propi domini més endavant, quan vulgueu."
+      ],
+      "${ userCount } user selected": [
+        "S'ha seleccionat ${ userCount } usuari",
+        "S'han seleccionat ${ userCount } usuaris"
+      ],
+      "All users selected": [
+        "S'ha seleccionat tots els usuaris"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rol d'administrador és un grup de permisos d'administració que podeu assignar als membres de la vostra organització."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Connecteu un domini personalitzat o feu servir un subdomini de ${ BRAND_NAME } per afegir-hi usuaris"
+      ],
+      "Connect a custom domain to add users": [
+        "Connecteu un domini personalitzat per afegir-hi usuaris"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Connecteu un domini o reclameu un subdomini de ${ BRAND_NAME } per afegir-hi usuaris."
+      ],
+      "Connect a domain to add users.": [
+        "Connecteu un domini per afegir-hi usuaris."
+      ],
+      "No users or groups selected": [
+        "No s'ha seleccionat cap usuari o grup"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Els subdominis no es poden canviar un cop creats."
+      ],
+      "This name can't be changed later.": [
+        "Aquest nom no es pot canviar més endavant."
+      ],
+      "This role can't be edited": [
+        "Aquest rol no es pot editar"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Per crear el vostre primer grup d'usuaris, aneu a ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Feu servir només lletres, números i guions."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Podeu afegir un domini o un subdomini més endavant a les preferències."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Heu de controlar les preferències de DNS d'aquest domini per a verificar-ne la propietat."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Les vostres adreces de correu electrònic acabaran en @elvostresubdomini.${ apex }. Introduïu un nom únic per a la vostra organització a continuació."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adreces de correu electrònic del vostre equip acabaran en:"
       ]
     },
     "info": {
@@ -17706,6 +17844,15 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "All users": [
+        "Tots els usuaris"
+      ],
+      "Specific users": [
+        "Usuaris en concret"
+      ],
+      "Subdomain name": [
+        "Nom del subdomini"
       ]
     },
     "label": {
@@ -18835,6 +18982,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "S'ha acabat la prova gratuïta. L'accés al compte es desactivarà prompte. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "No teniu cap domini? Reclameu un subdomini a ${ apex } (p. ex., lavostraempresa.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -22252,6 +22402,75 @@
       ],
       "Setup incomplete": [
         "La configuració és incompleta."
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Permisos de les polítiques de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Control d'accés"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor d'activitat - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor d'activitat - Passarel·les de ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor d'activitat - Compte"
+      ],
+      "Admin roles": [
+        "Rols d'administrador"
+      ],
+      "Customization": [
+        "Personalització"
+      ],
+      "Data retention": [
+        "Conservació de dades"
+      ],
+      "Domain names": [
+        "Noms de domini"
+      ],
+      "Gateways": [
+        "Passarel·les"
+      ],
+      "Groups": [
+        "Grups"
+      ],
+      "Organization key": [
+        "Clau de l'organització"
+      ],
+      "Password generation rule": [
+        "Regla de generació de contrasenyes"
+      ],
+      "Pause list": [
+        "Llista de pausa"
+      ],
+      "Reports": [
+        "Informes"
+      ],
+      "SAML configuration": [
+        "Configuració SAML"
+      ],
+      "SCIM configuration": [
+        "Configuració SCIM"
+      ],
+      "Security policies": [
+        "Polítiques de seguretat"
+      ],
+      "Service accounts": [
+        "Comptes de servei"
+      ],
+      "Shared servers": [
+        "Servidors compartits"
+      ],
+      "User keys": [
+        "Claus d'usuari"
+      ],
+      "Users": [
+        "Usuaris"
+      ],
+      "Vault ownership": [
+        "Propietat de la caixa forta"
       ]
     },
     "Personal calendar section description": {
@@ -22465,6 +22684,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "your-organization": [
+        "la-vostra-organització"
       ]
     },
     "placeholder": {
@@ -25660,7 +25882,7 @@
       ],
       "${ count } data breach": [
         "${ count } filtració de dades",
-        "${ count } infraccions de dades"
+        "${ count } filtracions de dades"
       ],
       "${ count } person": [
         "${ count } persona",
@@ -26820,6 +27042,9 @@
       ],
       "Your address has been activated": [
         "S'ha activat la vostra adreça"
+      ],
+      "${ roleName } created": [
+        "S'ha creat ${ roleName }"
       ]
     },
     "Success message": {
@@ -29478,6 +29703,24 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Admin roles": [
+        "Rols d'administrador"
+      ],
+      "Confirm your subdomain": [
+        "Confirmeu el subdomini"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creeu el vostre subdomini de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Ja teniu un domini de la vostra propietat?"
+      ],
+      "Set up your email domain": [
+        "Configureu el vostre domini de correu electrònic"
+      ],
+      "Your subdomain is ready": [
+        "El subdomini ja està llest"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29705,7 +29948,7 @@
         "Els correus de la safata d'entrada es mostren organitzats en categories"
       ],
       "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
-        "Activa ${ PROTON_SENTINEL_NAME } per veure aquesta informació"
+        "Activa ${ PROTON_SENTINEL_NAME } per a veure aquesta informació"
       ],
       "Enable detailed events to see the IP address": [
         "Activeu els esdeveniments detallats per veure l'adreça IP"
@@ -31053,6 +31296,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Desactiveu l'estat de servidor intermediari d'aquests registres a Només DNS (núvol gris), perquè els registres DKIM funcionin amb ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
@@ -31308,6 +31554,62 @@
       ],
       "Yearly, ${ untilString }": [
         "Cada any, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Aquest subdomini el proporciona ${ BRAND_NAME } i els seus registres DNS es gestionen automàticament per a vosaltres."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "assigna"
+      ],
+      "can approve password reset": [
+        "pot aprovar el restabliment de la contrasenya"
+      ],
+      "create": [
+        "creeu"
+      ],
+      "delete": [
+        "esborra"
+      ],
+      "enable or disable accounts": [
+        "activa o desactiva els comptes"
+      ],
+      "export": [
+        "exporta"
+      ],
+      "impersonation": [
+        "suplantació"
+      ],
+      "read": [
+        "llegeix"
+      ],
+      "update": [
+        "actualitza"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Correu"
+      ],
+      "Monitoring": [
+        "Monitoratge"
+      ],
+      "Organization settings": [
+        "Preferències de l'organització"
+      ],
+      "Other": [
+        "Altres"
+      ],
+      "User management": [
+        "Gestió d'usuaris"
       ]
     }
   }

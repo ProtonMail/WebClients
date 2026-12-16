@@ -2500,6 +2500,33 @@
       ],
       "Zoom out": [
         "缩小"
+      ],
+      "Actions": [
+        "操作"
+      ],
+      "Connect your domain": [
+        "连接您的域名"
+      ],
+      "Create subdomain": [
+        "创建子域名"
+      ],
+      "Duplicate": [
+        "复制"
+      ],
+      "Review & create": [
+        "检查并创建"
+      ],
+      "Search users": [
+        "搜索用户"
+      ],
+      "Select all": [
+        "全选"
+      ],
+      "Set up a domain": [
+        "设置域名"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
       ]
     },
     "action": {
@@ -5501,6 +5528,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "请注意，如果删除这个域名${ domainName }，且其下所有地址都将被停用。"
+      ],
+      "Delete subdomain?": [
+        "删除子域名？"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "可能需要一段时间才能重新认领此子域名。"
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "请注意，如果您删除此子域名 ${ domainName }，与其关联的所有地址都将被停用。"
       ]
     },
     "Delete group prompt": {
@@ -5866,6 +5902,15 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "您的套餐总共支持 ${ MAX_SYNC_PAID_USER } 个 Gmail 地址"
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "借助迁移助手，只需几步即可将团队的邮件、日历和联系人迁移到 ${ BRAND_NAME }。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ]
     },
     "description": {
@@ -5969,6 +6014,9 @@
     "Domain label": {
       "Verified": [
         "已验证"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS 由 ${ BRAND_NAME } 管理"
       ]
     },
     "Domain modal": {
@@ -8467,6 +8515,18 @@
       ],
       "Zero keys reactivated": [
         "未重新激活任何密钥"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "出错啦，请重新加载页面后重试。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
       ]
     },
     "error": {
@@ -14837,6 +14897,93 @@
       ],
       "Zoom meeting": [
         "Zoom 会议"
+      ],
+      "${ groupCount } group selected": [
+        "已选择 ${ groupCount } 个群组"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "已选择 ${ groupPart } 和 ${ userPart }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
+      ],
+      "${ userCount } user selected": [
+        "已选择 ${ userCount } 位用户"
+      ],
+      "All users selected": [
+        "已选择所有用户"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "${ GATEWAY_NAME_MIN } 到 ${ GATEWAY_NAME_MAX } 个字符之间"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "连接自定义域名或使用 ${ BRAND_NAME } 子域名以添加用户"
+      ],
+      "Connect a custom domain to add users": [
+        "连接自定义域名以添加用户"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "连接域名或认领 ${ BRAND_NAME } 子域名以添加用户。"
+      ],
+      "Connect a domain to add users.": [
+        "连接域名以添加用户。"
+      ],
+      "Letters, digits, and dashes only": [
+        "仅可使用字母、数字和短横线"
+      ],
+      "No spaces": [
+        "不能包含空格"
+      ],
+      "No users or groups selected": [
+        "未选择任何用户或群组"
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "打开您的 ${ dnsSettingsLink } 以添加记录"
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "阅读 ${ guideLink }，了解在哪里以及如何更新 ${ providerName } DNS。"
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "阅读 ${ guideLink }，了解在哪里以及如何更新 DNS。"
+      ],
+      "Starts with a letter": [
+        "以字母开头"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
+      ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "要创建第一个用户群组，请前往 ${ groupsLink }。"
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "要开始跟踪详细的账户活动，请启用 ${ PROTON_SENTINEL_NAME }。"
+      ],
+      "Unique name": [
+        "唯一名称"
+      ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "升级您的套餐以获取 ${ PROTON_SENTINEL_NAME }"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
+      ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "您的账户活动可在 ${ accountMonitorLink } 中查看。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ]
     },
     "info": {
@@ -17297,6 +17444,21 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "All users": [
+        "所有用户"
+      ],
+      "Dedicated servers": [
+        "专用服务器"
+      ],
+      "Gateway name requirements": [
+        "网关名称要求"
+      ],
+      "Specific users": [
+        "特定用户"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ]
     },
     "label": {
@@ -17734,6 +17896,12 @@
       ],
       "What’s this?": [
         "这是什么？"
+      ],
+      "${ providerName } DNS settings": [
+        "${ providerName } DNS 设置"
+      ],
+      "Account monitor": [
+        "账户监测"
       ]
     },
     "Link (Scribe)": {
@@ -17881,6 +18049,9 @@
       ],
       "Enable detailed events": [
         "启用详细活动"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "跟踪 IP 地址、位置、网络服务提供商和可疑活动"
       ]
     },
     "lumo_2026: feature": {
@@ -18389,6 +18560,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "您的免费体验期已结束，账户即将停用。${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "没有域名？在 ${ apex } 上认领一个子域名（例如 yourcompany.${ apex }）。"
       ]
     },
     "Message display when a new app version is available": {
@@ -21959,6 +22133,9 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "your-organization": [
+        "your-organization"
       ]
     },
     "placeholder": {
@@ -22250,6 +22427,9 @@
       ],
       "Yahoo": [
         "Yahoo"
+      ],
+      "Unknown": [
+        "未知"
       ]
     },
     "Recovery Email": {
@@ -26204,6 +26384,9 @@
       ],
       "Your address has been activated": [
         "您的地址已激活"
+      ],
+      "${ roleName } created": [
+        "已创建 ${ roleName }"
       ]
     },
     "Success message": {
@@ -28800,6 +28983,27 @@
       ],
       "Your subscriptions": [
         "您的账户等级"
+      ],
+      "Add new servers": [
+        "添加新服务器"
+      ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
+      ],
+      "Moving from ${ displayName }?": [
+        "要从 ${ displayName } 迁移过来？"
+      ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30343,6 +30547,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "您的试用将于 ${ textDate } 结束。若在 ${ textDate } 前取消，则不会向您收费。${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "请将这些记录的代理状态切换为“仅 DNS”（灰色云朵），以便 DKIM 记录与 ${ cloudflareName } 配合使用。"
       ]
     },
     "Warning for domain modal": {
@@ -30568,6 +30775,16 @@
       ],
       "Yearly, ${ untilString }": [
         "每一年，${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "此子域名由 ${ BRAND_NAME } 提供，其 DNS 记录由我们为您管理。"
       ]
     }
   }

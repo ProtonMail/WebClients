@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Link alle riunioni Zoom"
+      ],
+      "Admin permissions": [
+        "Permessi dell'amministratore"
       ]
     },
     "Accounts": {
@@ -2121,7 +2124,7 @@
         "Configura SSO"
       ],
       "Settings": [
-        "Consenti"
+        "Impostazioni"
       ],
       "Share": [
         "Condividi"
@@ -2145,7 +2148,7 @@
         "Mostra meno"
       ],
       "Show load history for ${ ip }": [
-        "Mostra la cronologia di caricamento per ${ ip }"
+        "Mostra la cronologia del carico per ${ ip }"
       ],
       "Show more": [
         "Mostra di più"
@@ -2536,6 +2539,30 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Actions": [
+        "Azioni"
+      ],
+      "Connect your domain": [
+        "Connetti il tuo dominio"
+      ],
+      "Create subdomain": [
+        "Crea sottodominio"
+      ],
+      "Duplicate": [
+        "Duplica"
+      ],
+      "Search users": [
+        "Ricerca utenti"
+      ],
+      "Select all": [
+        "Seleziona tutti"
+      ],
+      "Set up a domain": [
+        "Configura un dominio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un sottodominio ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -5574,6 +5601,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Tieni presente che se elimini questo dominio ${ domainName }, tutti gli indirizzi ad esso associati verranno disabilitati."
+      ],
+      "Delete subdomain?": [
+        "Eliminare sottodominio?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Potrebbe volerci del tempo prima che tu possa riappropriarti di questo sottodominio."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Tieni presente che se elimini questo sottodominio ${ domainName }, tutti gli indirizzi a esso associati verranno disabilitati."
       ]
     },
     "Delete group prompt": {
@@ -5988,6 +6024,12 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail",
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connetti un dominio in tuo possesso oppure richiedi un sottodominio ${ BRAND_NAME } per attivare immediatamente la tua organizzazione."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Gli indirizzi email del tuo team lo useranno, come tu@iltuodominio.com."
       ]
     },
     "description": {
@@ -6091,6 +6133,9 @@
     "Domain label": {
       "Verified": [
         "Verificato"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gestito da ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -8630,6 +8675,18 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "I sottodomini ${ BRAND_NAME } non sono disponibili al momento. Riprova più tardi o collega un dominio di tua proprietà."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Si è verificato un errore. Ricarica la pagina e riprova."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Quel sottodominio è già in uso. Scegline un altro."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa lettere minuscole, numeri e trattini."
       ]
     },
     "error": {
@@ -10072,6 +10129,12 @@
       ],
       "Username": [
         "Utente"
+      ],
+      "Assigned to": [
+        "Assegnato a"
+      ],
+      "Role": [
+        "Ruolo"
       ]
     },
     "Header for addresses table": {
@@ -12779,7 +12842,7 @@
         "Live chat"
       ],
       "Load history is still being collected.": [
-        "La cronologia dei caricamenti è ancora in fase di raccolta."
+        "La cronologia del carico è ancora in fase di raccolta."
       ],
       "Loaded content is being protected by our proxy when tracker protection is activated.": [
         "Il contenuti caricati vengono protetti dal nostro proxy quando la protezione dai tracker è attivata."
@@ -15227,6 +15290,81 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "${ areas } page access": [
+        "Accesso alla pagina ${ areas }",
+        "Accesso alla pagina ${ areas }"
+      ],
+      "${ changes } permission": [
+        "${ changes } permesso",
+        "${ changes } permessi"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permesso",
+        "${ changes }/${ total } permessi"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } gruppo selezionato",
+        "${ groupCount } gruppi selezionati"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } e ${ userPart } selezionati",
+        "${ groupPart } e ${ userPart } selezionati"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } è tuo. Usalo per creare indirizzi di team. Puoi collegare il tuo dominio in seguito, quando sarai pronto."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } utente selezionato",
+        "${ userCount } utenti selezionati"
+      ],
+      "All users selected": [
+        "Tutti gli utenti selezionati"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un ruolo di amministratore è un gruppo di autorizzazioni amministrative che è possibile assegnare ai membri della propria organizzazione."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Connetti un dominio personalizzato o usa un sottodominio ${ BRAND_NAME } per aggiungere utenti"
+      ],
+      "Connect a custom domain to add users": [
+        "Connetti un dominio personalizzato per aggiungere utenti"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Connetti un dominio o rivendica un sottodominio ${ BRAND_NAME } per aggiungere utenti."
+      ],
+      "Connect a domain to add users.": [
+        "Connetti un dominio per aggiungere utenti."
+      ],
+      "No users or groups selected": [
+        "Nessun utente o gruppo selezionato"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "I sottodomini non possono essere modificati dopo la creazione."
+      ],
+      "This name can't be changed later.": [
+        "Questo nome non può essere modificato più tardi."
+      ],
+      "This role can't be edited": [
+        "Questo ruolo non può essere modificato"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Per creare il tuo primo gruppo di utenti, vai a ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo lettere, numeri e trattini."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puoi aggiungere un dominio o sottodominio più tardi nelle impostazioni."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Devi controllare le impostazioni DNS di questo dominio per verificarne la proprietà."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "I tuoi indirizzi email termineranno con @iltuosottodominio.${ apex }. Inserisci un nome unico per la tua organizzazione qui sotto."
+      ],
+      "Your team's email addresses will end in:": [
+        "Gli indirizzi email del tuo team termineranno con:"
       ]
     },
     "info": {
@@ -16852,7 +16990,7 @@
         "Link etichetta (facoltativo)"
       ],
       "Load of ${ ip }": [
-        "Caricamento di ${ ip }"
+        "Carico di ${ ip }"
       ],
       "Lock app after inactivity": [
         "Blocca l'app per inattività"
@@ -17706,6 +17844,15 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "All users": [
+        "Tutti gli utenti"
+      ],
+      "Specific users": [
+        "Utenti specifici"
+      ],
+      "Subdomain name": [
+        "Nome del sottodominio"
       ]
     },
     "label": {
@@ -18835,6 +18982,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "La tua prova gratuita è terminata. L'accesso al tuo profilo sarà presto disabilitato. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Non hai un dominio? Reclama un sottodominio su ${ apex } (ad es. latuazienda.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -21742,7 +21892,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Effettua l'upgrade a ${ passBasicPlanTitle }"
+        "Effettua il downgrade a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22252,6 +22402,75 @@
       ],
       "Setup incomplete": [
         "Configurazione incompleta"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Autorizzazioni delle policy di ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Controllo degli accessi"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitoraggio delle attività - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitoraggio delle attività - Gateway ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitoraggio delle attività - Account"
+      ],
+      "Admin roles": [
+        "Ruoli dell'amministratore"
+      ],
+      "Customization": [
+        "Personalizzazione"
+      ],
+      "Data retention": [
+        "Conservazione dei dati"
+      ],
+      "Domain names": [
+        "Nomi di dominio"
+      ],
+      "Gateways": [
+        "Gateway"
+      ],
+      "Groups": [
+        "Gruppi"
+      ],
+      "Organization key": [
+        "Chiave dell'organizzazione"
+      ],
+      "Password generation rule": [
+        "Regola di generazione delle password"
+      ],
+      "Pause list": [
+        "Elenco dei siti web in pausa"
+      ],
+      "Reports": [
+        "Segnalazioni"
+      ],
+      "SAML configuration": [
+        "Configurazione SAML"
+      ],
+      "SCIM configuration": [
+        "Configurazione SCIM"
+      ],
+      "Security policies": [
+        "Policy di sicurezza"
+      ],
+      "Service accounts": [
+        "Account di servizio"
+      ],
+      "Shared servers": [
+        "Server condivisi"
+      ],
+      "User keys": [
+        "Chiavi dell'utente"
+      ],
+      "Users": [
+        "Utenti"
+      ],
+      "Vault ownership": [
+        "Proprietà della cassaforte"
       ]
     },
     "Personal calendar section description": {
@@ -26817,6 +27036,9 @@
       ],
       "Your address has been activated": [
         "Il tuo indirizzo è stato attivato"
+      ],
+      "${ roleName } created": [
+        "${ roleName } creato"
       ]
     },
     "Success message": {
@@ -29475,6 +29697,24 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Admin roles": [
+        "Ruoli dell'amministratore"
+      ],
+      "Confirm your subdomain": [
+        "Conferma il tuo sottodominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea il tuo sottodominio ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Possiedi già un dominio?"
+      ],
+      "Set up your email domain": [
+        "Configura il tuo dominio email"
+      ],
+      "Your subdomain is ready": [
+        "Il tuo sottodominio è pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31050,6 +31290,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La tua prova finirà il ${ textDate }. Non ti verrà addebitato alcun costo se annulli prima del ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Disattiva lo stato proxy di questi record impostandoli su Solo DNS (nuvola grigia), in modo che i record DKIM funzionino con ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
@@ -31305,6 +31548,62 @@
       ],
       "Yearly, ${ untilString }": [
         "Ogni anno, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia di ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Questo sottodominio è fornito da ${ BRAND_NAME } e i suoi record DNS sono gestiti per te."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "assegna"
+      ],
+      "can approve password reset": [
+        "può approvare la reimpostazione della password"
+      ],
+      "create": [
+        "crea"
+      ],
+      "delete": [
+        "elimina"
+      ],
+      "enable or disable accounts": [
+        "abilita o disabilita gli account"
+      ],
+      "export": [
+        "esporta"
+      ],
+      "impersonation": [
+        "furto di identità"
+      ],
+      "read": [
+        "leggi"
+      ],
+      "update": [
+        "aggiorna"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitoraggio"
+      ],
+      "Organization settings": [
+        "Impostazioni dell'organizzazione"
+      ],
+      "Other": [
+        "Altro"
+      ],
+      "User management": [
+        "Gestione utente"
       ]
     }
   }

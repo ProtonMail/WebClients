@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Zoom görüşmesi bağlantıları"
+      ],
+      "Admin permissions": [
+        "Yönetici izinleri"
       ]
     },
     "Accounts": {
@@ -2536,6 +2539,30 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Actions": [
+        "İşlemler"
+      ],
+      "Connect your domain": [
+        "Etki alanınızı bağlayın"
+      ],
+      "Create subdomain": [
+        "Alt etki alanı oluştur"
+      ],
+      "Duplicate": [
+        "Çoğalt"
+      ],
+      "Search users": [
+        "Kullanıcıları ara"
+      ],
+      "Select all": [
+        "Tümünü seç"
+      ],
+      "Set up a domain": [
+        "Etki alanı ayarla"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanı kullanın"
       ]
     },
     "action": {
@@ -5574,6 +5601,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "${ domainName } etki alanını silerseniz, ilişkili tüm adreslerin kullanımdan kaldırılacağını lütfen unutmayın."
+      ],
+      "Delete subdomain?": [
+        "Alt etki alanı silinsin mi?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Bu alt etki alanını geri alabilmeniz biraz zaman alabilir."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "${ domainName } alt etki alanını silerseniz bu etki alanıyla ilişkili tüm adreslerin devre dışı bırakılacağını lütfen unutmayın."
       ]
     },
     "Delete group prompt": {
@@ -5988,6 +6024,12 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor",
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Sahip olduğunuz bir etki alanını bağlayın veya ${ BRAND_NAME } alt etki alanı talep ederek kuruluşunuzu hemen etkinleştirin."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ekibinizin e-posta adreslerinde bu format kullanılacak; siz@etkialaniniz.com."
       ]
     },
     "description": {
@@ -6091,6 +6133,9 @@
     "Domain label": {
       "Verified": [
         "Doğrulanmış"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS, ${ BRAND_NAME } tarafından yönetilmektedir"
       ]
     },
     "Domain modal": {
@@ -8627,6 +8672,21 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } alt etki alanları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya sahip olduğunuz bir etki alanını bağlayın."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Bir şeyler ters gitti. Sayfayı yeniden yükleyin ve tekrar deneyin."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Bu alt etki alanı alınmış. Başka bir tane seçin."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Yeni parola belirlenmeden önce yöneticinin onay süresi doldu"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Küçük harf, rakam ve tire kullanın."
       ]
     },
     "error": {
@@ -10069,6 +10129,12 @@
       ],
       "Username": [
         "Kullanıcı adı"
+      ],
+      "Assigned to": [
+        "Atanan kişi"
+      ],
+      "Role": [
+        "Rol"
       ]
     },
     "Header for addresses table": {
@@ -15221,6 +15287,84 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ areas } page access": [
+        "${ areas } sayfa erişimi",
+        "${ areas } sayfa erişimi"
+      ],
+      "${ changes } permission": [
+        "${ changes } izin",
+        "${ changes } izin"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } izin",
+        "${ changes }/${ total } izin"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grup seçildi",
+        "${ groupCount } grup seçildi"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } ve ${ userPart } seçildi",
+        "${ groupPart } ve ${ userPart } seçildi"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } size ait. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } kullanıcı seçildi",
+        "${ userCount } kullanıcı seçildi"
+      ],
+      "All users selected": [
+        "Tüm kullanıcılar seçildi"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Yönetici rolü kuruluşunuzun üyelerine atayabileceğiniz bir dizi yönetici iznidir."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Kullanıcı eklemek için özel etki alanı bağlayın veya ${ BRAND_NAME } alt etki alanını kullanın"
+      ],
+      "Connect a custom domain to add users": [
+        "Kullanıcı eklemek için özel etki alanınızı bağlayın"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Kullanıcı eklemek için etki alanı bağlayın veya ${ BRAND_NAME } alt etki alanını sahiplenin."
+      ],
+      "Connect a domain to add users.": [
+        "Kullanıcı eklemek için etki alanınızı bağlayın."
+      ],
+      "No users or groups selected": [
+        "Seçilen kullanıcı veya grup yok"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Alt etki alanları oluşturulduktan sonra değiştirilemezler."
+      ],
+      "This name can't be changed later.": [
+        "Bu ad daha sonra değiştirilemez."
+      ],
+      "This role can't be edited": [
+        "Bu rol düzenlenemez"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "İlk kullanıcı grubunuzu oluşturmak için ${ groupsLink } adresine gidin."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Sadece harf, rakam ve tire kullanın."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Daha sonra Ayarlardan etki alanı veya alt etki alanı ekleyebilirsiniz."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Sahipliği doğrulamak için bu etki alanının DNS ayarlarını kontrol etmeniz gerekir."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Yeni bir parola belirlemeden önce yöneticinizin onay süresi doldu. Baştan başlayın ve yöneticinizden parola sıfırlama işleminizi yeniden onaylamasını isteyin."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-posta adresiniz @altetkialanınız.${ apex } ile bitecek. Aşağıya kuruluşunuz için benzersiz bir ad girin."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ekibinizin e-posta adresleri şununla bitecek:"
       ]
     },
     "info": {
@@ -17697,6 +17841,18 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "All users": [
+        "Tüm kullanıcılar"
+      ],
+      "Dedicated servers": [
+        "Özel sunucular"
+      ],
+      "Specific users": [
+        "Belirli kullanıcılar"
+      ],
+      "Subdomain name": [
+        "Alt etki alanı adı"
       ]
     },
     "label": {
@@ -18826,6 +18982,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Ücretsiz deneme süreniz doldu. Hesabınıza erişim yakında kapatılacak. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Etki alanınız yok mu? ${ apex } üzerinden alt etki alanı talep edin (örn. sirketiniz.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -22243,6 +22402,75 @@
       ],
       "Setup incomplete": [
         "Kurulum tamamlanmamış"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } ilke izinleri"
+      ],
+      "Access control": [
+        "Erişim kontrolü"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Etkinlik izleyici - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Etkinlik izleyici - ${ VPN_SHORT_APP_NAME } Ağ Geçitleri"
+      ],
+      "Activity monitor - Account": [
+        "Etkinlik izleyici - Hesap"
+      ],
+      "Admin roles": [
+        "Yönetici rolleri"
+      ],
+      "Customization": [
+        "Özelleştirme"
+      ],
+      "Data retention": [
+        "Verileri saklama süresi"
+      ],
+      "Domain names": [
+        "Etki alanı adları"
+      ],
+      "Gateways": [
+        "Ağ geçitleri"
+      ],
+      "Groups": [
+        "Gruplar"
+      ],
+      "Organization key": [
+        "Kuruluş anahtarı"
+      ],
+      "Password generation rule": [
+        "Parola oluşturma kuralı"
+      ],
+      "Pause list": [
+        "Durdurma listesi"
+      ],
+      "Reports": [
+        "Raporlar"
+      ],
+      "SAML configuration": [
+        "SAML yapılandırması"
+      ],
+      "SCIM configuration": [
+        "SCIM yapılandırması"
+      ],
+      "Security policies": [
+        "Güvenlik ilkeleri"
+      ],
+      "Service accounts": [
+        "Hizmet hesapları"
+      ],
+      "Shared servers": [
+        "Paylaşımlı sunucular"
+      ],
+      "User keys": [
+        "Kullanıcı anahtarları"
+      ],
+      "Users": [
+        "Kullanıcılar"
+      ],
+      "Vault ownership": [
+        "Kasa sahipliği"
       ]
     },
     "Personal calendar section description": {
@@ -22456,6 +22684,9 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "your-organization": [
+        "kuruluşunuz"
       ]
     },
     "placeholder": {
@@ -26808,6 +27039,9 @@
       ],
       "Your address has been activated": [
         "Adresiniz kullanıma alındı"
+      ],
+      "${ roleName } created": [
+        "${ roleName } oluşturuldu"
       ]
     },
     "Success message": {
@@ -29460,6 +29694,30 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Add new servers": [
+        "Yeni sunucu ekle"
+      ],
+      "Admin roles": [
+        "Yönetici rolleri"
+      ],
+      "Approval expired": [
+        "Onay süresi doldu"
+      ],
+      "Confirm your subdomain": [
+        "Alt etki alanınızı onaylayın"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanınızı oluşturun"
+      ],
+      "Do you already own a domain?": [
+        "Zaten bir etki alanınız var mı?"
+      ],
+      "Set up your email domain": [
+        "E-posta etki alanınızı ayarlayın"
+      ],
+      "Your subdomain is ready": [
+        "Alt etki alanınız hazır"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31035,6 +31293,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Bu kayıtların proxy durumunu Yalnızca DNS (gri bulut) olarak ayarlayın. Böylece DKIM kayıtları ${ cloudflareName } ile çalışabilir."
       ]
     },
     "Warning for domain modal": {
@@ -31290,6 +31551,62 @@
       ],
       "Yearly, ${ untilString }": [
         "Yılda bir, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Bu alt etki alanı ${ BRAND_NAME } tarafından sağlanmaktadır ve DNS kayıtları sizin adınıza yönetilmektedir."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "ata"
+      ],
+      "can approve password reset": [
+        "parola sıfırlamasını onaylayabilir"
+      ],
+      "create": [
+        "oluştur"
+      ],
+      "delete": [
+        "sil"
+      ],
+      "enable or disable accounts": [
+        "hesapları etkinleştir veya devre dışı bırak"
+      ],
+      "export": [
+        "dışa aktar"
+      ],
+      "impersonation": [
+        "Taklit etme"
+      ],
+      "read": [
+        "oku"
+      ],
+      "update": [
+        "güncelle"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Posta"
+      ],
+      "Monitoring": [
+        "İzleme"
+      ],
+      "Organization settings": [
+        "Kuruluş ayarları"
+      ],
+      "Other": [
+        "Diğer"
+      ],
+      "User management": [
+        "Kullanıcı yönetimi"
       ]
     }
   }

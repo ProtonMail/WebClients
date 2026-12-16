@@ -1966,6 +1966,18 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Actions": [
+        "アクション"
+      ],
+      "Duplicate": [
+        "複製"
+      ],
+      "Search users": [
+        "ユーザーを検索"
+      ],
+      "Select all": [
+        "すべて選択"
       ]
     },
     "action": {
@@ -7559,6 +7571,12 @@
       ],
       "Zero keys reactivated": [
         "ゼロキーが再有効化されました"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "問題が発生しました。ページを再読み込みして、もう一度お試しください。"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "新しいパスワードが設定される前に管理者の承認の有効期限が切れました"
       ]
     },
     "error": {
@@ -13143,6 +13161,27 @@
       ],
       "Zoom meeting": [
         "Zoom ミーティング"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } 個のグループを選択中"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart }と${ userPart }を選択中"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } 人のユーザーを選択中"
+      ],
+      "All users selected": [
+        "すべてのユーザーを選択中"
+      ],
+      "No users or groups selected": [
+        "ユーザーまたはグループが選択されていません"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "最初のユーザーグループを作成するには${ groupsLink }に移動してください。"
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "新しいパスワードを設定する前に管理者の承認の有効期限が切れました。最初からやり直し、管理者にもう一度パスワードのリセットの承認を依頼してください。"
       ]
     },
     "info": {
@@ -15415,6 +15454,9 @@
       ],
       "ZIP code": [
         "郵便番号"
+      ],
+      "All users": [
+        "すべてのユーザー"
       ]
     },
     "label": {
@@ -25896,6 +25938,12 @@
       ],
       "Your subscriptions": [
         "あなたのサブスクリプション"
+      ],
+      "Approval expired": [
+        "承認の有効期限が切れました"
+      ],
+      "Set up your email domain": [
+        "メールドメインの設定"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

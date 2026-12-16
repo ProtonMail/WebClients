@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Legături web conferințe Zoom"
+      ],
+      "Admin permissions": [
+        "Permisiuni administrator"
       ]
     },
     "Accounts": {
@@ -2536,6 +2539,30 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Actions": [
+        "Acțiuni"
+      ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
+      ],
+      "Duplicate": [
+        "Duplicare"
+      ],
+      "Search users": [
+        "Căutare utilizatori"
+      ],
+      "Select all": [
+        "Selectare toate"
+      ],
+      "Set up a domain": [
+        "Setați un domeniu"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -5608,6 +5635,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Dacă ștergeți domeniul ${ domainName }, toate adresele asociate acestuia vor fi dezactivate."
+      ],
+      "Delete subdomain?": [
+        "Ștergeți subdomeniul?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Ar putea dura ceva timp până când veți putea recupera acest subdomeniu."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Dacă ștergeți subdomeniul ${ domainName }, toate adresele asociate acestuia vor fi dezactivate."
       ]
     },
     "Delete group prompt": {
@@ -6029,6 +6065,12 @@
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adresă Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adrese Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } de adrese Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ]
     },
     "description": {
@@ -6132,6 +6174,9 @@
     "Domain label": {
       "Verified": [
         "Verificat"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gestionat de către ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -8688,6 +8733,18 @@
       ],
       "Zero keys reactivated": [
         "Zero taste reactivate."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ceva nu a funcționat bine. Reîncărcați pagina și reîncercați."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
       ]
     },
     "error": {
@@ -10149,6 +10206,12 @@
       ],
       "Username": [
         "Nume de utilizator"
+      ],
+      "Assigned to": [
+        "Atribuit către"
+      ],
+      "Role": [
+        "Rol"
       ]
     },
     "Header for addresses table": {
@@ -15387,6 +15450,87 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "${ areas } page access": [
+        "Acces la ${ areas } pagină",
+        "Acces la ${ areas } pagini",
+        "Acces la ${ areas } de pagini"
+      ],
+      "${ changes } permission": [
+        "${ changes } permisiune",
+        "${ changes } permisiuni",
+        "${ changes } de permisiuni"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permisiune",
+        "${ changes }/${ total } permisiuni",
+        "${ changes }/${ total } de permisiuni"
+      ],
+      "${ groupCount } group selected": [
+        "Grupuri selectate: ${ groupCount }",
+        "Grupuri selectate: ${ groupCount }",
+        "Grupuri selectate: ${ groupCount }"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "Selectat: ${ groupPart } și ${ userPart }",
+        "Selectat: ${ groupPart } și ${ userPart }",
+        "Selectat: ${ groupPart } și ${ userPart }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
+      ],
+      "${ userCount } user selected": [
+        "Utilizatori selectați: ${ userCount }",
+        "Utilizatori selectați: ${ userCount }",
+        "Utilizatori selectați: ${ userCount }"
+      ],
+      "All users selected": [
+        "Toți utilizatorii selectați"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rol de administrator este un grup de permisiuni de administrare pe care îl puteți atribui membrilor organizației."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conectați un domeniu personal sau utilizați un subdomeniu ${ BRAND_NAME } pentru a adăuga utilizatori"
+      ],
+      "Connect a custom domain to add users": [
+        "Conectați un domeniu personal pentru a adăuga utilizatori"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Conectați un domeniu sau revendicați un subdomeniu ${ BRAND_NAME } pentru a adăuga utilizatori."
+      ],
+      "Connect a domain to add users.": [
+        "Conectați un domeniu pentru a adăuga utilizatori."
+      ],
+      "No users or groups selected": [
+        "Nu au fost selectați utilizatori sau grupuri."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
+      ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
+      ],
+      "This role can't be edited": [
+        "Acest rol nu poate fi editat."
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Pentru a crea primul grup de utilizatori, accesați ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ]
     },
     "info": {
@@ -17876,6 +18020,15 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "All users": [
+        "Toți utilizatorii"
+      ],
+      "Specific users": [
+        "Anumiți utilizatori"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ]
     },
     "label": {
@@ -18494,7 +18647,7 @@
       "API access, with ${ credits } credit a month": [
         "Acces la API, cu ${ credits } credit pe lună",
         "Acces la API, cu ${ credits } credite pe lună",
-        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+        "Acces la API, cu ${ credits } de credite pe lună"
       ],
       "API access, with ${ credits } credit a month per user": [
         "Acces la API, cu ${ credits } credit pe lună per utilizator",
@@ -19027,6 +19180,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Perioada de evaluare a expirat. Accesul la cont va fi dezactivat în curând. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Nu aveți un domeniu? Obțineți un subdomeniu pe ${ apex } (ex.: companiamea.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -22504,6 +22660,75 @@
       ],
       "Setup incomplete": [
         "Setare incompletă"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Politici permisiuni ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Control acces"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitorizare activitate - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor activitate - Porți de acces ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitorizare activitate - cont"
+      ],
+      "Admin roles": [
+        "Roluri de administrator"
+      ],
+      "Customization": [
+        "Personalizare"
+      ],
+      "Data retention": [
+        "Păstrarea datelor"
+      ],
+      "Domain names": [
+        "Nume de domenii"
+      ],
+      "Gateways": [
+        "Porți de acces"
+      ],
+      "Groups": [
+        "Grupuri"
+      ],
+      "Organization key": [
+        "Cheie organizație"
+      ],
+      "Password generation rule": [
+        "Reguli generator de parole"
+      ],
+      "Pause list": [
+        "Listă suspendări"
+      ],
+      "Reports": [
+        "Rapoarte"
+      ],
+      "SAML configuration": [
+        "Configurație SAML"
+      ],
+      "SCIM configuration": [
+        "Configurație SCIM"
+      ],
+      "Security policies": [
+        "Politici de securitate"
+      ],
+      "Service accounts": [
+        "Conturi de serviciu"
+      ],
+      "Shared servers": [
+        "Servere partajate"
+      ],
+      "User keys": [
+        "Chei utilizator"
+      ],
+      "Users": [
+        "Utilizatori"
+      ],
+      "Vault ownership": [
+        "Proprietar seif"
       ]
     },
     "Personal calendar section description": {
@@ -22717,6 +22942,9 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "your-organization": [
+        "organizația-proprie"
       ]
     },
     "placeholder": {
@@ -27155,6 +27383,9 @@
       ],
       "Your address has been activated": [
         "Adresa v-a fost activată."
+      ],
+      "${ roleName } created": [
+        "S-a creat ${ roleName }"
       ]
     },
     "Success message": {
@@ -29833,6 +30064,24 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Admin roles": [
+        "Roluri de administrator"
+      ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
+      ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31428,6 +31677,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Perioada de evaluare se va încheia la ${ textDate }. Nu vă vom taxa dacă anulați înainte de ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Dezactivați starea proxy pentru aceste înregistrări, setând-o la „Doar DNS” (nor gri), astfel încât înregistrările DKIM să funcționeze cu ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
@@ -31713,6 +31965,62 @@
       ],
       "Yearly, ${ untilString }": [
         "Anual, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Acest subdomeniu este oferit de ${ BRAND_NAME }, iar înregistrările sale DNS vă sunt gestionate."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "atribuire"
+      ],
+      "can approve password reset": [
+        "poate aproba resetarea parolei"
+      ],
+      "create": [
+        "creare"
+      ],
+      "delete": [
+        "ștergere"
+      ],
+      "enable or disable accounts": [
+        "activați sau dezactivați conturi"
+      ],
+      "export": [
+        "exportare"
+      ],
+      "impersonation": [
+        "personificare"
+      ],
+      "read": [
+        "citire"
+      ],
+      "update": [
+        "actualizare"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "E-mail"
+      ],
+      "Monitoring": [
+        "Monitorizare"
+      ],
+      "Organization settings": [
+        "Setări organizație"
+      ],
+      "Other": [
+        "Altele"
+      ],
+      "User management": [
+        "Gestionare utilizatori"
       ]
     }
   }

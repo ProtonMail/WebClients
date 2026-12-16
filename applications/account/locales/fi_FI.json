@@ -1389,7 +1389,7 @@
         "Poista lahjakoodi"
       ],
       "Remove manager": [
-        "Poista ylläpitäjä"
+        "Poista hallinnoija"
       ],
       "Remove this label": [
         "Poista tunniste"
@@ -1969,6 +1969,24 @@
       ],
       "Zoom out": [
         "Loitonna"
+      ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 pv"
+      ],
+      "7d": [
+        "7 pv"
+      ],
+      "Actions": [
+        "Toiminnot"
+      ],
+      "Duplicate": [
+        "Luo kopio"
+      ],
+      "Select all": [
+        "Valitse kaikki"
       ]
     },
     "action": {
@@ -3577,6 +3595,9 @@
       ],
       "Total cost": [
         "Kokonaishinta"
+      ],
+      "Managers": [
+        "Hallinnoijat"
       ]
     },
     "Condition for custom filter": {
@@ -8138,6 +8159,9 @@
       ],
       "In progress": [
         "Käynnissä"
+      ],
+      "Errors": [
+        "Virheet"
       ]
     },
     "Filter Actions": {
@@ -8572,6 +8596,12 @@
       ],
       "Username": [
         "Käyttäjätunnus"
+      ],
+      "App": [
+        "Sovellus"
+      ],
+      "Time": [
+        "Aika"
       ]
     },
     "Header for addresses table": {
@@ -13391,7 +13421,7 @@
         "Lisää lisäpalveluita"
       ],
       "Add managers": [
-        "Lisää ylläpitäjiä"
+        "Lisää hallinnoijia"
       ],
       "Additional comments": [
         "Lisäkommentit"
@@ -14951,6 +14981,19 @@
       ],
       "ZIP code": [
         "Postinumero"
+      ],
+      "${ count } manager": [
+        "${ count } hallinnoija",
+        "${ count } hallinnoijaa"
+      ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Now": [
+        "Nyt"
       ]
     },
     "label": {
@@ -19400,6 +19443,9 @@
       ],
       "Yahoo": [
         "Yahoo"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "Recovery Email": {
@@ -20588,6 +20634,12 @@
     "Service account status": {
       "Disabled": [
         "Pois käytöstä"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "session_recovery:available:action": {
@@ -21382,6 +21434,12 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "Teidät on kutsuttu liittymään yli 100 miljoonan ihmisen joukkoon, jotka päättivät pitää tietonsa omassa hallinnassaan ${ BRAND_NAME }-palvelun salatussa ekosysteemissä."
+      ],
+      "Discount": [
+        "Alennus"
+      ],
+      "Users": [
+        "Käyttäjät"
       ]
     },
     "Signup label": {
@@ -23236,6 +23294,9 @@
       ],
       "User": [
         "Käyttäjä"
+      ],
+      "Managers": [
+        "Hallinnoijat"
       ]
     },
     "Table header; invitations to share calendar": {
@@ -25322,6 +25383,12 @@
       ],
       "Your subscriptions": [
         "Tilauksesi"
+      ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
+      "Payment": [
+        "Maksu"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26292,6 +26359,12 @@
       ],
       "Storage": [
         "Tallennustila"
+      ],
+      "Feature": [
+        "Ominaisuus"
+      ],
+      "Users": [
+        "Käyttäjät"
       ]
     },
     "VPN B2B cancellation reason": {

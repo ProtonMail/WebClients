@@ -2482,6 +2482,15 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "Actions": [
+        "Aktionen"
+      ],
+      "Duplicate": [
+        "Duplizieren"
+      ],
+      "Select all": [
+        "Alle auswählen"
       ]
     },
     "action": {
@@ -7279,7 +7288,7 @@
         "Benötigte Zeit, bevor du ihnen automatisch Zugriff gewährst"
       ],
       "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
-        "Um auf dein Konto zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
+        "Um auf das Konto dieser Person zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
       ],
       "To disable this recovery method, remove all your recovery contacts.": [
         "Um diese Wiederherstellungsmethode zu deaktivieren, entferne alle deine Wiederherstellungskontakte."
@@ -8486,6 +8495,9 @@
       ],
       "Zero keys reactivated": [
         "Kein Schüssel wiederhergestellt"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Die Genehmigung des Administrators ist abgelaufen, bevor das neue Passwort festgelegt wurde"
       ]
     },
     "error": {
@@ -14887,6 +14899,9 @@
       ],
       "Zoom meeting": [
         "Zoom-Meeting"
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Die Genehmigung deines Administrators ist abgelaufen, bevor du ein neues Passwort festlegen konntest. Starte den Vorgang erneut und bitte deinen Administrator, das Zurücksetzen deines Passworts erneut zu genehmigen."
       ]
     },
     "info": {
@@ -21325,7 +21340,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "One-time payment, lifetime deal": [
         "Einmalige Zahlung, lebenslanges Angebot"
@@ -28959,6 +28974,9 @@
       ],
       "Your subscriptions": [
         "Deine Abonnements"
+      ],
+      "Approval expired": [
+        "Genehmigung abgelaufen"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

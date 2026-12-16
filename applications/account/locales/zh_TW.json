@@ -1886,6 +1886,18 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Actions": [
+        "動作"
+      ],
+      "Duplicate": [
+        "再製"
+      ],
+      "Search users": [
+        "搜尋使用者"
+      ],
+      "Select all": [
+        "全選"
       ]
     },
     "action": {
@@ -12520,6 +12532,9 @@
       ],
       "Zoom meeting": [
         "Zoom 會議"
+      ],
+      "All users selected": [
+        "已選取所有使用者"
       ]
     },
     "info": {
@@ -14747,6 +14762,12 @@
       ],
       "ZIP code": [
         "郵遞區號"
+      ],
+      "All users": [
+        "所有用者"
+      ],
+      "Specific users": [
+        "指定使用者"
       ]
     },
     "label": {
@@ -22702,6 +22723,9 @@
       ],
       "Your address has been activated": [
         "您的位址已啟用"
+      ],
+      "${ roleName } created": [
+        "${ roleName } 已創建"
       ]
     },
     "Success message": {

@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Admin permissions": [
+        "Permissões de administrador"
       ]
     },
     "Accounts": {
@@ -2533,6 +2536,27 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Actions": [
+        "Ações"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Duplicate": [
+        "Duplicar"
+      ],
+      "Search users": [
+        "Pesquisar usuários"
+      ],
+      "Select all": [
+        "Selecionar tudo"
+      ],
+      "Set up a domain": [
+        "Configurar um domínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -2548,6 +2572,9 @@
     "Action for user session": {
       "Revoke": [
         "Revogar"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revogar sessão do ${ appName }"
       ]
     },
     "Action in trial plan": {
@@ -5568,6 +5595,9 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Observe que se você excluir este domínio ${ domainName }, todos os endereços associados serão desativados."
+      ],
+      "Delete subdomain?": [
+        "Excluir subdomínio?"
       ]
     },
     "Delete group prompt": {
@@ -5945,6 +5975,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Compartilhe dados de desempenho e estatísticas de uso com a ${ BRAND_NAME }"
       ]
     },
     "description": {
@@ -6048,6 +6081,9 @@
     "Domain label": {
       "Verified": [
         "Verificado"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "Domínio gerenciado pela ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -10020,6 +10056,9 @@
       ],
       "Username": [
         "Nome de usuário"
+      ],
+      "Role": [
+        "Função"
       ]
     },
     "Header for addresses table": {
@@ -15114,6 +15153,42 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ areas } page access": [
+        "Acesso à página de ${ areas }",
+        "Acesso à páginas de ${ areas }"
+      ],
+      "${ changes } permission": [
+        "${ changes } permissão",
+        "${ changes } permissões"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permissão",
+        "${ changes }/${ total } permissões"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupo selecionado",
+        "${ groupCount } grupos selecionados"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } usuário selecionado",
+        "${ userCount } usuários selecionados"
+      ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "+ ${ plusAddresses } endereço e seu próprio domínio",
+        "+ ${ plusAddresses } endereços e seu próprio domínio"
+      ],
+      "All users selected": [
+        "Todos os usuários selecionados"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Grátis até ${ trialEndLabel }"
+      ],
+      "No users or groups selected": [
+        "Nenhum usuário ou grupo selecionado"
+      ],
+      "This role can't be edited": [
+        "Essa função não pode ser editada"
       ]
     },
     "info": {
@@ -17587,6 +17662,15 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "All users": [
+        "Todos os usuários"
+      ],
+      "Specific users": [
+        "Usuários específicos"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ]
     },
     "label": {
@@ -22133,6 +22217,69 @@
       ],
       "Setup incomplete": [
         "Configuração incompleta"
+      ],
+      "Access control": [
+        "Controle de acesso"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor de atividade - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor de conta - conta"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Domain names": [
+        "Nomes do domínio"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
+      "Organization key": [
+        "Chave da organização"
+      ],
+      "Password generation rule": [
+        "Regras de geração de senha"
+      ],
+      "Pause list": [
+        "Lista de pausa"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração de SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
+      ],
+      "Security policies": [
+        "Políticas de segurança"
+      ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
+      "Shared servers": [
+        "Servidores compartilhados"
+      ],
+      "User keys": [
+        "Chaves de usuário"
+      ],
+      "Users": [
+        "Usuários"
+      ],
+      "Vault ownership": [
+        "Proprietário do cofre"
       ]
     },
     "Personal calendar section description": {
@@ -26698,6 +26845,9 @@
       ],
       "Your address has been activated": [
         "Seu endereço foi ativado"
+      ],
+      "${ roleName } created": [
+        "${ roleName } criado"
       ]
     },
     "Success message": {
@@ -29356,6 +29506,21 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Sua avaliação do ${ mailPlusName } está ativo!"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29843,6 +30008,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para ver esta informação"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ative os eventos detalhados para ver o endereço de IP"
       ]
     },
     "tooltip": {
@@ -31177,6 +31348,48 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "atribuir"
+      ],
+      "create": [
+        "criar"
+      ],
+      "delete": [
+        "exclusão"
+      ],
+      "export": [
+        "exportar"
+      ],
+      "read": [
+        "leitura"
+      ],
+      "update": [
+        "atualizar"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitoramento"
+      ],
+      "Organization settings": [
+        "Configurações da organização"
+      ],
+      "Other": [
+        "Outros"
+      ],
+      "User management": [
+        "Gerenciamento de usuários"
       ]
     }
   }

@@ -381,6 +381,9 @@
       ],
       "Zoom meeting links": [
         "Zoom-möteslänkar"
+      ],
+      "Admin permissions": [
+        "Administratörsbehörigheter"
       ]
     },
     "Accounts": {
@@ -1929,7 +1932,7 @@
         "Granska"
       ],
       "Review & create": [
-        "Granska & skapa"
+        "Granska och skapa"
       ],
       "Review changes": [
         "Granska ändringar"
@@ -2536,6 +2539,30 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Actions": [
+        "Åtgärder"
+      ],
+      "Connect your domain": [
+        "Anslut din domän"
+      ],
+      "Create subdomain": [
+        "Skapa underdomän"
+      ],
+      "Duplicate": [
+        "Duplicera"
+      ],
+      "Search users": [
+        "Sök användare"
+      ],
+      "Select all": [
+        "Markera alla"
+      ],
+      "Set up a domain": [
+        "Ställ in en domän"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Använd en underdomän för ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -5574,6 +5601,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Observera att om du tar bort denna domän ${ domainName }, kommer alla adresser som är associerade med den att inaktiveras."
+      ],
+      "Delete subdomain?": [
+        "Ta bort underdomän?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Det kan ta ett tag innan du kan göra anspråk på denna underdomän igen."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Observera att om du tar bort denna underdomän, ${ domainName }, kommer alla adresser som associeras med den att inaktiveras."
       ]
     },
     "Delete group prompt": {
@@ -5661,7 +5697,7 @@
         "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
-        "Flytta teamets e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med hjälp av migreringsassistenten."
+        "Ta med ditt teams e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med migreringsassistenten."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Bygg förtroende och varumärkesigenkänning med professionella e-postadresser på din egen domän."
@@ -5988,6 +6024,12 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
         "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
       ]
     },
     "description": {
@@ -6091,6 +6133,9 @@
     "Domain label": {
       "Verified": [
         "Verifierad"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS hanteras av ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -8627,6 +8672,21 @@
       ],
       "Zero keys reactivated": [
         "Noll nycklar återaktiverade"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Underdomäner för ${ BRAND_NAME } är inte tillgängliga just nu. Försök igen senare eller anslut en domän du äger."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Något gick fel. Ladda om sidan och försök igen."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Den underdomänen är tagen. Välj en annan."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Administratörens godkännande löpte ut innan det nya lösenordet ställdes in"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Använd gemener, siffror och bindestreck."
       ]
     },
     "error": {
@@ -10072,6 +10132,12 @@
       ],
       "Username": [
         "Användarnamn"
+      ],
+      "Assigned to": [
+        "Tilldelad till"
+      ],
+      "Role": [
+        "Roll"
       ]
     },
     "Header for addresses table": {
@@ -13350,7 +13416,7 @@
         "Kontakta oss för att få hjälp med allt om ${ BRAND_NAME }."
       ],
       "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
-        "Läs om var och hur du uppdaterar DNS för ${ providerName } ${ guideLink }."
+        "Läs om var och hur du uppdaterar din DNS hos ${ providerName } ${ guideLink }."
       ],
       "Read about where and how to update your DNS ${ guideLink }.": [
         "Läs om var och hur du uppdaterar din DNS ${ guideLink }."
@@ -14599,7 +14665,7 @@
         "När detta är inaktiverat förhindrar det att fjärrbilder laddas utan din vetskap."
       ],
       "When enabled, members cannot opt out of password check-ins in their own settings.": [
-        "När detta är aktiverat kan medlemmar inte välja bort lösenordsbaserad inloggning i sina egna inställningar."
+        "När detta är aktiverat kan medlemmar inte välja bort lösenordsincheckningar i sina egna inställningar."
       ],
       "When enabling SAML for ${ appName } in your identity provider, you might be prompted to use the callback (ACS) URL and issuer ID. Just copy-paste the data below into your identity provider fields.": [
         "Vid aktivering av SAML för ${ appName } hos din identitetsleverantör så kan du bli ombedd att använda callback (ACS) URL och utfärdar-ID. Kopiera och klistra in värdena nedan i fälten hos din identitetsleverantör."
@@ -15224,6 +15290,84 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ areas } page access": [
+        "Åtkomst till ${ areas } sida",
+        "Åtkomst till ${ areas } sidor"
+      ],
+      "${ changes } permission": [
+        "${ changes } behörighet",
+        "${ changes } behörigheter"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } behörighet",
+        "${ changes }/${ total } behörigheter"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupp vald",
+        "${ groupCount } grupper valda"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } och ${ userPart } valda",
+        "${ groupPart } och ${ userPart } valda"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } är din. Använd den för att skapa teamadresser. Du kan ansluta din egen domän senare, när du är redo."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } användare vald",
+        "${ userCount } användare valda"
+      ],
+      "All users selected": [
+        "Alla användare valda"
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "En administratörsroll är en grupp med administratörsbehörigheter som du kan tilldela till medlemmarna i din organisation."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Anslut en anpassad domän eller använd en underdomän för ${ BRAND_NAME } för att lägga till användare"
+      ],
+      "Connect a custom domain to add users": [
+        "Anslut en anpassad domän för att lägga till användare"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Anslut en domän eller gör anspråk på en underdomän för ${ BRAND_NAME } för att lägga till användare."
+      ],
+      "Connect a domain to add users.": [
+        "Anslut en domän för att lägga till användare."
+      ],
+      "No users or groups selected": [
+        "Inga användare eller grupper valda"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomäner kan inte ändras efter att de har skapats."
+      ],
+      "This name can't be changed later.": [
+        "Detta namn kan inte ändras sen."
+      ],
+      "This role can't be edited": [
+        "Denna roll kan inte redigeras"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "För att skapa din första användargrupp, gå till ${ groupsLink }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Använd endast bokstäver, siffror och bindestreck."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan lägga till en domän eller underdomän senare under Inställningar."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du måste kontrollera domänens DNS-inställningar för att verifiera ägarskapet."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Din administratörs godkännande löpte ut innan du ställde in ett nytt lösenord. Börja om och be din administratör att godkänna din lösenordsåterställning igen."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Dina e-postadresser kommer att sluta på @yoursubdomain.${ apex }. Ange ett unikt namn för din organisation nedan."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ditt teams e-postadresser kommer att sluta på:"
       ]
     },
     "info": {
@@ -17703,6 +17847,15 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "All users": [
+        "Alla användare"
+      ],
+      "Specific users": [
+        "Specifika användare"
+      ],
+      "Subdomain name": [
+        "Namn på underdomän"
       ]
     },
     "label": {
@@ -17891,7 +18044,7 @@
     },
     "Link": {
       "${ providerName } DNS settings": [
-        "${ providerName } DNS inställningar"
+        "DNS-inställningar för ${ providerName }"
       ],
       "Account monitor": [
         "Kontoövervakning"
@@ -18832,6 +18985,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "Din gratis provperiod har avslutats. Åtkomst till ditt konto kommer snart att inaktiveras. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Har du ingen domän? Gör anspråk på en underdomän på ${ apex } (t.ex. yourcompany.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -22258,6 +22414,75 @@
       ],
       "Setup incomplete": [
         "Inställning ofullständig"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Behörigheter för ${ PASS_SHORT_APP_NAME }-policyer"
+      ],
+      "Access control": [
+        "Åtkomstkontroll"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Aktivitetsövervakning - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Aktivitetsövervakning – ${ VPN_SHORT_APP_NAME }-gateways"
+      ],
+      "Activity monitor - Account": [
+        "Aktivitetsövervakning - konto"
+      ],
+      "Admin roles": [
+        "Administratörsroller"
+      ],
+      "Customization": [
+        "Anpassning"
+      ],
+      "Data retention": [
+        "Databevaring"
+      ],
+      "Domain names": [
+        "Domännamn"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Grupper"
+      ],
+      "Organization key": [
+        "Organisationsnyckel"
+      ],
+      "Password generation rule": [
+        "Regel för lösenordsgenerering"
+      ],
+      "Pause list": [
+        "Pauslista"
+      ],
+      "Reports": [
+        "Rapporter"
+      ],
+      "SAML configuration": [
+        "SAML-konfiguration"
+      ],
+      "SCIM configuration": [
+        "SCIM-integration"
+      ],
+      "Security policies": [
+        "Säkerhetspolicyer"
+      ],
+      "Service accounts": [
+        "Tjänstekonton"
+      ],
+      "Shared servers": [
+        "Delade servrar"
+      ],
+      "User keys": [
+        "Användarnycklar"
+      ],
+      "Users": [
+        "Användare"
+      ],
+      "Vault ownership": [
+        "Valvägarskap"
       ]
     },
     "Personal calendar section description": {
@@ -22471,6 +22696,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "your-organization": [
+        "din-organisation"
       ]
     },
     "placeholder": {
@@ -25286,7 +25514,7 @@
     },
     "specialoffer: Tooltip": {
       "Access blocked content and browse privately. Includes 1700 servers in 60+ countries, highest VPN speed, 10 VPN connections, worldwide streaming services, malware and ad-blocker, and more.": [
-        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 8500 servrar i 110+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
+        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 1700 servrar i 60+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
         "Inkluderar stöd för 3 anpassade e-postdomäner, 15 e-postadresser, obegränsat antal Hide-my-email-alias, kalenderdelning och mer."
@@ -26823,6 +27051,9 @@
       ],
       "Your address has been activated": [
         "Din adress har aktiverats"
+      ],
+      "${ roleName } created": [
+        "${ roleName } skapad"
       ]
     },
     "Success message": {
@@ -29490,6 +29721,24 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Admin roles": [
+        "Administratörsroller"
+      ],
+      "Confirm your subdomain": [
+        "Bekräfta din underdomän"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Skapa din underdomän för ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Äger du redan en domän?"
+      ],
+      "Set up your email domain": [
+        "Ställ in din e-postdomän"
+      ],
+      "Your subdomain is ready": [
+        "Din underdomän är klar"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31065,6 +31314,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Din provperiod slutar den ${ textDate }. Du debiteras inte om du avbryter före ${ textDate }. ${ action }"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Stäng av proxystatusen för dessa poster till ”Endast DNS” (grått moln), så att DKIM-posterna fungerar med ${ cloudflareName }."
       ]
     },
     "Warning for domain modal": {
@@ -31320,6 +31572,62 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligen, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Denna underdomän tillhandahålls av ${ BRAND_NAME }, och dess DNS-poster hanteras åt dig."
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "tilldela"
+      ],
+      "can approve password reset": [
+        "kan godkänna lösenordsåterställning"
+      ],
+      "create": [
+        "skapa"
+      ],
+      "delete": [
+        "ta bort"
+      ],
+      "enable or disable accounts": [
+        "aktivera eller inaktivera konton"
+      ],
+      "export": [
+        "exportera"
+      ],
+      "impersonation": [
+        "personifiering"
+      ],
+      "read": [
+        "läs"
+      ],
+      "update": [
+        "uppdatera"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "E-post"
+      ],
+      "Monitoring": [
+        "Övervakning"
+      ],
+      "Organization settings": [
+        "Organisationsinställningar"
+      ],
+      "Other": [
+        "Övrigt"
+      ],
+      "User management": [
+        "Användarhantering"
       ]
     }
   }

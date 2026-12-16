@@ -2521,6 +2521,18 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Actions": [
+        "Дзеянні"
+      ],
+      "Duplicate": [
+        "Дубліраваць"
+      ],
+      "Search users": [
+        "Пошук карыстальнікаў"
+      ],
+      "Select all": [
+        "Выбраць усе"
       ]
     },
     "action": {
@@ -9964,6 +9976,12 @@
       ],
       "Username": [
         "Імя карыстальніка"
+      ],
+      "Assigned to": [
+        "Прызначаны для"
+      ],
+      "Role": [
+        "Роля"
       ]
     },
     "Header for addresses table": {
@@ -14866,6 +14884,9 @@
       ],
       "Zoom meeting": [
         "сустрэчу па Zoom"
+      ],
+      "Reading connections…": [
+        "Чытанне падключэння..."
       ]
     },
     "info": {
@@ -17350,6 +17371,12 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "All users": [
+        "Усе карыстальнікі"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ]
     },
     "label": {
@@ -21977,6 +22004,42 @@
       ],
       "Setup incomplete": [
         "Наладжванне не завершана"
+      ],
+      "Access control": [
+        "Кантроль доступу"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
+      ],
+      "Customization": [
+        "Персаналізацыя"
+      ],
+      "Data retention": [
+        "Захоўванне даных"
+      ],
+      "Domain names": [
+        "Даменныя імёны"
+      ],
+      "Gateways": [
+        "Шлюзы"
+      ],
+      "Groups": [
+        "Групы"
+      ],
+      "Pause list": [
+        "Спіс прыпыненых"
+      ],
+      "Reports": [
+        "Справаздачы"
+      ],
+      "Shared servers": [
+        "Абагуленыя серверы"
+      ],
+      "User keys": [
+        "Ключы карыстальніка"
+      ],
+      "Users": [
+        "Карыстальнікі"
       ]
     },
     "Personal calendar section description": {
@@ -22451,6 +22514,9 @@
       ],
       "Yahoo": [
         "Yahoo"
+      ],
+      "Unknown": [
+        "Невядомы"
       ]
     },
     "Recovery Email": {
@@ -29265,6 +29331,12 @@
       ],
       "Your subscriptions": [
         "Вашы падпіскі"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
+      ],
+      "Start your free trial": [
+        "Пачаць бясплатную пробную версію"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31123,6 +31195,40 @@
       ],
       "Yearly, ${ untilString }": [
         "Штогод, ${ untilString }"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "прызначыць"
+      ],
+      "create": [
+        "стварыць"
+      ],
+      "delete": [
+        "выдаліць"
+      ],
+      "export": [
+        "экспартаваць"
+      ],
+      "read": [
+        "прачытаць"
+      ],
+      "update": [
+        "абнавіць"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Пошта"
+      ],
+      "Monitoring": [
+        "Назіранне"
+      ],
+      "Organization settings": [
+        "Налады арганізацыі"
+      ],
+      "Other": [
+        "Іншыя"
       ]
     }
   }
