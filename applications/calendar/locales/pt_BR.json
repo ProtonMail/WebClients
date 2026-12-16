@@ -1073,6 +1073,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Sua avaliação gratuita do aplicativo de computador termina em ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4164,6 +4173,9 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ]
     },
     "error": {
@@ -6699,6 +6711,12 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ]
     },
     "info": {
@@ -7469,6 +7487,12 @@
       ],
       "Scrollable content": [
         "Conteúdo deslizável"
+      ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ]
     },
     "label": {
@@ -10205,6 +10229,12 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "your-organization": [
+        "sua-organização"
+      ],
+      "yourdomain.com": [
+        "seudominio.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -12575,6 +12605,21 @@
       ],
       "Your shorter address is now ready": [
         "Seu endereço mais curto já está pronto"
+      ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13335,6 +13380,11 @@
       ],
       "Passcode:": [
         "Código de acesso:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }
