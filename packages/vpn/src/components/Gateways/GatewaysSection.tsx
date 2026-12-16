@@ -49,7 +49,8 @@ import { RemoveGatewayConfirmationModal } from './RemoveGatewayConfirmationModal
 import { GatewayCreateDrawer } from './chartview/GatewayCreateDrawer';
 import { GatewaysChartView } from './chartview/GatewaysChartView';
 import { GatewaysChartViewProvider } from './chartview/GatewaysChartViewContext';
-import { toGatewayModel } from './chartview/form/gatewayDto';
+import { haveUsersChanged, toGatewayDto, toGatewayModel } from './chartview/form/gatewayDto';
+import { getRemovedLogicalIds, serverDelta } from './chartview/form/servers/serverDelta';
 import { isLogicalDeleted } from './isLogicalDeleted';
 import { GatewayModal } from './tableview/GatewayModal';
 import { GatewaysTableView } from './tableview/GatewaysTableView';
@@ -665,6 +666,76 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         return true;
     };
 
+    const editGatewayFromForm = async (gateway: Gateway, model: GatewayDto) => {
+        const original = toGatewayDto(gateway, locations);
+        const name = model.name ?? gateway.Name;
+
+        try {
+            if (name !== gateway.Name) {
+                const renamed = await api<{ Gateway: Gateway }>(renameVPNGateway(gateway.Name, name));
+
+                if (!renamed?.Gateway) {
+                    createNotification({
+                        text: c('Error').t`Impossible to rename the gateway`,
+                        type: 'error',
+                    });
+
+                    return false;
+                }
+            }
+
+            const { added, removed } = serverDelta(model.quantities, original.quantities);
+            const addedLocations = [...Object.entries(added), ...Object.entries(model.unassignedIpQuantities ?? {})]
+                .filter(([, count]) => count > 0)
+                .flatMap(([locationId, count]) => Array.from({ length: count }, () => getLocationFromId(locationId)));
+
+            const removedIds = getRemovedLogicalIds(gateway, removed, locations);
+            const liveCount = (gateway.Logicals ?? []).filter((logical) => !isLogicalDeleted(logical)).length;
+            const heldBackIds = removedIds.length >= liveCount ? removedIds.slice(-1) : [];
+            const removedFirstIds = removedIds.slice(0, removedIds.length - heldBackIds.length);
+
+            if (removedFirstIds.length) {
+                await api(deleteVPNGateway(removedFirstIds));
+            }
+
+            if (addedLocations.length) {
+                if (isMultiIpAddEndpointEnabled) {
+                    await api(addIpsInVPNGateway({ Name: name, Locations: addedLocations }));
+                } else {
+                    for (const location of addedLocations) {
+                        await api(addIpInVPNGateway({ Name: name, Location: location }));
+                    }
+                }
+            }
+
+            if (heldBackIds.length) {
+                await api(deleteVPNGateway(heldBackIds));
+            }
+
+            if (haveUsersChanged(original, model)) {
+                const [features, usersIds, groupIds] = getFeaturesAndUserIds(toGatewayModel(model));
+                const update = await api<{ Gateway: Gateway }>(
+                    updateVPNGatewayUsers(name, features, usersIds, groupIds)
+                );
+
+                if (!update?.Gateway) {
+                    createNotification({
+                        text: c('Error').t`Impossible to edit the gateway`,
+                        type: 'error',
+                    });
+
+                    return false;
+                }
+            }
+
+            return true;
+        } catch {
+            return false;
+        } finally {
+            await refreshList();
+        }
+    };
+
     const chartViewContext = {
         countryOptions,
         canViewGateways,
@@ -677,6 +748,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         deletedInCountries,
         gatewayNames,
         createGateway: createGatewayFromForm,
+        editGateway: editGatewayFromForm,
     };
 
     return (
