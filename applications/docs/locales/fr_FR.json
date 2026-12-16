@@ -673,6 +673,18 @@
       ],
       "Yes, it was me": [
         "Oui, c'était moi."
+      ],
+      "Confirm": [
+        "Confirmer"
+      ],
+      "Create subdomain": [
+        "Créer un sous-domaine"
+      ],
+      "Skip": [
+        "Ignorer"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilisez un sous-domaine ${ BRAND_NAME }"
       ]
     },
     "Addon": {
@@ -2092,6 +2104,12 @@
       ],
       "Your account and data recovery methods are set.": [
         "Vos méthodes de récupération de compte et de données sont définies."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connectez un domaine dont vous êtes propriétaire ou réservez un sous-domaine ${ BRAND_NAME } pour activer votre organisation immédiatement."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adresses e-mail de votre équipe utiliseront ce domaine, par exemple vous@votredomaine.fr."
       ]
     },
     "Downgrade account reason": {
@@ -2795,6 +2813,15 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Les sous-domaines ${ BRAND_NAME } ne sont pas disponibles pour le moment. Veuillez réessayer plus tard ou connecter un domaine dont vous êtes propriétaire."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ce sous-domaine est déjà utilisé. Choisissez-en un autre."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilisez des lettres minuscules, chiffres et traits d’union."
       ]
     },
     "Error message": {
@@ -4072,6 +4099,30 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Vous pourrez toujours consulter les données de votre propre compte, mais tous les comptes utilisateur seront retirés de votre organisation."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vous appartient. Utilisez-le pour créer des adresses d’équipe. Vous pourrez y associer votre propre nom de domaine plus tard, quand vous serez prêt."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Les sous-domaines ne peuvent pas être modifiés après leur création."
+      ],
+      "This name can't be changed later.": [
+        "Ce nom ne peut pas être modifié ultérieurement."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilisez uniquement des lettres, des chiffres et des traits d’union."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Vous pouvez ajouter un domaine ou un sous-domaine ultérieurement dans les paramètres."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Vous devez contrôler les paramètres DNS de ce domaine pour en vérifier la propriété."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vos adresses e-mail se termineront par @votre-sous-domaine.${ apex }. Saisissez ci-dessous un nom unique pour votre organisation."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adresses e-mail de votre équipe se termineront par :"
       ]
     },
     "Label": {
@@ -4380,6 +4431,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Domain name": [
+        "Nom de domaine"
+      ],
+      "Subdomain name": [
+        "Nom du sous-domaine"
       ]
     },
     "Link": {
@@ -6116,6 +6173,12 @@
       ],
       "Your organization name": [
         "Nom de votre organisation"
+      ],
+      "your-organization": [
+        "votre-organisation"
+      ],
+      "yourdomain.com": [
+        "votredomaine.fr"
       ]
     },
     "Plan description": {
@@ -7463,6 +7526,18 @@
       ],
       "Your exposed information": [
         "Vos informations exposées"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Créez votre sous-domaine ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Possédez-vous déjà un domaine ?"
+      ],
+      "Set up your email domain": [
+        "Configurez votre domaine de messagerie"
+      ],
+      "Your subdomain is ready": [
+        "Votre sous-domaine est prêt"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7737,6 +7812,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
       ]
     }
   }

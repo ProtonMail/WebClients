@@ -670,6 +670,21 @@
       ],
       "Yes, it was me": [
         "Ναι, ήμουν εγώ"
+      ],
+      "Confirm": [
+        "Επιβεβαίωση"
+      ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
+      ],
+      "Skip": [
+        "Παράλειψη"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
       ]
     },
     "Addon": {
@@ -2089,6 +2104,12 @@
       ],
       "Your account and data recovery methods are set.": [
         "Οι μέθοδοι ανάκτησης του λογαριασμού και των δεδομένων σας έχουν οριστεί."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "Downgrade account reason": {
@@ -2792,6 +2813,15 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
       ]
     },
     "Error message": {
@@ -3501,7 +3531,7 @@
         "Νέο"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Δεν παρέχεται έγγραφο στη διεύθυνση URL. Επιστρέψτε στο ${ DRIVE_APP_NAME } και επιλέξτε ένα έγγραφο."
@@ -4069,6 +4099,30 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Θα εξακολουθείτε να μπορείτε να βλέπετε τα δικά σας δεδομένα λογαριασμού, αλλά όλοι οι λογαριασμοί χρηστών θα καταργηθούν από τον οργανισμό σας."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
+      ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ]
     },
     "Label": {
@@ -4377,6 +4431,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "Domain name": [
+        "Όνομα domain"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ]
     },
     "Link": {
@@ -6113,6 +6173,12 @@
       ],
       "Your organization name": [
         "Το όνομα του οργανισμού σας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ]
     },
     "Plan description": {
@@ -7460,6 +7526,21 @@
       ],
       "Your exposed information": [
         "Οι εκτεθειμένες πληροφορίες σας"
+      ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
+      ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
+      ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7734,6 +7815,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
       ]
     }
   }

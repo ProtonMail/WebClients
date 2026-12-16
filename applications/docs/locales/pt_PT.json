@@ -661,6 +661,12 @@
       ],
       "Yes, it was me": [
         "Sim, fui eu"
+      ],
+      "Confirm": [
+        "Confirmar"
+      ],
+      "Skip": [
+        "Ignorar"
       ]
     },
     "Addon": {
@@ -2717,27 +2723,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -3870,6 +3876,15 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Ainda poderá ver os seus dados da conta, mas todas as contas de utilizador serão removidas da sua organização."
+      ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "De momento, o documento não pode ser editado. Por favor, recarregue a página."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "O documento está temporariamente indisponível, por isso não pode ser editado. Por favor, tente novamente dentro de uns minutos."
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Neste momento não é possível contactar o servidor, por isso o documento não pode ser editado. Nós vamos tentar restabelecer a ligação quando voltar a esta página."
       ]
     },
     "Label": {
@@ -4166,6 +4181,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome não desencriptável"
+      ],
+      "Domain name": [
+        "Nome do domínio"
       ]
     },
     "Link": {
@@ -5880,6 +5898,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "yourdomain.com": [
+        "oseudomínio.com"
       ]
     },
     "Plan description": {
@@ -6869,7 +6890,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Can't connect": [
         "Não é possível ligar"
@@ -7245,7 +7266,7 @@
         "Alterar definições do item partilhado"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Gere uma frase de recuperação para proteger a sua conta contra a perda de dados."

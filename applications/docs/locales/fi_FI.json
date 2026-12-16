@@ -628,6 +628,12 @@
       ],
       "Word count": [
         "Sanamäärä"
+      ],
+      "Confirm": [
+        "Vahvista"
+      ],
+      "Skip": [
+        "Ohita"
       ]
     },
     "Addon": {
@@ -2568,6 +2574,12 @@
       ],
       "Username": [
         "Käyttäjätunnus"
+      ],
+      "App": [
+        "Sovellus"
+      ],
+      "Time": [
+        "Aika"
       ]
     },
     "Hint": {
@@ -3751,6 +3763,9 @@
       ],
       "Your password (trusted contact)": [
         "Salasananne (luotettu yhteystieto)"
+      ],
+      "Domain name": [
+        "Verkkotunnus"
       ]
     },
     "Link": {
@@ -5282,6 +5297,9 @@
       ],
       "Your organization name": [
         "Organisaatiosi nimi"
+      ],
+      "yourdomain.com": [
+        "verkkotunnuksesi.fi"
       ]
     },
     "Plan description": {
@@ -6814,6 +6832,17 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Kokeilujaksosi päättyy ${ textDate }. Sinua ei veloiteta, jos peruutat tilauksesi ennen ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Tumma"
+      ],
+      "Light": [
+        "Vaalea"
+      ],
+      "System": [
+        "Järjestelmä"
       ]
     }
   }

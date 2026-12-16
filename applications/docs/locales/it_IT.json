@@ -521,7 +521,7 @@
         "Configura l'inoltro delle email"
       ],
       "Settings": [
-        "Consenti"
+        "Impostazioni"
       ],
       "Share": [
         "Condividi"
@@ -670,6 +670,21 @@
       ],
       "Yes, it was me": [
         "Sì, ero io"
+      ],
+      "Confirm": [
+        "Conferma"
+      ],
+      "Connect your domain": [
+        "Connetti il tuo dominio"
+      ],
+      "Create subdomain": [
+        "Crea sottodominio"
+      ],
+      "Skip": [
+        "Salta"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un sottodominio ${ BRAND_NAME }"
       ]
     },
     "Addon": {
@@ -2089,6 +2104,12 @@
       ],
       "Your account and data recovery methods are set.": [
         "I tuoi metodi di recupero dell'account e dei dati sono impostati."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connetti un dominio in tuo possesso oppure richiedi un sottodominio ${ BRAND_NAME } per attivare immediatamente la tua organizzazione."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Gli indirizzi email del tuo team lo useranno, come tu@iltuodominio.com."
       ]
     },
     "Downgrade account reason": {
@@ -2792,6 +2813,15 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrabile"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "I sottodomini ${ BRAND_NAME } non sono disponibili al momento. Riprova più tardi o collega un dominio di tua proprietà."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Quel sottodominio è già in uso. Scegline un altro."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa lettere minuscole, numeri e trattini."
       ]
     },
     "Error message": {
@@ -4069,6 +4099,30 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Potrai ancora visualizzare i dati del tuo account, ma tutti gli account utente verranno rimossi dalla tua organizzazione."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } è tuo. Usalo per creare indirizzi di team. Puoi collegare il tuo dominio in seguito, quando sarai pronto."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "I sottodomini non possono essere modificati dopo la creazione."
+      ],
+      "This name can't be changed later.": [
+        "Questo nome non può essere modificato più tardi."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo lettere, numeri e trattini."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puoi aggiungere un dominio o sottodominio più tardi nelle impostazioni."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Devi controllare le impostazioni DNS di questo dominio per verificarne la proprietà."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "I tuoi indirizzi email termineranno con @iltuosottodominio.${ apex }. Inserisci un nome unico per la tua organizzazione qui sotto."
+      ],
+      "Your team's email addresses will end in:": [
+        "Gli indirizzi email del tuo team termineranno con:"
       ]
     },
     "Label": {
@@ -4377,6 +4431,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome non decifrabile"
+      ],
+      "Domain name": [
+        "Nome dominio"
+      ],
+      "Subdomain name": [
+        "Nome del sottodominio"
       ]
     },
     "Link": {
@@ -5963,7 +6023,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Effettua l'upgrade a ${ passBasicPlanTitle }"
+        "Effettua il downgrade a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -6113,6 +6173,9 @@
       ],
       "Your organization name": [
         "Il nome della tua organizzazione"
+      ],
+      "yourdomain.com": [
+        "tuodominio.com"
       ]
     },
     "Plan description": {
@@ -7460,6 +7523,21 @@
       ],
       "Your exposed information": [
         "Le tue informazioni rese pubbliche"
+      ],
+      "Confirm your subdomain": [
+        "Conferma il tuo sottodominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea il tuo sottodominio ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Possiedi già un dominio?"
+      ],
+      "Set up your email domain": [
+        "Configura il tuo dominio email"
+      ],
+      "Your subdomain is ready": [
+        "Il tuo sottodominio è pronto"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7734,6 +7812,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La tua prova finirà il ${ textDate }. Non ti verrà addebitato alcun costo se annulli prima del ${ textDate }. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia di ${ translatedName }"
       ]
     }
   }
