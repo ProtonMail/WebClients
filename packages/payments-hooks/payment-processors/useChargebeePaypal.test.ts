@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
-import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
+import type { AmountAndCurrency } from '@proton/payments/core/interface';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
 
@@ -11,6 +11,7 @@ import {
     getMockedWalletHandles,
     getRequestedTokenAmounts,
     mockPaymentIntent,
+    type MockedWalletHandles,
 } from './__mocks__/wallet-test-helpers';
 import { type ChargebeePaypalModalHandles, useChargebeePaypal } from './useChargebeePaypal';
 
@@ -28,7 +29,7 @@ const getModalHandles = (): ChargebeePaypalModalHandles => ({
 const renderPaypal = ({
     handles = getMockedWalletHandles(),
     iframeLoaded = true,
-}: { handles?: ChargebeeIframeHandles; iframeLoaded?: boolean } = {}) => {
+}: { handles?: MockedWalletHandles; iframeLoaded?: boolean } = {}) => {
     const { events, fire, isSubscribed, removed } = getMockedEvents();
     const chargebeePaypalModalHandles = getModalHandles();
     const onChargeable = vi.fn().mockResolvedValue(undefined);

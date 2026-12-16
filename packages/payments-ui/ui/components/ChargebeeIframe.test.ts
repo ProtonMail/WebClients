@@ -3,7 +3,12 @@ import { StrictMode, createElement } from 'react';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import type { PaymentIntent } from '@proton/chargebee/lib/types';
+import type {
+    ChargebeeButtonEvent,
+    ChargebeeButtonType,
+    PaymentIntent,
+    SetButtonPaymentIntentPayload,
+} from '@proton/chargebee/lib/types';
 import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 import { capturePaymentMessage } from '@proton/payments/sentry/capture';
 import { InactiveSessionError } from '@proton/shared/lib/api/helpers/errors';
@@ -192,22 +197,21 @@ const setup = () => {
     const getPostedMessages = () => postMessage.mock.calls.map(([message]) => JSON.parse(message));
     const getPostedMessageTypes = () => getPostedMessages().map(({ type }) => type);
 
-    const respondTo = (type: string, status: 'success' | 'failure') => {
+    const postFromIframe = (message: object, source: Window = contentWindow) =>
+        window.dispatchEvent(new MessageEvent('message', { source, data: JSON.stringify(message) }));
+
+    const respondTo = (type: string, status: 'success' | 'failure', extra: object = {}) => {
         const { correlationId } = getPostedMessages().findLast((message) => message.type === type);
-        window.dispatchEvent(
-            new MessageEvent('message', {
-                source: contentWindow,
-                data: JSON.stringify({ type: `${type}-response`, correlationId, status }),
-            })
-        );
+        postFromIframe({ type: `${type}-response`, correlationId, status, ...extra });
     };
     const respondSuccessTo = (type: string) => respondTo(type, 'success');
-    const respondFailureTo = (type: string) => respondTo(type, 'failure');
+    const respondFailureTo = (type: string, extra?: object) => respondTo(type, 'failure', extra);
 
     return {
         cbIframe: result.current,
         getPostedMessages,
         getPostedMessageTypes,
+        postFromIframe,
         respondSuccessTo,
         respondFailureTo,
         unmount,
@@ -519,12 +523,7 @@ describe('ChargebeeIframe color scheme', () => {
 describe('ChargebeeIframe per type', () => {
     type IframeProps = Parameters<typeof ChargebeeIframe>[0];
 
-    const processorIframeTypes = [
-        { type: 'paypal', prop: 'chargebeePaypal', clicked: 'onPaypalClicked' },
-        { type: 'apple-pay', prop: 'applePay', clicked: 'onApplePayClicked' },
-        { type: 'google-pay', prop: 'googlePay', clicked: 'onGooglePayClicked' },
-        { type: 'ideal', prop: 'chargebeeIdeal', clicked: 'onIdealClicked' },
-    ] as const;
+    const buttonTypes = ['paypal', 'apple-pay', 'google-pay', 'ideal'] as const;
 
     const handleIframeTypes = [
         { type: 'card', handle: 'initializeCreditCard' },
@@ -557,11 +556,11 @@ describe('ChargebeeIframe per type', () => {
 
     const renderIframe = async (
         type: IframeProps['type'],
-        { withoutProcessor }: { withoutProcessor?: (typeof processorIframeTypes)[number]['prop'] } = {}
+        { props, loaded = true }: { props?: Partial<IframeProps>; loaded?: boolean } = {}
     ) => {
         const removeClickListener = vi.fn();
-        const events = Object.fromEntries(
-            processorIframeTypes.map(({ clicked }) => [clicked, vi.fn(() => removeClickListener)])
+        const onMethodEvent = vi.fn(
+            (_type: ChargebeeButtonType, _event: ChargebeeButtonEvent, _callback: () => void) => removeClickListener
         );
         const handles = {
             initializeCreditCard: vi.fn(() => Promise.resolve()),
@@ -573,40 +572,39 @@ describe('ChargebeeIframe per type', () => {
         };
         const iframeHandles = {
             handles,
-            events,
+            events: { onMethodEvent },
             iframeRef: { current: null },
             iframeSrc: 'about:blank',
             iframeLoadedRef: { current: true },
             notifyIframeLoaded: vi.fn(),
             notifyIframeUnloaded: vi.fn(),
         } as unknown as IframeProps['iframeHandles'];
-        const processors = Object.fromEntries(
-            processorIframeTypes.map(({ prop }) => [prop, makeProcessor()])
-        ) as Record<(typeof processorIframeTypes)[number]['prop'], ReturnType<typeof makeProcessor>>;
+        const processor = makeProcessor();
         const otherProcessors = { chargebeeCard: { reset: vi.fn() }, directDebit: { reset: vi.fn() } };
         const onClick = vi.fn();
         const onInitialized = vi.fn();
+        const isButton = buttonTypes.some((buttonType) => buttonType === type);
 
         const iframe = createElement(ChargebeeIframe, {
             type,
             iframeHandles,
             onClick,
             onInitialized,
-            ...(Object.fromEntries(
-                Object.entries(processors).filter(([prop]) => prop !== withoutProcessor)
-            ) as unknown as Partial<IframeProps>),
-            ...(otherProcessors as unknown as Partial<IframeProps>),
-        });
+            ...(isButton ? { processor } : { chargebeePaypal: processor, ...otherProcessors }),
+            ...props,
+        } as IframeProps);
         const view = render(iframe);
-        fireEvent.load(screen.getByTestId('chargebee-iframe'));
-        await flushPromises();
+        if (loaded) {
+            fireEvent.load(screen.getByTestId('chargebee-iframe'));
+            await flushPromises();
+        }
 
         return {
             ...view,
             handles,
-            events,
+            onMethodEvent,
             iframeHandles,
-            processors,
+            processor,
             otherProcessors,
             onClick,
             onInitialized,
@@ -614,16 +612,13 @@ describe('ChargebeeIframe per type', () => {
         };
     };
 
-    describe.each(processorIframeTypes)('$type', ({ type, prop, clicked }) => {
-        it('marks its processor loaded, then initializes only that processor once', async () => {
-            const { processors, handles, onInitialized } = await renderIframe(type);
+    describe.each(buttonTypes)('%s', (type) => {
+        it('marks its processor loaded, then initializes it once', async () => {
+            const { processor, handles, onInitialized } = await renderIframe(type);
 
-            expect(processors[prop].loadedWhenInitialized).toBe(true);
-            expect(processors[prop].initialize).toHaveBeenCalledTimes(1);
-            expect(processors[prop].initialize.mock.calls[0][0]).toBeInstanceOf(AbortSignal);
-            Object.entries(processors)
-                .filter(([key]) => key !== prop)
-                .forEach(([, other]) => expect(other.initialize).not.toHaveBeenCalled());
+            expect(processor.loadedWhenInitialized).toBe(true);
+            expect(processor.initialize).toHaveBeenCalledTimes(1);
+            expect(processor.initialize.mock.calls[0][0]).toBeInstanceOf(AbortSignal);
             Object.values(handles).forEach((handle) => {
                 if (handle !== handles.getHeight) {
                     expect(handle).not.toHaveBeenCalled();
@@ -633,23 +628,11 @@ describe('ChargebeeIframe per type', () => {
             expect(capturePaymentMessage).not.toHaveBeenCalled();
         });
 
-        it('still loads and forwards clicks when its processor is not passed', async () => {
-            const { processors, events, onInitialized } = await renderIframe(type, { withoutProcessor: prop });
-
-            Object.values(processors).forEach(({ initialize }) => expect(initialize).not.toHaveBeenCalled());
-            expect(events[clicked]).toHaveBeenCalledTimes(1);
-            expect(onInitialized).toHaveBeenCalledTimes(1);
-            expect(capturePaymentMessage).not.toHaveBeenCalled();
-        });
-
         it('forwards its click event and stops listening on unmount', async () => {
-            const { events, onClick, removeClickListener, unmount } = await renderIframe(type);
+            const { onMethodEvent, onClick, removeClickListener, unmount } = await renderIframe(type);
 
-            expect(events[clicked]).toHaveBeenCalledTimes(1);
-            Object.entries(events)
-                .filter(([key]) => key !== clicked)
-                .forEach(([, other]) => expect(other).not.toHaveBeenCalled());
-            const [[forwardClick]] = events[clicked].mock.calls as unknown as [[() => void]];
+            expect(onMethodEvent).toHaveBeenCalledExactlyOnceWith(type, 'clicked', expect.any(Function));
+            const [[, , forwardClick]] = onMethodEvent.mock.calls;
             forwardClick();
             expect(onClick).toHaveBeenCalledTimes(1);
 
@@ -658,41 +641,296 @@ describe('ChargebeeIframe per type', () => {
             expect(removeClickListener).toHaveBeenCalledTimes(1);
         });
 
-        it('marks its processor unloaded, aborts the initialization and resets every processor on unmount', async () => {
-            const { processors, otherProcessors, iframeHandles, unmount } = await renderIframe(type);
-            const signal = processors[prop].initialize.mock.calls[0][0];
+        it('marks its processor unloaded, aborts the initialization and resets its processor on unmount', async () => {
+            const { processor, iframeHandles, unmount } = await renderIframe(type);
+            const signal = processor.initialize.mock.calls[0][0];
 
             unmount();
 
-            expect(processors[prop].iframeLoadedRef.current).toBe(false);
+            expect(processor.iframeLoadedRef.current).toBe(false);
             expect(signal.aborted).toBe(true);
-            [...Object.values(processors), ...Object.values(otherProcessors)].forEach(({ reset }) =>
-                expect(reset).toHaveBeenCalledTimes(1)
-            );
+            expect(processor.reset).toHaveBeenCalledTimes(1);
             expect(iframeHandles.notifyIframeUnloaded).toHaveBeenCalledTimes(1);
         });
     });
 
     describe.each(handleIframeTypes)('$type', ({ type, handle }) => {
         it('initializes through its own iframe handle and no processor', async () => {
-            const { handles, processors, events, onInitialized } = await renderIframe(type);
+            const { handles, processor: chargebeePaypal, onMethodEvent, onInitialized } = await renderIframe(type);
 
             expect(handles[handle]).toHaveBeenCalledTimes(1);
-            Object.values(processors).forEach(({ initialize }) => expect(initialize).not.toHaveBeenCalled());
-            Object.values(events).forEach((event) => expect(event).not.toHaveBeenCalled());
+            expect(chargebeePaypal.initialize).not.toHaveBeenCalled();
+            expect(onMethodEvent).not.toHaveBeenCalled();
             expect(onInitialized).toHaveBeenCalledTimes(1);
             expect(capturePaymentMessage).not.toHaveBeenCalled();
         });
 
-        it('resets every processor on unmount', async () => {
-            const { processors, otherProcessors, iframeHandles, unmount } = await renderIframe(type);
+        it('resets every form processor it is handed on unmount', async () => {
+            const { processor: chargebeePaypal, otherProcessors, iframeHandles, unmount } = await renderIframe(type);
 
             unmount();
 
-            [...Object.values(processors), ...Object.values(otherProcessors)].forEach(({ reset }) =>
+            [chargebeePaypal, ...Object.values(otherProcessors)].forEach(({ reset }) =>
                 expect(reset).toHaveBeenCalledTimes(1)
             );
             expect(iframeHandles.notifyIframeUnloaded).toHaveBeenCalledTimes(1);
         });
+    });
+
+    it.each([
+        { type: 'card', height: '300px', width: '100%', wrapper: 'margin: -8px;' },
+        { type: 'saved-card', height: '0px', width: '100%', wrapper: 'display: none;' },
+        { type: 'direct-debit', height: '0px', width: '100%', wrapper: 'display: none;' },
+        { type: 'paypal', height: '52px', width: '166px', wrapper: 'margin: -8px;' },
+        { type: 'apple-pay', height: '52px', width: '100%', wrapper: 'margin: -8px;' },
+        { type: 'google-pay', height: '52px', width: '100%', wrapper: 'margin: -8px;' },
+        { type: 'ideal', height: '56px', width: '100%', wrapper: 'margin: -8px;' },
+    ] as const)('renders the $type iframe at $height x $width', async ({ type, height, width, wrapper }) => {
+        await renderIframe(type, { loaded: false });
+        const iframe = screen.getByTestId('chargebee-iframe');
+
+        expect([iframe.style.height, iframe.style.width, iframe.parentElement?.getAttribute('style')]).toEqual([
+            height,
+            width,
+            wrapper,
+        ]);
+    });
+
+    it.each([
+        { type: 'paypal', width: 100, expected: '166px' },
+        { type: 'paypal', width: 200, expected: '216px' },
+        { type: 'paypal', width: '50%', expected: '50%' },
+        { type: 'ideal', width: 320, expected: '320px' },
+    ] as const)('renders the $type iframe $expected wide for width $width', async ({ type, width, expected }) => {
+        await renderIframe(type, { loaded: false, props: { width } });
+
+        expect(screen.getByTestId('chargebee-iframe').style.width).toBe(expected);
+    });
+
+    const resetOnUnmountProps = ['chargebeeCard', 'chargebeePaypal', 'directDebit'] as const;
+
+    it.each(handleIframeTypes.flatMap(({ type }) => resetOnUnmountProps.map((notHanded) => ({ type, notHanded }))))(
+        'resets on unmount only the processors the $type iframe is handed, without $notHanded',
+        async ({ type, notHanded }) => {
+            const { processor, otherProcessors, unmount } = await renderIframe(type, {
+                props: { [notHanded]: undefined },
+            });
+            const resets = {
+                chargebeeCard: otherProcessors.chargebeeCard.reset,
+                chargebeePaypal: processor.reset,
+                directDebit: otherProcessors.directDebit.reset,
+            };
+
+            unmount();
+
+            expect(resetOnUnmountProps.map((prop) => resets[prop].mock.calls.length)).toEqual(
+                resetOnUnmountProps.map((prop) => (prop === notHanded ? 0 : 1))
+            );
+        }
+    );
+});
+
+describe('ChargebeeIframe buttons on the wire', () => {
+    const buttonTypes: ChargebeeButtonType[] = ['paypal', 'apple-pay', 'google-pay', 'ideal'];
+    const buttonEvents: ChargebeeButtonEvent[] = ['authorized', 'failed', 'clicked', 'cancelled'];
+    const pairs = buttonTypes.flatMap((t) => buttonEvents.map((e) => ({ t, e })));
+    const paymentIntent = { id: 'payment-intent-1' } as PaymentIntent;
+    const intentPayloads: Record<ChargebeeButtonType, SetButtonPaymentIntentPayload> = {
+        paypal: { paymentIntent },
+        'apple-pay': { paymentIntent },
+        'google-pay': { paymentIntent },
+        ideal: { paymentIntent, userName: 'Jane Doe', buttonLabel: 'Pay with iDEAL' },
+    };
+    const data = { paymentIntent: { id: 'authorized-intent' } };
+    const error = { code: 'payment_declined' };
+    const buttonMessage = ({ t, e }: { t: string; e: ChargebeeButtonEvent }) => ({
+        type: `${t}-${e}`,
+        status: e === 'failed' ? 'failure' : 'success',
+        data,
+        error,
+    });
+    const { createNotification } = useNotifications();
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.mocked(createNotification).mockClear();
+        vi.mocked(capturePaymentMessage).mockClear();
+    });
+
+    afterEach(() => {
+        vi.clearAllTimers();
+        vi.useRealTimers();
+    });
+
+    it.each(buttonTypes)('sends the %s configuration', async (t) => {
+        const { cbIframe, getPostedMessages, respondSuccessTo } = setup();
+
+        const initialization = cbIframe.handles.initialize(t);
+        await flushPromises();
+
+        expect(getPostedMessages()).toEqual([
+            {
+                type: 'set-configuration',
+                correlationId: expect.any(String),
+                paymentMethodType: t,
+                themeType: 'light',
+                site: 'site',
+                publishableKey: 'key',
+                domain: 'domain',
+            },
+        ]);
+
+        respondSuccessTo('set-configuration');
+
+        await expect(initialization).resolves.toEqual(expect.objectContaining({ status: 'success' }));
+    });
+
+    it.each(buttonTypes)('sends the %s payment intent and resolves on success', async (t) => {
+        const { cbIframe, getPostedMessages, respondSuccessTo } = setup();
+
+        const intent = cbIframe.handles.setPaymentIntent(t, intentPayloads[t], new AbortController().signal);
+
+        expect(getPostedMessages()).toEqual([
+            { type: `set-${t}-payment-intent`, correlationId: expect.any(String), ...intentPayloads[t] },
+        ]);
+
+        respondSuccessTo(`set-${t}-payment-intent`);
+
+        await expect(intent).resolves.toEqual(
+            expect.objectContaining({ type: `set-${t}-payment-intent-response`, status: 'success' })
+        );
+        expect(createNotification).not.toHaveBeenCalled();
+    });
+
+    it.each(
+        (['paypal', 'google-pay', 'ideal'] as const).flatMap((t) => [
+            { t, failure: { message: 'Mount failed' } },
+            { t, failure: { code: 'applePayNotSupported' } },
+        ])
+    )('only notifies on a $t payment intent failure $failure', async ({ t, failure }) => {
+        const { cbIframe, respondFailureTo } = setup();
+
+        const intent = cbIframe.handles.setPaymentIntent(t, intentPayloads[t], new AbortController().signal);
+        respondFailureTo(`set-${t}-payment-intent`, { error: failure });
+
+        await expect(intent).rejects.toEqual(expect.objectContaining({ status: 'failure', error: failure }));
+        expect(createNotification).toHaveBeenCalledTimes(1);
+        expect(capturePaymentMessage).not.toHaveBeenCalled();
+    });
+
+    it('notifies and reports an Apple Pay payment intent failure', async () => {
+        const { cbIframe, respondFailureTo } = setup();
+        const failure = { message: 'Mount failed' };
+
+        const intent = cbIframe.handles.setPaymentIntent(
+            'apple-pay',
+            intentPayloads['apple-pay'],
+            new AbortController().signal
+        );
+        respondFailureTo('set-apple-pay-payment-intent', { error: failure });
+
+        await expect(intent).rejects.toEqual(expect.objectContaining({ error: failure }));
+        expect(createNotification).toHaveBeenCalledTimes(1);
+        expect(capturePaymentMessage).toHaveBeenCalledExactlyOnceWith(
+            'Payments: Apple Pay button failed to mount',
+            expect.objectContaining({ level: 'error', component: 'chargebee-iframe' }),
+            expect.objectContaining({ error: failure })
+        );
+    });
+
+    it.each(['applePayNotSupported', 'applePayPaymentsNotAvailable'])(
+        'only reports an Apple Pay payment intent failure with %s as info',
+        async (code) => {
+            const { cbIframe, respondFailureTo } = setup();
+
+            const intent = cbIframe.handles.setPaymentIntent(
+                'apple-pay',
+                intentPayloads['apple-pay'],
+                new AbortController().signal
+            );
+            respondFailureTo('set-apple-pay-payment-intent', { error: { code } });
+
+            await expect(intent).rejects.toEqual(expect.objectContaining({ error: { code } }));
+            expect(createNotification).not.toHaveBeenCalled();
+            expect(capturePaymentMessage).toHaveBeenCalledExactlyOnceWith(
+                'Payments: Apple Pay unsupported by the browser',
+                expect.objectContaining({ level: 'info', component: 'chargebee-iframe' }),
+                expect.objectContaining({ error: { code } })
+            );
+        }
+    );
+
+    it.each(buttonTypes)('ignores the failure of a superseded %s payment intent', async (t) => {
+        const { cbIframe, getPostedMessages, respondFailureTo } = setup();
+
+        const superseded = cbIframe.handles.setPaymentIntent(t, intentPayloads[t], new AbortController().signal);
+        void cbIframe.handles.setPaymentIntent(t, intentPayloads[t], new AbortController().signal);
+        const [{ correlationId }] = getPostedMessages();
+        respondFailureTo(`set-${t}-payment-intent`, { correlationId, error: { message: 'Mount failed' } });
+
+        await expect(superseded).rejects.toEqual(expect.objectContaining({ correlationId }));
+        expect(createNotification).not.toHaveBeenCalled();
+        expect(capturePaymentMessage).not.toHaveBeenCalled();
+    });
+
+    it.each(buttonTypes)('ties the %s payment intent to the abort signal of the caller', async (t) => {
+        const { cbIframe } = setup();
+        const controller = new AbortController();
+        const settled = vi.fn();
+
+        cbIframe.handles.setPaymentIntent(t, intentPayloads[t], controller.signal).then(settled, settled);
+        controller.abort();
+        await act(() => vi.advanceTimersByTimeAsync(20000));
+
+        expect(settled).not.toHaveBeenCalled();
+    });
+
+    const expectedArgs: Record<ChargebeeButtonEvent, unknown[]> = {
+        authorized: [data],
+        failed: [error],
+        clicked: [],
+        cancelled: [],
+    };
+
+    it.each(pairs)('delivers $t-$e only to its listener', ({ t, e }) => {
+        const { cbIframe, postFromIframe } = setup();
+        const listeners = pairs.map((pair) => ({ ...pair, fn: vi.fn() }));
+        listeners.forEach((listener) => cbIframe.events.onMethodEvent(listener.t, listener.e, listener.fn));
+
+        postFromIframe(buttonMessage({ t, e }));
+
+        expect(listeners.map(({ fn }) => fn.mock.calls)).toEqual(
+            listeners.map((listener) => (listener.t === t && listener.e === e ? [expectedArgs[e]] : []))
+        );
+    });
+
+    it('stops delivering button events once the listeners are removed', () => {
+        const { cbIframe, postFromIframe } = setup();
+        const fn = vi.fn();
+        pairs.forEach(({ t, e }) => cbIframe.events.onMethodEvent(t, e, fn)());
+
+        pairs.forEach((pair) => postFromIframe(buttonMessage(pair)));
+
+        expect(fn).not.toHaveBeenCalled();
+    });
+
+    it('ignores button events from another window', () => {
+        const { cbIframe, postFromIframe } = setup();
+        const fn = vi.fn();
+        pairs.forEach(({ t, e }) => cbIframe.events.onMethodEvent(t, e, fn));
+
+        pairs.forEach((pair) => postFromIframe(buttonMessage(pair), window));
+
+        expect(fn).not.toHaveBeenCalled();
+    });
+
+    it('does not deliver the apm-* messages to the iDEAL listeners', () => {
+        const { cbIframe, postFromIframe } = setup();
+        const fn = vi.fn();
+        buttonEvents.forEach((e) => cbIframe.events.onMethodEvent('ideal', e, fn));
+
+        buttonEvents.forEach((e) => postFromIframe({ ...buttonMessage({ t: 'apm', e }), method: 'ideal' }));
+
+        expect(fn).not.toHaveBeenCalled();
     });
 });

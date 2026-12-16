@@ -1,18 +1,19 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
-import type { AmountAndCurrency, ChargebeeIframeEvents, ChargebeeIframeHandles } from '@proton/payments/core/interface';
+import type { AmountAndCurrency, ChargebeeIframeHandles } from '@proton/payments/core/interface';
 import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
 
+import { withLegacyEventNames } from '../payment-processors/__mocks__/wallet-test-helpers';
 import { getMockedIframeHandles, mockPostV5Token } from './__mocks__/mock-helpers';
 import { useChargebeeIdeal } from './useChargebeeIdeal';
 
-const events = {
+const events = withLegacyEventNames({
     onIdealAuthorized: vi.fn(() => vi.fn()),
     onIdealFailure: vi.fn(() => vi.fn()),
     onIdealClicked: vi.fn(() => vi.fn()),
     onIdealCancelled: vi.fn(() => vi.fn()),
-} as unknown as ChargebeeIframeEvents;
+});
 
 const tokenCalls = () => apiMock.mock.calls.filter(([config]: any[]) => config?.url === 'payments/v5/tokens');
 
@@ -62,6 +63,15 @@ describe('useChargebeeIdeal', () => {
 
         expect(tokenCalls()).toHaveLength(1);
         expect(tokenCalls()[0][0].data).toMatchObject({ Currency: 'EUR' });
+    });
+
+    it('should request the payment token with the iDEAL payment type', async () => {
+        const { result } = renderIdealHook({ Amount: 999, Currency: 'EUR' }, getMockedIframeHandles());
+
+        await initialize(result.current.initialize);
+
+        expect(tokenCalls()).toHaveLength(1);
+        expect(tokenCalls()[0][0].data).toEqual({ Amount: 999, Currency: 'EUR', Payment: { Type: 'ideal' } });
     });
 
     it('should not arm the iframe button before the account holder name is known', async () => {
@@ -238,6 +248,29 @@ describe('useChargebeeIdeal', () => {
         expect(events.onIdealAuthorized).toHaveBeenCalledTimes(2);
         const removeFirstListener = vi.mocked(events.onIdealAuthorized).mock.results[0].value;
         expect(removeFirstListener).toHaveBeenCalledTimes(1);
+    });
+
+    const bankError = new Error('bank declined');
+
+    it.each([
+        { event: 'onIdealClicked', modalHandle: 'onClick', args: [] },
+        { event: 'onIdealCancelled', modalHandle: 'onCancel', args: [] },
+        { event: 'onIdealFailure', modalHandle: 'onFailure', args: [bankError] },
+    ] as const)('should forward $event to the modal $modalHandle', async ({ event, modalHandle, args }) => {
+        const modalHandles = { onAuthorize: vi.fn(), onCancel: vi.fn(), onClick: vi.fn(), onFailure: vi.fn() };
+        const { result } = renderHook(() =>
+            useChargebeeIdeal(
+                { amountAndCurrency: { Amount: 999, Currency: 'EUR' } },
+                { api: apiMock, handles: getMockedIframeHandles(), events, chargebeeIdealModalHandles: modalHandles }
+            )
+        );
+        result.current.iframeLoadedRef.current = true;
+        await initialize(result.current.initialize);
+
+        const callback = vi.mocked(events[event]).mock.lastCall![0] as (error?: unknown) => void;
+        callback(bankError);
+
+        expect(modalHandles[modalHandle]).toHaveBeenCalledExactlyOnceWith(...args);
     });
 
     it('should not report an initialization error when a pending name send races a reset', async () => {

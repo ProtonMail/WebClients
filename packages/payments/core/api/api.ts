@@ -376,9 +376,16 @@ export type SubscribeV5Data = {
     Codes?: string[];
 };
 
-export type CreatePaymentIntentPaypalData = AmountAndCurrency & {
+export type IntentPaymentType =
+    | 'paypal'
+    | 'ideal'
+    | PAYMENT_METHOD_TYPES.APPLE_PAY
+    | PAYMENT_METHOD_TYPES.GOOGLE_PAY
+    | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT;
+
+export type CreatePaymentIntentMethodData<T extends IntentPaymentType> = AmountAndCurrency & {
     Payment: {
-        Type: 'paypal';
+        Type: T;
     };
 };
 
@@ -395,38 +402,10 @@ export type CreatePaymentIntentSavedCardData = AmountAndCurrency & {
     PaymentMethodID: string;
 };
 
-export type CreatePaymentIntentDirectDebitData = AmountAndCurrency & {
-    Payment: {
-        Type: PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT;
-    };
-};
-
-export type CreatePaymentIntentApplePayData = AmountAndCurrency & {
-    Payment: {
-        Type: PAYMENT_METHOD_TYPES.APPLE_PAY;
-    };
-};
-
-export type CreatePaymentIntentGooglePayData = AmountAndCurrency & {
-    Payment: {
-        Type: PAYMENT_METHOD_TYPES.GOOGLE_PAY;
-    };
-};
-
-export type CreatePaymentIntentIdealPayData = AmountAndCurrency & {
-    Payment: {
-        Type: 'ideal';
-    };
-};
-
 export type CreatePaymentIntentData =
-    | CreatePaymentIntentPaypalData
+    | CreatePaymentIntentMethodData<IntentPaymentType>
     | CreatePaymentIntentCardData
-    | CreatePaymentIntentSavedCardData
-    | CreatePaymentIntentDirectDebitData
-    | CreatePaymentIntentApplePayData
-    | CreatePaymentIntentGooglePayData
-    | CreatePaymentIntentIdealPayData;
+    | CreatePaymentIntentSavedCardData;
 
 export const createPaymentIntentV5 = (data: CreatePaymentIntentData) => ({
     url: `payments/v5/tokens`,

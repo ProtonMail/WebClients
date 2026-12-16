@@ -4,7 +4,7 @@ import { useSepaDirectDebit } from '@proton/payments-hooks/react-extensions/useS
 import { PLANS } from '@proton/payments/core/constants';
 import { apiMock } from '@proton/test-api/vitest/api';
 
-import { ChargebeeIframe } from './ChargebeeIframe';
+import { ChargebeeIframe, type ProcessorsResetOnIframeUnmount } from './ChargebeeIframe';
 import { SepaDirectDebit } from './SepaDirectDebit';
 
 // Mock ChargebeeIframe component
@@ -16,7 +16,7 @@ vi.mock('@proton/payments-ui/ui/components/ChargebeeIframe', () => ({
 const mockValidator = vi.fn();
 const mockOnFormSubmit = vi.fn();
 
-const TestComponent = () => {
+const TestComponent = (props: Partial<Pick<ProcessorsResetOnIframeUnmount, 'chargebeeCard' | 'chargebeePaypal'>>) => {
     const directDebit = useSepaDirectDebit(
         {
             amountAndCurrency: {
@@ -31,28 +31,13 @@ const TestComponent = () => {
         {
             api: apiMock,
             events: {
-                onPaypalAuthorized: vi.fn(),
-                onPaypalFailure: vi.fn(),
-                onPaypalClicked: vi.fn(),
-                onPaypalCancelled: vi.fn(),
+                onMethodEvent: vi.fn(),
                 onThreeDsChallenge: vi.fn(),
                 onThreeDsSuccess: vi.fn(),
                 onThreeDsFailure: vi.fn(),
                 onCardVeririfcationSuccess: vi.fn(),
                 onCardVeririfcationFailure: vi.fn(),
                 onUnhandledError: vi.fn(),
-                onApplePayAuthorized: vi.fn(),
-                onApplePayFailure: vi.fn(),
-                onApplePayClicked: vi.fn(),
-                onApplePayCancelled: vi.fn(),
-                onGooglePayAuthorized: vi.fn(),
-                onGooglePayFailure: vi.fn(),
-                onGooglePayClicked: vi.fn(),
-                onGooglePayCancelled: vi.fn(),
-                onIdealAuthorized: vi.fn(),
-                onIdealFailure: vi.fn(),
-                onIdealClicked: vi.fn(),
-                onIdealCancelled: vi.fn(),
             },
             handles: {
                 submitDirectDebit: vi.fn(),
@@ -69,7 +54,7 @@ const TestComponent = () => {
 
     return (
         <form onSubmit={handleSubmit}>
-            <SepaDirectDebit directDebit={directDebit} iframeHandles={{} as any} />
+            <SepaDirectDebit directDebit={directDebit} iframeHandles={{} as any} {...props} />
             <button type="submit">Submit</button>
         </form>
     );
@@ -142,6 +127,18 @@ describe('SepaDirectDebit', () => {
                 type: 'direct-debit',
             })
         );
+    });
+
+    it('hands the iframe the card and PayPal processors, but not its own', () => {
+        const chargebeeCard = { reset: vi.fn() } as unknown as ProcessorsResetOnIframeUnmount['chargebeeCard'];
+        const chargebeePaypal = { reset: vi.fn() } as unknown as ProcessorsResetOnIframeUnmount['chargebeePaypal'];
+
+        render(<TestComponent chargebeeCard={chargebeeCard} chargebeePaypal={chargebeePaypal} />);
+
+        const iframeProps = vi.mocked(ChargebeeIframe).mock.lastCall![0];
+        expect(iframeProps.chargebeeCard).toBe(chargebeeCard);
+        expect(iframeProps.chargebeePaypal).toBe(chargebeePaypal);
+        expect(iframeProps.directDebit).toBeUndefined();
     });
 
     it('hides address fields when IBAN changes from GB to DE', async () => {

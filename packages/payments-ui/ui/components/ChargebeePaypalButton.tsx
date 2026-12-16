@@ -80,7 +80,7 @@ export const ChargebeePaypalButton = ({
                     type="paypal"
                     width={width}
                     onClick={() => onClick?.({ source: 'real-button', type: 'paypal' })}
-                    chargebeePaypal={paymentFacade.chargebeePaypal}
+                    processor={paymentFacade.chargebeePaypal}
                     iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                 />

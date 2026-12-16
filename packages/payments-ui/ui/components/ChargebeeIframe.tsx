@@ -4,59 +4,38 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { CHARGEBEE_IFRAME_INITIAL_SIZES } from '@proton/chargebee/lib/constants';
 import { type ChargebeeCssVariables, chargebeeCssVariablesSet } from '@proton/chargebee/lib/css-variables';
-import type { IdealAuthorizedPayload, SetIdealPaymentIntentPayload } from '@proton/chargebee/lib/types';
 import {
-    type ApplePayAuthorizedPayload,
     type ApplePayAvailabilityResponse,
     type CardFormRenderMode,
     type CbCardConfig,
     type CbIframeConfig,
+    type ChargebeeButtonType,
+    type ChargebeeIframeType,
     type ChargebeeSavedCardAuthorizationSuccess,
     type ChargebeeSubmitDirectDebitEventPayload,
     type ChargebeeSubmitEventPayload,
     type ChargebeeVerifySavedCardEventPayload,
-    type GooglePayAuthorizedPayload,
     type PaymentIntent,
-    type PaypalAuthorizedPayload,
-    type SetApplePayPaymentIntentPayload,
-    type SetGooglePayPaymentIntentPayload,
-    type SetPaypalPaymentIntentPayload,
     type ThreeDsChallengePayload,
     type UpdateFieldsPayload,
-    idealAuthorizedMessageType,
-    isApplePayAuthorizedMessage,
-    isApplePayCancelledMessage,
-    isApplePayClickedMessage,
-    isApplePayFailedMessage,
-    isGooglePayAuthorizedMessage,
-    isGooglePayCancelledMessage,
-    isGooglePayClickedMessage,
-    isGooglePayFailedMessage,
-    isIdealCancelledMessage,
-    isIdealClickedMessage,
-    isIdealFailedMessage,
-    isPaypalCancelledMessage,
-    isPaypalClickedMessage,
-    isPaypalFailedMessage,
+    getButtonMessageType,
+    getSetPaymentIntentMessageType,
     isSavedCardVerificationFailureMessage,
     isSavedCardVerificationSuccessMessage,
     isThreeDsChallengeMessage,
     isThreeDsFailedMessage,
     isThreeDsSuccessMessage,
     isUnhandledErrorMessage,
-    paypalAuthorizedMessageType,
 } from '@proton/chargebee/lib/types';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { ThemeCode } from '@proton/payments-hooks/client-extensions/helpers';
-import type { ApplePayProcessorHook } from '@proton/payments-hooks/payment-processors/useApplePay';
 import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
-import type { GooglePayProcessorHook } from '@proton/payments-hooks/payment-processors/useGooglePay';
 import type { ChargebeeCardProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeCard';
-import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 import type { ChargebeeDirectDebitProcessorHook } from '@proton/payments-hooks/react-extensions/useSepaDirectDebit';
 import { type GetChargebeeConfigurationResponse, getChargebeeConfiguration } from '@proton/payments/core/api/api';
 import {
@@ -247,15 +226,8 @@ function iframeAction<T>(
     return result;
 }
 
-type ChargebeeIframeProps = React.IframeHTMLAttributes<HTMLIFrameElement> & {
-    type: 'card' | 'paypal' | 'saved-card' | 'direct-debit' | 'apple-pay' | 'google-pay' | 'ideal';
+type SharedIframeProps = React.IframeHTMLAttributes<HTMLIFrameElement> & {
     iframeHandles: CbIframeHandles;
-    chargebeeCard?: ChargebeeCardProcessorHook;
-    chargebeePaypal?: ChargebeePaypalProcessorHook;
-    chargebeeIdeal?: ChargebeeIdealProcessorHook;
-    directDebit?: ChargebeeDirectDebitProcessorHook;
-    applePay?: ApplePayProcessorHook;
-    googlePay?: GooglePayProcessorHook;
     onInitialized?: () => void;
     renderMode?: CardFormRenderMode;
     themeCode?: ThemeCode;
@@ -263,8 +235,32 @@ type ChargebeeIframeProps = React.IframeHTMLAttributes<HTMLIFrameElement> & {
     onClick?: () => void;
 };
 
+type FormIframeProps = SharedIframeProps & {
+    type: 'card' | 'saved-card' | 'direct-debit';
+    chargebeeCard?: ChargebeeCardProcessorHook;
+    chargebeePaypal?: ChargebeePaypalProcessorHook;
+    directDebit?: ChargebeeDirectDebitProcessorHook;
+    processor?: never;
+};
+
+type ButtonIframeProcessor = {
+    iframeLoadedRef: MutableRefObject<boolean>;
+    initialize: (abortSignal: AbortSignal) => Promise<void>;
+    reset: () => void;
+};
+
+type ButtonIframeProps = SharedIframeProps & {
+    type: ChargebeeButtonType;
+    processor: ButtonIframeProcessor;
+    chargebeeCard?: never;
+    chargebeePaypal?: never;
+    directDebit?: never;
+};
+
+type ChargebeeIframeProps = FormIframeProps | ButtonIframeProps;
+
 export type ProcessorsResetOnIframeUnmount = Required<
-    Pick<ChargebeeIframeProps, 'chargebeeCard' | 'chargebeePaypal' | 'directDebit'>
+    Pick<FormIframeProps, 'chargebeeCard' | 'chargebeePaypal' | 'directDebit'>
 >;
 
 interface ChargebeeConfiguration {
@@ -457,35 +453,47 @@ function useChargebeeHandles(
                 throw error;
             }
         },
-        initializePaypal: async () => {
+        initialize: async (iframeType: ChargebeeButtonType) => {
             const chargebeeInstanceConfig = await getConfig();
 
             const config: CbIframeConfig = {
-                paymentMethodType: 'paypal',
+                paymentMethodType: iframeType,
                 themeType,
                 ...chargebeeInstanceConfig,
             };
 
             return iframeAction('set-configuration', config, iframeRef, targetOrigin, signal);
         },
-        setPaypalPaymentIntent: async (payload: SetPaypalPaymentIntentPayload, abortSignal: AbortSignal) => {
-            const setPaypalPaymentIntentActionType = 'set-paypal-payment-intent';
+        setPaymentIntent: async (iframeType, payload, abortSignal) => {
+            const setPaymentIntentActionType = getSetPaymentIntentMessageType(iframeType);
             try {
-                return await iframeAction(
-                    setPaypalPaymentIntentActionType,
-                    payload,
-                    iframeRef,
-                    targetOrigin,
-                    abortSignal
-                );
+                return await iframeAction(setPaymentIntentActionType, payload, iframeRef, targetOrigin, abortSignal);
             } catch (error: any) {
                 // make sure that only the latest error is handled, and all others are ignored
-                if (error.correlationId === getLatestCorrelationIdByType(setPaypalPaymentIntentActionType)) {
-                    const errorMessage = getChargebeeErrorMessage(error);
-                    createNotification({
-                        type: 'error',
-                        text: errorMessage,
-                    });
+                if (error.correlationId === getLatestCorrelationIdByType(setPaymentIntentActionType)) {
+                    // We offer Apple Pay optimistically on a UA check, so this is the expected outcome for anyone
+                    // without an Apple device rather than a failure worth reporting to the user.
+                    if (iframeType === 'apple-pay' && isApplePayUnsupportedError(error)) {
+                        capturePaymentMessage(
+                            'Payments: Apple Pay unsupported by the browser',
+                            { level: 'info', component: 'chargebee-iframe', extra: { error } },
+                            error
+                        );
+                    } else {
+                        const errorMessage = getChargebeeErrorMessage(error);
+                        createNotification({
+                            type: 'error',
+                            text: errorMessage,
+                        });
+
+                        if (iframeType === 'apple-pay') {
+                            capturePaymentMessage(
+                                'Payments: Apple Pay button failed to mount',
+                                { level: 'error', component: 'chargebee-iframe', extra: { error } },
+                                error
+                            );
+                        }
+                    }
                 }
                 throw error;
             }
@@ -545,56 +553,6 @@ function useChargebeeHandles(
                 throw error;
             }
         },
-        setApplePayPaymentIntent: async (payload: SetApplePayPaymentIntentPayload, abortSignal: AbortSignal) => {
-            const setApplePayPaymentIntentActionType = 'set-apple-pay-payment-intent';
-            try {
-                return await iframeAction(
-                    setApplePayPaymentIntentActionType,
-                    payload,
-                    iframeRef,
-                    targetOrigin,
-                    abortSignal
-                );
-            } catch (error: any) {
-                // make sure that only the latest error is handled, and all others are ignored
-                if (error.correlationId === getLatestCorrelationIdByType(setApplePayPaymentIntentActionType)) {
-                    // We offer Apple Pay optimistically on a UA check, so this is the expected outcome for anyone
-                    // without an Apple device rather than a failure worth reporting to the user.
-                    if (isApplePayUnsupportedError(error)) {
-                        capturePaymentMessage(
-                            'Payments: Apple Pay unsupported by the browser',
-                            { level: 'info', component: 'chargebee-iframe', extra: { error } },
-                            error
-                        );
-                    } else {
-                        const errorMessage = getChargebeeErrorMessage(error);
-                        createNotification({
-                            type: 'error',
-                            text: errorMessage,
-                        });
-
-                        capturePaymentMessage(
-                            'Payments: Apple Pay button failed to mount',
-                            { level: 'error', component: 'chargebee-iframe', extra: { error } },
-                            error
-                        );
-                    }
-                }
-
-                throw error;
-            }
-        },
-        initializeApplePay: async () => {
-            const chargebeeInstanceConfig = await getConfig();
-
-            const config: CbIframeConfig = {
-                paymentMethodType: 'apple-pay',
-                themeType,
-                ...chargebeeInstanceConfig,
-            };
-
-            return iframeAction('set-configuration', config, iframeRef, targetOrigin, signal);
-        },
         getApplePayCapabilities: async (payload) => {
             try {
                 await waitForIframeLoaded();
@@ -610,73 +568,6 @@ function useChargebeeHandles(
                 signal
             );
             return result.data;
-        },
-        setGooglePayPaymentIntent: async (payload: SetGooglePayPaymentIntentPayload, abortSignal?: AbortSignal) => {
-            const setGooglePayPaymentIntentActionType = 'set-google-pay-payment-intent';
-            try {
-                return await iframeAction(
-                    setGooglePayPaymentIntentActionType,
-                    payload,
-                    iframeRef,
-                    targetOrigin,
-                    abortSignal
-                );
-            } catch (error: any) {
-                // make sure that only the latest error is handled, and all others are ignored
-                if (error.correlationId === getLatestCorrelationIdByType(setGooglePayPaymentIntentActionType)) {
-                    const errorMessage = getChargebeeErrorMessage(error);
-                    createNotification({
-                        type: 'error',
-                        text: errorMessage,
-                    });
-                }
-                throw error;
-            }
-        },
-        initializeGooglePay: async () => {
-            const chargebeeInstanceConfig = await getConfig();
-
-            const config: CbIframeConfig = {
-                paymentMethodType: 'google-pay',
-                themeType,
-                ...chargebeeInstanceConfig,
-            };
-
-            return iframeAction('set-configuration', config, iframeRef, targetOrigin, signal);
-        },
-        initializeIdeal: async () => {
-            const chargebeeInstanceConfig = await getConfig();
-
-            const config: CbIframeConfig = {
-                paymentMethodType: 'ideal',
-                themeType,
-                ...chargebeeInstanceConfig,
-            };
-
-            return iframeAction('set-configuration', config, iframeRef, targetOrigin, signal);
-        },
-        setIdealPaymentIntent: async (payload: SetIdealPaymentIntentPayload, abortSignal: AbortSignal) => {
-            const setIdealPaymentIntentActionType = 'set-ideal-payment-intent';
-
-            try {
-                return await iframeAction(
-                    setIdealPaymentIntentActionType,
-                    payload,
-                    iframeRef,
-                    targetOrigin,
-                    abortSignal
-                );
-            } catch (error: any) {
-                // make sure that only the latest error is handled, and all others are ignored
-                if (error.correlationId === getLatestCorrelationIdByType(setIdealPaymentIntentActionType)) {
-                    const errorMessage = getChargebeeErrorMessage(error);
-                    createNotification({
-                        type: 'error',
-                        text: errorMessage,
-                    });
-                }
-                throw error;
-            }
         },
     };
 
@@ -713,31 +604,17 @@ export const useCbIframe = (): CbIframeHandles => {
     const { notifyIframeLoaded, notifyIframeUnloaded, iframeLoadedRef, ...handles } = handlesWithNotify;
 
     const events: ChargebeeIframeEvents = {
-        onPaypalAuthorized: (callback: (payload: PaypalAuthorizedPayload) => any) =>
+        onMethodEvent: (iframeType, event, callback: (payload?: any) => any) =>
             listenToIframeEvents(iframeRef, (e) => {
                 const payload = parseEvent(e.data);
-                if (payload.type === paypalAuthorizedMessageType) {
+                if (payload?.type !== getButtonMessageType(iframeType, event)) {
+                    return;
+                }
+                if (event === 'authorized') {
                     callback(payload.data);
-                }
-            }),
-        onPaypalFailure: (callback: (error: any) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isPaypalFailedMessage(payload)) {
+                } else if (event === 'failed') {
                     callback(payload.error);
-                }
-            }),
-        onPaypalClicked: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isPaypalClickedMessage(payload)) {
-                    callback();
-                }
-            }),
-        onPaypalCancelled: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isPaypalCancelledMessage(payload)) {
+                } else {
                     callback();
                 }
             }),
@@ -785,90 +662,6 @@ export const useCbIframe = (): CbIframeHandles => {
                     reconstructedError.stack = error?.stack;
                     reconstructedError.name = error?.name;
                     callback(reconstructedError, error, payload, error?.checkpoints);
-                }
-            }),
-        onApplePayAuthorized: (callback: (payload: ApplePayAuthorizedPayload) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isApplePayAuthorizedMessage(payload)) {
-                    callback(payload.data);
-                }
-            }),
-        onApplePayFailure: (callback: (error: any) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isApplePayFailedMessage(payload)) {
-                    callback(payload.error);
-                }
-            }),
-        onApplePayClicked: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isApplePayClickedMessage(payload)) {
-                    callback();
-                }
-            }),
-        onApplePayCancelled: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isApplePayCancelledMessage(payload)) {
-                    callback();
-                }
-            }),
-        onGooglePayAuthorized: (callback: (payload: GooglePayAuthorizedPayload) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isGooglePayAuthorizedMessage(payload)) {
-                    callback(payload.data);
-                }
-            }),
-        onGooglePayFailure: (callback: (error: any) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isGooglePayFailedMessage(payload)) {
-                    callback(payload.error);
-                }
-            }),
-        onGooglePayClicked: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isGooglePayClickedMessage(payload)) {
-                    callback();
-                }
-            }),
-        onGooglePayCancelled: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isGooglePayCancelledMessage(payload)) {
-                    callback();
-                }
-            }),
-        onIdealAuthorized: (callback: (payload: IdealAuthorizedPayload) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (payload.type === idealAuthorizedMessageType) {
-                    callback(payload.data);
-                }
-            }),
-        onIdealFailure: (callback: (error: any) => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isIdealFailedMessage(payload)) {
-                    callback(payload.error);
-                }
-            }),
-        onIdealClicked: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isIdealClickedMessage(payload)) {
-                    callback();
-                }
-            }),
-        onIdealCancelled: (callback: () => any) =>
-            listenToIframeEvents(iframeRef, (e) => {
-                const payload = parseEvent(e.data);
-                if (isIdealCancelledMessage(payload)) {
-                    callback();
                 }
             }),
     };
@@ -945,7 +738,7 @@ const useThreeDsChallenge = (iframe = false) => {
 };
 
 const IFRAME_PADDING = 8;
-export const WALLET_BUTTON_WIDTH = 150;
+export const WALLET_BUTTON_WIDTH = CHARGEBEE_IFRAME_INITIAL_SIZES.paypal.initialWidth;
 
 export function getPaypalButtonWidth(width: string): string;
 export function getPaypalButtonWidth(width?: number): number;
@@ -958,35 +751,13 @@ export function getPaypalButtonWidth(width: number | string = WALLET_BUTTON_WIDT
     return Math.max(WALLET_BUTTON_WIDTH, width);
 }
 
-function getPaypalIframeWidth(width?: number | string): number | string {
-    if (typeof width === 'string') {
-        return width;
+function getIframeWidth(type: ChargebeeIframeType, width?: number | string): number | string {
+    const { initialWidth } = CHARGEBEE_IFRAME_INITIAL_SIZES[type];
+    if (typeof initialWidth === 'string' || typeof width === 'string') {
+        return width ?? initialWidth;
     }
 
-    return getPaypalButtonWidth(width) + IFRAME_PADDING * 2;
-}
-
-function getInitialStyles(type: ChargebeeIframeProps['type']): {
-    initialHeight: number;
-    initialWidth: number | string | undefined;
-} {
-    const styles: Record<
-        ChargebeeIframeProps['type'],
-        {
-            initialHeight: number;
-            initialWidth: number | string | undefined;
-        }
-    > = {
-        paypal: { initialHeight: 52, initialWidth: getPaypalIframeWidth() },
-        'saved-card': { initialHeight: 0, initialWidth: '100%' },
-        card: { initialHeight: 300, initialWidth: '100%' },
-        'apple-pay': { initialHeight: 52, initialWidth: '100%' },
-        'direct-debit': { initialHeight: 0, initialWidth: '100%' },
-        'google-pay': { initialHeight: 52, initialWidth: '100%' },
-        ideal: { initialHeight: 56, initialWidth: '100%' },
-    };
-
-    return styles[type] ?? styles.card;
+    return Math.max(initialWidth, width ?? initialWidth) + IFRAME_PADDING * 2;
 }
 
 export const ChargebeeIframe = ({
@@ -994,10 +765,8 @@ export const ChargebeeIframe = ({
     iframeHandles,
     chargebeeCard,
     chargebeePaypal,
-    chargebeeIdeal,
     directDebit,
-    applePay,
-    googlePay,
+    processor,
     onInitialized,
     renderMode,
     themeCode,
@@ -1005,46 +774,24 @@ export const ChargebeeIframe = ({
     ...rest
 }: ChargebeeIframeProps) => {
     const [initialized, setInitialized] = useState(false);
-    const processorIframes: Partial<
-        Record<
-            ChargebeeIframeProps['type'],
-            {
-                processor?: {
-                    iframeLoadedRef: MutableRefObject<boolean>;
-                    initialize: (abortSignal: AbortSignal) => Promise<void>;
-                };
-                clickedEvent: 'onPaypalClicked' | 'onApplePayClicked' | 'onGooglePayClicked' | 'onIdealClicked';
-            }
-        >
-    > = {
-        paypal: { processor: chargebeePaypal, clickedEvent: 'onPaypalClicked' },
-        'apple-pay': { processor: applePay, clickedEvent: 'onApplePayClicked' },
-        'google-pay': { processor: googlePay, clickedEvent: 'onGooglePayClicked' },
-        ideal: { processor: chargebeeIdeal, clickedEvent: 'onIdealClicked' },
-    };
-    const processorIframe = processorIframes[type];
     const abortRef = useRef<AbortController | null>(null);
     const loadingTimeoutRef = useRef<any>(null);
     const isMounted = useIsMounted();
 
     useEffect(() => {
         return () => {
-            if (processorIframe?.processor) {
-                processorIframe.processor.iframeLoadedRef.current = false;
+            if (processor) {
+                processor.iframeLoadedRef.current = false;
             }
         };
     }, []);
 
     useEffect(function initializeEventListeners() {
-        const eventListeners: RemoveEventListener[] = [];
-
-        if (processorIframe) {
-            eventListeners.push(iframeHandles.events[processorIframe.clickedEvent](() => onClick?.()));
+        if (type === 'card' || type === 'saved-card' || type === 'direct-debit') {
+            return;
         }
 
-        return () => {
-            eventListeners.forEach((removeEventListener) => removeEventListener());
-        };
+        return iframeHandles.events.onMethodEvent(type, 'clicked', () => onClick?.());
     }, []);
 
     const iframeRef = iframeHandles.iframeRef;
@@ -1113,10 +860,10 @@ export const ChargebeeIframe = ({
             await iframeHandles.handles.initializeSavedCreditCard();
         } else if (type === 'direct-debit') {
             await iframeHandles.handles.initializeDirectDebit();
-        } else if (processorIframe?.processor) {
-            processorIframe.processor.iframeLoadedRef.current = true;
+        } else if (processor) {
+            processor.iframeLoadedRef.current = true;
             abortRef.current = new AbortController();
-            await processorIframe.processor.initialize(abortRef.current.signal);
+            await processor.initialize(abortRef.current.signal);
         }
 
         if (!iframeRef.current) {
@@ -1148,12 +895,10 @@ export const ChargebeeIframe = ({
         () => () => {
             abortRef.current?.abort();
             abortRef.current = null;
+            processor?.reset();
             chargebeeCard?.reset();
             chargebeePaypal?.reset();
-            chargebeeIdeal?.reset();
             directDebit?.reset();
-            applePay?.reset();
-            googlePay?.reset();
             iframeHandles.notifyIframeUnloaded();
         },
         []
@@ -1174,14 +919,8 @@ export const ChargebeeIframe = ({
         return () => clearTimeout(loadingTimeoutRef.current);
     }, []);
 
-    const { initialHeight, initialWidth } = getInitialStyles(type);
-    const width = (() => {
-        if (type === 'paypal') {
-            return rest.width ? getPaypalIframeWidth(rest.width) : initialWidth;
-        }
-
-        return rest.width ?? initialWidth;
-    })();
+    const { initialHeight } = CHARGEBEE_IFRAME_INITIAL_SIZES[type];
+    const width = getIframeWidth(type, rest.width);
 
     // The iframe document body has a margin of 8px by default. We don't remove it from within, because this additional
     // space is used to display the borders and other elements. The negative margin is used to compensate for the extra

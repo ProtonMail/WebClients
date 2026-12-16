@@ -147,7 +147,7 @@ export const useChargebeeIdeal = (
         }
 
         const resetCountBeforeSend = resetCountRef.current;
-        await handles.setIdealPaymentIntent({ paymentIntent, ...payload }, abortSignal);
+        await handles.setPaymentIntent('ideal', { paymentIntent, ...payload }, abortSignal);
 
         if (abortSignal.aborted || resetCountBeforeSend !== resetCountRef.current) {
             return;
@@ -194,10 +194,10 @@ export const useChargebeeIdeal = (
         removeEventListeners();
 
         removeEventListenersRef.current.push(
-            events.onIdealClicked(() => modalHandlesRef.current?.onClick()),
-            events.onIdealCancelled(() => modalHandlesRef.current?.onCancel()),
-            events.onIdealFailure((error) => modalHandlesRef.current?.onFailure(error)),
-            events.onIdealAuthorized(async () => {
+            events.onMethodEvent('ideal', 'clicked', () => modalHandlesRef.current?.onClick()),
+            events.onMethodEvent('ideal', 'cancelled', () => modalHandlesRef.current?.onCancel()),
+            events.onMethodEvent('ideal', 'failed', (error) => modalHandlesRef.current?.onFailure(error)),
+            events.onMethodEvent('ideal', 'authorized', async () => {
                 try {
                     const { Status } = await api({
                         ...getTokenStatusV5(token.PaymentToken),
@@ -255,7 +255,7 @@ export const useChargebeeIdeal = (
         // The payment intent is handed to the iframe by the debounced effect, together with the account holder
         // name. Sending it here too would arm the iframe button before we know the name.
         return withInitializing(async () => {
-            await Promise.all([handles.initializeIdeal(), fetchPaymentToken(abortSignal)]);
+            await Promise.all([handles.initialize('ideal'), fetchPaymentToken(abortSignal)]);
             subscribeToIdealEvents(abortSignal);
             setReadyForPaymentIntent(true);
         }).catch(() => {

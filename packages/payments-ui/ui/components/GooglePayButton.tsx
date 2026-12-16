@@ -75,7 +75,7 @@ export const GooglePayButton = ({
             <div className={clsx('flex flex-column', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
                     type="google-pay"
-                    googlePay={paymentFacade.googlePay}
+                    processor={paymentFacade.googlePay}
                     iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                     onClick={() => onClick?.({ source: 'real-button', type: 'google-pay' })}

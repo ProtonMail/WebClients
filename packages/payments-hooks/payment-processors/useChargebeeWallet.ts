@@ -1,11 +1,14 @@
 import { useRef } from 'react';
 
-import type { PaymentIntent } from '@proton/chargebee/lib/types';
+import type {
+    ChargebeeButtonEvent,
+    ChargebeeButtonEventPayloads,
+    ChargebeeButtonType,
+    PaymentIntent,
+} from '@proton/chargebee/lib/types';
 import useLoading from '@proton/hooks/useLoading';
 import {
-    type CreatePaymentIntentApplePayData,
-    type CreatePaymentIntentGooglePayData,
-    type CreatePaymentIntentPaypalData,
+    type CreatePaymentIntentMethodData,
     fetchPaymentIntentV5,
     getTokenStatusV5,
 } from '@proton/payments/core/api/api';
@@ -37,30 +40,20 @@ type WalletModalHandles = {
     onMountFailure?: () => void;
 };
 
-type WalletPaymentIntentData =
-    | CreatePaymentIntentPaypalData
-    | CreatePaymentIntentApplePayData
-    | CreatePaymentIntentGooglePayData;
+type WalletPaymentIntentData = CreatePaymentIntentMethodData<
+    'paypal' | PAYMENT_METHOD_TYPES.APPLE_PAY | PAYMENT_METHOD_TYPES.GOOGLE_PAY
+>;
 
 type WalletMethodType =
     | PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL
     | PAYMENT_METHOD_TYPES.APPLE_PAY
     | PAYMENT_METHOD_TYPES.GOOGLE_PAY;
 
-type InitializeHandle = 'initializePaypal' | 'initializeApplePay' | 'initializeGooglePay';
-type SetIntentHandle = 'setPaypalPaymentIntent' | 'setApplePayPaymentIntent' | 'setGooglePayPaymentIntent';
-
 export type WalletConfig = {
     type: WalletMethodType;
     /** `Payment.Type` the backend expects, which is not always the PAYMENT_METHOD_TYPES value. */
     bePaymentType: WalletPaymentIntentData['Payment']['Type'];
-    handles: { initialize: InitializeHandle; setPaymentIntent: SetIntentHandle };
-    events: {
-        authorized: keyof ChargebeeIframeEvents;
-        failure: keyof ChargebeeIframeEvents;
-        clicked: keyof ChargebeeIframeEvents;
-        cancelled: keyof ChargebeeIframeEvents;
-    };
+    iframeType: Exclude<ChargebeeButtonType, 'ideal'>;
     /** Start over after a failure rather than leaving the button dead. */
     reinitOnFailure?: boolean;
     /**
@@ -152,7 +145,7 @@ export const useChargebeeWallet = (
             return fetchPaymentIntentV5(api, {
                 ...amountAndCurrency,
                 Payment: { Type: cfg.bePaymentType },
-            } as WalletPaymentIntentData);
+            });
         });
         pendingTokenRequestRef.current = request;
 
@@ -221,14 +214,15 @@ export const useChargebeeWallet = (
         threeDsStartedRef.current = false;
     };
 
-    const subscribe = (name: keyof ChargebeeIframeEvents, callback: (payload?: any) => any) => {
-        const removeEventListener = (events[name] as (cb: (payload?: any) => any) => RemoveEventListener)(callback);
-        eventListenersRef.current.push(removeEventListener);
-        return removeEventListener;
+    const subscribe = <E extends ChargebeeButtonEvent>(
+        event: E,
+        callback: (payload: ChargebeeButtonEventPayloads[E]) => any
+    ) => {
+        eventListenersRef.current.push(events.onMethodEvent(cfg.iframeType, event, callback));
     };
 
     const addListeners = (abortSignal?: AbortSignal) => {
-        subscribe(cfg.events.authorized, async () => {
+        subscribe('authorized', async () => {
             if (reportsAuthorizedOnEvent) {
                 modalHandlesRef.current?.onAuthorize();
             }
@@ -267,7 +261,7 @@ export const useChargebeeWallet = (
         // On a 3DS challenge: hand over to the verificator, which opens the approval tab and resolves
         // only once it has seen the token turn chargeable.
         if (verifyPayment) {
-            subscribe('onThreeDsChallenge', async ({ url }: { url: string }) => {
+            const onThreeDsChallenge = async ({ url }: { url: string }) => {
                 const token = fetchedPaymentTokenRef.current;
                 // a challenge arriving after the payment is already reported would open a stray tab
                 if (!token || reportedRef.current) {
@@ -294,12 +288,13 @@ export const useChargebeeWallet = (
                     }
                     void reportChargeable(token);
                 } catch {}
-            });
+            };
+            eventListenersRef.current.push(events.onThreeDsChallenge(onThreeDsChallenge));
         }
 
-        subscribe(cfg.events.clicked, () => modalHandlesRef.current?.onClick());
+        subscribe('clicked', () => modalHandlesRef.current?.onClick());
 
-        subscribe(cfg.events.failure, (error: any) => {
+        subscribe('failed', (error: any) => {
             modalHandlesRef.current?.onFailure(error);
 
             if (cfg.reinitOnFailure) {
@@ -309,7 +304,7 @@ export const useChargebeeWallet = (
             }
         });
 
-        subscribe(cfg.events.cancelled, () => modalHandlesRef.current?.onCancel());
+        subscribe('cancelled', () => modalHandlesRef.current?.onCancel());
     };
 
     const setPaymentIntent = async (abortSignal?: AbortSignal) => {
@@ -323,10 +318,7 @@ export const useChargebeeWallet = (
 
         addListeners(abortSignal);
 
-        await handles[cfg.handles.setPaymentIntent](
-            { paymentIntent: paymentIntentRef.current },
-            abortSignal as AbortSignal
-        );
+        await handles.setPaymentIntent(cfg.iframeType, { paymentIntent: paymentIntentRef.current }, abortSignal);
     };
 
     const initialize = async (abortSignal?: AbortSignal) => {
@@ -336,7 +328,7 @@ export const useChargebeeWallet = (
 
         const setupSignal = startSetup(abortSignal);
 
-        const initIframePromise = handles[cfg.handles.initialize]();
+        const initIframePromise = handles.initialize(cfg.iframeType);
         const tokenPromise = requestPaymentToken(setupSignal);
         withFetchingToken(tokenPromise).catch(noop);
 

@@ -182,11 +182,11 @@ function waitFor3ds(events: ChargebeeIframeEvents, tab: Window | null) {
             })
         );
 
-        const listenerGooglePaySuccess = events.onGooglePayAuthorized((data) => {
+        const listenerGooglePaySuccess = events.onMethodEvent('google-pay', 'authorized', (data) => {
             resolve(data.paymentIntent);
         });
 
-        const listenerGooglePayError = events.onGooglePayFailure(() =>
+        const listenerGooglePayError = events.onMethodEvent('google-pay', 'failed', () =>
             reject({
                 threeDsFailure: true,
             })

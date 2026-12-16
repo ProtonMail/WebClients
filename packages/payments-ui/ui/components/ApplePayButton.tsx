@@ -75,7 +75,7 @@ export const ApplePayButton = ({
             <div className={clsx('flex flex-column', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
                     type="apple-pay"
-                    applePay={paymentFacade.applePay}
+                    processor={paymentFacade.applePay}
                     iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                     onClick={() => onClick?.({ source: 'real-button', type: 'apple-pay' })}
