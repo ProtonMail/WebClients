@@ -103,7 +103,7 @@ export const importBackup = createAppAsyncThunk(
             const result =
                 path ??
                 (await open({
-                    filters: [{ name: '', extensions: config.extensions }],
+                    filters: [{ name: 'Import', extensions: config.extensions }],
                     multiple: config.multiple,
                 }));
 
