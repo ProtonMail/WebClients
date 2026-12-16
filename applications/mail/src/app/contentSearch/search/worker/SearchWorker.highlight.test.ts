@@ -7,15 +7,15 @@ import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mai
 import initFoundation, { type Engine } from '@proton/proton-foundation-search';
 import type { MessageMetadata } from '@proton/shared/lib/interfaces/mail/Message';
 
-import { BlobCache } from '../cache/BlobCache';
-import { EncryptedBlobTransaction } from '../crypto/EncryptedBlobTransaction';
-import { openContentSearchDB } from '../db/open';
-import { createMailSearchEngine } from '../engine/create';
-import { MessageCache } from '../indexation/MessageCache';
-import { MailDelegate } from '../indexation/worker/MailDelegate';
-import { EngineWrapper } from '../indexation/worker/wrapper';
+import { BlobCache } from '../../cache/BlobCache';
+import { EncryptedBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
+import { openContentSearchDB } from '../../db/open';
+import { createMailSearchEngine } from '../../engine/create';
+import { MessageCache } from '../../indexation/MessageCache';
+import { MailDelegate } from '../../indexation/worker/MailDelegate';
+import { EngineWrapper } from '../../indexation/worker/wrapper';
+import type { HighlightOutcome } from '../highlights';
 import SearchWorker from './SearchWorker';
-import type { HighlightOutcome } from './highlights';
 
 /**
  * Real wasm, blob encryption, message cache and IndexedDB: index, search, then highlight what the search found.
@@ -23,7 +23,7 @@ import type { HighlightOutcome } from './highlights';
  * Only `SearchWorker.init` loads the wasm modules, through its own calls (given the bytes, as `fetch` fails under
  * Node), and each test writes after it: the tests fail if `init` leaves a module out.
  */
-vi.mock('../init', () => {
+vi.mock('../../init', () => {
     return {
         initWasm: async () => {
             await initFoundation({

@@ -6,14 +6,14 @@ import type { Engine, InitOutput, QueryOptions, ResultSet, SearchEvent } from '@
 import { Document, Highlighting, SearchEventKind, SerDes } from '@proton/proton-foundation-search';
 import type { MessageMetadata } from '@proton/shared/lib/interfaces/mail/Message';
 
-import { BlobCache } from '../cache/BlobCache';
-import { EncryptedBlobTransaction, type OpenBlobTransaction } from '../crypto/EncryptedBlobTransaction';
-import { openContentSearchDB } from '../db/open';
-import { createMailSearchEngine } from '../engine/create';
-import { MailDelegate } from '../indexation/worker/MailDelegate';
-import { EngineWrapper } from '../indexation/worker/wrapper';
-import { initContentSearchWasm } from '../testing/initContentSearchWasm';
-import { isLoadEvent } from '../utils/eventTypeGuards';
+import { BlobCache } from '../../cache/BlobCache';
+import { EncryptedBlobTransaction, type OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
+import { openContentSearchDB } from '../../db/open';
+import { createMailSearchEngine } from '../../engine/create';
+import { MailDelegate } from '../../indexation/worker/MailDelegate';
+import { EngineWrapper } from '../../indexation/worker/wrapper';
+import { initContentSearchWasm } from '../../testing/initContentSearchWasm';
+import { isLoadEvent } from '../../utils/eventTypeGuards';
 import { buildQuery } from './query';
 import { createLocalSearchQueryOptions } from './queryOptions';
 
@@ -21,7 +21,7 @@ import { createLocalSearchQueryOptions } from './queryOptions';
  * Step 1 of the highlighting plan: what `Highlighting.QueryHighlighter` costs over `Off`, and how much wasm memory a
  * kept result set holds. Synthetic mailbox, fake-indexeddb: compare the two modes, don't read the absolute numbers.
  *
- * CONTENT_SEARCH_BENCH=50000 pnpm --filter proton-mail exec vitest run src/app/contentSearch/search/highlighting.bench.test.ts
+ * CONTENT_SEARCH_BENCH=50000 pnpm --filter proton-mail exec vitest run src/app/contentSearch/search/worker/highlighting.bench.test.ts
  */
 const MESSAGE_COUNT = Number(process.env.CONTENT_SEARCH_BENCH ?? 0);
 const WRITE_BATCH = 1_000;

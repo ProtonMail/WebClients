@@ -2,9 +2,9 @@ import type { Highlight } from '@proton/proton-foundation-search';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 
 import type { ESBaseMessage } from '../../../models/encryptedSearch';
-import { cutAtSpans, toSnippet } from '../../search/highlightedText';
-import type { ResultHighlights } from '../../search/highlights';
-import { VALUES_PER_ADDRESS, getIndexedAddressTexts } from './MailDelegate';
+import { VALUES_PER_ADDRESS, getIndexedAddressTexts } from '../../indexation/worker/MailDelegate';
+import type { ResultHighlights } from '../highlights';
+import { cutAtSpans, toSnippet } from './highlightedText';
 
 const ADDRESS_ATTRIBUTES = ['from', 'to', 'cc', 'bcc'] as const;
 type AddressAttribute = (typeof ADDRESS_ATTRIBUTES)[number];

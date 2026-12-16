@@ -5,7 +5,7 @@ import { getIndexKey } from './crypto/indexKey';
 import { openContentSearchDB } from './db/open';
 import { createMailSearchEngine } from './engine/create';
 import { initWasm } from './init';
-import { IndexReader } from './search/IndexReader';
+import { IndexReader } from './search/worker/IndexReader';
 
 export interface DocLookupResult {
     docId: string;

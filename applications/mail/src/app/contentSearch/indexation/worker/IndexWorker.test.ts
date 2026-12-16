@@ -13,8 +13,8 @@ import type { MessageMetadata } from '@proton/shared/lib/interfaces/mail/Message
 import { openContentSearchDB } from '../../db/open';
 import type { Database } from '../../db/schema';
 import { createMailSearchEngine } from '../../engine/create';
-import { IndexReader } from '../../search/IndexReader';
-import { buildQuery } from '../../search/query';
+import { IndexReader } from '../../search/worker/IndexReader';
+import { buildQuery } from '../../search/worker/query';
 import { initContentSearchWasm } from '../../testing/initContentSearchWasm';
 import { buildMessageBatchResponse, buildMessageMetadata } from '../../testing/messages';
 import { ExponentialBackoff } from '../../utils/ExponentialBackoff';

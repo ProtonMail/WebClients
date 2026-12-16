@@ -17,11 +17,11 @@ import type { Database } from './db/schema';
 import { createMailSearchEngine } from './engine/create';
 import { MailDelegate } from './indexation/worker/MailDelegate';
 import { EngineWrapper } from './indexation/worker/wrapper';
-import { IndexReader } from './search/IndexReader';
-import { SearchLoop } from './search/SearchLoop';
-import { SearchSession } from './search/SearchSession';
-import { buildQuery } from './search/query';
-import { getResultSetIds } from './search/resultSets';
+import { IndexReader } from './search/worker/IndexReader';
+import { SearchLoop } from './search/worker/SearchLoop';
+import { SearchSession } from './search/worker/SearchSession';
+import { buildQuery } from './search/worker/query';
+import { getResultSetIds } from './search/worker/resultSets';
 import { initContentSearchWasm } from './testing/initContentSearchWasm';
 
 const makeMessage = (

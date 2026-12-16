@@ -1,7 +1,7 @@
 import type { Engine, Expression, QueryOptions, ResultSet } from '@proton/proton-foundation-search';
 import { SearchEventKind } from '@proton/proton-foundation-search';
 
-import type { OpenBlobTransaction } from '../crypto/EncryptedBlobTransaction';
+import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
 import { SearchLoop } from './SearchLoop';
 
 const fakeSet = () => {

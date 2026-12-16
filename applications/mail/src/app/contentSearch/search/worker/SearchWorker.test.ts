@@ -4,18 +4,18 @@ import type { Mock } from 'vitest';
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import type { Expression, ResultSet } from '@proton/proton-foundation-search';
 
-import { initWasm } from '../init';
+import { initWasm } from '../../init';
 import { IndexReader } from './IndexReader';
 import { SearchSession } from './SearchSession';
 import SearchWorker from './SearchWorker';
 import { buildQuery } from './query';
 
-vi.mock('../init', () => ({ initWasm: vi.fn() }));
+vi.mock('../../init', () => ({ initWasm: vi.fn() }));
 vi.mock('@protontech/mail-html-to-text-fast-wasm', () => {
     return { default: vi.fn() };
 });
-vi.mock('../db/open', () => ({ openContentSearchDB: vi.fn() }));
-vi.mock('../engine/create', () => ({
+vi.mock('../../db/open', () => ({ openContentSearchDB: vi.fn() }));
+vi.mock('../../engine/create', () => ({
     createMailSearchEngine: vi.fn(() => {
         return {
             free: vi.fn(),

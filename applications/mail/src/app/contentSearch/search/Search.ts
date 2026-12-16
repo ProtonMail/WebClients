@@ -13,8 +13,8 @@ import { MessageCache, type MessageCacheEntry } from '../indexation/MessageCache
 import type { ExpressionUpdates, ExpressionUpdatesListener } from '../indexation/OpenSearchSubscriptions.ts';
 import type { Logger } from '../utils/logger.ts';
 import { HighlightStore } from './HighlightStore';
-import type SearchWorker from './SearchWorker';
 import type { ResultHighlights } from './highlights';
+import type SearchWorker from './worker/SearchWorker';
 
 type SearchResult = MessageCacheEntry;
 

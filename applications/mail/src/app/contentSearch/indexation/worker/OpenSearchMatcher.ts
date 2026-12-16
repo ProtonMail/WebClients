@@ -2,7 +2,7 @@ import { Expression } from '@proton/proton-foundation-search';
 
 import type { ESBaseMessage } from '../../../models/encryptedSearch';
 import type { OpenBlobTransaction } from '../../crypto/EncryptedBlobTransaction';
-import type { IndexReader } from '../../search/IndexReader';
+import type { IndexReader } from '../../search/worker/IndexReader';
 
 /** A message written to the index: `Time` is its range key, in EPOCH seconds */
 export type WrittenMessage = Pick<ESBaseMessage, 'ID' | 'Time'>;
