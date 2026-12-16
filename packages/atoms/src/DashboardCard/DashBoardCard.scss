@@ -1,0 +1,6 @@
+:where(:root[data-ngc]) {
+	.DashboardCard {
+		background-color: var(--drawerappsection-background-color);
+		box-shadow: none;
+	}
+}

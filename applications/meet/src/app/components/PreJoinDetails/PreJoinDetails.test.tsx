@@ -50,7 +50,8 @@ const mocks = vi.hoisted(() => ({
     joinError: null as JoinError | null,
 }));
 
-vi.mock('@proton/shared/lib/helpers/desktop', () => ({
+vi.mock('@proton/shared/lib/helpers/desktop', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
     get isElectronApp() {
         return mocks.isElectronApp;
     },

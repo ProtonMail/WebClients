@@ -1,5 +1,6 @@
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import SettingsPageTitle from '../account/SettingsPageTitle';
@@ -7,7 +8,11 @@ import SettingsParagraph from '../account/SettingsParagraph';
 import SettingsSection from '../account/SettingsSection';
 import SettingsSectionTitle from '../account/SettingsSectionTitle';
 import PrivateMainArea from './PrivateMainArea';
-import { SETTINGS_CARD_MAIN_AREA_CLASS, SETTINGS_CARD_WRAPPER_CLASS } from './constants';
+import {
+    SETTINGS_CARD_MAIN_AREA_CLASS,
+    SETTINGS_CARD_MAIN_AREA_CLASS_NGC,
+    SETTINGS_CARD_WRAPPER_CLASS,
+} from './constants';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from './interface';
 
 interface Props {
@@ -16,9 +21,10 @@ interface Props {
 }
 
 const PrivateMainAreaLoading = ({ variant = SettingsLayoutVariant.Default }: Props) => {
+    const isNgc = useIsNgc();
     if (variant === SettingsLayoutVariant.Card) {
         return (
-            <PrivateMainArea className={SETTINGS_CARD_MAIN_AREA_CLASS}>
+            <PrivateMainArea className={isNgc ? SETTINGS_CARD_MAIN_AREA_CLASS_NGC : SETTINGS_CARD_MAIN_AREA_CLASS}>
                 <div
                     className={clsx(SETTINGS_CARD_WRAPPER_CLASS, 'container-section-sticky')}
                     style={{ '--max-w-custom': SettingsCardMaxWidth.Narrow }}

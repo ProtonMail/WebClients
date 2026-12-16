@@ -86,4 +86,6 @@
     --optional-canvas-radius: var(--border-radius-xl);
     --optional-canvas-border: 1px solid var(--border-weak);
     --optional-drawerappsection-background-color: rgb(255 255 255 / 0.05);
+    --optional-interaction-ngc-control-strong: #525252;
+    --optional-interaction-ngc-control-stronger: #5c5c5c;
 }
