@@ -13,7 +13,7 @@ import { useOptionalSubscriptionModalRaw } from '@proton/payments-hooks/subscrip
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
 import { createMultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
-import { getSubscriptionForApp } from '@proton/payments/core/subscription/subscription-for-app';
+import { getSettingsApp, getSubscriptionForApp } from '@proton/payments/core/subscription/subscription-for-app';
 import type { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
@@ -87,7 +87,11 @@ const useUpsellModalConfig = ({ upsellRef, preventInAppPayment, onSubscribed, st
                 dispatch(paymentStatusThunk()),
                 dispatch(previousSubscriptionThunk()),
             ]);
-            const subscriptionForApp = getSubscriptionForApp(allSubscriptions, entitlementCatalog, APP_NAME);
+            const subscriptionForApp = getSubscriptionForApp(
+                allSubscriptions,
+                entitlementCatalog,
+                getSettingsApp(APP_NAME, window.location.pathname)
+            );
             const plans = plansModel?.plans ?? [];
 
             //

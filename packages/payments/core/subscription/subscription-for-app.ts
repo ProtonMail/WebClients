@@ -1,3 +1,4 @@
+import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 
 import { getEntitlementsPerSubscription } from '../entitlements/entitlement-grants';
@@ -23,6 +24,9 @@ export const appsByProductFlag: Record<ProductFlag, readonly APP_NAMES[]> = {
 };
 
 const productFlags = Object.keys(appsByProductFlag) as ProductFlag[];
+
+export const getSettingsApp = (appName: APP_NAMES, pathname: string): APP_NAMES =>
+    appName === APPS.PROTONACCOUNT ? (getAppFromPathnameSafe(pathname) ?? appName) : appName;
 
 export const getProductFlagForApp = (appName: APP_NAMES): ProductFlag | undefined =>
     productFlags.find((flag) => appsByProductFlag[flag].includes(appName));

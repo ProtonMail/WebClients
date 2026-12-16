@@ -55,6 +55,19 @@ describe('useSubscriptionForApp', () => {
         expect(result.current).toEqual([mail, false]);
     });
 
+    it('returns the subscription that covers the product of the account settings page', () => {
+        const vpn = buildSubscription(PLANS.VPN2024);
+        const mail = buildSubscription(PLANS.MAIL);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[vpn, mail], false]);
+        vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONACCOUNT } as ReturnType<typeof useConfig>);
+        window.history.pushState({}, '', '/mail/dashboard');
+
+        const { result } = renderHook(() => useSubscriptionForApp());
+
+        window.history.pushState({}, '', '/');
+        expect(result.current).toEqual([mail, false]);
+    });
+
     it('reports loading while the subscriptions load', () => {
         vi.mocked(useAllSubscriptions).mockReturnValue([undefined, true]);
         vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONMAIL } as ReturnType<typeof useConfig>);
