@@ -214,8 +214,16 @@ describe('Search updates', () => {
             highlightResults = vi.fn(async () => {
                 return [];
             }),
+            addToResultSet = vi.fn(async () => {}),
             logger = new LoggerProxy(undefined),
-        }: { subscribeFails?: boolean; highlightResults?: Mock; logger?: Logger } = {}
+            dbLock = new TabLocalDatabaseLock(),
+        }: {
+            subscribeFails?: boolean;
+            highlightResults?: Mock;
+            addToResultSet?: Mock;
+            logger?: Logger;
+            dbLock?: TabLocalDatabaseLock;
+        } = {}
     ) => {
         let finishInitialSearch = () => {};
         const initialSearchFinished = new Promise<void>((resolve) => {
@@ -234,6 +242,7 @@ describe('Search updates', () => {
             search: workerSearch,
             releaseSearch,
             highlightResults,
+            addToResultSet,
             getExpression: vi.fn(async () => {
                 return 'hello';
             }),
@@ -262,7 +271,7 @@ describe('Search updates', () => {
         });
         const search = new Search(
             params({ filter: {} }),
-            new TabLocalDatabaseLock(),
+            dbLock,
             Promise.resolve({ worker, indexKey: {} as CryptoKey, useV2Indexing: true, userKeys: undefined }),
             userId,
             logger,
@@ -781,6 +790,127 @@ describe('Search updates', () => {
 
             expect(search.highlightsOf('a')).toBeUndefined();
             expect(highlightResults).toHaveBeenCalledTimes(1);
+        });
+
+        it('keeps no highlights for a result the search holds no entry for, and does not add it or ask again', async () => {
+            const addToResultSet = vi.fn(async () => {});
+            const highlightResults = vi.fn(async (_searchId: string, requests: HighlightRequest[]) => {
+                return requests.map(({ id }): HighlightOutcome => {
+                    return { id, kind: 'no-entry' };
+                });
+            });
+            const { search } = await started([timed('a', 1)], { highlightResults, addToResultSet });
+            await settleAll();
+
+            expect(search.highlightsOf('a')).toBeUndefined();
+            expect(highlightResults).toHaveBeenCalledTimes(1);
+            expect(addToResultSet).not.toHaveBeenCalled();
+        });
+
+        describe('of a message a live update added', () => {
+            /** a worker that has no entry for `c` until it is added to the result set */
+            const liveAdded = () => {
+                let added = false;
+                const dbLock = new TabLocalDatabaseLock();
+                const runSearch = dbLock.runSearch.bind(dbLock);
+                let lockHeld = false;
+                vi.spyOn(dbLock, 'runSearch').mockImplementation(async (callback) => {
+                    return runSearch(async () => {
+                        lockHeld = true;
+                        try {
+                            await callback();
+                        } finally {
+                            lockHeld = false;
+                        }
+                    });
+                });
+                const addedUnderLock: boolean[] = [];
+                const addToResultSet = vi.fn(async () => {
+                    addedUnderLock.push(lockHeld);
+                    added = true;
+                });
+                const highlightResults = vi.fn(async (_searchId: string, requests: HighlightRequest[]) => {
+                    return requests.map(({ id }): HighlightOutcome => {
+                        if (id === 'c' && !added) {
+                            return { id, kind: 'no-entry' };
+                        }
+                        return { id, kind: 'highlighted', highlights: highlightsFor(id) };
+                    });
+                });
+                return { dbLock, addToResultSet, addedUnderLock, highlightResults };
+            };
+
+            it('adds it to the result set under the search lock before highlighting, then publishes', async () => {
+                const { dbLock, addToResultSet, addedUnderLock, highlightResults } = liveAdded();
+                const { search, update, cache, onResults, workerSearch } = await started(
+                    [timed('a', 1), timed('b', 2)],
+                    { highlightResults, addToResultSet, dbLock }
+                );
+                await settleAll();
+                const highlightCalls = highlightResults.mock.calls.length;
+                cache.set('c', timed('c', 3));
+                let whenPublished: ResultHighlights | undefined;
+                onResults.mockImplementation(() => {
+                    whenPublished = search.highlightsOf('c');
+                });
+
+                update({ matched: ['a', 'c'] });
+                await settleAll();
+
+                expect(addToResultSet).toHaveBeenCalledTimes(1);
+                expect(addToResultSet).toHaveBeenCalledWith(workerSearch.mock.calls[0][0], [{ id: 'c', time: 3 }]);
+                expect(addedUnderLock).toEqual([true]);
+                expect(requestedIds(highlightResults).slice(highlightCalls)).toEqual([['a', 'c']]);
+                expect(addToResultSet.mock.invocationCallOrder[0]).toBeLessThan(
+                    highlightResults.mock.invocationCallOrder[highlightCalls]
+                );
+                expect(whenPublished).toEqual(highlightsFor('c'));
+            });
+
+            it('does not add a message an update only changed', async () => {
+                const { dbLock, addToResultSet, highlightResults } = liveAdded();
+                const { update } = await started([timed('a', 1)], { highlightResults, addToResultSet, dbLock });
+                await settleAll();
+
+                update({ matched: ['a'] });
+                await settleAll();
+
+                expect(addToResultSet).not.toHaveBeenCalled();
+                expect(requestedIds(highlightResults).at(-1)).toEqual(['a']);
+            });
+
+            it('logs a failure to add it, and still highlights and publishes the update', async () => {
+                const logger: Logger = {
+                    trace: vi.fn(),
+                    debug: vi.fn(),
+                    info: vi.fn(),
+                    warn: vi.fn(),
+                    error: vi.fn(),
+                    log: vi.fn(),
+                };
+                const { dbLock, highlightResults } = liveAdded();
+                const addToResultSet = vi.fn(async () => {
+                    throw new Error('no result set kept for this search');
+                });
+                const { search, update, cache, onResults } = await started([timed('a', 1)], {
+                    highlightResults,
+                    addToResultSet,
+                    dbLock,
+                    logger,
+                });
+                await settleAll();
+                cache.set('c', timed('c', 3));
+                onResults.mockClear();
+
+                update({ matched: ['a', 'c'] });
+                await settleAll();
+
+                expect(logger.error).toHaveBeenCalledTimes(1);
+                expect(onResults).toHaveBeenCalledTimes(1);
+                expect(ids(search.results)).toEqual(['c', 'a']);
+                expect(search.highlightsOf('a')).toEqual(highlightsFor('a'));
+                expect(search.highlightsOf('c')).toBeUndefined();
+            });
         });
     });
 });
