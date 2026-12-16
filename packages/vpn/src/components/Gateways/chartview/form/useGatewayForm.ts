@@ -65,13 +65,13 @@ export const useGatewayForm = (otherGatewayNames: readonly string[], gateway?: G
         delta.addedTotal + delta.removedTotal + unassigningCount > 0 ||
         haveUsersChanged(original, model);
 
-    const canReview =
-        hasChanges &&
-        nameValid &&
-        totalAddedCount > 0 &&
-        !overBudget &&
-        specificCountryCount === 0 &&
-        hasSomeoneToApplyTo;
+    const incomplete = {
+        name: !nameValid,
+        servers: totalAddedCount === 0 || overBudget || specificCountryCount > 0,
+        users: !hasSomeoneToApplyTo,
+    };
+
+    const canReview = hasChanges && !incomplete.name && !incomplete.servers && !incomplete.users;
 
     const serverCount = countSelectedServers(model);
 
@@ -128,6 +128,7 @@ export const useGatewayForm = (otherGatewayNames: readonly string[], gateway?: G
         deletedDedicatedIPs,
         deletedIpsLoading,
         canReview,
+        incomplete,
         reviewHint,
         chosenPlaces,
         serverCount,

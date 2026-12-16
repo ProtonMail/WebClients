@@ -16,10 +16,10 @@ const menuTooltip = { wrapperClassName: 'block' };
 
 interface Props {
     onEdit: () => void;
+    onDelete: () => void;
 }
 
-/** Delete does nothing yet. */
-export const GatewayActionsMenu = ({ onEdit }: Props) => {
+export const GatewayActionsMenu = ({ onEdit, onDelete }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
 
     return (
@@ -44,7 +44,7 @@ export const GatewayActionsMenu = ({ onEdit }: Props) => {
                     <div className="dropdown-item-hr" />
                     <GuardedDeleteMenuButton
                         className="text-left color-danger"
-                        onClick={() => {}}
+                        onClick={onDelete}
                         tooltip={menuTooltip}
                     >
                         <IcTrash className="mr-2" />

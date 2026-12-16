@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
@@ -39,6 +39,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
         deletedDedicatedIPs,
         deletedIpsLoading,
         canReview,
+        incomplete,
         reviewHint,
         chosenPlaces,
         serverCount,
@@ -50,6 +51,39 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
     const toggleSection = (section: GatewayFormSectionName) =>
         setOpenSection((current) => (current === section ? undefined : section));
     const [reviewing, setReviewing] = useState(false);
+    const [reveal, setReveal] = useState<{ section: GatewayFormSectionName; count: number }>();
+    const nameInputRef = useRef<HTMLInputElement>(null);
+
+    const revealSection = (section: GatewayFormSectionName) => {
+        setOpenSection(section);
+        setReveal((current) => ({ section, count: (current?.count ?? 0) + 1 }));
+    };
+
+    const review = () => {
+        if (canReview) {
+            setReviewing(true);
+            return;
+        }
+
+        if (incomplete.name) {
+            nameInputRef.current?.focus();
+            return;
+        }
+
+        if (openSection && incomplete[openSection]) {
+            revealSection(openSection);
+            return;
+        }
+
+        if (incomplete.servers) {
+            revealSection('servers');
+            return;
+        }
+
+        if (incomplete.users) {
+            revealSection('users');
+        }
+    };
     const [submitting, setSubmitting] = useState(false);
 
     const submit = async () => {
@@ -89,6 +123,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
                         <div className="flex flex-column flex-nowrap gap-2">
                             <InputFieldStacked classname="bg-norm">
                                 <InputFieldTwo
+                                    ref={nameInputRef}
                                     unstyled
                                     data-focus-trap-fallback={isEditing ? undefined : true}
                                     inputClassName="rounded-none"
@@ -109,6 +144,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
                                 summaryWhileOpen
                                 open={openSection === 'servers'}
                                 onToggle={() => toggleSection('servers')}
+                                reveal={reveal?.section === 'servers' ? reveal.count : undefined}
                             >
                                 {deletedIpsLoading ? (
                                     <Loader />
@@ -137,6 +173,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
                                 summaryWhileOpen
                                 open={openSection === 'users'}
                                 onToggle={() => toggleSection('users')}
+                                reveal={reveal?.section === 'users' ? reveal.count : undefined}
                             >
                                 <GatewayAccessSelection
                                     users={users}
@@ -152,7 +189,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...mod
                     <Button color="weak" onClick={modalProps.onClose}>
                         {c('Action').t`Cancel`}
                     </Button>
-                    <Button color="norm" disabled={!canReview} onClick={() => setReviewing(true)} title={reviewHint}>
+                    <Button color="norm" onClick={review} title={reviewHint}>
                         {isEditing ? c('Action').t`Review changes` : c('Action').t`Review & create`}
                     </Button>
                 </SideDrawer.Footer>

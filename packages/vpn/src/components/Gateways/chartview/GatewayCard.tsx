@@ -29,7 +29,7 @@ interface Props {
 }
 
 export const GatewayCard = ({ gateway }: Props) => {
-    const { canViewGateways, users, groups, provisioningDuration } = useGatewaysChartViewContext();
+    const { canViewGateways, users, groups, provisioningDuration, deleteGateway } = useGatewaysChartViewContext();
     const { state, load } = useGatewayTimelines(gateway);
     const [editDrawerProps, setEditDrawerOpen, renderEditDrawer] = useModalState();
 
@@ -64,7 +64,10 @@ export const GatewayCard = ({ gateway }: Props) => {
                     {canViewGateways && (
                         <div className="flex flex-nowrap items-center gap-2 shrink-0">
                             {logicalServerPairs.length > 0 && <ConnectedUsersPill connectedUsers={connectedUsersNow} />}
-                            <GatewayActionsMenu onEdit={() => setEditDrawerOpen(true)} />
+                            <GatewayActionsMenu
+                                onEdit={() => setEditDrawerOpen(true)}
+                                onDelete={() => deleteGateway(gateway)}
+                            />
                         </div>
                     )}
                     {renderEditDrawer && <GatewayEditDrawer gateway={gateway} {...editDrawerProps} />}
