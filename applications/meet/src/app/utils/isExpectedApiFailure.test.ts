@@ -14,7 +14,6 @@ describe('isExpectedApiFailure', () => {
         ['a dead meeting link', apiError(2501, 'Meeting does not exist')],
         ['a rate limit', apiError(2028, 'Too many requests', 429)],
         ['no network', { name: 'OfflineError', message: 'No network connection', status: 0 }],
-        ['a timed out request', { name: 'TimeoutError', message: 'Request timed out', status: -1 }],
         ['a dead session', { name: 'InactiveSession', message: 'Inactive session' }],
         ['an error already shown to the user', { ...apiError(2026, 'Invalid SRP parameter'), userNotified: true }],
     ])('does not report %s', (_label, error) => {
@@ -28,6 +27,7 @@ describe('isExpectedApiFailure', () => {
         ['a server error', { name: 'StatusCodeError', status: 500 }],
         ['an unavailable service', { name: 'StatusCodeError', status: 503 }],
         ['a bad gateway', { name: 'StatusCodeError', status: 502, data: {} }],
+        ['a timed out request', { name: 'TimeoutError', message: 'Request timed out', status: -1 }],
     ])('reports %s', (_label, error) => {
         expect(isExpectedApiFailure(error)).toBe(false);
     });
