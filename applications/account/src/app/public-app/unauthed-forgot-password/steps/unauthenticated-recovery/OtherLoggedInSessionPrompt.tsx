@@ -39,6 +39,8 @@ export const OtherLoggedInSessionPrompt = ({ onBack }: ForgotPasswordStepProps) 
                             .t`If you are signed in to a ${BRAND_NAME} web app in **another browser**, you may be able to perform a password reset from your active session.`
                     )}
                 </p>
+                <p>{c('Info')
+                    .t`If your account is managed by an organization, contact your administrator to reset your password.`}</p>
                 <p className="text-semibold">{c('Info')
                     .t`Can you access your active web session in another browser?`}</p>
                 <YesNoButtons onYes={() => send({ type: 'decision.yes' })} onNo={() => send({ type: 'decision.no' })} />

@@ -45,6 +45,8 @@ export const AccountLost = ({ onBack }: ForgotPasswordStepProps) => {
                 <p className="m-0">{c('Info')
                     .t`Unfortunately there is no recovery method available for this account.`}</p>
                 <p className="m-0">{getBoldFormattedText(AlternateStepInstruction)}</p>
+                <p className="m-0">{c('Info')
+                    .t`If your account is managed by an organization, contact your administrator to reset your password.`}</p>
                 {hasOtherSessions && (
                     <div>
                         <SignedInSessionsList activeSessions={resetResponse?.Sessions} />

@@ -40,6 +40,8 @@ export const ShowSignedInResetSteps = ({ onBack }: ForgotPasswordStepProps) => {
                             .t`Resetting your password in your active web session will ensure **your encrypted data will remain accessible** after you change your password.`
                     )}
                 </p>
+                <p className="mt-4 mb-0">{c('Info')
+                    .t`If your account is managed by an organization, contact your administrator to reset your password.`}</p>
                 <div className="mt-6">
                     <p className="m-0 text-semibold text-lg">{c('Info').t`How to perform a signed-in reset`}</p>
                     <ol className="my-2">
