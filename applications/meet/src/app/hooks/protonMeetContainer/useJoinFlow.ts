@@ -42,11 +42,8 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
-import type {
-    ConnectWithMlsResult,
-    MeetingAccessDetails,
-    UseMeetingConnectionResult,
-} from '../../meetingConnection/useMeetingConnection';
+import type { ConnectWithMlsResult, MeetingAccessDetails } from '../../meetingConnection/types';
+import type { UseMeetingConnectionResult } from '../../meetingConnection/useMeetingConnection';
 import { type JoinTimer, createJoinTimer, trackJoinSucceeded } from '../../telemetry/joinPerformance';
 import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
 import type { JoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
@@ -81,6 +78,7 @@ interface UseJoinFlowParams {
     displayName: string;
     cleanupMlsState: () => void;
     disallowHealthCheck: () => void;
+    leave: UseMeetingConnectionResult['leave'];
     joinTelemetryDimensions: JoinTelemetryDimensions;
     connectionPath: ConnectionPath;
 }
@@ -216,6 +214,7 @@ export const useJoinFlow = ({
     displayName,
     cleanupMlsState,
     disallowHealthCheck,
+    leave,
     joinTelemetryDimensions,
     connectionPath,
 }: UseJoinFlowParams): UseJoinFlowResult => {
@@ -256,8 +255,13 @@ export const useJoinFlow = ({
         if (!leftJoinPageRef.current) {
             return false;
         }
-        void room.disconnect();
-        void meetCoreClient.leaveMeeting().catch(noop);
+        // TODO MEET-1554: remove with the MeetConnectionOwner flag
+        if (leave) {
+            void leave({ reason: 'leftJoinPage' });
+        } else {
+            void room.disconnect();
+            void meetCoreClient.leaveMeeting().catch(noop);
+        }
         return true;
     };
 

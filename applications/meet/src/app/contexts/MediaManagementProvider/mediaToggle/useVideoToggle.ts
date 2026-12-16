@@ -218,7 +218,7 @@ export const useVideoToggle = ({ switchActiveDevice, reapplyBackgroundEffect }: 
             return false;
         }
 
-        // Leaving clears joinedRoom at once, while the room only reports Disconnected once LiveKit has closed
+        // A leave disconnects the room and clears joinedRoom in either order, so either one means the call is over
         const hasLeftMeeting = () => room.state === ConnectionState.Disconnected || !selectJoinedRoom(store.getState());
 
         // The button would read "Turn on camera" while the publication is gone, so it shows the camera as starting

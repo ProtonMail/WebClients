@@ -43,23 +43,21 @@ export const useConnectionReactions = ({ stopPiP, meetingLinkRef }: UseConnectio
     const onMeetingLeft = useStableCallback((reason: DisconnectReason | undefined) => {
         void stopPiP();
 
-        if (reason === DisconnectReason.ROOM_DELETED) {
-            const state = store.getState();
-            if (selectIsHostEndingAtTimeLimit(state)) {
-                history.push('/dashboard');
-            } else {
-                const isHostAtTimeLimit =
-                    meetUpsellEnabled &&
-                    selectMeetingEndedReason(state)?.reason === MeetingEndedReasons.TimeLimitExceeded &&
-                    (selectIsLocalParticipantAdminOrHost(state) || selectIsGuestAdmin(state));
-
-                showMeetingEnded(
-                    isHostAtTimeLimit
-                        ? getMeetingExpiredHostModalType(selectSubscriptionStatus(state))
-                        : UpsellModalTypes.MeetingEnded
-                );
-            }
+        const state = store.getState();
+        if (selectIsHostEndingAtTimeLimit(state)) {
+            history.push('/dashboard');
             dispatch(setIsHostEndingAtTimeLimit(false));
+        } else if (reason === DisconnectReason.ROOM_DELETED) {
+            const isHostAtTimeLimit =
+                meetUpsellEnabled &&
+                selectMeetingEndedReason(state)?.reason === MeetingEndedReasons.TimeLimitExceeded &&
+                (selectIsLocalParticipantAdminOrHost(state) || selectIsGuestAdmin(state));
+
+            showMeetingEnded(
+                isHostAtTimeLimit
+                    ? getMeetingExpiredHostModalType(selectSubscriptionStatus(state))
+                    : UpsellModalTypes.MeetingEnded
+            );
         } else if (reason === DisconnectReason.PARTICIPANT_REMOVED) {
             showMeetingEnded(UpsellModalTypes.RemovedFromMeeting);
         }

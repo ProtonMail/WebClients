@@ -14,6 +14,7 @@ import {
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import type { UseMeetingConnectionResult } from '../../meetingConnection/useMeetingConnection';
 import { MeetCoreRestartedError } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingCleanup } from './useMeetingCleanup';
 
@@ -82,7 +83,7 @@ function createTestWrapper(store: ReturnType<typeof createMockStore>) {
     return TestWrapper;
 }
 
-const createParams = () => ({
+const createParams = (leave: UseMeetingConnectionResult['leave'] = null) => ({
     instantMeetingRef: { current: true },
     meetingLinkNameRef: { current: 'meeting-abc' },
     decryptionKeyRef: { current: {} as unknown as CryptoKey },
@@ -90,6 +91,7 @@ const createParams = () => ({
     cleanupMlsState: vi.fn(),
     stopPiP: vi.fn().mockResolvedValue(undefined),
     cancelReconnection: vi.fn(),
+    leave,
 });
 
 describe('useMeetingCleanup', () => {
@@ -241,5 +243,39 @@ describe('useMeetingCleanup', () => {
             );
             expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1);
         });
+    });
+
+    describe('with the meeting connection', () => {
+        it.each([
+            { options: undefined, reason: 'user' },
+            { options: { meetingEnded: true }, reason: 'meetingEnded' },
+        ])(
+            'leaves through it as $reason and only resets the participants, the key and picture-in-picture',
+            ({ options, reason }) => {
+                const leave = vi.fn().mockResolvedValue(undefined);
+                const store = createMockStore();
+                const params = createParams(leave);
+                const { result } = renderHook(() => useMeetingCleanup(params), {
+                    wrapper: createTestWrapper(store),
+                });
+
+                result.current.cleanupMeeting(options);
+
+                expect(leave).toHaveBeenCalledTimes(1);
+                expect(leave).toHaveBeenCalledWith({ reason });
+                expect(params.stopPiP).toHaveBeenCalledTimes(1);
+                expect(params.decryptionKeyRef.current).toBeNull();
+                expect(store.getState().participants.participantsMap).toEqual({});
+
+                expect(mockRoom.disconnect).not.toHaveBeenCalled();
+                expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+                expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
+                expect(params.cancelReconnection).not.toHaveBeenCalled();
+                expect(params.disallowHealthCheck).not.toHaveBeenCalled();
+                expect(params.cleanupMlsState).not.toHaveBeenCalled();
+                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+                expect(store.getState().connection.joinedRoom).toBe(true);
+            }
+        );
     });
 });

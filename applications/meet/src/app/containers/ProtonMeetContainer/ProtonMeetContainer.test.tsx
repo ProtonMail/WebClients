@@ -203,7 +203,7 @@ const stubMeetingConnection = () => ({
     performFullReconnection: vi.fn(),
     cancelReconnection: vi.fn(),
     connectWithMls: vi.fn(),
-    stopHealthCheck: vi.fn(),
+    leave: null,
     connectionPath: 'legacy' as const,
 });
 
@@ -471,6 +471,20 @@ describe('ProtonMeetContainer page exit', () => {
         await hidePage();
 
         expect(reportMeetError).toHaveBeenCalledWith('Error leaving meeting', { context: { error } });
+    });
+
+    it('leaves through the meeting connection when it owns the call', async () => {
+        setState(participant, { value: {} });
+        const leave = vi.fn().mockResolvedValue(undefined);
+        vi.mocked(useMeetingConnection).mockImplementation(() => ({ ...stubMeetingConnection(), leave }));
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+
+        await hidePage();
+
+        expect(leave).toHaveBeenCalledTimes(1);
+        expect(leave).toHaveBeenCalledWith({ reason: 'pageHide' });
+        expect(mockRoom.disconnect).not.toHaveBeenCalled();
+        expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
     });
 });
 

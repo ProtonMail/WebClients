@@ -125,7 +125,9 @@ const renderRoomEventHandlers = () => {
         joinedRoomLoggedRef: { current: true },
         triggerFullReconnectionRef: { current: () => {} },
         stopPiP: vi.fn().mockResolvedValue(undefined),
-        cleanupMlsState: vi.fn(),
+        cleanupMlsState: vi.fn(() => {
+            sharedParams.mlsSetupDone.current = false;
+        }),
         disallowHealthCheck: vi.fn(),
         reportMeetError: vi.fn(),
     };
@@ -167,7 +169,19 @@ const startRejoinStuckLeavingTheRoom = (
     void performFullReconnection(RejoinReasonInfo.Other);
 };
 
+const holdRoomDisconnect = () => {
+    let releaseRoomDisconnect!: () => void;
+    mockRoom.disconnect.mockReturnValueOnce(
+        new Promise<void>((resolve) => {
+            releaseRoomDisconnect = resolve;
+        })
+    );
+    return releaseRoomDisconnect;
+};
+
 const expectNoRejoinStarted = () => expect(mockRoom.disconnect).not.toHaveBeenCalled();
+
+const settleLeave = () => act(() => new Promise<void>((resolve) => setTimeout(resolve)));
 
 const getConnectionEvents = (event: TelemetryMeetConnectionEvents) =>
     vi
@@ -310,12 +324,13 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             );
         });
 
-        it.each(tearDownReasons)('%s tears down without rejoining', (_name, reason) => {
+        it.each(tearDownReasons)('%s tears down without rejoining', async (_name, reason) => {
             const params = renderRoomEventHandlers();
 
             act(() => emitRoomEvent(RoomEvent.Disconnected, reason));
+            await settleLeave();
 
-            expectNoRejoinStarted();
+            expect(getRejoinReasons()).toEqual([]);
             expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
             expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
@@ -324,10 +339,11 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.stopPiP).toHaveBeenCalledTimes(1);
         });
 
-        it('on ROOM_DELETED cleans up, saves the meeting, sets the meeting-ended upsell and navigates to the dashboard', () => {
+        it('on ROOM_DELETED cleans up, saves the meeting, sets the meeting-ended upsell and navigates to the dashboard', async () => {
             const params = renderRoomEventHandlers();
 
             act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED));
+            await settleLeave();
 
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
             expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
@@ -339,10 +355,11 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.meetingLinkNameRef.current).toBe('');
         });
 
-        it('on PARTICIPANT_REMOVED saves the meeting, sets the removed upsell and navigates', () => {
+        it('on PARTICIPANT_REMOVED saves the meeting, sets the removed upsell and navigates', async () => {
             renderRoomEventHandlers();
 
             act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.PARTICIPANT_REMOVED));
+            await settleLeave();
 
             expect(mockDispatch).toHaveBeenCalledWith(
                 setPreviousMeeting({ link: 'https://meet/link', name: 'Design Weekly' })
@@ -351,12 +368,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
         });
 
-        it('tears down and reports a duplicate identity disconnect without rejoining or navigating', () => {
+        it('tears down and reports a duplicate identity disconnect without rejoining or navigating', async () => {
             const params = renderRoomEventHandlers();
 
             act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.DUPLICATE_IDENTITY));
+            await settleLeave();
 
-            expectNoRejoinStarted();
+            expect(getRejoinReasons()).toEqual([]);
+            expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
             expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
             expect(params.reportMeetError).toHaveBeenCalledWith('Room disconnected unexpectedly', {
@@ -386,11 +405,12 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
         it.each(meetingEndingReasons)(
             'on %s during a rejoin leaves the meeting after cancelling the run',
-            (_name, reason) => {
+            async (_name, reason) => {
                 const { result, meetingLinkNameRef } = renderRoomEventHandlers();
                 startRejoinStuckLeavingTheRoom(result.current.performFullReconnection);
 
                 act(() => emitRoomEvent(RoomEvent.Disconnected, reason));
+                await settleLeave();
 
                 expect(result.current.isReconnecting()).toBe(false);
                 expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
@@ -407,13 +427,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(meetingLinkNameRef.current).toBe('');
         });
 
-        it('does not save the meeting or set the meeting-ended upsell when the host is ending it at its time limit', () => {
+        it('does not save the meeting or set the meeting-ended upsell when the host is ending it at its time limit', async () => {
             mockState = createMockState({
                 meetAppState: meetAppStateReducer.meetAppState(undefined, setIsHostEndingAtTimeLimit(true)),
             });
             renderRoomEventHandlers();
 
             act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED));
+            await settleLeave();
 
             expect(mockDispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: setPreviousMeeting.type }));
             expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
@@ -423,7 +444,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
         });
 
         describe('when the server ends the meeting for its time limit', () => {
-            const endMeetingForTimeLimit = () => {
+            const endMeetingForTimeLimit = async () => {
                 act(() =>
                     emitRoomEvent(
                         RoomEvent.DataReceived,
@@ -434,17 +455,18 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                     )
                 );
                 act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED));
+                await settleLeave();
             };
 
             beforeEach(() => {
                 flags.enabled.add('MeetUpsell');
             });
 
-            it('shows the host the meeting-ended modal and no upsell while MeetUpsell is off', () => {
+            it('shows the host the meeting-ended modal and no upsell while MeetUpsell is off', async () => {
                 flags.enabled.delete('MeetUpsell');
                 renderRoomEventHandlers();
 
-                endMeetingForTimeLimit();
+                await endMeetingForTimeLimit();
 
                 expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
                 expect(mockDispatch).not.toHaveBeenCalledWith(
@@ -453,7 +475,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             });
 
-            it('shows the free host expiry upsell to the guest who started the instant meeting', () => {
+            it('shows the free host expiry upsell to the guest who started the instant meeting', async () => {
                 mockState = createMockState({
                     participants: {
                         localParticipantIdentity: 'guest',
@@ -463,30 +485,30 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 });
                 renderRoomEventHandlers();
 
-                endMeetingForTimeLimit();
+                await endMeetingForTimeLimit();
 
                 expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostFree));
                 expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             });
 
-            it('shows the paid host expiry modal to a host with paid Meet', () => {
+            it('shows the paid host expiry modal to a host with paid Meet', async () => {
                 mockState = createMockState({ user: { value: { hasPaidMeet: true } } });
                 renderRoomEventHandlers();
 
-                endMeetingForTimeLimit();
+                await endMeetingForTimeLimit();
 
                 expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostPaid));
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             });
 
-            it('shows a participant the meeting-ended modal', () => {
+            it('shows a participant the meeting-ended modal', async () => {
                 mockState = createMockState({
                     participants: { localParticipantIdentity: 'guest', participantsMap: { guest: {} } },
                 });
                 renderRoomEventHandlers();
 
-                endMeetingForTimeLimit();
+                await endMeetingForTimeLimit();
 
                 expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
@@ -544,6 +566,26 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(getMeetingLeftReasons()).toEqual([]);
         });
 
+        it.runIf(connectionPath === 'class')(
+            'does not report a DUPLICATE_IDENTITY disconnect or send meeting_left for it while the user is leaving',
+            async () => {
+                trackCallJoined(connectionPath);
+                const { result, reportMeetError } = renderRoomEventHandlers();
+                const releaseRoomDisconnect = holdRoomDisconnect();
+
+                sendMeetingLeft('user');
+                const leaving = result.current.leave!({ reason: 'user' });
+                act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.DUPLICATE_IDENTITY));
+                releaseRoomDisconnect();
+                await act(() => leaving);
+
+                expect(getMeetingLeftReasons()).toEqual(['user']);
+                expect(reportMeetError).not.toHaveBeenCalled();
+                expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+                expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            }
+        );
+
         it.each<[string, DisconnectReason | undefined]>([
             ['none', undefined],
             ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],
@@ -567,6 +609,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
         beforeEach(() => {
             mockRoom.disconnect.mockImplementation(async () => {
+                await Promise.resolve();
                 emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.CLIENT_INITIATED);
             });
         });
@@ -576,6 +619,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             const params = renderRoomEventHandlers();
 
             await act(() => emitReconnected());
+            await settleLeave();
 
             expect(requestMeetingInfoMock).toHaveBeenCalledWith(mockApi, 'meeting-abc', [2501]);
             expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
@@ -844,13 +888,34 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
                 act(() => emitRoomEvent(RoomEvent.ConnectionStateChanged, ConnectionState.Reconnecting));
                 meetingLinkNameRef.current = '';
-                act(() => mockDispatch(setJoinedRoom(false)));
+                act(() => {
+                    mockDispatch(setJoinedRoom(false));
+                });
                 rerender();
                 await advanceTimers(LIVEKIT_RECONNECT_STALL_TIMEOUT_MS);
 
                 expectNoRejoinStarted();
                 expect(reportMeetError).not.toHaveBeenCalledWith(STALL_REPORT, expect.anything());
             });
+
+            it.runIf(connectionPath === 'class')(
+                'does not trigger while a Leave started during a LiveKit reconnect is still disconnecting the room',
+                async () => {
+                    const { result, reportMeetError } = renderRoomEventHandlers();
+                    const releaseRoomDisconnect = holdRoomDisconnect();
+
+                    act(() => emitRoomEvent(RoomEvent.ConnectionStateChanged, ConnectionState.Reconnecting));
+                    await advanceTimers(LIVEKIT_RECONNECT_STALL_TIMEOUT_MS - 1);
+                    const leaving = result.current.leave!({ reason: 'user' });
+                    await advanceTimers(1);
+
+                    expect(reportMeetError).not.toHaveBeenCalledWith(STALL_REPORT, expect.anything());
+                    expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
+
+                    releaseRoomDisconnect();
+                    await act(() => leaving);
+                }
+            );
 
             it('cancels when the hooks unmount', async () => {
                 const { unmount, reportMeetError } = renderRoomEventHandlers();

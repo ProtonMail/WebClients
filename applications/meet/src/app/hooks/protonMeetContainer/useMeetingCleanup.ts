@@ -10,6 +10,7 @@ import { resetParticipantMaps } from '@proton/meet/store/slices/participants/par
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import type { UseMeetingConnectionResult } from '../../meetingConnection/useMeetingConnection';
 import { toMeetCoreErrorEnum } from '../../wasm/meetCoreError';
 import { leaveMeetingAndRestartIfBroken } from '../../wasm/meetCoreStallRecovery';
 import { useStableCallback } from '../useStableCallback';
@@ -22,6 +23,7 @@ interface UseMeetingCleanupParams {
     cleanupMlsState: () => void;
     stopPiP: () => Promise<void>;
     cancelReconnection: () => void;
+    leave: UseMeetingConnectionResult['leave'];
 }
 
 interface CleanupMeetingOptions {
@@ -40,6 +42,7 @@ export const useMeetingCleanup = ({
     cleanupMlsState,
     stopPiP,
     cancelReconnection,
+    leave,
 }: UseMeetingCleanupParams): UseMeetingCleanupResult => {
     const dispatch = useMeetDispatch();
     const room = useRoomContext();
@@ -47,6 +50,15 @@ export const useMeetingCleanup = ({
     const { reportMeetError } = useMeetErrorReporting();
 
     const cleanupMeeting = useStableCallback(({ meetingEnded = false }: CleanupMeetingOptions = {}) => {
+        // TODO MEET-1554: remove with the MeetConnectionOwner flag
+        if (leave) {
+            void leave({ reason: meetingEnded ? 'meetingEnded' : 'user' });
+            void stopPiP();
+            dispatch(resetParticipantMaps());
+            decryptionKeyRef.current = null;
+            return;
+        }
+
         cancelReconnection();
         instantMeetingRef.current = false;
         meetingLinkNameRef.current = '';

@@ -206,6 +206,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         keyProvider,
     });
 
+    // TODO MEET-1554: remove with the MeetConnectionOwner flag
     const { allowHealthCheck, disallowHealthCheck } = useConnectionHealthCheck({
         mlsGroupStateRef,
         onMlsFailed: () => triggerFullReconnectionRef.current(RejoinReasonInfo.EpochMismatch),
@@ -236,7 +237,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         performFullReconnection,
         cancelReconnection,
         connectWithMls,
-        stopHealthCheck,
+        leave,
         connectionPath,
     } = useMeetingConnection({
         meetingLinkRef,
@@ -268,10 +269,11 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         instantMeetingRef,
         meetingLinkNameRef,
         decryptionKeyRef,
-        disallowHealthCheck: stopHealthCheck,
+        disallowHealthCheck,
         cleanupMlsState,
         stopPiP,
         cancelReconnection,
+        leave,
     });
 
     usePageVisibilityHandler({ joinedRoom });
@@ -280,7 +282,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const { liveKitConnectionState } = useRoomEventHandlers({
         joinedRoom,
-        disallowHealthCheck: stopHealthCheck,
+        disallowHealthCheck,
         cleanupMlsState,
         stopPiP,
         joinedRoomLoggedRef,
@@ -311,7 +313,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         reportMeetError,
         displayName,
         cleanupMlsState,
-        disallowHealthCheck: stopHealthCheck,
+        disallowHealthCheck,
+        leave,
         joinTelemetryDimensions,
         connectionPath,
     });
@@ -376,7 +379,10 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
             if (selectIsHostEndingAtTimeLimit(store.getState())) {
                 sendMeetingLeft('meeting_ended');
                 cleanupMeeting({ meetingEnded });
-                history.push('/dashboard');
+                // TODO MEET-1554: remove with the MeetConnectionOwner flag
+                if (!leave) {
+                    history.push('/dashboard');
+                }
             }
         } else {
             // Match the copy shown when the server ends the meeting for the same reason
@@ -412,6 +418,11 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
         // Not `unload`: Chromium-based browsers block unload listeners by default, `pagehide` runs on every page exit
         const handlePageHide = () => {
+            // TODO MEET-1554: remove with the MeetConnectionOwner flag
+            if (leave) {
+                void leave({ reason: 'pageHide' });
+                return;
+            }
             void room.disconnect();
             meetCoreClient.leaveMeeting().catch((error: unknown) => {
                 reportMeetError('Error leaving meeting', { context: { error } });
@@ -422,7 +433,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         return () => {
             window.removeEventListener('pagehide', handlePageHide);
         };
-    }, [joinedRoom, room, meetCoreClient, reportMeetError]);
+    }, [joinedRoom, room, meetCoreClient, reportMeetError, leave]);
 
     const handleInstantJoin = async () => {
         if (isInstantJoin) {

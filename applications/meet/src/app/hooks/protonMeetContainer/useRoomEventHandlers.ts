@@ -126,6 +126,7 @@ export const useRoomEventHandlers = ({
     const handleConnectionStateChanged = useStableCallback((state: ConnectionState) => {
         setLiveKitConnectionState(state);
 
+        // TODO MEET-1554: remove with the MeetConnectionOwner flag
         if (connectionPath === 'class') {
             return;
         }
@@ -266,6 +267,7 @@ export const useRoomEventHandlers = ({
 
         room.on(RoomEvent.ConnectionStateChanged, handleConnectionStateChanged);
         room.on(RoomEvent.DataReceived, handleDataReceived);
+        // TODO MEET-1554: remove with the MeetConnectionOwner flag
         if (connectionPath === 'legacy') {
             room.on(RoomEvent.Disconnected, handleDisconnected);
             room.on(RoomEvent.Reconnected, endMeetingIfGoneAfterReconnect);

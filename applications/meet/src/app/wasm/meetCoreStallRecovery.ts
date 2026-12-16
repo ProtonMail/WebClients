@@ -47,6 +47,7 @@ interface MeetCoreCallOptions {
     reportMeetError: ReportMeetError;
     timeoutMs?: number;
     signal?: AbortSignal;
+    reportContext?: Record<string, unknown>;
 }
 
 const TIMED_OUT = Symbol('timed out');
@@ -58,7 +59,7 @@ const TIMED_OUT = Symbol('timed out');
 export const callMeetCoreOrRestart = async (
     meetCoreClient: MeetCoreClient,
     call: () => Promise<unknown>,
-    { name, reportMeetError, timeoutMs = MEET_CORE_STALL_TIMEOUT_MS, signal }: MeetCoreCallOptions
+    { name, reportMeetError, timeoutMs = MEET_CORE_STALL_TIMEOUT_MS, signal, reportContext }: MeetCoreCallOptions
 ): Promise<MeetCoreCallOutcome> => {
     signal?.throwIfAborted();
 
@@ -89,7 +90,7 @@ export const callMeetCoreOrRestart = async (
     }
 
     const restarted = await meetCoreClient.restart().catch(() => false);
-    reportMeetError(`Meet core ${name} timed out`, { context: { timeoutMs, restarted } });
+    reportMeetError(`Meet core ${name} timed out`, { context: { ...reportContext, timeoutMs, restarted } });
 
     return restarted ? 'restarted' : 'stuck';
 };
@@ -113,10 +114,15 @@ export const callMeetCoreWithinDeadline = async <T>(
     return value;
 };
 
-export const leaveMeetingOrRestart = (meetCoreClient: MeetCoreClient, reportMeetError: ReportMeetError) =>
+export const leaveMeetingOrRestart = (
+    meetCoreClient: MeetCoreClient,
+    reportMeetError: ReportMeetError,
+    reportContext?: Record<string, unknown>
+) =>
     callMeetCoreOrRestart(meetCoreClient, () => meetCoreClient.leaveMeeting(), {
         name: 'leaveMeeting',
         reportMeetError,
+        reportContext,
     });
 
 /**
