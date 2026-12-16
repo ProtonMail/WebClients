@@ -351,8 +351,8 @@ const ApiBalanceCard = ({
             aria-labelledby="api-usage-balance-label"
         >
             <div className="api-usage-balance-card__main flex flex-column gap-4">
-                <div className="flex flex-nowrap items-center justify-space-between gap-4">
-                    <div className="api-usage-credit-balance flex flex-column items-start gap-1 min-w-0">
+                <div className="flex items-center justify-space-between gap-4 *:min-size-auto">
+                    <div className="api-usage-credit-balance flex-1 flex flex-column items-start gap-1">
                         <h3 id="api-usage-balance-label" className="lumo-title-medium">
                             {c('collider_2025: Label').t`Remaining balance`}
                         </h3>
@@ -384,7 +384,7 @@ const ApiBalanceCard = ({
             </div>
 
             {showAutoTopUp && (
-                <div className="api-usage-balance-card__settings border-top lumo-border lumo-bg-control-fill py-5 api-usage-balance-row flex flex-nowrap items-center gap-4">
+                <div className="api-usage-balance-card__settings border-top lumo-border lumo-bg-control-fill py-5 api-usage-balance-row flex items-center gap-4 *:min-size-auto">
                     <span className="api-usage-balance-row__icon relative flex flex-none items-center justify-center border radius-12 lumo-color-glyph lumo-bg-panel">
                         <LumoIcon name="RefreshCw" size={18} />
                         {autoTopUp.enabled && !autoTopUpStatus && (
@@ -393,7 +393,7 @@ const ApiBalanceCard = ({
                             </span>
                         )}
                     </span>
-                    <div className="flex flex-column gap-1 flex-1 min-w-0">
+                    <div className="flex flex-column gap-1 flex-1">
                         <strong className="lumo-color-glyph">
                             {getAutoTopUpTitle(autoTopUp.enabled, autoTopUpStatus)}
                         </strong>
@@ -517,7 +517,7 @@ export const ApiUsageDashboard = ({
                             {c('collider_2025: Info').t`Review token usage and balance deductions over time.`}
                         </p>
                     </div>
-                    <div className="api-usage-period-actions flex flex-nowrap items-center gap-2">
+                    <div className="api-usage-period-actions flex items-center gap-2">
                         <Button
                             color="weak"
                             className="flex flex-nowrap items-center gap-2 shrink-0"

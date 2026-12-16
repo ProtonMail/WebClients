@@ -5,7 +5,7 @@ import { type ApiModelUsage, getCostLabel } from './apiUsage';
 
 const UsageFigure = ({ label, value }: { label: string; value: string }) => (
     <div className="flex flex-column gap-0.5">
-        <span>{label}</span>
+        <span className="text-break text-hyphens">{label}</span>
         <strong>{value}</strong>
     </div>
 );

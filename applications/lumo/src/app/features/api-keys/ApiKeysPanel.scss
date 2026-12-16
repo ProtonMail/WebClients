@@ -415,7 +415,6 @@ im.$media-expressions: $media-expressions;
 			font: var(--lumo-type-title-small);
 			font-variant-numeric: tabular-nums;
 			text-align: end;
-			white-space: nowrap;
 		}
 	}
 }
@@ -679,8 +678,6 @@ im.$media-expressions: $media-expressions;
 }
 
 .api-usage-credit-balance {
-	min-inline-size: rem(110);
-
 	.api-usage-balance-amount {
 		margin-block: rem(3);
 		color: var(--lumo-glyph);
