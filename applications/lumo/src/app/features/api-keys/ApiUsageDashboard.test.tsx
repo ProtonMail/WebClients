@@ -35,11 +35,14 @@ vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
 
 const withBalance = (Balance: string) => () => Promise.resolve({ ...MOCK_LUMO_CREDIT_RESPONSE, Balance });
 
-const setup = (response: () => Promise<unknown>, { showBalance = true }: { showBalance?: boolean } = {}) => {
+const setup = (
+    response: () => Promise<unknown>,
+    { showBalance = true, canTopUp = true }: { showBalance?: boolean; canTopUp?: boolean } = {}
+) => {
     const api = vi.fn().mockImplementation(response);
     (useApi as Mock).mockReturnValue(api);
     (usePaymentStatus as Mock).mockReturnValue([{ CountryCode: 'DE', VendorStates: {} }, false]);
-    render(<ApiUsageDashboard isOrgAdmin={false} showBalance={showBalance} />);
+    render(<ApiUsageDashboard isOrgAdmin={false} showBalance={showBalance} canTopUp={canTopUp} />);
     return api;
 };
 
@@ -93,6 +96,19 @@ describe('ApiUsageDashboard balance card', () => {
         expect(await screen.findByText(emptyBalanceMessage)).toBeInTheDocument();
         expect(getBalanceAmount()).toBe('0 credits');
     });
+
+    it.each([
+        ['4.9900000000', 'Your API balance is running low.'],
+        ['0.0000000000', 'API requests are paused.'],
+    ])(
+        'warns about a balance of %s without asking to top up when topping up is not possible',
+        async (balance, message) => {
+            setup(withBalance(balance), { canTopUp: false });
+
+            expect(await screen.findByText(message)).toBeInTheDocument();
+            expect(screen.queryByText(/Top up/)).not.toBeInTheDocument();
+        }
+    );
 
     it('shows the balance as unavailable when the request fails', async () => {
         setup(() => Promise.reject(new Error('You do not have an active subscription')));

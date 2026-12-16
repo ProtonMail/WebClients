@@ -249,17 +249,24 @@ const getBalanceStatus = (balance: number) => {
     return balance < 5 ? 'low' : 'available';
 };
 
-const ApiBalanceStatusMessage = ({ balance }: { balance: number }) => {
+const getBalanceStatusMessage = (status: 'empty' | 'low', canTopUp: boolean) => {
+    if (status === 'empty') {
+        return canTopUp
+            ? c('collider_2025: Status').t`API requests are paused. Top up your balance to resume requests.`
+            : c('collider_2025: Status').t`API requests are paused.`;
+    }
+    return canTopUp
+        ? c('collider_2025: Status').t`Your API balance is running low. Top up your balance to avoid interruptions.`
+        : c('collider_2025: Status').t`Your API balance is running low.`;
+};
+
+const ApiBalanceStatusMessage = ({ balance, canTopUp }: { balance: number; canTopUp: boolean }) => {
     const status = getBalanceStatus(balance);
     if (status === 'available') {
         return null;
     }
 
-    const message =
-        status === 'empty'
-            ? c('collider_2025: Status').t`API requests are paused. Top up your balance to resume requests.`
-            : c('collider_2025: Status')
-                  .t`Your API balance is running low. Top up your balance to avoid interruptions.`;
+    const message = getBalanceStatusMessage(status, canTopUp);
 
     return (
         <output
@@ -293,23 +300,33 @@ const getAutoTopUpTitle = (enabled: boolean, status: LumoCreditAutoTopUpStatus |
         : c('collider_2025: Title').t`Automatic top-up off`;
 };
 
+const getAutoTopUpStatusMessage = (status: LumoCreditAutoTopUpStatus, canManageBalance: boolean) => {
+    if (status === 'Failed') {
+        return canManageBalance
+            ? c('collider_2025: Status')
+                  .t`Automatic top-up failed. Update your payment method to resume automatic top-ups.`
+            : c('collider_2025: Status').t`Automatic top-up failed.`;
+    }
+    return canManageBalance
+        ? c('collider_2025: Status').t`Automatic top-up paused. Update your payment method to resume automatic top-ups.`
+        : c('collider_2025: Status').t`Automatic top-up paused.`;
+};
+
 const ApiAutoTopUpStatusMessage = ({
     status,
     reason,
+    canManageBalance,
 }: {
     status: LumoCreditAutoTopUpStatus;
     reason: string | undefined;
+    canManageBalance: boolean;
 }) => {
     const reasonMessage = getAutoTopUpReasonMessage(reason);
     return (
         <output className="api-usage-balance-status py-2 px-3 lumo-color-glyph api-usage-balance-status--low flex flex-nowrap items-center gap-2 radius-12 lumo-body-small">
             <LumoIcon name="TriangleExclamationPoint" size={14} className="shrink-0" />
             <span>
-                {status === 'Failed'
-                    ? c('collider_2025: Status')
-                          .t`Automatic top-up failed. Update your payment method to resume automatic top-ups.`
-                    : c('collider_2025: Status')
-                          .t`Automatic top-up paused. Update your payment method to resume automatic top-ups.`}
+                {getAutoTopUpStatusMessage(status, canManageBalance)}
                 {reasonMessage && ` ${reasonMessage}`}
             </span>
         </output>
@@ -377,9 +394,13 @@ const ApiBalanceCard = ({
                         </Button>
                     )}
                 </div>
-                {balance !== undefined && <ApiBalanceStatusMessage balance={balance} />}
+                {balance !== undefined && <ApiBalanceStatusMessage balance={balance} canTopUp={canTopUp} />}
                 {showAutoTopUp && autoTopUpStatus && (
-                    <ApiAutoTopUpStatusMessage status={autoTopUpStatus} reason={credits.autoTopUpReason} />
+                    <ApiAutoTopUpStatusMessage
+                        status={autoTopUpStatus}
+                        reason={credits.autoTopUpReason}
+                        canManageBalance={canManageBalance}
+                    />
                 )}
             </div>
 
@@ -397,11 +418,13 @@ const ApiBalanceCard = ({
                         <strong className="lumo-color-glyph">
                             {getAutoTopUpTitle(autoTopUp.enabled, autoTopUpStatus)}
                         </strong>
-                        <span className="lumo-body-small lumo-color-glyph-mid">
-                            {autoTopUp.enabled
-                                ? getAutoTopUpSummary(autoTopUp)
-                                : c('collider_2025: Info').t`Keep API requests running when your balance gets low.`}
-                        </span>
+                        {(autoTopUp.enabled || canManageBalance) && (
+                            <span className="lumo-body-small lumo-color-glyph-mid">
+                                {autoTopUp.enabled
+                                    ? getAutoTopUpSummary(autoTopUp)
+                                    : c('collider_2025: Info').t`Keep API requests running when your balance gets low.`}
+                            </span>
+                        )}
                         {spendingLimitSummary && (
                             <span
                                 className={

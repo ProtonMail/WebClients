@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoCat8Bit from '@proton/styles/assets/img/lumo/lumo-cat-8bit.svg';
 
+import { isNativeMobileApp } from '../../util/userAgent';
 import { ApiBaseUrlBar } from './ApiBaseUrlBar';
 import { ApiDocsSectionHeader, MethodBadge, StatusTag } from './ApiDocsElements';
 import type { ApiDocEndpoint } from './lumoApiDocs.config';
@@ -34,6 +35,38 @@ const StepCard = ({
         </Button>
     </article>
 );
+
+const getBalanceStep = (showBalance: boolean, isWebPurchaseEnabled: boolean) => {
+    if (!showBalance) {
+        return {
+            description: c('collider_2025: Info').t`Check your access and create a key before your first API request.`,
+            card: {
+                title: c('collider_2025: Title').t`Check organization access`,
+                body: c('collider_2025: Info')
+                    .t`API credits are managed by the person who pays for your organization's plan.`,
+                action: c('collider_2025: Action').t`View usage`,
+            },
+        };
+    }
+    if (!isWebPurchaseEnabled) {
+        return {
+            description: c('collider_2025: Info').t`Check your balance and create a key before your first API request.`,
+            card: {
+                title: c('collider_2025: Title').t`Check your balance`,
+                body: c('collider_2025: Info').t`Your balance pays for API requests.`,
+                action: c('collider_2025: Action').t`View usage`,
+            },
+        };
+    }
+    return {
+        description: c('collider_2025: Info').t`Add credits and create a key before your first API request.`,
+        card: {
+            title: c('collider_2025: Title').t`Add credits`,
+            body: c('collider_2025: Info').t`Add credits so your requests keep running.`,
+            action: c('collider_2025: Action').t`Manage balance`,
+        },
+    };
+};
 
 interface Props {
     apiBaseUrl: string;
@@ -75,31 +108,14 @@ export const ApiDocsOverview = ({
             <ApiDocsSectionHeader
                 id="api-getting-started-title"
                 title={c('collider_2025: Title').t`Getting started`}
-                description={
-                    !showBalance
-                        ? c('collider_2025: Info').t`Check your access and create a key before your first API request.`
-                        : c('collider_2025: Info').t`Add credits and create a key before your first API request.`
-                }
+                description={getBalanceStep(showBalance, !isNativeMobileApp()).description}
             />
             <div className="api-docs-card-row api-docs-card-row--steps">
-                {!showBalance ? (
-                    <StepCard
-                        step={1}
-                        title={c('collider_2025: Title').t`Check organization access`}
-                        body={c('collider_2025: Info')
-                            .t`API credits are managed by the person who pays for your organization's plan.`}
-                        action={c('collider_2025: Action').t`View usage`}
-                        onAction={onManageBalance}
-                    />
-                ) : (
-                    <StepCard
-                        step={1}
-                        title={c('collider_2025: Title').t`Add credits`}
-                        body={c('collider_2025: Info').t`Add credits so your requests keep running.`}
-                        action={c('collider_2025: Action').t`Manage balance`}
-                        onAction={onManageBalance}
-                    />
-                )}
+                <StepCard
+                    step={1}
+                    {...getBalanceStep(showBalance, !isNativeMobileApp()).card}
+                    onAction={onManageBalance}
+                />
                 <StepCard
                     step={2}
                     title={c('collider_2025: Title').t`Create an API key`}
