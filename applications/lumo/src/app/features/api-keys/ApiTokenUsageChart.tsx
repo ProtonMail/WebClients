@@ -67,8 +67,8 @@ export const ApiTokenUsageChart = ({
                     <strong>{shortDayLabel(day.date)}</strong>
                     {groupTokenSeriesBySource(series.filter(({ key }) => day[key])).map(
                         ({ source, series: sourceSeries }) => (
-                            <Fragment key={source ?? 'key'}>
-                                {source && <strong>{getUsageSourceLabel(source)}</strong>}
+                            <Fragment key={source}>
+                                <strong>{getUsageSourceLabel(source)}</strong>
                                 {sourceSeries.map(({ key, getLabel }) => (
                                     <span key={key}>
                                         {getLabel()}: {formatTokenCount(day[key] ?? 0)}

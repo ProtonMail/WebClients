@@ -17,10 +17,10 @@ import { type ApiTokenPricingModelId, formatCredits } from '../api-docs/apiToken
 import { ApiBalanceSettingsModal, getAutoTopUpSummary } from './ApiBalanceSettingsModal';
 import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
 import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES, getSwatchClassName, getSwatchStyle } from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
 import { ApiUsageMembers } from './ApiUsageMembers';
-import { ApiUsageMetricCard } from './ApiUsageMetricCard';
-import { ApiUsageModelStats } from './ApiUsageModelStats';
+import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
+import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
 import { formatTokenCount, getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
 import {
     type UsagePeriod,
@@ -49,18 +49,6 @@ const downloadUsageCsv = (csv: string, lastDate: string | undefined) => {
     anchor.click();
     URL.revokeObjectURL(url);
 };
-
-const InputTokensFigure = ({ tokens, caption, hatched }: { tokens: number; caption: string; hatched: boolean }) => (
-    <span className="flex flex-column gap-0.5">
-        {formatTokenCount(tokens)}
-        <span
-            className={`${getSwatchClassName(hatched)} inline-flex items-center gap-1 lumo-label-small lumo-color-glyph`}
-            style={getSwatchStyle('neutral')}
-        >
-            {caption}
-        </span>
-    </span>
-);
 
 const ApiUsageOverviewContent = ({
     rows,
@@ -131,23 +119,9 @@ const ApiUsageOverviewContent = ({
                     value={getCostLabel(totals.cost)}
                     hint={c('collider_2025: Info').t`Estimated spend`}
                 />
-                <ApiUsageMetricCard
-                    icon="ArrowDownToLine"
-                    label={c('collider_2025: Label').t`Input tokens`}
-                    value={
-                        <span className="api-usage-metric__figures">
-                            <InputTokensFigure
-                                tokens={totals.uncachedInputTokens}
-                                caption={c('collider_2025: Label (input tokens)').t`uncached`}
-                                hatched={false}
-                            />
-                            <InputTokensFigure
-                                tokens={totals.cachedInputTokens}
-                                caption={c('collider_2025: Label (input tokens)').t`cached`}
-                                hatched
-                            />
-                        </span>
-                    }
+                <ApiInputTokensMetricCard
+                    uncachedInputTokens={totals.uncachedInputTokens}
+                    cachedInputTokens={totals.cachedInputTokens}
                     hint={c('collider_2025: Info').t`Prompts and context`}
                 />
                 <ApiUsageMetricCard
@@ -181,11 +155,7 @@ const ApiUsageOverviewContent = ({
                 </div>
             </section>
 
-            <div className="api-usage-models-grid gap-2.5">
-                {getShownModelUsage(filteredRows, selectedModel).map((usage) => (
-                    <ApiUsageModelStats key={usage.model} usage={usage} />
-                ))}
-            </div>
+            <ApiUsageModelStatsGrid models={getShownModelUsage(filteredRows, selectedModel)} />
         </div>
     );
 };

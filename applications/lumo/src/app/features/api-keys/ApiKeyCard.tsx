@@ -117,7 +117,7 @@ export const ApiKeyCard = ({
                 </span>
             </div>
             {expanded && (
-                <div className="api-keys-card-expanded-shell border-top lumo-border pt-0 pb-4 px-4 lumo-bg-control-fill">
+                <div className="api-keys-card-expanded-shell border-top lumo-border pt-0 pb-4 px-4 lumo-bg-panel">
                     <ApiKeyUsageExpanded usage={usage} />
                 </div>
             )}

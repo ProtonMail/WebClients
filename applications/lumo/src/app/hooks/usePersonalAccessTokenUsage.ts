@@ -3,22 +3,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApi } from '@proton/app-context/useApi';
 import { DAY } from '@proton/shared/lib/constants';
 
+import { type UsageRow, toUsageRows } from '../features/api-keys/apiUsage';
 import type { UsageDay, UsageSummaryResponse } from '../remote/usage';
 import { getInputTokens, getUsageSummaryRequest } from '../remote/usage';
 
 export interface TokenUsageDay {
     Date: string;
     TokenCount: number;
-    InputTokenCount: number;
-    OutputTokenCount: number;
     ApiCalls: number;
 }
 
 export interface TokenUsageState {
     days: TokenUsageDay[];
+    rows: UsageRow[];
     totalTokenCount: number;
-    totalInputTokenCount: number;
-    totalOutputTokenCount: number;
     totalApiCalls: number;
     isLoading: boolean;
     error: boolean;
@@ -30,17 +28,11 @@ export const getLastUtcDates = (dayCount: number, now: Date): string[] =>
     Array.from({ length: dayCount }, (_, i) => toISODate(new Date(now.getTime() - (dayCount - 1 - i) * DAY)));
 
 export const getTokenUsageDays = (days: UsageDay[]): TokenUsageDay[] =>
-    days.map((day) => {
-        const inputTokenCount = day.Usage.reduce((sum, entry) => sum + getInputTokens(entry), 0);
-        const outputTokenCount = day.Usage.reduce((sum, entry) => sum + entry.OutputTokens, 0);
-        return {
-            Date: day.Date,
-            InputTokenCount: inputTokenCount,
-            OutputTokenCount: outputTokenCount,
-            TokenCount: inputTokenCount + outputTokenCount,
-            ApiCalls: day.Usage.reduce((sum, entry) => sum + entry.Calls, 0),
-        };
-    });
+    days.map((day) => ({
+        Date: day.Date,
+        TokenCount: day.Usage.reduce((sum, entry) => sum + getInputTokens(entry) + entry.OutputTokens, 0),
+        ApiCalls: day.Usage.reduce((sum, entry) => sum + entry.Calls, 0),
+    }));
 
 const fetchPersonalAccessTokenUsage = async (
     api: ReturnType<typeof useApi>,
@@ -60,14 +52,11 @@ const fetchPersonalAccessTokenUsage = async (
 
         const usageDays = getTokenUsageDays(response.Days);
         const totalTokenCount = usageDays.reduce((sum, day) => sum + day.TokenCount, 0);
-        const totalInputTokenCount = usageDays.reduce((sum, day) => sum + day.InputTokenCount, 0);
-        const totalOutputTokenCount = usageDays.reduce((sum, day) => sum + day.OutputTokenCount, 0);
         const totalApiCalls = usageDays.reduce((sum, day) => sum + day.ApiCalls, 0);
         return {
             days: usageDays,
+            rows: toUsageRows(response.Days),
             totalTokenCount,
-            totalInputTokenCount,
-            totalOutputTokenCount,
             totalApiCalls,
             isLoading: false,
             error: false,
@@ -75,9 +64,8 @@ const fetchPersonalAccessTokenUsage = async (
     } catch {
         return {
             days: [],
+            rows: [],
             totalTokenCount: 0,
-            totalInputTokenCount: 0,
-            totalOutputTokenCount: 0,
             totalApiCalls: 0,
             isLoading: false,
             error: true,
@@ -136,9 +124,8 @@ export const useAllPersonalAccessTokensUsage = (tokenIds: string[], windowDays =
 
 export const getLoadingUsageState = (): TokenUsageState => ({
     days: [],
+    rows: [],
     totalTokenCount: 0,
-    totalInputTokenCount: 0,
-    totalOutputTokenCount: 0,
     totalApiCalls: 0,
     isLoading: true,
     error: false,

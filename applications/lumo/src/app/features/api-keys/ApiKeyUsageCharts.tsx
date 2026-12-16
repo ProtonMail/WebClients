@@ -8,9 +8,11 @@ import type { TooltipHover } from '@proton/charts/VerticalBarChart.types';
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
 import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend, KEY_TOKEN_SERIES } from './ApiTokenUsageLegend';
-import { ApiUsageMetricCard } from './ApiUsageMetricCard';
+import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
+import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
+import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
 import { GHOST_DATA, formatTokenCount, shortDayLabel } from './apiKeysHelpers';
+import { getSourceUsageDays, getUsageByModel, sumUsage } from './apiUsage';
 
 export const UsageSparklineCompact = ({ usage }: { usage: TokenUsageState }) => {
     const { days, totalTokenCount, totalApiCalls, isLoading, error } = usage;
@@ -100,8 +102,7 @@ export const UsageSparklineCompact = ({ usage }: { usage: TokenUsageState }) => 
 };
 
 export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
-    const { days, totalTokenCount, totalInputTokenCount, totalOutputTokenCount, totalApiCalls, isLoading, error } =
-        usage;
+    const { days, rows, totalTokenCount, totalApiCalls, isLoading, error } = usage;
 
     if (isLoading) {
         return (
@@ -136,19 +137,20 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
         );
     }
 
+    const totals = sumUsage(rows);
+
     return (
         <div className="flex flex-column flex-nowrap gap-5 pt-2">
             <div className="api-usage-metrics gap-2.5">
-                <ApiUsageMetricCard
-                    icon="ArrowDownToLine"
-                    label={c('collider_2025: Label').t`Input tokens`}
-                    value={formatTokenCount(totalInputTokenCount)}
+                <ApiInputTokensMetricCard
+                    uncachedInputTokens={totals.uncachedInputTokens}
+                    cachedInputTokens={totals.cachedInputTokens}
                     hint={c('collider_2025: Info').t`Last 30 days`}
                 />
                 <ApiUsageMetricCard
                     icon="ArrowUpFromLine"
                     label={c('collider_2025: Label').t`Output tokens`}
-                    value={formatTokenCount(totalOutputTokenCount)}
+                    value={formatTokenCount(totals.outputTokens)}
                     hint={c('collider_2025: Info').t`Last 30 days`}
                 />
                 <ApiUsageMetricCard
@@ -163,20 +165,21 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
                 <div className="flex items-center justify-space-between gap-3">
                     <h4 className="m-0 lumo-label-small lumo-color-glyph">{c('collider_2025: Title')
                         .t`Tokens per day`}</h4>
-                    <ApiTokenUsageLegend series={KEY_TOKEN_SERIES} />
+                    <ApiTokenUsageLegend series={USAGE_TOKEN_SERIES.api} />
                 </div>
                 <div className="api-usage-main-chart">
                     <ApiTokenUsageChart
-                        days={days.map((day) => ({
-                            date: day.Date,
-                            apiInputTokens: day.InputTokenCount,
-                            apiOutputTokens: day.OutputTokenCount,
-                        }))}
-                        series={KEY_TOKEN_SERIES}
+                        days={getSourceUsageDays(
+                            rows,
+                            days.map(({ Date }) => Date)
+                        )}
+                        series={USAGE_TOKEN_SERIES.api}
                         height={228}
                     />
                 </div>
             </div>
+
+            <ApiUsageModelStatsGrid models={getUsageByModel(rows)} />
         </div>
     );
 };

@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { formatTokenCount } from './apiKeysHelpers';
@@ -34,5 +35,13 @@ export const ApiUsageModelStats = ({ usage }: { usage: ApiModelUsage }) => (
             <UsageFigure label={c('collider_2025: Label').t`Output`} value={formatTokenCount(usage.outputTokens)} />
             <UsageFigure label={c('collider_2025: Label').t`Balance used`} value={getCostLabel(usage.cost)} />
         </div>
+    </div>
+);
+
+export const ApiUsageModelStatsGrid = ({ models, className }: { models: ApiModelUsage[]; className?: string }) => (
+    <div className={clsx('api-usage-models-grid gap-2.5', className)}>
+        {models.map((usage) => (
+            <ApiUsageModelStats key={usage.model} usage={usage} />
+        ))}
     </div>
 );

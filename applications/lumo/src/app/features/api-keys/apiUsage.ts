@@ -76,11 +76,12 @@ export const getBilledClientTypes = (clientTypes: BilledClientType[]) =>
 const filterBilledUsage = (usage: UsageEntry[], billedClientTypes: string[]) =>
     usage.filter(({ ClientType }) => billedClientTypes.includes(ClientType));
 
+export const toUsageRows = (days: UsageDay[]): UsageRow[] =>
+    days.flatMap((day) => day.Usage.map((entry) => ({ ...entry, Date: day.Date })));
+
 export const getUsageRows = (days: UsageDay[], clientTypes: BilledClientType[]): UsageRow[] => {
     const billedClientTypes = getBilledClientTypes(clientTypes);
-    return days.flatMap((day) =>
-        filterBilledUsage(day.Usage, billedClientTypes).map((entry) => ({ ...entry, Date: day.Date }))
-    );
+    return toUsageRows(days).filter(({ ClientType }) => billedClientTypes.includes(ClientType));
 };
 
 export const shouldShowChatUsage = (isChatBilled: boolean, rows: UsageRow[]) =>
@@ -199,8 +200,15 @@ const getIdleMemberRows = (rows: MemberUsageRow[], members: Member[]): MemberUsa
         .filter(({ ID }) => !rows.some(({ MemberID }) => MemberID === ID))
         .map(({ ID }) => ({ MemberID: ID, Usage: [] }));
 
-const getMemberModelUsage = (usage: UsageEntry[]) =>
-    [...new Set(usage.map(({ Model }) => Model))].map((model) => getModelUsage(usage, model));
+const getPriceListIndex = (model: string) => {
+    const index = API_TOKEN_PRICING_MODEL_IDS.indexOf(model as ApiTokenPricingModelId);
+    return index === -1 ? API_TOKEN_PRICING_MODEL_IDS.length : index;
+};
+
+export const getUsageByModel = (usage: UsageEntry[]) =>
+    [...new Set(usage.map(({ Model }) => Model))]
+        .sort((a, b) => getPriceListIndex(a) - getPriceListIndex(b))
+        .map((model) => getModelUsage(usage, model));
 
 /** Usage of disabled, unknown or former members goes into one `MemberID: null` row, whether or not the API already merged it. */
 const mergeFormerMemberRows = (rows: MemberUsageRow[], members: Member[]): MemberUsageRow[] => {
@@ -231,7 +239,7 @@ export const getApiMemberUsage = (
             accessUnavailableReason: getAccessUnavailableReason(member),
             totalTokens: inputTokens + outputTokens,
             cost,
-            models: getMemberModelUsage(Usage),
+            models: getUsageByModel(Usage),
         };
     });
 };

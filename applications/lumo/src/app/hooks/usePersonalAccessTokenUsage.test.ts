@@ -46,7 +46,7 @@ describe('useAllPersonalAccessTokensUsage', () => {
     it('requests each key over the last days and keeps a failing key to its own card', async () => {
         vi.useFakeTimers({ now: new Date('2026-11-09T12:00:00Z'), toFake: ['Date'] });
         const days = [
-            { Date: '2026-11-08', Usage: [] },
+            { Date: '2026-11-08', Usage: [entry({ Model: 'lumo-max', InputTokens: 1 })] },
             { Date: '2026-11-09', Usage: [entry({ InputTokens: 5, OutputTokens: 2, Calls: 3 })] },
         ];
         const api = vi.fn(({ params }) =>
@@ -70,13 +70,15 @@ describe('useAllPersonalAccessTokensUsage', () => {
         );
         expect(result.current.byId['key-a']).toMatchObject({
             error: false,
-            totalInputTokenCount: 5,
-            totalOutputTokenCount: 2,
-            totalTokenCount: 7,
+            totalTokenCount: 8,
             totalApiCalls: 3,
             days: [{ Date: '2026-11-08' }, { Date: '2026-11-09' }],
+            rows: [
+                { ...days[0].Usage[0], Date: '2026-11-08' },
+                { ...days[1].Usage[0], Date: '2026-11-09' },
+            ],
         });
-        expect(result.current.byId['key-b']).toMatchObject({ error: true, isLoading: false });
+        expect(result.current.byId['key-b']).toMatchObject({ error: true, isLoading: false, rows: [] });
     });
 });
 
@@ -92,7 +94,7 @@ describe('getTokenUsageDays', () => {
                     ],
                 },
             ])
-        ).toEqual([{ Date: '2026-11-01', InputTokenCount: 40, OutputTokenCount: 4, TokenCount: 44, ApiCalls: 3 }]);
+        ).toEqual([{ Date: '2026-11-01', TokenCount: 44, ApiCalls: 3 }]);
     });
 
     it('counts cached input tokens as input', () => {
@@ -100,7 +102,7 @@ describe('getTokenUsageDays', () => {
             getTokenUsageDays([
                 { Date: '2026-11-01', Usage: [entry({ InputTokens: 10, CachedInputTokens: 5, OutputTokens: 1 })] },
             ])
-        ).toMatchObject([{ InputTokenCount: 15, TokenCount: 16 }]);
+        ).toMatchObject([{ TokenCount: 16 }]);
     });
 
     it('keeps each day’s usage on its own day, with zeros for a day without usage', () => {
@@ -110,8 +112,8 @@ describe('getTokenUsageDays', () => {
                 { Date: '2026-11-02', Usage: [entry({ InputTokens: 7 })] },
             ])
         ).toEqual([
-            { Date: '2026-11-01', InputTokenCount: 0, OutputTokenCount: 0, TokenCount: 0, ApiCalls: 0 },
-            { Date: '2026-11-02', InputTokenCount: 7, OutputTokenCount: 0, TokenCount: 7, ApiCalls: 0 },
+            { Date: '2026-11-01', TokenCount: 0, ApiCalls: 0 },
+            { Date: '2026-11-02', TokenCount: 7, ApiCalls: 0 },
         ]);
     });
 });

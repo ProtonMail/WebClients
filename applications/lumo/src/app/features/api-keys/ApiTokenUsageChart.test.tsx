@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import type { VerticalBarChartProps } from '@proton/charts/VerticalBarChart.types';
 
 import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { KEY_TOKEN_SERIES, USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
+import { USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
 
 const captured = vi.hoisted(() => ({ props: undefined as VerticalBarChartProps | undefined }));
 
@@ -75,18 +75,6 @@ describe('ApiTokenUsageChart', () => {
         const { container } = render(<>{chartProps().renderTooltip?.({ index: 0, label: 'Nov 1' })}</>);
 
         expect(container.textContent).toBe('Nov 1APIUncached input: 1.2kCached input: 800Output: 300Balance used: €2');
-    });
-
-    it('lists the series of a key in the tooltip without a source name', () => {
-        render(
-            <ApiTokenUsageChart
-                days={[{ date: '2026-11-01', apiInputTokens: 1200, apiOutputTokens: 300 }]}
-                series={KEY_TOKEN_SERIES}
-            />
-        );
-        const { container } = render(<>{chartProps().renderTooltip?.({ index: 0, label: 'Nov 1' })}</>);
-
-        expect(container.textContent).toBe('Nov 1API input: 1.2kAPI output: 300');
     });
 
     it('takes the height it is given', () => {
