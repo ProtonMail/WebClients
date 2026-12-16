@@ -6,6 +6,7 @@ import {
     getAllOrganizationRoleDetails,
     organizationRoleDetailsReducer,
     roleDetailCreated,
+    roleDetailDeleted,
 } from './index';
 
 const detail = (id: string) => ({ Role: { OrganizationRoleID: id } }) as OrganizationRoleDetail;
@@ -39,11 +40,11 @@ describe('getAllOrganizationRoleDetails', () => {
     });
 });
 
-describe('roleDetailCreated', () => {
-    const state = (value: OrganizationRoleDetail[] | undefined) =>
-        ({ value, error: undefined, meta: { type: 0, fetchedAt: 0, fetchedEphemeral: undefined } }) as any;
-    const reducer = organizationRoleDetailsReducer.organizationRoleDetails;
+const state = (value: OrganizationRoleDetail[] | undefined) =>
+    ({ value, error: undefined, meta: { type: 0, fetchedAt: 0, fetchedEphemeral: undefined } }) as any;
+const reducer = organizationRoleDetailsReducer.organizationRoleDetails;
 
+describe('roleDetailCreated', () => {
     it('adds the created role at the end of the list', () => {
         expect(reducer(state([detail('a')]), roleDetailCreated(detail('b'))).value).toEqual([detail('a'), detail('b')]);
     });
@@ -51,5 +52,15 @@ describe('roleDetailCreated', () => {
     it('ignores a role already in the list or a list not loaded yet', () => {
         expect(reducer(state([detail('a')]), roleDetailCreated(detail('a'))).value).toEqual([detail('a')]);
         expect(reducer(state(undefined), roleDetailCreated(detail('a'))).value).toBeUndefined();
+    });
+});
+
+describe('roleDetailDeleted', () => {
+    it('removes the deleted role from the list', () => {
+        expect(reducer(state([detail('a'), detail('b')]), roleDetailDeleted('a')).value).toEqual([detail('b')]);
+    });
+
+    it('ignores a list not loaded yet', () => {
+        expect(reducer(state(undefined), roleDetailDeleted('a')).value).toBeUndefined();
     });
 });

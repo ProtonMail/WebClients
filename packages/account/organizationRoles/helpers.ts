@@ -109,6 +109,25 @@ export const canAssignRole = (context: RoleActionContext) => canActOnRole('accou
 /** Duplicate a role, predefined roles included. The copy only keeps the permissions a custom role can hold. */
 export const canDuplicateRole = (context: RoleActionContext) => canActOnRole('account.role.create', context);
 
+/** Delete a role. Predefined roles can't be deleted. */
+export const canDeleteRole = ({ role, ...context }: RoleActionContext & { role: Pick<OrganizationRole, 'Type'> }) =>
+    role.Type === ROLE_TYPE.CUSTOM && canActOnRole('account.role.delete', context);
+
+export interface RoleActions {
+    canDuplicate: boolean;
+    /** Show Delete in the menu */
+    showDelete: boolean;
+    /** Delete is enabled, otherwise it shows greyed out */
+    canDelete: boolean;
+}
+
+/** What the current user may do with a role, for its row menu. */
+export const getRoleActions = ({ role, ...context }: RoleActionContext & { role: RoleIdentity }): RoleActions => ({
+    canDuplicate: canDuplicateRole(context),
+    showDelete: canActOnRole('account.role.delete', context),
+    canDelete: canDeleteRole({ ...context, role }),
+});
+
 /** The permissions a copy of the role keeps: those of the catalog a custom role can hold. */
 export const getCustomRolePermissions = (permissions: string[], catalog: PermissionCatalogEntry[]): string[] => {
     const assignable = new Set(catalog.filter(isAssignableToCustomRole).map(({ Permission }) => Permission));

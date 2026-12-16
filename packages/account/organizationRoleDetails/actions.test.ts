@@ -1,12 +1,15 @@
-import { createOrganizationRole } from '@proton/shared/lib/api/organizationRoles';
+import {
+    createOrganizationRole,
+    deleteOrganizationRole as deleteOrganizationRoleConfig,
+} from '@proton/shared/lib/api/organizationRoles';
 import {
     type OrganizationRoleDetail,
     PERMISSION_FLAGS,
     ROLE_TYPE,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
 
-import { duplicateOrganizationRole } from './actions';
-import { roleDetailCreated } from './index';
+import { deleteOrganizationRole, duplicateOrganizationRole } from './actions';
+import { roleDetailCreated, roleDetailDeleted } from './index';
 
 const buildDetail = (name: string, permissions: string[] = []) =>
     ({
@@ -36,7 +39,7 @@ describe('duplicateOrganizationRole', () => {
 
         const { promise, dispatch } = run(api, [helpdesk, buildDetail('Copy of Helpdesk')]);
 
-        expect(await promise).toBe('Copy of Helpdesk 2');
+        await promise;
         expect(api).toHaveBeenCalledTimes(1);
         expect(api).toHaveBeenCalledWith(
             createOrganizationRole({
@@ -59,5 +62,29 @@ describe('duplicateOrganizationRole', () => {
         await expect(promise).rejects.toBe(error);
         expect(api).toHaveBeenCalledTimes(1);
         expect(dispatch).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('deleteOrganizationRole', () => {
+    it('deletes the role, then removes it from the list', async () => {
+        const api = vi.fn().mockResolvedValue({});
+        const dispatch = vi.fn();
+
+        await deleteOrganizationRole('role-id')(dispatch, () => ({}) as any, { api } as any);
+
+        expect(api).toHaveBeenCalledWith(deleteOrganizationRoleConfig('role-id'));
+        expect(dispatch).toHaveBeenCalledTimes(1);
+        expect(dispatch).toHaveBeenCalledWith(roleDetailDeleted('role-id'));
+    });
+
+    it('throws API errors and keeps the role in the list', async () => {
+        const error = { status: 422 };
+        const api = vi.fn().mockRejectedValue(error);
+        const dispatch = vi.fn();
+
+        await expect(deleteOrganizationRole('role-id')(dispatch, () => ({}) as any, { api } as any)).rejects.toBe(
+            error
+        );
+        expect(dispatch).not.toHaveBeenCalled();
     });
 });

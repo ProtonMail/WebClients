@@ -1,13 +1,13 @@
+import { useCallback, useState } from 'react';
+
 import { c, msgid } from 'ttag';
 
-import { duplicateOrganizationRole } from '@proton/account/organizationRoleDetails/actions';
 import { useOrganizationRoleDetails } from '@proton/account/organizationRoleDetails/hooks';
-import { canDuplicateRole, getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
+import { getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
 import { getPermissionCounts, getPermissionTotal } from '@proton/account/organizationRoles/permissionSections';
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
-import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePagination from '@proton/components/components/pagination/usePagination';
 import Table from '@proton/components/components/table/Table';
@@ -19,27 +19,22 @@ import TableRow from '@proton/components/components/table/TableRow';
 import SettingsPageTitle from '@proton/components/containers/account/SettingsPageTitle';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
-import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { IcEye } from '@proton/icons/icons/IcEye';
 import { IcLock } from '@proton/icons/icons/IcLock';
 import { IcUserFilled } from '@proton/icons/icons/IcUserFilled';
 import { IcUsersFilled } from '@proton/icons/icons/IcUsersFilled';
-import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { type OrganizationRoleDetail, ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import AdminRoleActions from './AdminRoleActions';
 import CountDropdown from './CountDropdown';
+import DeleteAdminRoleModal from './DeleteAdminRoleModal';
 import PermissionsList from './PermissionsList';
 import RoleHoldersList from './RoleHoldersList';
+import { getGroupCount, getUserCount } from './helpers';
+import useAdminRoleActions from './useAdminRoleActions';
 
 const PAGE_SIZE = 10;
-
-const getBoldName = (name: string) => (
-    <strong key="role-name" className="text-break">
-        {name}
-    </strong>
-);
 
 const iconClassName = 'shrink-0 color-weak';
 
@@ -76,10 +71,6 @@ const PermissionCounts = ({ permissions, total }: { permissions: string[]; total
     );
 };
 
-// Same strings, variable names included, as the existing ones in the `Info` context, so they share one translation
-const getUserCount = (count: number) => c('Info').ngettext(msgid`${count} user`, `${count} users`, count);
-const getGroupCount = (count: number) => c('Info').ngettext(msgid`${count} group`, `${count} groups`, count);
-
 const AssignedTo = ({
     detail: { Role, AssignmentUserCount: users, AssignmentGroupCount: groups },
 }: {
@@ -113,11 +104,17 @@ const AdminRolesSection = () => {
     const total = catalog?.length ? getPermissionTotal(catalog) : undefined;
     const allRoles = roleDetails ?? [];
     const { page, list, onNext, onPrevious, onSelect } = usePagination(allRoles, 1, PAGE_SIZE);
-    const [{ Permissions: actorPermissions }] = useUserPermissions();
-    const [adminRolesUIState] = useAdminRolesUI();
-    const dispatch = useDispatch();
-    const { createNotification } = useNotifications();
-    const handleError = useErrorHandler();
+    const { getActions, duplicateRole, deleteRole } = useAdminRoleActions();
+    const deleteModal = useModalStateObject();
+    const { openModal: openDeleteModal } = deleteModal;
+    const [roleToDelete, setRoleToDelete] = useState<OrganizationRoleDetail>();
+    const handleDelete = useCallback(
+        (detail: OrganizationRoleDetail) => {
+            setRoleToDelete(detail);
+            openDeleteModal(true);
+        },
+        [openDeleteModal]
+    );
 
     if (loading) {
         return <Loader />;
@@ -149,26 +146,6 @@ const AdminRolesSection = () => {
                     {list.map((detail) => {
                         const { Role } = detail;
                         const roleName = getTranslatedRoleName(Role);
-                        const actionContext = {
-                            rolePermissions: detail.Permissions,
-                            actorPermissions,
-                            isAdminRolesEnabled: adminRolesUIState === AdminRolesUIState.Enabled,
-                        };
-                        // The copy only keeps the permissions a custom role can hold, which needs a loaded catalog
-                        const handleDuplicate =
-                            catalog?.length && canDuplicateRole(actionContext)
-                                ? async () => {
-                                      try {
-                                          const name = await dispatch(duplicateOrganizationRole({ detail, catalog }));
-                                          const roleName = getBoldName(name);
-                                          createNotification({
-                                              text: <span>{c('Success').jt`${roleName} created`}</span>,
-                                          });
-                                      } catch (error) {
-                                          handleError(error);
-                                      }
-                                  }
-                                : undefined;
                         return (
                             <TableRow key={Role.OrganizationRoleID}>
                                 <TableCell label={c('Header').t`Role`}>
@@ -196,7 +173,12 @@ const AdminRolesSection = () => {
                                     <AssignedTo detail={detail} />
                                 </TableCell>
                                 <TableCell className="text-right">
-                                    <AdminRoleActions onDuplicate={handleDuplicate} />
+                                    <AdminRoleActions
+                                        detail={detail}
+                                        actions={getActions(detail)}
+                                        onDuplicate={duplicateRole}
+                                        onDelete={handleDelete}
+                                    />
                                 </TableCell>
                             </TableRow>
                         );
@@ -214,6 +196,13 @@ const AdminRolesSection = () => {
                         onSelect={onSelect}
                     />
                 </div>
+            )}
+            {deleteModal.render && roleToDelete && (
+                <DeleteAdminRoleModal
+                    detail={roleToDelete}
+                    onDelete={() => deleteRole(roleToDelete)}
+                    {...deleteModal.modalProps}
+                />
             )}
         </SettingsSectionWide>
     );

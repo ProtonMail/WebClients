@@ -26,9 +26,16 @@ vi.mock('@proton/account/userPermissions/hooks', async (importOriginal) => ({
 }));
 vi.mock('@proton/account/organizationRoleDetails/actions', () => ({
     duplicateOrganizationRole: vi.fn((args) => ({ type: 'duplicate', args })),
+    deleteOrganizationRole: vi.fn((roleID) => ({ type: 'delete', roleID })),
 }));
 vi.mock('@proton/redux-shared-store/sharedProvider', () => ({ useDispatch: vi.fn() }));
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: vi.fn() }));
+vi.mock('./DeleteAdminRoleModal', () => ({
+    __esModule: true,
+    default: ({ detail, onDelete }: { detail: OrganizationRoleDetail; onDelete: () => Promise<void> }) => (
+        <button type="button" onClick={onDelete}>{`Confirm delete of ${detail.Role.Name}`}</button>
+    ),
+}));
 vi.mock('./RoleHoldersList', () => ({
     __esModule: true,
     default: ({ roleID, source }: { roleID: string; source: ROLE_SOURCE }) => (
@@ -88,7 +95,7 @@ const helpdesk = buildDetail({
     permissions: ['account.user.read', 'account.user.update', 'account.group.read'],
 });
 
-const roleManager = ['account.role.create'];
+const roleManager = ['account.role.create', 'account.role.delete'];
 
 const dispatch = vi.fn();
 const createNotification = vi.fn();
@@ -217,23 +224,39 @@ describe('AdminRolesSection', () => {
 
         const openMenu = (index = 0) => fireEvent.click(screen.getAllByRole('button', { name: 'Actions' })[index]);
 
-        it('offers Duplicate on predefined roles, the owner role included, and on custom roles', () => {
-            for (const role of [owner, userAdmin, helpdesk]) {
+        it('offers Duplicate and a greyed out Delete on predefined roles, the owner role included', () => {
+            for (const role of [owner, userAdmin]) {
                 const { unmount } = renderSection([role], false, { catalog, actorPermissions: allPermissions });
+
                 openMenu();
                 expect(screen.getByText('Duplicate')).toBeInTheDocument();
+                const deleteItem = screen.getByText('Delete').closest('button')!;
+                expect(deleteItem).toHaveAttribute('aria-disabled', 'true');
+
+                fireEvent.click(deleteItem);
+                expect(screen.queryByText(/Confirm delete of/)).not.toBeInTheDocument();
                 unmount();
             }
         });
 
-        it('shows no menu without the catalog', () => {
+        it('offers Duplicate and Delete on custom roles', () => {
+            renderSection([helpdesk], false, { catalog, actorPermissions: allPermissions });
+
+            openMenu();
+            expect(screen.getByText('Duplicate')).toBeInTheDocument();
+            expect(screen.getByText('Delete').closest('button')).not.toHaveAttribute('aria-disabled');
+        });
+
+        it('hides Duplicate without the catalog', () => {
             renderSection([helpdesk], false, { actorPermissions: allPermissions });
 
-            expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
+            openMenu();
+            expect(screen.queryByText('Duplicate')).not.toBeInTheDocument();
+            expect(screen.getByText('Delete')).toBeInTheDocument();
         });
 
         it('shows no menu without the permissions or when admin roles are disabled', () => {
-            const { unmount } = renderSection([helpdesk], false, { catalog, actorPermissions: [] });
+            const { unmount } = renderSection([helpdesk], false, { catalog, actorPermissions: roleManager });
             expect(screen.queryByRole('button', { name: 'Actions' })).not.toBeInTheDocument();
             unmount();
 
@@ -252,8 +275,20 @@ describe('AdminRolesSection', () => {
             openMenu();
             fireEvent.click(screen.getByText('Duplicate'));
 
-            await waitFor(() => expect(getNotificationText()).toBe('Copy of Helpdesk created'));
+            await waitFor(() => expect(getNotificationText()).toBe('Role created'));
             expect(duplicateOrganizationRole).toHaveBeenCalledWith({ detail: helpdesk, catalog });
+        });
+
+        it('asks for confirmation before deleting', async () => {
+            dispatch.mockResolvedValue(undefined);
+            renderSection([helpdesk], false, { catalog, actorPermissions: allPermissions });
+
+            openMenu();
+            fireEvent.click(screen.getByText('Delete'));
+            fireEvent.click(screen.getByText('Confirm delete of Helpdesk'));
+
+            await waitFor(() => expect(getNotificationText()).toBe('Role deleted'));
+            expect(dispatch).toHaveBeenCalledWith({ type: 'delete', roleID: 'helpdesk' });
         });
     });
 });

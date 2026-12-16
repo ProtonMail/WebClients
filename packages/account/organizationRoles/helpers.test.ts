@@ -5,11 +5,13 @@ import { PERMISSION_FLAGS, ROLE_TYPE } from '@proton/shared/lib/interfaces/Organ
 
 import {
     canAssignRole,
+    canDeleteRole,
     canDuplicateRole,
     canEditRole,
     getCustomRolePermissions,
     getDuplicateRoleName,
     getPermissionsRequireOrgKey,
+    getRoleActions,
     getTranslatedRoleName,
     isAssignableToCustomRole,
     isOrgKeyRequired,
@@ -85,11 +87,11 @@ describe('canEditRole and canAssignRole', () => {
     });
 });
 
-describe('canDuplicateRole', () => {
+describe('canDuplicateRole, canDeleteRole and getRoleActions', () => {
     const rolePermissions = ['pass.policy.read'];
     const context = {
         rolePermissions,
-        actorPermissions: ['account.role.create', ...rolePermissions],
+        actorPermissions: ['account.role.create', 'account.role.delete', ...rolePermissions],
         isAdminRolesEnabled: true,
     };
 
@@ -98,6 +100,34 @@ describe('canDuplicateRole', () => {
         expect(canDuplicateRole({ ...context, actorPermissions: ['account.role.create'] })).toBe(false);
         expect(canDuplicateRole({ ...context, actorPermissions: rolePermissions })).toBe(false);
         expect(canDuplicateRole({ ...context, isAdminRolesEnabled: false })).toBe(false);
+    });
+
+    it('only allows deleting custom roles', () => {
+        expect(canDeleteRole({ ...context, role: custom('Pass Admin') })).toBe(true);
+        expect(canDeleteRole({ ...context, role: predefined('Security Admin') })).toBe(false);
+        expect(
+            canDeleteRole({
+                ...context,
+                role: custom('Pass Admin'),
+                actorPermissions: ['account.role.create', ...rolePermissions],
+            })
+        ).toBe(false);
+    });
+
+    it('greys out Delete on predefined roles only for admins who may delete custom roles', () => {
+        expect(getRoleActions({ ...context, role: custom('Pass Admin') })).toEqual({
+            canDuplicate: true,
+            showDelete: true,
+            canDelete: true,
+        });
+        expect(getRoleActions({ ...context, role: predefined('Security Admin') })).toEqual({
+            canDuplicate: true,
+            showDelete: true,
+            canDelete: false,
+        });
+        expect(
+            getRoleActions({ ...context, role: predefined('Security Admin'), actorPermissions: rolePermissions })
+        ).toEqual({ canDuplicate: false, showDelete: false, canDelete: false });
     });
 });
 
