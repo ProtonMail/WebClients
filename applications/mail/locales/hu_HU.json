@@ -1688,6 +1688,24 @@
       "Unsubscribe from ${ selectedCount }": [
         "Leiratkozás ${ selectedCount } hírlevélről",
         "Leiratkozás ${ selectedCount } hírlevélről"
+      ],
+      "Hide ${ title }": [
+        "${ title } elrejtése"
+      ],
+      "Let's go": [
+        "Gyerünk"
+      ],
+      "New chat": [
+        "Új csevegés"
+      ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
+      ],
+      "Yes, it was me": [
+        "Igen, én voltam"
+      ],
+      "Yes, organize it": [
+        "Igen, rendezze"
       ]
     },
     "action": {
@@ -1709,6 +1727,12 @@
       ],
       "Skip": [
         "Kihagyás"
+      ],
+      "Got it": [
+        "Értem"
+      ],
+      "Not now": [
+        "Ne most"
       ]
     },
     "Actions message": {
@@ -1794,6 +1818,9 @@
       ],
       "Writing assistant seats": [
         "Írási segéd licencek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ]
     },
     "Alert": {
@@ -2210,6 +2237,9 @@
       ],
       "Website access problem": [
         "Probléma a weboldal elérésével"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ]
     },
     "Button": {
@@ -2644,6 +2674,9 @@
       ],
       "Zero-access encryption": [
         "Zéró hozzáférésű titkosítás"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ]
     },
     "collider_2025: Info": {
@@ -4203,6 +4236,9 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Már létrehozott 10 e-mail álnevet. Szerezzen korlátlan e-mail álnevet és 500 GB tárhelyet a ${ BRAND_NAME } Unlimited szolgáltatással."
+      ],
+      "No ads, no trackers": [
+        "Nincsnek hirdetések, nincsenek nyomkövetők"
       ]
     },
     "description": {
@@ -5121,6 +5157,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A keresés túl sok találatot eredményezett. Korlátozza a keresést majd próbálja meg újra."
+      ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
       ]
     },
     "error": {
@@ -5571,6 +5610,9 @@
       ],
       "Reset": [
         "Visszaállítás"
+      ],
+      "Read": [
+        "Olvasott"
       ]
     },
     "Filter Actions": {
@@ -5926,6 +5968,12 @@
       ],
       "Username": [
         "Felhasználónév"
+      ],
+      "App": [
+        "Alkalmazás"
+      ],
+      "Time": [
+        "Idő"
       ]
     },
     "Hint": {
@@ -8824,6 +8872,54 @@
       "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
         "${ unsubscribedCount } levelezési listáról iratkozott le.",
         "${ unsubscribedCount } levelezési listáról iratkozott le."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
+      "Couldn't save": [
+        "Sikertelen mentés"
+      ],
+      "Create a label": [
+        "Címke létrehozása"
+      ],
+      "Create folder": [
+        "Mappa létrehozása"
+      ],
+      "forward": [
+        "továbbít"
+      ],
+      "Mark ${ emails } as read": [
+        "${ emails } e-mail megjelölése olvasottként"
+      ],
+      "Mark all as unread": [
+        "Mindet olvasatlanként jelöl"
+      ],
+      "Mark as read": [
+        "Megjelölés olvasottként"
+      ],
+      "Quick survey": [
+        "Gyors felmérés"
+      ],
+      "Rename label": [
+        "Címke átnevezése"
+      ],
+      "reply all": [
+        "válasz mindenkinek"
+      ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
+      "Update filter": [
+        "Szűrő módosítása"
+      ],
+      "View request": [
+        "Kérelem megtekintése"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name } levelezési listáról iratkozott le, a korábbi levelek megmaradnak."
       ]
     },
     "info": {
@@ -9942,6 +10038,54 @@
       ],
       "v2": [
         "v2"
+      ],
+      "Clear logs": [
+        "Logok törlése"
+      ],
+      "Column": [
+        "Oszlop"
+      ],
+      "Comfortable": [
+        "Kényelmes"
+      ],
+      "Connect and import": [
+        "Csatlakozás és importálás"
+      ],
+      "Document ID": [
+        "Dokumentum ID"
+      ],
+      "Domain name": [
+        "Domain név"
+      ],
+      "Extremely Satisfied": [
+        "Kiemelkedően Elégedett"
+      ],
+      "Free trial": [
+        "Ingyenes próba"
+      ],
+      "Has attachments": [
+        "Mellékletet tartalmaz"
+      ],
+      "Limited-time offer": [
+        "Korlátozott időre szóló ajánlat"
+      ],
+      "New name": [
+        "Új név"
+      ],
+      "One-time codes": [
+        "Egyszer használatos kód"
+      ],
+      "Read / export": [
+        "Olvas / exportál"
+      ],
+      "Refresh logs": [
+        "Logok frissítése"
+      ],
+      "Return on": [
+        "Visszatérés"
+      ],
+      "Row": [
+        "Sor"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -10297,6 +10441,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "A frissített meghívó megtekintéséhez előbb újra kell aktiválnia a kulcsait"
+      ],
+      "Pay it": [
+        "Fizetés"
       ]
     },
     "Link to calendar event": {
@@ -10445,6 +10592,18 @@
       "Video meetings, ${ n } participant": [
         "Videómegbeszélések, ${ n } résztvevővel",
         "Videómegbeszélések, ${ n } résztvevővel"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ]
     },
     "meet_2025: Info": {
@@ -11126,6 +11285,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Átvizsgáljuk a sötét webet, hogy ellenőrizzük, kiszivárogtak-e a ${ BRAND_NAME } címei vagy e-mail álnevei, és azonnal értesítjük, ha bármit találunk."
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ]
     },
     "new_plans: feature highlight": {
@@ -11677,6 +11839,9 @@
       ],
       "Protect your accounts": [
         "Védje meg a fiókját"
+      ],
+      "Skip for now": [
+        "Most kihagyom"
       ]
     },
     "Onboarding modal": {
@@ -11805,6 +11970,21 @@
       ],
       "Your domain and subscription are ready to use.": [
         "A domainnév és az előfizetés használatra kész."
+      ],
+      "A friend, family member or colleague": [
+        "Egy barát, családtag vagy munkatárs"
+      ],
+      "AI tools": [
+        "AI-eszközök"
+      ],
+      "For work or my business": [
+        "Munkához vagy az üzletemhez"
+      ],
+      "Others (tell us)": [
+        "Más (ossza meg velünk)"
+      ],
+      "Tell us in a few words": [
+        "Mondja el nekünk néhány szóban"
       ]
     },
     "Onboarding Proton": {
@@ -12155,6 +12335,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Az Ön előfizetése jelenleg kedvezménnyel rendelkezik. Az új promócióra való áttérés esetén, a meglévő kedvezmény a továbbiakban nem kerül alkalmazásra."
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "${ rate }% adó"
       ]
     },
     "Payments.Error": {
@@ -12442,6 +12628,9 @@
       ],
       "ZIP code": [
         "Irányítószám"
+      ],
+      "yourdomain.com": [
+        "domainneve.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -12526,6 +12715,9 @@
     "Provider option": {
       "Yahoo": [
         "Yahoo"
+      ],
+      "Microsoft 365": [
+        "Microsoft 365"
       ]
     },
     "Received email icon": {
@@ -15398,6 +15590,28 @@
       ],
       "Your shorter address is now ready": [
         "A rövidebb címe elkészült"
+      ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
+      "Filter on": [
+        "Szűrés"
+      ],
+      "Insert image": [
+        "Kép beillesztése",
+        "Képek beillesztése"
+      ],
+      "Loading...": [
+        "Betöltés..."
+      ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
+      ],
+      "Verify your password": [
+        "Jelszó megerősítése"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16048,6 +16262,14 @@
       "${ count } email in the last 30 days. Opened sometimes.": [
         "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta.",
         "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta."
+      ]
+    },
+    "Title header for keys table": {
+      "Created": [
+        "Létrehozva"
+      ],
+      "Expires": [
+        "Lejár"
       ]
     }
   }

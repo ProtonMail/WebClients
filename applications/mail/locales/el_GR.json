@@ -1835,6 +1835,15 @@
       ],
       "Let's go": [
         "Πάμε"
+      ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4571,6 +4580,12 @@
       ],
       "Your emails come with you": [
         "Τα μηνύματα ηλεκτρονικού ταχυδρομείου σας έρχονται μαζί σας"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "description": {
@@ -5818,6 +5833,30 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Δεν ήταν δυνατή η αποθήκευση στο ${ DRIVE_APP_NAME }"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Κάτι πήγε στραβά. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Αυτό το συνημμένο δεν είναι δυνατό να αποθηκευτεί στο ${ DRIVE_APP_NAME }."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Δεν μπορέσαμε να λάβουμε το συνημμένο από το ${ MAIL_APP_NAME }."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Προέκυψε κάποιο πρόβλημα κατά την κρυπτογράφηση του αρχείου σας."
       ]
     },
     "error": {
@@ -8613,7 +8652,7 @@
         "Δεν υπάρχει συζήτηση για ανάγνωση"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No draft open": [
         "Δεν υπάρχει ανοιχτό προσχέδιο"
@@ -10244,6 +10283,30 @@
       ],
       "Quick survey": [
         "Σύντομη έρευνα"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
+      ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ]
     },
     "info": {
@@ -11640,6 +11703,12 @@
       ],
       "Scrollable content": [
         "Περιεχόμενο με δυνατότητα κύλισης"
+      ],
+      "Domain name": [
+        "Όνομα domain"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13866,7 +13935,7 @@
         "Διατηρώ το τρέχον ηλεκτρονικό ταχυδρομείο μου, χρησιμοποιώ το ${ BRAND_NAME } για διαδικτυακούς λογαριασμούς και ενημερωτικά δελτία"
       ],
       "Make ${ BRAND_NAME } my main email": [
-        "Να κάνω το ${ BRAND_NAME } το κύριο ηλεκτρονικό ταχυδρομείο μου"
+        "Κάνε το ${ BRAND_NAME } το κύριο ηλεκτρονικό ταχυδρομείο μου"
       ],
       "Social media or a forum, e.g. Instagram or Reddit": [
         "Μέσα κοινωνικής δικτύωσης ή φόρουμ, π.χ. Instagram ή Reddit"
@@ -14823,6 +14892,12 @@
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16691,6 +16766,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Ακυρώσατε επιτυχώς τη συνδρομή σας."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Το αρχείο αποθηκεύτηκε με ασφάλεια στο ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "Το \"${ shownFileName }\" αποθηκεύτηκε με ασφάλεια στο ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18042,6 +18123,21 @@
       ],
       "Your shorter address is now ready": [
         "Η συντομότερη διεύθυνσή σας είναι τώρα έτοιμη"
+      ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
+      ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
+      ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
       ]
     },
     "Title header for keys table": {
@@ -18804,6 +18900,11 @@
       ],
       "Passcode:": [
         "Κωδικός πρόσβασης:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
       ]
     }
   }

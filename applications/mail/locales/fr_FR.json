@@ -1835,6 +1835,12 @@
       ],
       "Let's go": [
         "C'est parti"
+      ],
+      "Create subdomain": [
+        "Créer un sous-domaine"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilisez un sous-domaine ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4571,6 +4577,12 @@
       ],
       "Your emails come with you": [
         "Vos e-mails vous accompagnent"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connectez un domaine dont vous êtes propriétaire ou réservez un sous-domaine ${ BRAND_NAME } pour activer votre organisation immédiatement."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adresses e-mail de votre équipe utiliseront ce domaine, par exemple vous@votredomaine.fr."
       ]
     },
     "description": {
@@ -5818,6 +5830,30 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Les sous-domaines ${ BRAND_NAME } ne sont pas disponibles pour le moment. Veuillez réessayer plus tard ou connecter un domaine dont vous êtes propriétaire."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "L'enregistrement n'a pas abouti dans ${ DRIVE_APP_NAME }"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Une erreur s'est produite. Actualisez la page et réessayez."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ce sous-domaine est déjà utilisé. Choisissez-en un autre."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Cette pièce jointe ne peut pas être enregistrée dans ${ DRIVE_APP_NAME }."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilisez des lettres minuscules, chiffres et traits d’union."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Nous n'avons pas pu récupérer la pièce jointe depuis ${ MAIL_APP_NAME }."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Nous avons rencontré un problème lors du chiffrement de votre fichier."
       ]
     },
     "error": {
@@ -10244,6 +10280,30 @@
       ],
       "Writing assistant seats are no longer sold.": [
         "Les accès à l'assistant d'écriture ne sont plus vendus."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vous appartient. Utilisez-le pour créer des adresses d’équipe. Vous pourrez y associer votre propre nom de domaine plus tard, quand vous serez prêt."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Les sous-domaines ne peuvent pas être modifiés après leur création."
+      ],
+      "This name can't be changed later.": [
+        "Ce nom ne peut pas être modifié ultérieurement."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilisez uniquement des lettres, des chiffres et des traits d’union."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Vous pouvez ajouter un domaine ou un sous-domaine ultérieurement dans les paramètres."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Vous devez contrôler les paramètres DNS de ce domaine pour en vérifier la propriété."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vos adresses e-mail se termineront par @votre-sous-domaine.${ apex }. Saisissez ci-dessous un nom unique pour votre organisation."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adresses e-mail de votre équipe se termineront par :"
       ]
     },
     "info": {
@@ -11640,6 +11700,12 @@
       ],
       "Scrollable content": [
         "Contenu défilable"
+      ],
+      "Domain name": [
+        "Nom de domaine"
+      ],
+      "Subdomain name": [
+        "Nom du sous-domaine"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14812,6 +14878,12 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "your-organization": [
+        "votre-organisation"
+      ],
+      "yourdomain.com": [
+        "votredomaine.fr"
       ]
     },
     "Placeholder for contact group name": {
@@ -16680,6 +16752,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Vous avez résilié votre abonnement."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Fichier enregistré en toute sécurité dans ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "« ${ shownFileName } » a été enregistré en toute sécurité dans ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18031,6 +18109,18 @@
       ],
       "Your shorter address is now ready": [
         "Votre adresse au format plus court est maintenant prête."
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Créez votre sous-domaine ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Possédez-vous déjà un domaine ?"
+      ],
+      "Set up your email domain": [
+        "Configurez votre domaine de messagerie"
+      ],
+      "Your subdomain is ready": [
+        "Votre sous-domaine est prêt"
       ]
     },
     "Title header for keys table": {
@@ -18804,6 +18894,11 @@
       ],
       "For getting more done": [
         "Pour en faire davantage"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
       ]
     }
   }

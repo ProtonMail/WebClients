@@ -8544,7 +8544,7 @@
         "E-Mails mit Einmalcodes nach dem Kopieren in den Papierkorb verschieben"
       ],
       "Move their past emails to Archive. You can still search them.": [
-        "Verschiebe deine bisherigen E-Mails ins Archiv. Sie können weiterhin durchsucht werden."
+        "Verschiebe bisherige E-Mails dieser Absender ins Archiv. Sie können weiterhin durchsucht werden."
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Benenne deinen neuen Ordner und wähle den übergeordneten Ordner, in den du ihn einfügen möchtest. Wenn du keinen übergeordneten Ordner auswählst, wird dieser neue Ordner auf der obersten Ebene erstellt."
@@ -9710,8 +9710,8 @@
         "Wir haben die folgenden Werbetreibenden und Organisationen daran gehindert zu sehen, wann du diese E-Mail öffnest, welches Gerät du verwendest und wo du dich befindest."
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "Es wurden über ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest.",
-        "Es wurden über ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest."
+        "Es wurde ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest.",
+        "Es wurden ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest."
       ],
       "We cannot enable message content search in this browser.": [
         "Wir können die Suche nach Nachrichteninhalten in diesem Browser nicht aktivieren."
@@ -11637,6 +11637,9 @@
       ],
       "Scrollable content": [
         "Scrollbarer Inhalt"
+      ],
+      "Domain name": [
+        "Domainname"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14196,7 +14199,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "Team policies": [
         "Gruppenrichtlinien"
@@ -14817,6 +14820,9 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "yourdomain.com": [
+        "ihredomain.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -16685,6 +16691,12 @@
       ],
       "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
         "Datei \"${ name }\" wurde in ${ DRIVE_APP_NAME } gespeichert"
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Datei sicher in ${ DRIVE_APP_NAME } gespeichert"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "„${ shownFileName }“ wurde sicher in ${ DRIVE_APP_NAME } gespeichert"
       ]
     },
     "Success notification": {
