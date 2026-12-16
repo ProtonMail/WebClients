@@ -21,6 +21,21 @@ type SearchResult = MessageCacheEntry;
 /** How many of the sorted results are highlighted before they are published: the largest page the list shows. */
 const HIGHLIGHTED_BEFORE_PUBLISHING = MAIL_PAGE_SIZE.TWO_HUNDRED;
 
+/** A page of the element list: `page` is 0-based, it shows the sorted results `[page * pageSize, (page + 1) * pageSize)`. */
+interface ListPage {
+    page: number;
+    pageSize: number;
+}
+
+/**
+ * The sorted results to highlight for `page`, with half a page on each side: the element list leaves out results it
+ * omits (deleted, moved, filtered out), so its indexes can be off by a few from those of the sorted results.
+ */
+const resultsAround = (sorted: SearchResult[], { page, pageSize }: ListPage): SearchResult[] => {
+    const margin = Math.ceil(pageSize / 2);
+    return sorted.slice(Math.max(0, page * pageSize - margin), (page + 1) * pageSize + margin);
+};
+
 /** see `IndexService.subscribeToExpressionUpdates` */
 export type SubscribeToExpressionUpdates = (
     expression: string,
@@ -85,6 +100,10 @@ export class Search {
     /** what the worker keeps this search's result set under, to highlight its results */
     private readonly searchId = generateUID('content-search');
     private readonly highlights: HighlightStore;
+    /** the page the list shows, its results are highlighted first */
+    private page?: ListPage;
+    /** the initial search completed: a page shown from now on is highlighted right away */
+    private completed = false;
 
     constructor(
         private readonly params: NormalizedSearchParams,
@@ -149,6 +168,17 @@ export class Search {
         return this.highlights.get(id);
     }
 
+    /**
+     * The list shows `page`: its results are highlighted before the others, even past the preload cap. Before the
+     * search completes, they are highlighted with the first results when the batches found them.
+     */
+    showPage(page: number, pageSize: number) {
+        this.page = { page, pageSize };
+        if (this.completed) {
+            void this.loadPage();
+        }
+    }
+
     /** @internal called by SearchService */
     public start() {
         this.execute()
@@ -188,13 +218,16 @@ export class Search {
             this.foundResults = this.foundResults ? this.foundResults.concat(foundMessages) : foundMessages;
             // batches are handled one after the other, and updates wait for the initial search: still the results
             const sorted = this.sort(this.foundResults);
-            await this.highlights.load(sorted.slice(0, HIGHLIGHTED_BEFORE_PUBLISHING));
+            await this.highlights.load(this.highlightedBeforePublishing(sorted));
             if (this.disposed) {
                 return;
             }
             this.publishResults(sorted);
         });
         this.logger.info(`ran search with ${this.foundResults?.length} results`);
+        this.completed = true;
+        // a page shown after the last batch: before the preload, which then skips its results
+        void this.loadPage();
         this.preloadHighlights();
         return 'completed';
     }
@@ -268,7 +301,7 @@ export class Search {
         // dropped once the new results are in rather than when it starts, so the results show theirs meanwhile
         const dropped = this.highlights.clear();
         const sorted = this.sort(found);
-        await this.highlights.load(sorted.slice(0, HIGHLIGHTED_BEFORE_PUBLISHING));
+        await this.highlights.load(this.highlightedBeforePublishing(sorted));
         if (this.disposed) {
             return;
         }
@@ -430,6 +463,35 @@ export class Search {
         worker.releaseSearch(this.searchId).catch((err) => {
             this.logger.error('failed to release the search in the worker', err);
         });
+    }
+
+    /** The first results, and those of the page shown when the batches so far cover it. */
+    private highlightedBeforePublishing(sorted: SearchResult[]): SearchResult[] {
+        const first = sorted.slice(0, HIGHLIGHTED_BEFORE_PUBLISHING);
+        if (!this.page) {
+            return first;
+        }
+        const firstIds = new Set(
+            first.map(({ ID }) => {
+                return ID;
+            })
+        );
+        return resultsAround(sorted, this.page)
+            .filter(({ ID }) => {
+                return !firstIds.has(ID);
+            })
+            .concat(first);
+    }
+
+    /** Highlights the results of the page shown that have no record yet, and tells. */
+    private async loadPage() {
+        if (this.disposed || !this.page || !this.sortedResults) {
+            return;
+        }
+        const stored = await this.highlights.load(resultsAround(this.sortedResults, this.page));
+        if (!this.disposed) {
+            this.notifyHighlightsChange(stored);
+        }
     }
 
     /** Highlights the rest of the results in the background, in the order they are listed. */

@@ -18,7 +18,7 @@ import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mai
 import { isSearch } from '../../helpers/elements';
 import { useGetMessageKeys } from '../../hooks/message/useGetMessageKeys';
 import type { ESBaseMessage, ESMessageContent } from '../../models/encryptedSearch';
-import { esSearching, selectSearch } from '../../store/elements/elementsSelectors';
+import { esSearching, selectPage, selectPageSize, selectSearch } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { getSharedIndexService, retainSharedIndexService } from '../indexation/IndexService';
 import type { MetricService } from '../metrics/MetricService';
@@ -176,6 +176,12 @@ export const useContentSearch = ({ esCallbacks, isActive, metricService }: Props
             adapter.leaveSearch();
         }
     }, [isActive, adapter, isSearchOpen]);
+
+    const page = useMailSelector(selectPage);
+    const pageSize = useMailSelector(selectPageSize);
+    useEffect(() => {
+        adapter.showPage(page, pageSize);
+    }, [adapter, page, pageSize]);
 
     const isSearching = useMailSelector(esSearching);
 
