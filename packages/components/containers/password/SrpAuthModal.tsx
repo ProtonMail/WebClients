@@ -255,7 +255,7 @@ const SrpAuthModal = ({
         <Modal {...rest} size="small" onClose={handleClose}>
             <ModalHeader
                 title={step === Step.TWO_FA ? c('Title').t`Two-factor authentication` : c('Title').t`Verify it’s you`}
-                subline={step === Step.Password ? user?.Email || user?.Name : undefined}
+                subline={step === Step.Password && user?.isSelf ? user.Email || user.Name : undefined}
             />
             <ModalContent>
                 {step === Step.Password && (

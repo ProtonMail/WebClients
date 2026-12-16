@@ -22,6 +22,7 @@ import { queryUnlock } from '@proton/shared/lib/api/user';
 import { getAccessTypeFromMask, getSessionAccessTypeMask } from '@proton/shared/lib/authentication/sessionAccessType';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getInitials } from '@proton/shared/lib/helpers/string';
+import { isSelf } from '@proton/shared/lib/user/helpers';
 
 import type { AuthSession } from '../authSession';
 import SwitchAccountDropdown from '../components/SwitchAccountDropdown';
@@ -217,7 +218,7 @@ const ReAuthContainer = ({ state }: { state: ReAuthState }) => {
                     <div className="text-break">
                         <strong>{nameToDisplay}</strong>
                     </div>
-                    {User.Email && <div className="text-break color-weak">{User.Email}</div>}
+                    {User.Email && isSelf(User) && <div className="text-break color-weak">{User.Email}</div>}
                 </div>
             </div>
         </div>
