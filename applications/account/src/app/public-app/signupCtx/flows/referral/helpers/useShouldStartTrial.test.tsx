@@ -2,14 +2,11 @@ import { renderHook } from '@testing-library/react';
 
 import { useEligibleTrials } from '@proton/account/eligibleTrials/hooks';
 import { PLANS } from '@proton/payments/core/constants';
-import { useVariant } from '@proton/unleash/useVariant';
 
 import { useShouldStartTrial } from './useShouldStartTrial';
 
-vi.mock('@proton/unleash/useVariant');
 vi.mock('@proton/account/eligibleTrials/hooks');
 
-const mockUseVariant = vi.mocked(useVariant);
 const mockUseEligibleTrials = vi.mocked(useEligibleTrials);
 
 const createEligibleTrialsMock = (
@@ -30,60 +27,22 @@ beforeEach(() => {
 });
 
 describe('useShouldStartTrial', () => {
-    it('returns true when the plan is trial-eligible and the flag is disabled', () => {
-        mockUseVariant.mockReturnValue({ name: 'disabled' });
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.VPN2024));
-
-        expect(result.current).toBe(true);
-    });
-
-    it('returns true when the plan is trial-eligible and the variant is A', () => {
-        mockUseVariant.mockReturnValue({ name: 'A' });
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.VPN2024));
-
-        expect(result.current).toBe(true);
-    });
-
-    it('returns false when the plan is trial-eligible but the variant is B', () => {
-        mockUseVariant.mockReturnValue({ name: 'B' });
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.VPN2024));
-
-        expect(result.current).toBe(false);
-    });
-
-    it('returns true when the plan is trial-eligible and requires a credit card but the flag is disabled', () => {
-        mockUseVariant.mockReturnValue({ name: 'disabled' });
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.BUNDLE));
-
-        expect(result.current).toBe(true);
-    });
-
-    it('returns true when the plan is trial-eligible and requires a credit card but the variant is A', () => {
-        mockUseVariant.mockReturnValue({ name: 'A' });
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.BUNDLE));
-
-        expect(result.current).toBe(true);
-    });
-
-    it('returns false when the plan is not trial-eligible', () => {
-        mockUseVariant.mockReturnValue({ name: 'disabled' });
-        mockUseEligibleTrials.mockReturnValue(createEligibleTrialsMock({ trialPlans: [] }));
-
-        const { result } = renderHook(() => useShouldStartTrial(PLANS.VPN2024));
-
-        expect(result.current).toBe(false);
-    });
-
-    it('returns true for mail on variant B because mail is trial-eligible but does not require a credit card', () => {
-        mockUseVariant.mockReturnValue({ name: 'B' });
-
+    it('returns true when the plan is trial-eligible and does not require a credit card', () => {
         const { result } = renderHook(() => useShouldStartTrial(PLANS.MAIL));
 
         expect(result.current).toBe(true);
+    });
+
+    it('returns false when the plan is trial-eligible but requires a credit card', () => {
+        expect(renderHook(() => useShouldStartTrial(PLANS.VPN2024)).result.current).toBe(false);
+        expect(renderHook(() => useShouldStartTrial(PLANS.BUNDLE)).result.current).toBe(false);
+    });
+
+    it('returns false when the plan is not trial-eligible', () => {
+        mockUseEligibleTrials.mockReturnValue(createEligibleTrialsMock({ trialPlans: [] }));
+
+        const { result } = renderHook(() => useShouldStartTrial(PLANS.MAIL));
+
+        expect(result.current).toBe(false);
     });
 });

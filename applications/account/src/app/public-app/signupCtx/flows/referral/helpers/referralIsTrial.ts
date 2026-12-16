@@ -6,23 +6,16 @@ import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 /**
  * Whether the referral signup will create the plan as a trial.
  *
- * Variant B of the `VPNReferralWithoutTrial` A/B test replaces the trial with a full purchase for the plans the API
- * marks as requiring a credit card, so both the eligibility response and the variant are needed to answer this.
+ * Plans the API marks as requiring a credit card are bought outright instead of starting as a trial.
  */
 export const getReferralIsTrialForPlan = ({
     plan,
     eligibleTrials,
-    isVariantB,
 }: {
     plan: PLANS;
     eligibleTrials: EligibleTrials;
-    isVariantB: boolean;
 }) => {
-    if (!eligibleTrials.trialPlans.includes(plan)) {
-        return false;
-    }
-
-    return !(isVariantB && eligibleTrials.creditCardRequiredPlans.includes(plan));
+    return eligibleTrials.trialPlans.includes(plan) && !eligibleTrials.creditCardRequiredPlans.includes(plan);
 };
 
 /**
@@ -31,16 +24,14 @@ export const getReferralIsTrialForPlan = ({
 export const getReferralIsTrial = ({
     planIDs,
     eligibleTrials,
-    isVariantB,
 }: {
     planIDs: PlanIDs;
     eligibleTrials: EligibleTrials;
-    isVariantB: boolean;
 }) => {
     const plan = getPlanNameFromIDs(planIDs);
     if (!plan) {
         return false;
     }
 
-    return getReferralIsTrialForPlan({ plan, eligibleTrials, isVariantB });
+    return getReferralIsTrialForPlan({ plan, eligibleTrials });
 };

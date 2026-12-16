@@ -45,7 +45,6 @@ enum AccountFeatureFlag {
     VpnBitcoinPaymentMethod = 'VpnBitcoinPaymentMethod',
     VPNDashboard = 'VPNDashboard',
     VpnDashboardVisionaryUpsell = 'VpnDashboardVisionaryUpsell',
-    VPNReferralWithoutTrial = 'VPNReferralWithoutTrial',
 }
 
 enum AccountMSAFeatureFlag {
