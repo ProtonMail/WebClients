@@ -12790,6 +12790,9 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../packages/components
+      '@proton/console':
+        specifier: workspace:^
+        version: link:../packages/console
       '@proton/payments':
         specifier: workspace:^
         version: link:../packages/payments
