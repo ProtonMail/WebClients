@@ -86,9 +86,13 @@ export const BookingsProvider = ({ children }: { children: ReactNode }) => {
         return recomputeSlotsForRanges(internalForm.bookingRanges, internalForm.duration);
     }, [internalForm.bookingRanges, internalForm.duration]);
 
+    const selectedCalendar =
+        writeableCalendars.find((calendar) => calendar.ID === internalForm.selectedCalendar) ??
+        getPreferredActiveWritableCalendar(writeableCalendars, calendarUserSettings?.DefaultCalendarID);
+
     const formData: BookingFormData = useMemo(() => {
-        return { ...internalForm, bookingSlots };
-    }, [internalForm, bookingSlots]);
+        return { ...internalForm, selectedCalendar: selectedCalendar?.ID ?? null, bookingSlots };
+    }, [internalForm, selectedCalendar, bookingSlots]);
 
     const initializeFormData = (currentUTCDate: Date) => {
         const preferredWritableCal = getPreferredActiveWritableCalendar(
@@ -430,8 +434,11 @@ export const BookingsProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const getRangeAsCalendarViewEvents = (utcDate: Date, temporaryEvent?: CalendarViewEvent) => {
-        const selectedCalendar = writeableCalendars?.find((calendar) => calendar.ID === formData.selectedCalendar);
-        return convertBookingRangesToCalendarViewEvents(selectedCalendar!, formData, utcDate, userSettings)
+        if (!selectedCalendar) {
+            return [];
+        }
+
+        return convertBookingRangesToCalendarViewEvents(selectedCalendar, formData, utcDate, userSettings)
             .map((event) => {
                 if (event.uniqueId === temporaryEvent?.uniqueId) {
                     return temporaryEvent;
