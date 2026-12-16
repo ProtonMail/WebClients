@@ -161,6 +161,7 @@ export const DriveExplorerRow = ({
                 <ItemA11yActivatorCell
                     ariaLabel={a11y.getItemAriaLabel({ uid: itemId, isSelected, index })}
                     isSelected={isSelected}
+                    hasPointerCursor={conditions.hasPointerCursor?.(itemId)}
                     onMouseDown={handleMouseDown}
                     onClick={handleClick}
                     onDoubleClick={handleDoubleClick}

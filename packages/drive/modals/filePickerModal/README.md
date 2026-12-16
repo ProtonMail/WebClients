@@ -40,7 +40,7 @@ Proton Docs and Sheets documents have no file content to read, so they are alway
 ## Behaviour
 
 - Tabs switch between My files, Shared with me and Computers. Back and forward follow the visited folders, and the breadcrumb shows inside a folder.
-- Folders are never picked. On desktop a single click never opens: a double click, Enter or the row's chevron opens a folder. On phone a tap picks a file or opens a folder.
+- Folders are never picked. On desktop a click on a folder row (with the hand cursor), its chevron or Enter opens it, and a double click opens only that folder, not the one that comes under the pointer. Were folders pickable, a click would pick one and a double click open it, like in the Drive explorer. On phone a tap picks a file or opens a folder.
 - Desktop selection works like the Drive explorer: a click picks only that file of the open folder, Ctrl/Cmd + click adds or removes it, Shift + click picks a range, and the checkbox adds or removes. At `maxItems` the other files lose their checkbox, but a click still picks one in place of the open folder's picks. Files picked in other folders stay picked.
 - Desktop keyboard works like the Drive explorer: arrows, Home and End move between rows, Space adds or removes a file, Enter opens a folder or picks a file.
 - Lists are virtual, like the Drive explorer, and files show their thumbnail once loaded through the SDK.

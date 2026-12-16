@@ -234,6 +234,22 @@ describe('useItemInteraction mouse selection', () => {
         expect(selection.selectionMethods.selectItem).not.toHaveBeenCalled();
     });
 
+    it('does not select on the second click of a double click', () => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator, { detail: 2 });
+
+        expect(selection.selectionMethods.selectItem).not.toHaveBeenCalled();
+    });
+
+    it('still toggles on the second click of a Ctrl + double click', () => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator, { ctrlKey: true, detail: 2 });
+
+        expect(selection.selectionMethods.toggleSelectItem).toHaveBeenCalledTimes(1);
+    });
+
     it('toggles again on the next Ctrl + click', () => {
         const { activator, selection } = renderActivator();
 

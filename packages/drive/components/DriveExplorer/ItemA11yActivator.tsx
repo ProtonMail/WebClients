@@ -3,6 +3,7 @@ import './ItemA11yActivator.scss';
 interface ItemA11yActivatorProps {
     ariaLabel: string;
     isSelected: boolean;
+    hasPointerCursor?: boolean;
     onMouseDown: (event: React.MouseEvent) => void;
     onClick: (event: React.MouseEvent) => void;
     onDoubleClick: (event: React.MouseEvent) => void;
@@ -41,6 +42,7 @@ interface ItemA11yActivatorProps {
 export const ItemA11yActivator = ({
     ariaLabel,
     isSelected,
+    hasPointerCursor = false,
     onMouseDown,
     onClick,
     onDoubleClick,
@@ -53,7 +55,7 @@ export const ItemA11yActivator = ({
     <button
         type="button"
         className="item-a11y-activator absolute inset-0 z-1 w-full h-full"
-        style={{ background: 'transparent', border: 0, padding: 0, cursor: 'default' }}
+        style={{ background: 'transparent', border: 0, padding: 0, cursor: hasPointerCursor ? 'pointer' : 'default' }}
         aria-label={ariaLabel}
         aria-pressed={isSelected}
         data-item-activator=""

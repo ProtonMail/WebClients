@@ -34,6 +34,40 @@ describe('FilePickerModal', () => {
         }
     });
 
+    it('opens a folder with a click, and a double click does not open the folder inside it', async () => {
+        await open({
+            outer: { name: 'Outer', children: { inner: { name: 'Inner', children: manyFiles(1) } } },
+            ...manyFiles(3),
+        });
+
+        // The second click lands on "Inner", now at the same place as "Outer" was.
+        await picker.doubleClickRow('Outer');
+
+        await driver.expect.visible(picker.row('Inner'));
+        await driver.expect.attached(picker.row(first), false);
+    });
+
+    it('does not pick the file that a double click on a folder lands on', async () => {
+        await open({
+            outer: { name: 'Outer', children: { file: { name: 'Inside.png', mime: 'image/png' } } },
+            ...manyFiles(3),
+        });
+
+        // A double click slow enough for the folder to load between its clicks: the second one lands on "Inside.png",
+        // now where "Outer" was. A real double click is too fast here, as the fake folder loads in one batch.
+        await picker.openFolder('Outer');
+        await driver.expect.visible(picker.row('Inside.png'));
+        const insideRow = [...document.querySelectorAll('[data-testid="drive-explorer-row"]')].find((row) =>
+            row.textContent?.includes('Inside.png')
+        );
+        const activator = insideRow?.querySelector('[data-testid="item-a11y-activator"]');
+        for (const type of ['mousedown', 'mouseup', 'click']) {
+            activator?.dispatchEvent(new MouseEvent(type, { bubbles: true, detail: 2 }));
+        }
+
+        await driver.expect.count(picker.selectionToggle, 0);
+    });
+
     it('renders only the rows in view, and reaches the last file by scrolling', async () => {
         await open();
 

@@ -146,6 +146,8 @@ export interface DriveExplorerConditions {
     isSelectable: (uid: string) => boolean;
     /** Whether the item shows a checkbox. Defaults to `isSelectable`: turn it off for an item that can be selected only by a click. */
     hasCheckbox?: (uid: string) => boolean;
+    /** Whether the item shows the hand cursor, for an item that a single click opens. Defaults to `false`. */
+    hasPointerCursor?: (uid: string) => boolean;
     hasContextMenu: (uid: string) => boolean;
 }
 
