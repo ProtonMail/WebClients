@@ -1,3 +1,16 @@
+### Version 1.46.0
+
+- Allow closing the "Install extension" banner
+- Support sharing with an expiration date (behind feature flag)
+- Support sharing logins with the password hidden from viewers (behind feature flag)
+- Show your organization's logo (behind feature flag)
+- Show compromised passwords in the organization's Pass Monitor report (behind feature flag)
+- Suggest your account email when filling in a login's email
+- Import all identity fields from 1Password, LastPass and NordPass
+- Sort search results by relevance by default
+- Ask less often to set up offline access
+- Fix LastPass import keeping only the first line of notes
+
 ### Version 1.45.0
 
 - Support the Pass Basic plan for businesses

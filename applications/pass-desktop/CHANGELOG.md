@@ -1,3 +1,20 @@
+### Version 1.46.0
+
+- Support macOS AutoFill for logins and passkeys
+- Support sharing with an expiration date (behind feature flag)
+- Support sharing logins with the password hidden from viewers (behind feature flag)
+- Show your organization's logo (behind feature flag)
+- Show compromised passwords in the organization's Pass Monitor report (behind feature flag)
+- Suggest your account email when filling in a login's email
+- Import all identity fields from 1Password, LastPass and NordPass
+- Sort search results by relevance by default
+- Ask less often to set up offline access
+- Upgrade without signing in again (behind feature flag)
+- Fix LastPass import keeping only the first line of notes
+- Fix macOS repeatedly asking to add a helper tool for the same update
+- Fix the sort order resetting after opening Settings
+- Fix macOS Secure Input turning on while the app is in the background
+
 ### Version 1.45.0
 
 - Support the Pass Basic plan for businesses
