@@ -174,6 +174,29 @@ export class IndexReader {
     }
 
     /**
+     * Runs `exp` over the messages of one `Time` second, with `Highlighting.QueryHighlighter`: for the messages live
+     * updates add to a search that keeps its results to highlight (see `SearchWorker.addToResultSet`). The caller keeps
+     * owning `exp`, and owns the returned set, which holds every message of that second that matches.
+     */
+    async searchAt(exp: Expression, time: number, abortSignal: AbortSignal): Promise<ResultSet> {
+        const results = await this.withSearchTxn(
+            async (txn) => {
+                const searchLoop = new SearchLoop(
+                    this.engine,
+                    txn,
+                    exp.clone(),
+                    createLocalSearchQueryOptions({ highlighting: Highlighting.QueryHighlighter })
+                );
+                return searchLoop.runBucketedSearch({ low: BigInt(time), high: BigInt(time) }, abortSignal);
+            },
+            (found) => {
+                found?.free();
+            }
+        );
+        return results ?? this.engine.resultSet();
+    }
+
+    /**
      * Runs `search` on a blob transaction of its own, and verifies that the index didn't change under it once done.
      * The one place a search's blob reads are set up: a blob cache shared across searches goes here.
      *

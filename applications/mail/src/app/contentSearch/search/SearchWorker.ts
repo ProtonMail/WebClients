@@ -16,6 +16,7 @@ import { IndexReader } from './IndexReader';
 import { SearchSession } from './SearchSession';
 import type { HighlightOutcome, HighlightRequest } from './highlights';
 import { buildQuery } from './query';
+import { getResultSetIds } from './resultSets';
 
 /** A safety net against searches that are never released: past this many kept, the oldest is freed. */
 const MAX_KEPT_SEARCHES = 4;
@@ -191,6 +192,53 @@ export default class SearchWorker {
                 document.free();
             }
         });
+    }
+
+    /**
+     * Adds the messages of `requests` the kept result set of `searchId` doesn't hold yet, those live updates brought
+     * in, so `highlightResults` highlights them. Runs the search's query again over each message's `Time` second, and
+     * adds what it finds (see `SearchSession.add`). A message that doesn't match anymore isn't added: it stays
+     * `no-entry`.
+     *
+     * Must run under `dbLock.runSearch`: it reads index blobs.
+     *
+     * Throws if `searchId` has no kept result set (never kept, or released).
+     */
+    async addToResultSet(searchId: string, requests: HighlightRequest[]): Promise<void> {
+        const reader = await this.getReader();
+        const session = this.getSession(searchId);
+        const missing = requests.filter(({ id }) => {
+            return !session.find(id);
+        });
+        const times = new Set(
+            missing.map(({ time }) => {
+                return time;
+            })
+        );
+        // the session's would be freed with it if it was released while this runs
+        const expression = session.expression.clone();
+        try {
+            for (const time of times) {
+                const results = await reader.searchAt(expression, time, new AbortController().signal);
+                const found = new Set(getResultSetIds(results));
+                // none of the messages asked for may match anymore
+                const wanted = missing.some(({ id, time: wantedTime }) => {
+                    return wantedTime === time && found.has(id);
+                });
+                // released or replaced meanwhile: nothing left to add to
+                if (this.sessions.get(searchId) !== session) {
+                    results.free();
+                    return;
+                }
+                if (wanted) {
+                    session.add(results);
+                } else {
+                    results.free();
+                }
+            }
+        } finally {
+            expression.free();
+        }
     }
 
     /**

@@ -19,6 +19,9 @@ const fakeSet = (ids: string[]) => {
                 return entry;
             });
         }),
+        isEmpty: () => {
+            return set.ids.length === 0;
+        },
         free: vi.fn(),
         extend: vi.fn((other: { ids: string[] }) => {
             set.ids.push(...other.ids);
@@ -76,5 +79,68 @@ describe('SearchSession', () => {
         expect(session.find('a')?.entry.identifier()).toBe('a');
         expect(session.find('b')?.entry.identifier()).toBe('b');
         expect(set.results).toHaveBeenCalledTimes(2);
+    });
+
+    describe('add', () => {
+        it('extends its set with one that shares no message, and reads the entries again', () => {
+            const set = fakeSet(['a']);
+            const added = fakeSet(['b']);
+            const session = new SearchSession(asResultSet(set), expression());
+            session.find('a');
+            const [readBefore] = set.entries;
+
+            session.add(asResultSet(added));
+
+            expect(set.extend).toHaveBeenCalledWith(added);
+            expect(readBefore.free).toHaveBeenCalledTimes(1);
+            expect(session.find('a')?.set).toBe(set);
+            expect(session.find('b')?.set).toBe(set);
+        });
+
+        it('keeps a set that shares a message apart, its entries winning, the later added first', () => {
+            const set = fakeSet(['a', 'c']);
+            const first = fakeSet(['a', 'b']);
+            const second = fakeSet(['b']);
+            const session = new SearchSession(asResultSet(set), expression());
+
+            session.add(asResultSet(first));
+            session.add(asResultSet(second));
+
+            expect(set.extend).not.toHaveBeenCalled();
+            expect(session.find('a')?.set).toBe(first);
+            expect(session.find('b')?.set).toBe(second);
+            expect(session.find('c')?.set).toBe(set);
+        });
+
+        it('frees an empty set it is given', () => {
+            const set = fakeSet(['a']);
+            const empty = fakeSet([]);
+            const session = new SearchSession(asResultSet(set), expression());
+
+            session.add(asResultSet(empty));
+
+            expect(empty.free).toHaveBeenCalled();
+            expect(set.extend).not.toHaveBeenCalled();
+        });
+
+        it('frees the sets kept apart, and every entry it read once', () => {
+            const set = fakeSet(['a']);
+            const apart = fakeSet(['a']);
+            const exp = expression();
+            const session = new SearchSession(asResultSet(set), exp);
+            session.add(asResultSet(apart));
+            session.find('a');
+
+            session.free();
+
+            expect(set.free).toHaveBeenCalled();
+            expect(apart.free).toHaveBeenCalled();
+            expect(exp.free).toHaveBeenCalled();
+            expect(
+                [...set.entries, ...apart.entries].every((entry) => {
+                    return entry.free.mock.calls.length === 1;
+                })
+            ).toBe(true);
+        });
     });
 });

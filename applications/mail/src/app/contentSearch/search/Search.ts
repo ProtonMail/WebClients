@@ -370,6 +370,10 @@ export class Search {
             return message ? [message] : [];
         });
         const changed = this.highlights.invalidate([...updated, ...removed]);
+        await this.addToResultSet(newResults);
+        if (this.disposed) {
+            return;
+        }
         const updatedIds = new Set(updated);
         await this.highlights.load(
             kept
@@ -384,6 +388,30 @@ export class Search {
         this.foundResults = kept.concat(newResults);
         this.publishResults();
         this.notifyHighlightsChange([...new Set([...changed, ...updated])]);
+    }
+
+    /**
+     * Adds messages live updates added to the worker's result set, so it can highlight them. A failure only costs
+     * their highlights.
+     */
+    private async addToResultSet(added: SearchResult[]) {
+        if (added.length === 0) {
+            return;
+        }
+        const result = await this.workerPromise;
+        if (!result) {
+            return;
+        }
+        const requests = added.map(({ ID, Time }) => {
+            return { id: ID, time: Time };
+        });
+        try {
+            await this.dbLock.runSearch(() => {
+                return result.worker.addToResultSet(this.searchId, requests);
+            });
+        } catch (err) {
+            this.logger.error(`failed to add ${requests.length} messages to the search result set`, err);
+        }
     }
 
     private async readMessages(ids: string[], messageCache: MessageCache) {
