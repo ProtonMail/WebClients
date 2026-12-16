@@ -79,6 +79,7 @@ interface MeetEventSim {
     reaction(emoji?: string, name?: string): void;
     recordingStarted(): void;
     recordingStopped(): void;
+    speaking(level: number): void;
     chatMessage(name?: string, message?: string, replyToId?: string, attachment?: MeetChatAttachment): void;
     sendChatMessage(message?: string, attachment?: MeetChatAttachment): Promise<boolean>;
     setLocalParticipantHost(isHost?: boolean): boolean;
@@ -244,6 +245,12 @@ export const initMeetEventSim = ({
 
         recordingStopped() {
             dispatch(removeParticipantRecording(SIM_RECORDING_IDENTITY));
+        },
+
+        // Stands until LiveKit's next speaker update for the local participant.
+        speaking(level) {
+            room.localParticipant.audioLevel = level;
+            room.localParticipant.setIsSpeaking(level > 0);
         },
 
         chatMessage(name = 'Simulated User', message = 'Simulated message', replyToId, attachment) {
