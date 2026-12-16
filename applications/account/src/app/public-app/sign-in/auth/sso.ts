@@ -12,6 +12,7 @@ import { getUser } from '@proton/shared/lib/authentication/getUser';
 import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
 import { handleUnlockKey } from '@proton/shared/lib/authentication/unlockKey';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -578,7 +579,7 @@ const getSSOUnlockData = async (
     ]);
 
     // Creating a new device
-    const primaryAddress = addresses[0];
+    const primaryAddress = addresses.find(getIsAddressEnabled);
     const primaryAddressKey = primaryAddress?.Keys?.[0];
     if (!primaryAddress || !primaryAddressKey) {
         throw new Error('Unexpected SSO user missing primary address key ');
