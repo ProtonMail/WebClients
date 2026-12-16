@@ -1,6 +1,6 @@
 [package]
 name = "proton-authenticator"
-version = "1.1.6"
+version = "1.1.7"
 description = "Proton Authenticator"
 authors = ["Proton AG"]
 edition = "2021"
@@ -20,18 +20,18 @@ tauri-build = { version = "2.7.4", features = [] }
 [dependencies]
 tauri = { version = "2.12.5", features = [] }
 tauri-plugin-opener = "2.7.3"
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 tauri-plugin-dialog = "2.8.4"
 tauri-plugin-fs = "2.7.1"
-tauri-plugin-store = "2.4.3"
-keyring = { version = "3.6.3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+tauri-plugin-store = "2.5.1"
+keyring = "4.2.0"
 tauri-plugin-process = "2.4.0"
 tauri-plugin-log = "2.10.2"
-log = "0.4.29"
+log = "0.4.35"
 tauri-plugin-http = { version = "2.9.0", features = ["unsafe-headers", "dangerous-settings"] }
-rand = { version = "0.10.0" }
-base64 = { version = "0.22.1" }
+rand = { version = "0.10.5" }
+base64 = { version = "0.23.1" }
 # Tauri Specta v2 is still in beta, and requires using Tauri v2 and Specta v2
 # lands as stable. It is really important you use = in versions.
 # see: https://docs.rs/tauri-specta/2.0.0-rc.21/tauri_specta/
@@ -43,12 +43,12 @@ tauri-specta = { version = "=2.0.0-rc.24", features = ["derive", "typescript"] }
 objc2-local-authentication = "0.3.2"
 objc2-foundation = "0.3.2"
 block2 = "0.6.2"
-objc2 = "0.6.4"
+objc2 = "0.6.5"
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri-plugin-single-instance = "2.4.1"
+tauri-plugin-single-instance = "2.5.5"
 tauri-plugin-updater = "2.14.1"
-tauri-plugin-window-state = "2.4.1"
+tauri-plugin-window-state = "2.5.0"
 
 [target.'cfg(windows)'.dependencies]
 widestring = "1.2.1"
