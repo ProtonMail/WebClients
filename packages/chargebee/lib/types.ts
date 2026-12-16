@@ -6,7 +6,8 @@ export interface ChargebeeInstanceConfiguration {
     domain?: string;
 }
 
-export type CardFormRenderMode = 'one-line' | 'two-line';
+/** `expanded` renders the number, the expiry and the CVC as three separate fields with a label each. */
+export type CardFormRenderMode = 'one-line' | 'two-line' | 'expanded';
 
 const translationKeys = [
     'cardNumberPlaceholder',
@@ -15,8 +16,11 @@ const translationKeys = [
     'invalidCardNumberMessage',
     'invalidCardExpiryMessage',
     'invalidCardCvcMessage',
+    'cardNumberLabel',
+    'cardExpiryLabel',
+    'cardCvcLabel',
 ] as const;
-export const translationKeysSet = new Set(translationKeys);
+export const translationKeysSet = new Set<(typeof translationKeys)[number]>(translationKeys);
 export type Translations = Record<(typeof translationKeys)[number], string>;
 
 type SharedConfig = {

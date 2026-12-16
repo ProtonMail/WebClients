@@ -194,18 +194,49 @@ function renderError(element: HTMLDivElement, error: string) {
     element.appendChild(errorSpan);
 }
 
+function getTranslation(key: keyof CbCardConfig['translations']): string {
+    const translations = (getConfiguration() as CbCardConfig).translations;
+    return translations[key];
+}
+
+/** The labels of the expanded mode. They are placed by the grid of the expanded mode, so the order does not matter. */
+function renderExpandedLabels(cardInputElement: HTMLDivElement, enabled: boolean) {
+    for (const label of cardInputElement.querySelectorAll('.cb-input-label')) {
+        label.remove();
+    }
+
+    if (!enabled) {
+        return;
+    }
+
+    // The labels are placed with the grid areas of the expanded mode. The area is set here and not in the stylesheet,
+    // which is purged of the selectors that the templates do not use.
+    const labels = [
+        { area: 'number-label', field: 'card-number', translation: 'cardNumberLabel' },
+        { area: 'expiry-label', field: 'card-expiry', translation: 'cardExpiryLabel' },
+        { area: 'cvc-label', field: 'card-cvc', translation: 'cardCvcLabel' },
+    ] as const;
+
+    for (const { area, field, translation } of labels) {
+        const label = document.createElement('label');
+        label.classList.add('cb-input-label');
+        label.htmlFor = field;
+        label.style.gridArea = area;
+        label.textContent = getTranslation(translation);
+        cardInputElement.appendChild(label);
+    }
+}
+
 function setCardFormRenderMode() {
     const renderMode = (getConfiguration() as CbCardConfig).renderMode;
 
     const cardInputElement = document.querySelector('.card-input') as HTMLDivElement;
     cardInputElement.classList.remove('card-input--one-line');
     cardInputElement.classList.remove('card-input--two-line');
+    cardInputElement.classList.remove('card-input--expanded');
     cardInputElement.classList.add(`card-input--${renderMode}`);
-}
 
-function getTranslation(key: keyof CbCardConfig['translations']): string {
-    const translations = (getConfiguration() as CbCardConfig).translations;
-    return translations[key];
+    renderExpandedLabels(cardInputElement, renderMode === 'expanded');
 }
 
 function getSharedOptions() {

@@ -156,6 +156,63 @@ $card-cvc-base-width: 40;
 	}
 }
 
+// Each field is a box with its own label, as in the free trial design. The grid places the labels and the fields.
+.card-input--expanded {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-areas:
+		'number-label number-label'
+		'number number'
+		'expiry-label cvc-label'
+		'expiry cvc';
+	gap: rem(4) rem(16);
+
+	.cb-input-label {
+		margin-block-end: 0;
+		font-size: rem(14);
+		line-height: rem(20);
+		color: var(--field-text-color);
+	}
+
+	// The gap between the number and the expiry and CVC labels. The script sets the grid area of each label
+	.cb-input-label ~ .cb-input-label {
+		margin-block-start: rem(12);
+	}
+
+	#card-number {
+		grid-area: number;
+	}
+
+	#card-expiry {
+		grid-area: expiry;
+	}
+
+	#card-cvc {
+		grid-area: cvc;
+	}
+
+	#card-number,
+	#card-expiry,
+	#card-cvc {
+		padding-block: rem(5);
+		padding-inline: rem(12);
+		border: 1px solid var(--field-norm);
+		border-radius: var(--border-radius-lg);
+		background-color: var(--field-background-color);
+
+		&.focus {
+			border-color: var(--focus-outline);
+			background-color: var(--field-focus-background-color);
+			color: var(--field-focus-text-color);
+			box-shadow: 0 0 0 #{$focus-ring-size} var(--focus-ring);
+		}
+
+		&.invalid {
+			border-color: var(--signal-danger);
+		}
+	}
+}
+
 // ----------
 
 input {

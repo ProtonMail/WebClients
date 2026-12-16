@@ -141,6 +141,9 @@ const defaultSetConfigurationEvent: SetConfigurationEvent = {
         invalidCardNumberMessage: 'Invalid card number',
         invalidCardExpiryMessage: 'Invalid card expiry',
         invalidCardCvcMessage: 'Invalid card cvc',
+        cardNumberLabel: 'Card number',
+        cardExpiryLabel: 'Expiry',
+        cardCvcLabel: 'CVC',
     },
     renderMode: 'one-line',
     themeType: 'light',
@@ -525,6 +528,30 @@ describe('Credit card', () => {
         await initChargebee();
         expect(document.getElementById('chargebee-form-wrapper')).toBeDefined();
         expect(document.querySelector('.card-input')).toBeDefined();
+    });
+
+    describe('expanded render mode', () => {
+        it('should render a label for each field', async () => {
+            await initChargebee({ ...defaultSetConfigurationEvent, renderMode: 'expanded' });
+
+            const cardInput = document.querySelector('.card-input') as HTMLElement;
+            expect(cardInput.classList.contains('card-input--expanded')).toBe(true);
+            const labels = [...cardInput.querySelectorAll<HTMLElement>('.cb-input-label')];
+            expect(labels.map((label) => label.textContent)).toEqual(['Card number', 'Expiry', 'CVC']);
+            expect(labels.map((label) => label.tagName)).toEqual(['LABEL', 'LABEL', 'LABEL']);
+            expect(labels.map((label) => (label as HTMLLabelElement).htmlFor)).toEqual([
+                'card-number',
+                'card-expiry',
+                'card-cvc',
+            ]);
+            expect(labels.map((label) => label.style.gridArea)).toEqual(['number-label', 'expiry-label', 'cvc-label']);
+        });
+
+        it('should not render labels in the other render modes', async () => {
+            await initChargebee();
+
+            expect(document.querySelectorAll('.cb-input-label')).toHaveLength(0);
+        });
     });
 
     it('should initialize the form', async () => {

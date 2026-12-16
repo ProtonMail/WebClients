@@ -228,7 +228,7 @@ describe('validateCardForm', () => {
         const { cbIframe, getPostedMessageTypes, respondSuccessTo, unmount } = setup();
 
         cbIframe.notifyIframeLoaded();
-        void cbIframe.handles.initializeCreditCard({ isNarrow: false });
+        void cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' });
         await flushPromises();
         const validation = cbIframe.handles.validateCardForm();
         await flushPromises();
@@ -253,7 +253,7 @@ describe('validateCardForm', () => {
         const { cbIframe, getPostedMessageTypes, respondFailureTo, unmount } = setup();
 
         cbIframe.notifyIframeLoaded();
-        cbIframe.handles.initializeCreditCard({ isNarrow: false }).catch(() => {});
+        cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' }).catch(() => {});
         await flushPromises();
         void cbIframe.handles.validateCardForm();
         await flushPromises();
@@ -277,7 +277,7 @@ describe('validateCardForm', () => {
         expect(getPostedMessageTypes()).toEqual([]);
 
         cbIframe.notifyIframeLoaded();
-        void cbIframe.handles.initializeCreditCard({ isNarrow: false });
+        void cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' });
         await flushPromises();
 
         expect(getPostedMessageTypes()).toEqual(['set-configuration']);
@@ -318,7 +318,7 @@ describe('validateCardForm', () => {
         });
         await act(() => vi.advanceTimersByTimeAsync(15000));
         cbIframe.notifyIframeLoaded();
-        cbIframe.handles.initializeCreditCard({ isNarrow: false }).catch(() => {});
+        cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' }).catch(() => {});
         await act(() => vi.advanceTimersByTimeAsync(5000));
 
         await rejection;
@@ -331,7 +331,7 @@ describe('validateCardForm', () => {
         const { cbIframe, getPostedMessageTypes, respondSuccessTo, unmount } = setup();
 
         cbIframe.notifyIframeLoaded();
-        void cbIframe.handles.initializeCreditCard({ isNarrow: false });
+        void cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' });
         const validation = cbIframe.handles.validateCardForm();
         let settled = false;
         validation.catch(() => {}).finally(() => (settled = true));
@@ -356,7 +356,7 @@ describe('validateCardForm', () => {
         const { cbIframe, getPostedMessageTypes, unmount } = setup();
 
         cbIframe.notifyIframeLoaded();
-        void cbIframe.handles.initializeCreditCard({ isNarrow: false });
+        void cbIframe.handles.initializeCreditCard({ renderMode: 'one-line' });
         await flushPromises();
         cbIframe.notifyIframeUnloaded();
         cbIframe.notifyIframeLoaded();

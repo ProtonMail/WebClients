@@ -315,7 +315,7 @@ export interface PaymentsApi {
 export type RemoveEventListener = () => void;
 
 export type InitializeCreditCardOptions = {
-    isNarrow: boolean;
+    renderMode: CardFormRenderMode;
 };
 
 export type ChargebeeIframeHandles = {
