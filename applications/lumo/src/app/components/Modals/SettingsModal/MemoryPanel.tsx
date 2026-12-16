@@ -706,7 +706,7 @@ const MemoryPanel = ({ onClose: _onClose }: MemoryPanelProps) => {
                         )}
 
                         <section className="memory-panel-main flex flex-column flex-nowrap flex-1 min-h-0 overflow-hidden border radius-12 lumo-bg-control-fill">
-                            <header className="memory-panel-toolbar flex flex-row flex-nowrap shrink-0 items-center justify-space-between gap-x-2 gap-y-1 px-3 py-2 overflow-auto border-bottom lumo-border lumo-bg-panel">
+                            <header className="memory-panel-toolbar flex flex-row flex-wrap shrink-0 items-center justify-space-between gap-x-2 gap-y-1 px-3 py-2 border-bottom lumo-border lumo-bg-panel">
                                 <div className="flex flex-row flex-nowrap items-center gap-1 shrink-0">
                                     {showUpdateFromChatsButton && (
                                         <Button
@@ -723,7 +723,7 @@ const MemoryPanel = ({ onClose: _onClose }: MemoryPanelProps) => {
                                         </Button>
                                     )}
                                 </div>
-                                <div className="flex flex-row flex-nowrap items-center justify-end gap-1 shrink-0">
+                                <div className="flex flex-row flex-wrap items-center justify-end gap-1 min-w-0 ml-auto">
                                     {canOptimize && (
                                         <Button
                                             shape="ghost"
