@@ -13,7 +13,7 @@ const countUsers = (count: number) =>
     /* translator: number of users, also used inside "${groupPart} and ${userPart} selected", e.g. "3 users" */
     c('Info').ngettext(msgid`${count} user`, `${count} users`, count);
 
-const countSelectedServers = (model: Pick<GatewayDto, 'quantities' | 'unassignedIpQuantities'>) =>
+export const countSelectedServers = (model: Pick<GatewayDto, 'quantities' | 'unassignedIpQuantities'>) =>
     getTotalAdded(model.quantities) + getTotalAdded(model.unassignedIpQuantities);
 
 export const summariseServers = (model: Pick<GatewayDto, 'quantities' | 'unassignedIpQuantities'>) => {
