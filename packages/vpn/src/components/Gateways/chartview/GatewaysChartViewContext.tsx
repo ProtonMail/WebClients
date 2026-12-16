@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 
 import type { CountryOptions } from '@proton/payments/core/countries';
 
-import type { GatewayDto, GatewayGroup, GatewayLocation, GatewayUser } from '../../../types/Gateway';
+import type { Gateway, GatewayDto, GatewayGroup, GatewayLocation, GatewayUser } from '../../../types/Gateway';
 
 interface GatewaysChartViewContextValue {
     countryOptions: CountryOptions;
@@ -19,6 +19,7 @@ interface GatewaysChartViewContextValue {
     usedCount: number;
     gatewayNames: readonly string[];
     createGateway: (model: GatewayDto) => Promise<boolean>;
+    editGateway: (gateway: Gateway, model: GatewayDto) => Promise<boolean>;
 }
 
 const GatewaysChartViewContext = createContext<GatewaysChartViewContextValue | undefined>(undefined);

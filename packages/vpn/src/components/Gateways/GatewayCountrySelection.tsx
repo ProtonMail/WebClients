@@ -27,6 +27,7 @@ interface Props {
     countryOptions: CountryOptions;
     citiesAlreadyInUse?: string[];
     isDrawer?: boolean;
+    heldQuantities?: Record<string, number>;
     loading?: boolean;
     model: GatewayDto;
     onUpdateCheckedLocations: (checkedLocations: GatewayLocation[]) => void;
@@ -44,6 +45,7 @@ export const GatewayCountrySelection = ({
     model,
     citiesAlreadyInUse = [],
     isDrawer = false,
+    heldQuantities = {},
     onUpdateCheckedLocations,
     changeModel,
 }: Props) => {
@@ -219,7 +221,10 @@ export const GatewayCountrySelection = ({
                         const isDisabled =
                             isCityAlreadySelected ||
                             loading ||
-                            (totalCountExceeded && model.quantities !== undefined && !(locationId in model.quantities));
+                            (totalCountExceeded &&
+                                !(locationId in heldQuantities) &&
+                                model.quantities !== undefined &&
+                                !(locationId in model.quantities));
                         return (
                             <div key={locationId} className="flex *:min-size-auto md:flex-nowrap items-center">
                                 <ButtonNumberInput

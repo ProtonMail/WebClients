@@ -10,9 +10,9 @@ import { queryDeletedDedicatedIPs } from '../../../../apis/gateway';
 import { getInitialModel, getLocationFromId } from '../../../../functions/gatewayHelpers';
 import { useAddedQuantities, useUnassigningAddedQuantities } from '../../../../hooks/useAddedQuantities';
 import { useSpecificCountryCount } from '../../../../hooks/useSpecificCountryCount';
-import type { DeletedDedicatedIp, GatewayDto, GatewayLocation } from '../../../../types/Gateway';
+import type { DeletedDedicatedIp, Gateway, GatewayDto, GatewayLocation } from '../../../../types/Gateway';
 import { useGatewaysChartViewContext } from '../GatewaysChartViewContext';
-import { mergeQuantities } from './gatewayDto';
+import { haveUsersChanged, mergeQuantities, toGatewayDto } from './gatewayDto';
 import { countSelectedServers } from './gatewayFormSummary';
 import { getGatewayNameRules, isGatewayNameValid } from './name/gatewayNameRules';
 import { serverDelta } from './servers/serverDelta';
@@ -23,7 +23,7 @@ const getCreateModel = (locations: readonly GatewayLocation[]): GatewayDto => {
     return { ...model, features: model.features | SERVER_FEATURES.DOUBLE_RESTRICTION };
 };
 
-export const useGatewayForm = (otherGatewayNames: readonly string[]) => {
+export const useGatewayForm = (otherGatewayNames: readonly string[], gateway?: Gateway) => {
     const { locations, deletedInCountries, ownedCount, usedCount, countryOptions } = useGatewaysChartViewContext();
     const { loading: deletedIpsLoading, result } = useApiResult<
         { DedicatedIps: DeletedDedicatedIp[] },
@@ -31,19 +31,24 @@ export const useGatewayForm = (otherGatewayNames: readonly string[]) => {
     >(queryDeletedDedicatedIPs, []);
     const deletedDedicatedIPs = result?.DedicatedIps;
 
-    const [model, setModel] = useState<GatewayDto>(() => getCreateModel(locations));
+    const original = useMemo(() => (gateway ? toGatewayDto(gateway, locations) : undefined), [gateway, locations]);
+    const heldQuantities = original?.quantities;
+
+    const [model, setModel] = useState<GatewayDto>(() => original ?? getCreateModel(locations));
     const changeModel = (diff: Partial<GatewayDto>) => setModel((current) => ({ ...current, ...diff }));
 
     const nameRules = useMemo(
         () => getGatewayNameRules(model.name ?? '', otherGatewayNames),
         [model.name, otherGatewayNames]
     );
-    const nameValid = isGatewayNameValid(nameRules);
+    const keepsOriginalName = gateway !== undefined && model.name === gateway.Name;
+    const nameValid = keepsOriginalName || isGatewayNameValid(nameRules);
 
     const remainingCount = ownedCount - usedCount;
-    const totalAddedCount = useAddedQuantities(model) + useUnassigningAddedQuantities(model);
+    const unassigningCount = useUnassigningAddedQuantities(model);
+    const totalAddedCount = useAddedQuantities(model) + unassigningCount;
 
-    const delta = useMemo(() => serverDelta(model.quantities), [model.quantities]);
+    const delta = useMemo(() => serverDelta(model.quantities, heldQuantities), [model.quantities, heldQuantities]);
     const specificCountryCount = useSpecificCountryCount(
         { quantities: delta.added },
         remainingCount + delta.removedTotal,
@@ -54,12 +59,27 @@ export const useGatewayForm = (otherGatewayNames: readonly string[]) => {
     const restricted = (model.features & SERVER_FEATURES.DOUBLE_RESTRICTION) !== 0;
     const hasSomeoneToApplyTo = !restricted || (model.groupIds?.length ?? 0) + (model.userIds?.length ?? 0) > 0;
 
+    const hasChanges =
+        !original ||
+        !keepsOriginalName ||
+        delta.addedTotal + delta.removedTotal + unassigningCount > 0 ||
+        haveUsersChanged(original, model);
+
     const canReview =
-        nameValid && totalAddedCount > 0 && !overBudget && specificCountryCount === 0 && hasSomeoneToApplyTo;
+        hasChanges &&
+        nameValid &&
+        totalAddedCount > 0 &&
+        !overBudget &&
+        specificCountryCount === 0 &&
+        hasSomeoneToApplyTo;
 
     const serverCount = countSelectedServers(model);
 
     const reviewHint = (() => {
+        if (!hasChanges) {
+            return c('Info').t`Make a change to continue`;
+        }
+
         if (!nameValid) {
             return c('Info').t`Enter a valid gateway name to continue`;
         }
@@ -111,5 +131,6 @@ export const useGatewayForm = (otherGatewayNames: readonly string[]) => {
         reviewHint,
         chosenPlaces,
         serverCount,
+        heldQuantities,
     };
 };

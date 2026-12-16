@@ -67,7 +67,7 @@ export const GatewayCard = ({ gateway }: Props) => {
                             <GatewayActionsMenu onEdit={() => setEditDrawerOpen(true)} />
                         </div>
                     )}
-                    {renderEditDrawer && <GatewayEditDrawer {...editDrawerProps} />}
+                    {renderEditDrawer && <GatewayEditDrawer gateway={gateway} {...editDrawerProps} />}
                 </div>
 
                 {logicalServerPairs.length > 0 && (

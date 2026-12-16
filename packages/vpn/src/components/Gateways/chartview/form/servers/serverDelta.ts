@@ -1,4 +1,6 @@
 import { getTotalAdded } from '../../../../../functions/gatewayHelpers';
+import type { Gateway, GatewayLocation } from '../../../../../types/Gateway';
+import { groupLiveLogicalsByLocation } from './logicalLocations';
 
 type Quantities = Record<string, number>;
 
@@ -23,3 +25,17 @@ export const serverDelta = (picked: Quantities = {}, held: Quantities = {}): Ser
 
     return { added, removed, addedTotal, removedTotal, net: addedTotal - removedTotal };
 };
+
+export const getRemovedLogicalIds = (
+    gateway: Gateway,
+    removed: Quantities,
+    locations: readonly GatewayLocation[]
+): string[] =>
+    Object.entries(groupLiveLogicalsByLocation(gateway, locations)).flatMap(([locationId, logicals]) =>
+        [
+            ...logicals.filter((logical) => !logical.Servers?.length),
+            ...logicals.filter((logical) => logical.Servers?.length),
+        ]
+            .slice(0, removed[locationId] ?? 0)
+            .map(({ ID }) => ID)
+    );

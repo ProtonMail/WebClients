@@ -9,7 +9,7 @@ import type { ModalStateProps } from '@proton/components/components/modalTwo/use
 import { SideDrawer } from '@proton/components/components/sideDrawer/SideDrawer';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
-import type { GatewayDto } from '../../../../types/Gateway';
+import type { Gateway, GatewayDto } from '../../../../types/Gateway';
 import { GatewayCountrySelection } from '../../GatewayCountrySelection';
 import { useGatewaysChartViewContext } from '../GatewaysChartViewContext';
 import { GatewayFormSection } from './GatewayFormSection';
@@ -25,10 +25,11 @@ type GatewayFormSectionName = 'servers' | 'users';
 
 interface Props extends ModalStateProps {
     otherGatewayNames: readonly string[];
+    gateway?: Gateway;
     onSubmit: (model: GatewayDto) => Promise<boolean>;
 }
 
-export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }: Props) => {
+export const GatewayFormDrawer = ({ otherGatewayNames, gateway, onSubmit, ...modalProps }: Props) => {
     const { locations, ownedCount, usedCount, users, groups, countryOptions } = useGatewaysChartViewContext();
     const {
         model,
@@ -41,7 +42,9 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
         reviewHint,
         chosenPlaces,
         serverCount,
-    } = useGatewayForm(otherGatewayNames);
+        heldQuantities,
+    } = useGatewayForm(otherGatewayNames, gateway);
+    const isEditing = gateway !== undefined;
 
     const [openSection, setOpenSection] = useState<GatewayFormSectionName | undefined>('servers');
     const toggleSection = (section: GatewayFormSectionName) =>
@@ -51,11 +54,11 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
 
     const submit = async () => {
         setSubmitting(true);
-        const created = await onSubmit(model).catch(() => false);
+        const saved = await onSubmit(model).catch(() => false);
         setSubmitting(false);
         setReviewing(false);
 
-        if (created) {
+        if (saved) {
             modalProps.onClose();
         }
     };
@@ -66,7 +69,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
                 <ReviewGatewayModal
                     open
                     onClose={() => setReviewing(false)}
-                    isEditing={false}
+                    isEditing={isEditing}
                     name={model.name ?? ''}
                     servers={chosenPlaces}
                     serverCount={serverCount}
@@ -79,7 +82,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
             <SideDrawer {...modalProps} fullHeight size="large">
                 <SideDrawer.Header
                     className="gateway-form-drawer-header px-6 py-5 border-bottom border-weak"
-                    title={c('Title').t`Create gateway`}
+                    title={isEditing ? c('Title').t`Edit gateway` : c('Title').t`Create gateway`}
                 />
                 <SideDrawer.Content className="p-4">
                     <div className="flex flex-column flex-nowrap gap-4">
@@ -87,7 +90,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
                             <InputFieldStacked classname="bg-norm">
                                 <InputFieldTwo
                                     unstyled
-                                    data-focus-trap-fallback={true}
+                                    data-focus-trap-fallback={isEditing ? undefined : true}
                                     inputClassName="rounded-none"
                                     assistContainerClassName="assist-container--no-min-height m-0"
                                     label={c('Label').t`Gateway name`}
@@ -116,6 +119,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
                                         usedCount={usedCount}
                                         addedCount={addedCount}
                                         isDrawer
+                                        heldQuantities={heldQuantities}
                                         deletedDedicatedIPs={deletedDedicatedIPs}
                                         countryOptions={countryOptions}
                                         model={model}
@@ -149,7 +153,7 @@ export const GatewayFormDrawer = ({ otherGatewayNames, onSubmit, ...modalProps }
                         {c('Action').t`Cancel`}
                     </Button>
                     <Button color="norm" disabled={!canReview} onClick={() => setReviewing(true)} title={reviewHint}>
-                        {c('Action').t`Review & create`}
+                        {isEditing ? c('Action').t`Review changes` : c('Action').t`Review & create`}
                     </Button>
                 </SideDrawer.Footer>
             </SideDrawer>
