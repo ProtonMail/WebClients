@@ -43,7 +43,7 @@ const ComposerAssistantB2CUpsellModal = ({ modalProps }: Props) => {
     })();
 
     const description = scribeToLumo
-        ? c('Description').t`For unlimited access to the writing assistant and more, upgrade to ${LUMO_SHORT_APP_NAME}.`
+        ? c('Description').t`To use the writing assistant and more, upgrade to ${LUMO_SHORT_APP_NAME}.`
         : c('Description').t`For unlimited access to the writing assistant and more, upgrade to ${BRAND_NAME} Duo.`;
 
     return (

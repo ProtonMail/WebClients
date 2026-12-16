@@ -69,9 +69,7 @@ describe('ComposerAssistantB2CUpsellModal', () => {
 
         it('offers an upgrade to Lumo', () => {
             renderModal({ scribeToLumo: true });
-            expect(
-                screen.getByText('For unlimited access to the writing assistant and more, upgrade to Lumo.')
-            ).toBeInTheDocument();
+            expect(screen.getByText('To use the writing assistant and more, upgrade to Lumo.')).toBeInTheDocument();
         });
     });
 

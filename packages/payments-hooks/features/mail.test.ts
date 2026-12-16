@@ -2,10 +2,7 @@ import { IcMagicWand } from '@proton/icons/icons/IcMagicWand';
 import { PLANS } from '@proton/payments/core/constants';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 
-import type { PlanCardFeature } from './interface';
 import { getMailFeatures } from './mail';
-
-type ScribeColumn = keyof PlanCardFeature['plans'];
 
 const mockIsEnabled = vi.fn();
 vi.mock('@proton/unleash/standaloneClient', () => ({
@@ -28,25 +25,22 @@ const scribeDefinition = {
     included: true,
 };
 
-const expandedColumns: ScribeColumn[] = [PLANS.BUNDLE_BIZ_2025, PLANS.LUMO, PLANS.LUMO_BUSINESS, PLANS.VISIONARY];
-const limitedColumns: ScribeColumn[] = [PLANS.FREE, PLANS.MAIL, PLANS.DUO, PLANS.FAMILY, PLANS.BUNDLE_PRO_2024];
+const writingAssistantDefinition = {
+    ...scribeDefinition,
+    text: 'Lumo writing assistant',
+};
 
 describe('getMailFeatures — scribe row', () => {
     describe('ScribeToLumo ON', () => {
-        it('shows the writing assistant on every plan column', () => {
-            const missingColumns = Object.entries(getScribePlans(true))
-                .filter(([, definition]) => !definition)
-                .map(([plan]) => plan);
+        it('shows the writing assistant only on plans with full access', () => {
+            const includedColumns = Object.entries(getScribePlans(true)).filter(([, definition]) => definition);
 
-            expect(missingColumns).toEqual([]);
-        });
-
-        it.each(expandedColumns)('gives %s expanded access', (plan) => {
-            expect(getScribePlans(true)[plan]?.text).toBe('Lumo writing assistant with expanded access');
-        });
-
-        it.each(limitedColumns)('gives %s limited access', (plan) => {
-            expect(getScribePlans(true)[plan]?.text).toBe('Lumo writing assistant with limited access');
+            expect(Object.fromEntries(includedColumns)).toEqual({
+                [PLANS.BUNDLE_BIZ_2025]: writingAssistantDefinition,
+                [PLANS.VISIONARY]: writingAssistantDefinition,
+                [PLANS.LUMO]: writingAssistantDefinition,
+                [PLANS.LUMO_BUSINESS]: writingAssistantDefinition,
+            });
         });
     });
 

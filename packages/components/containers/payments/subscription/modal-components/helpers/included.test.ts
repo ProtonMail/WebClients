@@ -30,6 +30,26 @@ describe('getWhatsIncluded', () => {
     });
 });
 
+describe('getWhatsIncluded writing assistant for Family and Duo', () => {
+    const getTexts = (plan: PLANS, scribeToLumo: boolean) => {
+        return getWhatsIncluded({
+            planIDs: { [plan]: 1 },
+            plansMap: getTestPlansMap('USD'),
+            freePlan: FREE_PLAN,
+            scribeToLumo,
+            lumoPlans2026: false,
+        }).map((item) => item.text);
+    };
+
+    it.each([PLANS.FAMILY, PLANS.DUO])('leaves the writing assistant out of %s with ScribeToLumo on', (plan) => {
+        expect(getTexts(plan, true).filter((text) => text.includes('writing assistant'))).toEqual([]);
+    });
+
+    it.each([PLANS.FAMILY, PLANS.DUO])('lists Proton Scribe for %s with ScribeToLumo off', (plan) => {
+        expect(getTexts(plan, false)).toContain('Proton Scribe writing assistant');
+    });
+});
+
 describe('getWhatsIncluded with LumoPlans2026', () => {
     const plansMap = getTestPlansMap('USD');
 

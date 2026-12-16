@@ -109,7 +109,7 @@ export const getPlanFeatures = (plan: PlanPlusBaseSpace, scribeToLumo: boolean) 
 
     const protonScribe: Feature = {
         icon: IcPenSparks,
-        text: getScribeWritingAssistantText(scribeToLumo),
+        text: getScribeWritingAssistantText(false),
     };
 
     const sharedCalendar: Feature = {
@@ -152,7 +152,7 @@ export const getPlanFeatures = (plan: PlanPlusBaseSpace, scribeToLumo: boolean) 
             sharedCalendar,
             advancedAccountProtection,
         ],
-        [PLANS.FAMILY]: [storage, users, appsAndFeatures, protonScribe],
+        [PLANS.FAMILY]: [storage, users, appsAndFeatures, ...(scribeToLumo ? [] : [protonScribe])],
         [PLANS.FREE]: [emailStorage, emailAddress],
         [PLANS.MAIL]: [emailStorage, emailAddress, customDomains, foldersLabelsFilters, darkWebMonitoring],
         [PLANS.MAIL_BUSINESS]: [storagePerUser, customDomains, sharedCalendar, cloudStorage, advancedAccountProtection],
