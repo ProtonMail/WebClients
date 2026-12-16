@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto'
 import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
-import { NormalModuleReplacementPlugin } from 'webpack'
 
 import { getIndexChunks } from '@proton/pack/webpack/entries'
 import { getReactResolve } from '@proton/pack/webpack/react'
@@ -28,15 +27,6 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   }
 
   config.plugins = config.plugins || []
-
-  // The lean bootstrap runs only on the Vite dev server (`page.tsx`'s `leanBootstrap`): webpack builds a stub in its
-  // place, so it never compiles the account packages, which ship TypeScript, and production builds leave it out
-  config.plugins.push(
-    new NormalModuleReplacementPlugin(
-      /[\\/]__components[\\/]LeanBootstrappedContainer$/,
-      path.resolve(__dirname, 'src/app/routes/(user)/__components/LeanBootstrappedContainer.webpack.tsx'),
-    ),
-  )
 
   const htmlPlugin = config.plugins.find((plugin): plugin is HtmlWebpackPlugin => {
     return plugin instanceof HtmlWebpackPlugin
@@ -121,6 +111,14 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   const jsLoader = config.module.rules.find((rule) => rule.test.toString().includes('tsx?'))
   // @ts-expect-error
   jsLoader.use.options.plugins.push(require('@babel/plugin-transform-private-methods').default)
+
+  // The account packages the lean bootstrap (`page.tsx`'s `leanBootstrap`) signs in with ship TypeScript, which the JS
+  // loader leaves out with the rest of node_modules: compile them with it too, the same loader in dev and production
+  config.module!.rules!.push({
+    test: (jsLoader as RuleSetRule).test,
+    include: /[\\/]node_modules[\\/]@protontech[\\/](account|fetch|web-utils)[\\/]/,
+    use: (jsLoader as RuleSetRule).use,
+  })
 
   // In dev, React Refresh's Babel plugin makes every component that calls hooks call `$RefreshSig$`, which only the
   // app's compilation defines: ReactRefreshWebpackPlugin leaves out child compilations. app.ejs requires

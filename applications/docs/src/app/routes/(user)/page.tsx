@@ -56,14 +56,15 @@ export default function UserApp() {
 
 /**
  * Whether the app signs in with the lean bootstrap (`__utils/leanBootstrap.ts`, on the account packages) instead of
- * `bootstrapApp`. For local development only, on the Vite dev server (`pnpm start:lite`; webpack builds a stub in its
- * place): to try it, change it to true by hand in your editor, and never commit it as true. It signs in and renders
- * /recents, without the account's chrome; v0 doesn't work on it.
+ * `bootstrapApp`. For local development only, on either dev server (`pnpm start` or `pnpm start:lite`): to try it,
+ * change it to true by hand in your editor, and never commit it as true. It signs in and renders /recents, without the
+ * account's chrome; v0 doesn't work on it.
  */
 const leanBootstrap = false
 
 /**
- * `__components/LeanBootstrappedContainer`, loaded only when leanBootstrap is true. Not with `lazy`: React holds back
+ * `__components/LeanBootstrappedContainer`, loaded only when leanBootstrap is true: production builds its chunk, but
+ * never loads it. Not with `lazy`: React holds back
  * revealing what suspended (about 300 ms), which would delay the lean bootstrap's start
  */
 function LeanBootstrappedContainerLoader() {
