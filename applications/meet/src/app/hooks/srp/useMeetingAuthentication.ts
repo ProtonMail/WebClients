@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
-import { requestAccessToken, requestHandshakeInfo } from '@proton/meet/api/meetSrpRequests';
+import { type AccessTokenTarget, requestAccessToken, requestHandshakeInfo } from '@proton/meet/api/meetSrpRequests';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 
 import { markAccessTokenError } from '../../utils/accessTokenError';
@@ -32,16 +32,19 @@ export const useMeetingAuthentication = () => {
         async ({
             meetingLinkName,
             encryptedDisplayName,
+            target,
             silence,
         }: {
             meetingLinkName: string;
             encryptedDisplayName: string;
+            target?: AccessTokenTarget;
             silence?: boolean | number[];
         }) => {
             try {
                 const { AccessToken, WebsocketUrl } = await requestAccessToken(api, {
                     meetingLinkName,
                     encryptedDisplayName,
+                    target,
                     silence,
                 });
 

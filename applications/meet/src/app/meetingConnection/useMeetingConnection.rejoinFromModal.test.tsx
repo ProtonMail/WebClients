@@ -8,7 +8,13 @@ import { DisconnectReason, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
-import { connectionReducer, roomJoined, setReconnectionFailed } from '@proton/meet/store/slices/connectionSlice';
+import { breakoutRoomsReducer } from '@proton/meet/store/slices/breakoutRoomsSlice';
+import {
+    connectionReducer,
+    roomJoined,
+    setJoinedRoom,
+    setReconnectionFailed,
+} from '@proton/meet/store/slices/connectionSlice';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
@@ -36,8 +42,10 @@ vi.mock('../hooks/srp/useMeetingAuthentication', () => ({ useMeetingAuthenticati
 
 const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
 let connectionState = connectionReducer.connection(undefined, roomJoined());
+let breakoutRoomsState = breakoutRoomsReducer.breakoutRooms(undefined, { type: 'init' });
 const mockDispatch = vi.fn((action: UnknownAction) => {
     connectionState = connectionReducer.connection(connectionState, action);
+    breakoutRoomsState = breakoutRoomsReducer.breakoutRooms(breakoutRoomsState, action);
 });
 const mockGetAccessDetails = vi.fn();
 const mockHandleMlsSetup = vi.fn();
@@ -128,6 +136,8 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
             instantMeetingRef,
             mlsSetupDone,
             isReconnecting: connection.isReconnecting,
+            isSwitchingRoomRef: connection.isSwitchingRoomRef,
+            switchRoom: connection.switchRoom,
             meetingLinkRef: { current: 'https://meet/link' },
             meetingLinkNameRef,
             triggerFullReconnectionRef,
@@ -153,6 +163,7 @@ beforeEach(() => {
     vi.clearAllMocks();
     room = createRoomThatEmitsOnDisconnect();
     connectionState = connectionReducer.connection(undefined, roomJoined());
+    breakoutRoomsState = breakoutRoomsReducer.breakoutRooms(undefined, { type: 'init' });
     (useRoomContext as unknown as Mock).mockReturnValue(room);
     (useHistory as unknown as Mock).mockReturnValue({ push: vi.fn() });
     (useMeetDispatch as unknown as Mock).mockReturnValue(mockDispatch);
@@ -161,6 +172,7 @@ beforeEach(() => {
         getState: () => ({
             deviceManagement,
             connection: connectionState,
+            breakoutRooms: breakoutRoomsState,
             meetSettings: { waitingRoomSetting: false },
             meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: 0 } } },
             currentMeeting: { meetingPassword: 'pw' },
@@ -253,5 +265,56 @@ describe.each(connectionOwnerFlag)('rejoining after an unexpected LiveKit discon
             mockHandleMlsSetup.mock.invocationCallOrder[2]
         );
         expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
+    });
+});
+
+describe.each(connectionOwnerFlag)('switching rooms, $flag', ({ enabledFlags }) => {
+    const BREAKOUT_ROOM = 'meeting-abc-ABC123';
+
+    beforeEach(() => {
+        flags.enabled = new Set(enabledFlags);
+    });
+
+    it('keeps the meeting through the disconnect the switch causes, and leaves meet-core once', async () => {
+        const { result } = renderConnectionWithRoomEventHandlers(vi.fn().mockResolvedValue(undefined));
+
+        await act(() => result.current.switchRoom(BREAKOUT_ROOM));
+
+        expect(room.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+        expect(mockHandleMlsSetup).toHaveBeenCalledWith(
+            BREAKOUT_ROOM,
+            'tok',
+            'pw',
+            false,
+            'actionable',
+            expect.any(Function)
+        );
+        expect(breakoutRoomsState.currentRoomName).toBe(BREAKOUT_ROOM);
+    });
+
+    it('goes back to the main room when the server deletes the breakout room', async () => {
+        const { result } = renderConnectionWithRoomEventHandlers(vi.fn().mockResolvedValue(undefined));
+        await act(() => result.current.switchRoom(BREAKOUT_ROOM));
+
+        await act(async () => {
+            room.emitDisconnected(DisconnectReason.ROOM_DELETED);
+            await vi.waitFor(() => expect(breakoutRoomsState.currentRoomName).toBeNull());
+        });
+
+        expect(mockGetAccessDetails).toHaveBeenLastCalledWith(
+            expect.objectContaining({ target: { returnToMain: true } })
+        );
+        expect(mockHandleMlsSetup).toHaveBeenLastCalledWith(
+            'meeting-abc',
+            'tok',
+            'pw',
+            false,
+            'actionable',
+            expect.any(Function)
+        );
+        expect((useHistory as unknown as Mock)().push).not.toHaveBeenCalled();
+        expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
     });
 });

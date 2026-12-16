@@ -9,6 +9,7 @@ import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import type { MeetState } from '@proton/meet/store/rootReducer';
+import { breakoutRoomsReducer } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import {
@@ -148,6 +149,8 @@ vi.mock('../../hooks/protonMeetContainer/useMlsSession', () => ({
     useMlsSession: () => ({ mlsSetupDone: { current: true }, handleMlsSetup: vi.fn() }),
 }));
 vi.mock('../../meetingConnection/useMeetingConnection', () => ({ useMeetingConnection: vi.fn() }));
+vi.mock('../../hooks/breakoutRooms/useBreakoutRoomsFeed', () => ({ useBreakoutRoomsFeed: () => {} }));
+vi.mock('../../hooks/breakoutRooms/useBreakoutRoomsController', () => ({ useBreakoutRoomsController: () => {} }));
 vi.mock('../../hooks/protonMeetContainer/useJoinFlow', () => ({
     useJoinFlow: () => ({ joinMeeting: vi.fn(), joinInstantMeeting: vi.fn(), waitingRoomProviderProps: {} }),
 }));
@@ -194,13 +197,16 @@ const setState = (participants: object, user?: object) => {
         uiState: { joinError: null },
         meetingInfoModel: { value: { meetingName: 'Design Weekly' } },
         deviceManagement: deviceManagementReducer.deviceManagement(undefined, { type: 'init' }),
+        breakoutRooms: breakoutRoomsReducer.breakoutRooms(undefined, { type: 'init' }),
     };
 };
 
 const stubMeetingConnection = () => ({
     isReconnecting: () => false,
+    isSwitchingRoomRef: { current: false },
     websocketUrlRef: { current: '' },
     performFullReconnection: vi.fn(),
+    switchRoom: vi.fn(),
     cancelReconnection: vi.fn(),
     connectWithMls: vi.fn(),
     leave: null,

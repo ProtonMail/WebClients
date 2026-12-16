@@ -132,6 +132,7 @@ export type RecordingTelemetryOutcome = 'ready' | 'empty' | 'failed' | 'start_fa
 export type RecordingStopReason =
     | 'user'
     | 'leave'
+    | 'room_switch'
     | 'end_meeting'
     | 'meeting_expired'
     | 'unmounted'

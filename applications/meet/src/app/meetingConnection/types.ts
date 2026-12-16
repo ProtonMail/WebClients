@@ -1,5 +1,7 @@
 import type { DisconnectReason } from 'livekit-client';
 
+import type { AccessTokenTarget } from '@proton/meet/api/meetSrpRequests';
+
 import type { MlsErrorNotifications } from '../hooks/protonMeetContainer/useMlsSession';
 import type { UseLiveKitConnectionResult } from '../hooks/useLiveKitConnection';
 import type { RejoinOutcome } from './rejoinAttempts';
@@ -14,6 +16,7 @@ export interface ConnectWithMlsParams {
     meetingPassword: string;
     displayName: string;
     timeoutMs: number;
+    target?: AccessTokenTarget;
     queryParticipantsCount?: boolean;
     desiredCameraState?: boolean;
     desiredMicrophoneState?: boolean;
@@ -44,6 +47,15 @@ export interface ConnectWithMlsResult {
     websocketUrl: string;
     participantCountPromise: Promise<number | undefined>;
 }
+
+export type SwitchRoom = (targetRoomName: string | null, options?: { afterRemoval?: boolean }) => Promise<void>;
+
+export type RequestAccessDetails = (request: {
+    meetingLinkName: string;
+    displayName: string;
+    target?: AccessTokenTarget;
+    silence?: boolean | number[];
+}) => Promise<MeetingAccessDetails>;
 
 export type RejoinStatus = RejoinOutcome['status'] | 'skipped';
 

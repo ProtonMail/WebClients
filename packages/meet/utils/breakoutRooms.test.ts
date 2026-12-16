@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { ApiError } from '@proton/shared/lib/fetch/ApiError';
+
 import type { BreakoutMetadata, BreakoutSession } from './breakoutRooms';
 import {
     decryptBreakoutMetadata,
@@ -413,5 +415,21 @@ describe('reportBreakoutError', () => {
 
         expect(reportMeetError).toHaveBeenCalledTimes(1);
         expect(reportMeetError).toHaveBeenCalledWith('Breakout session could not be fetched', { context: { error } });
+    });
+
+    it('reports an API error without its request, which holds the meeting link name and the body', () => {
+        const reportMeetError = vi.fn();
+        const error = new ApiError('Unprocessable', 422, 'StatusCodeError');
+        Object.assign(error, {
+            data: { Code: 2001, Error: 'Invalid' },
+            config: { url: 'meet/v1/meetings/links/ABCDEFGHJK/breakouts', data: { Participants: ['uuid'] } },
+        });
+
+        reportBreakoutError(reportMeetError, 'Breakout rooms could not be opened')(error);
+
+        const reported = reportMeetError.mock.calls[0][1].context.error;
+        expect(reported).toMatchObject({ status: 422, data: { Code: 2001, Error: 'Invalid' } });
+        expect(JSON.stringify(reported)).not.toContain('ABCDEFGHJK');
+        expect(JSON.stringify(reported)).not.toContain('uuid');
     });
 });

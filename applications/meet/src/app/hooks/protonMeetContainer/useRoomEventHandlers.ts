@@ -10,6 +10,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { requestMeetingInfo } from '@proton/meet/api/meetSrpRequests';
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
+import { breakoutRoomLeft, selectCurrentBreakoutRoomName } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { resetChatAndReactions } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { setIsReconnecting, setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
 import {
@@ -37,6 +38,8 @@ import {
     isLiveKitReconnecting,
     shouldRejoinAfterDisconnect,
 } from '../../meetingConnection/MeetingConnection';
+import { BREAKOUT_ROOM_LEAVING_REASONS } from '../../meetingConnection/breakoutRoomConnection';
+import type { SwitchRoom } from '../../meetingConnection/types';
 import { getMeetingExpiredHostModalType } from '../../meetingConnection/useConnectionReactions';
 import { sendMeetingLeft } from '../../telemetry/meetingLeft';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
@@ -59,6 +62,8 @@ interface UseRoomEventHandlersParams {
     instantMeetingRef: MutableRefObject<boolean>;
     mlsSetupDone: MutableRefObject<boolean>;
     isReconnecting: () => boolean;
+    isSwitchingRoomRef: MutableRefObject<boolean>;
+    switchRoom: SwitchRoom;
     meetingLinkRef: MutableRefObject<string | null>;
     meetingLinkNameRef: MutableRefObject<string>;
     triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
@@ -80,6 +85,8 @@ export const useRoomEventHandlers = ({
     instantMeetingRef,
     mlsSetupDone,
     isReconnecting,
+    isSwitchingRoomRef,
+    switchRoom,
     meetingLinkRef,
     meetingLinkNameRef,
     triggerFullReconnectionRef,
@@ -100,6 +107,11 @@ export const useRoomEventHandlers = ({
 
     const meetingEndedReasonRef = useRef<string | null>(null);
     const reconnectStallTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const clearMeetingEndedReason = useStableCallback(() => {
+        meetingEndedReasonRef.current = null;
+        dispatch(setMeetingEndedReason(null));
+    });
 
     const clearReconnectStallTimeout = () => {
         if (reconnectStallTimeoutRef.current) {
@@ -166,6 +178,20 @@ export const useRoomEventHandlers = ({
     );
 
     const handleDisconnected = useStableCallback((reason?: DisconnectReason) => {
+        if (isSwitchingRoomRef.current) {
+            return;
+        }
+
+        const breakoutRoomName = selectCurrentBreakoutRoomName(store.getState());
+        if (breakoutRoomName !== null && BREAKOUT_ROOM_LEAVING_REASONS.has(reason)) {
+            clearMeetingEndedReason();
+            // Started before breakoutRoomLeft, whose dispatch would otherwise let the breakout controller start its own
+            // return first, without the removal handling
+            void switchRoom(null, { afterRemoval: reason === DisconnectReason.PARTICIPANT_REMOVED });
+            dispatch(breakoutRoomLeft(breakoutRoomName));
+            return;
+        }
+
         if (shouldRejoinAfterDisconnect(reason)) {
             disallowHealthCheck();
             dispatch(setIsReconnecting(true));
@@ -262,8 +288,7 @@ export const useRoomEventHandlers = ({
             return;
         }
 
-        meetingEndedReasonRef.current = null;
-        dispatch(setMeetingEndedReason(null));
+        clearMeetingEndedReason();
 
         room.on(RoomEvent.ConnectionStateChanged, handleConnectionStateChanged);
         room.on(RoomEvent.DataReceived, handleDataReceived);
@@ -285,6 +310,7 @@ export const useRoomEventHandlers = ({
         room,
         dispatch,
         connectionPath,
+        clearMeetingEndedReason,
         handleConnectionStateChanged,
         handleDataReceived,
         handleDisconnected,

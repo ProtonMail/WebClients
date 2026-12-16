@@ -50,6 +50,7 @@ interface MeetContainerProps {
     instantMeeting: boolean;
     assignHost: (participantUuid: string) => Promise<void>;
     getKeychainIndexInformation: () => (number | undefined)[];
+    getDecryptionKey: () => CryptoKey | null;
     liveKitConnectionState: ConnectionState | null;
     onSimulateReconnection: () => void;
     websocketUrl: string | null;
@@ -69,6 +70,7 @@ export const MeetContainer = ({
     instantMeeting,
     assignHost,
     getKeychainIndexInformation,
+    getDecryptionKey,
     liveKitConnectionState,
     onSimulateReconnection,
     websocketUrl,
@@ -170,6 +172,7 @@ export const MeetContainer = ({
             handleMeetingLockToggle,
             assignHost,
             getKeychainIndexInformation,
+            getDecryptionKey,
             isConnectionLost,
         }),
         [
@@ -181,6 +184,7 @@ export const MeetContainer = ({
             handleMeetingLockToggle,
             assignHost,
             getKeychainIndexInformation,
+            getDecryptionKey,
             isConnectionLost,
         ]
     );

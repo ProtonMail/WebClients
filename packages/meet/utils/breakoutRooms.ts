@@ -1,5 +1,6 @@
 import { getApiError, getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { HTTP_STATUS_CODE, SECOND } from '@proton/shared/lib/constants';
+import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiError';
 import { MEETING_LINK_ID_LENGTH } from '@proton/shared/lib/meet/parseMeetingLink';
 
 import type { ReportMeetError } from '../hooks/useMeetErrorReporting';
@@ -299,10 +300,13 @@ export const getDesiredRoomName = ({
 export const pickReturnAtMs = (returnBySeconds: number, random = Math.random) =>
     (returnBySeconds - RETURN_WINDOW_SECONDS * random()) * SECOND;
 
+// An API error keeps only its status and response: its request config holds the meeting link name and the body
+export const toReportableError = (error: unknown) => (error instanceof ApiError ? serializeApiErrorData(error) : error);
+
 // Reports what a caller swallows, except connection issues and rate limits, which say nothing about breakout rooms
 export const reportBreakoutError = (reportMeetError: ReportMeetError, label: string) => (error: unknown) => {
     if (!getIsConnectionIssue(error) && getApiError(error).status !== HTTP_STATUS_CODE.TOO_MANY_REQUESTS) {
-        reportMeetError(label, { context: { error } });
+        reportMeetError(label, { context: { error: toReportableError(error) } });
     }
 };
 

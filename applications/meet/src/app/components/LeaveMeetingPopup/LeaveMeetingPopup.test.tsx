@@ -102,6 +102,7 @@ const renderOpenPopup = ({
         handleMeetingLockToggle: vi.fn(),
         assignHost: vi.fn(),
         getKeychainIndexInformation: vi.fn(),
+        getDecryptionKey: vi.fn(),
         isConnectionLost,
     };
 

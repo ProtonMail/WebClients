@@ -6,8 +6,17 @@ import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 import { useApi } from '@proton/app-context/useApi';
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
+    breakoutRoomLeft,
+    breakoutSwitchFinished,
+    breakoutSwitchStarted,
+    currentBreakoutRoomChanged,
+    selectCurrentBreakoutRoomName,
+} from '@proton/meet/store/slices/breakoutRoomsSlice';
+import { resetChatAndReactions } from '@proton/meet/store/slices/chatAndReactionsSlice';
+import {
     setIsReconnecting,
     roomJoined,
+    setJoinedRoom,
     setMlsRetrying,
     setPrejoinParticipantCount,
     setReconnectionFailed,
@@ -29,6 +38,8 @@ import type {
     RejoinOutcomeDimension,
 } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { UpsellModalTypes } from '@proton/meet/types/types';
+import { toReportableError } from '@proton/meet/utils/breakoutRooms';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { sanitizeMessage } from '@proton/sanitize/purify';
@@ -57,7 +68,14 @@ import {
     leaveMeetingOrRestart,
 } from '../wasm/meetCoreStallRecovery';
 import { MeetingConnection } from './MeetingConnection';
-import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
+import {
+    canStayAfterBreakoutRoomRefusal,
+    fetchBreakoutRoomMovedTo,
+    getAccessTokenTarget,
+    getSilencedAccessTokenErrors,
+    isRemovedFromMeeting,
+} from './breakoutRoomConnection';
+import { type RejoinOutcome, isRetryableJoinError, runRejoinAttempts } from './rejoinAttempts';
 import {
     AUTOMATIC_REJOIN_RUN_LIMIT,
     AUTOMATIC_REJOIN_RUN_WINDOW_MS,
@@ -70,7 +88,10 @@ import type {
     ConnectionInfo,
     ConnectionRun,
     LeaveOptions,
+    MeetingAccessDetails,
     RejoinStatus,
+    RequestAccessDetails,
+    SwitchRoom,
 } from './types';
 import { useConnectionReactions } from './useConnectionReactions';
 
@@ -104,8 +125,10 @@ type PerformFullReconnection = (reason: RejoinReasonInfo, options?: { manual?: b
 
 export interface UseMeetingConnectionResult {
     isReconnecting: () => boolean;
+    isSwitchingRoomRef: MutableRefObject<boolean>;
     websocketUrlRef: MutableRefObject<string | null>;
     performFullReconnection: PerformFullReconnection;
+    switchRoom: SwitchRoom;
     cancelReconnection: () => void;
     connectWithMls: (params: ConnectWithMlsParams) => Promise<ConnectWithMlsResult>;
     leave: ((options: LeaveOptions) => Promise<void>) | null;
@@ -152,12 +175,29 @@ export const useMeetingConnection = ({
     const api = useApi();
 
     const rejoinControllerRef = useRef<AbortController | null>(null);
+    const isSwitchingRoomRef = useRef(false);
+    const isAwayFromMainRoomRef = useRef(false);
     const websocketUrlRef = useRef<string | null>(null);
     const automaticRunStartTimesMsRef = useRef<readonly number[]>([]);
     const initialCameraState = useMeetSelector(selectInitialCameraState);
     const initialAudioState = useMeetSelector(selectInitialAudioState);
 
     useEffect(() => () => rejoinControllerRef.current?.abort(), []);
+
+    const setCurrentRoomName = useStableCallback((roomName: string | null) => {
+        if (selectCurrentBreakoutRoomName(store.getState()) !== roomName) {
+            dispatch(currentBreakoutRoomChanged(roomName));
+        }
+    });
+
+    const requestAccessDetails = useStableCallback<RequestAccessDetails>(
+        async ({ displayName: nameToEncrypt, ...request }) => {
+            const encryptedDisplayName = decryptionKeyRef.current
+                ? await encryptDisplayNameWithKey(decryptionKeyRef.current, sanitizeMessage(nameToEncrypt))
+                : '';
+            return getAccessDetails({ ...request, encryptedDisplayName });
+        }
+    );
 
     // Shared connect sequence used by both the initial join (useJoinFlow) and reconnection.
     const connectWithMls = useStableCallback(
@@ -167,6 +207,7 @@ export const useMeetingConnection = ({
                 meetingPassword: password,
                 displayName: displayNameArg,
                 timeoutMs,
+                target,
                 queryParticipantsCount = false,
                 desiredCameraState,
                 desiredMicrophoneState,
@@ -179,21 +220,17 @@ export const useMeetingConnection = ({
             }: ConnectWithMlsParams,
             run: ConnectionRun
         ): Promise<ConnectWithMlsResult> => {
-            const fetchAccessDetails = async () => {
-                const sanitizedDisplayName = sanitizeMessage(displayNameArg);
-                const encryptedDisplayName = decryptionKeyRef.current
-                    ? await encryptDisplayNameWithKey(decryptionKeyRef.current, sanitizedDisplayName)
-                    : '';
-
-                return getAccessDetails({
-                    meetingLinkName,
-                    encryptedDisplayName,
-                    silence: silencedAccessTokenErrors,
-                });
-            };
+            const roomName = target?.breakoutRoomName ?? null;
 
             const t0 = performance.now();
-            const { websocketUrl, accessToken } = accessDetails ?? (await fetchAccessDetails());
+            const { websocketUrl, accessToken } =
+                accessDetails ??
+                (await requestAccessDetails({
+                    meetingLinkName,
+                    displayName: displayNameArg,
+                    target,
+                    silence: silencedAccessTokenErrors,
+                }));
             const tokenFetchMs = Math.round(performance.now() - t0);
             signal?.throwIfAborted();
 
@@ -202,6 +239,10 @@ export const useMeetingConnection = ({
             }
             websocketUrlRef.current = websocketUrl;
             accessTokenRef.current = accessToken;
+            if (roomName !== null) {
+                isAwayFromMainRoomRef.current = true;
+            }
+            setCurrentRoomName(roomName);
 
             let participantCountPromise: Promise<number | undefined>;
             if (queryParticipantsCount) {
@@ -219,7 +260,7 @@ export const useMeetingConnection = ({
             const t1 = performance.now();
             const setupMls = () =>
                 handleMlsSetup(
-                    meetingLinkName,
+                    roomName ?? meetingLinkName,
                     accessToken,
                     password,
                     isWaitingRoom,
@@ -306,6 +347,10 @@ export const useMeetingConnection = ({
                 void room.disconnect();
                 signal.throwIfAborted();
             }
+            // Only a main room reached ends the stay away: a return whose connect failed asks for ReturnToMain again
+            if (roomName === null) {
+                isAwayFromMainRoomRef.current = false;
+            }
 
             run.startHealthCheck();
 
@@ -352,17 +397,176 @@ export const useMeetingConnection = ({
                   cleanupMlsState: stableCleanupMlsState,
                   onMeetingLeft,
                   getDisplayName,
+                  requestAccessDetails,
+                  setCurrentRoomName,
                   meetingLinkNameRef,
+                  decryptionKeyRef,
                   mlsSetupDone,
                   accessTokenRef,
                   websocketUrlRef,
                   instantMeetingRef,
                   joinedRoomLoggedRef,
+                  isAwayFromMainRoomRef,
               })
             : null
     );
 
     useEffect(() => connection?.attach(), [connection]);
+
+    const endRun = () => {
+        rejoinControllerRef.current = null;
+        isSwitchingRoomRef.current = false;
+    };
+
+    const leaveRoomAndMeetCore = async (signal: AbortSignal) => {
+        // Snapshot before room.disconnect() — the Disconnected handler clears this ref synchronously
+        const wasMlsActive = mlsSetupDone.current;
+
+        // An attempt that failed after its connect started the health check must not leave it polling the left core
+        disallowHealthCheck();
+        try {
+            await room.disconnect();
+        } catch {
+            // best effort
+        }
+        signal.throwIfAborted();
+
+        // Always await leaveMeeting when MLS was active. We do this here (not in the disconnect
+        // handler) so it is properly awaited before a rejoin calls joinMeeting.
+        if (wasMlsActive) {
+            try {
+                await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
+            } catch {
+                // best effort
+            }
+            signal.throwIfAborted();
+            mlsSetupDone.current = false;
+        }
+
+        cleanupMlsState();
+    };
+
+    // Read again, as only the host's own client learns that the waiting room was turned on or off in the call
+    const getWaitingRoomFlags = async (meetingLinkName: string, roomName: string | null, signal: AbortSignal) => {
+        if (roomName !== null) {
+            return { waitingRoom: false, canManage: false };
+        }
+        try {
+            const { meetingInfo } = await dispatch(
+                refreshMeetingInfoThunk({
+                    meetingLinkName,
+                    meetingPassword,
+                    silence: [API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, API_CUSTOM_ERROR_CODES.NOT_FOUND],
+                })
+            );
+            signal.throwIfAborted();
+            dispatch(hydrateMeetingPolicies(meetingInfo));
+            return { waitingRoom: !!meetingInfo.WaitingRoom, canManage: !!meetingInfo.ManageWaitingRoom };
+        } catch (error) {
+            if (signal.aborted || getIsConnectionIssue(error)) {
+                throw error;
+            }
+            // The store, not this render, as an earlier attempt of the run may have updated it
+            const state = store.getState();
+            return { waitingRoom: selectWaitingRoomSetting(state), canManage: selectCanManageWaitingRoom(state) };
+        }
+    };
+
+    const connectToRoom = ({
+        meetingLinkName,
+        roomName,
+        isWaitingRoom,
+        accessDetails,
+        signal,
+        afterRemoval = false,
+    }: {
+        meetingLinkName: string;
+        roomName: string | null;
+        isWaitingRoom: boolean;
+        accessDetails?: MeetingAccessDetails;
+        signal: AbortSignal;
+        afterRemoval?: boolean;
+    }) => {
+        const state = store.getState();
+        return connectWithMlsInLegacyRun({
+            meetingLinkName,
+            meetingPassword,
+            displayName,
+            timeoutMs: 20 * SECOND,
+            target: getAccessTokenTarget(roomName, isAwayFromMainRoomRef.current),
+            desiredCameraState: selectUserCameraIntent(state) ?? selectInitialCameraState(state),
+            desiredMicrophoneState: selectUserMicrophoneIntent(state) ?? selectInitialAudioState(state),
+            resetParticipantsBeforeFetch: true,
+            isWaitingRoom,
+            accessDetails,
+            signal,
+            notifyMlsErrors: 'actionable',
+            silencedAccessTokenErrors: getSilencedAccessTokenErrors(roomName, afterRemoval),
+        });
+    };
+
+    // Shared by the room switch and the rejoin, so both give up a breakout room the same way
+    const enterRoomOrMainRoom = async (
+        roomName: string | null,
+        enterRoom: (roomName: string | null) => Promise<void>,
+        signal: AbortSignal
+    ) => {
+        try {
+            await enterRoom(roomName);
+        } catch (error) {
+            if (signal.aborted || roomName === null || isRetryableJoinError(error)) {
+                throw error;
+            }
+            reportMeetError('Breakout room could not be joined, returning to the main room', {
+                level: 'warning',
+                context: { error: toReportableError(error) },
+            });
+            setCurrentRoomName(null);
+            dispatch(breakoutRoomLeft(roomName));
+            await enterRoom(null);
+        }
+    };
+
+    const failRun = async (
+        error: unknown,
+        signal: AbortSignal,
+        { removedFromMeeting = false } = {}
+    ): Promise<'failed' | 'meeting_ended' | 'cancelled'> => {
+        // Best-effort MLS leave in case handleMlsSetup succeeded but a later step failed
+        if (mlsSetupDone.current) {
+            try {
+                await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
+            } catch {
+                // best effort
+            }
+            if (signal.aborted) {
+                return 'cancelled';
+            }
+        }
+        disallowHealthCheck();
+        cleanupMlsState();
+
+        dispatch(setIsReconnecting(false));
+        endRun();
+        // Clear stored credentials so the next attempt (manual rejoin) fetches fresh ones
+        accessTokenRef.current = null;
+        websocketUrlRef.current = null;
+        if (removedFromMeeting) {
+            meetingLinkNameRef.current = '';
+            sendMeetingLeft('removed');
+            showMeetingEnded(UpsellModalTypes.RemovedFromMeeting);
+            return 'meeting_ended';
+        }
+        if (classifyMeetingError(error) === MeetingErrorKind.MeetingGone) {
+            meetingLinkNameRef.current = '';
+            sendMeetingLeft('meeting_ended');
+            showMeetingEnded();
+            return 'meeting_ended';
+        }
+        trackConnectionState('connection_lost');
+        dispatch(setReconnectionFailed(true));
+        return 'failed';
+    };
 
     const performFullReconnection = useStableCallback<PerformFullReconnection>(async (reason, { manual } = {}) => {
         if (rejoinControllerRef.current || !meetingLinkNameRef.current) {
@@ -447,84 +651,25 @@ export const useMeetingConnection = ({
 
         const meetingLinkName = meetingLinkNameRef.current;
 
-        const leaveRoomAndMeetCore = async () => {
-            // Snapshot before room.disconnect() — the Disconnected handler clears this ref synchronously
-            const wasMlsActive = mlsSetupDone.current;
-
-            try {
-                await room.disconnect();
-            } catch {
-                // best effort
-            }
-            signal.throwIfAborted();
-
-            // Always await leaveMeeting when MLS was active. We do this here (not in the disconnect
-            // handler) so it is properly awaited before a rejoin calls joinMeeting.
-            if (wasMlsActive) {
-                try {
-                    await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
-                } catch {
-                    // best effort
-                }
-                signal.throwIfAborted();
-                mlsSetupDone.current = false;
-            }
-
-            cleanupMlsState();
-        };
-
-        // Read again, as only the host's own client learns that the waiting room was turned on or off in the call
-        const getWaitingRoomFlags = async () => {
-            try {
-                const { meetingInfo } = await dispatch(
-                    refreshMeetingInfoThunk({
-                        meetingLinkName,
-                        meetingPassword,
-                        silence: [API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, API_CUSTOM_ERROR_CODES.NOT_FOUND],
-                    })
-                );
-                signal.throwIfAborted();
-                dispatch(hydrateMeetingPolicies(meetingInfo));
-                return { waitingRoom: !!meetingInfo.WaitingRoom, canManage: !!meetingInfo.ManageWaitingRoom };
-            } catch (error) {
-                if (signal.aborted || getIsConnectionIssue(error)) {
-                    throw error;
-                }
-                // The store, not this render, as an earlier attempt of the run may have updated it
-                const state = store.getState();
-                return { waitingRoom: selectWaitingRoomSetting(state), canManage: selectCanManageWaitingRoom(state) };
-            }
-        };
-
-        // The backend puts every new access token of an admitted participant in the waiting room, so meet-core
-        // refuses their rejoin: they go back to the prejoin, whose Join asks the host again
+        // The backend puts every new main room access token of an admitted participant in the waiting room, so
+        // meet-core refuses their rejoin: they go back to the prejoin, whose Join asks the host again. A ReturnToMain
+        // token keeps the admission.
         let mustAskForReadmission = false;
 
-        const rejoin = async () => {
-            await leaveRoomAndMeetCore();
-            const { waitingRoom, canManage } = await getWaitingRoomFlags();
-            if (waitingRoom && !canManage) {
+        const rejoinRoom = async (roomName: string | null) => {
+            await leaveRoomAndMeetCore(signal);
+            const { waitingRoom, canManage } = await getWaitingRoomFlags(meetingLinkName, roomName, signal);
+            if (waitingRoom && !canManage && !isAwayFromMainRoomRef.current) {
                 mustAskForReadmission = true;
                 return;
             }
-            const state = store.getState();
-            await connectWithMlsInLegacyRun({
-                meetingLinkName,
-                meetingPassword,
-                displayName,
-                timeoutMs: 20 * SECOND,
-                desiredCameraState: selectUserCameraIntent(state) ?? selectInitialCameraState(state),
-                desiredMicrophoneState: selectUserMicrophoneIntent(state) ?? selectInitialAudioState(state),
-                resetParticipantsBeforeFetch: true,
-                isWaitingRoom: waitingRoom && canManage,
-                signal,
-                notifyMlsErrors: 'actionable',
-                silencedAccessTokenErrors: [API_CUSTOM_ERROR_CODES.NOT_FOUND],
-            });
+            await connectToRoom({ meetingLinkName, roomName, isWaitingRoom: waitingRoom && canManage, signal });
         };
 
+        const rejoin = () => enterRoomOrMainRoom(selectCurrentBreakoutRoomName(store.getState()), rejoinRoom, signal);
+
         const failWithoutRejoining = async (): Promise<RejoinOutcome> => {
-            await leaveRoomAndMeetCore().catch(noop);
+            await leaveRoomAndMeetCore(signal).catch(noop);
             return signal.aborted
                 ? { status: 'cancelled', attempts: 0 }
                 : { status: 'failed', attempts: 0, error: undefined, reason: 'automatic_limit' };
@@ -547,47 +692,30 @@ export const useMeetingConnection = ({
                 trackCallJoined('legacy');
                 dispatch(roomJoined());
             }
+            // Ended first, so the breakout controller this dispatch wakes can start a switch held during the rejoin
+            endRun();
             dispatch(setIsReconnecting(false));
-            rejoinControllerRef.current = null;
             sendRejoinFinished(mustAskForReadmission ? 'readmission' : 'success', outcome.attempts);
         } else {
-            const isMeetingGone = classifyMeetingError(outcome.error) === MeetingErrorKind.MeetingGone;
             if (isOverAutomaticRunLimit) {
                 reportMeetError('Automatic rejoin limit reached', {
                     level: 'warning',
                     context: { runs: AUTOMATIC_REJOIN_RUN_LIMIT, windowMs: AUTOMATIC_REJOIN_RUN_WINDOW_MS },
                 });
-            } else if (!isMeetingGone) {
+            } else if (classifyMeetingError(outcome.error) !== MeetingErrorKind.MeetingGone) {
                 reportMeetError('Full reconnection failed', {
                     context: { error: outcome.error, attempts: outcome.attempts },
                 });
             }
 
-            // Best-effort MLS leave in case handleMlsSetup succeeded but a later step failed
-            if (mlsSetupDone.current) {
-                try {
-                    await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
-                } catch {
-                    // best effort
-                }
-                if (signal.aborted) {
-                    sendRejoinFinished('cancelled', outcome.attempts);
-                    return 'cancelled';
-                }
+            const failure = await failRun(outcome.error, signal);
+            if (failure === 'cancelled') {
+                sendRejoinFinished('cancelled', outcome.attempts);
+                return 'cancelled';
             }
-            disallowHealthCheck();
-            cleanupMlsState();
-
-            dispatch(setIsReconnecting(false));
-            rejoinControllerRef.current = null;
-            if (isMeetingGone) {
-                meetingLinkNameRef.current = '';
-                sendMeetingLeft('meeting_ended');
-                showMeetingEnded();
+            if (failure === 'meeting_ended') {
                 sendRejoinFinished('meeting_ended', outcome.attempts);
             } else {
-                trackConnectionState('connection_lost');
-                dispatch(setReconnectionFailed(true));
                 sendRejoinFinished('failed', outcome.attempts, {
                     failureReason: outcome.reason,
                     errorKind:
@@ -599,14 +727,109 @@ export const useMeetingConnection = ({
                               }),
                 });
             }
-            // Clear stored credentials so the next attempt (manual rejoin) fetches fresh ones
-            accessTokenRef.current = null;
-            websocketUrlRef.current = null;
         }
 
         await trackUserRejoin(outcome.status === 'joined', outcome.attempts);
 
         return outcome.status;
+    });
+
+    const switchRoom = useStableCallback<SwitchRoom>(async (targetRoomName, { afterRemoval = false } = {}) => {
+        const currentRoomName = selectCurrentBreakoutRoomName(store.getState());
+        if (targetRoomName === currentRoomName || rejoinControllerRef.current) {
+            return;
+        }
+
+        const controller = new AbortController();
+        const { signal } = controller;
+        rejoinControllerRef.current = controller;
+        isSwitchingRoomRef.current = true;
+        dispatch(breakoutSwitchStarted(targetRoomName));
+        disallowHealthCheck();
+        meetingLogger.info('Switching room', { toMainRoom: targetRoomName === null });
+
+        const meetingLinkName = meetingLinkNameRef.current;
+
+        const enterRoom = async (roomName: string | null, accessDetails?: MeetingAccessDetails) => {
+            await leaveRoomAndMeetCore(signal);
+            dispatch(resetChatAndReactions());
+            const { waitingRoom, canManage } = await getWaitingRoomFlags(meetingLinkName, roomName, signal);
+            await connectToRoom({
+                meetingLinkName,
+                roomName,
+                isWaitingRoom: waitingRoom && canManage,
+                accessDetails,
+                signal,
+                afterRemoval,
+            });
+        };
+
+        try {
+            const movedToRoomName = afterRemoval
+                ? await fetchBreakoutRoomMovedTo(
+                      store,
+                      { meetingLinkName, decryptionKey: decryptionKeyRef.current, reportMeetError },
+                      currentRoomName
+                  )
+                : null;
+            signal.throwIfAborted();
+            // Already out of their room, a moved participant has no room to stay in, so the room they were moved to
+            // refusing them takes them to the main room like any breakout room that cannot be joined
+            if (movedToRoomName !== null) {
+                dispatch(breakoutSwitchStarted(movedToRoomName));
+                await enterRoomOrMainRoom(movedToRoomName, enterRoom, signal);
+                allowHealthCheck();
+                endRun();
+                return;
+            }
+
+            let targetAccessDetails: MeetingAccessDetails;
+            try {
+                targetAccessDetails = await requestAccessDetails({
+                    meetingLinkName,
+                    displayName,
+                    target: getAccessTokenTarget(targetRoomName, isAwayFromMainRoomRef.current),
+                    silence: getSilencedAccessTokenErrors(targetRoomName, afterRemoval),
+                });
+            } catch (error) {
+                if (signal.aborted) {
+                    throw error;
+                }
+                if (targetRoomName === null || !canStayAfterBreakoutRoomRefusal(error, room.state)) {
+                    await leaveRoomAndMeetCore(signal).catch(noop);
+                    throw error;
+                }
+                reportMeetError('Breakout room refused the access token, staying in the current room', {
+                    level: 'warning',
+                    context: { error: toReportableError(error) },
+                });
+                dispatch(breakoutRoomLeft(targetRoomName));
+                allowHealthCheck();
+                endRun();
+                return;
+            }
+            signal.throwIfAborted();
+            await enterRoomOrMainRoom(
+                targetRoomName,
+                (roomName) => enterRoom(roomName, roomName === targetRoomName ? targetAccessDetails : undefined),
+                signal
+            );
+            allowHealthCheck();
+            endRun();
+        } catch (error) {
+            if (signal.aborted) {
+                return;
+            }
+            const removedFromMeeting = isRemovedFromMeeting(afterRemoval, error);
+            if (!removedFromMeeting && classifyMeetingError(error) !== MeetingErrorKind.MeetingGone) {
+                reportMeetError('Room switch failed', { context: { error: toReportableError(error) } });
+            }
+            if ((await failRun(error, signal, { removedFromMeeting })) !== 'cancelled') {
+                dispatch(setJoinedRoom(false));
+            }
+        } finally {
+            dispatch(breakoutSwitchFinished());
+        }
     });
 
     const cancelReconnection = useStableCallback(() => {
@@ -615,7 +838,7 @@ export const useMeetingConnection = ({
         if (!controller) {
             return;
         }
-        rejoinControllerRef.current = null;
+        endRun();
         controller.abort();
         dispatch(setIsReconnecting(false));
     });
@@ -635,8 +858,10 @@ export const useMeetingConnection = ({
     if (connection) {
         return {
             isReconnecting: connection.isReconnecting,
+            isSwitchingRoomRef,
             websocketUrlRef,
             performFullReconnection: connection.rejoin,
+            switchRoom: connection.switchRoom,
             cancelReconnection: connection.cancelRejoin,
             connectWithMls: connection.connectWithMls,
             leave: connection.leave,
@@ -646,8 +871,10 @@ export const useMeetingConnection = ({
 
     return {
         isReconnecting,
+        isSwitchingRoomRef,
         websocketUrlRef,
         performFullReconnection,
+        switchRoom,
         cancelReconnection,
         connectWithMls: connectWithMlsInLegacyRun,
         leave: null,

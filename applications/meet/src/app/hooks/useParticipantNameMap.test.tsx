@@ -4,8 +4,13 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { act, renderHook } from '@testing-library/react';
 
+import {
+    breakoutRoomsReducer,
+    breakoutSwitchStarted,
+    currentBreakoutRoomChanged,
+} from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { connectionReducer, setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
-import { participantsReducer } from '@proton/meet/store/slices/participants/participantsSlice';
+import { mergeParticipantsMap, participantsReducer } from '@proton/meet/store/slices/participants/participantsSlice';
 import { addWaitingParticipant, waitingRoomReducer } from '@proton/meet/store/slices/waitingRoomSlice';
 import type { ParticipantEntity } from '@proton/meet/types/types';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
@@ -43,7 +48,7 @@ const manyParticipants = () => toParticipants(...Array.from({ length: 11 }, (_, 
 
 const createStore = () =>
     configureStore({
-        reducer: { ...participantsReducer, ...connectionReducer, ...waitingRoomReducer },
+        reducer: { ...participantsReducer, ...connectionReducer, ...waitingRoomReducer, ...breakoutRoomsReducer },
     });
 
 const renderParticipantNameMap = () => {
@@ -115,6 +120,46 @@ describe('useParticipantNameMap getParticipants', () => {
             expect(participantIdentities(store)).toEqual(['alice']);
             expect(store.getState().participants.isFetchingParticipants).toBe(false);
         });
+    });
+
+    it('fetches silently only while entering or in a breakout room, where Slim-API refuses the list', async () => {
+        const { store, getParticipants } = renderParticipantNameMap();
+        getParticipants();
+        await flush();
+        await respond(toParticipants('alice'));
+
+        act(() => {
+            store.dispatch(breakoutSwitchStarted('meeting-link-0A1B2C'));
+        });
+        getParticipants();
+        await flush();
+        await fail();
+
+        act(() => {
+            store.dispatch(currentBreakoutRoomChanged('meeting-link-0A1B2C'));
+        });
+        getParticipants();
+        await flush();
+        await fail();
+
+        expect(mocks.api.mock.calls.map(([request]) => request.silence)).toEqual([false, true, true]);
+    });
+
+    it('drops someone who left from a breakout room, and keeps the main room entries the list misses', async () => {
+        const { store, getParticipants } = renderParticipantNameMap();
+        getParticipants();
+        await flush();
+        await respond([
+            ...toParticipants('alice'),
+            { ParticipantUUID: 'bob', EncryptedDisplayName: 'encrypted', InBreakout: true },
+        ]);
+        store.dispatch(mergeParticipantsMap({ carol: toParticipants('carol')[0] }));
+
+        getParticipants();
+        await flush();
+        await respond(toParticipants('alice'));
+
+        expect(participantIdentities(store)).toEqual(['alice', 'carol']);
     });
 
     describe('when fetching', () => {

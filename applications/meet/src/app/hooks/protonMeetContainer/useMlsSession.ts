@@ -40,7 +40,7 @@ export type MlsErrorNotifications = 'actionable' | 'none';
 export interface UseMlsSessionResult {
     mlsSetupDone: MutableRefObject<boolean>;
     handleMlsSetup: (
-        meetingLinkName: string,
+        roomName: string,
         accessToken: string,
         meetingPassword: string,
         isWaitingRoom: boolean,
@@ -96,7 +96,7 @@ export const useMlsSession = ({
         return () => clearTimeout(timeout);
     }, [captionsAgentPresent]);
 
-    const startAgentAdmission = (meetingLinkName: string, meetingPassword: string): AgentAdmissionController => {
+    const startAgentAdmission = (roomName: string, meetingPassword: string): AgentAdmissionController => {
         // Device ids we have already asked to admit, and when we first asked, so a sweep can tell
         // an admission that is still settling from one that never landed.
         const admittedAt = new Map<string, number>();
@@ -113,7 +113,7 @@ export const useMlsSession = ({
             }
             admittedAt.set(deviceId, Date.now());
 
-            await retry(() => meetCoreClient.admitAgent(meetingLinkName, deviceId, meetingPassword), {
+            await retry(() => meetCoreClient.admitAgent(roomName, deviceId, meetingPassword), {
                 delayMs: CAPTIONS_AGENT_RETRY_DELAYS_MS,
                 stopAfterFirstSuccess: true,
                 // The agent can leave while we back off, leaving nothing to admit.
@@ -160,7 +160,7 @@ export const useMlsSession = ({
 
             let pending: string[];
             try {
-                pending = await meetCoreClient.listPendingAgents(meetingLinkName);
+                pending = await meetCoreClient.listPendingAgents(roomName);
             } catch (error) {
                 reportMeetError('Failed to list pending agents', {
                     context: { error },
@@ -191,7 +191,7 @@ export const useMlsSession = ({
     };
 
     const handleMlsSetup = async (
-        meetingLinkName: string,
+        roomName: string,
         accessToken: string,
         meetingPassword: string,
         isWaitingRoom: boolean,
@@ -221,7 +221,7 @@ export const useMlsSession = ({
         try {
             const sessionId = authentication.hasSession() ? authentication.getUID() : null;
 
-            await meetCoreClient.joinMeeting(accessToken, meetingLinkName, meetingPassword, sessionId, isWaitingRoom);
+            await meetCoreClient.joinMeeting(accessToken, roomName, meetingPassword, sessionId, isWaitingRoom);
 
             startGroupKeyPolling();
 
@@ -239,7 +239,7 @@ export const useMlsSession = ({
                 }
             }
 
-            agentAdmissionRef.current = startAgentAdmission(meetingLinkName, meetingPassword);
+            agentAdmissionRef.current = startAgentAdmission(roomName, meetingPassword);
 
             const groupKeyData = await meetCoreClient.getGroupKey();
 
