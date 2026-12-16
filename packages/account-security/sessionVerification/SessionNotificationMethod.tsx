@@ -78,7 +78,8 @@ const SessionNotificationMethod = ({ uid, destinations = [], onSubmit, onError, 
         <>
             <Text className="mb-4">
                 <span>{c('Info').t`To protect your account, we need to make sure it's you.`} </span>
-                <Href href={getKnowledgeBaseUrl('/human-verification')}>{c('Link').t`Learn more`}</Href>
+                <Href href={getKnowledgeBaseUrl('/approve-suspicious-login-from-another-device')}>{c('Link')
+                    .t`Learn more`}</Href>
             </Text>
 
             <div className="mb-4 mx-auto w-custom" style={{ '--w-custom': '15rem' }} aria-hidden="true">
