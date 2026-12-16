@@ -2807,6 +2807,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Microfonul este ocupat. Închideți celelalte aplicații sau file web care îl folosesc, apoi reîncercați."
+      ],
+      "Couldn’t upload the file.": [
+        "Nu s-a putut încărca fișierul."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Nu există spațiu suficient în ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Acest fișier este prea mare. Fișierele pot avea o dimensiune maximă de ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Trimiteți fișierele prea repede. Așteptați puțin și reîncercați."
       ]
     },
     "Error message": {
@@ -4154,6 +4166,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Sunteți ultimul participant care a rămas cu panoul de desenare. Când veți pleca, acesta va fi șters."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Conectați-vă și reintrați în apel pentru a partaja fișiere."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Acest fișier depășește ${ limit } și nu poate fi descărcat în cadrul apelului."
       ]
     },
     "Keyboard key": {
@@ -4592,6 +4610,9 @@
       ],
       "Scrollable content": [
         "Conținut derulabil"
+      ],
+      "Automatic picture-in-picture": [
+        "Imagine-în-imagine automată"
       ]
     },
     "Link": {
@@ -4880,6 +4901,18 @@
       ],
       "Video quality was poor": [
         "Calitatea video a fost slabă"
+      ],
+      "Always": [
+        "Întotdeauna"
+      ],
+      "Never": [
+        "Niciodată"
+      ],
+      "When I share my screen": [
+        "Când partajez ecranul"
+      ],
+      "When I switch tabs": [
+        "Când comut file"
       ]
     },
     "passwordless": {
@@ -4959,6 +4992,9 @@
       ],
       "Type an encrypted message...": [
         "Scrieți un mesaj criptat..."
+      ],
+      "Add a caption...": [
+        "Adăugați un titlu..."
       ]
     },
     "Property": {
@@ -5590,6 +5626,11 @@
       ],
       "/user per month": [
         "/utilizator pe lună"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
       ]
     }
   }

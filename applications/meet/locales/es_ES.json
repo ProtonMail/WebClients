@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Tu micrófono está ocupado. Cierra las demás aplicaciones o pestañas que lo estén usando e inténtalo de nuevo."
+      ],
+      "Couldn’t upload the file.": [
+        "No se pudo subir el archivo"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No hay suficiente espacio de almacenamiento en tu ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Este archivo es muy grande. Archivos pueden ser esta ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Usted está enviando archivos muy rápido. Espere un momento y trate de nuevo."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Eres el último que tiene abierta la pizarra. Al salir, se eliminará."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Inicie sesión y únase otra a la llamada para compartir archivos"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Este archivo es más grande a ${ limit } y no puede ser descargado en la llamada."
       ]
     },
     "Label": {
@@ -4489,6 +4507,9 @@
       ],
       "Whiteboard menu": [
         "Menú de la pizarra"
+      ],
+      "Automatic picture-in-picture": [
+        "Imagen en imagen automática"
       ]
     },
     "Link": {
@@ -4772,6 +4793,18 @@
       ],
       "Video quality was poor": [
         "La calidad del vídeo era baja"
+      ],
+      "Always": [
+        "Siempre"
+      ],
+      "Never": [
+        "Nunca"
+      ],
+      "When I share my screen": [
+        "Cuando comparto mi pantalla"
+      ],
+      "When I switch tabs": [
+        "Cuando cambio pestañas"
       ]
     },
     "passwordless": {
@@ -4851,6 +4884,9 @@
       ],
       "Type an encrypted message...": [
         "Escribe un mensaje cifrado..."
+      ],
+      "Add a caption...": [
+        "Añade una descripción..."
       ]
     },
     "Property": {

@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Mikrofonunuz meşgul. Bunu kullanarak diğer uygulamaları veya sekmeleri kapatın ve yeniden deneyin."
+      ],
+      "Couldn’t upload the file.": [
+        "Dosya yüklenemedi."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Yeterli ${ DRIVE_APP_NAME } depolama alanınız yok."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Bu dosya çok büyük. Dosyalar en fazla ${ maxSize } boyutunda olabilir."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Dosyaları çok hızlı gönderiyorsunuz. Bir dakika bekleyin ve tekrar deneyin."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
         "${ firstSpeakerName } ve ${ secondSpeakerName } etkin konuşmacılar"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Oturum açın ve görüşmeye yeniden katılın ve dosya paylaşın"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Bu dosya ${ limit } değerini aşıyor ve bu çağrı sırasında indirilemez."
       ]
     },
     "Keyboard key": {
@@ -4934,6 +4952,9 @@
       ],
       "Type an encrypted message...": [
         "Şifrelenmiş bir ileti yazın..."
+      ],
+      "Add a caption...": [
+        "Başlık ekleyin..."
       ]
     },
     "Property": {
@@ -5560,6 +5581,11 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
       ]
     }
   }

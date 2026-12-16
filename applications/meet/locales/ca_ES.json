@@ -45,7 +45,7 @@
         "està parlant"
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
-        "La vostra pròpia imatge. Utilitzeu les tecles de fletxa, o toqueu-la, per moure-la a una altra cantonada."
+        "La vostra pròpia vista. Utilitzeu les tecles de fletxa, o toqueu-la, per a moure-la a una altra cantonada."
       ]
     },
     "Accessibility announcement": {
@@ -120,7 +120,7 @@
         "S'ha aplicat el fons fosc de ${ BRAND_NAME }"
       ],
       "Disconnected from the meeting": [
-        "Desconnectat de la reunió"
+        "S'ha desconnectat de la reunió"
       ],
       "Library background applied": [
         "S'ha aplicat el fons de biblioteca"
@@ -707,10 +707,10 @@
         "Esborra ${ name }"
       ],
       "Remove attachment": [
-        "Eliminar el fitxer adjunt"
+        "Esborra l'adjunt"
       ],
       "Remove from favorites": [
-        "Suprimeix dels favorits"
+        "Suprimeix dels preferits"
       ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Esborra la reacció ${ emoji }, ${ identities.length } reacció",
@@ -964,7 +964,7 @@
         "Mostra"
       ],
       "View ${ presenterName }’s presentation": [
-        "Visualitza la presentació de ${ presenterName }"
+        "Mostra la presentació de ${ presenterName }"
       ],
       "View invoice": [
         "Mostra la factura"
@@ -973,10 +973,10 @@
         "Mostra els detalls de seguretat"
       ],
       "View the presentation": [
-        "Visualitza la presentació"
+        "Mostra la presentació"
       ],
       "View whiteboard": [
-        "Visualitza la pissarra"
+        "Mostra la pissarra"
       ],
       "View your presentation": [
         "Visualitzeu la vostra presentació"
@@ -2351,7 +2351,7 @@
         "No s'ha pogut desxifrar la clau de sessió"
       ],
       "Failed to get invitee keys": [
-        "No s'han pogut obtenir les claus del convidat"
+        "No s'han pogut obtenir les claus de la persona convidada"
       ],
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
@@ -2604,7 +2604,7 @@
         "La compartició de pantalla no és compatible amb el vostre dispositiu"
       ],
       "Send or remove the attached file first": [
-        "Envieu o elimineu primer el fitxer adjunt"
+        "Envieu o esborreu primer el fitxer adjunt"
       ],
       "Setting not saved. Try again.": [
         "No s'ha desat la preferència. Torneu-ho a provar."
@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+      ],
+      "Couldn’t upload the file.": [
+        "No s'ha pogut carregar el fitxer."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No teniu prou espai d'emmagatzematge al ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Aquest fitxer és massa gran. Els fitxers poden fer fins a ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Esteu enviant fitxers massa ràpid. Espereu un moment i torneu-ho a provar."
       ]
     },
     "Error message": {
@@ -2844,7 +2856,7 @@
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
+        "El dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -3013,7 +3025,7 @@
         "${ hiddenParticipantTitle }. La reunió és plena"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "Les reaccions amb emoticones de ${ LUMO_SHORT_APP_NAME } encara no estan disponibles per a vós"
+        "Encara no teniu disponibles les reaccions amb emojis de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ maxParticipants } participant limit reached": [
         "S'ha arribat al límit de ${ maxParticipants } participants"
@@ -3060,7 +3072,7 @@
         "${ participantName } ha marxat"
       ],
       "${ participantName } started the whiteboard": [
-        "${ participantName } ha sortit a la pissarra"
+        "${ participantName } ha iniciat la pissarra"
       ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (vós) està presentant"
@@ -3171,7 +3183,7 @@
         "Es requereix la vostra atenció"
       ],
       "Audio stopped working. You can’t hear others and they can’t hear you.": [
-        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells no us poden sentir."
+        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells tampoc no us poden sentir."
       ],
       "Author is not provided on public link": [
         "No s'ha proporcionat l'autor a l'enllaç públic"
@@ -3351,7 +3363,7 @@
         "Tothom ha estat desconnectat de la trucada."
       ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
-        "Tot el que hi ha a la pissarra s'esborrarà per a tothom a la reunió."
+        "Tot el que hi ha a la pissarra s'eliminarà per a tothom a la reunió."
       ],
       "Expires in ${ formattedCountdown }": [
         "Caduca el ${ formattedCountdown }"
@@ -3450,7 +3462,7 @@
         "Carregant ${ appName }"
       ],
       "Loading attachment": [
-        "S'està carregant el fitxer adjunt"
+        "S'està carregant l'adjunt"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "S'està carregant el calendari, espereu. Se us redirigirà a la nostra plataforma de planificació Calendly en una pestanya nova."
@@ -3660,13 +3672,13 @@
         "Habiliteu l'accés al ${ microphoneLinkButton }${ andString }a la ${ cameraLinkButton } per a una experiència òptima."
       ],
       "Please enable access to your camera for the best experience.": [
-        "Permeteu l'accés a la càmera per obtenir la millor experiència."
+        "Permeteu l'accés a la càmera per a obtenir la millor experiència."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
-        "Permeteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
+        "Permeteu l'accés al micròfon i a la càmera per a obtenir la millor experiència."
       ],
       "Please enable access to your microphone for the best experience.": [
-        "Permeteu l'accés al micròfon per obtenir la millor experiència."
+        "Permeteu l'accés al micròfon per a obtenir la millor experiència."
       ],
       "Please open the document to view it.": [
         "Obriu el document per visualitzar-lo."
@@ -3720,7 +3732,7 @@
         "Preparat per a enviar"
       ],
       "Reconnected": [
-        "Reconnectat"
+        "S'ha reconnectat"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
         "La reconnexió no ha funcionat. Comproveu la connexió a internet i uniu-vos-hi de nou."
@@ -3885,7 +3897,7 @@
         "L'amfitrió no és a la reunió en aquest moment. El recompte de participants tornarà a coincidir quan l'amfitrió s'hi uneixi."
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
-        "La reunió finalitzarà per a tots els participants i s'esborrarà la pissarra."
+        "La reunió finalitzarà per a tots els participants i s'eliminarà la pissarra."
       ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
@@ -3963,7 +3975,7 @@
         "Per a unir-vos-hi, utilitzeu un altre navegador o dispositiu, o bé l'aplicació ${ MEET_APP_NAME } del vostre telèfon."
       ],
       "To move around, drag with the hand tool, or hold Space while dragging": [
-        "Per moure-us, arrossegueu amb l'eina de la mà o mantingueu premuda la tecla Espai mentre arrossegueu"
+        "Per a moure-us, arrossegueu amb l'eina de la mà o manteniu premuda la tecla Espai mentre arrossegueu"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Per programar un esdeveniment, necessitareu **un compte gratuït de ${ BRAND_NAME }** perquè puguem desar l'esdeveniment. Només us portarà uns segons."
@@ -4131,10 +4143,16 @@
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
-        "Sou l'última persona de la reunió. Quan sortiu, es netejarà la pissarra."
+        "Sou l'última persona de la reunió. Quan sortiu, s'eliminarà la pissarra."
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
-        "Sou l'última persona a la pissarra. Quan sortiu, s'esborrarà."
+        "Sou l'última persona amb la pissarra. Quan sortiu, s'eliminarà."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Inicieu la sessió i torneu a unir-vos a la trucada per a compartir fitxers"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Aquest fitxer supera ${ limit } i no es pot descarregar durant la trucada."
       ]
     },
     "Keyboard key": {
@@ -4145,7 +4163,7 @@
         "Ctrl"
       ],
       "Delete": [
-        "Esborra"
+        "Supr"
       ],
       "Shift": [
         "Majúscules"
@@ -4173,7 +4191,7 @@
         "El·lipse"
       ],
       "Eraser": [
-        "Esborrador"
+        "Goma d'esborrar"
       ],
       "Frame tool": [
         "Eina de marc"
@@ -4191,10 +4209,10 @@
         "Rectangle"
       ],
       "Redo": [
-        "Refer"
+        "Refés"
       ],
       "Select all": [
-        "Seleccionar-ho tot"
+        "Selecciona-ho tot"
       ],
       "Selection": [
         "Selecció"
@@ -4203,13 +4221,13 @@
         "Text"
       ],
       "Undo": [
-        "Desfer"
+        "Desfés"
       ],
       "Zoom in": [
-        "Apropar"
+        "Apropa"
       ],
       "Zoom out": [
-        "Allunyar"
+        "Allunya"
       ]
     },
     "Keyboard shortcut section name": {
@@ -4572,6 +4590,9 @@
       ],
       "Scrollable content": [
         "Contingut desplaçable"
+      ],
+      "Automatic picture-in-picture": [
+        "Imatge sobre imatge automàtica"
       ]
     },
     "Link": {
@@ -4855,6 +4876,18 @@
       ],
       "Video quality was poor": [
         "La qualitat del vídeo era baixa"
+      ],
+      "Always": [
+        "Sempre"
+      ],
+      "Never": [
+        "Mai"
+      ],
+      "When I share my screen": [
+        "Quan comparteixo la pantalla"
+      ],
+      "When I switch tabs": [
+        "Quan canvieu de pestanya"
       ]
     },
     "passwordless": {
@@ -4897,7 +4930,7 @@
         "Introduïu l'hora"
       ],
       "Enter your name to join": [
-        "Introduïu el vostre nom per a unir-vos-hi"
+        "Introduïu el nom per a unir-vos-hi"
       ],
       "Find...": [
         "Cerca..."
@@ -4934,6 +4967,9 @@
       ],
       "Type an encrypted message...": [
         "Escriviu un missatge xifrat..."
+      ],
+      "Add a caption...": [
+        "Afegir un subtítol..."
       ]
     },
     "Property": {
@@ -5283,7 +5319,7 @@
         "S'està iniciant la reunió..."
       ],
       "Leave and delete the whiteboard?": [
-        "Voleu sortir i esborrar la pissarra?"
+        "Voleu sortir i eliminar la pissarra?"
       ],
       "Local Participant": [
         "Participant local"
@@ -5560,6 +5596,11 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
       ]
     }
   }

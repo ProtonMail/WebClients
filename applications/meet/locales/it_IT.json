@@ -786,7 +786,7 @@
         "Imposta come copertina dell'album"
       ],
       "Settings": [
-        "Consenti"
+        "Impostazioni"
       ],
       "Share": [
         "Condividi"
@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Il microfono è già in uso in un'altra applicazione o tab. Chiudila e riprova."
+      ],
+      "Couldn’t upload the file.": [
+        "Impossibile caricare il file."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Spazio di archiviazione insufficiente nel tuo ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Questo file è troppo grande. I file possono avere una dimensione massima di ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Stai inviando file troppo velocemente. Attendi un momento e riprova."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Sei l'ultimo a usare la lavagna. Quando te ne andrai, verrà cancellata."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Accedi nuovamente e rientra nella chiamata per condividere i file."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Questo file supera il limite di ${ limit } e non può essere scaricato durante la chiamata."
       ]
     },
     "Keyboard key": {
@@ -4572,6 +4590,9 @@
       ],
       "Scrollable content": [
         "Contenuto scorrevole"
+      ],
+      "Automatic picture-in-picture": [
+        "Picture-in-picture automatica"
       ]
     },
     "Link": {
@@ -4855,6 +4876,18 @@
       ],
       "Video quality was poor": [
         "La qualità video era scarsa"
+      ],
+      "Always": [
+        "Sempre"
+      ],
+      "Never": [
+        "Mai"
+      ],
+      "When I share my screen": [
+        "Quando condivido lo schermo"
+      ],
+      "When I switch tabs": [
+        "Quando cambio scheda"
       ]
     },
     "passwordless": {
@@ -4934,6 +4967,9 @@
       ],
       "Type an encrypted message...": [
         "Digita un messaggio crittografato..."
+      ],
+      "Add a caption...": [
+        "Aggiungi una didascalia..."
       ]
     },
     "Property": {
@@ -5560,6 +5596,11 @@
       ],
       "/user per month": [
         "/utente al mese"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia di ${ translatedName }"
       ]
     }
   }

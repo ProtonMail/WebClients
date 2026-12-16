@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El micrófono está ocupado. Cierre otras aplicaciones o pestañas que lo estén usando e intente de nuevo."
+      ],
+      "Couldn’t upload the file.": [
+        "No se pudo cargar el archivo."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "No hay suficiente almacenamiento en su ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Este archivo es demasiado grande. Los archivos pueden ser hasta ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Está enviando archivos muy rápido. Espere un momento e intente de nuevo."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
         "${ firstSpeakerName } y ${ secondSpeakerName } son los hablantes activos"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Inicie sesión y vuelva a unirse a la llamada para compartir archivos"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Este archivo supera ${ limit } y no puede descargarse en la llamada."
       ]
     },
     "Keyboard key": {
@@ -4572,6 +4590,9 @@
       ],
       "Scrollable content": [
         "Contenido desplazable"
+      ],
+      "Automatic picture-in-picture": [
+        "Imagen en imagen automático"
       ]
     },
     "Link": {
@@ -4855,6 +4876,18 @@
       ],
       "Video quality was poor": [
         "La calidad de video era deficiente"
+      ],
+      "Always": [
+        "Siempre"
+      ],
+      "Never": [
+        "Nunca"
+      ],
+      "When I share my screen": [
+        "Cuando comparto mi pantalla"
+      ],
+      "When I switch tabs": [
+        "Cuando cambio pestañas"
       ]
     },
     "passwordless": {
@@ -4934,6 +4967,9 @@
       ],
       "Type an encrypted message...": [
         "Escriba un mensaje cifrado..."
+      ],
+      "Add a caption...": [
+        "Añadir una descripción"
       ]
     },
     "Property": {
@@ -5560,6 +5596,11 @@
       ],
       "/user per month": [
         "/usuario al mes"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     }
   }

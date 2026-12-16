@@ -2800,6 +2800,12 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Seu microfone está ocupado. Feche outros aplicativos ou abas que estejam usando o microfone e tente novamente."
+      ],
+      "Couldn’t upload the file.": [
+        "Não foi possível enviar o arquivo"
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Não há armazenamento suficiente no seu ${ DRIVE_APP_NAME }."
       ]
     },
     "Error message": {
@@ -4855,6 +4861,15 @@
       ],
       "Video quality was poor": [
         "A qualidade do vídeo está ruim"
+      ],
+      "Always": [
+        "Sempre"
+      ],
+      "Never": [
+        "Nunca"
+      ],
+      "When I share my screen": [
+        "Quando compartilho minha tela"
       ]
     },
     "passwordless": {
@@ -4934,6 +4949,9 @@
       ],
       "Type an encrypted message...": [
         "Digite uma mensagem criptografada..."
+      ],
+      "Add a caption...": [
+        "Adicionar uma legenda..."
       ]
     },
     "Property": {
@@ -5560,6 +5578,11 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }

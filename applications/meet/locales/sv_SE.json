@@ -406,25 +406,25 @@
         "Ladda ner ${ attachment.name }"
       ],
       "Download app": [
-        "Ladda ner app"
+        "Ladda ned app"
       ],
       "Download local participant report": [
-        "Ladda ner lokal deltagarrapport"
+        "Ladda ned lokal deltagarrapport"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Download now": [
         "Ladda ner nu"
       ],
       "Download participant report": [
-        "Ladda ner deltagarrapport"
+        "Ladda ned deltagarrapport"
       ],
       "Download recording": [
-        "Ladda ner inspelning"
+        "Ladda ned inspelning"
       ],
       "Download room level report": [
-        "Ladda ner rapport på rumsnivå"
+        "Ladda ned rapport på rumsnivå"
       ],
       "Edit": [
         "Redigera"
@@ -880,7 +880,7 @@
         "Stoppa inspelning"
       ],
       "Stop recording and download video": [
-        "Stoppa inspelning och ladda ner video"
+        "Stoppa inspelning och ladda ned video"
       ],
       "Stop Recording Track Stats": [
         "Sluta spela in spårningsstatistik"
@@ -1098,7 +1098,7 @@
         "Egenvy"
       ],
       "Stop recording and download.": [
-        "Stoppa inspelning och ladda ner."
+        "Stoppa inspelning och ladda ned."
       ],
       "Toggle chat": [
         "Slå på/av chatt"
@@ -2201,7 +2201,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ner en mapp"
+        "Kan inte ladda ned en mapp"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
@@ -2688,7 +2688,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ner"
+        "Denna fil har ingen version tillgänglig att ladda ned"
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Denna filen är för stor. Välj en som är under ${ maxMegabytes } MB."
@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
+      ],
+      "Couldn’t upload the file.": [
+        "Kunde inte ladda upp filen."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Inte tillräckligt lagringsutrymme i din ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Denna fil är för stor. Filer kan vara upp till ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Du skickar filer för fort. Vänta ett ögonblick och försök igen."
       ]
     },
     "Error message": {
@@ -3285,7 +3297,7 @@
         "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
       ],
       "Download current logs": [
-        "Ladda ner nuvarande loggar"
+        "Ladda ned nuvarande loggar"
       ],
       "Each code can only be used once": [
         "Varje kod kan endast användas en gång"
@@ -3468,7 +3480,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading recordings…": [
-        "Laddar inspelningar …"
+        "Laddar inspelningar…"
       ],
       "Loading...": [
         "Laddar …"
@@ -3732,7 +3744,7 @@
         "Spela in dina möten"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Spela in ditt råa kameraflöde och produktionens bakgrundsoskärpa sida vid sida. Om du stoppar laddas båda klippen ner."
+        "Spela in ditt råa kameraflöde och produktionens bakgrundsoskärpa sida vid sida. Om du stoppar laddas båda klippen ned."
       ],
       "Recording": [
         "Spelar in"
@@ -3747,7 +3759,7 @@
         "Inspelning kommer starta och deltagare kommer att aviseras."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Inspelningar lagras lokalt i din webbläsare. Ladda ner de som du vill behålla, de tas automatiskt bort efter 30 dagar."
+        "Inspelningar lagras lokalt i din webbläsare. Ladda ned de som du vill behålla, de tas automatiskt bort efter 30 dagar."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "Återställningsinformation kommer finnas kvar på denna enhet om du inte väljer att ta bort den."
@@ -4135,6 +4147,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Du är den sista med whiteboarden. När du lämnar kommer den att tas bort."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Logga in och gå med i samtalet på nytt för att dela filer"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Denna fil är över ${ limit } och kan inte laddas ned i samtalet."
       ]
     },
     "Keyboard key": {
@@ -4331,7 +4349,7 @@
         "Visa inte detta meddelande igen"
       ],
       "Download .ics": [
-        "Ladda ner .ics"
+        "Ladda ned .ics"
       ],
       "Downloading ${ attachment.name }": [
         "Laddar ner ${ attachment.name }"
@@ -4572,6 +4590,9 @@
       ],
       "Scrollable content": [
         "Skrollbart innehåll"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatisk bild-i-bild"
       ]
     },
     "Link": {
@@ -4579,7 +4600,7 @@
         "rensar din webbläsares cache"
       ],
       "download": [
-        "ladda ner"
+        "ladda ned"
       ],
       "Learn more": [
         "Lär dig mer"
@@ -4855,6 +4876,18 @@
       ],
       "Video quality was poor": [
         "Videokvaliteten var dålig"
+      ],
+      "Always": [
+        "Alltid"
+      ],
+      "Never": [
+        "Aldrig"
+      ],
+      "When I share my screen": [
+        "När jag delar min skärm"
+      ],
+      "When I switch tabs": [
+        "När jag byter flikar"
       ]
     },
     "passwordless": {
@@ -4934,6 +4967,9 @@
       ],
       "Type an encrypted message...": [
         "Skriv ett krypterat meddelande …"
+      ],
+      "Add a caption...": [
+        "Lägg till en bildtext …"
       ]
     },
     "Property": {
@@ -5427,10 +5463,10 @@
         "Rubrik"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ner det."
+        "För att förhandsgranska detta kalkylblad, ladda ned det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
       ],
       "Two-factor authentication": [
         "Tvåfaktorsautentisering"
@@ -5560,6 +5596,11 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
       ]
     }
   }

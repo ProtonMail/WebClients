@@ -2814,6 +2814,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Váš mikrofón je obsadený. Zatvorte ostatné aplikácie alebo karty, ktoré ho používajú, a potom to skúste znova."
+      ],
+      "Couldn’t upload the file.": [
+        "Súbor sa nepodarilo nahrať."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "V službe ${ DRIVE_APP_NAME } nemáte dostatok úložného priestoru."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Tento súbor je príliš veľký. Maximálna veľkosť súboru je ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Súbory odosielate príliš rýchlo. Chvíľu počkajte a skúste to znova."
       ]
     },
     "Error message": {
@@ -4173,6 +4185,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Tabuľu už nemá otvorenú nikto okrem vás. Po vašom odchode sa vymaže."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Ak chcete zdieľať súbory, prihláste sa a znova sa pripojte k hovoru"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Tento súbor má viac ako ${ limit } a počas hovoru ho nie je možné stiahnuť."
       ]
     },
     "Keyboard key": {
@@ -4976,6 +4994,9 @@
       ],
       "Type an encrypted message...": [
         "Napíšte zašifrovanú správu..."
+      ],
+      "Add a caption...": [
+        "Pridajte popis…"
       ]
     },
     "Property": {

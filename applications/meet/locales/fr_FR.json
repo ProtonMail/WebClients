@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Le microphone est déjà en cours d'utilisation. Fermez les autres applications ou onglets qui l'utilisent, puis réessayez."
+      ],
+      "Couldn’t upload the file.": [
+        "Le fichier n'a pas pu être importé."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Espace de stockage insuffisant dans votre ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Ce fichier est trop volumineux. Les fichiers ne doivent pas dépasser ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Vous envoyez des fichiers trop rapidement. Patientez un instant, puis réessayez."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
         "${ firstSpeakerName } et ${ secondSpeakerName } sont les intervenants actuels"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Pour partager des fichiers, connectez-vous et revenez dans l'appel"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Ce fichier dépasse ${ limit } et ne peut pas être téléchargé pendant l'appel."
       ]
     },
     "Keyboard key": {
@@ -4934,6 +4952,9 @@
       ],
       "Type an encrypted message...": [
         "Écrivez un message chiffré..."
+      ],
+      "Add a caption...": [
+        "Ajouter une légende..."
       ]
     },
     "Property": {
@@ -5560,6 +5581,11 @@
       ],
       "/user per month": [
         "par utilisateur et par mois"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
       ]
     }
   }

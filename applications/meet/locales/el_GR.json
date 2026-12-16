@@ -2800,6 +2800,18 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Το μικρόφωνό σας είναι απασχολημένο. Κλείστε άλλες εφαρμογές ή καρτέλες που το χρησιμοποιούν και δοκιμάστε ξανά."
+      ],
+      "Couldn’t upload the file.": [
+        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου."
+      ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στη συσκευή σας ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο. Τα αρχεία μπορούν να έχουν μέγεθος έως ${ maxSize }."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Στέλνεις αρχεία πολύ γρήγορα. Περίμενε λίγο και δοκίμασε ξανά."
       ]
     },
     "Error message": {
@@ -4135,6 +4147,12 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Είστε ο τελευταίος που έχει τον λευκοπίνακα. Όταν φύγετε, αυτός θα διαγραφεί."
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Συνδεθείτε και επανέλθετε στην κλήση για να κοινοποιήσετε αρχεία"
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Αυτό το αρχείο υπερβαίνει το ${ limit } και δεν μπορεί να ληφθεί κατά την κλήση."
       ]
     },
     "Keyboard key": {
@@ -4572,6 +4590,9 @@
       ],
       "Scrollable content": [
         "Περιεχόμενο με δυνατότητα κύλισης"
+      ],
+      "Automatic picture-in-picture": [
+        "Αυτόματη εικόνα σε εικόνα"
       ]
     },
     "Link": {
@@ -4855,6 +4876,18 @@
       ],
       "Video quality was poor": [
         "Η ποιότητα του βίντεο ήταν κακή"
+      ],
+      "Always": [
+        "Πάντα"
+      ],
+      "Never": [
+        "Ποτέ"
+      ],
+      "When I share my screen": [
+        "Όταν μοιράζομαι την οθόνη μου"
+      ],
+      "When I switch tabs": [
+        "Όταν αλλάζω καρτέλες"
       ]
     },
     "passwordless": {
@@ -4934,6 +4967,9 @@
       ],
       "Type an encrypted message...": [
         "Πληκτρολογήστε ένα κρυπτογραφημένο μήνυμα..."
+      ],
+      "Add a caption...": [
+        "Προσθήκη λεζάντας..."
       ]
     },
     "Property": {
@@ -5560,6 +5596,11 @@
       ],
       "/user per month": [
         "/χρήστη ανά μήνα"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
       ]
     }
   }
