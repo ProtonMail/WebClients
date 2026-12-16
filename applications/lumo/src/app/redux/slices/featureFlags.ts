@@ -7,7 +7,7 @@ export interface FeatureFlag {
     wasDeclined: boolean;
 }
 
-export const initialFeatureFlags: FeatureFlag[] = [];
+const initialFeatureFlags: FeatureFlag[] = [];
 
 // Actions
 export const dismissFeatureFlag = createAction<{ id: string; versionId: string; wasDeclined: boolean }>(
