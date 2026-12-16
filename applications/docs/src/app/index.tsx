@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client'
 import '@proton/polyfill'
 
+import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage'
+
 import UserApp from './routes/(user)/page'
-import PublicApp from './routes/(public)/page'
-import PublicAppV2 from './routes/(user)/(document)/doc2/publicApp'
 import { isSheetPath } from './routes/(user)/(document)/doc2/__utils/documentPaths'
 import { preventIosFocusZoom } from './utils/iosFocusZoom'
 
@@ -40,13 +40,27 @@ if (bootScreens.length > 0) {
   observer.observe(container, { childList: true, subtree: true })
 }
 
-function renderApp() {
+async function renderApp() {
   if (isDoc2PublicApp) {
+    const { default: PublicAppV2 } = await import('./routes/(user)/(document)/doc2/publicApp')
     return <PublicAppV2 />
   }
-  return isPublicApp ? <PublicApp /> : <UserApp />
+  if (isPublicApp) {
+    const { default: PublicApp } = await import('./routes/(public)/page')
+    return <PublicApp />
+  }
+  return <UserApp />
 }
 
 // eslint-disable-next-line no-console
 console.log(`Rendering ${isPublicApp ? 'public' : 'user'} app`)
-root.render(renderApp())
+// A public app's chunk that fails to load (offline, or deploy skew) gives the refresh page, not the boot screen for good
+void renderApp().then(
+  (app) => root.render(app),
+  (error: unknown) => {
+    console.error(error)
+    // app.ejs's static loader covers the page until the account's bootstrap removes it, which never ran here
+    document.querySelector('.app-root-loader')?.remove()
+    root.render(<StandardLoadErrorPage />)
+  },
+)
