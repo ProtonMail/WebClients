@@ -164,6 +164,7 @@ export enum CommonFeatureFlag {
     SupportTicketAIAgentOptOut = 'SupportTicketAIAgentOptOut',
     UnlimitedToDuoPermanentOffer = 'UnlimitedToDuoPermanentOffer',
     UnlimitedToDuoDiscountedOffer = 'UnlimitedToDuoDiscountedOffer',
+    UpgradePageMailPlusMonthlyExperiment = 'UpgradePageMailPlusMonthlyExperiment',
     VPNDrawer = 'VPNDrawer',
     WalletAztecoWeb = 'WalletAztecoWeb',
     WalletFullSync = 'WalletFullSync',
@@ -452,7 +453,6 @@ enum PaymentsFeatureFlag {
     PaypalKrw = 'PaypalKrw',
     SepaPayments = 'SepaPayments',
     SepaPaymentsB2C = 'SepaPaymentsB2C',
-    UpgradePageMailPlusMonthlyExperiment = 'UpgradePageMailPlusMonthlyExperiment',
     Vpn2024AddonsExperiment = 'Vpn2024AddonsExperiment',
     Vpn2024SignupExperiment = 'Vpn2024SignupExperiment',
 }

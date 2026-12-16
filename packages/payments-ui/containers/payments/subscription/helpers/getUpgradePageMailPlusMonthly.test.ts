@@ -3,38 +3,41 @@ import { APPS } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
 import {
-    getIsUpgradePageMailPlusMonthlyVariantB,
+    getIsUpgradePageMailPlusMonthlyFirst,
     getUpgradePageMailPlusMonthlyCheckoutCoupon,
     getUpgradePageMailPlusMonthlyConfig,
     getUpgradePageMailPlusMonthlyCycleForAudience,
 } from './getUpgradePageMailPlusMonthly';
 
-const variantB = {
+const mailPlusMonthlyFirstArgs = {
     isEnabled: true,
-    variantName: 'B',
+    variantName: 'MailPlusMonthlyFirst',
     app: APPS.PROTONMAIL,
     isFree: true,
     isDesktopApp: false,
 } as const;
 
 const configArgs = {
-    isVariantB: true,
+    isMailPlusMonthlyFirst: true,
     hasHadSubscription: false,
     linkPlan: undefined,
     linkCycle: undefined,
     initialAudience: Audience.B2C,
 };
 
-describe('getIsUpgradePageMailPlusMonthlyVariantB', () => {
-    it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])('is B for a free web user in variant B on %s', (app) => {
-        expect(getIsUpgradePageMailPlusMonthlyVariantB({ ...variantB, app })).toBe(true);
-    });
+describe('getIsUpgradePageMailPlusMonthlyFirst', () => {
+    it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])(
+        'is true for a free web user in the MailPlusMonthlyFirst variant on %s',
+        (app) => {
+            expect(getIsUpgradePageMailPlusMonthlyFirst({ ...mailPlusMonthlyFirstArgs, app })).toBe(true);
+        }
+    );
 
     it.each([
         { name: 'the flag is off', args: { isEnabled: false } },
         { name: 'the variant is Control', args: { variantName: 'Control' } },
         { name: 'the variant is disabled', args: { variantName: 'disabled' } },
-        { name: 'the variant is unknown', args: { variantName: 'b' } },
+        { name: 'the variant is unknown', args: { variantName: 'mailplusmonthlyfirst' } },
         { name: 'there is no variant', args: { variantName: undefined } },
         { name: 'the user is paid', args: { isFree: false } },
         { name: 'it runs in a desktop app', args: { isDesktopApp: true } },
@@ -42,14 +45,14 @@ describe('getIsUpgradePageMailPlusMonthlyVariantB', () => {
         { name: 'the dashboard is Pass', args: { app: APPS.PROTONPASS } },
         { name: 'the dashboard is VPN', args: { app: APPS.PROTONVPN_SETTINGS } },
         { name: 'the dashboard is Account', args: { app: APPS.PROTONACCOUNT } },
-    ])('is not B when $name', ({ args }) => {
-        expect(getIsUpgradePageMailPlusMonthlyVariantB({ ...variantB, ...args })).toBe(false);
+    ])('is false when $name', ({ args }) => {
+        expect(getIsUpgradePageMailPlusMonthlyFirst({ ...mailPlusMonthlyFirstArgs, ...args })).toBe(false);
     });
 });
 
 describe('getUpgradePageMailPlusMonthlyConfig', () => {
-    it('returns no config outside variant B', () => {
-        expect(getUpgradePageMailPlusMonthlyConfig({ ...configArgs, isVariantB: false })).toBeUndefined();
+    it('returns no config outside the MailPlusMonthlyFirst variant', () => {
+        expect(getUpgradePageMailPlusMonthlyConfig({ ...configArgs, isMailPlusMonthlyFirst: false })).toBeUndefined();
     });
 
     it('recommends Mail Plus monthly with the promo coupon for a user who never subscribed', () => {
@@ -60,7 +63,7 @@ describe('getUpgradePageMailPlusMonthlyConfig', () => {
         });
     });
 
-    it('gives no promo coupon to a user who had a subscription before, but still returns a B config', () => {
+    it('gives no promo coupon to a user who had a subscription before, but still returns a MailPlusMonthlyFirst config', () => {
         expect(getUpgradePageMailPlusMonthlyConfig({ ...configArgs, hasHadSubscription: true })).toEqual({
             recommendMailPlusMonthly: true,
             promoCoupon: undefined,
@@ -107,7 +110,7 @@ describe('getUpgradePageMailPlusMonthlyCycleForAudience', () => {
         ).toBe(CYCLE.YEARLY);
     });
 
-    it('keeps the cycle once the user picked one, when the link picked one, or outside variant B', () => {
+    it('keeps the cycle once the user picked one, when the link picked one, or outside the MailPlusMonthlyFirst variant', () => {
         expect(
             getUpgradePageMailPlusMonthlyCycleForAudience({ config, audience: Audience.FAMILY, hasPickedCycle: true })
         ).toBeUndefined();

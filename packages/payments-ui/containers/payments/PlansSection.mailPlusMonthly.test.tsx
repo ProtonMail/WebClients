@@ -138,19 +138,19 @@ vi.mock('./subscription/helpers/useUpgradePageMailPlusMonthlyExperiment', () => 
 }));
 
 const setup = ({
-    isVariantB = false,
+    isMailPlusMonthlyFirst = false,
     hasHadSubscription = false,
     loading = false,
     search = '',
 }: {
-    isVariantB?: boolean;
+    isMailPlusMonthlyFirst?: boolean;
     hasHadSubscription?: boolean;
     loading?: boolean;
     search?: string;
 } = {}) => {
     vi.mocked(useUpgradePageMailPlusMonthlyExperiment).mockImplementation((args) => ({
         loading,
-        config: getUpgradePageMailPlusMonthlyConfig({ isVariantB, hasHadSubscription, ...args }),
+        config: getUpgradePageMailPlusMonthlyConfig({ isMailPlusMonthlyFirst, hasHadSubscription, ...args }),
     }));
 
     return render(
@@ -160,10 +160,14 @@ const setup = ({
     );
 };
 
-const assignVariantB = (rerender: ReturnType<typeof render>['rerender'], search = '') => {
+const assignMailPlusMonthlyFirst = (rerender: ReturnType<typeof render>['rerender'], search = '') => {
     vi.mocked(useUpgradePageMailPlusMonthlyExperiment).mockImplementation((args) => ({
         loading: false,
-        config: getUpgradePageMailPlusMonthlyConfig({ isVariantB: true, hasHadSubscription: false, ...args }),
+        config: getUpgradePageMailPlusMonthlyConfig({
+            isMailPlusMonthlyFirst: true,
+            hasHadSubscription: false,
+            ...args,
+        }),
     }));
     rerender(
         <MemoryRouter initialEntries={[`/mail/upgrade${search}`]}>
@@ -213,7 +217,7 @@ describe('PlansSection', () => {
 
     describe('in the Mail Plus monthly variant', () => {
         it('selects 1 month when a free user opens the page with no plan or cycle in the link', () => {
-            setup({ isVariantB: true });
+            setup({ isMailPlusMonthlyFirst: true });
 
             expect(getCycle()).toBe(CYCLE.MONTHLY);
             expect(getLastPlanSelectionProps().mailPlusMonthlyExperiment).toEqual({
@@ -224,13 +228,13 @@ describe('PlansSection', () => {
         });
 
         it('shows the loader while the previous subscription loads', () => {
-            setup({ isVariantB: true, loading: true });
+            setup({ isMailPlusMonthlyFirst: true, loading: true });
 
             expect(screen.queryByTestId('cycle')).not.toBeInTheDocument();
         });
 
         it('opens checkout with coupon TRYMAILPLUS0724 when an eligible user picks Mail Plus on 1 month', () => {
-            setup({ isVariantB: true });
+            setup({ isMailPlusMonthlyFirst: true });
 
             fireEvent.click(screen.getByText('Mail Plus 1 month'));
             expect(getLastModalCall()).toMatchObject({
@@ -241,7 +245,7 @@ describe('PlansSection', () => {
         });
 
         it('opens checkout without a coupon for Unlimited or for 12 months', () => {
-            setup({ isVariantB: true });
+            setup({ isMailPlusMonthlyFirst: true });
 
             fireEvent.click(screen.getByText('Unlimited 1 month'));
             expect(getLastModalCall()).not.toHaveProperty('coupon');
@@ -251,7 +255,7 @@ describe('PlansSection', () => {
         });
 
         it('opens checkout without a coupon for a user who had a subscription before', () => {
-            setup({ isVariantB: true, hasHadSubscription: true });
+            setup({ isMailPlusMonthlyFirst: true, hasHadSubscription: true });
 
             expect(getCycle()).toBe(CYCLE.MONTHLY);
             fireEvent.click(screen.getByText('Mail Plus 1 month'));
@@ -259,7 +263,7 @@ describe('PlansSection', () => {
         });
 
         it('selects 12 months when the user switches to Families or Business without picking a billing period, and 1 month again when they switch back', () => {
-            setup({ isVariantB: true });
+            setup({ isMailPlusMonthlyFirst: true });
 
             fireEvent.click(screen.getByText('Families'));
             expect(screen.getByTestId('audience')).toHaveTextContent(Audience.FAMILY);
@@ -273,7 +277,7 @@ describe('PlansSection', () => {
         });
 
         it("keeps the user's picked billing period when switching tabs", () => {
-            setup({ isVariantB: true });
+            setup({ isMailPlusMonthlyFirst: true });
 
             fireEvent.click(screen.getByText('Pick 1 month'));
             fireEvent.click(screen.getByText('Families'));
@@ -285,7 +289,7 @@ describe('PlansSection', () => {
         });
 
         it("opens on 12 months like Control and doesn't recommend Mail Plus monthly when the link picks a cycle", () => {
-            setup({ isVariantB: true, search: '?cycle=1' });
+            setup({ isMailPlusMonthlyFirst: true, search: '?cycle=1' });
 
             expect(getCycle()).toBe(CYCLE.YEARLY);
             expect(getLastPlanSelectionProps().mailPlusMonthlyExperiment.recommendMailPlusMonthly).toBe(false);
@@ -296,14 +300,14 @@ describe('PlansSection', () => {
         });
 
         it("keeps today's 12 months and Unlimited recommendation when the link picks a plan", () => {
-            setup({ isVariantB: true, search: `?plan=${PLANS.BUNDLE}` });
+            setup({ isMailPlusMonthlyFirst: true, search: `?plan=${PLANS.BUNDLE}` });
 
             expect(getCycle()).toBe(CYCLE.YEARLY);
             expect(getLastPlanSelectionProps().mailPlusMonthlyExperiment.recommendMailPlusMonthly).toBe(false);
         });
 
         it('keeps 12 months when the link opens the Families tab, and selects 1 month on Individual', () => {
-            setup({ isVariantB: true, search: '?audience=family' });
+            setup({ isMailPlusMonthlyFirst: true, search: '?audience=family' });
 
             expect(screen.getByTestId('audience')).toHaveTextContent(Audience.FAMILY);
             expect(getCycle()).toBe(CYCLE.YEARLY);
@@ -317,7 +321,7 @@ describe('PlansSection', () => {
                 const { rerender } = setup();
                 expect(getCycle()).toBe(CYCLE.YEARLY);
 
-                assignVariantB(rerender);
+                assignMailPlusMonthlyFirst(rerender);
                 expect(getCycle()).toBe(CYCLE.MONTHLY);
             });
 
@@ -325,7 +329,7 @@ describe('PlansSection', () => {
                 const { rerender } = setup();
                 fireEvent.click(screen.getByText('Families'));
 
-                assignVariantB(rerender);
+                assignMailPlusMonthlyFirst(rerender);
                 expect(screen.getByTestId('audience')).toHaveTextContent(Audience.FAMILY);
                 expect(getCycle()).toBe(CYCLE.YEARLY);
 
@@ -333,12 +337,12 @@ describe('PlansSection', () => {
                 expect(getCycle()).toBe(CYCLE.MONTHLY);
             });
 
-            it('selects 1 month on Individual when the user opened a Families link and switched tab before B arrived', () => {
+            it('selects 1 month on Individual when the user opened a Families link and switched tab before the variant arrived', () => {
                 const { rerender } = setup({ search: '?audience=family' });
                 fireEvent.click(screen.getByText('Individuals'));
                 expect(getCycle()).toBe(CYCLE.YEARLY);
 
-                assignVariantB(rerender, '?audience=family');
+                assignMailPlusMonthlyFirst(rerender, '?audience=family');
                 expect(getCycle()).toBe(CYCLE.MONTHLY);
             });
 
@@ -353,7 +357,7 @@ describe('PlansSection', () => {
                 });
                 expect(getLastPlanSelectionProps().selectedProductPlans[Audience.B2C]).toBe(PLANS.DRIVE);
 
-                assignVariantB(rerender);
+                assignMailPlusMonthlyFirst(rerender);
                 expect(getLastPlanSelectionProps().selectedProductPlans[Audience.B2C]).toBe(PLANS.DRIVE);
             });
 
@@ -363,7 +367,7 @@ describe('PlansSection', () => {
                 fireEvent.click(screen.getByText('Pick 1 month'));
                 fireEvent.click(screen.getByText('Pick 12 months'));
 
-                assignVariantB(rerender);
+                assignMailPlusMonthlyFirst(rerender);
                 expect(getCycle()).toBe(CYCLE.YEARLY);
             });
         });

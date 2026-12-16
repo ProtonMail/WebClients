@@ -96,7 +96,7 @@ import { getAllowedCycles } from './helpers/getAllowedCycles';
 
 import './PlanSelection.scss';
 
-/** Upgrade page Mail Plus monthly experiment, variant B */
+/** Upgrade page Mail Plus monthly experiment, MailPlusMonthlyFirst variant */
 export interface UpgradePageMailPlusMonthlyConfig {
     /** False when the link already picks a plan or a billing period */
     recommendMailPlusMonthly: boolean;
@@ -143,7 +143,7 @@ interface Props {
     coupon?: string;
     showShortPlan?: boolean;
     multiSubscriptionContext: MultiSubscriptionContext;
-    /** Upgrade page experiment, variant B only */
+    /** Upgrade page experiment, MailPlusMonthlyFirst variant only */
     mailPlusMonthlyExperiment?: UpgradePageMailPlusMonthlyConfig;
 }
 

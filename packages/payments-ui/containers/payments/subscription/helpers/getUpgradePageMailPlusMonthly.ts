@@ -7,10 +7,10 @@ import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
 /**
  * Upgrade page experiment UpgradePageMailPlusMonthlyExperiment: only free users of the Mail and Calendar account
- * dashboards on the web who are in variant B get it. Flag off, Control, `disabled` or an unknown variant name keep
+ * dashboards on the web who are in the MailPlusMonthlyFirst variant get it. Flag off, Control, `disabled` or an unknown variant name keep
  * today's page.
  */
-export const getIsUpgradePageMailPlusMonthlyVariantB = ({
+export const getIsUpgradePageMailPlusMonthlyFirst = ({
     isEnabled,
     variantName,
     app,
@@ -25,7 +25,7 @@ export const getIsUpgradePageMailPlusMonthlyVariantB = ({
 }): boolean => {
     return (
         isEnabled &&
-        variantName === 'B' &&
+        variantName === 'MailPlusMonthlyFirst' &&
         (app === APPS.PROTONMAIL || app === APPS.PROTONCALENDAR) &&
         isFree &&
         !isDesktopApp
@@ -33,19 +33,19 @@ export const getIsUpgradePageMailPlusMonthlyVariantB = ({
 };
 
 export const getUpgradePageMailPlusMonthlyConfig = ({
-    isVariantB,
+    isMailPlusMonthlyFirst,
     hasHadSubscription,
     linkPlan,
     linkCycle,
     initialAudience,
 }: {
-    isVariantB: boolean;
+    isMailPlusMonthlyFirst: boolean;
     hasHadSubscription: boolean;
     linkPlan: string | undefined;
     linkCycle: Cycle | undefined;
     initialAudience: Audience;
 }): UpgradePageMailPlusMonthlyConfig | undefined => {
-    if (!isVariantB) {
+    if (!isMailPlusMonthlyFirst) {
         return undefined;
     }
 
