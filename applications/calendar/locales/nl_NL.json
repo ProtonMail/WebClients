@@ -1070,6 +1070,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "De gratis proefperiode van uw desktop programma loopt af op ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Verbind uw domein"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
       ]
     },
     "action": {
@@ -3199,6 +3208,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "U ontvangt binnenkort een beveiligde e-mail met de gegevens."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld you@yourdomain.com."
       ]
     },
     "description": {
@@ -4058,6 +4073,15 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Uw Zoom-verbinding is verlopen. Verbind opnieuw om door te gaan."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
       ]
     },
     "error": {
@@ -6593,6 +6617,30 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "U heeft de limiet voor boekingen bereikt (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
+      ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @yoursubdomain.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ]
     },
     "info": {
@@ -7360,6 +7408,12 @@
       ],
       "Zoom meeting": [
         "Zoom-vergadering"
+      ],
+      "Domain name": [
+        "Domeinnaam"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ]
     },
     "label": {
@@ -10090,6 +10144,12 @@
       ],
       "ZIP code": [
         "Postcode"
+      ],
+      "your-organization": [
+        "uw organisatie"
+      ],
+      "yourdomain.com": [
+        "uwdomein.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -12457,6 +12517,21 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
+      ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
+      ],
+      "Set up your email domain": [
+        "Stel je e-maildomein in"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13217,6 +13292,11 @@
       ],
       "Passcode:": [
         "Toegangscode:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
       ]
     }
   }

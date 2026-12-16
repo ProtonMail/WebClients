@@ -1070,6 +1070,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Η δωρεάν δοκιμή της εφαρμογής για υπολογιστές λήγει στις ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3202,6 +3211,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Σύντομα θα λάβετε ένα ασφαλές μήνυμα ηλεκτρονικού ταχυδρομείου με τις λεπτομέρειες."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "description": {
@@ -4061,6 +4076,15 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Η σύνδεσή σας στο Zoom έχει λήξει. Παρακαλούμε επανασυνδεθείτε για να συνεχίσετε."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
       ]
     },
     "error": {
@@ -5790,7 +5814,7 @@
         "Δεν έχουν προστεθεί επαφές ακόμα"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No email address": [
         "Δεν υπάρχει διεύθυνση E-mail"
@@ -6596,6 +6620,30 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Έχετε φτάσει στο όριο των διαθέσιμων θέσεων κράτησης (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
+      ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ]
     },
     "info": {
@@ -7366,6 +7414,12 @@
       ],
       "Scrollable content": [
         "Περιεχόμενο με δυνατότητα κύλισης"
+      ],
+      "Domain name": [
+        "Όνομα domain"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ]
     },
     "label": {
@@ -10096,6 +10150,12 @@
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -12463,6 +12523,21 @@
       ],
       "Your shorter address is now ready": [
         "Η συντομότερη διεύθυνσή σας είναι τώρα έτοιμη"
+      ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
+      ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
+      ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13223,6 +13298,11 @@
       ],
       "Passcode:": [
         "Κωδικός πρόσβασης:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
       ]
     }
   }

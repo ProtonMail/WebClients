@@ -1074,6 +1074,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Perioada de încercare a versiunii pentru desktop se încheie ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3233,6 +3242,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Veți primi în scurt timp un e-mail securizat cu detaliile."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ]
     },
     "description": {
@@ -4104,6 +4119,15 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Conexiunea la Zoom a expirat. Reconectați-vă pentru a continua."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
       ]
     },
     "error": {
@@ -6691,6 +6715,30 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Ați atins limita locurilor de rezervare (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
+      ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ]
     },
     "info": {
@@ -7467,6 +7515,12 @@
       ],
       "Scrollable content": [
         "Conținut derulabil"
+      ],
+      "Domain name": [
+        "Nume domeniu"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ]
     },
     "label": {
@@ -7741,7 +7795,7 @@
       "API access, with ${ credits } credit a month": [
         "Acces la API, cu ${ credits } credit pe lună",
         "Acces la API, cu ${ credits } credite pe lună",
-        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+        "Acces la API, cu ${ credits } de credite pe lună"
       ],
       "API access, with ${ credits } credit a month per user": [
         "Acces la API, cu ${ credits } credit pe lună per utilizator",
@@ -10278,6 +10332,12 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "your-organization": [
+        "organizația-proprie"
+      ],
+      "yourdomain.com": [
+        "domeniuldvs.com"
       ]
     },
     "Placeholder for contact group name": {
@@ -12699,6 +12759,21 @@
       ],
       "Your shorter address is now ready": [
         "Adresa scurtă este pregătită acum"
+      ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
+      ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13503,6 +13578,11 @@
       ],
       "Passcode:": [
         "Cod de acces:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
       ]
     }
   }
