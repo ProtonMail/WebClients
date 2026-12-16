@@ -357,6 +357,7 @@ const Step1 = ({
 
     // true iff trial detected through check result (thus the check prefix)
     const checkTrial = options.checkResult.SubscriptionMode === SubscriptionMode.Trial;
+    const isTrialCheckout = isLoadingModelDeps ? signupTrial : checkTrial;
     const hasGuarantee =
         ([PLANS.VPN2024, PLANS.VPN_PASS_BUNDLE].includes(options.plan.Name as any) || isB2bPlan) && !checkTrial;
 
@@ -438,7 +439,7 @@ const Step1 = ({
             });
         },
         flow: 'signup-vpn',
-        isTrial: signupTrial,
+        isTrialIntended: signupTrial,
         product: APPS.PROTONVPN_SETTINGS,
         telemetryContext,
     });
@@ -898,7 +899,7 @@ const Step1 = ({
         />
     );
 
-    const signInText = !(signupTrial || checkTrial) ? (
+    const signInText = !isTrialCheckout ? (
         <div className="text-center color-norm">
             {
                 // translator: Full sentence "Already have an account? Sign in"
@@ -1178,7 +1179,7 @@ const Step1 = ({
                                                             </Button>
                                                         </div>
                                                     )}
-                                                    {isVpnPassBundleBusinessPlan && !(signupTrial || checkTrial) && (
+                                                    {isVpnPassBundleBusinessPlan && !isTrialCheckout && (
                                                         <span>
                                                             {
                                                                 // translator: Full sentence "Already have an account? Sign in"
@@ -1278,7 +1279,7 @@ const Step1 = ({
                             </>
                         ) : null}
                         <BoxContent className="mt-4">
-                            {signupTrial && (
+                            {isTrialCheckout && (
                                 <div className="mb-4 text-sm color-weak">
                                     {c('b2b_trials_2025_Info').t`During the trial period, you can have up to 10 users.`}
                                 </div>
@@ -1325,7 +1326,7 @@ const Step1 = ({
                                             startTrial={checkTrial}
                                         />
                                         {(() => {
-                                            if (!actualCheckout.discountPercent || checkTrial || signupTrial) {
+                                            if (!actualCheckout.discountPercent || isTrialCheckout) {
                                                 return;
                                             }
 

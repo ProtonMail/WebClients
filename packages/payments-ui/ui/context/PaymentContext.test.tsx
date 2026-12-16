@@ -8,12 +8,14 @@ import { type PaymentsContextType, usePayments } from '@proton/payments-hooks/ui
 import { PAYMENTS_API_ERROR_CODES } from '@proton/payments/core/api-error-codes';
 import { queryPlans } from '@proton/payments/core/api/api';
 import type { BillingAddressExtraProperties } from '@proton/payments/core/billing-address/billing-address';
-import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { ADDON_NAMES, COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { PaymentStatus } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { GUARD_ERROR_CODES, type GuardError } from '@proton/payments/core/subscription/guard';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import {
     buildLumoSubscription,
     multiSubscriptionTestCatalog,
@@ -1192,5 +1194,165 @@ describe('PaymentsContext private offer without initialize', () => {
         await waitFor(() => expect(getContext().initializationStatus.error).toBe(error));
         expect(getContext().preloaded).toBe(false);
         expect(getContext().plans).toEqual([]);
+    });
+});
+
+describe('PaymentsContext refused trial', () => {
+    const trialRefusal = {
+        status: 422,
+        data: { Code: PAYMENTS_API_ERROR_CODES.NOT_ELIGIBLE_FOR_TRIAL, Error: 'not eligible for trial' },
+    };
+    const vpnTwoYearsTrial = { ...vpnTwoYears, coupon: 'COUPON1', trial: true };
+    const paidCheckResult = buildCheckResult({
+        AmountDue: 23976,
+        Cycle: CYCLE.TWO_YEARS,
+        SubscriptionMode: SubscriptionMode.Regular,
+    });
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        checkSubscription.mockImplementation((data, { signal } = {}) =>
+            respondWith(
+                signal,
+                Promise.resolve({ ...applyingRequestedCoupon(data), Currency: data.Currency, Cycle: data.Cycle })
+            )
+        );
+    });
+
+    const selectAndCatch = (
+        getContext: () => PaymentsContextType,
+        planToCheck: Parameters<PaymentsContextType['selectNewPlan']>[0]
+    ) =>
+        act(() =>
+            getContext()
+                .selectNewPlan(planToCheck)
+                .then(
+                    (result) => ({ result, error: undefined }),
+                    (error: unknown) => ({ result: undefined, error })
+                )
+        );
+
+    it('checks the selection again without the trial, keeping the coupon, and shows that paid result', async () => {
+        checkSubscription.mockRejectedValueOnce(trialRefusal);
+        checkSubscription.mockResolvedValueOnce({
+            ...paidCheckResult,
+            Coupon: applyingRequestedCoupon({ Codes: ['COUPON1'] }).Coupon,
+        });
+        const { getContext } = renderContext();
+
+        const { result } = await selectAndCatch(getContext, vpnTwoYearsTrial);
+
+        const [trialData, retryData] = sentData();
+        expect(sentData()).toHaveLength(2);
+        expect(trialData).toMatchObject({ Plans: vpnTwoYears.planIDs, Cycle: CYCLE.TWO_YEARS, IsTrial: true });
+        expect(trialData.Codes).toEqual(['COUPON1']);
+        expect(retryData).toEqual({ ...trialData, IsTrial: false });
+        expect(result?.AmountDue).toBe(23976);
+        expect(getContext().checkResult.AmountDue).toBe(23976);
+        expect(getContext().checkResult.SubscriptionMode).toBe(SubscriptionMode.Regular);
+        expect(getContext().selectedPlan.cycle).toBe(CYCLE.TWO_YEARS);
+        expect(getContext().loading).toBe(false);
+    });
+
+    it('asks for the trial again when another plan is selected after a refusal', async () => {
+        checkSubscription.mockRejectedValueOnce(trialRefusal);
+        const { getContext } = renderContext();
+        await selectAndCatch(getContext, vpnTwoYearsTrial);
+
+        await selectAndCatch(getContext, { ...vpnTwoYearsTrial, cycle: CYCLE.YEARLY });
+
+        expect(sentData()).toHaveLength(3);
+        expect(sentData()[2]).toMatchObject({ Cycle: CYCLE.YEARLY, IsTrial: true, Codes: ['COUPON1'] });
+    });
+
+    it.each([
+        { name: 'a server error', error: { status: 500, data: { Code: 2500, Error: 'Internal error' } } },
+        {
+            name: 'another unprocessable request',
+            error: { status: 422, data: { Code: 2000, Error: 'Invalid requirements' } },
+        },
+    ])('does not check again after $name', async ({ error }) => {
+        checkSubscription.mockRejectedValueOnce(error);
+        const { getContext } = renderContext();
+
+        const outcome = await selectAndCatch(getContext, vpnTwoYearsTrial);
+
+        expect(outcome.error).toBe(error);
+        expect(sentData()).toHaveLength(1);
+        expect(sentData()[0].IsTrial).toBe(true);
+    });
+
+    it('does not check again when the refused check had no trial', async () => {
+        checkSubscription.mockRejectedValueOnce(trialRefusal);
+        const { getContext } = renderContext();
+
+        const outcome = await selectAndCatch(getContext, { ...vpnTwoYearsTrial, trial: false });
+
+        expect(outcome.error).toBe(trialRefusal);
+        expect(sentData()).toHaveLength(1);
+        expect(sentData()[0].IsTrial).toBe(false);
+    });
+
+    it('checks again with the automatic coupon a trial selection left out', async () => {
+        checkSubscription.mockRejectedValueOnce(trialRefusal);
+        checkSubscription.mockResolvedValueOnce(paidCheckResult);
+        const { getContext } = renderContext();
+
+        await selectAndCatch(getContext, { ...vpnTwoYears, trial: true });
+
+        const [trialData, retryData] = sentData();
+        expect(trialData).toMatchObject({ IsTrial: true, Codes: [] });
+        expect(retryData).toMatchObject({ IsTrial: false, Codes: [COUPON_CODES.VPNINTRO449349] });
+    });
+
+    it('does not drop the trial when the selection changes a running trial', async () => {
+        checkSubscription.mockRejectedValueOnce(trialRefusal);
+        const runningTrial = buildSubscription(PLANS.BUNDLE_PRO_2024, {
+            IsTrial: true,
+            Cycle: CYCLE.YEARLY,
+            Currency: 'CHF',
+        });
+        const { getContext } = renderContext({
+            subscriptionState: getSubscriptionState(runningTrial),
+            entitlementCatalog: buildEntitlementCatalog({ [PLANS.BUNDLE_PRO_2024]: [EntitlementName.Business] }),
+        });
+
+        const outcome = await selectAndCatch(getContext, {
+            planIDs: { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.MEMBER_BUNDLE_PRO_2024]: 2 },
+            cycle: CYCLE.YEARLY,
+            currency: 'CHF',
+        });
+
+        expect(outcome.error).toBe(trialRefusal);
+        expect(sentData()).toHaveLength(1);
+        expect(sentData()[0].IsTrial).toBe(true);
+    });
+
+    it('does not check again when a newer selection aborted the check before the refusal arrived', async () => {
+        let refuseTrialCheck!: (error: unknown) => void;
+        checkSubscription.mockImplementationOnce(
+            () =>
+                new Promise((_resolve, reject) => {
+                    refuseTrialCheck = reject;
+                })
+        );
+        const { getContext } = renderContext();
+
+        let trialSelection!: Promise<unknown>;
+        act(() => {
+            trialSelection = getContext()
+                .selectNewPlan(vpnTwoYearsTrial)
+                .catch(() => undefined);
+        });
+        await waitFor(() => expect(sentData()).toHaveLength(1));
+        await selectAndCatch(getContext, { ...vpnYearly, coupon: 'COUPON1', trial: false });
+        await act(async () => {
+            refuseTrialCheck(trialRefusal);
+            await trialSelection;
+        });
+
+        expect(sentData()).toHaveLength(2);
+        expect(sentData()[1]).toMatchObject({ Cycle: CYCLE.YEARLY, IsTrial: false });
+        expect(getContext().selectedPlan.cycle).toBe(CYCLE.YEARLY);
     });
 });

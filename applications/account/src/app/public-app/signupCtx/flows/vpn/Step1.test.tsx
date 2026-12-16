@@ -10,6 +10,7 @@ import type { PlanToCheck } from '@proton/payments/core/subscription/plan-to-che
 import { PLANS_MAP } from '@proton/payments/testing/data-plans';
 import { createMockModel, createMockSignupParameters } from '@proton/payments/testing/signup';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
+import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 
 import { Steps } from '../../../single-signup-v2/interface';
 import Step1 from './Step1';
@@ -112,17 +113,26 @@ vi.mock('@proton/payments-ui/ui/context/PaymentContextOptimistic', () => ({
 
 interface HarnessProps {
     email?: string;
+    trial?: boolean;
+    subscriptionMode?: SubscriptionMode;
     reservedUser?: boolean;
     showThreePlans?: boolean;
     measure?: Measure;
 }
 
-const Harness = ({ email, reservedUser, showThreePlans = false, measure = vi.fn() }: HarnessProps) => (
+const Harness = ({
+    email,
+    trial = false,
+    subscriptionMode = SubscriptionMode.Regular,
+    reservedUser,
+    showThreePlans = false,
+    measure = vi.fn(),
+}: HarnessProps) => (
     <ModalsProvider>
         <Step1
             activeBreakpoint={{ viewportWidth: { '>=large': true } } as any}
             mode="pricing"
-            options={options as any}
+            options={{ ...options, checkResult: { ...options.checkResult, SubscriptionMode: subscriptionMode } } as any}
             selectedPlan={PLANS_MAP[PLANS.VPN2024] as any}
             linkPlanIDs={{ [PLANS.VPN2024]: 1 }}
             cycleData={{ cycles: [CYCLE.MONTHLY, CYCLE.YEARLY], upsellCycle: CYCLE.YEARLY }}
@@ -136,7 +146,7 @@ const Harness = ({ email, reservedUser, showThreePlans = false, measure = vi.fn(
             measure={measure}
             toAppName="Proton VPN"
             telemetryContext={{} as any}
-            signupParameters={{ ...createMockSignupParameters(), email }}
+            signupParameters={{ ...createMockSignupParameters(), email, trial }}
         />
     </ModalsProvider>
 );
@@ -344,5 +354,23 @@ describe('VPN Step1 three plans', () => {
             event: TelemetryAccountSignupEvents.planCardClick,
             dimensions: { plan, cycle: expect.any(String) },
         });
+    });
+});
+
+describe('VPN Step1 trial link', () => {
+    const trialUsersNote = 'During the trial period, you can have up to 10 users.';
+
+    it('shows the paid checkout when the backend refused the trial of the link', async () => {
+        render({ trial: true, subscriptionMode: SubscriptionMode.Regular });
+
+        expect(await screen.findByText(/Already have an account\?/)).toBeInTheDocument();
+        expect(screen.queryByText(trialUsersNote)).not.toBeInTheDocument();
+    });
+
+    it('shows the trial checkout when the backend granted the trial of the link', async () => {
+        render({ trial: true, subscriptionMode: SubscriptionMode.Trial });
+
+        expect(await screen.findByText(trialUsersNote)).toBeInTheDocument();
+        expect(screen.queryByText(/Already have an account\?/)).not.toBeInTheDocument();
     });
 });

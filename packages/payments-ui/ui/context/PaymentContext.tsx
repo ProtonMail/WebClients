@@ -66,6 +66,7 @@ import { useGetIsOffersEnabled } from '../subscriptions/useSubscriptionSearchPar
 import {
     type PaymentsContextProviderState,
     checkMultiplePlans,
+    checkSubscriptionWithoutRefusedTrial,
     getAvailablePlansToCheck,
     getEstimationChangeAction,
     getInitialState,
@@ -311,22 +312,23 @@ export const PaymentsContextProvider = ({
                 setState({ loading: true });
             }
 
+            const isRunningTrialChange = getShouldPassTrial(newPlanToCheck.planIDs, newPlanToCheck.cycle, true);
             const subscriptionData = getSubscriptionDataFromPlanToCheck({
                 ...newPlanToCheck,
                 ValidateBillingAddress: true,
                 BillingAddress: newBillingAddress,
                 VatId: newVatNumber,
-                trial:
-                    getIsNewTrial(newPlanToCheck, stateRef.current.entitlementCatalog) ||
-                    getShouldPassTrial(newPlanToCheck.planIDs, newPlanToCheck.cycle, true),
+                trial: getIsNewTrial(newPlanToCheck, stateRef.current.entitlementCatalog) || isRunningTrialChange,
             });
             if (shouldValidateGuards) {
                 subscriptionData.ValidateGuards = true;
             }
 
-            const newCheckResult = await paymentsApiRef.current.checkSubscription(subscriptionData, {
-                signal: abortController.signal,
-                previousEstimation: stateRef.current.checkResult,
+            const { checkedData, checkResult: newCheckResult } = await checkSubscriptionWithoutRefusedTrial({
+                paymentsApi: paymentsApiRef.current,
+                data: subscriptionData,
+                requestOptions: { signal: abortController.signal, previousEstimation: stateRef.current.checkResult },
+                isRunningTrialChange,
             });
             // An optimistic result is built by the frontend after a recoverable error and carries no guard verdict.
             if (shouldValidateGuards) {
@@ -342,7 +344,7 @@ export const PaymentsContextProvider = ({
                 vatNumber: newVatNumber,
                 checkResult: displayedCheckResult,
             });
-            paymentsApiRef.current.cacheMultiCheck(subscriptionData, newCheckResult);
+            paymentsApiRef.current.cacheMultiCheck(checkedData, newCheckResult);
 
             return displayedCheckResult;
         } catch (error) {

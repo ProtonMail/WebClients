@@ -1,10 +1,10 @@
 import type { Location } from 'history';
 
-import { PAYMENTS_API_ERROR_CODES } from '@proton/payments/core/api-error-codes';
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { PLANS } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
+import { getIsTrialRefused } from '@proton/payments/core/errors';
 import type { Currency, Cycle, FreeSubscription, PaymentsApi, PlanIDs } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
@@ -15,7 +15,6 @@ import {
 } from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getCroHeaders, getOwnershipVerificationHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 import type { HumanVerificationMethodType } from '@proton/shared/lib/interfaces/HumanVerification';
@@ -111,9 +110,6 @@ export const getCheckSubscriptionData = ({
 
     return data;
 };
-
-const getIsTrialRefused = (error: unknown) =>
-    getApiError(error).code === PAYMENTS_API_ERROR_CODES.NOT_ELIGIBLE_FOR_TRIAL;
 
 export async function getSubscriptionPrices({
     paymentsApi,

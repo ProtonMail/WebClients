@@ -7,6 +7,7 @@ import type {
 } from '@proton/payments-hooks/ui/context/paymentsContext';
 import type { useMultiCheckGroups } from '@proton/payments-hooks/ui/context/useMultiCheckGroups';
 import { getPreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
+import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import {
     type BillingAddress,
     type BillingAddressExtended,
@@ -21,10 +22,18 @@ import { CYCLE, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants
 import { getPreferredCurrency, mainCurrencies } from '@proton/payments/core/currencies';
 import { emptyEntitlementCatalog } from '@proton/payments/core/entitlements/empty-entitlement-catalog';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
-import type { Currency, FreeSubscription, PaymentStatus, PaymentsApi } from '@proton/payments/core/interface';
+import { getIsTrialRefused } from '@proton/payments/core/errors';
+import type {
+    CheckSubscriptionRequestOptions,
+    Currency,
+    FreeSubscription,
+    PaymentStatus,
+    PaymentsApi,
+} from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
     canStartSelfServeTrial,
+    getAutoCoupon,
     isSubscriptionSelectionEqual,
     shouldPassIsTrial,
 } from '@proton/payments/core/subscription/helpers';
@@ -57,6 +66,38 @@ export { getPlanToCheck, getSubscriptionDataFromPlanToCheck } from '@proton/paym
 
 export const getIsNewTrial = (planToCheck: PlanToCheck, entitlementCatalog: EntitlementCatalog | undefined) =>
     Boolean(planToCheck.trial) && canStartSelfServeTrial(entitlementCatalog, planToCheck.planIDs);
+
+export const checkSubscriptionWithoutRefusedTrial = async ({
+    paymentsApi,
+    data,
+    requestOptions,
+    isRunningTrialChange,
+}: {
+    paymentsApi: PaymentsApi;
+    data: CheckSubscriptionData;
+    requestOptions: CheckSubscriptionRequestOptions;
+    isRunningTrialChange: boolean;
+}): Promise<{ checkedData: CheckSubscriptionData; checkResult: SubscriptionEstimation }> => {
+    try {
+        return { checkedData: data, checkResult: await paymentsApi.checkSubscription(data, requestOptions) };
+    } catch (error) {
+        if (!data.IsTrial || isRunningTrialChange || requestOptions.signal?.aborted || !getIsTrialRefused(error)) {
+            throw error;
+        }
+    }
+
+    const coupon = getAutoCoupon({
+        coupon: data.Codes?.[0],
+        planIDs: data.Plans,
+        cycle: data.Cycle,
+        currency: data.Currency,
+    });
+    const dataWithoutTrial: CheckSubscriptionData = { ...data, IsTrial: false, Codes: coupon ? [coupon] : [] };
+    return {
+        checkedData: dataWithoutTrial,
+        checkResult: await paymentsApi.checkSubscription(dataWithoutTrial, requestOptions),
+    };
+};
 
 /**
  * This is used only for non-critical checks. For example, loading the prices for multiple plans on page loading.
