@@ -37,9 +37,8 @@ const getProduct = (maybeProduct: string | undefined): APP_NAMES | undefined => 
     if (!maybeProduct) {
         return;
     }
-    const directMatch = SERVICES[maybeProduct];
-    if (directMatch) {
-        return directMatch;
+    if (Object.hasOwn(SERVICES, maybeProduct)) {
+        return SERVICES[maybeProduct];
     }
     const partialMatch = Object.keys(SERVICES).find((service) => maybeProduct.startsWith(service));
     if (partialMatch) {

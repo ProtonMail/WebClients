@@ -59,7 +59,7 @@ export interface ListEligibleTrialsResponse {
  */
 export const listEligibleTrials = (referralIdentifier: string) => ({
     method: 'get',
-    url: `core/v4/trials/${referralIdentifier}`,
+    url: `core/v4/trials/${encodeURIComponent(referralIdentifier)}`,
 });
 
 export interface ReferralRegistrationPlan {
