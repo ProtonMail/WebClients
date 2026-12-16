@@ -1,4 +1,4 @@
-import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 
@@ -105,30 +105,7 @@ describe('createPlanAmountItem', () => {
         expect(result.getItem('planAmount').amount).toBe(3788);
     });
 
-    it('should use discounted amount for plan-amount on a Black Friday offer', () => {
-        const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
-        const checkResult = makeCheckResult({
-            Amount: 4788,
-            AmountDue: 3788,
-            CouponDiscount: -1000,
-            Coupon: {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-                Description: 'BF promo',
-                MaximumRedemptionsPerUser: null,
-            },
-        });
-
-        const result = getHeadlessCheckout({
-            planIDs: { [PLANS.MAIL]: 1 },
-            plansMap,
-            checkResult,
-            app,
-        });
-
-        expect(result.getItem('planAmount').amount).toBe(3788);
-    });
-
-    it('should keep the full amount for plan-amount on a non-BF coupon with a discount', () => {
+    it('should keep the full amount for plan-amount on a coupon with a discount and no hidden config', () => {
         const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
         const checkResult = makeCheckResult({
             Amount: 4788,

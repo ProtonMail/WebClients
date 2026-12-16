@@ -19,7 +19,7 @@ import LayoutHeader from '../../../single-signup-v2/LayoutHeader';
 
 import './Layout.scss';
 
-export type Background = 'dark' | 'bf2025';
+export type Background = 'dark';
 
 interface Props {
     children: ReactNode;
@@ -51,14 +51,14 @@ const Layout = ({
     const { APP_NAME } = useConfig();
     const { viewportWidth } = useActiveBreakpoint();
 
-    const isDarkBg = ['bf2025', 'dark'].includes(background as any);
+    const isDarkBg = background === 'dark';
     const protonLogo = isB2bPlan ? (
         <>
             <ProtonForBusinessLogo className="proton-for-business-logo" />
             <VpnForBusinessLogo className="vpn-for-business-logo" />
         </>
     ) : (
-        <VpnLogo className={clsx(isDarkBg && 'vpn-logo--light', 'vpn-logo')} variant="with-wordmark" />
+        <VpnLogo className="vpn-logo" variant="with-wordmark" />
     );
 
     const href = (() => {
@@ -77,12 +77,7 @@ const Layout = ({
         <div
             className={clsx(
                 'flex *:min-size-auto flex-nowrap flex-column h-full overflow-auto relative',
-                // eslint-disable-next-line no-nested-ternary
-                background === 'dark'
-                    ? 'signup-v1-bg--dark'
-                    : background === 'bf2025'
-                      ? 'signup-v1-bg--bf2025'
-                      : 'signup-v1-bg',
+                isDarkBg ? 'signup-v1-bg--dark' : 'signup-v1-bg',
                 className
             )}
         >

@@ -17,7 +17,6 @@ import {
     ADDON_NAMES,
     ADDON_PREFIXES,
     ADDON_TOTAL_PARAM_NAMES,
-    COUPON_CODES,
     CURRENCIES,
     CYCLE,
     DEFAULT_CYCLE,
@@ -294,9 +293,7 @@ describe('getParameters', () => {
 
     describe('coupon', () => {
         it('passes the coupon through', () => {
-            expect(callGetParameters(`?plan=mail2022&coupon=${COUPON_CODES.BLACK_FRIDAY_2025}`).coupon).toBe(
-                COUPON_CODES.BLACK_FRIDAY_2025
-            );
+            expect(callGetParameters('?plan=mail2022&coupon=SAVE').coupon).toBe('SAVE');
         });
 
         it('is undefined when absent', () => {
@@ -578,7 +575,7 @@ describe('<AutomaticSubscriptionModal />', () => {
     });
 
     it('opens the subscription modal with the mapped props on pass-through', async () => {
-        renderModal(`?plan=mail2022&cycle=24&coupon=${COUPON_CODES.BLACK_FRIDAY_2025}&currency=eur&target=checkout`);
+        renderModal('?plan=mail2022&cycle=24&coupon=SAVE&currency=eur&target=checkout');
 
         await waitFor(() => expect(mockOpenSubscriptionModal).toHaveBeenCalledTimes(1));
 
@@ -586,7 +583,7 @@ describe('<AutomaticSubscriptionModal />', () => {
             expect.objectContaining({
                 plan: PLANS.MAIL,
                 cycle: CYCLE.TWO_YEARS,
-                coupon: COUPON_CODES.BLACK_FRIDAY_2025,
+                coupon: 'SAVE',
                 currency: 'EUR',
                 step: SUBSCRIPTION_STEPS.CHECKOUT,
                 disablePlanSelection: false,

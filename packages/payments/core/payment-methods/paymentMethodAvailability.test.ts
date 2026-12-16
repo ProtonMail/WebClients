@@ -8,7 +8,6 @@ import { buildSubscription } from '../../testing/buildSubscription';
 import { getMinBitcoinAmount, getMinPaypalAmountChargebee } from '../amount-limits';
 import {
     Autopay,
-    COUPON_CODES,
     CYCLE,
     DEFAULT_PAYMENT_VENDOR_STATES,
     FREE_SUBSCRIPTION,
@@ -2118,26 +2117,8 @@ describe('SEPA audience gating', () => {
     );
 });
 
-describe('Black Friday 2025 coupon', () => {
-    const gatedTypes: PlainPaymentMethodType[] = [
-        PAYMENT_METHOD_TYPES.CASH,
-        PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT,
-    ];
-
-    it.each(gatedTypes)('should disable %s', (type) => {
-        expect(hasNewMethod(type, { ...permissive, coupon: COUPON_CODES.BLACK_FRIDAY_2025 })).toBe(false);
-    });
-
-    it('should be matched case insensitively', () => {
-        expect(
-            hasNewMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT, {
-                ...permissive,
-                coupon: COUPON_CODES.BLACK_FRIDAY_2025.toLowerCase(),
-            })
-        ).toBe(false);
-    });
-
-    it('should not disable SEPA for a regular coupon', () => {
+describe('SEPA Direct Debit coupons', () => {
+    it('should stay available with a coupon', () => {
         expect(
             hasNewMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT, {
                 ...permissive,
@@ -2145,19 +2126,10 @@ describe('Black Friday 2025 coupon', () => {
             })
         ).toBe(true);
     });
-
-    it('should not disable bitcoin', () => {
-        expect(
-            hasNewMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN, {
-                ...permissive,
-                coupon: COUPON_CODES.BLACK_FRIDAY_2025,
-            })
-        ).toBe(true);
-    });
 });
 
 describe('Cash coupons', () => {
-    it('should be disabled by any coupon, not only the Black Friday ones', () => {
+    it('should be disabled by any coupon', () => {
         expect(hasNewMethod(PAYMENT_METHOD_TYPES.CASH, { ...permissive, coupon: 'ANY_COUPON' })).toBe(false);
         expect(hasNewMethod(PAYMENT_METHOD_TYPES.CASH, { ...permissive, coupon: '' })).toBe(true);
     });

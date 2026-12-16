@@ -1,6 +1,6 @@
 import { PAYMENT_METHOD_TYPES } from '../../constants';
 import type { PaymentMethodFlow } from '../../interface';
-import { type PaymentMethodsContext, isB2BPlan, isBF2025Offer } from '../context';
+import { type PaymentMethodsContext, isB2BPlan } from '../context';
 import type { PaymentMethodConfig } from '../types';
 
 const directDebitEnabledFlows: PaymentMethodFlow[] = [
@@ -71,7 +71,6 @@ const isSepaDirectDebitAvailable = (context: PaymentMethodsContext) => {
     return (
         flowSupportsSepaDirectDebit(context) &&
         billingCountrySupportsSEPA &&
-        !isBF2025Offer(context) &&
         // separate flag for B2C plans
         (isB2BPlan(context) || !!enableSepaB2C) &&
         !isTrial

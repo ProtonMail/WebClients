@@ -1,4 +1,3 @@
-import { isBF2025Offer } from '@proton/payments/core/checkout';
 import { type ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { CouponConfigMetadata } from '@proton/payments/core/coupon-config/interface';
 import type { Currency, FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
@@ -26,6 +25,10 @@ const defaultPlansWithIrregularCycles: AllowedCyclePerPlan[] = [
         planName: PLANS.BUNDLE,
         cycle: CYCLE.SIX,
     },
+    {
+        planName: PLANS.VPN2024,
+        cycle: CYCLE.FIFTEEN,
+    },
 ];
 
 export function planSupportsIrregularCycle(
@@ -50,10 +53,6 @@ export const isSupportedCycle = ({
     planIDs: PlanIDs;
     plansMap: PlansMap;
 }): boolean => {
-    if (isBF2025Offer({ planIDs, cycle, coupon: undefined })) {
-        return true;
-    }
-
     if (!isRegularCycle(cycle) && !planSupportsIrregularCycle({ cycle, planIDs })) {
         return false;
     }

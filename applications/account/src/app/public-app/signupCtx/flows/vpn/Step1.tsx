@@ -44,7 +44,7 @@ import type {
     TokenPayment,
 } from '@proton/payments/core/interface';
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
-import { getHas2025OfferCoupon, getIsVPNPassPromotion } from '@proton/payments/core/subscription/helpers';
+import { getIsVPNPassPromotion } from '@proton/payments/core/subscription/helpers';
 import type { PlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
 import { isV5PaymentToken } from '@proton/payments/core/type-guards';
 import { v5PaymentTokenToLegacyPaymentToken } from '@proton/payments/core/utils';
@@ -579,7 +579,7 @@ const Step1 = ({
 
     const actualCheckout = payments.checkoutUi;
 
-    const iconColorClassName = background === 'bf2025' ? 'color-norm' : 'color-primary';
+    const iconColorClassName = 'color-primary';
     const features = [
         {
             id: 'open-source',
@@ -622,9 +622,6 @@ const Step1 = ({
     });
 
     const upsellToCycle = (() => {
-        if (options.plan.Name === PLANS.BUNDLE && getHas2025OfferCoupon(options.checkResult.Coupon?.Code)) {
-            return;
-        }
         if (options.cycle === CYCLE.MONTHLY) {
             if (cycleData.cycles.includes(CYCLE.EIGHTEEN)) {
                 return CYCLE.EIGHTEEN;
@@ -694,12 +691,6 @@ const Step1 = ({
         }
     };
 
-    const isBlackFriday =
-        getHas2025OfferCoupon(options.checkResult.Coupon?.Code) || getHas2025OfferCoupon(couponUrlParam);
-
-    // const isCyberWeekPeriod = getIsCyberWeekPeriod();
-    // const isBlackFridayPeriod = getIsBlackFridayPeriod();
-
     const process = (processor: PaymentProcessorHook | undefined) => {
         async function run() {
             if (!processor) {
@@ -766,9 +757,6 @@ const Step1 = ({
             );
         }
 
-        if (getHas2025OfferCoupon(options.checkResult.Coupon?.Code) || getHas2025OfferCoupon(couponUrlParam)) {
-            return null;
-        }
         const toCycle = toggleUpsell?.to || upsellToCycle;
         // Only a cycle the plan has a price for
         if (!toCycle || !cycleData.cycles.includes(toCycle)) {
@@ -846,17 +834,6 @@ const Step1 = ({
             return c('Header').t`Select your deal`;
         }
 
-        if (isBlackFriday) {
-            // if (isBlackFridayPeriod) {
-            //     return c('bf2023: header').t`Select your Black Friday offer`;
-            // }
-            // if (isCyberWeekPeriod) {
-            //     return c('bf2023: header').t`Select your Cyber Week offer`;
-            // }
-            // return c('bf2023: header').t`Select your End of Year offer`;
-            return c('bf2023: header').t`Select your Black Friday offer`;
-        }
-
         if (showThreePlans) {
             return c('pass_signup_2023: Header').t`Select your plan`;
         }
@@ -872,17 +849,6 @@ const Step1 = ({
 
         if (isB2bPlan) {
             return c('new_plans: feature').t`Start protecting your organization`;
-        }
-
-        if (isBlackFriday) {
-            // if (isBlackFridayPeriod) {
-            //     return c('bf2023: header').t`Save with Black Friday deals on a high-speed Swiss VPN`;
-            // }
-            // if (isCyberWeekPeriod) {
-            //     return c('bf2023: header').t`Save with Cyber Week deals on a high-speed Swiss VPN`;
-            // }
-            // return c('bf2023: header').t`Save with End of Year deals on a high-speed Swiss VPN`;
-            return c('bf2023: header').t`Save with Black Friday deals on a high-speed Swiss VPN`;
         }
 
         return;
@@ -987,11 +953,7 @@ const Step1 = ({
         <Layout
             hasDecoration
             className={clsx(className, isMobileCheckout && 'signup-v1-mobile-checkout')}
-            bottomRight={
-                <SignupSupportDropdown
-                    isDarkBg={['dark', 'bf2025'].includes(background as any) && !viewportWidth.xsmall}
-                />
-            }
+            bottomRight={<SignupSupportDropdown isDarkBg={background === 'dark' && !viewportWidth.xsmall} />}
             background={background}
             isB2bPlan={isB2bPlan}
             headerCenterElement={viewportWidth['<=small'] || isVpnPassBundleBusinessPlan ? undefined : signInText}
@@ -1004,12 +966,7 @@ const Step1 = ({
                     </div>
                 )}
                 {mode === 'vpn-pass-promotion' && !isB2bPlan && (
-                    <div
-                        className={clsx(
-                            'flex flex-nowrap md:gap-8 gap-3',
-                            background === 'bf2025' ? 'color-norm' : 'color-weak'
-                        )}
-                    >
+                    <div className="flex flex-nowrap md:gap-8 gap-3 color-weak">
                         {features.map(({ id, left, text }, i, arr) => {
                             return (
                                 <Fragment key={id}>

@@ -3,7 +3,7 @@ import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 
 import { buildSubscription } from '../../testing/buildSubscription';
-import { COUPON_CODES, CYCLE, PLANS } from '../constants';
+import { CYCLE, PLANS } from '../constants';
 import { getUpgradePath } from './upsell';
 
 // Regression suite mirroring the getUpgradePath coverage in
@@ -30,7 +30,7 @@ describe('getUpgradePath', () => {
             user: freeUser,
             app: APPS.PROTONMAIL,
             plan: PLANS.MAIL,
-            coupon: COUPON_CODES.BLACK_FRIDAY_2025,
+            coupon: 'SAVE',
             cycle: CYCLE.YEARLY,
             audience: Audience.B2B,
             fixedPlan: true,
@@ -39,7 +39,7 @@ describe('getUpgradePath', () => {
 
         expect(path.startsWith('/upgrade?')).toBe(true);
         expect(params.get('plan')).toBe('mail2022');
-        expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
+        expect(params.get('coupon')).toBe('SAVE');
         expect(params.get('cycle')).toBe('12');
         expect(params.get('fixedPlan')).toBe('true');
         expect(params.get('audience')).toBe(Audience.B2B);
@@ -51,13 +51,13 @@ describe('getUpgradePath', () => {
             user: freeUser,
             app: APPS.PROTONMAIL,
             plan: PLANS.MAIL,
-            coupon: COUPON_CODES.BLACK_FRIDAY_2025,
+            coupon: 'SAVE',
             offer: 'SUMMITDEAL',
         });
         const params = new URLSearchParams(path.split('?')[1]);
 
         expect(params.get('offer')).toBe('SUMMITDEAL');
-        expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
+        expect(params.get('coupon')).toBe('SAVE');
     });
 
     it.each(['checkout', 'compare'] as const)('drops target=%s for free users', (target) => {

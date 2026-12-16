@@ -41,6 +41,6 @@ describe('getStaticCouponConfig', () => {
     });
 
     it('does not match configs that rely on special cases instead of coupon codes', () => {
-        expect(getStaticCouponConfig('BF25PROMO')).toBeUndefined();
+        expect(getStaticCouponConfig('SAVE')).toBeUndefined();
     });
 });

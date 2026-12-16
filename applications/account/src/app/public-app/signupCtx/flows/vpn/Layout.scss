@@ -39,32 +39,6 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-.signup-v1-bg--bf2025 {
-	@include im.media('>xsmall') {
-		background:
-			radial-gradient(69.05% 69.05% at 50% 0%, #5a3ecf 0%, #1b1340 100%), linear-gradient(0deg, #191927, #191927);
-
-		--optional-promotion-text-color: white;
-		--promotion-background-start: rgb(109 74 255 / 0.3);
-		--promotion-text-weak: white;
-		--text-norm: white;
-		--text-weak: white;
-	}
-
-	.vpn-logo {
-		&--light {
-			color: var(--optional-promotion-text-color);
-
-			--logo-text-proton-color: white;
-			--logo-text-product-color: white;
-		}
-
-		@include im.media('<xsmall') {
-			display: none;
-		}
-	}
-}
-
 .signup-v1-header {
 	max-inline-size: rem(960);
 

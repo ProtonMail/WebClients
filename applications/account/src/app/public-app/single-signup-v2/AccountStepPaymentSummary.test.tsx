@@ -198,48 +198,6 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
     });
 
     describe('Discounts and Coupons', () => {
-        it('should display BF offer discount with special pricing', async () => {
-            const bfModel = createMockModel();
-
-            bfModel.subscriptionData.checkResult.Coupon = {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-            } as Coupon;
-            bfModel.subscriptionData.checkResult.CouponDiscount = 0;
-
-            renderAccountStepPaymentSummary(bfModel);
-
-            await waitFor(() => {
-                expect(screen.getByText(/Summary/i)).toBeInTheDocument();
-            });
-
-            expect(screen.queryByText(/discount/i)).not.toBeInTheDocument();
-            expect(screen.getByText(/Total for 1 month/i)).toBeInTheDocument();
-        });
-
-        it('should collapse a BF offer with a non-zero discount into a single discounted total', async () => {
-            const bfModel = createMockModel();
-
-            bfModel.subscriptionData.checkResult.Coupon = {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-            } as Coupon;
-            bfModel.subscriptionData.checkResult.Amount = 987;
-            bfModel.subscriptionData.checkResult.AmountDue = 940;
-            bfModel.subscriptionData.checkResult.CouponDiscount = 763;
-
-            renderAccountStepPaymentSummary(bfModel);
-
-            await waitFor(() => {
-                expect(screen.getByText(/Summary/i)).toBeInTheDocument();
-            });
-
-            // BF offers behave like a hidden coupon: no Discount row ...
-            expect(screen.queryByText(/discount/i)).not.toBeInTheDocument();
-            // ... and no dedicated Amount due block.
-            expect(screen.queryByText(/amount due/i)).not.toBeInTheDocument();
-            // The single total line shows the discounted amount (Amount - CouponDiscount = 9.87 - 7.63).
-            expect(document.body.textContent).toContain('2.24');
-        });
-
         it('should hide discount display for Porkbun coupon', async () => {
             const porkbunModel = createMockModel();
 
@@ -1178,25 +1136,6 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
             expect(saveLabel).not.toBeNull();
             expect(saveLabel?.textContent).toMatch(/\u2212?\s*\d+%/);
             expect(document.querySelector('.text-strike')).not.toBeNull();
-        });
-
-        it('should show discounted price when BF offer is active', async () => {
-            const bfModel = createMockModel();
-
-            bfModel.subscriptionData.checkResult.Coupon = {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-            } as Coupon;
-            bfModel.subscriptionData.checkResult.CouponDiscount = 0;
-
-            renderAccountStepPaymentSummary(bfModel);
-
-            await waitFor(() => {
-                expect(screen.getByText(/Summary/i)).toBeInTheDocument();
-            });
-
-            expect(screen.queryByText(/discount/i)).not.toBeInTheDocument();
-
-            expect(screen.getByText(/Total for 1 month/i)).toBeInTheDocument();
         });
 
         it('should show tax line when TaxMode is EXCLUSIVE', async () => {

@@ -2,16 +2,13 @@ import type { ReactNode } from 'react';
 import { createContext, useContext } from 'react';
 
 import type { Breakpoints } from '@proton/components/hooks/useActiveBreakpoint';
-import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import { ThemeTypes } from '@proton/theme/constants';
 
-import type { SignupParameters2 } from './interface';
-
 export interface SignupV2Theme {
     type?: ThemeTypes;
-    background?: 'bf' | 'b2b' | 'lumo';
+    background?: 'dark' | 'b2b' | 'lumo';
     intent: APP_NAMES | undefined;
     dark: boolean;
     card: {
@@ -40,14 +37,11 @@ export const getSignupV2Theme = (
     toApp: APP_NAMES | undefined,
     audience: Audience,
     viewportWidth: Breakpoints['viewportWidth'],
-    signupParameters: SignupParameters2,
     searchParams?: URLSearchParams
 ): SignupV2Theme => {
-    const darkTheme =
-        getHas2025OfferCoupon(signupParameters.coupon) || (searchParams && searchParams.get('theme') === 'dark');
-    if (darkTheme) {
+    if (searchParams?.get('theme') === 'dark') {
         return {
-            background: 'bf',
+            background: 'dark',
             intent: toApp,
             dark: true,
             card: {

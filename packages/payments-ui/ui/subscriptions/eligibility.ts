@@ -1,14 +1,14 @@
 import type { OfferConfig } from '@proton/offers/interface';
-import { type ADDON_NAMES, COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { type ADDON_NAMES, type CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
-import { getHas2025OfferCoupon, getIsB2BAudienceFromSubscription } from '@proton/payments/core/subscription/helpers';
+import { getIsB2BAudienceFromSubscription } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { isForbiddenModification } from '@proton/payments/core/subscription/purchase-eligibility';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import type { User, UserModel } from '@proton/shared/lib/interfaces/User';
 import { isPlanEnabled } from '@proton/shared/lib/payments/plan/helpers';
-import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
+import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { getPlan } from '@proton/shared/lib/payments/subscription/helpers/plan-info';
 import { hasPassLifetime } from '@proton/shared/lib/user/helpers';
 
@@ -54,34 +54,9 @@ export type Eligibility =
           type: 'not-eligible';
       };
 
-const getSafePlan = (plansMap: PlansMap, planName: PLANS | ADDON_NAMES) => {
-    const plan = plansMap?.[planName];
-    if (!plan) {
-        throw new Error('Missing plan');
-    }
-    return plan;
-};
+const blackFridayCoupons: Set<string> = new Set();
 
-const getUpsellOffer = ({
-    plan: planName,
-    plansMap,
-    discount,
-}: {
-    plan: PLANS;
-    plansMap: PlansMap;
-    discount: number;
-}): Eligibility => {
-    const plan = getSafePlan(plansMap, planName);
-    return {
-        type: 'upsell',
-        discount,
-        planCombination: {
-            plan,
-            cycle: CYCLE.YEARLY,
-            coupon: COUPON_CODES.BLACK_FRIDAY_2025_BUNDLE,
-        },
-    };
-};
+const blackFridayUpsells: Combination[] = [];
 
 export const canBuyPassLifetime = (
     user: User | undefined,
@@ -100,7 +75,6 @@ export const getEligibility = ({
     user,
     offer,
     subscription,
-    plansMap,
     eligibleBlackFridayConfigs,
     multiSubscriptionContext,
 }: {
@@ -108,7 +82,6 @@ export const getEligibility = ({
     subscription: Subscription | FreeSubscription | undefined;
     multiSubscriptionContext: MultiSubscriptionContext;
     offer: { plan: Plan; cycle: CYCLE; coupon?: string };
-    plansMap: PlansMap;
     eligibleBlackFridayConfigs: OfferConfig[];
 }): Eligibility => {
     if (!user.canPay) {
@@ -120,7 +93,7 @@ export const getEligibility = ({
 
     const okResult = (): Eligibility => ({ type: 'pass-through' });
 
-    if (getHas2025OfferCoupon(offer.coupon)) {
+    if (blackFridayCoupons.has(offer.coupon?.toUpperCase() ?? '')) {
         if (
             eligibleBlackFridayConfigs.some((config) => {
                 return config.deals.some((deal) => {
@@ -131,99 +104,7 @@ export const getEligibility = ({
             return okResult();
         }
 
-        const upsells: Combination[] = [
-            // 1M,3M VPN -> 1Y,2Y VPN OK
-            {
-                latest: {
-                    plan: [PLANS.FREE, PLANS.VPN, PLANS.VPN2024],
-                    cycles: [CYCLE.MONTHLY, CYCLE.THREE],
-                },
-                target: {
-                    plan: [PLANS.VPN2024],
-                    cycles: [CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                result: okResult,
-            },
-            // Pass -> Pass family OK
-            {
-                latest: {
-                    plan: [PLANS.PASS],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: {
-                    plan: [PLANS.PASS_FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                result: okResult,
-            },
-            // Plus plan or free -> bundle, duo, family OK
-            {
-                latest: {
-                    plan: [PLANS.FREE, PLANS.VPN, PLANS.VPN2024, PLANS.MAIL, PLANS.PASS, PLANS.DRIVE, PLANS.LUMO],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: {
-                    plan: [PLANS.BUNDLE, PLANS.DUO, PLANS.FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                result: okResult,
-            },
-            // Bundle -> duo, family OK
-            {
-                latest: {
-                    plan: [PLANS.BUNDLE],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: {
-                    plan: [PLANS.DUO, PLANS.FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                result: okResult,
-            },
-            // Pass family & duo -> family OK
-            {
-                latest: {
-                    plan: [PLANS.DUO, PLANS.PASS_FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: {
-                    plan: [PLANS.FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                result: okResult,
-            },
-            // Bundle -> anything else, upsell to Duo
-            {
-                latest: {
-                    plan: [PLANS.BUNDLE],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: true,
-                result: () => getUpsellOffer({ plan: PLANS.DUO, plansMap, discount: 50 }),
-            },
-            // Plus plan -> anything else upsell to bundle
-            {
-                latest: {
-                    plan: [PLANS.VPN, PLANS.VPN2024, PLANS.MAIL, PLANS.PASS, PLANS.DRIVE, PLANS.LUMO],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: true,
-                result: () => getUpsellOffer({ plan: PLANS.BUNDLE, plansMap, discount: 50 }),
-            },
-            // Pass family & duo -> anything else upsell to family
-            {
-                latest: {
-                    plan: [PLANS.DUO, PLANS.PASS_FAMILY],
-                    cycles: [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS],
-                },
-                target: true,
-                result: () => getUpsellOffer({ plan: PLANS.FAMILY, plansMap, discount: 50 }),
-            },
-        ];
-
-        const combinations: Combination[] = upsells;
-
-        const combination = combinations.find((combination) => {
+        const combination = blackFridayUpsells.find((combination) => {
             const correctFree = combination.latest.plan.includes(PLANS.FREE) && isFreeSubscription(subscription);
             const correctPlan = correctFree || combination.latest.plan.includes(latestPlan?.Name as any);
             const correctCycle = correctFree ? true : combination.latest.cycles.includes(latest?.Cycle as any);

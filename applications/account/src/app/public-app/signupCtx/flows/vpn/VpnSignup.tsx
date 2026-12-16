@@ -18,7 +18,7 @@ import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { getHas2025OfferCoupon, getIsVPNPassPromotion } from '@proton/payments/core/subscription/helpers';
+import { getIsVPNPassPromotion } from '@proton/payments/core/subscription/helpers';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { TelemetryAccountSignupEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getWelcomeToText } from '@proton/shared/lib/apps/text';
@@ -224,15 +224,7 @@ const VpnSignupInner = ({
 
     const isB2bPlan = getIsVpnB2BPlan(selectedPlan.Name) || getIsB2BAudienceFromPlan(selectedPlan.Name);
     const flow = getIsVpnB2BPlan(signupParameters.preSelectedPlan as PLANS) ? 'b2b' : 'b2c';
-    const background = (() => {
-        if (isB2bPlan) {
-            return 'dark';
-        }
-
-        if (getHas2025OfferCoupon(signupParameters.coupon)) {
-            return 'bf2025';
-        }
-    })();
+    const background = isB2bPlan ? 'dark' : undefined;
 
     const measure: Measure = (data: TelemetryMeasurementData) => {
         const values = 'values' in data ? data.values : {};

@@ -22,7 +22,7 @@ import type { Currency, PlanIDs, Pricing } from './interface';
 import { getAddonType, isAddonType, supportsMemberAddon } from './plan/addons';
 import { getAddonMultiplier, getMembersFromPlanIDs } from './plan/feature-limits';
 import { INCLUDED_IP_PRICING, getPrice, getPricingPerMember, getRegularPricing } from './price-helpers';
-import { customCycles, getHas2025OfferCoupon } from './subscription/helpers';
+import { customCycles } from './subscription/helpers';
 import { getPlanIDs } from './subscription/helpers/plan-ids';
 import type { Subscription, SubscriptionEstimation } from './subscription/interface';
 import { type SubscriptionSearchParams, getSubscriptionSearchParamsString } from './subscription/search-params';
@@ -542,18 +542,6 @@ export const getOptimisticCheckout = (params: Parameters<typeof getOptimisticChe
 
 export const getIsCustomCycle = (cycle: CYCLE) => {
     return customCycles.includes(cycle);
-};
-
-export const isBF2025Offer = ({
-    coupon,
-    planIDs,
-    cycle,
-}: {
-    coupon: string | undefined | null;
-    planIDs: PlanIDs;
-    cycle: CYCLE;
-}): boolean => {
-    return getHas2025OfferCoupon(coupon) || (!!planIDs[PLANS.VPN2024] && cycle === CYCLE.FIFTEEN);
 };
 
 /**

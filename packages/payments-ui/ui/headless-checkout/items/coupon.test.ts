@@ -1,4 +1,4 @@
-import { COUPON_CODES, PLANS } from '@proton/payments/core/constants';
+import { PLANS } from '@proton/payments/core/constants';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 
 import { getHeadlessCheckout } from '../get-headless-checkout';
@@ -99,33 +99,7 @@ describe('createCouponItem', () => {
         expect(coupon.discountAmount).toBe(-1000);
     });
 
-    it('should hide coupon for a Black Friday 2025 offer with a non-zero discount', () => {
-        const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
-        const checkResult = makeCheckResult({
-            Amount: 4788,
-            AmountDue: 3788,
-            CouponDiscount: -1000,
-            Coupon: {
-                Code: COUPON_CODES.BLACK_FRIDAY_2025,
-                Description: 'BF promo',
-                MaximumRedemptionsPerUser: null,
-            },
-        });
-
-        const result = getHeadlessCheckout({
-            planIDs: { [PLANS.MAIL]: 1 },
-            plansMap,
-            checkResult,
-            app,
-        });
-
-        const coupon = result.getItem('coupon');
-        expect(coupon.visible).toBe(false);
-        expect(coupon.couponCode).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
-        expect(coupon.discountAmount).toBe(-1000);
-    });
-
-    it('should show coupon for a non-BF coupon with a non-zero discount and no hidden config', () => {
+    it('should show coupon for a coupon with a non-zero discount and no hidden config', () => {
         const plansMap: PlansMap = { [PLANS.MAIL]: mailPlan };
         const checkResult = makeCheckResult({
             Amount: 4788,

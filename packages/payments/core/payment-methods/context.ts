@@ -11,7 +11,6 @@ import type {
     PlanIDs,
     SavedPaymentMethod,
 } from '../interface';
-import { getHas2025OfferCoupon } from '../subscription/helpers';
 import type { Subscription } from '../subscription/interface';
 
 /** Feature flags the availability rules read, resolved by `usePaymentMethodFlags`. */
@@ -53,7 +52,5 @@ export const walletPaymentEnabledFlows: PaymentMethodFlow[] = [
 
 export const isB2BPlan = ({ selectedPlanName }: PaymentMethodsContext) =>
     selectedPlanName ? getIsB2BAudienceFromPlan(selectedPlanName) : false;
-
-export const isBF2025Offer = ({ coupon }: PaymentMethodsContext) => getHas2025OfferCoupon(coupon);
 
 export const isLumoCreditFlow = ({ flow }: PaymentMethodsContext) => flow === 'lumo-credit';

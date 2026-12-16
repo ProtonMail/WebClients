@@ -464,7 +464,7 @@ describe('useSubscriptionCheck', () => {
     });
 
     describe('when an unpaid upcoming subscription renews the current plan and cycle', () => {
-        const currentCoupon = 'BF25PROMO';
+        const currentCoupon = 'SAVE';
         const newCoupon = 'RETAIN30';
         const planIDs = { [PLANS.VPN2024]: 1 };
         const subscription = buildSubscription(
