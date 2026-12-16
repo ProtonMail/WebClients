@@ -5,9 +5,10 @@ import { isDevOrBlack } from '@proton/shared/lib/env'
 /*
 SDK switch flags, read once per page load by useEngine (engine.ts), never live:
 - DocsRealtimeSdkEnabled - on, every text document the load opens (/doc, /new, public links) runs on v1, doc2; off, on
-  v0, legacy. /sheet always runs v0. The browser's docs-engine in localStorage, v0 or v1, which the debug menu's Engine
-  setting stores, forces the load's engine, only in dev, on black and on the alpha release channel (engine.ts), never on
-  beta or live.
+  v0, legacy. The browser's docs-engine in localStorage, v0 or v1, which the debug menu's Engine setting stores, forces
+  the load's engine, only in dev, on black and on the alpha release channel (engine.ts), never on beta or live.
+- SheetsRealtimeSdkEnabled - the same for sheets (/sheet), read by useSheetEngine, with the browser's sheets-engine as
+  its override. Every sheet still runs v0, whatever the flag or the override say, until v1 opens sheets.
 
 Other flags:
 - DocsHomepageBulkTrash - no dependencies
@@ -16,6 +17,10 @@ Other flags:
 - DocsHomepageModule - no dependencies. The homepage from the published @proton-docs/homepage package instead of
   app/homepage.
 */
+
+export function useIsSheetsRealtimeSdkEnabled() {
+  return useFlag('SheetsRealtimeSdkEnabled')
+}
 
 // Other flags
 

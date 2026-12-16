@@ -9,6 +9,7 @@ import { useFlag } from '@proton/unleash/useFlag'
 
 import config from '~/config'
 import { isPinActive, readFallbackPin, reportPinnedFallbackOnce } from './engineFallback'
+import { useIsSheetsRealtimeSdkEnabled } from './flags'
 
 /**
  * The engine a page load opens a text document on: `v0` the legacy one (docs-core), `v1` doc2 (the realtime SDK). These
@@ -163,12 +164,72 @@ export function useEngine({ search }: { search: string }): EngineChoice | undefi
   return choice
 }
 
-function readStoredOverride(): string | null {
+function readStoredOverride(key = ENGINE_STORAGE_KEY): string | null {
   try {
-    return localStorage.getItem(ENGINE_STORAGE_KEY)
+    return localStorage.getItem(key)
   } catch {
     return null
   }
+}
+
+// Sheets
+// ------
+
+/** `docs-engine`'s counterpart for sheets: a key of its own, so trying text documents on v1 leaves sheets on v0 */
+const SHEETS_ENGINE_STORAGE_KEY = 'sheets-engine'
+
+/** False until v1 opens sheets (R-655): until then every sheet opens on v0, whatever the flag or the override say */
+const isSheetsOnV1Ready: boolean = false
+
+export type SheetEngineInputs = {
+  /** The browser's `sheets-engine` */
+  storedOverride: string | null
+  /** `SheetsRealtimeSdkEnabled` */
+  isSheetsRealtimeSdkEnabled: boolean
+  isDevOrBlack: boolean
+  isAlphaChannel: boolean
+  isSheetsOnV1Ready: boolean
+}
+
+/** As `chooseEngine` for a text document, without the fallback pin yet (R-663) */
+export function chooseSheetEngine({
+  storedOverride,
+  isSheetsRealtimeSdkEnabled,
+  isDevOrBlack,
+  isAlphaChannel,
+  isSheetsOnV1Ready,
+}: SheetEngineInputs): EngineChoice {
+  if (!isSheetsOnV1Ready) {
+    return { engine: 'v0', reason: 'sheet' }
+  }
+  if (honoursOverride({ isDevOrBlack, isAlphaChannel }) && isEngine(storedOverride)) {
+    return { engine: storedOverride, reason: 'override' }
+  }
+  return { engine: flagEngine(isSheetsRealtimeSdkEnabled), reason: 'flag' }
+}
+
+// Apart from `picked`, so the debug menu, Sentry and the metrics' `engine` label stay as they are on /sheet (R-663)
+let pickedSheet: EngineChoice | undefined
+
+/** Only for tests: a new page load */
+export function resetPickedSheetEngineForTests() {
+  pickedSheet = undefined
+}
+
+/** As `useEngine` for a text document; picks at once while v1 doesn't open sheets, so /sheet renders as before */
+export function useSheetEngine(): EngineChoice | undefined {
+  const isSheetsRealtimeSdkEnabled = useIsSheetsRealtimeSdkEnabled()
+  const { flagsReady, flagsError } = useFlagsStatus()
+
+  if (!pickedSheet && (flagsReady || flagsError || !isSheetsOnV1Ready)) {
+    pickedSheet = chooseSheetEngine({
+      storedOverride: readStoredOverride(SHEETS_ENGINE_STORAGE_KEY),
+      isSheetsRealtimeSdkEnabled,
+      ...readOverrideGate(),
+      isSheetsOnV1Ready,
+    })
+  }
+  return pickedSheet
 }
 
 /** The debug menu's Engine setting: `default` follows `DocsRealtimeSdkEnabled`, an engine is the browser's override */

@@ -12,7 +12,7 @@ import {
   SHEET_EDITOR_PATH,
   DocsUrlContextProvider,
 } from '~/utils/docs-url-bar'
-import { useEngine } from '~/utils/engine'
+import { useEngine, useSheetEngine } from '~/utils/engine'
 import { useInitializeApplication } from './useInitializeApplication'
 import { useCoreEventSubscription } from '~/drive-sdk/core-event-subscriber'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
@@ -62,11 +62,7 @@ const DocumentPageV2 = lazy(() => import('../(document)/doc2/page'))
 const HomepagePage = lazy(() => import('../(homepage)/recents/page'))
 
 export function AppRoutes() {
-  const sheetPage = (
-    <Suspense>
-      <DocumentPage />
-    </Suspense>
-  )
+  const sheetPage = <SheetEnginePage />
 
   const documentPage = <DocumentEnginePage />
 
@@ -78,7 +74,7 @@ export function AppRoutes() {
 
   return (
     <Routes>
-      {/* spreadsheet: always the legacy engine, v0 */}
+      {/* spreadsheet: the engine the load picks, v0 until v1 opens sheets */}
       <Route path={SHEET_EDITOR_PATH} element={sheetPage} />
       {/* text document: the engine the load picks, v0 or v1 (doc2) */}
       {DOCUMENT_ENGINE_PATHS.map((path) => (
@@ -119,6 +115,21 @@ export function DocumentEnginePage() {
 
   return (
     <Suspense fallback={<PrivateBootScreen />}>
+      <DocumentPage />
+    </Suspense>
+  )
+}
+
+/** v0's page only, until v1 opens sheets (R-655) adds its branch */
+export function SheetEnginePage() {
+  const choice = useSheetEngine()
+
+  if (!choice) {
+    return <PrivateBootScreen />
+  }
+
+  return (
+    <Suspense>
       <DocumentPage />
     </Suspense>
   )
