@@ -1,3 +1,4 @@
+import type { Currency } from './interface';
 import { formatPriceWithoutCurrency, getSimplePriceString } from './price-format';
 
 describe('getSimplePriceString', () => {
@@ -63,6 +64,22 @@ describe('getSimplePriceString', () => {
 
         expect(getSimplePriceString('DKK' as any, 123)).toBe(`DKK${NBSP}1.23`);
         expect(getSimplePriceString('DKK' as any, -123)).toBe(`-DKK${NBSP}1.23`);
+    });
+
+    it('should render store currencies without minor units as whole amounts', () => {
+        expect(getSimplePriceString('CLP' as Currency, 10490)).toBe(`CLP${NBSP}10490`);
+        expect(getSimplePriceString('CLP' as Currency, -10490)).toBe(`-CLP${NBSP}10490`);
+        expect(getSimplePriceString('VND' as Currency, 59000)).toBe(`VND${NBSP}59000`);
+    });
+
+    it('should render other store currencies with two decimals', () => {
+        expect(getSimplePriceString('JOD' as Currency, 4990)).toBe(`JOD${NBSP}49.90`);
+        expect(getSimplePriceString('HUF' as Currency, 499000)).toBe(`HUF${NBSP}4990`);
+        expect(getSimplePriceString('COP' as Currency, 1990050)).toBe(`COP${NBSP}19900.50`);
+    });
+
+    it('should render a malformed currency code with two decimals', () => {
+        expect(getSimplePriceString('US' as Currency, 10490)).toBe(`US${NBSP}104.90`);
     });
 });
 

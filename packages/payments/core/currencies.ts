@@ -46,8 +46,31 @@ export function getCurrencyFormattingConfigWithoutFallback(currency: Currency): 
     return configsWithDelimiter?.[currency];
 }
 
+const chargebeeZeroDecimalCurrencies: ReadonlySet<string> = new Set([
+    'CLP',
+    'ISK',
+    'JPY',
+    'KRW',
+    'MGA',
+    'PYG',
+    'VND',
+    'XAF',
+    'XOF',
+    'XPF',
+]);
+
 export function getCurrencyFormattingConfig(currency: Currency): CurrencyFormattingConfig {
-    return getCurrencyFormattingConfigWithoutFallback(currency) ?? getCurrencyFormattingConfigWithoutFallback('USD')!;
+    const knownCurrencyConfig = getCurrencyFormattingConfigWithoutFallback(currency);
+    if (knownCurrencyConfig) {
+        return knownCurrencyConfig;
+    }
+
+    const fallbackConfig = getCurrencyFormattingConfigWithoutFallback('USD')!;
+    if (!chargebeeZeroDecimalCurrencies.has(currency)) {
+        return fallbackConfig;
+    }
+
+    return { ...fallbackConfig, decimalPoints: 0, divisor: 1 };
 }
 
 const countriesWithEurFallback = new Set([
