@@ -53,6 +53,15 @@
   </content_rating>
 
   <releases>
+    <release version="1.1.7" date="2026-12-18">
+      <description>
+        <ul>
+          <li>Fix keyring access on KDE Plasma</li>
+          <li>Fix the import file picker not opening in Flatpak</li>
+          <li>Update dependencies</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.6" date="2026-06-08">
       <description>
         <p>Add polyfill to support older WebView.</p>
