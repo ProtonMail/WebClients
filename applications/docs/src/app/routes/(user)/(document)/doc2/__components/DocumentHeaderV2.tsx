@@ -16,6 +16,7 @@ import { PopoverPill } from '~/components/document/DocumentLayout/DocumentHeader
 import { WorkspacePromoBanner } from '~/components/document/DocumentViewer/WorkspacePromoBanner'
 import { getDocsReportContextLines } from '~/utils/report-context'
 
+import { useHomepageChrome } from '../../../__utils/homepageChrome'
 import { getWindowLocationExcludingDomain } from '../__utils/getWindowLocationExcludingDomain'
 import { isParticipantLimitReached } from '../__utils/activeUsers'
 import { CommentsButton } from './CommentsButton'
@@ -53,6 +54,8 @@ export function DocumentHeaderV2(props: DocumentHeaderV2Props & ActiveUsersProps
     ...titleMenuProps
   } = props
   const { sharingModal, showSharingModal } = useSharingModal()
+  // The lean bootstrap's stubs: no user menu, which reads the bootstrap's Redux store
+  const chrome = useHomepageChrome()
 
   return (
     <>
@@ -92,16 +95,18 @@ export function DocumentHeaderV2(props: DocumentHeaderV2Props & ActiveUsersProps
                 <CommentsButton hasUnread={hasUnreadComments} onShowComments={onShowComments} />
               )}
               <div className="w-2" />
-              <UserDropdown
-                app={APPS.PROTONDOCS}
-                reportDescriptionContext={getDocsReportContextLines({
-                  documentType: 'doc',
-                  role: new DocumentRole(role),
-                  appVersion: APP_VERSION,
-                  clientType: CLIENT_TYPE,
-                })}
-                sessionOptions={{ path: getWindowLocationExcludingDomain(), target: '_self' }}
-              />
+              {!chrome && (
+                <UserDropdown
+                  app={APPS.PROTONDOCS}
+                  reportDescriptionContext={getDocsReportContextLines({
+                    documentType: 'doc',
+                    role: new DocumentRole(role),
+                    appVersion: APP_VERSION,
+                    clientType: CLIENT_TYPE,
+                  })}
+                  sessionOptions={{ path: getWindowLocationExcludingDomain(), target: '_self' }}
+                />
+              )}
             </>
           )}
         </div>

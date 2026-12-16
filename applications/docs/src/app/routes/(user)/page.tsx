@@ -57,8 +57,8 @@ export default function UserApp() {
 /**
  * Whether the app signs in with the lean bootstrap (`__utils/leanBootstrap.ts`, on the account packages) instead of
  * `bootstrapApp`. For local development only, on either dev server (`pnpm start` or `pnpm start:lite`): to try it,
- * change it to true by hand in your editor, and never commit it as true. It signs in and renders /recents, without the
- * account's chrome; v0 doesn't work on it.
+ * change it to true by hand in your editor, and never commit it as true. It signs in, renders the homepage and opens
+ * documents on v1, without the account's chrome; v0 doesn't work on it, so sheets don't open.
  */
 const leanBootstrap = false
 

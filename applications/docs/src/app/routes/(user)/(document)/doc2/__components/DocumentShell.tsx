@@ -11,6 +11,7 @@ import { APPS } from '@proton/shared/lib/constants'
 
 import { DocsQuickSettings } from '~/components/DocsQuickSettings'
 import { isRunningInNativeMobileWeb } from '../__utils/isRunningInNativeMobileWeb'
+import { type HomepageChrome, useHomepageChrome } from '../../../__utils/homepageChrome'
 
 export type DocumentShellProps = {
   header: ReactNode
@@ -30,23 +31,18 @@ export type DocumentShellProps = {
  */
 export function DocumentShell({ header, children, loadingScreen, isPublic }: DocumentShellProps) {
   const loading = Boolean(loadingScreen)
+  // The lean bootstrap's stubs, without the bootstrap's providers the banners and drawer read
+  const chrome = useHomepageChrome()
 
   return (
     <>
       {/* One element whether loading or not, so the screen lifting remounts nothing, the editor frame least of all */}
       <div className="h-full" aria-busy={loading || undefined} {...inertProps(loading)}>
         <PrivateAppContainer
-          top={
-            isPublic ? null : (
-              <TopBanners app={APPS.PROTONDOCS}>
-                <PasswordReminderTopBanner />
-                <SessionVerificationTopBanner />
-              </TopBanners>
-            )
-          }
+          top={isPublic ? null : topBanners(chrome)}
           header={isRunningInNativeMobileWeb() ? null : header}
           sidebar={null}
-          drawerApp={isPublic ? null : <DrawerApp customAppSettings={<DocsQuickSettings />} />}
+          drawerApp={isPublic ? null : drawerApp(chrome)}
         >
           <PrivateMainArea hasToolbar className="[&>div]:h-full">
             {children}
@@ -56,4 +52,25 @@ export function DocumentShell({ header, children, loadingScreen, isPublic }: Doc
       {loadingScreen}
     </>
   )
+}
+
+/** Proton's top banners, or the lean bootstrap's in their place */
+function topBanners(chrome: HomepageChrome | undefined) {
+  if (chrome) {
+    return <chrome.topBanners />
+  }
+  return (
+    <TopBanners app={APPS.PROTONDOCS}>
+      <PasswordReminderTopBanner />
+      <SessionVerificationTopBanner />
+    </TopBanners>
+  )
+}
+
+/** Proton's drawer, with the quick settings, or the lean bootstrap's in its place */
+function drawerApp(chrome: HomepageChrome | undefined) {
+  if (chrome) {
+    return <chrome.drawerApp />
+  }
+  return <DrawerApp customAppSettings={<DocsQuickSettings />} />
 }

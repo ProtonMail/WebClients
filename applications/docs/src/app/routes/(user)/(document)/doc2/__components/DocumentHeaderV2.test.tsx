@@ -7,6 +7,7 @@ import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
 import type { EditorInvoker } from '../__utils/EditorInvoker'
 import type { DocumentRole } from '../__utils/getDocumentRole'
+import { type HomepageChrome, HomepageChromeProvider } from '../../../__utils/homepageChrome'
 import { DocumentHeaderV2, type DocumentHeaderV2Props } from './DocumentHeaderV2'
 
 // The user menu and the promo banner need the account store; the title menu has its own tests
@@ -32,6 +33,21 @@ describe('DocumentHeaderV2', () => {
     expect(screen.getByTestId('docs-home-link')).toHaveAttribute('href', 'http://docs.localhost')
     expect(screen.getByText('Title menu')).toBeInTheDocument()
     expect(screen.getByText('User menu')).toBeInTheDocument()
+  })
+
+  test("on the lean bootstrap, has no user menu, which reads the bootstrap's store", () => {
+    const empty = () => null
+    const chrome: HomepageChrome = {
+      topBanners: empty,
+      appsDropdown: empty,
+      userDropdown: empty,
+      headerActions: empty,
+      drawerApp: empty,
+    }
+    render(<HomepageChromeProvider chrome={chrome}>{headerElement('Editor')}</HomepageChromeProvider>)
+
+    expect(screen.getByText('Title menu')).toBeInTheDocument()
+    expect(screen.queryByText('User menu')).not.toBeInTheDocument()
   })
 
   test("a public link's visitor gets the public options in place of the member's, as /doc's public header", () => {

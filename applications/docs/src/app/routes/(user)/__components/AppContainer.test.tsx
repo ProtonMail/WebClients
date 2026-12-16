@@ -5,6 +5,7 @@ import { CompatRouter, useLocation, useNavigate } from 'react-router-dom-v5-comp
 
 import { resetPickedEngineForTests, resetPickedSheetEngineForTests } from '~/utils/engine'
 
+import { type HomepageChrome, HomepageChromeProvider } from '../__utils/homepageChrome'
 import { AppRoutes } from './AppContainer'
 
 let mockRealtimeSdkEnabled = true
@@ -64,14 +65,25 @@ function Page({ engine }: { engine: 'v0' | 'v1' }) {
   )
 }
 
-function renderAt(url: string) {
-  const app = () => (
+const empty = () => null
+/** As the lean bootstrap provides around the app */
+const leanChrome: HomepageChrome = {
+  topBanners: empty,
+  appsDropdown: empty,
+  userDropdown: empty,
+  headerActions: empty,
+  drawerApp: empty,
+}
+
+function renderAt(url: string, { lean = false } = {}) {
+  const routes = () => (
     <MemoryRouter initialEntries={[url]}>
       <CompatRouter>
         <AppRoutes />
       </CompatRouter>
     </MemoryRouter>
   )
+  const app = () => (lean ? <HomepageChromeProvider chrome={leanChrome}>{routes()}</HomepageChromeProvider> : routes())
   const result = render(app())
   return { rerender: () => result.rerender(app()) }
 }
@@ -146,6 +158,29 @@ describe('AppRoutes: one URL, the engine picked once per load', () => {
 
       expect(screen.queryByTestId('boot-screen')).not.toBeInTheDocument()
       expect(await screen.findByTestId('page')).toHaveTextContent(`v0 ${SHEET}`)
+    })
+  })
+
+  describe('on the lean bootstrap, where v0 does not run', () => {
+    afterEach(() => localStorage.removeItem('docs-engine'))
+
+    test.each([
+      ['DocsRealtimeSdkEnabled off', () => (mockRealtimeSdkEnabled = false)],
+      ['docs-engine v0 in dev or on black', () => ((mockDevOrBlack = true), localStorage.setItem('docs-engine', 'v0'))],
+    ])('%s: /doc opens on v1', async (_, set) => {
+      set()
+      renderAt('/doc?mode=open&volumeId=V&linkId=L', { lean: true })
+
+      expect(await screen.findByTestId('page')).toHaveTextContent('v1 /doc?mode=open&volumeId=V&linkId=L')
+      expect(mounts).toEqual({ v0: 0, v1: 1 })
+    })
+
+    test('opens on v1 without waiting for the flags', async () => {
+      mockFlagsStatus = { flagsReady: false, flagsError: null }
+      renderAt('/doc?mode=open&volumeId=V&linkId=L', { lean: true })
+
+      expect(screen.queryByTestId('boot-screen')).not.toBeInTheDocument()
+      expect(await screen.findByTestId('page')).toHaveTextContent('v1')
     })
   })
 
