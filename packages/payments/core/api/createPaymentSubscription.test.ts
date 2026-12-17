@@ -1,5 +1,6 @@
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
+import { TrialType } from '@proton/shared/lib/payments/subscription/constants';
 
 import { capturePaymentMessage } from '../../sentry/capture';
 import { checkoutTelemetry } from '../../telemetry/telemetry';
@@ -142,6 +143,31 @@ describe('createPaymentSubscription', () => {
             expect.objectContaining({
                 url: 'payments/v5/subscription',
                 data: expect.objectContaining({ ProvisioningToken: 'prov-token' }),
+            })
+        );
+    });
+
+    it('should pass the mail import trial type through to the backend', async () => {
+        const api = vi.fn().mockResolvedValue({ Subscription: {} });
+
+        await createPaymentSubscription(
+            api as unknown as Api,
+            { ...buildData({ [PLANS.MAIL]: 1 }), StartTrial: true, TrialType: TrialType.MailImport },
+            {
+                build: 'proton-account' as APP_NAMES,
+                telemetryContext: undefined,
+                userCurrency: 'USD',
+                subscription: undefined,
+                product: 'generic',
+                paymentMethodType: undefined,
+                paymentMethodValue: undefined,
+            } as any
+        );
+
+        expect(api).toHaveBeenCalledWith(
+            expect.objectContaining({
+                url: 'payments/v5/subscription',
+                data: expect.objectContaining({ StartTrial: true, TrialType: TrialType.MailImport }),
             })
         );
     });

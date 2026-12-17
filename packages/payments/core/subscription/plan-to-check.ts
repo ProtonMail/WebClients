@@ -1,3 +1,5 @@
+import type { TrialType } from '@proton/shared/lib/payments/subscription/constants';
+
 import type { CheckSubscriptionData } from '../api/api';
 import { type BillingAddress, getBillingAddressPayload } from '../billing-address/billing-address';
 import type { Currency, Cycle, PlanIDs } from '../interface';
@@ -11,6 +13,7 @@ export interface PlanToCheck {
     offer?: string;
     groupId?: string;
     trial?: boolean;
+    trialType?: TrialType.MailImport;
 }
 
 export const getSubscriptionDataFromPlanToCheck = ({
@@ -20,6 +23,7 @@ export const getSubscriptionDataFromPlanToCheck = ({
     coupon,
     offer,
     trial = false,
+    trialType,
     ValidateBillingAddress,
     VatId,
     BillingAddress,
@@ -39,6 +43,7 @@ export const getSubscriptionDataFromPlanToCheck = ({
     }),
     ValidateBillingAddress,
     IsTrial: trial,
+    TrialType: trialType,
     VatId,
 });
 

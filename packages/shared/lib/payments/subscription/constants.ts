@@ -7,6 +7,7 @@ export enum TrialType {
     ReferralProgram = 0,
     FamilyPlan = 1,
     Manual = 2,
+    MailImport = 3,
 }
 
 export enum SubscriptionPlatform {
