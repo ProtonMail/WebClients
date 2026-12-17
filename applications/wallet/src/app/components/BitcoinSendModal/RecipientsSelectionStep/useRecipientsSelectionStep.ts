@@ -6,7 +6,9 @@ import { c } from 'ttag';
 import type { WasmInviteNotificationType } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { WALLET_APP_NAME } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { canonicalizeEmailByGuess, validateEmailAddress } from '@proton/shared/lib/helpers/email';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import { MAX_RECIPIENTS_PER_TRANSACTIONS } from '@proton/wallet/constants/settings';
@@ -23,6 +25,15 @@ interface Props {
     recipientHelpers: ReturnType<typeof useEmailAndBtcAddressesMaps>;
     txBuilderHelpers: TxBuilderHelper;
 }
+
+// Only these codes describe the recipient (see the Slim-API wallet email lookup). A rate limit, a server or network
+// failure, or a failed key lookup must not mark them invalid.
+const RECIPIENT_ERROR_CODES: (number | undefined)[] = [
+    API_CUSTOM_ERROR_CODES.INVALID_REQUIREMENT,
+    API_CUSTOM_ERROR_CODES.INVALID_VALUE,
+    API_CUSTOM_ERROR_CODES.NOT_ALLOWED,
+    API_CUSTOM_ERROR_CODES.BANNED,
+];
 
 export interface WalletNotFoundModalData {
     email: string;
@@ -115,14 +126,25 @@ export const useRecipientsSelectionStep = ({ recipientHelpers, txBuilderHelpers 
                             safeAddRecipient(recipientOrBitcoinAddress, btcAddress, addressKey);
                         }
                     } catch (error: any) {
-                        const code = error.code as number;
+                        const code = error?.code as number | undefined;
 
-                        if (code === 2028) {
+                        if (!RECIPIENT_ERROR_CODES.includes(code)) {
+                            createNotification({
+                                type: 'error',
+                                text:
+                                    (typeof error?.error === 'string' && error.error) ||
+                                    getApiErrorMessage(error) ||
+                                    c('Info').t`Servers are unreachable. Please try again in a few minutes`,
+                            });
+                            continue;
+                        }
+
+                        if (code === API_CUSTOM_ERROR_CODES.BANNED) {
                             createNotification({ text: error.error, type: 'error' });
                             return;
                         }
 
-                        if (code === 2000) {
+                        if (code === API_CUSTOM_ERROR_CODES.INVALID_REQUIREMENT) {
                             return addInvalidRecipient(
                                 recipientOrBitcoinAddress,
                                 InvalidRecipientErrorCode.NoBitcoinAddressAvailable
@@ -130,7 +152,7 @@ export const useRecipientsSelectionStep = ({ recipientHelpers, txBuilderHelpers 
                         }
 
                         const [errorCode, type, textContent] =
-                            code === 2001
+                            code === API_CUSTOM_ERROR_CODES.INVALID_VALUE
                                 ? ([
                                       InvalidRecipientErrorCode.CouldNotFindProtonWallet,
                                       'Newcomer',

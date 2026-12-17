@@ -127,6 +127,79 @@ describe('useRecipientsSelectionStep', () => {
             await act(() => result.current.handleAddRecipients([{ Address: 'bc1a@proton.me' } as Recipient]));
             expect(mockAddValidRecipient).toHaveBeenCalledTimes(0);
         });
+
+        describe('when the lookup fails', () => {
+            const mockAddInvalidRecipient = vi.fn();
+            const mockCreateNotification = vi.fn();
+
+            const renderStep = () =>
+                renderHook(() =>
+                    useRecipientsSelectionStep({
+                        recipientHelpers: {
+                            recipientEmailMap: {},
+                            addInvalidRecipient: mockAddInvalidRecipient,
+                            addValidRecipient: mockAddValidRecipient,
+                            exists: mockExists,
+                        } as unknown as ReturnType<typeof useEmailAndBtcAddressesMaps>,
+                        txBuilderHelpers: {
+                            txBuilder,
+                            updateTxBuilder: mockUpdateTxBuilder,
+                            updateTxBuilderAsync: vi.fn(),
+                        } as unknown as TxBuilderHelper,
+                    })
+                );
+
+            beforeEach(() => {
+                mockUseNotifications({ createNotification: mockCreateNotification });
+            });
+
+            it.each([
+                ['a server error', { code: 2500, error: 'Internal error' }, 'Internal error'],
+                [
+                    'a rate limit',
+                    { code: 85131, error: 'Too many recent API requests' },
+                    'Too many recent API requests',
+                ],
+                [
+                    'a network error',
+                    new Error('network error'),
+                    'Servers are unreachable. Please try again in a few minutes',
+                ],
+            ])('should not mark the recipient as invalid on %s', async (_, error, text) => {
+                mockLookupBitcoinAddress.mockRejectedValueOnce(error);
+                const { result } = renderStep();
+
+                await act(() => result.current.handleAddRecipients([{ Address: 'bc1a@proton.me' } as Recipient]));
+
+                expect(mockAddInvalidRecipient).not.toHaveBeenCalled();
+                expect(result.current.walletNotFoundModal.open).toBe(false);
+                expect(mockCreateNotification).toHaveBeenCalledWith({ type: 'error', text });
+            });
+
+            it('should not mark the recipient as invalid when the key lookup fails', async () => {
+                mockUseGetRecipientVerifiedAddressKey(vi.fn().mockRejectedValue(new Error('network error')));
+                const { result } = renderStep();
+
+                await act(() => result.current.handleAddRecipients([{ Address: 'bc1a@proton.me' } as Recipient]));
+
+                expect(mockAddInvalidRecipient).not.toHaveBeenCalled();
+                expect(mockCreateNotification).toHaveBeenCalledTimes(1);
+            });
+
+            it.each([2001, 2011])(
+                'should mark the recipient as invalid and offer an invite on code %s',
+                async (code) => {
+                    mockLookupBitcoinAddress.mockRejectedValueOnce({ code, error: 'Address does not exist' });
+                    const { result } = renderStep();
+
+                    await act(() => result.current.handleAddRecipients([{ Address: 'bc1a@proton.me' } as Recipient]));
+
+                    expect(mockAddInvalidRecipient).toHaveBeenCalledTimes(1);
+                    expect(result.current.walletNotFoundModal.open).toBe(true);
+                    expect(mockCreateNotification).not.toHaveBeenCalled();
+                }
+            );
+        });
     });
 
     describe('handleRemoveRecipient', () => {
