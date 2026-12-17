@@ -1,7 +1,7 @@
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { Button } from '@proton/atoms/Button/Button'
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner'
-import { Badge } from '@proton/components/components/badge/Badge'
+import { Badge } from '@proton/atoms/Badge/Badge'
 import Details from '@proton/components/components/container/Details'
 import Summary from '@proton/components/components/container/Summary'
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'

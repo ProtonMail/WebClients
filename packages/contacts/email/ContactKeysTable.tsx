@@ -6,7 +6,7 @@ import { CryptoProxy } from '@protontech/crypto';
 import { format, isValid } from 'date-fns';
 import { c } from 'ttag';
 
-import { Badge } from '@proton/components/components/badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import ContactKeyWarningIcon from '@proton/components/components/icon/ContactKeyWarningIcon';
 import Table from '@proton/components/components/table/Table';

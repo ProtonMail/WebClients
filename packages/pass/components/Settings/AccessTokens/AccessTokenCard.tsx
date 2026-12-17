@@ -2,9 +2,9 @@ import { type FC, useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import type { BadgeType } from '@proton/atoms/Badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Card } from '@proton/atoms/Card/Card';
-import type { BadgeType } from '@proton/components/components/badge/Badge';
-import { Badge } from '@proton/components/components/badge/Badge';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcKey } from '@proton/icons/icons/IcKey';
 import { IcPassAllVaults } from '@proton/icons/icons/IcPassAllVaults';

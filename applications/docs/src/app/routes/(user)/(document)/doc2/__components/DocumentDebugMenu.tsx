@@ -2,7 +2,7 @@ import { type ReactNode, Suspense, lazy, useEffect, useState } from 'react'
 
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner'
 import { Button } from '@proton/atoms/Button/Button'
-import { Badge } from '@proton/components/components/badge/Badge'
+import { Badge } from '@proton/atoms/Badge/Badge'
 import Details from '@proton/components/components/container/Details'
 import Summary from '@proton/components/components/container/Summary'
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'

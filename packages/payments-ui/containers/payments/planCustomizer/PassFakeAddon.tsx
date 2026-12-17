@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
-import { Badge } from '@proton/components/components/badge/Badge';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import Price from '@proton/components/components/price/Price';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';

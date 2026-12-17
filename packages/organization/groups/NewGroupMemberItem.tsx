@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
-import { Badge } from '@proton/components/components/badge/Badge';
 import { IcCross } from '@proton/icons/icons/IcCross';
 
 import type { NewGroupMember } from './AddUsersToGroupModal';

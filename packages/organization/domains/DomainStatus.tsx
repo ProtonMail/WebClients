@@ -1,7 +1,7 @@
 import { c, msgid } from 'ttag';
 
-import type { BadgeType } from '@proton/components/components/badge/Badge';
-import { Badge } from '@proton/components/components/badge/Badge';
+import type { BadgeType } from '@proton/atoms/Badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
