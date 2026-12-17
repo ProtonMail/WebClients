@@ -6,8 +6,6 @@ import useAppTitle from '@proton/components/hooks/useAppTitle';
 import { logging } from '@proton/drive/modules/logging';
 import { getNodeName } from '@proton/drive/modules/nodes';
 import { NodeType, useDrive } from '@proton/drive/sdk';
-import { useTheme } from '@proton/theme/ThemeProvider';
-import { ThemeTypes } from '@proton/theme/constants';
 
 import config from '../../config';
 import LocationErrorBoundary from '../../containers/LocationErrorBoundary';
@@ -29,7 +27,6 @@ import './PublicPage.scss';
 
 const PublicPageContent = () => {
     const { drive, init } = useDrive();
-    const { setTheme } = useTheme();
     const { resumeSession } = usePublicAuthSession();
     const { rootNode, isLoading, isPasswordNeeded, customPassword, loadPublicLink } = usePublicLink();
     const isPartialView = usePartialPublicView();
@@ -60,8 +57,7 @@ const PublicPageContent = () => {
 
     useEffect(() => {
         deleteStoredUrlPassword();
-        setTheme(ThemeTypes.Snow);
-    }, [setTheme]);
+    }, []);
 
     if (isPasswordNeeded) {
         return <PublicPagePassword submitPassword={loadPublicLink} />;

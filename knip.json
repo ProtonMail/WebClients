@@ -93,7 +93,13 @@
             "ignoreDependencies": ["@proton/metrics"]
         },
         "applications/drive": {
-            "entry": ["src/app/index.{ts,tsx}", "src/app/urls.tsx", "webpack.config.{js,ts}"],
+            "entry": [
+                "src/app/index.{ts,tsx}",
+                "src/app/urls.tsx",
+                "src/app/appBoot.ts",
+                "src/app/urlsBoot.ts",
+                "webpack.config.{js,ts}"
+            ],
             "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/inbox-desktop": {
