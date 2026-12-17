@@ -67,6 +67,9 @@
       "Add address": [
         "Дадаць адрас"
       ],
+      "Admin permissions": [
+        "Дазволы адміністратара"
+      ],
       "Advanced account protection": [
         "Пашыраная абарона ўліковага запісу"
       ],
@@ -410,6 +413,9 @@
       "Account settings": [
         "Налады ўліковага запісу"
       ],
+      "Actions": [
+        "Дзеянні"
+      ],
       "activate": [
         "актываваць"
       ],
@@ -740,6 +746,9 @@
       "Connect to video conferencing": [
         "Падключыцца да відэаканферэнцыі"
       ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
       "Connect your email": [
         "Падключыць сваю электронную пошту"
       ],
@@ -839,6 +848,9 @@
       "Create account": [
         "Стварыць уліковы запіс"
       ],
+      "Create an email address": [
+        "Стварыць паштовы адрас"
+      ],
       "Create calendar": [
         "Стварыць каляндар"
       ],
@@ -847,6 +859,9 @@
       ],
       "Create free account now": [
         "Стварыць бясплатны ўліковы запіс"
+      ],
+      "Create gateway": [
+        "Стварыць шлюз"
       ],
       "Create Gateway": [
         "Стварыць шлюз"
@@ -865,6 +880,9 @@
       ],
       "Create recovery phrase": [
         "Стварыць фразу аднаўлення"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ],
       "Create users": [
         "Стварыць карыстальнікаў"
@@ -1090,6 +1108,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Дубліраваць"
       ],
       "Edit": [
         "Рэдагаваць"
@@ -1988,6 +2009,9 @@
       "Search settings": [
         "Налады пошуку"
       ],
+      "Search users": [
+        "Пошук карыстальнікаў"
+      ],
       "Secure account": [
         "Абараніце ўліковы запіс"
       ],
@@ -2008,6 +2032,9 @@
       ],
       "Select a calendar to export": [
         "Выбраць каляндар для экспартавання"
+      ],
+      "Select all": [
+        "Выбраць усе"
       ],
       "Select billing cycle ${ billingText }": [
         "Выбраць перыяд аплаты ${ billingText }"
@@ -2093,6 +2120,9 @@
       "Set up a custom domain": [
         "Наладзіць карыстальніцкі дамен"
       ],
+      "Set up a domain": [
+        "Наладзіць дамен"
+      ],
       "Set up account recovery": [
         "Наладзіць аднаўленне ўліковага запісу"
       ],
@@ -2101,6 +2131,9 @@
       ],
       "Set up email forwarding": [
         "Наладзіць перасылку лістоў"
+      ],
+      "Set up emergency access": [
+        "Наладзіць экстранны доступ"
       ],
       "Set up recovery": [
         "Наладзіць аднаўленне"
@@ -3127,14 +3160,6 @@
         "Прэміяльны менеджар пароляў"
       ]
     },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Эканомце з прапановамі \"Чорнай пятніцы\" на высакахуткасным швейцарскім VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Выберыце прапанову \"Чорнай пятніцы\""
-      ]
-    },
     "bf2023: Info": {
       "Become a super-supporter. Get access to all current and future ${ BRAND_NAME } services.": [
         "Станьце самым заўзятым прыхільнікам. Атрымайце доступ да ўсіх бягучых і будучых сэрвісаў ${ BRAND_NAME }."
@@ -3548,6 +3573,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Праблема ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ],
       "Application problem": [
         "Праблема з праграмай"
@@ -5563,6 +5591,9 @@
       "Delete domain?": [
         "Выдаліць дамен?"
       ],
+      "Delete subdomain?": [
+        "Выдаліць паддамен?"
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Звярніце ўвагу, што калі вы выдаліце дамен з назвай ${ domainName }, то ўсе адрасы звязаныя з ім будуць адключаны."
       ]
@@ -5861,6 +5892,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Нам шкада, што вы пакідаеце нас. Мы будзем вам вельмі ўдзячныя, калі вы знойдзеце крыху часу паведаміць аб прычынах скасавання сваёй падпіскі. Вашы водгукі дапамагаюць зрабіць ${ BRAND_NAME } яшчэ лепш для кожнага карыстальніка."
+      ],
+      "Where you're signed in": [
+        "Дзе вы ўвайшлі ў сістэму"
       ],
       "With new email categories, only important messages land in your primary inbox. Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
         "З новымі катэгорыямі лістоў, толькі важныя лісты будуць трапляць у вашу асноўную паштовую скрыню. Катэгорыі працуюць аналагічна фільтрам спаму. ${ MAIL_APP_NAME } ніколі не аналізуе вашы лісты і не абагульвае вашы даныя."
@@ -7654,7 +7688,7 @@
         "Памылка пры апублікаванні змен"
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "Expired": [
         "Пратэрмінавана"
@@ -9854,6 +9888,9 @@
       "App": [
         "Праграма"
       ],
+      "Assigned to": [
+        "Прызначаны для"
+      ],
       "Best deal": [
         "Лепшая прапанова"
       ],
@@ -9925,6 +9962,9 @@
       ],
       "Protection": [
         "Абарона"
+      ],
+      "Role": [
+        "Роля"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Зэканомце больш з лепшымі прапановамі ${ VPN_APP_NAME }"
@@ -10535,6 +10575,12 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } неабходны ваш дазвол на ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "${ areas } доступ да старонкі",
+        "${ areas } доступы да старонкі",
+        "${ areas } доступаў да старонкі",
+        "${ areas } доступаў да старонкі"
+      ],
       "${ boldName } will be set as default calendar.": [
         "${ boldName } будзе зададзены ў якасці прадвызначанага календара."
       ],
@@ -10585,6 +10631,12 @@
         "${ calendarsToBeMergedCount } аб'яднаныя календары",
         "${ calendarsToBeMergedCount } аб'яднаных календароў",
         "${ calendarsToBeMergedCount } аб'яднаных календароў"
+      ],
+      "${ changes } permission": [
+        "${ changes } дазвол",
+        "${ changes } дазволы",
+        "${ changes } дазволаў",
+        "${ changes } дазволаў"
       ],
       "${ count } group": [
         "${ count } група",
@@ -11195,6 +11247,9 @@
       "All users": [
         "Усе карыстальнікі"
       ],
+      "All users selected": [
+        "Усе карыстальнікі, якія выбраны"
+      ],
       "All your changes will be lost.": [
         "Усе вашы змены будуць страчаны."
       ],
@@ -11350,6 +11405,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Папрасіце адміністратара сваёй арганізацыі наладзіць шлюзы."
+      ],
+      "Assigned directly": [
+        "Прызначана непасрэдна"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Прынамсі ${ BETTER_PASSWORD_LENGTH } сімвалаў"
@@ -12665,6 +12723,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Распаўсюджаныя паштовыя службы могуць адхіляць вашы электронныя лісты або палічыць іх за спам, калі SPF/DKIM/DMARC адсутнічаюць або не наладжаны адпаведным чынам."
       ],
+      "Make a change to continue": [
+        "Унясіце змяненне, каб працягнуць"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Пераканайцеся, што ў вас ${ addARecoveryMethod }, каб вы не страцілі доступ да свайго ўліковага запісу, калі забудзеце пароль."
       ],
@@ -13159,6 +13220,9 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Звяртайцеся да нас з любымі пытаннямі, якія датычацца ${ BRAND_NAME }"
+      ],
+      "Reading connections…": [
+        "Чытанне падключэння..."
       ],
       "Receive notifications for ${ categoryLabel }": [
         "Атрымліваць апавяшчэнні для ${ categoryLabel }"
@@ -13747,6 +13811,9 @@
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Гэты пароль выкарыстоўваецца для ўваходу ў ваш уліковы запіс ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Гэтую ролю нельга адрэдагаваць"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Гэты сэрвіс недаступны для карыстальнікаў, якія ўваходзяць з дапамогай адзінага ўваходу."
@@ -15638,6 +15705,9 @@
       "ALL": [
         "УСЕ"
       ],
+      "All users": [
+        "Усе карыстальнікі"
+      ],
       "All-day event notifications": [
         "Апавяшчэнні пра падзеі на ўвесь дзень"
       ],
@@ -15742,6 +15812,9 @@
       ],
       "Apply policy to": [
         "Прымяніць палітыку да"
+      ],
+      "Apply to": [
+        "Ужыць да"
       ],
       "Ask members to set up 2FA": [
         "Папрасіць удзельнікаў наладзіць 2ФА"
@@ -16085,6 +16158,9 @@
       "Deals, offers, and marketing emails": [
         "Акцыі, прапановы і маркетынгавыя лісты"
       ],
+      "Dedicated servers": [
+        "Вылучаныя серверы"
+      ],
       "Dedicated VPN servers": [
         "Вылучаныя серверы VPN"
       ],
@@ -16321,6 +16397,9 @@
       ],
       "Gateway name": [
         "Назва шлюза"
+      ],
+      "Gateway name requirements": [
+        "Патрабаванні да назвы шлюза"
       ],
       "Get everything in Free, plus:": [
         "Атрымайце ўсё ў бясплатнай версіі, а таксама:"
@@ -17057,6 +17136,9 @@
       "Special Offer!": [
         "Спецыяльная прапанова!"
       ],
+      "Specific users": [
+        "Пэўныя карыстальнікі"
+      ],
       "Starred": [
         "З зорачкай"
       ],
@@ -17101,6 +17183,9 @@
       ],
       "Strong password": [
         "Надзейны пароль"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ],
       "Subscription options": [
         "Параметры падпіскі"
@@ -18084,9 +18169,6 @@
       "Encrypted solutions to protect your entire business": [
         "Зашыфраваныя рашэнні для абароны ўсяго вашага бізнесу"
       ],
-      "Enhanced security and premium features for teams": [
-        "Палепшаная бяспека і прэміяльныя функцыі для каманд"
-      ],
       "for ${ price }": [
         "за ${ price }"
       ],
@@ -18463,9 +18545,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Усе дзеянні фільтра будуць ужыты да ўсіх паведамленняў у вашым уліковым запісе ${ MAIL_APP_NAME }. Лісты з аўтаматычным адказам не будуць адпраўляцца."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Падключыце свой карыстальніцкі дамен (напрыклад, vashakampaniya.com), каб ствараць адрасы электроннай пошты для іншых людзей, кіраваць ${ MAIL_APP_NAME } для бізнесу, школай або групай."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Падключыце свой карыстальніцкі дамен да ${ BRAND_NAME }, каб наладзіць адрасы электроннай пошты (напрыклад, vy@vashakampanija.com). Наш майстар дапаможа вам з працэсам наладжвання."
@@ -18921,12 +19000,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з пашыраным доступам"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з абмежаваным доступам"
       ],
       "${ n } calendar": [
         "${ n } каляндар",
@@ -21327,9 +21400,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Вас запрасілі далучыцца да ${ PASS_APP_NAME }"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Ваша скідка ў памеры ${ discount }% з нагоды завяршэння года ўжыта"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "У вашай арганізацыі ёсць доступ да ${ free }. Калі вы хочаце атрымаць прэміяльныя функцыі ${ appName }, папрасіце адміністратара сваёй арганізацыі абнавіць тарыфны план."
       ]
@@ -21672,6 +21742,9 @@
       "Edit billing address": [
         "Рэдагаваць адрас аплаты"
       ],
+      "Expiry": [
+        "Тэрмін дзеяння"
+      ],
       "Got it": [
         "Зразумела"
       ],
@@ -21834,7 +21907,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -21963,20 +22036,117 @@
       ]
     },
     "Permission": {
+      "Access control": [
+        "Кантроль доступу"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
+      ],
+      "Customization": [
+        "Персаналізацыя"
+      ],
+      "Data retention": [
+        "Захоўванне даных"
+      ],
+      "Domain names": [
+        "Даменныя імёны"
+      ],
+      "Gateways": [
+        "Шлюзы"
+      ],
+      "Groups": [
+        "Групы"
+      ],
       "No permission": [
         "Няма дазволу"
+      ],
+      "Organization key": [
+        "Ключ арганізацыі"
       ],
       "Organization only": [
         "Толькі арганізацыі"
       ],
+      "Password generation rule": [
+        "Правілы генерацыі пароля"
+      ],
+      "Pause list": [
+        "Спіс прыпыненых"
+      ],
       "Receive from all": [
         "Атрымліваць ад усіх"
+      ],
+      "Reports": [
+        "Справаздачы"
+      ],
+      "SAML configuration": [
+        "Канфігурацыя SAML"
+      ],
+      "SCIM configuration": [
+        "Канфігурацыя SCIM"
+      ],
+      "Security policies": [
+        "Палітыкі бяспекі"
       ],
       "Send to all": [
         "Адпраўляць усім"
       ],
+      "Service accounts": [
+        "Сэрвісныя ўліковыя запісы"
+      ],
       "Setup incomplete": [
         "Наладжванне не завершана"
+      ],
+      "Shared servers": [
+        "Абагуленыя серверы"
+      ],
+      "User keys": [
+        "Ключы карыстальніка"
+      ],
+      "Users": [
+        "Карыстальнікі"
+      ],
+      "Vault ownership": [
+        "Валоданне сховішчам"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "прызначыць"
+      ],
+      "create": [
+        "стварыць"
+      ],
+      "delete": [
+        "выдаліць"
+      ],
+      "export": [
+        "экспартаваць"
+      ],
+      "impersonation": [
+        "увасабленне"
+      ],
+      "read": [
+        "прачытаць"
+      ],
+      "update": [
+        "абнавіць"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Пошта"
+      ],
+      "Monitoring": [
+        "Назіранне"
+      ],
+      "Organization settings": [
+        "Налады арганізацыі"
+      ],
+      "Other": [
+        "Іншыя"
+      ],
+      "User management": [
+        "Кіраванне карыстальнікамі"
       ]
     },
     "Personal calendar section description": {
@@ -22184,6 +22354,9 @@
       ],
       "Your organization name": [
         "Ваша назва арганізацыі"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
       ],
       "yourdomain.com": [
         "vashdamen.eu"
@@ -22448,6 +22621,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Невядомы"
       ],
       "Yahoo": [
         "Yahoo"
@@ -24608,9 +24784,6 @@
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Паспрабуйце ${ BRAND_NAME } бясплатна на працягу ${ TRIAL_DURATION_DAYS } дзён"
       ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Паспрабуйце ${ BRAND_NAME } бясплатна на працягу ${ TRIAL_DURATION_DAYS } дзён ${ br } і атрымайце ${ referralInfo.uiData.refereeRewardAmount } у крэдытах"
-      ],
       "Try ${ planName } for free": [
         "Паспрабуйце ${ planName } бясплатна"
       ],
@@ -25407,6 +25580,18 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } актыўны сеанс",
+        "${ count } актыўныя сеансы",
+        "${ count } актыўных сеансаў",
+        "${ count } актыўных сеансаў"
+      ],
+      "${ count } data breach": [
+        "${ count } уцечка даных",
+        "${ count } уцечкі даных",
+        "${ count } уцечак даных",
+        "${ count } уцечак даных"
+      ],
       "${ count } person": [
         "${ count } асоба",
         "${ count } асобы",
@@ -26532,6 +26717,12 @@
       "Resuming import": [
         "Узнавіць імпартаванне"
       ],
+      "Role created": [
+        "Роля створана"
+      ],
+      "Role deleted": [
+        "Роля выдалена"
+      ],
       "Server copied to clipboard": [
         "Сервер скапіяваны ў буфер абмену"
       ],
@@ -27154,6 +27345,9 @@
       "Add new company": [
         "Дадаць новую кампанію"
       ],
+      "Add new servers": [
+        "Дадаць новыя серверы"
+      ],
       "Add PayPal payment method": [
         "Дадаць спосаб аплаты PayPal"
       ],
@@ -27195,6 +27389,9 @@
       ],
       "Addresses": [
         "Адрасы"
+      ],
+      "Admin roles": [
+        "Ролі адміністратара"
       ],
       "Advanced configuration": [
         "Пашыраная канфігурацыя"
@@ -27249,6 +27446,9 @@
       ],
       "Apply gift code": [
         "Прымяніць падарункавы код"
+      ],
+      "Approval expired": [
+        "Ухваленне пратэрмінавана"
       ],
       "Approve changes": [
         "Ухваліць змены"
@@ -27438,6 +27638,9 @@
       ],
       "Confirm where to sign in": [
         "Пацвердзіце, дзе ўваходзіць"
+      ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
       ],
       "Connect ${ name }": [
         "Падключыць ${ name }"
@@ -27651,6 +27854,9 @@
       ],
       "Delete account": [
         "Выдаліць уліковы запіс"
+      ],
+      "Delete admin role?": [
+        "Выдаліць ролю адміністратара?"
       ],
       "Delete calendar": [
         "Выдаліць каляндар"
@@ -28642,6 +28848,12 @@
       "Reverse charge not supported": [
         "Адваротнае налічэнне падатку не падтрымліваецца"
       ],
+      "Review changes": [
+        "Разгледзець змены"
+      ],
+      "Review new gateway": [
+        "Прагляд новага шлюза"
+      ],
       "Review your organization's policies": [
         "Прагляд палітык вашай арганізацыі"
       ],
@@ -28755,6 +28967,9 @@
       ],
       "Set up secure sending (SPF)": [
         "Наладзьце бяспечную адпраўку (SPF)"
+      ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
       ],
       "Set up your family account": [
         "Наладзіць сямейны ўліковы запіс"
@@ -28875,6 +29090,9 @@
       ],
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Пачніце абараняць свае прылады з праграмай ${ VPN_APP_NAME }."
+      ],
+      "Start your free trial": [
+        "Пачаць бясплатную пробную версію"
       ],
       "Started at": [
         "Пачата а"
@@ -29262,6 +29480,9 @@
       ],
       "Your storage": [
         "Ваша сховішча"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ],
       "Your subscriptions": [
         "Вашы падпіскі"

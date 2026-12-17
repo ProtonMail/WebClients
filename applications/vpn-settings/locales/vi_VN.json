@@ -44,6 +44,9 @@
       "About ${ name }": [
         "Về ${ name }"
       ],
+      "Actions": [
+        "Các thao tác"
+      ],
       "activate": [
         "kích hoạt"
       ],
@@ -433,6 +436,9 @@
       ],
       "Download updated file": [
         "Tải xuống tệp đã cập nhật"
+      ],
+      "Duplicate": [
+        "Nhân đôi"
       ],
       "Edit": [
         "Chỉnh sửa"
@@ -956,6 +962,9 @@
       "Save and verify": [
         "Lưu và xác minh"
       ],
+      "Save changes": [
+        "Lưu các thay đổi"
+      ],
       "Save SAML configuration": [
         "Lưu cấu hình SAML"
       ],
@@ -985,6 +994,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Chọn ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Chọn tất cả"
       ],
       "Select billing cycle ${ billingText }": [
         "Chọn chu kỳ thanh toán ${ billingText }"
@@ -1096,6 +1108,9 @@
       ],
       "Signing in": [
         "Đang đăng nhập"
+      ],
+      "Skip": [
+        "Bỏ qua"
       ],
       "Skip to main content": [
         "Chuyển đến nội dung chính"
@@ -1700,14 +1715,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Trình quản lý mật khẩu cao cấp"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Tiết kiệm với các ưu đãi Black Friday trên VPN Thụy Sĩ tốc độ cao"
-      ],
-      "Select your Black Friday offer": [
-        "Chọn ưu đãi Black Friday của bạn"
       ]
     },
     "bf2023: info": {
@@ -5722,6 +5729,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Các thao tác"
+      ],
       "Best deal": [
         "Ưu đãi tốt nhất"
       ],
@@ -5763,6 +5773,9 @@
       ],
       "Password ends with": [
         "Mật khẩu kết thúc bằng"
+      ],
+      "Permissions": [
+        "Quyền"
       ],
       "Protection": [
         "Trạng thái Bảo mật"
@@ -10588,9 +10601,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Kết nối tên miền riêng của bạn (ví dụ: yourcompany.com) để tạo địa chỉ email cho người khác, quản lý ${ MAIL_APP_NAME } cho doanh nghiệp, trường học hoặc nhóm."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Kết nối miền tùy chỉnh với ${ BRAND_NAME } để thiết lập địa chỉ email tùy chỉnh (ví dụ: ban@congtycuaban.com). Trình hướng dẫn của chúng tôi sẽ hướng dẫn bạn qua quy trình."
       ],

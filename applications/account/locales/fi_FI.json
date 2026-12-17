@@ -140,11 +140,23 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-kauppa"
       ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 pv"
+      ],
+      "7d": [
+        "7 pv"
+      ],
       "Accept": [
         "Hyväksy"
       ],
       "Account settings": [
         "Tilin asetukset"
+      ],
+      "Actions": [
+        "Toiminnot"
       ],
       "activate": [
         "aktivoi"
@@ -736,6 +748,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Luo kopio"
       ],
       "Edit": [
         "Muokkaa"
@@ -1389,7 +1404,7 @@
         "Poista lahjakoodi"
       ],
       "Remove manager": [
-        "Poista ylläpitäjä"
+        "Poista hallinnoija"
       ],
       "Remove this label": [
         "Poista tunniste"
@@ -1543,6 +1558,9 @@
       ],
       "Select a calendar to export": [
         "Valitse vietävä kalenteri"
+      ],
+      "Select all": [
+        "Valitse kaikki"
       ],
       "Select billing cycle ${ billingText }": [
         "Valitse laskutusjakso: ${ billingText }"
@@ -2492,14 +2510,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium-salasanahallinta"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Hyödynnä Black Friday -tarjoukset ja säästä nopeasta sveitsiläisestä VPN:stä"
-      ],
-      "Select your Black Friday offer": [
-        "Valitse Black Friday -tarjouksesi"
       ]
     },
     "bf2023: Info": {
@@ -3571,6 +3581,9 @@
       ],
       "Managed companies": [
         "Hallinnoitavat yhtiöt"
+      ],
+      "Managers": [
+        "Hallinnoijat"
       ],
       "Status": [
         "Tila"
@@ -8136,6 +8149,9 @@
       "All": [
         "Kaikki"
       ],
+      "Errors": [
+        "Virheet"
+      ],
       "In progress": [
         "Käynnissä"
       ]
@@ -8480,6 +8496,9 @@
       "Actions": [
         "Toiminnot"
       ],
+      "App": [
+        "Sovellus"
+      ],
       "Best deal": [
         "Paras tarjous"
       ],
@@ -8566,6 +8585,9 @@
       ],
       "Status": [
         "Tila"
+      ],
+      "Time": [
+        "Aika"
       ],
       "User": [
         "Käyttäjä"
@@ -13269,6 +13291,10 @@
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME }-käyttäjätunnus"
       ],
+      "${ count } manager": [
+        "${ count } hallinnoija",
+        "${ count } hallinnoijaa"
+      ],
       "${ group.UserCount } user": [
         "${ group.UserCount } käyttäjä",
         "${ group.UserCount } käyttäjää"
@@ -13391,7 +13417,7 @@
         "Lisää lisäpalveluita"
       ],
       "Add managers": [
-        "Lisää ylläpitäjiä"
+        "Lisää hallinnoijia"
       ],
       "Additional comments": [
         "Lisäkommentit"
@@ -14207,6 +14233,9 @@
       "Manage categories": [
         "Hallitse kategorioita"
       ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
       "Mark as": [
         "Merkitse"
       ],
@@ -14324,6 +14353,9 @@
       "No label found": [
         "Tunnistetta ei löytynyt"
       ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
       "Non-promotional content and news": [
         "Ei-mainoksellinen sisältö ja uutiset"
       ],
@@ -14341,6 +14373,9 @@
       ],
       "Notifications": [
         "Ilmoitukset"
+      ],
+      "Now": [
+        "Nyt"
       ],
       "Numbers": [
         "Numerot"
@@ -15576,9 +15611,6 @@
       "Encrypted solutions to protect your entire business": [
         "Salatut ratkaisut koko yrityksesi suojaamiseksi"
       ],
-      "Enhanced security and premium features for teams": [
-        "Parannettu turvallisuus ja premium-ominaisuuksia tiimeille"
-      ],
       "for ${ price }": [
         "hintaan ${ price }"
       ],
@@ -15858,9 +15890,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Kaikkia suodatustoimintoja sovelletaan kaikkiin viesteihin ${ MAIL_APP_NAME } -tilillänne. Automaattisia vastaussähköposteja ei lähetetä."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Yhdistä oma verkkotunnuksesi (esim. yrityksesi.com) luodaksesi sähköpostiosoitteita muille henkilöille, hallinnoidaksesi ${ MAIL_APP_NAME }-palvelua yritykselle, koululle tai ryhmälle."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Määritä omia sähköpostiosoitteita (esim. nimesi@yrityksesi.fi) yhdistämällä oma verkkotunnuksesi ${ BRAND_NAME }iin. Ohjattu toiminto opastaa määrityksessä."
@@ -18460,9 +18489,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Sinut on kutsuttu liittymään organisaatioon ${ PASS_APP_NAME }"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "${ discount }% End of Year -alennuksesi on käytetty"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Organisaatiollasi on ${ free }-palvelu. Jos haluat käyttää ${ appName } -premium-ominaisuuksia, pyydä organisaatiosi ylläpitoa päivittämään tilaus."
       ]
@@ -19397,6 +19423,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ],
       "Yahoo": [
         "Yahoo"
@@ -20588,6 +20617,12 @@
     "Service account status": {
       "Disabled": [
         "Pois käytöstä"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "session_recovery:available:action": {
@@ -21150,6 +21185,9 @@
       "Custom email domain": [
         "Oma sähköpostin verkkotunnus"
       ],
+      "Discount": [
+        "Alennus"
+      ],
       "Encrypted email with ${ totalMailStorageSize } storage": [
         "Salattu sähköposti, jossa on ${ totalMailStorageSize } tallennustilaa"
       ],
@@ -21322,9 +21360,6 @@
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Kokeile ${ BRAND_NAME } -palvelua ${ TRIAL_DURATION_DAYS } päivää ilmaiseksi"
       ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Kokeilkaa ${ BRAND_NAME }-palvelua ${ TRIAL_DURATION_DAYS } päivää maksutta,${ br } ja saatte ${ referralInfo.uiData.refereeRewardAmount } krediitteinä"
-      ],
       "Try ${ planName } for free": [
         "Kokeile tilausta ${ planName } ilmaiseksi"
       ],
@@ -21354,6 +21389,9 @@
       ],
       "use your own email.": [
         "käytä omaa sähköpostiosoitettasi."
+      ],
+      "Users": [
+        "Käyttäjät"
       ],
       "VPN with servers in ${ VPN_SERVERS.free.countries } countries": [
         "VPN, jolla on palvelimia ${ VPN_SERVERS.free.countries } maassa"
@@ -23228,6 +23266,9 @@
       "Actions": [
         "Toiminnot"
       ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
       "Size": [
         "Koko"
       ],
@@ -24512,6 +24553,9 @@
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Hallitkaa tiedostoja laitteiden välillä Windowsilla, Macilla, Androidilla ja iOS:llä."
       ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
       "Messages": [
         "Viestit"
       ],
@@ -24661,6 +24705,9 @@
       ],
       "Pay invoice": [
         "Maksa lasku"
+      ],
+      "Payment": [
+        "Maksu"
       ],
       "Payment failed": [
         "Maksu epäonnistui"
@@ -26287,11 +26334,17 @@
       "Calendars": [
         "Kalenterit"
       ],
+      "Feature": [
+        "Ominaisuus"
+      ],
       "Group plans": [
         "Ryhmätilaukset"
       ],
       "Storage": [
         "Tallennustila"
+      ],
+      "Users": [
+        "Käyttäjät"
       ]
     },
     "VPN B2B cancellation reason": {

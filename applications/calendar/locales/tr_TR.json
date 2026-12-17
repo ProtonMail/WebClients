@@ -222,6 +222,9 @@
       "Connect to video conferencing": [
         "Görüntülü görüşmeye bağlanın"
       ],
+      "Connect your domain": [
+        "Etki alanınızı bağlayın"
+      ],
       "Contact group": [
         "Kişi grubu"
       ],
@@ -302,6 +305,9 @@
       ],
       "Create new password": [
         "Yeni parola oluştur"
+      ],
+      "Create subdomain": [
+        "Alt etki alanı oluştur"
       ],
       "Customize": [
         "Özelleştir"
@@ -1010,6 +1016,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Veri gizliliği için ${ VPN_SHORT_APP_NAME } kullanın"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanı kullanın"
+      ],
       "Use a different card": [
         "Başka bir kart kullanın"
       ],
@@ -1206,6 +1215,11 @@
       ],
       "Writing assistant seats": [
         "Yazma asistanı koltuk sayısı"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
       ]
     },
     "Alarm notification": {
@@ -3056,6 +3070,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Sahip olduğunuz bir etki alanını bağlayın veya ${ BRAND_NAME } alt etki alanı talep ederek kuruluşunuzu hemen etkinleştirin."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM uygulamanızı, sitenizi, yazıcılarınızı ve diğer şeyleri bağlayın."
       ],
@@ -3199,6 +3216,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca son Gmail e-postalarınız içe aktarılacak."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ekibinizin e-posta adreslerinde bu format kullanılacak; siz@etkialaniniz.com."
       ],
       "You’ll get a secure email with the details shortly.": [
         "Ayrıntıları biraz sonra güvenli bir e-posta ile alacaksınız."
@@ -3491,6 +3511,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } dış hesabınızla bağlantı kuramadı"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } alt etki alanları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya sahip olduğunuz bir etki alanını bağlayın."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ${ statusPageLink } üzerinden de kontrol edebilirsiniz."
@@ -3932,6 +3955,9 @@
       "Tab closed": [
         "Sekme kapatıldı"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Bu alt etki alanı alınmış. Başka bir tane seçin."
+      ],
       "The address might be misspelled": [
         "Adres yanlış yazılmış olabilir"
       ],
@@ -4006,6 +4032,9 @@
       ],
       "Unknown payment token status": [
         "Ödeme kodu durumu bilinmiyor"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Küçük harf, rakam ve tire kullanın."
       ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
@@ -5110,6 +5139,9 @@
       "${ storage } storage": [
         "${ storage } depolama alanı"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } size ait. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Deneme sürenizin bitmesine ${ timeRemaining } kaldı. Erişiminizi kaybetmemek için ${ addPaymentMethodLink }. ${ learnMoreLink }"
       ],
@@ -6046,6 +6078,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Aşağıdaki VPN ayarlarını etkinleştirerek kolayca bağlı kalın:"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Alt etki alanları oluşturulduktan sonra değiştirilemezler."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Ödemeyi aşağıdaki adrese yapın ya da QR kodunu tarayın. Ön ödemeniz onaylandıktan sonra hesabınıza yansıtılacak."
       ],
@@ -6158,6 +6193,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Bu durumda, internet hizmeti sağlayıcınız ve ziyaret ettiğiniz siteler kişisel bilgilerinizi çevrim içi etkinliğinizle ilişkilendiremez."
       ],
+      "This name can't be changed later.": [
+        "Bu ad daha sonra değiştirilemez."
+      ],
       "This sign-in request is no longer pending": [
         "Bu oturum açma isteği artık beklemede değil"
       ],
@@ -6241,6 +6279,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Büyük ve küçük harfler"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Sadece harf, rakam ve tire kullanın."
       ],
       "Users": [
         "Kullanıcılar"
@@ -6389,6 +6430,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } tarifesinin depolama alanından fazlasını kullanıyorsunuz. Tarifeyi düşürebilmek için lütfen bazı verileri silin ya da taşıyın."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Daha sonra Ayarlardan etki alanı veya alt etki alanı ekleyebilirsiniz."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Ayrıca içe aktarılan takvimleri var olan ${ BRAND_NAME } takvimleriyle birleştirebilirsiniz."
       ],
@@ -6438,6 +6482,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Bankanızın sitesine yönlendirilebilirsiniz."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Sahipliği doğrulamak için bu etki alanının DNS ayarlarını kontrol etmeniz gerekir."
       ],
       "You previously rejected this invitation. Ask the owner for a re-invite": [
         "Daha önce bu daveti reddetmişsiniz. Yeniden davet etmesi için sahibi ile görüşün"
@@ -6515,6 +6562,9 @@
       "Your email address was exposed:": [
         "E-posta adresiniz sızdırılmış:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-posta adresiniz @altetkialanınız.${ apex } ile bitecek. Aşağıya kuruluşunuz için benzersiz bir ad girin."
+      ],
       "Your email will only be used for this one-time verification.": [
         "E-posta adresiniz yalnızca bu tek seferlik doğrulama için kullanılacak."
       ],
@@ -6581,6 +6631,9 @@
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "Sistem saat diliminiz ${ timezone } olarak değişmiş gibi görünüyor. Saat dilimi ayarınızı güncellemek ister misiniz?"
+      ],
+      "Your team's email addresses will end in:": [
+        "Ekibinizin e-posta adresleri şununla bitecek:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Deneme süreniz ${ timeRemaining } sonra sona erecek."
@@ -6976,6 +7029,9 @@
       "Description": [
         "Açıklama"
       ],
+      "Domain name": [
+        "Etki alanı adı"
+      ],
       "Don't ask again": [
         "Bir daha sorma"
       ],
@@ -7273,6 +7329,9 @@
       ],
       "Strong password": [
         "Güçlü parola"
+      ],
+      "Subdomain name": [
+        "Alt etki alanı adı"
       ],
       "Subscription options": [
         "Abonelik seçenekleri"
@@ -8083,12 +8142,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Genişletilmiş erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Sınırlı erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
       "${ n } calendar": [
         "${ n } takvim",
@@ -9653,6 +9706,9 @@
       "Edit billing address": [
         "Fatura adresini düzenle"
       ],
+      "Expiry": [
+        "Sona erme"
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -10093,6 +10149,12 @@
       ],
       "Your organization name": [
         "Kuruluşunuzun adı"
+      ],
+      "your-organization": [
+        "kuruluşunuz"
+      ],
+      "yourdomain.com": [
+        "etkialaniniz.com"
       ],
       "ZIP code": [
         "Posta kodu"
@@ -11831,6 +11893,9 @@
       "Collaborate on documents": [
         "Belgeler üzerinde işbirliği yapın"
       ],
+      "Confirm your subdomain": [
+        "Alt etki alanınızı onaylayın"
+      ],
       "Connect apps and devices": [
         "Uygulamaları ve aygıtları bağlayın"
       ],
@@ -11869,6 +11934,9 @@
       ],
       "Create public link": [
         "Herkese açık bağlantı ekle"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanınızı oluşturun"
       ],
       "Currency": [
         "Para birimi"
@@ -11925,6 +11993,9 @@
       ],
       "Disconnected from Gmail": [
         "Gmail bağlantısı kesildi"
+      ],
+      "Do you already own a domain?": [
+        "Zaten bir etki alanınız var mı?"
       ],
       "Does not repeat": [
         "Yinelenmiyor"
@@ -12281,6 +12352,9 @@
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
       ],
+      "Set up your email domain": [
+        "E-posta etki alanınızı ayarlayın"
+      ],
       "Set up your organization": [
         "Kuruluşunuzu ayarlayın"
       ],
@@ -12463,6 +12537,9 @@
       ],
       "Your shorter address is now ready": [
         "Daha kısa adresiniz hazır"
+      ],
+      "Your subdomain is ready": [
+        "Alt etki alanınız hazır"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

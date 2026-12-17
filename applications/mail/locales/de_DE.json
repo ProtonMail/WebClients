@@ -4237,9 +4237,6 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Für unbegrenzten Zugang zum Schreibassistenten und mehr, upgrade auf ${ BRAND_NAME } Duo."
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Für unbegrenzten Zugriff auf den Schreibassistenten und mehr, upgrade auf ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Lass dich benachrichtigen, wenn dein Passwort oder andere Daten von einem Service eines Drittanbieters preisgegeben wurden."
       ],
@@ -4936,9 +4933,6 @@
       ],
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
-      ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Anhang konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden. Versuche es nochmal."
       ],
       "Creating documents in non-folders is not allowed": [
         "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
@@ -8447,7 +8441,7 @@
         "E-Mails mit Einmalcodes nach dem Kopieren in den Papierkorb verschieben"
       ],
       "Move their past emails to Archive. You can still search them.": [
-        "Verschiebe deine bisherigen E-Mails ins Archiv. Sie können weiterhin durchsucht werden."
+        "Verschiebe bisherige E-Mails dieser Absender ins Archiv. Sie können weiterhin durchsucht werden."
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Benenne deinen neuen Ordner und wähle den übergeordneten Ordner, in den du ihn einfügen möchtest. Wenn du keinen übergeordneten Ordner auswählst, wird dieser neue Ordner auf der obersten Ebene erstellt."
@@ -9628,8 +9622,8 @@
         "Wir haben die folgenden Werbetreibenden und Organisationen daran gehindert zu sehen, wann du diese E-Mail öffnest, welches Gerät du verwendest und wo du dich befindest."
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "Es wurden über ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest.",
-        "Es wurden über ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest."
+        "Es wurde ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest.",
+        "Es wurden ${ count } Newsletter importiert und nach Absender gruppiert. Erfahre, wie oft du von jedem Absender E-Mails erhältst, und entscheide dann mit einem Klick, ob du den Newsletter behalten, verschieben oder abbestellen möchtest."
       ],
       "We cannot enable message content search in this browser.": [
         "Wir können die Suche nach Nachrichteninhalten in diesem Browser nicht aktivieren."
@@ -10724,6 +10718,9 @@
       ],
       "Document ID": [
         "Dokument-ID"
+      ],
+      "Domain name": [
+        "Domainname"
       ],
       "Don't ask again": [
         "Nicht erneut fragen"
@@ -12395,12 +12392,6 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
       ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit erweitertem Zugriff"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit eingeschränktem Zugriff"
-      ],
       "${ n } calendar": [
         "${ n } Kalender",
         "${ n } Kalender"
@@ -14028,7 +14019,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "Team policies": [
         "Gruppenrichtlinien"
@@ -14646,6 +14637,9 @@
       ],
       "Your organization name": [
         "Name deiner Organisation"
+      ],
+      "yourdomain.com": [
+        "ihredomain.com"
       ],
       "ZIP code": [
         "Postleitzahl"
@@ -16372,6 +16366,9 @@
       "Email address copied to clipboard": [
         "E-Mail-Adresse in die Zwischenablage kopiert"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Datei sicher in ${ DRIVE_APP_NAME } gespeichert"
+      ],
       "Fingerprint copied to clipboard": [
         "Fingerabdruck in die Zwischenablage kopiert"
       ],
@@ -16514,6 +16511,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Du hast dein Abonnement erfolgreich gekündigt."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "„${ shownFileName }“ wurde sicher in ${ DRIVE_APP_NAME } gespeichert"
       ]
     },
     "Success notification": {

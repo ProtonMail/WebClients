@@ -41,6 +41,9 @@
       "${ BRAND_NAME } shop": [
         "บูติค ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "การดำเนินการ"
+      ],
       "activate": [
         "เปิดการใช้งาน"
       ],
@@ -427,6 +430,9 @@
       ],
       "Download updated file": [
         "ดาวน์โหลดไฟล์ที่อัปเดตแล้ว"
+      ],
+      "Duplicate": [
+        "ทำสำเนา"
       ],
       "Edit": [
         "แก้ไข"
@@ -938,6 +944,9 @@
       "Save and verify": [
         "บันทึกและยืนยัน"
       ],
+      "Save changes": [
+        "บันทึกการเปลี่ยนแปลง"
+      ],
       "Save SAML configuration": [
         "บันทึกการกำหนดค่า SAML"
       ],
@@ -967,6 +976,9 @@
       ],
       "Select ${ planOrAppName }": [
         "เลือก ${ planOrAppName }"
+      ],
+      "Select all": [
+        "เลือกทั้งหมด"
       ],
       "Select billing cycle ${ billingText }": [
         "เลือกรอบการชำระเงิน ${ billingText }"
@@ -1078,6 +1090,9 @@
       ],
       "Signing in": [
         "กำลังเข้าสู่ระบบ"
+      ],
+      "Skip": [
+        "ข้าม"
       ],
       "Skip to main content": [
         "ข้ามไปยังเนื้อหาหลัก"
@@ -1673,14 +1688,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "โปรแกรมจัดการรหัสผ่านพรีเมียม"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "ประหยัดด้วยข้อเสนอ Black Friday บน VPN สวิสความเร็วสูง"
-      ],
-      "Select your Black Friday offer": [
-        "เลือกข้อเสนอ Black Friday ของคุณ"
       ]
     },
     "bf2023: info": {
@@ -5684,6 +5691,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "การดำเนินการ"
+      ],
       "Best deal": [
         "ข้อเสนอที่ดีที่สุด"
       ],
@@ -5725,6 +5735,9 @@
       ],
       "Password ends with": [
         "รหัสผ่านลงท้ายด้วย"
+      ],
+      "Permissions": [
+        "การอนุญาต"
       ],
       "Protection": [
         "การปกป้อง"
@@ -10492,9 +10505,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "เชื่อมต่อโดเมนที่กำหนดเอง (เช่น yourcompany.com) เพื่อสร้างที่อยู่อีเมลสำหรับคนอื่น จัดการ ${ MAIL_APP_NAME } สำหรับธุรกิจ โรงเรียน หรือกลุ่ม"
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "เชื่อมต่อโดเมนที่กำหนดเองของคุณกับ ${ BRAND_NAME } เพื่อตั้งค่าที่อยู่อีเมลที่กำหนดเอง (เช่น you@yourcompany.com) ตัวช่วยสร้างของเราจะแนะนำคุณตลอดกระบวนการ"
       ],

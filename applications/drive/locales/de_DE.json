@@ -7602,6 +7602,9 @@
       "Disable this link on a specific date": [
         "Diesen Link an einem bestimmten Datum deaktivieren"
       ],
+      "Domain name": [
+        "Domainname"
+      ],
       "Don't ask again": [
         "Nicht erneut fragen"
       ],
@@ -8861,12 +8864,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit erweitertem Zugriff"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit eingeschränktem Zugriff"
       ],
       "${ n } calendar": [
         "${ n } Kalender",
@@ -10396,7 +10393,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "Team policies": [
         "Gruppenrichtlinien"
@@ -10957,6 +10954,9 @@
       ],
       "Your organization name": [
         "Name deiner Organisation"
+      ],
+      "yourdomain.com": [
+        "ihredomain.com"
       ],
       "ZIP code": [
         "Postleitzahl"

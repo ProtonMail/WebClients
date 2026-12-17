@@ -69,6 +69,9 @@
       "Account settings": [
         "Postavke računa"
       ],
+      "Actions": [
+        "Radnje"
+      ],
       "activate": [
         "aktiviraj"
       ],
@@ -644,6 +647,9 @@
       ],
       "Download updated file": [
         "Preuzmi ažuriranu datoteku"
+      ],
+      "Duplicate": [
+        "Udvostruči"
       ],
       "Edit": [
         "Uredi"
@@ -1433,6 +1439,9 @@
       ],
       "Select a calendar to export": [
         "Odaberite kalendar za izvoz"
+      ],
+      "Select all": [
+        "Odaberi sve"
       ],
       "Select billing cycle ${ billingText }": [
         "Odaberi ciklus naplate ${ billingText }"
@@ -2378,14 +2387,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium upravitelj lozinkama"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Uštedite uz ponude za Crni petak na brzom švicarskom VPN-u"
-      ],
-      "Select your Black Friday offer": [
-        "Odaberite svoju ponudu za Crni petak"
       ]
     },
     "bf2023: Info": {
@@ -15376,9 +15377,6 @@
       "Encrypted solutions to protect your entire business": [
         "Šifrirana rješenja za zaštitu cjelokupnog poslovanja"
       ],
-      "Enhanced security and premium features for teams": [
-        "Povećana sigurnost i premium značajke za timove"
-      ],
       "for ${ price }": [
         "za ${ price }"
       ],
@@ -15657,9 +15655,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Sve radnje filtera bit će primijenjene na sve poruke na vašem ${ MAIL_APP_NAME } korisničkom računu. Automatski odgovori e-pošte neće se slati."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Povežite svoju prilagođenu domenu (npr. vasatvrtka.com) kako biste stvorili adrese e-pošte za druge ljude, upravljali aplikacijom ${ MAIL_APP_NAME } za tvrtku, školu ili grupu."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Povežite svoju prilagođenu domenu s ${ BRAND_NAME } da biste postavili prilagođene adrese e-pošte (npr. vi@vašatvrtka.hr). Naš čarobnjak će vas voditi kroz ovaj proces."
@@ -18276,9 +18271,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Pozvani ste da se pridružite ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Vaš popust od ${ discount } % na kraju godine je primijenjen"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Vaša organizacija ima pristup ${ free }. Ako želite pristupiti premium značajkama aplikacije ${ appName }, molimo Vas zamolite administratora svoje organizacije da izvrši nadogradnju."
@@ -21142,9 +21134,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Isprobajte ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } dana besplatno"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Isprobajte ${ BRAND_NAME } besplatno na ${ TRIAL_DURATION_DAYS } dana,${ br } i osvojite ${ referralInfo.uiData.refereeRewardAmount } kredita"
       ],
       "Try ${ planName } for free": [
         "Isprobajte ${ planName } besplatno"

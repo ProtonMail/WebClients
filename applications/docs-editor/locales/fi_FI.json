@@ -274,6 +274,9 @@
       "carrot": [
         "porkkana"
       ],
+      "default": [
+        "oletus"
+      ],
       "gray": [
         "harmaa"
       ],
@@ -831,12 +834,44 @@
         "Summa"
       ]
     },
+    "sheets_2025:Spreadsheet chartEditorDialog": {
+      "None": [
+        "Ei mitään"
+      ]
+    },
     "sheets_2025:Spreadsheet chartTypes": {
       "2D Pie": [
         "2D-piirakka"
       ],
+      "Clustered Column": [
+        "Rinnakkainen pylväs"
+      ],
       "Column": [
         "Sarake"
+      ],
+      "Doughnut": [
+        "Rengas"
+      ],
+      "Hierarchy": [
+        "Hierarkia"
+      ],
+      "Line": [
+        "Viiva"
+      ],
+      "Pie": [
+        "Ympyrä"
+      ],
+      "Smooth line": [
+        "Pehmennetty viiva"
+      ],
+      "Stacked column": [
+        "Pinottu pylväs"
+      ],
+      "Stacked line": [
+        "Pinottu viiva"
+      ],
+      "Sunburst": [
+        "Säteittäinen hierarkia"
       ],
       "Treemap": [
         "Puukarttakaavio"
@@ -1195,6 +1230,14 @@
         "oikea"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Ö)"
+      ],
+      "(Z → A)": [
+        "(Ö - A)"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Käytä"
@@ -1538,6 +1581,20 @@
       ],
       "View recent spreadsheets": [
         "Mobiilimuokkaus tulossa pian"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Tumma"
+      ],
+      "Light": [
+        "Vaalea"
+      ],
+      "System": [
+        "Järjestelmä"
+      ],
+      "Theme": [
+        "Teema"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -2411,6 +2468,9 @@
       "Add another range": [
         "Lisää toinen väli"
       ],
+      "Add rule": [
+        "Lisää sääntö"
+      ],
       "Allow blanks": [
         "Salli tyhjät"
       ],
@@ -2526,6 +2586,20 @@
         "Taulukon otsikko"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Sininen"
+      ],
+      "Green": [
+        "Vihreä"
+      ],
+      "Grey": [
+        "Harmaa"
+      ],
+      "Orange": [
+        "Oranssi"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 sarake"
@@ -2544,6 +2618,20 @@
       ],
       "No rows": [
         "Ei rivejä"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "Back": [
+        "Takaisin"
+      ],
+      "Close": [
+        "Sulje"
+      ],
+      "Got it": [
+        "Selvä"
+      ],
+      "Next": [
+        "Seuraava"
       ]
     },
     "Title": {

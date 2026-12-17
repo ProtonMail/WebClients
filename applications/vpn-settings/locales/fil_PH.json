@@ -41,6 +41,9 @@
       "${ BRAND_NAME } shop": [
         "Shop ng ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Mga Aksyon"
+      ],
       "activate": [
         "i-activate"
       ],
@@ -427,6 +430,9 @@
       ],
       "Download updated file": [
         "I-download ang na-update na file"
+      ],
+      "Duplicate": [
+        "I-duplicate"
       ],
       "Edit": [
         "I-edit"
@@ -938,6 +944,9 @@
       "Save and verify": [
         "I-save at i-verify"
       ],
+      "Save changes": [
+        "I-save ang mga pagbabago"
+      ],
       "Save SAML configuration": [
         "I-save ang configuration ng SAML"
       ],
@@ -967,6 +976,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Piliin ang ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Piliin lahat"
       ],
       "Select billing cycle ${ billingText }": [
         "Piliin ang siklo ng pagsingil na ${ billingText }"
@@ -1078,6 +1090,9 @@
       ],
       "Signing in": [
         "Nagsa-sign in"
+      ],
+      "Skip": [
+        "Laktawan"
       ],
       "Skip to main content": [
         "Laktawan at pumunta sa pangunahing nilalaman"
@@ -1684,14 +1699,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium na Tagapamahala ng Password"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Makatipid gamit ang mga deal ng Black Friday sa mabilis na Swiss VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Piliin ang iyong offer sa Black Friday"
       ]
     },
     "bf2023: info": {
@@ -5733,6 +5740,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Mga Aksyon"
+      ],
       "Best deal": [
         "Pinakamagandang deal"
       ],
@@ -5774,6 +5784,9 @@
       ],
       "Password ends with": [
         "Nagtatapos ang password sa"
+      ],
+      "Permissions": [
+        "Mga pahintulot"
       ],
       "Protection": [
         "Proteksyon"
@@ -10634,9 +10647,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Ikonekta ang iyong custom na domain (hal. yourcompany.com) upang gumawa ng mga email address para sa ibang tao, pamahalaan ang ${ MAIL_APP_NAME } para sa isang negosyo, paaralan, o pangkat."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Ikonekta ang custom na domain sa ${ BRAND_NAME } upang i-set up ang mga custom na email address (hal., you@yourcompany.com). Gagabayan ka ng aming wizard sa proseso."
       ],

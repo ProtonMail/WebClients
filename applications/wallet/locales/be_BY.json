@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "Падключыцца да відэаканферэнцыі"
       ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
       "Continue": [
         "Працягнуць"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "Стварыць папку"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ],
       "Decrease": [
         "Паменшыць"
@@ -366,6 +372,9 @@
       ],
       "Sign out of all accounts": [
         "Выйсці з усіх уліковых запісаў"
+      ],
+      "Skip": [
+        "Прапусціць"
       ],
       "Skip to main content": [
         "Перайсці да асноўнага змесціва"
@@ -964,6 +973,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Праблема ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ],
       "Application problem": [
         "Праблема з праграмай"
@@ -3488,6 +3500,9 @@
       "Delete recovery-related information.": [
         "Выдаліць інфармацыю звязаную з аднаўленнем."
       ],
+      "Domain name": [
+        "Даменнае імя"
+      ],
       "Email address": [
         "Адрас электроннай пошты"
       ],
@@ -3589,6 +3604,9 @@
       ],
       "Street address": [
         "Вуліца"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ],
       "Subscription options": [
         "Параметры падпіскі"
@@ -3972,12 +3990,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з пашыраным доступам"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з абмежаваным доступам"
       ],
       "${ n } calendar": [
         "${ n } каляндар",
@@ -4985,6 +4997,9 @@
       "Edit billing address": [
         "Рэдагаваць адрас аплаты"
       ],
+      "Expiry": [
+        "Тэрмін дзеяння"
+      ],
       "Got it": [
         "Зразумела"
       ],
@@ -5126,7 +5141,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -5330,6 +5345,12 @@
       ],
       "Your organization name": [
         "Ваша назва арганізацыі"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
+      ],
+      "yourdomain.com": [
+        "vashdamen.eu"
       ],
       "ZIP code": [
         "Паштовы індэкс"
@@ -5920,6 +5941,9 @@
       "Collaborate on documents": [
         "Сумесная праца над дакументамі"
       ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
       "Connect apps and devices": [
         "Падключэнне праграм і прылад"
       ],
@@ -6022,6 +6046,9 @@
       "Set up email forwarding": [
         "Наладжванне перасылкі лістоў"
       ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
+      ],
       "Set up your organization": [
         "Наладзьце сваю арганізацыю"
       ],
@@ -6084,6 +6111,9 @@
       ],
       "Your shorter address is now ready": [
         "Ваш больш кароткі адрас гатовы да выкарыстання"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Today icon tooltip in mini calendar": {

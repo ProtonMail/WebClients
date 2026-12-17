@@ -112,6 +112,9 @@
       "Comments": [
         "Komentáre"
       ],
+      "Confirm": [
+        "Potvrdiť"
+      ],
       "Connect apps and devices": [
         "Pripojenie aplikácií a zariadení"
       ],
@@ -552,6 +555,9 @@
       ],
       "Sign up": [
         "Zaregistrovať sa"
+      ],
+      "Skip": [
+        "Preskočiť"
       ],
       "Skip to main content": [
         "Prejsť na hlavný obsah"
@@ -3796,11 +3802,17 @@
       "The Beginning": [
         "Začiatok"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "Dokument momentálne nie je možné upravovať. Obnovte stránku, prosím."
+      ],
       "The document could not be created.": [
         "Dokument sa nepodarilo vytvoriť."
       ],
       "The document could not be loaded.": [
         "Dokument sa nepodarilo načítať."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "Dokument je dočasne nedostupný, preto ho nie je možné upravovať. Skúste to znova o niekoľko minút, prosím."
       ],
       "The editor could not be loaded.": [
         "Editor sa nepodarilo načítať."
@@ -3930,6 +3942,9 @@
       ],
       "Warning": [
         "Varovanie"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Server je momentálne nedostupný, preto dokument nie je možné upravovať. Keď sa na túto stránku vrátite, skúsime sa znova pripojiť."
       ],
       "We'll get back to you shortly.": [
         "O chvíľu sa vám ozveme."
@@ -4244,6 +4259,9 @@
       ],
       "Document": [
         "Dokument"
+      ],
+      "Domain name": [
+        "Názov domény"
       ],
       "Don't show this again": [
         "Nabudúce nezobrazovať"
@@ -4798,12 +4816,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent písania ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } – asistent písania s rozšíreným prístupom"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } – asistent písania s obmedzeným prístupom"
       ],
       "${ n } calendar": [
         "${ n } kalendár",
@@ -6286,6 +6298,9 @@
       ],
       "Your organization name": [
         "Názov vašej organizácie"
+      ],
+      "yourdomain.com": [
+        "vasadomena.com"
       ]
     },
     "Plan description": {
@@ -7341,6 +7356,9 @@
       ],
       "Are you trying to sign in?": [
         "Pokúšate sa prihlásiť?"
+      ],
+      "Can't connect": [
+        "Nedá sa pripojiť"
       ],
       "Cancel subscription?": [
         "Zrušiť predplatné?"

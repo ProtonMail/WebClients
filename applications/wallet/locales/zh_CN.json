@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "连接至视频会议"
       ],
+      "Connect your domain": [
+        "连接您的域名"
+      ],
       "Continue": [
         "继续"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "新建文件夹"
+      ],
+      "Create subdomain": [
+        "创建子域名"
       ],
       "Decrease": [
         "减少"
@@ -361,6 +367,9 @@
       "Sign out of all accounts": [
         "登出所有账户"
       ],
+      "Skip": [
+        "跳过"
+      ],
       "Skip to main content": [
         "跳转到主要内容"
       ],
@@ -414,6 +423,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 保护隐私"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
       ],
       "Use a different card": [
         "使用其他银行卡"
@@ -565,6 +577,11 @@
       ],
       "Value": [
         "值"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
       ]
     },
     "Apps dropdown": {
@@ -2169,6 +2186,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "连接您的 CRM、网站、打印机等。"
       ],
@@ -2219,6 +2239,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "很遗憾看到您离开。如果您有时间，我们希望了解您取消的原因。您的反馈有助于我们改进 ${ BRAND_NAME }，让产品变得更好。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ]
     },
     "Discover": {
@@ -2333,6 +2356,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } 是您的用户名。要创建 ${ emailAddress }，请进入设置 > 身份和地址 > 短域 (pm.me)"
       ],
@@ -2474,6 +2500,9 @@
       "Tab closed": [
         "标签页已关闭"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
+      ],
       "The amount due has changed. Please try again.": [
         "应付金额已更改，请重试。"
       ],
@@ -2506,6 +2535,9 @@
       ],
       "Unknown payment token status": [
         "支付状态不明"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
       ],
       "Username must begin with a letter or digit": [
         "用户名必须以字母或数字开头"
@@ -2780,6 +2812,9 @@
       ],
       "${ storage } storage": [
         "${ storage } 存储空间"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
@@ -3075,6 +3110,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "开始与联系人分享，并将其用于在线服务。"
       ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "使用以下地址提交存款或扫描二维码。您的存款将在确认后反映在您的账户中。"
       ],
@@ -3098,6 +3136,9 @@
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "现在您的 ${ defaultEmailAddress } 将可用于发送新的电子邮件。"
+      ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
       ],
       "This will sign you out of all accounts currently logged in.": [
         "此操作将退出当前登录的所有账户。"
@@ -3125,6 +3166,9 @@
       ],
       "UnionPay logo": [
         "UnionPay 标志"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
       ],
       "Users": [
         "用户"
@@ -3186,6 +3230,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "您当前使用的存储空间已超出 ${ downgradedPlanName } 套餐所包含的容量。请删除数据以便降级。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "您可以随时在 ${ settingsLink } 中更改此项。"
       ],
@@ -3213,6 +3260,9 @@
       "You may be redirected to your bank’s website.": [
         "您可能将转至银行网站。"
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "您将在该日期失去对 ${ planTitle } 功能的访问权限。"
       ],
@@ -3230,6 +3280,9 @@
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "您的结账页面已在新标签页中打开。请在其中完成付款，完成后返回此页面。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
         "您的邮箱将只会用于此一次性验证。"
@@ -3251,6 +3304,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "您的订阅将于${ renewalTime }自动续订。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "您还将失去对 ${ boldPlanTitle } 功能的访问权限："
@@ -3401,6 +3457,9 @@
       "Delete recovery-related information.": [
         "删除恢复相关的数据"
       ],
+      "Domain name": [
+        "域名"
+      ],
       "Email address": [
         "邮箱地址"
       ],
@@ -3499,6 +3558,9 @@
       ],
       "Street address": [
         "街道地址"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ],
       "Subscription options": [
         "计费方式"
@@ -3858,12 +3920,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 写作助手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，已扩展访问权限"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，有限访问权限"
       ],
       "${ n } calendar": [
         "${ n } 份日历"
@@ -5126,6 +5182,12 @@
       "Your organization name": [
         "您的组织名称"
       ],
+      "your-organization": [
+        "your-organization"
+      ],
+      "yourdomain.com": [
+        "你的域名.com"
+      ],
       "ZIP code": [
         "邮政编码"
       ]
@@ -5697,6 +5759,9 @@
       "Collaborate on documents": [
         "协作处理文件"
       ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
       "Connect apps and devices": [
         "连接应用和设备"
       ],
@@ -5712,8 +5777,14 @@
       "Coupon": [
         "优惠券"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
+      ],
       "Currency": [
         "货币"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
       ],
       "Downgrade account": [
         "降级账户"
@@ -5799,6 +5870,9 @@
       "Set up email forwarding": [
         "设置邮件转发"
       ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
+      ],
       "Set up your organization": [
         "设置您的组织"
       ],
@@ -5861,6 +5935,9 @@
       ],
       "Your shorter address is now ready": [
         "您的较短地址现已准备就绪"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ]
     },
     "Today icon tooltip in mini calendar": {

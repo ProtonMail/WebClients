@@ -112,6 +112,9 @@
       "Comments": [
         "Comentários"
       ],
+      "Confirm": [
+        "Confirmar"
+      ],
       "Connect apps and devices": [
         "Conetar aplicações e dispositivos"
       ],
@@ -150,6 +153,9 @@
       ],
       "Create new password": [
         "Criar uma palavra-passe"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
       ],
       "Decline invitation": [
         "Recusar o convite"
@@ -544,6 +550,9 @@
       "Sign up": [
         "Registe-se"
       ],
+      "Skip": [
+        "Ignorar"
+      ],
       "Skip to main content": [
         "Ignorar para o conteúdo principal"
       ],
@@ -624,6 +633,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Use o ${ VPN_SHORT_APP_NAME } para privacidade de dados"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
       ],
       "Use authentication code": [
         "Utilizar um código de autenticação"
@@ -759,6 +771,11 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2490,6 +2507,9 @@
       "Stopping the sharing of this item has failed": [
         "Erro ao interromper a partilha deste item"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
+      ],
       "The address might be misspelled": [
         "O endereço pode estar errado"
       ],
@@ -2717,27 +2737,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -3566,11 +3586,17 @@
       "The Beginning": [
         "O ínicio"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "De momento, o documento não pode ser editado. Por favor, recarregue a página."
+      ],
       "The document could not be created.": [
         "Não foi possível criar o documento."
       ],
       "The document could not be loaded.": [
         "Não foi possível carregar o documento."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "O documento está temporariamente indisponível, por isso não pode ser editado. Por favor, tente novamente dentro de uns minutos."
       ],
       "The editor could not be loaded.": [
         "Não foi possível carregar o editor."
@@ -3619,6 +3645,9 @@
       ],
       "This message will be presented again later": [
         "Esta mensagem será apresentada novamente mais tarde"
+      ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único pode ser utilizado por sítios web e fornecedores de serviços de internet (ISP) para ligar a sua localização e histórico de navegação ao seu dispositivo."
@@ -3676,6 +3705,9 @@
       ],
       "Warning": [
         "Aviso"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "Neste momento não é possível contactar o servidor, por isso o documento não pode ser editado. Nós vamos tentar restabelecer a ligação quando voltar a esta página."
       ],
       "We'll get back to you shortly.": [
         "Entraremos em contacto consigo em breve."
@@ -3969,6 +4001,9 @@
       "Document": [
         "Documento"
       ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
       "Don't show this again": [
         "Não mostrar novamente"
       ],
@@ -4109,6 +4144,9 @@
       ],
       "Strong password": [
         "Palavra-passe segura"
+      ],
+      "Subdomain name": [
+        "Nome do subdomínio"
       ],
       "Sync with system": [
         "Sincronizar com o sistema"
@@ -5880,6 +5918,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "yourdomain.com": [
+        "oseudomínio.com"
       ]
     },
     "Plan description": {
@@ -6869,7 +6910,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Can't connect": [
         "Não é possível ligar"
@@ -6891,6 +6932,9 @@
       ],
       "Computers": [
         "Computadores"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
       ],
       "Connect apps and devices": [
         "Conetar aplicações e dispositivos"
@@ -6939,6 +6983,9 @@
       ],
       "Discard changes?": [
         "Descartar alterações?"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
       ],
       "Document Size Limit Exceeded": [
         "Limite de tamanho do documento excedido"
@@ -7114,6 +7161,9 @@
       "Set up email forwarding": [
         "Configurar o encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
       "Set up your organization": [
         "Configure a sua organização"
       ],
@@ -7221,6 +7271,9 @@
       ],
       "Your exposed information": [
         "As suas informações expostas"
+      ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7245,7 +7298,7 @@
         "Alterar definições do item partilhado"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Gere uma frase de recuperação para proteger a sua conta contra a perda de dados."

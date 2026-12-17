@@ -374,6 +374,9 @@
       "Account settings": [
         "Mipangilio ya akaunti"
       ],
+      "Actions": [
+        "Vitendo"
+      ],
       "activate": [
         "amsha"
       ],
@@ -982,6 +985,9 @@
       ],
       "Download updated file": [
         "Pakua faili iliyosasishwa"
+      ],
+      "Duplicate": [
+        "Nakili"
       ],
       "Edit": [
         "Hariri"
@@ -1813,6 +1819,9 @@
       ],
       "Select a calendar to export": [
         "Teua kalenda ya kuhamisha"
+      ],
+      "Select all": [
+        "Teua zote"
       ],
       "Select billing cycle ${ billingText }": [
         "Teua mzunguko wa malipo ${ billingText }"
@@ -2843,14 +2852,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Kidhibiti cha manenosiri cha kiwango cha juu"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Okoa kwa ofa za Black Friday kwenye VPN ya Uswisi ya kasi ya juu"
-      ],
-      "Select your Black Friday offer": [
-        "Teua ofa yako ya Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -16751,9 +16752,6 @@
       "Encrypted solutions to protect your entire business": [
         "Suluhisho zilizosimbwa fiche kulinda biashara yako yote"
       ],
-      "Enhanced security and premium features for teams": [
-        "Usalama ulioboreshwa na vipengele vya kiwango cha juu kwa timu"
-      ],
       "for ${ price }": [
         "kwa ${ price }"
       ],
@@ -17054,9 +17052,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Vitendo vyote vya kichujio vitatumika kwa ujumbe wote uliopo kwenye akaunti yako ya ${ MAIL_APP_NAME }. Hakuna barua pepe za jibu otomatiki zitakazotumwa."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Unganisha kikoa chako maalum (mfano kampuniyako.ke) ili kuunda anwani za barua pepe kwa watu wengine na kudhibiti ${ MAIL_APP_NAME } kwa biashara, shule au kikundi."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Unganisha kikoa chako maalum na ${ BRAND_NAME } ili kusanidi anwani za barua pepe maalum (k.m. wewe@kampuniyako.ke). Msaidizi wetu atakuongoza katika mchakato huu."
@@ -17506,12 +17501,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME } wenye ufikiaji mpana"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME } wenye ufikiaji mdogo"
       ],
       "${ n } calendar": [
         "${ n } kalenda",
@@ -19800,9 +19789,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Umekaribishwa kujiunga na ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Punguzo lako la ${ discount }% la mwisho wa mwaka limetumika"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Shirika lako lina ${ free }. Ikiwa unataka kufikia vipengele vya ${ appName } vya kiwango cha juu, tafadhali waombe msimamizi wa shirika lako apandishe daraja."
@@ -22730,9 +22716,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Jaribu ${ BRAND_NAME } bila malipo kwa ${ TRIAL_DURATION_DAYS } siku"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Jaribu ${ BRAND_NAME } kwa siku ${ TRIAL_DURATION_DAYS } bila malipo,${ br } na upate ${ referralInfo.uiData.refereeRewardAmount } kama salio"
       ],
       "Try ${ planName } for free": [
         "Jaribu ${ planName } bila malipo"

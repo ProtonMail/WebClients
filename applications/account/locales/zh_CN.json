@@ -401,6 +401,9 @@
       "Account settings": [
         "账户设置"
       ],
+      "Actions": [
+        "操作"
+      ],
       "activate": [
         "激活"
       ],
@@ -728,6 +731,9 @@
       "Connect to video conferencing": [
         "连接至视频会议"
       ],
+      "Connect your domain": [
+        "连接您的域名"
+      ],
       "Connect your email": [
         "关联您的邮箱"
       ],
@@ -853,6 +859,9 @@
       ],
       "Create recovery phrase": [
         "创建恢复短语"
+      ],
+      "Create subdomain": [
+        "创建子域名"
       ],
       "Create users": [
         "创建用户"
@@ -1075,6 +1084,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "复制"
       ],
       "Edit": [
         "更改"
@@ -1901,6 +1913,9 @@
       "Review": [
         "评论"
       ],
+      "Review & create": [
+        "检查并创建"
+      ],
       "Review changes": [
         "审阅更改"
       ],
@@ -1967,6 +1982,9 @@
       "Search settings": [
         "搜索设置"
       ],
+      "Search users": [
+        "搜索用户"
+      ],
       "Secure account": [
         "安全账户"
       ],
@@ -1987,6 +2005,9 @@
       ],
       "Select a calendar to export": [
         "选择要导出的日历"
+      ],
+      "Select all": [
+        "全选"
       ],
       "Select billing cycle ${ billingText }": [
         "选择计费周期 ${ billingText }"
@@ -2071,6 +2092,9 @@
       ],
       "Set up a custom domain": [
         "设置自定义域名"
+      ],
+      "Set up a domain": [
+        "设置域名"
       ],
       "Set up account recovery": [
         "设置账户恢复"
@@ -2371,6 +2395,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 保护隐私"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
       ],
       "Use a different card": [
         "使用其他银行卡"
@@ -2751,6 +2778,11 @@
         "管理员"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 个新管理员角色"
@@ -3080,14 +3112,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "高级密码管理器"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "使用瑞士高速VPN并享受黑色星期五优惠"
-      ],
-      "Select your Black Friday offer": [
-        "选择您的黑色星期五优惠"
       ]
     },
     "bf2023: Info": {
@@ -5499,8 +5523,17 @@
       "Delete domain?": [
         "删除域吗？"
       ],
+      "Delete subdomain?": [
+        "删除子域名？"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "可能需要一段时间才能重新认领此子域名。"
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "请注意，如果删除这个域名${ domainName }，且其下所有地址都将被停用。"
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "请注意，如果您删除此子域名 ${ domainName }，与其关联的所有地址都将被停用。"
       ]
     },
     "Delete group prompt": {
@@ -5579,11 +5612,17 @@
       "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
         "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "借助迁移助手，只需几步即可将团队的邮件、日历和联系人迁移到 ${ BRAND_NAME }。"
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "使用您自有域名的专业邮箱地址，建立信任和品牌认知度。"
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
       ],
       "Connect your CRM, website, printers, and more.": [
         "连接您的 CRM、网站、打印机等。"
@@ -5866,6 +5905,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "您的套餐总共支持 ${ MAX_SYNC_PAID_USER } 个 Gmail 地址"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ]
     },
     "description": {
@@ -5967,6 +6009,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS 由 ${ BRAND_NAME } 管理"
+      ],
       "Verified": [
         "已验证"
       ]
@@ -7361,6 +7406,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } 无法连接到您的外部账户"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }，或查看我们的${ statusPageLink }"
       ],
@@ -8153,11 +8201,17 @@
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "出错啦，请重新加载页面后重试。"
+      ],
       "status page": [
         "运行状态网页"
       ],
       "Tab closed": [
         "标签页已关闭"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
       ],
       "The address is already activated": [
         "该地址已激活"
@@ -8338,6 +8392,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "使用已配置 SSO 的域名下的邮箱"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
       ],
       "Username must begin with a letter or digit": [
         "用户名必须以字母或数字开头"
@@ -10497,6 +10554,12 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }：小图预览"
       ],
+      "${ groupCount } group selected": [
+        "已选择 ${ groupCount } 个群组"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "已选择 ${ groupPart } 和 ${ userPart }"
+      ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } 的家庭成员使用双因素身份验证。"
       ],
@@ -10677,6 +10740,9 @@
       "${ storeName } app to copy data to ${ BRAND_NAME }": [
         "使用 ${ storeName } 应用将数据复制到 ${ BRAND_NAME }"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "试用期剩余 ${ timeRemaining }。${ addPaymentMethodLink } 以避免失去访问权限。${ learnMoreLink }"
       ],
@@ -10691,6 +10757,9 @@
       ],
       "${ url } deleted.": [
         "已删除 ${ url }"
+      ],
+      "${ userCount } user selected": [
+        "已选择 ${ userCount } 位用户"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } 隐藏您的流量，${ PASS_SHORT_APP_NAME } 隐藏您的身份\n— 无限制的 **Hide-my-email 别名** 和 **暗网警报**（当您的数据被泄露时）。"
@@ -10989,6 +11058,9 @@
       "All users": [
         "所有用户"
       ],
+      "All users selected": [
+        "已选择所有用户"
+      ],
       "All your changes will be lost.": [
         "您的所有改动都将丢失。"
       ],
@@ -11253,6 +11325,9 @@
       "Beta": [
         "测试版"
       ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "${ GATEWAY_NAME_MIN } 到 ${ GATEWAY_NAME_MAX } 个字符之间"
+      ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "前 6 个月按 ${ monthlyDiscountedPriceElement } 计费，之后按 ${ monthlyRenewalPriceElement } 续费。"
       ],
@@ -11393,6 +11468,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "通过 Okta、Microsoft Azure 或 Google Identity Platform 等身份提供商为组织配置 SAML 身份验证。这将为整个组织启用 SAML。"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "连接自定义域名或使用 ${ BRAND_NAME } 子域名以添加用户"
+      ],
+      "Connect a custom domain to add users": [
+        "连接自定义域名以添加用户"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "连接域名或认领 ${ BRAND_NAME } 子域名以添加用户。"
+      ],
+      "Connect a domain to add users.": [
+        "连接域名以添加用户。"
       ],
       "Connect and manage your external mailboxes in ${ MAIL_APP_NAME }.": [
         "在 ${ MAIL_APP_NAME } 中关联和管理您的外部邮箱。"
@@ -12462,6 +12549,9 @@
       "Let's get started by pressing the New group button above": [
         "点击上方的新建群组按钮开始吧"
       ],
+      "Letters, digits, and dashes only": [
+        "仅可使用字母、数字和短横线"
+      ],
       "Link copied to clipboard": [
         "链接已复制到剪贴板"
       ],
@@ -12705,6 +12795,12 @@
       "No single sign-on": [
         "无单点登录"
       ],
+      "No spaces": [
+        "不能包含空格"
+      ],
+      "No users or groups selected": [
+        "未选择任何用户或群组"
+      ],
       "No users to display": [
         "没有可显示的用户"
       ],
@@ -12791,6 +12887,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "打开指南并查看推荐操作和实用链接。"
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "打开您的 ${ dnsSettingsLink } 以添加记录"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "在浏览器中打开您的活动会话，然后转到**设置 → 所有设置 → 恢复 → 密码重置设置**。"
@@ -13034,6 +13133,12 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "如需任何帮助，请联系我们 ${ BRAND_NAME }"
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "阅读 ${ guideLink }，了解在哪里以及如何更新 ${ providerName } DNS。"
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "阅读 ${ guideLink }，了解在哪里以及如何更新 DNS。"
       ],
       "Reading connections…": [
         "正在读取连接…"
@@ -13347,6 +13452,9 @@
       "Start using the shorter, catchier version of your email address.": [
         "开始使用更简短且更朗朗上口的邮箱地址。"
       ],
+      "Starts with a letter": [
+        "以字母开头"
+      ],
       "Step ${ step }": [
         "步骤 ${ step }"
       ],
@@ -13370,6 +13478,9 @@
       ],
       "Store this password and file in a safe place. You’ll need them again to import your key.": [
         "请将此密码和文件保存在安全的地方，您再次导入密钥时将需要它们。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
       ],
       "Submit": [
         "提交"
@@ -13629,6 +13740,9 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "如果您对我们的服务有任何问题，或需要我们采取进一步行动，该信息将不会发送到支持团队， ${ supportLink }。"
       ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
+      ],
       "This page will continue to the next step.": [
         "此页面将继续进入下一步。"
       ],
@@ -13764,6 +13878,9 @@
       "To create your first user group, go to": [
         "要创建第一个用户组，请访问"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "要创建第一个用户群组，请前往 ${ groupsLink }。"
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "密码重置后如需解密账户数据，请选择一种恢复方式。"
       ],
@@ -13848,6 +13965,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "增强互联网传输安全，下载安装 ${ VPN_APP_NAME } 应用程序，连接应用提供的服务器。"
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "要开始跟踪详细的账户活动，请启用 ${ PROTON_SENTINEL_NAME }。"
+      ],
       "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address.": [
         "创建 ${ MAIL_APP_NAME } 地址即可使用 ${ toAppName }。"
       ],
@@ -13917,6 +14037,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "由身份供应商生成的唯一 ID，通常采用 URL 的形式，其中包含身份供应商的名称（如 https://idp.example.com/XXXXX）。"
       ],
+      "Unique name": [
+        "唯一名称"
+      ],
       "Unknown app": [
         "未知应用"
       ],
@@ -13977,6 +14100,9 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "升级以解锁 ${ monitorLink }！"
       ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "升级您的套餐以获取 ${ PROTON_SENTINEL_NAME }"
+      ],
       "Upload picture": [
         "上传图片"
       ],
@@ -14006,6 +14132,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "使用现有邮箱或创建免费的 ${ protonDomain } 地址。"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "使用 ${ MAIL_APP_NAME } 管理多个邮箱地址。添加新的 ${ BRAND_NAME } 地址或关联其他邮箱账户，以便在一个收件箱中统一管理所有内容。"
@@ -14379,6 +14508,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "您当前使用的存储空间已超出 ${ downgradedPlanName } 套餐所包含的容量。请删除数据以便降级。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
       "You can add your own custom domain to ${ MAIL_APP_NAME }": [
         "您可以将您自己的自定义域添加到 ${ MAIL_APP_NAME }"
       ],
@@ -14535,6 +14667,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "您需要使用机构管理员提供给您的备份机构密码激活您的机构私钥。"
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "您的 PayPal 账户需要绑定信用卡或银行账户才能作为支付方式。"
       ],
@@ -14655,6 +14790,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "您的账户活动可在 ${ accountMonitorLink } 中查看。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "您的账户有逾期未支付的账单，很快将被限制使用。${ payInvoiceLink }"
       ],
@@ -14687,6 +14825,9 @@
       ],
       "Your default language and time for ${ BRAND_NAME } services.": [
         "您用于 ${ BRAND_NAME } 服务的默认语言和时间。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
       ],
       "Your email will only be used for this one-time verification.": [
         "您的邮箱将只会用于此一次性验证。"
@@ -14804,6 +14945,9 @@
       ],
       "Your support ticket has been closed. Thank you for contacting ${ BRAND_NAME } support.": [
         "您的支持工单已关闭。感谢您联系 ${ BRAND_NAME } 支持。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ],
       "Your total monthly cost for all managed companies.": [
         "您所有托管公司的每月总费用。"
@@ -15591,6 +15735,9 @@
       "ALL": [
         "且"
       ],
+      "All users": [
+        "所有用户"
+      ],
       "All-day event notifications": [
         "全天事件通知"
       ],
@@ -16035,6 +16182,9 @@
       "Deals, offers, and marketing emails": [
         "优惠、促销和营销邮件"
       ],
+      "Dedicated servers": [
+        "专用服务器"
+      ],
       "Dedicated VPN servers": [
         "专用 VPN 服务器"
       ],
@@ -16271,6 +16421,9 @@
       ],
       "Gateway name": [
         "网关名称"
+      ],
+      "Gateway name requirements": [
+        "网关名称要求"
       ],
       "Get everything in Free, plus:": [
         "包含免费版所有功能，并额外享有："
@@ -17004,6 +17157,9 @@
       "Special Offer!": [
         "特惠活动！"
       ],
+      "Specific users": [
+        "特定用户"
+      ],
       "Starred": [
         "星标邮件"
       ],
@@ -17048,6 +17204,9 @@
       ],
       "Strong password": [
         "强密码"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ],
       "Subscription options": [
         "计费方式"
@@ -17325,6 +17484,11 @@
         "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } 个可用邮箱地址"
       ]
     },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "此子域名由 ${ BRAND_NAME } 提供，其 DNS 记录由我们为您管理。"
+      ]
+    },
     "Label for adding a new custom domain": {
       "Add a domain that you own to your ${ MAIL_APP_NAME } account.": [
         "向 ${ MAIL_APP_NAME } 账户中添加您自己的域名。"
@@ -17483,6 +17647,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "${ providerName } DNS 设置"
+      ],
+      "Account monitor": [
+        "账户监测"
+      ],
       "Activity log": [
         "活动日志"
       ],
@@ -17881,6 +18051,9 @@
       ],
       "Enable detailed events": [
         "启用详细活动"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "跟踪 IP 地址、位置、网络服务提供商和可疑活动"
       ]
     },
     "lumo_2026: feature": {
@@ -18009,9 +18182,6 @@
       ],
       "Encrypted solutions to protect your entire business": [
         "加密解决方案保护您的整个业务"
-      ],
-      "Enhanced security and premium features for teams": [
-        "为团队提供更强的安全性和高级功能"
       ],
       "for ${ price }": [
         "总计 ${ price }"
@@ -18354,11 +18524,11 @@
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "所有筛选器操作将应用于您 ${ MAIL_APP_NAME } 账户中的所有邮件，系统不会发送自动回复邮件。"
       ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "连接您的自定义域名（例如 yourcompany.com）即可为他人创建邮箱地址，为企业、学校或团体管理 ${ MAIL_APP_NAME }。"
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "将域名与 ${ BRAND_NAME } 关联即可使用您自己的域名设立邮箱地址（如 you@yourcompany.com）。我们将全程指导您完成设置。"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "没有域名？在 ${ apex } 上认领一个子域名（例如 yourcompany.${ apex }）。"
       ],
       "Exact (sub) domain matching rule": [
         "精确（子）域名匹配规则"
@@ -18802,12 +18972,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 写作助手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，已扩展访问权限"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，有限访问权限"
       ],
       "${ n } calendar": [
         "${ n } 份日历"
@@ -21118,9 +21282,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "有人邀请您加入 ${ PASS_APP_NAME }"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "您的 ${ discount }% 年终折扣已应用"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "您的组织可以访问 ${ free }。如果您想访问高级 ${ appName } 功能，请让您的组织管理员升级。"
       ]
@@ -21954,6 +22115,9 @@
       "Your organization name": [
         "您的组织名称"
       ],
+      "your-organization": [
+        "your-organization"
+      ],
       "yourdomain.com": [
         "你的域名.com"
       ],
@@ -22247,6 +22411,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "未知"
       ],
       "Yahoo": [
         "Yahoo"
@@ -24310,9 +24477,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "免费试用 ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } 天"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "免费试用 ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } 天，${ br } 并获得 ${ referralInfo.uiData.refereeRewardAmount } 积分奖励"
       ],
       "Try ${ planName } for free": [
         "免费试用 ${ planName }"
@@ -26719,6 +26883,9 @@
       "Add new company": [
         "添加新公司"
       ],
+      "Add new servers": [
+        "添加新服务器"
+      ],
       "Add PayPal payment method": [
         "添加 PayPal 支付方式"
       ],
@@ -27001,6 +27168,9 @@
       "Confirm where to sign in": [
         "确认登录位置"
       ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
       "Connect ${ name }": [
         "连接至 ${ name }"
       ],
@@ -27099,6 +27269,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "创建 ${ BRAND_NAME } 地址"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
       ],
       "Created": [
         "创建时间"
@@ -27312,6 +27485,9 @@
       ],
       "Distraction-free emailing": [
         "发送电子邮件时不再分心"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
       ],
       "Domain names": [
         "域名"
@@ -27868,6 +28044,9 @@
       "More storage needed to finish your import": [
         "需要更多存储空间才能完成导入"
       ],
+      "Moving from ${ displayName }?": [
+        "要从 ${ displayName } 迁移过来？"
+      ],
       "Multi-user support": [
         "多用户功能"
       ],
@@ -28299,6 +28478,9 @@
       ],
       "Set up secure sending (SPF)": [
         "设置安全发送 (SPF)"
+      ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
       ],
       "Set up your family account": [
         "设置您的家庭账户"
@@ -28797,6 +28979,9 @@
       ],
       "Your storage": [
         "您的存储空间"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ],
       "Your subscriptions": [
         "您的账户等级"
@@ -30277,6 +30462,9 @@
       ],
       "Skip verification?": [
         "跳过验证？"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "请将这些记录的代理状态切换为“仅 DNS”（灰色云朵），以便 DKIM 记录与 ${ cloudflareName } 配合使用。"
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "您设备上的日期和时间设置未同步。${ learnMore }"

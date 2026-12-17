@@ -649,6 +649,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Κατάργηση όλων των συνδέσμων που έχουν λήξει (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Αφαίρεση ημερομηνίας λήξης"
+      ],
       "Remove link": [
         "Αφαίρεση συνδέσμου"
       ],
@@ -1386,6 +1389,9 @@
       "Failed to update folder": [
         "Η ενημέρωση του φακέλου απέτυχε."
       ],
+      "Failed to update members' access expiration.": [
+        "Απέτυχε η ενημέρωση της λήξης πρόσβασης του μέλους"
+      ],
       "Failed to update monitoring settings": [
         "Αποτυχία ενημέρωσης των ρυθμίσεων παρακολούθησης"
       ],
@@ -1860,6 +1866,12 @@
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "Μια νέα έκδοση του ${ PASS_APP_NAME } είναι διαθέσιμη. Ενημερώστε το για να απολαύσετε τις πιο πρόσφατες δυνατότητες και διορθώσεις σφαλμάτων."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Ένας τεχνικά καταρτισμένος χρήστης θα μπορούσε ακόμα να τα εξαγάγει από τη συσκευή του, επομένως αλλάξτε τους κωδικούς πρόσβασης όταν καταργείτε την πρόσβαση."
+      ],
+      "Access expires in ${ remaining }": [
+        "Η πρόσβαση λήγει σε ${ remaining }"
+      ],
       "Access successfully confirmed": [
         "Η πρόσβαση επιβεβαιώθηκε με επιτυχία"
       ],
@@ -2196,6 +2208,9 @@
       "Expires in": [
         "Λήγει σε"
       ],
+      "Expires in ${ remaining }": [
+        "Λήγει σε ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Λήγει στις ${ formattedDate }"
       ],
@@ -2412,6 +2427,12 @@
       "Medium Priority": [
         "Μεσαία προτεραιότητα"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Τα μέλη θα χάσουν την πρόσβαση στις ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Η λήξη της πρόσβασης των μελών ενημερώθηκε"
+      ],
       "Monitoring settings successfully updated": [
         "Οι ρυθμίσεις παρακολούθησης ενημερώθηκαν με επιτυχία"
       ],
@@ -2502,6 +2523,9 @@
       "Only aliases are shown": [
         "Εμφανίζονται μόνο τα ψευδώνυμα"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Ισχύει μόνο για μέλη που δεν είναι διαχειριστές. Οι διαχειριστές διατηρούν την πρόσβασή τους επ' αόριστον."
+      ],
       "Only cards are shown": [
         "Εμφανίζονται μόνο οι κάρτες"
       ],
@@ -2546,6 +2570,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Το κλείδωμα με κωδικό πρόσβασης καταχωρήθηκε με επιτυχία. Χρησιμοποιήστε το για να ξεκλειδώσετε το ${ PASS_APP_NAME }"
+      ],
+      "Passwords hidden": [
+        "Κωδικοί πρόσβασης κρυμμένοι"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Οι κωδικοί πρόσβασης που είναι παλαιότεροι από ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } εβδομάδα διαγράφονται αυτόματα από το ιστορικό.",
@@ -2936,6 +2963,9 @@
       "This mailbox will use your previous email.": [
         "Αυτό το γραμματοκιβώτιο θα χρησιμοποιήσει το προηγούμενο email σας."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Αυτό ισχύει μόνο για τους θεατές· οι συντάκτες και οι διαχειριστές μπορούν πάντα να βλέπουν τους κωδικούς πρόσβασης."
+      ],
       "This operation is irreversible.": [
         "Αυτή η λειτουργία είναι μην αναστρέψιμη."
       ],
@@ -3029,6 +3059,10 @@
       "Unverified": [
         "Μη επαληθευμένος"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Ενημερώθηκε ${ updated } από ${ payload.targetCount } μέλος",
+        "Ενημερώθηκε ${ updated } από ${ payload.targetCount } μέλη"
+      ],
       "Updated item": [
         "Επεξεργασμένο στοιχείο"
       ],
@@ -3081,6 +3115,9 @@
       "Viewer": [
         "Πρόγραμμα προβολής"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Οι θεατές μπορούν ακόμα να χρησιμοποιούν την αυτόματη συμπλήρωση. Ωστόσο, δεν μπορούν να δουν ή να αντιγράψουν κωδικούς πρόσβασης."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Αντιμετωπίζουμε προβλήματα συγχρονισμού δεδομένων στον τοπικό σας χώρο αποθήκευσης. Βεβαιωθείτε ότι έχετε αρκετό χώρο στο δίσκο για να λειτουργεί ομαλά το ${ PASS_SHORT_APP_NAME }."
       ],
@@ -3105,6 +3142,9 @@
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Κατά την αποστολή ενός μηνύματος ηλεκτρονικού ταχυδρομείου από αυτό το ψευδώνυμο, το μήνυμα ηλεκτρονικού ταχυδρομείου θα εμφανίζει ως αποστολέα το ${ emailSender }."
+      ],
+      "When should members lose access?": [
+        "Πότε θα πρέπει τα μέλη να χάνουν την πρόσβαση;"
       ],
       "You are about to create:": [
         "Είστε έτοιμοι να δημιουργήσετε:"
@@ -3203,6 +3243,9 @@
       ],
       "You're invited to a vault.": [
         "Είστε προσκεκλημένοι σε μια κρύπτη."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Η πρόσβασή σας θα αφαιρεθεί στις ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Ο λογαριασμός σας έχει περιοριστεί επειδή ο οργανισμός σας έχει επιβάλλει έλεγχο ταυτότητας δύο παραγόντων. Παρακαλούμε ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων στις δικές σας Ρυθμίσεις Λογαριασμού ή επικοινωνήστε με τον διαχειριστή σας."
@@ -3374,6 +3417,9 @@
       ],
       "A-Z": [
         "Α-Ω"
+      ],
+      "Access expires": [
+        "Η πρόσβαση λήγει"
       ],
       "Access settings": [
         "Ρυθμίσεις πρόσβασης"
@@ -3837,6 +3883,9 @@
       "In 1 day": [
         "Σε 1 ημέρα"
       ],
+      "In 1 month": [
+        "Σε 1 μήνα"
+      ],
       "In 1 week": [
         "Σε 1 εβδομάδα"
       ],
@@ -3998,6 +4047,9 @@
       ],
       "Middle name": [
         "Πατρώνυμο"
+      ],
+      "Mixed": [
+        "Μικτή"
       ],
       "Modified": [
         "Τροποποιήθηκε"
@@ -4265,6 +4317,9 @@
       ],
       "Seed Phrase": [
         "Φράση Σπόρου"
+      ],
+      "Select a date": [
+        "Επιλέξτε μια ημερομηνία"
       ],
       "Select a domain": [
         "Επιλέξτε ένα τομέα"
@@ -5185,6 +5240,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Λήξη πρόσβασης"
+      ],
       "Access tokens are not included in your plan": [
         "Τα διακριτικά πρόσβασης δεν περιλαμβάνονται στο πλάνο σας"
       ],
@@ -5639,6 +5697,9 @@
       ],
       "Select the default domain for aliases": [
         "Επιλέξτε τον προεπιλεγμένο τομέα για ψευδώνυμα"
+      ],
+      "Set expiration time": [
+        "Ορισμός χρόνου λήξης"
       ],
       "Set extra password": [
         "Ορισμός επιπλέον κωδικού πρόσβασης"

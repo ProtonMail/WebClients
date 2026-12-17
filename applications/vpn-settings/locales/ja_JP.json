@@ -58,6 +58,9 @@
       "About ${ name }": [
         "${ name } について"
       ],
+      "Actions": [
+        "アクション"
+      ],
       "activate": [
         "有効にする"
       ],
@@ -477,6 +480,9 @@
       ],
       "Download updated file": [
         "更新されたファイルをダウンロード"
+      ],
+      "Duplicate": [
+        "複製"
       ],
       "Edit": [
         "編集"
@@ -1006,6 +1012,9 @@
       "Save and verify": [
         "保存して確認"
       ],
+      "Save changes": [
+        "変更を保存"
+      ],
       "Save SAML configuration": [
         "SAML設定を保存"
       ],
@@ -1021,6 +1030,9 @@
       "Search settings": [
         "設定の検索"
       ],
+      "Search users": [
+        "ユーザーを検索"
+      ],
       "Secure account": [
         "アカウントを保護"
       ],
@@ -1035,6 +1047,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } を選択"
+      ],
+      "Select all": [
+        "すべて選択"
       ],
       "Select billing cycle ${ billingText }": [
         "支払間隔を選択${ billingText }"
@@ -1149,6 +1164,9 @@
       ],
       "Signing in": [
         "サインイン中"
+      ],
+      "Skip": [
+        "スキップ"
       ],
       "Skip to main content": [
         "メインコンテンツへスキップ"
@@ -1780,14 +1798,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "プレミアムパスワードマネージャー"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "スイスの高速 VPN のブラック フライデー セールで節約しましょう"
-      ],
-      "Select your Black Friday offer": [
-        "ブラック フライデー オファーを選択してください"
       ]
     },
     "bf2023: info": {
@@ -4875,6 +4885,9 @@
       "Tab closed": [
         "タブが閉じられました"
       ],
+      "The administrator's approval expired before the new password was set": [
+        "新しいパスワードが設定される前に管理者の承認の有効期限が切れました"
+      ],
       "The amount due has changed. Please try again.": [
         "金額が変更されました。もう一度やり直してください。"
       ],
@@ -5946,6 +5959,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "操作"
+      ],
       "App": [
         "アプリ"
       ],
@@ -5990,6 +6006,9 @@
       ],
       "Password ends with": [
         "パスワードの末尾"
+      ],
+      "Permissions": [
+        "許可"
       ],
       "Protection": [
         "保護"
@@ -6479,6 +6498,12 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: 低画質のプレビュー"
       ],
+      "${ groupCount } group selected": [
+        "${ groupCount } 個のグループを選択中"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart }と${ userPart }を選択中"
+      ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "あなたの家族の${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } は2要素認証を使用しています。"
       ],
@@ -6613,6 +6638,9 @@
       ],
       "${ total } user found": [
         "${ total } 人のユーザーが見つかりました"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } 人のユーザーを選択中"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME }はトラフィックを隠します。${ PASS_SHORT_APP_NAME }はユーザー情報を隠します\n— 無制限の **hide-my-email エイリアス**およびデータ漏洩が発生した場合の**ダークウェブ通知**。"
@@ -6817,6 +6845,9 @@
       ],
       "All users": [
         "全てのユーザー"
+      ],
+      "All users selected": [
+        "すべてのユーザーを選択中"
       ],
       "All your changes will be lost.": [
         "変更内容はすべて失われます。"
@@ -7841,6 +7872,9 @@
       "No single sign-on": [
         "シングルサインオンなし"
       ],
+      "No users or groups selected": [
+        "ユーザーまたはグループが選択されていません"
+      ],
       "None selected": [
         "選択なし"
       ],
@@ -8504,6 +8538,9 @@
       "To create your first user group, go to": [
         "最初のユーザーグループを作成するには、"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "最初のユーザーグループを作成するには${ groupsLink }に移動してください。"
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "パスワードをリセットしたあともロックされたデータを復号して表示できるようにするために、回復手段を選択してください。"
       ],
@@ -9065,6 +9102,9 @@
       "Your account was successfully updated with this promotion": [
         "あなたのアカウントはこのプロモーションで正常に更新されました"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "新しいパスワードを設定する前に管理者の承認の有効期限が切れました。最初からやり直し、管理者にもう一度パスワードのリセットの承認を依頼してください。"
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "データは ${ importedEmailAddressStrong } から ${ BRAND_NAME } アカウントにインポートできる状態です。"
       ],
@@ -9416,6 +9456,9 @@
       ],
       "Advanced": [
         "高度"
+      ],
+      "All users": [
+        "すべてのユーザー"
       ],
       "Allow": [
         "許可"
@@ -11011,9 +11054,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "カスタムドメイン（例：yourcompany.com）を接続して、他のユーザーのメールアドレスを作成し、ビジネス、学校、またはグループの ${ MAIL_APP_NAME } を管理します。"
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "${ BRAND_NAME } に独自ドメインを接続し、独自メールアドレス (例: you@yourcompany.com) をセットアップします。ウィザードの指示に従って操作してください。"
       ],
@@ -11233,12 +11273,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }執筆アシスタント"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（拡張アクセス付き）"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（一部機能制限あり）"
       ],
       "${ n } calendar": [
         "${ n } 個のカレンダー"
@@ -16905,6 +16939,9 @@
       "Apply gift code": [
         "ギフトコードを使用"
       ],
+      "Approval expired": [
+        "承認の有効期限が切れました"
+      ],
       "Approve changes": [
         "変更を承認"
       ],
@@ -17738,6 +17775,9 @@
       ],
       "Set up email forwarding": [
         "メール転送の設定"
+      ],
+      "Set up your email domain": [
+        "メールドメインの設定"
       ],
       "Set up your organization": [
         "組織を設定"

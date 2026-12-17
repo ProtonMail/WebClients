@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "Conectar-se à videoconferência"
       ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
       "Continue": [
         "Continuar"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "Criar pasta"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
       ],
       "Decrease": [
         "Diminuir"
@@ -367,6 +373,9 @@
       "Sign out of all accounts": [
         "Encerrar sessão de todas as contas"
       ],
+      "Skip": [
+        "Ignorar"
+      ],
       "Skip to main content": [
         "Pular para o conteúdo principal"
       ],
@@ -420,6 +429,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar o ${ VPN_SHORT_APP_NAME } para a privacidade de dados"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Usar outro cartão"
@@ -583,6 +595,11 @@
       ],
       "Value": [
         "Valor"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2498,6 +2515,9 @@
       "Tab closed": [
         "Guia fechada"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
+      ],
       "The amount due has changed. Please try again.": [
         "O valor devido foi alterado. Tente novamente."
       ],
@@ -2530,6 +2550,9 @@
       ],
       "Unknown payment token status": [
         "Status da token de pagamento desconhecido"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ],
       "Username must begin with a letter or digit": [
         "O nome de usuário deve começar com uma letra ou dígito"
@@ -3141,6 +3164,9 @@
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Este é agora o seu ${ defaultEmailAddress } para enviar novas mensagens."
       ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
       "This will sign you out of all accounts currently logged in.": [
         "Isto irá te desconectar de todas as contas atualmente conectadas."
       ],
@@ -3167,6 +3193,9 @@
       ],
       "UnionPay logo": [
         "Logotipo da UnionPay"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ],
       "Users": [
         "Usuários"
@@ -3297,6 +3326,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Sua assinatura será renovada automaticamente em ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Você também perderá o acesso ao ${ boldPlanTitle } recursos:"
@@ -3448,6 +3480,9 @@
       "Delete recovery-related information.": [
         "Excluir a informação de recuperação."
       ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
       "Email address": [
         "Endereço de e-mail"
       ],
@@ -3549,6 +3584,9 @@
       ],
       "Street address": [
         "Endereço"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ],
       "Subscription options": [
         "Opções de assinatura"
@@ -3918,12 +3956,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -4888,6 +4920,9 @@
       "Edit billing address": [
         "Editar o endereço de cobrança"
       ],
+      "Expiry": [
+        "Expiração"
+      ],
       "Got it": [
         "Entendi"
       ],
@@ -5226,6 +5261,12 @@
       ],
       "Your organization name": [
         "Seu nome da organização"
+      ],
+      "your-organization": [
+        "sua-organização"
+      ],
+      "yourdomain.com": [
+        "seudominio.com"
       ],
       "ZIP code": [
         "CEP"
@@ -5808,6 +5849,9 @@
       "Collaborate on documents": [
         "Colaborar em documentos"
       ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
       "Connect apps and devices": [
         "Conectar aplicativos e dispositivos"
       ],
@@ -5823,8 +5867,14 @@
       "Coupon": [
         "Cupom"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
+      ],
       "Currency": [
         "Moeda"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
       ],
       "Downgrade account": [
         "Fazer downgrade da conta"
@@ -5910,6 +5960,9 @@
       "Set up email forwarding": [
         "Configurar encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
       "Set up your organization": [
         "Configure a sua organização"
       ],
@@ -5972,6 +6025,9 @@
       ],
       "Your shorter address is now ready": [
         "Seu endereço mais curto já está pronto"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -41,6 +41,9 @@
       "${ BRAND_NAME } shop": [
         "Obchod ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Akce"
+      ],
       "activate": [
         "aktivovat"
       ],
@@ -427,6 +430,9 @@
       ],
       "Download updated file": [
         "Stáhnout aktualizovaný soubor"
+      ],
+      "Duplicate": [
+        "Duplikovat"
       ],
       "Edit": [
         "Upravit"
@@ -938,6 +944,9 @@
       "Save and verify": [
         "Uložit a ověřit"
       ],
+      "Save changes": [
+        "Uložit změny"
+      ],
       "Save SAML configuration": [
         "Uložit nastavení SAML"
       ],
@@ -967,6 +976,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Vybrat ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Vybrat vše"
       ],
       "Select billing cycle ${ billingText }": [
         "Vyberte fakturační cyklus ${ billingText }"
@@ -1078,6 +1090,9 @@
       ],
       "Signing in": [
         "Přihlašování"
+      ],
+      "Skip": [
+        "Přeskočit"
       ],
       "Skip to main content": [
         "Přeskočit na hlavní obsah"
@@ -1706,14 +1721,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Prémiový správce hesel"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Ušetřete na vysokorychlostní švýcarské VPN s nabídkami Black Friday"
-      ],
-      "Select your Black Friday offer": [
-        "Vyberte si nabídku Black Friday"
       ]
     },
     "bf2023: info": {
@@ -5836,6 +5843,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Akce"
+      ],
       "Best deal": [
         "Nejlepší nabídka"
       ],
@@ -5877,6 +5887,9 @@
       ],
       "Password ends with": [
         "Heslo končí na"
+      ],
+      "Permissions": [
+        "Oprávnění"
       ],
       "Protection": [
         "Ochrana"
@@ -10940,9 +10953,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Připojte svou vlastní doménu (např. vasefirma.com) a vytvořte e-mailové adresy pro jiné uživatele, spravujte ${ MAIL_APP_NAME } pro firmu, školu nebo skupinu."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Připojte vlastní doménu k ${ BRAND_NAME } a nastavte vlastní e-mailové adresy (např. vy@vasefirma.cz). Náš průvodce vás provede celým procesem."
       ],

@@ -401,6 +401,9 @@
       "Account settings": [
         "Kontoinnstillinger"
       ],
+      "Actions": [
+        "Handlinger"
+      ],
       "activate": [
         "aktiver"
       ],
@@ -1078,6 +1081,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Dupliser"
       ],
       "Edit": [
         "Rediger"
@@ -1993,6 +1999,9 @@
       ],
       "Select a calendar to export": [
         "Velg en kalender du vil eksportere"
+      ],
+      "Select all": [
+        "Velg alle"
       ],
       "Select billing cycle ${ billingText }": [
         "Velg faktureringssyklus på ${ billingText }"
@@ -3102,14 +3111,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium passordbehandler"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spar penger med Black Friday-tilbud på et høyhastighets sveitsisk VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Velg ditt Black Friday-tilbud"
       ]
     },
     "bf2023: Info": {
@@ -18247,9 +18248,6 @@
       "Encrypted solutions to protect your entire business": [
         "Krypterte løsninger for å beskytte hele virksomheten"
       ],
-      "Enhanced security and premium features for teams": [
-        "Forbedrede sikkerhets- og premiumfunksjoner for team"
-      ],
       "for ${ price }": [
         "for ${ price }"
       ],
@@ -18604,9 +18602,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Alle filterhandlinger vil bli brukt på alle meldinger i ${ MAIL_APP_NAME }-kontoen din. Ingen automatiske svar-e-poster vil bli sendt."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Koble til ditt egendefinerte domene (f.eks. dinbedrift.com) for å opprette e-postadresser for andre personer, administrere ${ MAIL_APP_NAME } for en bedrift, skole eller gruppe."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Koble ditt egendefinerte domene til ${ BRAND_NAME } for å sette opp tilpassede e-postadresser (eks., du@dittfirma.no). Vår veileder vil rettlede deg gjennom prosessen."
@@ -19056,12 +19051,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med utvidet tilgang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med begrenset tilgang"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -21416,9 +21405,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Du er blitt invitert til å bli med ${ PASS_APP_NAME }"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Din rabatt på ${ discount } ved årets slutt er trukket fra"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Organisasjonen din har tilgang til ${ free }. Hvis du ønsker å få tilgang til ${ appName }-premiumfunksjoner, spør organisasjonsadministratoren om å oppgradere."
       ]
@@ -22394,7 +22380,7 @@
     },
     "PQC account key generation": {
       "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
-        "Kunne ikke generere adressenøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene."
+        "Kunne ikke generere nøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene."
       ]
     },
     "PQC adress key generation": {
@@ -24666,9 +24652,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Prøv ${ BRAND_NAME } gratis i ${ TRIAL_DURATION_DAYS } dager"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Prøv ${ BRAND_NAME } i ${ TRIAL_DURATION_DAYS } dager gratis,${ br } og få ${ referralInfo.uiData.refereeRewardAmount } i kreditt"
       ],
       "Try ${ planName } for free": [
         "Prøv ${ planName } gratis"
@@ -29701,7 +29684,7 @@
         "Din organisasjon har nådd grensen på ${ maxServiceAccounts } tjenestekontoer."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Gjenopprettingsfrasen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
+        "Gjenopprettingsfilen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."

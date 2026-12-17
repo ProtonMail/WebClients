@@ -318,6 +318,9 @@
       "Create new text file": [
         "Criar um ficheiro de texto"
       ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
       "Customize": [
         "Personalizar"
       ],
@@ -741,7 +744,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next month": [
         "Mês seguinte"
@@ -1238,6 +1241,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Use o ${ VPN_SHORT_APP_NAME } para privacidade de dados"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Utilizar um cartão diferente"
       ],
@@ -1422,6 +1428,11 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Alert": {
@@ -3820,6 +3831,9 @@
       "Tab closed": [
         "Separador fechado"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
+      ],
       "The address might be misspelled": [
         "O endereço pode estar errado"
       ],
@@ -4339,27 +4353,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -6291,6 +6305,9 @@
       "This month": [
         "Este mês"
       ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único pode ser utilizado por sítios web e fornecedores de serviços de internet (ISP) para ligar a sua localização e histórico de navegação ao seu dispositivo."
       ],
@@ -7096,6 +7113,9 @@
       "Disable this link on a specific date": [
         "Desativar esta ligação numa data específica"
       ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
       "Don't ask again": [
         "Não perguntar novamente"
       ],
@@ -7476,6 +7496,9 @@
       ],
       "Strong password": [
         "Palavra-passe segura"
+      ],
+      "Subdomain name": [
+        "Nome do subdomínio"
       ],
       "Subscription options": [
         "Opções da subscrição"
@@ -8761,6 +8784,9 @@
       ]
     },
     "new_plans: info": {
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
+      ],
       "1 TB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
         "1 TB de armazenamento em nuvem que lhe permite armazenar, sincronizar e partilhar ficheiros facilmente. Protegido por encriptação de ponta a ponta."
       ],
@@ -10287,6 +10313,9 @@
       "Your organization name": [
         "O nome da sua organização"
       ],
+      "yourdomain.com": [
+        "oseudomínio.com"
+      ],
       "ZIP code": [
         "Código postal"
       ]
@@ -11800,7 +11829,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Auto-deletion is active": [
         "A eliminação automática está ativa."
@@ -11858,6 +11887,9 @@
       ],
       "Computers": [
         "Computadores"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
       ],
       "Confirmation required": [
         "Confirmação necessária"
@@ -12005,6 +12037,9 @@
       ],
       "Disconnected from Gmail": [
         "Desligado do Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
       ],
       "Downgrade account": [
         "Optar por um plano inferior"
@@ -12441,6 +12476,9 @@
       "Set up email forwarding": [
         "Configurar o encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
       "Set up your organization": [
         "Configure a sua organização"
       ],
@@ -12714,6 +12752,9 @@
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
       ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
+      ],
       "Your welcome actions": [
         "As suas ações de boas-vindas"
       ],
@@ -12766,7 +12807,7 @@
         "Alterar definições do item partilhado"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"

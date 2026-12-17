@@ -112,6 +112,9 @@
       "Comments": [
         "Comentarios"
       ],
+      "Confirm": [
+        "Confirmar"
+      ],
       "Connect apps and devices": [
         "Conectar aplicaciones y dispositivos"
       ],
@@ -555,6 +558,9 @@
       ],
       "Sign up": [
         "Registrarte"
+      ],
+      "Skip": [
+        "Omitir"
       ],
       "Skip to main content": [
         "Omitir al contenido principal"
@@ -3725,11 +3731,17 @@
       "The Beginning": [
         "Inicio"
       ],
+      "The document can't be edited right now. Please refresh the page.": [
+        "El documento no se puede editar en este momento. Por favor, actualiza la página."
+      ],
       "The document could not be created.": [
         "No se pudo crear el documento."
       ],
       "The document could not be loaded.": [
         "No se ha podido cargar el documento."
+      ],
+      "The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.": [
+        "El documento no está disponible temporalmente, por lo que no se puede editar. Inténtalo de nuevo en unos minutos."
       ],
       "The editor could not be loaded.": [
         "No se pudo cargar el editor."
@@ -3859,6 +3871,9 @@
       ],
       "Warning": [
         "Advertencia"
+      ],
+      "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
+        "En este momento no podemos conectarnos al servidor, por lo que no se puede editar el documento. Intentaremos restablecer la conexión cuando vuelvas a esta página."
       ],
       "We'll get back to you shortly.": [
         "Te contactaremos en breve."
@@ -4169,6 +4184,9 @@
       ],
       "Document": [
         "Documento"
+      ],
+      "Domain name": [
+        "Nombre del dominio"
       ],
       "Don't show this again": [
         "No mostrar esto de nuevo"
@@ -4705,12 +4723,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistente de escritura ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendario",
@@ -6103,6 +6115,9 @@
       ],
       "Your organization name": [
         "El nombre de tu organización"
+      ],
+      "yourdomain.com": [
+        "tudominio.com"
       ]
     },
     "Plan description": {
@@ -7096,6 +7111,9 @@
       ],
       "Are you trying to sign in?": [
         "¿Estás intentando iniciar sesión?"
+      ],
+      "Can't connect": [
+        "No se puede conectar"
       ],
       "Cancel subscription?": [
         "¿Cancelar suscripción?"

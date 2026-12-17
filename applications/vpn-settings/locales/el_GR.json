@@ -42,6 +42,9 @@
       "Active sessions": [
         "Ενεργές συνεδρίες"
       ],
+      "Admin permissions": [
+        "Δικαιώματα διαχειριστή"
+      ],
       "Advanced account protection": [
         "Προηγμένη προστασία λογαριασμού"
       ],
@@ -110,6 +113,9 @@
       ],
       "Desktop and mobile apps": [
         "Εφαρμογές για υπολογιστές και κινητά"
+      ],
+      "Digital legacy": [
+        "Ψηφιακή κληρονομιά"
       ],
       "Downgrade to Free": [
         "Υποβάθμιση σε Free"
@@ -312,6 +318,9 @@
       ],
       "About ${ name }": [
         "Σχετικά με το ${ name }"
+      ],
+      "Actions": [
+        "Ενέργειες"
       ],
       "activate": [
         "ενεργοποιήστε"
@@ -544,6 +553,9 @@
       "Connect to video conferencing": [
         "Σύνδεση σε τηλεδιάσκεψη"
       ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
       "Connected": [
         "Συνδεδεμένο"
       ],
@@ -601,6 +613,9 @@
       "Create folder": [
         "Δημιούργησε ένα φάκελο"
       ],
+      "Create gateway": [
+        "Δημιουργία πύλης"
+      ],
       "Create Gateway": [
         "Δημιουργία Πύλης"
       ],
@@ -612,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Δημιουργία φράσης ανάκτησης"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
       ],
       "Create users": [
         "Δημιουργία χρηστών"
@@ -762,6 +780,9 @@
       ],
       "Download updated file": [
         "Λήψη ενημερωμένου αρχείου"
+      ],
+      "Duplicate": [
+        "Αντίγραφη"
       ],
       "Edit": [
         "Επεξεργασία"
@@ -1333,6 +1354,9 @@
       "Save and verify": [
         "Αποθήκευση και επαλήθευση"
       ],
+      "Save changes": [
+        "Αποθήκευση αλλαγών"
+      ],
       "Save SAML configuration": [
         "Αποθήκευση διαμόρφωσης SAML"
       ],
@@ -1348,6 +1372,9 @@
       "Search settings": [
         "Ρυθμίσεις αναζήτησης"
       ],
+      "Search users": [
+        "Αναζήτηση χρηστών"
+      ],
       "Secure account": [
         "Ασφαλής λογαριασμός"
       ],
@@ -1362,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Επιλογή ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Επιλογή όλων"
       ],
       "Select billing cycle ${ billingText }": [
         "Επιλέξτε κύκλο χρέωσης ${ billingText }"
@@ -1422,6 +1452,9 @@
       ],
       "Set up a custom domain": [
         "Ρυθμίστε ένα προσαρμοσμένο τομέα"
+      ],
+      "Set up a domain": [
+        "Ρύθμιση τομέα"
       ],
       "Set up account recovery": [
         "Ρύθμιση ανάκτησης λογαριασμού"
@@ -1488,6 +1521,9 @@
       ],
       "Signing in": [
         "Γίνεται είσοδος"
+      ],
+      "Skip": [
+        "Παράλειψη"
       ],
       "Skip to main content": [
         "Μετάβαση στο κύριο περιεχόμενο"
@@ -1641,6 +1677,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Χρησιμοποιήστε το ${ VPN_SHORT_APP_NAME } για την προστασία των προσωπικών δεδομένων σας"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Χρησιμοποιήστε μία άλλη κάρτα"
@@ -1997,6 +2036,11 @@
         "διαχειριστής"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 νέοι ρόλοι διαχειριστή"
@@ -2195,14 +2239,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium Διαχειριστής Κωδικών Πρόσβασης"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Εξοικονομήστε με τις προσφορές της Black Friday σε ένα Ελβετικό VPN υψηλής ταχύτητας"
-      ],
-      "Select your Black Friday offer": [
-        "Επιλέξτε την Black Friday προσφορά σας"
       ]
     },
     "bf2023: info": {
@@ -3867,8 +3903,17 @@
       "Delete domain?": [
         "Διαγραφή τομέα;"
       ],
+      "Delete subdomain?": [
+        "Διαγραφή υποτομέα;"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Μπορεί να χρειαστεί λίγος χρόνος για να μπορέσετε να διεκδικήσετε ξανά αυτόν τον υποτομέα."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Λάβετε υπόψη ότι εάν διαγράψετε αυτόν τον τομέα ${ domainName }, όλες οι διευθύνσεις που σχετίζονται με αυτόν θα απενεργοποιηθούν."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Λάβετε υπόψη ότι εάν διαγράψετε αυτόν τον υποτομέα ${ domainName }, όλες οι διευθύνσεις που σχετίζονται με αυτόν θα απενεργοποιηθούν."
       ]
     },
     "Delete group prompt": {
@@ -3926,11 +3971,20 @@
       "Bring over your files and folders from another provider.": [
         "Μεταφέρετε τα αρχεία και τους φακέλους σας από άλλον πάροχο."
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Μεταφέρετε το μηνύματα ηλεκτρονικού ταχυδρομείου, τα ημερολόγια και τις επαφές της ομάδας σας στο ${ BRAND_NAME } σε λίγα βήματα, με τη βοήθεια του βοηθού μετεγκατάστασης."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Δημιουργήστε εμπιστοσύνη και αναγνώριση επωνυμίας με επαγγελματικές διευθύνσεις ηλεκτρονικού ταχυδρομείου στον δικό σας τομέα."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Ρυθμίστε πρώτα αυτό για να ενεργοποιήσετε τον οργανισμό σας και να προσαρμόσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Συνδέστε τον λογαριασμό σας ${ BRAND_NAME } σε άλλη υπηρεσία."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Συνδέστε το CRM, την ιστοσελίδα, τους εκτυπωτές σας και άλλα."
@@ -4012,6 +4066,9 @@
       ],
       "Methods that include both password reset and data recovery.": [
         "Μέθοδοι που περιλαμβάνουν τόσο επαναφορά κωδικού πρόσβασης όσο και ανάκτηση δεδομένων."
+      ],
+      "Monitoring and advanced defense against attacks.": [
+        "Παρακολούθηση και προηγμένη άμυνα έναντι επιθέσεων."
       ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Τα περισσότερα προβλήματα μπορούν να λυθούν σε λίγα λεπτά με τους αναλυτικούς οδηγούς μας."
@@ -4103,6 +4160,9 @@
       "Where you're signed in": [
         "Πού είστε συνδεδεμένοι"
       ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Μέσω της πρόσβασης έκτακτης ανάγκης, καθορίστε τι θα απογίνουν τα δεδομένα σας σε περίπτωση που σας συμβεί κάτι και επιλέξτε έμπιστα άτομα που θα μπορούν να έχουν ασφαλή πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }, όταν εσείς δεν θα είστε σε θέση να το κάνετε."
+      ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Μπορείτε να εισάγετε εκδηλώσεις σε μορφή iCal (ICS αρχείο).\nΤο αρχείο θα πρέπει να έχει μέγιστο μέγεθος ${ MAX_IMPORT_FILE_SIZE_STRING } και να έχει μέχρι και ${ MAX_IMPORT_EVENTS_STRING } εκδηλώσεις.\nΑν το αρχείο σας είναι μεγαλύτερο, παρακαλούμε να το χωρίσετε σε μικρότερα αρχεία."
       ],
@@ -4130,6 +4190,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο τα πιο πρόσφατα email σας στο Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "description": {
@@ -4205,6 +4268,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS διαχειρίζεται από το ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Επιβεβαιωμένο"
       ]
@@ -5054,6 +5120,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "Το ${ BRAND_NAME } δεν μπορεί να συνδεθεί στον εξωτερικό λογαριασμό σας"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Μπορείτε επίσης να ελέγξετε την ${ statusPageLink }"
       ],
@@ -5499,6 +5568,12 @@
       "Tab closed": [
         "Κλειστή καρτέλα"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Η έγκριση του διαχειριστή έληξε πριν οριστεί ο νέος κωδικός πρόσβασης"
+      ],
       "The amount due has changed. Please try again.": [
         "Το οφειλόμενο ποσό έχει αλλάξει. Παρακαλούμε προσπαθήστε ξανά."
       ],
@@ -5630,6 +5705,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Χρησιμοποιήστε ένα email σε έναν τομέα που έχει ρυθμιστεί για SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
       ],
       "Username must begin with a letter or digit": [
         "Το όνομα χρήστη πρέπει να ξεκινά με ένα γράμμα ή ένα ψηφίο"
@@ -6655,8 +6733,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Ενέργειες"
+      ],
       "App": [
         "Εφαρμογή"
+      ],
+      "Assigned to": [
+        "Ανατέθηκε στον"
       ],
       "Best deal": [
         "Η καλύτερη προσφορά"
@@ -6706,8 +6790,14 @@
       "Password ends with": [
         "Ο κωδικός πρόσβασης τελειώνει με"
       ],
+      "Permissions": [
+        "Δικαιώματα"
+      ],
       "Protection": [
         "Προστασία"
+      ],
+      "Role": [
+        "Ρόλος"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Εξοικονομήστε χρήματα στις καλύτερες ${ VPN_APP_NAME } προσφορές"
@@ -7152,6 +7242,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "Το ${ appName } χρειάζεται την άδειά σας για ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Πρόσβαση στη σελίδα ${ areas }",
+        "Πρόσβαση στις σελίδες ${ areas }"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "Τα ${ BRAND_NAME } Business πλάνα παρέχουν στην ομάδα σας όλα τα εργαλεία συνεργασίας που χρειάζονται για να είναι παραγωγικοί και οργανωμένοι στη δουλειά τους, ενώ ταυτόχρονα προστατεύουν την επιχείρησή σας."
       ],
@@ -7183,6 +7277,14 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } συγχωνευμένο ημερολόγιο",
         "${ calendarsToBeMergedCount } συγχωνευμένα ημερολόγια"
+      ],
+      "${ changes } permission": [
+        "${ changes } άδεια",
+        "${ changes } άδειες"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } άδεια",
+        "${ changes }/${ total } άδειες"
       ],
       "${ count } group": [
         "${ count } ομάδα",
@@ -7222,6 +7324,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: προεπισκόπηση χαμηλής ανάλυσης"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } ομάδα επιλέχθηκε",
+        "${ groupCount } ομάδες επιλέχθηκαν"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } και ${ userPart } επιλέχθηκε",
+        "${ groupPart } και ${ userPart } επιλέχθηκαν"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } των μελών της οικογένειάς σας χρησιμοποιούν έλεγχο ταυτότητας δύο παραγόντων.",
@@ -7387,6 +7497,9 @@
       "${ storage } storage": [
         "${ storage } αποθηκευτικού χώρου"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Απομένουν ${ timeRemaining } στη δοκιμαστική σας περίοδο. ${ addPaymentMethodLink } για να αποφύγετε την απώλεια πρόσβασης. ${ learnMoreLink }"
       ],
@@ -7396,6 +7509,10 @@
       "${ total } user found": [
         "${ total } χρήστης βρέθηκε",
         "${ total } χρήστες βρέθηκαν"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } χρήστης επιλέχθηκε",
+        "${ userCount } χρήστες επιλέχθηκαν"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "Το ${ VPN_SHORT_APP_NAME } αποκρύπτει την επισκεψιμότητά σας. Το ${ PASS_SHORT_APP_NAME } αποκρύπτει την ταυτότητά σας\n— απεριόριστα **hide-my-email ψευδώνυμα** και **ειδοποιήσεις dark-web** εάν τα δεδομένα σας διαρρεύσουν ποτέ."
@@ -7510,6 +7627,9 @@
       "Account successfully updated": [
         "Ο λογαριασμός ενημερώθηκε επιτυχώς"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ενεργοποιήστε το ${ PROTON_SENTINEL_NAME } για να ξεκινήσετε την παρακολούθηση τοποθεσιών, παρόχου διαδικτύου και ύποπτης δραστηριότητας."
+      ],
       "active": [
         "ενεργό"
       ],
@@ -7621,6 +7741,9 @@
       "All users": [
         "Όλοι οι χρήστες"
       ],
+      "All users selected": [
+        "Επιλέχθηκαν όλοι οι χρήστες"
+      ],
       "All your changes will be lost.": [
         "Όλες οι αλλαγές σας θα χαθούν."
       ],
@@ -7667,6 +7790,9 @@
       "Amount below minimum (${ amount }).": [
         "Ποσό χαμηλότερο από το ελάχιστο. (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Ένας ρόλος διαχειριστή είναι μια ομάδα δικαιωμάτων διαχείρισης που μπορείτε να αναθέσετε στα μέλη του οργανισμού σας."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Ένας διαχειριστής απέρριψε την επαναφορά του κωδικού πρόσβασής σας. Επικοινωνήστε με τον διαχειριστή σας, εάν το πρόβλημα επιμένει."
       ],
@@ -7684,6 +7810,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Θέλετε σίγουρα να ακυρώσετε την επεξεργασία της ομάδας;"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Είστε σίγουρος/η ότι θέλετε να διαγράψετε τον ρόλο ${ roleName };"
       ],
       "Are you sure you want to discard your changes?": [
         "Θέλετε σίγουρα να απορρίψετε τις αλλαγές σας;"
@@ -7711,6 +7840,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Ζητήστε από τον διαχειριστή του οργανισμού σας να ρυθμίσει τις Πύλες."
+      ],
+      "Assigned directly": [
+        "Ανατέθηκε απευθείας"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Τουλάχιστον ${ BETTER_PASSWORD_LENGTH } χαρακτήρες"
@@ -7774,6 +7906,9 @@
       ],
       "Beta": [
         "Beta (Δοκιμαστική)"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Μεταξύ ${ GATEWAY_NAME_MIN } και ${ GATEWAY_NAME_MAX } χαρακτήρων"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Χρεώνεται ${ monthlyDiscountedPriceElement } για τους πρώτους 6 μήνες, ανανεώνεται στα ${ monthlyRenewalPriceElement }."
@@ -7876,6 +8011,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Ρυθμίστε τις παραμέτρους ελέγχου ταυτότητας SAML για τον οργανισμό σας μέσω μιας υπηρεσίας παροχής ταυτότητας όπως Okta, Microsoft Azure, ή Google Identity Platform. Αυτό θα ενεργοποιήσει το SAML για ολόκληρο τον οργανισμό."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Συνδέστε έναν προσαρμοσμένο τομέα ή χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME } για να προσθέσετε χρήστες"
+      ],
+      "Connect a custom domain to add users": [
+        "Συνδέστε έναν προσαρμοσμένο τομέα για να προσθέσετε χρήστες"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Συνδέστε έναν τομέα ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να προσθέσετε χρήστες."
+      ],
+      "Connect a domain to add users.": [
+        "Συνδέστε έναν τομέα για να προσθέσετε χρήστες."
       ],
       "Connection data will be available in around 1 hour.": [
         "Τα δεδομένα σύνδεσης θα είναι διαθέσιμα σε περίπου 1 ώρα."
@@ -8228,6 +8375,9 @@
       "Enter a time-based one-time password from an app": [
         "Εισαγάγετε έναν κωδικό μίας χρήσης που βασίζεται στον χρόνο, από μια εφαρμογή"
       ],
+      "Enter a valid gateway name to continue": [
+        "Εισάγετε ένα έγκυρο όνομα πύλης για να συνεχίσετε"
+      ],
       "Enter code": [
         "Εισαγάγετε κωδικό"
       ],
@@ -8474,6 +8624,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Εάν επαναφέρατε πρόσφατα τον κωδικό πρόσβασής σας, μπορείτε να χρησιμοποιήσετε το ${ recoveryMethodLink } για να ξεκλειδώσετε τα δεδομένα σας. Εάν αυτό οφείλεται σε επαναφορά παλιού κωδικού πρόσβασης, μπορείτε να διακόψετε την εμφάνιση του μηνύματος."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Εάν η διαχείριση του λογαριασμού σας γίνεται από κάποιον οργανισμό, επικοινωνήστε με τον διαχειριστή σας για να επαναφέρετε τον κωδικό πρόσβασής σας."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Εάν ο οργανισμός σας έχει δημόσια πρόσωπα, χειρίζεται ευαίσθητα δεδομένα ή ενδέχεται να αποτελέσει στόχο κυβερνοεπιθέσεων, σας συνιστούμε να ενεργοποιήσετε το ${ PROTON_SENTINEL_NAME } για όλους τους χρήστες του οργανισμού σας."
       ],
@@ -8671,6 +8824,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Οι μεγάλες υπηρεσίες ηλεκτρονικού ταχυδρομείου ενδέχεται να απορρίψουν ή να φιλτράρουν τα μηνύματα ηλεκτρονικού ταχυδρομείου σας σε ανεπιθύμητα μηνύματα εάν λείπουν ή δεν έχουν ρυθμιστεί σωστά τα SPF / DKIM / DMARC."
       ],
+      "Make a change to continue": [
+        "Κάντε μια αλλαγή για να συνεχίσετε"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Βεβαιωθείτε ότι έχετε ${ addARecoveryMethod }, ώστε να μπορείτε να αποκτήσετε ξανά πρόσβαση στο λογαριασμό σας εάν ξεχάσετε τον κωδικό πρόσβασής σας."
       ],
@@ -8762,7 +8918,10 @@
         "Δεν υπάρχουν ενεργοποιημένες χώρες"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Δεν υπάρχουν ακόμη εκδηλώσεις. Ενεργοποιήστε την παρακολούθηση λογαριασμού για να ξεκινήσετε τη φόρτωση εκδηλώσεων."
       ],
       "No gateways": [
         "Δεν υπάρχουν πύλες"
@@ -8782,6 +8941,9 @@
       "No results found": [
         "Δεν βρέθηκαν αποτελέσματα"
       ],
+      "No servers selected": [
+        "Δεν έχουν επιλεγεί διακομιστές"
+      ],
       "No service accounts match your search.": [
         "Κανένας λογαριασμός υπηρεσίας δεν αντιστοιχεί στην αναζήτησή σας."
       ],
@@ -8793,6 +8955,9 @@
       ],
       "No spaces": [
         "Χωρίς κενά"
+      ],
+      "No users or groups selected": [
+        "Δεν υπάρχουν χρήστες ή ομάδες που έχουν επιλεγεί"
       ],
       "None selected": [
         "Κανένα επιλεγμένο"
@@ -8844,6 +9009,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Ανοίξτε τον οδηγό για προτεινόμενες ενέργειες και χρήσιμους συνδέσμους."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Ανοίξτε τις ${ dnsSettingsLink } σας για να προσθέσετε τις εγγραφές"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Ανοίξτε την ενεργή σας συνεδρία στο πρόγραμμα περιήγησης και μεταβείτε στις **Ρυθμίσεις → Όλες οι ρυθμίσεις → Ανάκτηση → Ρυθμίσεις επαναφοράς κωδικού πρόσβασης.**"
@@ -8931,6 +9099,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Σας ζητά περιοδικά να επαληθεύσετε τον κωδικό πρόσβασής σας για το ${ BRAND_NAME } για να βεβαιωθείτε ότι δεν τον ξεχάσατε. Με την πάροδο του χρόνου, θα σας ζητείται λιγότερο συχνά."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Επιλέξτε τουλάχιστον έναν αποκλειστικό διακομιστή για να συνεχίσετε"
+      ],
       "Please add a password for the user on row": [
         "Παρακαλούμε προσθέστε ένα κωδικό πρόσβασης για το χρήστη στη σειρά",
         "Παρακαλούμε προσθέστε κωδικούς πρόσβασης για τους χρήστες στις σειρές"
@@ -8987,6 +9158,9 @@
       "Podcast": [
         "Podcast"
       ],
+      "Predefined roles can't be deleted": [
+        "Οι προκαθορισμένοι ρόλοι δεν μπορούν να διαγραφούν"
+      ],
       "Preference saved": [
         "Η προτίμηση αποθηκεύτηκε"
       ],
@@ -9034,6 +9208,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Προωθήστε το ${ mobileConfigArtifact } σε κάθε διαχειριζόμενο Mac χρησιμοποιώντας το MDM σας."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Διαβάστε πού και πώς να ενημερώσετε τα DNS του ${ providerName } ${ guideLink }."
       ],
       "Read about where and how to update your DNS ${ guideLink }.": [
         "Διαβάστε πού και πώς να ενημερώσετε τα DNS σας ${ guideLink }."
@@ -9085,6 +9262,12 @@
       ],
       "Registering your subscription…": [
         "Εγγραφή της συνδρομής σας…"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Καταργήστε ορισμένους διακομιστές από τις χώρες που υπερβαίνουν το όριό τους"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Καταργήστε ορισμένους διακομιστές για να παραμείνετε εντός των διαθέσιμων διακομιστών"
       ],
       "Request a phone call": [
         "Ζητήστε τηλεφωνική επικοινωνία"
@@ -9139,6 +9322,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Επιλέξτε μια ομάδα για να δείτε τα μέλη και τις ρυθμίσεις της."
+      ],
+      "Select at least one user or group to continue": [
+        "Επιλέξτε τουλάχιστον έναν χρήστη ή μία ομάδα για να συνεχίσετε"
       ],
       "Select one or multiple user affiliations": [
         "Επιλέξτε μία ή περισσότερες συνεργασίες χρηστών"
@@ -9246,8 +9432,14 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Οι χρήστες SSO δεν μπορούν να συνδεθούν σε συσκευές στις οποίες έχει επιβληθεί η επιλογή \"Πάντα ενεργό\"."
       ],
+      "Start monitoring the dark web": [
+        "Ξεκινήστε την παρακολούθηση του dark web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Ξεκινήστε να το μοιράζεστε με επαφές και χρησιμοποιήστε το για ηλεκτρονικές υπηρεσίες."
+      ],
+      "Starts with a letter": [
+        "Ξεκινά με γράμμα"
       ],
       "Storage allocated to other users in this organisation": [
         "Κατανεμημένος αποθηκευτικός χώρος σε άλλους χρήστες αυτού του οργανισμού"
@@ -9260,6 +9452,9 @@
       ],
       "Storage used by this user": [
         "Αποθηκευτικός χώρος σε χρήση από αυτόν τον χρήστη"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
       ],
       "Submit": [
         "Υποβολή"
@@ -9440,11 +9635,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Αυτό το μήνυμα δε θα φτάσει στην ομάδα υποστήριξης, εάν έχετε κάποιο πρόβλημα με την υπηρεσία μας ή χρειάζεστε περαιτέρω ενέργειες από την πλευρά μας ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
+      ],
       "This page will continue to the next step.": [
         "Αυτή η σελίδα θα προχωρήσει στο επόμενο βήμα."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Αυτός ο κωδικός πρόσβασης χρησιμοποιείται για τη σύνδεση στον λογαριασμό σας ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Αυτός ο ρόλος δεν μπορεί να επεξεργαστεί"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Αυτή η υπηρεσία δεν είναι διαθέσιμη στους χρήστες που συνδέονται με καθολική σύνδεση."
@@ -9541,6 +9742,9 @@
       ],
       "To create your first user group, go to": [
         "Για να δημιουργήσετε την πρώτη ομάδα χρηστών σας, μεταβείτε στην επιλογή"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Για να δημιουργήσετε την πρώτη σας ομάδα χρηστών, μεταβείτε στο ${ groupsLink }."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Για αποκρυπτογράφηση και προβολή των κλειδωμένων δεδομένων σας μετά από επαναφορά κωδικού πρόσβασης, επιλέξτε μια μέθοδο ανάκτησης."
@@ -9715,6 +9919,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Χρησιμοποιήστε μια υπάρχουσα διεύθυνση ηλεκτρονικού ταχυδρομείου ή δημιουργήστε μια δωρεάν ${ protonDomain } διεύθυνση."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Χρησιμοποιείστε τον βέλτιστο διακομιστή για το τρέχον φορτίο και θέση: ${ formattedBestServerName }"
@@ -9920,6 +10127,10 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Με το ${ AUTHENTICATOR_APP_NAME }, μπορείτε να:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Με ${ groupUserCount } χρήστη να έχει ανατεθεί στον ρόλο μέσω μιας ομάδας",
+        "Με ${ groupUserCount } χρήστες να έχουν ανατεθεί στον ρόλο μέσω μιας ομάδας"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Με ένα ${ boldProfessionalPlan } πλάνο, μπορείτε να αγοράσετε ${ boldDedicatedServers } για τον οργανισμό σας και να ρυθμίσετε τις ${ boldGateways } για να ελέγχετε ποιοι χρήστες μπορούν να έχουν πρόσβαση σε αυτές."
       ],
@@ -9986,6 +10197,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Χρησιμοποιείτε περισσότερο χώρο αποθήκευσης από αυτόν που περιλαμβάνεται σε ένα πλάνο ${ downgradedPlanName }. Παρακαλούμε διαγράψτε ή αφαιρέστε δεδομένα για να υποβαθμίσετε."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Μπορείτε επίσης να συγχωνεύσετε εισαγόμενα ημερολόγια με υπάρχοντα ημερολόγια του ${ BRAND_NAME }."
@@ -10106,6 +10320,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Πρέπει να ενεργοποιήσετε το ιδιωτικό κλειδί του οργανισμού σας με τον κωδικό πρόσβασης του οργανισμού δημιουργίας αντιγράφων ασφαλείας που σας έχει δοθεί από τον διαχειριστή του οργανισμού σας."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Πρέπει να έχετε μια πιστωτική κάρτα ή έναν τραπεζικό λογαριασμό συνδεδεμένο με το λογαριασμό σας στο PayPal, έτσι ώστε να την προσθέσετε ως μέθοδο πληρωμής."
       ],
@@ -10204,11 +10421,17 @@
       "Your account was successfully updated with this promotion": [
         "Ο λογαριασμός σας ενημερώθηκε με επιτυχία με αυτήν την προσφορά"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Η έγκριση από τον διαχειριστή σας έληξε προτού ορίσετε νέο κωδικό πρόσβασης. Ξεκινήστε από την αρχή και ζητήστε από τον διαχειριστή σας να εγκρίνει ξανά την επαναφορά του κωδικού πρόσβασής σας."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Το προφίλ της συσκευής σας Always-on VPN είναι έτοιμο για ανάπτυξη."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Τα δεδομένα σας είναι έτοιμα για εισαγωγή από ${ importedEmailAddressStrong } στο λογαριασμό σας στο ${ BRAND_NAME }."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
       ],
       "Your email will only be used for this one-time verification.": [
         "Το email σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
@@ -10270,6 +10493,9 @@
       "Your phone number will only be used for this one-time verification.": [
         "Ο αριθμός τηλεφώνου σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
       ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Το πρόγραμμά σας δε συμπεριλαμβάνει το ${ DARK_WEB_MONITORING_NAME }. Ζητήστε από τον διαχειριστή σας να κάνει αναβάθμιση."
+      ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Το προφίλ σας και οι αλλαγές σε αυτό θα είναι ορατά σε άλλους χρήστες του ${ BRAND_NAME }."
       ],
@@ -10297,6 +10523,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Η συνδρομή σας θα ανανεωθεί αυτόματα στις ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Η δοκιμή σας θα τελειώσει σε ${ timeRemaining }."
@@ -10589,6 +10818,9 @@
       "Advanced": [
         "Για προχωρημένους"
       ],
+      "All users": [
+        "Όλοι οι χρήστες"
+      ],
       "Allow": [
         "Αποδεκτή"
       ],
@@ -10633,6 +10865,9 @@
       ],
       "Apply policy to": [
         "Εφαρμογή πολιτικής σε"
+      ],
+      "Apply to": [
+        "Εφαρμογή σε"
       ],
       "Ask members to set up 2FA": [
         "Ζητήστε από τα μέλη να ρυθμίσουν το 2FA"
@@ -10820,6 +11055,12 @@
       ],
       "Date": [
         "Ημερομηνία"
+      ],
+      "Dedicated servers": [
+        "Αποκλειστικοί διακομιστές"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Αποκλειστικοί διακομιστές (${ serverCount })"
       ],
       "Default language": [
         "Προεπιλεγμένη γλώσσα"
@@ -11410,6 +11651,9 @@
       "Special characters": [
         "Ειδικοί χαρακτήρες"
       ],
+      "Specific users": [
+        "Συγκεκριμένοι χρήστες"
+      ],
       "Start date": [
         "Ημερομηνία Έναρξης"
       ],
@@ -11430,6 +11674,9 @@
       ],
       "Strong password": [
         "Δυνατός κωδικός πρόσβασης"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ],
       "Subscription options": [
         "Επιλογές συνδρομής"
@@ -11598,6 +11845,11 @@
     "Label (end date/advanced search)": {
       "To": [
         "Έως"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Αυτός ο υποτομέας παρέχεται από την ${ BRAND_NAME } και οι εγγραφές DNS του διαχειρίζονται για εσάς."
       ]
     },
     "Label for adding a new custom domain": {
@@ -12424,11 +12676,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Συνδέστε τον προσαρμοσμένο τομέα σας (π.χ. yourcompany.com) για να δημιουργήσετε διευθύνσεις ηλεκτρονικού ταχυδρομείου για άλλα άτομα, να διαχειριστείτε το ${ MAIL_APP_NAME } για μια επιχείρηση, ένα σχολείο ή μια ομάδα."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Συνδέστε τον προσαρμοσμένο τομέα σας στο ${ BRAND_NAME } για να ρυθμίσετε προσαρμοσμένες διευθύνσεις email (π.χ. you@yourcompany.com). Ο οδηγός μας θα σας καθοδηγήσει στη διαδικασία."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Δεν έχετε τομέα; Διεκδικήστε έναν υποτομέα στο ${ apex } (π.χ. yourcompany.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Δείτε τη δραστηριότητα του ${ PASS_APP_NAME } σε όλο τον οργανισμό σας."
@@ -12646,12 +12898,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } βοηθός γραφής"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Βοηθός γραφής ${ LUMO_SHORT_APP_NAME } με εκτεταμένη πρόσβαση"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Βοηθός γραφής ${ LUMO_SHORT_APP_NAME } με περιορισμένη πρόσβαση"
       ],
       "${ n } calendar": [
         "${ n } ημερολόγιο",
@@ -14662,6 +14908,9 @@
       "Edit billing address": [
         "Επεξεργασία διεύθυνσης χρέωσης"
       ],
+      "Expiry": [
+        "Λήξη"
+      ],
       "Got it": [
         "Το κατάλαβα"
       ],
@@ -14940,20 +15189,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Άδειες πολιτικής του ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Έλεγχος πρόσβασης"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Παρακολούθηση δραστηριότητας - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Παρακολούθηση δραστηριότητας - Πύλες ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Παρακολούθηση δραστηριότητας - Λογαριασμός"
+      ],
+      "Admin roles": [
+        "Ρόλοι διαχειριστών"
+      ],
+      "Customization": [
+        "Προσαρμογή"
+      ],
+      "Data retention": [
+        "Διατήρηση δεδομένων"
+      ],
+      "Domain names": [
+        "Ονόματα τομέων"
+      ],
+      "Gateways": [
+        "Πύλες"
+      ],
+      "Groups": [
+        "Ομάδες"
+      ],
       "No permission": [
         "Χωρίς δικαίωμα"
+      ],
+      "Organization key": [
+        "Κλειδί οργανισμού"
       ],
       "Organization only": [
         "Μόνο στον Οργανισμό"
       ],
+      "Password generation rule": [
+        "Κανόνας δημιουργίας κωδικών πρόσβασης"
+      ],
+      "Pause list": [
+        "Παύση λίστας"
+      ],
       "Receive from all": [
         "Λήψη από όλους"
+      ],
+      "Reports": [
+        "Αναφορές"
+      ],
+      "SAML configuration": [
+        "Διαμόρφωση SAML"
+      ],
+      "SCIM configuration": [
+        "Διαμόρφωση SCIM"
+      ],
+      "Security policies": [
+        "Πολιτικές ασφαλείας"
       ],
       "Send to all": [
         "Αποστολή σε όλους"
       ],
+      "Service accounts": [
+        "Λογαριασμοί υπηρεσίας"
+      ],
       "Setup incomplete": [
         "Η ρύθμιση δεν είναι ολοκληρωμένη"
+      ],
+      "Shared servers": [
+        "Κοινόχρηστοι διακομιστές"
+      ],
+      "User keys": [
+        "Κλειδιά χρήστη"
+      ],
+      "Users": [
+        "Χρήστες"
+      ],
+      "Vault ownership": [
+        "Ιδιοκτησία κρύπτης"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "εκχώρηση"
+      ],
+      "can approve password reset": [
+        "μπορεί να εγκρίνει την επαναφορά κωδικού πρόσβασης"
+      ],
+      "create": [
+        "δημιουργία"
+      ],
+      "delete": [
+        "διαγραφή"
+      ],
+      "enable or disable accounts": [
+        "ενεργοποίηση ή απενεργοποίηση λογαριασμών"
+      ],
+      "export": [
+        "εξαγωγή"
+      ],
+      "impersonation": [
+        "μίμηση"
+      ],
+      "read": [
+        "ανάγνωση"
+      ],
+      "update": [
+        "ενημέρωση"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Ηλεκτρονικό Ταχυδρομείο"
+      ],
+      "Monitoring": [
+        "Παρακολούθηση"
+      ],
+      "Organization settings": [
+        "Ρυθμίσεις οργανισμού"
+      ],
+      "Other": [
+        "Άλλο"
+      ],
+      "User management": [
+        "Διαχείριση χρηστών"
       ]
     },
     "Placeholder": {
@@ -15112,6 +15476,9 @@
       ],
       "Your organization name": [
         "Το όνομα του οργανισμού σας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
       ],
       "yourdomain.com": [
         "yourdomain.com"
@@ -17337,6 +17704,14 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } ενεργή συνεδρία",
+        "${ count } ενεργές συνεδρίες"
+      ],
+      "${ count } data breach": [
+        "${ count } παραβίαση δεδομένων",
+        "${ count } παραβιάσεις δεδομένων"
+      ],
       "${ count } person": [
         "${ count } άτομο",
         "${ count } άτομα"
@@ -17388,6 +17763,9 @@
       ],
       "Last changed ${ formattedDate }": [
         "Τελευταία αλλαγή ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Τελευταία εκδήλωση στις ${ date }"
       ],
       "No events yet": [
         "Δεν υπάρχουν ακόμη εκδηλώσεις"
@@ -18211,6 +18589,12 @@
       "Problem reported": [
         "Η αναφορά του προβλήματος ολοκληρώθηκε"
       ],
+      "Role created": [
+        "Ο ρόλος δημιουργήθηκε"
+      ],
+      "Role deleted": [
+        "Ο ρόλος διαγράφηκε"
+      ],
       "Service account deleted": [
         "Ο λογαριασμός υπηρεσίας διαγράφηκε"
       ],
@@ -18583,6 +18967,9 @@
       "Account and password": [
         "Λογαριασμός και κωδικός πρόσβασης"
       ],
+      "Account monitor and security logs": [
+        "Παρακολούθηση λογαριασμού και αρχεία καταγραφής ασφαλείας"
+      ],
       "Account recovery": [
         "Ανάκτηση λογαριασμού"
       ],
@@ -18650,6 +19037,9 @@
       "Add external address?": [
         "Προσθήκη εξωτερικής διεύθυνσης;"
       ],
+      "Add new servers": [
+        "Προσθήκη νέων διακομιστών"
+      ],
       "Add PayPal payment method": [
         "Προσθέστε μία μέθοδο πληρωμής PayPal"
       ],
@@ -18679,6 +19069,9 @@
       ],
       "Add users to \"${ policyName }\"": [
         "Προσθήκη χρηστών στο \"${ policyName }\""
+      ],
+      "Admin roles": [
+        "Ρόλοι διαχειριστών"
       ],
       "Advanced configuration": [
         "Προηγμένη διαμόρφωση"
@@ -18718,6 +19111,9 @@
       ],
       "Apply gift code": [
         "Εφαρμογή κωδικού δώρου"
+      ],
+      "Approval expired": [
+        "Η έγκριση έληξε"
       ],
       "Approve changes": [
         "Έγκριση αλλαγών"
@@ -18833,6 +19229,9 @@
       "Confirm": [
         "Επιβεβαίωση"
       ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
       "Connect apps and devices": [
         "Σύνδεση εφαρμογών και συσκευών"
       ],
@@ -18905,6 +19304,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Δημιουργήστε τη ${ BRAND_NAME } διεύθυνσής σας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
       ],
       "Created": [
         "Δημιουργήθηκε"
@@ -18993,6 +19395,9 @@
       "Delete account": [
         "Διαγραφή λογαριασμού"
       ],
+      "Delete admin role?": [
+        "Διαγραφή ρόλου διαχειριστή;"
+      ],
       "Delete from list?": [
         "Διαγραφή από τη λίστα;"
       ],
@@ -19062,6 +19467,9 @@
       ],
       "Disconnected from Gmail": [
         "Αποσυνδεδεμένο από το Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
       ],
       "Domain names": [
         "Ονόματα τομέων"
@@ -19341,6 +19749,9 @@
       "Main password": [
         "Κύριος κωδικός πρόσβασης"
       ],
+      "Make a plan for your digital legacy": [
+        "Κάντε ένα σχέδιο για την ψηφιακή σας κληρονομιά"
+      ],
       "Make your business stand out": [
         "Κάντε την επιχείρησή σας να ξεχωρίζει"
       ],
@@ -19590,6 +20001,12 @@
       "Reverse charge not supported": [
         "Αντιστροφή χρέωσης δεν υποστηρίζεται"
       ],
+      "Review changes": [
+        "Έλεγχος αλλαγών"
+      ],
+      "Review new gateway": [
+        "Έλεγχος νέας πύλης"
+      ],
       "Revoke certificate?": [
         "Ανάκληση πιστοποιητικού;"
       ],
@@ -19649,6 +20066,9 @@
       ],
       "Set up email forwarding": [
         "Ρύθμιση προώθησης μηνυμάτων ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
       ],
       "Set up your organization": [
         "Ρυθμίστε τον οργανισμό σας"
@@ -19730,6 +20150,9 @@
       ],
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Ξεκινήστε να προστατεύετε τις συσκευές σας με την εφαρμογή ${ VPN_APP_NAME }."
+      ],
+      "Started at": [
+        "Ξεκίνησε στις"
       ],
       "State": [
         "Πολιτεία"
@@ -19993,6 +20416,9 @@
       "Your storage": [
         "Ο αποθηκευτικός σας χώρος"
       ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
+      ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
       ]
@@ -20159,6 +20585,9 @@
       "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
         "Ενεργοποιήστε το ${ PROTON_SENTINEL_NAME } ώστε να βλέπει αυτές τις πληροφορίες"
       ],
+      "Enable detailed events to see the IP address": [
+        "Ενεργοποιήστε τα λεπτομερή συμβάντα για να δείτε τη διεύθυνση IP"
+      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL τελικού σημείου από πάροχο ταυτότητας (π.χ. https://idp.example.com/sso/saml)"
       ],
@@ -20206,6 +20635,9 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Διεύθυνση IP προέλευσης και Πάροχος Υπηρεσιών Διαδικτύου (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Διεύθυνση IP προέλευσης, κατά προσέγγιση τοποθεσία και πάροχος υπηρεσιών διαδικτύου (ISP)"
       ],
       "People who trust you to request access to their account": [
         "Άτομα που σας εμπιστεύονται για να ζητήσετε πρόσβαση στον λογαριασμό τους"
@@ -21133,6 +21565,9 @@
       ],
       "Skip verification?": [
         "Παράλειψη επαλήθευσης;"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Απενεργοποιήστε την κατάσταση proxy για αυτές τις εγγραφές, επιλέγοντας \"Μόνο DNS\" (γκρι σύννεφο), ώστε οι εγγραφές DKIM να λειτουργούν με το ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Οι ρυθμίσεις ημερομηνίας και ώρας στη συσκευή σας είναι εκτός συγχρονισμού. ${ learnMore }"

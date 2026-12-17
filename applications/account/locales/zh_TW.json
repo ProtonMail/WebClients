@@ -78,6 +78,9 @@
       "Account settings": [
         "帳號設定"
       ],
+      "Actions": [
+        "動作"
+      ],
       "activate": [
         "啟用"
       ],
@@ -659,6 +662,9 @@
       ],
       "Download updated file": [
         "下載已更新檔案"
+      ],
+      "Duplicate": [
+        "再製"
       ],
       "Edit": [
         "編輯"
@@ -1437,6 +1443,9 @@
       "Search settings": [
         "搜尋設定"
       ],
+      "Search users": [
+        "搜尋使用者"
+      ],
       "Secure account": [
         "保護帳號安全"
       ],
@@ -1457,6 +1466,9 @@
       ],
       "Select a calendar to export": [
         "選取行事曆以匯出"
+      ],
+      "Select all": [
+        "全選"
       ],
       "Select billing cycle ${ billingText }": [
         "選取繳款週期${ billingText }"
@@ -2404,14 +2416,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "進階版密碼管理器"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "使用黑色星期五優惠於高速VPN"
-      ],
-      "Select your Black Friday offer": [
-        "選取您的黑色星期五方案"
       ]
     },
     "bf2023: Info": {
@@ -9476,6 +9480,9 @@
       "All users": [
         "所有用戶"
       ],
+      "All users selected": [
+        "已選取所有使用者"
+      ],
       "All your changes will be lost.": [
         "一切您所作的變更將會消失。"
       ],
@@ -13230,6 +13237,9 @@
       "ALL": [
         "全部"
       ],
+      "All users": [
+        "所有用者"
+      ],
       "All-day event notifications": [
         "全日事件通知"
       ],
@@ -13319,6 +13329,9 @@
       ],
       "Apply policy to": [
         "套用政策至"
+      ],
+      "Apply to": [
+        "適用於"
       ],
       "Ask members to set up 2FA": [
         "要求成員設定雙重驗證"
@@ -14478,6 +14491,9 @@
       "Special Offer!": [
         "特別優惠！"
       ],
+      "Specific users": [
+        "指定使用者"
+      ],
       "Starred": [
         "已加星號"
       ],
@@ -15369,9 +15385,6 @@
       "Encrypted solutions to protect your entire business": [
         "加密解決方案，保護您的整個業務"
       ],
-      "Enhanced security and premium features for teams": [
-        "為團隊增強安全及頂級功能"
-      ],
       "for ${ price }": [
         "${ price } 版"
       ],
@@ -15633,9 +15646,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "所有篩選器操作都將套用至您 ${ MAIL_APP_NAME } 帳號中的所有訊息。將不會傳送任何自動回覆電子郵件。"
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "連線您的自訂網域（例如 yourcompany.com）為他人建立電子郵件地址，並為企業、學校或群組管理 ${ MAIL_APP_NAME }。"
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "連接您的自訂網域至 ${ BRAND_NAME } ，以進行設定自訂電郵位址 (例如: you@yourcompany.com)。我們的提示小精靈將會引導您完成整個過程。"
@@ -16082,12 +16092,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 撰寫工具與擴充存取權"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 撰寫工具與限制存取權"
       ],
       "${ n } calendar": [
         "${ n } 個行事曆"
@@ -18192,9 +18196,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "您已被邀請加入 ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "已套用您的 ${ discount }% 年終折扣"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "貴機構已可存取${ free }。若需使用進階版${ appName }功能，請洽詢組織管理員升級。"
@@ -20997,9 +20998,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "免費試用 ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } 天"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "免費試用 ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } 天，${ br }並獲得 ${ referralInfo.uiData.refereeRewardAmount } 可用額度"
       ],
       "Try ${ planName } for free": [
         "免費試用 ${ planName }"

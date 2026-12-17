@@ -377,6 +377,9 @@
       "Account settings": [
         "계정 설정"
       ],
+      "Actions": [
+        "작업"
+      ],
       "activate": [
         "활성화"
       ],
@@ -1024,6 +1027,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "복제"
       ],
       "Edit": [
         "편집"
@@ -1883,6 +1889,9 @@
       "Search settings": [
         "검색 설정"
       ],
+      "Search users": [
+        "사용자 검색"
+      ],
       "Secure account": [
         "계정 보호"
       ],
@@ -1903,6 +1912,9 @@
       ],
       "Select a calendar to export": [
         "내보낼 캘린더를 선택하세요."
+      ],
+      "Select all": [
+        "전체 선택"
       ],
       "Select billing cycle ${ billingText }": [
         "${ billingText } 결제 주기 선택"
@@ -2939,14 +2951,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "프리미엄 암호 관리자"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "빠른 속도의 스위스 기반 VPN을 블랙 프라이데이 할인으로 절약하여 누려보세요"
-      ],
-      "Select your Black Friday offer": [
-        "나의 블랙 프라이데이 제안 선택"
       ]
     },
     "bf2023: Info": {
@@ -11476,6 +11480,9 @@
       "Enter a password to finalize your ${ BRAND_NAME } Account and start using ${ VPN_APP_NAME } across all your devices!": [
         "비밀번호를 입력하여 ${ BRAND_NAME } 계정을 완료하고 모든 기기에서 ${ VPN_APP_NAME } 사용을 시작해 보세요!"
       ],
+      "Enter a valid gateway name to continue": [
+        "계속하려면 올바른 게이트웨이 이름을 입력해 주세요"
+      ],
       "Enter code": [
         "코드 입력"
       ],
@@ -12127,6 +12134,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "주요 이메일 서비스는 SPF/DKIM/DMARC가 누락되었거나 제대로 설정되지 않은 경우 스팸으로 이메일을 거부하거나 필터링할 수 있습니다."
       ],
+      "Make a change to continue": [
+        "계속하려면 내용을 변경해 주세요"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "계정의 비밀번호를 잊어버렸을 때 다시 계정에 로그인할 수 있도록 ${ addARecoveryMethod }를 권장합니다."
       ],
@@ -12291,6 +12301,9 @@
       ],
       "No results found": [
         "결과를 찾을 수 없음"
+      ],
+      "No servers selected": [
+        "선택한 서버가 없습니다"
       ],
       "No service accounts match your search.": [
         "사용자가 검색한 항목과 일치하는 서비스 계정이 없습니다"
@@ -12481,6 +12494,9 @@
       "Phone number": [
         "전화번호"
       ],
+      "Pick at least one dedicated server to continue": [
+        "계속하려면 전용 서버를 하나 이상 선택해 주세요"
+      ],
       "Pin ${ PASS_APP_NAME } to your toolbar": [
         "${ PASS_APP_NAME }를 툴바에 고정하세요."
       ],
@@ -12667,6 +12683,12 @@
       "Remove one of your calendars to join this one": [
         "가입하려면 사용자의 캘린더의 일부를 지우십시오"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "한도를 초과한 국가에서 서버를 일부 제거해 주세요"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "사용 가능한 서버 수를 넘지 않도록 서버를 일부 제거해 주세요"
+      ],
       "Report link expired": [
         "리포트 링크 만료됨"
       ],
@@ -12735,6 +12757,9 @@
       ],
       "Select a group to view its members and settings.": [
         "구성원과 설정을 보려면 그룹을 선택하세요."
+      ],
+      "Select at least one user or group to continue": [
+        "계속하려면 사용자나 그룹을 하나 이상 선택해 주세요"
       ],
       "Select exactly what you'd like to migrate. It will apply to all organisation users.": [
         "이전하고자 하는 항목을 선택하세요. 모든 조직 구성원들에게 적용됩니다."
@@ -15037,6 +15062,9 @@
       "ALL": [
         "모두"
       ],
+      "All users": [
+        "모든 사용자"
+      ],
       "All-day event notifications": [
         "상시 이벤트 알림"
       ],
@@ -15135,6 +15163,9 @@
       ],
       "Apply policy to": [
         "다음 항목에 정책 적용:"
+      ],
+      "Apply to": [
+        "적용 대상"
       ],
       "Ask members to set up 2FA": [
         "구성원에게 2단계 인증 설정 요청"
@@ -17308,9 +17339,6 @@
       "Encrypted solutions to protect your entire business": [
         "당신의 모든 비즈니스를 보호할 암호화된 솔루션들"
       ],
-      "Enhanced security and premium features for teams": [
-        "팀을 위한 강화된 보안과 프리미엄 기능"
-      ],
       "for ${ price }": [
         "${ price }"
       ],
@@ -17648,9 +17676,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "모든 필터 작업은 ${ MAIL_APP_NAME } 계정의 모든 메시지에 적용됩니다. 자동 회신 이메일은 전송되지 않습니다."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "사용자 지정 도메인(예를 들면, yourcompany.com)을 연결해 외부인들을 위한 이메일 주소를 만들고, 사업체, 학교 혹은 단체의 ${ MAIL_APP_NAME }을 관리하세요."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "커스텀 이메일 주소 (예: you@yourcompany.com)을 설정하려면 ${ BRAND_NAME }에 사용자의 지정 도메인을 연결하세요. 마법사가 이 과정을 가이드해 드립니다."
@@ -18097,12 +18122,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "확장된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "제한된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
       ],
       "${ n } calendar": [
         "캘린더 ${ n }개"
@@ -20383,9 +20402,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } 가입에 초대되었습니다"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "연말 할인, ${ discount }% 가 적용되었습니다."
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "사용자의 조직이 ${ free }에 접근했습니다. 프리미엄 ${ appName } 기능에 접근하려면, 조직 관리자로 업그레이드를 요청하시기 바랍니다."
       ]
@@ -20927,6 +20943,9 @@
       ]
     },
     "Permission": {
+      "Groups": [
+        "그룹"
+      ],
       "No permission": [
         "권한 없음"
       ],
@@ -20941,6 +20960,11 @@
       ],
       "Setup incomplete": [
         "설치가 완료되지 않음"
+      ]
+    },
+    "Permission section": {
+      "Other": [
+        "기타"
       ]
     },
     "Personal calendar section description": {
@@ -23399,9 +23423,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "${ BRAND_NAME }을(를) ${ TRIAL_DURATION_DAYS }일간 무료로 체험해 보세요."
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "${ TRIAL_DURATION_DAYS }일간 무료로 ${ BRAND_NAME }을(를) 체험하고,${ br } ${ referralInfo.uiData.refereeRewardAmount } 상당의 크레딧을 받아보세요"
       ],
       "Try ${ planName } for free": [
         "무료로 ${ planName } 체험하기"
@@ -27160,6 +27181,9 @@
       ],
       "Reverse charge not supported": [
         "매입자 납부제도(Reverse charge)가 지원되지 않습니다."
+      ],
+      "Review new gateway": [
+        "새 게이트웨이 검토"
       ],
       "Revoke certificate?": [
         "인증서를 취소합니까?"

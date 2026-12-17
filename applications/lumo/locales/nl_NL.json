@@ -20,6 +20,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } toevoegen"
       ],
+      "Add ${ count } file": [
+        "${ count } bestand toevoegen",
+        "${ count } bestanden toevoegen"
+      ],
       "Add ${ name }": [
         "${ name } toevoegen"
       ],
@@ -87,6 +91,9 @@
       "Clear": [
         "Wissen"
       ],
+      "Clear all": [
+        "Alles wissen"
+      ],
       "Clear canvas": [
         "Wis canvas"
       ],
@@ -107,6 +114,9 @@
       ],
       "Connect to video conferencing": [
         "Verbinding maken met videovergadering"
+      ],
+      "Connect your domain": [
+        "Verbind uw domein"
       ],
       "Continue": [
         "Doorgaan"
@@ -134,6 +144,9 @@
       ],
       "Create key": [
         "Maak sleutel"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
       ],
       "Decrease": [
         "Verlagen"
@@ -196,6 +209,9 @@
       "Forgot password?": [
         "Wachtwoord vergeten?"
       ],
+      "Forward": [
+        "Doorsturen"
+      ],
       "Get ${ planOrAppName }": [
         "Neem ${ planOrAppName }"
       ],
@@ -235,6 +251,9 @@
       "Hide more benefits": [
         "Verberg meer voordelen"
       ],
+      "Hide selected files": [
+        "Geselecteerde bestanden verbergen"
+      ],
       "Import emails, calendars, contacts": [
         "Importeer e-mails, agenda's, contacten"
       ],
@@ -249,6 +268,9 @@
       ],
       "Keep paused": [
         "Gepauzeerd laten"
+      ],
+      "Keep uploading": [
+        "Doorgaan met uploaden"
       ],
       "Manage advanced account protections": [
         "Geavanceerde accountbeveiligingen beheren"
@@ -291,6 +313,9 @@
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Open ${ CALENDAR_APP_NAME }-instellingen"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } openen"
       ],
       "Open conversation": [
         "Gesprek openen"
@@ -427,8 +452,17 @@
       "Sign out of all accounts": [
         "Alle accounts uitloggen"
       ],
+      "Skip": [
+        "Overslaan"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sorteren op ${ sortLabel }"
+      ],
       "Special Offer": [
         "Speciale Aanbieding"
+      ],
+      "Stop uploading": [
+        "Uploaden stoppen"
       ],
       "Submit": [
         "Versturen"
@@ -477,6 +511,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Gebruik ${ VPN_SHORT_APP_NAME } voor gegevensprivacy"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
       ],
       "Use a different card": [
         "Gebruik een andere kaart"
@@ -602,6 +639,11 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -1076,6 +1118,9 @@
       "I like this response": [
         "Ik vind dit antwoord leuk"
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code installeren"
+      ],
       "Keep current memories": [
         "Huidige geheugenitems behouden"
       ],
@@ -1147,6 +1192,9 @@
       ],
       "Save settings": [
         "Instellingen opslaan"
+      ],
+      "See plans": [
+        "Abonnementen bekijken"
       ],
       "Select all": [
         "Selecteer alles"
@@ -1241,6 +1289,9 @@
       ],
       "View authentication": [
         "Verificatie bekijken"
+      ],
+      "View usage": [
+        "Gebruik bekijken"
       ],
       "Web search": [
         "Zoeken op het web"
@@ -1524,6 +1575,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Stel vragen, verken ideeën en krijg dingen gedaan. Uw gesprekken blijven privé, zelfs voor ons."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Basic voor alledaagse chats. Plus om meer gedaan te krijgen. Ultra voor coderen en bouwen, inclusief API-toegang."
+      ],
       "Choose the language you speak when using dictation.": [
         "Kies de taal die u spreekt bij het dicteren."
       ],
@@ -1583,6 +1637,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Lichtgewicht model voor alledaagse taken"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Maak kennis met ${ lumoCode }, onze open-source codeeragent. Bouw functies, los bugs op en controleer wijzigingen, zonder dat uw code wordt gebruikt om AI te trainen."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "Herinneringen worden versleuteld opgeslagen, alleen u hebt er toegang toe."
@@ -1653,6 +1710,9 @@
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Als u het geheugen uitschakelt, worden alle ${ memories.length } opgeslagen herinneringen permanent verwijderd. U kunt het geheugen later inschakelen, maar de verwijderde herinneringen kunnen niet worden hersteld."
       ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "Gebruik de ${ LUMO_SHORT_APP_NAME }-API met compatibele tools, automatiseer taken of bouw iets eigens. Uw verzoeken worden nooit gebruikt om modellen te trainen."
+      ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "Wat ${ LUMO_SHORT_APP_NAME } kan opzoeken bij het beantwoorden. Elk project kan dit voor zijn eigen chats wijzigen."
       ],
@@ -1699,6 +1759,9 @@
       ],
       "Automatic top-up could not be saved. Please try again.": [
         "Automatisch bijvullen kon niet worden opgeslagen. Probeer het opnieuw."
+      ],
+      "Chats can't be saved on this device, possibly because its storage for this app is full. They are still synced to your account.": [
+        "Chats kunnen niet op dit apparaat worden opgeslagen, mogelijk omdat de opslag voor deze app vol is. Ze worden nog wel gesynchroniseerd met uw account."
       ],
       "Could not download this file.": [
         "Kan dit bestand niet downloaden."
@@ -1751,8 +1814,14 @@
       "File \"${ file.name }\" (${ fileSizeFormatted }) exceeds the ${ maxSizeFormatted } limit. Link a Drive folder to your project to work with larger files.": [
         "Bestand \"${ file.name }\" (${ fileSizeFormatted }) overschrijdt de limiet van ${ maxSizeFormatted }. Koppel een Drive-map om grotere bestanden op te laden."
       ],
+      "File \"${ file.name }\" is not supported.": [
+        "Bestand “${ file.name }” wordt niet ondersteund."
+      ],
       "File \"${ file.name }\" is too large (${ fileSizeFormatted }). Maximum allowed size is ${ maxSizeFormatted }.": [
         "Bestand \"${ file.name }\" is te groot (${ fileSizeFormatted }). Maximale toegestane grootte is ${ maxSizeFormatted }."
+      ],
+      "File \"${ file.name }\" is too large. Maximum allowed size is ${ maxSize }.": [
+        "Bestand “${ file.name }” is te groot. De maximaal toegestane grootte is ${ maxSize }."
       ],
       "File uploaded but failed to add to knowledge base": [
         "Bestand geüpload, maar kon niet aan de kennisbank worden toegevoegd."
@@ -1820,6 +1889,9 @@
       "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
         "Het bijvulbedrag moet een geheel bedrag zijn tussen ${ formattedMinAmount } en ${ formattedMaxAmount }"
       ],
+      "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for higher chat limits, extended history, access to advanced AI models, and more.": [
+        "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus voor hogere gesprekslimieten, uitgebreide historiek, toegang tot geavanceerde AI-modellen, en meer."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited chats, extended history, access to advanced AI models, and more.": [
         "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus voor onbeperkte gesprekken, uitgebreide geschiedenis, toegang tot geavanceerde AI-modellen en meer."
       ],
@@ -1828,6 +1900,9 @@
       ],
       "You've reached a usage limit. Please try again later.": [
         "U heeft uw gebruikslimiet bereikt. Probeer het later opnieuw."
+      ],
+      "You've reached your limit for now. Try again later.": [
+        "U heeft voorlopig uw limiet bereikt. Probeer het later opnieuw."
       ],
       "Your chats can't be saved right now. Anything you write will be lost if you reload the page.": [
         "Uw chats kunnen momenteel niet worden opgeslagen. Alles wat u schrijft gaat verloren als u de pagina opnieuw laadt."
@@ -1890,6 +1965,21 @@
       "Sign up for free to work with larger files.": [
         "Meld u gratis aan om met grotere bestanden te werken."
       ],
+      "Switch to ${ canSwitchTo } or try again later.": [
+        "Schakel over naar ${ canSwitchTo } of probeer later opnieuw."
+      ],
+      "Switch to ${ canSwitchTo }, try again later, or talk to your admin about a higher plan.": [
+        "Schakel over naar ${ canSwitchTo }, probeer het later opnieuw, of spreek uw beheerder aan over een hoger plan."
+      ],
+      "Talk to your admin about a higher plan.": [
+        "Spreek uw beheerder aan over een hoger plan."
+      ],
+      "Try again later, or talk to your admin about a higher plan.": [
+        "Probeer het later opnieuw, of spreek uw beheerder aan over een hoger plan."
+      ],
+      "Try again later.": [
+        "Probeer het later opnieuw."
+      ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus om met grote bestanden te werken."
       ],
@@ -1901,6 +1991,9 @@
       ],
       "We've switched you to ${ selectedModelLabel }, which is still available. ${ fallbackUpsellMessage }": [
         "We hebben u overgeschakeld naar ${ selectedModelLabel }, dat nog beschikbaar is. ${ fallbackUpsellMessage }"
+      ],
+      "We've switched you to ${ switchedTo }, which is still available.": [
+        "We hebben u overgeschakeld naar ${ switchedTo }, dat nog beschikbaar is."
       ],
       "You've sent too many requests in a short time. Wait a moment and try again.": [
         "U heeft in korte tijd te veel verzoeken verzonden. Wacht even en probeer het opnieuw."
@@ -1951,6 +2044,9 @@
       ],
       "You've reached your Apertus 1.5 limit": [
         "U heeft uw limiet voor Apertus 1.5 bereikt"
+      ],
+      "You've reached your limit for now": [
+        "U hebt voorlopig uw limiet bereikt"
       ]
     },
     "collider_2025: Failure": {
@@ -2056,11 +2152,17 @@
       "Budget skill": [
         "Budgetskill"
       ],
+      "build a live dashboard": [
+        "een live dashboard bouwen"
+      ],
       "Dinner": [
         "Diner"
       ],
       "Email check": [
         "E-mailcontrole"
+      ],
+      "Explain quantum entanglement.": [
+        "Leg kwantumverstrengeling uit."
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Vlucht AF 178 · Parijs → Mexico-Stad"
@@ -2142,6 +2244,9 @@
       "${ characterCount } character processed": [
         "${ characterCount } teken verwerkt",
         "${ characterCount } tekens verwerkt"
+      ],
+      "${ DRIVE_SHORT_APP_NAME } is still loading. Try again in a moment.": [
+        "${ DRIVE_SHORT_APP_NAME } wordt nog geladen. Probeer het zo meteen opnieuw."
       ],
       "${ DRIVE_SHORT_APP_NAME } storage not set up yet": [
         "${ DRIVE_SHORT_APP_NAME } opslagruimte is nog niet ingesteld"
@@ -2263,8 +2368,14 @@
       "All files in this chat": [
         "Alle bestanden in dit gesprek"
       ],
+      "API access": [
+        "API-toegang"
+      ],
       "API calls": [
         "API-aanroepen"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "API-tegoeden worden beheerd door de persoon die betaalt voor het abonnement van uw organisatie."
       ],
       "API key creation is turned off for your organization.": [
         "Het aanmaken van API-sleutels is uitgeschakeld voor uw organisatie."
@@ -2361,6 +2472,9 @@
       ],
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "Aangepaste tools zijn functies in uw eigen code, beschreven in het OpenAI-functieformaat ${ functionTool }. U kunt ze combineren met servergebaseerde tools in één verzoek."
+      ],
+      "Daily usage by source and token type": [
+        "Dagelijks gebruik per bron en tokentype"
       ],
       "Data needed: ${ missing }": [
         "Gegevens nodig: ${ missing }"
@@ -2572,6 +2686,15 @@
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Maandelijkse bestedingslimiet: ${ formattedSpent } van ${ formattedLimit } automatisch gekocht (${ limitSpentPercent }%)"
       ],
+      "More image generations": [
+        "Meer afbeeldingsgeneraties"
+      ],
+      "More Max model usage": [
+        "Meer gebruik van het Max-model"
+      ],
+      "More room for skills and projects": [
+        "Meer ruimte voor vaardigheden en projecten"
+      ],
       "More than a year left at current usage": [
         "Meer dan een jaar over bij het huidige gebruik"
       ],
@@ -2592,6 +2715,9 @@
       ],
       "No files or creations yet": [
         "Nog geen bestanden of creaties"
+      ],
+      "No longer active in the organization": [
+        "Niet langer actief in de organisatie"
       ],
       "No members match your search.": [
         "Geen leden komen overeen met uw zoekopdracht."
@@ -2779,6 +2905,9 @@
       "slide ${ slideNumber }": [
         "slide ${ slideNumber }"
       ],
+      "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.": [
+        "Het gebruik van sommige chats is niet uitgesplitst per model, dus het is weggelaten uit de onderstaande cijfers. Selecteer “Alle modellen” om het mee te nemen."
+      ],
       "Sorted by creation time": [
         "Gesorteerd op aanmaaktijd"
       ],
@@ -2883,6 +3012,9 @@
       ],
       "Unable to parse this file as a table.": [
         "Dit bestand kan niet als tabel worden verwerkt."
+      ],
+      "Upgrade for higher chat limits, projects, larger file uploads, and more.": [
+        "Upgrade voor hogere gesprekslimieten, projecten, grotere bestandsuploads en meer."
       ],
       "Upgrade for more image generations and access to advanced models.": [
         "Upgrade voor meer afbeeldingsgeneraties en toegang tot geavanceerde modellen."
@@ -3057,12 +3189,6 @@
       "API calls": [
         "API-oproepen"
       ],
-      "API input": [
-        "API-invoer"
-      ],
-      "API output": [
-        "API-uitvoer"
-      ],
       "Automatic top-up": [
         "Automatisch bijvullen"
       ],
@@ -3125,6 +3251,9 @@
       ],
       "Filter token usage by source": [
         "Tokengebruik filteren op bron"
+      ],
+      "Former and disabled members": [
+        "Voormalige en uitgeschakelde leden"
       ],
       "From chats": [
         "Van chats"
@@ -3261,6 +3390,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Niet-gecachte invoer"
+      ],
       "Unknown member": [
         "Onbekend lid"
       ],
@@ -3287,6 +3419,14 @@
       ],
       "Zero-access encryption": [
         "Zero-access-versleuteling"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "in cache"
+      ],
+      "uncached": [
+        "niet in cache"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3732,6 +3872,9 @@
       "Build intelligent apps, privately.": [
         "Bouw intelligente apps, in alle privacy."
       ],
+      "Build with ${ lumoCode }": [
+        "Bouwen met ${ lumoCode }"
+      ],
       "Built on the API": [
         "Gebouwd op de API"
       ],
@@ -3752,6 +3895,9 @@
       ],
       "Clear chat-based memories?": [
         "Op chat gebaseerde herinneringen wissen?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "Verbinding maken met de ${ LUMO_SHORT_APP_NAME }-API"
       ],
       "Connect your apps and files": [
         "Verbind uw apps en bestanden"
@@ -3782,6 +3928,9 @@
       ],
       "Dictation language": [
         "Dicteertaal"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Doe meer met nieuwe ${ LUMO_SHORT_APP_NAME }-abonnementen"
       ],
       "Don't lose the thread": [
         "Raak de draad niet kwijt"
@@ -4398,6 +4547,12 @@
       ],
       "Copy": [
         "Kopiëren"
+      ],
+      "Copy download link": [
+        "Downloadkoppeling kopiëren"
+      ],
+      "Copy download link for ${ filename }": [
+        "Downloadkoppeling voor ${ filename } kopiëren"
       ],
       "Copy link & caption": [
         "Koppeling en bijschrift kopiëren"
@@ -5976,8 +6131,8 @@
       "Choose a format to export \"${ conversation.title }\":": [
         "Kies een indeling om “${ conversation.title }” te exporteren:"
       ],
-      "Choose or drop your .zip or conversations.json file. We analyze your ${ PAPER_TRAIL_LIMITS.maxPrompts } most recent prompts.": [
-        "Kies of zet uw .zip- of conversations.json-bestand neer. We analyseren uw ${ PAPER_TRAIL_LIMITS.maxPrompts } meest recente prompts."
+      "Choose or drop your export ZIP, conversations.json, or Claude manifest JSON. We analyze your ${ maxPrompts } most recent prompts.": [
+        "Kies of sleep uw export-ZIP, conversations.json of het JSON-manifest van Claude. We analyseren uw ${ maxPrompts } meest recente prompts."
       ],
       "Choose that folder to add every skill in it, or one skill's folder to add just that one.": [
         "Kies die map om elke skill erin toe te voegen, of de map van één skill om alleen die toe te voegen."
@@ -6203,6 +6358,9 @@
       ],
       "If a profile suggests you can pay more or that you’re in a hurry, you may see a higher price than the next person.": [
         "Als een profiel suggereert dat u meer kunt betalen of dat u haast heeft, ziet u mogelijk een hogere prijs dan de volgende persoon."
+      ],
+      "If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.": [
+        "Als Claude u een JSON-manifestbestand geeft, gebruik dan de koppelingen daarin om uw ZIP-bestanden met gesprekken te downloaden. U kunt het manifest ook in de volgende stap uploaden, dan tonen we u de koppelingen."
       ],
       "Image": [
         "Afbeelding"
@@ -6430,6 +6588,9 @@
       ],
       "Read meeting notes or a transcript and pull out decisions, action items with owners and due dates, and open questions.": [
         "Lees vergadernotities of een transcript en haal er beslissingen, acties met eigenaars en deadlines en openstaande vragen uit."
+      ],
+      "Reading file…": [
+        "Bestand lezen…"
       ],
       "Ready-made skills for common tasks.": [
         "Kant-en-klare skills voor veelvoorkomende taken."
@@ -6834,6 +6995,13 @@
       "Waiting for your approval": [
         "Wachten op uw goedkeuring"
       ],
+      "We couldn’t find a conversation download link in this manifest. Download your conversations ZIP from Claude, then upload it here.": [
+        "We hebben geen downloadkoppeling voor gesprekken gevonden in dit manifest. Download uw ZIP-bestand met gesprekken vanuit Claude en upload het hier."
+      ],
+      "We found ${ downloadCount } conversation download link in your manifest. While signed in to Claude, open it to download your chats. Then upload the ZIP or its conversations.json file.": [
+        "We hebben ${ downloadCount } downloadkoppeling voor gesprekken gevonden in uw manifest. Open deze terwijl u bent ingelogd bij Claude om uw chats te downloaden. Upload daarna het ZIP-bestand of het bestand conversations.json.",
+        "We hebben ${ downloadCount } downloadkoppelingen voor gesprekken gevonden in uw manifest. Open er een terwijl u bent ingelogd bij Claude om uw chats te downloaden. Upload daarna het ZIP-bestand of het bestand conversations.json."
+      ],
       "We moved your ${ customLumoCount } Custom ${ LUMO_SHORT_APP_NAME } here. It works the same way, and you can now use it in any chat or scheduled task.": [
         "We hebben uw ${ customLumoCount } aangepaste ${ LUMO_SHORT_APP_NAME } hierheen verplaatst. Die werkt op dezelfde manier en u kunt hem nu gebruiken in elke chat of geplande taak.",
         "We hebben uw ${ customLumoCount } aangepaste ${ LUMO_SHORT_APP_NAME }’s hierheen verplaatst. Ze werken op dezelfde manier en u kunt ze nu gebruiken in elke chat of geplande taak."
@@ -6885,6 +7053,9 @@
       ],
       "You may have unsaved changes. If you leave now, your edits will be lost.": [
         "U heeft mogelijk niet-opgeslagen wijzigingen. Als u nu weggaat, gaan uw bewerkingen verloren."
+      ],
+      "You uploaded a Claude manifest. It only lists the files in your export.": [
+        "U heeft een Claude-manifest geüpload. Daarin staan alleen de bestanden uit uw export."
       ],
       "You're uploading a skill set. Skill sets aren't available on your current plan. Upgrade to ${ plan } to add it.": [
         "U uploadt een skillset. Skillsets zijn niet beschikbaar in uw huidige abonnement. Upgrade naar ${ plan } om deze toe te voegen."
@@ -7920,6 +8091,9 @@
       ],
       "Copied to clipboard": [
         "Gekopieerd naar het klembord"
+      ],
+      "Download link copied to clipboard": [
+        "Downloadkoppeling naar klembord gekopieerd"
       ]
     },
     "collider_2025:Option": {
@@ -8854,6 +9028,9 @@
       "Sniffing out the important bits": [
         "De belangrijke punten opsnuiven"
       ],
+      "Stopped": [
+        "Gestopt"
+      ],
       "Thinking": [
         "Aan het nadenken"
       ],
@@ -8909,6 +9086,9 @@
       ],
       "Writing file...": [
         "Bestand schrijven..."
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "U heeft het antwoord van ${ LUMO_SHORT_APP_NAME } gestopt"
       ]
     },
     "collider_2025:Status": {
@@ -10601,6 +10781,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Delinquent modal title": {
@@ -10620,6 +10803,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureer dit eerst om uw organisatie te activeren en uw e-mailadres aan te passen."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Verbind uw CRM, website, printers en meer."
@@ -10671,6 +10857,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Het spijt ons u te moeten zien vertrekken. Als u even tijd heeft, zouden we het zeer op prijs stellen te horen waarom u wilt annuleren. Uw feedback helpt ons ${ BRAND_NAME } beter te maken voor iedereen."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ]
     },
     "Downgrade account reason": {
@@ -10752,6 +10941,15 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } is leeg en is niet geüpload"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } is geüpload, maar kon niet aan de lijst worden toegevoegd"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } is uw gebruikersnaam. Om ${ emailAddress } aan te maken gaat u naar Instellingen > Identiteit en adressen > Kort domein (pm.me)"
       ],
@@ -10824,6 +11022,9 @@
       "Could not unlock this item": [
         "Kan dit item niet ontgrendelen"
       ],
+      "Couldn't load this folder.": [
+        "Deze map kan niet worden geladen."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Kan dit bestand niet lezen vanaf uw apparaat. Het is mogelijk verplaatst of verwijderd, of de browser heeft de toegang verloren. Sleep het opnieuw naar hier of upload het met de knop Uploaden."
       ],
@@ -10860,6 +11061,9 @@
       "Expiration date cannot be in the past": [
         "De vervaldatum mag niet in het verleden liggen"
       ],
+      "Failed to add the files. Try again.": [
+        "Bestanden toevoegen is mislukt. Probeer het opnieuw."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Kan de bladwijzersleutel niet decoderen: ${ message }"
       ],
@@ -10893,6 +11097,9 @@
       "Failed to get inviter keys": [
         "Kan uitnodigingssleutels niet ophalen"
       ],
+      "Failed to load files": [
+        "Bestanden laden is mislukt"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Kon de gegevens van uw abonnement niet laden, probeer het later opnieuw."
       ],
@@ -10901,6 +11108,12 @@
       ],
       "Failed to load the membership data": [
         "Kan de lidmaatschapsgegevens niet laden"
+      ],
+      "Failed to upload ${ name }": [
+        "Uploaden van ${ name } is mislukt"
+      ],
+      "Failed to upload files": [
+        "Bestanden uploaden is mislukt"
       ],
       "Failed to verify invitation": [
         "Kan de uitnodiging niet verifiëren"
@@ -11104,6 +11317,9 @@
       "Tab closed": [
         "Tab gesloten"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
+      ],
       "The amount due has changed. Please try again.": [
         "Het verschuldigde bedrag is gewijzigd. Probeer het opnieuw."
       ],
@@ -11172,6 +11388,9 @@
       ],
       "Upload failed": [
         "Opladen mislukt"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
       ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
@@ -11418,6 +11637,10 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME }-markering"
       ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } bevat ${ BRAND_NAME } Scribe schrijfassistent"
       ],
@@ -11451,6 +11674,9 @@
       ],
       "${ storage } storage": [
         "${ storage } opslag"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbergt uw internetverkeer. ${ PASS_SHORT_APP_NAME } verbergt uw identiteit\n— oneindig **hide-my-email aliassen** en **dark-web waarschuwingen** als uw gegevens ooit uitlekken."
@@ -11533,6 +11759,9 @@
       ],
       "Chart spec view": [
         "Geef specificaties grafiek weer"
+      ],
+      "Checking if you can upload into this folder": [
+        "Controleren of u in deze map kunt uploaden"
       ],
       "Chunk": [
         "Chunk"
@@ -11652,6 +11881,9 @@
       "Expired": [
         "Verlopen"
       ],
+      "Files still uploading will be cancelled.": [
+        "Bestanden die nog worden geüpload, worden geannuleerd."
+      ],
       "Folder:": [
         "Map:"
       ],
@@ -11766,11 +11998,20 @@
       "No results found for \"${ query }\"": [
         "Geen resultaten voor \"${ query }\""
       ],
+      "Not supported": [
+        "Niet ondersteund"
+      ],
       "Number of dedicated servers in the organization": [
         "Aantal toegewijde servers in uw organisatie"
       ],
       "Number of dedicated VPN servers in the organization": [
         "Aantal gereserveerde VPN-servers in uw organisatie"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Open een map op dit apparaat om erin te uploaden"
+      ],
+      "Open a folder to upload into it": [
+        "Open een map om erin te uploaden"
       ],
       "or discover other features:": [
         "of andere functies ontdekken:"
@@ -11826,6 +12067,10 @@
       "searchable sections": [
         "doorzoekbare secties"
       ],
+      "Select up to ${ maxItems } file": [
+        "Selecteer maximaal ${ maxItems } bestand",
+        "Selecteer maximaal ${ maxItems } bestanden"
+      ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "SEPA-betalingen zijn momenteel niet beschikbaar. Probeer het later nogmaals."
       ],
@@ -11846,6 +12091,9 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Begin het te delen met contacten en gebruik het voor online diensten."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Dien een storting in via het volgende adres of scan de QR-code. Uw aanbetaling wordt na bevestiging weerspiegeld in uw account."
@@ -11896,6 +12144,9 @@
       "This may indicate that projects were deleted but their indexed files weren't cleaned up, or that spaces failed to load from IndexedDB.": [
         "Dit kan erop wijzen dat projecten zijn verwijderd, maar dat hun geïndexeerde bestanden niet zijn opgeschoond, of dat ruimtes niet uit IndexedDB konden worden geladen."
       ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
+      ],
       "This request contains invisible characters, shown below as codes like [U+200B]. They can hide data being sent out. Only approve if you expected them.": [
         "Dit verzoek bevat onzichtbare tekens, hieronder weergegeven als codes zoals [U+200B]. Ze kunnen de verzonden gegevens verbergen. Keur het alleen goed als je het verwachtte."
       ],
@@ -11941,11 +12192,24 @@
       "Unknown": [
         "Onbekend"
       ],
+      "Up to ${ maxItems }": [
+        "Maximaal ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maximaal ${ maxItems } bestand",
+        "Maximaal ${ maxItems } bestanden"
+      ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Upgrade nu om alle premium functionaliteiten, producten en opslag te krijgen voor een speciale prijs"
       ],
       "Uploaded": [
         "Geüpload"
+      ],
+      "Uploading ${ progress }%": [
+        "Uploaden ${ progress }%"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
       ],
       "Users": [
         "Gebruikers"
@@ -12010,6 +12274,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "U gebruikt meer opslag dan is inbegrepen in een ${ downgradedPlanName } abonnement. Wis of verwijder gegevens om te kunnen downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "U kunt dit op elk gewenst moment in ${ settingsLink } wijzigen."
       ],
@@ -12027,6 +12294,9 @@
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "U kunt meldingen inschakelen om meldingen te krijgen wanneer nieuwe e-mailberichten in deze map binnenkomen."
       ],
+      "You can't upload into this folder": [
+        "U kunt niet uploaden naar deze map"
+      ],
       "You cannot undo this action.": [
         "U kunt deze actie niet ongedaan maken."
       ],
@@ -12041,6 +12311,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "U wordt mogelijk doorverwezen naar de website van uw bank."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "U verliest toegang tot ${ planTitle } functies op deze datum."
@@ -12057,6 +12330,9 @@
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "Uw account is momenteel geconfigureerd om het omgekeerde btw-tarief toe te passen. Dit wordt niet ondersteund voor het geselecteerde abonnement. Om door te gaan, verwijdt u het btw-nummer van het factuuradres of selecteert u een ander abonnement."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
@@ -12082,6 +12358,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Uw abonnement wordt automatisch verlengd op ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "U verliest ook toegang tot ${ boldPlanTitle } functies:"
@@ -12157,6 +12436,9 @@
       ],
       "Billing cycle": [
         "Facturatieperiode"
+      ],
+      "Breadcrumb": [
+        "Kruimelpad"
       ],
       "Browser": [
         "Browser"
@@ -12239,6 +12521,9 @@
       "Delete recovery-related information.": [
         "Verwijder herstel-gerelateerde informatie."
       ],
+      "Domain name": [
+        "Domeinnaam"
+      ],
       "Email address": [
         "E-mailadres"
       ],
@@ -12250,6 +12535,9 @@
       ],
       "First name": [
         "Voornaam"
+      ],
+      "Folder ${ row.name }": [
+        "Map ${ row.name }"
       ],
       "Folder location": [
         "Map locatie"
@@ -12347,6 +12635,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Shared with me": [
         "Gedeeld met mij"
       ],
@@ -12364,6 +12655,9 @@
       ],
       "Street address": [
         "Adres"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ],
       "Subscription options": [
         "Abonnementsopties"
@@ -12504,6 +12798,19 @@
       ]
     },
     "lumo: Debug View": {
+      "${ heightLabel } · Mounted": [
+        "${ heightLabel } · Gemonteerd"
+      ],
+      "${ nearbyLimit }H–${ premeasureLimit }H": [
+        "${ nearbyLimit }H–${ premeasureLimit }H"
+      ],
+      "${ rowCount } row": [
+        "${ rowCount } rij",
+        "${ rowCount } rijen"
+      ],
+      "${ rowLabel } · Cached height": [
+        "${ rowLabel } · Hoogte in cache"
+      ],
       "Acceleration": [
         "Versnelling"
       ],
@@ -12530,6 +12837,9 @@
       ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Gedraagt zich alsof de backend een bericht voor deze chat heeft geweigerd: toont de toast, vervangt het invoerveld door “Nieuwe chat starten” en slaat de vergrendeling op in IndexedDB, zodat die het herladen van de pagina overleeft. Ontgrendelen verwijdert de vergrendeling uit beide."
+      ],
+      "Beyond ${ premeasureLimit }H": [
+        "Meer dan ${ premeasureLimit }H"
       ],
       "Buffer size": [
         "Buffergrootte"
@@ -12594,6 +12904,9 @@
       "Export unsynced only (JSON)": [
         "Alleen niet-gesynchroniseerd exporteren (JSON)"
       ],
+      "Fast scrolling": [
+        "Snel scrollen"
+      ],
       "Forces either unavailable state, without burning a real quota or waiting for a flag rollout. \"unavailable_limit_reached\" pins the Max pool to 0 remaining, exactly as the backend would after the weekly cap; \"unavailable_high_load\" switches off the availability flag. Both disable the Max row in the picker, fall the selection back to Lite, and push maxModelAvailability to native. Persists across reloads until switched off.": [
         "Forceert een van beide niet-beschikbare statussen, zonder een echt quotum te verbruiken of op een uitrol van een feature flag te wachten. “unavailable_limit_reached” zet de Max-pool op 0 resterend, precies zoals de backend zou doen na de wekelijkse limiet; “unavailable_high_load” schakelt de beschikbaarheidsvlag uit. Beide schakelen de Max-rij in de kiezer uit, laten de selectie terugvallen op Lite en geven maxModelAvailability door aan native. Blijft behouden na herladen totdat het wordt uitgeschakeld."
       ],
@@ -12608,6 +12921,9 @@
       ],
       "FPS": [
         "FPS"
+      ],
+      "Full list": [
+        "Volledige lijst"
       ],
       "Generation errors": [
         "Generatiefouten"
@@ -12648,6 +12964,9 @@
       "Memory": [
         "Geheugen"
       ],
+      "Message rows": [
+        "Berichtrijen"
+      ],
       "Messages": [
         "Berichten"
       ],
@@ -12657,11 +12976,20 @@
       "Model usage limits": [
         "Gebruikslimieten van modellen"
       ],
+      "Mounted: ${ mounted } · Layout cached: ${ cached }": [
+        "Gemonteerd: ${ mounted } · Indeling in cache: ${ cached }"
+      ],
+      "Move Debug View with the arrow keys": [
+        "Verplaats de foutopsporingsweergave met de pijltjestoetsen"
+      ],
       "Native bridge: onLimitReachedError": [
         "Native bridge: onLimitReachedError"
       ],
       "Native composer bridge not detected — calls will be logged but no-op. Open the app inside the iOS/Android wrapper to exercise the bridge.": [
         "De native Composer-bridge is niet gedetecteerd, verzoeken worden wel geregistreerd, maar er gebeurt niets. Open de app in de iOS/Android-wrapper om de bridge te testen."
+      ],
+      "Nearby": [
+        "In de buurt"
       ],
       "No": [
         "Nee"
@@ -12680,6 +13008,15 @@
       ],
       "on": [
         "aan"
+      ],
+      "On screen": [
+        "Op het scherm"
+      ],
+      "On screen · ${ visibleRange }": [
+        "Op het scherm · ${ visibleRange }"
+      ],
+      "Open a chat to inspect its rows.": [
+        "Open een chat om de rijen te inspecteren."
       ],
       "Open a conversation to enable generation error testing.": [
         "Open een gesprek om het testen van generatiefouten in te schakelen."
@@ -12702,11 +13039,20 @@
       "Organization member": [
         "Lid van de organisatie"
       ],
+      "Outermost": [
+        "Buitenste"
+      ],
       "Performance": [
         "Performantie"
       ],
+      "Peripheral": [
+        "Perifeer"
+      ],
       "Personal": [
         "Persoonlijk"
+      ],
+      "Positioning": [
+        "Positionering"
       ],
       "Preview \"IndexedDB unavailable\" screen": [
         "Schermvoorbeeld \"IndexedDB niet beschikbaar\""
@@ -12720,8 +13066,14 @@
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Toont een voorbeeld van de kaart “Upgrade om met grotere bestanden te werken” met een voorbeeldbestand. Kaart bij de invoer: wordt boven het invoerveld weergegeven alsof er een groot bestand is bijgevoegd, en Verzenden wordt tegengehouden zolang dit is ingeschakeld. In chat: de kaart onder het gesprek, voor een verzending die is gestopt vóór het lezen of voor een antwoord dat is gegeven zonder het hele bestand te lezen (open eerst een gesprek). Verborgen voor Plus-accounts. Niet bewaard."
       ],
+      "Print layout": [
+        "Afdrukindeling"
+      ],
       "Rate": [
         "Beoordeel"
+      ],
+      "Ready": [
+        "Gereed"
       ],
       "Real balance": [
         "Werkelijk saldo"
@@ -12744,8 +13096,17 @@
       "Rendering": [
         "Renderen"
       ],
+      "Resize Debug View from the bottom right with the arrow keys": [
+        "Wijzig het formaat van de foutopsporingsweergave rechtsonder met de pijltjestoetsen"
+      ],
+      "Resize Debug View with the arrow keys": [
+        "Wijzig het formaat van de foutopsporingsweergave met de pijltjestoetsen"
+      ],
       "Resource limit notifications": [
         "Meldingen over resourcebeperkingen"
+      ],
+      "Row ${ number } · ${ group }": [
+        "Rij ${ number } · ${ group }"
       ],
       "Runs the compaction engine over the displayed branch and inserts a compaction boundary, without generating a reply. \"Force summarization\" always runs the LLM summary step even when cheaper strategies already free up enough space.": [
         "Voert de verdichtingsengine uit over de weergegeven tak en voegt een verdichtingsgrens in, zonder een antwoord te genereren. \"Samenvatting forceren\" voert altijd de LLM-samenvattingsstap uit, zelfs als goedkopere strategieën al voldoende ruimte vrijmaken."
@@ -12785,6 +13146,9 @@
       ],
       "Simulate server rejection": [
         "Serverweigering simuleren"
+      ],
+      "Skeletons: ${ skeletons }": [
+        "Skeletten: ${ skeletons }"
       ],
       "Smoothing (Spring-Mass)": [
         "Vloeiend maken (veer-massa)"
@@ -12870,11 +13234,23 @@
       "Unsynced spaces": [
         "Niet-gesynchroniseerde ruimtes"
       ],
+      "Up to ${ nearbyLimit }H": [
+        "Tot ${ nearbyLimit }H"
+      ],
       "Usage data": [
         "Gebruiksgegevens"
       ],
       "Use real balance": [
         "Echt saldo gebruiken"
+      ],
+      "Virtualization": [
+        "Virtualisatie"
+      ],
+      "Virtualized": [
+        "Gevirtualiseerd"
+      ],
+      "Visible": [
+        "Zichtbaar"
       ],
       "Weekly chat limit upsell": [
         "Upsell voor wekelijkse chatlimiet"
@@ -13143,12 +13519,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met uitgebreide toegang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met beperkte toegang"
       ],
       "${ n } calendar": [
         "${ n } agenda",
@@ -14151,6 +14521,9 @@
       "Edit billing address": [
         "Factuuradres bewerken"
       ],
+      "Expiry": [
+        "Vervaldatum"
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -14501,6 +14874,12 @@
       ],
       "Your organization name": [
         "Uw organisatienaam"
+      ],
+      "your-organization": [
+        "uw-organisatie"
+      ],
+      "yourdomain.com": [
+        "uwdomein.com"
       ],
       "ZIP code": [
         "Postcode"
@@ -15158,6 +15537,9 @@
       "Add credit/debit card": [
         "Krediet/debietkaart toevoegen"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Bestanden toevoegen uit ${ DRIVE_APP_NAME }"
+      ],
       "Add funds": [
         "Saldo toevoegen"
       ],
@@ -15197,6 +15579,9 @@
       "Computers": [
         "Computers"
       ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
       "Connect apps and devices": [
         "Apps en apparaten verbinden"
       ],
@@ -15215,11 +15600,17 @@
       "Create a new folder": [
         "Nieuwe map aanmaken"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
+      ],
       "Currency": [
         "Valuta"
       ],
       "Devices": [
         "Apparaten"
+      ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
       ],
       "Downgrade account": [
         "Account downgraden"
@@ -15323,6 +15714,9 @@
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
       ],
+      "Set up your email domain": [
+        "Stel uw e-maildomein in"
+      ],
       "Set up your organization": [
         "Stel uw organisatie in"
       ],
@@ -15347,8 +15741,17 @@
       "Special offer": [
         "Speciale aanbieding"
       ],
+      "Stop uploading?": [
+        "Uploaden stoppen?"
+      ],
       "Summary": [
         "Overzicht"
+      ],
+      "This file has a missing or invalid signature": [
+        "Dit bestand heeft een ontbrekende of ongeldige handtekening"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Deze map heeft een ontbrekende of ongeldige handtekening"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } inschakelen"
@@ -15391,6 +15794,9 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -252,6 +252,9 @@
       "Connect to video conferencing": [
         "Verbinding maken met videovergadering"
       ],
+      "Connect your domain": [
+        "Verbind uw domein"
+      ],
       "Contact group": [
         "Contactgroep"
       ],
@@ -317,6 +320,9 @@
       ],
       "Create new text file": [
         "Nieuw tekstbestand aanmaken"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
       ],
       "Customize": [
         "Personaliseer"
@@ -1265,6 +1271,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Gebruik ${ VPN_SHORT_APP_NAME } voor gegevensprivacy"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
+      ],
       "Use a different card": [
         "Gebruik een andere kaart"
       ],
@@ -1452,6 +1461,11 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
       ]
     },
     "Alert": {
@@ -2911,6 +2925,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Default display name vcard": {
@@ -2957,6 +2974,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureer dit eerst om uw organisatie te activeren en uw e-mailadres aan te passen."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Verbind uw CRM, website, printers en meer."
@@ -3095,6 +3115,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Uw gratis ${ MAIL_APP_NAME }-account wordt geleverd met beperkte opslagruimte, dus we importeren alleen uw meest recente Gmail-e-mails."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ]
     },
     "description": {
@@ -3336,6 +3359,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan geen verbinding maken met uw externe account"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
       ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } is bijgewerkt. Vernieuw de pagina."
@@ -3955,6 +3981,9 @@
       "Tab closed": [
         "Tab gesloten"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
+      ],
       "The address might be misspelled": [
         "Het adres is mogelijk verkeerd gespeld"
       ],
@@ -4065,6 +4094,9 @@
       ],
       "Upload failed": [
         "Opladen mislukt"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
       ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
@@ -5228,6 +5260,9 @@
       ],
       "${ storage } storage": [
         "${ storage } opslag"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om verlies van toegang te voorkomen. ${ learnMoreLink }"
@@ -6559,6 +6594,9 @@
       "Storage almost full": [
         "Opslagruimte bijna vol"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Dien een storting in via het volgende adres of scan de QR-code. Uw aanbetaling wordt na bevestiging weerspiegeld in uw account."
       ],
@@ -6675,6 +6713,9 @@
       ],
       "This month": [
         "Deze maand"
+      ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
       ],
       "This sign-in request is no longer pending": [
         "Dit verzoek tot inloggen is niet meer in behandeling."
@@ -6843,6 +6884,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Hoofdletters en kleine letters"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
       ],
       "Use this form to notify us of inappropriate, illegal,\nor otherwise malicious shared files. You are about to report:": [
         "Gebruik dit formulier om ons in te lichten over ongepaste, illegale of op een andere manier schadelijke bestanden. U staat op het punt om te melden:"
@@ -7018,6 +7062,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "U gebruikt meer opslag dan is inbegrepen in een ${ downgradedPlanName } abonnement. Wis of verwijder gegevens om te kunnen downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "U kunt geïmporteerde agenda's ook samenvoegen met bestaande ${ BRAND_NAME }-agenda's."
       ],
@@ -7080,6 +7127,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "U wordt mogelijk doorverwezen naar de website van uw bank."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
       ],
       "You need access": [
         "U heeft toegang nodig"
@@ -7151,6 +7201,9 @@
       ],
       "Your email address was exposed:": [
         "Uw emailadres werd blootgesteld:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
@@ -7248,6 +7301,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Uw abonnement wordt automatisch verlengd op ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Uw proefperiode eindigt over ${ timeRemaining }."
@@ -7599,6 +7655,9 @@
       "Disable this link on a specific date": [
         "Schakel deze koppeling uit op een specifieke datum"
       ],
+      "Domain name": [
+        "Domeinnaam"
+      ],
       "Don't ask again": [
         "Niet opnieuw vragen"
       ],
@@ -7908,6 +7967,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Searchable": [
         "Doorzoekbaar"
       ],
@@ -7985,6 +8047,9 @@
       ],
       "Strong password": [
         "Sterk wachtwoord"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ],
       "Subscription options": [
         "Abonnementsopties"
@@ -8798,12 +8863,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met uitgebreide toegang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met beperkte toegang"
       ],
       "${ n } calendar": [
         "${ n } agenda",
@@ -10469,6 +10528,9 @@
       "Edit billing address": [
         "Factuuradres bewerken"
       ],
+      "Expiry": [
+        "Vervaldatum"
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -10894,6 +10956,12 @@
       ],
       "Your organization name": [
         "Uw organisatienaam"
+      ],
+      "your-organization": [
+        "uw-organisatie"
+      ],
+      "yourdomain.com": [
+        "uwdomein.com"
       ],
       "ZIP code": [
         "Postcode"
@@ -12507,6 +12575,9 @@
       "Computers": [
         "Computers"
       ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
       "Confirmation required": [
         "Bevestiging vereist"
       ],
@@ -12551,6 +12622,9 @@
       ],
       "Create new group": [
         "Nieuwe groep aanmaken"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
       ],
       "Created by": [
         "Gemaakt door"
@@ -12653,6 +12727,9 @@
       ],
       "Disconnected from Gmail": [
         "Ontkoppeld van Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
       ],
       "Downgrade account": [
         "Account downgraden"
@@ -13110,6 +13187,9 @@
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
       ],
+      "Set up your email domain": [
+        "Stel uw e-maildomein in"
+      ],
       "Set up your organization": [
         "Stel uw organisatie in"
       ],
@@ -13397,6 +13477,9 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ],
       "Your welcome actions": [
         "Uw welkomstacties"

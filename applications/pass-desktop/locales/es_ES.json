@@ -736,6 +736,9 @@
       "Set extra password": [
         "Configurar la contraseña adicional"
       ],
+      "Set up offline access": [
+        "Configurar modo sin conexión"
+      ],
       "Setup 2FA": [
         "Configurar 2FA"
       ],
@@ -2355,6 +2358,9 @@
       "Item successfully unpinned": [
         "Se ha desanclado el elemento."
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Mantén el acceso a tus datos en ${ PASS_SHORT_APP_NAME } cuando estés sin conexión o cuando los servidores ${ BRAND_NAME } no estén disponibles."
+      ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "El atajo de teclado solo se puede usar mientras estás dentro de la aplicación de escritorio de ${ PASS_APP_NAME } y viendo un elemento de inicio de sesión"
       ],
@@ -3108,6 +3114,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ya puedes usar tu segunda contraseña para acceder a ${ PASS_SHORT_APP_NAME } en modo local"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Puedes activar el modo sin conexión en cualquier momento en los ajustes de ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "No puedes cambiar los buzones para este alias."
@@ -5618,6 +5627,9 @@
       ],
       "Set up 2FA for more security": [
         "Configura 2FA para más seguridad"
+      ],
+      "Set up offline access": [
+        "Configurar modo sin conexión"
       ],
       "Settings": [
         "Ajustes"

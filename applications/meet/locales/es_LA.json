@@ -585,6 +585,9 @@
       "More reactions": [
         "Más reacciones"
       ],
+      "Move": [
+        "Mover"
+      ],
       "Mute ${ participantName }": [
         "Silenciar a ${ participantName }"
       ],
@@ -629,9 +632,6 @@
       ],
       "Pause": [
         "Pausar"
-      ],
-      "Picture-in-picture while sharing": [
-        "Imagen-en-imagen mientras comparte"
       ],
       "Play ${ name }": [
         "Reproducir ${ name }"
@@ -1015,6 +1015,11 @@
         "Abrir en ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Permitir subtítulos en directo"
@@ -1081,9 +1086,6 @@
       ],
       "Participant host control options": [
         "Opciones de control del anfitrión participante"
-      ],
-      "Picture-in-picture while sharing": [
-        "Imagen-en-imagen mientras comparte"
       ],
       "Rotate camera": [
         "Rotar cámara"
@@ -3626,6 +3628,9 @@
       "Open the window you want to share, then try again.": [
         "Abra la ventana que desea compartir y vuelva a intentarlo."
       ],
+      "Optional": [
+        "Opcional"
+      ],
       "Other accounts": [
         "Otras cuentas"
       ],
@@ -4273,6 +4278,9 @@
       "Auto-detect": [
         "Autodetectar"
       ],
+      "Automatic picture-in-picture": [
+        "Imagen en imagen automático"
+      ],
       "Beach landscape background": [
         "Fondo de paisaje de playa"
       ],
@@ -4838,6 +4846,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Siempre"
+      ],
       "Audio was breaking up": [
         "El audio se entrecortaba"
       ],
@@ -4853,6 +4864,9 @@
       "I couldn't see the presentation": [
         "No podía ver la presentación"
       ],
+      "Never": [
+        "Nunca"
+      ],
       "Others couldn't hear me": [
         "No podían oírme"
       ],
@@ -4864,6 +4878,12 @@
       ],
       "Video quality was poor": [
         "La calidad de video era deficiente"
+      ],
+      "When I share my screen": [
+        "Cuando comparto mi pantalla"
+      ],
+      "When I switch tabs": [
+        "Cuando cambio pestañas"
       ]
     },
     "passwordless": {

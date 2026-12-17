@@ -113,6 +113,12 @@
       "Blurred office background applied": [
         "Arrière-plan de bureau flou appliqué"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Les salles annexes ferment dans moins de 10 secondes"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Les salles annexes ferment dans moins d'une minute"
+      ],
       "Connection lost. Reconnecting…": [
         "La connexion a été perdue. Reconnexion en cours…"
       ],
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "Arrière-plan personnel appliqué"
+      ],
+      "You’re back in the main room": [
+        "Vous êtes de retour dans la salle principale."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Vous êtes dans ${ roomLabel }."
       ]
     },
     "Action": {
@@ -246,6 +258,9 @@
       "Allow live captions": [
         "Autoriser les sous-titres en direct"
       ],
+      "Allow whiteboard": [
+        "Autoriser le tableau blanc"
+      ],
       "Anyone with the link can join immediately": [
         "Toute personne disposant du lien peut rejoindre immédiatement le groupe"
       ],
@@ -279,6 +294,9 @@
       "Blur background": [
         "Flouter l'arrière-plan"
       ],
+      "Breakout rooms": [
+        "Salles annexes"
+      ],
       "Cancel": [
         "Annuler"
       ],
@@ -299,6 +317,9 @@
       ],
       "Close": [
         "Fermer"
+      ],
+      "Close breakout rooms": [
+        "Fermer les salles annexes"
       ],
       "Close preview": [
         "Fermer l'aperçu"
@@ -383,6 +404,9 @@
       ],
       "Dismiss": [
         "Annuler"
+      ],
+      "Dismiss message from the host": [
+        "Fermer le message de l'hôte"
       ],
       "Dismiss new mentions": [
         "Ignorer les nouvelles mentions"
@@ -507,6 +531,9 @@
       "Join": [
         "Rejoindre"
       ],
+      "Join ${ roomLabel }": [
+        "Rejoindre ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Sons d’entrée et de sortie"
       ],
@@ -585,6 +612,12 @@
       "More reactions": [
         "Plus de réactions"
       ],
+      "Move": [
+        "Déplacer"
+      ],
+      "Move ${ participantName }": [
+        "Déplacer ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Couper le son de ${ participantName }"
       ],
@@ -609,6 +642,9 @@
       "Open ${ name }": [
         "Ouvrir ${ name }"
       ],
+      "Open breakout rooms": [
+        "Ouvrir les salles annexes"
+      ],
       "Open link": [
         "Ouvrir le lien"
       ],
@@ -629,9 +665,6 @@
       ],
       "Pause": [
         "Suspendre"
-      ],
-      "Picture-in-picture while sharing": [
-        "Picture-in-picture pendant le partage"
       ],
       "Play ${ name }": [
         "Lire ${ name }"
@@ -746,6 +779,9 @@
       "Return to dashboard": [
         "Revenir au tableau de bord"
       ],
+      "Return to main room": [
+        "Revenir à la salle principale"
+      ],
       "Room": [
         "Salle"
       ],
@@ -778,6 +814,9 @@
       ],
       "Send reply": [
         "Envoyer la réponse"
+      ],
+      "Send to all rooms": [
+        "Envoyer dans toutes les salles"
       ],
       "Set as album cover": [
         "Définir en tant que couverture d'album"
@@ -1015,9 +1054,17 @@
         "Ouvrir dans ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Autoriser les sous-titres en direct"
+      ],
+      "Allow whiteboard": [
+        "Autoriser le tableau blanc"
       ],
       "Audio settings": [
         "Paramètres audio"
@@ -1081,9 +1128,6 @@
       ],
       "Participant host control options": [
         "Options de contrôle de l'hôte pour les participants"
-      ],
-      "Picture-in-picture while sharing": [
-        "Picture-in-picture pendant le partage"
       ],
       "Rotate camera": [
         "Faire pivoter la caméra"
@@ -2191,6 +2235,15 @@
       "Bookmark password is not available": [
         "La mise en épingle d'un mot de passe n'est pas disponible."
       ],
+      "Breakout rooms are already open": [
+        "Les salles annexes sont déjà ouvertes"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Les salles annexes n'ont pas pu être fermées. Veuillez réessayer."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Les salles annexes n'ont pas pu être ouvertes. Nous vous invitons à réessayer."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "La caméra et le microphone ne se sont pas allumés. Essayez de les réactiver."
       ],
@@ -2317,8 +2370,14 @@
       "Enter a meeting name": [
         "Saisissez un nom pour la réunion."
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Saisissez un nombre compris entre 1 et ${ maxRooms }"
+      ],
       "Enter a time": [
         "Saisissez une horaire"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Saisissez un nombre entier de minutes ou laissez le champ vide."
       ],
       "Enter your username without the domain (@example.com)": [
         "Saisissez votre nom d'utilisateur sans le domaine (@example.com)"
@@ -2669,6 +2728,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "La réunion n'a pas pu être terminée. Vérifiez votre connexion et réessayez."
       ],
+      "The message could not be sent. Try again.": [
+        "Le message n'a pas pu être envoyé. Veuillez réessayer."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Le participant n'a pas pu être déplacé. Veuillez réessayer."
+      ],
       "The selected microphone is no longer available.": [
         "Le microphone sélectionné n'est plus disponible."
       ],
@@ -2723,6 +2788,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Cette réunion a besoin de la version de ${ MEET_APP_NAME }. Actualisez la page et réessayez. Si cela ne fonctionne pas, l'hôte doit mettre fin à la réunion et la redémarrer."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Ce message est trop long. Raccourcissez-le et réessayez."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Pour partager votre écran, autorisez le partage dans les paramètres de votre navigateur, puis revenez dans l'appel."
       ],
@@ -2734,6 +2802,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Pour utiliser le microphone, autorisez-le dans les paramètres de votre navigateur, puis revenez dans l'appel."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Il y a eu trop de tentatives. Patientez un moment et réessayez."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Vous envoyez trop de messages. Patientez un instant, puis réessayez."
       ],
       "Too many server errors, please try again later": [
         "Il y a eu trop d'erreurs du serveur. Veuillez réessayer plus tard."
@@ -3068,6 +3142,9 @@
       "${ participantName } left": [
         "${ participantName } est parti"
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } a rejoint ${ roomLabel }."
+      ],
       "${ participantName } started the whiteboard": [
         "${ participantName } a démarré le tableau blanc."
       ],
@@ -3196,6 +3273,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Avant de demander un nouveau code de vérification, nous vous recommandons de vérifier votre dossier indésirables/spam et de vous assurer que l'adresse ${ strong } est correcte."
+      ],
+      "Breakout rooms are closing": [
+        "Fermeture des salles annexes en cours"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Les salles annexes ferment dans ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Les salles annexes sont ouvertes"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "En poursuivant dans la réunion, vous reconnaissez et consentez à être enregistré(e)."
@@ -3359,6 +3445,9 @@
       "Everyone has been disconnected from the call.": [
         "Tout le monde a été déconnecté de l'appel."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tous les participants à la réunion peuvent utiliser le tableau blanc"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Ce qui se trouve sur le tableau blanc sera supprimé pour tout le monde dans la réunion."
       ],
@@ -3421,6 +3510,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Si vous avez perdu l'accès à votre application d'authentification, vous pouvez utiliser 1 des 16 codes de récupération de sauvegarde fournis lors de la configuration de l'authentification à deux facteurs. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "Dans une salle annexe"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Dans une salle annexe · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Dans Firefox, ouvrez ${ configPage } et réglez ${ preference } sur ${ value }."
@@ -3548,6 +3643,9 @@
       "Message from ${ participantName }": [
         "Message de ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Message envoyé dans toutes les salles"
+      ],
       "microphone": [
         "Microphone"
       ],
@@ -3559,6 +3657,9 @@
       ],
       "More options": [
         "Plus d'options"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Déplacement vers ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Couper le microphone"
@@ -3586,6 +3687,9 @@
       ],
       "No microphone detected": [
         "Aucun microphone détecté"
+      ],
+      "No one can use the whiteboard": [
+        "Personne ne peut utiliser le tableau blanc"
       ],
       "No publications": [
         "Aucune publication"
@@ -3626,6 +3730,9 @@
       "Open the window you want to share, then try again.": [
         "Ouvrez la fenêtre que vous souhaitez partager, puis réessayez."
       ],
+      "Optional": [
+        "Facultatif"
+      ],
       "Other accounts": [
         "Autres comptes"
       ],
@@ -3646,6 +3753,9 @@
       ],
       "Participant counts don’t match": [
         "Le nombre de participants ne correspond pas."
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Les participants sont répartis équitablement entre les salles."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Les participants peuvent activer le sous-titrage en direct. Vous pouvez l'activer vous-même dans les paramètres d'affichage."
@@ -3773,6 +3883,9 @@
       "Restore": [
         "Restauration"
       ],
+      "Returning to the main room…": [
+        "Retour à la salle principale…"
+      ],
       "Room deleted": [
         "La salle a été supprimée"
       ],
@@ -3892,6 +4005,9 @@
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'hôte n'est pas présent dans la réunion pour le moment. Le nombre de participants s'affichera à nouveau correctement dès que l'hôte se joindra à la réunion."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "L'hôte a désactivé le tableau blanc pour cette réunion"
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "La réunion se terminera pour tous les participants, et le tableau blanc sera supprimé."
@@ -4139,6 +4255,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Votre numéro de téléphone ne sera utilisé que pour cette vérification."
       ],
+      "You’re here": [
+        "Vous êtes ici"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Vous êtes dans ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Vous êtes la dernière personne présente dans cette réunion. Lorsque vous la quitterez, le tableau blanc sera supprimé."
       ],
@@ -4255,8 +4377,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Autoriser les participants à revenir dans la salle principale"
+      ],
       "Anyone with the link can join": [
         "Toute personne disposant du lien peut rejoindre"
+      ],
+      "Assignment": [
+        "Répartition"
       ],
       "Attach screenshot(s)": [
         "Joindre une ou plusieurs captures d’écran"
@@ -4273,6 +4401,12 @@
       "Auto-detect": [
         "Détection automatique"
       ],
+      "Automatic": [
+        "Automatique"
+      ],
+      "Automatic picture-in-picture": [
+        "Incrustation d'image automatique"
+      ],
       "Beach landscape background": [
         "Arrière-plan de paysage balnéaire"
       ],
@@ -4281,6 +4415,9 @@
       ],
       "Blurred office background": [
         "Arrière-plan de bureau flou"
+      ],
+      "Breakout room": [
+        "Salle annexe"
       ],
       "Browser": [
         "Navigateur"
@@ -4426,8 +4563,14 @@
       "Live captions": [
         "Sous-titres en temps réel"
       ],
+      "Main room": [
+        "Salle principale"
+      ],
       "Manage recordings": [
         "Gérer les enregistrements"
+      ],
+      "Manual": [
+        "Manuel"
       ],
       "Meeting ID": [
         "Identifiant de la réunion"
@@ -4440,6 +4583,9 @@
       ],
       "Message": [
         "Message"
+      ],
+      "Message to all rooms": [
+        "Message à toutes les salles"
       ],
       "Microphone Active": [
         "Microphone actif"
@@ -4458,6 +4604,9 @@
       ],
       "Name": [
         "Nom"
+      ],
+      "Number of rooms": [
+        "Nombre de pièces"
       ],
       "Operating system": [
         "Système d'exploitation"
@@ -4501,6 +4650,12 @@
       "Reveal password": [
         "Afficher le mot de passe"
       ],
+      "Room ${ roomNumber }": [
+        "Salle ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nom de la salle ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Enregistrer mon nom sur cet appareil"
       ],
@@ -4536,6 +4691,9 @@
       ],
       "System information": [
         "Informations système"
+      ],
+      "Timer in minutes": [
+        "Minuteur en minutes"
       ],
       "Track SID": [
         "Suivre le SID"
@@ -4838,6 +4996,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Toujours"
+      ],
       "Audio was breaking up": [
         "L'audio était haché"
       ],
@@ -4853,6 +5014,9 @@
       "I couldn't see the presentation": [
         "Je n'ai pas pu voir la présentation"
       ],
+      "Never": [
+        "Jamais"
+      ],
       "Others couldn't hear me": [
         "Les autres ne m'entendaient pas"
       ],
@@ -4864,6 +5028,12 @@
       ],
       "Video quality was poor": [
         "La qualité vidéo était médiocre."
+      ],
+      "When I share my screen": [
+        "Lorsque je partage mon écran"
+      ],
+      "When I switch tabs": [
+        "Quand je change d'onglet"
       ]
     },
     "passwordless": {
@@ -5187,6 +5357,9 @@
       "Blur and personal": [
         "Flou et personnel"
       ],
+      "Breakout rooms": [
+        "Salles annexes"
+      ],
       "Browser not supported": [
         "Le navigateur n'est pas pris en charge."
       ],
@@ -5325,6 +5498,9 @@
       ],
       "Meeting locked": [
         "La réunion a été verrouillée"
+      ],
+      "Message from the host": [
+        "Message de l'hôte"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"

@@ -406,6 +406,9 @@
       "Create new password": [
         "Criar uma palavra-passe"
       ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
       "Custom": [
         "Personalizar"
       ],
@@ -1055,7 +1058,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next conversation": [
         "Conversa seguinte"
@@ -1709,6 +1712,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Use o ${ VPN_SHORT_APP_NAME } para privacidade de dados"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Utilizar um cartão diferente"
       ],
@@ -1991,6 +1997,11 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Alert": {
@@ -4222,9 +4233,6 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Para acesso ilimitado ao assistente de escrita e muito mais, atualize para o ${ BRAND_NAME } Duo."
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Para ter acesso ilimitado ao assistente de escrita e muito mais, atualize para o ${ LUMO_SHORT_APP_NAME }."
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Seja notificado se a sua palavra-passe ou outros dados tiverem sido divulgados por um serviço de terceiros."
       ],
@@ -4248,6 +4256,9 @@
       ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "A unir contactos... Pode levar alguns minutos. Quando o processo terminar, poderá fechar este diálogo."
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Mova as mensagens para a categoria correta para melhorar a categorização."
       ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
         "Os novos e-mails de ${ senderEmailAddress } e ${ otherSendersCount } outro não serão entregues e serão permanentemente eliminados.",
@@ -4337,6 +4348,9 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Para utilizar ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, peça acesso ao seu administrador."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Para utilizar o assistente de escrita e muito mais, atualize para o ${ LUMO_SHORT_APP_NAME }."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Ative a proteção contra os rastreadores de e-mail para evitar que anunciantes e outros rastreiem a sua localização e atividade online."
@@ -4901,8 +4915,8 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Não foi possível guardar o anexo em ${ DRIVE_APP_NAME }. Tente novamente."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Não foi possível guardar no ${ DRIVE_APP_NAME }"
       ],
       "Creating folders in non-folders is not allowed": [
         "Não é permitido criar pastas dentro de elementos que não sejam pastas"
@@ -5383,6 +5397,9 @@
       "That action can't be performed on emails in this folder": [
         "Essa ação não pode ser realizada em e-mails nesta pasta"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
+      ],
       "The amount due has changed. Please try again.": [
         "O montante devido foi alterado. Tente novamente."
       ],
@@ -5440,6 +5457,9 @@
       ],
       "This action cannot be performed": [
         "Esta acção não pode ser realizada."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Este anexo não pode ser guardado no ${ DRIVE_APP_NAME }."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Este campo excede o máximo de ${ maximumLength } caracteres."
@@ -5528,8 +5548,14 @@
       "Verification keys are not available": [
         "As chaves de verificação não estão disponíveis"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Não foi possível obter o anexo a partir do ${ MAIL_APP_NAME }."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Nós não conseguimos enviar um código de verificação utilizando este método."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Nós encontrámos um obstáculo ao encriptar o seu ficheiro."
       ],
       "Wrong billing address": [
         "Endereço de faturação incorreto"
@@ -5979,27 +6005,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -6405,6 +6431,9 @@
       ],
       "Hardware not compatible": [
         "O equipamento não é compatível."
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ajude a moldar o ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "A palavra-passe termina com"
@@ -9159,6 +9188,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Esta mensagem vai expirar amanhã às ${ value }"
       ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
+      ],
       "This only needs to be done once.": [
         "Isto só precisa de ser feito uma vez."
       ],
@@ -10503,6 +10535,9 @@
       "Document ID": [
         "Id. do Documento"
       ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
       "Don't ask again": [
         "Não perguntar novamente"
       ],
@@ -11088,6 +11123,9 @@
       "Strong password": [
         "Palavra-passe segura"
       ],
+      "Subdomain name": [
+        "Nome do subdomínio"
+      ],
       "Subject:": [
         "Assunto:"
       ],
@@ -11586,7 +11624,7 @@
         "O que é isto?"
       ],
       "You need to activate your calendar keys to add this event": [
-        "Tem de ativar as chaves do calendário para adicionar este evento."
+        "Tem de ativar as chaves do calendário para adicionar este evento.75\n"
       ],
       "You need to activate your calendar keys to answer this invitation": [
         "Tem de ativar as chaves do calendário para responder ao convite."
@@ -12641,6 +12679,9 @@
       ]
     },
     "new_plans: info": {
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
+      ],
       "1 TB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
         "1 TB de armazenamento em nuvem que lhe permite armazenar, sincronizar e partilhar ficheiros facilmente. Protegido por encriptação de ponta a ponta."
       ],
@@ -13330,6 +13371,9 @@
       ],
       "Get notified if your password is compromised.": [
         "Seja notificado se a sua palavra-passe estiver comprometida."
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Como planeia utilizar o ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Eu já não quero utilizar Big Tech"
@@ -14346,6 +14390,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "yourdomain.com": [
+        "oseudomínio.com"
       ],
       "ZIP code": [
         "Código postal"
@@ -16069,6 +16116,9 @@
       "Email address copied to clipboard": [
         "Endereço copiado para a área de transferência"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Ficheiro guardado com segurança no ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "Impressão digital copiada para a área de transferência"
       ],
@@ -16519,7 +16569,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Attachments": [
         "Anexos"
@@ -16595,6 +16645,9 @@
       ],
       "Confirm recipient address?": [
         "Confirmar endereço do destinatário?"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
       ],
       "Connect a Gmail address": [
         "Ligar um endereço do Gmail"
@@ -16732,6 +16785,9 @@
       ],
       "Distraction-free emailing": [
         "E-mails sem distrações"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
       ],
       "Don't give spam a chance": [
         "Não dê oportunidade ao spam"
@@ -16951,6 +17007,9 @@
       ],
       "Make a secure connection your default": [
         "Escolha uma ligação segura como opção predeterminada"
+      ],
+      "Make Categories work better for you": [
+        "Faça com que \"Categorias\" funcione melhor para si"
       ],
       "Make your inbox your own": [
         "Ajuste a sua caixa de entrada ao seu gosto"
@@ -17312,6 +17371,9 @@
       "Set up email forwarding": [
         "Configurar o encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
       "Set up your family account": [
         "Configure a sua conta familiar"
       ],
@@ -17553,6 +17615,9 @@
       ],
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
+      ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
       ]
     },
     "Title header for keys table": {
@@ -17594,7 +17659,7 @@
         "Alterne automaticamente entre os seus temas preferidos para o dia e para a noite, em sincronia com os modos diurno e noturno do seu sistema."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"

@@ -42,6 +42,9 @@
       "Active sessions": [
         "Aktiva sessioner"
       ],
+      "Admin permissions": [
+        "Administratörsbehörigheter"
+      ],
       "Advanced account protection": [
         "Avancerat kontoskydd"
       ],
@@ -118,7 +121,7 @@
         "Nedgradera till Free"
       ],
       "Download apps": [
-        "Ladda ner appar"
+        "Ladda ned appar"
       ],
       "Download recovery file": [
         "Ladda ner återställningsfil"
@@ -315,6 +318,9 @@
       ],
       "About ${ name }": [
         "Om ${ name }"
+      ],
+      "Actions": [
+        "Åtgärder"
       ],
       "activate": [
         "aktivera"
@@ -547,6 +553,9 @@
       "Connect to video conferencing": [
         "Anslut till videokonferens"
       ],
+      "Connect your domain": [
+        "Anslut din domän"
+      ],
       "Connected": [
         "Ansluten"
       ],
@@ -604,6 +613,9 @@
       "Create folder": [
         "Skapa mapp"
       ],
+      "Create gateway": [
+        "Skapa gateway"
+      ],
       "Create Gateway": [
         "Skapa gateway"
       ],
@@ -615,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Skapa återställningsfras"
+      ],
+      "Create subdomain": [
+        "Skapa underdomän"
       ],
       "Create users": [
         "Skapa användare"
@@ -743,19 +758,19 @@
         "Ladda ner"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appen"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download CSV sample": [
         "Ladda ner CSV-exempel"
       ],
       "Download latest": [
-        "Ladda ner senaste"
+        "Ladda ned senaste"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Download our CSV template": [
-        "Ladda ner vår CSV-mall"
+        "Ladda ned vår CSV-mall"
       ],
       "Download recovery file": [
         "Ladda ner återställningsfil"
@@ -764,7 +779,10 @@
         "Ladda ned återställningskit"
       ],
       "Download updated file": [
-        "Ladda ner uppdaterad fil"
+        "Ladda ned uppdaterad fil"
+      ],
+      "Duplicate": [
+        "Duplicera"
       ],
       "Edit": [
         "Redigera"
@@ -1301,7 +1319,7 @@
         "Granska"
       ],
       "Review & create": [
-        "Granska & skapa"
+        "Granska och skapa"
       ],
       "Review changes": [
         "Granska ändringar"
@@ -1336,6 +1354,9 @@
       "Save and verify": [
         "Spara och verifiera"
       ],
+      "Save changes": [
+        "Spara ändringar"
+      ],
       "Save SAML configuration": [
         "Spara SAML-konfiguration"
       ],
@@ -1351,6 +1372,9 @@
       "Search settings": [
         "Sök inställningar"
       ],
+      "Search users": [
+        "Sök användare"
+      ],
       "Secure account": [
         "Säkra konto"
       ],
@@ -1365,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Välj ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Markera alla"
       ],
       "Select billing cycle ${ billingText }": [
         "Välj faktureringsperiod ${ billingText }"
@@ -1425,6 +1452,9 @@
       ],
       "Set up a custom domain": [
         "Ställ in en anpassad domän"
+      ],
+      "Set up a domain": [
+        "Ställ in en domän"
       ],
       "Set up account recovery": [
         "Ställ in kontoåterställning"
@@ -1491,6 +1521,9 @@
       ],
       "Signing in": [
         "Loggar in"
+      ],
+      "Skip": [
+        "Hoppa över"
       ],
       "Skip to main content": [
         "Hoppa över till huvudinnehåll"
@@ -1644,6 +1677,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Använd ${ VPN_SHORT_APP_NAME } för dataintegritet"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Använd en underdomän för ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Använd ett annat kort"
@@ -2000,6 +2036,11 @@
         "admin"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 nya administratörsroller"
@@ -2198,14 +2239,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium lösenordshanterare"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spara med Black Friday-erbjudanden på ett snabbt schweiziskt VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Välj ditt Black Friday-erbjudande"
       ]
     },
     "bf2023: info": {
@@ -3870,8 +3903,17 @@
       "Delete domain?": [
         "Ta bort domän?"
       ],
+      "Delete subdomain?": [
+        "Ta bort underdomän?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Det kan ta ett tag innan du kan göra anspråk på denna underdomän igen."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Observera att om du tar bort denna domän ${ domainName }, kommer alla adresser som är associerade med den att inaktiveras."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Observera att om du tar bort denna underdomän, ${ domainName }, kommer alla adresser som associeras med den att inaktiveras."
       ]
     },
     "Delete group prompt": {
@@ -3930,13 +3972,16 @@
         "För över dina filer och mappar från en annan leverantör."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
-        "Flytta teamets e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med hjälp av migreringsassistenten."
+        "Ta med ditt teams e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med migreringsassistenten."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Bygg förtroende och varumärkesigenkänning med professionella e-postadresser på din egen domän."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
       ],
       "Connect your ${ BRAND_NAME } Account to another service.": [
         "Anslut ditt ${ BRAND_NAME } konto till en annan tjänst."
@@ -4145,6 +4190,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
       ]
     },
     "description": {
@@ -4220,6 +4268,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS hanteras av ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Verifierad"
       ]
@@ -4338,19 +4389,19 @@
         "Stationär dator"
       ],
       "Download for Linux": [
-        "Ladda ner för Linux"
+        "Ladda ned för Linux"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ],
       "Download on the Apple App Store": [
-        "Ladda ner på Apple App Store"
+        "Ladda ned på Apple App Store"
       ],
       "Download on the Google Play Store": [
-        "Ladda ner på Google Play Butik"
+        "Ladda ned på Google Play Butik"
       ],
       "Fire TV": [
         "Fire TV"
@@ -5069,6 +5120,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan inte ansluta till ditt externa konto"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Underdomäner för ${ BRAND_NAME } är inte tillgängliga just nu. Försök igen senare eller anslut en domän du äger."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kan också kontrollera vår ${ statusPageLink }"
       ],
@@ -5514,6 +5568,12 @@
       "Tab closed": [
         "Flik stängd"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Den underdomänen är tagen. Välj en annan."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Administratörens godkännande löpte ut innan det nya lösenordet ställdes in"
+      ],
       "The amount due has changed. Please try again.": [
         "Det förfallna beloppet har ändrats. Försök igen."
       ],
@@ -5645,6 +5705,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Använd en e-post på en domän konfigurerad för SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Använd gemener, siffror och bindestreck."
       ],
       "Username must begin with a letter or digit": [
         "Användarnamn måste börja med en bokstav eller siffra"
@@ -6673,8 +6736,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Åtgärder"
+      ],
       "App": [
         "App"
+      ],
+      "Assigned to": [
+        "Tilldelad till"
       ],
       "Best deal": [
         "Bästa erbjudandet"
@@ -6724,8 +6793,14 @@
       "Password ends with": [
         "Lösenord slutar med"
       ],
+      "Permissions": [
+        "Behörigheter"
+      ],
       "Protection": [
         "Skydd"
+      ],
+      "Role": [
+        "Roll"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Spara stort med de bästa ${ VPN_APP_NAME }-erbjudanden"
@@ -7085,7 +7160,7 @@
         "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner den från Yahoo i tre enkla steg:"
       ],
       "To import contacts to ${ BRAND_NAME }, you need a ${ knowledgeBaseLink }. Download this before you start the import process.": [
-        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner detta innan du startar importprocessen."
+        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ned detta innan du startar importprocessen."
       ],
       "To import emails to ${ BRAND_NAME }, you need an ${ appPasswordLink } from Yahoo. Get it by following these steps:": [
         "För att importera e-post till ${ BRAND_NAME } behöver du en ${ appPasswordLink } från Yahoo. Skaffa den genom att följa dessa steg:"
@@ -7170,6 +7245,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } behöver din tillåtelse för att ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Åtkomst till ${ areas } sida",
+        "Åtkomst till ${ areas } sidor"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ BRAND_NAME }s företagspaket ger ditt team alla samarbetsverktyg de behöver för att vara produktiva och organiserade i sitt arbete, samtidigt som det skyddar ert företag."
       ],
@@ -7201,6 +7280,14 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } sammanslagen kalender",
         "${ calendarsToBeMergedCount } sammanslagna kalendrar"
+      ],
+      "${ changes } permission": [
+        "${ changes } behörighet",
+        "${ changes } behörigheter"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } behörighet",
+        "${ changes }/${ total } behörigheter"
       ],
       "${ count } group": [
         "${ count } grupp",
@@ -7240,6 +7327,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: lågupplöst förhandsgranskning"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupp vald",
+        "${ groupCount } grupper valda"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } och ${ userPart } valda",
+        "${ groupPart } och ${ userPart } valda"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } av dina familjemedlemmar använder tvåfaktorsautentisering.",
@@ -7405,6 +7500,9 @@
       "${ storage } storage": [
         "${ storage } lagringsutrymme"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } är din. Använd den för att skapa teamadresser. Du kan ansluta din egen domän senare, när du är redo."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } kvar av din provperiod. ${ addPaymentMethodLink } för att undvika att förlora åtkomst. ${ learnMoreLink }"
       ],
@@ -7414,6 +7512,10 @@
       "${ total } user found": [
         "${ total } användare hittades",
         "${ total } användare hittades"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } användare vald",
+        "${ userCount } användare valda"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } döljer din trafik. ${ PASS_SHORT_APP_NAME } döljer din identitet\n— obegränsade **hide-my-email-alias** och **varningar om dark web** om dina uppgifter någonsin läcker."
@@ -7642,6 +7744,9 @@
       "All users": [
         "Alla användare"
       ],
+      "All users selected": [
+        "Alla användare valda"
+      ],
       "All your changes will be lost.": [
         "Alla dina ändringar kommer att gå förlorade."
       ],
@@ -7688,6 +7793,9 @@
       "Amount below minimum (${ amount }).": [
         "Belopp under minimum (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "En administratörsroll är en grupp med administratörsbehörigheter som du kan tilldela till medlemmarna i din organisation."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "En administratör nekade din lösenordsåterställning. Kontakta din administratör om problemet fortsätter."
       ],
@@ -7705,6 +7813,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Är du säker på att du vill avbryta redigeringen av gruppen?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Är du säker på att du vill ta bort rollen ${ roleName }?"
       ],
       "Are you sure you want to discard your changes?": [
         "Är du säker på att du vill ignorera dina ändringar?"
@@ -7732,6 +7843,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Be din organisationsadministratör att ställa in gateways."
+      ],
+      "Assigned directly": [
+        "Tilldelad direkt"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Minst ${ BETTER_PASSWORD_LENGTH } tecken"
@@ -7900,6 +8014,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Konfigurera SAML-autentisering för din organisation genom en identitetsleverantör så som Okta, Microsoft Azure eller Google Identity Platform. Detta kommer att aktivera SAML för hela organisationen."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Anslut en anpassad domän eller använd en underdomän för ${ BRAND_NAME } för att lägga till användare"
+      ],
+      "Connect a custom domain to add users": [
+        "Anslut en anpassad domän för att lägga till användare"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Anslut en domän eller gör anspråk på en underdomän för ${ BRAND_NAME } för att lägga till användare."
+      ],
+      "Connect a domain to add users.": [
+        "Anslut en domän för att lägga till användare."
       ],
       "Connection data will be available in around 1 hour.": [
         "Anslutningsdata kommer vara tillgänglig om cirka 1 timme."
@@ -8124,25 +8250,25 @@
         "Nedgradera"
       ],
       "Download ${ mobileConfigArtifact } and open it on each Mac to install the profile, then approve it in System Settings.": [
-        "Ladda ner ${ mobileConfigArtifact } och öppna den på varje Mac för att installera profilen. Godkänn den sedan i systeminställningarna."
+        "Ladda ned ${ mobileConfigArtifact } och öppna den på varje Mac för att installera profilen. Godkänn den sedan i systeminställningarna."
       ],
       "Download ${ powershellArtifact } and run on each device as the system user to automatically place the device profile.": [
-        "Ladda ner ${ powershellArtifact } och kör den på varje enhet som systemanvändare för att automatiskt placera enhetsprofilen."
+        "Ladda ned ${ powershellArtifact } och kör den på varje enhet som systemanvändare för att automatiskt placera enhetsprofilen."
       ],
       "Download ${ removeScriptLink } and run it on each device as the system user to delete the profile automatically.": [
-        "Ladda ner ${ removeScriptLink } och kör det på varje enhet som systemanvändare för att ta bort profilen automatiskt."
+        "Ladda ned ${ removeScriptLink } och kör det på varje enhet som systemanvändare för att ta bort profilen automatiskt."
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Ladda ner ${ VPN_APP_NAME }"
+        "Ladda ned ${ VPN_APP_NAME }"
       ],
       "Download current logs": [
-        "Ladda ner nuvarande loggar"
+        "Ladda ned nuvarande loggar"
       ],
       "Download our CSV template, fill in the user details, and then upload your completed CSV file to create accounts for these users.": [
         "Ladda ner vår CSV-mall, fyll i användaruppgifterna och ladda sedan upp din färdiga CSV-fil för att skapa konton för dessa användare."
       ],
       "Download the app and import existing codes.": [
-        "Ladda ner appen och importera befintliga koder."
+        "Ladda ned appen och importera befintliga koder."
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
@@ -8251,6 +8377,9 @@
       ],
       "Enter a time-based one-time password from an app": [
         "Ange ett tidsbaserat engångslösenord från en app"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Ange ett giltigt gatewaynamn för att fortsätta"
       ],
       "Enter code": [
         "Ange kod"
@@ -8379,7 +8508,7 @@
         "Gateways"
       ],
       "Generate the device profile and download a configuration file.": [
-        "Generera enhetsprofilen och ladda ner en konfigurationsfil."
+        "Generera enhetsprofilen och ladda ned en konfigurationsfil."
       ],
       "Generating a new recovery phrase will deactivate your current recovery phrase.": [
         "Att generera en ny återställningsfras kommer inaktivera din nuvarande återställningsfras."
@@ -8439,7 +8568,7 @@
         "Hur din nödkontakt ändra ditt lösenord åt dig:"
       ],
       "Identity provider’s public key to sign authentication assertions. There should be a place to download or copy the certificate hash from the identity provider. Just paste the certificate hash in the text area field.": [
-        "Identitetsleverantörens offentliga nyckel för signering av autentiseringspåståenden. Det borde finnas en plats att ladda ner eller kopiera certifikathashet från identitetsleverantören. Klistra in certifikathashet i textrutan."
+        "Identitetsleverantörens offentliga nyckel för signering av autentiseringspåståenden. Det borde finnas en plats att ladda ner eller kopiera certifikathashet från identitetsleverantören. Klistra bara in certifikathashet i textrutan."
       ],
       "If another administrator changed this password, you will need to ask them for the new Organization Password.": [
         "Om en annan administratör har ändrat detta lösenord måste du be dem om det nya organisationslösenordet."
@@ -8497,6 +8626,9 @@
       ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Om du nyligen återställde ditt lösenord kan du använda ${ recoveryMethodLink } för att låsa upp dina data. Om detta beror på en gammal lösenordsåterställning kan du stoppa meddelandet från att visas igen."
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Om ditt konto hanteras av en organisation, kontakta din administratör för att återställa ditt lösenord."
       ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Om din organisation har offentliga personer, hanterar känsliga data eller kan vara måltavla för cyberattacker, rekommenderas du starkt att aktivera ${ PROTON_SENTINEL_NAME } för alla i din organisation."
@@ -8695,6 +8827,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Stora e-posttjänster kan avvisa eller filtrera din e-post till skräppost om SPF/DKIM/DMARC saknas eller inte är korrekt inställda."
       ],
+      "Make a change to continue": [
+        "Gör en förändring för att fortsätta"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Säkerställ att du ${ addARecoveryMethod } så du kan komma åt ditt konto ifall du glömmer ditt lösenord."
       ],
@@ -8809,6 +8944,9 @@
       "No results found": [
         "Inga resultat hittades"
       ],
+      "No servers selected": [
+        "Inga servrar valda"
+      ],
       "No service accounts match your search.": [
         "Inga tjänstekonton motsvarar din sökning."
       ],
@@ -8820,6 +8958,9 @@
       ],
       "No spaces": [
         "Inga mellanslag"
+      ],
+      "No users or groups selected": [
+        "Inga användare eller grupper valda"
       ],
       "None selected": [
         "Inget valt"
@@ -8961,6 +9102,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Uppmanar dig regelbundet att verifiera ditt lösenord för ${ BRAND_NAME } för att säkerställa att du inte glömmer det. Du kommer att bli tillfrågad mer sällan med tiden."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Välj åtminstone en dedikerad server för att fortsätta"
+      ],
       "Please add a password for the user on row": [
         "Lägg till ett lösenord för användaren på raden",
         "Lägg till lösenord för användarna på raderna"
@@ -9017,6 +9161,9 @@
       "Podcast": [
         "Podcast"
       ],
+      "Predefined roles can't be deleted": [
+        "Fördefinierade roller kan inte tas bort"
+      ],
       "Preference saved": [
         "Preferens sparad"
       ],
@@ -9066,7 +9213,7 @@
         "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
       ],
       "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
-        "Läs om var och hur du uppdaterar DNS för ${ providerName } ${ guideLink }."
+        "Läs om var och hur du uppdaterar din DNS hos ${ providerName } ${ guideLink }."
       ],
       "Read about where and how to update your DNS ${ guideLink }.": [
         "Läs om var och hur du uppdaterar din DNS ${ guideLink }."
@@ -9118,6 +9265,12 @@
       ],
       "Registering your subscription…": [
         "Registrerar din prenumeration…"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Ta bort några servrar från länderna som är över sina gränser"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Ta bort några servrar för att stanna inom de servrar du har tillgängliga"
       ],
       "Request a phone call": [
         "Begär ett telefonsamtal"
@@ -9172,6 +9325,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Välj en grupp för att visa dess medlemmar och inställningar."
+      ],
+      "Select at least one user or group to continue": [
+        "Välj åtminstone en användare eller grupp för att fortsätta"
       ],
       "Select one or multiple user affiliations": [
         "Välj en eller flera användartillhörigheter"
@@ -9299,6 +9455,9 @@
       ],
       "Storage used by this user": [
         "Lagringsutrymme som används av denna användare"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomäner kan inte ändras efter att de har skapats."
       ],
       "Submit": [
         "Skicka"
@@ -9479,11 +9638,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Detta meddelande når inte supportteamet, om du har ett problem med vår tjänst eller behöver ytterligare åtgärder från vår sida ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Detta namn kan inte ändras sen."
+      ],
       "This page will continue to the next step.": [
         "Denna sida kommer att fortsätta till nästa steg."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Detta lösenord används för att logga in på ditt ${ BRAND_NAME }-konto"
+      ],
+      "This role can't be edited": [
+        "Denna roll kan inte redigeras"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Denna tjänst är inte tillgänglig för användare som loggar in med enkel inloggning."
@@ -9580,6 +9745,9 @@
       ],
       "To create your first user group, go to": [
         "För att skapa din första användare grupp, gå till"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "För att skapa din första användargrupp, gå till ${ groupsLink }."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "För att dekryptera och visa dina låsta data efter en lösenordsåterställning, välj en återställningsmetod."
@@ -9755,6 +9923,9 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Använd en befintlig e-post eller skapa en gratis ${ protonDomain }-adress."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Använd endast bokstäver, siffror och bindestreck."
+      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Använd den bästa servern enligt nuvarande belastning och position: ${ formattedBestServerName }"
       ],
@@ -9810,7 +9981,7 @@
         "Visa VPN-sessionsdetaljer för din organisation."
       ],
       "View, download, and manage your invoices.": [
-        "Visa, ladda ner och hantera dina fakturor."
+        "Visa, ladda ned och hantera dina fakturor."
       ],
       "Visa Secure logo": [
         "Logga för Visa Secure"
@@ -9915,7 +10086,7 @@
         "Vi skickar en återställningskod till ${ boldValue }."
       ],
       "When enabled, members cannot opt out of password check-ins in their own settings.": [
-        "När detta är aktiverat kan medlemmar inte välja bort lösenordsbaserad inloggning i sina egna inställningar."
+        "När detta är aktiverat kan medlemmar inte välja bort lösenordsincheckningar i sina egna inställningar."
       ],
       "When enabling SAML for ${ appName } in your identity provider, you might be prompted to use the callback (ACS) URL and issuer ID. Just copy-paste the data below into your identity provider fields.": [
         "Vid aktivering av SAML för ${ appName } hos din identitetsleverantör så kan du bli ombedd att använda callback (ACS) URL och utfärdar-ID. Kopiera och klistra in värdena nedan i fälten hos din identitetsleverantör."
@@ -9958,6 +10129,10 @@
       ],
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Med ${ AUTHENTICATOR_APP_NAME } kan du:"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Med ${ groupUserCount } användare tilldelad till rollen via en grupp",
+        "Med ${ groupUserCount } användare tilldelade till rollen via en grupp"
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Med ett ${ boldProfessionalPlan }-paket kan du köpa ${ boldDedicatedServers } för din organisation och ställa in ${ boldGateways } för att kontrollera vilka användare som kan komma åt dem."
@@ -10025,6 +10200,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du använder mer lagringsutrymme än vad som är inkluderat i ett ${ downgradedPlanName }-paket. Ta bort data för att nedgradera."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan lägga till en domän eller underdomän senare under Inställningar."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Du kan också slå samman importerade kalendrar med befintliga ${ BRAND_NAME }-kalendrar."
@@ -10145,6 +10323,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Du måste aktivera din organisations privat nyckel med organisationens backup-nyckels lösenord som tillhandahållits dig av organisationens administratör."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du måste kontrollera domänens DNS-inställningar för att verifiera ägarskapet."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Du måste ha ett kreditkort eller ett bankkonto kopplat till ditt PayPal-konto för att kunna lägga till det som en betalningsmetod."
       ],
@@ -10243,11 +10424,17 @@
       "Your account was successfully updated with this promotion": [
         "Ditt konto har uppdaterats med denna kampanj"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Din administratörs godkännande löpte ut innan du ställde in ett nytt lösenord. Börja om och be din administratör att godkänna din lösenordsåterställning igen."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Din enhetsprofil för Always-on VPN är redo att distribueras."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Din data är redo att importeras från ${ importedEmailAddressStrong } till ditt ${ BRAND_NAME }-konto."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Dina e-postadresser kommer att sluta på @yoursubdomain.${ apex }. Ange ett unikt namn för din organisation nedan."
       ],
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
@@ -10339,6 +10526,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Din prenumeration kommer förnyas automatiskt den ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ditt teams e-postadresser kommer att sluta på:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Din provperiod slutar om ${ timeRemaining }."
@@ -10631,6 +10821,9 @@
       "Advanced": [
         "Avancerat"
       ],
+      "All users": [
+        "Alla användare"
+      ],
       "Allow": [
         "Tillåt"
       ],
@@ -10675,6 +10868,9 @@
       ],
       "Apply policy to": [
         "Tillämpa policy till"
+      ],
+      "Apply to": [
+        "Använd på"
       ],
       "Ask members to set up 2FA": [
         "Be medlemmar att ställa in 2FA"
@@ -10865,6 +11061,9 @@
       ],
       "Dedicated servers": [
         "Dedikerade servrar"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Dedikerade servrar (${ serverCount })"
       ],
       "Default language": [
         "Standardspråk"
@@ -11455,6 +11654,9 @@
       "Special characters": [
         "Specialtecken"
       ],
+      "Specific users": [
+        "Specifika användare"
+      ],
       "Start date": [
         "Startdatum"
       ],
@@ -11475,6 +11677,9 @@
       ],
       "Strong password": [
         "Starkt Lösenord"
+      ],
+      "Subdomain name": [
+        "Namn på underdomän"
       ],
       "Subscription options": [
         "Prenumerationsalternativ"
@@ -11645,6 +11850,11 @@
         "Till"
       ]
     },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Denna underdomän tillhandahålls av ${ BRAND_NAME }, och dess DNS-poster hanteras åt dig."
+      ]
+    },
     "Label for adding a new custom domain": {
       "Add a domain that you own to your ${ MAIL_APP_NAME } account.": [
         "Lägg till en domän som du äger till ditt ${ MAIL_APP_NAME }-konto."
@@ -11735,7 +11945,7 @@
     },
     "Link": {
       "${ providerName } DNS settings": [
-        "${ providerName } DNS inställningar"
+        "DNS-inställningar för ${ providerName }"
       ],
       "Account monitor": [
         "Kontoövervakning"
@@ -12469,11 +12679,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Anslut din anpassade domän (t.ex. dittföretag.com) för att skapa e-postadresser för andra personer, hantera ${ MAIL_APP_NAME } för ett företag, skola eller grupp."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Anslut din anpassade domän till ${ BRAND_NAME } för att ställa in anpassade e-postadresser (t.ex. du@dittföretag.se). Vår guide kommer guida dig genom processen."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Har du ingen domän? Gör anspråk på en underdomän på ${ apex } (t.ex. yourcompany.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Visa ${ PASS_APP_NAME }-aktivitet i hela din organisation."
@@ -12691,12 +12901,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } skrivassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistent med utökad åtkomst"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistent med begränsad åtkomst"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -13766,7 +13970,7 @@
         "En extern adress kan inte vara standard"
       ],
       "Downloaded 2FA recovery codes": [
-        "Laddade ner 2FA-återställningskoder"
+        "Laddade ned 2FA-återställningskoder"
       ],
       "Email notifications have been disabled": [
         "E-postaviseringar har inaktiverats"
@@ -13852,7 +14056,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ner dina kontakter, visa och ladda ner alla agendor du kommer åt från Google Kalender."
+        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ned dina kontakter, visa och ladda ned alla agendor du kommer åt från Google Kalender."
       ]
     },
     "Offer": {
@@ -14713,6 +14917,9 @@
       "Edit billing address": [
         "Redigera faktureringsadress"
       ],
+      "Expiry": [
+        "Upphörande"
+      ],
       "Got it": [
         "Jag förstår"
       ],
@@ -14991,20 +15198,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Behörigheter för ${ PASS_SHORT_APP_NAME }-policyer"
+      ],
+      "Access control": [
+        "Åtkomstkontroll"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Aktivitetsövervakning - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Aktivitetsövervakning – ${ VPN_SHORT_APP_NAME }-gateways"
+      ],
+      "Activity monitor - Account": [
+        "Aktivitetsövervakning - konto"
+      ],
+      "Admin roles": [
+        "Administratörsroller"
+      ],
+      "Customization": [
+        "Anpassning"
+      ],
+      "Data retention": [
+        "Databevaring"
+      ],
+      "Domain names": [
+        "Domännamn"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Grupper"
+      ],
       "No permission": [
         "Ingen behörighet"
+      ],
+      "Organization key": [
+        "Organisationsnyckel"
       ],
       "Organization only": [
         "Endast organisation"
       ],
+      "Password generation rule": [
+        "Regel för lösenordsgenerering"
+      ],
+      "Pause list": [
+        "Pauslista"
+      ],
       "Receive from all": [
         "Ta emot från alla"
+      ],
+      "Reports": [
+        "Rapporter"
+      ],
+      "SAML configuration": [
+        "SAML-konfiguration"
+      ],
+      "SCIM configuration": [
+        "SCIM-integration"
+      ],
+      "Security policies": [
+        "Säkerhetspolicyer"
       ],
       "Send to all": [
         "Skicka till alla"
       ],
+      "Service accounts": [
+        "Tjänstekonton"
+      ],
       "Setup incomplete": [
         "Inställning ofullständig"
+      ],
+      "Shared servers": [
+        "Delade servrar"
+      ],
+      "User keys": [
+        "Användarnycklar"
+      ],
+      "Users": [
+        "Användare"
+      ],
+      "Vault ownership": [
+        "Valvägarskap"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "tilldela"
+      ],
+      "can approve password reset": [
+        "kan godkänna lösenordsåterställning"
+      ],
+      "create": [
+        "skapa"
+      ],
+      "delete": [
+        "ta bort"
+      ],
+      "enable or disable accounts": [
+        "aktivera eller inaktivera konton"
+      ],
+      "export": [
+        "exportera"
+      ],
+      "impersonation": [
+        "personifiering"
+      ],
+      "read": [
+        "läs"
+      ],
+      "update": [
+        "uppdatera"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "E-post"
+      ],
+      "Monitoring": [
+        "Övervakning"
+      ],
+      "Organization settings": [
+        "Organisationsinställningar"
+      ],
+      "Other": [
+        "Övrigt"
+      ],
+      "User management": [
+        "Användarhantering"
       ]
     },
     "Placeholder": {
@@ -15163,6 +15485,9 @@
       ],
       "Your organization name": [
         "Ditt organisationsnamn"
+      ],
+      "your-organization": [
+        "din-organisation"
       ],
       "yourdomain.com": [
         "dindomän.com"
@@ -15482,7 +15807,7 @@
         "Dataåterställning tillåten på denna enhet"
       ],
       "Download recovery file": [
-        "Ladda ner återställningsfil"
+        "Ladda ned återställningsfil"
       ],
       "Email recovery enabled": [
         "Återställning via e-post aktiverat"
@@ -15509,7 +15834,7 @@
         "Återställningskontakter tillagda"
       ],
       "Recovery file downloaded": [
-        "Återställningsfil nerladdad"
+        "Återställningsfil nedladdad"
       ],
       "Recovery phrase saved": [
         "Återställningsfras sparad"
@@ -15546,10 +15871,10 @@
         "kopiera återställningsfras"
       ],
       "Download PDF": [
-        "Ladda ner PDF"
+        "Ladda ned PDF"
       ],
       "download PDF": [
-        "ladda ner PDF"
+        "ladda ned PDF"
       ],
       "Or ${ copyRecoverySwitchButton } as text.": [
         "Eller ${ copyRecoverySwitchButton } som text."
@@ -15967,13 +16292,13 @@
         "Klar"
       ],
       "Download": [
-        "Ladda ner"
+        "Ladda ned"
       ],
       "Download recovery file": [
-        "Ladda ner återställningsfil"
+        "Ladda ned återställningsfil"
       ],
       "Downloaded recovery file": [
-        "Laddade ner återställningsfil"
+        "Laddade ned återställningsfil"
       ],
       "Emergency contacts enabled": [
         "Nödkontakter aktiverade"
@@ -16448,7 +16773,7 @@
         "För att säkerställa högsta möjliga säkerhet för ditt konto, inaktivera återställning via e-post och SMS."
       ],
       "To make sure that you can always access your ${ BRAND_NAME } Account, download your recovery phrase.": [
-        "För att säkerställa att du alltid kan komma åt ditt ${ BRAND_NAME }-konto, ladda ner din återställningsfras."
+        "För att säkerställa att du alltid kan komma åt ditt ${ BRAND_NAME }-konto, ladda ned din återställningsfras."
       ],
       "You have recommended actions from ${ PROTON_SENTINEL_NAME }": [
         "Du har rekommenderade åtgärder från ${ PROTON_SENTINEL_NAME }"
@@ -17026,7 +17351,7 @@
     },
     "specialoffer: Tooltip": {
       "Access blocked content and browse privately. Includes 1700 servers in 60+ countries, highest VPN speed, 10 VPN connections, worldwide streaming services, malware and ad-blocker, and more.": [
-        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 8500 servrar i 110+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
+        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 1700 servrar i 60+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
         "Inkluderar stöd för 3 anpassade e-postdomäner, 15 e-postadresser, obegränsat antal Hide-my-email-alias, kalenderdelning och mer."
@@ -18273,6 +18598,12 @@
       "Problem reported": [
         "Problem rapporterat"
       ],
+      "Role created": [
+        "Roll skapad"
+      ],
+      "Role deleted": [
+        "Roll borttagen"
+      ],
       "Service account deleted": [
         "Servicekonto raderat"
       ],
@@ -18748,6 +19079,9 @@
       "Add users to \"${ policyName }\"": [
         "Lägg till användare till ”${ policyName }”"
       ],
+      "Admin roles": [
+        "Administratörsroller"
+      ],
       "Advanced configuration": [
         "Avancerad konfiguration"
       ],
@@ -18904,6 +19238,9 @@
       "Confirm": [
         "Bekräfta"
       ],
+      "Confirm your subdomain": [
+        "Bekräfta din underdomän"
+      ],
       "Connect apps and devices": [
         "Anslut appar och enheter"
       ],
@@ -18976,6 +19313,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Skapa din ${ BRAND_NAME }-adress"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Skapa din underdomän för ${ BRAND_NAME }"
       ],
       "Created": [
         "Skapad"
@@ -19064,6 +19404,9 @@
       "Delete account": [
         "Ta bort konto"
       ],
+      "Delete admin role?": [
+        "Ta bort administratörsroll?"
+      ],
       "Delete from list?": [
         "Ta bort från lista?"
       ],
@@ -19134,6 +19477,9 @@
       "Disconnected from Gmail": [
         "Frånkopplad från Gmail"
       ],
+      "Do you already own a domain?": [
+        "Äger du redan en domän?"
+      ],
       "Domain names": [
         "Domännamn"
       ],
@@ -19147,16 +19493,16 @@
         "Nedgradera konto"
       ],
       "Download ${ app }": [
-        "Ladda ner ${ app }"
+        "Ladda ned ${ app }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appar"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download apps": [
-        "Ladda ner appar"
+        "Ladda ned appar"
       ],
       "Download your recovery phrase": [
-        "Ladda ner din återställningsfras"
+        "Ladda ned din återställningsfras"
       ],
       "Downloads": [
         "Nedladdningar"
@@ -19664,6 +20010,12 @@
       "Reverse charge not supported": [
         "Omvänd skattskyldighet stöds inte"
       ],
+      "Review changes": [
+        "Granska ändringar"
+      ],
+      "Review new gateway": [
+        "Granska ny gateway"
+      ],
       "Revoke certificate?": [
         "Återkalla certifikat?"
       ],
@@ -19723,6 +20075,9 @@
       ],
       "Set up email forwarding": [
         "Ställ in vidarebefordran av e-post"
+      ],
+      "Set up your email domain": [
+        "Ställ in din e-postdomän"
       ],
       "Set up your organization": [
         "Ställ in din organisation"
@@ -19864,10 +20219,10 @@
         "Skydd mot hot"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ner det."
+        "För att förhandsgranska detta kalkylblad, ladda ned det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Felsök med ${ LUMO_SHORT_APP_NAME }"
@@ -20072,6 +20427,9 @@
       ],
       "Your storage": [
         "Ditt lagringsutrymme"
+      ],
+      "Your subdomain is ready": [
+        "Din underdomän är klar"
       ],
       "Your subscriptions": [
         "Din prenumeration"
@@ -20376,7 +20734,7 @@
         "Din organisation har nått sin gräns av ${ maxServiceAccounts } tjänstekonton."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
@@ -21219,6 +21577,9 @@
       ],
       "Skip verification?": [
         "Hoppa över verifiering?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Stäng av proxystatusen för dessa poster till ”Endast DNS” (grått moln), så att DKIM-posterna fungerar med ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Datum- och tidsinställningarna på din enhet är osynkroniserade. ${ learnMore }"

@@ -91,6 +91,18 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-kauppa"
       ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 pv"
+      ],
+      "7d": [
+        "7 pv"
+      ],
+      "Actions": [
+        "Toiminnot"
+      ],
       "activate": [
         "aktivoi"
       ],
@@ -486,6 +498,9 @@
       ],
       "Download updated file": [
         "Lataa päivitetty tiedosto"
+      ],
+      "Duplicate": [
+        "Luo kopio"
       ],
       "Edit": [
         "Muokkaa"
@@ -1003,6 +1018,9 @@
       "Save and verify": [
         "Tallenna ja vahvista"
       ],
+      "Save changes": [
+        "Tallenna muutokset"
+      ],
       "Save SAML configuration": [
         "Tallenna SAML-määritys"
       ],
@@ -1032,6 +1050,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Valitse ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Valitse kaikki"
       ],
       "Select billing cycle ${ billingText }": [
         "Valitse laskutusjakso: ${ billingText }"
@@ -1143,6 +1164,9 @@
       ],
       "Signing in": [
         "Kirjaudutaan"
+      ],
+      "Skip": [
+        "Ohita"
       ],
       "Skip to main content": [
         "Siirry suoraan sisältöön"
@@ -1764,14 +1788,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium-salasanahallinta"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Hyödynnä Black Friday -tarjoukset ja säästä nopeasta sveitsiläisestä VPN:stä"
-      ],
-      "Select your Black Friday offer": [
-        "Valitse Black Friday -tarjouksesi"
       ]
     },
     "bf2023: info": {
@@ -5854,6 +5870,12 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Toiminnot"
+      ],
+      "App": [
+        "Sovellus"
+      ],
       "Best deal": [
         "Paras tarjous"
       ],
@@ -5896,6 +5918,9 @@
       "Password ends with": [
         "Salasana päättyy"
       ],
+      "Permissions": [
+        "Käyttöoikeudet"
+      ],
       "Protection": [
         "Suojaus"
       ],
@@ -5922,6 +5947,9 @@
       ],
       "Status": [
         "Tila"
+      ],
+      "Time": [
+        "Aika"
       ],
       "User": [
         "Käyttäjä"
@@ -9209,6 +9237,10 @@
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME }-käyttäjätunnus"
       ],
+      "${ count } manager": [
+        "${ count } hallinnoija",
+        "${ count } hallinnoijaa"
+      ],
       "${ group.UserCount } user": [
         "${ group.UserCount } käyttäjä",
         "${ group.UserCount } käyttäjää"
@@ -9261,7 +9293,7 @@
         "Lisää kaikki organisaation jäsenet"
       ],
       "Add managers": [
-        "Lisää ylläpitäjiä"
+        "Lisää hallinnoijia"
       ],
       "Additional comments": [
         "Lisäkommentit"
@@ -9747,6 +9779,9 @@
       "Manage categories": [
         "Hallitse kategorioita"
       ],
+      "Managers": [
+        "Hallinnoijat"
+      ],
       "Maximum number of characters is ${ MAX_CHARS }": [
         "Merkkien enimmäismäärä on ${ MAX_CHARS }"
       ],
@@ -9819,6 +9854,9 @@
       "No filter": [
         "Ei suodatusta"
       ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
       "Non-standard ports": [
         "Epätyypilliset portit"
       ],
@@ -9830,6 +9868,9 @@
       ],
       "Notification email address": [
         "Ilmoitussähköpostiosoite"
+      ],
+      "Now": [
+        "Nyt"
       ],
       "Numbers": [
         "Numerot"
@@ -10851,9 +10892,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Yhdistä oma verkkotunnuksesi (esim. yrityksesi.com) luodaksesi sähköpostiosoitteita muille henkilöille, hallinnoidaksesi ${ MAIL_APP_NAME }-palvelua yritykselle, koululle tai ryhmälle."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Määritä omia sähköpostiosoitteita (esim. nimesi@yrityksesi.fi) yhdistämällä oma verkkotunnuksesi ${ BRAND_NAME }iin. Ohjattu toiminto opastaa määrityksessä."
       ],
@@ -13351,6 +13389,9 @@
       "Outlook": [
         "Outlook"
       ],
+      "Unknown": [
+        "Tuntematon"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -14471,6 +14512,12 @@
     "Service account status": {
       "Disabled": [
         "Pois käytöstä"
+      ],
+      "No manager": [
+        "Ei hallinnoijaa"
+      ],
+      "Unknown": [
+        "Tuntematon"
       ]
     },
     "session_recovery:available:action": {
@@ -16313,6 +16360,9 @@
     "Table header": {
       "Actions": [
         "Toiminnot"
+      ],
+      "Managers": [
+        "Hallinnoijat"
       ],
       "Status": [
         "Tila"
@@ -18499,11 +18549,17 @@
       "Calendars": [
         "Kalenterit"
       ],
+      "Feature": [
+        "Ominaisuus"
+      ],
       "Group plans": [
         "Ryhmätilaukset"
       ],
       "Storage": [
         "Tallennustila"
+      ],
+      "Users": [
+        "Käyttäjät"
       ]
     },
     "VPN B2B cancellation reason": {

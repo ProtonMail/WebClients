@@ -41,6 +41,9 @@
       "${ BRAND_NAME } shop": [
         "Sklep ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Akcje"
+      ],
       "activate": [
         "aktywować"
       ],
@@ -430,6 +433,9 @@
       ],
       "Download updated file": [
         "Pobierz zaktualizowany plik"
+      ],
+      "Duplicate": [
+        "Duplikuj"
       ],
       "Edit": [
         "Edytuj"
@@ -944,6 +950,9 @@
       "Save and verify": [
         "Zapisz i zweryfikuj"
       ],
+      "Save changes": [
+        "Zapisz zmiany"
+      ],
       "Save SAML configuration": [
         "Zapisz konfigurację SAML"
       ],
@@ -973,6 +982,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Wybierz ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Zaznacz wszystkie"
       ],
       "Select billing cycle ${ billingText }": [
         "Wybierz cykl rozliczeniowy ${ billingText }"
@@ -1084,6 +1096,9 @@
       ],
       "Signing in": [
         "Logowanie"
+      ],
+      "Skip": [
+        "Pomiń"
       ],
       "Skip to main content": [
         "Przejdź do głównej treści"
@@ -1730,14 +1745,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Oszczędź na szybkich, szwajcarskich usługach VPN z okazji Czarnego Piątku"
-      ],
-      "Select your Black Friday offer": [
-        "Wybierz ofertę na Czarny Piątek"
       ]
     },
     "bf2023: info": {
@@ -5878,6 +5885,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Akcje"
+      ],
       "App": [
         "Aplikacja"
       ],
@@ -5922,6 +5932,9 @@
       ],
       "Password ends with": [
         "Hasło kończy się na"
+      ],
+      "Permissions": [
+        "Uprawnienia"
       ],
       "Protection": [
         "Ochrona"
@@ -11031,9 +11044,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Połącz swoją niestandardową domenę (np. twojafirma.com), aby tworzyć adresy e-mail dla innych osób, zarządzać aplikacją ${ MAIL_APP_NAME } dla firmy, szkoły lub grupy."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Połącz niestandardową domenę do ${ BRAND_NAME }, aby skonfigurować niestandardowe adresy e-mail (np. ty@twojafirma.pl). Nasz kreator poprowadzi Cię przez ten proces."
       ],
@@ -11253,12 +11263,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",

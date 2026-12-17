@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "Verbinding maken met videovergadering"
       ],
+      "Connect your domain": [
+        "Verbind uw domein"
+      ],
       "Continue": [
         "Doorgaan"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "Maak map"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
       ],
       "Decrease": [
         "Verlagen"
@@ -367,6 +373,9 @@
       "Sign out of all accounts": [
         "Alle accounts uitloggen"
       ],
+      "Skip": [
+        "Overslaan"
+      ],
       "Skip to main content": [
         "Direct naar hoofdinhoud"
       ],
@@ -420,6 +429,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Gebruik ${ VPN_SHORT_APP_NAME } voor gegevensprivacy"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
       ],
       "Use a different card": [
         "Gebruik een andere kaart"
@@ -583,6 +595,11 @@
       ],
       "Value": [
         "Waarde"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2160,6 +2177,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Date": {
@@ -2189,6 +2209,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureer dit eerst om uw organisatie te activeren en uw e-mailadres aan te passen."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Verbind uw CRM, website, printers en meer."
@@ -2240,6 +2263,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Het spijt ons u te moeten zien vertrekken. Als u even tijd heeft, zouden we het zeer op prijs stellen te horen waarom u wilt annuleren. Uw feedback helpt ons ${ BRAND_NAME } beter te maken voor iedereen."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ]
     },
     "Discover": {
@@ -2354,6 +2380,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } is uw gebruikersnaam. Om ${ emailAddress } aan te maken gaat u naar Instellingen > Identiteit en adressen > Kort domein (pm.me)"
       ],
@@ -2495,6 +2524,9 @@
       "Tab closed": [
         "Tab gesloten"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
+      ],
       "The amount due has changed. Please try again.": [
         "Het verschuldigde bedrag is gewijzigd. Probeer het opnieuw."
       ],
@@ -2527,6 +2559,9 @@
       ],
       "Unknown payment token status": [
         "Onbekende betalingstoken status"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
       ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
@@ -2813,6 +2848,9 @@
       ],
       "${ storage } storage": [
         "${ storage } opslag"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbergt uw internetverkeer. ${ PASS_SHORT_APP_NAME } verbergt uw identiteit\n— oneindig **hide-my-email aliassen** en **dark-web waarschuwingen** als uw gegevens ooit uitlekken."
@@ -3113,6 +3151,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "Begin het te delen met contacten en gebruik het voor online diensten."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Dien een storting in via het volgende adres of scan de QR-code. Uw aanbetaling wordt na bevestiging weerspiegeld in uw account."
       ],
@@ -3137,6 +3178,9 @@
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Dit is nu uw ${ defaultEmailAddress } voor het verzenden van nieuwe berichten."
+      ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
       ],
       "This will sign you out of all accounts currently logged in.": [
         "Dit zal u uitloggen uit alle accounts die momenteel zijn ingelogd."
@@ -3164,6 +3208,9 @@
       ],
       "UnionPay logo": [
         "Union Pay-logo"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
       ],
       "Users": [
         "Gebruikers"
@@ -3225,6 +3272,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "U gebruikt meer opslag dan is inbegrepen in een ${ downgradedPlanName } abonnement. Wis of verwijder gegevens om te kunnen downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "U kunt dit op elk gewenst moment in ${ settingsLink } wijzigen."
       ],
@@ -3254,6 +3304,9 @@
       "You may be redirected to your bank’s website.": [
         "U wordt mogelijk doorverwezen naar de website van uw bank."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "U verliest toegang tot ${ planTitle } functies op deze datum."
       ],
@@ -3272,6 +3325,9 @@
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "Uw afrekening is geopend in een nieuw tabblad. Voltooi daar uw betaling en keer terug naar deze pagina wanneer u klaar bent."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
@@ -3294,6 +3350,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Uw abonnement wordt automatisch verlengd op ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "U verliest ook toegang tot ${ boldPlanTitle } functies:"
@@ -3445,6 +3504,9 @@
       "Delete recovery-related information.": [
         "Verwijder herstel-gerelateerde informatie."
       ],
+      "Domain name": [
+        "Domeinnaam"
+      ],
       "Email address": [
         "E-mailadres"
       ],
@@ -3526,6 +3588,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Show QRCode": [
         "Toon QR-code"
       ],
@@ -3543,6 +3608,9 @@
       ],
       "Street address": [
         "Adres"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ],
       "Subscription options": [
         "Abonnementsopties"
@@ -3912,12 +3980,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met uitgebreide toegang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met beperkte toegang"
       ],
       "${ n } calendar": [
         "${ n } agenda",
@@ -4876,6 +4938,9 @@
       "Edit billing address": [
         "Factuuradres bewerken"
       ],
+      "Expiry": [
+        "Vervaldatum"
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -5214,6 +5279,12 @@
       ],
       "Your organization name": [
         "Uw organisatienaam"
+      ],
+      "your-organization": [
+        "uw-organisatie"
+      ],
+      "yourdomain.com": [
+        "uwdomein.com"
       ],
       "ZIP code": [
         "Postcode"
@@ -5796,6 +5867,9 @@
       "Collaborate on documents": [
         "Samenwerken aan documenten"
       ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
       "Connect apps and devices": [
         "Apps en apparaten verbinden"
       ],
@@ -5811,8 +5885,14 @@
       "Coupon": [
         "Kortingscode"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
+      ],
       "Currency": [
         "Valuta"
+      ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
       ],
       "Downgrade account": [
         "Account downgraden"
@@ -5898,6 +5978,9 @@
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
       ],
+      "Set up your email domain": [
+        "Stel uw e-maildomein in"
+      ],
       "Set up your organization": [
         "Stel uw organisatie in"
       ],
@@ -5960,6 +6043,9 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ]
     },
     "Today icon tooltip in mini calendar": {

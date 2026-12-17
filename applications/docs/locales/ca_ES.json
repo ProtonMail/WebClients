@@ -112,11 +112,17 @@
       "Comments": [
         "Comentaris"
       ],
+      "Confirm": [
+        "Confirma"
+      ],
       "Connect apps and devices": [
         "Connecta aplicacions i dispositius"
       ],
       "Connect to video conferencing": [
         "Connecta't a la videoconferència"
+      ],
+      "Connect your domain": [
+        "Connecteu el vostre domini"
       ],
       "Continue": [
         "Continua"
@@ -150,6 +156,9 @@
       ],
       "Create new password": [
         "Crea una contrasenya nova"
+      ],
+      "Create subdomain": [
+        "Crea un subdomini"
       ],
       "Decline invitation": [
         "Rebutja la invitació"
@@ -556,6 +565,9 @@
       "Sign up": [
         "Crea un compte"
       ],
+      "Skip": [
+        "Omet"
+      ],
       "Skip to main content": [
         "Ves al contingut principal"
       ],
@@ -636,6 +648,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilitza el ${ VPN_SHORT_APP_NAME } per a la privadesa de dades"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Feu servir un subdomini de ${ BRAND_NAME }"
       ],
       "Use authentication code": [
         "Utilitza el codi d'autenticació"
@@ -771,6 +786,11 @@
       ],
       "Writing assistant seats": [
         "Llicències de l'assistent d'escriptura"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2024,6 +2044,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configureu això primer per activar la vostra organització i personalitzar la vostra adreça de correu."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connecteu un domini que tingueu en propietat o reclameu un subdomini de ${ BRAND_NAME } per a activar la vostra organització immediatament."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connecteu el CRM, lloc web, impressores i molt més."
       ],
@@ -2092,6 +2115,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "El compte i els mètodes de recuperació de dades estan definits."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
       ]
     },
     "Downgrade account reason": {
@@ -2220,6 +2246,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Els subdominis de ${ BRAND_NAME } no estan disponibles en aquest moment. Torneu-ho a provar més tard o connecteu un domini de la vostra propietat."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } s'ha actualitzat. Actualitzeu la pàgina."
       ],
@@ -2595,6 +2624,9 @@
       "Stopping the sharing of this item has failed": [
         "No s'ha pogut deixar de compartir aquest element"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Aquest subdomini ja està agafat. Trieu-ne un altre."
+      ],
       "The address might be misspelled": [
         "És possible que l'adreça estigui mal escrita."
       ],
@@ -2714,6 +2746,9 @@
       ],
       "Update Too Large": [
         "L'actualització és massa gran."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Feu servir lletres minúscules, números i guions."
       ],
       "Username must begin with a letter or digit": [
         "El nom d'usuari ha de començar amb una lletra o un dígit."
@@ -2855,7 +2890,7 @@
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
+        "El dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -3061,6 +3096,9 @@
       "${ selection.selectedIds.length } selected": [
         "Se n'ha seleccionat ${ selection.selectedIds.length }",
         "Se n'han seleccionat ${ selection.selectedIds.length }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } és vostre. Feu-lo servir per a crear adreces d'equip. Podeu connectar el vostre propi domini més endavant, quan vulgueu."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Us queda ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a no perdre l'accés. ${ learnMoreLink }"
@@ -3698,6 +3736,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Mantingueu-vos connectat fàcilment activant la configuració següent de la VPN:"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Els subdominis no es poden canviar un cop creats."
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "La subscripció es renova automàticament cada ${ cycle } mes.",
         "La subscripció es renova automàticament cada ${ cycle } mesos."
@@ -3804,6 +3845,9 @@
       "This message will be presented again later": [
         "Aquest missatge es tornarà a presentar més tard"
       ],
+      "This name can't be changed later.": [
+        "Aquest nom no es pot canviar més endavant."
+      ],
       "This sign-in request is no longer pending": [
         "Aquesta sol·licitud d'inici de sessió ja no està pendent"
       ],
@@ -3852,6 +3896,9 @@
       "Uppercase and lowercase letters": [
         "Lletres majúscules i minúscules"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Feu servir només lletres, números i guions."
+      ],
       "Users": [
         "Usuaris"
       ],
@@ -3871,7 +3918,7 @@
         "Advertència"
       ],
       "We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.": [
-        "Ara no podem arribar al servidor, de manera que el document no es pot editar. Tornarem a connectar quan torneu a aquesta pàgina."
+        "Ara no podem accedir al servidor, de manera que el document no es pot editar. Tractarem de reconnectar quan torneu a aquesta pàgina."
       ],
       "We'll get back to you shortly.": [
         "Ens posarem en contacte aviat."
@@ -3945,6 +3992,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Esteu utilitzant més emmagatzematge del que hi ha inclòs al pla ${ downgradedPlanName }. Elimineu o traieu dades per a poder degradar."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Podeu afegir un domini o un subdomini més endavant a les preferències."
+      ],
       "You can now return to the application to continue": [
         "Ara podeu tornar a l'aplicació per continuar."
       ],
@@ -3962,6 +4012,9 @@
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "És possible que no tingueu els permisos necessaris per a veure'l amb el compte seleccionat. Proveu amb un altre compte o contacteu amb el propietari per a demanar-hi accés."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Heu de controlar les preferències de DNS d'aquest domini per a verificar-ne la propietat."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Perdreu l'accés a les característiques de ${ planTitle } en aquesta data."
@@ -4015,6 +4068,9 @@
       "Your email address was exposed:": [
         "S'ha exposat la vostra adreça de correu electrònic:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Les vostres adreces de correu electrònic acabaran en @elvostresubdomini.${ apex }. Introduïu un nom únic per a la vostra organització a continuació."
+      ],
       "Your email will only be used for this one-time verification.": [
         "El vostre correu electrònic només s’utilitzarà per a aquesta única verificació."
       ],
@@ -4060,6 +4116,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "La subscripció es renovarà automàticament el ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adreces de correu electrònic del vostre equip acabaran en:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "El període de prova finalitzarà en ${ timeRemaining }."
@@ -4182,6 +4241,9 @@
       ],
       "Document": [
         "Document"
+      ],
+      "Domain name": [
+        "Nom de domini"
       ],
       "Don't show this again": [
         "No ho tornis a mostrar"
@@ -4323,6 +4385,9 @@
       ],
       "Strong password": [
         "Contrasenya forta"
+      ],
+      "Subdomain name": [
+        "Nom del subdomini"
       ],
       "Sync with system": [
         "Sincronitza amb el sistema"
@@ -4718,12 +4783,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -6116,6 +6175,12 @@
       ],
       "Your organization name": [
         "El nom de la vostra organització"
+      ],
+      "your-organization": [
+        "la-vostra-organització"
+      ],
+      "yourdomain.com": [
+        "elteudomini.com"
       ]
     },
     "Plan description": {
@@ -7131,6 +7196,9 @@
       "Computers": [
         "Ordinadors"
       ],
+      "Confirm your subdomain": [
+        "Confirmeu el subdomini"
+      ],
       "Connect apps and devices": [
         "Connexió d'aplicacions i dispositius"
       ],
@@ -7145,6 +7213,9 @@
       ],
       "Create a new folder": [
         "Crea una carpeta"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creeu el vostre subdomini de ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moneda"
@@ -7178,6 +7249,9 @@
       ],
       "Discard changes?": [
         "Voleu descartar els canvis?"
+      ],
+      "Do you already own a domain?": [
+        "Ja teniu un domini de la vostra propietat?"
       ],
       "Document Size Limit Exceeded": [
         "S’ha superat el límit de mida del document"
@@ -7356,6 +7430,9 @@
       "Set up email forwarding": [
         "Configuració del reenviament de correu"
       ],
+      "Set up your email domain": [
+        "Configureu el vostre domini de correu electrònic"
+      ],
       "Set up your organization": [
         "Configuració de la vostra organització"
       ],
@@ -7463,6 +7540,9 @@
       ],
       "Your exposed information": [
         "La vostra informació exposada"
+      ],
+      "Your subdomain is ready": [
+        "El subdomini ja està llest"
       ]
     },
     "Today icon tooltip in mini calendar": {

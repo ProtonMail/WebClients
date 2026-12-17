@@ -98,6 +98,9 @@
       "Account settings": [
         "Pengaturan akun"
       ],
+      "Actions": [
+        "Tindakan"
+      ],
       "activate": [
         "aktifkan"
       ],
@@ -676,6 +679,9 @@
       ],
       "Download updated file": [
         "Unduh file yang diperbarui"
+      ],
+      "Duplicate": [
+        "Gandakan"
       ],
       "Edit": [
         "Sunting"
@@ -1465,6 +1471,9 @@
       ],
       "Select a calendar to export": [
         "Pilih kalender untuk diekspor"
+      ],
+      "Select all": [
+        "Pilih semua"
       ],
       "Select billing cycle ${ billingText }": [
         "Pilih siklus pembayaran ${ billingText }"
@@ -2391,14 +2400,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Pengelola Kata Sandi Premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Nikmati penawaran Black Friday untuk VPN Swiss berkecepatan tinggi"
-      ],
-      "Select your Black Friday offer": [
-        "Pilih penawaran Jumat Hitam Anda"
       ]
     },
     "bf2023: Info": {
@@ -15139,9 +15140,6 @@
       "Encrypted solutions to protect your entire business": [
         "Solusi terenkripsi untuk melindungi seluruh bisnis Anda"
       ],
-      "Enhanced security and premium features for teams": [
-        "Keamanan mutakhir dan fitur premium untuk tim"
-      ],
       "for ${ price }": [
         "untuk ${ price }"
       ],
@@ -15405,9 +15403,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Seluruh tindakan filter akan diterapkan kepada seluruh pesan yang terdapat pada akun ${ MAIL_APP_NAME } milik Anda. Tidak ada email balasan otomatis yang akan dikirimkan."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Hubungkan domain khusus (misalnya perusahaananda.com) untuk membuat alamat email bagi orang lain, kelola ${ MAIL_APP_NAME } untuk bisnis, sekolah, atau grup."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Hubungkan domain khusus Anda ke ${ BRAND_NAME } untuk mengatur alamat email khusus (mis., anda@perusahaananda.com). Wisaya kami akan memandu Anda dalam prosesnya."
@@ -17957,9 +17952,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Anda telah diundang untuk bergabung ke ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Diskon Akhir Tahun ${ discount }% Anda telah diterapkan"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Organisasi Anda memiliki akses ke ${ free }. Apabila Anda ingin mengakses berbagai fitur premium ${ appName }, silakan minta administrator organisasi Anda untuk meningkatkan paket langganan."
@@ -20745,9 +20737,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Coba ${ BRAND_NAME } gratis selama ${ TRIAL_DURATION_DAYS } hari"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Coba ${ BRAND_NAME } gratis selama ${ TRIAL_DURATION_DAYS } hari,${ br } dan dapatkan kredit sebesar ${ referralInfo.uiData.refereeRewardAmount }"
       ],
       "Try ${ planName } for free": [
         "Coba ${ planName } secara gratis"

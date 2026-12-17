@@ -113,6 +113,12 @@
       "Blurred office background applied": [
         "Bulanık ofis arka planı uygulandı"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Grup çalışma odaları 10 saniyeden daha kısa bir sürede kapanır"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Grup çalışma odaları bir dakikadan daha kısa bir süre içinde kapanacak"
+      ],
       "Connection lost. Reconnecting…": [
         "Bağlantı kesildi. Yeniden bağlanıyor…"
       ],
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "Kendi arka planınız uygulandı"
+      ],
+      "You’re back in the main room": [
+        "Ana odaya geri döndünüz"
+      ],
+      "You’re in ${ roomLabel }": [
+        "${ roomLabel } odasındasınız"
       ]
     },
     "Action": {
@@ -246,6 +258,9 @@
       "Allow live captions": [
         "Canlı alt yazı kullanılabilsin"
       ],
+      "Allow whiteboard": [
+        "Yazı tahtasına izin ver"
+      ],
       "Anyone with the link can join immediately": [
         "Bağlantıyı bilen herkes hemen katılabilir"
       ],
@@ -279,6 +294,9 @@
       "Blur background": [
         "Bulanık arka plan"
       ],
+      "Breakout rooms": [
+        "Grup çalışma odaları"
+      ],
       "Cancel": [
         "İptal"
       ],
@@ -299,6 +317,9 @@
       ],
       "Close": [
         "Kapat"
+      ],
+      "Close breakout rooms": [
+        "Grup çalışma odalarını kapat"
       ],
       "Close preview": [
         "Ön izlemeyi kapat"
@@ -383,6 +404,9 @@
       ],
       "Dismiss": [
         "Yok say"
+      ],
+      "Dismiss message from the host": [
+        "Sunucudan gelen mesajı yok say"
       ],
       "Dismiss new mentions": [
         "Yeni anmalar yok sayılsın"
@@ -507,6 +531,9 @@
       "Join": [
         "Katıl"
       ],
+      "Join ${ roomLabel }": [
+        "${ roomLabel } odasına katıl"
+      ],
       "Join and leave sounds": [
         "Katıl ve sesi şöyle bırak"
       ],
@@ -585,6 +612,12 @@
       "More reactions": [
         "Diğer tepkiler"
       ],
+      "Move": [
+        "Taşı"
+      ],
+      "Move ${ participantName }": [
+        "${ participantName } adlı katılımcıyı taşı"
+      ],
       "Mute ${ participantName }": [
         "${ participantName } katılımcısının sesini kapat"
       ],
@@ -609,6 +642,9 @@
       "Open ${ name }": [
         "${ name } aç"
       ],
+      "Open breakout rooms": [
+        "Grup çalışma odalarını aç"
+      ],
       "Open link": [
         "Bağlantıyı aç"
       ],
@@ -629,9 +665,6 @@
       ],
       "Pause": [
         "Duraklat"
-      ],
-      "Picture-in-picture while sharing": [
-        "Paylaşırken görüntü içinde görüntü"
       ],
       "Play ${ name }": [
         "${ name } oynat"
@@ -746,6 +779,9 @@
       "Return to dashboard": [
         "Panoya dön"
       ],
+      "Return to main room": [
+        "Ana odaya geri dön"
+      ],
       "Room": [
         "Oda"
       ],
@@ -778,6 +814,9 @@
       ],
       "Send reply": [
         "Yanıtı gönder"
+      ],
+      "Send to all rooms": [
+        "Tüm odalara gönder"
       ],
       "Set as album cover": [
         "Albüm kapağı olarak ayarla"
@@ -1015,9 +1054,17 @@
         "${ SHEETS_APP_NAME } uygulamasında aç"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Canlı alt yazı kullanılabilsin"
+      ],
+      "Allow whiteboard": [
+        "Yazı tahtasına izin ver"
       ],
       "Audio settings": [
         "Ses ayarları"
@@ -1081,9 +1128,6 @@
       ],
       "Participant host control options": [
         "Görüşme sahibi katılımcı yönetimi seçenekleri"
-      ],
-      "Picture-in-picture while sharing": [
-        "Paylaşırken görüntü içinde görüntü"
       ],
       "Rotate camera": [
         "Kamerayı döndür"
@@ -2191,6 +2235,15 @@
       "Bookmark password is not available": [
         "Yer imi parolası kullanılamıyor"
       ],
+      "Breakout rooms are already open": [
+        "Grup çalışma odaları zaten açık"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Grup çalışma odaları kapatılamadı. Lütfen tekrar deneyin."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Grup çalışma odaları açılamadı. Tekrar deneyin."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Kamera ve mikrofon çalışmadı. Yeniden açmayı deneyin."
       ],
@@ -2317,8 +2370,14 @@
       "Enter a meeting name": [
         "Bir görüşme adı yazın"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "1 ile ${ maxRooms } arasında bir sayı girin"
+      ],
       "Enter a time": [
         "Bir saat yazın"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Dakika sayısını tam sayı olarak girin ya da boş bırakın"
       ],
       "Enter your username without the domain (@example.com)": [
         "Kullanıcı adınızı etki alanı (@example.com) olmadan yazın"
@@ -2669,6 +2728,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "Toplantı sonlandırılamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin."
       ],
+      "The message could not be sent. Try again.": [
+        "Mesaj gönderilemedi. Lütfen tekrar deneyin."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Katılımcı taşınamadı. Tekrar deneyin."
+      ],
       "The selected microphone is no longer available.": [
         "Seçilmiş mikrofon artık yok."
       ],
@@ -2723,6 +2788,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı düzenleyicisi toplantıyı sonlandırmalı ve yeniden başlatmalıdır."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Bu mesaj çok uzun. Mesajı kısaltın ve tekrar deneyin."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Ekranınızı paylaşmak için tarayıcı ayarlarınızdan izin verin ardından aramaya yeniden katılın."
       ],
@@ -2734,6 +2802,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Mikrofonunuzu kullanmak için tarayıcı ayarlarınızdan mikrofona erişme izni verin ve aramaya yeniden katılın."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Çok fazla deneme yapıldı. Bir süre bekleyin ve tekrar deneyin."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Çok fazla mesaj var. Bir süre bekleyin ve tekrar deneyin."
       ],
       "Too many server errors, please try again later": [
         "Çok fazla sayıda sunucu sorunu çıktı. Lütfen bir süre sonra yeniden deneyin"
@@ -3068,6 +3142,9 @@
       "${ participantName } left": [
         "${ participantName } ayrıldı"
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } adlı katılımcı ${ roomLabel } odasına taşındı"
+      ],
       "${ participantName } started the whiteboard": [
         "${ participantName } yazı tahtasını başlattı"
       ],
@@ -3196,6 +3273,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Yeni bir doğrulama kodu istemeden önce İstenmeyen kutunuza bakın ve ${ strong } adresinin doğru olduğundan emin olun."
+      ],
+      "Breakout rooms are closing": [
+        "Grup çalışma odaları kapanıyor"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Grup çalışma odaları ${ countdown } içinde kapanacak"
+      ],
+      "Breakout rooms opened": [
+        "Grup çalışma odaları açıldı"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Görüşmeye katılarak kayıt yapılacağını kabul etmiş ve onaylamış olursunuz."
@@ -3359,6 +3445,9 @@
       "Everyone has been disconnected from the call.": [
         "Çağrı herkes için sonlandırıldı."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Toplantıya katılan herkes yazı tahtasını kullanabilir"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Toplantıya katılan herkes için yazı tahtasındaki her şey silinecek."
       ],
@@ -3421,6 +3510,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Kimlik doğrulama uygulamanıza erişemiyorsanız iki adımlı doğrulamayı kurarken size verilen 16 yedek kurtarma kodundan birini kullanabilirsiniz. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "Grup çalışma odasında"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Grup çalışma odasında · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Firefox ile ${ configPage } sayfasını açın ve ${ preference } değerini ${ value } olarak ayarlayın."
@@ -3548,6 +3643,9 @@
       "Message from ${ participantName }": [
         "${ participantName } kişisinden ileti"
       ],
+      "Message sent to all rooms": [
+        "Mesaj tüm odalara gönderildi"
+      ],
       "microphone": [
         "mikrofon"
       ],
@@ -3559,6 +3657,9 @@
       ],
       "More options": [
         "Diğer seçenekler"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "${ roomLabel } odasına taşınıyor…"
       ],
       "Mute microphone": [
         "Mikrofonu kapat"
@@ -3586,6 +3687,9 @@
       ],
       "No microphone detected": [
         "Bir mikrofon bulunamadı"
+      ],
+      "No one can use the whiteboard": [
+        "Kimse yazı tahtasını kullanamaz"
       ],
       "No publications": [
         "Herhangi bir yayın yok"
@@ -3626,6 +3730,9 @@
       "Open the window you want to share, then try again.": [
         "Paylaşmak istediğiniz pencereyi açın ve yeniden deneyin."
       ],
+      "Optional": [
+        "İsteğe bağlı"
+      ],
       "Other accounts": [
         "Diğer hesaplar"
       ],
@@ -3646,6 +3753,9 @@
       ],
       "Participant counts don’t match": [
         "Katılımcı sayıları uyuşmuyor"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Katılımcılar odalara eşit bir şekilde dağıltıldı."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Katılımcılar canlı alt yazıyı açabilir. Ekran altından kendiniz için açabilirsiniz."
@@ -3773,6 +3883,9 @@
       "Restore": [
         "Geri yükle"
       ],
+      "Returning to the main room…": [
+        "Ana odaya geri dönülüyor…"
+      ],
       "Room deleted": [
         "Oda silindi"
       ],
@@ -3892,6 +4005,9 @@
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Görüşme sahibi şu anda görüşmede yok. Görüşme sahibi katıldığında katılımcı sayıları yeniden eşleşir."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Sunucu bu toplantı için yazı tahtasını kapattı"
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "Toplantı tüm katılımcılar için sona erecek ve yazı tahtası silinecek."
@@ -4139,6 +4255,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Telefon numaranız yalnızca bu tek seferlik doğrulama için kullanılacak."
       ],
+      "You’re here": [
+        "Buradasınız"
+      ],
+      "You’re in ${ roomLabel }": [
+        "${ roomLabel } odasındasınız"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Toplantıda kalan son kişisiniz. Ayrıldığında yazı tahtası silinecek."
       ],
@@ -4255,8 +4377,14 @@
       "Agent": [
         "Aracı"
       ],
+      "Allow participants to return to the main room": [
+        "Katılımcıların ana odaya geri dönmelerine izin ver"
+      ],
       "Anyone with the link can join": [
         "Bağlantıyı bilen herkes katılabilir"
+      ],
+      "Assignment": [
+        "Atama"
       ],
       "Attach screenshot(s)": [
         "Ekran görüntüsü ekle"
@@ -4273,6 +4401,12 @@
       "Auto-detect": [
         "Otomatik algılama"
       ],
+      "Automatic": [
+        "Otomatik"
+      ],
+      "Automatic picture-in-picture": [
+        "Otomatik resim içinde resim"
+      ],
       "Beach landscape background": [
         "Kumsal manzarası arka planı"
       ],
@@ -4281,6 +4415,9 @@
       ],
       "Blurred office background": [
         "Bulanık ofis arka planı"
+      ],
+      "Breakout room": [
+        "Grup çalışma odası"
       ],
       "Browser": [
         "Tarayıcı"
@@ -4426,8 +4563,14 @@
       "Live captions": [
         "Canlı alt yazı"
       ],
+      "Main room": [
+        "Ana oda"
+      ],
       "Manage recordings": [
         "Kayıt yönetimi"
+      ],
+      "Manual": [
+        "Manuel"
       ],
       "Meeting ID": [
         "Görüşme kimliği"
@@ -4440,6 +4583,9 @@
       ],
       "Message": [
         "İleti"
+      ],
+      "Message to all rooms": [
+        "Tüm odalara mesaj"
       ],
       "Microphone Active": [
         "Mikrofon açık"
@@ -4458,6 +4604,9 @@
       ],
       "Name": [
         "Ad"
+      ],
+      "Number of rooms": [
+        "Oda sayısı"
       ],
       "Operating system": [
         "İşletim sistemi"
@@ -4501,6 +4650,12 @@
       "Reveal password": [
         "Parolayı görüntüle"
       ],
+      "Room ${ roomNumber }": [
+        "${ roomNumber } numaralı oda"
+      ],
+      "Room ${ roomNumber } name": [
+        "${ roomNumber } numaralı odanın adı"
+      ],
       "Save my name on this device": [
         "Adımı bu aygıta kaydet"
       ],
@@ -4536,6 +4691,9 @@
       ],
       "System information": [
         "Sistem bilgileri"
+      ],
+      "Timer in minutes": [
+        "Dakika cinsinden zamanlayıcı"
       ],
       "Track SID": [
         "SID izlensin"
@@ -4838,6 +4996,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Her aman"
+      ],
       "Audio was breaking up": [
         "Ses kesiliyordu"
       ],
@@ -4853,6 +5014,9 @@
       "I couldn't see the presentation": [
         "Sunumu göremedim"
       ],
+      "Never": [
+        "Asla"
+      ],
       "Others couldn't hear me": [
         "Diğerleri beni duyamadı"
       ],
@@ -4864,6 +5028,12 @@
       ],
       "Video quality was poor": [
         "Video kalitesi düşüktü"
+      ],
+      "When I share my screen": [
+        "Ekranımı paylaştığımda"
+      ],
+      "When I switch tabs": [
+        "Sekmeleri değiştirdiğimde"
       ]
     },
     "passwordless": {
@@ -5187,6 +5357,9 @@
       "Blur and personal": [
         "Bulanık ve kişisel"
       ],
+      "Breakout rooms": [
+        "Grup çalışma odaları"
+      ],
       "Browser not supported": [
         "Tarayıcı desteklenmiyor"
       ],
@@ -5325,6 +5498,9 @@
       ],
       "Meeting locked": [
         "Görüşme kilitlendi"
+      ],
+      "Message from the host": [
+        "Sunucudan bir mesaj"
       ],
       "Messaging Layer Security": [
         "İletişim katmanı güvenliği"

@@ -307,6 +307,9 @@
       "About ${ name }": [
         "Om ${ name }"
       ],
+      "Actions": [
+        "Handlinger"
+      ],
       "activate": [
         "aktiver"
       ],
@@ -753,6 +756,9 @@
       ],
       "Download updated file": [
         "Last ned oppdatert fil"
+      ],
+      "Duplicate": [
+        "Dupliser"
       ],
       "Edit": [
         "Rediger"
@@ -1321,6 +1327,9 @@
       "Save and verify": [
         "Lagre og verifiser"
       ],
+      "Save changes": [
+        "Lagre endringer"
+      ],
       "Save SAML configuration": [
         "Lagre SAML-konfigurasjon"
       ],
@@ -1350,6 +1359,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Velg ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Velg alle"
       ],
       "Select billing cycle ${ billingText }": [
         "Velg faktureringssyklus på ${ billingText }"
@@ -1473,6 +1485,9 @@
       ],
       "Signing in": [
         "Logger på"
+      ],
+      "Skip": [
+        "Hopp over"
       ],
       "Skip to main content": [
         "Hopp over til hovedinnhold"
@@ -2177,14 +2192,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium passordbehandler"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spar penger med Black Friday-tilbud på et høyhastighets sveitsisk VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Velg ditt Black Friday-tilbud"
       ]
     },
     "bf2023: info": {
@@ -6613,6 +6620,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Handlinger"
+      ],
       "App": [
         "App"
       ],
@@ -6657,6 +6667,9 @@
       ],
       "Password ends with": [
         "Passordet slutter med"
+      ],
+      "Permissions": [
+        "Tillatelser"
       ],
       "Protection": [
         "Beskyttelse"
@@ -12319,9 +12332,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Koble til ditt egendefinerte domene (f.eks. dinbedrift.com) for å opprette e-postadresser for andre personer, administrere ${ MAIL_APP_NAME } for en bedrift, skole eller gruppe."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Koble ditt egendefinerte domene til ${ BRAND_NAME } for å sette opp tilpassede e-postadresser (eks., du@dittfirma.no). Vår veileder vil rettlede deg gjennom prosessen."
       ],
@@ -12541,12 +12551,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med utvidet tilgang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med begrenset tilgang"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -20155,7 +20159,7 @@
         "Din organisasjon har nådd grensen på ${ maxServiceAccounts } tjenestekontoer."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Gjenopprettingsfrasen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
+        "Gjenopprettingsfilen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."

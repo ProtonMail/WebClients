@@ -112,11 +112,17 @@
       "Comments": [
         "Каментарыі"
       ],
+      "Confirm": [
+        "Пацвердзіць"
+      ],
       "Connect apps and devices": [
         "Падключыць праграмы і прылады"
       ],
       "Connect to video conferencing": [
         "Падключыцца да відэаканферэнцыі"
+      ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
       ],
       "Continue": [
         "Працягнуць"
@@ -150,6 +156,9 @@
       ],
       "Create new password": [
         "Стварыць новы пароль"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ],
       "Decline invitation": [
         "Адхіліць запрашэнне"
@@ -556,6 +565,9 @@
       "Sign up": [
         "Зарэгістравацца"
       ],
+      "Skip": [
+        "Прапусціць"
+      ],
       "Skip to main content": [
         "Перайсці да асноўнага змесціва"
       ],
@@ -890,6 +902,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Праблема ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ],
       "Application problem": [
         "Праблема з праграмай"
@@ -2347,7 +2362,7 @@
         "Увядзіце сваё імя карыстальніка без дамена (@example.com)"
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "External invitations are temporarily disabled.": [
         "Знешнія запрашэнні часова адключаны."
@@ -4123,6 +4138,9 @@
       "Document": [
         "Дакумент"
       ],
+      "Domain name": [
+        "Даменнае імя"
+      ],
       "Don't show this again": [
         "Больш не паказваць"
       ],
@@ -4263,6 +4281,9 @@
       ],
       "Strong password": [
         "Надзейны пароль"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ],
       "Sync with system": [
         "Сінхранізаваць з сістэмай"
@@ -4670,12 +4691,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з пашыраным доступам"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з абмежаваным доступам"
       ],
       "${ n } calendar": [
         "${ n } каляндар",
@@ -6137,6 +6152,12 @@
       ],
       "Your organization name": [
         "Ваша назва арганізацыі"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
+      ],
+      "yourdomain.com": [
+        "vashdamen.eu"
       ]
     },
     "Plan description": {
@@ -7202,6 +7223,9 @@
       "Computers": [
         "Камп'ютары"
       ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
       "Connect apps and devices": [
         "Падключэнне праграм і прылад"
       ],
@@ -7416,7 +7440,7 @@
         "Цэнтр бяспекі"
       ],
       "Select link expiration date": [
-        "Выберыце дату завяршэння тэрміну дзеяння спасылкі"
+        "Выберыце тэрмін дзеяння спасылкі"
       ],
       "Set recovery methods": [
         "Прызначэнне спосабаў аднаўлення"
@@ -7426,6 +7450,9 @@
       ],
       "Set up email forwarding": [
         "Наладжванне перасылкі лістоў"
+      ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
       ],
       "Set up your organization": [
         "Наладзьце сваю арганізацыю"
@@ -7534,6 +7561,9 @@
       ],
       "Your exposed information": [
         "Вашы скампраметаваныя звесткі"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Today icon tooltip in mini calendar": {

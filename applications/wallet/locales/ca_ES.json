@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "Connecta't a la videoconferència"
       ],
+      "Connect your domain": [
+        "Connecteu el vostre domini"
+      ],
       "Continue": [
         "Continua"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "Crea una carpeta"
+      ],
+      "Create subdomain": [
+        "Crea un subdomini"
       ],
       "Decrease": [
         "Redueix"
@@ -367,6 +373,9 @@
       "Sign out of all accounts": [
         "Tanca tots els comptes"
       ],
+      "Skip": [
+        "Omet"
+      ],
       "Skip to main content": [
         "Ves al contingut principal"
       ],
@@ -420,6 +429,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilitza el ${ VPN_SHORT_APP_NAME } per a la privadesa de dades"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Feu servir un subdomini de ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Trieu una targeta diferent"
@@ -583,6 +595,11 @@
       ],
       "Value": [
         "Valor"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2193,6 +2210,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configureu això primer per activar la vostra organització i personalitzar la vostra adreça de correu."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connecteu un domini que tingueu en propietat o reclameu un subdomini de ${ BRAND_NAME } per a activar la vostra organització immediatament."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connecteu el CRM, lloc web, impressores i molt més."
       ],
@@ -2243,6 +2263,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ens sap greu que marxeu. Si teniu un moment, us agrairíem molt que ens diguéssiu per què voleu cancel·lar la subscripció. Els vostres comentaris ens ajuden a fer que ${ BRAND_NAME } sigui millor per a tothom."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
       ]
     },
     "Discover": {
@@ -2357,6 +2380,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Els subdominis de ${ BRAND_NAME } no estan disponibles en aquest moment. Torneu-ho a provar més tard o connecteu un domini de la vostra propietat."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } és el vostre nom d'usuari. Per a crear ${ emailAddress }, aneu a Preferències > Identitat i adreces > Domini curt (pm.me)"
       ],
@@ -2498,6 +2524,9 @@
       "Tab closed": [
         "Pestanya tancada"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Aquest subdomini ja està agafat. Trieu-ne un altre."
+      ],
       "The amount due has changed. Please try again.": [
         "L'import que cal pagar ha canviat. Torneu-ho a provar."
       ],
@@ -2530,6 +2559,9 @@
       ],
       "Unknown payment token status": [
         "Estat del token de pagament desconegut"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Feu servir lletres minúscules, números i guions."
       ],
       "Username must begin with a letter or digit": [
         "El nom d'usuari ha de començar amb una lletra o un dígit."
@@ -2622,7 +2654,7 @@
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
+        "El dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -2816,6 +2848,9 @@
       ],
       "${ storage } storage": [
         "${ storage } d'emmagatzematge"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } és vostre. Feu-lo servir per a crear adreces d'equip. Podeu connectar el vostre propi domini més endavant, quan vulgueu."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } amaga el trànsit. ${ PASS_SHORT_APP_NAME } amaga la identitat — àlies de **hide-my-email** il·limitats i **alertes del web fosc** si les vostres dades es filtren."
@@ -3116,6 +3151,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "Comenceu a compartir-la amb els contactes i utilitzeu-la per als serveis en línia."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Els subdominis no es poden canviar un cop creats."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envieu un dipòsit utilitzant l'adreça següent o escanegeu el codi QR. El dipòsit es reflectirà al vostre compte després de confirmar-lo."
       ],
@@ -3140,6 +3178,9 @@
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Aquesta és ara la vostra ${ defaultEmailAddress } per enviar missatges nous."
+      ],
+      "This name can't be changed later.": [
+        "Aquest nom no es pot canviar més endavant."
       ],
       "This will sign you out of all accounts currently logged in.": [
         "Això tancarà la sessió de tots els comptes als quals teniu sessió iniciada actualment"
@@ -3167,6 +3208,9 @@
       ],
       "UnionPay logo": [
         "Logo d'UnionPay"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Feu servir només lletres, números i guions."
       ],
       "Users": [
         "Usuaris"
@@ -3228,6 +3272,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Esteu utilitzant més emmagatzematge del que hi ha inclòs al pla ${ downgradedPlanName }. Elimineu o traieu dades per a poder degradar."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Podeu afegir un domini o un subdomini més endavant a les preferències."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Podeu canviar-ho en qualsevol moment a ${ settingsLink }."
       ],
@@ -3257,6 +3304,9 @@
       "You may be redirected to your bank’s website.": [
         "És possible que se us redirigeixi al lloc web del vostre banc."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Heu de controlar les preferències de DNS d'aquest domini per a verificar-ne la propietat."
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Perdreu l'accés a les característiques de ${ planTitle } en aquesta data."
       ],
@@ -3275,6 +3325,9 @@
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "El procés de pagament s'ha obert en una pestanya nova. Completeu el pagament allà i torneu a aquesta pàgina quan hàgiu acabat."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Les vostres adreces de correu electrònic acabaran en @elvostresubdomini.${ apex }. Introduïu un nom únic per a la vostra organització a continuació."
       ],
       "Your email will only be used for this one-time verification.": [
         "El vostre correu electrònic només s’utilitzarà per a aquesta única verificació."
@@ -3297,6 +3350,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "La subscripció es renovarà automàticament el ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adreces de correu electrònic del vostre equip acabaran en:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "També perdreu l'accés a les característiques de ${ boldPlanTitle }:"
@@ -3448,6 +3504,9 @@
       "Delete recovery-related information.": [
         "Elimina la informació de recuperació."
       ],
+      "Domain name": [
+        "Nom de domini"
+      ],
       "Email address": [
         "Adreça de correu electrònic"
       ],
@@ -3549,6 +3608,9 @@
       ],
       "Street address": [
         "Adreça de carrer"
+      ],
+      "Subdomain name": [
+        "Nom del subdomini"
       ],
       "Subscription options": [
         "Opcions de subscripció"
@@ -3918,12 +3980,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -4882,6 +4938,9 @@
       "Edit billing address": [
         "Edita l'adreça de facturació"
       ],
+      "Expiry": [
+        "Caducitat"
+      ],
       "Got it": [
         "Entesos"
       ],
@@ -5220,6 +5279,12 @@
       ],
       "Your organization name": [
         "El nom de la vostra organització"
+      ],
+      "your-organization": [
+        "la-vostra-organització"
+      ],
+      "yourdomain.com": [
+        "elteudomini.com"
       ],
       "ZIP code": [
         "Codi postal"
@@ -5802,6 +5867,9 @@
       "Collaborate on documents": [
         "Col·laboració en documents"
       ],
+      "Confirm your subdomain": [
+        "Confirmeu el subdomini"
+      ],
       "Connect apps and devices": [
         "Connexió d'aplicacions i dispositius"
       ],
@@ -5817,8 +5885,14 @@
       "Coupon": [
         "Cupó"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creeu el vostre subdomini de ${ BRAND_NAME }"
+      ],
       "Currency": [
         "Moneda"
+      ],
+      "Do you already own a domain?": [
+        "Ja teniu un domini de la vostra propietat?"
       ],
       "Downgrade account": [
         "Passa a un pla inferior"
@@ -5904,6 +5978,9 @@
       "Set up email forwarding": [
         "Configuració del reenviament de correu"
       ],
+      "Set up your email domain": [
+        "Configureu el vostre domini de correu electrònic"
+      ],
       "Set up your organization": [
         "Configuració de la vostra organització"
       ],
@@ -5966,6 +6043,9 @@
       ],
       "Your shorter address is now ready": [
         "La vostra adreça més curta ja està a punt."
+      ],
+      "Your subdomain is ready": [
+        "El subdomini ja està llest"
       ]
     },
     "Today icon tooltip in mini calendar": {

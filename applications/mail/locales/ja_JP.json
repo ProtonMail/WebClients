@@ -4173,9 +4173,6 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "執筆アシスタントなどを無制限に利用するために、${ BRAND_NAME } Duo にアップグレードしてください。"
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "執筆アシスタントなどを無制限に利用するには、${ LUMO_SHORT_APP_NAME } にアップグレードしてください。"
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "他社のサービスからパスワードやその他のデータが漏洩した場合に通知を受け取ります。"
       ],
@@ -4848,9 +4845,6 @@
       "Could not unlock this item": [
         "このアイテムをアンロックできませんでした"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "添付ファイルを ${ DRIVE_APP_NAME } に保存できませんでした。もう一度お試しください。"
-      ],
       "Creating documents in non-folders is not allowed": [
         "フォルダー以外の場所にドキュメントを作成することはできません"
       ],
@@ -5375,6 +5369,9 @@
       ],
       "Something went wrong. Please try again.": [
         "何か問題が発生しました。もう一度お試しください。"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "問題が発生しました。ページを再読み込みして、もう一度お試しください。"
       ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "申し訳ありません、${ BRAND_NAME } はメッセージを復号できません。すべてのキーが有効か確認してください。"
@@ -10449,6 +10446,9 @@
       "Document ID": [
         "ドキュメントID"
       ],
+      "Domain name": [
+        "ドメイン名"
+      ],
       "Don't ask again": [
         "今後表示しない"
       ],
@@ -12034,12 +12034,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }執筆アシスタント"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（拡張アクセス付き）"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（一部機能制限あり）"
       ],
       "${ n } calendar": [
         "${ n } 個のカレンダー"
@@ -14238,6 +14232,9 @@
       "Your organization name": [
         "あなたの組織の名前"
       ],
+      "yourdomain.com": [
+        "yourdomain.com"
+      ],
       "ZIP code": [
         "郵便番号"
       ]
@@ -15895,6 +15892,9 @@
       "Email address copied to clipboard": [
         "メールアドレスがクリップボードにコピーされました"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "ファイルを${ DRIVE_APP_NAME }に安全に保存しました"
+      ],
       "Fingerprint copied to clipboard": [
         "フィンガープリントをクリップボードにコピーしました"
       ],
@@ -16035,6 +16035,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "サブスクリプションが正常にキャンセルされました。"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "「${ shownFileName }」を${ DRIVE_APP_NAME }に安全に保存しました"
       ]
     },
     "Success notification": {
@@ -17116,6 +17119,9 @@
       ],
       "Set up email forwarding": [
         "メール転送の設定"
+      ],
+      "Set up your email domain": [
+        "メールドメインの設定"
       ],
       "Set up your family account": [
         "家族アカウントの設定"

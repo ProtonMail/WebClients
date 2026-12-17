@@ -130,16 +130,16 @@
         "정렬"
       ],
       "All Read": [
-        "모두 읽음"
+        "읽은 메시지 선택"
       ],
       "All Starred": [
-        "모두 별표"
+        "별표 표시된 메시지 선택"
       ],
       "All Unread": [
-        "모두 읽지 않음"
+        "읽지 않은 메시지 선택"
       ],
       "All Unstarred": [
-        "모두 별표하지 않음"
+        "별표 표시되지 않은 메시지 선택"
       ],
       "Apply": [
         "적용"
@@ -4162,9 +4162,6 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "글쓰기 도우미 및 기타 서비스에 대한 무제한 접근이 필요하다면 ${ BRAND_NAME } Duo로 업그레이드하세요."
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "글쓰기 도우미 및 기타 서비스에 대한 무제한 접근이 필요하다면 ${ LUMO_SHORT_APP_NAME }(으)로 업그레이드하세요."
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "제3자 서비스로부터 비밀번호 혹은 다른 데이터가 유출되면 알림받으세요."
       ],
@@ -4848,9 +4845,6 @@
       ],
       "Could not unlock this item": [
         "이 항목을 잠금 해제할 수 없음"
-      ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "${ DRIVE_APP_NAME }에 첨부 파일을 저장할 수 없습니다. 다시 시도하세요."
       ],
       "Creating documents in non-folders is not allowed": [
         "폴더가 없는 곳에 문서를 생성하는 것이 허용되지 않습니다."
@@ -10357,6 +10351,9 @@
       "Document ID": [
         "문서 ID"
       ],
+      "Domain name": [
+        "도메인 이름"
+      ],
       "Don't ask again": [
         "다시 묻지 않기"
       ],
@@ -11925,12 +11922,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "확장된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "제한된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
       ],
       "${ n } calendar": [
         "캘린더 ${ n }개"
@@ -14060,6 +14051,9 @@
       ],
       "Your organization name": [
         "조직 이름"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ],
       "ZIP code": [
         "우편 번호"

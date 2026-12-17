@@ -591,6 +591,9 @@
       "More reactions": [
         "Ďalšie reakcie"
       ],
+      "Move": [
+        "Presun"
+      ],
       "Mute ${ participantName }": [
         "Stlmiť účastníka ${ participantName }"
       ],
@@ -635,9 +638,6 @@
       ],
       "Pause": [
         "Pozastaviť"
-      ],
-      "Picture-in-picture while sharing": [
-        "Obraz v obraze počas zdieľania"
       ],
       "Play ${ name }": [
         "Prehrať súbor ${ name }"
@@ -1093,9 +1093,6 @@
       ],
       "Participant host control options": [
         "Možnosti ovládania účastníkov organizátorom"
-      ],
-      "Picture-in-picture while sharing": [
-        "Obraz v obraze počas zdieľania"
       ],
       "Rotate camera": [
         "Otočiť kameru"
@@ -2298,6 +2295,9 @@
       "Couldn’t start the microphone test.": [
         "Test mikrofónu sa nepodarilo spustiť."
       ],
+      "Couldn’t upload the file.": [
+        "Súbor sa nepodarilo nahrať."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Vytváranie dokumentov mimo zložiek nie je povolené"
       ],
@@ -2538,6 +2538,9 @@
       "Not a valid number": [
         "Neplatné číslo"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "V službe ${ DRIVE_APP_NAME } nemáte dostatok úložného priestoru."
+      ],
       "Not enough storage space to record. Free up space and try again.": [
         "Nie je dostatok voľného miesta na nahrávanie. Uvoľnite miesto a skúste to znova."
       ],
@@ -2703,6 +2706,9 @@
       "This file has no version available to download": [
         "Tento súbor nie je k dispozícii na stiahnutie v žiadnej verzii"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Tento súbor je príliš veľký. Maximálna veľkosť súboru je ${ maxSize }."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Tento súbor je príliš veľký. Vyberte súbor menší ako ${ maxMegabytes } MB."
       ],
@@ -2813,6 +2819,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Váš mikrofón je obsadený. Zatvorte ostatné aplikácie alebo karty, ktoré ho používajú, a potom to skúste znova."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Súbory odosielate príliš rýchlo. Chvíľu počkajte a skúste to znova."
       ]
     },
     "Error message": {
@@ -3654,6 +3663,9 @@
       "Open the window you want to share, then try again.": [
         "Otvorte okno, ktoré chcete zdieľať, a potom to skúste znova."
       ],
+      "Optional": [
+        "Voliteľné"
+      ],
       "Other accounts": [
         "Ďalšie účty"
       ],
@@ -3870,6 +3882,9 @@
       "Sign in": [
         "Prihlásiť sa"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Ak chcete zdieľať súbory, prihláste sa a znova sa pripojte k hovoru"
+      ],
       "Something went wrong. Please try again.": [
         "Niečo sa pokazilo. Skúste to znova, prosím."
       ],
@@ -3932,6 +3947,9 @@
       ],
       "This conversation started before you joined.": [
         "Táto konverzácia sa začala ešte predtým, ako ste sa pripojili."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Tento súbor má viac ako ${ limit } a počas hovoru ho nie je možné stiahnuť."
       ],
       "This file is too large to preview": [
         "Tento súbor je príliš veľký na zobrazenie náhľadu"
@@ -4932,6 +4950,9 @@
     "Placeholder": {
       "A way to contact you": [
         "Spôsob, ako vás kontaktovať"
+      ],
+      "Add a caption...": [
+        "Pridajte popis…"
       ],
       "E.g., ": [
         "Napr., "

@@ -49,6 +49,9 @@
       "About ${ name }": [
         "Про ${ name }"
       ],
+      "Actions": [
+        "Дії"
+      ],
       "activate": [
         "активувати"
       ],
@@ -453,6 +456,9 @@
       ],
       "Download updated file": [
         "Завантажити оновлений файл"
+      ],
+      "Duplicate": [
+        "Дублювати"
       ],
       "Edit": [
         "Змінити"
@@ -985,6 +991,9 @@
       "Save and verify": [
         "Зберегти та підтвердити"
       ],
+      "Save changes": [
+        "Зберегти зміни"
+      ],
       "Save SAML configuration": [
         "Зберегти конфігурацію SAML"
       ],
@@ -1014,6 +1023,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Оберіть ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Вибрати все"
       ],
       "Select billing cycle ${ billingText }": [
         "Вибрати платіжний цикл ${ billingText }"
@@ -1125,6 +1137,9 @@
       ],
       "Signing in": [
         "Виконується вхід"
+      ],
+      "Skip": [
+        "Пропустити"
       ],
       "Skip to main content": [
         "Перейти до основного вмісту"
@@ -1768,14 +1783,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium Менеджер паролів"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Заощаджуйте з пропозиціями до дня Чорної П'ятниці на високошвидкісній швейцарській VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Оберіть свою пропозицію до дня Чорної П'ятниці"
       ]
     },
     "bf2023: info": {
@@ -5922,6 +5929,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Дії"
+      ],
       "Best deal": [
         "Найкраща пропозиція"
       ],
@@ -5963,6 +5973,9 @@
       ],
       "Password ends with": [
         "Пароль закінчується на"
+      ],
+      "Permissions": [
+        "Дозволи"
       ],
       "Protection": [
         "захист"
@@ -11126,9 +11139,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Підключіть власний домен (наприклад, yourcompany.com), щоб створювати адреси електронної пошти для інших людей, керувати ${ MAIL_APP_NAME } для бізнесу, школи чи групи."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Під'єднайте власний домен до ${ BRAND_NAME }, щоб налаштувати власні адреси електронної пошти (наприклад, you@yourcompany.com). Наш автоматичний помічник допоможе вам усе налаштувати."
       ],
@@ -11345,12 +11355,6 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
       ],
       "${ n } calendar": [
         "${ n } календар",
@@ -17645,6 +17649,9 @@
       ],
       "IP": [
         "IP-адреса"
+      ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Знаєте бізнес, якому став би в пригоді ${ BRAND_NAME }? Заробляйте кредити."
       ],
       "Language and time": [
         "Мова і час"

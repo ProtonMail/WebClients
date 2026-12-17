@@ -69,6 +69,9 @@
       "Account settings": [
         "Nastavení účtu"
       ],
+      "Actions": [
+        "Akce"
+      ],
       "activate": [
         "aktivovat"
       ],
@@ -644,6 +647,9 @@
       ],
       "Download updated file": [
         "Stáhnout aktualizovaný soubor"
+      ],
+      "Duplicate": [
+        "Duplikovat"
       ],
       "Edit": [
         "Upravit"
@@ -1433,6 +1439,9 @@
       ],
       "Select a calendar to export": [
         "Vybrat kalendář k exportu"
+      ],
+      "Select all": [
+        "Vybrat vše"
       ],
       "Select billing cycle ${ billingText }": [
         "Vyberte fakturační cyklus ${ billingText }"
@@ -2389,14 +2398,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Prémiový správce hesel"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Ušetřete na vysokorychlostní švýcarské VPN s nabídkami Black Friday"
-      ],
-      "Select your Black Friday offer": [
-        "Vyberte si nabídku Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -15545,9 +15546,6 @@
       "Encrypted solutions to protect your entire business": [
         "Šifrovaná řešení pro kompletní ochranu vašeho podnikání"
       ],
-      "Enhanced security and premium features for teams": [
-        "Vylepšené zabezpečení a prémiové funkce pro týmy"
-      ],
       "for ${ price }": [
         "za ${ price }"
       ],
@@ -15847,9 +15845,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Všechny akce filtru budou použity na všechny zprávy ve vašem účtu ${ MAIL_APP_NAME }. Nebudou odesílány žádné e-maily s automatickou odpovědí."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Připojte svou vlastní doménu (např. vasefirma.com) a vytvořte e-mailové adresy pro jiné uživatele, spravujte ${ MAIL_APP_NAME } pro firmu, školu nebo skupinu."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Připojte vlastní doménu k ${ BRAND_NAME } a nastavte vlastní e-mailové adresy (např. vy@vasefirma.cz). Náš průvodce vás provede celým procesem."
@@ -18514,9 +18509,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Byli jste pozváni do ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Vaše End of Year sleva ${ discount } % byla uplatněna"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Vaše organizace má přístup k ${ free }. Pokud chcete mít přístup k prémiovým funkcím ${ appName }, požádejte správce své organizace o navýšení."
@@ -21444,9 +21436,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Vyzkoušejte zdarma ${ BRAND_NAME } na ${ TRIAL_DURATION_DAYS } dnů"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Vyzkoušejte ${ BRAND_NAME } na ${ TRIAL_DURATION_DAYS } dní zdarma ${ br } a získejte ${ referralInfo.uiData.refereeRewardAmount } kreditů"
       ],
       "Try ${ planName } for free": [
         "Vyzkoušejte ${ planName } zdarma"

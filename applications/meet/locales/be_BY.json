@@ -210,6 +210,9 @@
       ],
       "Your own background applied": [
         "Ваш уласны фон прыменены"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы ў ${ roomLabel }"
       ]
     },
     "Action": {
@@ -248,6 +251,9 @@
       ],
       "Allow live captions": [
         "Дазволіць дынамічныя цітры"
+      ],
+      "Allow whiteboard": [
+        "Дазволіць дошку"
       ],
       "Anyone with the link can join immediately": [
         "Любы карыстальнік з гэтай спасылкай зможа неадкладна далучыцца да сустрэчы"
@@ -320,6 +326,9 @@
       ],
       "Continue without it": [
         "Працягнуць як ёсць"
+      ],
+      "Continue without them": [
+        "Працягнуць без іх"
       ],
       "Copy address": [
         "Скапіяваць адрас"
@@ -585,6 +594,12 @@
       "More reactions": [
         "Больш рэакцый"
       ],
+      "Move": [
+        "Перамясціць"
+      ],
+      "Move ${ participantName }": [
+        "Перамясціць ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Адключыць гук ${ participantName }"
       ],
@@ -629,9 +644,6 @@
       ],
       "Pause": [
         "Прыпыніць"
-      ],
-      "Picture-in-picture while sharing": [
-        "Відарыс у відарысе (PiP) пры абагульванні"
       ],
       "Play ${ name }": [
         "Прайграць файл ${ name }"
@@ -972,6 +984,9 @@
       "View security details": [
         "Паглядзець падрабязнасці бяспекі"
       ],
+      "View the presentation": [
+        "Паглядзець прэзентацыю"
+      ],
       "View whiteboard": [
         "Паглядзець дошку"
       ],
@@ -1018,6 +1033,9 @@
     "Alt": {
       "Allow live captions": [
         "Дазволіць дынамічныя цітры"
+      ],
+      "Allow whiteboard": [
+        "Дазволіць дошку"
       ],
       "Audio settings": [
         "Налады аўдыя"
@@ -1081,9 +1099,6 @@
       ],
       "Participant host control options": [
         "Параметры кіравання для ўдзельнікаў"
-      ],
-      "Picture-in-picture while sharing": [
-        "Відарыс у відарысе (PiP) пры абагульванні"
       ],
       "Rotate camera": [
         "Павярнуць камеру"
@@ -1187,6 +1202,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Праблема ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ],
       "Application problem": [
         "Праблема з праграмай"
@@ -2265,6 +2283,9 @@
       "Couldn’t start the microphone test.": [
         "Немагчыма запусціць тэст мікрафона."
       ],
+      "Couldn’t upload the file.": [
+        "Немагчыма запампаваць файл."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Стварэнне дакументаў па-за іх межамі забаронена"
       ],
@@ -2305,7 +2326,7 @@
         "Падзея не выдалена. Паўтарыце спробу."
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Не ўдалося расшыфраваць ключ закладкі: ${ message }"
@@ -3417,6 +3438,9 @@
       "Message from ${ participantName }": [
         "Паведамленне ад ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Паведамленне адпраўлена ва ўсе пакоі"
+      ],
       "microphone": [
         "мікрафон"
       ],
@@ -3428,6 +3452,9 @@
       ],
       "More options": [
         "Дадатковыя параметры"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Перамяшчэнне ў ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Адключыць мікрафон"
@@ -3491,6 +3518,9 @@
       ],
       "Open the window you want to share, then try again.": [
         "Адкрыйце акно, якое хочаце абагуліць, а потым зноў паўтарыце спробу."
+      ],
+      "Optional": [
+        "Неабавязкова"
       ],
       "Other accounts": [
         "Іншыя ўліковыя запісы"
@@ -3920,6 +3950,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Вы ў ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4609,6 +4642,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Заўсёды"
+      ],
       "Audio was breaking up": [
         "Аўдыя перарывалася"
       ],
@@ -4624,6 +4660,9 @@
       "I couldn't see the presentation": [
         "Я не змог убачыць прэзентацыю"
       ],
+      "Never": [
+        "Ніколі"
+      ],
       "Others couldn't hear me": [
         "Іншыя ўдзельнікі не чуюць мяне"
       ],
@@ -4635,6 +4674,12 @@
       ],
       "Video quality was poor": [
         "Нізкая якасць відэа"
+      ],
+      "When I share my screen": [
+        "Калі я абагульваю свой экран"
+      ],
+      "When I switch tabs": [
+        "Калі я пераключаю ўкладкі"
       ]
     },
     "passwordless": {
@@ -5097,6 +5142,9 @@
       ],
       "Meeting locked": [
         "Сустрэча заблакіравана"
+      ],
+      "Message from the host": [
+        "Паведамленне ад арганізатара"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security (MLS)"

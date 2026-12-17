@@ -311,6 +311,9 @@
       "Connect to video conferencing": [
         "Conectați-vă la conferințe video"
       ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
       "Connect your email": [
         "Conectați-vă adresa de e-mail"
       ],
@@ -406,6 +409,9 @@
       ],
       "Create new password": [
         "Creare parolă"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
       ],
       "Custom": [
         "Personal"
@@ -1723,6 +1729,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilizați ${ VPN_SHORT_APP_NAME } pentru confidențialitatea datelor"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Folosire alt card"
       ],
@@ -2022,6 +2031,11 @@
       ],
       "Writing assistant seats": [
         "Licențe asistent de scriere"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
       ]
     },
     "Alert": {
@@ -4217,6 +4231,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Conectați-vă CRM-ul, site-ul web, imprimantele și altele."
       ],
@@ -4267,9 +4284,6 @@
       ],
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Pentru acces nelimitat la asistentul de scriere și nu numai, achiziționați ${ BRAND_NAME } Duo."
-      ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Pentru acces nelimitat la asistentul de scriere și nu numai, treceți la ${ LUMO_SHORT_APP_NAME }."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Primiți notificări dacă parola sau alte date v-au fost divulgate de la un serviciu terță parte."
@@ -4395,6 +4409,9 @@
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Pentru a utiliza ${ LUMO_SHORT_APP_NAME } în ${ MAIL_APP_NAME }, solicitați acces de la administratorul organizației."
       ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Pentru a utiliza asistentul de scriere și multe altele, treceți la ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Activați protecția împotriva monitorizării prin e-mail pentru a împiedica agenții de publicitate și alții să vă urmărească unde vă aflați și activitatea online."
       ],
@@ -4500,6 +4517,9 @@
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adresă Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adrese Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } de adrese Gmail"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ați creat deja 10 aliasuri. Obțineți aliasuri nelimitate și 500 GiB de spațiu de stocare cu ${ BRAND_NAME } Unlimited."
@@ -4799,6 +4819,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } nu se poate conecta la contul extern."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } pentru <${ email }>. Puteți adăuga o altă cheie sau dezactiva criptarea pentru acest contact pentru a rezolva problema."
       ],
@@ -4978,8 +5001,8 @@
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Nu s-a putut salva atașamentul în ${ DRIVE_APP_NAME }. Reîncercați."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Nu s-a putut salva în ${ DRIVE_APP_NAME }."
       ],
       "Creating documents in non-folders is not allowed": [
         "Crearea de documente în non-foldere nu este permisă."
@@ -5522,6 +5545,9 @@
       "Something went wrong. Please try again.": [
         "Ceva nu a funcționat bine. Mai încercați."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ceva nu a funcționat bine. Reîncărcați pagina și reîncercați."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "${ BRAND_NAME } nu poate decripta mesajul. Verificați dacă toate cheile sunt active."
       ],
@@ -5539,6 +5565,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "Această acțiune nu poate fi efectuată pe mesajele din acest folder."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
       ],
       "The amount due has changed. Please try again.": [
         "Suma datorată s-a schimbat. Mai încercați."
@@ -5598,6 +5627,9 @@
       ],
       "This action cannot be performed": [
         "Această acțiune nu poate fi efectuată."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Acest atașament nu poate fi salvat în ${ DRIVE_APP_NAME }."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Acest câmp depășește maximul de ${ maximumLength } de caractere."
@@ -5674,6 +5706,9 @@
       "Unknown payment token status": [
         "Stare necunoscută cod plată generat."
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
+      ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
       ],
@@ -5689,8 +5724,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "Cheile de verificare pentru ${ signatureType } nu sunt disponibile."
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Nu s-a putut prelua fișierul din ${ MAIL_APP_NAME }."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Nu s-a putut trimite un cod de verificare folosind această metodă."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "A apărut o problemă la criptarea fișierului."
       ],
       "Wrong billing address": [
         "Adresă de facturare incorectă."
@@ -7311,6 +7352,9 @@
       ],
       "${ storage } storage": [
         "Stocare ${ storage }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "Necitite: ${ subscription.UnreadMessageCount }",
@@ -9253,6 +9297,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Capacitatea de stocare nu este acceptată în acest navigator web. Este nevoie de această funcție pentru a activa căutarea în conținutul mesajelor."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
+      ],
       "Subject": [
         "Subiect"
       ],
@@ -9515,6 +9562,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Acest mesaj va expira mâine la ora ${ value }."
       ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
+      ],
       "This only needs to be done once.": [
         "Acest lucru trebuie făcut doar o dată."
       ],
@@ -9755,6 +9805,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "Utilizați combinațiile de taste pentru a vă gestiona mai rapid mesajele."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
+      ],
       "Users": [
         "Utilizatori"
       ],
@@ -9922,6 +9975,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Utilizați mai mult spațiu de stocare decât este inclus într-un plan ${ downgradedPlanName }. Ștergeți din date pentru a putea retrograda contul."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Puteți să o adăugați ca atașament sau să o afișați integrată în corpul mesajului."
       ],
@@ -10036,6 +10092,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Probabil va trebui să accesați pagina web a băncii."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "Conversații selectate din categoria ${ categoryLabel }: **${ checked }**",
@@ -10175,6 +10234,9 @@
       "Your email address was exposed:": [
         "Adresa de e-mail a fost divulgată:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Adresa va fi folosită doar pentru această verificare unică."
       ],
@@ -10259,6 +10321,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Perioada de evaluare se termină ${ timeRemaining }."
@@ -10920,6 +10985,9 @@
       "Document ID": [
         "ID document"
       ],
+      "Domain name": [
+        "Nume domeniu"
+      ],
       "Don't ask again": [
         "Nu mă mai întreba"
       ],
@@ -11516,6 +11584,9 @@
       ],
       "Strong password": [
         "Parolă puternică"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ],
       "Subject:": [
         "Subiect:"
@@ -12127,7 +12198,7 @@
       "API access, with ${ credits } credit a month": [
         "Acces la API, cu ${ credits } credit pe lună",
         "Acces la API, cu ${ credits } credite pe lună",
-        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+        "Acces la API, cu ${ credits } de credite pe lună"
       ],
       "API access, with ${ credits } credit a month per user": [
         "Acces la API, cu ${ credits } credit pe lună per utilizator",
@@ -12608,12 +12679,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent de scriere ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces extins"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces limitat"
       ],
       "${ n } calendar": [
         "${ n } calendar",
@@ -14413,6 +14478,9 @@
       "Edit billing address": [
         "Editați adresa de facturare"
       ],
+      "Expiry": [
+        "Expirare"
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -14901,6 +14969,12 @@
       ],
       "Your organization name": [
         "Numele organizației"
+      ],
+      "your-organization": [
+        "organizația-proprie"
+      ],
+      "yourdomain.com": [
+        "domeniuldvs.com"
       ],
       "ZIP code": [
         "Cod poștal"
@@ -16695,6 +16769,9 @@
       "Email address copied to clipboard": [
         "Adresa de e-mail a fost copiată în memorie"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Fișier salvat în siguranță în ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "Amprenta a fost copiată în memorie"
       ],
@@ -16839,6 +16916,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "V-ați anulat abonamentul."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "„${ shownFileName }” salvat în siguranță în ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17238,6 +17318,9 @@
       "Confirm recipient address?": [
         "Confirmați adresa destinatarului?"
       ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
       "Connect a Gmail address": [
         "Conectați adresa de Gmail"
       ],
@@ -17291,6 +17374,9 @@
       ],
       "Create new group": [
         "Creare grup"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
       ],
       "Currency": [
         "Monedă"
@@ -17379,6 +17465,9 @@
       ],
       "Distraction-free emailing": [
         "Mesagerie electronică fără distrageri"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
       ],
       "Don't give spam a chance": [
         "Nu oferiți șanse mesajelor nedorite"
@@ -17968,6 +18057,9 @@
       "Set up email forwarding": [
         "Setare transferare mesaje"
       ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
+      ],
       "Set up your family account": [
         "Configurare cont de familie"
       ],
@@ -18211,6 +18303,9 @@
       ],
       "Your shorter address is now ready": [
         "Adresa scurtă este pregătită acum"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ]
     },
     "Title header for keys table": {

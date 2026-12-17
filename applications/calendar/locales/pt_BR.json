@@ -222,6 +222,9 @@
       "Connect to video conferencing": [
         "Conectar-se à videoconferência"
       ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
       "Contact group": [
         "Grupo de contatos"
       ],
@@ -302,6 +305,9 @@
       ],
       "Create new password": [
         "Criar nova senha"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
       ],
       "Customize": [
         "Personalizar"
@@ -1010,6 +1016,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar o ${ VPN_SHORT_APP_NAME } para a privacidade de dados"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Usar outro cartão"
       ],
@@ -1206,6 +1215,11 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Alarm notification": {
@@ -3932,6 +3946,9 @@
       "Tab closed": [
         "Guia fechada"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
+      ],
       "The address might be misspelled": [
         "O endereço pode estar incorreto"
       ],
@@ -4006,6 +4023,9 @@
       ],
       "Unknown payment token status": [
         "Status da token de pagamento desconhecido"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ],
       "Username must begin with a letter or digit": [
         "O nome de usuário deve começar com uma letra ou dígito"
@@ -6158,6 +6178,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Isso significa que o seu ISP e os sites que você visita não conseguem conectar suas informações pessoais com sua atividade on-line."
       ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
       "This sign-in request is no longer pending": [
         "Esta solicitação de início de sessão não está mais pendente"
       ],
@@ -6241,6 +6264,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas:"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ],
       "Users": [
         "Usuários"
@@ -6581,6 +6607,9 @@
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "O fuso horário de seu sistema parece ter mudado para ${ timezone }. Você deseja atualizar suas preferências de fuso horário?"
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Seu período de avaliação termina em ${ timeRemaining }."
@@ -6976,6 +7005,9 @@
       "Description": [
         "Descrição"
       ],
+      "Domain name": [
+        "Nome do domínio"
+      ],
       "Don't ask again": [
         "Não perguntar novamente"
       ],
@@ -7273,6 +7305,9 @@
       ],
       "Strong password": [
         "Senha forte"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ],
       "Subscription options": [
         "Opções de assinatura"
@@ -8083,12 +8118,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -9659,6 +9688,9 @@
       "Edit billing address": [
         "Editar o endereço de cobrança"
       ],
+      "Expiry": [
+        "Expiração"
+      ],
       "Got it": [
         "Entendi"
       ],
@@ -10099,6 +10131,12 @@
       ],
       "Your organization name": [
         "Seu nome da organização"
+      ],
+      "your-organization": [
+        "sua-organização"
+      ],
+      "yourdomain.com": [
+        "seudominio.com"
       ],
       "ZIP code": [
         "CEP"
@@ -11837,6 +11875,9 @@
       "Collaborate on documents": [
         "Colaborar em documentos"
       ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
       "Connect apps and devices": [
         "Conectar aplicativos e dispositivos"
       ],
@@ -11875,6 +11916,9 @@
       ],
       "Create public link": [
         "Criar link público"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moeda"
@@ -11931,6 +11975,9 @@
       ],
       "Disconnected from Gmail": [
         "Desconectado do Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
       ],
       "Does not repeat": [
         "Não repete"
@@ -12287,6 +12334,9 @@
       "Set up email forwarding": [
         "Configurar encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
       "Set up your organization": [
         "Configure a sua organização"
       ],
@@ -12469,6 +12519,9 @@
       ],
       "Your shorter address is now ready": [
         "Seu endereço mais curto já está pronto"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

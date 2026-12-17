@@ -67,6 +67,9 @@
       "Add address": [
         "Adicionar endereço"
       ],
+      "Admin permissions": [
+        "Permissões de administrador"
+      ],
       "Advanced account protection": [
         "Proteção avançada de conta"
       ],
@@ -410,11 +413,17 @@
       "Account settings": [
         "Configurações da conta"
       ],
+      "Actions": [
+        "Ações"
+      ],
       "activate": [
         "ativar"
       ],
       "Activate": [
         "Ativar"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Ativar ${ PROTON_SENTINEL_NAME }"
       ],
       "Activate ${ user.Name }@pm.me": [
         "Ativar ${ user.Name }@pm.me"
@@ -740,6 +749,9 @@
       "Connect to video conferencing": [
         "Conectar-se à videoconferência"
       ],
+      "Connect your domain": [
+        "Conectar seu domínio"
+      ],
       "Connect your email": [
         "Conecte seu e-mail"
       ],
@@ -851,6 +863,9 @@
       "Create free account now": [
         "Crie uma conta gratuita agora."
       ],
+      "Create gateway": [
+        "Criar gateway"
+      ],
       "Create Gateway": [
         "Criar gateway"
       ],
@@ -868,6 +883,9 @@
       ],
       "Create recovery phrase": [
         "Criar frase de recuperação"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
       ],
       "Create users": [
         "Criar usuários"
@@ -1093,6 +1111,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Duplicar"
       ],
       "Edit": [
         "Editar"
@@ -1994,6 +2015,9 @@
       "Search settings": [
         "Pesquisar configurações"
       ],
+      "Search users": [
+        "Pesquisar usuários"
+      ],
       "Secure account": [
         "Segurança da conta"
       ],
@@ -2014,6 +2038,9 @@
       ],
       "Select a calendar to export": [
         "Selecione um calendário para exportar"
+      ],
+      "Select all": [
+        "Selecionar tudo"
       ],
       "Select billing cycle ${ billingText }": [
         "Selecionar ciclo de faturamento ${ billingText }"
@@ -2098,6 +2125,9 @@
       ],
       "Set up a custom domain": [
         "Configurar um domínio personalizado"
+      ],
+      "Set up a domain": [
+        "Configurar um domínio"
       ],
       "Set up account recovery": [
         "Configurar recuperação de conta"
@@ -2405,6 +2435,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar o ${ VPN_SHORT_APP_NAME } para a privacidade de dados"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Usar outro cartão"
       ],
@@ -2548,6 +2581,9 @@
     "Action for user session": {
       "Revoke": [
         "Revogar"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revogar sessão do ${ appName }"
       ]
     },
     "Action in trial plan": {
@@ -2794,6 +2830,11 @@
     "Admin": {
       "admin": [
         "administrador"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Admin roles onboarding": {
@@ -3126,14 +3167,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Gerenciador de senha premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Economize em VPN suíça de alta velocidade com as ofertas de Black Friday"
-      ],
-      "Select your Black Friday offer": [
-        "Selecione sua oferta de Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -5566,8 +5599,14 @@
       "Delete domain?": [
         "Excluir domínio?"
       ],
+      "Delete subdomain?": [
+        "Excluir subdomínio?"
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Observe que se você excluir este domínio ${ domainName }, todos os endereços associados serão desativados."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Observe que se você excluir este subdomínio ${ domainName }, todos os endereços associados serão desativados."
       ]
     },
     "Delete group prompt": {
@@ -5613,6 +5652,9 @@
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Adicione pastas e arquivos ao ${ DRIVE_APP_NAME } e convide os membros da equipe para visualizar ou editar."
       ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Adicionar links de videoconferência aos eventos do ${ CALENDAR_APP_NAME }"
+      ],
       "Also included": [
         "Também incluído"
       ],
@@ -5653,8 +5695,14 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Conecte sua conta da ${ BRAND_NAME } a outro serviço."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "\"Conecte seu CRM, site, impressoras e outros dispositivos."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Controle quais credenciais podem ser usadas para acessar sua conta."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Crie uma reunião no Zoom e adicione detalhes de participação ao seu evento com um clique."
@@ -5749,6 +5797,9 @@
       "Methods that include both password reset and data recovery.": [
         "Métodos que incluem tanto a redefinição de senha quanto a recuperação de dados."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitoramento e defesa avançada contra-ataques."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "A maioria dos problemas pode ser resolvida em poucos minutos com nossos guias passo a passo."
       ],
@@ -5773,6 +5824,9 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Depois de desconectado, você não poderá mais enviar ou receber e-mails como ${ address.Email } no ${ BRAND_NAME }. Os e-mails enviados para este endereço ainda chegarão ao Gmail, mas não ao ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Proteja o acesso da sua conta e receba alertas sobre atividades suspeitas."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Leia, responda e fique por dentro do Gmail de dentro do ${ MAIL_APP_NAME }"
       ],
@@ -5793,6 +5847,9 @@
       ],
       "Share error logs with ${ BRAND_NAME }": [
         "Compartilhar registros de erros com a ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Compartilhe dados de desempenho e estatísticas de uso com a ${ BRAND_NAME }"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Facilite a sincronização e o agendamento com calendários compartilhados."
@@ -5881,6 +5938,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Lamentamos sua saída. Se tiver um momento, gostaríamos muito de saber o motivo do cancelamento. Seu feedback nos ajuda a fazer a ${ BRAND_NAME } ainda melhor para todos."
+      ],
+      "Where you're signed in": [
+        "Onde você está conectado"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Com o acesso de emergência, decida o que acontecerá com seus dados caso algo aconteça com você e escolha contatos de confiança que possam acessar com segurança sua conta da ${ BRAND_NAME } quando você não puder."
       ],
       "With new email categories, only important messages land in your primary inbox. Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
         "Com as novas categorias de e-mail, apenas mensagens importantes chegam à sua caixa de entrada principal. As categorias funcionam exatamente como filtros de spam. O ${ MAIL_APP_NAME } nunca lê seus e-mails ou compartilha seus dados."
@@ -6046,6 +6109,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "Domínio gerenciado pela ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Verificado"
       ]
@@ -8264,11 +8330,17 @@
       "Something went wrong. Please try again.": [
         "Ocorreu um erro. Tente novamente."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ocorreu um erro. Recarregue a página e tente novamente."
+      ],
       "status page": [
         "página de status"
       ],
       "Tab closed": [
         "Guia fechada"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
       ],
       "The address is already activated": [
         "Esse endereço já está ativado"
@@ -8449,6 +8521,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Use um e-mail' em um domínio configurado para SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ],
       "Username must begin with a letter or digit": [
         "O nome de usuário deve começar com uma letra ou dígito"
@@ -9427,6 +9502,9 @@
       "Touch your security key to continue.": [
         "Toque na sua chave de segurança para continuar"
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Use uma chave física U2F ou FIDO2"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Use a impressão digital, o reconhecimento facial, o PIN ou o bloqueio de tela deste dispositivo"
       ],
@@ -9910,6 +9988,9 @@
       "App": [
         "Aplicativo"
       ],
+      "Assigned to": [
+        "Atribuído a"
+      ],
       "Best deal": [
         "Melhor oferta"
       ],
@@ -9981,6 +10062,9 @@
       ],
       "Protection": [
         "Protecção"
+      ],
+      "Role": [
+        "Função"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Economize muito nas melhores ofertas do ${ VPN_APP_NAME }"
@@ -10570,6 +10654,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } precisa da sua permissão para ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Acesso à página de ${ areas }",
+        "Acesso à páginas de ${ areas }"
+      ],
       "${ boldName } will be set as default calendar.": [
         "${ boldName } será definido como calendário padrão."
       ],
@@ -10621,6 +10709,14 @@
         "${ calendarsToBeMergedCount } calendário mesclado",
         "${ calendarsToBeMergedCount } calendários mesclados"
       ],
+      "${ changes } permission": [
+        "${ changes } permissão",
+        "${ changes } permissões"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permissão",
+        "${ changes }/${ total } permissões"
+      ],
       "${ count } group": [
         "${ count } grupo",
         "${ count } grupos"
@@ -10668,6 +10764,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: pré-visualização em baixa resolução"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grupo selecionado",
+        "${ groupCount } grupos selecionados"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } e ${ userPart } selecionados",
+        "${ groupPart } e ${ userPart } selecionados"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } dos membros da sua família usam autenticação de dois fatores.",
@@ -10888,6 +10992,10 @@
       "${ url } deleted.": [
         "${ url } excluído."
       ],
+      "${ userCount } user selected": [
+        "${ userCount } usuário selecionado",
+        "${ userCount } usuários selecionados"
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } oculta seu tráfego. ${ PASS_SHORT_APP_NAME } oculta sua identidade\n— aliases **hide-my-email ilimitados** e **alertas da dark-web** se seus dados foram vazados."
       ],
@@ -10988,6 +11096,10 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } mais",
         "+ ${ invisibleCount } mais"
+      ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "+ ${ plusAddresses } endereço e seu próprio domínio",
+        "+ ${ plusAddresses } endereços e seu próprio domínio"
       ],
       "1 device per user": [
         "1 dispositivo por usuário"
@@ -11193,6 +11305,9 @@
       "All users": [
         "Todos os usuários"
       ],
+      "All users selected": [
+        "Todos os usuários selecionados"
+      ],
       "All your changes will be lost.": [
         "Todas as suas alterações serão perdidas."
       ],
@@ -11293,6 +11408,9 @@
       ],
       "Are you sure you want to continue without ${ withoutString }?": [
         "Tem certeza de que deseja continuar sem ${ withoutString }?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Você tem certeza que deseja excluir a função ${ roleName }?"
       ],
       "Are you sure you want to delete this calendar?": [
         "Você tem certeza de que deseja excluir este calendário?"
@@ -11462,6 +11580,9 @@
       "Beta": [
         "Beta"
       ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Entre ${ GATEWAY_NAME_MIN } e ${ GATEWAY_NAME_MAX } caracteres"
+      ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Faturado em ${ monthlyDiscountedPriceElement } nos primeiros 6 meses, renova-se a ${ monthlyRenewalPriceElement }."
       ],
@@ -11602,6 +11723,15 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Configure a autenticação SAML para a sua organização através de um provedor de identidade como Okta, Microsoft Azure ou Google Identity Platform. Isso habilitará o SAML para toda a organização."
+      ],
+      "Connect a custom domain to add users": [
+        "Conecte a um domínio personalizado para adicionar usuários"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Conecte um domínio ou revindique um subdomínio da ${ BRAND_NAME } para adicionar usuários."
+      ],
+      "Connect a domain to add users.": [
+        "Conecte a um domínio para adicionar usuários."
       ],
       "Connect and manage your external mailboxes in ${ MAIL_APP_NAME }.": [
         "Conecte e gerencie suas caixas de correio externas no ${ MAIL_APP_NAME }."
@@ -12239,6 +12369,9 @@
       "Free trial": [
         "Avaliação gratuita"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Grátis até ${ trialEndLabel }"
+      ],
       "Free up space or upgrade your storage to continue.": [
         "Libere espaço ou faça upgrade do seu armazenamento para continuar."
       ],
@@ -12689,6 +12822,9 @@
       "Let's get started by pressing the New group button above": [
         "Vamos começar pressionando o botão Novo grupo acima"
       ],
+      "Letters, digits, and dashes only": [
+        "Apenas letras, dígitos e hifens"
+      ],
       "Link copied to clipboard": [
         "Link copiado para área de transferência"
       ],
@@ -12923,6 +13059,9 @@
       "No results found": [
         "Nenhum resultado encontrado"
       ],
+      "No servers selected": [
+        "Nenhum servidor selecionado"
+      ],
       "No service accounts match your search.": [
         "Nenhuma conta de serviço corresponde à sua pesquisa."
       ],
@@ -12934,6 +13073,9 @@
       ],
       "No spaces": [
         "Sem espaços"
+      ],
+      "No users or groups selected": [
+        "Nenhum usuário ou grupo selecionado"
       ],
       "No users to display": [
         "Nenhum usuário para exibir"
@@ -13024,6 +13166,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Abra o guia para ver as ações recomendadas e os links úteis."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Abra suas ${ dnsSettingsLink } para adicionar os registros."
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Abra sua sessão ativa no navegador e vá para **Configurações → Todas as configurações → Recuperação → Configurações de redefinição de senha.**"
@@ -13211,6 +13356,9 @@
       ],
       "Podcast": [
         "Podcast"
+      ],
+      "Predefined roles can't be deleted": [
+        "Funções predefinidas não podem ser excluídas"
       ],
       "Preference saved": [
         "Preferências salvas"
@@ -13455,6 +13603,9 @@
       "Session timed out": [
         "Sessão expirada"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "As sessões expiram depois de 60 dias de inatividade."
+      ],
       "Set password": [
         "Defina uma senha"
       ],
@@ -13587,6 +13738,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Comece a usar versão mais curta e atraente do seu endereço de e-mail."
+      ],
+      "Starts with a letter": [
+        "Começa com uma letra"
       ],
       "Step ${ step }": [
         "Etapa ${ step }",
@@ -13879,11 +14033,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Esta mensagem não chegará à equipe de suporte, se você tiver um problema com nossos serviços ou precisar de maiores ações de nossa parte ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
       "This page will continue to the next step.": [
         "Esta página avançará para a próxima etapa."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Essa senha é usada para iniciar sessão na sua conta da ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Essa função não pode ser editada"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Este serviço não está disponível para usuários que iniciam sessão com o início de sessão único."
@@ -13951,6 +14111,9 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Isto irá excluir permanentemente os dados e todos os endereços de e-mail associados a este usuário."
       ],
+      "This will permanently delete your account and all of its data.": [
+        "Isto irá excluir para sempre a sua conta e todos os seus dados."
+      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Isso rejeitará o dispositivo **${ name }** que tentou entrar na sua conta ${ BRAND_NAME } em **${ date }**."
       ],
@@ -14013,6 +14176,9 @@
       ],
       "To create your first user group, go to": [
         "Para criar seu primeiro grupo de usuários, vá para"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Para criar seu primeiro grupo, vá para ${ groupsLink }."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Para descriptografar e ver seus dados bloqueados depois de uma redefinição de senha, selecione um método de recuperação."
@@ -14262,6 +14428,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Use um e-mail existente ou crie um endereço ${ protonDomain } gratuito."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Use múltiplos endereços de e-mail com o ${ MAIL_APP_NAME }. Adicione um novo endereço da ${ BRAND_NAME } ou conecte outra conta de e-mail para gerenciar tudo de uma só caixa de entrada."
@@ -14845,6 +15014,9 @@
       "You will NOT be able to decrypt any messages, files, and other data encrypted with this key. All data signed with this key will no longer be verified by ${ BRAND_NAME } applications.": [
         "Você NÃO poderá descriptografar quaisquer mensagens, arquivos e outros dados criptografados com esta chave. Todos os dados assinados com esta chave não serão mais verificados pelos aplicativos da ${ BRAND_NAME }."
       ],
+      "You will not be able to reactivate this account.": [
+        "Você não poderá reativar esta conta."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "Você não precisará de um código único ou chave de segurança."
       ],
@@ -14927,6 +15099,9 @@
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
+      ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "A atividade da sua conta está visível no ${ accountMonitorLink }"
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Sua conta tem pelo menos uma fatura vencida. O seu acesso será restringido em breve. ${ payInvoiceLink }"
@@ -15073,6 +15248,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Seu plano começa em ${ renewalTime } e será renovado automaticamente todo mês."
       ],
+      "Your session stays active until you sign out or change your password.": [
+        "Sua sessão permanece ativa até você sair da conta ou alterar sua senha."
+      ],
       "Your storage": [
         "Seu armazenamento"
       ],
@@ -15081,6 +15259,9 @@
       ],
       "Your support ticket has been closed. Thank you for contacting ${ BRAND_NAME } support.": [
         "Seu ticket de suporte foi fechado. Agradecemos o contato com o suporte da ${ BRAND_NAME }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ],
       "Your total monthly cost for all managed companies.": [
         "Seu custo total mensal para todas as empresas gerenciadas."
@@ -15876,6 +16057,9 @@
       "ALL": [
         "TODOS"
       ],
+      "All users": [
+        "Todos os usuários"
+      ],
       "All-day event notifications": [
         "Notificações para eventos de dia inteiro"
       ],
@@ -15980,6 +16164,9 @@
       ],
       "Apply policy to": [
         "Aplica a política a"
+      ],
+      "Apply to": [
+        "Aplique para"
       ],
       "Ask members to set up 2FA": [
         "Peça aos membros para configurarem A2F"
@@ -16321,6 +16508,9 @@
       "Dedicated servers": [
         "Servidores dedicados"
       ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados (${ serverCount })"
+      ],
       "Dedicated VPN servers": [
         "Servidores de VPN dedicados"
       ],
@@ -16557,6 +16747,9 @@
       ],
       "Gateway name": [
         "Nome do gateway"
+      ],
+      "Gateway name requirements": [
+        "Requisitos de nome de gateway"
       ],
       "Get everything in Free, plus:": [
         "Tudo do plano Grátis, mais:"
@@ -17294,6 +17487,9 @@
       "Special Offer!": [
         "Oferta especial!"
       ],
+      "Specific users": [
+        "Usuários específicos"
+      ],
       "Starred": [
         "Favoritos"
       ],
@@ -17338,6 +17534,9 @@
       ],
       "Strong password": [
         "Senha forte"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ],
       "Subscription options": [
         "Opções de assinatura"
@@ -18179,6 +18378,12 @@
       ],
       "Enable detailed events": [
         "Ativar evento detalhados"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Rastrear endereços IP, localizações, provedor de internet e atividades suspeitas"
+      ],
+      "Tracks all authentication attempts": [
+        "Rastreia todas as tentativas de autenticação"
       ]
     },
     "lumo_2026: feature": {
@@ -18313,9 +18518,6 @@
       ],
       "Encrypted solutions to protect your entire business": [
         "Soluções criptografadas para proteger todo o seu negócio"
-      ],
-      "Enhanced security and premium features for teams": [
-        "Segurança melhorada e recursos premium para equipes"
       ],
       "for ${ price }": [
         "por ${ price }"
@@ -18672,11 +18874,11 @@
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Todas as ações de filtro serão aplicadas a todas as mensagens em sua conta do ${ MAIL_APP_NAME }. Nenhum e-mail de resposta automática será enviado."
       ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Conecte seu domínio personalizado (ex: suacompania.com) para criar endereços de e-mail para outras pessoas, gerencie o ${ MAIL_APP_NAME } para uma empresa, escola ou grupo."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Conecte seu domínio personalizado ao ${ BRAND_NAME } para criar endereços de e-mail personalizados (por exemplo, você@sua-empresa.com). Nosso assistente guiará você no processo."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Não tem um domínio? Revindique um subdomínio em ${ apex }. (ex. suaempresa. ${ apex })."
       ],
       "Exact (sub) domain matching rule": [
         "Regra de correspondência exata de (sub) domínio"
@@ -19126,12 +19328,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -21486,9 +21682,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Você foi convidado a participar de ${ PASS_APP_NAME }."
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Seu desconto de ${ discount }% de fim de ano foi aplicado"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Sua organização tem acesso a ${ free }. Se você deseja acesso a recursos premium do ${ appName }, solicite a atualização ao administrador da sua organização."
       ]
@@ -21835,6 +22028,9 @@
       "Edit billing address": [
         "Editar o endereço de cobrança"
       ],
+      "Expiry": [
+        "Expiração"
+      ],
       "Got it": [
         "Entendi"
       ],
@@ -22119,20 +22315,123 @@
       ]
     },
     "Permission": {
+      "Access control": [
+        "Controle de acesso"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor de atividade - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor de conta - conta"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
+      ],
+      "Customization": [
+        "Personalização"
+      ],
+      "Data retention": [
+        "Retenção de dados"
+      ],
+      "Domain names": [
+        "Nomes do domínio"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Grupos"
+      ],
       "No permission": [
         "Sem permissão"
+      ],
+      "Organization key": [
+        "Chave da organização"
       ],
       "Organization only": [
         "Apenas organização"
       ],
+      "Password generation rule": [
+        "Regras de geração de senha"
+      ],
+      "Pause list": [
+        "Lista de pausa"
+      ],
       "Receive from all": [
         "Receber de todos"
+      ],
+      "Reports": [
+        "Relatórios"
+      ],
+      "SAML configuration": [
+        "Configuração de SAML"
+      ],
+      "SCIM configuration": [
+        "Configuração SCIM"
+      ],
+      "Security policies": [
+        "Políticas de segurança"
       ],
       "Send to all": [
         "Enviar a todos"
       ],
+      "Service accounts": [
+        "Contas de serviço"
+      ],
       "Setup incomplete": [
         "Configuração incompleta"
+      ],
+      "Shared servers": [
+        "Servidores compartilhados"
+      ],
+      "User keys": [
+        "Chaves de usuário"
+      ],
+      "Users": [
+        "Usuários"
+      ],
+      "Vault ownership": [
+        "Proprietário do cofre"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "atribuir"
+      ],
+      "can approve password reset": [
+        "pode aprovar redefinição de senha"
+      ],
+      "create": [
+        "criar"
+      ],
+      "delete": [
+        "exclusão"
+      ],
+      "export": [
+        "exportar"
+      ],
+      "read": [
+        "leitura"
+      ],
+      "update": [
+        "atualizar"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitoramento"
+      ],
+      "Organization settings": [
+        "Configurações da organização"
+      ],
+      "Other": [
+        "Outros"
+      ],
+      "User management": [
+        "Gerenciamento de usuários"
       ]
     },
     "Personal calendar section description": {
@@ -22340,6 +22639,9 @@
       ],
       "Your organization name": [
         "Seu nome da organização"
+      ],
+      "your-organization": [
+        "sua-organização"
       ],
       "yourdomain.com": [
         "seudominio.com"
@@ -24746,9 +25048,6 @@
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Experimente ${ BRAND_NAME } por ${ TRIAL_DURATION_DAYS } dias gratuitamente"
       ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Experimente a ${ BRAND_NAME } por ${ TRIAL_DURATION_DAYS } dias grátis e ganhe ${ br }${ referralInfo.uiData.refereeRewardAmount } em créditos"
-      ],
       "Try ${ planName } for free": [
         "Experimente ${ planName } gratuitamente"
       ],
@@ -26627,6 +26926,12 @@
       "Resuming import": [
         "Retomando a importação"
       ],
+      "Role created": [
+        "Função criada"
+      ],
+      "Role deleted": [
+        "Funcção excluída"
+      ],
       "Server copied to clipboard": [
         "Servidor copiado para a área de transferência"
       ],
@@ -27135,6 +27440,9 @@
       "Account monitor": [
         "Monitor da conta"
       ],
+      "Account monitor and security logs": [
+        "Monitoramento de contas e registros de segurança"
+      ],
       "Account recovery": [
         "Recuperação de conta"
       ],
@@ -27273,6 +27581,9 @@
       ],
       "Addresses": [
         "Endereços"
+      ],
+      "Admin roles": [
+        "Funções administrativas"
       ],
       "Advanced configuration": [
         "Configuração avançada"
@@ -27519,6 +27830,9 @@
       "Confirm where to sign in": [
         "Confirmar onde iniciar sessão"
       ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
       "Connect ${ name }": [
         "Conectar ${ name }"
       ],
@@ -27618,6 +27932,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Criar seu endereço da ${ BRAND_NAME }"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
       ],
       "Created": [
         "Criado"
@@ -27730,6 +28047,9 @@
       "Delete account": [
         "Excluir conta"
       ],
+      "Delete admin role?": [
+        "Excluir função de administrador?"
+      ],
       "Delete calendar": [
         "Excluir calendário"
       ],
@@ -27835,6 +28155,9 @@
       ],
       "Distraction-free emailing": [
         "E-mail sem distrações"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
       ],
       "Domain names": [
         "Nome do domínio"
@@ -28339,6 +28662,9 @@
       "Main password": [
         "Senha principal"
       ],
+      "Make a plan for your digital legacy": [
+        "Faça um plano para seu legado digital"
+      ],
       "Make your business stand out": [
         "Faça sua empresa se destacar"
       ],
@@ -28723,6 +29049,12 @@
       "Reverse charge not supported": [
         "Carregamento reverso não suportado"
       ],
+      "Review changes": [
+        "Revisar mudanças"
+      ],
+      "Review new gateway": [
+        "Revisar novo gateway"
+      ],
       "Review your organization's policies": [
         "Revise as politicas da sua organização"
       ],
@@ -28836,6 +29168,9 @@
       ],
       "Set up secure sending (SPF)": [
         "Configurar envio seguro (SPF)"
+      ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
       ],
       "Set up your family account": [
         "Configure sua conta familiar"
@@ -29294,6 +29629,9 @@
       "You've successfully signed in!": [
         "Sessão iniciada com sucesso!"
       ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Sua avaliação do ${ mailPlusName } está ativo!"
+      ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "Sua avaliação gratuita do ${ planName } termina em ${ textDate }"
       ],
@@ -29353,6 +29691,9 @@
       ],
       "Your storage": [
         "Seu armazenamento"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ],
       "Your subscriptions": [
         "Suas assinaturas"
@@ -29581,6 +29922,12 @@
       ],
       "Emails in your inbox are shown organized into categories": [
         "Os emails na sua caixa de entrada são organizados em categorias"
+      ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para ver esta informação"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ative os eventos detalhados para ver o endereço de IP"
       ],
       "Enable/disable desktop and mobile notifications": [
         "Ativar/desativar notificações na área de trabalho e dispositivos móveis"

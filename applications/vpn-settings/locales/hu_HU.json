@@ -39,6 +39,9 @@
       "About ${ name }": [
         "A ${ name } névjegye"
       ],
+      "Actions": [
+        "Műveletek"
+      ],
       "activate": [
         "aktiválás"
       ],
@@ -365,6 +368,9 @@
       ],
       "Download recovery file": [
         "Helyreállító fájl letöltése"
+      ],
+      "Duplicate": [
+        "Másolás"
       ],
       "Edit": [
         "Szerkesztés"
@@ -813,6 +819,9 @@
       "Save address": [
         "Cím mentése"
       ],
+      "Save changes": [
+        "Módosítások mentése"
+      ],
       "Save SAML configuration": [
         "SAML konfiguráció mentése"
       ],
@@ -836,6 +845,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } választása"
+      ],
+      "Select all": [
+        "Összes kijelölése"
       ],
       "Select billing cycle ${ billingText }": [
         "Számlázási ciklus kiválasztása: ${ billingText }"
@@ -941,6 +953,9 @@
       ],
       "Signing in": [
         "Bejelentkezés"
+      ],
+      "Skip": [
+        "Kihagyás"
       ],
       "Skip verification": [
         "Ellenőrzés átugrása"
@@ -1406,14 +1421,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Prémium jelszókezelő"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Takarítson meg a Black Friday ajánlatokkal a nagy-sebességű svájci VPN-en!"
-      ],
-      "Select your Black Friday offer": [
-        "Válassza ki a Black Friday ajánlatát"
       ]
     },
     "bf2023: info": {
@@ -4706,6 +4713,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Műveletek"
+      ],
       "App": [
         "Alkalmazás"
       ],

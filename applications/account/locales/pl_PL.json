@@ -69,6 +69,9 @@
       "Account settings": [
         "Ustawienia konta"
       ],
+      "Actions": [
+        "Akcje"
+      ],
       "activate": [
         "aktywować"
       ],
@@ -647,6 +650,9 @@
       ],
       "Download updated file": [
         "Pobierz zaktualizowany plik"
+      ],
+      "Duplicate": [
+        "Duplikuj"
       ],
       "Edit": [
         "Edytuj"
@@ -1445,6 +1451,9 @@
       ],
       "Select a calendar to export": [
         "Wybierz kalendarz do wyeksportowania"
+      ],
+      "Select all": [
+        "Zaznacz wszystkie"
       ],
       "Select billing cycle ${ billingText }": [
         "Wybierz cykl rozliczeniowy ${ billingText }"
@@ -2419,14 +2428,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Oszczędź na szybkich, szwajcarskich usługach VPN z okazji Czarnego Piątku"
-      ],
-      "Select your Black Friday offer": [
-        "Wybierz ofertę na Czarny Piątek"
       ]
     },
     "bf2023: Info": {
@@ -15710,9 +15711,6 @@
       "Encrypted solutions to protect your entire business": [
         "Szyfrowane rozwiązania do ochrony biznesu"
       ],
-      "Enhanced security and premium features for teams": [
-        "Zwiększone bezpieczeństwo i funkcje premium dla zespołów"
-      ],
       "for ${ price }": [
         "za ${ price }"
       ],
@@ -16004,9 +16002,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Wszystkie działania filtrów zostaną zastosowane do wszystkich wiadomości na Twoim koncie ${ MAIL_APP_NAME }. Wiadomości z automatyczną odpowiedzią nie zostaną wysłane."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Połącz swoją niestandardową domenę (np. twojafirma.com), aby tworzyć adresy e-mail dla innych osób, zarządzać aplikacją ${ MAIL_APP_NAME } dla firmy, szkoły lub grupy."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Połącz niestandardową domenę do ${ BRAND_NAME }, aby skonfigurować niestandardowe adresy e-mail (np. ty@twojafirma.pl). Nasz kreator poprowadzi Cię przez ten proces."
@@ -16462,12 +16457,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",
@@ -18698,9 +18687,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Masz zaproszenie do ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Twoja zniżka ${ discount }% na koniec roku została zastosowana"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Twoja organizacja ma dostęp do planu ${ free }. Jeśli chcesz uzyskać dostęp do funkcji premium ${ appName }, poproś administratora o ulepszenie konta."
@@ -21643,9 +21629,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Wypróbuj ${ BRAND_NAME } przez ${ TRIAL_DURATION_DAYS } dni za darmo"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Wypróbuj ${ BRAND_NAME } przez ${ TRIAL_DURATION_DAYS } dni za darmo,${ br } a otrzymasz ${ referralInfo.uiData.refereeRewardAmount } w postaci środków"
       ],
       "Try ${ planName } for free": [
         "Wypróbuj plan ${ planName } za darmo"

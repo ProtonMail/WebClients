@@ -246,6 +246,9 @@
       "Allow live captions": [
         "Sta live ondertiteling toe"
       ],
+      "Allow whiteboard": [
+        "Whiteboard toestaan"
+      ],
       "Anyone with the link can join immediately": [
         "Iedereen met de koppeling kan direct deelnemen"
       ],
@@ -585,6 +588,9 @@
       "More reactions": [
         "Meer reacties"
       ],
+      "Move": [
+        "Verplaatsen"
+      ],
       "Mute ${ participantName }": [
         "Demp ${ participantName }"
       ],
@@ -629,9 +635,6 @@
       ],
       "Pause": [
         "Onderbreken"
-      ],
-      "Picture-in-picture while sharing": [
-        "Beeld-in-beeld tijdens het delen"
       ],
       "Play ${ name }": [
         "${ name } afspelen"
@@ -1015,9 +1018,17 @@
         "Openen in ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Live ondertiteling toestaan"
+      ],
+      "Allow whiteboard": [
+        "Whiteboard toestaan"
       ],
       "Audio settings": [
         "Audio-instellingen"
@@ -1081,9 +1092,6 @@
       ],
       "Participant host control options": [
         "Opties voor deelnemersbeheer door de host"
-      ],
-      "Picture-in-picture while sharing": [
-        "Picture-in-picture tijdens delen"
       ],
       "Rotate camera": [
         "Camera roteren"
@@ -2284,6 +2292,9 @@
       "Couldn’t start the microphone test.": [
         "Kon de microfoon test niet starten."
       ],
+      "Couldn’t upload the file.": [
+        "Het uploaden van het bestand is mislukt."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Het aanmaken van documenten in niet-mappen is niet toegestaan"
       ],
@@ -2522,6 +2533,9 @@
       "Not a valid number": [
         "Geen geldig getal"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Onvoldoende opslagruimte in uw ${ DRIVE_APP_NAME }."
+      ],
       "Not enough storage space to record. Free up space and try again.": [
         "Onvoldoende opslagruimte om op te nemen. Maak ruimte vrij en probeer het opnieuw."
       ],
@@ -2687,6 +2701,9 @@
       "This file has no version available to download": [
         "Er is geen versie beschikbaar om te downloaden van dit bestand"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Dit bestand is te groot. Bestanden mogen maximaal ${ maxSize } groot zijn."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Dit bestand is te groot. Kies een kleiner dan ${ maxMegabytes } MB."
       ],
@@ -2797,6 +2814,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Uw microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken, probeer dan opnieuw."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "U verstuurt bestanden te snel. Wacht even en probeer het opnieuw."
       ]
     },
     "Error message": {
@@ -3347,6 +3367,9 @@
       "Everyone has been disconnected from the call.": [
         "De verbinding met iedereen is verbroken."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Iedereen in de vergadering kan het whiteboard gebruiken"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Alles op het whiteboard wordt voor iedereen in de vergadering verwijderd."
       ],
@@ -3575,6 +3598,9 @@
       "No microphone detected": [
         "Geen microfoon gedetecteerd"
       ],
+      "No one can use the whiteboard": [
+        "Niemand kan het whiteboard gebruiken"
+      ],
       "No publications": [
         "Geen publicaties"
       ],
@@ -3613,6 +3639,9 @@
       ],
       "Open the window you want to share, then try again.": [
         "Open het venster dat u wil delen, probeer dan opnieuw."
+      ],
+      "Optional": [
+        "Optioneel"
       ],
       "Other accounts": [
         "Andere accounts"
@@ -3830,6 +3859,9 @@
       "Sign in": [
         "Inloggen"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Log in en neem opnieuw deel aan het gesprek om bestanden te delen"
+      ],
       "Something went wrong. Please try again.": [
         "Er is iets misgegaan. Probeer het opnieuw."
       ],
@@ -3878,6 +3910,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "De organisator is momenteel niet aanwezig in de vergadering. Het aantal deelnemers zal weer overeen komen wanneer de organisator deelneemt."
       ],
+      "The host turned off the whiteboard for this meeting": [
+        "De host heeft het whiteboard voor deze vergadering uitgeschakeld"
+      ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "De vergadering wordt voor alle deelnemers beëindigd en het whiteboard wordt verwijderd."
       ],
@@ -3892,6 +3927,9 @@
       ],
       "This conversation started before you joined.": [
         "Dit gesprek is gestart voordat u deelnam."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Dit bestand is groter dan ${ limit } en kan niet worden gedownload tijdens het gesprek."
       ],
       "This file is too large to preview": [
         "Dit bestand is te groot om het te kunnen tonen"
@@ -4255,6 +4293,9 @@
       "Auto-detect": [
         "Automatisch detecteren"
       ],
+      "Automatic picture-in-picture": [
+        "Automatisch beeld-in-beeld"
+      ],
       "Beach landscape background": [
         "Strandlandschap achtergrond"
       ],
@@ -4491,6 +4532,9 @@
       ],
       "Screen share": [
         "Scherm delen"
+      ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
       ],
       "Selected Camera": [
         "Selecteer camera"
@@ -4817,6 +4861,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Altijd"
+      ],
       "Audio was breaking up": [
         "Audio was aan het haperen"
       ],
@@ -4832,6 +4879,9 @@
       "I couldn't see the presentation": [
         "Ik kon de presentatie niet zien"
       ],
+      "Never": [
+        "Nooit"
+      ],
       "Others couldn't hear me": [
         "Anderen konden mij niet horen"
       ],
@@ -4843,6 +4893,12 @@
       ],
       "Video quality was poor": [
         "De videokwaliteit was slecht"
+      ],
+      "When I share my screen": [
+        "Wanneer ik mijn scherm deel"
+      ],
+      "When I switch tabs": [
+        "Wanneer ik van tabblad wissel"
       ]
     },
     "passwordless": {
@@ -4877,6 +4933,9 @@
     "Placeholder": {
       "A way to contact you": [
         "Een manier om u te contacteren"
+      ],
+      "Add a caption...": [
+        "Een bijschrift toevoegen..."
       ],
       "E.g., ": [
         "Bijv., "

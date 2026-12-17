@@ -109,11 +109,17 @@
       "Collapse list of pending invitations": [
         "收起待处理的邀请列表"
       ],
+      "Confirm": [
+        "确定"
+      ],
       "Connect apps and devices": [
         "连接应用和设备"
       ],
       "Connect to video conferencing": [
         "连接至视频会议"
+      ],
+      "Connect your domain": [
+        "连接您的域名"
       ],
       "Continue": [
         "继续"
@@ -147,6 +153,9 @@
       ],
       "Create new password": [
         "创建新密码"
+      ],
+      "Create subdomain": [
+        "创建子域名"
       ],
       "Decline invitation": [
         "拒绝邀请"
@@ -535,6 +544,9 @@
       "Sign up": [
         "注册"
       ],
+      "Skip": [
+        "跳过"
+      ],
       "Skip to main content": [
         "跳转到主要内容"
       ],
@@ -612,6 +624,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 保护隐私"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
       ],
       "Use authentication code": [
         "使用验证码"
@@ -734,6 +749,11 @@
       ],
       "Writing assistant seats": [
         "写作助手席位"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
       ]
     },
     "Apps dropdown": {
@@ -1984,6 +2004,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "连接您的 CRM、网站、打印机等。"
       ],
@@ -2052,6 +2075,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "您的账户恢复方式已设置。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ]
     },
     "Downgrade account reason": {
@@ -2180,6 +2206,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } 已更新。请刷新页面。"
       ],
@@ -2531,6 +2560,9 @@
       "Stopping the sharing of this item has failed": [
         "停止共享此项目失败"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
+      ],
       "The address might be misspelled": [
         "地址可能拼写不正确"
       ],
@@ -2605,6 +2637,9 @@
       ],
       "Update Too Large": [
         "更新过大"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
       ],
       "Username must begin with a letter or digit": [
         "用户名必须以字母或数字开头"
@@ -2904,6 +2939,9 @@
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "试用期剩余 ${ timeRemaining }。${ addPaymentMethodLink } 以避免失去访问权限。${ learnMoreLink }"
@@ -3457,6 +3495,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "请启用以下 VPN 设置，即可轻松保持网络连接："
       ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "订阅服务每 ${ cycle } 个月自动续费。"
       ],
@@ -3523,6 +3564,9 @@
       "This message will be presented again later": [
         "此消息稍后将再次显示"
       ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
+      ],
       "This sign-in request is no longer pending": [
         "此登录请求已不再等待处理"
       ],
@@ -3570,6 +3614,9 @@
       ],
       "Uppercase and lowercase letters": [
         "大写字母和小写字母"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
       ],
       "Users": [
         "用户"
@@ -3658,6 +3705,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "您当前使用的存储空间已超出 ${ downgradedPlanName } 套餐所包含的容量。请删除数据以便降级。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
       "You can now return to the application to continue": [
         "您现在可以返回到应用程序以继续"
       ],
@@ -3675,6 +3725,9 @@
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "根据您的当前账户权限，可能无法查看此内容。请尝试切换其他账户或联系资源所有者申请访问权限。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "您将在该日期失去对 ${ planTitle } 功能的访问权限。"
@@ -3727,6 +3780,9 @@
       "Your email address was exposed:": [
         "您的邮箱地址已被泄露："
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
+      ],
       "Your email will only be used for this one-time verification.": [
         "您的邮箱将只会用于此一次性验证。"
       ],
@@ -3771,6 +3827,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "您的订阅将于${ renewalTime }自动续订。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "您的试用将于 ${ timeRemaining } 结束。"
@@ -3884,6 +3943,9 @@
       ],
       "Disable this link on a specific date": [
         "在特定日期禁用此链接"
+      ],
+      "Domain name": [
+        "域名"
       ],
       "Don't show this again": [
         "不再显示"
@@ -4007,6 +4069,9 @@
       ],
       "Strong password": [
         "强密码"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ],
       "Sync with system": [
         "跟随系统"
@@ -4393,12 +4458,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 写作助手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，已扩展访问权限"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，有限访问权限"
       ],
       "${ n } calendar": [
         "${ n } 份日历"
@@ -5734,6 +5793,12 @@
       ],
       "Your organization name": [
         "您的组织名称"
+      ],
+      "your-organization": [
+        "your-organization"
+      ],
+      "yourdomain.com": [
+        "你的域名.com"
       ]
     },
     "Plan description": {
@@ -6701,6 +6766,9 @@
       "Computers": [
         "电脑"
       ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
       "Connect apps and devices": [
         "连接应用和设备"
       ],
@@ -6715,6 +6783,9 @@
       ],
       "Create a new folder": [
         "新建文件夹"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
       ],
       "Currency": [
         "货币"
@@ -6745,6 +6816,9 @@
       ],
       "Discard changes?": [
         "放弃更改？"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
       ],
       "Document Size Limit Exceeded": [
         "文档大小超出限制"
@@ -6920,6 +6994,9 @@
       "Set up email forwarding": [
         "设置邮件转发"
       ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
+      ],
       "Set up your organization": [
         "设置您的组织"
       ],
@@ -7027,6 +7104,9 @@
       ],
       "Your exposed information": [
         "您的泄露信息"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ]
     },
     "Today icon tooltip in mini calendar": {
