@@ -6788,6 +6788,9 @@
       "Description": [
         "설명"
       ],
+      "Domain name": [
+        "도메인 이름"
+      ],
       "Don't ask again": [
         "다시 묻지 않기"
       ],
@@ -7803,12 +7806,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "확장된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "제한된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
       ],
       "${ n } calendar": [
         "캘린더 ${ n }개"
@@ -9695,6 +9692,9 @@
       ],
       "Your organization name": [
         "조직 이름"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ],
       "ZIP code": [
         "우편 번호"

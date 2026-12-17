@@ -6976,6 +6976,9 @@
       "Description": [
         "Beskrivelse"
       ],
+      "Domain name": [
+        "Domenenavn"
+      ],
       "Don't ask again": [
         "Ikke spør igjen"
       ],
@@ -8083,12 +8086,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med utvidet tilgang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med begrenset tilgang"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -10093,6 +10090,9 @@
       ],
       "Your organization name": [
         "Organisasjonsnavnet ditt"
+      ],
+      "yourdomain.com": [
+        "dittdomene.no"
       ],
       "ZIP code": [
         "Postnummer"
@@ -12606,7 +12606,7 @@
         "Versjon 6 OpenPGP-nøkkel"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Gjenopprettingsfrasen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
+        "Gjenopprettingsfilen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."

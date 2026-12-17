@@ -5563,7 +5563,7 @@
         "No se ha podido actualizar la programación de la reunión"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
-        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos de 50 GB cada uno"
+        "Solo archivos (sin fotos, ${ DOCS_APP_NAME } ni ${ SHEETS_APP_NAME }) - hasta 100 GB en total, 100.000 archivos y 50 GB por archivo"
       ],
       "for ${ price }": [
         "por ${ price }"
@@ -6972,6 +6972,9 @@
       "Description": [
         "Descripción"
       ],
+      "Domain name": [
+        "Nombre del dominio"
+      ],
       "Don't ask again": [
         "No preguntar de nuevo"
       ],
@@ -8079,12 +8082,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistente de escritura ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendario",
@@ -10089,6 +10086,9 @@
       ],
       "Your organization name": [
         "El nombre de tu organización"
+      ],
+      "yourdomain.com": [
+        "tudominio.com"
       ],
       "ZIP code": [
         "Código postal"
