@@ -715,7 +715,6 @@ export enum MAIL_UPSELL_PATHS {
     SHORT_ADDRESS = 'short-address',
     AUTO_DELETE = 'auto-delete',
     SCHEDULE_SEND = 'schedule-send',
-    STORAGE_FULL = 'storage-full',
     GET_STARTED_CHECKLIST = 'get-started-checklist',
     MAIL_FOOTER = 'mail-footer',
     UNLIMITED_FOLDERS = 'unlimited-folders',
