@@ -4,6 +4,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { usePlans } from '@proton/account/plans/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { NewBadge } from '@proton/atoms/NewBadge/NewBadge';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { ADDON_PREFIXES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -17,7 +18,6 @@ import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getAddonNameByPlan } from '@proton/shared/lib/payments/plan/helpers';
 
-import NewBadge from '../../../../../../components/newBadge/NewBadge';
 import { PlanIcon } from '../../PlanIcon';
 import PlanIconName from '../../PlanIconName';
 import UpsellMultiBox from '../UpsellMultiBox';
