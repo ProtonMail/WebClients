@@ -628,6 +628,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Выдаліць ўсе пратэрмінаваныя спасылкі (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Выдаліць тэрмін дзеяння"
+      ],
       "Remove link": [
         "Выдаліць спасылку"
       ],
@@ -715,6 +718,9 @@
       "Set access level": [
         "Задаць узровень доступу"
       ],
+      "Set expiration": [
+        "Задаць тэрмін дзеяння"
+      ],
       "Set expiration time": [
         "Задаць тэрмін дзеяння"
       ],
@@ -750,6 +756,9 @@
       ],
       "Show more": [
         "Паказаць больш"
+      ],
+      "Show passwords": [
+        "Паказаць пароль"
       ],
       "Sign back in": [
         "Увайсці яшчэ раз"
@@ -2459,6 +2468,9 @@
       "Expires in": [
         "Тэрмін дзеяння міне"
       ],
+      "Expires in ${ remaining }": [
+        "Тэрмін дзеяння міне праз ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Тэрмін дзеяння міне ${ formattedDate }"
       ],
@@ -2800,6 +2812,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Пароль блакіроўкі паспяхова зарэгістраваны. Вы можаце выкарыстоўваць яго, каб разблакіраваць ${ PASS_APP_NAME }"
+      ],
+      "Passwords hidden": [
+        "Пароль схаваны"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Паролі старэйшыя за ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } тыдзень будуць аўтаматычна выдаляцца з гісторыі.",
@@ -3654,6 +3669,12 @@
       "A-Z": [
         "А-Я"
       ],
+      "Access expires": [
+        "Доступ заканчваецца"
+      ],
+      "Access settings": [
+        "Налады доступу"
+      ],
       "Access tokens": [
         "Токены доступу"
       ],
@@ -3876,6 +3897,9 @@
       "Custom": [
         "Карыстальніцкая"
       ],
+      "Custom date…": [
+        "Карыстальніцкая дата…"
+      ],
       "Custom expiration (minutes)": [
         "Карыстальніцкі тэрмін дзеяння (у хвілінах)"
       ],
@@ -4089,6 +4113,15 @@
       "Imported on : ": [
         "Імпартавана:"
       ],
+      "In 1 day": [
+        "За 1 дзень"
+      ],
+      "In 1 month": [
+        "За 1 месяц"
+      ],
+      "In 1 week": [
+        "За 1 тыдзень"
+      ],
       "In the past week": [
         "На мінулым тыдні"
       ],
@@ -4238,6 +4271,9 @@
       ],
       "Middle name": [
         "Імя па бацьку"
+      ],
+      "Mixed": [
+        "Змяшаныя"
       ],
       "Modified": [
         "Зменена"
@@ -4490,6 +4526,9 @@
       ],
       "Seed Phrase": [
         "Seed-фраза"
+      ],
+      "Select a date": [
+        "Выбар даты"
       ],
       "Select a domain": [
         "Выбраць дамен"
@@ -5397,6 +5436,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Тэрмін дзеяння доступу"
+      ],
       "Access tokens are not included in your plan": [
         "Токены доступу не ўключаны ў ваш тарыфны план"
       ],
@@ -5928,6 +5970,9 @@
       "Select your password manager": [
         "Выберыце менеджар пароляў"
       ],
+      "Set expiration time": [
+        "Задаць тэрмін дзеяння"
+      ],
       "Set extra password": [
         "Заданне дадатковага пароля"
       ],
@@ -6286,7 +6331,7 @@
         "Пустая нататка"
       ],
       "Expiration Date is not in the format MM/YY": [
-        "Дата завяршэння тэрміну не адпавядае фармату ММ/ГГ"
+        "Тэрмін дзеяння не адпавядае фармату ММ/ГГ"
       ],
       "Extra password cannot be empty": [
         "Дадатковы пароль не можа быць пустым"
