@@ -1,7 +1,7 @@
 import { forceAddonsMinMaxConstraints } from '@proton/components/containers/payments/planCustomizer/helpers';
-import { getAddonLimit } from '@proton/payments/core/addon/addons';
+import { getAddonLimit, getAddonTrialLimit } from '@proton/payments/core/addon/addons';
 import { type ADDON_NAMES, ADDON_PREFIXES, COUPON_CODES, PLANS } from '@proton/payments/core/constants';
-import type { Currency } from '@proton/payments/core/interface';
+import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import { getSupportedAddons, isAddonType } from '@proton/payments/core/plan/addons';
 import { getPlanMaxIPs } from '@proton/payments/core/plan/feature-limits';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
@@ -187,6 +187,35 @@ export const getSignupSearchParams = (
     };
 };
 
+const setUsersAddon = (
+    plans: Plan[],
+    plan: Plan,
+    planIDs: PlanIDs,
+    users: number | undefined,
+    trial: boolean | undefined
+) => {
+    if (users === undefined) {
+        return;
+    }
+
+    const supportedAddons = getSupportedAddons(planIDs);
+    const usersAddon = plans.find(
+        ({ Name }) => isAddonType(Name, ADDON_PREFIXES.MEMBER) && supportedAddons[Name as keyof typeof supportedAddons]
+    );
+
+    const maxUsers = usersAddon ? getAddonLimit(usersAddon.Name as ADDON_NAMES) : 0;
+    // A trial can't start above its user limit, and the signup's plan customizer refuses a larger size
+    const clampedUsers = clamp(
+        users,
+        0,
+        trial ? Math.min(maxUsers, getAddonTrialLimit(ADDON_PREFIXES.MEMBER)) : maxUsers
+    );
+    const amount = clampedUsers - plan.MaxMembers;
+    if (usersAddon && amount > 0) {
+        planIDs[usersAddon.Name] = amount;
+    }
+};
+
 export const getPlanIDsFromParams = (
     plans: Plan[],
     currency: Currency,
@@ -195,6 +224,7 @@ export const getPlanIDsFromParams = (
         domains?: number;
         ips?: number;
         users?: number;
+        trial?: boolean;
     },
     defaults: Pick<SignupDefaults, 'plan' | 'addons'>
 ): PlanParameters => {
@@ -204,7 +234,8 @@ export const getPlanIDsFromParams = (
         defaults.plan === FREE_PLAN.Name
             ? FREE_PLAN
             : (getPlanByName(plans, defaults.plan, currency, undefined, false) ?? FREE_PLAN);
-    const defaultPlanIDs = { ...planToPlanIDs(defaultPlan), ...defaults.addons };
+    const defaultPlanIDs: PlanIDs = { ...planToPlanIDs(defaultPlan), ...defaults.addons };
+    setUsersAddon(plans, defaultPlan, defaultPlanIDs, signupParameters.users, signupParameters.trial);
 
     const defaultResponse = {
         planIDs: defaultPlanIDs,
@@ -239,22 +270,7 @@ export const getPlanIDsFromParams = (
 
     const supportedAddons = getSupportedAddons(planIDs);
 
-    if (signupParameters.users !== undefined) {
-        const usersAddon = plans.find(
-            ({ Name }) =>
-                isAddonType(Name, ADDON_PREFIXES.MEMBER) && supportedAddons[Name as keyof typeof supportedAddons]
-        );
-
-        const clampedUsers = clamp(
-            signupParameters.users,
-            0,
-            usersAddon ? getAddonLimit(usersAddon.Name as ADDON_NAMES) : 0
-        );
-        const amount = clampedUsers - plan.MaxMembers;
-        if (usersAddon && amount > 0) {
-            planIDs[usersAddon.Name] = amount;
-        }
-    }
+    setUsersAddon(plans, plan, planIDs, signupParameters.users, signupParameters.trial);
 
     if (signupParameters.domains !== undefined) {
         const domainsAddon = plans.find(
@@ -294,6 +310,7 @@ export const getPlanIDsFromParamsWithForcedAddons = ({
         domains?: number;
         ips?: number;
         users?: number;
+        trial?: boolean;
     };
     defaults: Pick<SignupDefaults, 'plan' | 'addons'>;
     plansMap: PlansMap;
