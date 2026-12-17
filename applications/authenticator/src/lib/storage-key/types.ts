@@ -41,4 +41,6 @@ export interface StorageKeyAdapter<T extends StorageKeySource = StorageKeySource
     upgrade?: StorageKeySource;
     read: (ref: StorageKeyRef) => Promise<StorageKeyResult>;
     generate: (keyId: string) => Promise<StorageKeyResult>;
+    /** Deletes the adapter secret of a retired key reference */
+    remove: (ref: StorageKeyRef) => Promise<void>;
 }

@@ -89,6 +89,22 @@ export const createKeyringAdapter = (): StorageKeyAdapter => {
                 return { ok: false, error: StorageKeyError.UNKNOWN };
             }
         },
+
+        remove: async (ref) => {
+            try {
+                assertKeyringAvailable();
+                const result = await commands.removeStorageKey(ref.adapterKeyId ?? ref.id);
+
+                if (result.status === 'error') {
+                    logger.info(`[adapter::keyring] Storage secret could not be removed [${result.error.type}]`);
+                    return;
+                }
+
+                logger.info('[adapter::keyring] Storage secret removed');
+            } catch (err) {
+                logger.info(`[adapter::keyring] critical removal error ${err}`);
+            }
+        },
     };
 
     return adapter;
