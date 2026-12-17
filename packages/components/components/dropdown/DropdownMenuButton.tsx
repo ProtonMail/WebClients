@@ -36,7 +36,7 @@ const DropdownMenuButton = forwardRef<HTMLButtonElement, Props>(
                 {...rest}
             >
                 {loading ? (
-                    <div className="flex items-center flex-nowrap">
+                    <div className="flex items-center flex-nowrap gap-1">
                         <span className="flex-1 text-ellipsis">{children}</span>
                         <CircleLoader className="shrink-0" />
                     </div>
