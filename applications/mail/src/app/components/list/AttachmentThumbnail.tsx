@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import type { AttachmentsMetadata } from '@proton/shared/lib/interfaces/mail/Message';
 

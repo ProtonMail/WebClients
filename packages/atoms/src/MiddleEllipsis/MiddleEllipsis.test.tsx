@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import MiddleEllipsis from './MiddleEllipsis';
+import { MiddleEllipsis } from './MiddleEllipsis';
 
 describe('MiddleEllipsis', () => {
     it('exposes the full text as one string without an aria-label', () => {

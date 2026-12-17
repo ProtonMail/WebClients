@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 
 const longText =
     'mySuperLoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooongFile.jpg';
 
 const meta: Meta<typeof MiddleEllipsis> = {
-    title: 'Components/Middle Ellipsis',
+    title: 'Atoms/MiddleEllipsis',
     args: {
         text: longText,
     },
