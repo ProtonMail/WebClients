@@ -37,7 +37,7 @@ const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
         case AttachmentAction.Preview:
             return c('Action').t`Preview ${attachmentName}`;
         case AttachmentAction.Remove:
-            return c('Action').t`Remove ${attachmentName}`;
+            return c('Action: attachment').t`Remove ${attachmentName}`;
         default:
             return attachmentName;
     }

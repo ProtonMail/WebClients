@@ -39,6 +39,7 @@ export const composerTestMessageHost: ComposerMessageHost = {
         );
         return [groups ?? [], false];
     },
+    useDriveFilePicker: () => ({}),
     EncryptionStatusIcon: () => null,
     AttachmentList: () => null,
 };

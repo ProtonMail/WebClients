@@ -8,6 +8,7 @@ import type { ProtonDriveClient } from '@proton/drive/sdk';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
+import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { getStoreWrapper } from '../helpers/tests/render';
@@ -39,6 +40,9 @@ vi.mock('./DriveStarter', async () => {
     };
     return { __esModule: true, default: MockDriveStarter };
 });
+
+// Drive's picker loads once Drive starts with Send from Drive on; its own tests are in useMailDriveFilePicker.test.tsx.
+vi.mock('./MailDriveFilePicker', () => ({ __esModule: true, default: () => null }));
 
 let readDrive: ProtonDriveClient | null = null;
 
@@ -95,6 +99,22 @@ describe('MailDriveProvider', () => {
         await waitFor(() => expect(screen.getByText('available')).toBeInTheDocument());
         expect(readDrive).toBe(mockDriveClient);
         expect(mockStarterMounted).toHaveBeenCalledTimes(1);
+    });
+
+    it('loads Drive when only Send from Drive is on', async () => {
+        mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSendFromDrive);
+
+        await renderProvider(withDrive);
+
+        await waitFor(() => expect(screen.getByText('available')).toBeInTheDocument());
+    });
+
+    it('still loads Drive when only Save to Drive is on', async () => {
+        mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+
+        await renderProvider(withDrive);
+
+        await waitFor(() => expect(screen.getByText('available')).toBeInTheDocument());
     });
 
     it('never loads the starter when the app list lacks Drive', async () => {

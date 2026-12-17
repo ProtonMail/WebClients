@@ -5,6 +5,7 @@ import { useGetMailSettings, useMailSettings } from '@proton/mail/store/mailSett
 
 import EncryptionStatusIcon from '../components/message/EncryptionStatusIcon';
 import AttachmentList from '../components/message/extrasFooter/attachment/AttachmentList';
+import { useMailDriveFilePicker } from '../drive/useMailDriveFilePicker';
 import { useGetMessageKeys } from '../hooks/message/useGetMessageKeys';
 import { useInitializeMessage } from '../hooks/message/useInitializeMessage';
 import { useLoadEmbeddedImages, useLoadRemoteImages } from '../hooks/message/useLoadImages';
@@ -45,6 +46,7 @@ export const mailComposerMessageHost: ComposerMessageHost = {
     useGetMailSettings,
     useUpdateDefaultFont,
     useContactGroups,
+    useDriveFilePicker: useMailDriveFilePicker,
     EncryptionStatusIcon,
     AttachmentList,
 };

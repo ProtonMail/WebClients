@@ -714,6 +714,7 @@ export enum SentryMailInitiatives {
     MOVE_ACTIONS = 'move-actions',
     REMOVE_EMAIL_TRACKERS = 'remove-email-trackers',
     SAVE_TO_DRIVE = 'save-to-drive',
+    SEND_FROM_DRIVE = 'send-from-drive',
     UPSELL_MODALS = 'upsell-modals',
     CATEGORIES_VIEW = 'categories-view',
     LOGGER = 'mail-logger',

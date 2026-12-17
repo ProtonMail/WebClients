@@ -344,6 +344,8 @@ export enum MailFeatureFlag {
     MailComposerRoosterV9 = 'MailComposerRoosterV9',
     // Save to Drive in Mail: the button on received attachments, and loading Drive's code for it
     MailSaveToDrive = 'MailSaveToDrive',
+    // Send from Drive in Mail: the composer's Drive button that opens Drive's file picker
+    MailSendFromDrive = 'MailSendFromDrive',
 }
 
 enum MailKillSwitchFlag {
