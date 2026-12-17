@@ -30,17 +30,25 @@ describe('useDriveRoomCheck', () => {
         vi.clearAllMocks();
     });
 
-    it('lets the save go ahead with no message when the file fits', () => {
+    it('says the file fits, with no message, when it takes all the space left', () => {
         const { result } = setup();
 
-        expect(result.current.checkDriveRoom(driveSpaceLeft)).toBe(true);
+        expect(result.current.hasDriveRoom(driveSpaceLeft)).toBe(true);
         expect(createNotification).not.toHaveBeenCalled();
     });
 
-    it('refuses and tells someone who can manage billing to free up space', () => {
+    it("says the file doesn't fit, with no message, when it's bigger than the space left", () => {
+        const { result } = setup();
+
+        expect(result.current.hasDriveRoom(driveSpaceLeft + 1)).toBe(false);
+        expect(createNotification).not.toHaveBeenCalled();
+    });
+
+    it('tells someone who can manage billing to free up space', () => {
         const { result } = setup([true, false]);
 
-        expect(result.current.checkDriveRoom(driveSpaceLeft + 1)).toBe(false);
+        result.current.showDriveFullError();
+
         expect(createNotification).toHaveBeenCalledTimes(1);
         expect(createNotification).toHaveBeenCalledWith({ text: freeUpSpaceText, type: 'error' });
     });
@@ -48,7 +56,7 @@ describe('useDriveRoomCheck', () => {
     it("tells someone who can't manage billing to contact their administrator", () => {
         const { result } = setup([false, false]);
 
-        result.current.checkDriveRoom(driveSpaceLeft + 1);
+        result.current.showDriveFullError();
 
         expect(createNotification).toHaveBeenCalledWith({ text: contactAdministratorText, type: 'error' });
     });
@@ -56,17 +64,8 @@ describe('useDriveRoomCheck', () => {
     it('uses the free-up-space wording while billing permissions are still loading', () => {
         const { result } = setup([false, true]);
 
-        result.current.checkDriveRoom(driveSpaceLeft + 1);
-
-        expect(createNotification).toHaveBeenCalledWith({ text: freeUpSpaceText, type: 'error' });
-    });
-
-    it('shows the same error on its own for a save Drive refused', () => {
-        const { result } = setup();
-
         result.current.showDriveFullError();
 
-        expect(createNotification).toHaveBeenCalledTimes(1);
         expect(createNotification).toHaveBeenCalledWith({ text: freeUpSpaceText, type: 'error' });
     });
 });
