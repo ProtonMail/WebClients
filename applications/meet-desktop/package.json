@@ -15,7 +15,7 @@
         "check:lint": "oxlint --quiet",
         "check:types": "tsc --noEmit --checkers 1",
         "format:check": "oxfmt . --check",
-        "format:write": "oxfmt . --write --list-different",
+        "format:write": "oxfmt . --write",
         "i18n:extract:web": "node tasks/extract-translations.mjs",
         "i18n:validate": "proton-i18n validate lint-functions",
         "i18n:validate:context:web": "proton-i18n validate",
