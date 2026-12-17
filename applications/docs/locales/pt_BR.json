@@ -112,11 +112,17 @@
       "Comments": [
         "Comentários"
       ],
+      "Confirm": [
+        "Confirmar"
+      ],
       "Connect apps and devices": [
         "Conectar aplicativos e dispositivos"
       ],
       "Connect to video conferencing": [
         "Conectar-se à videoconferência"
+      ],
+      "Connect your domain": [
+        "Conectar seu domínio"
       ],
       "Continue": [
         "Continuar"
@@ -150,6 +156,9 @@
       ],
       "Create new password": [
         "Criar nova senha"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
       ],
       "Decline invitation": [
         "Recusar convite"
@@ -556,6 +565,9 @@
       "Sign up": [
         "Registre-se"
       ],
+      "Skip": [
+        "Ignorar"
+      ],
       "Skip to main content": [
         "Pular para o conteúdo principal"
       ],
@@ -636,6 +648,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar o ${ VPN_SHORT_APP_NAME } para a privacidade de dados"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usar um subdomínio da ${ BRAND_NAME }"
       ],
       "Use authentication code": [
         "Usar um código de autenticação"
@@ -771,6 +786,11 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2595,6 +2615,9 @@
       "Stopping the sharing of this item has failed": [
         "Erro ao interromper o compartilhamento deste item"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
+      ],
       "The address might be misspelled": [
         "O endereço pode estar incorreto"
       ],
@@ -2714,6 +2737,9 @@
       ],
       "Update Too Large": [
         "Atualização muito grande"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ],
       "Username must begin with a letter or digit": [
         "O nome de usuário deve começar com uma letra ou dígito"
@@ -3798,6 +3824,9 @@
       "This message will be presented again later": [
         "Esta mensagem será mostrada novamente mais tarde"
       ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
       "This sign-in request is no longer pending": [
         "Esta solicitação de início de sessão não está mais pendente"
       ],
@@ -3845,6 +3874,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas:"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
       ],
       "Users": [
         "Usuários"
@@ -4052,6 +4084,9 @@
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Sua assinatura será renovada automaticamente em ${ renewalTime }."
       ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
+      ],
       "Your trial will end in ${ timeRemaining }.": [
         "Seu período de avaliação termina em ${ timeRemaining }."
       ],
@@ -4173,6 +4208,9 @@
       ],
       "Document": [
         "Documento"
+      ],
+      "Domain name": [
+        "Nome do domínio"
       ],
       "Don't show this again": [
         "Não mostrar isso novamente"
@@ -4314,6 +4352,9 @@
       ],
       "Strong password": [
         "Senha forte"
+      ],
+      "Subdomain name": [
+        "Nome de subdomínio"
       ],
       "Sync with system": [
         "Sincronizar com o sistema"
@@ -4709,12 +4750,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -6107,6 +6142,12 @@
       ],
       "Your organization name": [
         "Seu nome da organização"
+      ],
+      "your-organization": [
+        "sua-organização"
+      ],
+      "yourdomain.com": [
+        "seudominio.com"
       ]
     },
     "Plan description": {
@@ -7122,6 +7163,9 @@
       "Computers": [
         "Computadores"
       ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
       "Connect apps and devices": [
         "Conectar aplicativos e dispositivos"
       ],
@@ -7136,6 +7180,9 @@
       ],
       "Create a new folder": [
         "Criar uma pasta"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moeda"
@@ -7169,6 +7216,9 @@
       ],
       "Discard changes?": [
         "Descartar alterações?"
+      ],
+      "Do you already own a domain?": [
+        "Você já tem um domínio?"
       ],
       "Document Size Limit Exceeded": [
         "Limite de tamanho do documento excedido"
@@ -7347,6 +7397,9 @@
       "Set up email forwarding": [
         "Configurar encaminhamento de e-mail"
       ],
+      "Set up your email domain": [
+        "Configure seu domínio de e-mail"
+      ],
       "Set up your organization": [
         "Configure a sua organização"
       ],
@@ -7454,6 +7507,9 @@
       ],
       "Your exposed information": [
         "Sua informação exposta"
+      ],
+      "Your subdomain is ready": [
+        "Seu subdomínio está pronto"
       ]
     },
     "Today icon tooltip in mini calendar": {

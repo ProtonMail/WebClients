@@ -112,11 +112,17 @@
       "Comments": [
         "Commentaires"
       ],
+      "Confirm": [
+        "Confirmer"
+      ],
       "Connect apps and devices": [
         "Connecter les applications et les appareils"
       ],
       "Connect to video conferencing": [
         "Se connecter à la vidéoconférence"
+      ],
+      "Connect your domain": [
+        "Connectez votre domaine"
       ],
       "Continue": [
         "Continuer"
@@ -150,6 +156,9 @@
       ],
       "Create new password": [
         "Créer un nouveau mot de passe"
+      ],
+      "Create subdomain": [
+        "Créer un sous-domaine"
       ],
       "Decline invitation": [
         "Refuser l'invitation"
@@ -556,6 +565,9 @@
       "Sign up": [
         "S'inscrire"
       ],
+      "Skip": [
+        "Ignorer"
+      ],
       "Skip to main content": [
         "Passer au contenu principal"
       ],
@@ -636,6 +648,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilisez ${ VPN_SHORT_APP_NAME } pour la confidentialité des données"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilisez un sous-domaine ${ BRAND_NAME }"
       ],
       "Use authentication code": [
         "Utiliser le code d'authentification"
@@ -771,6 +786,11 @@
       ],
       "Writing assistant seats": [
         "Accès à l'assistant d'écriture"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2024,6 +2044,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configurez d'abord cette option pour activer votre organisation et personnaliser votre adresse e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connectez un domaine dont vous êtes propriétaire ou réservez un sous-domaine ${ BRAND_NAME } pour activer votre organisation immédiatement."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connectez votre CRM, votre site internet, vos imprimantes et bien plus encore."
       ],
@@ -2092,6 +2115,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Vos méthodes de récupération de compte et de données sont définies."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adresses e-mail de votre équipe utiliseront ce domaine, par exemple vous@votredomaine.fr."
       ]
     },
     "Downgrade account reason": {
@@ -2220,6 +2246,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Les sous-domaines ${ BRAND_NAME } ne sont pas disponibles pour le moment. Veuillez réessayer plus tard ou connecter un domaine dont vous êtes propriétaire."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } a été mis à jour. Nous vous invitons à actualiser la page."
       ],
@@ -2595,6 +2624,9 @@
       "Stopping the sharing of this item has failed": [
         "L'arrêt du partage de cet élément n'a pas abouti."
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ce sous-domaine est déjà utilisé. Choisissez-en un autre."
+      ],
       "The address might be misspelled": [
         "L'adresse est peut-être mal orthographiée."
       ],
@@ -2714,6 +2746,9 @@
       ],
       "Update Too Large": [
         "La mise à jour est trop volumineuse."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilisez des lettres minuscules, chiffres et traits d’union."
       ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
@@ -3061,6 +3096,9 @@
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } sélectionné",
         "${ selection.selectedIds.length } sélectionnés"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vous appartient. Utilisez-le pour créer des adresses d’équipe. Vous pourrez y associer votre propre nom de domaine plus tard, quand vous serez prêt."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Il vous reste ${ timeRemaining } de votre période d'essai. ${ addPaymentMethodLink } pour ne pas perdre votre accès. ${ learnMoreLink }"
@@ -3698,6 +3736,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Restez connecté facilement en activant les paramètres VPN suivants :"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Les sous-domaines ne peuvent pas être modifiés après leur création."
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "L'abonnement est renouvelé automatiquement tous les ${ cycle } mois.",
         "L'abonnement est renouvelé automatiquement tous les ${ cycle } mois."
@@ -3804,6 +3845,9 @@
       "This message will be presented again later": [
         "Ce message sera de nouveau présenté plus tard."
       ],
+      "This name can't be changed later.": [
+        "Ce nom ne peut pas être modifié ultérieurement."
+      ],
       "This sign-in request is no longer pending": [
         "Cette demande de connexion n'est plus en attente"
       ],
@@ -3851,6 +3895,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Lettres majuscules et minuscules"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilisez uniquement des lettres, des chiffres et des traits d’union."
       ],
       "Users": [
         "Utilisateurs"
@@ -3945,6 +3992,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Vous utilisez plus d'espace de stockage que ce qui est prévu dans l'abonnement ${ downgradedPlanName }. Nous vous invitons à supprimer ou à retirer des données pour pouvoir passer à un abonnement inférieur."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Vous pouvez ajouter un domaine ou un sous-domaine ultérieurement dans les paramètres."
+      ],
       "You can now return to the application to continue": [
         "Vous pouvez maintenant revenir à l'application pour continuer."
       ],
@@ -3962,6 +4012,9 @@
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "Il se peut que vous n'ayez pas les autorisations nécessaires pour le consulter avec le compte que vous avez sélectionné. Essayez un autre compte ou contactez le propriétaire pour y accéder."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Vous devez contrôler les paramètres DNS de ce domaine pour en vérifier la propriété."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "À cette date, vous n'aurez plus accès aux fonctionnalités de ${ planTitle }."
@@ -4015,6 +4068,9 @@
       "Your email address was exposed:": [
         "Votre adresse e-mail a été exposée :"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vos adresses e-mail se termineront par @votre-sous-domaine.${ apex }. Saisissez ci-dessous un nom unique pour votre organisation."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
       ],
@@ -4060,6 +4116,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Votre abonnement sera automatiquement renouvelé le ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adresses e-mail de votre équipe se termineront par :"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Votre version d'essai se terminera dans ${ timeRemaining }."
@@ -4182,6 +4241,9 @@
       ],
       "Document": [
         "Document"
+      ],
+      "Domain name": [
+        "Nom de domaine"
       ],
       "Don't show this again": [
         "Ne plus afficher"
@@ -4323,6 +4385,9 @@
       ],
       "Strong password": [
         "Mot de passe sécurisé"
+      ],
+      "Subdomain name": [
+        "Nom du sous-domaine"
       ],
       "Sync with system": [
         "Synchroniser avec le système"
@@ -4718,12 +4783,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistant d'écriture ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès étendu"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès limité"
       ],
       "${ n } calendar": [
         "${ n } calendrier",
@@ -6116,6 +6175,12 @@
       ],
       "Your organization name": [
         "Nom de votre organisation"
+      ],
+      "your-organization": [
+        "votre-organisation"
+      ],
+      "yourdomain.com": [
+        "votredomaine.fr"
       ]
     },
     "Plan description": {
@@ -7131,6 +7196,9 @@
       "Computers": [
         "Ordinateurs"
       ],
+      "Confirm your subdomain": [
+        "Confirmez votre sous-domaine"
+      ],
       "Connect apps and devices": [
         "Connecter les applications et les appareils"
       ],
@@ -7145,6 +7213,9 @@
       ],
       "Create a new folder": [
         "Créer un nouveau dossier"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Créez votre sous-domaine ${ BRAND_NAME }"
       ],
       "Currency": [
         "Devise"
@@ -7178,6 +7249,9 @@
       ],
       "Discard changes?": [
         "Abandonner les modifications ?"
+      ],
+      "Do you already own a domain?": [
+        "Possédez-vous déjà un domaine ?"
       ],
       "Document Size Limit Exceeded": [
         "La limite de taille de document a été dépassée."
@@ -7356,6 +7430,9 @@
       "Set up email forwarding": [
         "Configurer le transfert automatique des messages"
       ],
+      "Set up your email domain": [
+        "Configurez votre domaine de messagerie"
+      ],
       "Set up your organization": [
         "Configurez votre organisation"
       ],
@@ -7463,6 +7540,9 @@
       ],
       "Your exposed information": [
         "Vos informations exposées"
+      ],
+      "Your subdomain is ready": [
+        "Votre sous-domaine est prêt"
       ]
     },
     "Today icon tooltip in mini calendar": {
