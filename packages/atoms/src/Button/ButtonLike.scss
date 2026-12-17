@@ -290,6 +290,12 @@ im.$media-expressions: $media-expressions;
 	--button-hover-background-color: var(--interaction-ngc-secondary-hover);
 	--button-active-background-color: var(--interaction-ngc-secondary-active);
 }
+
+.button-secondary-weak-darker {
+	--button-default-background-color: var(--interaction-ngc-secondary-darker);
+	--button-hover-background-color: var(--interaction-ngc-secondary-darker-hover);
+	--button-active-background-color: var(--interaction-ngc-secondary-darker-active);
+}
 /* stylelint-enable declaration-property-value-disallowed-list */
 
 /*

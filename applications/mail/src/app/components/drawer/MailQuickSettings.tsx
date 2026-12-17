@@ -436,7 +436,7 @@ const MailQuickSettings = () => {
                     {/* Need to use handleSettingChange because at this stage we're still on the server mode, so we need to start the local init process*/}
                     {aiFlag !== AI_ASSISTANT_ACCESS.OFF && (
                         <ToggleAssistantEnvironment
-                            className={clsx(isNgc && 'px-4 pt-0')}
+                            className={clsx(isNgc && 'pt-0')}
                             aiFlag={AIAssistantFlags}
                             onEnableLocal={handleEnableAssistantLocal}
                             onEnableServer={resetAssistantState}

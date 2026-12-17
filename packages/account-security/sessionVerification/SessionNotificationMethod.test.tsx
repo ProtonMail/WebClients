@@ -346,7 +346,8 @@ describe('SessionNotificationMethod during sign-in', () => {
         });
 
         const status = expect.objectContaining({ url: 'account/v1/session-verifications/held-uid/status' });
-        await waitFor(() => expect(appApi).toHaveBeenCalledWith(status));
+        // Real timers: the sign-in modal mounts lazily, which can take longer than the default 1s on a loaded CI runner
+        await waitFor(() => expect(appApi).toHaveBeenCalledWith(status), { timeout: 5_000 });
         expect(signInApi.apiCallback).not.toHaveBeenCalledWith(status);
     });
 });

@@ -21,7 +21,9 @@ import { IcMapPin } from '@proton/icons/icons/IcMapPin';
 import { IcTextTitle } from '@proton/icons/icons/IcTextTitle';
 import { MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
 import { MEET_APP_NAME } from '@proton/shared/lib/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useFlag } from '@proton/unleash/useFlag';
+import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useBookings } from '../bookingsProvider/BookingsProvider';
@@ -191,10 +193,16 @@ const Form = () => {
 
 const Header = () => {
     const { closeBookingSidebar } = useBookings();
+    const isNgc = useIsNgc();
 
     return (
         <Tooltip title={c('Action').t`Close sidebar`}>
-            <Button icon shape="ghost" className="rounded-full shadow-norm" onClick={() => closeBookingSidebar()}>
+            <Button
+                icon
+                shape="ghost"
+                className={clsx('rounded-full ', !isNgc && 'shadow-norm')}
+                onClick={() => closeBookingSidebar()}
+            >
                 <IcCrossBig alt={c('Action').t`Close sidebar`} />
             </Button>
         </Tooltip>
