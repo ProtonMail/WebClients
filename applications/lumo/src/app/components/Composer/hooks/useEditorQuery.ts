@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 /**
  * Populates the textarea with a query string exactly once per unique value.
@@ -13,10 +13,16 @@ export const useEditorQuery = (
     textareaRef: React.RefObject<HTMLTextAreaElement | null>,
     setValue: (value: string) => void,
     isProcessingAttachment: boolean,
-    onReady?: () => void
+    onReady?: () => void,
+    editorScope?: object
 ) => {
     const hasExecuted = useRef(false);
     const lastQuery = useRef<string | null>(null);
+    const currentScope = useRef(editorScope);
+
+    useLayoutEffect(() => {
+        currentScope.current = editorScope;
+    }, [editorScope]);
 
     useEffect(() => {
         if (query !== lastQuery.current) {
@@ -29,7 +35,12 @@ export const useEditorQuery = (
             hasExecuted.current = true;
 
             if (onReady) {
-                setTimeout(() => onReady(), 100);
+                const scheduledScope = currentScope.current;
+                setTimeout(() => {
+                    if (currentScope.current === scheduledScope) {
+                        onReady();
+                    }
+                }, 100);
             } else {
                 setTimeout(() => {
                     const textarea = textareaRef.current;

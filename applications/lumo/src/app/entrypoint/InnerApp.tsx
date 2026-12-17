@@ -14,6 +14,7 @@ import { DebugViewLoader } from '../features/dev/DebugViewLoader';
 import { useSkillsSync } from '../features/skills/useSkillsSync';
 import { useLumoFlags } from '../hooks/useLumoFlags';
 import { MainLayout } from '../layouts/MainLayout';
+import { ComposerDraftProvider } from '../providers/ComposerDraftProvider';
 import { GhostChatProvider } from '../providers/GhostChatProvider';
 import { useIsGuest } from '../providers/IsGuestProvider';
 import { PandocProvider } from '../providers/PandocProvider';
@@ -68,101 +69,80 @@ export function InnerApp() {
     const isGuest = useIsGuest();
     useSkillsSync();
 
-    return (
-        <PandocProvider>
-            <DesktopOnboardingProvider>
-                <Router basename={url}>
-                    <DesktopAppOnboardingProvider>
-                        <CodeOnboardingProvider>
+    const routes = (
+        <Switch>
+            {/* Standalone full-screen experience, rendered without the Lumo sidebar/header. */}
+            {aiPaperTrailRoute && (
+                <Route exact path={LUMO_ROUTES.AI_PAPER_TRAIL}>
+                    <GhostChatProvider>
+                        <Suspense fallback={<PageLoading />}>
+                            <AiPaperTrailView />
+                        </Suspense>
+                    </GhostChatProvider>
+                </Route>
+            )}
+            <Route>
+                <MainLayout>
+                    <Suspense
+                        fallback={
                             <Switch>
-                                {/* Standalone full-screen experience, rendered without the Lumo sidebar/header. */}
-                                {aiPaperTrailRoute && (
-                                    <Route exact path={LUMO_ROUTES.AI_PAPER_TRAIL}>
-                                        <GhostChatProvider>
-                                            <Suspense fallback={<PageLoading />}>
-                                                <AiPaperTrailView />
-                                            </Suspense>
-                                        </GhostChatProvider>
-                                    </Route>
-                                )}
-                                <Route>
-                                    <MainLayout>
-                                        <Suspense
-                                            fallback={
-                                                <Switch>
-                                                    <Route exact path="/" render={() => null} />
-                                                    <Route
-                                                        path="/c/:conversationId"
-                                                        component={ConversationDecrypting}
-                                                    />
-                                                    <Route component={PageLoading} />
-                                                </Switch>
-                                            }
-                                        >
-                                            <Switch>
-                                                <Route exact path="/projects" component={ProjectsView} />
-                                                <Route path="/projects/:projectId" component={ProjectDetailView} />
-                                                {artifactsView && (
-                                                    <Route exact path="/library" component={ConversationPage} />
-                                                )}
-                                                {imageTools && !artifactsView && (
-                                                    <Route exact path="/images" component={ConversationPage} />
-                                                )}
-                                                {/* With artifacts view, Images and Creations are Library tabs. */}
-                                                {artifactsView && imageTools && (
-                                                    <Redirect
-                                                        exact
-                                                        from="/images"
-                                                        to={{ pathname: '/library', search: '?tab=images' }}
-                                                    />
-                                                )}
-                                                {artifactsView && <Redirect exact from="/creations" to="/library" />}
-                                                {!artifactsView && imageTools && (
-                                                    <Redirect exact from="/library" to="/images" />
-                                                )}
-                                                {apiKeyManagement && (
-                                                    <Route exact path="/docs/api" component={ApiDocsPage} />
-                                                )}
-                                                <Route exact path="/chats" component={AllChatsView} />
-                                                {schedules && isDesktopEnvironment() && (
-                                                    <Route exact path="/schedules" component={SchedulesView} />
-                                                )}
-                                                {schedules && isDesktopEnvironment() && (
-                                                    <Route
-                                                        exact
-                                                        path="/schedules/:scheduleId"
-                                                        component={ScheduleHomeView}
-                                                    />
-                                                )}
-                                                {showCustomize && (
-                                                    <Route exact path="/customize" component={CustomizeView} />
-                                                )}
-                                                {showCustomize && isGuest && (
-                                                    <Redirect from="/customize" to="/customize" />
-                                                )}
-                                                {showCustomize && !isGuest && (
-                                                    <Route exact path="/customize/upload" component={UploadSkillView} />
-                                                )}
-                                                {showCustomize && !isGuest && (
-                                                    <Route
-                                                        exact
-                                                        path="/customize/skills/:skillId"
-                                                        component={SkillDetailView}
-                                                    />
-                                                )}
-
-                                                <Route exact path="/" component={ConversationPage} />
-                                                <Route path="/c/:conversationId" component={ConversationPage} />
-                                            </Switch>
-                                        </Suspense>
-                                    </MainLayout>
-                                    <DebugViewLoader />
-                                </Route>
+                                <Route exact path="/" render={() => null} />
+                                <Route path="/c/:conversationId" component={ConversationDecrypting} />
+                                <Route component={PageLoading} />
                             </Switch>
-                        </CodeOnboardingProvider>
-                    </DesktopAppOnboardingProvider>
-                </Router>
-            </DesktopOnboardingProvider>
-        </PandocProvider>
+                        }
+                    >
+                        <Switch>
+                            <Route exact path="/projects" component={ProjectsView} />
+                            <Route path="/projects/:projectId" component={ProjectDetailView} />
+                            {artifactsView && <Route exact path="/library" component={ConversationPage} />}
+                            {imageTools && !artifactsView && (
+                                <Route exact path="/images" component={ConversationPage} />
+                            )}
+                            {/* With artifacts view, Images and Creations are Library tabs. */}
+                            {artifactsView && imageTools && (
+                                <Redirect exact from="/images" to={{ pathname: '/library', search: '?tab=images' }} />
+                            )}
+                            {artifactsView && <Redirect exact from="/creations" to="/library" />}
+                            {!artifactsView && imageTools && <Redirect exact from="/library" to="/images" />}
+                            {apiKeyManagement && <Route exact path="/docs/api" component={ApiDocsPage} />}
+                            <Route exact path="/chats" component={AllChatsView} />
+                            {schedules && isDesktopEnvironment() && (
+                                <Route exact path="/schedules" component={SchedulesView} />
+                            )}
+                            {schedules && isDesktopEnvironment() && (
+                                <Route exact path="/schedules/:scheduleId" component={ScheduleHomeView} />
+                            )}
+                            {showCustomize && <Route exact path="/customize" component={CustomizeView} />}
+                            {showCustomize && isGuest && <Redirect from="/customize" to="/customize" />}
+                            {showCustomize && !isGuest && (
+                                <Route exact path="/customize/upload" component={UploadSkillView} />
+                            )}
+                            {showCustomize && !isGuest && (
+                                <Route exact path="/customize/skills/:skillId" component={SkillDetailView} />
+                            )}
+
+                            <Route exact path="/" component={ConversationPage} />
+                            <Route path="/c/:conversationId" component={ConversationPage} />
+                        </Switch>
+                    </Suspense>
+                </MainLayout>
+                <DebugViewLoader />
+            </Route>
+        </Switch>
+    );
+
+    return (
+        <ComposerDraftProvider sessionKey={url}>
+            <PandocProvider>
+                <DesktopOnboardingProvider>
+                    <Router basename={url}>
+                        <DesktopAppOnboardingProvider>
+                            <CodeOnboardingProvider>{routes}</CodeOnboardingProvider>
+                        </DesktopAppOnboardingProvider>
+                    </Router>
+                </DesktopOnboardingProvider>
+            </PandocProvider>
+        </ComposerDraftProvider>
     );
 }

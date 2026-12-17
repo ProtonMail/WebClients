@@ -67,7 +67,7 @@ const ProjectDetailViewInner = () => {
     const api = useApi();
     const [showSidebar] = useState(true);
     const [isEditorFocused, setIsEditorFocused] = useState(false);
-    const [suggestedPrompt, setSuggestedPrompt] = useState<string | undefined>(undefined);
+    const [suggestedPrompt, setSuggestedPrompt] = useState<{ projectId: string; text: string }>();
 
     // Modal state
     const instructionsModal = useModalStateObject();
@@ -120,6 +120,10 @@ const ProjectDetailViewInner = () => {
     const provisionalAttachments = useLumoSelector(selectProvisionalAttachments);
 
     const { createConversationInProject, deleteProject } = useProjectActions();
+
+    useEffect(() => {
+        setSuggestedPrompt(undefined);
+    }, [projectId]);
 
     // Sync space data when navigating to a project to ensure we have the latest state
     // This ensures project-level data (files, settings, linked folders) stays in sync across browsers
@@ -334,7 +338,7 @@ const ProjectDetailViewInner = () => {
                             {retainedConversations.length === 0 ? (
                                 <ProjectEmptyState
                                     promptSuggestions={promptSuggestions}
-                                    onSelectSuggestion={setSuggestedPrompt}
+                                    onSelectSuggestion={(text) => setSuggestedPrompt({ projectId, text })}
                                 />
                             ) : (
                                 <div
@@ -366,14 +370,18 @@ const ProjectDetailViewInner = () => {
 
                             <div className="project-detail-composer mt-auto mx-auto pt-6 pb-0 px-0">
                                 <ComposerComponent
+                                    key={projectId}
                                     handleSendMessage={handleSendInProject}
                                     isProcessingAttachment={false}
                                     className="w-full"
                                     composerMode={ComposerMode.PROJECT}
+                                    draftKey={`project:${projectId}`}
                                     setIsEditorFocused={setIsEditorFocused}
                                     isEditorFocused={isEditorFocused}
                                     canShowLumoUpsellToggle={false}
-                                    prefillQuery={suggestedPrompt}
+                                    prefillQuery={
+                                        suggestedPrompt?.projectId === projectId ? suggestedPrompt.text : undefined
+                                    }
                                     spaceId={projectId}
                                     onShowDriveBrowser={handleShowDriveBrowser}
                                 />

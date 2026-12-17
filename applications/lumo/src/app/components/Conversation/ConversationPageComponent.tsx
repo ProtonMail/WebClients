@@ -293,6 +293,7 @@ const ConversationPageComponentInner = () => {
                     {curConversationId && !isDecrypting && (
                         <ConversationComponent
                             key={curConversationId}
+                            draftKey={conversation?.ghost ? undefined : `conversation:${curConversationId}`}
                             conversation={conversation}
                             isGenerating={isGenerating}
                             canStopGeneration={generationInProgress || isRecoveryPaused}

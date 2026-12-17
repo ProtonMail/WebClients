@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { DEFAULT_LUMO_PUB_KEY } from '@proton/lumo-api-client/core/encryption';
 import { RequestEncryptionParams } from '@proton/lumo-api-client/core/encryptionParams';
@@ -24,6 +24,7 @@ const SILENCE_RMS_THRESHOLD = 0.01;
 const SILENCE_HANGOVER_SEC = 2;
 
 interface UseDictationOptions {
+    editorScope: object;
     /**
      * Called with the full current dictation transcript whenever it changes. Segments are
      * mutable (replace-in-place), so this is not incremental — the consumer should overwrite the
@@ -34,9 +35,10 @@ interface UseDictationOptions {
     language?: string;
 }
 
-export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptions) => {
+export const useDictation = ({ editorScope, onTranscriptUpdate, language }: UseDictationOptions) => {
     const languageRef = useRef(language);
     languageRef.current = language;
+    const currentScope = useRef<object | undefined>(undefined);
     const [isDictating, setIsDictating] = useState(false);
     const [isConnected, setIsConnected] = useState(false);
     const [dictationError, setDictationError] = useState(false);
@@ -55,8 +57,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
     // Set right before we deliberately close the socket (stopDictation), so ws.onclose can tell
     // an intentional stop apart from the connection dropping/failing on its own.
     const intentionalCloseRef = useRef(false);
-    // Guards against an async decrypt finishing after the user has cancelled the session.
-    const dictationActiveRef = useRef(false);
+    const activeRecording = useRef<symbol | undefined>(undefined);
     // Mutable transcription segments keyed by segment_id. Each `transcription.segment` event
     // carries that segment's full current text and replaces the previous entry for its id; the
     // transcript we surface is the segments joined in id order.
@@ -96,7 +97,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
     }, []);
 
     const stopDictation = useCallback(() => {
-        dictationActiveRef.current = false;
+        activeRecording.current = undefined;
         intentionalCloseRef.current = true;
         const ws = wsRef.current;
         if (ws) {
@@ -124,23 +125,25 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
         setDictationError(false);
     }, [cleanupAudioGraph]);
 
-    useEffect(
-        () => () => {
-            if (dictationActiveRef.current) {
+    useLayoutEffect(() => {
+        currentScope.current = editorScope;
+        return () => {
+            currentScope.current = undefined;
+            if (activeRecording.current) {
                 stopDictation();
             }
-        },
-        [stopDictation]
-    );
+        };
+    }, [editorScope, stopDictation]);
 
     const startDictation = useCallback(async () => {
-        dictationActiveRef.current = true;
+        const recording = Symbol();
+        activeRecording.current = recording;
         intentionalCloseRef.current = false;
         setIsConnected(false);
         setDictationError(false);
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            if (!dictationActiveRef.current) {
+            if (activeRecording.current !== recording) {
                 stream.getTracks().forEach((track) => track.stop());
                 return;
             }
@@ -154,14 +157,14 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
             wsRef.current = ws;
 
             ws.onopen = async () => {
-                if (!dictationActiveRef.current || wsRef.current !== ws) {
+                if (wsRef.current !== ws) {
                     return;
                 }
                 const encryption = await RequestEncryptionParams.create(undefined, undefined, {
                     enableU2LEncryption: ENABLE_U2L_ENCRYPTION,
                     autoGenerateEncryption: true,
                 });
-                if (!dictationActiveRef.current || wsRef.current !== ws) {
+                if (wsRef.current !== ws) {
                     return;
                 }
 
@@ -173,7 +176,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
                 }
                 if (encryption) {
                     const requestKey = await encryption.encryptRequestKey(DEFAULT_LUMO_PUB_KEY);
-                    if (!dictationActiveRef.current || wsRef.current !== ws) {
+                    if (wsRef.current !== ws) {
                         return;
                     }
                     sessionUpdate.lumo = {
@@ -277,6 +280,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
             ws.onmessage = (event) => {
                 wsMessageChainRef.current = wsMessageChainRef.current
                     .then(async () => {
+                        if (activeRecording.current !== recording) return;
                         let message: any;
                         try {
                             message = JSON.parse(event.data);
@@ -302,7 +306,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
                             }
                             const segmentId = message.segment_id;
                             const text = await decryptField(message);
-                            if (!dictationActiveRef.current) {
+                            if (activeRecording.current !== recording) {
                                 return;
                             }
                             segmentsRef.current.set(segmentId, text);
@@ -348,26 +352,23 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
 
             setIsDictating(true);
         } catch {
-            const wasActive = dictationActiveRef.current;
-            dictationActiveRef.current = false;
-            cleanupAudioGraph();
-            if (!wasActive) {
+            if (activeRecording.current !== recording) {
                 return;
             }
             console.error('[dictation] could not start dictation');
-            setIsDictating(false);
-            setIsConnected(false);
+            stopDictation();
             setDictationError(true);
         }
     }, [cleanupAudioGraph, onTranscriptUpdate, stopDictation]);
 
     const toggleDictation = useCallback(() => {
+        if (currentScope.current !== editorScope) return;
         if (isDictating) {
             stopDictation();
         } else {
             void startDictation();
         }
-    }, [isDictating, startDictation, stopDictation]);
+    }, [editorScope, isDictating, startDictation, stopDictation]);
 
     return { isDictating, isConnected, dictationError, toggleDictation, getAudioLevel };
 };
