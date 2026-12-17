@@ -1,7 +1,6 @@
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { Loader } from '@proton/atoms/Loader/Loader';
 import { isOrganization, isSuperAdmin } from '@proton/shared/lib/organization/helper';
 
 import type { ModalStateProps } from '../../modalTwo/useModalState';
@@ -24,7 +23,7 @@ const ComposerAssistantUpsellModal = ({ modalProps }: Props) => {
     const isB2CUser = getIsB2CUserAbleToRunScribe(subscriptions, organization, member);
 
     if (loadingOrg || loadingMember || loadingSubscriptions) {
-        return <Loader />;
+        return null;
     }
 
     return (

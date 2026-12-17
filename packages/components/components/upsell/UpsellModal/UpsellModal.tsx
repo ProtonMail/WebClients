@@ -27,6 +27,7 @@ interface UpsellModalProps {
     onClose?: () => void;
     /** Called when user subscription is completed */
     onSubscribed?: () => void;
+    hideUpgradeButton?: boolean;
     ['data-testid']?: string;
 }
 
@@ -42,6 +43,7 @@ const UpsellModal = ({
     upsellRef,
     preventInAppPayment,
     onSubscribed,
+    hideUpgradeButton,
 }: UpsellModalProps) => {
     const config = useUpsellModalConfig({
         upsellRef,
@@ -72,20 +74,23 @@ const UpsellModal = ({
                 <div className="m-8 text-center">
                     <h1 className="text-lg text-bold">{title}</h1>
                     <UpsellModalDescription description={description} />
-                    {config ? (
-                        <UpsellModalUpgradeButton
-                            closeModal={handleClose}
-                            onClick={handleUpgrade}
-                            path={config.upgradePath}
-                            submitText={config.submitText}
-                        />
-                    ) : (
-                        <Loader size="medium" className="color-primary" />
-                    )}
+                    {!hideUpgradeButton &&
+                        (config ? (
+                            <UpsellModalUpgradeButton
+                                closeModal={handleClose}
+                                onClick={handleUpgrade}
+                                path={config.upgradePath}
+                                submitText={config.submitText}
+                            />
+                        ) : (
+                            <Loader size="medium" className="color-primary" />
+                        ))}
                     {!!customDescription && (
                         <div className={clsx(customDescriptionClassname || 'my-6')}>{customDescription}</div>
                     )}
-                    {!!config?.footerText && <p className="mt-2 m-0 text-sm color-weak">{config.footerText}</p>}
+                    {!hideUpgradeButton && !!config?.footerText && (
+                        <p className="mt-2 m-0 text-sm color-weak">{config.footerText}</p>
+                    )}
                 </div>
             </ModalTwoContent>
         </ModalTwo>

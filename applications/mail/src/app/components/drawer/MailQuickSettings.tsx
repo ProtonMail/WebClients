@@ -30,6 +30,7 @@ import ShortcutsToggle from '@proton/components/containers/general/ShortcutsTogg
 import ToggleAssistant from '@proton/components/containers/general/ToggleAssistant/ToggleAssistant';
 import ToggleAssistantEnvironment from '@proton/components/containers/general/ToggleAssistant/ToggleAssistantEnvironment';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
+import useAssistantSubscriptionStatus from '@proton/components/hooks/assistant/useAssistantSubscriptionStatus';
 import useKeyTransparencyNotification from '@proton/components/hooks/useKeyTransparencyNotification';
 import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import useLoading from '@proton/hooks/useLoading';
@@ -94,6 +95,7 @@ const MailQuickSettings = () => {
     } = useAssistant();
 
     const assistantFeatureEnabled = useAssistantFeatureEnabled();
+    const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
 
     const keyTransparencyNotification = useKeyTransparencyNotification();
     const ktActivation = useKTActivation();
@@ -406,7 +408,7 @@ const MailQuickSettings = () => {
                 </DrawerAppSection>
             )}
 
-            {assistantFeatureEnabled.enabled && (
+            {assistantFeatureEnabled.enabled && !isAssistantLockedBehindUpsell && (
                 <DrawerAppSection>
                     <QuickSettingsSectionRow
                         isNgc={isNgc}

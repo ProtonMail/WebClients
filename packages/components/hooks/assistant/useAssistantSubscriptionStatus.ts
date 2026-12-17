@@ -21,6 +21,7 @@ export interface AssistantSubscriptionStatus {
     canUseAssistant: boolean;
     trialEndDate: Date | null;
     trialStatus: TrialStatus;
+    isAssistantLockedBehindUpsell: boolean;
     start: () => void;
 }
 
@@ -76,10 +77,13 @@ const useAssistantSubscriptionStatus = (): AssistantSubscriptionStatus => {
         }
     };
 
+    const canUseAssistant = hasAiAssistantAddon && trialStatus !== 'trial-ended' && trialStatus !== 'no-trial';
+
     return {
-        canUseAssistant: hasAiAssistantAddon && trialStatus !== 'trial-ended' && trialStatus !== 'no-trial',
+        canUseAssistant,
         trialEndDate: endDate,
         trialStatus,
+        isAssistantLockedBehindUpsell: scribeToLumo && !canUseAssistant,
         start,
     };
 };

@@ -3,7 +3,6 @@ import { c } from 'ttag';
 import {
     APP_UPSELL_REF_PATH,
     LUMO_SHORT_APP_NAME,
-    MAIL_APP_NAME,
     MAIL_UPSELL_PATHS,
     UPSELL_COMPONENT,
 } from '@proton/shared/lib/constants';
@@ -45,16 +44,24 @@ const ComposerAssistantB2BUpsellModal = ({ modalProps, isOrgUser }: Props) => {
                 ? c('Description').t`To continue to use the writing assistant, request access from your admin.`
                 : c('Description').t`To continue to use the writing assistant, add it to your subscription.`;
         }
+        const requestAccessFromAdmin = (
+            <b key="request-access-from-admin">
+                {
+                    // translator: Full sentence is "To use the Lumo writing assistant, request access from your admin." or "To continue to use the Lumo writing assistant, request access from your admin."
+                    c('Description').t`request access from your admin`
+                }
+            </b>
+        );
         if (trialStatus === 'trial-ended') {
             return isOrgUser
                 ? c('Description')
-                      .t`To continue to use ${LUMO_SHORT_APP_NAME} in ${MAIL_APP_NAME}, request access from your admin.`
+                      .jt`To continue to use the ${LUMO_SHORT_APP_NAME} writing assistant, ${requestAccessFromAdmin}.`
                 : c('Description')
-                      .t`To continue to use ${LUMO_SHORT_APP_NAME} in ${MAIL_APP_NAME}, add it to your subscription.`;
+                      .t`To continue to use the ${LUMO_SHORT_APP_NAME} writing assistant, add it to your subscription.`;
         }
         return isOrgUser
-            ? c('Description').t`To use ${LUMO_SHORT_APP_NAME} in ${MAIL_APP_NAME}, request access from your admin.`
-            : c('Description').t`To use ${LUMO_SHORT_APP_NAME} in ${MAIL_APP_NAME}, add it to your subscription.`;
+            ? c('Description').jt`To use the ${LUMO_SHORT_APP_NAME} writing assistant, ${requestAccessFromAdmin}.`
+            : c('Description').t`To use the ${LUMO_SHORT_APP_NAME} writing assistant, add it to your subscription.`;
     })();
 
     return (
@@ -79,6 +86,7 @@ const ComposerAssistantB2BUpsellModal = ({ modalProps, isOrgUser }: Props) => {
             illustration={scribeToLumo ? lumoIllustration : scribeIllustration}
             modalProps={modalProps}
             upsellRef={upsellRef}
+            hideUpgradeButton={isOrgUser && scribeToLumo}
         />
     );
 };

@@ -14,6 +14,7 @@ import { SettingsCardRows } from '@proton/components/containers/account/Settings
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import ToggleAssistantContainer from '@proton/components/containers/general/ToggleAssistant/ToggleAssistantContainer';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
+import useAssistantSubscriptionStatus from '@proton/components/hooks/assistant/useAssistantSubscriptionStatus';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { patchNews } from '@proton/shared/lib/api/settings';
@@ -35,6 +36,7 @@ const MessagesGeneralSection = () => {
     const { createNotification } = useNotifications();
     const accountRecovery = useUpdateAccountRecovery();
     const assistantFeatureEnabled = useAssistantFeatureEnabled();
+    const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
     const [loadingEmailNotify, withLoadingEmailNotify] = useLoading();
 
     const showRecoveryEmailInput = !user.isPrivate;
@@ -101,7 +103,7 @@ const MessagesGeneralSection = () => {
                         <RecoveryEmail {...accountRecovery.recoveryEmail.props} />
                     )}
                 </div>
-                {assistantFeatureEnabled.enabled && <ToggleAssistantContainer />}
+                {assistantFeatureEnabled.enabled && !isAssistantLockedBehindUpsell && <ToggleAssistantContainer />}
             </SettingsCardRows>
         </>
     );

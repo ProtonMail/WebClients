@@ -128,4 +128,17 @@ describe('useAssistantSubscriptionStatus', () => {
             expect(mockSendFreeTrialStart).not.toHaveBeenCalled();
         });
     });
+
+    describe('isAssistantLockedBehindUpsell', () => {
+        it.each([
+            ['is false with the flag off for a paid user without the add-on', false, paidUser, false],
+            ['is false with the flag on and NumAI', true, buildUser({ NumAI: 1 }), false],
+            ['is false with the flag on and NumLumo', true, buildUser({ NumLumo: 1 }), false],
+            ['is true with the flag on for a paid user without the add-on', true, paidUser, true],
+            ['is true with the flag on for a free user', true, freeUser, true],
+        ])('%s', async (_, scribeToLumo, user, expected) => {
+            setup({ user, scribeToLumo });
+            expect((await renderFreshHook()).isAssistantLockedBehindUpsell).toBe(expected);
+        });
+    });
 });
