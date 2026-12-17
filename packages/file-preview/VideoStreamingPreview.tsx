@@ -1,4 +1,4 @@
-import { type MutableRefObject, type SyntheticEvent, useCallback, useRef } from 'react';
+import { type MutableRefObject, type SyntheticEvent, useCallback, useEffect, useRef } from 'react';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 
@@ -12,6 +12,7 @@ type VideoStreamingPreviewProps = {
         url?: string;
         onVideoPlaybackError?: (error?: SyntheticEvent<HTMLVideoElement, Event>) => void;
         videoRef?: (element: HTMLVideoElement | null) => void;
+        mountPlayer?: (mount: HTMLElement) => () => void;
     };
     imgThumbnailUrl?: string;
     isSharedFile?: boolean;
@@ -24,6 +25,13 @@ export const VideoStreamingPreview: React.FC<VideoStreamingPreviewProps> = ({
     isLoading,
 }: VideoStreamingPreviewProps) => {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const mountRef = useRef<HTMLDivElement>(null);
+    const mountPlayer = videoStreaming.mountPlayer;
+    useEffect(() => {
+        if (!isLoading && mountPlayer && mountRef.current) {
+            return mountPlayer(mountRef.current);
+        }
+    }, [isLoading, mountPlayer]);
     const videoAutoPlay = useVideoAutoPlay();
     const objectRef = videoAutoPlay?.videoRef || videoRef;
     const attachStreamingRef = videoStreaming.videoRef;
@@ -42,6 +50,10 @@ export const VideoStreamingPreview: React.FC<VideoStreamingPreviewProps> = ({
         },
         [videoStreaming]
     );
+
+    if (!isLoading && mountPlayer) {
+        return <div ref={mountRef} className="w-full h-full p-8" />;
+    }
 
     return (
         <div

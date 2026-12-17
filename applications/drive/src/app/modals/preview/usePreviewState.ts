@@ -8,7 +8,9 @@ import { loadThumbnail, useThumbnail } from '@proton/drive/modules/thumbnails';
 import type { NodeEntity } from '@proton/drive/sdk';
 import { AbortError, MemberRole, ProtonDriveError } from '@proton/drive/sdk';
 import useLoading from '@proton/hooks/useLoading';
+import { useFlag } from '@proton/unleash/useFlag';
 
+import { isMatroskaVideo } from '../../utils/isPreviewOrFallbackAvailable';
 import { ContentPreviewMethod, downloadContent, getContentPreviewMethod } from './content';
 import type { Drive } from './interface';
 import { getNavigation } from './navigation';
@@ -32,6 +34,9 @@ export function usePreviewState({
     verifySignatures: boolean;
     revisionUid?: string;
 }) {
+    const streamPlayerAvailable = useFlag('DriveWebVideoStreaming');
+    // A running preview keeps its playback path. Opening another file uses the current rollout value.
+    const [enableStreamPlayer, setEnableStreamPlayer] = useState(streamPlayerAvailable);
     const [nodeUid, setNodeUid] = useState<string>(passedNodeUid);
     const nodeUidRef = useRef<string>(nodeUid);
     nodeUidRef.current = nodeUid;
@@ -52,7 +57,14 @@ export function usePreviewState({
     const previewMethod = node ? getContentPreviewMethod(node) : undefined;
     const mimeType = node ? getNodeMimeType(node) : undefined;
     const mediaDuration = node ? getNodeMediaDuration(node) : undefined;
-    const videoStreaming = useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration });
+    const streamMatroska = enableStreamPlayer && !revisionUid && isMatroskaVideo(mimeType);
+    const videoStreaming = useVideoStreaming({
+        drive,
+        nodeUid,
+        mimeType,
+        mediaDuration,
+        enableStreamPlayer: streamMatroska,
+    });
     const effectivePreviewMethod = getEffectivePreviewMethod(previewMethod, node, videoStreaming);
 
     const shouldIgnoreError = (nodeUid: string, error: unknown) => {
@@ -145,6 +157,7 @@ export function usePreviewState({
     const canShare = directRole === MemberRole.Admin;
 
     const navigation = getNavigation(nodeUid, previewableNodeUids, (newNodeUid) => {
+        setEnableStreamPlayer(streamPlayerAvailable);
         setNodeUid(newNodeUid);
         setNode(undefined);
         setNodeData(undefined);

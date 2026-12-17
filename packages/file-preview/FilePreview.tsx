@@ -95,6 +95,7 @@ interface FilePreviewProps {
         url?: string;
         onVideoPlaybackError?: (error?: unknown) => void;
         videoRef?: (element: HTMLVideoElement | null) => void;
+        mountPlayer?: (mount: HTMLElement) => () => void;
     };
 
     contents?: Uint8Array<ArrayBuffer>[];
@@ -173,6 +174,7 @@ export const FilePreviewContent = ({
         url?: string;
         onVideoPlaybackError?: (error?: unknown) => void;
         videoRef?: (element: HTMLVideoElement | null) => void;
+        mountPlayer?: (mount: HTMLElement) => () => void;
     };
 
     contents?: Uint8Array<ArrayBuffer>[];

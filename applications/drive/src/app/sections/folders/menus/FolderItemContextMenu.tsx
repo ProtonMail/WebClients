@@ -2,11 +2,12 @@ import { useShallow } from 'zustand/react/shallow';
 
 import ContextSeparator from '@proton/components/components/contextMenu/ContextSeparator';
 import { isNativeProtonDocsAppFile } from '@proton/shared/lib/helpers/mimetype';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { ItemContextMenu } from '../../../legacy/components/sections/ContextMenu/ItemContextMenu';
 import type { ContextMenuPosition } from '../../../modules/contextMenu';
 import { getOpenInDocsInfo } from '../../../utils/docs/openInDocs';
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import { RenameActionButton } from '../../buttons/RenameActionButton';
 import { ReportAbuseButton } from '../../commonButtons/ReportAbuseButton';
 import { CopyButton } from '../buttons/CopyButton';
@@ -48,6 +49,7 @@ export function FolderItemContextMenu({
     canShareSelectedItem: boolean;
     children?: React.ReactNode;
 }) {
+    const enableStreamPlayer = useFlag('DriveWebVideoStreaming');
     const selectedItem = selectedItems.length > 0 ? selectedItems[0] : undefined;
     const isOnlyOneItem = selectedItems.length === 1 && !!selectedItem;
     const isOnlyOneFileItem = isOnlyOneItem && selectedItem?.isFile;
@@ -64,7 +66,7 @@ export function FolderItemContextMenu({
 
     const openInDocsInfo = selectedItem?.mimeType ? getOpenInDocsInfo(selectedItem.mimeType) : undefined;
     const hasPreviewAvailable =
-        isOnlyOneFileItem && selectedItem?.mimeType && isPreviewAvailable(selectedItem.mimeType, selectedItem.size);
+        isOnlyOneFileItem && isDrivePreviewAvailable(selectedItem.mimeType, selectedItem.size, enableStreamPlayer);
 
     const {
         showPreviewModal,

@@ -2,10 +2,11 @@ import { c } from 'ttag';
 
 import ToolbarButton from '@proton/components/components/toolbar/ToolbarButton';
 import { IcEye } from '@proton/icons/icons/IcEye';
-import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { hasFoldersSelected, isMultiSelect } from '../../../legacy/components/sections/ToolbarButtons/utils';
 import { ContextMenuButton } from '../../../statelessComponents/ContextMenu';
+import { isDrivePreviewAvailable } from '../../../utils/isPreviewOrFallbackAvailable';
 import type { ActionButtonProps } from '../../buttons/types';
 
 type Item = {
@@ -23,13 +24,14 @@ type Props = Omit<ActionButtonProps, 'onClick'> & {
 };
 
 export const PreviewButton = ({ selectedItems, type, close, onClick }: Props) => {
+    const enableStreamPlayer = useFlag('DriveWebVideoStreaming');
     const item = selectedItems[0];
 
     const disabled =
         isMultiSelect(selectedItems) ||
         hasFoldersSelected(selectedItems) ||
-        !item?.mimeType ||
-        !isPreviewAvailable(item.mimeType, item.size);
+        !item ||
+        !isDrivePreviewAvailable(item.mimeType, item.size, enableStreamPlayer);
     if (disabled) {
         return null;
     }

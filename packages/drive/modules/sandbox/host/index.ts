@@ -19,6 +19,8 @@ import { INTERNAL_PING, RESERVED_METHOD_NAMES, SANDBOX_PROTOCOL_VERSION } from '
 interface CspOptions {
     /** Exfiltration guard. Defaults to `'none'`; may be narrowed, never removed. */
     connectSrc: string;
+    /** Visible media previewers can play only locally created MediaSource URLs. */
+    allowBlobMedia?: boolean;
 }
 
 export interface CreateSandboxOptions {
@@ -112,6 +114,7 @@ function buildCsp(overrides: Partial<CspOptions> | undefined, scriptSrc: string)
         `default-src 'none'`,
         `script-src ${scriptSrc}`,
         `connect-src ${connectSrc}`,
+        ...(overrides?.allowBlobMedia ? ['media-src blob:'] : []),
         `img-src 'none'`,
         `style-src 'none'`,
         `font-src 'none'`,
@@ -212,6 +215,10 @@ export function createSandboxIframe(options: CreateSandboxOptions): HTMLIFrameEl
     iframe.setAttribute('title', options.name ? `sandbox:${options.name}` : 'sandbox');
     if (options.mount) {
         // Visible previewer: fill the mount, no chrome.
+        if (options.csp?.allowBlobMedia) {
+            // The default 'src' allowlist does not cover this frame's opaque origin in every browser.
+            iframe.allow = 'fullscreen *; autoplay';
+        }
         iframe.style.width = '100%';
         iframe.style.height = '100%';
         iframe.style.border = '0';

@@ -91,6 +91,9 @@ const esbuildOptions = (entryPoints: string[], root: string): BuildOptions => ({
     // Same browsers as the app, so a sandboxed library never fails to parse on a supported
     // browser. Runtime APIs (WebCodecs, …) are the sandboxed code's own check.
     target: productionTargets(),
+    // All production targets parse destructuring. esbuild otherwise attempts an unsupported
+    // destructuring transform for a Safari edge case, including in Comlink's own bundle.
+    supported: { destructuring: true },
     minify: true,
     write: false,
     metafile: true,

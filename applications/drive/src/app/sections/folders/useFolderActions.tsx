@@ -5,6 +5,7 @@ import { useMoveItemsModal } from '@proton/drive/modals/moveItemsModal';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
 import { uploadManager } from '@proton/drive/modules/upload';
 import { generateNodeUid, getDrive, useDrive } from '@proton/drive/sdk';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { useUploadInput } from '../../legacy/hooks/drive/useUploadInput';
 import { useCreateFileModal } from '../../modals/CreateFileModal';
@@ -26,6 +27,7 @@ type Props = {
     volumeId: string;
     allSortedItems: {
         nodeUid: string;
+
         mimeType?: string;
         storageSize: number;
     }[];
@@ -37,6 +39,7 @@ const toNodeUidsHelper = <T extends { volumeId: string; linkId: string }>(items:
 
 export const useFolderActions = ({ allSortedItems, selectedItems, shareId, linkId, volumeId }: Props) => {
     const { drive } = useDrive();
+    const enableStreamPlayer = useFlag('DriveWebVideoStreaming');
     const uid = generateNodeUid(volumeId, linkId);
 
     // Upload hooks
@@ -69,7 +72,7 @@ export const useFolderActions = ({ allSortedItems, selectedItems, shareId, linkI
 
     const getPreviewableNodeUids = () =>
         allSortedItems
-            .filter((item) => item.mimeType && isPreviewOrFallbackAvailable(item.mimeType, item.storageSize))
+            .filter((item) => isPreviewOrFallbackAvailable(item.mimeType, item.storageSize, enableStreamPlayer))
             .map((item) => item.nodeUid);
 
     const showPreview = () => {

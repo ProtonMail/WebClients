@@ -1,3 +1,5 @@
+import { MAX_PREVIEW_FILE_SIZE } from '@proton/shared/lib/helpers/preview';
+
 import { ContentPreviewMethod } from './content';
 import type { PreviewRawState, VideoStreamingResult } from './resolvePreviewOutput';
 import { getEffectivePreviewMethod, resolvePreviewOutput } from './resolvePreviewOutput';
@@ -37,6 +39,23 @@ describe('getEffectivePreviewMethod', () => {
         expect(getEffectivePreviewMethod(ContentPreviewMethod.Streaming, node, undefined)).toBe(
             ContentPreviewMethod.Buffer
         );
+    });
+
+    it('offers a download immediately for a large video when streaming is unavailable', () => {
+        const largeVideo = { ...node, mediaType: 'video/x-matroska', totalStorageSize: MAX_PREVIEW_FILE_SIZE };
+
+        const result = resolvePreviewOutput({
+            ...defaults,
+            node: largeVideo,
+            previewMethod: ContentPreviewMethod.Streaming,
+            isLargeThumbnailLoading: true,
+            smallThumbnailUrl,
+        });
+
+        expect(result.effectivePreviewMethod).toBe(ContentPreviewMethod.Download);
+        expect(result.thumbnailUrl).toBeUndefined();
+        expect(result.data).toBeUndefined();
+        expect(result.isContentLoading).toBe(false);
     });
 
     it('returns Streaming when Streaming method and videoStreaming is defined', () => {

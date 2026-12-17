@@ -1,0 +1,93 @@
+import { MessageChannel as NodeMessageChannel } from 'node:worker_threads';
+
+import { mountVideoPlayer } from './mountPlayer';
+import { createPlayerApi } from './startPlayer';
+import type { PlayerApi } from './videoPlayer.sandboxed';
+
+const { frame, createDriver, mount } = vi.hoisted(() => ({
+    frame: { mountPlayer: vi.fn<PlayerApi['mountPlayer']>(), destroy: vi.fn() },
+    createDriver: vi.fn(),
+    mount: vi.fn(),
+}));
+
+vi.mock('../sandbox/host', () => ({ createSandbox: () => frame }));
+vi.mock('./mediabunnyDriver', () => ({ createMediabunnyDriver: createDriver }));
+vi.mock('./mountPlayback', () => ({ mountPlayback: mount }));
+
+beforeEach(() => {
+    vi.stubGlobal('MessageChannel', NodeMessageChannel);
+    vi.clearAllMocks();
+    frame.mountPlayer.mockImplementation(createPlayerApi().mountPlayer);
+});
+
+afterEach(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    vi.unstubAllGlobals();
+});
+
+it('mounts only one player per frame and disposes it once on pagehide', async () => {
+    const dispose = vi.fn();
+    mount.mockReturnValueOnce(dispose);
+    const { mountPlayer } = createPlayerApi();
+    const first = new MessageChannel();
+    const second = new MessageChannel();
+    try {
+        await expect(mountPlayer(first.port2, 42, undefined, false, true)).resolves.toMatchObject({
+            ok: true,
+        });
+        await expect(mountPlayer(second.port2, 42, undefined, false, true)).resolves.toEqual({
+            ok: false,
+            error: 'playback-failed',
+        });
+        expect(mount).toHaveBeenCalledOnce();
+        expect(dispose).not.toHaveBeenCalled();
+        window.dispatchEvent(new Event('pagehide'));
+        window.dispatchEvent(new Event('pagehide'));
+        expect(dispose).toHaveBeenCalledOnce();
+    } finally {
+        first.port1.close();
+        second.port1.close();
+    }
+});
+
+it('returns a safe result for a driver startup exception and falls back once', async () => {
+    createDriver.mockImplementationOnce(() => {
+        throw new Error('Private parser details');
+    });
+    const fail = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
+    await expect(frame.mountPlayer.mock.results[0].value).resolves.toEqual({ ok: false, error: 'playback-failed' });
+    dispose();
+    expect(fail).toHaveBeenCalledOnce();
+    expect(frame.destroy).toHaveBeenCalledOnce();
+    expect(mount).not.toHaveBeenCalled();
+});
+
+it('uses the same fallback for playback failures after startup', async () => {
+    mount.mockReturnValueOnce(vi.fn());
+    const fail = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
+    try {
+        await expect(frame.mountPlayer.mock.results[0].value).resolves.toEqual({ ok: true, value: true });
+        expect(fail).not.toHaveBeenCalled();
+        const reportFailure = mount.mock.calls[0][4];
+        reportFailure();
+        reportFailure();
+        await vi.waitFor(() => expect(fail).toHaveBeenCalledOnce());
+    } finally {
+        dispose();
+    }
+    expect(frame.destroy).toHaveBeenCalledOnce();
+});
+
+it('ignores a startup rejection after the preview closes', async () => {
+    const pending = Promise.withResolvers<Awaited<ReturnType<PlayerApi['mountPlayer']>>>();
+    frame.mountPlayer.mockReturnValueOnce(pending.promise);
+    const fail = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
+    dispose();
+    pending.reject(new Error('Closed'));
+    await expect(pending.promise).rejects.toThrow('Closed');
+    expect(fail).not.toHaveBeenCalled();
+    expect(frame.destroy).toHaveBeenCalledOnce();
+});

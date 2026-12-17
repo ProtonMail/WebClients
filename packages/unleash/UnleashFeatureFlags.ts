@@ -240,6 +240,7 @@ enum DriveFeatureFlag {
     // Rollouts
     DriveWebRecentlyAccessed = 'DriveWebRecentlyAccessed',
     DriveWebSearchFoundation = 'DriveWebSearchFoundation',
+    DriveWebVideoStreaming = 'DriveWebVideoStreaming',
     // Offers
     DrivePostSignupOneDollarPromo = 'DrivePostSignupOneDollarPromo',
     // Promos
