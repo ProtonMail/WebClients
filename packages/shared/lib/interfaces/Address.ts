@@ -15,6 +15,12 @@ export enum AddressConfirmationState {
     CONFIRMATION_INVALID = 2,
 }
 
+/** Provider backing a BYOE address, as returned by the backend. */
+export enum AddressByoeProvider {
+    GOOGLE = 1,
+    OUTLOOK = 2,
+}
+
 export interface Address {
     CatchAll: boolean;
     DisplayName: string;
@@ -32,6 +38,8 @@ export interface Address {
     Status: ADDRESS_STATUS;
     Type: ADDRESS_TYPE;
     Flags?: ADDRESS_FLAGS;
+    /** `null` for any address that is not BYOE. Absent on older payloads. */
+    ByoeProvider?: AddressByoeProvider | null;
     ProtonMX: boolean;
     ConfirmationState: AddressConfirmationState;
     Permissions: number;
