@@ -1,9 +1,10 @@
-import { Suspense, lazy, memo, useEffect } from 'react';
+import { Suspense, lazy, memo, useEffect, useRef } from 'react';
 
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
+import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
@@ -75,6 +76,7 @@ const LumoSidebarContent = () => {
                             className="flex shrink-0 items-center justify-center ml-auto radius-8 lumo-color-glyph-mid interactive-pseudo-inset"
                             onClick={toggle}
                             aria-label={c('collider_2025:Button').t`Close sidebar`}
+                            data-focus-trap-fallback
                             style={{ width: '32px', height: '32px' }}
                         >
                             <LumoIcon name="ChevronLeft" size={16} />
@@ -160,22 +162,43 @@ const LumoSidebarHeader = () => {
     );
 };
 
-const LumoSidebar = () => {
-    const { smallScreenMode, largeScreenMode, animateTransitions, closeOverlay } = useSidebar();
+const LumoSidebar = ({ isOverlay }: { isOverlay: boolean }) => {
+    const { isSmallScreen, smallScreenMode, largeScreenMode, animateTransitions, closeOverlay } = useSidebar();
+    const sidebarRef = useRef<HTMLDivElement | null>(null);
+    const focusTrapProps = useFocusTrap({ active: isOverlay, disableRestoreByPointer: false, rootRef: sidebarRef });
 
     return (
         <>
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <div
                 className={clsx(
-                    'lumo-sidebar-backdrop',
-                    smallScreenMode === 'overlay' && 'lumo-sidebar-backdrop--expanded',
-                    animateTransitions && 'lumo-sidebar-backdrop--animate'
+                    'lumo-sidebar-backdrop lumo-panel-backdrop',
+                    smallScreenMode === 'overlay' && 'lumo-panel-backdrop--expanded',
+                    animateTransitions && 'lumo-panel-backdrop--animate'
                 )}
                 aria-hidden="true"
                 onClick={closeOverlay}
             />
             <div
+                ref={(element) => {
+                    sidebarRef.current = element;
+                    if (element) element.inert = isSmallScreen && !isOverlay;
+                }}
+                {...focusTrapProps}
+                role={isOverlay ? 'dialog' : undefined}
+                aria-modal={isOverlay || undefined}
+                aria-label={isOverlay ? c('Label').t`Navigation` : undefined}
+                onKeyDown={(event) => {
+                    if (
+                        isOverlay &&
+                        event.key === 'Escape' &&
+                        !event.defaultPrevented &&
+                        event.target instanceof Node &&
+                        event.currentTarget.contains(event.target)
+                    ) {
+                        event.stopPropagation();
+                        closeOverlay();
+                    }
+                }}
                 className={clsx(
                     'lumo-sidebar-container sidebar no-print radius-16 lumo-bg-panel',
                     largeScreenMode === 'expanded'

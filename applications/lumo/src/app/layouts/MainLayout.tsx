@@ -1,6 +1,8 @@
 import { type ReactNode, lazy, useRef } from 'react';
 import { useRouteMatch } from 'react-router-dom';
 
+import { clsx } from 'clsx';
+
 import { OfferStartupModal } from '@proton/offers-delivery/components/OfferStartupModal';
 import { OfferTopBanner } from '@proton/offers-delivery/components/OfferTopBanner';
 
@@ -23,7 +25,7 @@ import { GhostChatProvider } from '../providers/GhostChatProvider';
 import { useIsGuest } from '../providers/IsGuestProvider';
 import { RightPanelProvider, useRightPanel } from '../providers/RightPanelProvider';
 import { SearchModalProvider, useSearchModal } from '../providers/SearchModalProvider';
-import { SidebarProvider } from '../providers/SidebarProvider';
+import { SidebarProvider, useSidebar } from '../providers/SidebarProvider';
 import { MainLayoutAnimatedBackground } from './MainLayoutAnimatedBackground';
 import LumoSidebar from './sidebar/LumoSidebar';
 
@@ -34,10 +36,12 @@ interface Props {
 }
 
 const MainLayoutContent = ({ children }: Props) => {
-    const chatRef = useRef<HTMLElement>(null);
+    const chatRef = useRef<HTMLElement | null>(null);
     const isHomepage = !!useRouteMatch({ path: '/', exact: true });
     const { openSearchModal } = useSearchModal();
-    const { isOpen, motion, toggle } = useRightPanel();
+    const { close, isOpen, isOverlay, motion, toggle, usesOverlayLayout } = useRightPanel();
+    const { isSmallScreen, smallScreenMode } = useSidebar();
+    const isSidebarOverlay = !isOverlay && isSmallScreen && smallScreenMode === 'overlay';
     const isGuest = useIsGuest();
 
     useGuestMigrationNotification();
@@ -55,12 +59,35 @@ const MainLayoutContent = ({ children }: Props) => {
             <div className="outer-layout-background relative flex flex-row w-full h-full overflow-hidden lumo-bg-page reset4print">
                 <div className="inner-layout-background absolute top-0 left-0 w-full h-full no-print">
                     <div className="flex flex-column flex-nowrap h-full flex-1 reset4print">
-                        <div className="main-layout-component relative flex flex-row flex-nowrap flex-1 w-full min-h-0 reset4print md:p-2 md:pr-0">
-                            <div className="lumo-sidebar-shell shrink-0 h-full min-h-0 self-stretch">
-                                <LumoSidebar />
+                        <div
+                            className="main-layout-component relative flex flex-row flex-nowrap flex-1 w-full min-h-0 reset4print md:p-2 md:pr-0"
+                            role="presentation"
+                            onKeyDown={(event) => {
+                                if (
+                                    isOverlay &&
+                                    event.key === 'Escape' &&
+                                    !event.defaultPrevented &&
+                                    event.target instanceof Element &&
+                                    event.target.closest('.right-drawer--overlay')
+                                ) {
+                                    event.stopPropagation();
+                                    close({ animate: true });
+                                }
+                            }}
+                        >
+                            <div
+                                className="lumo-sidebar-shell shrink-0 h-full min-h-0 self-stretch"
+                                ref={(element) => {
+                                    if (element) element.inert = isOverlay;
+                                }}
+                            >
+                                <LumoSidebar isOverlay={isSidebarOverlay} />
                             </div>
                             <main
-                                ref={chatRef}
+                                ref={(element) => {
+                                    chatRef.current = element;
+                                    if (element) element.inert = isOverlay || isSidebarOverlay;
+                                }}
                                 className="relative flex flex-column flex-nowrap flex-1 min-w-0 overflow-hidden reset4print md:pr-2 md:rounded-xl"
                             >
                                 {isHomepage && <MainLayoutAnimatedBackground />}
@@ -69,8 +96,19 @@ const MainLayoutContent = ({ children }: Props) => {
                                 {!isGuest && <OfferTopBanner />}
                                 {children}
                             </main>
-                            <ArtifactPanelHost />
-                            {(isOpen || motion === 'closing') && <RightDrawer onClose={toggle} />}
+                            <ArtifactPanelHost inert={isOverlay || isSidebarOverlay} />
+                            {usesOverlayLayout && (
+                                <div
+                                    className={clsx(
+                                        'lumo-panel-backdrop',
+                                        isOverlay && 'lumo-panel-backdrop--expanded',
+                                        motion && 'lumo-panel-backdrop--animate'
+                                    )}
+                                    aria-hidden="true"
+                                    onClick={toggle}
+                                />
+                            )}
+                            {(isOpen || motion === 'closing') && <RightDrawer />}
                             {!isGuest && <OfferStartupModal />}
                         </div>
                     </div>

@@ -1,48 +1,36 @@
 @use '~@proton/styles/scss/lib' as *;
-@use '~@proton/styles/scss/lib/config' as *;
-@use '~@proton/styles/scss/lib/include-media' as im;
-
-im.$breakpoints: $breakpoints-product;
-im.$media-expressions: $media-expressions;
 
 .right-drawer {
 	inline-size: rem(400);
-	min-inline-size: rem(380);
-	max-inline-size: 100%;
+	min-inline-size: min(rem(380), 100%);
+	max-inline-size: min(rem(480), 100%);
 	flex-shrink: 0;
 
 	&--opening {
-		animation: rightDrawerSlideIn var(--lumo-duration-300) var(--lumo-easing-enter);
+		animation: rightDrawerSlideIn var(--lumo-sidebar-transition-duration) var(--lumo-easing-standard);
 	}
 
 	&--closing {
-		animation: rightDrawerSlideOut var(--lumo-duration-300) var(--lumo-easing-standard) both;
+		animation: rightDrawerSlideOut var(--lumo-sidebar-transition-duration) var(--lumo-easing-standard) both;
 	}
 
 	&:dir(rtl) {
 		--right-drawer-offset: -100%;
 	}
 
-	// Mobile: overlay behavior
-	@include im.media('<=small') {
-		&--overlay {
-			--right-drawer-enter-opacity: 1;
+	&--overlay {
+		--right-drawer-enter-opacity: 1;
 
-			position: fixed !important;
-			inset-block-start: 0 !important;
-			inset-inline-end: 0 !important;
-			block-size: 100% !important;
-			inline-size: 80vw !important;
-			max-inline-size: 100% !important;
-			z-index: 100 !important;
+		position: fixed !important;
+		inset-block-start: 0 !important;
+		inset-inline-end: 0 !important;
+		block-size: 100% !important;
+		inline-size: 80vw !important;
+		z-index: 100 !important;
+		background-color: var(--lumo-panel) !important;
 
-			// White background for clean mobile appearance
-			background-color: var(--lumo-panel) !important;
-
-			// Elegant drop shadow for mobile overlay
-			box-shadow:
-				-2px 0 8px rgb(0 0 0 / 0.02),
-				0 0 20px rgb(0 0 0 / 0.04);
+		&.right-drawer {
+			border-radius: 0;
 		}
 	}
 
@@ -60,31 +48,6 @@ im.$media-expressions: $media-expressions;
 	min-inline-size: 0;
 	max-inline-size: 100%;
 	overflow-x: hidden;
-}
-
-// Backdrop for mobile overlay
-.right-drawer-backdrop {
-	position: fixed;
-	inset-block-start: 0;
-	inset-inline-start: 0;
-	inline-size: 100vw;
-	block-size: 100%;
-	opacity: 1;
-	pointer-events: auto;
-	z-index: 90; // Behind drawer (which is z-index: 100) but above content
-
-	// Use hardware acceleration for backdrop
-	will-change: opacity;
-	backface-visibility: hidden;
-	transform: translateZ(0);
-
-	// Smooth backdrop transitions
-	transition: opacity var(--lumo-duration-300) var(--lumo-easing-standard);
-
-	// Only show on small screens
-	@include im.media('<=small') {
-		background-color: var(--lumo-scrim-light);
-	}
 }
 
 @keyframes rightDrawerSlideIn {

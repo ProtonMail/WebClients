@@ -22,6 +22,7 @@ import { MAX_ASSET_SIZE } from '../../constants';
 import { useFileProcessing } from '../../hooks';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useSearchService } from '../../hooks/useSearchService';
+import { useRightPanel } from '../../providers/RightPanelProvider';
 import { useLumoDispatch, useLumoSelector } from '../../redux/hooks';
 import { selectAttachmentsBySpaceId, selectSpaceById } from '../../redux/selectors';
 import { locallyDeleteAttachmentFromLocalRequest } from '../../redux/slices/core/attachments';
@@ -64,6 +65,7 @@ export const ProjectFilesPanel = ({
     const searchService = useSearchService();
     const fileProcessingService = useFileProcessing();
     const { retrievalTools: isRetrievalToolsEnabled } = useLumoFlags();
+    const { close, usesOverlayLayout } = useRightPanel();
 
     const space = useLumoSelector(selectSpaceById(projectId));
     const spaceProject = space?.spaceType === SpaceType.Project ? (space satisfies ProjectSpace) : undefined;
@@ -236,6 +238,17 @@ export const ProjectFilesPanel = ({
                         >
                             <LumoIcon name="Pen" size={16} />
                         </Button>
+                        {usesOverlayLayout && (
+                            <Button
+                                icon
+                                shape="ghost"
+                                size="small"
+                                onClick={() => close({ animate: true })}
+                                aria-label={c('collider_2025:Action').t`Close panel`}
+                            >
+                                <LumoIcon name="X" size={16} />
+                            </Button>
+                        )}
                     </div>
                     <div className="project-files-section-content flex-auto">
                         {instructions ? (

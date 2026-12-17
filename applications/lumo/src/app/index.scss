@@ -26,6 +26,7 @@ textarea[dir='auto'] {
 	// to tell native how wide the sidebar is and how long it animates. Keep the width in px.
 	--lumo-sidebar-expanded-width: 320px;
 	--lumo-sidebar-transition-duration: var(--lumo-duration-200);
+	--lumo-drawer-backdrop-blur: 4px;
 	--lumo-header-icon-button-size: #{rem(38)};
 	--lumo-header-row-size: calc(var(--lumo-header-icon-button-size) + var(--lumo-space-8));
 

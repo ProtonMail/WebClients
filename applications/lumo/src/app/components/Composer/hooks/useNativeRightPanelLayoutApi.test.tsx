@@ -35,7 +35,7 @@ describe('useNativeRightPanelLayoutApi', () => {
         vi.clearAllMocks();
         (useIsLumoSmallScreen as Mock).mockReturnValue({ isSmallScreen: false });
         (canUseNativeRightPanelLayout as Mock).mockReturnValue(true);
-        window.innerWidth = 1024;
+        window.innerWidth = 1280;
         vi.spyOn(document.documentElement, 'clientWidth', 'get').mockImplementation(() => window.innerWidth);
         global.ResizeObserver = vi.fn().mockImplementation(function (callback: ResizeObserverCallback) {
             resize = callback;
@@ -53,7 +53,7 @@ describe('useNativeRightPanelLayoutApi', () => {
 
     it('reserves the measured space to the right of chat when a docked drawer opens', () => {
         const chat = document.createElement('main');
-        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 624, 800));
+        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 880, 800));
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
@@ -82,7 +82,7 @@ describe('useNativeRightPanelLayoutApi', () => {
         },
     ])('updates the reservation after $event', ({ trigger }) => {
         const chat = document.createElement('main');
-        const bounds = vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 624, 800));
+        const bounds = vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 880, 800));
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
@@ -93,7 +93,7 @@ describe('useNativeRightPanelLayoutApi', () => {
         );
         act(() => result.current.open());
 
-        bounds.mockReturnValue(new DOMRect(0, 0, 524, 800));
+        bounds.mockReturnValue(new DOMRect(0, 0, 780, 800));
         act(trigger);
 
         expect(setNativeRightPanelWidth).toHaveBeenLastCalledWith(500);
@@ -101,7 +101,7 @@ describe('useNativeRightPanelLayoutApi', () => {
 
     it('reserves space when an artifact is docked without the files drawer', () => {
         const chat = document.createElement('main');
-        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 624, 800));
+        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 880, 800));
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
@@ -117,7 +117,12 @@ describe('useNativeRightPanelLayoutApi', () => {
     });
 
     it('clears reserved space for a compact overlay', () => {
-        (useIsLumoSmallScreen as Mock).mockReturnValue({ isSmallScreen: true });
+        window.innerWidth = 1024;
+        const matchMedia = window.matchMedia;
+        vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+            ...matchMedia(query),
+            matches: query === '(max-width: 70rem)',
+        }));
         const chat = document.createElement('main');
         vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 624, 800));
         const chatRef = { current: chat };
@@ -191,7 +196,7 @@ describe('useNativeRightPanelLayoutApi', () => {
         // In the document: a detached element has no computed direction.
         const chat = document.body.appendChild(document.createElement('main'));
         chat.style.direction = 'rtl';
-        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(400, 0, 624, 800));
+        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(400, 0, 880, 800));
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
@@ -218,7 +223,7 @@ describe('useNativeRightPanelLayoutApi', () => {
             return observer;
         });
         const chat = document.createElement('main');
-        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(8, 0, 451, 700));
+        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(8, 0, 764, 700));
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
@@ -229,10 +234,9 @@ describe('useNativeRightPanelLayoutApi', () => {
         );
         act(() => result.current.open());
 
-        window.innerWidth = 466;
+        window.innerWidth = 1240;
         act(() => window.dispatchEvent(new Event('resize')));
-        // Only the root changes size: the docked chat happens to stay 451 points wide.
-        window.innerWidth = 867;
+        window.innerWidth = 1180;
         act(() => {
             if (observed.has(document.documentElement)) {
                 resize([], observer);
@@ -244,9 +248,9 @@ describe('useNativeRightPanelLayoutApi', () => {
 
     it('measures against the layout viewport while WebKit innerWidth still describes the closed display', () => {
         const chat = document.createElement('main');
-        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(8, 0, 451, 700));
+        vi.spyOn(chat, 'getBoundingClientRect').mockReturnValue(new DOMRect(8, 0, 764, 700));
         window.innerWidth = 382;
-        vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(867);
+        vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1180);
         const chatRef = { current: chat };
         const { result } = renderHook(
             () => {
