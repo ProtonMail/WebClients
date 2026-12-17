@@ -10,7 +10,6 @@ import { AbortError, MemberRole, ProtonDriveError } from '@proton/drive/sdk';
 import useLoading from '@proton/hooks/useLoading';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { isMatroskaVideo } from '../../utils/isPreviewOrFallbackAvailable';
 import { ContentPreviewMethod, downloadContent, getContentPreviewMethod } from './content';
 import type { Drive } from './interface';
 import { getNavigation } from './navigation';
@@ -57,13 +56,12 @@ export function usePreviewState({
     const previewMethod = node ? getContentPreviewMethod(node) : undefined;
     const mimeType = node ? getNodeMimeType(node) : undefined;
     const mediaDuration = node ? getNodeMediaDuration(node) : undefined;
-    const streamMatroska = enableStreamPlayer && !revisionUid && isMatroskaVideo(mimeType);
     const videoStreaming = useVideoStreaming({
         drive,
         nodeUid,
         mimeType,
         mediaDuration,
-        enableStreamPlayer: streamMatroska,
+        enableStreamPlayer: enableStreamPlayer && !revisionUid,
     });
     const effectivePreviewMethod = getEffectivePreviewMethod(previewMethod, node, videoStreaming);
 

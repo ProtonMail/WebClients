@@ -1,6 +1,10 @@
 import {
     Input,
     MATROSKA,
+    WEBM,
+    MP4,
+    QTFF,
+    WebMOutputFormat,
     StreamSource,
     type AudioCodec,
     EncodedAudioPacketSource,
@@ -32,13 +36,14 @@ export function createMediabunnyDriver(
     }
     let activeInput: Input | undefined;
     return {
-        async play({ video, time, resume, signal }) {
+        async play(request) {
+            const { signal } = request;
             // A demuxer can keep scanning unindexed clusters after the writer stops.
             // Give each seek its own input so it cannot use the next request's signal.
             signal.throwIfAborted();
             const budget = createPlaybackBudget();
             const input = new Input({
-                formats: [MATROSKA],
+                formats: [MATROSKA, WEBM, MP4, QTFF],
                 source: new StreamSource({
                     read: (start, end) => {
                         budget.read(end - start);
@@ -51,24 +56,64 @@ export function createMediabunnyDriver(
                 }),
             });
             activeInput = input;
+            // Stop background prefetches as soon as a seek supersedes this input.
+            const dispose = () => input.dispose();
+            signal.addEventListener('abort', dispose, { once: true });
             try {
                 const track = await input.getPrimaryVideoTrack();
                 if (!track) {
                     throw new Error('No video track');
                 }
-                const duration = (await input.getDurationFromMetadata()) || declaredDuration;
+                const format = await input.getFormat();
+                const isIso = format === MP4 || format === QTFF;
+                // A long initial gap can leave MediaSource waiting at time zero. Let Drive handle
+                // these timelines natively while allowing short codec delays.
+                if (isIso && (await track.getFirstTimestamp()) > 0.25) {
+                    throw new Error('Delayed video start');
+                }
+                // Fragmented MP4 may omit the duration. Keep the lookup under the metadata read budget.
+                const duration =
+                    (await input.getDurationFromMetadata()) ||
+                    declaredDuration ||
+                    (isIso ? await track.computeDuration() : undefined);
                 if (!duration || !Number.isFinite(duration) || duration <= 0) {
                     throw new Error('Invalid duration');
                 }
-                const tracks = (await input.getAudioTracks()).slice(0, 32);
-                const audio = await firstPlayableAudio(tracks, track, MediaSourceClass);
+                const outputFormat =
+                    format === WEBM
+                        ? new WebMOutputFormat({
+                              appendOnly: true,
+                              minimumClusterDuration: 1,
+                              onCluster: budget.startFragment,
+                          })
+                        : new Mp4OutputFormat({
+                              fastStart: 'fragmented',
+                              minimumFragmentDuration: 1,
+                              onMoof: budget.startFragment,
+                          });
+                // Preserve the default soundtrack on formats Drive can already play natively.
+                let tracks = await input.getAudioTracks();
+                if (format === MATROSKA) {
+                    tracks = tracks.slice(0, 32);
+                } else if (tracks.length > 1) {
+                    if (tracks.length > 32) {
+                        throw new Error('Too many audio tracks');
+                    }
+                    const primary = await input.getPrimaryAudioTrack();
+                    if (!primary) {
+                        throw new Error('Missing primary audio track');
+                    }
+                    tracks = [primary];
+                }
+                const audio = await firstPlayableAudio(tracks, track, MediaSourceClass, outputFormat);
                 // TODO: Try audio conversion adapters here after exhausting native passthrough.
                 if (tracks.length && !audio) {
                     throw new Error('Unsupported audio');
                 }
                 budget.startFragment();
-                await playFrom(video, MediaSourceClass, track, audio, duration, time, resume, signal, budget);
+                await playFrom(request, MediaSourceClass, track, audio, duration, budget, outputFormat);
             } finally {
+                signal.removeEventListener('abort', dispose);
                 input.dispose();
                 if (activeInput === input) {
                     activeInput = undefined;
@@ -85,22 +130,25 @@ type PlaybackAudioTrack = {
     config: AudioDecoderConfig;
 };
 
-function getPlaybackMimeType(videoCodec: string, audioCodec?: string) {
+type PlaybackFormat = Mp4OutputFormat | WebMOutputFormat;
+
+function getPlaybackMimeType(format: PlaybackFormat, videoCodec: string, audioCodec?: string) {
     const codecs = audioCodec ? `${videoCodec},${audioCodec}` : videoCodec;
-    return `video/mp4; codecs="${codecs}"`;
+    return `${format.mimeType}; codecs="${codecs}"`;
 }
 
-/** Only offer tracks the MP4 remuxer can write and this browser can play with the video. */
+/** Only offer tracks the selected remuxer can write and this browser can play with the video. */
 async function firstPlayableAudio(
     tracks: InputAudioTrack[],
     videoTrack: InputVideoTrack,
-    MediaSourceClass: typeof MediaSource
+    MediaSourceClass: typeof MediaSource,
+    format: PlaybackFormat
 ): Promise<PlaybackAudioTrack | undefined> {
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoConfig) {
         throw new Error('Unsupported video codec');
     }
-    const supportedCodecs = new Mp4OutputFormat().getSupportedAudioCodecs();
+    const supportedCodecs = format.getSupportedAudioCodecs();
 
     for (const track of tracks) {
         try {
@@ -113,13 +161,16 @@ async function firstPlayableAudio(
             if (
                 codec === 'dts' &&
                 !['dtsc', 'dtsh', 'dtsl', 'dtse'].some((variant) =>
-                    MediaSourceClass.isTypeSupported(getPlaybackMimeType(videoConfig.codec, variant))
+                    MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, variant))
                 )
             ) {
                 continue;
             }
             const config = await track.getDecoderConfig();
-            if (config && MediaSourceClass.isTypeSupported(getPlaybackMimeType(videoConfig.codec, config.codec))) {
+            if (
+                config &&
+                MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, config.codec))
+            ) {
                 return { track, codec, config };
             }
         } catch {
@@ -130,35 +181,30 @@ async function firstPlayableAudio(
 
 /** Remux from the preceding keyframe, preserving the source timestamps across seeks. */
 async function playFrom(
-    video: HTMLVideoElement,
+    { video, time: start, resume, signal }: Parameters<VideoPlaybackDriver['play']>[0],
     MediaSourceClass: typeof MediaSource,
     videoTrack: InputVideoTrack,
     audio: PlaybackAudioTrack | undefined,
     duration: number,
-    start: number,
-    resume: boolean,
-    signal: AbortSignal,
-    budget: ReturnType<typeof createPlaybackBudget>
+    budget: ReturnType<typeof createPlaybackBudget>,
+    format: PlaybackFormat
 ) {
     const videoCodec = await videoTrack.getCodec();
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoCodec || !videoConfig) {
         throw new Error('Unsupported video codec');
     }
-    const mime = getPlaybackMimeType(videoConfig.codec, audio?.config.codec);
+    const mime = getPlaybackMimeType(format, videoConfig.codec, audio?.config.codec);
 
     const { ms, buffer } = await openMediaSource(video, MediaSourceClass, mime, duration, start, resume, signal);
-    const writer = createMediaOutput(
-        video,
-        buffer,
-        new Mp4OutputFormat({ fastStart: 'fragmented', minimumFragmentDuration: 1, onMoof: budget.startFragment }),
-        start,
-        signal
-    );
+    const writer = createMediaOutput(video, buffer, format, start, signal);
     const { output } = writer;
     try {
         const videoSource = new EncodedVideoPacketSource(videoCodec);
-        output.addVideoTrack(videoSource, { rotation: await videoTrack.getRotation(), decoderConfig: videoConfig });
+        output.addVideoTrack(videoSource, {
+            rotation: format.supportsVideoTransformationMetadata ? await videoTrack.getRotation() : undefined,
+            decoderConfig: videoConfig,
+        });
         const audioSource = audio ? new EncodedAudioPacketSource(audio.codec) : undefined;
         if (audioSource && audio) {
             output.addAudioTrack(audioSource, { decoderConfig: audio.config });

@@ -5,8 +5,13 @@ import { mountPlayback } from './mountPlayback';
 import { serveFileRanges } from './ranges';
 import { createFileReader } from './readFile';
 
-it('plays an MKV through the file port and replaces a pending seek even when returning to the old buffer', async () => {
-    const file = await (await fetch(new URL('./fixtures/two-tracks.mkv', import.meta.url))).blob();
+it.each(['two-tracks.mkv', 'two-tracks.mp4', 'two-tracks-fragmented.mp4', 'two-tracks.mov', 'two-tracks.webm'])(
+    'plays %s through the file port and replaces a pending seek even when returning to the old buffer',
+    checkPlayback
+);
+
+async function checkPlayback(name: string) {
+    const file = await (await fetch(new URL(`./fixtures/${name}`, import.meta.url))).blob();
     const { port1, port2 } = new MessageChannel();
     const fail = vi.fn();
     const close = serveFileRanges(
@@ -85,13 +90,55 @@ it('plays an MKV through the file port and replaces a pending seek even when ret
         expect(read.mock.calls.some(([, , signal]) => signal === request.signal)).toBe(true);
         expect(request.signal.aborted).toBe(true);
     }
+}
+
+async function fixtureDriver(name: string) {
+    const file = await (await fetch(new URL(`./fixtures/${name}`, import.meta.url))).blob();
+    return createMediabunnyDriver(async (offset, length) => {
+        return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer());
+    }, file.size);
+}
+
+it('can jump outside the buffer as soon as playback starts', async () => {
+    const driver = await fixtureDriver('two-tracks-fragmented.mp4');
+    const container = document.body.appendChild(document.createElement('div'));
+    const fail = vi.fn();
+    const dispose = mountPlayback(container, driver, false, true, fail);
+    try {
+        const video = container.querySelector('video');
+        if (!video) {
+            throw new Error('Player did not mount a video');
+        }
+        await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(2);
+        await video.play();
+        video.pause();
+        video.currentTime = 65;
+        await expect
+            .poll(() => !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - 65) < 0.1)
+            .toBe(true);
+        expect(fail).not.toHaveBeenCalled();
+    } finally {
+        dispose();
+        container.remove();
+    }
+});
+
+it('falls back before attaching a fragmented MP4 whose first picture starts a second late', async () => {
+    const driver = await fixtureDriver('delayed-video.mp4');
+    const container = document.body.appendChild(document.createElement('div'));
+    const fail = vi.fn();
+    const dispose = mountPlayback(container, driver, false, true, fail);
+    try {
+        await expect.poll(() => fail.mock.calls.length).toBe(1);
+        expect(container.querySelector('video')?.readyState).toBe(0);
+    } finally {
+        dispose();
+        container.remove();
+    }
 });
 
 it('skips autoplay when the tab becomes hidden while loading', async () => {
-    const file = await (await fetch(new URL('./fixtures/two-tracks.mkv', import.meta.url))).blob();
-    const driver = createMediabunnyDriver(async (offset, length) => {
-        return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer());
-    }, file.size);
+    const driver = await fixtureDriver('two-tracks.mkv');
     const container = document.body.appendChild(document.createElement('div'));
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play');

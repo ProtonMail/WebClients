@@ -9,7 +9,7 @@ import metrics from '@proton/metrics/metricsInstance';
 import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import { initDownloadSW } from '../../modules/fileSaver/download';
-import { isMatroskaVideo } from '../../utils/isPreviewOrFallbackAvailable';
+import { getStreamContainer } from '../../utils/isPreviewOrFallbackAvailable';
 import type { MseStreamHandle } from './mseStreaming';
 import { isFragmentedMp4, startMseStream } from './mseStreaming';
 
@@ -32,12 +32,25 @@ const MSE_HEAD_BYTES = 256 * 1024;
 type StreamingMode = 'detecting' | 'sw' | 'mse' | 'sandbox';
 type MountPlayer = (mount: HTMLElement) => () => void;
 
+// The stored type comes from the extension. Check the file signature before loading the sandbox.
+function matchesContainer(
+    container: NonNullable<ReturnType<typeof getStreamContainer>>,
+    head: Uint8Array<ArrayBuffer>
+) {
+    if (container === 'ebml') {
+        return [0x1a, 0x45, 0xdf, 0xa3].every((byte, i) => head[i] === byte);
+    }
+    const box = String.fromCharCode(...head.subarray(4, 8));
+    // Older QuickTime files can start directly with movie, media or padding data.
+    return box === 'ftyp' || (container === 'quicktime' && ['moov', 'mdat', 'wide'].includes(box));
+}
+
 class ServiceWorkerTimeoutError extends Error {}
 
 /**
  * Streams a video for preview, picking a playback path per file:
  *
- * - **Sandbox**: remux supported Matroska tracks in an isolated player.
+ * - **Sandbox**: remux supported MKV, WebM, MP4 and MOV tracks in an isolated player.
  * - **Service Worker** (default): a range server the `<video>` element pulls
  *   byte ranges from on demand. Works for progressive MP4 and most formats.
  * - **MSE** (fragmented MP4 only): fragments are fed straight into a
@@ -59,8 +72,8 @@ export function useVideoStreaming({
     mediaDuration,
     enableStreamPlayer = false,
 }: UseVideoStreamingProps) {
-    const tryMatroska = enableStreamPlayer && isMatroskaVideo(mimeType);
-    const canStream = tryMatroska || !!navigator.serviceWorker;
+    const container = enableStreamPlayer ? getStreamContainer(mimeType) : undefined;
+    const canStream = !!container || !!navigator.serviceWorker;
     const getFileDownloader = useHandler((uid: string, signal: AbortSignal) => drive.getFileDownloader(uid, signal));
     // Per-node id used to route SW stream requests and build the <video> src below. It must
     // change per node so the URL changes and the <video> reloads on navigation in the preview.
@@ -294,7 +307,7 @@ export function useVideoStreaming({
 
         // Fragmented MP4 doesn't play through the Service Worker range server on
         // Chrome (it prescans the whole file first), so detect it and switch to
-        // MSE. Try the isolated player first for eligible Matroska files.
+        // MSE. Try the isolated player first for eligible files.
         const start = async () => {
             let head: Uint8Array<ArrayBuffer> | undefined;
             let createStream: (() => SeekableReadableStream) | undefined;
@@ -352,11 +365,10 @@ export function useVideoStreaming({
                 startServiceWorkerStreaming();
             };
 
-            // TODO: Add WebM and ISO detection with their drivers. WebM shares this EBML signature.
             if (
-                tryMatroska &&
+                container &&
                 head &&
-                [0x1a, 0x45, 0xdf, 0xa3].every((byte, i) => head[i] === byte) &&
+                matchesContainer(container, head) &&
                 createStream &&
                 claimedTotalSize &&
                 Number.isSafeInteger(claimedTotalSize) &&
@@ -417,7 +429,7 @@ export function useVideoStreaming({
         mediaDuration,
         mimeType,
         enableStreamPlayer,
-        tryMatroska,
+        container,
         setMode,
         streamId,
     ]);

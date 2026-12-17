@@ -62,6 +62,9 @@ async function waitForUrl(getUrl: () => string | undefined, expected: string) {
 }
 
 describe('useVideoStreaming', () => {
+    const ebml = Uint8Array.of(0x1a, 0x45, 0xdf, 0xa3);
+    const isoBox = (box: string) => Uint8Array.of(0, 0, 0, 12, ...new TextEncoder().encode(box));
+
     beforeEach(() => {
         vi.clearAllMocks();
         mockedInitDownloadSW.mockResolvedValue(undefined);
@@ -77,14 +80,17 @@ describe('useVideoStreaming', () => {
         });
     });
 
-    it('keeps a native Service Worker stream for an MP4 when Proton Stream is off', async () => {
-        const drive = createFakeDrive(Uint8Array.of(0, 0, 0, 12, 0x66, 0x74, 0x79, 0x70));
-        const { result } = renderHook(() => useVideoStreaming({ drive, nodeUid: 'node-1', mimeType: 'video/mp4' }));
+    it.each(['video/mp4', 'video/quicktime', 'video/webm'])(
+        'keeps native playback for %s when Proton Stream is off',
+        async (mimeType) => {
+            const drive = createFakeDrive(mimeType === 'video/webm' ? ebml : isoBox('ftyp'));
+            const { result } = renderHook(() => useVideoStreaming({ drive, nodeUid: 'node-1', mimeType }));
 
-        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
-        expect(result.current?.mountPlayer).toBeUndefined();
-        expect(mountVideoPlayer).not.toHaveBeenCalled();
-    });
+            await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+            expect(result.current?.mountPlayer).toBeUndefined();
+            expect(mountVideoPlayer).not.toHaveBeenCalled();
+        }
+    );
 
     it('keeps native MSE for a fragmented MP4 when Proton Stream is off', async () => {
         vi.mocked(isFragmentedMp4).mockReturnValue(true);
@@ -123,10 +129,18 @@ describe('useVideoStreaming', () => {
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
     });
 
-    it('selects the sandbox driver for an MKV preview', async () => {
-        const drive = createFakeDrive(Uint8Array.of(0x1a, 0x45, 0xdf, 0xa3));
+    it.each([
+        ['video/x-matroska', ebml],
+        ['video/webm', ebml],
+        ['video/mp4', isoBox('ftyp')],
+        ['video/quicktime', isoBox('ftyp')],
+        ['video/quicktime', isoBox('moov')],
+        ['video/quicktime', isoBox('wide')],
+        ['video/quicktime', isoBox('mdat')],
+    ] as const)('selects the sandbox for a matching %s header', async (mimeType, header) => {
+        const drive = createFakeDrive(header);
         const { result } = renderHook(() =>
-            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/x-matroska' })
+            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType })
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         expect(result.current?.isLoading).toBe(false);
@@ -134,15 +148,33 @@ describe('useVideoStreaming', () => {
     });
 
     it.each([
-        ['video/webm', 0x1a],
-        ['video/x-matroska', 0],
-    ])('keeps native playback for a mismatched %s header', async (mimeType, first) => {
-        const drive = createFakeDrive(Uint8Array.of(first, 0x45, 0xdf, 0xa3));
+        ['video/webm', isoBox('ftyp')],
+        ['video/x-matroska', Uint8Array.of(0)],
+        ['video/mp4', ebml],
+        ['video/mp4', isoBox('wide')],
+        ['video/quicktime', isoBox('ft')],
+        ['video/x-msvideo', isoBox('ftyp')],
+    ] as const)('keeps native playback for a mismatched %s header', async (mimeType, header) => {
+        const drive = createFakeDrive(header);
         const { result } = renderHook(() =>
             useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType })
         );
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
         expect(result.current?.mountPlayer).toBeUndefined();
+    });
+
+    it('returns to native MSE when the sandbox rejects a fragmented MP4', async () => {
+        vi.mocked(isFragmentedMp4).mockReturnValue(true);
+        vi.mocked(startMseStream).mockReturnValue({ url: 'blob:fallback', dispose: vi.fn(), onSeek: vi.fn() });
+        const drive = createFakeDrive(isoBox('ftyp'));
+        const { result } = renderHook(() =>
+            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/mp4' })
+        );
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        result.current?.mountPlayer?.(document.createElement('div'));
+        act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]());
+        await waitForUrl(() => result.current?.url, 'blob:fallback');
+        expect(mockedInitDownloadSW).not.toHaveBeenCalled();
     });
 
     it('falls back to the service worker after sandbox failure', async () => {
