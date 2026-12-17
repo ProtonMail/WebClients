@@ -15,6 +15,7 @@ import { APPS, EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
+import SaveToDriveFailedNotification from '../../components/notifications/SaveToDriveFailedNotification';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { PreparedDriveFile } from '../../helpers/attachment/prepareForDrive';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
@@ -40,7 +41,7 @@ vi.mock('@proton/shared/lib/helpers/sentry', async () => ({
     traceInitiativeError: vi.fn(),
 }));
 
-const failedTitle = "Couldn't save to Proton Drive";
+const failedTitle = "Couldn't save “invoice.pdf” to Proton Drive";
 const generalSentence = 'We hit a snag while encrypting your file.';
 
 const drive = { uid: 'drive' } as unknown as ProtonDriveClient;
@@ -127,14 +128,19 @@ describe('useSaveAttachmentToDrive', () => {
         onSaveToDrive = undefined;
     });
 
-    const renderSavedMessage = () => {
+    const renderLastMessage = () => {
         render(<>{createNotification.mock.lastCall![0].text}</>);
     };
 
     const failedNotifications = () => {
         return createNotification.mock.calls
             .map(([options]) => options as CreateNotificationOptions)
-            .filter((options) => options.type === 'error' && isValidElement(options.text));
+            .filter(
+                (options) =>
+                    options.type === 'error' &&
+                    isValidElement(options.text) &&
+                    options.text.type === SaveToDriveFailedNotification
+            );
     };
 
     // Renders the error message as the notification container does, with its close handler
@@ -188,7 +194,7 @@ describe('useSaveAttachmentToDrive', () => {
         await setup();
 
         await onSaveToDrive!(attachment);
-        renderSavedMessage();
+        renderLastMessage();
 
         screen.getByText('“invoice (1).pdf” saved securely to Proton Drive');
     });
@@ -198,7 +204,7 @@ describe('useSaveAttachmentToDrive', () => {
         await setup();
 
         await onSaveToDrive!(attachment);
-        renderSavedMessage();
+        renderLastMessage();
         fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
 
         expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
@@ -224,11 +230,71 @@ describe('useSaveAttachmentToDrive', () => {
 
         expect(saveToDrive).not.toHaveBeenCalled();
         expect(createNotification).toHaveBeenCalledTimes(1);
-        expect(createNotification).toHaveBeenCalledWith({
-            text: "This attachment can't be saved to Proton Drive.",
-            type: 'error',
-        });
+        expect(createNotification).toHaveBeenCalledWith({ text: expect.anything(), type: 'error' });
+        renderLastMessage();
+        expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
         expect(traceInitiativeError).not.toHaveBeenCalled();
+    });
+
+    describe('the error messages name the attachment', () => {
+        const longName = 'quarterly-report-final-version-for-the-board.pdf';
+
+        it("a long name is cut in the middle in the couldn't-save message", async () => {
+            failUpload();
+            await setup();
+
+            await onSaveToDrive!({ ...attachment, Name: longName });
+            renderFailedNotification();
+
+            expect(screen.getByText("Couldn't save “quarterly-rep…he-board.pdf” to Proton Drive")).toBeInTheDocument();
+        });
+
+        it("a long name is cut in the middle in the can't-be-saved message", async () => {
+            await setup({ prepared: { status: 'cannotSave' } });
+
+            await onSaveToDrive!({ ...attachment, Name: longName });
+            renderLastMessage();
+
+            expect(
+                screen.getByText("“quarterly-rep…he-board.pdf” can't be saved to Proton Drive.")
+            ).toBeInTheDocument();
+        });
+
+        it.each([
+            [
+                "couldn't save",
+                () => {
+                    failUpload();
+                    return setup();
+                },
+                "Couldn't save to Proton Drive",
+            ],
+            [
+                "can't be saved",
+                () => {
+                    return setup({ prepared: { status: 'cannotSave' } });
+                },
+                "This attachment can't be saved to Proton Drive.",
+            ],
+        ])('an attachment with no name keeps the %s wording without a name', async (_, prepare, text) => {
+            await prepare();
+
+            await onSaveToDrive!({ ...attachment, Name: undefined });
+            renderLastMessage();
+
+            expect(screen.getByText(text)).toBeInTheDocument();
+        });
+
+        it('a name holding HTML shows as text', async () => {
+            await setup({ prepared: { status: 'cannotSave' } });
+
+            await onSaveToDrive!({ ...attachment, Name: '<b>x</b>.pdf' });
+
+            // A string would be rendered as HTML by the notification container
+            expect(isValidElement(createNotification.mock.lastCall![0].text)).toBe(true);
+            renderLastMessage();
+            expect(screen.getByText("“<b>x</b>.pdf” can't be saved to Proton Drive.")).toBeInTheDocument();
+        });
     });
 
     it('saves an attachment with an invalid signature only after Save', async () => {
@@ -545,7 +611,7 @@ describe('useSaveAttachmentToDrive', () => {
         await saving;
 
         expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
-        renderSavedMessage();
+        renderLastMessage();
         screen.getByText('“invoice.pdf” saved securely to Proton Drive');
     });
 

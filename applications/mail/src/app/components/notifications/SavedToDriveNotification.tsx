@@ -3,10 +3,8 @@ import { c } from 'ttag';
 import type { CustomNotificationProps } from '@proton/app-context/notifications/interfaces';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
 import { DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
-import { truncateMore } from '@proton/shared/lib/helpers/string';
 
-/** Longest name shown in full, ellipsis included: typically keeps the message within two lines at desktop width. */
-const FILE_NAME_MAX_LENGTH = 26;
+import { getShownFileName } from './saveToDriveFileName';
 
 interface Props extends CustomNotificationProps {
     /** The name the file was saved under in Drive. */
@@ -15,8 +13,7 @@ interface Props extends CustomNotificationProps {
 }
 
 const SavedToDriveNotification = ({ fileName, onOpenInDrive, onClose }: Props) => {
-    // Cut in the middle, so the start and the extension both stay visible
-    const shownFileName = truncateMore({ string: fileName.trim(), charsToDisplay: FILE_NAME_MAX_LENGTH });
+    const shownFileName = getShownFileName(fileName);
 
     return (
         <>

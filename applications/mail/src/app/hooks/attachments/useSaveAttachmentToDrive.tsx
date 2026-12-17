@@ -17,6 +17,7 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';
 import SaveToDriveFailedNotification from '../../components/notifications/SaveToDriveFailedNotification';
 import SavedToDriveNotification from '../../components/notifications/SavedToDriveNotification';
+import { getShownFileName } from '../../components/notifications/saveToDriveFileName';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
 import type { SaveToDriveFailure } from '../../helpers/attachment/saveToDriveFailure';
@@ -85,10 +86,12 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
     }, [dispatch]);
 
     /** Shows the attachment's error message, whose Try again runs `retry`, and keeps the attachment failed. */
-    const showCouldntSave = (attachmentID: string, retry: () => Promise<void>, explanation?: string) => {
+    const showCouldntSave = (attachment: Attachment, retry: () => Promise<void>, explanation?: string) => {
+        const attachmentID = attachment.ID || '';
         const notificationID = createNotification({
             text: (
                 <SaveToDriveFailedNotification
+                    fileName={attachment.Name}
                     sentence={explanation || c('Error').t`We hit a snag while encrypting your file.`}
                     onRetry={() => {
                         void retry();
@@ -101,7 +104,8 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
     };
 
     /** The one place that decides what the person sees, and what's reported, for each kind of failure. */
-    const fail = (attachmentID: string, error: unknown, retry: () => Promise<void>) => {
+    const fail = (attachment: Attachment, error: unknown, retry: () => Promise<void>) => {
+        const attachmentID = attachment.ID || '';
         const failure = getSaveToDriveFailure(error);
         if (getShouldReportSaveToDriveFailure(failure)) {
             reportFailure(failure.kind, getSaveToDriveFailureCause(error));
@@ -112,21 +116,30 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
                 dispatch(attachmentDriveSavesActions.clear(attachmentID));
                 showDriveFullError();
                 return;
-            case 'cannotDecrypt':
+            case 'cannotDecrypt': {
                 dispatch(attachmentDriveSavesActions.clear(attachmentID));
+                const shownFileName = getShownFileName(attachment.Name);
+                // An element, not a string: the container renders string text as HTML, and the name is the sender's
                 createNotification({
-                    text: c('Error').t`This attachment can't be saved to ${DRIVE_APP_NAME}.`,
+                    text: (
+                        <span>
+                            {shownFileName
+                                ? c('Error').t`“${shownFileName}” can't be saved to ${DRIVE_APP_NAME}.`
+                                : c('Error').t`This attachment can't be saved to ${DRIVE_APP_NAME}.`}
+                        </span>
+                    ),
                     type: 'error',
                 });
                 return;
+            }
             case 'mailRequestFailed':
-                showCouldntSave(attachmentID, retry, failure.serverMessage || getMailRequestFailureSentence());
+                showCouldntSave(attachment, retry, failure.serverMessage || getMailRequestFailureSentence());
                 return;
             case 'driveFailed':
-                showCouldntSave(attachmentID, retry, failure.driveMessage);
+                showCouldntSave(attachment, retry, failure.driveMessage);
                 return;
             case 'unexpected':
-                showCouldntSave(attachmentID, retry);
+                showCouldntSave(attachment, retry);
                 return;
             default: {
                 const unhandled: never = failure;
@@ -233,7 +246,7 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
             }
             await upload(client, prepared.file, attachmentID);
         } catch (error) {
-            fail(attachmentID, error, retry);
+            fail(attachment, error, retry);
         }
     };
 
