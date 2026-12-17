@@ -5736,6 +5736,12 @@
       ],
       "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
         "Não foi possível obter o anexo a partir do ${ MAIL_APP_NAME }."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Não foi possível salvar no ${ DRIVE_APP_NAME }"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
       ]
     },
     "error": {
@@ -10120,6 +10126,9 @@
       ],
       "Use letters, numbers, and hyphens only.": [
         "Use apenas letras, números e hífens."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ]
     },
     "info": {
@@ -14342,6 +14351,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Sua assinatura atualmente tem um desconto existente. Mudar para esta nova promoção significa que o desconto atual não será mais aplicado."
+      ],
+      "Expiry": [
+        "Expiração"
       ]
     },
     "Payments.Error": {
@@ -16585,6 +16597,9 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "“${ shownFileName }” salvado com segurança em ${ DRIVE_APP_NAME }"
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Arquivo salvado com segurança no ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {

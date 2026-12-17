@@ -2415,6 +2415,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Uw nieuwste e-mails worden eerst geïmporteerd. E-mails die u al heeft geïmporteerd, worden niet opnieuw gekopieerd."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Dubbele items uit eerdere imports worden overgeslagen. U kunt dit ongedaan maken of oudere e-mails importeren in de instellingen van Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4070,6 +4073,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4460,7 +4466,26 @@
         "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld you@yourdomain.com."
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Breng uw oude e-mails over en ontvang nieuwe. Ontgrendelt ${ BYOE_FREE_TRIAL_MONTHS } maand van ${ mailPlusName }, gratis.",
+        "Breng uw oude e-mails over en ontvang nieuwe. Ontgrendelt ${ BYOE_FREE_TRIAL_MONTHS } maanden van ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google kan u hier niet profileren"
+      ],
+      "No ads, no trackers": [
+        "Geen advertenties, geen trackers"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ontvang nieuwe Gmail-berichten in ${ MAIL_APP_NAME }. Uw oude e-mails blijven in Gmail."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Upgrade naar ${ LUMO_SHORT_APP_NAME } om de schrijfassistent en meer te gebruiken."
+      ],
+      "Your emails come with you": [
+        "Uw e-mails gaan met u mee"
       ]
     },
     "description": {
@@ -5717,6 +5742,21 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Gebruik kleine letters, cijfers en koppeltekens."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Opslaan in ${ DRIVE_APP_NAME } is mislukt"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Er is iets misgegaan. Laad de pagina opnieuw en probeer het opnieuw."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Deze bijlage kan niet worden opgeslagen in ${ DRIVE_APP_NAME }."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "We konden de bijlage niet ophalen uit ${ MAIL_APP_NAME }."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Er is iets misgegaan bij het versleutelen van uw bestand."
       ]
     },
     "error": {
@@ -10115,7 +10155,7 @@
         "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
-        "Uw e-mailadressen eindigen op @yoursubdomain.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your team's email addresses will end in:": [
         "De e-mailadressen van uw team eindigen op:"
@@ -11506,6 +11546,21 @@
       ],
       "Subdomain name": [
         "Subdomeinnaam"
+      ],
+      "Connect and import": [
+        "Verbinden en importeren"
+      ],
+      "Connect only": [
+        "Alleen verbinden"
+      ],
+      "Free trial": [
+        "Gratis proefperiode"
+      ],
+      "Limited-time offer": [
+        "Tijdelijke aanbieding"
+      ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14320,6 +14375,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Uw abonnement heeft momenteel een bestaande korting. Overstappen naar deze nieuwe promotie betekent dat de bestaande korting niet langer wordt toegepast."
+      ],
+      "Expiry": [
+        "Vervaldatum"
       ]
     },
     "Payments.Error": {
@@ -14688,7 +14746,7 @@
         "Postcode"
       ],
       "your-organization": [
-        "uw organisatie"
+        "uw-organisatie"
       ],
       "yourdomain.com": [
         "uwdomein.com"
@@ -16560,6 +16618,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "U heeft uw abonnement succesvol geannuleerd."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Bestand veilig opgeslagen in ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }” veilig opgeslagen in ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17919,7 +17983,7 @@
         "Hebt u al een domeinnaam?"
       ],
       "Set up your email domain": [
-        "Stel je e-maildomein in"
+        "Stel uw e-maildomein in"
       ],
       "Your subdomain is ready": [
         "Uw subdomein is klaar"

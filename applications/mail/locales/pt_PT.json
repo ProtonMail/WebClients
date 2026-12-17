@@ -1820,6 +1820,12 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4444,6 +4450,12 @@
       ],
       "Your emails come with you": [
         "As suas mensagens vêm consigo"
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Mova as mensagens para a categoria correta para melhorar a categorização."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Para utilizar o assistente de escrita e muito mais, atualize para o ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "description": {
@@ -5604,6 +5616,9 @@
       ],
       "We hit a snag while encrypting your file.": [
         "Nós encontrámos um obstáculo ao encriptar o seu ficheiro."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
       ]
     },
     "error": {
@@ -6450,6 +6465,9 @@
       ],
       "Username": [
         "Nome de utilizador"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ajude a moldar o ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -9895,6 +9913,9 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Está a alguns cliques de ter uma caixa de entrada organizada"
+      ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
       ]
     },
     "info": {
@@ -11261,6 +11282,9 @@
       ],
       "Domain name": [
         "Nome do domínio"
+      ],
+      "Subdomain name": [
+        "Nome do subdomínio"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12729,6 +12753,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidade ilimitada e mais armazenamento para até 2 pessoas."
+      ],
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
       ]
     },
     "new_plans: label": {
@@ -13452,6 +13479,9 @@
       ],
       "YouTube, a podcast or a creator": [
         "YouTube, um Podcast ou um criador"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Como planeia utilizar o ${ MAIL_APP_NAME }?"
       ]
     },
     "Onboarding Proton": {
@@ -16249,6 +16279,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "A sua subscrição foi cancelada."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Ficheiro guardado com segurança no ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17591,6 +17624,21 @@
       ],
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
+      ],
+      "Make Categories work better for you": [
+        "Faça com que \"Categorias\" funcione melhor para si"
+      ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
       ]
     },
     "Title header for keys table": {
@@ -18347,6 +18395,11 @@
       ],
       "Passcode:": [
         "Código de acesso:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }

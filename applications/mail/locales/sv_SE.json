@@ -505,7 +505,7 @@
         "Ladda ned ${ attachmentName }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ned ${ DRIVE_APP_NAME } appen"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download all attachments": [
         "Ladda ned alla bilagor"
@@ -4483,6 +4483,9 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "För att använda skrivassistenten och mer, uppgradera till ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "description": {
@@ -7564,7 +7567,7 @@
         "Författare är inte angiven på offentlig länk"
       ],
       "Automatically clear out emails moved to Trash and Spam more than 30 days ago.": [
-        "Rensa automatiskt bort e-post som flyttats till Papperskorgen och Skräppost för mer än 30 dagar sedan."
+        "Rensa automatiskt bort e-post som flyttats till Papperskorg och Skräppost för mer än 30 dagar sedan."
       ],
       "Automatically delete messages that have been in trash and spam for more than 30 days.": [
         "Ta bort meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar automatiskt."
@@ -10235,7 +10238,7 @@
         "Genom att klicka på ”lita på nyckel” kopplas den här publika nyckeln till denna avsändare och e-postmeddelanden från den här adressen kommer automatiskt att verifieras kryptografiskt."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”Lita på nyckel” skapas en ny kontakt och denna publika nyckel kopplas till avsändaren. \nE-postmeddelanden från denna adress kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” skapas en ny kontakt och denna publika nyckel kopplas till denna avsändare. E-postmeddelanden från denna adress kommer automatiskt att verifieras kryptografiskt."
       ],
       "Do you want to trust the primary public key with the following fingerprint?": [
         "Vill du lita på den primära offentliga nyckeln med följande fingeravtryck?",
@@ -14378,6 +14381,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Din prenumeration har för närvarande en befintlig rabatt. Att flytta till denna nya kampanj innebär att den befintliga rabatten inte längre kommer att tillämpas."
+      ],
+      "Expiry": [
+        "Upphörande"
       ]
     },
     "Payments.Error": {
@@ -17153,7 +17159,7 @@
         "Nedgradera konto"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ned ${ DRIVE_APP_NAME } appar"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download the app": [
         "Ladda ned appen"
