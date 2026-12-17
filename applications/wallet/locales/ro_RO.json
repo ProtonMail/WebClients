@@ -100,6 +100,9 @@
       "Connect to video conferencing": [
         "Conectați-vă la conferințe video"
       ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
       "Continue": [
         "Continuare"
       ],
@@ -120,6 +123,9 @@
       ],
       "Create folder": [
         "Creare folder"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
       ],
       "Decrease": [
         "Reducere"
@@ -367,6 +373,9 @@
       "Sign out of all accounts": [
         "Deconectare din toate conturile"
       ],
+      "Skip": [
+        "Omitere"
+      ],
       "Skip to main content": [
         "Salt la conținutul principal"
       ],
@@ -420,6 +429,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilizați ${ VPN_SHORT_APP_NAME } pentru confidențialitatea datelor"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Folosire alt card"
@@ -595,6 +607,11 @@
       ],
       "Value": [
         "Valoare"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2211,6 +2228,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Conectați-vă CRM-ul, site-ul web, imprimantele și altele."
       ],
@@ -2261,6 +2281,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ne pare rău să vă vedem plecând. Dacă aveți un moment, am aprecia foarte mult să aflăm de ce doriți să anulați. Feedback-ul dvs. ne ajută să facem ${ BRAND_NAME } mai bun pentru toată lumea."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ]
     },
     "Discover": {
@@ -2375,6 +2398,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Numele de utilizator este ${ user.Name }. Pentru a crea adresa ${ emailAddress }, accesați Setări > Identitate și adrese > Domeniu scurt (pm.me)"
       ],
@@ -2516,6 +2542,9 @@
       "Tab closed": [
         "Filă închisă."
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
+      ],
       "The amount due has changed. Please try again.": [
         "Suma datorată s-a schimbat. Mai încercați."
       ],
@@ -2548,6 +2577,9 @@
       ],
       "Unknown payment token status": [
         "Stare necunoscută cod plată generat."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
       ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
@@ -2840,6 +2872,9 @@
       ],
       "${ storage } storage": [
         "Stocare ${ storage }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — **aliasuri de tip „hide-my-email”** nelimitate și **alerte de pe internetul ascuns** în cazul în care datele vă sunt vreodată divulgate."
@@ -3142,6 +3177,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "Începeți să o partajați contactelor personale și folosiți-l pentru serviciile online."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Faceți o depunere folosind adresa următoare sau scanați codul QR. Depunerea va apărea în cont după confirmare."
       ],
@@ -3167,6 +3205,9 @@
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Aceasta este acum ${ defaultEmailAddress } pentru trimiterea de mesaje noi."
+      ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
       ],
       "This will sign you out of all accounts currently logged in.": [
         "Aceasta vă va deconectat din toate conturile conectate acum."
@@ -3194,6 +3235,9 @@
       ],
       "UnionPay logo": [
         "Logo UnionPay"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
       ],
       "Users": [
         "Utilizatori"
@@ -3255,6 +3299,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Utilizați mai mult spațiu de stocare decât este inclus într-un plan ${ downgradedPlanName }. Ștergeți din date pentru a putea retrograda contul."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Puteți modifica asta oricând în ${ settingsLink }."
       ],
@@ -3286,6 +3333,9 @@
       "You may be redirected to your bank’s website.": [
         "Probabil va trebui să accesați pagina web a băncii."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Veți pierde accesul la funcțiile planului ${ planTitle } la această dată."
       ],
@@ -3305,6 +3355,9 @@
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "Finalizarea plății s-a deschis într-o filă nouă. Finalizați plata acolo și reveniți la această pagină când ați terminat."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
       ],
       "Your email will only be used for this one-time verification.": [
         "Adresa va fi folosită doar pentru această verificare unică."
@@ -3328,6 +3381,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Veți pierde accesul și la funcțiile ${ boldPlanTitle }:"
@@ -3480,6 +3536,9 @@
       "Delete recovery-related information.": [
         "Ștergere informații privind recuperarea."
       ],
+      "Domain name": [
+        "Nume domeniu"
+      ],
       "Email address": [
         "Adresă e-mail"
       ],
@@ -3581,6 +3640,9 @@
       ],
       "Street address": [
         "Strada"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ],
       "Subscription options": [
         "Opțiuni abonament"
@@ -3749,7 +3811,7 @@
       "API access, with ${ credits } credit a month": [
         "Acces la API, cu ${ credits } credit pe lună",
         "Acces la API, cu ${ credits } credite pe lună",
-        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+        "Acces la API, cu ${ credits } de credite pe lună"
       ],
       "API access, with ${ credits } credit a month per user": [
         "Acces la API, cu ${ credits } credit pe lună per utilizator",
@@ -3960,12 +4022,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent de scriere ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces extins"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces limitat"
       ],
       "${ n } calendar": [
         "${ n } calendar",
@@ -4953,6 +5009,9 @@
       "Edit billing address": [
         "Editați adresa de facturare"
       ],
+      "Expiry": [
+        "Expirare"
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -5297,6 +5356,12 @@
       ],
       "Your organization name": [
         "Numele organizației"
+      ],
+      "your-organization": [
+        "organizația-proprie"
+      ],
+      "yourdomain.com": [
+        "domeniuldvs.com"
       ],
       "ZIP code": [
         "Cod poștal"
@@ -5889,6 +5954,9 @@
       "Collaborate on documents": [
         "Colaborați la documente"
       ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
       "Connect apps and devices": [
         "Conectați aplicații și dispozitive"
       ],
@@ -5904,8 +5972,14 @@
       "Coupon": [
         "Cupon"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
+      ],
       "Currency": [
         "Monedă"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
       ],
       "Downgrade account": [
         "Retrogradare cont"
@@ -5991,6 +6065,9 @@
       "Set up email forwarding": [
         "Setare transferare mesaje"
       ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
+      ],
       "Set up your organization": [
         "Setați organizația"
       ],
@@ -6053,6 +6130,9 @@
       ],
       "Your shorter address is now ready": [
         "Adresa scurtă este pregătită acum"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ]
     },
     "Today icon tooltip in mini calendar": {
