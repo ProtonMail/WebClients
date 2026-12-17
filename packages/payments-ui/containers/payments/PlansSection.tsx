@@ -186,7 +186,7 @@ const PlansSectionInner = ({ app }: Props) => {
         const newPlanName = Object.keys(newPlanIDs)[0];
         const isNewPlanCorrect = isValidPlanName(newPlanName);
         if (isElectronApp && !hasInboxDesktopInAppPayments && newPlanName && isNewPlanCorrect) {
-            upgradeButtonClick(newCycle, newPlanName);
+            upgradeButtonClick(newCycle, newPlanName, app);
             return;
         }
 

@@ -1,7 +1,13 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { APP_UPSELL_REF_PATH, MAIL_APP_NAME, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
+import {
+    APPS,
+    APP_UPSELL_REF_PATH,
+    MAIL_APP_NAME,
+    MAIL_UPSELL_PATHS,
+    UPSELL_COMPONENT,
+} from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import protonDesktop from '@proton/styles/assets/img/illustrations/proton-desktop.svg';
 
@@ -58,7 +64,7 @@ export const InboxDesktopFreeTrialOnboardingModal = ({ ...modalState }: ModalPro
                     color="norm"
                     shape="underline"
                     className="m-0 p-0 text-semibold"
-                    onClick={() => freeTrialUpgradeClick(upsellRef)}
+                    onClick={() => freeTrialUpgradeClick(upsellRef, APPS.PROTONMAIL)}
                 >{c('Free trial desktop').t`Upgrade now`}</Button>
             </ModalTwoFooter>
         </ModalTwo>

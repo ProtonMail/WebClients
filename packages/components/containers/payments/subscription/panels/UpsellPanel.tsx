@@ -11,6 +11,7 @@ import { IcChevronUp } from '@proton/icons/icons/IcChevronUp';
 import { IcStar } from '@proton/icons/icons/IcStar';
 import type { UpsellFeature } from '@proton/payments-hooks/features/interface';
 import { CYCLE, type PLANS } from '@proton/payments/core/constants';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import clsx from '@proton/utils/clsx';
 
@@ -26,6 +27,7 @@ import Panel from './Panel';
 import './UpsellPanel.scss';
 
 export interface UpsellPanelProps {
+    app?: APP_NAMES;
     title: string;
     plan?: PLANS;
     children?: ReactNode;
@@ -49,6 +51,7 @@ const getButtonColorAndShape: GetButtonColorAndShape = ({ color, shape, isRecomm
 };
 
 const UpsellPanel = ({
+    app,
     title,
     plan,
     featuresIntro,
@@ -129,7 +132,7 @@ const UpsellPanel = ({
                     const handleOnClick = () => {
                         // Open the link in browser on Electron unless it is supported
                         if (isElectronApp && !hasInboxDesktopInAppPayments) {
-                            upgradeButtonClick(CYCLE.YEARLY, plan);
+                            upgradeButtonClick(CYCLE.YEARLY, plan, app);
                         } else {
                             cta.action();
                         }

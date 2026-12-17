@@ -49,6 +49,7 @@ const UpsellPanelsV2 = ({ upsells, subscription }: Props) => {
 
                 return (
                     <UpsellPanelV2
+                        app={upsell.app}
                         key={`upsell-${upsell.plan}-${upsell.customCycle}`}
                         title={upsell.title}
                         features={upsell.features}

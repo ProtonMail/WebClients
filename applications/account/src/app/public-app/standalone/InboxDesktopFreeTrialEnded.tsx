@@ -91,7 +91,7 @@ const InboxDesktopFreeTrialEnded = () => {
                         <Button
                             color="norm"
                             className="mb-2"
-                            onClick={() => freeTrialUpgradeClick(upsellRef)}
+                            onClick={() => freeTrialUpgradeClick(upsellRef, APPS.PROTONMAIL)}
                             fullWidth
                         >{c('Free trial desktop').t`Keep using the desktop app`}</Button>
                         <Button onClick={backToLogin} shape="outline" fullWidth>{c('Action')

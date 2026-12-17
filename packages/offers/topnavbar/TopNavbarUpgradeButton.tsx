@@ -75,7 +75,7 @@ const TopNavbarUpgradeButton = ({ app }: Props) => {
                     onClick={() => {
                         if (isElectronApp && !hasInboxDesktopInAppPayments) {
                             if (upsellRef) {
-                                freeTrialUpgradeClick(upsellRef);
+                                freeTrialUpgradeClick(upsellRef, app ?? APP_NAME);
                             } else {
                                 redirectToAccountApp();
                             }
