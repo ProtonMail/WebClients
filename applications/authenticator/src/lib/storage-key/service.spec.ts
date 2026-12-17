@@ -10,6 +10,7 @@ const createMockAdapter = (type: StorageKeySource): Mocked<StorageKeyAdapter> =>
     type,
     read: vi.fn(),
     generate: vi.fn(),
+    remove: vi.fn(),
 });
 
 const keyringAdapter = createMockAdapter(StorageKeySource.KEYRING);
@@ -314,6 +315,61 @@ describe('StorageKeyService', () => {
             await expect(() =>
                 service.generate({ source: 'unsupported' as unknown as StorageKeySource, confirm })
             ).rejects.toThrow('Unsupported storage key adapter');
+        });
+    });
+
+    describe('StorageKeyService::previous key removal', () => {
+        const turnOnPasswordLock = (service: ReturnType<typeof createStorageKeyService>) =>
+            service.generate({ source: StorageKeySource.PASSWORD, confirm });
+
+        test('should remove the previous keyring key once the password key is saved', async () => {
+            const service = createStorageKeyService(config);
+            const keyringKeyRef = createStorageKeyRef();
+            await service.init({ keyRef: keyringKeyRef, confirm });
+
+            await turnOnPasswordLock(service);
+
+            expect(keyringAdapter.remove).toHaveBeenCalledWith(keyringKeyRef);
+            expect(service.source).toBe(StorageKeySource.PASSWORD);
+        });
+
+        test('should remove the keyring key generated during the same session', async () => {
+            const service = createStorageKeyService(config);
+            await service.generate({ source: StorageKeySource.KEYRING, confirm });
+            const keyringKeyRef = config.onStorageKey.mock.calls[0][0];
+
+            await turnOnPasswordLock(service);
+
+            expect(keyringAdapter.remove).toHaveBeenCalledWith(keyringKeyRef);
+        });
+
+        test('should keep the previous keyring key when saving the new key fails', async () => {
+            const service = createStorageKeyService(config);
+            await service.init({ keyRef: createStorageKeyRef(), confirm });
+            config.onStorageKey.mockRejectedValueOnce(new Error('Re-encryption failed'));
+
+            await expect(turnOnPasswordLock(service)).rejects.toThrow('Storage key generation failure');
+
+            expect(keyringAdapter.remove).not.toHaveBeenCalled();
+            expect(service.source).toBe(StorageKeySource.KEYRING);
+        });
+
+        test('should remove nothing from the keyring when turning off the password lock', async () => {
+            const service = createStorageKeyService(config);
+            const passwordKeyRef = createStorageKeyRef({ source: StorageKeySource.PASSWORD });
+            await service.init({ keyRef: passwordKeyRef, confirm });
+
+            await service.generate({ source: StorageKeySource.KEYRING, confirm });
+
+            expect(keyringAdapter.remove).not.toHaveBeenCalled();
+            expect(passwordAdapter.remove).toHaveBeenCalledWith(passwordKeyRef);
+        });
+
+        test('should remove nothing on first key generation', async () => {
+            const service = createStorageKeyService(config);
+            await service.generate({ source: StorageKeySource.KEYRING, confirm });
+
+            expect(keyringAdapter.remove).not.toHaveBeenCalled();
         });
     });
 

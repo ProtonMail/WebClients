@@ -19,6 +19,9 @@ export const createFallbackAdapter = () => {
             logger.info('[adapter::fallback] generating fallback key');
             return { ok: true, key: generateKey() };
         },
+
+        /** The key lives in the IDB key reference, which is replaced on rotation */
+        remove: async () => {},
     };
 
     return adapter;

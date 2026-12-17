@@ -10,6 +10,7 @@ vi.mock('../tauri/commands', () => ({
     commands: {
         getStorageKey: vi.fn(),
         generateStorageKey: vi.fn(),
+        removeStorageKey: vi.fn(),
     },
 }));
 
@@ -31,6 +32,7 @@ describe('KeyringAdapter', () => {
         adapter = createKeyringAdapter();
         commands.getStorageKey.mockResolvedValue({ status: 'ok', data: 'base64-encoded-key' });
         commands.generateStorageKey.mockResolvedValue({ status: 'ok', data: 'base64-encoded-key' });
+        commands.removeStorageKey.mockResolvedValue({ status: 'ok', data: null });
     });
 
     describe('legacy compatibility', () => {
@@ -51,6 +53,29 @@ describe('KeyringAdapter', () => {
             await adapter.generate(adapterKeyId);
 
             expect(commands.generateStorageKey).toHaveBeenCalledWith(adapterKeyId);
+        });
+    });
+
+    describe('remove', () => {
+        test('should remove the keyring entry of `adapterKeyId`', async () => {
+            await adapter.remove(createKeyRef({ adapterKeyId: 'adapter::keyring::old-id' }));
+            expect(commands.removeStorageKey).toHaveBeenCalledWith('adapter::keyring::old-id');
+        });
+
+        test('should remove the legacy keyring entry of `ref.id` when `adapterKeyId` is missing', async () => {
+            await adapter.remove(createKeyRef({ adapterKeyId: undefined }));
+            expect(commands.removeStorageKey).toHaveBeenCalledWith(STORAGE_KEY_IDB_ID);
+        });
+
+        test('should not throw when the keyring entry cannot be removed', async () => {
+            commands.removeStorageKey.mockResolvedValueOnce({
+                status: 'error',
+                error: { type: 'NoEntry', message: '' },
+            });
+            await expect(adapter.remove(createKeyRef())).resolves.toBeUndefined();
+
+            commands.removeStorageKey.mockRejectedValueOnce(new Error('IPC failure'));
+            await expect(adapter.remove(createKeyRef())).resolves.toBeUndefined();
         });
     });
 });

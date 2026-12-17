@@ -18,6 +18,7 @@ export const createPasswordAdapter = (): StorageKeyAdapter => {
          * from the user's `offlineKD` when app is unlocked */
         read: storageKeyResultFromPasswordHash,
         generate: storageKeyResultFromPasswordHash,
+        remove: async () => {},
     };
 
     return adapter;

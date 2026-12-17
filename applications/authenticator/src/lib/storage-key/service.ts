@@ -29,7 +29,7 @@ export type StorageKeyConfig = {
     adapters: Record<StorageKeySource, StorageKeyAdapter>;
 };
 
-export type StorageKeyState = { storageKey?: CryptoKey; source?: StorageKeySource };
+export type StorageKeyState = { storageKey?: CryptoKey; source?: StorageKeySource; keyRef?: StorageKeyRef };
 export type StorageKeyInitOptions = WithOnRetry<{ keyRef?: StorageKeyRef; default?: StorageKeySource }>;
 export type StorageKeyGenerateOptions = WithOnRetry<{ source?: StorageKeySource }>;
 
@@ -57,6 +57,7 @@ export const createStorageKeyService = (config: StorageKeyConfig) => {
     const setState = (next: StorageKeyState) => {
         state.storageKey = next?.storageKey;
         state.source = next?.source;
+        state.keyRef = next?.keyRef;
         pubsub.publish({ type: 'storage_key', source: state.source });
     };
 
@@ -109,7 +110,7 @@ export const createStorageKeyService = (config: StorageKeyConfig) => {
 
             const storageKey = await deriveStorageKey(result.key, keyRef.salt);
             logger.info(`[adapter::${StorageKeySource[source].toLowerCase()}] adapter key resolved`);
-            setState({ storageKey, source });
+            setState({ storageKey, source, keyRef });
         },
 
         read: () => {
@@ -160,7 +161,7 @@ export const createStorageKeyService = (config: StorageKeyConfig) => {
 
                 const current = { ...state };
                 const rotated = current.storageKey !== undefined;
-                const onSaved = () => setState({ storageKey, source });
+                const onSaved = () => setState({ storageKey, source, keyRef: storageKeyRef });
 
                 await config.onStorageKey(storageKeyRef, { rotated, onSaved }).catch((err) => {
                     /** Rollback to previous state if `onStorageKey` throws.
@@ -173,6 +174,10 @@ export const createStorageKeyService = (config: StorageKeyConfig) => {
                 /** Sanity check in-case `onSaved` wasn't called during the
                  * `StorageKeyConfig::onStorageKey` callback. */
                 if (state.storageKey !== storageKey) onSaved();
+
+                /** The data is now encrypted with the new key: delete the
+                 * previous adapter secret so it cannot decrypt old copies */
+                if (current.keyRef) await getAdapter(current.keyRef.source).remove(current.keyRef);
 
                 logger.info(`[adapter::${adapterId}] key generated`);
             } catch (err) {
