@@ -14,7 +14,7 @@ export enum CALENDAR_STATUS_TYPE {
     NOT_SYNCED = 4,
 }
 
-/** Must stay a subset of the `BadgeType` of `@proton/components` `Badge`. */
+/** Must stay a subset of `BadgeType` from `@proton/atoms/Badge/Badge`. */
 type CalendarBadgeType = 'primary' | 'success' | 'light' | 'warning';
 
 export interface CalendarStatusBadge {

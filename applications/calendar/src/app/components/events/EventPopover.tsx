@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import {
     getIsCalendarDisabled,
@@ -16,7 +17,6 @@ import { useCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
 import { naiveGetIsDecryptionError } from '@proton/calendar/helper';
 import { getTimezonedFrequencyString } from '@proton/calendar/recurrence/getFrequencyString';
-import { Badge } from '@proton/components/components/badge/Badge';
 import CalendarEventDateHeader from '@proton/components/components/calendarEventDateHeader/CalendarEventDateHeader';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';

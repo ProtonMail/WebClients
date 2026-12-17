@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
-import { Badge } from '@proton/components/components/badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';

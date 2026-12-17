@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { ThemeColor } from '@proton/colors/types';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 
 import { Sidebar } from '.';
-import { Badge } from '../../badge/Badge';
 import { SidebarNotificationIndicator } from '../SidebarNotificationIndicator';
 import type { SidebarNode, SidebarTree } from './interface';
 import { getActiveBranches } from './traverse';

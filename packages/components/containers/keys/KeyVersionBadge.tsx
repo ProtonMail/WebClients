@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { Badge } from '../../components/badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 
 interface Props {
     version: number;

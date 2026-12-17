@@ -5,6 +5,7 @@ import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks'
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import { getCancellableSubscriptions } from '@proton/payments/core/subscription/cancellable-subscriptions';
 import { getSubscriptionPlanTitle, isManagedExternally } from '@proton/payments/core/subscription/helpers';
@@ -13,7 +14,6 @@ import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials'
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { BRAND_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 
-import { Badge } from '../../../../components/badge/Badge';
 import DropdownMenu from '../../../../components/dropdown/DropdownMenu';
 import DropdownMenuButton from '../../../../components/dropdown/DropdownMenuButton';
 import SimpleDropdown from '../../../../components/dropdown/SimpleDropdown';

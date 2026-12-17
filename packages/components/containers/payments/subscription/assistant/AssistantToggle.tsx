@@ -5,6 +5,7 @@ import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
@@ -16,7 +17,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { Badge } from '../../../../components/badge/Badge';
 import { getIsB2CUserAbleToRunScribe } from '../../../../components/upsell/modals/ComposerAssistantUpsellModal.helpers';
 import useAssistantFeatureEnabled from '../../../../hooks/assistant/useAssistantFeatureEnabled';
 import useAssistantSubscriptionStatus from '../../../../hooks/assistant/useAssistantSubscriptionStatus';

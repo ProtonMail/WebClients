@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { Badge } from '@proton/components/components/badge/Badge';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
