@@ -2,8 +2,9 @@ import { differenceInDays, format, startOfDay } from 'date-fns';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
+import { APPS, APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
+import { dateLocale } from '@proton/shared/lib/i18n';
 import clsx from '@proton/utils/clsx';
 
 import TopBanner from '../../topBanners/TopBanner';
@@ -21,7 +22,7 @@ const UpgradeButton = () => {
     return (
         <Button
             shape="underline"
-            onClick={() => freeTrialUpgradeClick(upsellRef)}
+            onClick={() => freeTrialUpgradeClick(upsellRef, APPS.PROTONMAIL)}
             className="py-0 align-baseline"
             data-testid="inbox-desktop-upgrade-free-trial-banner-button"
         >{c('Action').t`Upgrade Now`}</Button>
@@ -32,7 +33,7 @@ const getTopBannerMessage = (daysDifference: number, endDate: Date) => {
     const upgradeButton = <UpgradeButton key="upgrade-button" />;
 
     if (daysDifference === FIRST_REMINDER_DAYS) {
-        const formattedEndDate = format(endDate, 'MMMM dd yyyy');
+        const formattedEndDate = format(endDate, 'MMMM dd yyyy', { locale: dateLocale });
         return c('Action').jt`Your desktop app free trial ends on ${formattedEndDate}. ${upgradeButton}`;
     } else if (daysDifference === SECOND_REMINDER_DAYS) {
         return c('Action').jt`Your desktop app free trial ends in 5 days. ${upgradeButton}`;

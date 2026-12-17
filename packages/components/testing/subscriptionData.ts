@@ -23,7 +23,7 @@ import { IcVault } from '@proton/icons/icons/IcVault';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { selfAccessTypeMask } from '@proton/shared/lib/authentication/sessionAccessType';
-import { ORGANIZATION_STATE } from '@proton/shared/lib/constants';
+import { APPS, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import type { PendingInvitation } from '@proton/shared/lib/interfaces/PendingInvitation';
 import type { User } from '@proton/shared/lib/interfaces/User';
@@ -87,6 +87,7 @@ export const mailPlusUpsell = {
 };
 
 export const unlimitedUpsell = {
+    app: APPS.PROTONMAIL,
     plan: PLANS.BUNDLE,
     title: 'Proton Unlimited',
     description: 'All premium features from Proton Mail, Calendar, Drive, VPN, and Pass.',
@@ -157,6 +158,7 @@ export const unlimitedUpsell = {
 };
 
 export const familyUpsell = {
+    app: APPS.PROTONMAIL,
     plan: PLANS.FAMILY,
     title: 'Proton Family',
     description: 'Protect your family’s privacy with all Proton services combined.',

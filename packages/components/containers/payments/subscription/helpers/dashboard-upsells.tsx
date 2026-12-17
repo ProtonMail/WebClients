@@ -142,6 +142,7 @@ interface Price {
 }
 
 export interface Upsell {
+    app: APP_NAMES;
     plan: PLANS;
     planIDs: PlanIDs;
     title: string;
@@ -279,6 +280,7 @@ export const getUpsell = ({
         : getPlanTitleWithAddons({ planIDs, plansMap, cycle, currency, shortPlan });
 
     return {
+        app,
         plan,
         planIDs,
         title,
