@@ -649,6 +649,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Verwijder alle verlopen links (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Vervaldatum verwijderen"
+      ],
       "Remove link": [
         "Link verwijderen"
       ],
@@ -706,6 +709,9 @@
       "Saving": [
         "Bezig met opslaan"
       ],
+      "Scan QR code from the current page": [
+        "QR-code van de huidige pagina scannen"
+      ],
       "Section name": [
         "Sectienaam"
       ],
@@ -727,11 +733,17 @@
       "Set access level": [
         "Stel toegangsniveau in"
       ],
+      "Set expiration": [
+        "Vervaldatum instellen"
+      ],
       "Set expiration time": [
         "Stel vervaltijd in"
       ],
       "Set extra password": [
         "Stel uw extra wachtwoord in"
+      ],
+      "Set up offline access": [
+        "Offline toegang instellen"
       ],
       "Setup 2FA": [
         "2FA Instellen"
@@ -765,6 +777,9 @@
       ],
       "Show more": [
         "Meer weergeven"
+      ],
+      "Show passwords": [
+        "Wachtwoorden tonen"
       ],
       "Sign in in the app instead": [
         "Log in plaats daarvan in de app in"
@@ -1174,6 +1189,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Kon geen gebruikersuitnodigingen voor de \"${ vaultName }\" kluis ophalen"
       ],
+      "Could not scan this page.": [
+        "Deze pagina kon niet worden gescand."
+      ],
       "Could not validate addresses at the moment.": [
         "Het is momenteel niet mogelijk om de adressen te verifiëren."
       ],
@@ -1370,6 +1388,9 @@
       ],
       "Failed to update folder": [
         "Kan de map niet bijwerken"
+      ],
+      "Failed to update members' access expiration.": [
+        "Bijwerken van de vervaldatum van de toegang van leden is mislukt."
       ],
       "Failed to update monitoring settings": [
         "Bijwerken van monitoringinstellingen mislukt"
@@ -1833,6 +1854,9 @@
       "(Empty)": [
         "(Leeg)"
       ],
+      "2FA secret key added.": [
+        "2FA-geheime sleutel toegevoegd."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dagens om premium functies gratis te proberen. Enkel tijdens uw eerste week van ${ BRAND_NAME }."
       ],
@@ -1841,6 +1865,12 @@
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "Een nieuwe versie van ${ PASS_APP_NAME } is beschikbaar. Update het om te genieten van de laatste functies en bugfixes."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Een technisch onderlegde gebruiker kan ze nog steeds van zijn apparaat halen. Wijzig daarom de wachtwoorden wanneer u de toegang verwijdert."
+      ],
+      "Access expires in ${ remaining }": [
+        "Toegang verloopt over ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Toegang succesvol bevestigd"
@@ -2178,6 +2208,9 @@
       "Expires in": [
         "Verloopt over"
       ],
+      "Expires in ${ remaining }": [
+        "Verloopt over ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Verloopt op ${ formattedDate }"
       ],
@@ -2346,6 +2379,9 @@
       "Item successfully unpinned": [
         "Item succesvol losgemaakt"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Behoud de toegang tot uw ${ PASS_SHORT_APP_NAME } data wanneer je offline bent of wanneer ${ BRAND_NAME } servers onbereikbaar zijn."
+      ],
       "Keyboard shortcut can only be used while inside ${ PASS_APP_NAME } desktop app and viewing a login item": [
         "U kunt een sneltoets alleen gebruiken wanneer u zich in de desktop-app van ${ PASS_APP_NAME } bevindt en een inlogitem bekijkt."
       ],
@@ -2390,6 +2426,12 @@
       ],
       "Medium Priority": [
         "Middelmatige prioriteit"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Leden verliezen de toegang op ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Vervaldatum van toegang van leden bijgewerkt"
       ],
       "Monitoring settings successfully updated": [
         "Monitoring instellingen succesvol bijgewerkt"
@@ -2481,6 +2523,9 @@
       "Only aliases are shown": [
         "Alleen aliassen worden getoond"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Geldt alleen voor leden die geen beheerder zijn. Beheerders behouden hun toegang onbeperkt."
+      ],
       "Only cards are shown": [
         "Alleen kaarten worden weergegeven"
       ],
@@ -2525,6 +2570,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Wachtwoordvergrendeling succesvol geregistreerd. Gebruik het om ${ PASS_APP_NAME } te ontgrendelen"
+      ],
+      "Passwords hidden": [
+        "Wachtwoorden verborgen"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Wachtwoorden ouder dan ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week worden automatisch uit de geschiedenis verwijderd.",
@@ -2800,6 +2848,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Gebruik gewoon ${ emailBold } volgende keer dat u een alias nodig hebt: het wordt ${ automaticallyBold } aangemaakt de eerste keer dat het een e-mail ontvangt. Voor een fijnmazigere controle kunt u ook ${ rulesHyperLink } definiëren."
       ],
+      "Some members have an access expiration": [
+        "Voor sommige leden verloopt de toegang"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Als u ${ PASS_APP_NAME } offline wilt starten, is uw ${ BRAND_NAME }-wachtwoord vereist."
       ],
@@ -2912,6 +2963,9 @@
       "This mailbox will use your previous email.": [
         "Deze mailbox zal uw vorige e-mail gebruiken."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Dit geldt alleen voor kijkers; bewerkers en beheerders kunnen wachtwoorden altijd zien."
+      ],
       "This operation is irreversible.": [
         "Deze actie is onomkeerbaar."
       ],
@@ -3005,6 +3059,10 @@
       "Unverified": [
         "Niet geverifieerd"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ updated } van ${ payload.targetCount } lid bijgewerkt",
+        "${ updated } van ${ payload.targetCount } leden bijgewerkt"
+      ],
       "Updated item": [
         "Item bijgewerkt"
       ],
@@ -3057,6 +3115,9 @@
       "Viewer": [
         "Bekijken"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Kijkers kunnen nog steeds automatisch invullen. Ze kunnen wachtwoorden echter niet bekijken of kopiëren."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "We hebben moeite met het synchroniseren van gegevens naar uw lokale opslag. Zorg ervoor dat u voldoende schijfruimte heeft voor ${ PASS_SHORT_APP_NAME } om soepel te werken."
       ],
@@ -3082,6 +3143,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Bij het verzenden van een e-mail van deze alias wordt ${ emailSender } weergegeven als afzender."
       ],
+      "When should members lose access?": [
+        "Wanneer moeten leden de toegang verliezen?"
+      ],
       "You are about to create:": [
         "U staat op het punt volgende aan te maken:"
       ],
@@ -3099,6 +3163,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "U kunt nu uw tweede wachtwoord gebruiken om ${ PASS_SHORT_APP_NAME } offline te openen"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "U kunt offline toegang op elk moment instellen in de instellingen van ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "U kan het postvak IN voor deze alias niet veranderen."
@@ -3176,6 +3243,9 @@
       ],
       "You're invited to a vault.": [
         "U bent uitgenodigd tot een kluis."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Uw toegang wordt verwijderd op ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Uw account is beperkt omdat uw organisatie tweestapsverificatie heeft afgedwongen. Om het te ontgrendelen, meldt u zich aan via internet op en schakelt u tweestapsverificatie in uw accountinstellingen in of neem contact op met uw beheerder."
@@ -3347,6 +3417,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "Toegang verloopt"
+      ],
+      "Access settings": [
+        "Toegangsinstellingen"
       ],
       "Access tokens": [
         "Toegangstoken tokens"
@@ -3557,6 +3633,9 @@
       ],
       "Custom": [
         "Aangepast"
+      ],
+      "Custom date…": [
+        "Aangepaste datum…"
       ],
       "Custom expiration (minutes)": [
         "Aangepaste vervaldatum (minuten)"
@@ -3801,6 +3880,15 @@
       "Imported on : ": [
         "Geïmporteerd op: "
       ],
+      "In 1 day": [
+        "Over 1 dag"
+      ],
+      "In 1 month": [
+        "Over 1 maand"
+      ],
+      "In 1 week": [
+        "Over 1 week"
+      ],
       "In the past week": [
         "In de afgelopen week"
       ],
@@ -3959,6 +4047,9 @@
       ],
       "Middle name": [
         "Tussenvoegsel"
+      ],
+      "Mixed": [
+        "Gemengd"
       ],
       "Modified": [
         "Gewijzigd"
@@ -4191,6 +4282,9 @@
       "Routing Number": [
         "Routeringsnummer"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Second password": [
         "Tweede wachtwoord"
       ],
@@ -4223,6 +4317,9 @@
       ],
       "Seed Phrase": [
         "Seed Phrase"
+      ],
+      "Select a date": [
+        "Datum selecteren"
       ],
       "Select a domain": [
         "Domein selecteren"
@@ -5143,6 +5240,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Vervaldatum van toegang"
+      ],
       "Access tokens are not included in your plan": [
         "Toegangstokens zijn niet inbegrepen in uw abonnement"
       ],
@@ -5598,6 +5698,9 @@
       "Select the default domain for aliases": [
         "Selecteer het standaard domein voor aliassen"
       ],
+      "Set expiration time": [
+        "Vervaltijd instellen"
+      ],
       "Set extra password": [
         "Stel uw extra wachtwoord in"
       ],
@@ -5606,6 +5709,9 @@
       ],
       "Set up 2FA for more security": [
         "2FA instellen voor meer beveiliging"
+      ],
+      "Set up offline access": [
+        "Offline toegang instellen"
       ],
       "Settings": [
         "Instellingen"
@@ -5995,6 +6101,9 @@
       "No password manager selected": [
         "Geen wachtwoordbeheerder geselecteerd"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Geen QR-code gevonden. Zorg dat deze zichtbaar is op de pagina en probeer het opnieuw."
+      ],
       "No results": [
         "Geen resultaten"
       ],
@@ -6069,6 +6178,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Dit item wordt momenteel gedeeld. Als u het naar een andere kluis verplaatst, wordt de toegang voor alle andere gebruikers verwijderd."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Deze QR-code is geen 2FA-code. Open de pagina met de QR-code voor het instellen van uw 2FA en probeer het opnieuw."
       ],
       "Title is required": [
         "Titel is vereist"
