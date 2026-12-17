@@ -1061,6 +1061,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "A sua avaliação gratuita da aplicação para desktop termina em ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4046,6 +4052,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "A sua ligação ao Zoom expirou. Volte a ligar-se para continuar."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
       ]
     },
     "error": {
@@ -6554,6 +6563,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Atingiu o limite de vagas de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
       ]
     },
     "info": {
@@ -7318,6 +7330,9 @@
       ],
       "Domain name": [
         "Nome do domínio"
+      ],
+      "Subdomain name": [
+        "Nome do subdomínio"
       ]
     },
     "label": {
@@ -8584,6 +8599,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidade ilimitada e mais armazenamento para até 2 pessoas."
+      ],
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
       ]
     },
     "new_plans: label": {
@@ -12394,6 +12412,18 @@
       ],
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13148,6 +13178,11 @@
       ],
       "Passcode:": [
         "Código de acesso:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }

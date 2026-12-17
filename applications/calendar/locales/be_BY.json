@@ -1078,6 +1078,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Ваш бясплатны пробны перыяд праграмы для камп'ютара завершыцца ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ]
     },
     "action": {
@@ -1551,6 +1557,9 @@
       ],
       "Website access problem": [
         "Праблема з доступам да вэб-сайта"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ]
     },
     "Button": {
@@ -10068,6 +10077,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Ваша падпіска мае бягучую скідку. Пераход на гэту новую акцыю азначае, што ранейшая скідка больш не будзе ўжывацца."
+      ],
+      "Expiry": [
+        "Тэрмін дзеяння"
       ]
     },
     "Payments.Error": {
@@ -10078,7 +10090,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -10390,6 +10402,9 @@
       ],
       "yourdomain.com": [
         "vashdamen.eu"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
       ]
     },
     "Placeholder for contact group name": {
@@ -12853,6 +12868,15 @@
       ],
       "Your shorter address is now ready": [
         "Ваш больш кароткі адрас гатовы да выкарыстання"
+      ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
