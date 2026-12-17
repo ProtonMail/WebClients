@@ -7,6 +7,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
+import useAssistantSubscriptionStatus from '@proton/components/hooks/assistant/useAssistantSubscriptionStatus';
 import { useSubscribeEventManager } from '@proton/components/hooks/useHandler';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { useHandler } from '@proton/hooks/useHandler';
@@ -122,6 +123,8 @@ const Composer = (
         getIsStickyAssistant,
         cancelRunningAction,
     } = useAssistant(composerID);
+    const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
+    const canShowAssistantToolbar = canShowAssistant && !isAssistantLockedBehindUpsell;
 
     // onClose handler can be called in an async handler
     // Input onClose ref can change in the meantime
@@ -267,6 +270,13 @@ const Composer = (
 
     const isAssistantOpenedInComposer = getIsAssistantOpened(openedAssistants, composerID);
 
+    useEffect(() => {
+        if (isAssistantLockedBehindUpsell && isAssistantOpenedInComposer) {
+            closeAssistant(composerID);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- closeAssistant is recreated on every render
+    }, [isAssistantLockedBehindUpsell, isAssistantOpenedInComposer]);
+
     // Set manual to false when you want to open/close the assistant without setting the localstorage value
     const handleToggleAssistant = (manual = true, aiFlag = userSettings.AIAssistantFlags) => {
         if (isAssistantOpenedInComposer) {
@@ -295,7 +305,7 @@ const Composer = (
     };
 
     useEffect(() => {
-        if (getIsStickyAssistant(composerID, canShowAssistant)) {
+        if (getIsStickyAssistant(composerID, canShowAssistantToolbar)) {
             openAssistant(composerID);
 
             // Start initializing the Assistant when opening it if able to
@@ -444,7 +454,7 @@ const Composer = (
                         ref={composerMetaRef}
                         isInert={isAssistantExpanded}
                     />
-                    {isAssistantOpenedInComposer && canShowAssistant && (
+                    {isAssistantOpenedInComposer && canShowAssistantToolbar && (
                         <ComposerAssistant
                             assistantID={composerID}
                             editorMetadata={metadata}

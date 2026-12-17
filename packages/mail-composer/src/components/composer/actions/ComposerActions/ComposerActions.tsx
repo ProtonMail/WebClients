@@ -11,6 +11,7 @@ import { inertProps } from '@proton/atoms/helpers/inertProps';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ComposerAssistantUpsellModal from '@proton/components/components/upsell/modals/ComposerAssistantUpsellModal';
 import { getWritingAssistantTitle } from '@proton/components/helpers/assistant';
+import useAssistantSubscriptionStatus from '@proton/components/hooks/assistant/useAssistantSubscriptionStatus';
 import useAssistantTelemetry from '@proton/components/hooks/assistant/useAssistantTelemetry';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
@@ -26,6 +27,7 @@ import { getAttachmentCounts } from '@proton/mail-message/helpers/message/messag
 import { updateExpires } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { clearBit } from '@proton/shared/lib/helpers/bitset';
+import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import { AI_ASSISTANT_ACCESS } from '@proton/shared/lib/interfaces/UserSettings';
 import { MESSAGE_FLAGS } from '@proton/shared/lib/mail/constants';
 import { hasFlag } from '@proton/shared/lib/mail/messages';
@@ -118,6 +120,7 @@ const ComposerActions = ({
     const { feature: numAttachmentsWithoutEmbeddedFeature } = useFeature(FeatureCode.NumAttachmentsWithoutEmbedded);
     const scheduleSendSpotlight = useScheduleSendSpotlight(!opening);
     const { sendShowAssistantReport } = useAssistantTelemetry();
+    const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
 
     const { pureAttachmentsCount, attachmentsCount } = message.data?.Attachments
         ? getAttachmentCounts(message.data?.Attachments, message.messageImages)
@@ -146,6 +149,10 @@ const ComposerActions = ({
     const handleToggleAssistant = () => {
         if (assistantSpotlight.show) {
             assistantSpotlight.onClose();
+        }
+        if (isAssistantLockedBehindUpsell) {
+            assistantUpsellModal.openModal(true);
+            return;
         }
         if (!isAssistantOpened && AIAssistantFlags === AI_ASSISTANT_ACCESS.CLIENT_ONLY) {
             if (!hasCompatibleHardware) {
@@ -191,6 +198,9 @@ const ComposerActions = ({
         }
 
         const title = getWritingAssistantTitle(scribeToLumo);
+        if (isAssistantLockedBehindUpsell) {
+            return getPlanOrAppNameText(title);
+        }
         return isAssistantOpened ? c('Action').t`Hide ${title}` : c('Action').t`Show ${title}`;
     })();
 
