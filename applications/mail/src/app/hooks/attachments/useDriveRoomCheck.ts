@@ -16,9 +16,8 @@ const getDriveFullText = (showAdministratorWording: boolean) => {
 };
 
 /**
- * Checks that an attachment fits in the user's free Drive storage before saving it there, and shows the
- * "not enough Drive storage" error when it doesn't. `showDriveFullError` shows the same error on its own,
- * for when Drive itself refuses the save.
+ * `hasDriveRoom` tells whether an attachment fits in the user's free Drive storage. `showDriveFullError` shows the
+ * "not enough Drive storage" error, for an attachment that doesn't fit or a save Drive refused for space.
  */
 export const useDriveRoomCheck = () => {
     const [user] = useUser();
@@ -32,13 +31,9 @@ export const useDriveRoomCheck = () => {
         createNotification({ text: getDriveFullText(showAdministratorWording), type: 'error' });
     };
 
-    const checkDriveRoom = (size: number) => {
-        if (getFitsInDriveSpace(user, size)) {
-            return true;
-        }
-        showDriveFullError();
-        return false;
+    const hasDriveRoom = (size: number) => {
+        return getFitsInDriveSpace(user, size);
     };
 
-    return { checkDriveRoom, showDriveFullError };
+    return { hasDriveRoom, showDriveFullError };
 };

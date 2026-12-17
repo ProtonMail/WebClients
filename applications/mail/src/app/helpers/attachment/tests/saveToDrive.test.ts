@@ -1,15 +1,21 @@
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import {
+    AbortError,
     ConnectionError,
+    DecryptionError,
     NodeWithSameNameExistsValidationError,
+    ProtonDriveError,
+    RateLimitedError,
+    ServerError,
     ThumbnailType,
     ValidationError,
 } from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
 import type { DriveFile } from '../saveToDrive';
-import { SaveToDriveError, saveToDrive } from '../saveToDrive';
+import { saveToDrive } from '../saveToDrive';
+import { SaveToDriveError } from '../saveToDriveFailure';
 
 vi.mock('@proton/drive/public/thumbnails', () => ({ generateThumbnail: vi.fn() }));
 
@@ -138,7 +144,7 @@ describe('saveToDrive', () => {
         ]);
     });
 
-    it('reports something else when the free name is taken too, without a third attempt', async () => {
+    it("fails with Drive's message, not reported, when the free name is taken too, without a third attempt", async () => {
         const { drive, completion, getFileUploader, getAvailableName } = setup();
         const secondError = sameNameError();
         completion.mockRejectedValueOnce(sameNameError()).mockRejectedValueOnce(secondError);
@@ -146,7 +152,11 @@ describe('saveToDrive', () => {
         const failure = await getSaveFailure(drive);
 
         expect(failure).toBeInstanceOf(SaveToDriveError);
-        expect(failure.reason).toBe('other');
+        expect(failure.failure).toEqual({
+            kind: 'driveFailed',
+            driveMessage: secondError.message,
+            shouldReport: false,
+        });
         expect(failure.cause).toBe(secondError);
         expect(getAvailableName).toHaveBeenCalledTimes(1);
         expect(getFileUploader).toHaveBeenCalledTimes(2);
@@ -159,7 +169,7 @@ describe('saveToDrive', () => {
 
         const failure = await getSaveFailure(drive);
 
-        expect(failure.reason).toBe('storageFull');
+        expect(failure.failure).toEqual({ kind: 'driveFull' });
         expect(failure.cause).toBe(quotaError);
     });
 
@@ -170,12 +180,12 @@ describe('saveToDrive', () => {
 
         const failure = await getSaveFailure(drive);
 
-        expect(failure.reason).toBe('storageFull');
+        expect(failure.failure).toEqual({ kind: 'driveFull' });
         expect(failure.cause).toBe(quotaError);
         expect(getFileUploader).toHaveBeenLastCalledWith(root, 'invoice (1).pdf', expect.anything());
     });
 
-    it("reports something else with Drive's own message when My files can't be set up", async () => {
+    it("fails with Drive's own message, not reported, when My files can't be set up", async () => {
         const { drive, getMyFilesRootFolder, getFileUploader } = setup();
         const setupError = new ValidationError(
             "Please verify your account's email address",
@@ -185,32 +195,50 @@ describe('saveToDrive', () => {
 
         const failure = await getSaveFailure(drive);
 
-        expect(failure.reason).toBe('other');
-        expect(failure.driveMessage).toBe("Please verify your account's email address");
+        expect(failure.failure).toEqual({
+            kind: 'driveFailed',
+            driveMessage: "Please verify your account's email address",
+            shouldReport: false,
+        });
         expect(failure.cause).toBe(setupError);
         expect(getFileUploader).not.toHaveBeenCalled();
     });
 
-    it('reports something else for any other failure, such as a network error', async () => {
+    it.each([
+        ['the connection', new ConnectionError('Network failure')],
+        ['the server', new ServerError('Server failure')],
+        ['too many requests', new RateLimitedError('Too many requests')],
+        ['a refused request', new ValidationError('Not allowed', API_CUSTOM_ERROR_CODES.NOT_ALLOWED)],
+        ['an abort', new AbortError('Aborted')],
+    ])("fails with Drive's message, not reported, for %s", async (_, driveError) => {
         const { drive, uploadFromStream } = setup();
-        const networkError = new ConnectionError('Network failure');
-        uploadFromStream.mockRejectedValueOnce(networkError);
+        uploadFromStream.mockRejectedValueOnce(driveError);
 
         const failure = await getSaveFailure(drive);
 
-        expect(failure.reason).toBe('other');
-        expect(failure.driveMessage).toBe('Network failure');
-        expect(failure.cause).toBe(networkError);
+        expect(failure.failure).toEqual({ kind: 'driveFailed', driveMessage: driveError.message, shouldReport: false });
+        expect(failure.cause).toBe(driveError);
     });
 
-    it('has no Drive message when the failure is not from Drive', async () => {
+    it.each([
+        ['a decryption failure', new DecryptionError('Decryption failed')],
+        ['any other Drive error', new ProtonDriveError('Something went wrong')],
+    ])("fails with Drive's message, reported, for %s", async (_, driveError) => {
+        const { drive, uploadFromStream } = setup();
+        uploadFromStream.mockRejectedValueOnce(driveError);
+
+        const failure = await getSaveFailure(drive);
+
+        expect(failure.failure).toEqual({ kind: 'driveFailed', driveMessage: driveError.message, shouldReport: true });
+    });
+
+    it('fails with no Drive message, reported, when the failure is not from Drive', async () => {
         const { drive, uploadFromStream } = setup();
         uploadFromStream.mockRejectedValueOnce(new TypeError('Unexpected'));
 
         const failure = await getSaveFailure(drive);
 
-        expect(failure.reason).toBe('other');
-        expect(failure.driveMessage).toBeUndefined();
+        expect(failure.failure).toEqual({ kind: 'driveFailed', driveMessage: undefined, shouldReport: true });
     });
 
     it("saves the generator's thumbnails, Mail's own type and the media's width, height and duration", async () => {

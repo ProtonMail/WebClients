@@ -7,7 +7,7 @@ import type { CreateNotificationOptions } from '@proton/app-context/notification
 import { mockUseNotifications } from '@proton/app-context/testing/mockUseNotifications';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
-import { ProtonDriveError } from '@proton/drive/sdk';
+import { ConnectionError, ProtonDriveError } from '@proton/drive/sdk';
 import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { event, initialize } from '@proton/mail-message/store/messages/read/messagesReadActions';
@@ -18,7 +18,8 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { PreparedDriveFile } from '../../helpers/attachment/prepareForDrive';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
-import { SaveToDriveError, saveToDrive } from '../../helpers/attachment/saveToDrive';
+import { saveToDrive } from '../../helpers/attachment/saveToDrive';
+import { SaveToDriveError } from '../../helpers/attachment/saveToDriveFailure';
 import { mailTestRender } from '../../helpers/tests/render';
 import type { AttachmentDriveSavesState } from '../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import type { MailStore } from '../../store/store';
@@ -48,16 +49,26 @@ const attachment: Attachment = { ID: 'attachment', Name: 'invoice.pdf', MIMEType
 const otherAttachment: Attachment = { ID: 'other', Name: 'budget.xlsx', MIMEType: 'application/vnd.ms-excel', Size: 3 };
 const file: DriveFile = { data: new Uint8Array([1, 2, 3]), name: 'invoice.pdf', mediaType: 'application/pdf', size: 3 };
 
-// Only the stage, reason and error class reach Sentry: never the message or the cause, which can hold user data
-const expectReported = (stage: string, reason: string, errorName: string, leakedText: string) => {
+// Only the kind of failure and error class reach Sentry: never the message or the cause, which can hold user data
+const expectReported = (reason: string, errorName: string, leakedText: string) => {
     expect(traceInitiativeError).toHaveBeenCalledTimes(1);
     const [initiative, reported, context] = vi.mocked(traceInitiativeError).mock.calls[0];
     expect(initiative).toBe(SentryMailInitiatives.SAVE_TO_DRIVE);
     expect(reported).toBeInstanceOf(Error);
     expect((reported as Error).cause).toBeUndefined();
     expect((reported as Error).message).not.toContain(leakedText);
-    expect(context).toEqual({ tags: { stage, reason }, extra: { errorName } });
+    expect(context).toEqual({ tags: { reason }, extra: { errorName } });
     expect(JSON.stringify(context)).not.toContain(leakedText);
+};
+
+// What saveToDrive throws when Drive fails for something other than space
+const driveFailed = (cause: Error, shouldReport = true) => {
+    const driveMessage = cause instanceof ProtonDriveError ? cause.message : undefined;
+    return new SaveToDriveError({ kind: 'driveFailed', driveMessage, shouldReport }, cause);
+};
+
+const driveFull = () => {
+    return new SaveToDriveError({ kind: 'driveFull' }, new Error('full'));
 };
 
 const createDeferred = <T,>() => {
@@ -72,7 +83,7 @@ describe('useSaveAttachmentToDrive', () => {
     const createNotification = vi.fn();
     const hideNotification = vi.fn();
     const appLink = vi.fn();
-    const checkDriveRoom = vi.fn();
+    const hasDriveRoom = vi.fn();
     const showDriveFullError = vi.fn();
     const prepareForDrive = vi.fn();
     let onSaveToDrive: ((attachment: Attachment) => Promise<void>) | undefined;
@@ -95,7 +106,7 @@ describe('useSaveAttachmentToDrive', () => {
         saves?: AttachmentDriveSavesState;
     } = {}) => {
         vi.mocked(useMailDrive).mockReturnValue({ drive: isDriveAvailable ? drive : null, isDriveAvailable });
-        vi.mocked(useDriveRoomCheck).mockReturnValue({ checkDriveRoom, showDriveFullError });
+        vi.mocked(useDriveRoomCheck).mockReturnValue({ hasDriveRoom, showDriveFullError });
         vi.mocked(useDownload).mockReturnValue({ prepareForDrive } as unknown as ReturnType<typeof useDownload>);
         mockUseNotifications({ createNotification, hideNotification });
         let lastNotificationID = 0;
@@ -104,7 +115,7 @@ describe('useSaveAttachmentToDrive', () => {
             return lastNotificationID;
         });
         vi.mocked(useAppLink).mockReturnValue(appLink);
-        checkDriveRoom.mockReturnValue(fits);
+        hasDriveRoom.mockReturnValue(fits);
         prepareForDrive.mockResolvedValue(prepared);
         const view = await mailTestRender(<Harness />, { preloadedState: { attachmentDriveSaves: saves } });
         view.store.dispatch(initialize(message));
@@ -146,7 +157,7 @@ describe('useSaveAttachmentToDrive', () => {
     };
 
     const failUpload = () => {
-        vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('other', new TypeError('Failed to fetch')));
+        vi.mocked(saveToDrive).mockRejectedValue(driveFailed(new TypeError('Failed to fetch')));
     };
 
     it("gives no handler while Drive isn't available", async () => {
@@ -161,7 +172,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         await onSaveToDrive!(attachment);
 
-        expect(checkDriveRoom).toHaveBeenCalledWith(attachment.Size);
+        expect(hasDriveRoom).toHaveBeenCalledWith(attachment.Size);
         expect(prepareForDrive).toHaveBeenCalledWith(message, attachment);
         expect(saveToDrive).toHaveBeenCalledWith(drive, file, expect.any(Function));
         expect(createNotification).toHaveBeenCalledTimes(1);
@@ -193,7 +204,7 @@ describe('useSaveAttachmentToDrive', () => {
         expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
     });
 
-    it("doesn't prepare or upload when the attachment doesn't fit, and shows the storage error (not the generic one)", async () => {
+    it("doesn't prepare or upload when the attachment doesn't fit, shows the storage error (not the generic one) and reports nothing", async () => {
         // The attachment can't be decrypted either: the room check comes first, so nothing is fetched.
         await setup({ fits: false, prepared: { status: 'cannotSave' } });
 
@@ -201,7 +212,9 @@ describe('useSaveAttachmentToDrive', () => {
 
         expect(prepareForDrive).not.toHaveBeenCalled();
         expect(saveToDrive).not.toHaveBeenCalled();
+        expect(showDriveFullError).toHaveBeenCalledTimes(1);
         expect(createNotification).not.toHaveBeenCalled();
+        expect(traceInitiativeError).not.toHaveBeenCalled();
     });
 
     it("doesn't upload an attachment that can't be decrypted, shows a short error with no Try again and reports nothing", async () => {
@@ -243,7 +256,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it("shows the storage error when Drive says it's full, and reports nothing", async () => {
-        vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('storageFull', new Error('full')));
+        vi.mocked(saveToDrive).mockRejectedValue(driveFull());
         await setup();
 
         await onSaveToDrive!(attachment);
@@ -254,15 +267,24 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it("shows Drive's own explanation in the error message for other failures, and reports them", async () => {
-        const error = new SaveToDriveError('other', new ProtonDriveError('invoice.pdf could not be saved'));
-        vi.mocked(saveToDrive).mockRejectedValue(error);
+        vi.mocked(saveToDrive).mockRejectedValue(driveFailed(new ProtonDriveError('invoice.pdf could not be saved')));
         await setup();
 
         await onSaveToDrive!(attachment);
 
         expectFailedNotification('invoice.pdf could not be saved');
         expect(showDriveFullError).not.toHaveBeenCalled();
-        expectReported('upload', 'other', 'ProtonDriveError', 'invoice.pdf');
+        expectReported('driveFailed', 'ProtonDriveError', 'invoice.pdf');
+    });
+
+    it("shows Drive's own explanation in the error message, and reports nothing, when Drive fails from the connection", async () => {
+        vi.mocked(saveToDrive).mockRejectedValue(driveFailed(new ConnectionError('Internet connection lost'), false));
+        await setup();
+
+        await onSaveToDrive!(attachment);
+
+        expectFailedNotification('Internet connection lost');
+        expect(traceInitiativeError).not.toHaveBeenCalled();
     });
 
     it('shows the error message with the general sentence for the usual time, and reports it, when Drive gives no explanation', async () => {
@@ -272,7 +294,7 @@ describe('useSaveAttachmentToDrive', () => {
         await onSaveToDrive!(attachment);
 
         expectFailedNotification(generalSentence);
-        expectReported('upload', 'other', 'TypeError', 'Failed to fetch');
+        expectReported('driveFailed', 'TypeError', 'Failed to fetch');
     });
 
     it('shows the error message with the general sentence and reports it when preparing fails unexpectedly', async () => {
@@ -284,7 +306,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         expect(saveToDrive).not.toHaveBeenCalled();
         expectFailedNotification(generalSentence);
-        expectReported('save', 'unexpected', 'Error', 'invoice.pdf');
+        expectReported('unexpected', 'Error', 'invoice.pdf');
     });
 
     it.each([
@@ -633,7 +655,7 @@ describe('useSaveAttachmentToDrive', () => {
             await rerender(<Harness />);
             await onSaveToDrive!(attachment);
 
-            expect(checkDriveRoom).toHaveBeenCalledTimes(1);
+            expect(hasDriveRoom).toHaveBeenCalledTimes(1);
             expect(saveToDrive).toHaveBeenCalledTimes(1);
             expect(saveState(store)).toEqual({ status: 'saving', percentage: 40 });
         });
@@ -646,7 +668,7 @@ describe('useSaveAttachmentToDrive', () => {
             void onSaveToDrive!(attachment);
 
             await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
-            expect(checkDriveRoom).toHaveBeenCalledTimes(1);
+            expect(hasDriveRoom).toHaveBeenCalledTimes(1);
             expect(prepareForDrive).toHaveBeenCalledTimes(1);
         });
 
@@ -705,7 +727,7 @@ describe('useSaveAttachmentToDrive', () => {
         });
 
         it('leaves no save state when Drive is out of storage during the upload, and still shows the storage prompt', async () => {
-            vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('storageFull', new Error('full')));
+            vi.mocked(saveToDrive).mockRejectedValue(driveFull());
             const { store } = await setup();
 
             await onSaveToDrive!(attachment);
@@ -718,7 +740,7 @@ describe('useSaveAttachmentToDrive', () => {
             ["with Drive's explanation", new ProtonDriveError('invoice.pdf could not be saved')],
             ["without Drive's explanation", new TypeError('Failed to fetch')],
         ])('is failed with its error message when the upload fails for another reason, %s', async (_, cause) => {
-            vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('other', cause));
+            vi.mocked(saveToDrive).mockRejectedValue(driveFailed(cause));
             const { store } = await setup();
 
             await onSaveToDrive!(attachment);

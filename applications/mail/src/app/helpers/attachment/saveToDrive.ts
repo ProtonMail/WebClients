@@ -1,8 +1,19 @@
 import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
 import type { AdditionalMetadata, NodeEntity, ProtonDriveClient, Thumbnail } from '@proton/drive/sdk';
-import { NodeType, NodeWithSameNameExistsValidationError, ProtonDriveError, ValidationError } from '@proton/drive/sdk';
+import {
+    AbortError,
+    ConnectionError,
+    NodeType,
+    NodeWithSameNameExistsValidationError,
+    ProtonDriveError,
+    ServerError,
+    ValidationError,
+} from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+
+import type { SaveToDriveFailure } from './saveToDriveFailure';
+import { SaveToDriveError } from './saveToDriveFailure';
 
 /*
  * This file imports Drive SDK and thumbnail code, so Mail must only load it with a dynamic import, never statically,
@@ -16,24 +27,29 @@ export interface DriveFile {
     size: number;
 }
 
-type SaveToDriveFailureReason = 'storageFull' | 'other';
-
-export class SaveToDriveError extends Error {
-    readonly reason: SaveToDriveFailureReason;
-    /** Drive's own translated explanation, to show as is. Undefined when the failure didn't come from Drive. */
-    readonly driveMessage?: string;
-
-    constructor(reason: SaveToDriveFailureReason, cause: unknown) {
-        super(reason, { cause });
-
-        this.name = 'SaveToDriveError';
-        this.reason = reason;
-        this.driveMessage = cause instanceof ProtonDriveError ? cause.message : undefined;
-    }
-}
-
 const isStorageFull = (error: unknown) => {
     return error instanceof ValidationError && error.code === API_CUSTOM_ERROR_CODES.INSUFFICIENT_STORAGE;
+};
+
+// Not bugs, like the same failures of Mail's request for the attachment
+const isServerOrConnectionFailure = (error: unknown) => {
+    return (
+        error instanceof ConnectionError ||
+        error instanceof ServerError ||
+        error instanceof ValidationError ||
+        error instanceof AbortError
+    );
+};
+
+const getDriveFailure = (error: unknown): SaveToDriveFailure => {
+    if (isStorageFull(error)) {
+        return { kind: 'driveFull' };
+    }
+    return {
+        kind: 'driveFailed',
+        driveMessage: error instanceof ProtonDriveError ? error.message : undefined,
+        shouldReport: !isServerOrConnectionFailure(error),
+    };
 };
 
 interface PreparedUpload {
@@ -124,8 +140,8 @@ const uploadUnderFreeName = async (
 /**
  * Uploads a file to the root of My files, with the thumbnail, type and media details Drive's own upload would save,
  * setting up Drive first for someone who has never used it. If the name is taken, it's saved once more under the
- * free name Drive suggests. Failures are thrown as a SaveToDriveError: `storageFull` when Drive is out of space,
- * otherwise `other` with Drive's own message to show. Resolves with the saved name and the file's path in Drive.
+ * free name Drive suggests. Failures are thrown as a SaveToDriveError: `driveFull` when Drive is out of space,
+ * otherwise `driveFailed` with Drive's own message to show. Resolves with the saved name and the file's path in Drive.
  */
 export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile, onProgress?: SaveToDriveProgress) => {
     try {
@@ -134,6 +150,6 @@ export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile, onP
         const saved = await uploadUnderFreeName(drive, root, file, prepared, onProgress);
         return { name: saved.name, drivePath: getDriveNodePath(saved.nodeUid) };
     } catch (error) {
-        throw new SaveToDriveError(isStorageFull(error) ? 'storageFull' : 'other', error);
+        throw new SaveToDriveError(getDriveFailure(error), error);
     }
 };
