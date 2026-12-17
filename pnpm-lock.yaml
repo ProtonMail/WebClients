@@ -963,6 +963,8 @@ overrides:
   qs@~6.5.2: 6.17.1
   rfc2047@^2.0.1: 2.0.1
   safe-buffer: ^5.2.1
+  semver@^6.0.0: 6.3.2
+  semver@^6.3.1: 6.3.2
   sharp@^0.32.6: 0.35.6
   sharp@^0.34.0: 0.35.6
   sharp@^0.34.3: 0.35.6
@@ -28548,8 +28550,8 @@ packages:
     resolution: {integrity: sha512-ftnu3TW4+3eBfLRFnDEkzGxSF/10BJBkaLJuBHZX0kiPS7bRdlpZGu6YGt4KngMkdTwJE6MbjavFpqHvqVt+Ew==}
     engines: {node: '>=18'}
 
-  semver@6.3.1:
-    resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
+  semver@6.3.2:
+    resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
     hasBin: true
 
   semver@7.8.6:
@@ -31270,7 +31272,7 @@ snapshots:
       debug: 4.4.3(supports-color@11.0.0)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -31292,7 +31294,7 @@ snapshots:
       '@babel/helper-validator-option': 7.29.7
       browserslist: 4.29.6
       lru-cache: 5.1.1
-      semver: 6.3.1
+      semver: 6.3.2
 
   '@babel/helper-create-class-features-plugin@7.29.13(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)':
     dependencies:
@@ -31303,7 +31305,7 @@ snapshots:
       '@babel/helper-replace-supers': 7.29.7(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.13(supports-color@11.0.0)
       '@babel/traverse': 7.29.14(supports-color@11.0.0)
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -31312,7 +31314,7 @@ snapshots:
       '@babel/core': 7.29.13(supports-color@11.0.0)
       '@babel/helper-annotate-as-pure': 7.29.7
       regexpu-core: 6.4.0
-      semver: 6.3.1
+      semver: 6.3.2
 
   '@babel/helper-define-polyfill-provider@0.6.8(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)':
     dependencies:
@@ -31826,7 +31828,7 @@ snapshots:
       babel-plugin-polyfill-corejs2: 0.4.17(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
       babel-plugin-polyfill-corejs3: 0.13.0(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
       babel-plugin-polyfill-regenerator: 0.6.8(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -31965,7 +31967,7 @@ snapshots:
       babel-plugin-polyfill-corejs3: 0.14.2(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
       babel-plugin-polyfill-regenerator: 0.6.8(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
       core-js-compat: 3.49.0
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -40638,7 +40640,7 @@ snapshots:
       '@babel/compat-data': 7.29.7
       '@babel/core': 7.29.13(supports-color@11.0.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.13(supports-color@11.0.0))(supports-color@11.0.0)
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -45292,7 +45294,7 @@ snapshots:
 
   make-dir@3.1.0:
     dependencies:
-      semver: 6.3.1
+      semver: 6.3.2
 
   make-dir@4.0.0:
     dependencies:
@@ -48681,7 +48683,7 @@ snapshots:
       '@peculiar/x509': 1.14.3
       pkijs: 3.4.3
 
-  semver@6.3.1: {}
+  semver@6.3.2: {}
 
   semver@7.8.6: {}
 
