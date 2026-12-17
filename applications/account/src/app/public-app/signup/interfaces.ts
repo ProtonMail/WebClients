@@ -22,7 +22,6 @@ import type { HumanVerificationMethodType, VerificationModel } from '@proton/sha
 import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import type { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
 import type { AppIntent, AuthFlows, AuthSession } from '../authSession';
 import type { AddressGeneration } from '../setupAddress/addressGeneration';
@@ -80,7 +79,6 @@ export interface SubscriptionData {
     vatNumber?: string;
     vatReverseChargeNotSupported?: boolean;
     checkRefused?: boolean;
-    autoRenew?: Renew;
 }
 
 export interface ReferralData {

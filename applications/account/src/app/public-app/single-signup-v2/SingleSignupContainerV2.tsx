@@ -132,7 +132,6 @@ import UnlockModal from './modals/UnlockModal';
 import UpsellModal from './modals/UpsellModal';
 import VisionaryUpsellModal from './modals/VisionaryUpsellModal';
 import { getOfferedSignupConfiguration } from './offeredSignupConfiguration';
-import { useGetPassB2BAutoTrialEnabled } from './pass/useGetPassB2BAutoTrialEnabled';
 import { getSignupConfiguration } from './signupConfiguration';
 import { getSignupParameters } from './signupParameters';
 import {
@@ -224,7 +223,6 @@ const SingleSignupContainerV2 = ({
     const { APP_NAME } = useConfig();
     const visionarySignupEnabled = useFlag('VisionarySignup');
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
-    const getIsPassB2BAutoTrialEnabled = useGetPassB2BAutoTrialEnabled(toApp);
     const getSignupConfigurationFlags = useGetSignupConfigurationFlags();
     const getEntitlementCatalog = useGetEntitlementCatalog();
     const signInPath = PublicAppContext.useSelector(selectSignInPath);
@@ -646,10 +644,6 @@ const SingleSignupContainerV2 = ({
                     : undefined,
             ]);
 
-            // The flag is resolved once here and kept in urlSignupParameters, so the initial plan and the rest of the
-            // signup agree on it
-            // Read after the requests above, so the flags (requested when the route opened) usually arrived already
-            const isPassB2BAutoTrialFlagEnabled = await getIsPassB2BAutoTrialEnabled();
             // A provisioned deal's subscription only comes from the token lookup.
             const provisionedSignupParameters = resolvedProvisioning
                 ? getProvisionedSignupParameters(resolvedProvisioning)
@@ -657,7 +651,6 @@ const SingleSignupContainerV2 = ({
             const flagSignupParameters = {
                 ...urlSignupParameters,
                 ...provisionedSignupParameters,
-                isPassB2BAutoTrialFlagEnabled,
                 offer,
             };
             const dependencySignupConfiguration = getSignupConfiguration({
@@ -864,9 +857,6 @@ const SingleSignupContainerV2 = ({
             }
 
             const signupParametersDiff: Partial<SignupParameters2> = {};
-            if (isPassB2BAutoTrialFlagEnabled) {
-                signupParametersDiff.isPassB2BAutoTrialFlagEnabled = true;
-            }
             if (offer !== signupParameters.offer) {
                 signupParametersDiff.offer = offer;
             }

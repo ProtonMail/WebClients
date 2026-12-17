@@ -47,14 +47,12 @@ export const SignupOrganizationSize = ({
     onChangePlanIDs,
     telemetryContext,
     isTrialMode,
-    hideTrialUsersCaption,
 }: {
     model: SignupModelV2;
     options: OptimisticOptions;
     onChangePlanIDs: (planIDs: PlanIDs) => void;
     telemetryContext: PaymentTelemetryContext;
     isTrialMode: boolean;
-    hideTrialUsersCaption?: boolean;
 }) => (
     <div className="mb-6">
         <ProtonPlanCustomizer
@@ -71,7 +69,7 @@ export const SignupOrganizationSize = ({
             telemetryContext={telemetryContext}
             multiSubscriptionContext={model.session?.multiSubscriptionContext ?? noSubscriptionContext}
         />
-        {isTrialMode && !hideTrialUsersCaption && (
+        {isTrialMode && (
             <div className="mt-1 text-sm color-primary">
                 {c('b2b_trials_2025_Info').t`Up to ${TRIAL_MAX_USERS} users, during the trial period`}
             </div>

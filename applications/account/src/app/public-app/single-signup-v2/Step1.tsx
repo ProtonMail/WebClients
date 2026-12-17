@@ -55,7 +55,7 @@ import { getPrivacyPolicyURL } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import { getPlanFromPlanIDs, getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
-import { Renew, SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
+import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 import { isFree } from '@proton/shared/lib/user/helpers';
 import simpleLoginLogo from '@proton/styles/assets/img/illustrations/simplelogin-logo.svg';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -603,9 +603,7 @@ const Step1 = ({
         // TODO(plavarin): hack until we have a proper way to optimistically determine whether
         // a plan supports trials. Currently, only B2B plans support trials.
         // When we switch from B2C to B2B, the argument trial will be false, so we use signupParameters.trial instead
-        // (or the audience's own trial default, e.g. the Pass B2B auto-trial)
-        const audienceTrial = audiences?.find(({ value }) => value === audience)?.trial;
-        if ((signupParameters.trial || audienceTrial) && audience === Audience.B2B) {
+        if (signupParameters.trial && audience === Audience.B2B) {
             checkOptions.trial = true;
         } else if (audience === Audience.B2C) {
             // Only B2B plans support trials, so don't carry a B2B trial over to the B2C plan
@@ -628,10 +626,9 @@ const Step1 = ({
         if (model.planParameters?.defined || planCards[audience].some(({ plan }) => plan === selectedPlanName)) {
             return;
         }
-        const audienceDefaults = audiences?.find(({ value }) => value === audience);
-        if (audienceDefaults) {
-            const { defaultPlan, defaultAddons } = audienceDefaults;
-            void handleChangePlan({ [defaultPlan]: 1, ...defaultAddons }, defaultPlan, undefined, audience);
+        const audienceDefaultPlan = audiences?.find(({ value }) => value === audience)?.defaultPlan;
+        if (audienceDefaultPlan) {
+            void handleChangePlan({ [audienceDefaultPlan]: 1 }, audienceDefaultPlan, undefined, audience);
         }
     }, [audience, model.loadingDependencies]);
 
@@ -675,9 +672,6 @@ const Step1 = ({
         }
 
         if (checkTrial) {
-            if (signupParameters.isPassB2BAutoTrial) {
-                return c('Action').t`Get started`;
-            }
             return c('Action').t`Try for free`;
         }
 
@@ -730,12 +724,7 @@ const Step1 = ({
     // `planIDs`, which skips the subscription call.
     const getNoPaymentSubscriptionData = () =>
         isPaymentlessTrial || isProvisionedBankTransfer || isPassBasicSelected
-            ? {
-                  ...model.subscriptionData,
-                  payment: undefined,
-                  // Only the Pass B2B auto-trial override (bare visit or plan=passbasic2026) forces autoRenew off.
-                  ...(signupParameters.isPassB2BAutoTrial ? { autoRenew: Renew.Disabled } : {}),
-              }
+            ? { ...model.subscriptionData, payment: undefined }
             : getFreeSubscriptionData(model.subscriptionData);
 
     const termsAndConditionsLink = (
@@ -773,7 +762,6 @@ const Step1 = ({
     const hidePlanSelectorCoupons = new Set([COUPON_CODES.MAILPLUSINTRO]);
     let hasPlanSelector =
         !model.planParameters?.defined &&
-        !signupParameters.isPassB2BAutoTrial &&
         ([SignupMode.Default, SignupMode.MailReferral].includes(mode) ||
             (mode === SignupMode.Invite && app === APPS.PROTONWALLET)) &&
         !hidePlanSelectorCoupons.has(model.subscriptionData.checkResult.Coupon?.Code as any) &&
@@ -915,7 +903,7 @@ const Step1 = ({
                     onChangeAudience={async (newAudience) => {
                         const newCurrency = await handleCurrencyChangeOnAudienceChange(newAudience);
                         handleChangePlan(
-                            { [newAudience.defaultPlan]: 1, ...newAudience.defaultAddons },
+                            { [newAudience.defaultPlan]: 1 },
                             newAudience.defaultPlan,
                             newCurrency,
                             newAudience.value
@@ -1151,9 +1139,7 @@ const Step1 = ({
                                     return <PaymentlessTrialSummarySkeleton />;
                                 }
 
-                                // The Pass B2B auto-trial (welcome gift) flow still signs up for the Pass
-                                // Professional trial, but should keep reading like a Pass Basic signup.
-                                if (isPaymentlessTrial && !signupParameters.isPassB2BAutoTrial) {
+                                if (isPaymentlessTrial) {
                                     return (
                                         <AccountStepPaymentSummary
                                             model={model}
@@ -1470,9 +1456,6 @@ const Step1 = ({
                                                                                 }
                                                                                 telemetryContext={telemetryContext}
                                                                                 isTrialMode={isPaymentlessTrial}
-                                                                                hideTrialUsersCaption={
-                                                                                    signupParameters.isPassB2BAutoTrial
-                                                                                }
                                                                             />
                                                                         )}
                                                                     {!showPaymentStep && (

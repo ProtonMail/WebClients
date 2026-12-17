@@ -206,8 +206,6 @@ export interface SignupConfiguration {
         locationDescriptor: LocationDescriptor;
         title: string;
         defaultPlan: PLANS;
-        defaultAddons?: PlanIDs;
-        trial?: boolean;
     }[];
     generateMnemonic: boolean;
     defaults: SignupDefaults;
@@ -219,13 +217,10 @@ export interface SignupConfiguration {
     CustomStep: FunctionComponent<SignupCustomStepProps>;
     cycles: CYCLE[];
     /**
-     * Replaces signup parameters read from the URL, e.g. the Pass B2B auto-trial sets the plan, `trial` and `cardless`,
-     * and a Pass Basic link only its default `users`.
+     * Replaces signup parameters read from the URL, e.g. a Pass Basic link's default `users`.
      * The signup container's `signupParameters` include them; its `urlSignupParameters` are the URL's, unchanged.
      */
-    signupParametersOverrides?: Partial<
-        Pick<SignupParameters2, 'preSelectedPlan' | 'trial' | 'cardless' | 'users' | 'isPassB2BAutoTrial'>
-    >;
+    signupParametersOverrides?: Partial<Pick<SignupParameters2, 'users'>>;
 }
 
 export interface PlanParameters {
@@ -241,8 +236,4 @@ export interface SignupParameters2 extends Omit<ReturnType<typeof getSignupSearc
     signIn?: 'standard' | 'redirect';
     trial?: boolean;
     visitorId: string | undefined;
-    /** The Pass B2B auto-trial applies to the current location (see `SignupConfiguration.signupParametersOverrides`) */
-    isPassB2BAutoTrial?: boolean;
-    /** The `PassB2BSignupAutoTrial` flag, resolved once when the signup loads */
-    isPassB2BAutoTrialFlagEnabled?: boolean;
 }
