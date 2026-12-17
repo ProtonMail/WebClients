@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
@@ -14,7 +15,6 @@ import { querySessions, revokeOtherSessions, revokeSession } from '@proton/share
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 
-import { Badge } from '../../components/badge/Badge';
 import useModalState from '../../components/modalTwo/useModalState';
 import Pagination from '../../components/pagination/Pagination';
 import usePagination from '../../components/pagination/usePagination';

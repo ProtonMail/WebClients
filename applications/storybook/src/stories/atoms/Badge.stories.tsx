@@ -2,15 +2,21 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import { Badge, CLASSNAMES } from '@proton/components/components/badge/Badge';
-import type { BadgeType } from '@proton/components/components/badge/Badge';
+import { Badge, type BadgeType, CLASSNAMES } from '@proton/atoms/Badge/Badge';
 import Toggle from '@proton/components/components/toggle/Toggle';
 
 const meta: Meta<typeof Badge> = {
-    title: 'Components/Badge',
+    title: 'Atoms/Badge',
     args: {
         children: 'Badge',
         type: 'primary',
+        'data-testid': 'example-badge',
+    },
+    argTypes: {
+        type: {
+            control: 'select',
+            options: Object.keys(CLASSNAMES),
+        },
     },
     component: Badge,
     parameters: {

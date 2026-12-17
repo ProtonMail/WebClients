@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ButtonLikeSize } from '@proton/atoms/Button/ButtonLike';
 import { ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
-import { Badge } from '@proton/components/components/badge/Badge';
 import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ZoomUpsellModal from '@proton/components/components/upsell/modals/ZoomUpsellModal';

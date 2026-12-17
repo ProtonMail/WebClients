@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
-import { Badge } from '@proton/components/components/badge/Badge';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuContainer from '@proton/components/components/dropdown/DropdownMenuContainer';
 import { FONT_SIZES } from '@proton/shared/lib/mail/fontFace';

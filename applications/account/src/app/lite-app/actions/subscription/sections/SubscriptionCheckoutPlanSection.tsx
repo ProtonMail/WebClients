@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { Badge } from '@proton/components/components/badge/Badge';
 import Info from '@proton/components/components/link/Info';
 import Price from '@proton/components/components/price/Price';
 import CurrencySelector from '@proton/components/containers/payments/CurrencySelector';
