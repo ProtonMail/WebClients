@@ -6,7 +6,6 @@ import type { Mock } from 'vitest';
 import * as orgHooks from '@proton/account/organization/hooks';
 import * as hooks from '@proton/account/user/hooks';
 import type { SidebarTree } from '@proton/components/components/sidebar/nav/interface';
-import * as helper from '@proton/components/containers/layout/helper';
 import type { SectionConfig, SidebarConfig } from '@proton/components/containers/layout/interface';
 import { IcBrandProton } from '@proton/icons/icons/IcBrandProton';
 import * as navigation from '@proton/vpn/contexts/navigation';
@@ -37,10 +36,6 @@ vi.mock('@proton/components/components/sidebar/SettingsListItem', () => ({
 
 vi.mock('@proton/account/user/hooks');
 vi.mock('@proton/account/organization/hooks');
-vi.mock('@proton/components/containers/layout/helper', () => ({
-    getIsSectionAvailable: vi.fn(),
-    getSectionPath: vi.fn(),
-}));
 vi.mock('@proton/vpn/contexts/navigation', () => ({
     useB2BAdminNavigation: vi.fn(),
 }));
@@ -63,9 +58,6 @@ describe('VPNSidebar', () => {
 
         (hooks.useUser as Mock).mockReturnValue([{ id: '1' }]);
         (orgHooks.useOrganization as Mock).mockReturnValue([{}, false]);
-
-        (helper.getIsSectionAvailable as Mock).mockReturnValue(true);
-        (helper.getSectionPath as Mock).mockImplementation((_, section) => section.to);
     });
 
     it('shows loader when subscription or organization are loading', () => {
@@ -107,6 +99,29 @@ describe('VPNSidebar', () => {
         expect(screen.getByTestId('sidebar-list')).toBeInTheDocument();
         expect(screen.getByTestId('item-/to')).toBeInTheDocument();
         expect(screen.getByTestId('item-/org')).toBeInTheDocument();
+    });
+
+    it('keeps personal Security visible when organization Security is unavailable', () => {
+        (navigation.useB2BAdminNavigation as Mock).mockReturnValue({ enabled: false, loading: false });
+        const security = { id: 'security', icon: IcBrandProton, text: 'Security', to: '/security' };
+
+        renderWithRouter(
+            <VPNSidebar
+                sidebarExpanded={false}
+                onSidebarToggle={() => {}}
+                routes={{ security }}
+                organizationRoutes={{
+                    ...organizationRoutesMock,
+                    routes: {
+                        ...organizationRoutesMock.routes,
+                        security: { ...security, to: '/authentication-security', available: false },
+                    },
+                }}
+            />
+        );
+
+        expect(screen.getByTestId('item-/security')).toBeInTheDocument();
+        expect(screen.queryByTestId('item-/authentication-security')).not.toBeInTheDocument();
     });
 
     it('renders new sidebar when admin feature is enabled', () => {
