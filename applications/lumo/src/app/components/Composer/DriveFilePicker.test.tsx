@@ -67,8 +67,15 @@ const open = () => {
     return (files: PickedFile[], controller = new AbortController()) => onPick(files, { signal: controller.signal });
 };
 
-// Attaching starts in a timer, after the picker closed.
-const flush = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+// Attaching starts in a timer, after the picker closed. That timer is set a few microtasks after the code under test
+// returns, so after the first timer of `flush`: on a slow machine (CI), a millisecond can pass in between and Node then
+// runs the first `flush` timer alone. The second one is set after the attach timer, so it always runs after it.
+const flush = () =>
+    act(async () => {
+        await nextTask();
+        await nextTask();
+    });
 const processedNames = () => handleLocalFileProcessing.mock.calls.map(([file]) => file.name);
 
 describe('DriveFilePicker', () => {
