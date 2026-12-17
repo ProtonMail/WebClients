@@ -8111,6 +8111,9 @@ importers:
         specifier: catalog:legacy
         version: 4.5.7(@types/react@18.3.32)(immer@11.2.14)(react@18.3.1)
     devDependencies:
+      '@proton/colors':
+        specifier: workspace:^
+        version: link:../colors
       '@proton/oxlint-config':
         specifier: workspace:^
         version: link:../oxlint-config

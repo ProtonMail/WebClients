@@ -58,7 +58,8 @@
         "test": "vitest",
         "test:browser": "playwright install chromium && vitest run --config vitest.browser.config.ts",
         "test:browser:ci": "vitest run --config vitest.browser.config.ts",
-        "test:ci": "vitest run"
+        "test:ci": "vitest run",
+        "test:media": "playwright install chromium && DRIVE_BROWSER_MEDIA_DIR=__media__ DRIVE_BROWSER_TRACE=on vitest run --config vitest.browser.config.ts"
     },
     "dependencies": {
         "@openpgp/web-stream-tools": "catalog:",
@@ -98,6 +99,7 @@
         "zustand": "catalog:legacy"
     },
     "devDependencies": {
+        "@proton/colors": "workspace:^",
         "@proton/oxlint-config": "workspace:^",
         "@proton/vitest-config": "workspace:^",
         "@testing-library/dom": "catalog:",

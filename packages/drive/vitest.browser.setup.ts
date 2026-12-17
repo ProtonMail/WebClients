@@ -1,9 +1,27 @@
 import { cleanup } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, inject, vi } from 'vitest';
+import { commands } from 'vitest/browser';
 import type * as Zustand from 'zustand';
 import type { StateCreator } from 'zustand';
 
+import snowTheme from '@proton/colors/themes/dist/snow.theme.css';
+
 import './vitest.browser.scss';
+
+// The Snow light theme, as ThemeProvider applies it (`<style id="theme-root">`): the colour variables the design system
+// reads, for the modal backdrop, buttons and checkboxes. Its standard colours, those of modals, match the web default
+// (Duotone); Duotone's dark sidebar and other prominent areas differ.
+const themeStyle = document.createElement('style');
+themeStyle.id = 'theme-root';
+themeStyle.textContent = snowTheme.toString();
+document.head.append(themeStyle);
+
+// The app imports its components, and so their own styles (`ButtonLike.scss`…), before the design system
+// (applications/drive/src/app/index.tsx), so the utilities win over them: `inline-flex gap-2` on a `.button`. Here
+// the test file's imports come after this setup: once they are loaded, move the design system back after them.
+beforeAll(() => {
+    document.head.append(...document.querySelectorAll('style[data-vite-dev-id$="/vitest.browser.scss"]'));
+});
 
 // Same as the shared mockFlagSvg (`require.context` is webpack only), without the Vitest globals.
 // No Unleash mock: without a FlagProvider every flag is off.
@@ -40,3 +58,8 @@ afterEach(() => {
     cleanup();
     storeResetFns.forEach((reset) => reset());
 });
+
+// `test:media`: the video of this test file, named after it (vitest.browser.config.ts).
+if (inject('driveBrowserMediaDir')) {
+    afterAll(() => commands.saveVideo());
+}
