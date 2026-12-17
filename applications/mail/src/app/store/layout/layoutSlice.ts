@@ -7,6 +7,7 @@ interface LayoutState {
     draggingElements: boolean;
     aliasSpotlightDue: boolean;
     aliasesOpenedFromSpotlight: boolean;
+    bottomRightSpotlightShown: boolean;
 }
 
 export const layoutInitialState: LayoutState = {
@@ -30,6 +31,11 @@ export const layoutInitialState: LayoutState = {
      * alias they create in between is recorded as coming from the inbox cleanup. Kept in memory only.
      */
     aliasesOpenedFromSpotlight: false,
+    /**
+     * True while a spotlight sits at the bottom right of the screen (the post-quantum one), so the Lumo cat steps aside
+     * as it does for a composer. Kept in memory only.
+     */
+    bottomRightSpotlightShown: false,
 };
 
 const name = 'layout';
@@ -54,6 +60,9 @@ const layoutSlice = createSlice({
         },
         setAliasesOpenedFromSpotlight: (state, action: PayloadAction<boolean>) => {
             state.aliasesOpenedFromSpotlight = action.payload;
+        },
+        setBottomRightSpotlightShown: (state, action: PayloadAction<boolean>) => {
+            state.bottomRightSpotlightShown = action.payload;
         },
     },
 });
