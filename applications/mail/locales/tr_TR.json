@@ -310,6 +310,9 @@
       "Connect to video conferencing": [
         "Görüntülü görüşmeye bağlanın"
       ],
+      "Connect your domain": [
+        "Etki alanınızı bağlayın"
+      ],
       "Connect your email": [
         "E-postanızı bağlayın"
       ],
@@ -405,6 +408,9 @@
       ],
       "Create new password": [
         "Yeni parola oluştur"
+      ],
+      "Create subdomain": [
+        "Alt etki alanı oluştur"
       ],
       "Custom": [
         "Özel"
@@ -1718,6 +1724,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Veri gizliliği için ${ VPN_SHORT_APP_NAME } kullanın"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanı kullanın"
+      ],
       "Use a different card": [
         "Başka bir kart kullanın"
       ],
@@ -2003,6 +2012,11 @@
       ],
       "Writing assistant seats": [
         "Yazma asistanı koltuk sayısı"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
       ]
     },
     "Alert": {
@@ -4186,6 +4200,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Sahip olduğunuz bir etki alanını bağlayın veya ${ BRAND_NAME } alt etki alanı talep ederek kuruluşunuzu hemen etkinleştirin."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM uygulamanızı, sitenizi, yazıcılarınızı ve diğer şeyleri bağlayın."
       ],
@@ -4236,9 +4253,6 @@
       ],
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Yazma yardımcısına ve diğer hizmetlere sınırsız erişim için ${ BRAND_NAME } Duo tarifesine yükseltin."
-      ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Yazma yardımcısına ve diğer hizmetlere sınırsız erişim için ${ LUMO_SHORT_APP_NAME } tarifesine yükseltin."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Parolanız veya diğer verileriniz üçüncü taraf bir hizmet tarafından açığa çıkarsa bildirim alın."
@@ -4362,6 +4376,9 @@
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "${ MAIL_APP_NAME } içinde ${ LUMO_SHORT_APP_NAME } kullanmak için yöneticinizden erişme izni vermesini isteyin."
       ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Yazma yardımcısını ve diğer özellikleri kullanmak için ${ LUMO_SHORT_APP_NAME } tarifesine yükseltin."
+      ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Reklam verenlerin ve diğer kişilerin konumunuzu ve çevrim içi etkinliğinizi izlemesini önlemek için e-posta izleyici korumasını açın."
       ],
@@ -4462,6 +4479,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor",
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ekibinizin e-posta adreslerinde bu format kullanılacak; siz@etkialaniniz.com."
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Zaten 10 takma ad oluşturmuşsunuz. Sınırsız sayıda takma ad oluşturabilmek ve 500 GB depolama alanı edinmek için ${ BRAND_NAME } Unlimited tarifesine geçin."
@@ -4759,6 +4779,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } dış hesabınızla bağlantı kuramadı"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } alt etki alanları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya sahip olduğunuz bir etki alanını bağlayın."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "<${ email }> için ${ error.message }. Bu sorunu çözmek için başka bir anahtar ekleyebilir ya da bu kişinin şifrelemesini kapatabilirsiniz."
       ],
@@ -4937,8 +4960,8 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Ek dosya ${ DRIVE_APP_NAME } üzerine kaydedilemedi. Lütfen yeniden deneyin."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } konumuna kaydedilemedi"
       ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
@@ -5473,6 +5496,9 @@
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Bir şeyler ters gitti. Sayfayı yeniden yükleyin ve tekrar deneyin."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "Ne yazık ki, ${ BRAND_NAME } iletinizin şifresini çözemiyor. Lütfen tüm anahtarlarınızın kullanıma alınmış olduğundan emin olun."
       ],
@@ -5490,6 +5516,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "Bu işlem bu klasördeki e-postalara uygulanamaz"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Bu alt etki alanı alınmış. Başka bir tane seçin."
       ],
       "The amount due has changed. Please try again.": [
         "Ödenecek tutar değişti. Lütfen yeniden deneyin."
@@ -5548,6 +5577,9 @@
       ],
       "This action cannot be performed": [
         "Bu işlem yapılamaz"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Bu ek dosya ${ DRIVE_APP_NAME } konumuna kaydedilemiyor."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Bu alan için izin verilen en fazla ${ maximumLength } karakter uzunluğu aşıldı."
@@ -5624,6 +5656,9 @@
       "Unknown payment token status": [
         "Ödeme kodu durumu bilinmiyor"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Küçük harf, rakam ve tire kullanın."
+      ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
@@ -5639,8 +5674,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "${ signatureType } için doğrulama anahtarları yok"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "${ MAIL_APP_NAME } üzerinden ek dosyayı alamadık."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Dosyanızı şifrelerken bir sorunla karşılaştık."
       ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
@@ -7197,6 +7238,9 @@
       ],
       "${ storage } storage": [
         "${ storage } depolama alanı"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } size ait. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } okunmamış",
@@ -9100,6 +9144,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Bu tarayıcıda depolama alanı özelliği desteklenmiyor. İletilerin içeriklerinde arama yapabilmek için bu özellik desteklenmelidir."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Alt etki alanları oluşturulduktan sonra değiştirilemezler."
+      ],
       "Subject": [
         "Konu"
       ],
@@ -9357,6 +9404,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Bu iletinin geçerlilik süresi yarın ${ value } saatinde dolacak"
       ],
+      "This name can't be changed later.": [
+        "Bu ad daha sonra değiştirilemez."
+      ],
       "This only needs to be done once.": [
         "Bu işlemin yalnızca bir kez yapılması yeterlidir."
       ],
@@ -9597,6 +9647,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "E-postanızı daha hızlı yönetmek için klavye kısayollarını kullanın."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Sadece harf, rakam ve tire kullanın."
+      ],
       "Users": [
         "Kullanıcılar"
       ],
@@ -9763,6 +9816,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } tarifesinin depolama alanından fazlasını kullanıyorsunuz. Tarifeyi düşürebilmek için lütfen bazı verileri silin ya da taşıyın."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Daha sonra Ayarlardan etki alanı veya alt etki alanı ekleyebilirsiniz."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Dosya olarak ekleyebilir ya da e-postanızın içeriğinde satır arasında görüntüleyebilirsiniz."
       ],
@@ -9869,6 +9925,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Bankanızın sitesine yönlendirilebilirsiniz."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Sahipliği doğrulamak için bu etki alanının DNS ayarlarını kontrol etmeniz gerekir."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "${ categoryLabel } kategorisinde **${ checked } yazışma** seçtiniz",
@@ -9993,6 +10052,9 @@
       "Your email address was exposed:": [
         "E-posta adresiniz sızdırılmış:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-posta adresiniz @altetkialanınız.${ apex } ile bitecek. Aşağıya kuruluşunuz için benzersiz bir ad girin."
+      ],
       "Your email will only be used for this one-time verification.": [
         "E-posta adresiniz yalnızca bu tek seferlik doğrulama için kullanılacak."
       ],
@@ -10075,6 +10137,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Aboneliğiniz ${ renewalTime } tarihinde otomatik olarak yenilenecek."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ekibinizin e-posta adresleri şununla bitecek:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Deneme süreniz ${ timeRemaining } sonra sona erecek."
@@ -10728,6 +10793,9 @@
       "Document ID": [
         "Belge kimliği"
       ],
+      "Domain name": [
+        "Etki alanı adı"
+      ],
       "Don't ask again": [
         "Bir daha sorma"
       ],
@@ -11324,6 +11392,9 @@
       ],
       "Strong password": [
         "Güçlü parola"
+      ],
+      "Subdomain name": [
+        "Alt etki alanı adı"
       ],
       "Subject:": [
         "Konu:"
@@ -12397,12 +12468,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Genişletilmiş erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Sınırlı erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
       "${ n } calendar": [
         "${ n } takvim",
@@ -14167,6 +14232,9 @@
       "Edit billing address": [
         "Fatura adresini düzenle"
       ],
+      "Expiry": [
+        "Sona erme"
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -14649,6 +14717,12 @@
       ],
       "Your organization name": [
         "Kuruluşunuzun adı"
+      ],
+      "your-organization": [
+        "kuruluşunuz"
+      ],
+      "yourdomain.com": [
+        "etkialaniniz.com"
       ],
       "ZIP code": [
         "Posta kodu"
@@ -16375,6 +16449,9 @@
       "Email address copied to clipboard": [
         "E-posta adresi panoya kopyalandı"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Dosya ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi"
+      ],
       "Fingerprint copied to clipboard": [
         "Parmak izi panoya kopyalandı"
       ],
@@ -16517,6 +16594,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Aboneliğinizi iptal ettiniz."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }” dosyası ${ DRIVE_APP_NAME } konumuna güvenli bir şekilde kaydedildi"
       ]
     },
     "Success notification": {
@@ -16902,6 +16982,9 @@
       "Confirm recipient address?": [
         "Alıcı adresi onaylansın mı?"
       ],
+      "Confirm your subdomain": [
+        "Alt etki alanınızı onaylayın"
+      ],
       "Connect a Gmail address": [
         "Bir Gmail adresi bağlayın"
       ],
@@ -16955,6 +17038,9 @@
       ],
       "Create new group": [
         "Yeni grup ekle"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanınızı oluşturun"
       ],
       "Currency": [
         "Para birimi"
@@ -17038,6 +17124,9 @@
       ],
       "Distraction-free emailing": [
         "Dikkat dağıtmayan e-posta deneyimi"
+      ],
+      "Do you already own a domain?": [
+        "Zaten bir etki alanınız var mı?"
       ],
       "Don't give spam a chance": [
         "İstenmeyen e-postalara şans tanımayın"
@@ -17624,6 +17713,9 @@
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
       ],
+      "Set up your email domain": [
+        "E-posta etki alanınızı ayarlayın"
+      ],
       "Set up your family account": [
         "Aile hesabınızı ayarlayın"
       ],
@@ -17865,6 +17957,9 @@
       ],
       "Your shorter address is now ready": [
         "Daha kısa adresiniz hazır"
+      ],
+      "Your subdomain is ready": [
+        "Alt etki alanınız hazır"
       ]
     },
     "Title header for keys table": {

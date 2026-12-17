@@ -310,6 +310,9 @@
       "Connect to video conferencing": [
         "Anslut till videokonferens"
       ],
+      "Connect your domain": [
+        "Anslut din domän"
+      ],
       "Connect your email": [
         "Anslut din e-post"
       ],
@@ -405,6 +408,9 @@
       ],
       "Create new password": [
         "Skapa nytt lösenord"
+      ],
+      "Create subdomain": [
+        "Skapa underdomän"
       ],
       "Custom": [
         "Anpassad"
@@ -502,28 +508,28 @@
         "Ladda ner"
       ],
       "Download ${ attachmentName }": [
-        "Ladda ner ${ attachmentName }"
+        "Ladda ned ${ attachmentName }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appen"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download all attachments": [
-        "Ladda ner alla bilagor"
+        "Ladda ned alla bilagor"
       ],
       "Download application logs": [
-        "Ladda ner applikationsloggar"
+        "Ladda ned applikationsloggar"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Download now": [
         "Ladda ner nu"
       ],
       "Download the desktop app": [
-        "Ladda ner appen för stationär dator"
+        "Ladda ned appen för stationär dator"
       ],
       "Downloading": [
-        "Laddar ner"
+        "Laddar ned"
       ],
       "Edit": [
         "Redigera"
@@ -1718,6 +1724,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Använd ${ VPN_SHORT_APP_NAME } för dataintegritet"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Använd en underdomän för ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Använd ett annat kort"
       ],
@@ -2003,6 +2012,11 @@
       ],
       "Writing assistant seats": [
         "Användarplatser för skrivassistent"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
       ]
     },
     "Alert": {
@@ -2480,7 +2494,7 @@
         "${ participantName } avböjde din inbjudan."
       ],
       "${ participantName } had accepted an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } hade accepterat en inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade accepterat en inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } hade accepterat en inbjudan och föreslagit en ny tid för denna händelse. Svar och förslag är inaktuella."
@@ -4186,6 +4200,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurera detta först för att aktivera din organisation och anpassa din e-postadress."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Anslut en domän du äger eller gör anspråk på en underdomän för ${ BRAND_NAME } för att aktivera din organisation direkt."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Anslut din CRM, webbplats, skrivare och mer."
       ],
@@ -4236,9 +4253,6 @@
       ],
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "För obegränsad åtkomst till skrivassistenten och mer, uppgradera till ${ BRAND_NAME } Duo."
-      ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "För obegränsad åtkomst till skrivassistenten och mer, uppgradera till ${ LUMO_SHORT_APP_NAME }."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
@@ -4362,6 +4376,9 @@
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "För att använda ${ LUMO_SHORT_APP_NAME } i ${ MAIL_APP_NAME }, begär åtkomst från din administratör."
       ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "För att använda skrivassistenten och mer, uppgradera till ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Slå på skydd för e-postspårning för att förhindra annonsörer och andra från att spåra din plats och onlineaktivitet."
       ],
@@ -4463,6 +4480,9 @@
         "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
         "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
       ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
+      ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du har redan skapat 10 alias. Skaffa obegränsat antal alias och 500 GB lagringsutrymme med ${ BRAND_NAME } Unlimited."
       ]
@@ -4556,13 +4576,13 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Ladda ner för Linux"
+        "Ladda ned för Linux"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4759,6 +4779,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan inte ansluta till ditt externa konto"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Underdomäner för ${ BRAND_NAME } är inte tillgängliga just nu. Försök igen senare eller anslut en domän du äger."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } för <${ email }>. Du kan lägga till en annan nyckel eller inaktivera kryptering för denna kontakt för att lösa problemet."
       ],
@@ -4841,7 +4864,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ner en mapp"
+        "Kan inte ladda ned en mapp"
       ],
       "Cannot export this contact": [
         "Kan inte exportera denna kontakt"
@@ -4937,8 +4960,8 @@
       "Could not unlock this item": [
         "Kunde inte låsa upp detta objekt"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Kunde inte spara bilagan i ${ DRIVE_APP_NAME }. Försök igen."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Kunde inte spara till ${ DRIVE_APP_NAME }"
       ],
       "Creating documents in non-folders is not allowed": [
         "Upprättande av dokument utanför mappar är inte tillåtet"
@@ -5359,7 +5382,7 @@
         "Problem att ladda ned skrivassistenten. Om du använder privat läge, prova använda normalt surfläge eller kör skrivassistenten på servrar."
       ],
       "Problem downloading the writing assistant. Please try again.": [
-        "Problem att ladda ner skrivassistenten. Försök igen."
+        "Problem att ladda ned skrivassistenten. Försök igen."
       ],
       "Problem loading the writing assistant to your device. Please try again.": [
         "Problem att ladda skrivassistenten till din enhet. Försök igen."
@@ -5473,6 +5496,9 @@
       "Something went wrong. Please try again.": [
         "Något gick fel. Försök igen."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Något gick fel. Ladda om sidan och försök igen."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "${ BRAND_NAME } kan inte dekryptera ditt meddelande. Kontrollera att alla dina nycklar är aktiva."
       ],
@@ -5490,6 +5516,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "Denna åtgärd kan inte utföras på e-post i denna mapp"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Den underdomänen är tagen. Välj en annan."
       ],
       "The amount due has changed. Please try again.": [
         "Det förfallna beloppet har ändrats. Försök igen."
@@ -5549,6 +5578,9 @@
       "This action cannot be performed": [
         "Denna åtgärd kan inte utföras"
       ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Denna bilaga kan inte sparas till ${ DRIVE_APP_NAME }."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Detta fält överskrider det maximala antalet ${ maximumLength } tecken."
       ],
@@ -5565,7 +5597,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ner"
+        "Denna fil har ingen version tillgänglig att ladda ned"
       ],
       "This file version could not be uploaded": [
         "Denna filversion kunde inte laddas upp"
@@ -5624,6 +5656,9 @@
       "Unknown payment token status": [
         "Okänd status för betalningstoken"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Använd gemener, siffror och bindestreck."
+      ],
       "Username must begin with a letter or digit": [
         "Användarnamn måste börja med en bokstav eller siffra"
       ],
@@ -5639,8 +5674,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "Verifieringsnycklar för ${ signatureType } är inte tillgängliga"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Vi kunde inte hämta bilagan från ${ MAIL_APP_NAME }."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Vi kunde inte skicka en verifieringskod med den här metoden."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Vi stötte på ett problem när vi krypterade din fil."
       ],
       "Wrong billing address": [
         "Fel faktureringsadress"
@@ -6333,7 +6374,7 @@
     },
     "forwardmessage": {
       "Date: On ${ date }": [
-        "Datum: Den ${ date }"
+        "Datum: ${ date }"
       ],
       "From: ${ senderString }": [
         "Från: ${ senderString }"
@@ -6408,7 +6449,7 @@
         "Upptäck integritetsfunktioner"
       ],
       "Download apps": [
-        "Ladda ner appar"
+        "Ladda ned appar"
       ],
       "Encryption so strong, only you and intended recipients can view your emails.": [
         "Kryptering så stark att bara du och avsedda mottagare kan visa din e-post."
@@ -6847,7 +6888,7 @@
         "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner den från Yahoo i tre enkla steg:"
       ],
       "To import contacts to ${ BRAND_NAME }, you need a ${ knowledgeBaseLink }. Download this before you start the import process.": [
-        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner detta innan du startar importprocessen."
+        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ned detta innan du startar importprocessen."
       ],
       "To import emails to ${ BRAND_NAME }, you need an ${ appPasswordLink } from Yahoo. Get it by following these steps:": [
         "För att importera e-post till ${ BRAND_NAME } behöver du en ${ appPasswordLink } från Yahoo. Skaffa den genom att följa dessa steg:"
@@ -7198,6 +7239,9 @@
       "${ storage } storage": [
         "${ storage } lagringsutrymme"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } är din. Använd den för att skapa teamadresser. Du kan ansluta din egen domän senare, när du är redo."
+      ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } oläst",
         "${ subscription.UnreadMessageCount } olästa"
@@ -7522,7 +7566,7 @@
         "Författare är inte angiven på offentlig länk"
       ],
       "Automatically clear out emails moved to Trash and Spam more than 30 days ago.": [
-        "Rensa automatiskt bort e-post som flyttats till papperskorg och skräppost för mer än 30 dagar sedan."
+        "Rensa automatiskt bort e-post som flyttats till Papperskorg och Skräppost för mer än 30 dagar sedan."
       ],
       "Automatically delete messages that have been in trash and spam for more than 30 days.": [
         "Ta bort meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar automatiskt."
@@ -7828,13 +7872,13 @@
         "Nedgradera"
       ],
       "Download application logs for troubleshooting": [
-        "Ladda ner applikationsloggar för felsökning"
+        "Ladda ned applikationsloggar för felsökning"
       ],
       "Download current logs": [
-        "Ladda ner nuvarande loggar"
+        "Ladda ned nuvarande loggar"
       ],
       "Download on the App Store": [
-        "Ladda ner på App Store"
+        "Ladda ned på App Store"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
@@ -9100,6 +9144,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Lagringsmöjligheter stöds inte av den där webbläsaren och vi behöver stöd för det för att aktivera sökning av meddelandeinnehåll."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomäner kan inte ändras efter att de har skapats."
+      ],
       "Subject": [
         "Ämne"
       ],
@@ -9357,6 +9404,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Detta meddelande kommer löpa ut imorgon kl. ${ value }"
       ],
+      "This name can't be changed later.": [
+        "Detta namn kan inte ändras sen."
+      ],
       "This only needs to be done once.": [
         "Detta behöver bara göras en gång."
       ],
@@ -9597,6 +9647,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "Använd tangentbordsgenvägar för att hantera din e-post snabbare."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Använd endast bokstäver, siffror och bindestreck."
+      ],
       "Users": [
         "Användare"
       ],
@@ -9763,6 +9816,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du använder mer lagringsutrymme än vad som är inkluderat i ett ${ downgradedPlanName }-paket. Ta bort data för att nedgradera."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan lägga till en domän eller underdomän senare under Inställningar."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Du kan lägga till den som en bilaga eller visa den inline i din e-posttext."
       ],
@@ -9869,6 +9925,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Du kan bli omdirigerad till webbplatsen för din bank."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du måste kontrollera domänens DNS-inställningar för att verifiera ägarskapet."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "Du valde **${ checked } konversation** i din kategori ${ categoryLabel }",
@@ -9993,6 +10052,9 @@
       "Your email address was exposed:": [
         "Din e-postadress blev exponerad:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Dina e-postadresser kommer att sluta på @yoursubdomain.${ apex }. Ange ett unikt namn för din organisation nedan."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
       ],
@@ -10075,6 +10137,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Din prenumeration kommer förnyas automatiskt den ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ditt teams e-postadresser kommer att sluta på:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Din provperiod slutar om ${ timeRemaining }."
@@ -10169,7 +10234,7 @@
         "Genom att klicka på ”lita på nyckel” kopplas den här publika nyckeln till denna avsändare och e-postmeddelanden från den här adressen kommer automatiskt att verifieras kryptografiskt."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”lita på nyckel” kopplas den här publika nyckeln till denna avsändare. E-postmeddelanden från den här adressen kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” skapas en ny kontakt och denna publika nyckel kopplas till denna avsändare. E-postmeddelanden från denna adress kommer automatiskt att verifieras kryptografiskt."
       ],
       "Do you want to trust the primary public key with the following fingerprint?": [
         "Vill du lita på den primära offentliga nyckeln med följande fingeravtryck?",
@@ -10728,6 +10793,9 @@
       "Document ID": [
         "Dokument-ID"
       ],
+      "Domain name": [
+        "Domännamn"
+      ],
       "Don't ask again": [
         "Fråga inte igen"
       ],
@@ -10744,7 +10812,7 @@
         "Visa inte detta förslag"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Drive": [
         "Drive"
@@ -11325,6 +11393,9 @@
       "Strong password": [
         "Starkt Lösenord"
       ],
+      "Subdomain name": [
+        "Namn på underdomän"
+      ],
       "Subject:": [
         "Ämne:"
       ],
@@ -11563,7 +11634,7 @@
     },
     "Labels": {
       "Loading your newsletter subscriptions...": [
-        "Laddar dina nyhetsbrevsprenumerationer …"
+        "Laddar dina nyhetsbrevsprenumerationer…"
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
         "Nyhetsbrev eller e-postlistor som du avslutar prenumeration på kommer visas här."
@@ -12397,12 +12468,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } skrivassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistent med utökad åtkomst"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } skrivassistent med begränsad åtkomst"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -13340,7 +13405,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ner dina kontakter, visa och ladda ner alla agendor du kommer åt från Google Kalender."
+        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ned dina kontakter, visa och ladda ned alla agendor du kommer åt från Google Kalender."
       ]
     },
     "Offer": {
@@ -13584,13 +13649,13 @@
         "Distraktionsfritt e-postande"
       ],
       "Download the desktop app": [
-        "Ladda ner appen för stationär dator"
+        "Ladda ned appen för stationär dator"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
-        "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ner vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
+        "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ned vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
       ],
       "For work or my business": [
         "För jobb eller mitt företag"
@@ -14173,6 +14238,9 @@
       "Edit billing address": [
         "Redigera faktureringsadress"
       ],
+      "Expiry": [
+        "Upphörande"
+      ],
       "Got it": [
         "Jag förstår"
       ],
@@ -14655,6 +14723,12 @@
       ],
       "Your organization name": [
         "Ditt organisationsnamn"
+      ],
+      "your-organization": [
+        "din-organisation"
+      ],
+      "yourdomain.com": [
+        "dindomän.com"
       ],
       "ZIP code": [
         "Postnummer"
@@ -15590,7 +15664,7 @@
     },
     "specialoffer: Tooltip": {
       "Access blocked content and browse privately. Includes 1700 servers in 60+ countries, highest VPN speed, 10 VPN connections, worldwide streaming services, malware and ad-blocker, and more.": [
-        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 8500 servrar i 110+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
+        "Få åtkomst till blockerat innehåll och surfa privat. Inkluderar 1700 servrar i 60+ länder, högsta VPN-hastighet, 10 VPN-anslutningar, världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser och mer."
       ],
       "Includes support for 3 custom email domains, 15 email addresses, unlimited hide-my-email aliases, calendar sharing, and more.": [
         "Inkluderar stöd för 3 anpassade e-postdomäner, 15 e-postadresser, obegränsat antal Hide-my-email-alias, kalenderdelning och mer."
@@ -16381,6 +16455,9 @@
       "Email address copied to clipboard": [
         "E-postadress kopierad till urklipp"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Fil sparades säkert till ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "Fingeravtryck kopierat till urklipp"
       ],
@@ -16523,6 +16600,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Du har avbrutit din prenumeration."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "”${ shownFileName }” sparad säkert till ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -16711,10 +16791,10 @@
         "Skapa ”${ suggestedFolderName }”-mapp"
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Ladda ner ${ VPN_APP_NAME }"
+        "Ladda ned ${ VPN_APP_NAME }"
       ],
       "Download the desktop app": [
-        "Ladda ner appen för stationär dator"
+        "Ladda ned appen för stationär dator"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivera ${ DARK_WEB_MONITORING_NAME }"
@@ -16908,6 +16988,9 @@
       "Confirm recipient address?": [
         "Bekräfta mottagarens adress?"
       ],
+      "Confirm your subdomain": [
+        "Bekräfta din underdomän"
+      ],
       "Connect a Gmail address": [
         "Anslut en Gmail-adress"
       ],
@@ -16961,6 +17044,9 @@
       ],
       "Create new group": [
         "Skapa ny grupp"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Skapa din underdomän för ${ BRAND_NAME }"
       ],
       "Currency": [
         "Valuta"
@@ -17045,6 +17131,9 @@
       "Distraction-free emailing": [
         "Distraktionsfritt e-postande"
       ],
+      "Do you already own a domain?": [
+        "Äger du redan en domän?"
+      ],
       "Don't give spam a chance": [
         "Ge inte skräppost en chans"
       ],
@@ -17052,10 +17141,10 @@
         "Nedgradera konto"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appar"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download the app": [
-        "Ladda ner appen"
+        "Ladda ned appen"
       ],
       "Edit billing address": [
         "Redigera faktureringsadress"
@@ -17630,6 +17719,9 @@
       "Set up email forwarding": [
         "Ställ in vidarebefordran av e-post"
       ],
+      "Set up your email domain": [
+        "Ställ in din e-postdomän"
+      ],
       "Set up your family account": [
         "Ställ in ditt familjekonto"
       ],
@@ -17706,10 +17798,10 @@
         "Till"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ner det."
+        "För att förhandsgranska detta kalkylblad, ladda ned det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
       ],
       "Trash all messages?": [
         "Kasta alla meddelanden?"
@@ -17871,6 +17963,9 @@
       ],
       "Your shorter address is now ready": [
         "Din kortare adress är redo nu"
+      ],
+      "Your subdomain is ready": [
+        "Din underdomän är klar"
       ]
     },
     "Title header for keys table": {
@@ -18008,7 +18103,7 @@
         "OpenPGP-nyckel version 6"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."

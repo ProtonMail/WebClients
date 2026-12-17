@@ -310,6 +310,9 @@
       "Connect to video conferencing": [
         "Verbinding maken met videovergadering"
       ],
+      "Connect your domain": [
+        "Verbind uw domein"
+      ],
       "Connect your email": [
         "Verbind uw e-mailadres"
       ],
@@ -405,6 +408,9 @@
       ],
       "Create new password": [
         "Nieuw wachtwoord instellen"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
       ],
       "Custom": [
         "Aangepast"
@@ -1718,6 +1724,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Gebruik ${ VPN_SHORT_APP_NAME } voor gegevensprivacy"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
+      ],
       "Use a different card": [
         "Gebruik een andere kaart"
       ],
@@ -2003,6 +2012,11 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
       ]
     },
     "Alert": {
@@ -2401,6 +2415,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Dubbele items uit eerdere imports worden overgeslagen. U kunt dit ongedaan maken of oudere e-mails importeren in de instellingen van Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Uw nieuwste e-mails worden eerst geïmporteerd. E-mails die u al heeft geïmporteerd, worden niet opnieuw gekopieerd."
       ]
@@ -4058,6 +4075,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4173,8 +4193,15 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Voorkom dat Google een profiel van u aanmaakt. Gmail kan niet zien wat u in ${ MAIL_APP_NAME } doet."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Breng uw oude e-mails over en ontvang nieuwe. Ontgrendelt ${ BYOE_FREE_TRIAL_MONTHS } maand van ${ mailPlusName }, gratis.",
+        "Breng uw oude e-mails over en ontvang nieuwe. Ontgrendelt ${ BYOE_FREE_TRIAL_MONTHS } maanden van ${ mailPlusName }, gratis."
+      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureer dit eerst om uw organisatie te activeren en uw e-mailadres aan te passen."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Verbind uw CRM, website, printers en meer."
@@ -4227,11 +4254,11 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Voor onbeperkte toegang tot de schrijfhulp en meer, upgrade naar ${ BRAND_NAME } Duo."
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Upgrade naar ${ LUMO_SHORT_APP_NAME } voor onbeperkte toegang tot de schrijfhulp en meer."
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Ontvang een melding als uw wachtwoord of andere gegevens zijn gelekt door een dienst van derden."
+      ],
+      "Google can't profile you here": [
+        "Google kan u hier niet profileren"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Help uw team om wachtwoorden veilig op te slaan voor gevoelige bedrijfs- en klantinformatie."
@@ -4264,6 +4291,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Nieuwe e-mails van ${ senderEmailAddress } worden niet meer afgeleverd en zullen permanent verwijderd worden."
       ],
+      "No ads, no trackers": [
+        "Geen advertenties, geen trackers"
+      ],
       "No ads. No trackers": [
         "Geen advertenties. Geen trackers"
       ],
@@ -4275,6 +4305,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Lees, beantwoord en houd uw Gmail bij vanuit ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ontvang nieuwe Gmail-berichten in ${ MAIL_APP_NAME }. Uw oude e-mails blijven in Gmail."
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Klik met de rechtermuisknop op een e-mail en selecteer 'Verplaatsen naar', of sleep het naar een andere categorie. Soortgelijke e-mails zullen daar in de toekomst automatisch worden gesorteerd."
@@ -4342,6 +4375,9 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Om ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME } te gebruiken, vraagt u toegang aan bij uw beheerder."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Upgrade naar ${ LUMO_SHORT_APP_NAME } om de schrijfassistent en meer te gebruiken."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Schakel e-mail tracker beveiliging in om te voorkomen dat adverteerders en anderen uw locatie en online activiteit kunnen volgen."
@@ -4427,6 +4463,9 @@
       "Your account and data recovery methods are set.": [
         "Uw account en dataherstelmethodes zijn ingesteld."
       ],
+      "Your emails come with you": [
+        "Uw e-mails gaan met u mee"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Uw gratis ${ MAIL_APP_NAME }-account wordt geleverd met beperkte opslagruimte, dus we importeren alleen ${ newUserStorageText } van uw meest recente Gmail-berichten"
       ],
@@ -4440,6 +4479,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Uw abonnement ondersteunt in totaal ${ MAX_SYNC_PAID_USER } Gmail-adres.",
         "Uw abonnement ondersteunt in totaal ${ MAX_SYNC_PAID_USER } Gmail-adressen."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "U heeft al 10 aliassen aangemaakt. Krijg onbeperkte aliassen en 500 GB opslag met ${ BRAND_NAME } Unlimited."
@@ -4737,6 +4779,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan geen verbinding maken met uw externe account"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } voor <${ email }>. U kunt een andere sleutel toevoegen of de versleuteling voor dit contact uitschakelen om het probleem op te lossen."
       ],
@@ -4915,8 +4960,8 @@
       "Could not unlock this item": [
         "Kan dit item niet ontgrendelen"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "De bijlage kon niet worden opgeslagen in ${ DRIVE_APP_NAME }. Probeer het opnieuw."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Opslaan in ${ DRIVE_APP_NAME } is mislukt"
       ],
       "Creating documents in non-folders is not allowed": [
         "Het aanmaken van documenten in niet-mappen is niet toegestaan"
@@ -5451,6 +5496,9 @@
       "Something went wrong. Please try again.": [
         "Er is iets fout gegaan. Probeer het later nog eens."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Er is iets misgegaan. Laad de pagina opnieuw en probeer het opnieuw."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "Sorry, ${ BRAND_NAME } kan uw bericht niet decoderen. Controleer of al uw sleutels actief zijn."
       ],
@@ -5468,6 +5516,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "Deze actie kan niet worden uitgevoerd op e-mails in deze map"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
       ],
       "The amount due has changed. Please try again.": [
         "Het verschuldigde bedrag is gewijzigd. Probeer het opnieuw."
@@ -5526,6 +5577,9 @@
       ],
       "This action cannot be performed": [
         "Deze actie kan niet worden uitgevoerd"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Deze bijlage kan niet worden opgeslagen in ${ DRIVE_APP_NAME }."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dit veld overschrijdt het maximum ${ maximumLength } tekens."
@@ -5602,6 +5656,9 @@
       "Unknown payment token status": [
         "Onbekende betalingstoken status"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
+      ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
       ],
@@ -5617,8 +5674,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "Verificatiesleutels voor ${ signatureType } zijn niet beschikbaar"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "We konden de bijlage niet ophalen uit ${ MAIL_APP_NAME }."
+      ],
       "We couldn’t send a verification code using this method.": [
         "We konden via deze methode geen verificatiecode verzenden."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Er is iets misgegaan bij het versleutelen van uw bestand."
       ],
       "Wrong billing address": [
         "Verkeerd factuuradres"
@@ -7175,6 +7238,9 @@
       ],
       "${ storage } storage": [
         "${ storage } opslag"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } ongelezen",
@@ -9078,6 +9144,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Opslagmogelijkheden worden niet ondersteund in deze browser, we hebben deze ondersteuning nodig om het zoeken naar berichten mogelijk te maken."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
+      ],
       "Subject": [
         "Onderwerp"
       ],
@@ -9335,6 +9404,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Dit bericht verloopt morgen om ${ value }"
       ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
+      ],
       "This only needs to be done once.": [
         "Dit hoeft slechts één keer gedaan te worden."
       ],
@@ -9575,6 +9647,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "Gebruik sneltoetsen om uw e-mails sneller te beheren."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
+      ],
       "Users": [
         "Gebruikers"
       ],
@@ -9741,6 +9816,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "U gebruikt meer opslag dan is inbegrepen in een ${ downgradedPlanName } abonnement. Wis of verwijder gegevens om te kunnen downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "U kunt het als bijlage toevoegen of het inline in uw e-mail tonen."
       ],
@@ -9847,6 +9925,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "U wordt mogelijk doorverwezen naar de website van uw bank."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "U selecteerde **${ checked } gesprek** in uw ${ categoryLabel } categorie",
@@ -9971,6 +10052,9 @@
       "Your email address was exposed:": [
         "Uw emailadres werd blootgesteld:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
       ],
@@ -10053,6 +10137,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Uw abonnement wordt automatisch verlengd op ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Uw proefperiode eindigt over ${ timeRemaining }."
@@ -10631,6 +10718,12 @@
       "Confirm password": [
         "Bevestig wachtwoord"
       ],
+      "Connect and import": [
+        "Verbinden en importeren"
+      ],
+      "Connect only": [
+        "Alleen verbinden"
+      ],
       "Contacts": [
         "Contacten"
       ],
@@ -10699,6 +10792,9 @@
       ],
       "Document ID": [
         "Document-id"
+      ],
+      "Domain name": [
+        "Domeinnaam"
       ],
       "Don't ask again": [
         "Niet opnieuw vragen"
@@ -10828,6 +10924,9 @@
       ],
       "Forwards to": [
         "Stuurt door naar"
+      ],
+      "Free trial": [
+        "Gratis proefperiode"
       ],
       "Frequency": [
         "Frequentie"
@@ -10960,6 +11059,9 @@
       ],
       "Let our AI help with this request": [
         "Laat onze AI u helpen met dit verzoek"
+      ],
+      "Limited-time offer": [
+        "Tijdelijke aanbieding"
       ],
       "Location": [
         "Locatie"
@@ -11216,6 +11318,9 @@
       "Row": [
         "Rij"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Search in": [
         "Zoeken in"
       ],
@@ -11287,6 +11392,9 @@
       ],
       "Strong password": [
         "Sterk wachtwoord"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ],
       "Subject:": [
         "Onderwerp:"
@@ -12360,12 +12468,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met uitgebreide toegang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met beperkte toegang"
       ],
       "${ n } calendar": [
         "${ n } agenda",
@@ -14130,6 +14232,9 @@
       "Edit billing address": [
         "Factuuradres bewerken"
       ],
+      "Expiry": [
+        "Vervaldatum"
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -14612,6 +14717,12 @@
       ],
       "Your organization name": [
         "Uw organisatienaam"
+      ],
+      "your-organization": [
+        "uw-organisatie"
+      ],
+      "yourdomain.com": [
+        "uwdomein.com"
       ],
       "ZIP code": [
         "Postcode"
@@ -16338,6 +16449,9 @@
       "Email address copied to clipboard": [
         "E-mailadres gekopieerd naar het klembord"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Bestand veilig opgeslagen in ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "Vingerafdruk gekopieerd naar klembord"
       ],
@@ -16480,6 +16594,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "U heeft uw abonnement succesvol geannuleerd."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }” veilig opgeslagen in ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -16865,6 +16982,9 @@
       "Confirm recipient address?": [
         "Adres van ontvanger bevestigen?"
       ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
       "Connect a Gmail address": [
         "Verbind een Gmail-adres"
       ],
@@ -16918,6 +17038,9 @@
       ],
       "Create new group": [
         "Nieuwe groep aanmaken"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
       ],
       "Currency": [
         "Valuta"
@@ -17001,6 +17124,9 @@
       ],
       "Distraction-free emailing": [
         "E-mailen zonder afleiding"
+      ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
       ],
       "Don't give spam a chance": [
         "Geef spam geen kans"
@@ -17587,6 +17713,9 @@
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
       ],
+      "Set up your email domain": [
+        "Stel uw e-maildomein in"
+      ],
       "Set up your family account": [
         "Stel uw familieaccount in"
       ],
@@ -17828,6 +17957,9 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ]
     },
     "Title header for keys table": {

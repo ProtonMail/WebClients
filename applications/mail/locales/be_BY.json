@@ -312,6 +312,9 @@
       "Connect to video conferencing": [
         "Падключыцца да відэаканферэнцыі"
       ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
       "Connect your email": [
         "Падключыць сваю электронную пошту"
       ],
@@ -407,6 +410,9 @@
       ],
       "Create new password": [
         "Стварыць новы пароль"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ],
       "Custom": [
         "Карыстальніцкі"
@@ -689,6 +695,9 @@
       ],
       "Go to label": [
         "Перайсці ў меткі"
+      ],
+      "Go to my mailing lists": [
+        "Перайсці ў мой спіс рассылкі"
       ],
       "Go to next page": [
         "Перайсці на наступную старонку"
@@ -2303,6 +2312,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Праблема ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ],
       "Application problem": [
         "Праблема з праграмай"
@@ -4279,9 +4291,6 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Палепшыце да ${ BRAND_NAME } Duo, каб атрымаць неабмежаваны доступ да памочніка ў напісанні і іншыя функцыі."
       ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Палепшыце да ${ LUMO_SHORT_APP_NAME }, каб атрымаць неабмежаваны доступ да памочніка ў напісанні і іншыя функцыі."
-      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Атрымлівайце апавяшчэнні, калі адбываецца ўцечка вашага пароля або іншых даных са старонняга сэрвісу."
       ],
@@ -4999,9 +5008,6 @@
       "Could not unlock this item": [
         "Немагчыма разблакіраваць гэты элемент"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Не ўдалося захаваць далучэнне ў ${ DRIVE_APP_NAME }. Паспрабуйце зноў."
-      ],
       "Creating documents in non-folders is not allowed": [
         "Стварэнне дакументаў па-за іх межамі забаронена"
       ],
@@ -5078,7 +5084,7 @@
         "Памылка пры запампоўванні далучэнняў. Паведамленне не адпраўлена."
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "Failed loading group members": [
         "Збой загрузкі ўдзельнікаў групы"
@@ -10990,6 +10996,9 @@
       "Document ID": [
         "Ідэнтыфікатар дакумента"
       ],
+      "Domain name": [
+        "Даменнае імя"
+      ],
       "Don't ask again": [
         "Больш не пытаць"
       ],
@@ -11586,6 +11595,9 @@
       ],
       "Strong password": [
         "Надзейны пароль"
+      ],
+      "Subdomain name": [
+        "Імя паддамена"
       ],
       "Subject:": [
         "Тэма:"
@@ -12691,12 +12703,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з пашыраным доступам"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з абмежаваным доступам"
       ],
       "${ n } calendar": [
         "${ n } каляндар",
@@ -13975,6 +13981,9 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Пакуль што проста прыглядаюся"
+      ],
       "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
         "Пакінуць мой бягучы адрас электроннай пошты і выкарыстоўваць ${ BRAND_NAME } для ўліковых запісаў у інтэрнэце і рассылак"
       ],
@@ -14498,6 +14507,9 @@
       "Edit billing address": [
         "Рэдагаваць адрас аплаты"
       ],
+      "Expiry": [
+        "Тэрмін дзеяння"
+      ],
       "Got it": [
         "Зразумела"
       ],
@@ -14639,7 +14651,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -14987,6 +14999,12 @@
       ],
       "Your organization name": [
         "Ваша назва арганізацыі"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
+      ],
+      "yourdomain.com": [
+        "vashdamen.eu"
       ],
       "ZIP code": [
         "Паштовы індэкс"
@@ -17393,6 +17411,9 @@
       "Confirm recipient address?": [
         "Пацвердзіць адрас атрымальніка?"
       ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
       "Connect a Gmail address": [
         "Падключэнне адраса Gmail"
       ],
@@ -18131,6 +18152,9 @@
       "Set up email forwarding": [
         "Наладжванне перасылкі лістоў"
       ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
+      ],
       "Set up your family account": [
         "Наладзіць сямейны ўліковы запіс"
       ],
@@ -18376,6 +18400,9 @@
       ],
       "Your shorter address is now ready": [
         "Ваш больш кароткі адрас гатовы да выкарыстання"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Title header for keys table": {

@@ -310,6 +310,9 @@
       "Connect to video conferencing": [
         "Se connecter à la vidéoconférence"
       ],
+      "Connect your domain": [
+        "Connectez votre domaine"
+      ],
       "Connect your email": [
         "Connectez votre e-mail"
       ],
@@ -405,6 +408,9 @@
       ],
       "Create new password": [
         "Créer un nouveau mot de passe"
+      ],
+      "Create subdomain": [
+        "Créer un sous-domaine"
       ],
       "Custom": [
         "Personnaliser"
@@ -1718,6 +1724,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilisez ${ VPN_SHORT_APP_NAME } pour la confidentialité des données"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilisez un sous-domaine ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Utiliser une autre carte"
       ],
@@ -2003,6 +2012,11 @@
       ],
       "Writing assistant seats": [
         "Accès à l'assistant d'écriture"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
       ]
     },
     "Alert": {
@@ -4186,6 +4200,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configurez d'abord cette option pour activer votre organisation et personnaliser votre adresse e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connectez un domaine dont vous êtes propriétaire ou réservez un sous-domaine ${ BRAND_NAME } pour activer votre organisation immédiatement."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connectez votre CRM, votre site internet, vos imprimantes et bien plus encore."
       ],
@@ -4236,9 +4253,6 @@
       ],
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Pour un accès illimité à l'assistant d'écriture et plus encore, passez à l'abonnement ${ BRAND_NAME } Duo."
-      ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "Pour un accès illimité à l'assistant d'écriture et plus encore, changez d'abonnement pour ${ LUMO_SHORT_APP_NAME }."
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Recevez une notification lorsque votre mot de passe ou d'autres données ont été exposées par un service tiers."
@@ -4362,6 +4376,9 @@
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Pour utiliser ${ LUMO_SHORT_APP_NAME } dans ${ MAIL_APP_NAME }, demandez l'accès à votre admin."
       ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Pour utiliser l'assistant d'écriture et plus encore, passez à ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Activez la protection contre le suivi dans les messages pour empêcher les annonceurs et toute autre personne de suivre votre localisation et vos activités en ligne."
       ],
@@ -4462,6 +4479,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresse Gmail",
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresses Gmail"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adresses e-mail de votre équipe utiliseront ce domaine, par exemple vous@votredomaine.fr."
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Vous avez déjà créé 10 alias. Bénéficiez d'un nombre illimité d'alias et de 500 Go d'espace de stockage avec ${ BRAND_NAME } Unlimited."
@@ -4759,6 +4779,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } ne parvient pas à se connecter à votre compte externe."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Les sous-domaines ${ BRAND_NAME } ne sont pas disponibles pour le moment. Veuillez réessayer plus tard ou connecter un domaine dont vous êtes propriétaire."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } pour <${ email }>. Pour résoudre le problème, vous pouvez ajouter une autre clé ou désactiver le chiffrement pour ce contact."
       ],
@@ -4937,8 +4960,8 @@
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "Nous n'avons pas pu enregistrer la pièce jointe dans ${ DRIVE_APP_NAME }. Essayez à nouveau."
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "L'enregistrement n'a pas abouti dans ${ DRIVE_APP_NAME }"
       ],
       "Creating documents in non-folders is not allowed": [
         "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
@@ -5473,6 +5496,9 @@
       "Something went wrong. Please try again.": [
         "Une erreur s'est produite. Nous vous invitons à réessayer."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Une erreur s'est produite. Actualisez la page et réessayez."
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "${ BRAND_NAME } ne peut malheureusement pas déchiffrer votre message. Nous vous invitons à vérifier que toutes vos clés sont actives."
       ],
@@ -5490,6 +5516,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "Cette action ne peut pas être effectuée sur les messages de ce dossier"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ce sous-domaine est déjà utilisé. Choisissez-en un autre."
       ],
       "The amount due has changed. Please try again.": [
         "Le montant a changé. Nous vous invitons à réessayer."
@@ -5548,6 +5577,9 @@
       ],
       "This action cannot be performed": [
         "Cette action ne peut pas être effectuée."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Cette pièce jointe ne peut pas être enregistrée dans ${ DRIVE_APP_NAME }."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."
@@ -5624,6 +5656,9 @@
       "Unknown payment token status": [
         "Le statut du jeton de paiement est inconnu."
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilisez des lettres minuscules, chiffres et traits d’union."
+      ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
       ],
@@ -5639,8 +5674,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "Les clés de vérification pour ${ signatureType } ne sont pas disponibles."
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Nous n'avons pas pu récupérer la pièce jointe depuis ${ MAIL_APP_NAME }."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Nous n'avons pas pu envoyer le code de vérification en utilisant cette méthode."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Nous avons rencontré un problème lors du chiffrement de votre fichier."
       ],
       "Wrong billing address": [
         "L'adresse de facturation n'est pas correct."
@@ -7197,6 +7238,9 @@
       ],
       "${ storage } storage": [
         "${ storage } d'espace de stockage"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vous appartient. Utilisez-le pour créer des adresses d’équipe. Vous pourrez y associer votre propre nom de domaine plus tard, quand vous serez prêt."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } non lu",
@@ -9100,6 +9144,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "L'accès aux capacités de stockage dans ce navigateur n'est pas possible. Nous en avons besoin pour activer la recherche de contenu dans les messages."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Les sous-domaines ne peuvent pas être modifiés après leur création."
+      ],
       "Subject": [
         "Objet"
       ],
@@ -9357,6 +9404,9 @@
       "This message will expire tomorrow at ${ value }": [
         "Ce message expirera demain à ${ value }."
       ],
+      "This name can't be changed later.": [
+        "Ce nom ne peut pas être modifié ultérieurement."
+      ],
       "This only needs to be done once.": [
         "Vous ne devez le faire qu'une seule fois."
       ],
@@ -9597,6 +9647,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "Utilisez les raccourcis clavier pour gérer vos messages plus rapidement."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilisez uniquement des lettres, des chiffres et des traits d’union."
+      ],
       "Users": [
         "Utilisateurs"
       ],
@@ -9763,6 +9816,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Vous utilisez plus d'espace de stockage que ce qui est prévu dans l'abonnement ${ downgradedPlanName }. Nous vous invitons à supprimer ou à retirer des données pour pouvoir passer à un abonnement inférieur."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Vous pouvez ajouter un domaine ou un sous-domaine ultérieurement dans les paramètres."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Vous pouvez l'ajouter en tant que pièce jointe ou l'intégrer dans le corps de votre message."
       ],
@@ -9869,6 +9925,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Vous serez peut-être redirigé vers le site internet de votre banque."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Vous devez contrôler les paramètres DNS de ce domaine pour en vérifier la propriété."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "Vous avez sélectionné **${ checked } conversation** dans votre catégorie ${ categoryLabel }",
@@ -9993,6 +10052,9 @@
       "Your email address was exposed:": [
         "Votre adresse e-mail a été exposée :"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vos adresses e-mail se termineront par @votre-sous-domaine.${ apex }. Saisissez ci-dessous un nom unique pour votre organisation."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
       ],
@@ -10075,6 +10137,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Votre abonnement sera automatiquement renouvelé le ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adresses e-mail de votre équipe se termineront par :"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Votre version d'essai se terminera dans ${ timeRemaining }."
@@ -10728,6 +10793,9 @@
       "Document ID": [
         "ID du document"
       ],
+      "Domain name": [
+        "Nom de domaine"
+      ],
       "Don't ask again": [
         "Ne plus demander"
       ],
@@ -11324,6 +11392,9 @@
       ],
       "Strong password": [
         "Mot de passe sécurisé"
+      ],
+      "Subdomain name": [
+        "Nom du sous-domaine"
       ],
       "Subject:": [
         "Objet :"
@@ -12397,12 +12468,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistant d'écriture ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès étendu"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès limité"
       ],
       "${ n } calendar": [
         "${ n } calendrier",
@@ -14167,6 +14232,9 @@
       "Edit billing address": [
         "Modifier l'adresse de facturation"
       ],
+      "Expiry": [
+        "Expiration"
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -14649,6 +14717,12 @@
       ],
       "Your organization name": [
         "Nom de votre organisation"
+      ],
+      "your-organization": [
+        "votre-organisation"
+      ],
+      "yourdomain.com": [
+        "votredomaine.fr"
       ],
       "ZIP code": [
         "Code postal"
@@ -16375,6 +16449,9 @@
       "Email address copied to clipboard": [
         "L'adresse e-mail a été copiée dans le presse-papiers."
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Fichier enregistré en toute sécurité dans ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "L'empreinte a été copiée dans le presse-papiers."
       ],
@@ -16517,6 +16594,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Vous avez résilié votre abonnement."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "« ${ shownFileName } » a été enregistré en toute sécurité dans ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -16902,6 +16982,9 @@
       "Confirm recipient address?": [
         "Confirmer l'adresse du destinataire ?"
       ],
+      "Confirm your subdomain": [
+        "Confirmez votre sous-domaine"
+      ],
       "Connect a Gmail address": [
         "Connectez une adresse Gmail"
       ],
@@ -16955,6 +17038,9 @@
       ],
       "Create new group": [
         "Créer un nouveau groupe"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Créez votre sous-domaine ${ BRAND_NAME }"
       ],
       "Currency": [
         "Devise"
@@ -17038,6 +17124,9 @@
       ],
       "Distraction-free emailing": [
         "Une messagerie électronique sans distractions"
+      ],
+      "Do you already own a domain?": [
+        "Possédez-vous déjà un domaine ?"
       ],
       "Don't give spam a chance": [
         "Ne laissez aucune chance aux messages indésirables/spam"
@@ -17624,6 +17713,9 @@
       "Set up email forwarding": [
         "Configurer le transfert automatique des messages"
       ],
+      "Set up your email domain": [
+        "Configurez votre domaine de messagerie"
+      ],
       "Set up your family account": [
         "Configurez votre compte familial"
       ],
@@ -17865,6 +17957,9 @@
       ],
       "Your shorter address is now ready": [
         "Votre adresse au format plus court est maintenant prête."
+      ],
+      "Your subdomain is ready": [
+        "Votre sous-domaine est prêt"
       ]
     },
     "Title header for keys table": {

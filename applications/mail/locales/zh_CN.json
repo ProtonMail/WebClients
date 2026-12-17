@@ -309,6 +309,9 @@
       "Connect to video conferencing": [
         "连接至视频会议"
       ],
+      "Connect your domain": [
+        "连接您的域名"
+      ],
       "Connect your email": [
         "关联您的邮箱"
       ],
@@ -404,6 +407,9 @@
       ],
       "Create new password": [
         "创建新密码"
+      ],
+      "Create subdomain": [
+        "创建子域名"
       ],
       "Custom": [
         "自定义"
@@ -1707,6 +1713,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "使用 ${ VPN_SHORT_APP_NAME } 保护隐私"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "使用 ${ BRAND_NAME } 子域名"
+      ],
       "Use a different card": [
         "使用其他银行卡"
       ],
@@ -1978,6 +1987,11 @@
       ],
       "Writing assistant seats": [
         "写作助手席位"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
       ]
     },
     "Alert": {
@@ -4149,6 +4163,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "连接您自己的域名，或认领一个 ${ BRAND_NAME } 子域名，立即激活您的组织。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "连接您的 CRM、网站、打印机等。"
       ],
@@ -4199,9 +4216,6 @@
       ],
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "升级至 ${ BRAND_NAME } Duo，以无限制使用写作助手及更多功能。"
-      ],
-      "For unlimited access to the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
-        "升级至 ${ LUMO_SHORT_APP_NAME }，以获得无限制使用的写作助手及其他功能。"
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "如果您的密码或其他数据从第三方服务泄露，您会收到通知。"
@@ -4418,6 +4432,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "您的套餐总共支持 ${ MAX_SYNC_PAID_USER } 个 Gmail 地址。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "您团队的邮箱地址将使用它，例如 you@yourdomain.com。"
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "您已创建了 10 个别名。使用 ${ BRAND_NAME }  Unlimited，获得无限别名和 500 GB 的存储空间。"
@@ -4713,6 +4730,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } 无法连接到您的外部账户"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 子域名当前不可用。请稍后重试，或连接您自己的域名。"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } (针对 <${ email }>)，您可以添加其他密钥或为此联系人禁用加密以解决该问题。"
       ],
@@ -4890,8 +4910,8 @@
       "Could not unlock this item": [
         "无法解锁此项目"
       ],
-      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "无法将附件保存至 ${ DRIVE_APP_NAME }，请重试。"
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "无法保存到 ${ DRIVE_APP_NAME }"
       ],
       "Creating documents in non-folders is not allowed": [
         "不允许在非文件夹中创建文档"
@@ -5403,6 +5423,9 @@
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "出错啦，请重新加载页面后重试。"
+      ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "对不起，${ BRAND_NAME } 无法解密您的邮件。请检查您的所有密钥是否均已激活。"
       ],
@@ -5420,6 +5443,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "无法对此文件夹中的邮件执行操作"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "该子域名已被占用。请选择其他名称。"
       ],
       "The amount due has changed. Please try again.": [
         "应付金额已更改，请重试。"
@@ -5477,6 +5503,9 @@
       ],
       "This action cannot be performed": [
         "无法执行操作"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "此附件无法保存到 ${ DRIVE_APP_NAME }。"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "此项超过了 ${ maximumLength } 个字符的长度限制。"
@@ -5553,6 +5582,9 @@
       "Unknown payment token status": [
         "支付状态不明"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "请使用小写字母、数字和连字符。"
+      ],
       "Username must begin with a letter or digit": [
         "用户名必须以字母或数字开头"
       ],
@@ -5568,8 +5600,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "${ signatureType } 的验证密钥不可用"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "我们无法从 ${ MAIL_APP_NAME } 获取该附件。"
+      ],
       "We couldn’t send a verification code using this method.": [
         "我们无法通过此类方式发送验证码。"
+      ],
+      "We hit a snag while encrypting your file.": [
+        "加密您的文件时遇到问题。"
       ],
       "Wrong billing address": [
         "错误的账单地址"
@@ -7056,6 +7094,9 @@
       ],
       "${ storage } storage": [
         "${ storage } 存储空间"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } 已归您所有。用它来创建团队地址。您之后随时可以连接自己的域名。"
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } 封未读"
@@ -8914,6 +8955,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "此浏览器不支持存储功能，我们需要此支持来启用邮件内容搜索。"
       ],
+      "Subdomains can't be changed after creation.": [
+        "子域名创建后无法更改。"
+      ],
       "Subject": [
         "主题"
       ],
@@ -9166,6 +9210,9 @@
       "This message will expire tomorrow at ${ value }": [
         "邮件将于明天 ${ value } 过期"
       ],
+      "This name can't be changed later.": [
+        "此名称之后无法更改。"
+      ],
       "This only needs to be done once.": [
         "仅需执行一次"
       ],
@@ -9406,6 +9453,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "使用键盘快捷键加快邮件管理速度"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "仅可使用字母、数字和连字符。"
+      ],
       "Users": [
         "用户"
       ],
@@ -9571,6 +9621,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "您当前使用的存储空间已超出 ${ downgradedPlanName } 套餐所包含的容量。请删除数据以便降级。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "您之后可以在设置中添加域名或子域名。"
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "您可以将其添加为附件，或在邮件正文中嵌入显示。"
       ],
@@ -9669,6 +9722,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "您可能将转至银行网站。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "您必须能控制此域名的 DNS 设置才能验证所有权。"
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "您在 ${ categoryLabel } 分类中已选 **${ checked } 项会话**"
@@ -9778,6 +9834,9 @@
       "Your email address was exposed:": [
         "您的邮箱地址已被泄露："
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "您的邮箱地址将以 @yoursubdomain.${ apex } 结尾。请在下方为您的组织输入一个唯一名称。"
+      ],
       "Your email will only be used for this one-time verification.": [
         "您的邮箱将只会用于此一次性验证。"
       ],
@@ -9858,6 +9917,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "您的订阅将于${ renewalTime }自动续订。"
+      ],
+      "Your team's email addresses will end in:": [
+        "您团队的邮箱地址将以以下内容结尾："
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "您的试用将于 ${ timeRemaining } 结束。"
@@ -10503,6 +10565,9 @@
       "Document ID": [
         "文档 ID"
       ],
+      "Domain name": [
+        "域名"
+      ],
       "Don't ask again": [
         "不再询问"
       ],
@@ -11096,6 +11161,9 @@
       ],
       "Strong password": [
         "强密码"
+      ],
+      "Subdomain name": [
+        "子域名名称"
       ],
       "Subject:": [
         "主题："
@@ -12150,12 +12218,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 写作助手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，已扩展访问权限"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 写作助手，有限访问权限"
       ],
       "${ n } calendar": [
         "${ n } 份日历"
@@ -14362,6 +14424,12 @@
       "Your organization name": [
         "您的组织名称"
       ],
+      "your-organization": [
+        "your-organization"
+      ],
+      "yourdomain.com": [
+        "你的域名.com"
+      ],
       "ZIP code": [
         "邮政编码"
       ]
@@ -16019,6 +16087,9 @@
       "Email address copied to clipboard": [
         "邮箱地址已复制到剪贴板"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "文件已安全保存到 ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "指纹已复制到剪贴板"
       ],
@@ -16159,6 +16230,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "您已成功取消订阅"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }”已安全保存到 ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -16530,6 +16604,9 @@
       "Confirm recipient address?": [
         "确认收件人地址？"
       ],
+      "Confirm your subdomain": [
+        "确认您的子域名"
+      ],
       "Connect a Gmail address": [
         "关联 Gmail 地址"
       ],
@@ -16583,6 +16660,9 @@
       ],
       "Create new group": [
         "创建群组"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "创建您的 ${ BRAND_NAME } 子域名"
       ],
       "Currency": [
         "货币"
@@ -16661,6 +16741,9 @@
       ],
       "Distraction-free emailing": [
         "专注邮件，拒绝干扰"
+      ],
+      "Do you already own a domain?": [
+        "您已经拥有域名了吗？"
       ],
       "Don't give spam a chance": [
         "不给垃圾邮件可乘之机"
@@ -17244,6 +17327,9 @@
       "Set up email forwarding": [
         "设置邮件转发"
       ],
+      "Set up your email domain": [
+        "设置您的邮箱域名"
+      ],
       "Set up your family account": [
         "设置您的家庭账户"
       ],
@@ -17483,6 +17569,9 @@
       ],
       "Your shorter address is now ready": [
         "您的较短地址现已准备就绪"
+      ],
+      "Your subdomain is ready": [
+        "您的子域名已准备就绪"
       ]
     },
     "Title header for keys table": {
