@@ -132,7 +132,9 @@ export function createMediaOutput(
                         playbackSignal.throwIfAborted();
                         now = video.currentTime || start;
                     }
-                    if (buffer.buffered.length && buffer.buffered.start(0) < now - 30) {
+                    // Firefox updates currentTime before it delivers the seeking event. The new
+                    // target can be outside this buffer while the previous writer is still alive.
+                    if (!video.seeking && buffer.buffered.length && buffer.buffered.start(0) < now - 30) {
                         await evict(now - 15);
                     }
                     const chunk = new Uint8Array(bytes);
