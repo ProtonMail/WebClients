@@ -45,7 +45,7 @@
         "està parlant"
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
-        "La vostra pròpia imatge. Utilitzeu les tecles de fletxa, o toqueu-la, per moure-la a una altra cantonada."
+        "La vostra pròpia vista. Utilitzeu les tecles de fletxa, o toqueu-la, per a moure-la a una altra cantonada."
       ]
     },
     "Accessibility announcement": {
@@ -112,6 +112,12 @@
       ],
       "Blurred office background applied": [
         "S'ha aplicat el fons d'oficina difuminat"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Les sales per a grups reduïts es tancaran en menys de 10 segons"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Les sales per a grups reduïts es tancaran en menys d'un minut"
       ],
       "Connection lost. Reconnecting…": [
         "S'ha perdut la connexió. S'està tornant a connectar…"
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "S'ha aplicat el vostre propi fons"
+      ],
+      "You’re back in the main room": [
+        "Heu tornat a la sala principal"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sou a ${ roomLabel }"
       ]
     },
     "Action": {
@@ -246,6 +258,9 @@
       "Allow live captions": [
         "Permet els subtítols en directe"
       ],
+      "Allow whiteboard": [
+        "Permeteu la pissarra"
+      ],
       "Anyone with the link can join immediately": [
         "Qualsevol persona amb l'enllaç s'hi pot unir immediatament"
       ],
@@ -279,6 +294,9 @@
       "Blur background": [
         "Difumina el fons"
       ],
+      "Breakout rooms": [
+        "Sales per a grups reduïts"
+      ],
       "Cancel": [
         "Cancel·la"
       ],
@@ -299,6 +317,9 @@
       ],
       "Close": [
         "Tanca"
+      ],
+      "Close breakout rooms": [
+        "Tanca les sales per a grups reduïts"
       ],
       "Close preview": [
         "Tanca la previsualització"
@@ -383,6 +404,9 @@
       ],
       "Dismiss": [
         "Descarta"
+      ],
+      "Dismiss message from the host": [
+        "Descarta el missatge de l'amfitrió"
       ],
       "Dismiss new mentions": [
         "Ignora les mencions noves"
@@ -507,6 +531,9 @@
       "Join": [
         "Uneix-te"
       ],
+      "Join ${ roomLabel }": [
+        "Uneix-te a ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Sons d'entrada i sortida"
       ],
@@ -585,6 +612,12 @@
       "More reactions": [
         "Més reaccions"
       ],
+      "Move": [
+        "Mou"
+      ],
+      "Move ${ participantName }": [
+        "Moveu ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Silencia ${ participantName }"
       ],
@@ -609,6 +642,9 @@
       "Open ${ name }": [
         "Obre ${ name }"
       ],
+      "Open breakout rooms": [
+        "Obriu les sales per a grups reduïts"
+      ],
       "Open link": [
         "Obre l'enllaç"
       ],
@@ -629,9 +665,6 @@
       ],
       "Pause": [
         "Pausa"
-      ],
-      "Picture-in-picture while sharing": [
-        "Mostra imatge sobre imatge durant la compartició"
       ],
       "Play ${ name }": [
         "Reprodueix ${ name }"
@@ -746,6 +779,9 @@
       "Return to dashboard": [
         "Torna al tauler de control"
       ],
+      "Return to main room": [
+        "Torneu a la sala principal"
+      ],
       "Room": [
         "Sala"
       ],
@@ -778,6 +814,9 @@
       ],
       "Send reply": [
         "Envia la resposta"
+      ],
+      "Send to all rooms": [
+        "Envieu-ho a totes les sales"
       ],
       "Set as album cover": [
         "Estableix com a portada de l'àlbum"
@@ -961,7 +1000,7 @@
         "Mostra"
       ],
       "View ${ presenterName }’s presentation": [
-        "Visualitza la presentació de ${ presenterName }"
+        "Mostra la presentació de ${ presenterName }"
       ],
       "View invoice": [
         "Mostra la factura"
@@ -970,7 +1009,7 @@
         "Mostra els detalls de seguretat"
       ],
       "View the presentation": [
-        "Visualitza la presentació"
+        "Mostra la presentació"
       ],
       "View whiteboard": [
         "Mostra la pissarra"
@@ -1015,9 +1054,17 @@
         "Obre-ho a ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Còpia de ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Permet els subtítols en directe"
+      ],
+      "Allow whiteboard": [
+        "Permeteu la pissarra"
       ],
       "Audio settings": [
         "Preferències d'àudio"
@@ -1081,9 +1128,6 @@
       ],
       "Participant host control options": [
         "Opcions de control dels participants per part de l'amfitrió"
-      ],
-      "Picture-in-picture while sharing": [
-        "Imatge sobre imatge durant la compartició"
       ],
       "Rotate camera": [
         "Gira la càmera"
@@ -2191,6 +2235,15 @@
       "Bookmark password is not available": [
         "La contrasenya de l'adreça d'interès no està disponible"
       ],
+      "Breakout rooms are already open": [
+        "Les sales per a grups reduïts ja estan obertes"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "No s'han pogut tancar les sales per a grups reduïts. Torneu-ho a provar."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "No s'han pogut obrir les sales per a grups reduïts. Torneu-ho a provar."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "No s'han pogut iniciar la càmera i el micròfon. Torneu-los a activar."
       ],
@@ -2317,8 +2370,14 @@
       "Enter a meeting name": [
         "Introduïu un nom per a la reunió"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Introduïu un nombre de l'1 al ${ maxRooms }"
+      ],
       "Enter a time": [
         "Introduïu una hora"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Introduïu un nombre enter de minuts o deixeu-lo en blanc"
       ],
       "Enter your username without the domain (@example.com)": [
         "Introduïu el vostre nom d'usuari sense el domini (@exemple.cat)"
@@ -2526,7 +2585,7 @@
         "Número no vàlid"
       ],
       "Not enough storage in your ${ DRIVE_APP_NAME }.": [
-        "No hi ha prou espai d'emmagatzematge al vostre ${ DRIVE_APP_NAME }."
+        "No teniu prou espai d'emmagatzematge al ${ DRIVE_APP_NAME }."
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "No hi ha prou espai d'emmagatzematge per a enregistrar. Allibereu-ne i torneu-ho a provar."
@@ -2607,7 +2666,7 @@
         "La compartició de pantalla no és compatible amb el vostre dispositiu"
       ],
       "Send or remove the attached file first": [
-        "Envieu o elimineu primer el fitxer adjunt"
+        "Envieu o esborreu primer el fitxer adjunt"
       ],
       "Setting not saved. Try again.": [
         "No s'ha desat la preferència. Torneu-ho a provar."
@@ -2669,6 +2728,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "No s'ha pogut finalitzar la reunió. Reviseu la connexió i torneu-ho a provar."
       ],
+      "The message could not be sent. Try again.": [
+        "No s'ha pogut enviar el missatge. Torneu-ho a provar."
+      ],
+      "The participant could not be moved. Try again.": [
+        "No s'ha pogut moure el participant. Torneu-ho a provar."
+      ],
       "The selected microphone is no longer available.": [
         "El micròfon seleccionat ja no està disponible."
       ],
@@ -2723,6 +2788,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, cal que l'amfitrió finalitzi la reunió i la torni a iniciar."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Aquest missatge és massa llarg. Escurceu-lo i torneu-ho a provar."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Per a compartir la pantalla, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
       ],
@@ -2734,6 +2802,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Per a utilitzar el micròfon, permeteu-ho a les preferències del navegador i torneu a unir-vos a la trucada."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Massa intents. Espereu un moment i torneu-ho a provar."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Hi ha massa missatges. Espereu una estona i torneu-ho a provar."
       ],
       "Too many server errors, please try again later": [
         "S'han produït massa errors del servidor. Torneu-ho a provar més tard"
@@ -2853,7 +2927,7 @@
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
+        "El dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -3022,7 +3096,7 @@
         "${ hiddenParticipantTitle }. La reunió és plena"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "Les reaccions amb emoticones de ${ LUMO_SHORT_APP_NAME } encara no estan disponibles per a vós"
+        "Encara no teniu disponibles les reaccions amb emojis de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ maxParticipants } participant limit reached": [
         "S'ha arribat al límit de ${ maxParticipants } participants"
@@ -3067,6 +3141,9 @@
       ],
       "${ participantName } left": [
         "${ participantName } ha marxat"
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } s'ha mogut a ${ roomLabel }"
       ],
       "${ participantName } started the whiteboard": [
         "${ participantName } ha iniciat la pissarra"
@@ -3196,6 +3273,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Abans de sol·licitar un nou codi de verificació, reviseu la carpeta de correu brossa i si ${ strong } és l'adreça correcta."
+      ],
+      "Breakout rooms are closing": [
+        "S'estan tancant les sales per a grups reduïts"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Les sales per a grups reduïts es tancaran d'aquí a ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "S'han obert les sales per a grups reduïts"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "En continuar a la reunió, reconeixeu i consentiu que se us enregistri."
@@ -3359,6 +3445,9 @@
       "Everyone has been disconnected from the call.": [
         "Tothom ha estat desconnectat de la trucada."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tothom de la reunió pot fer servir la pissarra"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Tot el que hi ha a la pissarra s'eliminarà per a tothom a la reunió."
       ],
@@ -3421,6 +3510,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Si heu perdut l'accés a la vostra aplicació d'autenticació, podeu fer servir 1 dels 16 codis de recuperació de seguretat que se us van proporcionar quan vau configurar l'autenticació de doble factor. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "En una sala per a grups reduïts"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "En una sala per a grups reduïts · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "A Firefox, obriu ${ configPage } i configureu ${ preference } com a ${ value }."
@@ -3548,6 +3643,9 @@
       "Message from ${ participantName }": [
         "Hi ha un missatge de ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "S'ha enviat el missatge a totes les sales"
+      ],
       "microphone": [
         "micròfon"
       ],
@@ -3559,6 +3657,9 @@
       ],
       "More options": [
         "Més opcions"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "S'està movent a ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Silencia el micròfon"
@@ -3586,6 +3687,9 @@
       ],
       "No microphone detected": [
         "No s'ha detectat cap micròfon"
+      ],
+      "No one can use the whiteboard": [
+        "Ningú no pot fer servir la pissarra"
       ],
       "No publications": [
         "No hi ha publicacions"
@@ -3626,6 +3730,9 @@
       "Open the window you want to share, then try again.": [
         "Obriu la finestra que voleu compartir i torneu-ho a provar."
       ],
+      "Optional": [
+        "Opcional"
+      ],
       "Other accounts": [
         "Altres comptes"
       ],
@@ -3646,6 +3753,9 @@
       ],
       "Participant counts don’t match": [
         "El nombre de participants no coincideix"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Els participants estan distribuïts de manera uniforme entre les sales."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Els participants poden activar els subtítols en directe. Activeu els vostres a Visualització."
@@ -3672,10 +3782,10 @@
         "Permeteu l'accés a la càmera per a obtenir la millor experiència."
       ],
       "Please enable access to your microphone and camera for the best experience.": [
-        "Permeteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
+        "Permeteu l'accés al micròfon i a la càmera per a obtenir la millor experiència."
       ],
       "Please enable access to your microphone for the best experience.": [
-        "Permeteu l'accés al micròfon per obtenir la millor experiència."
+        "Permeteu l'accés al micròfon per a obtenir la millor experiència."
       ],
       "Please open the document to view it.": [
         "Obriu el document per visualitzar-lo."
@@ -3773,6 +3883,9 @@
       "Restore": [
         "Restaura"
       ],
+      "Returning to the main room…": [
+        "S'està tornant a la sala principal…"
+      ],
       "Room deleted": [
         "S'ha eliminat la sala"
       ],
@@ -3843,7 +3956,7 @@
         "Inicieu la sessió"
       ],
       "Sign in and rejoin the call to share files": [
-        "Inicieu sessió i torneu a unir-vos a la trucada per compartir fitxers"
+        "Inicieu la sessió i torneu a unir-vos a la trucada per a compartir fitxers"
       ],
       "Something went wrong. Please try again.": [
         "Alguna cosa ha anat malament. Torneu-ho a provar."
@@ -3893,8 +4006,11 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'amfitrió no és a la reunió en aquest moment. El recompte de participants tornarà a coincidir quan l'amfitrió s'hi uneixi."
       ],
+      "The host turned off the whiteboard for this meeting": [
+        "L'amfitrió ha desactivat la pissarra per a aquesta reunió"
+      ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
-        "La reunió finalitzarà per a tots els participants i s'esborrarà la pissarra."
+        "La reunió finalitzarà per a tots els participants i s'eliminarà la pissarra."
       ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
@@ -4139,8 +4255,14 @@
       "Your phone number will only be used for this one-time verification.": [
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
       ],
+      "You’re here": [
+        "Sou aquí"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sou a ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
-        "Sou l'última persona de la reunió. Quan sortiu, es netejarà la pissarra."
+        "Sou l'última persona de la reunió. Quan sortiu, s'eliminarà la pissarra."
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Sou l'última persona amb la pissarra. Quan sortiu, s'eliminarà."
@@ -4154,7 +4276,7 @@
         "Ctrl"
       ],
       "Delete": [
-        "Esborra"
+        "Supr"
       ],
       "Shift": [
         "Majúscules"
@@ -4182,7 +4304,7 @@
         "El·lipse"
       ],
       "Eraser": [
-        "Esborrador"
+        "Goma d'esborrar"
       ],
       "Frame tool": [
         "Eina de marc"
@@ -4200,7 +4322,7 @@
         "Rectangle"
       ],
       "Redo": [
-        "Refer"
+        "Refés"
       ],
       "Select all": [
         "Selecciona-ho tot"
@@ -4255,8 +4377,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Permeteu que els participants tornin a la sala principal"
+      ],
       "Anyone with the link can join": [
         "Qualsevol persona amb l'enllaç s'hi podrà unir"
+      ],
+      "Assignment": [
+        "Assignació"
       ],
       "Attach screenshot(s)": [
         "Adjunta una o més captures de pantalla"
@@ -4273,6 +4401,12 @@
       "Auto-detect": [
         "Detecció automàtica"
       ],
+      "Automatic": [
+        "Automàtic"
+      ],
+      "Automatic picture-in-picture": [
+        "Imatge sobre imatge automàtica"
+      ],
       "Beach landscape background": [
         "Fons de paisatge de platja"
       ],
@@ -4281,6 +4415,9 @@
       ],
       "Blurred office background": [
         "Fons d'oficina difuminat"
+      ],
+      "Breakout room": [
+        "Sala per a grups reduïts"
       ],
       "Browser": [
         "Navegador"
@@ -4426,8 +4563,14 @@
       "Live captions": [
         "Subtítols en directe"
       ],
+      "Main room": [
+        "Sala principal"
+      ],
       "Manage recordings": [
         "Gestiona els enregistraments"
+      ],
+      "Manual": [
+        "Manual"
       ],
       "Meeting ID": [
         "Identificador de la reunió"
@@ -4440,6 +4583,9 @@
       ],
       "Message": [
         "Missatge"
+      ],
+      "Message to all rooms": [
+        "Missatge a totes les sales"
       ],
       "Microphone Active": [
         "Micròfon actiu"
@@ -4458,6 +4604,9 @@
       ],
       "Name": [
         "Nom"
+      ],
+      "Number of rooms": [
+        "Nombre de sales"
       ],
       "Operating system": [
         "Sistema operatiu"
@@ -4501,6 +4650,12 @@
       "Reveal password": [
         "Mostra la contrasenya"
       ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nom de la sala ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Desa el meu nom en aquest dispositiu"
       ],
@@ -4536,6 +4691,9 @@
       ],
       "System information": [
         "Informació del sistema"
+      ],
+      "Timer in minutes": [
+        "Temporitzador en minuts"
       ],
       "Track SID": [
         "Rastreja el SID"
@@ -4838,6 +4996,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Sempre"
+      ],
       "Audio was breaking up": [
         "L'àudio s'interrompia"
       ],
@@ -4853,6 +5014,9 @@
       "I couldn't see the presentation": [
         "No podia veure la presentació"
       ],
+      "Never": [
+        "Mai"
+      ],
       "Others couldn't hear me": [
         "Els altres no em podien sentir"
       ],
@@ -4864,6 +5028,12 @@
       ],
       "Video quality was poor": [
         "La qualitat del vídeo era baixa"
+      ],
+      "When I share my screen": [
+        "Quan comparteixo la pantalla"
+      ],
+      "When I switch tabs": [
+        "Quan canvieu de pestanya"
       ]
     },
     "passwordless": {
@@ -4909,7 +5079,7 @@
         "Introduïu l'hora"
       ],
       "Enter your name to join": [
-        "Introduïu el vostre nom per a unir-vos-hi"
+        "Introduïu el nom per a unir-vos-hi"
       ],
       "Find...": [
         "Cerca..."
@@ -5187,6 +5357,9 @@
       "Blur and personal": [
         "Difuminat i personal"
       ],
+      "Breakout rooms": [
+        "Sales per a grups reduïts"
+      ],
       "Browser not supported": [
         "Aquest navegador no és compatible"
       ],
@@ -5303,7 +5476,7 @@
         "S'està iniciant la reunió..."
       ],
       "Leave and delete the whiteboard?": [
-        "Voleu sortir i esborrar la pissarra?"
+        "Voleu sortir i eliminar la pissarra?"
       ],
       "Local Participant": [
         "Participant local"
@@ -5325,6 +5498,9 @@
       ],
       "Meeting locked": [
         "S'ha bloquejat la reunió"
+      ],
+      "Message from the host": [
+        "Missatge de l'amfitrió"
       ],
       "Messaging Layer Security": [
         "Seguretat de la capa de missatgeria"

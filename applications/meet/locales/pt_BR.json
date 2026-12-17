@@ -246,6 +246,9 @@
       "Allow live captions": [
         "Permitir legendas ao vivo"
       ],
+      "Allow whiteboard": [
+        "Permitir quadro branco"
+      ],
       "Anyone with the link can join immediately": [
         "Qualquer pessoa que tenha o link pode participar imediatamente"
       ],
@@ -585,6 +588,9 @@
       "More reactions": [
         "Mais reações"
       ],
+      "Move": [
+        "Mover"
+      ],
       "Mute ${ participantName }": [
         "Silenciar ${ participantName }"
       ],
@@ -629,9 +635,6 @@
       ],
       "Pause": [
         "Pausar"
-      ],
-      "Picture-in-picture while sharing": [
-        "Picture-in-picture enquanto compartilhando"
       ],
       "Play ${ name }": [
         "Reproduzir ${ name }"
@@ -1015,9 +1018,17 @@
         "Abrir no ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Permitir legendas ao vivo"
+      ],
+      "Allow whiteboard": [
+        "Permitir quadro branco"
       ],
       "Audio settings": [
         "Configurações de áudio"
@@ -1081,9 +1092,6 @@
       ],
       "Participant host control options": [
         "Opções de controle do anfitrião para participantes"
-      ],
-      "Picture-in-picture while sharing": [
-        "Picture-in-picture enquanto compartilhando"
       ],
       "Rotate camera": [
         "Girar câmera"
@@ -2525,6 +2533,9 @@
       "Not a valid number": [
         "Não é um número válido"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Não há armazenamento suficiente no seu ${ DRIVE_APP_NAME }."
+      ],
       "Not enough storage space to record. Free up space and try again.": [
         "Espaço de armazenamento insuficiente para gravação. Libere espaço e tente novamente."
       ],
@@ -3616,6 +3627,9 @@
       ],
       "Open the window you want to share, then try again.": [
         "Abra a janela que você deseja compartilhar e tente novamente."
+      ],
+      "Optional": [
+        "Opcional"
       ],
       "Other accounts": [
         "Outras contas"
@@ -4823,6 +4837,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Sempre"
+      ],
       "Audio was breaking up": [
         "O áudio está falhando"
       ],
@@ -4838,6 +4855,9 @@
       "I couldn't see the presentation": [
         "Eu não consegui ver a apresentação"
       ],
+      "Never": [
+        "Nunca"
+      ],
       "Others couldn't hear me": [
         "Os outros não conseguiam me ouvir"
       ],
@@ -4849,6 +4869,9 @@
       ],
       "Video quality was poor": [
         "A qualidade do vídeo está ruim"
+      ],
+      "When I share my screen": [
+        "Quando compartilho minha tela"
       ]
     },
     "passwordless": {

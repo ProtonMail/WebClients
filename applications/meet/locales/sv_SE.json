@@ -113,6 +113,12 @@
       "Blurred office background applied": [
         "Oskarp kontorsbakgrund tillämpad"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Grupprummen stängs om mindre än 10 sekunder"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Grupprummen stängs om mindre än en minut"
+      ],
       "Connection lost. Reconnecting…": [
         "Anslutning förlorad. Återansluter …"
       ],
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "Din egen bakgrund tillämpad"
+      ],
+      "You’re back in the main room": [
+        "Du är tillbaka i huvudrummet"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du är i ${ roomLabel }"
       ]
     },
     "Action": {
@@ -246,6 +258,9 @@
       "Allow live captions": [
         "Tillåt undertexter i realtid"
       ],
+      "Allow whiteboard": [
+        "Tillåt whiteboard"
+      ],
       "Anyone with the link can join immediately": [
         "Alla med länken kan gå med direkt"
       ],
@@ -279,6 +294,9 @@
       "Blur background": [
         "Bakgrundsoskärpa"
       ],
+      "Breakout rooms": [
+        "Grupprum"
+      ],
       "Cancel": [
         "Avbryt"
       ],
@@ -299,6 +317,9 @@
       ],
       "Close": [
         "Stäng"
+      ],
+      "Close breakout rooms": [
+        "Stäng grupprum"
       ],
       "Close preview": [
         "Stäng förhandsgranskning"
@@ -384,6 +405,9 @@
       "Dismiss": [
         "Avfärda"
       ],
+      "Dismiss message from the host": [
+        "Avfärda meddelande från värden"
+      ],
       "Dismiss new mentions": [
         "Avfärda nya omnämnanden"
       ],
@@ -406,25 +430,25 @@
         "Ladda ner ${ attachment.name }"
       ],
       "Download app": [
-        "Ladda ner app"
+        "Ladda ned app"
       ],
       "Download local participant report": [
-        "Ladda ner lokal deltagarrapport"
+        "Ladda ned lokal deltagarrapport"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Download now": [
         "Ladda ner nu"
       ],
       "Download participant report": [
-        "Ladda ner deltagarrapport"
+        "Ladda ned deltagarrapport"
       ],
       "Download recording": [
-        "Ladda ner inspelning"
+        "Ladda ned inspelning"
       ],
       "Download room level report": [
-        "Ladda ner rapport på rumsnivå"
+        "Ladda ned rapport på rumsnivå"
       ],
       "Edit": [
         "Redigera"
@@ -507,6 +531,9 @@
       "Join": [
         "Gå med"
       ],
+      "Join ${ roomLabel }": [
+        "Gå med ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Gå med och lämna ljud"
       ],
@@ -585,6 +612,12 @@
       "More reactions": [
         "Fler reaktioner"
       ],
+      "Move": [
+        "Flytta"
+      ],
+      "Move ${ participantName }": [
+        "Flytta ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Tysta ${ participantName }"
       ],
@@ -609,6 +642,9 @@
       "Open ${ name }": [
         "Öppna ${ name }"
       ],
+      "Open breakout rooms": [
+        "Öppna grupprum"
+      ],
       "Open link": [
         "Öppna länk"
       ],
@@ -629,9 +665,6 @@
       ],
       "Pause": [
         "Pausa"
-      ],
-      "Picture-in-picture while sharing": [
-        "Bild-i-bild vid delning"
       ],
       "Play ${ name }": [
         "Spela ${ name }"
@@ -779,6 +812,9 @@
       "Send reply": [
         "Skicka svar"
       ],
+      "Send to all rooms": [
+        "Skicka till alla rum"
+      ],
       "Set as album cover": [
         "Ställ in som albumomslag"
       ],
@@ -877,7 +913,7 @@
         "Stoppa inspelning"
       ],
       "Stop recording and download video": [
-        "Stoppa inspelning och ladda ner video"
+        "Stoppa inspelning och ladda ned video"
       ],
       "Stop Recording Track Stats": [
         "Sluta spela in spårningsstatistik"
@@ -1015,9 +1051,17 @@
         "Öppna i ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopia av ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Tillåt undertexter i realtid"
+      ],
+      "Allow whiteboard": [
+        "Tillåt whiteboard"
       ],
       "Audio settings": [
         "Ljudinställningar"
@@ -1082,9 +1126,6 @@
       "Participant host control options": [
         "Kontrollalternativ för deltagarvärd"
       ],
-      "Picture-in-picture while sharing": [
-        "Bild-i-bild vid delning"
-      ],
       "Rotate camera": [
         "Rotera kamera"
       ],
@@ -1095,7 +1136,7 @@
         "Egenvy"
       ],
       "Stop recording and download.": [
-        "Stoppa inspelning och ladda ner."
+        "Stoppa inspelning och ladda ned."
       ],
       "Toggle chat": [
         "Slå på/av chatt"
@@ -2191,6 +2232,15 @@
       "Bookmark password is not available": [
         "Lösenord för bokmärke är inte tillgängligt"
       ],
+      "Breakout rooms are already open": [
+        "Grupprummen är redan öppna"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Grupprummen kunde inte stängas. Försök igen."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Grupprummen kunde inte öppnas. Försök igen."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Kamera och mikrofon startade inte. Försök slå på dem igen."
       ],
@@ -2204,7 +2254,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ner en mapp"
+        "Kan inte ladda ned en mapp"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
@@ -2317,8 +2367,14 @@
       "Enter a meeting name": [
         "Ange ett mötesnamn"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Ange ett nummer från 1 till ${ maxRooms }"
+      ],
       "Enter a time": [
         "Ange en tid"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Ange ett heltal i minuter, eller lämna fältet tomt"
       ],
       "Enter your username without the domain (@example.com)": [
         "Ange ditt användarnamn utan domänen (@example.com)"
@@ -2669,6 +2725,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "Mötet kunde inte avslutas. Kontrollera din anslutning och försök igen."
       ],
+      "The message could not be sent. Try again.": [
+        "Meddelandet kunde inte skickas. Försök igen."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Deltagaren kunde inte flyttas. Försök igen."
+      ],
       "The selected microphone is no longer available.": [
         "Den valda mikrofonen är inte längre tillgänglig."
       ],
@@ -2691,7 +2753,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ner"
+        "Denna fil har ingen version tillgänglig att ladda ned"
       ],
       "This file is too big. Files can be up to ${ maxSize }.": [
         "Denna fil är för stor. Filer kan vara upp till ${ maxSize }."
@@ -2723,6 +2785,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar måste värden avsluta mötet och starta om det."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Detta meddelande är för långt. Förkorta det och försök igen."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "För att dela din skärm, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
       ],
@@ -2734,6 +2799,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "För att använda din mikrofon, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "För många försök. Vänta en stund och försök igen."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "För många meddelanden. Vänta en stund och försök igen."
       ],
       "Too many server errors, please try again later": [
         "För många serverfel, försök igen senare"
@@ -3197,6 +3268,15 @@
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Innan du begär en ny verifieringskod, kontrollera din skräppostmapp och kontrollera att ${ strong } är rätt adress."
       ],
+      "Breakout rooms are closing": [
+        "Grupprummen stängs"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Grupprummen stängs om ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Grupprum öppnade"
+      ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Genom att fortsätta i mötet bekräftar och samtycker du till att bli inspelad."
       ],
@@ -3294,7 +3374,7 @@
         "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
       ],
       "Download current logs": [
-        "Ladda ner nuvarande loggar"
+        "Ladda ned nuvarande loggar"
       ],
       "Each code can only be used once": [
         "Varje kod kan endast användas en gång"
@@ -3359,6 +3439,9 @@
       "Everyone has been disconnected from the call.": [
         "Alla har kopplats bort från samtalet."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Alla i mötet kan använda whiteboarden"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Allt på whiteboarden kommer att tas bort för alla i mötet."
       ],
@@ -3422,6 +3505,12 @@
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
+      "In a breakout room": [
+        "I ett grupprum"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "I ett grupprum · ${ roomLabel }"
+      ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "I Firefox, öppna ${ configPage } och ställ in ${ preference } till ${ value }."
       ],
@@ -3477,7 +3566,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading recordings…": [
-        "Laddar inspelningar …"
+        "Laddar inspelningar…"
       ],
       "Loading...": [
         "Laddar …"
@@ -3548,6 +3637,9 @@
       "Message from ${ participantName }": [
         "Meddelande från ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Meddelande skickat till alla rum"
+      ],
       "microphone": [
         "mikrofon"
       ],
@@ -3559,6 +3651,9 @@
       ],
       "More options": [
         "Fler alternativ"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Flyttar till ${ roomLabel } …"
       ],
       "Mute microphone": [
         "Stäng av mikrofon"
@@ -3586,6 +3681,9 @@
       ],
       "No microphone detected": [
         "Ingen mikrofon upptäckt"
+      ],
+      "No one can use the whiteboard": [
+        "Ingen kan använda whiteboarden"
       ],
       "No publications": [
         "Inga publikationer"
@@ -3626,6 +3724,9 @@
       "Open the window you want to share, then try again.": [
         "Öppna förnstret du vill dela, försök sedan igen."
       ],
+      "Optional": [
+        "Valfritt"
+      ],
       "Other accounts": [
         "Andra konton"
       ],
@@ -3646,6 +3747,9 @@
       ],
       "Participant counts don’t match": [
         "Deltagarantal matchar inte"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Deltagarna är jämnt fördelade över rummen."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Deltagare kan aktivera undertexter i realtid. Slå på dina egna under Display."
@@ -3753,7 +3857,7 @@
         "Inspelning kommer starta och deltagare kommer att aviseras."
       ],
       "Recordings are stored locally in your browser. Download any you want to keep, they are automatically deleted after 30 days.": [
-        "Inspelningar lagras lokalt i din webbläsare. Ladda ner de som du vill behålla, de tas automatiskt bort efter 30 dagar."
+        "Inspelningar lagras lokalt i din webbläsare. Ladda ner dem som du vill behålla, de tas automatiskt bort efter 30 dagar."
       ],
       "Recovery information will remain on this device unless you select to delete it.": [
         "Återställningsinformation kommer finnas kvar på denna enhet om du inte väljer att ta bort den."
@@ -3893,6 +3997,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Värden är inte i mötet just nu. Deltagarantalet kommer att stämma igen när värden går med."
       ],
+      "The host turned off the whiteboard for this meeting": [
+        "Värden stängde av whiteboarden för detta möte"
+      ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "Mötet kommer att avslutas för alla deltagare och whiteboarden kommer att tas bort."
       ],
@@ -3909,7 +4016,7 @@
         "Den här konversationen började innan du gick med."
       ],
       "This file is over ${ limit } and can’t be downloaded in the call.": [
-        "Filen är över ${ limit } och kan inte laddas ned i samtalet."
+        "Denna fil är över ${ limit } och kan inte laddas ned i samtalet."
       ],
       "This file is too large to preview": [
         "Denna fil är för stor för att förhandsgranska"
@@ -4139,6 +4246,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Ditt telefonnummer kommer endast att användas för denna engångsverifiering."
       ],
+      "You’re here": [
+        "Du är här"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Du är i ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Du är den sista i mötet. När du lämnar kommer whiteboarden att tas bort."
       ],
@@ -4258,6 +4371,9 @@
       "Anyone with the link can join": [
         "Alla med länken kan gå med"
       ],
+      "Assignment": [
+        "Tilldelning"
+      ],
       "Attach screenshot(s)": [
         "Bifoga skärmdump(ar)"
       ],
@@ -4273,6 +4389,12 @@
       "Auto-detect": [
         "Automatisk upptäckt"
       ],
+      "Automatic": [
+        "Automatiskt"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatisk bild-i-bild"
+      ],
       "Beach landscape background": [
         "Bakgrund med strandlandskap"
       ],
@@ -4281,6 +4403,9 @@
       ],
       "Blurred office background": [
         "Oskarp kontorsbakgrund"
+      ],
+      "Breakout room": [
+        "Grupprum"
       ],
       "Browser": [
         "Webbläsare"
@@ -4340,7 +4465,7 @@
         "Visa inte detta meddelande igen"
       ],
       "Download .ics": [
-        "Ladda ner .ics"
+        "Ladda ned .ics"
       ],
       "Downloading ${ attachment.name }": [
         "Laddar ner ${ attachment.name }"
@@ -4426,8 +4551,14 @@
       "Live captions": [
         "Textning i realtid"
       ],
+      "Main room": [
+        "Huvudrum"
+      ],
       "Manage recordings": [
         "Hantera inspelningar"
+      ],
+      "Manual": [
+        "Manuellt"
       ],
       "Meeting ID": [
         "Mötes-ID"
@@ -4440,6 +4571,9 @@
       ],
       "Message": [
         "Meddelande"
+      ],
+      "Message to all rooms": [
+        "Meddelande till alla rum"
       ],
       "Microphone Active": [
         "Mikrofon aktiv"
@@ -4458,6 +4592,9 @@
       ],
       "Name": [
         "Namn"
+      ],
+      "Number of rooms": [
+        "Antal rum"
       ],
       "Operating system": [
         "Operativsystem"
@@ -4501,6 +4638,9 @@
       "Reveal password": [
         "Visa lösenord"
       ],
+      "Room ${ roomNumber }": [
+        "Rum ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Spara mitt namn på denna enhet"
       ],
@@ -4536,6 +4676,9 @@
       ],
       "System information": [
         "Systeminformation"
+      ],
+      "Timer in minutes": [
+        "Timer i minuter"
       ],
       "Track SID": [
         "Spåra SID"
@@ -4588,7 +4731,7 @@
         "rensar din webbläsares cache"
       ],
       "download": [
-        "ladda ner"
+        "ladda ned"
       ],
       "Learn more": [
         "Lär dig mer"
@@ -4838,6 +4981,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Alltid"
+      ],
       "Audio was breaking up": [
         "Ljud avbröts"
       ],
@@ -4853,6 +4999,9 @@
       "I couldn't see the presentation": [
         "Jag kunde inte se presentationen"
       ],
+      "Never": [
+        "Aldrig"
+      ],
       "Others couldn't hear me": [
         "Andra kunde inte höra mig"
       ],
@@ -4864,6 +5013,12 @@
       ],
       "Video quality was poor": [
         "Videokvaliteten var dålig"
+      ],
+      "When I share my screen": [
+        "När jag delar min skärm"
+      ],
+      "When I switch tabs": [
+        "När jag byter flikar"
       ]
     },
     "passwordless": {
@@ -5187,6 +5342,9 @@
       "Blur and personal": [
         "Oskärpa och personligt"
       ],
+      "Breakout rooms": [
+        "Grupprum"
+      ],
       "Browser not supported": [
         "Webbläsare stöds inte"
       ],
@@ -5326,6 +5484,9 @@
       "Meeting locked": [
         "Möte låstes"
       ],
+      "Message from the host": [
+        "Meddelande från värden"
+      ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
       ],
@@ -5447,10 +5608,10 @@
         "Rubrik"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ner det."
+        "För att förhandsgranska detta kalkylblad, ladda ned det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
       ],
       "Two-factor authentication": [
         "Tvåfaktorsautentisering"

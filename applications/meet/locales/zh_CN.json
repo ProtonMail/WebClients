@@ -462,6 +462,9 @@
       "More options for accounts": [
         "更多账户选项"
       ],
+      "Move": [
+        "移动"
+      ],
       "Mute ${ participantName }": [
         "将 ${ participantName } 静音"
       ],
@@ -497,9 +500,6 @@
       ],
       "Pause": [
         "暂停"
-      ],
-      "Picture-in-picture while sharing": [
-        "共享时使用画中画"
       ],
       "Playing back...": [
         "正在回放..."
@@ -632,6 +632,9 @@
       ],
       "Send reply": [
         "发送回复"
+      ],
+      "Send to all rooms": [
+        "发送到所有房间"
       ],
       "Set as album cover": [
         "设置为专辑封面"
@@ -822,6 +825,11 @@
         "在 ${ SHEETS_APP_NAME } 中打开"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } 的副本"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "允许实时字幕"
@@ -879,9 +887,6 @@
       ],
       "Participant host control options": [
         "参与者主持人控制选项"
-      ],
-      "Picture-in-picture while sharing": [
-        "共享时使用画中画"
       ],
       "Rotate camera": [
         "旋转摄像头"
@@ -2006,9 +2011,6 @@
       "Couldn’t start the microphone test.": [
         "无法测试麦克风。"
       ],
-      "Couldn’t upload the file.": [
-        "无法上传文件."
-      ],
       "Creating documents in non-folders is not allowed": [
         "不允许在非文件夹中创建文档"
       ],
@@ -2135,9 +2137,6 @@
       "Not a valid number": [
         "无效号码"
       ],
-      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
-        "您的 ${ DRIVE_APP_NAME } 存储空间不足."
-      ],
       "Only admins can convert external invitations": [
         "只有管理员可以转换外部邀请"
       ],
@@ -2234,9 +2233,6 @@
       "This file has no version available to download": [
         "此文件没有可下载的版本"
       ],
-      "This file is too big. Files can be up to ${ maxSize }.": [
-        "这个文件太大. 文件最大为 ${ maxSize }."
-      ],
       "This file name is too long. Rename the image and try again.": [
         "文件名过长，请重命名图片后重试。"
       ],
@@ -2254,6 +2250,12 @@
       ],
       "This item is not shared": [
         "此项目未共享"
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "此消息过长。请缩短后重试。"
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "尝试次数过多。请稍等片刻后重试。"
       ],
       "Too many server errors, please try again later": [
         "服务器错误过多，请稍后重试"
@@ -2311,9 +2313,6 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "您的麦克风正忙，请关闭正在使用它的其他应用或标签页，然后重试。"
-      ],
-      "You’re sending files too fast. Wait a moment and try again.": [
-        "您发送文件过快. 请稍候再重试."
       ]
     },
     "Error message": {
@@ -2939,6 +2938,9 @@
       "Only meetings you created appear here": [
         "此处仅显示您创建的会议"
       ],
+      "Optional": [
+        "可选"
+      ],
       "Other accounts": [
         "其他账户"
       ],
@@ -3049,6 +3051,9 @@
       ],
       "Restore": [
         "还原"
+      ],
+      "Returning to the main room…": [
+        "正在返回到主房间"
       ],
       "Run your live camera through the custom background processor. Upload an image to use as the background.": [
         "通过自定义背景处理器运行实时摄像头画面，请上传一张图片作为背景。"
@@ -3310,6 +3315,9 @@
       "Anyone with the link can join": [
         "任何人都可以通过此链接加入"
       ],
+      "Assignment": [
+        "分配"
+      ],
       "Attach screenshot(s)": [
         "截图"
       ],
@@ -3321,6 +3329,9 @@
       ],
       "Auto-detect": [
         "自动检测"
+      ],
+      "Automatic": [
+        "自动"
       ],
       "Beach landscape background": [
         "海滩风景背景"
@@ -3460,6 +3471,9 @@
       "Live caption agent": [
         "实时字幕智能体"
       ],
+      "Main room": [
+        "主房间"
+      ],
       "Manage recordings": [
         "管理录制"
       ],
@@ -3492,6 +3506,9 @@
       ],
       "Name": [
         "名称"
+      ],
+      "Number of rooms": [
+        "房间数量"
       ],
       "Operating system": [
         "操作系统"
@@ -3732,9 +3749,6 @@
     "Placeholder": {
       "A way to contact you": [
         "您的联系方式"
-      ],
-      "Add a caption...": [
-        "添加说明文字…"
       ],
       "E.g., ": [
         "例如："

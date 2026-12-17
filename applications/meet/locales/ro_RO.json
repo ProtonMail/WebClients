@@ -114,6 +114,12 @@
       "Blurred office background applied": [
         "Fundal cu birou estompat aplicat."
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Sălile separate se închid în mai puțin de 10 minute."
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Sălile de grup se închid în mai puțin de un minut."
+      ],
       "Connection lost. Reconnecting…": [
         "Conexiune pierdută. Se reconectează…"
       ],
@@ -212,6 +218,12 @@
       ],
       "Your own background applied": [
         "Vi s-a aplicat fundalul personal."
+      ],
+      "You’re back in the main room": [
+        "Ați revenit în camera principală."
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sunteți în ${ roomLabel }"
       ]
     },
     "Action": {
@@ -249,6 +261,9 @@
       "Allow live captions": [
         "Permitere subtitrări live"
       ],
+      "Allow whiteboard": [
+        "Permitere panou de desenare"
+      ],
       "Anyone with the link can join immediately": [
         "Oricine are legătura web se poate alătura imediat"
       ],
@@ -282,6 +297,9 @@
       "Blur background": [
         "Estompare fundal"
       ],
+      "Breakout rooms": [
+        "Săli separate"
+      ],
       "Cancel": [
         "Anulare"
       ],
@@ -302,6 +320,9 @@
       ],
       "Close": [
         "Închidere"
+      ],
+      "Close breakout rooms": [
+        "Închidere săli separate"
       ],
       "Close preview": [
         "Închidere examinare"
@@ -386,6 +407,9 @@
       ],
       "Dismiss": [
         "Renunțare"
+      ],
+      "Dismiss message from the host": [
+        "Închidere mesaj de la gazdă"
       ],
       "Dismiss new mentions": [
         "Ignorare mențiuni noi"
@@ -510,6 +534,9 @@
       "Join": [
         "Participare"
       ],
+      "Join ${ roomLabel }": [
+        "Intrare în ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Sunete de conectare și deconectare"
       ],
@@ -588,6 +615,12 @@
       "More reactions": [
         "Mai multe reacții"
       ],
+      "Move": [
+        "Mutare"
+      ],
+      "Move ${ participantName }": [
+        "Mutare ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Amuțire ${ participantName }"
       ],
@@ -612,6 +645,9 @@
       "Open ${ name }": [
         "Deschidere ${ name }"
       ],
+      "Open breakout rooms": [
+        "Deschidere săli de lucru în grup"
+      ],
       "Open link": [
         "Deschidere legătură web"
       ],
@@ -632,9 +668,6 @@
       ],
       "Pause": [
         "Suspendare"
-      ],
-      "Picture-in-picture while sharing": [
-        "Imagine-în-imagine la partajare"
       ],
       "Play ${ name }": [
         "Redare ${ name }"
@@ -751,6 +784,9 @@
       "Return to dashboard": [
         "Înapoi la panoul de control"
       ],
+      "Return to main room": [
+        "Revenire la sala principală"
+      ],
       "Room": [
         "Sală"
       ],
@@ -783,6 +819,9 @@
       ],
       "Send reply": [
         "Trimitere răspuns"
+      ],
+      "Send to all rooms": [
+        "Trimitere la toate sălile"
       ],
       "Set as album cover": [
         "Setare ca o copertă de album"
@@ -1021,9 +1060,17 @@
         "Deschidere în ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Permitere subtitrări live"
+      ],
+      "Allow whiteboard": [
+        "Permitere panou de desenare"
       ],
       "Audio settings": [
         "Setări audio"
@@ -1087,9 +1134,6 @@
       ],
       "Participant host control options": [
         "Opțiuni de control ale gazdei pentru participanți"
-      ],
-      "Picture-in-picture while sharing": [
-        "Imagine-în-imagine la partajare"
       ],
       "Rotate camera": [
         "Rotire cameră"
@@ -2198,6 +2242,15 @@
       "Bookmark password is not available": [
         "Parola semnului de carte nu este disponibilă."
       ],
+      "Breakout rooms are already open": [
+        "Sălile de grup sunt deja deschise."
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Sălile separate nu s-au putut închide. Reîncercați."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Sălile separate nu s-au putut deschide. Reîncercați."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Camera și microfonul nu au pornit. Încercați să le reporniți."
       ],
@@ -2324,8 +2377,14 @@
       "Enter a meeting name": [
         "Introduceți un nume pentru conferință."
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Introduceți un număr de la 1 la ${ maxRooms }."
+      ],
       "Enter a time": [
         "Introduceți o oră"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Introduceți un număr întreg de minute sau lăsați câmpul gol."
       ],
       "Enter your username without the domain (@example.com)": [
         "Introduceți numele de utilizator fără domeniu (@exemplu.com)."
@@ -2677,6 +2736,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "Conferința nu a putut fi încheiată. Verificați conexiunea și reîncercați."
       ],
+      "The message could not be sent. Try again.": [
+        "Mesajul nu a putut fi trimis. Reîncercați."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Participantul nu a putut fi mutat. Reîncercați."
+      ],
       "The selected microphone is no longer available.": [
         "Microfonul selectat nu mai este disponibil."
       ],
@@ -2731,6 +2796,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, gazda trebuie să încheie conferința și să o repornească."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Acest mesaj este prea lung. Scurtați-l și reîncercați."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Pentru a partaja ecranul, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
       ],
@@ -2742,6 +2810,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Pentru a utiliza microfonul, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Prea multe încercări. Așteptați puțin și reîncercați."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Prea multe mesaje. Așteptați puțin și reîncercați."
       ],
       "Too many server errors, please try again later": [
         "Prea multe erori de server. Reîncercați mai târziu."
@@ -3085,6 +3159,9 @@
       "${ participantName } left": [
         "${ participantName } a plecat."
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } s-a mutat în ${ roomLabel }"
+      ],
       "${ participantName } started the whiteboard": [
         "${ participantName } a pornit panoul de desenare"
       ],
@@ -3216,6 +3293,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Înainte de a solicita un cod nou de verificare, verificați-vă folderul de mesaje nedorite și verificați dacă ${ strong } este adresa corectă."
+      ],
+      "Breakout rooms are closing": [
+        "Sălile separate se închid."
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Sălile separate se închid peste ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Sălile separate s-au deschis"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Continuând conferința, luați la cunoștință și sunteți de acord cu înregistrarea sesiunii."
@@ -3379,6 +3465,9 @@
       "Everyone has been disconnected from the call.": [
         "Toată lumea a fost deconectată de la apel."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Toți cei prezenți în conferință pot folosi panoul de desenare"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Tot ce se află pe panoul de desenare va fi șters pentru toți participanții la ședință."
       ],
@@ -3441,6 +3530,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Dacă v-ați pierdut accesul la aplicația de autentificare, puteți utiliza unul din cele 16 coduri de recuperare de rezervă furnizate la configurarea autentificării cu doi factori. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "Într-o sală separată"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Într-o sală separată · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "În Firefox, deschideți ${ configPage } și setați ${ preference } cu ${ value }."
@@ -3568,6 +3663,9 @@
       "Message from ${ participantName }": [
         "Mesaj de la ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Mesaj trimis la toate sălile"
+      ],
       "microphone": [
         "microfon"
       ],
@@ -3579,6 +3677,9 @@
       ],
       "More options": [
         "Mai multe opțiuni"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Se mută în ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Oprire microfon"
@@ -3606,6 +3707,9 @@
       ],
       "No microphone detected": [
         "Nu a fost detectat niciun microfon."
+      ],
+      "No one can use the whiteboard": [
+        "Nimeni nu poate utiliza panoul de desenare"
       ],
       "No publications": [
         "Nu există publicări"
@@ -3646,6 +3750,9 @@
       "Open the window you want to share, then try again.": [
         "Deschideți fereastra pe care doriți să o partajați, apoi reîncercați."
       ],
+      "Optional": [
+        "Opțional"
+      ],
       "Other accounts": [
         "Alte conturi"
       ],
@@ -3666,6 +3773,9 @@
       ],
       "Participant counts don’t match": [
         "Numărul de participanți nu corespunde."
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Participanții sunt repartizați uniform în săli."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Participanții pot activa subtitrările live. Le puteți activa în secțiunea „Afișare”."
@@ -3793,6 +3903,9 @@
       "Restore": [
         "Restaurare"
       ],
+      "Returning to the main room…": [
+        "Se revine în sala separată…"
+      ],
       "Room deleted": [
         "Sală ștearsă"
       ],
@@ -3912,6 +4025,9 @@
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Gazda nu este în conferință în acest moment. Numărul de participanți va corespunde din nou atunci când gazda se va alătura."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Gazda a dezactivat panoul de desenare pentru această conferință."
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "Întâlnirea se va încheia pentru toți participanții, iar panoul de desenare va fi șters."
@@ -4159,6 +4275,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Numărul de telefon va fi folosit doar pentru această verificare unică."
       ],
+      "You’re here": [
+        "Sunteți aici"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Sunteți în ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."
       ],
@@ -4276,8 +4398,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Permitere ca participanții să revină în sala principală"
+      ],
       "Anyone with the link can join": [
         "Oricine are legătura web poate participa"
+      ],
+      "Assignment": [
+        "Atribuire"
       ],
       "Attach screenshot(s)": [
         "Atașare capturi de ecran"
@@ -4294,6 +4422,12 @@
       "Auto-detect": [
         "Autodetectare"
       ],
+      "Automatic": [
+        "Automat"
+      ],
+      "Automatic picture-in-picture": [
+        "Imagine-în-imagine automată"
+      ],
       "Beach landscape background": [
         "Fundal cu peisaj de plajă"
       ],
@@ -4302,6 +4436,9 @@
       ],
       "Blurred office background": [
         "Fundal cu birou estompat"
+      ],
+      "Breakout room": [
+        "Sală separată"
       ],
       "Browser": [
         "Navigator"
@@ -4447,8 +4584,14 @@
       "Live captions": [
         "Subtitrări live"
       ],
+      "Main room": [
+        "Sala principală"
+      ],
       "Manage recordings": [
         "Gestionare înregistrări"
+      ],
+      "Manual": [
+        "Manual"
       ],
       "Meeting ID": [
         "ID conferință"
@@ -4461,6 +4604,9 @@
       ],
       "Message": [
         "Mesaj"
+      ],
+      "Message to all rooms": [
+        "Mesaj pentru toate sălile"
       ],
       "Microphone Active": [
         "Microfon activ"
@@ -4479,6 +4625,9 @@
       ],
       "Name": [
         "Nume"
+      ],
+      "Number of rooms": [
+        "Număr de săli"
       ],
       "Operating system": [
         "Sistem de operare"
@@ -4522,6 +4671,12 @@
       "Reveal password": [
         "Afișare parolă"
       ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Numele sălii ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Salvează-mi numele pe acest dispozitiv"
       ],
@@ -4557,6 +4712,9 @@
       ],
       "System information": [
         "Informații sistem"
+      ],
+      "Timer in minutes": [
+        "Cronometru în minute"
       ],
       "Track SID": [
         "Urmărire SID"
@@ -4864,6 +5022,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Întotdeauna"
+      ],
       "Audio was breaking up": [
         "Sunetul se întrerupea"
       ],
@@ -4879,6 +5040,9 @@
       "I couldn't see the presentation": [
         "Nu am putut vedea prezentarea"
       ],
+      "Never": [
+        "Niciodată"
+      ],
       "Others couldn't hear me": [
         "Alții nu m-au putut auzi"
       ],
@@ -4890,6 +5054,12 @@
       ],
       "Video quality was poor": [
         "Calitatea video a fost slabă"
+      ],
+      "When I share my screen": [
+        "Când partajez ecranul"
+      ],
+      "When I switch tabs": [
+        "Când comut file"
       ]
     },
     "passwordless": {
@@ -5214,6 +5384,9 @@
       "Blur and personal": [
         "Estompare și personale"
       ],
+      "Breakout rooms": [
+        "Săli separate"
+      ],
       "Browser not supported": [
         "Navigator web neacceptat"
       ],
@@ -5353,6 +5526,9 @@
       ],
       "Meeting locked": [
         "Conferință blocată"
+      ],
+      "Message from the host": [
+        "Mesaj de la gazdă"
       ],
       "Messaging Layer Security": [
         "Securitatea stratului de mesagerie"

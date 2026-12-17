@@ -113,6 +113,12 @@
       "Blurred office background applied": [
         "Εφαρμόστηκε θολό φόντο γραφείου"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Οι αίθουσες συζήτησης κλείνουν σε λιγότερο από 10 δευτερόλεπτα"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Οι αίθουσες συζήτησης κλείνουν σε λιγότερο από ένα λεπτό"
+      ],
       "Connection lost. Reconnecting…": [
         "Χάθηκε η σύνδεση. Επανασύνδεση…"
       ],
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "Εφαρμόστηκε το δικό σας φόντο"
+      ],
+      "You’re back in the main room": [
+        "Είστε πίσω στην κεντρική αίθουσα"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Βρίσκεστε στο ${ roomLabel }"
       ]
     },
     "Action": {
@@ -246,6 +258,9 @@
       "Allow live captions": [
         "Να επιτρέπονται οι ζωντανοί υπότιτλοι"
       ],
+      "Allow whiteboard": [
+        "Να επιτρέπεται ο λευκοπίνακας"
+      ],
       "Anyone with the link can join immediately": [
         "Όποιος έχει τον σύνδεσμο μπορεί να συμμετάσχει αμέσως"
       ],
@@ -279,6 +294,9 @@
       "Blur background": [
         "Θόλωμα παρασκηνίου"
       ],
+      "Breakout rooms": [
+        "Αίθουσες συζήτησης"
+      ],
       "Cancel": [
         "Ακύρωση"
       ],
@@ -299,6 +317,9 @@
       ],
       "Close": [
         "Κλείσιμο"
+      ],
+      "Close breakout rooms": [
+        "Κλείσιμο αιθουσών συζήτησης"
       ],
       "Close preview": [
         "Κλείσιμο προεπισκόπησης"
@@ -383,6 +404,9 @@
       ],
       "Dismiss": [
         "Παράβλεψη"
+      ],
+      "Dismiss message from the host": [
+        "Απόρριψη μηνύματος από τον οικοδεσπότη"
       ],
       "Dismiss new mentions": [
         "Απόρριψη νέων αναφορών"
@@ -507,6 +531,9 @@
       "Join": [
         "Συμμετοχή"
       ],
+      "Join ${ roomLabel }": [
+        "Συμμετοχή ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Ήχοι σύνδεσης και αποσύνδεσης"
       ],
@@ -585,6 +612,12 @@
       "More reactions": [
         "Περισσότερες αντιδράσεις"
       ],
+      "Move": [
+        "Μετακίνηση"
+      ],
+      "Move ${ participantName }": [
+        "Μετακίνηση ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Σίγαση ${ participantName }"
       ],
@@ -609,6 +642,9 @@
       "Open ${ name }": [
         "Άνοιγμα ${ name }"
       ],
+      "Open breakout rooms": [
+        "Άνοιγμα αιθουσών συζήτησης"
+      ],
       "Open link": [
         "Άνοιγμα συνδέσμου"
       ],
@@ -629,9 +665,6 @@
       ],
       "Pause": [
         "Παύση"
-      ],
-      "Picture-in-picture while sharing": [
-        "Εικόνα-μέσα-σε-εικόνα κατά την κοινή χρήση"
       ],
       "Play ${ name }": [
         "Παίξε ${ name }"
@@ -746,6 +779,9 @@
       "Return to dashboard": [
         "Επιστροφή στον πίνακα εργαλείων"
       ],
+      "Return to main room": [
+        "Επιστροφή στην κεντρική αίθουσα"
+      ],
       "Room": [
         "Αίθουσα"
       ],
@@ -778,6 +814,9 @@
       ],
       "Send reply": [
         "Αποστολή απάντησης"
+      ],
+      "Send to all rooms": [
+        "Αποστολή σε όλες τις αίθουσες"
       ],
       "Set as album cover": [
         "Ορισμός ως εξώφυλλο άλμπουμ"
@@ -1015,9 +1054,17 @@
         "Άνοιγμα με ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Να επιτρέπονται οι ζωντανοί υπότιτλοι"
+      ],
+      "Allow whiteboard": [
+        "Να επιτρέπεται ο λευκοπίνακας"
       ],
       "Audio settings": [
         "Ρυθμίσεις ήχου"
@@ -1081,9 +1128,6 @@
       ],
       "Participant host control options": [
         "Επιλογές οικοδεσπότη ελέγχου συμμετεχόντων"
-      ],
-      "Picture-in-picture while sharing": [
-        "Εικόνα-μέσα-σε-εικόνα κατά την κοινή χρήση"
       ],
       "Rotate camera": [
         "Περιστροφή κάμερας"
@@ -2191,6 +2235,15 @@
       "Bookmark password is not available": [
         "Ο κωδικός πρόσβασης σελιδοδείκτη δεν είναι διαθέσιμος"
       ],
+      "Breakout rooms are already open": [
+        "Οι αίθουσες συζήτησης είναι ήδη ανοιχτές"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Δεν ήταν δυνατό το κλείσιμο των αιθουσών συζήτησης. Δοκιμάστε ξανά."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Δεν ήταν δυνατό το άνοιγμα των αιθουσών συζήτησης. Δοκιμάστε ξανά."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Η κάμερα και το μικρόφωνο δεν ενεργοποιήθηκαν. Δοκιμάστε να τα ενεργοποιήσετε ξανά."
       ],
@@ -2284,6 +2337,9 @@
       "Couldn’t start the microphone test.": [
         "Δεν ήταν δυνατή η έναρξη της δοκιμής μικροφώνου."
       ],
+      "Couldn’t upload the file.": [
+        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Η δημιουργία εγγράφων σε μη φακέλους δεν επιτρέπεται"
       ],
@@ -2314,8 +2370,14 @@
       "Enter a meeting name": [
         "Εισαγάγετε ένα όνομα σύσκεψης"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Εισαγάγετε έναν αριθμό από το 1 έως το ${ maxRooms }"
+      ],
       "Enter a time": [
         "Εισαγάγετε μια ώρα"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Εισαγάγετε έναν ακέραιο αριθμό λεπτών ή αφήστε το κενό"
       ],
       "Enter your username without the domain (@example.com)": [
         "Εισάγετε το όνομα χρήστη σας χωρίς τον τομέα (@example.com)"
@@ -2666,6 +2728,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "Δεν ήταν δυνατός ο τερματισμός της σύσκεψης. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά."
       ],
+      "The message could not be sent. Try again.": [
+        "Το μήνυμα δεν ήταν δυνατό να σταλεί. Προσπαθήστε ξανά."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Ο συμμετέχων δεν μπόρεσε να μετακινηθεί. Προσπαθήστε ξανά."
+      ],
       "The selected microphone is no longer available.": [
         "Το επιλεγμένο μικρόφωνο δεν είναι πλέον διαθέσιμο."
       ],
@@ -2720,6 +2788,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Εάν αυτό δε λειτουργήσει, ο διοργανωτής πρέπει να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Αυτό το μήνυμα είναι πολύ μεγάλο. Συντομεύστε το και προσπαθήστε ξανά."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Για να κοινοποιήσετε την οθόνη σας, επιτρέψτε το στις ρυθμίσεις του προγράμματος περιήγησής σας και, στη συνέχεια, συμμετάσχετε ξανά στην κλήση."
       ],
@@ -2731,6 +2802,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Για να χρησιμοποιήσετε το μικρόφωνό σας, επιτρέψτε τη χρήση του στις ρυθμίσεις του προγράμματος περιήγησής σας και, στη συνέχεια, εισέλθετε ξανά στην κλήση."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Πάρα πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Πάρα πολλά μηνύματα. Περιμένετε λίγο και δοκιμάστε ξανά."
       ],
       "Too many server errors, please try again later": [
         "Πάρα πολλά σφάλματα διακομιστή, παρακαλούμε δοκιμάστε ξανά αργότερα."
@@ -3065,6 +3142,9 @@
       "${ participantName } left": [
         "Ο/Η ${ participantName } αποχώρησε"
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "Ο ${ participantName } μετακινήθηκε στην ${ roomLabel }"
+      ],
       "${ participantName } started the whiteboard": [
         "Ο ${ participantName } ξεκίνησε τον λευκοπίνακα"
       ],
@@ -3193,6 +3273,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Πριν αιτηθείτε νέο κωδικό επαλήθευσης, ελέγξτε τον φάκελό σας Ενοχλητικά και ότι η ${ strong } είναι η σωστή διεύθυνση."
+      ],
+      "Breakout rooms are closing": [
+        "Οι αίθουσες συζήτησης κλείνουν"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Οι αίθουσες συζήτησης κλείνουν σε ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Οι αίθουσες συζήτησης άνοιξαν"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Συνεχίζοντας στη σύσκεψη, αναγνωρίζετε και συναινείτε στην καταγραφή σας."
@@ -3356,6 +3445,9 @@
       "Everyone has been disconnected from the call.": [
         "Όλοι έχουν αποσυνδεθεί από την κλήση."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Όλοι στη σύσκεψη μπορούν να χρησιμοποιήσουν τον πίνακα"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Ό,τι υπάρχει στον λευκοπίνακα θα διαγραφεί για όλους τους συμμετέχοντες στη σύσκεψη."
       ],
@@ -3418,6 +3510,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Εάν χάσατε την πρόσβαση στην εφαρμογή ελέγχου ταυτότητας, μπορείτε να χρησιμοποιήσετε 1 από τους 16 εφεδρικούς κωδικούς ανάκτησης που παρέχονται κατά τη ρύθμιση της ταυτοποίησης δύο παραγόντων. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "Σε μια αίθουσα συζήτησης"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Σε αίθουσα συζήτησης · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Στον Firefox, ανοίξτε τη σελίδα ${ configPage } και ορίστε την προτίμηση ${ preference } στην τιμή ${ value }."
@@ -3545,6 +3643,9 @@
       "Message from ${ participantName }": [
         "Μήνυμα από ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Το μήνυμα στάλθηκε σε όλες τις αίθουσες"
+      ],
       "microphone": [
         "μικρόφωνο"
       ],
@@ -3556,6 +3657,9 @@
       ],
       "More options": [
         "Περισσότερες επιλογές"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Μετάβαση στην ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Σίγαση μικροφώνου"
@@ -3583,6 +3687,9 @@
       ],
       "No microphone detected": [
         "Δεν εντοπίστηκε μικρόφωνο"
+      ],
+      "No one can use the whiteboard": [
+        "Κανείς δεν μπορεί να χρησιμοποιήσει τον πίνακα"
       ],
       "No publications": [
         "Δεν υπάρχουν δημοσιεύσεις"
@@ -3623,6 +3730,9 @@
       "Open the window you want to share, then try again.": [
         "Ανοίξτε το παράθυρο που θέλετε να κοινοποιήσετε και, στη συνέχεια, δοκιμάστε ξανά."
       ],
+      "Optional": [
+        "Προαιρετικό"
+      ],
       "Other accounts": [
         "Άλλοι λογαριασμοί"
       ],
@@ -3643,6 +3753,9 @@
       ],
       "Participant counts don’t match": [
         "Οι αριθμοί των συμμετεχόντων δεν συμπίπτουν."
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Οι συμμετέχοντες είναι κατανεμημένοι ομοιόμορφα στα δωμάτια."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Οι συμμετέχοντες μπορούν να ενεργοποιήσουν τους ζωντανούς υπότιτλους. Ενεργοποιήστε τους δικούς σας στην ενότητα \"Προβολή\"."
@@ -3770,6 +3883,9 @@
       "Restore": [
         "Επαναφορά"
       ],
+      "Returning to the main room…": [
+        "Επιστροφή στην κεντρική αίθουσα…"
+      ],
       "Room deleted": [
         "Η αίθουσα διαγράφηκε"
       ],
@@ -3890,6 +4006,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Ο διοργανωτής δε βρίσκεται στη σύσκεψη αυτή τη στιγμή. Ο αριθμός των συμμετεχόντων θα συμφωνεί και πάλι μόλις εισέλθει ο διοργανωτής."
       ],
+      "The host turned off the whiteboard for this meeting": [
+        "Ο διοργανωτής απενεργοποίησε τον λευκοπίνακα για αυτή τη σύσκεψη."
+      ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "Η σύσκεψη θα λήξει για όλους τους συμμετέχοντες και ο λευκοπίνακας θα διαγραφεί."
       ],
@@ -3904,6 +4023,9 @@
       ],
       "This conversation started before you joined.": [
         "Αυτή η συζήτηση ξεκίνησε πριν από τη συμμετοχή σας."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Αυτό το αρχείο υπερβαίνει το ${ limit } και δεν μπορεί να ληφθεί κατά την κλήση."
       ],
       "This file is too large to preview": [
         "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
@@ -4133,6 +4255,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Ο αριθμός τηλεφώνου σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
       ],
+      "You’re here": [
+        "Είστε εδώ"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Βρίσκεστε στο ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Είστε ο τελευταίος στη σύσκεψη. Όταν αποχωρήσετε, ο πίνακας θα διαγραφεί."
       ],
@@ -4249,8 +4377,14 @@
       "Agent": [
         "Πράκτορας"
       ],
+      "Allow participants to return to the main room": [
+        "Επιτρέψτε στους συμμετέχοντες να επιστρέψουν στην κύρια αίθουσα"
+      ],
       "Anyone with the link can join": [
         "Οποιοσδήποτε έχει τον σύνδεσμο μπορεί να συμμετάσχει"
+      ],
+      "Assignment": [
+        "Ανάθεση εργασίας"
       ],
       "Attach screenshot(s)": [
         "Επισύναψη στιγμιότυπου/ων οθόνης"
@@ -4267,6 +4401,12 @@
       "Auto-detect": [
         "Αυτόματος εντοπισμός"
       ],
+      "Automatic": [
+        "Αυτόματο"
+      ],
+      "Automatic picture-in-picture": [
+        "Αυτόματη εικόνα σε εικόνα"
+      ],
       "Beach landscape background": [
         "Φόντο τοπίου παραλίας"
       ],
@@ -4275,6 +4415,9 @@
       ],
       "Blurred office background": [
         "Θολό φόντο γραφείου"
+      ],
+      "Breakout room": [
+        "Αίθουσα συζήτησης"
       ],
       "Browser": [
         "Πρόγραμμα περιήγησης"
@@ -4420,8 +4563,14 @@
       "Live captions": [
         "Ζωντανοί υπότιτλοι"
       ],
+      "Main room": [
+        "Κύρια αίθουσα"
+      ],
       "Manage recordings": [
         "Διαχείριση ηχογραφήσεων"
+      ],
+      "Manual": [
+        "Χειροκίνητο"
       ],
       "Meeting ID": [
         "ID σύσκεψης"
@@ -4434,6 +4583,9 @@
       ],
       "Message": [
         "Μήνυμα"
+      ],
+      "Message to all rooms": [
+        "Μήνυμα προς όλες τις αίθουσες"
       ],
       "Microphone Active": [
         "Μικρόφωνο Ενεργοποιημένο"
@@ -4452,6 +4604,9 @@
       ],
       "Name": [
         "Όνομα"
+      ],
+      "Number of rooms": [
+        "Αριθμός αιθουσών"
       ],
       "Operating system": [
         "Λειτουργικό σύστημα (OS)"
@@ -4495,6 +4650,12 @@
       "Reveal password": [
         "Εμφάνιση κωδικού"
       ],
+      "Room ${ roomNumber }": [
+        "Αίθουσα ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Όνομα αίθουσας ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Αποθήκευση του ονόματός μου σε αυτήν τη συσκευή"
       ],
@@ -4530,6 +4691,9 @@
       ],
       "System information": [
         "Πληροφορίες Συστήματος"
+      ],
+      "Timer in minutes": [
+        "Χρονοδιακόπτης σε λεπτά"
       ],
       "Track SID": [
         "SID Παρακολούθησης"
@@ -4832,6 +4996,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Πάντα"
+      ],
       "Audio was breaking up": [
         "Ο ήχος διακόπτονταν"
       ],
@@ -4847,6 +5014,9 @@
       "I couldn't see the presentation": [
         "Δεν μπορούσα να δω την παρουσίαση"
       ],
+      "Never": [
+        "Ποτέ"
+      ],
       "Others couldn't hear me": [
         "Οι άλλοι δεν μπορούσαν να με ακούσουν"
       ],
@@ -4858,6 +5028,12 @@
       ],
       "Video quality was poor": [
         "Η ποιότητα του βίντεο ήταν κακή"
+      ],
+      "When I share my screen": [
+        "Όταν μοιράζομαι την οθόνη μου"
+      ],
+      "When I switch tabs": [
+        "Όταν αλλάζω καρτέλες"
       ]
     },
     "passwordless": {
@@ -5181,6 +5357,9 @@
       "Blur and personal": [
         "Θάμπωμα και προσωπικό"
       ],
+      "Breakout rooms": [
+        "Αίθουσες συζήτησης"
+      ],
       "Browser not supported": [
         "Το πρόγραμμα περιήγησης δεν υποστηρίζεται"
       ],
@@ -5319,6 +5498,9 @@
       ],
       "Meeting locked": [
         "Η σύσκεψη είναι κλειδωμένη"
+      ],
+      "Message from the host": [
+        "Μήνυμα από τον οικοδεσπότη"
       ],
       "Messaging Layer Security": [
         "Ασφάλεια Επιπέδου Μηνυμάτων"
