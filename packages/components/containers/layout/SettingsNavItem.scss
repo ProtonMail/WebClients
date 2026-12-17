@@ -16,6 +16,10 @@ im.$media-expressions: $media-expressions;
 		}
 	}
 
+	:where(:root[data-ngc]) & {
+		background-color: var(--drawerappsection-background-color);
+	}
+
 	&:last-child {
 		border-block-end: none;
 	}
