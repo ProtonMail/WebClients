@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+// jsdom kept: locateBlockquote searches quotes with XPath (XPathResult), which happy-dom lacks
 import { screen, waitFor } from '@testing-library/react';
 
 import { releaseCryptoProxy, setupCryptoProxyForTesting } from '../../../../helpers/tests/crypto';

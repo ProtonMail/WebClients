@@ -23,7 +23,7 @@ const BLOCKQUOTE_SELECTORS = [
     'blockquote[data-skiff-mail]', // Skiff Mail
     '#divRplyFwdMsg', // Outlook Mail
     'div[id="mail-editor-reference-message-container"]', // Outlook
-    'div[id="3D\\"divRplyFwdMsg\\""]', // Office365
+    'div[id=\'3D"divRplyFwdMsg"\']', // Office365
     'hr[id=replySplit]',
     '.moz-cite-prefix',
     'div[id=isForwardContent]',
