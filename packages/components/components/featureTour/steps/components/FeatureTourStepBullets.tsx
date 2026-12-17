@@ -1,7 +1,7 @@
 import type { FeatureTourStepId } from '@proton/account/featuresTour/interface';
+import { StepDot } from '@proton/atoms/StepDot/StepDot';
+import { StepDots } from '@proton/atoms/StepDots/StepDots';
 
-import StepDot from '../../../stepDot/StepDot';
-import StepDots from '../../../stepDots/StepDots';
 import type { FeatureTourStep } from '../../interface';
 
 interface FeatureTourStepBulletProps {

@@ -5,13 +5,13 @@ import { c } from 'ttag';
 
 import { selectIsKeylessSsoOrganizationPlan } from '@proton/account/scimSetup/selectors';
 import { Button } from '@proton/atoms/Button/Button';
+import { StepDot } from '@proton/atoms/StepDot/StepDot';
+import { StepDots } from '@proton/atoms/StepDots/StepDots';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import StepDot from '@proton/components/components/stepDot/StepDot';
-import StepDots from '@proton/components/components/stepDots/StepDots';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
