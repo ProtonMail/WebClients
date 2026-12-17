@@ -212,6 +212,7 @@ export enum TelemetryMeetActionsEvents {
     connection_lost_modal_shown = 'connection_lost_modal_shown',
     connection_lost_modal_answered = 'connection_lost_modal_answered',
     audio_playback_recovered = 'audio_playback_recovered',
+    audio_playback_recovery_failed = 'audio_playback_recovery_failed',
 }
 
 export enum TelemetryMeetDashboardEvents {

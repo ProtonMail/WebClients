@@ -168,7 +168,7 @@ export const useAudioContextOutput = ({
         const { audioContext } = meetAudioContext;
 
         let isMounted = true;
-        let gaveUpRecoveryAtMs: number | null = null;
+        let gaveUpRecovery: { atMs: number; fromState: AudioContextState } | null = null;
         let isRecovering = false;
         let clockWatch: ClockWatch | undefined;
         let isOutputChangeUnconfirmed = false;
@@ -217,7 +217,11 @@ export const useAudioContextOutput = ({
                     context: { error: lastError },
                     tags: { audioContextState: audioContext.state, ...getPlaybackConditionTags() },
                 });
-                gaveUpRecoveryAtMs ??= Date.now();
+                sendMeetActionsEvent(TelemetryMeetActionsEvents.audio_playback_recovery_failed, {
+                    trigger,
+                    fromState,
+                });
+                gaveUpRecovery ??= { atMs: Date.now(), fromState };
                 return;
             }
 
@@ -238,12 +242,16 @@ export const useAudioContextOutput = ({
                 hasBeenRunningRef.current = true;
                 dispatch(setAudioPlaybackStatus('running'));
 
-                if (gaveUpRecoveryAtMs !== null) {
+                if (gaveUpRecovery !== null) {
                     reportMeetError('Audio context recovered after recovery attempts failed', {
                         level: 'warning',
-                        context: { recoveredAfterMs: Date.now() - gaveUpRecoveryAtMs },
+                        context: { recoveredAfterMs: Date.now() - gaveUpRecovery.atMs },
                     });
-                    gaveUpRecoveryAtMs = null;
+                    sendMeetActionsEvent(TelemetryMeetActionsEvents.audio_playback_recovered, {
+                        trigger: 'after_give_up',
+                        fromState: gaveUpRecovery.fromState,
+                    });
+                    gaveUpRecovery = null;
                 }
                 return;
             }

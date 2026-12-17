@@ -44,5 +44,9 @@ export const useUnblockAudioPlayback = () => {
             context: { error },
             tags: { audioContextState: audioContext.state, fromState },
         });
+        sendMeetActionsEvent(TelemetryMeetActionsEvents.audio_playback_recovery_failed, {
+            trigger: 'user_tap',
+            fromState,
+        });
     };
 };
