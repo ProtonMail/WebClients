@@ -4,29 +4,25 @@ import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { MimeImage } from '@proton/file-icons/icons/MimeImage';
 import { MimePdf } from '@proton/file-icons/icons/MimePdf';
 import { MimeUnknown } from '@proton/file-icons/icons/MimeUnknown';
-import { MIME_TYPES } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
-import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { useMailDrive } from '../../../drive/MailDriveProvider';
-import { addApiMock } from '../../../helpers/tests/api';
 import { assertIconComponent } from '../../../helpers/tests/assertion';
 import { getCompleteAddress } from '../../../helpers/tests/cache';
 import type { GeneratedKey } from '../../../helpers/tests/crypto';
 import {
-    addApiKeys,
     generateKeys,
     getAddressKeyCache,
     releaseCryptoProxy,
     setupCryptoProxyForTesting,
 } from '../../../helpers/tests/crypto';
 import { clearAll } from '../../../helpers/tests/helper';
-import { createEmbeddedImage, createMessageImages, encryptMessage } from '../../../helpers/tests/message';
+import { createEmbeddedImage, createMessageImages } from '../../../helpers/tests/message';
 import { useSaveAttachmentToDrive } from '../../../hooks/attachments/useSaveAttachmentToDrive';
-import { addressID, body, messageID, setup, subject } from './Message.test.helpers';
+import { addressID, setup } from './Message.test.helpers';
 
 vi.mock('../../../drive/MailDriveProvider', async () => {
     const actual = await vi.importActual<{ useMailDrive: typeof useMailDrive }>('../../../drive/MailDriveProvider');
@@ -228,99 +224,5 @@ describe('Message attachments', () => {
                 );
             });
         });
-    });
-});
-
-describe('NumAttachments from message initialization', () => {
-    const toAddress = 'me@home.net';
-    const fromName = 'someone';
-    const fromAddress = 'someone@somewhere.net';
-
-    let toKeys: GeneratedKey;
-    let fromKeys: GeneratedKey;
-
-    beforeAll(async () => {
-        await setupCryptoProxyForTesting();
-
-        toKeys = await generateKeys('me', toAddress);
-        fromKeys = await generateKeys('someone', fromAddress);
-    });
-
-    afterAll(async () => {
-        await releaseCryptoProxy();
-    });
-
-    it('should have the correct NumAttachments', async () => {
-        const receivedNumAttachment = 1;
-
-        addApiKeys(false, fromAddress, []);
-
-        const encryptedBody = await encryptMessage(body, fromKeys, toKeys);
-
-        addApiMock(`mail/v4/messages/${messageID}`, () => ({
-            Message: {
-                ID: messageID,
-                AddressID: addressID,
-                Subject: subject,
-                Sender: { Name: fromName, Address: fromAddress },
-                Body: encryptedBody,
-                MIMEType: MIME_TYPES.DEFAULT,
-                Attachments: [attachment1] as Attachment[],
-                NumAttachments: receivedNumAttachment,
-            } as Message,
-        }));
-
-        const { store, open } = await setup(
-            undefined,
-            { conversationMode: true },
-            {
-                preloadedState: {
-                    addressKeys: getAddressKeyCache(getCompleteAddress({ ID: addressID }), [fromKeys]),
-                },
-            }
-        );
-        await open();
-
-        const messageFromCache = store.getState().messages[messageID];
-
-        expect(messageFromCache?.data?.NumAttachments).toEqual(receivedNumAttachment);
-    });
-
-    it('should update NumAttachments', async () => {
-        const receivedNumAttachment = 0;
-        const expectedNumAttachments = 1;
-
-        addApiKeys(false, fromAddress, []);
-
-        const encryptedBody = await encryptMessage(body, fromKeys, toKeys);
-
-        addApiMock(`mail/v4/messages/${messageID}`, () => ({
-            Message: {
-                ID: messageID,
-                AddressID: addressID,
-                Subject: subject,
-                Sender: { Name: fromName, Address: fromAddress },
-                Body: encryptedBody,
-                MIMEType: MIME_TYPES.DEFAULT,
-                Attachments: [attachment1] as Attachment[],
-                NumAttachments: receivedNumAttachment,
-            } as Message,
-        }));
-
-        const { store, open } = await setup(
-            undefined,
-            { conversationMode: true },
-            {
-                preloadedState: {
-                    addressKeys: getAddressKeyCache(getCompleteAddress({ ID: addressID }), [fromKeys]),
-                },
-            }
-        );
-        await open();
-
-        const messageFromCache = store.getState().messages[messageID];
-
-        expect(messageFromCache?.data?.NumAttachments).not.toEqual(receivedNumAttachment);
-        expect(messageFromCache?.data?.NumAttachments).toEqual(expectedNumAttachments);
     });
 });

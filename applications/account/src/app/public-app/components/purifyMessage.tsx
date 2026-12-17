@@ -21,7 +21,7 @@ export const sanitize = (msg: string) => {
     return sanitizedElement;
 };
 
-const containsHTML = (el?: Node): el is Element => {
+const containsHTML = (el: Node | null): el is Element => {
     return Boolean(el?.childNodes && Array.from(el.childNodes).some(isElement));
 };
 
