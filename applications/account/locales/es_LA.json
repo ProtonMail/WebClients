@@ -2563,6 +2563,9 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Create gateway": [
+        "Crear puerta de enlace"
       ]
     },
     "action": {
@@ -15365,6 +15368,43 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "¿En verdad desea eliminar el rol ${ roleName }?"
+      ],
+      "Assigned directly": [
+        "Asignado directamente"
+      ],
+      "Enter a valid gateway name to continue": [
+        "ingrese un nombre de puerta de enlace válido para continuar"
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Si su cuenta está gestionada por una organización, póngase en contacto con su administración para restablecer su contraseña."
+      ],
+      "Make a change to continue": [
+        "Realice un cambio para continuar"
+      ],
+      "No servers selected": [
+        "No hay servidores seleccionados"
+      ],
+      "Pick at least one dedicated server to continue": [
+        "Elija al menos un servidor dedicado para continuar"
+      ],
+      "Predefined roles can't be deleted": [
+        "Los roles predefinidos no se pueden eliminar"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Borré algunos servidores de los países que están fuera de sus límites"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Borre algunos servidores para mantenerse dentro de la cantidad de servidores disponibles"
+      ],
+      "Select at least one user or group to continue": [
+        "Seleccione al menos un usuario o grupo para continuar"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Con ${ groupUserCount } usuario asignado al rol vía un grupo",
+        "Con ${ groupUserCount } usuarios asignados al rol vía un grupo"
       ]
     },
     "info": {
@@ -17853,6 +17893,12 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Apply to": [
+        "Aplica a"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados (${ serverCount })"
       ]
     },
     "label": {
@@ -22234,6 +22280,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Su suscripción actualmente tiene un descuento. Cambiar a esta promoción nueva significa que el descuento existente ya no se aplicará."
+      ],
+      "Expiry": [
+        "Vencimiento"
       ]
     },
     "Payments.Error": {
@@ -27072,6 +27121,12 @@
       ],
       "Your address has been activated": [
         "Su dirección se ha activado"
+      ],
+      "Role created": [
+        "Rol creado"
+      ],
+      "Role deleted": [
+        "Rol eliminado"
       ]
     },
     "Success message": {
@@ -29748,6 +29803,15 @@
       ],
       "Your subscriptions": [
         "Sus suscripciones"
+      ],
+      "Delete admin role?": [
+        "¿Eliminar rol de administrador?"
+      ],
+      "Review changes": [
+        "Revisar cambios"
+      ],
+      "Review new gateway": [
+        "Verificar nueva puerta de enlace"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
