@@ -55,7 +55,7 @@ import {
     getProtectDevices,
     getVPNSpeed,
 } from '@proton/payments-hooks/features/vpn';
-import { ADDON_NAMES, CYCLE, PLANS, PLAN_NAMES, TRIAL_MAX_USERS } from '@proton/payments/core/constants';
+import { ADDON_NAMES, CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import {
     APPS,
     BRAND_NAME,
@@ -522,47 +522,7 @@ const getCustomPassFamilyKeyFeatures = () => {
     ];
 };
 
-/** Plan the B2B audience starts as a cardless trial, while the `PassB2BSignupAutoTrial` flag is on */
-const PASS_B2B_AUTO_TRIAL_PLAN = PLANS.PASS_BUSINESS;
-
-/**
- * Hides the plan selector and defaults B2B Pass signups to a cardless Pass Professional trial, while the
- * `PassB2BSignupAutoTrial` flag is on.
- *
- * Applies when no plan is selected, or when it is `passbasic2026`: Pass Basic isn't trial-eligible on the backend,
- * so that selection is upgraded to the Pass Professional trial. Any `trial`/`cardless` params also present are
- * overridden. Any other plan choice is deliberate and this backs off.
- *
- * The trial starts with its maximum of users, unless the link sets `users`.
- */
-const getPassB2BAutoTrialOverrides = ({
-    audience,
-    preSelectedPlan,
-    users,
-    isFlagEnabled,
-}: {
-    audience: Audience;
-    preSelectedPlan: string | undefined;
-    users: number | undefined;
-    isFlagEnabled: boolean;
-}): SignupConfiguration['signupParametersOverrides'] => {
-    if (!isFlagEnabled || audience !== Audience.B2B || (preSelectedPlan && preSelectedPlan !== PLANS.PASS_BASIC)) {
-        return undefined;
-    }
-    return {
-        preSelectedPlan: PASS_B2B_AUTO_TRIAL_PLAN,
-        trial: true,
-        cardless: true,
-        users: users ?? TRIAL_MAX_USERS,
-        isPassB2BAutoTrial: true,
-    };
-};
-
-/** Member addons that bring the auto-trial plan to the trial's maximum of users, for the B2B audience tab.
- * Pass Professional includes 1 user. */
-const PASS_B2B_AUTO_TRIAL_ADDONS = { [ADDON_NAMES.MEMBER_PASS_BUSINESS]: TRIAL_MAX_USERS - 1 };
-
-/** Users a Pass Basic signup starts with, while the auto-trial is off */
+/** Users a Pass Basic signup starts with */
 const PASS_BASIC_DEFAULT_USERS = 10;
 
 /** Member addons for the Pass Basic card's default users. Pass Basic includes 1 user. */
@@ -610,25 +570,16 @@ export const getPassConfiguration = ({
         trial?: boolean;
         invite?: SignupInviteParameters;
         hideIncludedProducts?: boolean;
-        isPassB2BAutoTrialFlagEnabled?: boolean;
         users?: number;
     };
 }): SignupConfiguration => {
     const logo = <PassLogo />;
 
-    const signupParametersOverrides =
-        getPassB2BAutoTrialOverrides({
-            audience,
-            preSelectedPlan: signupParameters?.preSelectedPlan,
-            users: signupParameters?.users,
-            isFlagEnabled: !!signupParameters?.isPassB2BAutoTrialFlagEnabled,
-        }) ??
-        getPassBasicOverrides({
-            audience,
-            preSelectedPlan: signupParameters?.preSelectedPlan,
-            users: signupParameters?.users,
-        });
-    const isPassB2BAutoTrial = !!signupParametersOverrides?.isPassB2BAutoTrial;
+    const signupParametersOverrides = getPassBasicOverrides({
+        audience,
+        preSelectedPlan: signupParameters?.preSelectedPlan,
+        users: signupParameters?.users,
+    });
 
     const title = c('pass_signup_2023: Info').t`Encrypted password manager that also protects your identity`;
     const b2bTitle = c('pass_signup_2023: Info').t`Get the security and features your business needs`;
@@ -803,16 +754,13 @@ export const getPassConfiguration = ({
             );
         }
 
-        // The Pass B2B auto-trial (welcome gift) flow subscribes to Pass Professional on trial, but
-        // the signup summary should still read like a Pass Basic signup for that flow.
-        const benefitsPlanName = isPassB2BAutoTrial ? PLANS.PASS_BASIC : (plan?.Name as PLANS);
         const benefitItems = getPassBenefits({
-            plan: benefitsPlanName,
+            plan: plan?.Name as PLANS,
             audience,
-            isPaidPass: isPassB2BAutoTrial ? false : isPaidPass,
+            isPaidPass,
             hideIncludedProducts: Boolean(signupParameters?.hideIncludedProducts),
         });
-        const benefitTitle = getPassBenefitsTitle(benefitsPlanName, audience);
+        const benefitTitle = getPassBenefitsTitle(plan?.Name as PLANS, audience);
 
         return (
             benefitItems && (
@@ -853,14 +801,7 @@ export const getPassConfiguration = ({
                 value: Audience.B2B,
                 locationDescriptor: { pathname: ACCOUNT_PATHS.PASS_SIGNUP_B2B },
                 title: c('pass_signup_2023: title').t`For businesses`,
-                // Same cardless trial as a bare visit to the B2B signup URL (see getPassB2BAutoTrialOverrides)
-                ...(signupParameters?.isPassB2BAutoTrialFlagEnabled
-                    ? {
-                          defaultPlan: PASS_B2B_AUTO_TRIAL_PLAN,
-                          defaultAddons: PASS_B2B_AUTO_TRIAL_ADDONS,
-                          trial: true,
-                      }
-                    : { defaultPlan: PLANS.PASS_BUSINESS }),
+                defaultPlan: PLANS.PASS_BUSINESS,
             },
         ],
         signupTypes: plan?.Name === PLANS.PASS_BASIC ? [SignupType.External] : [SignupType.External, SignupType.Proton],

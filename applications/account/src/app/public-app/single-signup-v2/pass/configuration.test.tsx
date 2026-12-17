@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { createLocation } from 'history';
 
-import { ADDON_NAMES, CYCLE, PLANS, TRIAL_MAX_USERS } from '@proton/payments/core/constants';
+import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import { getTestPlans } from '@proton/payments/testing/data-plans';
 import { APPS } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -50,24 +50,14 @@ describe('Pass Plus signup benefits', () => {
     });
 });
 
-const autoTrial = {
-    preSelectedPlan: PLANS.PASS_BUSINESS,
-    trial: true,
-    cardless: true,
-    users: TRIAL_MAX_USERS,
-    isPassB2BAutoTrial: true,
-};
-
 const getConfiguration = ({
     audience = Audience.B2B,
     preSelectedPlan,
-    isPassB2BAutoTrialFlagEnabled = true,
     users,
     selectedPlan,
 }: {
     audience?: Audience.B2B | Audience.B2C;
     preSelectedPlan?: string;
-    isPassB2BAutoTrialFlagEnabled?: boolean;
     users?: number;
     selectedPlan?: PLANS;
 }) =>
@@ -80,75 +70,21 @@ const getConfiguration = ({
         isPaidPass: false,
         isPaidPassVPNBundle: false,
         plan: selectedPlan ? ({ Name: selectedPlan } as Plan) : undefined,
-        signupParameters: { preSelectedPlan, isPassB2BAutoTrialFlagEnabled, users },
+        signupParameters: { preSelectedPlan, users },
     });
 
 describe('getPassConfiguration', () => {
-    describe('Pass B2B auto-trial', () => {
-        it.each([undefined, PLANS.PASS_BASIC])(
-            'starts the cardless Pass Professional trial on the B2B audience (plan %p)',
-            (preSelectedPlan) => {
-                expect(getConfiguration({ preSelectedPlan }).signupParametersOverrides).toEqual(autoTrial);
-            }
-        );
-
-        it.each([PLANS.PASS_PRO, PLANS.PASS_BUSINESS])(
-            'backs off for another selected plan (%p)',
-            (preSelectedPlan) => {
-                expect(getConfiguration({ preSelectedPlan }).signupParametersOverrides).toBeUndefined();
-            }
-        );
-
-        it('only applies to the B2B audience', () => {
-            expect(getConfiguration({ audience: Audience.B2C }).signupParametersOverrides).toBeUndefined();
-        });
-
-        it.each([undefined, PLANS.PASS_BASIC])('does nothing while the flag is off (plan %p)', (preSelectedPlan) => {
-            expect(
-                getConfiguration({ preSelectedPlan, isPassB2BAutoTrialFlagEnabled: false }).signupParametersOverrides
-                    ?.isPassB2BAutoTrial
-            ).toBeUndefined();
-        });
-
-        it('starts the B2B audience tab on the trial while the flag is on', () => {
-            const b2bTab = (isPassB2BAutoTrialFlagEnabled: boolean) =>
-                getConfiguration({ audience: Audience.B2C, isPassB2BAutoTrialFlagEnabled }).audiences?.find(
-                    ({ value }) => value === Audience.B2B
-                );
-            expect(b2bTab(true)).toMatchObject({ defaultPlan: PLANS.PASS_BUSINESS, trial: true });
-            expect(b2bTab(false)).not.toHaveProperty('trial');
-        });
-
-        it('starts the trial with its maximum of users', () => {
-            expect(getConfiguration({}).signupParametersOverrides?.users).toBe(TRIAL_MAX_USERS);
-        });
-
-        it('keeps the users set by the link', () => {
-            expect(getConfiguration({ users: 5 }).signupParametersOverrides?.users).toBe(5);
-        });
-
-        it('starts the B2B audience tab with the trial maximum of users while the flag is on', () => {
-            const b2bTab = (isPassB2BAutoTrialFlagEnabled: boolean) =>
-                getConfiguration({ audience: Audience.B2C, isPassB2BAutoTrialFlagEnabled }).audiences?.find(
-                    ({ value }) => value === Audience.B2B
-                );
-            // Pass Professional includes 1 user, the addons add the other 9
-            expect(b2bTab(true)?.defaultAddons).toEqual({ [ADDON_NAMES.MEMBER_PASS_BUSINESS]: TRIAL_MAX_USERS - 1 });
-            expect(b2bTab(false)).not.toHaveProperty('defaultAddons');
-        });
-    });
-
     it.each([undefined, PLANS.PASS_BASIC])(
         'defaults the B2B audience to Pass Professional (plan %p)',
         (preSelectedPlan) => {
-            expect(getConfiguration({ preSelectedPlan, isPassB2BAutoTrialFlagEnabled: false }).defaults).toEqual({
+            expect(getConfiguration({ preSelectedPlan }).defaults).toEqual({
                 plan: PLANS.PASS_BUSINESS,
                 cycle: CYCLE.YEARLY,
             });
         }
     );
 
-    describe('Pass Basic default users, while the auto-trial is off', () => {
+    describe('Pass Basic default users', () => {
         it('starts the Pass Basic card at 10 users', () => {
             const passBasicCard = getConfiguration({}).planCards[Audience.B2B].find(
                 ({ plan }) => plan === PLANS.PASS_BASIC
@@ -158,34 +94,23 @@ describe('getPassConfiguration', () => {
         });
 
         it('starts a plan=passbasic2026 link at 10 users', () => {
-            expect(
-                getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC, isPassB2BAutoTrialFlagEnabled: false })
-                    .signupParametersOverrides
-            ).toEqual({ users: 10 });
+            expect(getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC }).signupParametersOverrides).toEqual({
+                users: 10,
+            });
         });
 
         it('keeps the users set by the link', () => {
-            expect(
-                getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC, isPassB2BAutoTrialFlagEnabled: false, users: 5 })
-                    .signupParametersOverrides
-            ).toEqual({ users: 5 });
+            expect(getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC, users: 5 }).signupParametersOverrides).toEqual(
+                { users: 5 }
+            );
         });
 
         it.each([undefined, PLANS.PASS_PRO, PLANS.PASS_BUSINESS])(
             'leaves other plans alone (plan %p)',
             (preSelectedPlan) => {
-                expect(
-                    getConfiguration({ preSelectedPlan, isPassB2BAutoTrialFlagEnabled: false })
-                        .signupParametersOverrides
-                ).toBeUndefined();
+                expect(getConfiguration({ preSelectedPlan }).signupParametersOverrides).toBeUndefined();
             }
         );
-
-        it('leaves the auto-trial in charge of plan=passbasic2026 while its flag is on', () => {
-            expect(getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC }).signupParametersOverrides).toEqual(
-                autoTrial
-            );
-        });
     });
 
     describe('Pass Basic for new accounts on an external email', () => {
@@ -209,16 +134,17 @@ describe('getPassConfiguration', () => {
     });
 
     it('lists Pass Basic first in the B2B plan selector', () => {
-        expect(
-            getConfiguration({ isPassB2BAutoTrialFlagEnabled: false }).planCards[Audience.B2B].map(({ plan }) => plan)
-        ).toEqual([PLANS.PASS_BASIC, PLANS.PASS_PRO, PLANS.PASS_BUSINESS, undefined]);
+        expect(getConfiguration({}).planCards[Audience.B2B].map(({ plan }) => plan)).toEqual([
+            PLANS.PASS_BASIC,
+            PLANS.PASS_PRO,
+            PLANS.PASS_BUSINESS,
+            undefined,
+        ]);
     });
 
     describe('Pass B2B plan card features', () => {
         const renderCard = (plan: PLANS) => {
-            const card = getConfiguration({ isPassB2BAutoTrialFlagEnabled: false }).planCards[Audience.B2B].find(
-                (entry) => entry.plan === plan
-            );
+            const card = getConfiguration({}).planCards[Audience.B2B].find((entry) => entry.plan === plan);
             render(<>{card?.subsection}</>);
         };
 
