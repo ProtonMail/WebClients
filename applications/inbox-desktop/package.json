@@ -16,7 +16,7 @@
         "check:types": "tsc --noEmit --checkers 1",
         "create-uninstaller": "appify ./src/macos/uninstall.sh './src/macos/Proton Mail Uninstaller.app' ./assets/icons/uninstaller.png",
         "format:check": "oxfmt . --check",
-        "format:write": "oxfmt . --write --list-different",
+        "format:write": "oxfmt . --write",
         "i18n:extract:web": "node tasks/extract-translations.mjs",
         "i18n:validate": "proton-i18n validate lint-functions",
         "i18n:validate:context:web": "proton-i18n validate",
