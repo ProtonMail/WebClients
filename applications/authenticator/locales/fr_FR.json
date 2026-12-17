@@ -180,7 +180,7 @@
         "Impossible d'utiliser ce dossier. Veuillez choisir un dossier dans le dossier utilisateur (${ home })"
       ],
       "Codes from file \"${ filename }\" could not be imported": [
-        "Les codes du fichier \"${ filename }\" n'ont pas pu être importés."
+        "Les codes du fichier « ${ filename } » n'ont pas pu être importés."
       ],
       "Failed database migration. If the issue persists, please contact customer support.": [
         "La migration de la base de données n'a pas abouti. Si le problème persiste, veuillez contacter le service client."
@@ -333,7 +333,7 @@
         "Cela créera un fichier JSON que vous pourrez utiliser ici."
       ],
       "This will create one or more QR codes that you can use here.": [
-        "Cela créera un ou plusieurs codes QR que vous pourrez utiliser ici."
+        "Cela créera un ou plusieurs QR codes que vous pourrez utiliser ici."
       ],
       "Unfortunately, Authy doesn’t currently support exporting data from their app. Consider contacting Authy to request this feature.": [
         "Malheureusement, Authy ne prend actuellement pas en charge l'exportation de données depuis leur application. Nous vous invitons à contacter Authy pour suggérer cette fonctionnalité."
@@ -480,7 +480,7 @@
         "Créer un mot de passe"
       ],
       "Delete \"${ displayName }\"": [
-        "Supprimer \"${ displayName }\""
+        "Supprimer « ${ displayName } »"
       ],
       "Edit code": [
         "Modifier le code"
