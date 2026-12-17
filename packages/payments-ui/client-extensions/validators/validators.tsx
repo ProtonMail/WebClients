@@ -194,6 +194,35 @@ const PendingValidationModal = ({
     );
 };
 
+const useOneErrorPerAttempt = ({
+    showErrorBeforeClick,
+}: {
+    // Apple Pay and Google Pay already showed failures before any click, PayPal and iDEAL never did: each keeps its behaviour
+    showErrorBeforeClick: boolean;
+}) => {
+    const { createNotification } = useNotifications();
+    const canShowErrorRef = useRef(showErrorBeforeClick);
+
+    const startAttempt = () => {
+        canShowErrorRef.current = true;
+    };
+
+    const endAttempt = () => {
+        canShowErrorRef.current = false;
+    };
+
+    const showError = (error?: any) => {
+        if (!error || !canShowErrorRef.current) {
+            return;
+        }
+
+        endAttempt();
+        createNotification({ text: getChargebeeErrorMessage(error), type: 'error' });
+    };
+
+    return { startAttempt, endAttempt, showError };
+};
+
 export function useChargebeePaypalHandles({
     onPaymentFailure,
     onVerificationCancelled,
@@ -204,20 +233,16 @@ export function useChargebeePaypalHandles({
     onVerificationSuccess: () => void;
 }): ChargebeePaypalModalHandles {
     const { createModal, removeModal } = useModals();
-    const { createNotification } = useNotifications();
+    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: false });
     const modalIdRef = useRef<string | null>(null);
 
-    const hideModal = (error?: any) => {
+    const hideModal = () => {
         if (!modalIdRef.current) {
             return;
         }
 
         removeModal(modalIdRef.current);
         modalIdRef.current = null;
-
-        if (error) {
-            createNotification({ text: getChargebeeErrorMessage(error), type: 'error' });
-        }
     };
 
     const onCancel = () => {
@@ -244,16 +269,19 @@ export function useChargebeePaypalHandles({
 
     const onFailure = (error: any) => {
         onPaymentFailure();
-        hideModal(error);
+        hideModal();
+        showError(error);
     };
 
     const onAuthorize = () => {
+        endAttempt();
         onVerificationSuccess();
         hideModal();
     };
 
     const onClick = () => {
         showModal();
+        startAttempt();
     };
 
     return {
@@ -274,20 +302,16 @@ export function useChargebeeIdealHandles({
     onVerificationSuccess: () => void;
 }) {
     const { createModal, removeModal } = useModals();
-    const { createNotification } = useNotifications();
+    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: false });
     const modalIdRef = useRef<string | null>(null);
 
-    const hideModal = (error?: any) => {
+    const hideModal = () => {
         if (!modalIdRef.current) {
             return;
         }
 
         removeModal(modalIdRef.current);
         modalIdRef.current = null;
-
-        if (error) {
-            createNotification({ text: getChargebeeErrorMessage(error), type: 'error' });
-        }
     };
 
     const onCancel = () => {
@@ -310,14 +334,17 @@ export function useChargebeeIdealHandles({
             />
         );
         modalIdRef.current = id;
+        startAttempt();
     };
 
     const onFailure = (error: any) => {
         onPaymentFailure();
-        hideModal(error);
+        hideModal();
+        showError(error);
     };
 
     const onAuthorize = () => {
+        endAttempt();
         onVerificationSuccess();
         hideModal();
     };
@@ -350,7 +377,7 @@ export const useApplePayDependencies = (
 ) => {
     const [isApplePayAvailable, setIsApplePayAvailable] = useState(false);
     const [hasApplePayFailedToMount, setHasApplePayFailedToMount] = useState(false);
-    const { createNotification } = useNotifications();
+    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: true });
     const { createModal, removeModal } = useModals();
     const modalIdRef = useRef<string | null>(null);
     const applePayCapabilitiesEnabled = useFlag('ApplePayCapabilities');
@@ -431,10 +458,12 @@ export const useApplePayDependencies = (
                 }}
             />
         );
+        startAttempt();
     };
 
     const applePayModalHandles: ApplePayModalHandles = {
         onAuthorize: () => {
+            endAttempt();
             hideModal();
             onVerificationSuccess();
         },
@@ -443,9 +472,7 @@ export const useApplePayDependencies = (
         onFailure: (error?: any) => {
             hideModal();
             onPaymentFailure();
-            if (error) {
-                createNotification({ text: getChargebeeErrorMessage(error), type: 'error' });
-            }
+            showError(error);
         },
         onCancel: () => {
             hideModal();
@@ -473,17 +500,11 @@ export const useGooglePayDependencies = (
         onVerificationCancelled: () => void;
     }
 ) => {
-    const { createNotification } = useNotifications();
+    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: true });
     const modalIdRef = useRef<string | null>(null);
     const { createModal, removeModal } = useModals();
-    const showErrorRef = useRef(true);
 
-    const hideModal = (error?: any) => {
-        if (error && showErrorRef.current) {
-            showErrorRef.current = false;
-            createNotification({ text: getChargebeeErrorMessage(error), type: 'error' });
-        }
-
+    const hideModal = () => {
         if (!modalIdRef.current) {
             return;
         }
@@ -511,16 +532,18 @@ export const useGooglePayDependencies = (
 
     const googlePayModalHandles: GooglePayModalHandles = {
         onAuthorize: () => {
+            endAttempt();
             hideModal();
             onVerificationSuccess();
         },
         onClick: () => {
             showModal();
-            showErrorRef.current = true;
+            startAttempt();
         },
         onFailure: (error?: any) => {
             onPaymentFailure();
-            hideModal(error);
+            showError(error);
+            hideModal();
         },
         onCancel: () => {
             onVerificationCancelled();
