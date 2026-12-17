@@ -1464,6 +1464,9 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Usar um subdomínio da ${ BRAND_NAME }"
+      ],
+      "Connect your domain": [
+        "Conectar seu domínio"
       ]
     },
     "Action: Docs": {
@@ -4670,6 +4673,12 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Use letras minúsculas, números e hifens."
       ]
     },
     "error": {
@@ -8327,6 +8336,15 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
+      "This name can't be changed later.": [
+        "Esse nome não pode ser alterado depois."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Use apenas letras, números e hífens."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ]
     },
     "info": {
@@ -12153,6 +12171,9 @@
       ],
       "Your account is too old for the Born Private initiative.": [
         "Sua conta é antiga demais para participar da iniciativa Born Private."
+      ],
+      "Expiry": [
+        "Expiração"
       ]
     },
     "Payments.Error": {
@@ -12473,6 +12494,9 @@
       ],
       "yourdomain.com": [
         "seudominio.com"
+      ],
+      "your-organization": [
+        "sua-organização"
       ]
     },
     "Placeholder for contact group name": {
@@ -15416,6 +15440,12 @@
       ],
       "Your subdomain is ready": [
         "Seu subdomínio está pronto"
+      ],
+      "Confirm your subdomain": [
+        "Confirme seu subdomínio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie seu subdomínio da ${ BRAND_NAME }"
       ]
     },
     "Today icon tooltip in mini calendar": {

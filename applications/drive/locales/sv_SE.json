@@ -390,10 +390,10 @@
         "Ladda ner"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appen"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download (${ nbSelected })": [
-        "Ladda ner (${ nbSelected })"
+        "Ladda ned (${ nbSelected })"
       ],
       "Download anyway": [
         "Ladda ner ändå"
@@ -402,19 +402,19 @@
         "Ladda ner app"
       ],
       "Download for Mac": [
-        "Ladda ner för Mac"
+        "Ladda ned för Mac"
       ],
       "Download for MacOS": [
         "Ladda ner för MacOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ],
       "Download info": [
         "Nedladdningsinfo"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Download results": [
         "Ladda ner resultat"
@@ -936,10 +936,10 @@
         "Spara foton och ta bort"
       ],
       "Scan & Download": [
-        "Skanna och ladda ner"
+        "Skanna och ladda ned"
       ],
       "Scan & Download (${ nbSelected })": [
-        "Skanna och ladda ner (${ nbSelected })"
+        "Skanna och ladda ned (${ nbSelected })"
       ],
       "Scan and Download": [
         "Skanna och ladda ner"
@@ -1268,7 +1268,7 @@
         "Lägg till i ”${ name }” (${ photoCount } foton)"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Save photo to your gallery": [
         "Spara foto till ditt galleri"
@@ -3483,13 +3483,13 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Ladda ner för Linux"
+        "Ladda ned för Linux"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ]
     },
     "drive:action": {
@@ -4391,7 +4391,7 @@
         "Något gick fel"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ner en mapp"
+        "Kan inte ladda ned en mapp"
       ],
       "Cannot share root folder": [
         "Kan inte dela rotmapp"
@@ -4578,7 +4578,7 @@
         "Den uppladdade filen matchar inte originalet. Försök igen."
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ner"
+        "Denna fil har ingen version tillgänglig att ladda ned"
       ],
       "Too many server errors, please try again later": [
         "För många serverfel, försök igen senare"
@@ -5541,7 +5541,7 @@
         "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner den från Yahoo i tre enkla steg:"
       ],
       "To import contacts to ${ BRAND_NAME }, you need a ${ knowledgeBaseLink }. Download this before you start the import process.": [
-        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner detta innan du startar importprocessen."
+        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ned detta innan du startar importprocessen."
       ],
       "To import emails to ${ BRAND_NAME }, you need an ${ appPasswordLink } from Yahoo. Get it by following these steps:": [
         "För att importera e-post till ${ BRAND_NAME } behöver du en ${ appPasswordLink } från Yahoo. Skaffa den genom att följa dessa steg:"
@@ -5691,7 +5691,7 @@
         "${ contactsLength } kontakter"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
-        "${ DOCS_APP_NAME } och ${ SHEETS_APP_NAME }-filer kan inte laddas ner direkt och kommer inte att inkluderas i denna nedladdning. Du kan ladda ner de andra filerna genom att klicka på 'Fortsätt nedladdning'."
+        "${ DOCS_APP_NAME } och ${ SHEETS_APP_NAME }-filer kan inte laddas ned direkt och kommer inte att inkluderas i denna nedladdning. Du kan ladda ned de andra filerna genom att klicka på 'Fortsätt nedladdning'."
       ],
       "${ doneCount } finished": [
         "${ doneCount } slutförd",
@@ -6216,7 +6216,7 @@
         "Ladda ner ${ name }-appen"
       ],
       "Download current logs": [
-        "Ladda ner nuvarande loggar"
+        "Ladda ned nuvarande loggar"
       ],
       "Download Failed": [
         "Nedladdning misslyckades"
@@ -6937,7 +6937,7 @@
         "Skanna QR-koden med din mobila enhet"
       ],
       "Scan to download": [
-        "Skanna för att ladda ner"
+        "Skanna för att ladda ned"
       ],
       "Search cannot be enabled in this browser": [
         "Sökning kan inte aktiveras i denna webbläsare"
@@ -7236,7 +7236,7 @@
         "För att slutföra din betalning, skicka ${ btcAmountBold } till adressen nedan."
       ],
       "To download these files, open them in ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME } and export them.": [
-        "För att ladda ner dessa filer, öppna dem i ${ DOCS_APP_NAME } eller ${ SHEETS_APP_NAME } och exportera dem."
+        "För att ladda ned dessa filer, öppna dem i ${ DOCS_APP_NAME } eller ${ SHEETS_APP_NAME } och exportera dem."
       ],
       "To enable truly private search ${ DRIVE_APP_NAME } needs to index your files locally.": [
         "För att aktivera verkligt privat sökning måste ${ DRIVE_APP_NAME } indexera dina filer lokalt."
@@ -7248,7 +7248,7 @@
         "För att bekämpa skräppost och missbruk, verifiera att du är människa."
       ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it's still best to download files only from trusted sources. ": [
-        "För att hjälpa till att skydda dig kan ${ DRIVE_APP_NAME } skanna dina filer på ett integritetsbevarande sätt och blockera skadliga filer. Men det är fortfarande bäst att bara ladda ner filer från betrodda källor. "
+        "För att hjälpa till att skydda dig kan ${ DRIVE_APP_NAME } skanna dina filer på ett integritetsbevarande sätt och blockera skadliga filer. Men det är fortfarande bäst att bara ladda ned filer från betrodda källor. "
       ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it’s still best to download files only from trusted sources. ": [
         "För att hjälpa till att skydda dig kan ${ DRIVE_APP_NAME } skanna dina filer på ett integritetsbevarande sätt och blockera skadliga filer. Men det är fortfarande bäst att bara ladda ner filer från betrodda källor. "
@@ -11346,7 +11346,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ner dina kontakter, visa och ladda ner alla agendor du kommer åt från Google Kalender."
+        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ned dina kontakter, visa och ladda ned alla agendor du kommer åt från Google Kalender."
       ]
     },
     "Offer": {
@@ -12116,6 +12116,9 @@
       ],
       "Plan switch is incompatible for the following reasons:": [
         "Prenumerationsbyte är inkompatibelt av följande skäl:"
+      ],
+      "Expiry": [
+        "Upphörande"
       ]
     },
     "Payments.Error": {
@@ -14442,13 +14445,13 @@
         "Ladda ner ${ date }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ner ${ DRIVE_APP_NAME } appar"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download details": [
-        "Ladda ner detaljer"
+        "Ladda ned detaljer"
       ],
       "Download the app": [
-        "Ladda ner appen"
+        "Ladda ned appen"
       ],
       "Download unverified file?": [
         "Ladda ner overifierad fil?"
@@ -15520,7 +15523,7 @@
         "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."

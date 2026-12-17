@@ -1475,6 +1475,12 @@
       ],
       "Resume import": [
         "Узнавіць імпартаванне"
+      ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
       ]
     },
     "Action: Docs": {
@@ -2017,6 +2023,9 @@
       ],
       "Website access problem": [
         "Праблема з доступам да вэб-сайта"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ]
     },
     "Button": {
@@ -4491,7 +4500,7 @@
         "Стварэнне папак па-за іх межамі забаронена"
       ],
       "Expiration date cannot be in the past": [
-        "Дата завяршэння не можа быць у мінулым"
+        "Тэрмін дзеяння не можа быць у мінулым"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Не ўдалося расшыфраваць ключ закладкі: ${ message }"
@@ -12509,6 +12518,9 @@
       ],
       "Your account is too old for the Born Private initiative.": [
         "У вас занадта стары ўліковы запіс для ініцыятывы Born Private."
+      ],
+      "Expiry": [
+        "Тэрмін дзеяння"
       ]
     },
     "Payments.Error": {
@@ -12516,7 +12528,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -12832,6 +12844,9 @@
       ],
       "yourdomain.com": [
         "vashdamen.eu"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
       ]
     },
     "Placeholder for contact group name": {
@@ -15285,7 +15300,7 @@
         "Выберыце даныя для імпарту"
       ],
       "Select link expiration date": [
-        "Выберыце дату завяршэння тэрміну дзеяння спасылкі"
+        "Выберыце тэрмін дзеяння спасылкі"
       ],
       "Set recovery methods": [
         "Прызначэнне спосабаў аднаўлення"
@@ -15769,6 +15784,15 @@
       ],
       "Your import is paused": [
         "Ваш імпарт прыпынены"
+      ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Today icon tooltip in mini calendar": {

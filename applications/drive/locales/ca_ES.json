@@ -5127,7 +5127,7 @@
         "S'ha cancel·lat la sol·licitud de clau de seguretat o s'ha esgotat el temps d'espera. Torneu-ho a provar."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
+        "El dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -12279,6 +12279,9 @@
       ],
       "Your account is too old for the Born Private initiative.": [
         "El vostre compte és massa antic per a la iniciativa Born Private."
+      ],
+      "Expiry": [
+        "Caducitat"
       ]
     },
     "Payments.Error": {
