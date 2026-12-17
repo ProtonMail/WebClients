@@ -45,6 +45,24 @@ afterEach(() => {
 });
 
 describe('sandboxed runtime', () => {
+    it('only sizes the document body when a visible preview requests it', async () => {
+        const previousStyle = document.body.style.cssText;
+        try {
+            document.body.style.margin = '8px';
+            document.body.style.height = 'auto';
+            const { preparePreviewRoot } = await loadSandboxed();
+            expect(document.body.style.margin).toBe('8px');
+            expect(document.body.style.height).toBe('auto');
+
+            const root = preparePreviewRoot();
+            expect(root).toBe(document.body);
+            expect(root.style.margin).toBe('0px');
+            expect(root.style.height).toBe('100vh');
+        } finally {
+            document.body.style.cssText = previousStyle;
+        }
+    });
+
     it('publishes the API once the init from the parent arrives', async () => {
         const sandboxed = await loadSandboxed();
         sandboxed.expose({ echo: (value: string) => value });

@@ -26,6 +26,7 @@
         "./modules/intl": "./modules/intl/index.ts",
         "./modules/logging": "./modules/logging/index.ts",
         "./modules/listNotifications": "./modules/listNotifications/index.ts",
+        "./modules/videoPreview": "./modules/videoPreview/mountPlayer.ts",
         "./modules/metrics": "./modules/metrics/index.ts",
         "./modules/moveNodes": "./modules/moveNodes/index.tsx",
         "./modules/nodes": "./modules/nodes/index.ts",
@@ -58,6 +59,7 @@
         "test": "vitest",
         "test:browser": "playwright install chromium && vitest run --config vitest.browser.config.ts",
         "test:browser:ci": "vitest run --config vitest.browser.config.ts",
+        "test:browser:stream": "vitest run --config modules/videoPreview/vitest.browser.config.ts",
         "test:ci": "vitest run",
         "test:media": "playwright install chromium && DRIVE_BROWSER_MEDIA_DIR=__media__ DRIVE_BROWSER_TRACE=on vitest run --config vitest.browser.config.ts"
     },
@@ -92,10 +94,12 @@
         "exifreader": "catalog:",
         "heic-to": "^1.6.7",
         "idb": "catalog:",
+        "mediabunny": "catalog:",
         "mime-types": "^2.1.35",
         "react": "catalog:",
         "ttag": "catalog:",
         "unleash-proxy-client": "catalog:",
+        "zod": "catalog:",
         "zustand": "catalog:legacy"
     },
     "devDependencies": {

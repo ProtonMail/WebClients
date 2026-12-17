@@ -1,10 +1,10 @@
-import { isHEIC } from '@proton/shared/lib/helpers/mimetype';
+import { isHEIC, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 import { isPreviewAvailable } from '@proton/shared/lib/helpers/preview';
 
-/**
- * Check if a file can be previewed or has a fallback preview available
- * This includes HEIC files which can show thumbnails on browsers that don't support HEIC natively.
- */
-export const isPreviewOrFallbackAvailable = (mimeType: string, fileSize?: number) => {
-    return isPreviewAvailable(mimeType, fileSize) || isHEIC(mimeType);
-};
+export const isMatroskaVideo = (type?: string) => /^video\/(x-)?matroska$/i.test(sanitizeMimeType(type) || '');
+
+export const isDrivePreviewAvailable = (type?: string, size?: number, enableStreamPlayer = false) =>
+    !!type && (isPreviewAvailable(type, size) || (enableStreamPlayer && isMatroskaVideo(type)));
+
+export const isPreviewOrFallbackAvailable = (type?: string, size?: number, enableStreamPlayer = false) =>
+    isDrivePreviewAvailable(type, size, enableStreamPlayer) || (!!type && isHEIC(type));

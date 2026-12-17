@@ -1,4 +1,5 @@
 import type { NodeEntity } from '@proton/drive/sdk';
+import { isPreviewTooLarge } from '@proton/shared/lib/helpers/preview';
 
 import { getNodeDisplaySize } from '../../utils/sdk/getNodeDisplaySize';
 import { ContentPreviewMethod } from './content';
@@ -10,6 +11,7 @@ export type VideoStreamingResult = {
     onVideoPlaybackError: (error?: unknown) => void;
     isLoading: boolean;
     videoRef?: (element: HTMLVideoElement | null) => void;
+    mountPlayer?: (mount: HTMLElement) => () => void;
 };
 
 export interface PreviewRawState {
@@ -39,9 +41,8 @@ export interface PreviewResolvedOutput {
 }
 
 /**
- * Streaming is the preferred method for video files, but falls back to Buffer
- * when streaming is permanently unavailable (unsupported mime type, broken video,
- * or no Service Worker). During Service Worker initialisation, `videoStreaming`
+ * If video streaming fails, use a buffered preview within its size limit or offer a download.
+ * During Service Worker initialisation, `videoStreaming`
  * is defined with `isLoading: true`, so this fallback only triggers when
  * streaming is definitively unavailable.
  */
@@ -51,7 +52,9 @@ export function getEffectivePreviewMethod(
     videoStreaming: VideoStreamingResult | undefined
 ): ContentPreviewMethod | undefined {
     if (previewMethod === ContentPreviewMethod.Streaming && node !== undefined && videoStreaming === undefined) {
-        return ContentPreviewMethod.Buffer;
+        return isPreviewTooLarge(getNodeMimeType(node), getNodeDisplaySize(node))
+            ? ContentPreviewMethod.Download
+            : ContentPreviewMethod.Buffer;
     }
     return previewMethod;
 }
@@ -61,30 +64,33 @@ export function getEffectivePreviewMethod(
  *
  * **thumbnailUrl**: Not returned in Buffer mode until `nodeData` is available. Once
  * content is ready, returns the large thumbnail URL with small as fallback.
- * In all other modes the best available thumbnail is always returned immediately.
+ * Download mode skips thumbnails. The other modes return the best available thumbnail immediately.
  *
- * **data**: In Buffer mode, the full file chunks. In other modes, the large
- * thumbnail data (no full download needed).
+ * **data**: The full file chunks in Buffer mode.
  *
  * **isContentLoading**: Each mode has a different definition of "ready":
  * - Thumbnail: waits for both the file content and the large thumbnail.
  * - Buffer: still loading if `nodeData` hasn't arrived yet, unless an error occurred.
+ * - Download: ready immediately.
  * - Streaming / other: relies solely on `isContentLoading`.
  */
 export function resolvePreviewOutput(state: PreviewRawState): PreviewResolvedOutput {
     const effectivePreviewMethod = getEffectivePreviewMethod(state.previewMethod, state.node, state.videoStreaming);
 
-    const thumbnailUrl =
-        effectivePreviewMethod === ContentPreviewMethod.Buffer && !state.nodeData
-            ? state.smallThumbnailUrl
-            : state.largeThumbnail?.url || state.smallThumbnailUrl;
+    let thumbnailUrl: string | undefined;
+    if (effectivePreviewMethod !== ContentPreviewMethod.Download) {
+        const canUseLargeThumbnail = effectivePreviewMethod !== ContentPreviewMethod.Buffer || state.nodeData;
+        thumbnailUrl = (canUseLargeThumbnail && state.largeThumbnail?.url) || state.smallThumbnailUrl;
+    }
 
     const data = effectivePreviewMethod === ContentPreviewMethod.Buffer ? state.nodeData?.contents : undefined;
 
     const videoStreaming = effectivePreviewMethod === ContentPreviewMethod.Streaming ? state.videoStreaming : undefined;
 
     let isContentLoading: boolean;
-    if (effectivePreviewMethod === ContentPreviewMethod.Thumbnail) {
+    if (effectivePreviewMethod === ContentPreviewMethod.Download) {
+        isContentLoading = false;
+    } else if (effectivePreviewMethod === ContentPreviewMethod.Thumbnail) {
         isContentLoading = state.isContentLoading || state.isLargeThumbnailLoading;
     } else if (effectivePreviewMethod === ContentPreviewMethod.Buffer) {
         const isWaitingForContent = state.node !== undefined && state.nodeData === undefined && !state.errorMessage;

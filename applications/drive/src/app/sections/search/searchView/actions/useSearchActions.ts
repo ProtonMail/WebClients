@@ -2,6 +2,7 @@ import { sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { useMoveItemsModal } from '@proton/drive/modals/moveItemsModal';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
 import { getDrive, getDrivePerNodeType } from '@proton/drive/sdk';
+import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
 import useDriveNavigation from '../../../../legacy/hooks/drive/useNavigate';
@@ -16,6 +17,7 @@ import { useTrashActions } from '../../../commonActions/useTrashActions';
 import { useSearchViewStore } from '../store';
 
 export const useSearchActions = () => {
+    const enableStreamPlayer = useFlag('DriveWebVideoStreaming');
     const { detailsModal, showDetailsModal } = useDetailsModal();
     const { previewModal, showPreviewModal } = useDrivePreviewModal();
     const { renameModal, showRenameModal } = useRenameModal();
@@ -33,7 +35,7 @@ export const useSearchActions = () => {
             nodeUid: uid,
             verifySignatures: false,
             previewableNodeUids: getAllSearchResultItems()
-                .filter((item) => item.mediaType && isPreviewOrFallbackAvailable(item.mediaType, item.size))
+                .filter((item) => isPreviewOrFallbackAvailable(item.mediaType, item.size, enableStreamPlayer))
                 .map((item) => item.nodeUid),
             deprecatedContextShareId: '',
             // TODO: Search doesn't support photos for now so we can force getDrive

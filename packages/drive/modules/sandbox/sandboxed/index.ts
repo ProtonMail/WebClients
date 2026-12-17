@@ -85,6 +85,15 @@ export function expose<T extends SandboxedApi>(exposedApi: T & BlobOnlyApi<T> & 
 }
 
 /**
+ * Give visible previews a full-height root without the browser's default body margin.
+ * Call from an exposed method, once the iframe body exists. Hidden parsers need no setup.
+ */
+export function preparePreviewRoot(): HTMLElement {
+    Object.assign(document.body.style, { margin: '0', height: '100vh' });
+    return document.body;
+}
+
+/**
  * Retrieve asset bytes the host fetched and transferred in during handshake.
  * Async because the bytes arrive via postMessage; resolves once init lands.
  */

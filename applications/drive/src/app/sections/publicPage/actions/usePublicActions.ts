@@ -10,6 +10,7 @@ import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDrive
 import { MemberRole, NodeType } from '@proton/drive/sdk';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import { type OpenInDocsType, isNativeProtonDocsAppFile } from '@proton/shared/lib/helpers/mimetype';
+import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useDetailsModal } from '../../../modals/DetailsModal';
@@ -30,6 +31,7 @@ import { usePublicPageNotifications } from '../usePublicPageNotifications';
 import { getPublicTokenAndPassword } from '../utils/getPublicTokenAndPassword';
 
 export const usePublicActions = () => {
+    const enableStreamPlayer = useFlag('DriveWebVideoStreaming');
     const [previewModal, showPreviewModal] = useDrivePublicPreviewModal();
     const { detailsModal, showDetailsModal } = useDetailsModal();
     const { renameModal, showRenameModal } = useRenameModal();
@@ -54,7 +56,7 @@ export const usePublicActions = () => {
                 if (!item) {
                     return false;
                 }
-                return item.mediaType && isPreviewOrFallbackAvailable(item.mediaType, item.size);
+                return isPreviewOrFallbackAvailable(item.mediaType, item.size, enableStreamPlayer);
             }),
         });
     };

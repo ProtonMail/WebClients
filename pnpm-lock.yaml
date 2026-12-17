@@ -8098,6 +8098,9 @@ importers:
       idb:
         specifier: 'catalog:'
         version: 8.0.4
+      mediabunny:
+        specifier: 'catalog:'
+        version: 1.66.5
       mime-types:
         specifier: ^2.1.35
         version: 2.1.35
@@ -8110,6 +8113,9 @@ importers:
       unleash-proxy-client:
         specifier: 'catalog:'
         version: 3.8.3
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
       zustand:
         specifier: catalog:legacy
         version: 4.5.7(@types/react@18.3.32)(immer@11.2.14)(react@18.3.1)

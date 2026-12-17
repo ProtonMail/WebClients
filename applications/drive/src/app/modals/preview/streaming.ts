@@ -1,13 +1,15 @@
-import { type SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import { EnrichedError, errorToString, sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { logging } from '@proton/drive/modules/logging';
 import { canHtmlVideoPlay } from '@proton/drive/modules/thumbnails';
 import type { ProtonDriveClient, SeekableReadableStream } from '@proton/drive/sdk';
+import { useHandler } from '@proton/hooks/useHandler';
 import metrics from '@proton/metrics/metricsInstance';
 import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import { initDownloadSW } from '../../modules/fileSaver/download';
+import { isMatroskaVideo } from '../../utils/isPreviewOrFallbackAvailable';
 import type { MseStreamHandle } from './mseStreaming';
 import { isFragmentedMp4, startMseStream } from './mseStreaming';
 
@@ -18,6 +20,7 @@ type UseVideoStreamingProps = {
     nodeUid: string;
     mimeType?: string;
     mediaDuration?: number;
+    enableStreamPlayer?: boolean;
 };
 
 const SW_READY_TIMEOUT = 15 * 1000; // 15 seconds for SW to register
@@ -26,13 +29,15 @@ const SW_READY_TIMEOUT = 15 * 1000; // 15 seconds for SW to register
 // can detect a fragmented file and sniff its codecs before choosing a path.
 const MSE_HEAD_BYTES = 256 * 1024;
 
-type StreamingMode = 'detecting' | 'sw' | 'mse';
+type StreamingMode = 'detecting' | 'sw' | 'mse' | 'sandbox';
+type MountPlayer = (mount: HTMLElement) => () => void;
 
 class ServiceWorkerTimeoutError extends Error {}
 
 /**
  * Streams a video for preview, picking a playback path per file:
  *
+ * - **Sandbox**: remux supported Matroska tracks in an isolated player.
  * - **Service Worker** (default): a range server the `<video>` element pulls
  *   byte ranges from on demand. Works for progressive MP4 and most formats.
  * - **MSE** (fragmented MP4 only): fragments are fed straight into a
@@ -40,19 +45,31 @@ class ServiceWorkerTimeoutError extends Error {}
  *   prescans a fragmented file — downloading it whole — before it starts.
  *
  * The path is detected by sniffing the first bytes of the file, then falls
- * back on failure: MSE → Service Worker → full download (see
+ * back on failure: sandbox → MSE (when applicable) → Service Worker → full download (see
  * `resolvePreviewOutput`).
  *
  * The returned `url` is `undefined` while a path is still being chosen (with
  * `isLoading: true`), and it changes if a running path degrades to a fallback —
  * so treat it as the current URL, not a stable one.
  */
-export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: UseVideoStreamingProps) {
+export function useVideoStreaming({
+    drive,
+    nodeUid,
+    mimeType,
+    mediaDuration,
+    enableStreamPlayer = false,
+}: UseVideoStreamingProps) {
+    const tryMatroska = enableStreamPlayer && isMatroskaVideo(mimeType);
+    const canStream = tryMatroska || !!navigator.serviceWorker;
+    const getFileDownloader = useHandler((uid: string, signal: AbortSignal) => drive.getFileDownloader(uid, signal));
     // Per-node id used to route SW stream requests and build the <video> src below. It must
     // change per node so the URL changes and the <video> reloads on navigation in the preview.
     const streamId = `stream-id-for-${nodeUid}`;
     const swTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const [isBrokenVideo, setIsBrokenVideo] = useState(false);
+    const [failedPlayback, setFailedPlayback] = useState<{ nodeUid: string; enableStreamPlayer: boolean }>();
+    const markPlaybackFailed = useCallback(() => {
+        setFailedPlayback({ nodeUid, enableStreamPlayer });
+    }, [nodeUid, enableStreamPlayer]);
     const [isServiceWorkerReady, setIsServiceWorkerReady] = useState(false);
 
     const [streamingMode, setStreamingMode] = useState<StreamingMode>('detecting');
@@ -63,6 +80,7 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
         streamingModeRef.current = mode;
         setStreamingMode(mode);
     }, []);
+    const [mountPlayer, setMountPlayer] = useState<MountPlayer>();
     const [mseUrl, setMseUrl] = useState<string | undefined>(undefined);
     const mseHandleRef = useRef<MseStreamHandle | undefined>(undefined);
     const swFallbackRef = useRef<(() => void) | null>(null);
@@ -84,14 +102,13 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
         }
     }, []);
 
-    const isServiceWorkerAvailable = useMemo(() => !!navigator.serviceWorker, []);
     // Not gated on canHtmlVideoPlay(mimeType): the stored mimeType is extension-derived and can
     // be wrong (e.g. an MP4 re-exported with a `.avi` extension), while the <video> element
     // decodes from real bytes. A genuinely unplayable file sets isBrokenVideo via
     // onVideoPlaybackError, which flips this back to false and degrades to Buffer mode.
-    const isStreamableVideo = useMemo(() => {
-        return !!mimeType && isVideo(mimeType) && isServiceWorkerAvailable && !isBrokenVideo;
-    }, [mimeType, isServiceWorkerAvailable, isBrokenVideo]);
+    const playbackFailed =
+        failedPlayback?.nodeUid === nodeUid && failedPlayback.enableStreamPlayer === enableStreamPlayer;
+    const isStreamableVideo = canStream && !playbackFailed && !!mimeType && isVideo(mimeType);
 
     const streamPromiseRef = useRef<Promise<{ stream: SeekableReadableStream; claimedTotalSize?: number }> | undefined>(
         undefined
@@ -157,89 +174,10 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
             }
 
             clearSerwiceWorkerTimeout();
-            setIsBrokenVideo(true);
+            markPlaybackFailed();
         },
-        [mimeType]
+        [mimeType, markPlaybackFailed]
     );
-
-    const initServiceWorker = (abortController: AbortController) => {
-        initDownloadSW().catch((err) => {
-            handleBrokenVideo(err);
-            abortController.abort();
-        });
-
-        swTimeoutRef.current = setTimeout(() => {
-            handleBrokenVideo(new ServiceWorkerTimeoutError('Service Worker timeout: not ready within 15 seconds'));
-        }, SW_READY_TIMEOUT);
-
-        void navigator.serviceWorker.ready
-            .then(() => {
-                if (swTimeoutRef.current) {
-                    clearTimeout(swTimeoutRef.current);
-                    swTimeoutRef.current = null;
-                }
-                setIsServiceWorkerReady(true);
-            })
-            .catch((err) => {
-                handleBrokenVideo(err);
-                abortController.abort();
-            });
-    };
-
-    const initStreamPromise = async (
-        abortSignal: AbortSignal
-    ): Promise<{ stream: SeekableReadableStream; claimedTotalSize?: number }> => {
-        const downloader = await drive.getFileDownloader(nodeUid, abortSignal);
-        const claimedTotalSize = downloader.getClaimedSizeInBytes();
-        const stream = downloader.getSeekableStream();
-        return { stream, claimedTotalSize };
-    };
-
-    const handleMessage = async (abortController: AbortController, event: MessageEvent) => {
-        const eventData = event.data as {
-            type?: string;
-            streamId?: string;
-            range: [number, number];
-        };
-        if (eventData.type !== 'get_stream_chunk' || eventData.streamId !== streamId || !event.ports?.[0]) {
-            return;
-        }
-
-        const port = event.ports[0];
-
-        const [start, end] = eventData.range;
-        const numberOfBytes = end - start + 1;
-
-        try {
-            if (!streamPromiseRef.current) {
-                streamPromiseRef.current = initStreamPromise(abortController.signal);
-            }
-
-            const { stream, claimedTotalSize } = await streamPromiseRef.current;
-            await stream.seek(start);
-            const result = await stream.read(numberOfBytes);
-
-            // When the stream reach the end, the stream is closed.
-            // The playback might check the end of the stream anytime
-            // but we want to continue to read the stream. Thus we need
-            // to re-create it manually.
-            if (result.done) {
-                streamPromiseRef.current = undefined;
-            }
-
-            port.postMessage({
-                data: result.value,
-                claimedTotalSize,
-                // The Service Worker serves it as Content-Type in the app origin: never the raw media type
-                mimeType: sanitizeMimeType(mimeType),
-            });
-        } catch (error: unknown) {
-            if (error instanceof Error && error.name === 'AbortError') {
-                return;
-            }
-            handleBrokenVideo(error);
-        }
-    };
 
     useEffect(() => {
         if (!isStreamableVideo) {
@@ -249,6 +187,92 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
         const abortController = new AbortController();
         const { signal } = abortController;
 
+        const initServiceWorker = () => {
+            initDownloadSW().catch((err) => {
+                if (!signal.aborted) {
+                    handleBrokenVideo(err);
+                    abortController.abort();
+                }
+            });
+
+            swTimeoutRef.current = setTimeout(() => {
+                handleBrokenVideo(new ServiceWorkerTimeoutError('Service Worker timeout: not ready within 15 seconds'));
+            }, SW_READY_TIMEOUT);
+
+            void navigator.serviceWorker.ready
+                .then(() => {
+                    if (signal.aborted) {
+                        return;
+                    }
+                    if (swTimeoutRef.current) {
+                        clearTimeout(swTimeoutRef.current);
+                        swTimeoutRef.current = null;
+                    }
+                    setIsServiceWorkerReady(true);
+                })
+                .catch((err) => {
+                    if (!signal.aborted) {
+                        handleBrokenVideo(err);
+                        abortController.abort();
+                    }
+                });
+        };
+
+        const initStreamPromise = async (
+            abortSignal: AbortSignal
+        ): Promise<{ stream: SeekableReadableStream; claimedTotalSize?: number }> => {
+            const downloader = await getFileDownloader(nodeUid, abortSignal);
+            const claimedTotalSize = downloader.getClaimedSizeInBytes();
+            const stream = downloader.getSeekableStream();
+            return { stream, claimedTotalSize };
+        };
+
+        const handleMessage = async (abortController: AbortController, event: MessageEvent) => {
+            const eventData = event.data as {
+                type?: string;
+                streamId?: string;
+                range: [number, number];
+            };
+            if (eventData.type !== 'get_stream_chunk' || eventData.streamId !== streamId || !event.ports?.[0]) {
+                return;
+            }
+
+            const port = event.ports[0];
+
+            const [start, end] = eventData.range;
+            const numberOfBytes = end - start + 1;
+
+            try {
+                if (!streamPromiseRef.current) {
+                    streamPromiseRef.current = initStreamPromise(abortController.signal);
+                }
+
+                const { stream, claimedTotalSize } = await streamPromiseRef.current;
+                await stream.seek(start);
+                const result = await stream.read(numberOfBytes);
+
+                // When the stream reach the end, the stream is closed.
+                // The playback might check the end of the stream anytime
+                // but we want to continue to read the stream. Thus we need
+                // to re-create it manually.
+                if (result.done) {
+                    streamPromiseRef.current = undefined;
+                }
+
+                port.postMessage({
+                    data: result.value,
+                    claimedTotalSize,
+                    // The Service Worker serves it as Content-Type in the app origin: never the raw media type
+                    mimeType: sanitizeMimeType(mimeType),
+                });
+            } catch (error: unknown) {
+                if (error instanceof Error && error.name === 'AbortError') {
+                    return;
+                }
+                handleBrokenVideo(error);
+            }
+        };
+
         const messageHandler = (event: MessageEvent) => {
             // Chain message handling to ensure sequential processing.
             // We cannot seek to different place while read is in progress.
@@ -256,8 +280,12 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
         };
 
         const startServiceWorkerStreaming = () => {
+            if (!navigator.serviceWorker) {
+                markPlaybackFailed();
+                return;
+            }
             setMode('sw');
-            initServiceWorker(abortController);
+            initServiceWorker();
             streamPromiseRef.current = initStreamPromise(signal);
             navigator.serviceWorker.addEventListener('message', messageHandler);
         };
@@ -266,13 +294,13 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
 
         // Fragmented MP4 doesn't play through the Service Worker range server on
         // Chrome (it prescans the whole file first), so detect it and switch to
-        // MSE. Everything else keeps the Service Worker path.
+        // MSE. Try the isolated player first for eligible Matroska files.
         const start = async () => {
             let head: Uint8Array<ArrayBuffer> | undefined;
             let createStream: (() => SeekableReadableStream) | undefined;
             let claimedTotalSize: number | undefined;
             try {
-                const downloader = await drive.getFileDownloader(nodeUid, signal);
+                const downloader = await getFileDownloader(nodeUid, signal);
                 createStream = () => downloader.getSeekableStream();
                 claimedTotalSize = downloader.getClaimedSizeInBytes();
                 // Read the head from a throwaway stream only to detect/sniff; the
@@ -286,59 +314,120 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
                 if (error instanceof Error && error.name === 'AbortError') {
                     return;
                 }
-                logger.warn(`fMP4 detection failed, falling back to Service Worker: ${errorToString(error)}`);
+                logger.warn('Could not read the preview header');
             }
 
             if (signal.aborted) {
                 return;
             }
 
-            if (head && createStream && isFragmentedMp4(head)) {
-                try {
-                    const handle = startMseStream({
-                        // The helper owns its stream fully: it creates one at the
-                        // start and a fresh one after each read-to-end (the SDK
-                        // stream closes for good once fully read, like the Service
-                        // Worker path on `done`).
-                        createStream,
-                        initSegment: head,
-                        durationSeconds: mediaDuration,
-                        totalSize: claimedTotalSize,
-                        getCurrentTime: () => videoElementRef.current?.currentTime ?? 0,
-                        shouldStop: () => signal.aborted,
-                        onError: handleBrokenVideo,
-                    });
-                    mseHandleRef.current = handle;
-                    setMseUrl(handle.url);
-                    setMode('mse');
+            const startNativeVideo = () => {
+                if (signal.aborted) {
                     return;
-                } catch (error) {
-                    logger.warn(`MSE setup failed, falling back to Service Worker: ${errorToString(error)}`);
+                }
+                if (head && createStream && isFragmentedMp4(head)) {
+                    try {
+                        const handle = startMseStream({
+                            // The helper owns its stream fully: it creates one at the
+                            // start and a fresh one after each read-to-end (the SDK
+                            // stream closes for good once fully read, like the Service
+                            // Worker path on `done`).
+                            createStream,
+                            initSegment: head,
+                            durationSeconds: mediaDuration,
+                            totalSize: claimedTotalSize,
+                            getCurrentTime: () => videoElementRef.current?.currentTime ?? 0,
+                            shouldStop: () => signal.aborted,
+                            onError: handleBrokenVideo,
+                        });
+                        mseHandleRef.current = handle;
+                        setMseUrl(handle.url);
+                        setMode('mse');
+                        return;
+                    } catch (error) {
+                        logger.warn(`MSE setup failed, falling back to Service Worker: ${errorToString(error)}`);
+                    }
+                }
+
+                startServiceWorkerStreaming();
+            };
+
+            // TODO: Add WebM and ISO detection with their drivers. WebM shares this EBML signature.
+            if (
+                tryMatroska &&
+                head &&
+                [0x1a, 0x45, 0xdf, 0xa3].every((byte, i) => head[i] === byte) &&
+                createStream &&
+                claimedTotalSize &&
+                Number.isSafeInteger(claimedTotalSize) &&
+                claimedTotalSize > 0
+            ) {
+                try {
+                    const { mountVideoPlayer } = await import('@proton/drive/modules/videoPreview');
+                    if (signal.aborted) {
+                        return;
+                    }
+                    const openStream = createStream;
+                    const size = claimedTotalSize;
+                    const onFailure = () => {
+                        if (!signal.aborted && streamingModeRef.current === 'sandbox') {
+                            setMountPlayer(undefined);
+                            startNativeVideo();
+                        }
+                    };
+                    setMountPlayer(() => (mount: HTMLElement) => {
+                        try {
+                            return mountVideoPlayer(mount, size, openStream, onFailure, mediaDuration);
+                        } catch {
+                            onFailure();
+                            return () => {};
+                        }
+                    });
+                    setMode('sandbox');
+                    return;
+                } catch {
+                    if (signal.aborted) {
+                        return;
+                    }
                 }
             }
 
-            if (signal.aborted) {
-                return;
-            }
-            startServiceWorkerStreaming();
+            startNativeVideo();
         };
 
         void start();
 
         return () => {
-            navigator.serviceWorker.removeEventListener('message', messageHandler);
+            navigator.serviceWorker?.removeEventListener('message', messageHandler);
             clearSerwiceWorkerTimeout();
             mseHandleRef.current?.dispose();
             mseHandleRef.current = undefined;
             swFallbackRef.current = null;
+            setMountPlayer(undefined);
             setMseUrl(undefined);
             setMode('detecting');
             abortController.abort();
         };
-    }, [nodeUid, isStreamableVideo]);
+    }, [
+        nodeUid,
+        isStreamableVideo,
+        getFileDownloader,
+        handleBrokenVideo,
+        markPlaybackFailed,
+        mediaDuration,
+        mimeType,
+        enableStreamPlayer,
+        tryMatroska,
+        setMode,
+        streamId,
+    ]);
 
     if (!isStreamableVideo) {
         return undefined;
+    }
+
+    if (streamingMode === 'sandbox' && mountPlayer) {
+        return { url: undefined, isLoading: false, onVideoPlaybackError: handleBrokenVideo, mountPlayer };
     }
 
     if (streamingMode === 'mse') {

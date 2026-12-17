@@ -90,6 +90,8 @@ Keep the shim thin:
 - Don't name a method `ready`, `destroy`, `isSupported` or `then`. The host answers those itself, and `expose` won't compile with them.
 - No product logic: call the library and shape its result.
 
+For a visible preview, call `preparePreviewRoot()` from `sandboxed/` inside the exposed method. It returns the iframe body sized to fill the viewport without default margins. Hidden parsers can skip this step.
+
 ### The facade: `<name>.ts`
 
 ```ts
@@ -145,7 +147,7 @@ A change that touches any of these needs a second reviewer.
     - It is **not** a full network block. The sandboxed code can still navigate itself to an outside URL, and CSP doesn't cover WebRTC. Only the app's server-side `frame-src`, or a dedicated sandbox origin, closes those.
     - It may be narrowed to explicit `https://` origins, never widened. `createSandboxIframe` throws on `*` (also inside an origin like `https://*`), a bare scheme, `'self'` and plain `http://`.
     - `img-src`, `style-src` and `font-src` are also a way out (`new Image().src = 'https://evil/?d=…'`), so they are fixed to `'none'`. `script-src` can't be overridden either.
-4. Only the content of the node being previewed goes in, as a `Blob`. The host decides what the sandboxed code gets, and the sandboxed code never requests anything from the app. Library files come in through `assets`. No tokens, no keys, no app state.
+4. The host limits access to the file being previewed. Most parsers receive a `Blob` up front. [Proton Stream (`modules/videoPreview`)](../videoPreview/README.md) reads on demand through a dedicated message port for the file already open in the preview. Its host accepts one range request at a time, validates safe integer offsets against that file’s claimed size, and caps each response at 256 KiB. The port closes on invalid input, read failure or unmount. It accepts no file identifier or URL. The visible player opts into local blob media playback and explicitly enables fullscreen for its opaque frame. Library files come in through `assets`. No tokens, no keys, no app state.
 5. Everything returned is validated on the host before use.
 
 ## Gotchas

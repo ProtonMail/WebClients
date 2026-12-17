@@ -19,6 +19,19 @@ describe('createSandboxIframe', () => {
         return match?.[1] ?? '';
     };
 
+    it('allows local media only when requested by a visible player', () => {
+        const defaults = createSandboxIframe({ sandboxed: inline });
+        expect(cspOf(defaults)).not.toContain('media-src blob:');
+        const frame = createSandboxIframe({
+            sandboxed: inline,
+            mount: document.createElement('div'),
+            csp: { allowBlobMedia: true },
+        });
+        expect(cspOf(frame)).toContain('media-src blob:');
+        expect(cspOf(frame)).toContain("connect-src 'none'");
+        expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
+    });
+
     it('sandboxes with allow-scripts and never allow-same-origin', () => {
         // The two together cancel each other out and give the frame our origin
         // back. If this test fails, isolation is gone — not degraded.
