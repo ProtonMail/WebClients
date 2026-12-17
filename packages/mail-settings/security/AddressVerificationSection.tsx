@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { BetaBadge } from '@proton/atoms/BetaBadge/BetaBadge';
 import { Href } from '@proton/atoms/Href/Href';
-import BetaBadge from '@proton/components/components/badge/BetaBadge';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';

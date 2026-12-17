@@ -2,13 +2,13 @@ import { c } from 'ttag';
 
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
-import ProtonBadge from './ProtonBadge';
+import { ProtonBadge } from '../ProtonBadge/ProtonBadge';
 
 interface Props {
     selected?: boolean;
 }
 
-const VerifiedBadge = ({ selected }: Props) => {
+export const VerifiedBadge = ({ selected }: Props) => {
     return (
         <ProtonBadge
             text={c('protonbadge').t`Official`}
@@ -17,5 +17,3 @@ const VerifiedBadge = ({ selected }: Props) => {
         />
     );
 };
-
-export default VerifiedBadge;

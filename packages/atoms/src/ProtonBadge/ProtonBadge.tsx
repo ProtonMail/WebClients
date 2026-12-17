@@ -1,7 +1,8 @@
 import { memo } from 'react';
 
-import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
+
+import { Tooltip } from '../Tooltip/Tooltip';
 
 import './ProtonBadge.scss';
 
@@ -12,7 +13,7 @@ interface Props {
     selected?: boolean;
 }
 
-const ProtonBadge = ({ text, tooltipText, className, selected = false }: Props) => {
+const ProtonBadgeComponent = ({ text, tooltipText, className, selected = false }: Props) => {
     return (
         <Tooltip title={tooltipText}>
             <span
@@ -29,4 +30,5 @@ const ProtonBadge = ({ text, tooltipText, className, selected = false }: Props) 
     );
 };
 
-export default memo(ProtonBadge);
+export const ProtonBadge = memo(ProtonBadgeComponent);
+ProtonBadge.displayName = 'ProtonBadge';

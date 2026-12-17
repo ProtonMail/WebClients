@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import ProtonBadge from '@proton/components/components/protonBadge/ProtonBadge';
+import { ProtonBadge } from '@proton/atoms/ProtonBadge/ProtonBadge';
 import { PrivateMainSettingsAreaBase } from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import type { SectionConfig } from '@proton/components/containers/layout/interface';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

@@ -1,10 +1,10 @@
 import { render } from '@testing-library/react';
 
-import ProtonBadge from './ProtonBadge';
+import { ProtonBadge } from './ProtonBadge';
 
 const tooltipRender = vi.fn();
 
-vi.mock('@proton/atoms/Tooltip/Tooltip', () => ({
+vi.mock('../Tooltip/Tooltip', () => ({
     Tooltip: ({ children }: any) => {
         tooltipRender();
         return children;

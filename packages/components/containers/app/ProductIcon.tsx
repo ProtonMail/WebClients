@@ -1,8 +1,8 @@
+import { NewBadge } from '@proton/atoms/NewBadge/NewBadge';
 import { APPS_CONFIGURATION, type APP_NAMES } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
 import Logo from '../../components/logo/Logo';
-import NewBadge from '../../components/newBadge/NewBadge';
 import { useIsNgc } from '../../hooks/useIsNgc';
 
 interface ProductIconProps {
