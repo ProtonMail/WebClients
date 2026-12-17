@@ -35,7 +35,7 @@ const DrawerDownloadApps = () => {
             data-testid="drawer-quick-settings:download-apps-button"
             shape="outline"
             color={isNgc ? 'weak' : undefined}
-            className={isNgc ? 'button-secondary-weak' : undefined}
+            className={isNgc ? 'button-secondary-weak button-secondary-weak-darker' : undefined}
             fullWidth
         >{c('Title').t`Get the ${appName[APP_NAME]} apps`}</ButtonLike>
     );

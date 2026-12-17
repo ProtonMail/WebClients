@@ -11,7 +11,6 @@ import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ThemeModeSetting } from '@proton/theme/constants';
 import { PROTON_THEMES_MAP, getThemes } from '@proton/theme/themes';
-import clsx from '@proton/utils/clsx';
 
 import ThemeCards from '../../../../containers/themes/ThemeCards';
 import ThemeSyncModeDropdown from '../../../../containers/themes/ThemeSyncModeDropdown';
@@ -61,7 +60,7 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
         <>
             {showThemeSelection && (
                 <DrawerAppSection className="pb-4">
-                    <div className={clsx(isNgc && 'px-4')}>
+                    <div>
                         {settings.Mode === ThemeModeSetting.Auto ? (
                             <>
                                 <DrawerAppHeadline>{c('Label').t`Theme`}</DrawerAppHeadline>
@@ -105,7 +104,7 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
                         />
                     }
                     {showSyncThemeSelection && (
-                        <div className={clsx('flex *:min-size-auto flex-column gap-4 mt-1', isNgc && 'px-4')}>
+                        <div className="flex *:min-size-auto flex-column gap-4 mt-1">
                             <ThemeSyncModeDropdown
                                 mode="light"
                                 list={themes}
@@ -130,7 +129,6 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
                     )}
                     {showManualThemeSelection && (
                         <ThemeCards
-                            className={clsx(isNgc && 'px-4')}
                             list={themes}
                             themeIdentifier={information.theme}
                             size="medium"

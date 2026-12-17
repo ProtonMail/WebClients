@@ -17,7 +17,7 @@ const DrawerNgcInset = ({ children }: Props) => {
         return <>{children}</>;
     }
 
-    return <div className="px-4 max-w-full">{children}</div>;
+    return <div className="max-w-full">{children}</div>;
 };
 
 export default DrawerNgcInset;
