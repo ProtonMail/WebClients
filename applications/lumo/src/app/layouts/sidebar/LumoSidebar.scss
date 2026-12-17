@@ -709,32 +709,11 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-// Keep the backdrop mounted so both opening and closing can fade.
 .lumo-sidebar-backdrop {
 	display: none;
 
 	@include im.media('<=small') {
 		display: block;
-		position: fixed;
-		inset: 0;
-		z-index: 90;
-		background-color: var(--lumo-scrim-light);
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-
-		&.lumo-sidebar-backdrop--animate {
-			transition:
-				opacity var(--lumo-sidebar-transition-duration) var(--lumo-easing-standard),
-				visibility 0s var(--lumo-easing-linear) var(--lumo-sidebar-transition-duration);
-		}
-
-		&.lumo-sidebar-backdrop--expanded {
-			opacity: 1;
-			visibility: visible;
-			pointer-events: auto;
-			transition-delay: 0s;
-		}
 	}
 }
 

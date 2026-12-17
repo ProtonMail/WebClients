@@ -5,7 +5,6 @@ import { useHistory, useLocation, useRouteMatch } from 'react-router-dom';
 import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 
 import type { LumoLocationState } from '../entrypoint/lumoRoutes';
-import { useIsLumoSmallScreen } from '../hooks/useIsLumoSmallScreen';
 import { useLumoSelector } from '../redux/hooks';
 import { selectSpaceByIdOptional } from '../redux/selectors';
 import { SpaceType } from '../types';
@@ -16,11 +15,13 @@ export interface RightPanelOptions {
 
 type DrawerMotion = 'opening' | 'closing';
 
+const RIGHT_PANEL_OVERLAY_QUERY = '(max-width: 70rem)';
+
 interface RightPanelContextValue {
     motion: DrawerMotion | null;
     finishMotion: () => void;
     isOpen: boolean;
-    isSmallScreen: boolean;
+    usesOverlayLayout: boolean;
     isOverlay: boolean;
     toggle: () => void;
     open: (options?: RightPanelOptions) => void;
@@ -44,14 +45,16 @@ export const RightPanelProvider = ({ children }: { children: ReactNode }) => {
     const [title, setTitle] = useState<string | null>(null);
     const [actionButton, setActionButton] = useState<ReactNode | null>(null);
     const [dismissedOverlayLocation, setDismissedOverlayLocation] = useState<typeof location | null>(null);
-    const { isSmallScreen } = useIsLumoSmallScreen();
+    const [usesOverlayLayout, setUsesOverlayLayout] = useState(
+        () => window.matchMedia(RIGHT_PANEL_OVERLAY_QUERY).matches
+    );
     const reducedMotion = useReducedMotion();
     const [transition, setTransition] = useState<{ location: typeof location; phase: DrawerMotion } | null>(null);
     const finishMotion = useCallback(() => setTransition(null), []);
-    const previousLayout = useRef({ isSmallScreen, location });
+    const previousLayout = useRef({ usesOverlayLayout, location });
 
     const isProject = projectMatch !== null && project?.spaceType === SpaceType.Project;
-    const defaultOpen = isProject && !isSmallScreen;
+    const defaultOpen = isProject && !usesOverlayLayout;
     const canOpen = !projectMatch || isProject;
     const isOpen = canOpen && dismissedOverlayLocation !== location && (location.state?.rightPanelOpen ?? defaultOpen);
 
@@ -88,23 +91,30 @@ export const RightPanelProvider = ({ children }: { children: ReactNode }) => {
         setActionButton(newActionButton || null);
     }, []);
 
-    // Context-aware item click handler - only closes on mobile
     const closeOnItemClick = useCallback(() => {
-        if (!isSmallScreen) {
+        if (!usesOverlayLayout) {
             return;
         }
         close();
-    }, [close, isSmallScreen]);
+    }, [close, usesOverlayLayout]);
+
+    useLayoutEffect(() => {
+        const query = window.matchMedia(RIGHT_PANEL_OVERLAY_QUERY);
+        const update = () => setUsesOverlayLayout(query.matches);
+        query.addEventListener('change', update);
+        update();
+        return () => query.removeEventListener('change', update);
+    }, []);
 
     useLayoutEffect(() => {
         const previous = previousLayout.current;
-        previousLayout.current = { isSmallScreen, location };
-        if (previous.isSmallScreen !== isSmallScreen) {
+        previousLayout.current = { usesOverlayLayout, location };
+        if (previous.usesOverlayLayout !== usesOverlayLayout) {
             finishMotion();
         }
-        const enteredCompactLayout = isSmallScreen && !previous.isSmallScreen && previous.location === location;
-        setDismissedOverlayLocation(enteredCompactLayout ? location : null);
-    }, [finishMotion, isSmallScreen, location]);
+        const enteredOverlayLayout = usesOverlayLayout && !previous.usesOverlayLayout && previous.location === location;
+        setDismissedOverlayLocation(enteredOverlayLayout ? location : null);
+    }, [finishMotion, location, usesOverlayLayout]);
 
     useLayoutEffect(() => {
         if (!motion) {
@@ -112,8 +122,7 @@ export const RightPanelProvider = ({ children }: { children: ReactNode }) => {
         }
     }, [location, motion, finishMotion]);
 
-    // On small screens, the drawer becomes an overlay
-    const isOverlay = isSmallScreen && isOpen;
+    const isOverlay = usesOverlayLayout && isOpen;
 
     return (
         <RightPanelContext.Provider
@@ -121,7 +130,7 @@ export const RightPanelProvider = ({ children }: { children: ReactNode }) => {
                 motion,
                 finishMotion,
                 isOpen,
-                isSmallScreen,
+                usesOverlayLayout,
                 isOverlay,
                 toggle,
                 open,

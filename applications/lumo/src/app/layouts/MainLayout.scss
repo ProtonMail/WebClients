@@ -16,3 +16,27 @@
 		min-block-size: 0;
 	}
 }
+
+.lumo-panel-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	background-color: var(--lumo-scrim-light);
+	backdrop-filter: blur(var(--lumo-drawer-backdrop-blur));
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+
+	&--animate {
+		transition:
+			opacity var(--lumo-sidebar-transition-duration) var(--lumo-easing-standard),
+			visibility 0s var(--lumo-easing-linear) var(--lumo-sidebar-transition-duration);
+	}
+
+	&--expanded {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition-delay: 0s;
+	}
+}

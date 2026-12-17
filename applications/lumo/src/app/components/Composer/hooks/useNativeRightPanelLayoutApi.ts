@@ -11,7 +11,7 @@ import { canUseNativeRightPanelLayout } from '../../../util/userAgent';
  * and report before visibility effects so native can fit its overlay to the same viewport.
  */
 export const useNativeRightPanelLayoutApi = (chatRef: RefObject<HTMLElement | null>): void => {
-    const { isOpen } = useRightPanel();
+    const { isOpen, isOverlay } = useRightPanel();
     const { isSmallScreen } = useIsLumoSmallScreen();
     const { isHostVisible } = useArtifactPanelHostLayout();
     const supported = canUseNativeRightPanelLayout();
@@ -21,7 +21,7 @@ export const useNativeRightPanelLayoutApi = (chatRef: RefObject<HTMLElement | nu
             return;
         }
         const chat = chatRef.current;
-        if (isSmallScreen || (!isOpen && !isHostVisible) || !chat) {
+        if (isSmallScreen || isOverlay || (!isOpen && !isHostVisible) || !chat) {
             setNativeRightPanelWidth(0);
             return;
         }
@@ -42,7 +42,7 @@ export const useNativeRightPanelLayoutApi = (chatRef: RefObject<HTMLElement | nu
             observer.disconnect();
             window.removeEventListener('resize', update);
         };
-    }, [chatRef, isOpen, isHostVisible, isSmallScreen, supported]);
+    }, [chatRef, isOpen, isHostVisible, isOverlay, isSmallScreen, supported]);
 
     useLayoutEffect(() => {
         if (supported) {

@@ -10,7 +10,7 @@ import '../ConversationComponent.scss';
  * Desktop shell for the docked artifact panel — a flex sibling of main content and the files drawer.
  * The mount node stays in the DOM so ArtifactPanelSlot can portal as soon as the panel opens.
  */
-export const ArtifactPanelHost = () => {
+export const ArtifactPanelHost = ({ inert }: { inert?: boolean }) => {
     const { isHostVisible, panelFlexBasisPct } = useArtifactPanelHostLayout();
     const { registerMountEl } = useArtifactPanelHostActions();
     const mountRef = useRef<HTMLDivElement>(null);
@@ -24,6 +24,9 @@ export const ArtifactPanelHost = () => {
 
     return (
         <aside
+            ref={(element) => {
+                if (element) element.inert = !!inert;
+            }}
             className={clsx(
                 'artifact-panel-host hidden md:flex flex-column min-h-0 shrink-0 min-w-0 h-full overflow-hidden',
                 isHostVisible && 'artifact-panel-host--visible mr-2 mb-2'
