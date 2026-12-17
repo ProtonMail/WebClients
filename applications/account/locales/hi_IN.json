@@ -374,6 +374,9 @@
       "Account settings": [
         "खाता सेटिंग"
       ],
+      "Actions": [
+        "एक्शन"
+      ],
       "activate": [
         "सक्रिय करें"
       ],
@@ -994,6 +997,9 @@
       ],
       "Download updated file": [
         "अपडेट की गई फाइल डाउनलोड करें"
+      ],
+      "Duplicate": [
+        "प्रतिरूप"
       ],
       "Edit": [
         "एडिट करें"
@@ -1834,6 +1840,9 @@
       ],
       "Select a calendar to export": [
         "निर्यात करने के लिए एक कैलेंडर चुनें"
+      ],
+      "Select all": [
+        "सब चुनें"
       ],
       "Select billing cycle ${ billingText }": [
         "${ billingText } बिल साइकिल चुनें"
@@ -2867,14 +2876,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "प्रीमियम पासवर्ड मैनेजर"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "उच्च गति वाले स्विस VPN पर ब्लैक फ्राइडे के डील्स के साथ बचत करें"
-      ],
-      "Select your Black Friday offer": [
-        "अपना ब्लैक फ्राइडे ऑफर चुनें"
       ]
     },
     "bf2023: Info": {
@@ -16893,9 +16894,6 @@
       "Encrypted solutions to protect your entire business": [
         "अपने पूरे व्यवसाय की सुरक्षा के लिए एन्क्रिप्टेड समाधान"
       ],
-      "Enhanced security and premium features for teams": [
-        "टीमों के लिए उन्नत सुरक्षा और प्रीमियम फीचर्स"
-      ],
       "for ${ price }": [
         "${ price } के लिए"
       ],
@@ -17196,9 +17194,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "सभी फ़िल्टर क्रियाएं आपके ${ MAIL_APP_NAME } खाते के सभी संदेशों पर लागू की जाएंगी। कोई ऑटोमैटिक-जवाब ईमेल नहीं भेजा जाएगा।"
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "अन्य लोगों के लिए ईमेल पते बनाने, किसी व्यवसाय, स्कूल या ग्रुप के लिए ${ MAIL_APP_NAME } को मैनेज करने के लिए अपना कस्टम डोमेन (जैसे aapkicompany.in) कनेक्ट करें।"
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "अपने कस्टम डोमेन को ${ BRAND_NAME } से कनेक्ट करें कस्टम ईमेल पते (उदाहरण, aap@aapkicompany.in) को सेटअप करने के लिए। हमारा विजार्ड आपकी इस प्रक्रिया में सहायता देगा।"
@@ -17648,12 +17643,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } लेखन सहायक"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "विस्तारित एक्सेस के साथ ${ LUMO_SHORT_APP_NAME } राइटिंग असिस्टेंट"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "सीमित एक्सेस के साथ ${ LUMO_SHORT_APP_NAME } राइटिंग असिस्टेंट"
       ],
       "${ n } calendar": [
         "${ n } कैलेंडर",
@@ -19937,9 +19926,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "आपको ${ PASS_APP_NAME } में शामिल होने के लिए न्योता दिया गया है"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "आपकी ${ discount }% वर्ष के अंत की छूट लागू कर दी गई है"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "आपके संगठन के पास ${ free } तक पहुंच है। प्रीमियम ${ appName } सुविधाओं के उपयोग के लिए, कृपया अपने संगठन के व्यवस्थापक से अपग्रेड करने के लिए कहें।"
@@ -22883,9 +22869,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "${ BRAND_NAME } को ${ TRIAL_DURATION_DAYS } दिनों के लिए मुफ़्त आज़माएँ"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "${ BRAND_NAME } को ${ TRIAL_DURATION_DAYS } दिनों तक मुफ़्त आज़माएं,${ br } और क्रेडिट में ${ referralInfo.uiData.refereeRewardAmount } प्राप्त करें"
       ],
       "Try ${ planName } for free": [
         "मुफ़्त में ${ planName } आज़माएं"

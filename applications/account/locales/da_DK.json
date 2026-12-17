@@ -392,6 +392,9 @@
       "Account settings": [
         "Kontoindstillinger"
       ],
+      "Actions": [
+        "Handlinger"
+      ],
       "activate": [
         "aktivér"
       ],
@@ -1063,6 +1066,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Duplikér"
       ],
       "Edit": [
         "Redigér"
@@ -1960,6 +1966,9 @@
       ],
       "Select a calendar to export": [
         "Vælg en kalender at eksportere"
+      ],
+      "Select all": [
+        "Vælg alle"
       ],
       "Select billing cycle ${ billingText }": [
         "Vælg faktureringscyklus ${ billingText }"
@@ -3051,14 +3060,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium adgangskodeadministrator"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spar penge med Black Friday-tilbud på en schweizisk højhastigheds-VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Vælg dit Black Friday-tilbud"
       ]
     },
     "bf2023: Info": {
@@ -17940,9 +17941,6 @@
       "Encrypted solutions to protect your entire business": [
         "Krypterede løsninger til at beskytte hele din virksomhed"
       ],
-      "Enhanced security and premium features for teams": [
-        "Krypteret e-mail og kalender til at starte med"
-      ],
       "for ${ price }": [
         "til ${ price }"
       ],
@@ -18291,9 +18289,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Alle filterhandlinger vil blive anvendt på alle beskeder i din ${ MAIL_APP_NAME }-konto. Ingen autosvar-e-mails vil blive sendt."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Forbind dit brugerdefinerede domæne (f.eks. dinvirksomhed.dk) for at oprette e-mailadresser til andre personer, og administrer ${ MAIL_APP_NAME } for en virksomhed, skole eller gruppe."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Forbind dit brugerdomæne til ${ BRAND_NAME } for at oprette brugerdefinerede e-mailadresser (f.eks. dig@ditfirma.com). Vores guide leder dig gennem processen."
@@ -18743,12 +18738,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med udvidet adgang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med begrænset adgang"
       ],
       "${ n } calendar": [
         "${ n } kalender",
@@ -21096,9 +21085,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Du er blevet inviteret til at blive medlem af ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Din ${ discount }% End of Year rabat er blevet anvendt"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Din organisation har adgang til ${ free }. Hvis du vil have adgang til premium ${ appName }-funktioner, skal du bede din organisations administrator om at opgradere."
@@ -24281,9 +24267,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Prøv ${ BRAND_NAME } gratis i ${ TRIAL_DURATION_DAYS } dage"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Prøv ${ BRAND_NAME } i ${ TRIAL_DURATION_DAYS } dage gratis,${ br } og få ${ referralInfo.uiData.refereeRewardAmount } i kredit"
       ],
       "Try ${ planName } for free": [
         "Få ${ planName } gratis"

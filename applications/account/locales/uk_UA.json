@@ -77,6 +77,9 @@
       "Account settings": [
         "Налаштування облікового запису"
       ],
+      "Actions": [
+        "Дії"
+      ],
       "activate": [
         "активувати"
       ],
@@ -670,6 +673,9 @@
       ],
       "Download updated file": [
         "Завантажити оновлений файл"
+      ],
+      "Duplicate": [
+        "Дублювати"
       ],
       "Edit": [
         "Змінити"
@@ -1489,6 +1495,9 @@
       ],
       "Select a calendar to export": [
         "Виберіть календар для експорту"
+      ],
+      "Select all": [
+        "Вибрати все"
       ],
       "Select billing cycle ${ billingText }": [
         "Вибрати платіжний цикл ${ billingText }"
@@ -2472,14 +2481,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium Менеджер паролів"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Заощаджуйте з пропозиціями до дня Чорної П'ятниці на високошвидкісній швейцарській VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Оберіть свою пропозицію до дня Чорної П'ятниці"
       ]
     },
     "bf2023: Info": {
@@ -16041,9 +16042,6 @@
       "Encrypted solutions to protect your entire business": [
         "Зашифровані рішення для захисту всього вашого бізнесу"
       ],
-      "Enhanced security and premium features for teams": [
-        "Покращена безпека та преміальні функції для команд"
-      ],
       "for ${ price }": [
         "за ${ price }"
       ],
@@ -16332,9 +16330,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Усі дії фільтра буде застосовано до всіх повідомлень у вашому обліковому записі ${ MAIL_APP_NAME }. Електронні листи з автовідповіддю не надсилатимуться."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Підключіть власний домен (наприклад, yourcompany.com), щоб створювати адреси електронної пошти для інших людей, керувати ${ MAIL_APP_NAME } для бізнесу, школи чи групи."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Під'єднайте власний домен до ${ BRAND_NAME }, щоб налаштувати власні адреси електронної пошти (наприклад, you@yourcompany.com). Наш автоматичний помічник допоможе вам усе налаштувати."
@@ -16787,12 +16782,6 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
       ],
       "${ n } calendar": [
         "${ n } календар",
@@ -19014,9 +19003,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Вас запросили приєднатися до ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Вашу новорічну знижку ${ discount }% було застосовано"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Ваша організація має доступ до ${ free }. Якщо ви хочете отримати доступ до преміальних функцій ${ appName }, попросіть адміністратора вашої організації передплатити тарифний план."
@@ -22049,9 +22035,6 @@
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Спробуйте ${ BRAND_NAME } безплатно протягом ${ TRIAL_DURATION_DAYS } днів"
       ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Спробуйте ${ BRAND_NAME } протягом ${ TRIAL_DURATION_DAYS } днів безплатно,${ br } і отримайте ${ referralInfo.uiData.refereeRewardAmount } кредитами"
-      ],
       "Try ${ planName } for free": [
         "Спробувати ${ planName } безплатно"
       ],
@@ -24610,6 +24593,9 @@
       "Composing": [
         "Написання"
       ],
+      "Compromised passwords": [
+        "Скомпрометовані паролі"
+      ],
       "Confirm": [
         "Підтвердити"
       ],
@@ -25281,6 +25267,9 @@
       ],
       "Keyboard shortcuts": [
         "Комбінації клавіш"
+      ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Знаєте бізнес, якому став би в пригоді ${ BRAND_NAME }? Заробляйте кредити."
       ],
       "Labels": [
         "Мітки"

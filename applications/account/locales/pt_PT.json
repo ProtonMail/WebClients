@@ -287,6 +287,9 @@
       "Account settings": [
         "Definições de conta"
       ],
+      "Actions": [
+        "Ações"
+      ],
       "activate": [
         "ativar"
       ],
@@ -740,6 +743,9 @@
       "Create recovery phrase": [
         "Criar frase de recuperação"
       ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
       "Create users": [
         "Criar utilizadores"
       ],
@@ -819,7 +825,7 @@
         "Eliminar registo"
       ],
       "Delete security key ${ keyName }": [
-        "Eliminar o código de segurança ${ keyName }"
+        "Eliminar a chave de segurança ${ keyName }"
       ],
       "Delete token “${ token.Name }”": [
         "Eliminar token “${ token.Name }”"
@@ -953,6 +959,9 @@
       "Download updated file": [
         "Transferir ficheiro atualizado"
       ],
+      "Duplicate": [
+        "Duplicar"
+      ],
       "Edit": [
         "Editar"
       ],
@@ -1002,7 +1011,7 @@
         "Editar o número de telefone"
       ],
       "Edit security key ${ keyName }": [
-        "Edite o código de segurança ${ keyName }"
+        "Editar a chave de segurança ${ keyName }"
       ],
       "Edit servers": [
         "Editar servidores"
@@ -1482,7 +1491,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next month": [
         "Mês seguinte"
@@ -1837,6 +1846,9 @@
       ],
       "Select a calendar to export": [
         "Selecione um calendário para exportar"
+      ],
+      "Select all": [
+        "Seleccionar tudo"
       ],
       "Select billing cycle ${ billingText }": [
         "Selecionar ciclo de faturação ${ billingText }"
@@ -2215,6 +2227,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Use o ${ VPN_SHORT_APP_NAME } para privacidade de dados"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Utilizar um cartão diferente"
@@ -2607,6 +2622,11 @@
         "administrador"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 novos cargos de administrador"
@@ -2904,14 +2924,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Versão premium do gestor de palavras-passe"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Poupe com as ofertas da Black Friday num VPN suíço de alta velocidade"
-      ],
-      "Select your Black Friday offer": [
-        "Selecione a sua oferta de Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -5371,6 +5383,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isto primeiro para ativar a sua organização e personalizar o seu endereço de e-mail."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Ligue a sua 'Conta ${ BRAND_NAME }' a outro serviço."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Ligue o seu CRM, sítio web, impressoras e muito mais."
       ],
@@ -5554,6 +5569,9 @@
       ],
       "Track the status and activity of your referrals": [
         "Acompanhe o estado e a atividade das suas referências"
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Experimente a sua primeira funcionalidade Plus: crie um endereço de correio eletrónico extra para as compras, boletins informativos, ou para o que precisar."
       ],
       "Unlock 15 GB of storage for just ${ config.offerPrice }.": [
         "Desbloqueie 15 GB de armazenamento por apenas ${ config.offerPrice }."
@@ -7822,6 +7840,9 @@
       "Tab closed": [
         "Separador fechado"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
+      ],
       "The address is already activated": [
         "O endereço já se encontra ativado"
       ],
@@ -8834,25 +8855,25 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "Something went wrong registering your security key. Please try again.": [
         "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "This security key is already registered to your account.": [
-        "Este código de segurança já está registado para a sua conta."
+        "Esta chave de segurança já está registada na sua conta."
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
-        "O seu dispositivo não conseguiu concluir o pedido do código de segurança. Tente novamente, ou registe o código a partir de outro dispositivo."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou registe a chave a partir de outro dispositivo."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
@@ -8869,22 +8890,22 @@
         "Tem a certeza que deseja eliminar a chave de segurança ${ name }?"
       ],
       "Enter your PIN each time you use your security key with ${ BRAND_NAME }, when the key supports it. This only applies to keys that have a PIN set up.": [
-        "Insira o seu CÓDIGO de cada vez que utiliza o seu código de segurança com o ${ BRAND_NAME }, quando o código o suportar. Isto aplica-se apenas aos códigos que têm um CÓDIGO configurado."
+        "Insira o seu PIN de cada vez que utiliza a sua chave de segurança com o ${ BRAND_NAME }, quando a chave o suportar. Isto aplica-se apenas às chaves que têm um PIN configurado."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Insert your security key into your device.": [
         "Insira a sua chave de segurança no seu dispositivo."
       ],
       "PIN requirement for security keys disabled": [
-        "Requisito de CÓDIGO para os códigos de segurança desativado"
+        "Requisito de PIN para as chaves de segurança desativado"
       ],
       "PIN requirement for security keys enabled": [
-        "CÓDIGO necessário para os códigos de segurança ativado"
+        "Requisito de PIN para as chaves de segurança ativado"
       ],
       "Require PIN for security key": [
-        "CÓDIGO necessário para a chave de segurança"
+        "Exigir PIN para a chave de segurança"
       ],
       "Security key": [
         "Chave de segurança"
@@ -8899,14 +8920,17 @@
         "Esta ação elimina todas as chaves de segurança associadas à sua conta."
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
+      ],
+      "Use a physical U2F or FIDO2 key": [
+        "Utilize uma chave física U2F ou FIDO2"
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Utilize a impressão digital, o rosto, o CÓDIGO ou o bloqueio de ecrã deste dispositivo"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
-        "Atingiu o máximo de ${ maxSecurityKeyLength } código de segurança.",
-        "Atingiu o máximo de ${ maxSecurityKeyLength } códigos de segurança."
+        "Atingiu o máximo de ${ maxSecurityKeyLength } chave de segurança.",
+        "Atingiu o máximo de ${ maxSecurityKeyLength } chaves de segurança."
       ],
       "Your two-factor authentication key is ready to use.": [
         "A sua chave de autenticação de dois fatores está pronta para a sua utilização."
@@ -8942,8 +8966,8 @@
     },
     "fido2: Warning": {
       "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
-        "Com mais de ${ maxReliableSecurityKeyLength } código de segurança, o início de sessão pode falhar nas versões mais antigas do macOS e do iOS, por exemplo, no Safari e no Firefox. Se isso acontecer, remova os códigos que já não utiliza.",
-        "Com mais de ${ maxReliableSecurityKeyLength } códigos de segurança, o início de sessão pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova os códigos que já não utiliza."
+        "Com mais de ${ maxReliableSecurityKeyLength } chave de segurança, o início de sessão pode falhar nas versões mais antigas do macOS e do iOS, por exemplo, no Safari e no Firefox. Se isso acontecer, remova as chaves que já não utiliza.",
+        "Com mais de ${ maxReliableSecurityKeyLength } chaves de segurança, o início de sessão pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova as chaves que já não utiliza."
       ]
     },
     "file size format": {
@@ -10469,6 +10493,9 @@
       ],
       "Account successfully updated": [
         "Conta atualizada"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para começar a monitorizar as localizações, o provedor da Internet, e a atividade suspeita."
       ],
       "Active": [
         "Ativo"
@@ -12961,6 +12988,9 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Esta mensagem não será enviada para a equipa de apoio ao cliente. Se tiver algum problema com o nosso serviço ou precisar de mais ações da nossa parte, ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Esta palavra-passe é utilizada para iniciar sessão na sua conta da ${ BRAND_NAME }"
       ],
@@ -12989,7 +13019,7 @@
         "Isto recusará o acesso a **${ email }**. Tem a certeza de que quer continuar?"
       ],
       "This will disable two-factor authentication, including both the authenticator app and security key methods.": [
-        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e os códigos de segurança."
+        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e as chaves de segurança."
       ],
       "This will disable your current recovery phrase. You won't be able to use it to access your account or decrypt your data.": [
         "Isto irá desativar a sua frase de recuperação atual. Não será possível utilizá-la para aceder à sua conta ou desencriptar os seus dados."
@@ -13008,6 +13038,9 @@
       ],
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Isto eliminará permanentemente os dados e todos os endereços de e-mail associados a este utilizador."
+      ],
+      "This will permanently delete your account and all of its data.": [
+        "Isto irá eliminar para sempre a sua conta e todos os seus dados."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Isto rejeitará o dispositivo **${ name }** que tentou entrar na sua conta ${ BRAND_NAME } em **${ date }**."
@@ -13101,6 +13134,9 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Para proteger a sua conexão de internet, Transfere e instale a aplicação ${ VPN_APP_NAME } no seu dispositivo e ligar-se a um servidor."
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Para começar a monitorizar a atividade detalhada da conta, ative o ${ PROTON_SENTINEL_NAME }."
       ],
       "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address.": [
         "Para utilizar ${ toAppName }, é necessário um endereço ${ MAIL_APP_NAME }."
@@ -13751,7 +13787,7 @@
         "Não poderá reativar esta conta."
       ],
       "You will not be asked for a one-time code or a security key.": [
-        "Não lhe será pedido um código único ou um código de segurança."
+        "Não lhe será pedido um código único ou uma chave de segurança."
       ],
       "You will regain complete or partial access to your encrypted data.": [
         "Irá recuperar o acesso completo ou parcial aos seus dados encriptados."
@@ -13916,6 +13952,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "O seu telefone só será utilizado para esta verificação única."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "O seu plano não inclui ${ DARK_WEB_MONITORING_NAME }. Peça ao seu administrador para atualizar."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "O seu plano é limitado a 10 versões por até 7 dias."
@@ -16143,6 +16182,9 @@
       "Strong password": [
         "Palavra-passe segura"
       ],
+      "Subdomain name": [
+        "Nome do subdomínio"
+      ],
       "Subscription options": [
         "Opções da subscrição"
       ],
@@ -16917,7 +16959,7 @@
         "Segundo fator ativado (aplicação de autenticação)"
       ],
       "Second factor enabled (security key)": [
-        "Segundo fator ativado (código de segurança)"
+        "Segundo fator ativado (chave de segurança)"
       ],
       "Sign in blocked (due to abuse)": [
         "Início de sessão bloqueado (devido a abuso)"
@@ -16969,8 +17011,14 @@
       "Enable detailed events": [
         "Ativar os eventos detalhados"
       ],
+      "Records the IP addresses for each event": [
+        "Grava os endereços de IP para cada evento"
+      ],
       "Track IP addresses, locations, internet provider, and suspicious activity": [
         "Rastrear endereços de IP, localizações, provedor da Internet, e atividade suspeita"
+      ],
+      "Tracks all authentication attempts": [
+        "Rastreia todas as tentativas de autenticação"
       ]
     },
     "lumo_2026: feature": {
@@ -17102,9 +17150,6 @@
       ],
       "Encrypted solutions to protect your entire business": [
         "Soluções encriptadas para proteger toda a sua empresa"
-      ],
-      "Enhanced security and premium features for teams": [
-        "Segurança melhorada e funcionalidades premium para equipas"
       ],
       "for ${ price }": [
         "por ${ price }"
@@ -17424,9 +17469,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Todas as ações do filtro serão aplicadas a todas as mensagens na sua conta ${ MAIL_APP_NAME }. Não serão enviados e-mails de resposta automática."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Ligue o seu domínio personalizado (ex. asuaempresa.com) para criar endereços de e-mail para outras pessoas, gerir o ${ MAIL_APP_NAME } para uma empresa, escola ou grupo."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Ligue o seu domínio personalizado ao ${ BRAND_NAME } para criar endereços de e-mail personalizados (por exemplo, você@asua-empresa.com). O nosso assistente irá guiá-lo ao longo do processo."
@@ -18412,6 +18454,9 @@
       ]
     },
     "new_plans: info": {
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
+      ],
       "${ BRAND_NAME } lets you create email addresses and manage accounts for sub-users. Ideal for families and organizations.": [
         "${ BRAND_NAME } permite-lhe criar endereços de e-mail e gerir contas para subutilizadores. Ideal para famílias e organizações."
       ],
@@ -20128,9 +20173,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Foi convidado a juntar-se a ${ PASS_APP_NAME }"
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "O seu desconto de fim de ano de ${ discount }% foi aplicado"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "A sua organização tem acesso a ${ free }. Se deseja acesso a funcionalidades premium do ${ appName }, solicite a atualização ao administrador da sua organização."
       ]
@@ -21142,7 +21184,7 @@
     },
     "pqc-optin: Info": {
       "Your account is now protected by quantum-resistant encryption keys.": [
-        "A sua conta não está protegida por chaves de encriptação resistentes à computação quântica."
+        "A sua conta está agora protegida por chaves de encriptação resistentes à computação quântica."
       ],
       "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
         "Não foi possível atualizar a sua frase de recuperação. Configure uma nova em ${ recoverySettingsLink }."
@@ -23259,9 +23301,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Teste o ${ BRAND_NAME } durante ${ TRIAL_DURATION_DAYS } dias gratuitamente"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Experimente a ${ BRAND_NAME } durante ${ TRIAL_DURATION_DAYS } dias grátis,${ br } e receba ${ referralInfo.uiData.refereeRewardAmount } em créditos"
       ],
       "Try ${ planName } for free": [
         "Teste o ${ planName } gratuitamente"
@@ -25780,7 +25819,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Ask your administrator to approve": [
         "Peça ao seu administrador para aprovar"
@@ -25939,6 +25978,9 @@
       ],
       "Confirm where to sign in": [
         "Confirme onde iniciar a sessão"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
       ],
       "Connect ${ name }": [
         "Conectar ${ name }"
@@ -26226,6 +26268,9 @@
       ],
       "Distraction-free emailing": [
         "Uma caixa de entrada de e-mail sem distrações"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
       ],
       "Domain names": [
         "Nomes de domínio"
@@ -26709,6 +26754,9 @@
       "Main password": [
         "Palavra-passe principal"
       ],
+      "Make a plan for your digital legacy": [
+        "Crie um plano para o seu legado digital"
+      ],
       "Make your business stand out": [
         "Faça o seu negócio destacar-se"
       ],
@@ -27164,6 +27212,9 @@
       ],
       "Set up secure sending (DMARC)": [
         "Configurar envio seguro (DMARC)"
+      ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
       ],
       "Set up your family account": [
         "Configure a sua conta familiar"
@@ -27649,6 +27700,9 @@
       "Your storage": [
         "O seu armazenamento"
       ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
+      ],
       "Your subscriptions": [
         "As suas subscrições"
       ]
@@ -27839,7 +27893,7 @@
         "Copie e cole esse URL no campo ID da entidade do seu fornecedor de identidade."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"
@@ -27873,6 +27927,9 @@
       ],
       "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
         "Ative o ${ PROTON_SENTINEL_NAME } para ver esta informação"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ative os eventos detalhados para ver o endereço de IP"
       ],
       "Enable/disable desktop and mobile notifications": [
         "Ativar/desativar notificações no computador e dispositivo móvel"
@@ -27939,6 +27996,9 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Endereço IP de origem e provedor de serviços de internet (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Endereço de IP de origem, localização aproximada e provedor de serviços da Internet (ISP)"
       ],
       "People who trust you to request access to their account": [
         "Pessoas que confiam em si para pedir acesso à respetiva conta"
@@ -28642,7 +28702,7 @@
         "Utilizador SSO do seu fornecedor de identidade"
       ],
       "User has enabled two-factor authentication with a security key.": [
-        "O utilizador ativou a autenticação de dois fatores com um código de segurança."
+        "O utilizador ativou a autenticação de dois fatores com uma chave de segurança."
       ],
       "User has enabled two-factor authentication with an authenticator app and a security key.": [
         "O utilizador ativou a autenticação de dois fatores com uma aplicação de autenticação e uma chave de segurança."

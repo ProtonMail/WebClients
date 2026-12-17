@@ -401,6 +401,9 @@
       "Account settings": [
         "Konto-Einstellungen"
       ],
+      "Actions": [
+        "Aktionen"
+      ],
       "activate": [
         "aktivieren"
       ],
@@ -1075,6 +1078,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Duplizieren"
       ],
       "Edit": [
         "Bearbeiten"
@@ -1975,6 +1981,9 @@
       ],
       "Select a calendar to export": [
         "Einen Kalender zum Exportieren auswählen"
+      ],
+      "Select all": [
+        "Alle auswählen"
       ],
       "Select billing cycle ${ billingText }": [
         "Abrechnungszeitraum auswählen: ${ billingText }"
@@ -3075,14 +3084,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium-Passwortmanager"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spare mit Black-Friday-Angeboten für das Hochgeschwindigkeits-VPN aus der Schweiz"
-      ],
-      "Select your Black Friday offer": [
-        "Wähle dein Black Friday-Angebot"
       ]
     },
     "bf2023: Info": {
@@ -7279,7 +7280,7 @@
         "Benötigte Zeit, bevor du ihnen automatisch Zugriff gewährst"
       ],
       "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
-        "Um auf dein Konto zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
+        "Um auf das Konto dieser Person zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
       ],
       "To disable this recovery method, remove all your recovery contacts.": [
         "Um diese Wiederherstellungsmethode zu deaktivieren, entferne alle deine Wiederherstellungskontakte."
@@ -8201,6 +8202,9 @@
       ],
       "The address might be misspelled": [
         "Die E-Mail-Adresse könnte falsch geschrieben sein."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Die Genehmigung des Administrators ist abgelaufen, bevor das neue Passwort festgelegt wurde"
       ],
       "The amount due has changed. Please try again.": [
         "Der fällige Betrag hat sich geändert. Bitte versuche es erneut."
@@ -14728,6 +14732,9 @@
       "Your address was connected. We're importing your emails.": [
         "Deine E-Mail-Adresse wurde verknüpft. Deine E-Mails werden eingelesen."
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Die Genehmigung deines Administrators ist abgelaufen, bevor du ein neues Passwort festlegen konntest. Starte den Vorgang erneut und bitte deinen Administrator, das Zurücksetzen deines Passworts erneut zu genehmigen."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Dein Always-on-VPN-Geräteprofil kann bereitgestellt werden."
       ],
@@ -18069,9 +18076,6 @@
       "Encrypted solutions to protect your entire business": [
         "Verschlüsselte Lösungen zum Schutz deines gesamten Unternehmens"
       ],
-      "Enhanced security and premium features for teams": [
-        "Erweiterte Sicherheits- und Premiumfunktionen für Teams"
-      ],
       "for ${ price }": [
         "für ${ price }"
       ],
@@ -18426,9 +18430,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Alle Filteraktionen werden auf alle deine Nachrichten in deinem ${ MAIL_APP_NAME }-Konto angewandt. Es werden keine automatischen Antworten gesendet."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Verbinde deine eigene Domain (z. B. deinefirma.com), um E-Mail-Adressen für andere Personen zu erstellen und ${ MAIL_APP_NAME } für ein Unternehmen, eine Schule oder eine Gruppe zu verwalten."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Verbinde deine eigene Domain mit ${ BRAND_NAME }, um eigene E-Mail-Adressen einzurichten (z. B. du@deinefirma.de). Unser Assistent wird dich durch den Prozess führen."
@@ -18878,12 +18879,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit erweitertem Zugriff"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit eingeschränktem Zugriff"
       ],
       "${ n } calendar": [
         "${ n } Kalender",
@@ -21226,9 +21221,6 @@
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Du wurdest eingeladen, ${ PASS_APP_NAME } beizutreten."
       ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Dein ${ discount } % Jahresendrabatt wurde angewendet"
-      ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Deine Organisation hat Zugang zu ${ free }. Wenn du auf die Premiumfunktionen von ${ appName } zugreifen möchtest, bitte den Administrator deiner Organisation um ein Upgrade."
       ]
@@ -21325,7 +21317,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "One-time payment, lifetime deal": [
         "Einmalige Zahlung, lebenslanges Angebot"
@@ -24462,9 +24454,6 @@
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Probiere ${ BRAND_NAME } für ${ TRIAL_DURATION_DAYS } Tage kostenlos"
       ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Probiere ${ BRAND_NAME } für ${ TRIAL_DURATION_DAYS } Tage kostenlos,${ br } und erhalte ${ referralInfo.uiData.refereeRewardAmount } an Guthaben"
-      ],
       "Try ${ planName } for free": [
         "Probiere ${ planName } kostenlos aus"
       ],
@@ -26993,6 +26982,9 @@
       ],
       "Apply gift code": [
         "Geschenkcode anwenden"
+      ],
+      "Approval expired": [
+        "Genehmigung abgelaufen"
       ],
       "Approve changes": [
         "Änderungen genehmigen"

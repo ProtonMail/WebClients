@@ -69,6 +69,9 @@
       "Account settings": [
         "Mga setting ng account"
       ],
+      "Actions": [
+        "Mga Aksyon"
+      ],
       "activate": [
         "i-activate"
       ],
@@ -644,6 +647,9 @@
       ],
       "Download updated file": [
         "I-download ang na-update na file"
+      ],
+      "Duplicate": [
+        "I-duplicate"
       ],
       "Edit": [
         "I-edit"
@@ -1433,6 +1439,9 @@
       ],
       "Select a calendar to export": [
         "Pumili ng kalendaryong ie-export"
+      ],
+      "Select all": [
+        "Piliin lahat"
       ],
       "Select billing cycle ${ billingText }": [
         "Piliin ang siklo ng pagsingil na ${ billingText }"
@@ -2367,14 +2376,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium na Tagapamahala ng Password"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Makatipid gamit ang mga deal ng Black Friday sa mabilis na Swiss VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Piliin ang iyong offer sa Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -15224,9 +15225,6 @@
       "Encrypted solutions to protect your entire business": [
         "Mga naka-encrypt na solusyon upang protektahan ang buong negosyo"
       ],
-      "Enhanced security and premium features for teams": [
-        "Pinahusay na seguridad at mga premium na feature para sa mga team"
-      ],
       "for ${ price }": [
         "para sa ${ price }"
       ],
@@ -15495,9 +15493,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Ilalapat ang lahat ng aksyon ng filter sa lahat ng mensahe sa iyong ${ MAIL_APP_NAME } account. Walang mga auto-reply na email ang ipapadala."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Ikonekta ang iyong custom na domain (hal. yourcompany.com) upang gumawa ng mga email address para sa ibang tao, pamahalaan ang ${ MAIL_APP_NAME } para sa isang negosyo, paaralan, o pangkat."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Ikonekta ang custom na domain sa ${ BRAND_NAME } upang i-set up ang mga custom na email address (hal., you@yourcompany.com). Gagabayan ka ng aming wizard sa proseso."
@@ -18074,9 +18069,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Inimbitahan kang sumali sa ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Inilapat na ang iyong ${ discount }% End of Year na diskwento"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "May access ang iyong organisasyon sa ${ free }. Kung gusto mo ng access sa mga premium na feature ng ${ appName }, pakiusapan ang administrator ng organisasyon na mag-upgrade."
@@ -20891,9 +20883,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Subukan ang ${ BRAND_NAME } nang libre sa loob ng ${ TRIAL_DURATION_DAYS } na araw"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Subukan ang ${ BRAND_NAME } nang libre sa loob ng ${ TRIAL_DURATION_DAYS } araw,${ br } at makakuha ng ${ referralInfo.uiData.refereeRewardAmount } sa mga credit"
       ],
       "Try ${ planName } for free": [
         "Subukan ang ${ planName } nang libre"

@@ -401,6 +401,9 @@
       "Account settings": [
         "Nastavenie účtu"
       ],
+      "Actions": [
+        "Akcie"
+      ],
       "activate": [
         "aktivovať"
       ],
@@ -1078,6 +1081,9 @@
       ],
       "Dropbox": [
         "Dropbox"
+      ],
+      "Duplicate": [
+        "Duplikovať"
       ],
       "Edit": [
         "Upraviť"
@@ -1993,6 +1999,9 @@
       ],
       "Select a calendar to export": [
         "Vyberte kalendár pre export"
+      ],
+      "Select all": [
+        "Vybrať všetko"
       ],
       "Select billing cycle ${ billingText }": [
         "Vyberte fakturačný cyklus ${ billingText }"
@@ -3128,14 +3137,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Prémiový správca hesiel"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Ušetrite so zľavami Black Friday na vysokorýchlostnú švajčiarsku sieť VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Vyberte si ponuku Black Friday"
       ]
     },
     "bf2023: Info": {
@@ -18607,9 +18608,6 @@
       "Encrypted solutions to protect your entire business": [
         "Šifrované riešenia na ochranu celej firmy"
       ],
-      "Enhanced security and premium features for teams": [
-        "Vylepšená bezpečnosť a prémiové funkcie pre tímy"
-      ],
       "for ${ price }": [
         "za ${ price }"
       ],
@@ -18992,9 +18990,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Všetky akcie filtrov sa použijú na všetky správy vo vašom ${ MAIL_APP_NAME } účte. Neodošlú sa žiadne emaily s automatickou odpoveďou."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Pripojte svoju vlastnú doménu (napr. vašafirma.sk), aby ste mohli vytvárať emailové adresy pre ďalších ľudí, spravovať ${ MAIL_APP_NAME } pre firmu, školu alebo skupinu."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Prepojte vašu vlastnú doménu s ${ BRAND_NAME }, aby ste vytvorili vlastné emailové adresy (napr. vy@vasafirma.com). Náš sprievodca vás prevedie celým postupom."
@@ -19450,12 +19445,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent písania ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } – asistent písania s rozšíreným prístupom"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } – asistent písania s obmedzeným prístupom"
       ],
       "${ n } calendar": [
         "${ n } kalendár",
@@ -21897,9 +21886,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Dostali ste pozvanie pripojiť sa do ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Vaša koncoročná zľava ${ discount }% bola uplatnená"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Vaša organizácia má prístup k ${ free }. Ak chcete získať prístup k prémiovým funkciám ${ appName }, požiadajte správcu vašej organizácie o upgrade."
@@ -25264,9 +25250,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Vyskúšajte ${ BRAND_NAME } na ${ TRIAL_DURATION_DAYS } dní zadarmo"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Vyskúšajte ${ BRAND_NAME } na ${ TRIAL_DURATION_DAYS } dní zadarmo${ br } a získajte ${ referralInfo.uiData.refereeRewardAmount } v kreditoch"
       ],
       "Try ${ planName } for free": [
         "Vyskúšať ${ planName } zadarmo"

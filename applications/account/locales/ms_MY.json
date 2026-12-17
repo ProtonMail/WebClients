@@ -374,6 +374,9 @@
       "Account settings": [
         "Tetapan akaun"
       ],
+      "Actions": [
+        "Tindakan"
+      ],
       "activate": [
         "aktifkan"
       ],
@@ -982,6 +985,9 @@
       ],
       "Download updated file": [
         "Muat turun fail yang dikemas kini"
+      ],
+      "Duplicate": [
+        "Buat pendua"
       ],
       "Edit": [
         "Sunting"
@@ -1813,6 +1819,9 @@
       ],
       "Select a calendar to export": [
         "Pilih kalendar untuk dieksport"
+      ],
+      "Select all": [
+        "Pilih semua"
       ],
       "Select billing cycle ${ billingText }": [
         "Pilih kitaran pengebilan ${ billingText }"
@@ -2831,14 +2840,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Pengurus kata laluan premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Jimat dengan tawaran Black Friday untuk VPN Swiss berkelajuan tinggi"
-      ],
-      "Select your Black Friday offer": [
-        "Pilih tawaran Black Friday anda"
       ]
     },
     "bf2023: Info": {
@@ -16613,9 +16614,6 @@
       "Encrypted solutions to protect your entire business": [
         "Penyelesaian tersulit untuk melindungi seluruh perniagaan anda"
       ],
-      "Enhanced security and premium features for teams": [
-        "Keselamatan dipertingkat dan ciri premium untuk pasukan"
-      ],
       "for ${ price }": [
         "pada ${ price }"
       ],
@@ -16906,9 +16904,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Semua tindakan penapis akan digunakan pada semua mesej dalam akaun ${ MAIL_APP_NAME } anda. Tiada e-mel balasan automatik akan dihantar."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Sambungkan domain tersuai anda (cth. syarikatanda.my) untuk mencipta alamat e-mel untuk orang lain dan mengurus ${ MAIL_APP_NAME } untuk perniagaan, sekolah atau kumpulan."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Sambungkan domain tersuai anda ke ${ BRAND_NAME } untuk menyediakan alamat e-mel tersuai (cth., anda@syarikatanda.my). Wizard kami akan membimbing anda sepanjang proses ini."
@@ -17355,12 +17350,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Pembantu penulisan ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Pembantu penulisan ${ LUMO_SHORT_APP_NAME } dengan akses diperluaskan"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Pembantu penulisan ${ LUMO_SHORT_APP_NAME } dengan akses terhad"
       ],
       "${ n } calendar": [
         "${ n } kalendar"
@@ -19610,9 +19599,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Anda telah dijemput untuk menyertai ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Diskaun ${ discount }% Hujung Tahun anda telah digunakan"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Organisasi anda mempunyai akses kepada ${ free }. Jika anda mahu mengakses ciri premium ${ appName }, sila minta pentadbir organisasi anda menaik taraf."
@@ -22491,9 +22477,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Cuba ${ BRAND_NAME } secara percuma selama ${ TRIAL_DURATION_DAYS } hari"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Cuba ${ BRAND_NAME } secara percuma selama ${ TRIAL_DURATION_DAYS } hari,${ br } dan dapatkan ${ referralInfo.uiData.refereeRewardAmount } dalam kredit"
       ],
       "Try ${ planName } for free": [
         "Cuba ${ planName } secara percuma"

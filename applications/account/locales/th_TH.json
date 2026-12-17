@@ -69,6 +69,9 @@
       "Account settings": [
         "การตั้งค่าบัญชี"
       ],
+      "Actions": [
+        "การดำเนินการ"
+      ],
       "activate": [
         "เปิดการใช้งาน"
       ],
@@ -644,6 +647,9 @@
       ],
       "Download updated file": [
         "ดาวน์โหลดไฟล์ที่อัปเดตแล้ว"
+      ],
+      "Duplicate": [
+        "ทำสำเนา"
       ],
       "Edit": [
         "แก้ไข"
@@ -1433,6 +1439,9 @@
       ],
       "Select a calendar to export": [
         "เลือกปฏิทินที่จะส่งออก"
+      ],
+      "Select all": [
+        "เลือกทั้งหมด"
       ],
       "Select billing cycle ${ billingText }": [
         "เลือกรอบการชำระเงิน ${ billingText }"
@@ -2356,14 +2365,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "โปรแกรมจัดการรหัสผ่านพรีเมียม"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "ประหยัดด้วยข้อเสนอ Black Friday บน VPN สวิสความเร็วสูง"
-      ],
-      "Select your Black Friday offer": [
-        "เลือกข้อเสนอ Black Friday ของคุณ"
       ]
     },
     "bf2023: Info": {
@@ -15072,9 +15073,6 @@
       "Encrypted solutions to protect your entire business": [
         "โซลูชันที่เข้ารหัสเพื่อปกป้องธุรกิจทั้งหมด"
       ],
-      "Enhanced security and premium features for teams": [
-        "ความปลอดภัยขั้นสูงและคุณสมบัติพรีเมียมสำหรับทีม"
-      ],
       "for ${ price }": [
         "ในราคา ${ price }"
       ],
@@ -15333,9 +15331,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "การดำเนินการของตัวกรองทั้งหมดจะถูกนำไปใช้กับข้อความทั้งหมดในบัญชี ${ MAIL_APP_NAME } ของคุณ จะไม่มีการส่งอีเมลตอบกลับอัตโนมัติ"
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "เชื่อมต่อโดเมนที่กำหนดเอง (เช่น yourcompany.com) เพื่อสร้างที่อยู่อีเมลสำหรับคนอื่น จัดการ ${ MAIL_APP_NAME } สำหรับธุรกิจ โรงเรียน หรือกลุ่ม"
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "เชื่อมต่อโดเมนที่กำหนดเองของคุณกับ ${ BRAND_NAME } เพื่อตั้งค่าที่อยู่อีเมลที่กำหนดเอง (เช่น you@yourcompany.com) ตัวช่วยสร้างของเราจะแนะนำคุณตลอดกระบวนการ"
@@ -17872,9 +17867,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "คุณได้รับเชิญให้เข้าร่วม ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "นำส่วนลดส่งท้ายปี ${ discount }% ของคุณไปใช้แล้ว"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "องค์กรของคุณมีสิทธิ์เข้าถึง ${ free } หากต้องการเข้าถึงคุณสมบัติพรีเมียมของ ${ appName } โปรดขอให้ผู้ดูแลระบบขององค์กรทำการอัปเกรด"
@@ -20640,9 +20632,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "ลองใช้ ${ BRAND_NAME } ฟรี ${ TRIAL_DURATION_DAYS } วัน"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "ลองใช้ ${ BRAND_NAME } ฟรี ${ TRIAL_DURATION_DAYS } วัน${ br } และรับ ${ referralInfo.uiData.refereeRewardAmount } ในรูปแบบเครดิต"
       ],
       "Try ${ planName } for free": [
         "ลองใช้ ${ planName } ฟรี"

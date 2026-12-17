@@ -72,6 +72,9 @@
       "Account settings": [
         "Cài đặt tài khoản"
       ],
+      "Actions": [
+        "Các thao tác"
+      ],
       "activate": [
         "kích hoạt"
       ],
@@ -650,6 +653,9 @@
       ],
       "Download updated file": [
         "Tải xuống tệp đã cập nhật"
+      ],
+      "Duplicate": [
+        "Nhân đôi"
       ],
       "Edit": [
         "Chỉnh sửa"
@@ -1451,6 +1457,9 @@
       ],
       "Select a calendar to export": [
         "Chọn một lịch để xuất"
+      ],
+      "Select all": [
+        "Chọn tất cả"
       ],
       "Select billing cycle ${ billingText }": [
         "Chọn chu kỳ thanh toán ${ billingText }"
@@ -2383,14 +2392,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Trình quản lý mật khẩu cao cấp"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Tiết kiệm với các ưu đãi Black Friday trên VPN Thụy Sĩ tốc độ cao"
-      ],
-      "Select your Black Friday offer": [
-        "Chọn ưu đãi Black Friday của bạn"
       ]
     },
     "bf2023: Info": {
@@ -15178,9 +15179,6 @@
       "Encrypted solutions to protect your entire business": [
         "Giải pháp mã hóa để bảo vệ toàn bộ doanh nghiệp"
       ],
-      "Enhanced security and premium features for teams": [
-        "Bảo mật nâng cao và các tính năng cao cấp cho nhóm"
-      ],
       "for ${ price }": [
         "cho ${ price }"
       ],
@@ -15439,9 +15437,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Tất cả thao tác lọc sẽ áp dụng cho mọi thư trong tài khoản ${ MAIL_APP_NAME }. Sẽ không gửi email tự động trả lời."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Kết nối tên miền riêng của bạn (ví dụ: yourcompany.com) để tạo địa chỉ email cho người khác, quản lý ${ MAIL_APP_NAME } cho doanh nghiệp, trường học hoặc nhóm."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Kết nối miền tùy chỉnh với ${ BRAND_NAME } để thiết lập địa chỉ email tùy chỉnh (ví dụ: ban@congtycuaban.com). Trình hướng dẫn của chúng tôi sẽ hướng dẫn bạn qua quy trình."
@@ -17978,9 +17973,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Bạn đã được mời tham gia ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Giảm giá cuối năm ${ discount }% đã được áp dụng"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Tổ chức có quyền truy cập ${ free }. Nếu muốn truy cập các tính năng ${ appName } cao cấp, vui lòng yêu cầu quản trị viên tổ chức nâng cấp."
@@ -20746,9 +20738,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Dùng thử ${ BRAND_NAME } miễn phí trong ${ TRIAL_DURATION_DAYS } ngày"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Dùng thử ${ BRAND_NAME } miễn phí trong ${ TRIAL_DURATION_DAYS } ngày,${ br } và nhận ${ referralInfo.uiData.refereeRewardAmount } tín dụng"
       ],
       "Try ${ planName } for free": [
         "Dùng thử ${ planName } miễn phí"

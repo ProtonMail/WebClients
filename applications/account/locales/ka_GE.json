@@ -69,6 +69,9 @@
       "Account settings": [
         "ანგარიშის მორგება"
       ],
+      "Actions": [
+        "ქმედებები"
+      ],
       "activate": [
         "აქტივაცია"
       ],
@@ -644,6 +647,9 @@
       ],
       "Download updated file": [
         "განახლებული ფაილის ჩამოტვირთვა"
+      ],
+      "Duplicate": [
+        "დუბლირება"
       ],
       "Edit": [
         "ჩასწორება"
@@ -1436,6 +1442,9 @@
       ],
       "Select a calendar to export": [
         "აირჩიეთ გასატანი კალენდარი"
+      ],
+      "Select all": [
+        "ყველაფრის მონიშვნა"
       ],
       "Select billing cycle ${ billingText }": [
         "აირჩიეთ გადახდის ციკლი ${ billingText }"
@@ -2370,14 +2379,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "პაროლების მმართველის ფასიანი ვერსია"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "დაზოგეთ შავი პარასკევის ფასდაკლებებით ჩქაროსნულ VPN-ზე"
-      ],
-      "Select your Black Friday offer": [
-        "აირჩიეთ თქვენი შავი პარასკევის შეთავაზება"
       ]
     },
     "bf2023: Info": {
@@ -15233,9 +15234,6 @@
       "Encrypted solutions to protect your entire business": [
         "დაშიფრული გადაწყვეტილებები თქვენი ბიზნესის სრულად დასაცავად"
       ],
-      "Enhanced security and premium features for teams": [
-        "გაუმჯობესებული უსაფრთხოება და ფასიანი ფუნქციები გუნდებისთვის"
-      ],
       "for ${ price }": [
         "${ price }-თვის"
       ],
@@ -15504,9 +15502,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "ფილტრის ყველა მოქმედება გამოყენებული იქნება თქვენი ${ MAIL_APP_NAME } ანგარიშის ყველა შეტყობინებაზე. ავტომოპასუხის ელფოსტა არ გაიგზავნება."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "დააკავშირეთ საკუთარი დომენი (მაგ. yourcompany.com) სხვა ადამიანებისთვის ელფოსტის მისამართების შესაქმნელად, მართეთ ${ MAIL_APP_NAME } ბიზნესის, სკოლის ან ჯგუფისთვის."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "მიუერთეთ თქვენი დომენი ${ BRAND_NAME }-ს და იქონიეთ ელფოსტის თქვენი მისამართები (მაგ: you@yourcompany.com). ჩვენი დამხმარე მთელს პროცესს გაგატარებთ."
@@ -18083,9 +18078,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "გაქვთ მოსაწვევი, ${ PASS_APP_NAME }-ს შეუერთდეთ"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "თქვენი ${ discount }%-იანი წლის ბოლოს ფასდაკლება გამოყენებულია"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "თქვენს ორგანიზაციას აქვს წვდომა ${ free }-სთან. თუ გნებავთ ${ appName }-ის ფასიან ფუნქციებთან წვდომაც, ტარიფის ასაწევად ორგანიზაციის ადმინისტრატორს დაუკავშირდით."
@@ -20900,9 +20892,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "სცადეთ ${ BRAND_NAME } უფასოდ ${ TRIAL_DURATION_DAYS } დღით"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "სცადეთ ${ BRAND_NAME } ${ TRIAL_DURATION_DAYS } დღით უფასოდ,${ br } და მიიღეთ ${ referralInfo.uiData.refereeRewardAmount } კრედიტების სახით"
       ],
       "Try ${ planName } for free": [
         "სცადეთ ${ planName } უფასოდ"

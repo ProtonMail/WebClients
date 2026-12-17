@@ -107,6 +107,9 @@
       "Account settings": [
         "Настройки учётной записи"
       ],
+      "Actions": [
+        "Действия"
+      ],
       "activate": [
         "включить"
       ],
@@ -685,6 +688,9 @@
       ],
       "Download updated file": [
         "Скачать обновленный файл"
+      ],
+      "Duplicate": [
+        "Дублировать"
       ],
       "Edit": [
         "Изменить"
@@ -1486,6 +1492,9 @@
       ],
       "Select a calendar to export": [
         "Выберите календарь для экспорта"
+      ],
+      "Select all": [
+        "Выделить все"
       ],
       "Select billing cycle ${ billingText }": [
         "Выбрать платежный цикл ${ billingText }"
@@ -2463,14 +2472,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Платная версия менеджера паролей"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Скидки в Чёрную пятницу на высокоскоростной швейцарский VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Выберите предложение Черной пятницы"
       ]
     },
     "bf2023: Info": {
@@ -15725,9 +15726,6 @@
       "Encrypted solutions to protect your entire business": [
         "Зашифрованные продукты для защиты всего вашего бизнеса"
       ],
-      "Enhanced security and premium features for teams": [
-        "Повышенная безопасность и платные функции для команд"
-      ],
       "for ${ price }": [
         "за ${ price }"
       ],
@@ -16013,9 +16011,6 @@
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Все действия фильтра будут применены ко всем сообщениям в вашем аккаунте ${ MAIL_APP_NAME }. Письма автоответчика отправляться не будут."
-      ],
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Подключите свой пользовательский домен (например, yourcompany.com), чтобы создавать адреса электронной почты для других людей и управлять ${ MAIL_APP_NAME } для компании, школы или группы."
       ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Подключите свой пользовательский домен к ${ BRAND_NAME }, чтобы настроить пользовательские адреса электронной почты (например, you@yourcompany.com). Наш мастер проведет вас через весь процесс."
@@ -18684,9 +18679,6 @@
       ],
       "You have been invited to join ${ PASS_APP_NAME }": [
         "Вы получили приглашение присоединиться к команде ${ PASS_APP_NAME }"
-      ],
-      "Your ${ discount }% End of Year discount has been applied": [
-        "Ваша скидка ${ discount }% в честь конца года была применена"
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "У вашей организации есть доступ к ${ free }. Если вы хотите получить доступ к премиальным функциям ${ appName }, пожалуйста, попросите администратора вашей организации улучшить тариф."
@@ -21619,9 +21611,6 @@
       ],
       "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free": [
         "Попробуйте ${ BRAND_NAME } бесплатно в течение ${ TRIAL_DURATION_DAYS } дней"
-      ],
-      "Try ${ BRAND_NAME } for ${ TRIAL_DURATION_DAYS } days free,${ br } and get ${ referralInfo.uiData.refereeRewardAmount } in credits": [
-        "Попробуйте ${ BRAND_NAME } бесплатно на ${ TRIAL_DURATION_DAYS } дней,${ br } и получите ${ referralInfo.uiData.refereeRewardAmount } на остаток на счете"
       ],
       "Try ${ planName } for free": [
         "Попробовать тариф ${ planName } бесплатно"
