@@ -18,13 +18,13 @@ describe('useOneTimeCodeSettings', () => {
         vi.mocked(useUser).mockReturnValue([user, false]);
     });
 
-    it('has both preferences on for a user who never set them', () => {
+    it('has detection on and Move to Trash off for a user who never set them', () => {
         const { result } = renderHook(() => {
             return useOneTimeCodeSettings();
         });
 
         expect(result.current.detectionEnabled).toBe(true);
-        expect(result.current.moveToTrashEnabled).toBe(true);
+        expect(result.current.moveToTrashEnabled).toBe(false);
     });
 
     it('stores each preference under its own key for the user', () => {
@@ -36,25 +36,25 @@ describe('useOneTimeCodeSettings', () => {
             result.current.setDetectionEnabled(false);
         });
         act(() => {
-            result.current.setMoveToTrashEnabled(false);
+            result.current.setMoveToTrashEnabled(true);
         });
 
         expect(localStorage.getItem(`one-time-code-detection-enabled-${user.ID}`)).toBe('false');
-        expect(localStorage.getItem(`one-time-code-move-to-trash-${user.ID}`)).toBe('false');
+        expect(localStorage.getItem(`one-time-code-move-to-trash-${user.ID}`)).toBe('true');
         expect(result.current.detectionEnabled).toBe(false);
-        expect(result.current.moveToTrashEnabled).toBe(false);
+        expect(result.current.moveToTrashEnabled).toBe(true);
     });
 
     it('reads what is already stored for the user', () => {
         localStorage.setItem(`one-time-code-detection-enabled-${user.ID}`, 'false');
-        localStorage.setItem(`one-time-code-move-to-trash-${user.ID}`, 'false');
+        localStorage.setItem(`one-time-code-move-to-trash-${user.ID}`, 'true');
 
         const { result } = renderHook(() => {
             return useOneTimeCodeSettings();
         });
 
         expect(result.current.detectionEnabled).toBe(false);
-        expect(result.current.moveToTrashEnabled).toBe(false);
+        expect(result.current.moveToTrashEnabled).toBe(true);
     });
 
     it('shows a change made by another hook instance', () => {
@@ -69,11 +69,11 @@ describe('useOneTimeCodeSettings', () => {
             writer.current.setDetectionEnabled(false);
         });
         act(() => {
-            writer.current.setMoveToTrashEnabled(false);
+            writer.current.setMoveToTrashEnabled(true);
         });
 
         expect(reader.current.detectionEnabled).toBe(false);
-        expect(reader.current.moveToTrashEnabled).toBe(false);
+        expect(reader.current.moveToTrashEnabled).toBe(true);
     });
 
     it('keeps another user independent', () => {
@@ -84,7 +84,7 @@ describe('useOneTimeCodeSettings', () => {
             firstUser.current.setDetectionEnabled(false);
         });
         act(() => {
-            firstUser.current.setMoveToTrashEnabled(false);
+            firstUser.current.setMoveToTrashEnabled(true);
         });
         vi.mocked(useUser).mockReturnValue([otherUser, false]);
 
@@ -93,6 +93,6 @@ describe('useOneTimeCodeSettings', () => {
         });
 
         expect(result.current.detectionEnabled).toBe(true);
-        expect(result.current.moveToTrashEnabled).toBe(true);
+        expect(result.current.moveToTrashEnabled).toBe(false);
     });
 });

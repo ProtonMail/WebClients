@@ -12,7 +12,7 @@ export const useOneTimeCodeDetectionPreference = (): [boolean, (enabled: boolean
 
 export const useOneTimeCodeMoveToTrashPreference = (): [boolean, (enabled: boolean) => void] => {
     const [user] = useUser();
-    return useLocalStateSync<boolean>(true, `${MOVE_TO_TRASH_KEY}-${user.ID}`);
+    return useLocalStateSync<boolean>(false, `${MOVE_TO_TRASH_KEY}-${user.ID}`);
 };
 
 export const useOneTimeCodeSettings = (): {

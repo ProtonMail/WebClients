@@ -68,7 +68,7 @@ describe('useOneTimeCodeDetection', () => {
         const rendersBefore = renders;
 
         act(() => {
-            settings.current.setMoveToTrashEnabled(false);
+            settings.current.setMoveToTrashEnabled(true);
         });
 
         expect(renders).toBe(rendersBefore);
