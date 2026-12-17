@@ -1,10 +1,51 @@
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import {
+    buildLumoSubscription,
+    buildMultiSubscriptionContext,
+} from '@proton/payments/testing/buildMultiSubscriptionContext';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getLongTestPlans } from '@proton/payments/testing/data-plans';
 import { CALENDAR_TYPE } from '@proton/shared/lib/calendar/constants';
+import type { CalendarWithOwnMembers } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import { PLANS } from '@proton/shared/lib/payments/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 import noop from '@proton/utils/noop';
 
 import { getShouldCalendarPreventSubscripitionChange, planHasPaidMail } from '../plans';
+
+const webMailPlus = buildSubscription(PLANS.MAIL);
+const webUnlimited = buildSubscription(PLANS.BUNDLE);
+const webLumoPlus = buildLumoSubscription(PLANS.LUMO);
+
+const getFourPersonalCalendars = () =>
+    Promise.resolve(
+        ['1', '2', '3', '4'].map((ID) => ({
+            ID,
+            Type: CALENDAR_TYPE.PERSONAL,
+            Owner: { Email: 'example@proton.me' },
+            Members: [{ Email: 'example@proton.me' }],
+        })) as unknown as CalendarWithOwnMembers[]
+    );
+
+const shouldPreventPurchaseWithFourCalendars = ({
+    hasPaidMail,
+    subscriptions,
+    newPlanName,
+    lumoMultiSubscriptions = true,
+}: {
+    hasPaidMail: boolean;
+    subscriptions: Subscription[];
+    newPlanName: PLANS;
+    lumoMultiSubscriptions?: boolean;
+}) =>
+    getShouldCalendarPreventSubscripitionChange({
+        user: buildUser({ hasPaidMail }),
+        api: noop as any,
+        getCalendars: getFourPersonalCalendars,
+        newPlan: { [newPlanName]: 1 },
+        plans: getLongTestPlans(),
+        multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions, lumoMultiSubscriptions),
+    });
 
 describe('calendar/plans', () => {
     describe('planHasPaidMail', () => {
@@ -16,72 +57,62 @@ describe('calendar/plans', () => {
 
     describe('getShouldCalendarPreventSubscripitionChange', () => {
         it('should return false if the user has paid mail and buys pass lifetime', async () => {
-            const user = buildUser({ hasPaidMail: true });
-            const newPlan = { [PLANS.PASS_LIFETIME]: 1 };
-
             expect(
-                await getShouldCalendarPreventSubscripitionChange({
-                    user,
-                    api: noop as any,
-                    getCalendars: noop as any,
-                    newPlan,
-                    plans: getLongTestPlans(),
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: true,
+                    subscriptions: [webMailPlus],
+                    newPlanName: PLANS.PASS_LIFETIME,
                 })
             ).toBe(false);
         });
 
         it('should return false if the user buys paid mail', async () => {
-            const user = buildUser({ hasPaidMail: false });
-            const newPlan = { [PLANS.MAIL]: 1 };
-
             expect(
-                await getShouldCalendarPreventSubscripitionChange({
-                    user,
-                    api: noop as any,
-                    getCalendars: noop as any,
-                    newPlan,
-                    plans: getLongTestPlans(),
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: false,
+                    subscriptions: [],
+                    newPlanName: PLANS.MAIL,
                 })
             ).toBe(false);
         });
 
-        it('should return true if user has too many calendars', async () => {
-            const user = buildUser({ hasPaidMail: true });
-            const newPlan = { [PLANS.DRIVE]: 1 };
-
+        it('should return true if user has too many calendars and replaces their mail plan', async () => {
             expect(
-                await getShouldCalendarPreventSubscripitionChange({
-                    user,
-                    api: noop as any,
-                    getCalendars: () =>
-                        Promise.resolve([
-                            {
-                                ID: '1',
-                                Type: CALENDAR_TYPE.PERSONAL,
-                                Owner: { Email: 'example@proton.me' },
-                                Members: [{ Email: 'example@proton.me' }],
-                            },
-                            {
-                                ID: '2',
-                                Type: CALENDAR_TYPE.PERSONAL,
-                                Owner: { Email: 'example@proton.me' },
-                                Members: [{ Email: 'example@proton.me' }],
-                            },
-                            {
-                                ID: '3',
-                                Type: CALENDAR_TYPE.PERSONAL,
-                                Owner: { Email: 'example@proton.me' },
-                                Members: [{ Email: 'example@proton.me' }],
-                            },
-                            {
-                                ID: '4',
-                                Type: CALENDAR_TYPE.PERSONAL,
-                                Owner: { Email: 'example@proton.me' },
-                                Members: [{ Email: 'example@proton.me' }],
-                            },
-                        ] as any),
-                    newPlan,
-                    plans: getLongTestPlans(),
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: true,
+                    subscriptions: [webMailPlus],
+                    newPlanName: PLANS.DRIVE,
+                })
+            ).toBe(true);
+        });
+
+        it('should return false if the new plan runs next to the mail plan', async () => {
+            expect(
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: true,
+                    subscriptions: [webUnlimited],
+                    newPlanName: PLANS.LUMO_BASIC,
+                })
+            ).toBe(false);
+        });
+
+        it('should return false if the new plan replaces a subscription without mail', async () => {
+            expect(
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: true,
+                    subscriptions: [webMailPlus, webLumoPlus],
+                    newPlanName: PLANS.LUMO_ULTRA,
+                })
+            ).toBe(false);
+        });
+
+        it('should return true if the new plan replaces the mail plan because it cannot run next to it', async () => {
+            expect(
+                await shouldPreventPurchaseWithFourCalendars({
+                    hasPaidMail: true,
+                    subscriptions: [webUnlimited],
+                    newPlanName: PLANS.LUMO,
+                    lumoMultiSubscriptions: false,
                 })
             ).toBe(true);
         });

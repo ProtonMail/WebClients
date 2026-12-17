@@ -594,6 +594,7 @@ const SubscriptionContainerInner = ({
             getCalendars,
             newPlan: operationsSubscriptionData.Plans,
             plans,
+            multiSubscriptionContext,
         });
 
         if (await shouldCalendarPreventSubscriptionChangePromise) {
