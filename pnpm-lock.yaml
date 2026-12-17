@@ -9230,9 +9230,6 @@ importers:
       '@proton/mail-settings':
         specifier: workspace:^
         version: link:../mail-settings
-      '@proton/payments':
-        specifier: workspace:^
-        version: link:../payments
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store

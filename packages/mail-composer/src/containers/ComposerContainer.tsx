@@ -48,13 +48,12 @@ const ComposerContainer = ({ children }: Props) => {
         }
     };
 
-    const { handleCompose, storageCapacityModal, sendingFromDefaultAddressModal, sendingOriginalMessageModal } =
-        useCompose({
-            focusComposer: setFocusedComposerID,
-            maxActiveComposer,
-            openedComposerIDs: composerIDs,
-            returnFocusToElementRef,
-        });
+    const { handleCompose, sendingFromDefaultAddressModal, sendingOriginalMessageModal } = useCompose({
+        focusComposer: setFocusedComposerID,
+        maxActiveComposer,
+        openedComposerIDs: composerIDs,
+        returnFocusToElementRef,
+    });
 
     const handleFocus = (composerID: string) => () => {
         setFocusedComposerID(composerID);
@@ -101,7 +100,6 @@ const ComposerContainer = ({ children }: Props) => {
             </DraftBodyWriterProvider>
             {sendingFromDefaultAddressModal}
             {sendingOriginalMessageModal}
-            {storageCapacityModal}
         </ComposeProvider>
     );
 };
