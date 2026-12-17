@@ -8,12 +8,12 @@ import clsx from '@proton/utils/clsx';
  * 'type' is string in HTMLButtonElement but the button React elements wants a union between
  * the possible values for types, omitting for now due to incompatibility
  */
-export interface Props extends Omit<HTMLProps<HTMLButtonElement>, 'onChange' | 'type'> {
+export interface StepDotProps extends Omit<HTMLProps<HTMLButtonElement>, 'onChange' | 'type'> {
     index?: number;
     active?: boolean;
 }
 
-const StepDot = ({ index, className, onClick, active, role = 'presentation', ...rest }: Props) => (
+export const StepDot = ({ index, className, onClick, active, role = 'presentation', ...rest }: StepDotProps) => (
     <li className="step-dots-item" role={role}>
         <button
             type="button"
@@ -28,5 +28,3 @@ const StepDot = ({ index, className, onClick, active, role = 'presentation', ...
         </button>
     </li>
 );
-
-export default StepDot;
