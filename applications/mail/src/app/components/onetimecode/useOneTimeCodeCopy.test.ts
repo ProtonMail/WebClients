@@ -86,6 +86,7 @@ describe('useOneTimeCodeCopy', () => {
     });
 
     it('reports the copy at once and moves the email to Trash one second later when the preference is on', () => {
+        localStorage.setItem(moveToTrashKey, 'true');
         const { result, store } = renderCopy();
         const { movesToTrash, onCopy } = result.current;
 
@@ -105,7 +106,6 @@ describe('useOneTimeCodeCopy', () => {
     });
 
     it('reports the copy and leaves the email in place when the preference is off', () => {
-        localStorage.setItem(moveToTrashKey, 'false');
         const { result, store } = renderCopy();
         const { movesToTrash, onCopy } = result.current;
 
@@ -119,6 +119,7 @@ describe('useOneTimeCodeCopy', () => {
     });
 
     it('completes the move it was clicked with after the pill unmounts and the preference flips', () => {
+        localStorage.setItem(moveToTrashKey, 'true');
         const { result, unmount } = renderCopy();
         const { result: settings } = renderHook(() => {
             return useOneTimeCodeSettings();

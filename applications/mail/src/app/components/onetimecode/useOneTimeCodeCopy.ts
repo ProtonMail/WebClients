@@ -15,7 +15,7 @@ import { codeCopiedEvent } from './oneTimeCodeEvents';
 import { useOneTimeCodeMoveToTrashPreference } from './useOneTimeCodeSettings';
 
 /**
- * Owns the side effect of copying a one-time code: unless the user turned off
+ * Owns the side effect of copying a one-time code: if the user turned on
  * "Move to Trash" in quick settings, the email is moved to Trash, where it stays
  * recoverable via the automatic Undo. Shared by the opened-email banner and the
  * list row so the behaviour lives in one place.

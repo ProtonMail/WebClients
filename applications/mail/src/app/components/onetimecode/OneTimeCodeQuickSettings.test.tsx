@@ -76,13 +76,13 @@ describe('OneTimeCodeQuickSettings', () => {
         expect(container).toBeEmptyDOMElement();
     });
 
-    it('shows both toggles on for a user who never set them', () => {
+    it('shows detection on and Move to Trash off for a user who never set them', () => {
         render(<OneTimeCodeQuickSettings />);
 
         expect(screen.getByLabelText(/^One-time codes/, { selector: 'input' })).toBe(getDetectionToggle());
         expect(screen.getByLabelText(/^Move to Trash/, { selector: 'input' })).toBe(getMoveToTrashToggle());
         expect(getDetectionToggle()).toBeChecked();
-        expect(getMoveToTrashToggle()).toBeChecked();
+        expect(getMoveToTrashToggle()).not.toBeChecked();
     });
 
     it('turns detection off, hides the Trash row and confirms it', () => {
@@ -111,14 +111,14 @@ describe('OneTimeCodeQuickSettings', () => {
         expectSettingToggled('detection', 'true');
     });
 
-    it('turns Move to Trash off and confirms the preference was saved', () => {
+    it('turns Move to Trash on and confirms the preference was saved', () => {
         render(<OneTimeCodeQuickSettings />);
 
         fireEvent.click(getMoveToTrashToggle());
 
-        expect(localStorage.getItem(moveToTrashKey)).toBe('false');
-        expect(getMoveToTrashToggle()).not.toBeChecked();
+        expect(localStorage.getItem(moveToTrashKey)).toBe('true');
+        expect(getMoveToTrashToggle()).toBeChecked();
         expect(createNotification).toHaveBeenCalledWith({ text: 'Preference saved' });
-        expectSettingToggled('move_to_trash', 'false');
+        expectSettingToggled('move_to_trash', 'true');
     });
 });
