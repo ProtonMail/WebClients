@@ -252,6 +252,9 @@
       "Connect to video conferencing": [
         "Σύνδεση σε τηλεδιάσκεψη"
       ],
+      "Connect your domain": [
+        "Συνδέστε τον τομέα σας"
+      ],
       "Contact group": [
         "Ομάδα Επαφών"
       ],
@@ -317,6 +320,9 @@
       ],
       "Create new text file": [
         "Δημιουργία νέου αρχείου κειμένου"
+      ],
+      "Create subdomain": [
+        "Δημιουργία υποτομέα"
       ],
       "Customize": [
         "Προσαρμογή"
@@ -1265,6 +1271,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Χρησιμοποιήστε το ${ VPN_SHORT_APP_NAME } για την προστασία των προσωπικών δεδομένων σας"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Χρησιμοποιήστε μία άλλη κάρτα"
       ],
@@ -1452,6 +1461,11 @@
       ],
       "Writing assistant seats": [
         "Άδειες βοηθού γραφής"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Αντίγραφο του ${ translatedName }"
       ]
     },
     "Alert": {
@@ -2961,6 +2975,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Ρυθμίστε πρώτα αυτό για να ενεργοποιήσετε τον οργανισμό σας και να προσαρμόσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Συνδέστε έναν τομέα που σας ανήκει ή διεκδικήστε έναν υποτομέα ${ BRAND_NAME } για να ενεργοποιήσετε αμέσως τον οργανισμό σας."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Συνδέστε το CRM, την ιστοσελίδα, τους εκτυπωτές σας και άλλα."
       ],
@@ -3098,6 +3115,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο τα πιο πρόσφατα email σας στο Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα το χρησιμοποιούν, όπως you@yourdomain.com."
       ]
     },
     "description": {
@@ -3339,6 +3359,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "Το ${ BRAND_NAME } δεν μπορεί να συνδεθεί στον εξωτερικό λογαριασμό σας"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Οι υποτομείς του ${ BRAND_NAME } δεν είναι διαθέσιμα αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα ή συνδέστε έναν τομέα που σας ανήκει."
       ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "Το ${ DRIVE_APP_NAME } έχει ενημερωθεί. Παρακαλούμε ανανεώστε τη σελίδα."
@@ -3958,6 +3981,9 @@
       "Tab closed": [
         "Κλειστή καρτέλα"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Αυτός ο υποτομέας είναι κατειλημμένος. Επιλέξτε κάποιον άλλον."
+      ],
       "The address might be misspelled": [
         "Η διεύθυνση μπορεί να έχει ορθογραφικά λάθη"
       ],
@@ -4068,6 +4094,9 @@
       ],
       "Upload failed": [
         "Αποτυχία μεταφόρτωσης"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
       ],
       "Username must begin with a letter or digit": [
         "Το όνομα χρήστη πρέπει να ξεκινά με ένα γράμμα ή ένα ψηφίο"
@@ -5232,6 +5261,9 @@
       "${ storage } storage": [
         "${ storage } αποθηκευτικού χώρου"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Το ${ subdomain } είναι δικό σας. Χρησιμοποιήστε το για να δημιουργήσετε διευθύνσεις ομάδας. Μπορείτε να συνδέσετε τον δικό σας τομέα αργότερα, όποτε είστε έτοιμοι."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Απομένουν ${ timeRemaining } στη δοκιμαστική σας περίοδο. ${ addPaymentMethodLink } για να αποφύγετε την απώλεια πρόσβασης. ${ learnMoreLink }"
       ],
@@ -6111,7 +6143,7 @@
         "Δεν έχουν προστεθεί επαφές ακόμα"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες συσκευής ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No email address": [
         "Δεν υπάρχει διεύθυνση E-mail"
@@ -6562,6 +6594,9 @@
       "Storage almost full": [
         "Χώρος αποθήκευσης σχεδόν πλήρης"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Οι υποτομείς δεν μπορούν να αλλάξουν μετά τη δημιουργία τους."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Υποβάλετε μια κατάθεση χρησιμοποιώντας την ακόλουθη διεύθυνση ή σαρώστε τον κωδικό QR. Η κατάθεσή σας θα εμφανιστεί στον λογαριασμό σας μετά την επιβεβαίωση."
       ],
@@ -6678,6 +6713,9 @@
       ],
       "This month": [
         "Αυτό το μήνα"
+      ],
+      "This name can't be changed later.": [
+        "Αυτό το όνομα δεν μπορεί να αλλάξει αργότερα."
       ],
       "This sign-in request is no longer pending": [
         "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
@@ -6846,6 +6884,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Κεφαλαία και πεζά γράμματα"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Χρησιμοποιήστε μόνο γράμματα, αριθμούς και παύλες."
       ],
       "Use this form to notify us of inappropriate, illegal,\nor otherwise malicious shared files. You are about to report:": [
         "Χρησιμοποιήστε αυτή τη φόρμα για να μας ενημερώσετε για ακατάλληλες, παράνομες,\nή άλλως κακόβουλα κοινόχρηστα αρχεία. Πρόκειται να αναφέρετε:"
@@ -7021,6 +7062,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Χρησιμοποιείτε περισσότερο χώρο αποθήκευσης από αυτόν που περιλαμβάνεται σε ένα πλάνο ${ downgradedPlanName }. Παρακαλούμε διαγράψτε ή αφαιρέστε δεδομένα για να υποβαθμίσετε."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Μπορείτε να προσθέσετε έναν τομέα ή υποτομέα αργότερα, στις Ρυθμίσεις."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Μπορείτε επίσης να συγχωνεύσετε εισαγόμενα ημερολόγια με υπάρχοντα ημερολόγια του ${ BRAND_NAME }."
       ],
@@ -7083,6 +7127,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Ενδέχεται να ανακατευθυνθείτε στον ιστότοπο της τράπεζάς σας."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Πρέπει να ελέγξετε τις ρυθμίσεις DNS αυτού του τομέα για να επαληθεύσετε την ιδιοκτησία."
       ],
       "You need access": [
         "Χρειάζεστε πρόσβαση"
@@ -7154,6 +7201,9 @@
       ],
       "Your email address was exposed:": [
         "Η διεύθυνση ηλεκτρονικού ταχυδρομείου σας διέρρευσε:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Οι διευθύνσεις email σας θα καταλήγουν σε @yoursubdomain.${ apex }. Εισαγάγετε παρακάτω ένα μοναδικό όνομα για τον οργανισμό σας."
       ],
       "Your email will only be used for this one-time verification.": [
         "Το email σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
@@ -7251,6 +7301,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Η συνδρομή σας θα ανανεωθεί αυτόματα στις ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Η δοκιμή σας θα τελειώσει σε ${ timeRemaining }."
@@ -7601,6 +7654,9 @@
       ],
       "Disable this link on a specific date": [
         "Απενεργοποιήστε αυτόν τον σύνδεσμο σε μια συγκεκριμένη ημερομηνία"
+      ],
+      "Domain name": [
+        "Όνομα domain"
       ],
       "Don't ask again": [
         "Να μην ερωτηθώ ξανά"
@@ -7991,6 +8047,9 @@
       ],
       "Strong password": [
         "Δυνατός κωδικός πρόσβασης"
+      ],
+      "Subdomain name": [
+        "Όνομα υποτομέα"
       ],
       "Subscription options": [
         "Επιλογές συνδρομής"
@@ -8804,12 +8863,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } βοηθός γραφής"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Βοηθός γραφής ${ LUMO_SHORT_APP_NAME } με εκτεταμένη πρόσβαση"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Βοηθός γραφής ${ LUMO_SHORT_APP_NAME } με περιορισμένη πρόσβαση"
       ],
       "${ n } calendar": [
         "${ n } ημερολόγιο",
@@ -10475,6 +10528,9 @@
       "Edit billing address": [
         "Επεξεργασία διεύθυνσης χρέωσης"
       ],
+      "Expiry": [
+        "Λήξη"
+      ],
       "Got it": [
         "Το κατάλαβα"
       ],
@@ -10900,6 +10956,12 @@
       ],
       "Your organization name": [
         "Το όνομα του οργανισμού σας"
+      ],
+      "your-organization": [
+        "ο οργανισμός σας"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
@@ -12513,6 +12575,9 @@
       "Computers": [
         "Υπολογιστές"
       ],
+      "Confirm your subdomain": [
+        "Επιβεβαιώστε το υποτομέα σας"
+      ],
       "Confirmation required": [
         "Απαιτείται επιβεβαίωση"
       ],
@@ -12557,6 +12622,9 @@
       ],
       "Create new group": [
         "Δημιουργία νέας ομάδας"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Δημιουργήστε τον ${ BRAND_NAME } υποτομέα σας"
       ],
       "Created by": [
         "Δημιουργήθηκε από"
@@ -12659,6 +12727,9 @@
       ],
       "Disconnected from Gmail": [
         "Αποσυνδεδεμένο από το Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Διαθέτετε ήδη κάποιο τομέα;"
       ],
       "Downgrade account": [
         "Υποβάθμιση λογαριασμού"
@@ -13116,6 +13187,9 @@
       "Set up email forwarding": [
         "Ρύθμιση προώθησης μηνυμάτων ηλεκτρονικού ταχυδρομείου"
       ],
+      "Set up your email domain": [
+        "Ρυθμίστε τον τομέα ηλεκτρονικού ταχυδρομείου σας"
+      ],
       "Set up your organization": [
         "Ρυθμίστε τον οργανισμό σας"
       ],
@@ -13403,6 +13477,9 @@
       ],
       "Your shorter address is now ready": [
         "Η συντομότερη διεύθυνσή σας είναι τώρα έτοιμη"
+      ],
+      "Your subdomain is ready": [
+        "Ο υποτομέας σας είναι έτοιμος"
       ],
       "Your welcome actions": [
         "Οι ευπρόσδεκτες ενέργειές σας"

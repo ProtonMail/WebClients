@@ -6580,6 +6580,9 @@
       "Disable this link on a specific date": [
         "特定の日付でこのリンクを無効にする"
       ],
+      "Domain name": [
+        "ドメイン名"
+      ],
       "Don't ask again": [
         "今後表示しない"
       ],
@@ -7630,12 +7633,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }執筆アシスタント"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（拡張アクセス付き）"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（一部機能制限あり）"
       ],
       "${ n } calendar": [
         "${ n } 個のカレンダー"
@@ -9481,6 +9478,9 @@
       ],
       "Your organization name": [
         "あなたの組織の名前"
+      ],
+      "yourdomain.com": [
+        "yourdomain.com"
       ],
       "ZIP code": [
         "郵便番号"
@@ -11488,6 +11488,9 @@
       ],
       "Set up email forwarding": [
         "メール転送の設定"
+      ],
+      "Set up your email domain": [
+        "メールドメインの設定"
       ],
       "Set up your organization": [
         "組織を設定"
