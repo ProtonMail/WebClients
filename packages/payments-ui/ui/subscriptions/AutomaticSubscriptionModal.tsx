@@ -3,10 +3,10 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { c, msgid } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import useAppLink from '@proton/components/components/link/useAppLink';
@@ -235,7 +235,7 @@ export const AutomaticSubscriptionModal = () => {
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
     const multiSubscriptionContext = useMultiSubscriptionContext();
 
     const [user] = useUser();
@@ -254,9 +254,9 @@ export const AutomaticSubscriptionModal = () => {
     useEffect(() => {
         if (
             !plans ||
-            !subscription ||
+            !subscriptions ||
             loadingPlans ||
-            loadingSubscription ||
+            loadingSubscriptions ||
             loadingSubscriptionModal ||
             loadingPaymentStatus ||
             loadingEntitlementCatalog ||
@@ -325,7 +325,6 @@ export const AutomaticSubscriptionModal = () => {
                 cycle,
                 coupon,
             },
-            subscription,
             multiSubscriptionContext,
             user,
             eligibleBlackFridayConfigs,
@@ -433,11 +432,11 @@ export const AutomaticSubscriptionModal = () => {
         }
     }, [
         loadingPlans,
-        loadingSubscription,
+        loadingSubscriptions,
         loadingPaymentStatus,
         loadingEntitlementCatalog,
         paymentStatus,
-        subscription,
+        subscriptions,
         multiSubscriptionContext,
         user,
         search,
