@@ -63,11 +63,11 @@ export const VPNSidebar = ({ routes, organizationRoutes, sidebarExpanded, onSide
                     <Tree routes={adminSidebarFeature.routes} pathname={pathname} />
                 ) : (
                     <SidebarList>
-                        {Object.values({
-                            ...routes,
-                            ...(organizationRoutes.available ? organizationRoutes.routes : {}),
-                        }).map(
-                            (section: SectionConfig) =>
+                        {[
+                            ...Object.values(routes),
+                            ...(organizationRoutes.available ? Object.values(organizationRoutes.routes) : []),
+                        ].map(
+                            (section) =>
                                 getIsSectionAvailable(section) && (
                                     <SettingsListItem
                                         to={getSectionPath('', section)}
