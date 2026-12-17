@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Router } from 'react-router-dom';
 import { CompatRouter } from 'react-router-dom-v5-compat';
@@ -21,7 +22,9 @@ import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import createApi from '@proton/shared/lib/api/createApi';
 // eslint-disable-next-line proton/restricted-imports
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
+import ThemeProvider from '@proton/theme/ThemeProvider';
 import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProviderWithToolbar';
 import noop from '@proton/utils/noop';
 
@@ -31,8 +34,15 @@ import type { DriveStore } from './redux-store/store';
 import { extendStore, setupStore } from './redux-store/store';
 import { extraThunkArguments } from './redux-store/thunk';
 import { PublicPage } from './sections/publicPage/PublicPage';
+import { getPublicThemeSetting } from './utils/publicThemeSetting';
 import { Features, measureFeaturePerformance } from './utils/telemetry';
 import { loadStreamsPolyfill } from './utils/webStreamsPolyfill';
+
+// See getPublicThemeSetting. Not persisted: the page doesn't change the theme, and a visitor's OS scheme isn't a
+// theme choice to remember
+const PublicThemeProvider = (props: { children: ReactNode; appName: APP_NAMES }) => (
+    <ThemeProvider {...props} initialThemeSetting={getPublicThemeSetting} persist={false} />
+);
 
 const bootstrapApp = async () => {
     const authentication = bootstrap.createAuthentication({ initialAuth: false });
@@ -91,7 +101,7 @@ const UrlsApp = () => {
     });
 
     return (
-        <ProtonApp config={config}>
+        <ProtonApp config={config} ThemeProvider={PublicThemeProvider}>
             {(() => {
                 if (state.error) {
                     return <StandardLoadErrorPage errorMessage={state.error} />;

@@ -1,6 +1,6 @@
 import CopyPlugin from 'copy-webpack-plugin';
 import fs from 'fs';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlWebpackPlugin, { type HtmlTagObject } from 'html-webpack-plugin';
 import path from 'path';
 import webpack from 'webpack';
 
@@ -31,6 +31,29 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
 
     config.entry = Object.assign({}, config.entry, {
         ['urls-index']: [path.resolve('./src/app/urls.tsx')],
+        // The boot scripts have their own runtime, so they don't wait for the deferred runtime.js
+        ['app-boot']: { import: path.resolve('./src/app/appBoot.ts'), runtime: false },
+        ['urls-boot']: { import: path.resolve('./src/app/urlsBoot.ts'), runtime: false },
+    });
+
+    // The boot scripts set the theme before the first paint: blocking scripts in <head>, before the stylesheets, which a
+    // script would otherwise wait for (as Mail's and Account's AppBootInHeadPlugin)
+    config.plugins.push({
+        apply: (compiler) => {
+            compiler.hooks.compilation.tap('BootInHeadPlugin', (compilation) => {
+                HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap('BootInHeadPlugin', (data) => {
+                    const isBoot = (tag: HtmlTagObject) =>
+                        tag.tagName === 'script' && /\/(app|urls)-boot\.[^/]*js$/.test(`${tag.attributes.src}`);
+                    const tags = [...data.headTags, ...data.bodyTags].filter(isBoot);
+                    tags.forEach((tag) => {
+                        tag.attributes.defer = false;
+                    });
+                    data.headTags = [...tags, ...data.headTags.filter((tag) => !isBoot(tag))];
+                    data.bodyTags = data.bodyTags.filter((tag) => !isBoot(tag));
+                    return data;
+                });
+            });
+        },
     });
 
     if (webpackOptions.appMode === 'standalone') {
@@ -42,6 +65,8 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
     const templateParameters = {
         ...htmlPlugin.userOptions.templateParameters,
         defineWebpackConfig: JSON.stringify(webpackOptions.defineWebpackConfig),
+        // The static loader: the theme's background, from the boot scripts' data-boot-theme, until ThemeProvider renders
+        appBootScreen: fs.readFileSync(path.resolve(__dirname, 'src/app/appBootScreen.html'), 'utf8'),
     };
 
     config.plugins.splice(
@@ -53,7 +78,7 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
             templateParameters,
             scriptLoading: 'defer',
             inject: true,
-            chunks: getIndexChunks('index', true),
+            chunks: [...getIndexChunks('index', true), 'app-boot'],
         })
     );
 
@@ -66,7 +91,7 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
             templateParameters,
             scriptLoading: 'defer',
             inject: true,
-            chunks: getIndexChunks('urls-index', true),
+            chunks: [...getIndexChunks('urls-index', true), 'urls-boot'],
         })
     );
 
