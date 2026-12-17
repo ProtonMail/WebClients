@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { Badge } from '@proton/components/components/badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import LoaderIcon from '@proton/components/components/loader/LoaderIcon';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';

@@ -2,12 +2,12 @@ import type { CSSProperties, FC, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import type { ButtonLikeShape, ButtonLikeSize } from '@proton/atoms/Button/ButtonLike';
 import { NotificationDot } from '@proton/atoms/NotificationDot/NotificationDot';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import { Badge } from '@proton/components/components/badge/Badge';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import type { DropdownSize } from '@proton/components/components/dropdown/utils';

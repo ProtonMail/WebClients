@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { Badge } from '@proton/components/components/badge/Badge';
+import { Badge } from '@proton/atoms/Badge/Badge';
 import type { IconComponent } from '@proton/icons/component';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
