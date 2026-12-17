@@ -5,7 +5,7 @@ import { differenceInDays } from 'date-fns';
 import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
-import { useOrganization } from '@proton/account/organization/hooks';
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Href } from '@proton/atoms/Href/Href';
@@ -43,7 +43,6 @@ import { getActiveAddresses, getIsBYOEOnlyAccount } from '@proton/shared/lib/hel
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { isDesktopInboxUser, isDriveUser, isPassUser, isVPNUser } from '@proton/shared/lib/helpers/usedClientsFlags';
 import { AUTO_DELETE_SPAM_AND_TRASH_DAYS } from '@proton/shared/lib/mail/mailSettings';
-import { getIsB2BAudienceFromPlan } from '@proton/shared/lib/payments/plan/helpers';
 
 import { MAIL_UPSELL_BANNERS_OPTIONS_URLS } from '../../../constants';
 import { isConversationMode } from '../../../helpers/mailSettings';
@@ -76,9 +75,7 @@ const useTips = () => {
     const activeAddresses = getActiveAddresses(addresses ?? []);
     const { sendCTAButtonClickedReport } = useProtonTipsTelemetry();
     const [missScopePass, setMissScopePass] = useState(false);
-    const [organization, loadingOrganization] = useOrganization();
-
-    const isB2BAudience = getIsB2BAudienceFromPlan(organization?.PlanName);
+    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
 
     const [hasSnoozedMessages, loadingSnoozedMessages] = useHasSnoozedMessages();
     const [hasScheduledMessages, loadingScheduledMessages] = useHasScheduledMessages();
@@ -91,7 +88,7 @@ const useTips = () => {
         loadingFolders ||
         loadingUser ||
         loadingSnoozedMessages ||
-        loadingOrganization ||
+        loadingEntitlements ||
         loadingScheduledMessages;
 
     const labelID = useMailSelector(selectLabelID);
@@ -382,7 +379,7 @@ const useTips = () => {
         tips,
         isTipDismissed,
         setIsTipDismissed,
-        shouldDisplayTips: !isB2BAudience && shouldDisplayTips,
+        shouldDisplayTips: !entitlements.isB2B && shouldDisplayTips,
     };
 };
 
