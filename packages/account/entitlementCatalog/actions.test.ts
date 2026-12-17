@@ -1,4 +1,5 @@
-import { PLANS } from '@proton/payments/core/constants';
+import { FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
@@ -10,6 +11,7 @@ import {
 } from '@proton/payments/testing/prodCatalogGrantsForTesting';
 import { getEntitlementsState, getSubscriptionState } from '@proton/payments/testing/redux-state';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
+import { getInitialModelState } from '@proton/redux-utilities/initialModelState';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { USER_ROLES } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
@@ -24,12 +26,28 @@ import { userReducer } from '../user';
 import { entitlementChecksForOrgAndUserThunk } from './actions';
 import { entitlementCatalogReducer } from './index';
 
-const api = vi.fn(({ url }: { url: string }) => Promise.reject(new Error(`unexpected url ${url}`)));
+const CATALOG_URL = 'payments/v6/plans/entitlements';
+const prodCatalog = buildEntitlementCatalog(prodCatalogGrantsForTesting);
 
-const setup = ({ role, subscriptionPlans }: { role: USER_ROLES; subscriptionPlans: CataloguedPlan[] }) => {
+const api = vi.fn(({ url }: { url: string }) =>
+    url === CATALOG_URL ? Promise.resolve(prodCatalog) : Promise.reject(new Error(`unexpected url ${url}`))
+);
+const catalogRequests = () => api.mock.calls.filter(([request]) => request.url === CATALOG_URL);
+
+const setup = ({
+    role,
+    subscriptionPlans,
+    catalogInStore = true,
+}: {
+    role: USER_ROLES;
+    subscriptionPlans: CataloguedPlan[];
+    catalogInStore?: boolean;
+}) => {
     const [first, ...others] = subscriptionPlans.map((plan) => buildSubscription(plan));
     const subscription =
-        role === USER_ROLES.ADMIN_ROLE && first ? { ...first, SecondarySubscriptions: others } : ({} as Subscription);
+        role === USER_ROLES.ADMIN_ROLE && first
+            ? { ...first, SecondarySubscriptions: others }
+            : (FREE_SUBSCRIPTION as unknown as Subscription);
 
     const { store } = getTestStore({
         reducer: {
@@ -44,7 +62,9 @@ const setup = ({ role, subscriptionPlans }: { role: USER_ROLES; subscriptionPlan
             organization: getOrganizationState({ IsSubsidiary: false } as OrganizationExtended),
             subscription: getSubscriptionState(subscription),
             entitlements: getEntitlementsState(makeEntitlements(buildOrganizationEntitlements(subscriptionPlans))),
-            entitlementCatalog: getModelState(buildEntitlementCatalog(prodCatalogGrantsForTesting)),
+            entitlementCatalog: catalogInStore
+                ? getModelState(prodCatalog)
+                : getInitialModelState<EntitlementCatalog>(),
         },
         extraThunkArguments: { api } as unknown as ProtonThunkArguments,
     });
@@ -90,5 +110,48 @@ describe('entitlementChecksForOrgAndUserThunk', () => {
 
         expect(checks.isMailB2C).toBe(true);
         expect(checks.hasAllCoreProductsB2C).toBe(true);
+    });
+
+    describe('when the catalog is not in the store yet', () => {
+        it('does not load it for a free user and answers the same', async () => {
+            const store = setup({ role: USER_ROLES.FREE_ROLE, subscriptionPlans: [], catalogInStore: false });
+
+            const checks = await store.dispatch(entitlementChecksForOrgAndUserThunk());
+
+            expect({ isMailB2C: checks.isMailB2C, isB2B: checks.isB2B, hasLumo: checks.hasLumo }).toEqual({
+                isMailB2C: false,
+                isB2B: false,
+                hasLumo: false,
+            });
+            expect(catalogRequests()).toHaveLength(0);
+        });
+
+        it('does not load it for a member and answers from the organization entitlements', async () => {
+            const store = setup({
+                role: USER_ROLES.MEMBER_ROLE,
+                subscriptionPlans: [PLANS.FAMILY],
+                catalogInStore: false,
+            });
+
+            const checks = await store.dispatch(entitlementChecksForOrgAndUserThunk());
+
+            expect(checks.isMailB2C).toBe(true);
+            expect(checks.hasAllCoreProductsB2C).toBe(true);
+            expect(catalogRequests()).toHaveLength(0);
+        });
+
+        it('loads it once for an admin with a subscription', async () => {
+            const store = setup({
+                role: USER_ROLES.ADMIN_ROLE,
+                subscriptionPlans: [PLANS.MAIL_PRO],
+                catalogInStore: false,
+            });
+
+            const checks = await store.dispatch(entitlementChecksForOrgAndUserThunk());
+
+            expect(checks.isB2B).toBe(true);
+            expect(checks.isMailB2C).toBe(false);
+            expect(catalogRequests()).toHaveLength(1);
+        });
     });
 });

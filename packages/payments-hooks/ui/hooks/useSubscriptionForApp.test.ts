@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
@@ -16,7 +16,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/app-context/useConfig', () => ({
@@ -30,7 +30,10 @@ const catalog = buildEntitlementCatalog({
 
 describe('useSubscriptionForApp', () => {
     beforeEach(() => {
-        vi.mocked(useEntitlementCatalog).mockReturnValue([catalog, false]);
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: catalog,
+            isLoading: false,
+        });
     });
 
     it('returns the subscription that covers the current app', () => {
@@ -75,5 +78,28 @@ describe('useSubscriptionForApp', () => {
         const { result } = renderHook(() => useSubscriptionForApp());
 
         expect(result.current).toEqual([undefined, true]);
+    });
+
+    it('returns no subscription for a user without subscriptions', () => {
+        vi.mocked(useAllSubscriptions).mockReturnValue([[], false]);
+        vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONMAIL } as ReturnType<typeof useConfig>);
+
+        const { result } = renderHook(() => useSubscriptionForApp());
+
+        expect(result.current).toEqual([undefined, false]);
+    });
+
+    it('reports loading while the catalog loads', () => {
+        const mail = buildSubscription(PLANS.MAIL);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[mail], false]);
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: undefined,
+            isLoading: true,
+        });
+        vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONMAIL } as ReturnType<typeof useConfig>);
+
+        const { result } = renderHook(() => useSubscriptionForApp());
+
+        expect(result.current).toEqual([mail, true]);
     });
 });

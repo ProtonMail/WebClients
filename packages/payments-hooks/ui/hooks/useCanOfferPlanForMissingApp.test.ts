@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalog, useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
@@ -27,6 +27,7 @@ vi.mock('@proton/account/subscription/hooks', () => ({
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
     useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
 }));
 
 vi.mock('@proton/account/user/hooks', () => ({
@@ -46,6 +47,10 @@ const mockAccount = ({ isFree, subscriptions }: { isFree: boolean; subscriptions
 describe('useCanOfferPlanForMissingApp', () => {
     beforeEach(() => {
         vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
+        vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
+            entitlementCatalog: multiSubscriptionTestCatalog,
+            isLoading: false,
+        });
         mockUseFlag().mockImplementation((name) => name === 'LumoMultiSubscriptions');
     });
 

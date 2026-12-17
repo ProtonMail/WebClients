@@ -1,3 +1,4 @@
+import { entitlementCatalogThunk } from '../entitlementCatalog';
 import { serverEvent } from '../eventLoop';
 import { entitlementsThunk } from './index';
 import { entitlementsListener } from './listenerV5';
@@ -36,7 +37,31 @@ describe('entitlementsListener', () => {
         expect(urlsCalled(CATALOG_URL)).toHaveLength(0);
     });
 
-    it('refetches entitlements and the catalog on an organization entitlement event', async () => {
+    it('refetches entitlements and the loaded catalog on an organization entitlement event', async () => {
+        const { store, urlsCalled } = setup();
+        await store.dispatch(entitlementsThunk());
+        await store.dispatch(entitlementCatalogThunk());
+
+        store.dispatch(serverEvent(anEntitlementEvent as any));
+        await flushAsyncWork();
+
+        expect(urlsCalled(ENTITLEMENTS_URL)).toHaveLength(2);
+        expect(urlsCalled(CATALOG_URL)).toHaveLength(2);
+    });
+
+    it('refetches entitlements and the loaded catalog on a member entitlement event', async () => {
+        const { store, urlsCalled } = setup();
+        await store.dispatch(entitlementsThunk());
+        await store.dispatch(entitlementCatalogThunk());
+
+        store.dispatch(serverEvent({ MemberEntitlements: [] } as any));
+        await flushAsyncWork();
+
+        expect(urlsCalled(ENTITLEMENTS_URL)).toHaveLength(2);
+        expect(urlsCalled(CATALOG_URL)).toHaveLength(2);
+    });
+
+    it('does not load a catalog that was never loaded on an entitlement event', async () => {
         const { store, urlsCalled } = setup();
         await store.dispatch(entitlementsThunk());
 
@@ -44,17 +69,6 @@ describe('entitlementsListener', () => {
         await flushAsyncWork();
 
         expect(urlsCalled(ENTITLEMENTS_URL)).toHaveLength(2);
-        expect(urlsCalled(CATALOG_URL)).toHaveLength(1);
-    });
-
-    it('refetches entitlements and the catalog on a member entitlement event', async () => {
-        const { store, urlsCalled } = setup();
-        await store.dispatch(entitlementsThunk());
-
-        store.dispatch(serverEvent({ MemberEntitlements: [] } as any));
-        await flushAsyncWork();
-
-        expect(urlsCalled(ENTITLEMENTS_URL)).toHaveLength(2);
-        expect(urlsCalled(CATALOG_URL)).toHaveLength(1);
+        expect(urlsCalled(CATALOG_URL)).toHaveLength(0);
     });
 });

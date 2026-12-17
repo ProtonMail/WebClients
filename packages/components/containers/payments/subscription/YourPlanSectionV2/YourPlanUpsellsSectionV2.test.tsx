@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalog, useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -32,6 +32,7 @@ vi.mock('../subscriptionModalContext', () => ({
 vi.mock('@proton/account/entitlementCatalog/hooks', async () => ({
     ...(await vi.importActual('@proton/account/entitlementCatalog/hooks')),
     useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
 }));
 
 vi.mock('@proton/payments-hooks/ui/context/paymentsContext', () => ({
@@ -90,6 +91,10 @@ describe('YourPlanUpsellsSectionV2 group plan banners', () => {
         vi.clearAllMocks();
         vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONACCOUNT } as ReturnType<typeof useConfig>);
         vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
+        vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
+            entitlementCatalog: multiSubscriptionTestCatalog,
+            isLoading: false,
+        });
         vi.mocked(useVariant).mockReturnValue({ name: 'disabled', enabled: false } as ReturnType<typeof useVariant>);
         mockUseFlag().mockImplementation((name) => name === 'LumoMultiSubscriptions');
     });

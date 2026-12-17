@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react';
 import { createMemoryHistory } from 'history';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import {
     addressBuilder,
     generateHolidaysCalendars,
@@ -89,7 +89,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
     useAllSubscriptions: vi.fn(),
 }));
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/calendar/holidaysDirectory/hooks', () => ({
@@ -145,7 +145,10 @@ const renderComponent = ({
 describe('My calendars section', () => {
     beforeEach(() => {
         vi.mocked(useAllSubscriptions).mockReturnValue([[], false]);
-        vi.mocked(useEntitlementCatalog).mockReturnValue([undefined, false]);
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: undefined,
+            isLoading: false,
+        });
     });
 
     const createCalendarText = `Create calendar`;
@@ -199,13 +202,13 @@ describe('My calendars section', () => {
         });
 
         it('links both limit reached messages to an upgrade from the first subscription when none covers Calendar', () => {
-            vi.mocked(useEntitlementCatalog).mockReturnValue([
-                buildEntitlementCatalog({
+            vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+                entitlementCatalog: buildEntitlementCatalog({
                     [PLANS.PASS]: [EntitlementName.FlagsPass],
                     [PLANS.VPN2024]: [EntitlementName.FlagsVpn],
                 }),
-                false,
-            ]);
+                isLoading: false,
+            });
             vi.mocked(useAllSubscriptions).mockReturnValue([
                 [buildSubscription(PLANS.PASS), buildSubscription(PLANS.VPN2024)],
                 false,

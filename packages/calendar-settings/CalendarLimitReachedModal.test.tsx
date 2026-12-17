@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { mockUseConfig } from '@proton/app-context/testing/mockUseConfig';
 import { mockUseAuthentication } from '@proton/components/testing/mockUseAuthentication';
 import { mockUseLocation } from '@proton/components/testing/mockUseLocation';
@@ -20,7 +20,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
 }));
 
 const catalog = buildEntitlementCatalog({
@@ -35,7 +35,10 @@ describe('CalendarLimitReachedModal', () => {
         mockUseConfig();
         mockUseAuthentication({ mode: '' } as any);
         vi.mocked(useAllSubscriptions).mockReturnValue([[], false]);
-        vi.mocked(useEntitlementCatalog).mockReturnValue([catalog, false]);
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: catalog,
+            isLoading: false,
+        });
     });
 
     describe('when user is free', () => {

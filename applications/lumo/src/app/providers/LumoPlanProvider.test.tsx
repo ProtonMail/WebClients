@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { renderHook } from '@testing-library/react';
 
+import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -18,14 +19,13 @@ import type { User } from '@proton/shared/lib/interfaces/User';
 import { formatUser } from '@proton/shared/lib/user/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { useLumoEntitlementCatalog } from '../features/plan/useLumoEntitlementCatalog';
 import { LumoPlanProvider, useLumoPlan } from './LumoPlanProvider';
 
 vi.mock('@proton/account/organization/hooks', () => ({ useOrganization: vi.fn() }));
 vi.mock('@proton/account/subscription/hooks', () => ({ useSubscription: vi.fn() }));
 vi.mock('@proton/account/user/hooks', () => ({ useUser: vi.fn() }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
-vi.mock('../features/plan/useLumoEntitlementCatalog', () => ({ useLumoEntitlementCatalog: vi.fn() }));
+vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalogWhen: vi.fn() }));
 vi.mock('./IsGuestProvider', () => ({ useIsGuest: () => false }));
 vi.mock('../util/userAgent', () => ({ isNativeMobileApp: () => false }));
 
@@ -62,7 +62,7 @@ const renderPlan = ({
     vi.mocked(useFlag).mockImplementation((flag) => {
         return flag === 'LumoPlans2026' || (flag === 'LumoMultiSubscriptions' && multiSubscriptions);
     });
-    vi.mocked(useLumoEntitlementCatalog).mockReturnValue(catalog);
+    vi.mocked(useEntitlementCatalogWhen).mockReturnValue(catalog);
 
     const wrapper = ({ children }: { children: ReactNode }) => {
         return <LumoPlanProvider>{children}</LumoPlanProvider>;
@@ -114,10 +114,10 @@ describe('LumoPlanProvider with LumoMultiSubscriptions on', () => {
 
     it('loads the catalog only for subscribers', () => {
         renderPlan({ subscriptions: [] });
-        expect(useLumoEntitlementCatalog).toHaveBeenLastCalledWith(false);
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(false);
 
         renderPlan({ subscriptions: [webMailPlus] });
-        expect(useLumoEntitlementCatalog).toHaveBeenLastCalledWith(true);
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(true);
     });
 
     it('keeps the single-subscription rules when the catalog fails to load', () => {
@@ -137,7 +137,7 @@ describe('LumoPlanProvider with LumoMultiSubscriptions off', () => {
 
         expect(plan.buyableLumoPlans).toEqual([]);
         expect(plan.offer).toEqual({ kind: 'checkout', plan: PLANS.LUMO });
-        expect(useLumoEntitlementCatalog).toHaveBeenLastCalledWith(false);
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(false);
     });
 
     it('offers nothing to a Lumo subscriber next to Mail Plus', () => {

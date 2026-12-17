@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalog, useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { type Entitlement, EntitlementScope, EntitlementType } from '@proton/payments/core/entitlements/interface';
@@ -33,6 +33,7 @@ vi.mock('../../../../../hooks/useLoad');
 vi.mock('@proton/account/entitlementCatalog/hooks', async () => ({
     ...(await vi.importActual('@proton/account/entitlementCatalog/hooks')),
     useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
 }));
 
 const paidAdmin: Partial<UserModel> = { isFree: false, isPaid: true, canPay: true, Subscribed: 1 };
@@ -88,6 +89,10 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
+    vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
+        entitlementCatalog: multiSubscriptionTestCatalog,
+        isLoading: false,
+    });
     mockUseFlag().mockImplementation((name) => name === 'LumoMultiSubscriptions');
 });
 

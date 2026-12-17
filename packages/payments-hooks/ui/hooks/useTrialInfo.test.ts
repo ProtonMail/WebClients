@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -28,7 +28,7 @@ describe('useTrialInfo', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
-        (useEntitlementCatalog as Mock).mockReturnValue([entitlementCatalog, false]);
+        (useEntitlementCatalogForSubscriptions as Mock).mockReturnValue({ entitlementCatalog, isLoading: false });
     });
 
     it('returns {} while the subscriptions are loading', () => {

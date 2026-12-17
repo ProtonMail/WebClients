@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -26,7 +27,6 @@ import {
     getPlanLimit,
     isIncludedFeature,
 } from '../../features/plan/lumoLimitUpsell';
-import { useLumoEntitlementCatalog } from '../../features/plan/useLumoEntitlementCatalog';
 import { useLumoLimits } from '../../features/plan/useLumoLimits';
 import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { openLumoUpsellModal } from '../../upsells/providers/LumoUpsellModalProvider';
@@ -94,7 +94,7 @@ export const LumoLimitUpsellModal = ({ feature, plan, ...modalProps }: Props) =>
     const { lumoTier } = useLumoPlan();
     const { limits } = useLumoLimits();
     const isIncluded = isIncludedFeature(feature);
-    const { entitlementCatalog, isLoading: isCatalogLoading } = useLumoEntitlementCatalog(!isIncluded);
+    const { entitlementCatalog, isLoading: isCatalogLoading } = useEntitlementCatalogWhen(!isIncluded);
     useNativeComposerVisibilityApi({ hideComposer: Boolean(modalProps.open) });
 
     const move = getLimitUpsellMove(lumoTier, plan);

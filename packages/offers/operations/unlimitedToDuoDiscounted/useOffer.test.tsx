@@ -24,7 +24,9 @@ vi.mock('@proton/account/user/hooks');
 const mockUseUser = useUser as Mock;
 
 vi.mock('@proton/account/subscription/hooks');
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalog: () => [undefined] }));
+vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
+    useEntitlementCatalogWhen: () => ({ entitlementCatalog: undefined, isLoading: false }),
+}));
 const mockUseSubscription = useSubscription as Mock;
 
 vi.mock('@proton/payments-hooks/client-extensions/useAutomaticCurrency', () => ({

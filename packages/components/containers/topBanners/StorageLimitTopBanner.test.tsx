@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
@@ -46,7 +46,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/app-context/useConfig');
@@ -370,10 +370,10 @@ describe('StorageLimitTopBanner', () => {
                     '@proton/payments-hooks/ui/hooks/useSubscriptionForApp'
                 );
                 mockedSub.mockImplementation(actual.useSubscriptionForApp);
-                vi.mocked(useEntitlementCatalog).mockReturnValue([
-                    buildEntitlementCatalog(prodCatalogGrantsForTesting),
-                    false,
-                ]);
+                vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+                    entitlementCatalog: buildEntitlementCatalog(prodCatalogGrantsForTesting),
+                    isLoading: false,
+                });
             });
 
             it('preselects the plan of the only subscription', () => {

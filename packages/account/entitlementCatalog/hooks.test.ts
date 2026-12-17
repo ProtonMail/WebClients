@@ -1,9 +1,16 @@
 // @vitest-environment happy-dom
-import { renderHook } from '@testing-library/react';
+import { type ReactNode, createElement } from 'react';
+import { Provider } from 'react-redux';
+
+import { renderHook, waitFor } from '@testing-library/react';
 
 import { PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
-import { EntitlementScope, EntitlementType } from '@proton/payments/core/entitlements/interface';
+import {
+    type EntitlementCatalog,
+    EntitlementScope,
+    EntitlementType,
+} from '@proton/payments/core/entitlements/interface';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { makeEntitlements } from '@proton/payments/testing/makeEntitlements';
@@ -12,6 +19,9 @@ import {
     prodCatalogGrantsForTesting,
     toOrganizationEntitlement,
 } from '@proton/payments/testing/prodCatalogGrantsForTesting';
+import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
+import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
+import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { USER_ROLES } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import { buildUser } from '@proton/shared/testing/buildUser';
@@ -19,10 +29,12 @@ import { buildUser } from '@proton/shared/testing/buildUser';
 import { useAllSubscriptions } from '../allSubscriptions/hooks';
 import { useAllEntitlements } from '../entitlements/hooks';
 import { useOrganization } from '../organization/hooks';
+import { getModelState } from '../testing/getModelState';
 import { useUser } from '../user/hooks';
-import { useEntitlementChecksForOrgAndUser } from './hooks';
+import { useEntitlementCatalogForSubscriptions, useEntitlementChecksForOrgAndUser } from './hooks';
+import { entitlementCatalogReducer } from './index';
 
-const mockUseEntitlementCatalog = vi.fn();
+const CATALOG_URL = 'payments/v6/plans/entitlements';
 const mockUseAllEntitlements = vi.mocked(useAllEntitlements);
 const mockUseAllSubscriptions = vi.mocked(useAllSubscriptions);
 const mockUseUser = vi.mocked(useUser);
@@ -48,15 +60,30 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
     useGetAllSubscriptions: vi.fn(),
 }));
 
-vi.mock('@proton/redux-utilities/hooks', () => ({
-    createHooks: () => ({
-        useValue: (...args: any[]) => mockUseEntitlementCatalog(...args),
-        useGet: vi.fn(),
-    }),
-}));
+const serverCatalog = buildEntitlementCatalog(prodCatalogGrantsForTesting);
+const api = vi.fn(({ url }: { url: string }) =>
+    url === CATALOG_URL ? Promise.resolve(serverCatalog) : Promise.reject(new Error(`unexpected url ${url}`))
+);
+const catalogRequests = () => api.mock.calls.filter(([request]) => request.url === CATALOG_URL);
+
+let catalogInStore: EntitlementCatalog | undefined;
+
+const renderWithStore = <Result>(hook: () => Result) => {
+    const { store } = getTestStore({
+        reducer: { ...entitlementCatalogReducer },
+        preloadedState: catalogInStore ? { entitlementCatalog: getModelState(catalogInStore) } : undefined,
+        extraThunkArguments: { api } as unknown as ProtonThunkArguments,
+    });
+    const wrapper = ({ children }: { children: ReactNode }) =>
+        createElement(Provider, { context: ProtonStoreContext, store, children });
+    return renderHook(hook, { wrapper });
+};
+
+const renderChecks = () => renderWithStore(useEntitlementChecksForOrgAndUser);
 
 beforeEach(() => {
-    mockUseEntitlementCatalog.mockReturnValue([undefined as any, false]);
+    api.mockClear();
+    catalogInStore = undefined;
     mockUseAllSubscriptions.mockReturnValue([undefined, false]);
     mockUseUser.mockReturnValue([buildUser(), false]);
     mockUseOrganization.mockReturnValue([undefined, false]);
@@ -66,7 +93,7 @@ describe('useEntitlements', () => {
     it('returns loading=true and resolver with quantity 0 when entitlements are loading', () => {
         mockUseAllEntitlements.mockReturnValue([undefined, true]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[1]).toBe(true);
         expect(result.current[0].resolveForMember(EntitlementName.Business)).toEqual({
@@ -87,7 +114,7 @@ describe('useEntitlements', () => {
         ]);
         mockUseAllEntitlements.mockReturnValue([entitlements, false]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[0].resolveForMember(EntitlementName.Business)).toEqual({
             name: EntitlementName.Business,
@@ -119,7 +146,7 @@ describe('useEntitlements', () => {
         );
         mockUseAllEntitlements.mockReturnValue([entitlements, false]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[0].resolveForMember(EntitlementName.MaxSpace)).toEqual({
             name: EntitlementName.MaxSpace,
@@ -150,7 +177,7 @@ describe('useEntitlements', () => {
         );
         mockUseAllEntitlements.mockReturnValue([entitlements, false]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[0].resolveTotal(EntitlementName.MaxSpace)).toEqual({
             name: EntitlementName.MaxSpace,
@@ -170,7 +197,7 @@ describe('useEntitlements', () => {
         ]);
         mockUseAllEntitlements.mockReturnValue([entitlements, false]);
 
-        const { result, rerender } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result, rerender } = renderChecks();
         const firstResolver = result.current[0];
 
         rerender();
@@ -189,7 +216,7 @@ describe('useEntitlements', () => {
         ]);
         mockUseAllEntitlements.mockReturnValue([entitlements1, false]);
 
-        const { result, rerender } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result, rerender } = renderChecks();
         const firstResolver = result.current[0];
 
         const entitlements2 = makeEntitlements([
@@ -218,7 +245,7 @@ describe('useEntitlements', () => {
         ]);
         mockUseAllEntitlements.mockReturnValue([entitlements, false]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[0].quantityForMember(EntitlementName.Business)).toBe(1);
         expect(result.current[0].quantityTotal(EntitlementName.Business)).toBe(1);
@@ -228,7 +255,7 @@ describe('useEntitlements', () => {
         mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
         mockUseAllSubscriptions.mockReturnValue([undefined, true]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[1]).toBe(true);
     });
@@ -238,14 +265,14 @@ describe('useEntitlements', () => {
             [PLANS.MAIL]: [EntitlementName.FlagsInbox],
             [PLANS.VPN_BUSINESS]: [EntitlementName.Business, EntitlementName.FlagsVpn],
         });
-        mockUseEntitlementCatalog.mockReturnValue([catalog, false]);
+        catalogInStore = catalog;
         mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
         mockUseAllSubscriptions.mockReturnValue([
             [buildSubscription(PLANS.MAIL), buildSubscription(PLANS.VPN_BUSINESS)],
             false,
         ]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[0].isVpnB2B).toBe(true);
         expect(result.current[0].isPassB2B).toBe(false);
@@ -255,14 +282,13 @@ describe('useEntitlements', () => {
         mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
         mockUseOrganization.mockReturnValue([undefined, true]);
 
-        const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+        const { result } = renderChecks();
 
         expect(result.current[1]).toBe(true);
     });
 
     describe('users who cannot read the subscriptions of their organization', () => {
         const mockOrganizationWithPlan = (plan: CataloguedPlan, organization: Partial<OrganizationExtended>) => {
-            mockUseEntitlementCatalog.mockReturnValue([buildEntitlementCatalog(prodCatalogGrantsForTesting), false]);
             mockUseAllEntitlements.mockReturnValue([
                 makeEntitlements(prodCatalogGrantsForTesting[plan].map(toOrganizationEntitlement)),
                 false,
@@ -281,10 +307,12 @@ describe('useEntitlements', () => {
                 mockOrganizationWithPlan(PLANS.PASS_BUSINESS, { IsSubsidiary });
                 mockUseUser.mockReturnValue([buildUser({ Role: role }), false]);
 
-                const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+                const { result } = renderChecks();
 
                 expect(result.current[0].isPassB2B).toBe(true);
                 expect(result.current[0].isVpnB2B).toBe(false);
+                expect(result.current[1]).toBe(false);
+                expect(catalogRequests()).toHaveLength(0);
             }
         );
 
@@ -292,10 +320,88 @@ describe('useEntitlements', () => {
             mockOrganizationWithPlan(PLANS.PASS_BUSINESS, { IsSubsidiary: false });
             mockUseUser.mockReturnValue([buildUser({ Role: USER_ROLES.ADMIN_ROLE }), false]);
 
-            const { result } = renderHook(() => useEntitlementChecksForOrgAndUser());
+            const { result } = renderChecks();
 
             expect(result.current[0].isPassB2B).toBe(false);
             expect(result.current[0].isB2B).toBe(true);
         });
+    });
+
+    describe('loading the catalog', () => {
+        it('does not load it for a free user and answers without it', () => {
+            mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
+            mockUseAllSubscriptions.mockReturnValue([[], false]);
+
+            const { result } = renderChecks();
+
+            expect(result.current[1]).toBe(false);
+            expect(result.current[0].isB2B).toBe(false);
+            expect(result.current[0].hasLumo).toBe(false);
+            expect(catalogRequests()).toHaveLength(0);
+        });
+
+        it('does not load it while the subscriptions are loading', () => {
+            mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
+            mockUseAllSubscriptions.mockReturnValue([undefined, true]);
+
+            renderChecks();
+
+            expect(catalogRequests()).toHaveLength(0);
+        });
+
+        it('loads it once for a user with a subscription and stays loading until it arrives', async () => {
+            mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
+            mockUseAllSubscriptions.mockReturnValue([[buildSubscription(PLANS.VPN_BUSINESS)], false]);
+
+            const { result } = renderChecks();
+
+            expect(result.current[1]).toBe(true);
+            expect(result.current[0].isVpnB2B).toBe(false);
+
+            await waitFor(() => expect(result.current[1]).toBe(false));
+
+            expect(result.current[0].isVpnB2B).toBe(true);
+            expect(catalogRequests()).toHaveLength(1);
+        });
+
+        it('answers with a catalog another screen loaded even when it does not need one', () => {
+            catalogInStore = serverCatalog;
+            mockUseAllEntitlements.mockReturnValue([makeEntitlements(), false]);
+            mockUseAllSubscriptions.mockReturnValue([[], false]);
+
+            const { result } = renderChecks();
+
+            expect(result.current[0].withSelection(PLANS.VPN_BUSINESS).isVpnB2B).toBe(true);
+            expect(catalogRequests()).toHaveLength(0);
+        });
+    });
+});
+describe('useEntitlementCatalogForSubscriptions', () => {
+    it('does not load the catalog for an account without subscriptions', () => {
+        mockUseAllSubscriptions.mockReturnValue([[], false]);
+
+        const { result } = renderWithStore(useEntitlementCatalogForSubscriptions);
+
+        expect(result.current).toEqual({ entitlementCatalog: undefined, isLoading: false });
+        expect(catalogRequests()).toHaveLength(0);
+    });
+
+    it('reports loading without loading the catalog while the subscriptions load', () => {
+        mockUseAllSubscriptions.mockReturnValue([undefined, true]);
+
+        const { result } = renderWithStore(useEntitlementCatalogForSubscriptions);
+
+        expect(result.current).toEqual({ entitlementCatalog: undefined, isLoading: true });
+        expect(catalogRequests()).toHaveLength(0);
+    });
+
+    it('loads the catalog once for an account with subscriptions', async () => {
+        mockUseAllSubscriptions.mockReturnValue([[buildSubscription(PLANS.MAIL)], false]);
+
+        const { result } = renderWithStore(useEntitlementCatalogForSubscriptions);
+
+        expect(result.current.isLoading).toBe(true);
+        await waitFor(() => expect(result.current).toEqual({ entitlementCatalog: serverCatalog, isLoading: false }));
+        expect(catalogRequests()).toHaveLength(1);
     });
 });
