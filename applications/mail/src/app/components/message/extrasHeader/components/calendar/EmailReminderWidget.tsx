@@ -266,7 +266,8 @@ const EmailReminderWidget = ({ message, errors }: EmailReminderWidgetProps) => {
                                 action={
                                     <ButtonLike as={AppLink} toApp={APPS.PROTONCALENDAR} to="/">
                                         <div className="flex items-center">
-                                            <span className="mr-3">{c('Action').t`Open ${CALENDAR_APP_NAME}`}</span>
+                                            <span className="mr-3">{c('Action: calendar widget')
+                                                .t`Open ${CALENDAR_APP_NAME}`}</span>
                                             <IcArrowWithinSquare />
                                         </div>
                                     </ButtonLike>

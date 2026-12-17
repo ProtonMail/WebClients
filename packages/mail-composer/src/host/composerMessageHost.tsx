@@ -70,6 +70,7 @@ export interface ComposerMessageHost {
      */
     useUpdateDefaultFont: () => (font: { fontFaceId?: string; fontSize?: number }, onSuccess?: () => void) => void;
     useContactGroups: () => [ContactGroup[] | undefined, boolean];
+    useDriveFilePicker: () => { openDriveFilePicker?: () => void };
     EncryptionStatusIcon: ComponentType<EncryptionStatusIconProps>;
     AttachmentList: ComponentType<AttachmentListProps>;
 }

@@ -11,7 +11,7 @@ interface DriveStarterProps {
 }
 
 /**
- * The only part of Mail that imports Drive's code, so it's only ever loaded lazily.
+ * Imports Drive's code, so like the file picker (`MailDriveFilePicker`) it's only ever loaded lazily.
  * Starts the Drive client once per page and hands it to `onReady`.
  */
 const DriveStarter = ({ onReady }: DriveStarterProps) => {

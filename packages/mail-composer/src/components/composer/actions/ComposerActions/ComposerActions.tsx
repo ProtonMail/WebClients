@@ -8,6 +8,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import { inertProps } from '@proton/atoms/helpers/inertProps';
+import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ComposerAssistantUpsellModal from '@proton/components/components/upsell/modals/ComposerAssistantUpsellModal';
 import { getWritingAssistantTitle } from '@proton/components/helpers/assistant';
@@ -26,6 +27,7 @@ import { useAssistant } from '@proton/llm/lib/hooks/useAssistant';
 import { getAttachmentCounts } from '@proton/mail-message/helpers/message/messages';
 import { updateExpires } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
+import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 import { clearBit } from '@proton/shared/lib/helpers/bitset';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import { AI_ASSISTANT_ACCESS } from '@proton/shared/lib/interfaces/UserSettings';
@@ -35,6 +37,7 @@ import lumoIcon from '@proton/styles/assets/img/lumo/lumo-cat-icon.svg';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
+import { useComposerMessageHost } from '../../../../host/composerMessageHost';
 import { useComposerDispatch } from '../../../../store/hooks';
 import { useComposerAssistantProvider } from '../../../assistant/provider/ComposerAssistantProvider';
 import ComposerAssistantSpotlight from '../../../assistant/spotlights/ComposerAssistantSpotlight';
@@ -121,6 +124,9 @@ const ComposerActions = ({
     const scheduleSendSpotlight = useScheduleSendSpotlight(!opening);
     const { sendShowAssistantReport } = useAssistantTelemetry();
     const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
+    const { useDriveFilePicker } = useComposerMessageHost();
+    const { openDriveFilePicker } = useDriveFilePicker();
+    const titleAttachFromDrive = c('Action').t`Attach from ${DRIVE_APP_NAME}`;
 
     const { pureAttachmentsCount, attachmentsCount } = message.data?.Attachments
         ? getAttachmentCounts(message.data?.Attachments, message.messageImages)
@@ -284,6 +290,30 @@ const ComposerActions = ({
                                 data-testid="composer:attachment-button"
                             />
                         </Tooltip>
+                        {openDriveFilePicker && (
+                            <Tooltip title={titleAttachFromDrive}>
+                                <Button
+                                    icon
+                                    disabled={disabled}
+                                    onClick={openDriveFilePicker}
+                                    shape="ghost"
+                                    size="small"
+                                    aria-label={titleAttachFromDrive}
+                                    data-testid="composer:drive-attachment-button"
+                                    className="flex items-center justify-center"
+                                >
+                                    {/* 24px as the glyph has built-in padding; the small button's padding keeps it its neighbours' size */}
+                                    <DriveLogo
+                                        variant="glyph-only"
+                                        size={6}
+                                        hasTitle={false}
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        className="shrink-0 max-w-none"
+                                    />
+                                </Button>
+                            </Tooltip>
+                        )}
                         {showAssistantButton && (
                             <>
                                 <Vr className="border-weak" aria-hidden="true" />
