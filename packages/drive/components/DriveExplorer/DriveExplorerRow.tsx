@@ -130,6 +130,8 @@ export const DriveExplorerRow = ({
     const isDraggable = !!dragMoveControls && !isMultiSelectionDisabled && conditions.isDraggable(itemId);
     const { dragging, DragMoveContent } = dragMove;
 
+    const hasCheckbox = (conditions.hasCheckbox ?? conditions.isSelectable)(itemId);
+
     return (
         <>
             {isDraggable && dragMoveControls && (
@@ -173,11 +175,12 @@ export const DriveExplorerRow = ({
                 />
                 {showCheckboxColumn ? (
                     <TableCell
-                        className="m-0 flex items-center relative z-up w-custom"
+                        // Above the row's click target only with a checkbox: empty, clicks go through to the row.
+                        className={clsx('m-0 flex items-center w-custom', hasCheckbox && 'relative z-up')}
                         style={{ '--w-custom': '2.75rem' }}
                         data-testid="checkbox"
                     >
-                        {(conditions.hasCheckbox ?? conditions.isSelectable)(itemId) && (
+                        {hasCheckbox && (
                             <CheckboxCell className="ml-2" uid={itemId} selectionMethods={selection.selectionMethods} />
                         )}
                     </TableCell>
