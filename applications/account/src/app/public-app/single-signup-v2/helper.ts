@@ -313,7 +313,6 @@ export const isUnavailableNextToSubscriptions = (
 const getUpsell = ({
     audience,
     currentPlan,
-    subscription,
     plansMap,
     options,
     planParameters,
@@ -324,7 +323,6 @@ const getUpsell = ({
     audience: Audience;
     currentPlan?: SubscriptionPlan | undefined;
     upsellPlanCard?: PlanCard;
-    subscription?: Subscription;
     plansMap: PlansMap;
     options: Options;
     planParameters: PlanParameters;
@@ -368,7 +366,10 @@ const getUpsell = ({
             }
             return noUpsell;
         } else {
-            if (hasSelectedPlan(planParameters.plan, [PLANS.PASS_LIFETIME]) && canBuyPassLifetime(user, subscription)) {
+            if (
+                hasSelectedPlan(planParameters.plan, [PLANS.PASS_LIFETIME]) &&
+                canBuyPassLifetime(user, multiSubscriptionContext.subscriptions)
+            ) {
                 return getUpsellData();
             }
 
@@ -714,7 +715,6 @@ export const getUserInfo = async ({
     let upsell = getUpsell({
         audience,
         currentPlan,
-        subscription: changedSubscription,
         upsellPlanCard,
         plansMap,
         options,
