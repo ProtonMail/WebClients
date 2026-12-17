@@ -36,13 +36,26 @@ describe('createClientHandler', () => {
   })
 })
 
+/** A telemetry whose counters log what they count, in order: `comment`, `reply`, `created insert`, `resolved accepted` */
+function fakeTelemetry() {
+  const counted: string[] = []
+  const telemetry = {
+    editor: vi.fn(),
+    suggestions: vi.fn(),
+    suggestionCreated: vi.fn((type: string | undefined) => counted.push(`created ${type}`)),
+    suggestionResolved: vi.fn((resolution: string) => counted.push(`resolved ${resolution}`)),
+    commentAdded: vi.fn((type: string) => counted.push(type)),
+  }
+  return { telemetry, counted }
+}
+
 describe('createClientHandler telemetry', () => {
   function withTelemetry() {
     const fake = createFakeSession()
-    const telemetry = { editor: vi.fn(), suggestions: vi.fn() }
+    const { telemetry, counted } = fakeTelemetry()
     const handler = createClientHandler(dependencies({ comments: fake.session.comments, telemetry }))
     const suggestionEvents = () => telemetry.suggestions.mock.calls.map(([event]) => event)
-    return { fake, telemetry, handler, suggestionEvents }
+    return { fake, telemetry, handler, suggestionEvents, counted }
   }
 
   test("the editor's telemetry is sent as it reports it", async () => {
@@ -124,6 +137,75 @@ describe('createClientHandler telemetry', () => {
 
     resolve(fakeThread({ id: 'suggestion-1', markId: 's-1', type: 'suggestion' }))
     await vi.waitFor(() => expect(suggestionEvents()).toEqual([TelemetryDocsEvents.suggestion_created]))
+  })
+})
+
+describe('createClientHandler counters, as /doc counts them', () => {
+  function withCounters() {
+    const fake = createFakeSession()
+    const { telemetry, counted } = fakeTelemetry()
+    const handler = createClientHandler(dependencies({ comments: fake.session.comments, telemetry }))
+    return { fake, handler, counted }
+  }
+
+  test('a comment thread counts as a comment, and a reply as a reply, on a comment or a suggestion', async () => {
+    const { fake, handler, counted } = withCounters()
+    fake.setComments({ threads: [fakeThread(), fakeThread({ id: 'suggestion-1', type: 'suggestion' })] })
+
+    await handler.createCommentThread('A comment', 'mark-1', true)
+    await handler.createComment('On the comment', 'thread-1')
+    await handler.createComment('On the suggestion', 'suggestion-1')
+
+    expect(counted).toEqual(['comment', 'reply', 'reply'])
+  })
+
+  test("a suggestion counts by the editor's type, and its thread as a comment", async () => {
+    const { handler, counted } = withCounters()
+
+    await handler.createSuggestionThread('s-1', 'Summary', 'insert-table')
+
+    expect(counted).toEqual(['created insert-table', 'comment'])
+  })
+
+  test('an accept with a summary counts the summary as a reply, then accepted; a reject without one, only rejected', async () => {
+    const { handler, counted } = withCounters()
+
+    await handler.acceptSuggestion('thread-1', 'Summary')
+    await handler.rejectSuggestion('thread-1')
+
+    expect(counted).toEqual(['reply', 'resolved accepted', 'resolved rejected'])
+  })
+
+  test('what the Docs API refuses, and a reopen, count nothing', async () => {
+    const { fake, handler, counted } = withCounters()
+    fake.mocks.comments.createThread.mockRejectedValueOnce(new DocsApiError('createThread', 500))
+    fake.mocks.comments.createSuggestionThread.mockRejectedValueOnce(new DocsApiError('createThread', 500))
+    fake.mocks.comments.acceptSuggestion.mockRejectedValueOnce(new DocsApiError('acceptSuggestion', 500))
+
+    await handler.createCommentThread('A comment', 'mark-1', true)
+    await handler.createSuggestionThread('s-1', 'Summary', 'insert')
+    await handler.acceptSuggestion('thread-1', 'Summary')
+    await handler.reopenSuggestion('thread-1')
+
+    expect(counted).toEqual([])
+  })
+
+  test('a comment made while waiting for the connection counts once the Docs API takes it', async () => {
+    const { fake, handler, counted } = withCounters()
+    const { promise, resolve } = Promise.withResolvers<ReturnType<typeof fakeThread>>()
+    fake.mocks.comments.createThread.mockImplementationOnce(() => {
+      fake.setComments({
+        threads: [fakeThread({ id: 'placeholder', markId: 'mark-1', isPlaceholder: true })],
+        waitingChanges: 1,
+      })
+      return promise
+    })
+
+    expect(await handler.createCommentThread('A comment', 'mark-1', true)).toMatchObject({ isPlaceholder: true })
+    expect(counted).toEqual([])
+
+    resolve(fakeThread({ id: 'thread-2', markId: 'mark-1' }))
+    await vi.waitFor(() => expect(counted).toEqual(['comment']))
   })
 })
 
@@ -323,7 +405,7 @@ function dependencies(overrides: Partial<ClientHandlerDependencies>): ClientHand
     fetchExternalImageAsBase64: async () => undefined,
     comments: undefined,
     onCommentChangeFailed: vi.fn(),
-    telemetry: { editor: vi.fn(), suggestions: vi.fn() },
+    telemetry: fakeTelemetry().telemetry,
     logger: {
       info: vi.fn(),
       warn: vi.fn(),

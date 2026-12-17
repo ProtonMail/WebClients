@@ -98,6 +98,7 @@ export class CommentController implements CommentControllerInterface, InternalEv
     if ([CommentsMessageType.AddThread, CommentsMessageType.AddComment].includes(type)) {
       metrics.docs_comments_total.increment({
         type: CommentsMessageType.AddThread === type ? 'comment' : 'reply',
+        engine: 'v0',
       })
     }
   }

@@ -16,7 +16,7 @@ import type { HttpsProtonMeDocsAbortedSquashesTotalV1SchemaJson } from './types/
 import type { HttpsProtonMeDocsAlertModalTotalV1SchemaJson } from './types/docs_alert_modal_total_v1.schema';
 import type { HttpsProtonMeDocsCommentsDownloadErrorTotalV1SchemaJson } from './types/docs_comments_download_error_total_v1.schema';
 import type { HttpsProtonMeDocsCommentsErrorTotalV1SchemaJson } from './types/docs_comments_error_total_v1.schema';
-import type { HttpsProtonMeDocsCommentsTotalV1SchemaJson } from './types/docs_comments_total_v1.schema';
+import type { HttpsProtonMeDocsCommentsTotalV2SchemaJson } from './types/docs_comments_total_v2.schema';
 import type { HttpsProtonMeDocsCommitIdOutOfSyncTotalV1SchemaJson } from './types/docs_commit_id_out_of_sync_total_v1.schema';
 import type { HttpsProtonMeDocsCommitSignatureErrorTotalV1SchemaJson } from './types/docs_commit_signature_error_total_v1.schema';
 import type { HttpsProtonMeDocsConnectionReadyTotalV2SchemaJson } from './types/docs_connection_ready_total_v2.schema';
@@ -45,8 +45,8 @@ import type { HttpsProtonMeDocsRealtimeSdkUnreadableUpdatesTotalV1SchemaJson } f
 import type { HttpsProtonMeDocsSheetsYjsDriftDetectedTotalV2SchemaJson } from './types/docs_sheets_yjs_drift_detected_total_v2.schema';
 import type { HttpsProtonMeDocsSquashesLatencyHistogramV1SchemaJson } from './types/docs_squashes_latency_histogram_v1.schema';
 import type { HttpsProtonMeDocsSquashesTotalV1SchemaJson } from './types/docs_squashes_total_v1.schema';
-import type { HttpsProtonMeDocsSuggestionsCreatedTotalV1SchemaJson } from './types/docs_suggestions_created_total_v1.schema';
-import type { HttpsProtonMeDocsSuggestionsResolvedTotalV1SchemaJson } from './types/docs_suggestions_resolved_total_v1.schema';
+import type { HttpsProtonMeDocsSuggestionsCreatedTotalV2SchemaJson } from './types/docs_suggestions_created_total_v2.schema';
+import type { HttpsProtonMeDocsSuggestionsResolvedTotalV2SchemaJson } from './types/docs_suggestions_resolved_total_v2.schema';
 import type { HttpsProtonMeDocsTimeLoadDocumentHistogramV2SchemaJson } from './types/docs_time_load_document_histogram_v2.schema';
 import type { HttpsProtonMeDocsUsersSuccessRateTotalV2SchemaJson } from './types/docs_users_success_rate_total_v2.schema';
 import type { HttpsProtonMeDriveCryptoSpeedHistogramV1SchemaJson } from './types/drive_crypto_speed_histogram_v1.schema';
@@ -236,7 +236,7 @@ class Metrics extends MetricsBase {
 
     public docs_comments_error_total: Counter<HttpsProtonMeDocsCommentsErrorTotalV1SchemaJson>;
 
-    public docs_comments_total: Counter<HttpsProtonMeDocsCommentsTotalV1SchemaJson>;
+    public docs_comments_total: Counter<HttpsProtonMeDocsCommentsTotalV2SchemaJson>;
 
     public docs_commit_id_out_of_sync_total: Counter<HttpsProtonMeDocsCommitIdOutOfSyncTotalV1SchemaJson>;
 
@@ -294,9 +294,9 @@ class Metrics extends MetricsBase {
 
     public docs_squashes_total: Counter<HttpsProtonMeDocsSquashesTotalV1SchemaJson>;
 
-    public docs_suggestions_created_total: Counter<HttpsProtonMeDocsSuggestionsCreatedTotalV1SchemaJson>;
+    public docs_suggestions_created_total: Counter<HttpsProtonMeDocsSuggestionsCreatedTotalV2SchemaJson>;
 
-    public docs_suggestions_resolved_total: Counter<HttpsProtonMeDocsSuggestionsResolvedTotalV1SchemaJson>;
+    public docs_suggestions_resolved_total: Counter<HttpsProtonMeDocsSuggestionsResolvedTotalV2SchemaJson>;
 
     public docs_time_load_document_histogram: Histogram<HttpsProtonMeDocsTimeLoadDocumentHistogramV2SchemaJson>;
 
@@ -681,8 +681,8 @@ class Metrics extends MetricsBase {
             this.requestService
         );
 
-        this.docs_comments_total = new Counter<HttpsProtonMeDocsCommentsTotalV1SchemaJson>(
-            { name: 'docs_comments_total', version: 1 },
+        this.docs_comments_total = new Counter<HttpsProtonMeDocsCommentsTotalV2SchemaJson>(
+            { name: 'docs_comments_total', version: 2 },
             this.requestService
         );
 
@@ -842,13 +842,13 @@ class Metrics extends MetricsBase {
             this.requestService
         );
 
-        this.docs_suggestions_created_total = new Counter<HttpsProtonMeDocsSuggestionsCreatedTotalV1SchemaJson>(
-            { name: 'docs_suggestions_created_total', version: 1 },
+        this.docs_suggestions_created_total = new Counter<HttpsProtonMeDocsSuggestionsCreatedTotalV2SchemaJson>(
+            { name: 'docs_suggestions_created_total', version: 2 },
             this.requestService
         );
 
-        this.docs_suggestions_resolved_total = new Counter<HttpsProtonMeDocsSuggestionsResolvedTotalV1SchemaJson>(
-            { name: 'docs_suggestions_resolved_total', version: 1 },
+        this.docs_suggestions_resolved_total = new Counter<HttpsProtonMeDocsSuggestionsResolvedTotalV2SchemaJson>(
+            { name: 'docs_suggestions_resolved_total', version: 2 },
             this.requestService
         );
 
