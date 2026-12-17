@@ -597,6 +597,9 @@ catalogs:
     markdown-it:
       specifier: ^14.3.3
       version: 14.3.3
+    mediabunny:
+      specifier: ^1.66.5
+      version: 1.66.5
     mini-css-extract-plugin:
       specifier: ^2.10.2
       version: 2.10.2
@@ -4060,7 +4063,7 @@ importers:
         specifier: 'catalog:'
         version: 4.18.1
       mediabunny:
-        specifier: ^1.66.5
+        specifier: 'catalog:'
         version: 1.66.5
       react:
         specifier: catalog:react19
