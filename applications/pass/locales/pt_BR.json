@@ -2935,6 +2935,10 @@
       "Unverified": [
         "Não verificado"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "${ updated } de ${ payload.targetCount } membro atualizado",
+        "${ updated } de ${ payload.targetCount } membros atualizados"
+      ],
       "Updated item": [
         "Item atualizado"
       ],

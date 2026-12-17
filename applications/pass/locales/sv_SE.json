@@ -332,16 +332,16 @@
         "Visa inte detta igen"
       ],
       "Download for Linux": [
-        "Ladda ner för Linux"
+        "Ladda ned för Linux"
       ],
       "Download for macOS": [
-        "Ladda ner för macOS"
+        "Ladda ned för macOS"
       ],
       "Download for Windows": [
-        "Ladda ner för Windows"
+        "Ladda ned för Windows"
       ],
       "Download this CSV template": [
-        "Ladda ner denna CSV-mall"
+        "Ladda ned denna CSV-mall"
       ],
       "Duplicate": [
         "Duplicera"
@@ -671,7 +671,7 @@
         "Försök igen"
       ],
       "Right click and download this CSV": [
-        "Högerklicka och ladda ner denna CSV"
+        "Högerklicka och ladda ned denna CSV"
       ],
       "Save": [
         "Spara"
@@ -1353,6 +1353,9 @@
       "Failed to update folder": [
         "Misslyckades med att uppdatera mapp"
       ],
+      "Failed to update members' access expiration.": [
+        "Misslyckades med att uppdatera utgången för medlemmarnas åtkomst."
+      ],
       "Failed to update monitoring settings": [
         "Misslyckades att uppdatera övervakningsinställningar"
       ],
@@ -1802,6 +1805,9 @@
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "En ny version av ${ PASS_APP_NAME } är tillgänglig. Uppdatera den för att ta del av de senaste funktionerna och buggfixarna."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "En teknisk användare skulle fortfarande kunna extrahera dem från sin enhet, så byt lösenord när du tar bort åtkomst."
+      ],
       "Access expires in ${ remaining }": [
         "Åtkomst löper ut om ${ remaining }"
       ],
@@ -2058,7 +2064,7 @@
         "Domän: ${ domainPath } eller @"
       ],
       "Download pass-cli from ${ passCliLink }.": [
-        "Ladda ner pass-cli från ${ passCliLink }."
+        "Ladda ned pass-cli från ${ passCliLink }."
       ],
       "Drop file here to upload": [
         "Släpp fil här för att ladda upp"
@@ -2347,6 +2353,9 @@
       ],
       "Members will lose access on ${ expirationDate }": [
         "Medlemmar kommer att förlora åtkomst den ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Utgången för medlemmarnas åtkomst uppdaterad"
       ],
       "Monitoring settings successfully updated": [
         "Övervakningsinställningar uppdaterades"
@@ -2677,10 +2686,10 @@
         "Återställer kastade objekt …"
       ],
       "Scan to download": [
-        "Skanna för att ladda ner"
+        "Skanna för att ladda ned"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Skanna för att ladda ner ${ PASS_APP_NAME } för iOS och Android"
+        "Skanna för att ladda ned ${ PASS_APP_NAME } för iOS och Android"
       ],
       "Secure links": [
         "Säkra länkar"
@@ -2744,6 +2753,9 @@
       ],
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Använd bara ${ emailBold } nästa gång du behöver ett alias: det kommer att skapas ${ automaticallyBold } första gången det tar emot ett e-postmeddelande. För att få mer finkornig kontroll så kan du också skapa ${ rulesHyperLink }."
+      ],
+      "Some members have an access expiration": [
+        "Vissa medlemmar har åtkomst som löper ut"
       ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Att starta ${ PASS_APP_NAME } offline kommer att kräva ditt ${ BRAND_NAME }-lösenord."
@@ -2853,6 +2865,9 @@
       ],
       "This mailbox will use your previous email.": [
         "Denna brevlåda kommer använda din tidigare e-post."
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Detta tillämpas bara på läsare. Redaktörer och administratörer kan alltid se lösenord."
       ],
       "This operation is irreversible.": [
         "Denna åtgärd är oåterkallelig."
@@ -2999,6 +3014,9 @@
       ],
       "Viewer": [
         "Läsare"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Läsare kan fortfarande fylla i automatiskt. De kan dock inte se eller kopiera lösenord."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problem att synkronisera data till ditt lokala lagringsutrymme. Se till att du har tillräckligt med diskutrymme för att ${ PASS_SHORT_APP_NAME } ska fungera smidigt."
@@ -3553,7 +3571,7 @@
         "Påminn mig inte igen"
       ],
       "Download logs": [
-        "Ladda ner loggar"
+        "Ladda ned loggar"
       ],
       "Driver License": [
         "Körkort"
@@ -4613,10 +4631,10 @@
         "Vill du ta bort alla filer?"
       ],
       "Download": [
-        "Ladda ner"
+        "Ladda ned"
       ],
       "Download file": [
-        "Ladda ner fil"
+        "Ladda ned fil"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
         "På grund av en begränsning på Firefox måste ${ PASS_APP_NAME } öppnas igen i ett nytt fönster innan du kan ladda upp filer."
@@ -4634,7 +4652,7 @@
         "Filbilagor"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Om detta är aktiverat kommer alla dina filer att laddas ner när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
+        "Om detta är aktiverat kommer alla dina filer att laddas ned när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
       ],
       "If your data contains file attachments, they will not be imported.": [
         "Om dina data innehåller filbilagor kommer de inte att importeras."
@@ -4652,7 +4670,7 @@
         "Öppna nytt fönster för att ladda upp filer"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Ha tålamod medan dina filer laddas ner."
+        "Ha tålamod medan dina filer laddas ned."
       ],
       "Remove all files": [
         "Ta bort alla filer"
@@ -5061,6 +5079,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Åtkomstens utgång"
       ],
       "Access tokens are not included in your plan": [
         "Åtkomsttokens är inte inkluderade i ditt paket"
@@ -5990,7 +6011,7 @@
         "Detta objekt delas för närvarande. Att flytta det till annat valv kommer ta bort åtkomst för alla andra användare."
       ],
       "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
-        "Denna QR-kod är inte en 2FA-kod. Öppna sidan med din 2FA, ställ in QR-kod och försök igen."
+        "Denna QR-kod är inte en 2FA-kod. Öppna sidan med QR-koden för konfiguration av 2FA och försök igen."
       ],
       "Title is required": [
         "Rubrik är obligatoriskt"
