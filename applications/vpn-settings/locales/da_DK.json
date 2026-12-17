@@ -298,6 +298,9 @@
       "About ${ name }": [
         "Om ${ name }"
       ],
+      "Actions": [
+        "Handlinger"
+      ],
       "activate": [
         "aktivér"
       ],
@@ -741,6 +744,9 @@
       ],
       "Download updated file": [
         "Download opdateret fil"
+      ],
+      "Duplicate": [
+        "Duplikér"
       ],
       "Edit": [
         "Redigér"
@@ -1297,6 +1303,9 @@
       "Save and verify": [
         "Gem og bekræft"
       ],
+      "Save changes": [
+        "Gem ændringer"
+      ],
       "Save SAML configuration": [
         "Gem SAML-konfiguration"
       ],
@@ -1326,6 +1335,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Vælg ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Vælg alle"
       ],
       "Select billing cycle ${ billingText }": [
         "Vælg faktureringscyklus ${ billingText }"
@@ -1443,6 +1455,9 @@
       ],
       "Signing in": [
         "Logger ind"
+      ],
+      "Skip": [
+        "Spring over"
       ],
       "Skip to main content": [
         "Spring til hovedindholdet"
@@ -2138,14 +2153,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium adgangskodeadministrator"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spar penge med Black Friday-tilbud på en schweizisk højhastigheds-VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Vælg dit Black Friday-tilbud"
       ]
     },
     "bf2023: info": {
@@ -6506,6 +6513,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Handlinger"
+      ],
       "App": [
         "App"
       ],
@@ -6550,6 +6560,9 @@
       ],
       "Password ends with": [
         "Adgangskode slutter med"
+      ],
+      "Permissions": [
+        "Tilladelser"
       ],
       "Protection": [
         "Beskyttelse"
@@ -12084,9 +12097,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Forbind dit brugerdefinerede domæne (f.eks. dinvirksomhed.dk) for at oprette e-mailadresser til andre personer, og administrer ${ MAIL_APP_NAME } for en virksomhed, skole eller gruppe."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Forbind dit brugerdomæne til ${ BRAND_NAME } for at oprette brugerdefinerede e-mailadresser (f.eks. dig@ditfirma.com). Vores guide leder dig gennem processen."
       ],
@@ -12306,12 +12316,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med udvidet adgang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME }-skriveassistent med begrænset adgang"
       ],
       "${ n } calendar": [
         "${ n } kalender",

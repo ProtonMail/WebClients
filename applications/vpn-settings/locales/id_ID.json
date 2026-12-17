@@ -58,6 +58,9 @@
       "${ BRAND_NAME } shop": [
         "Toko ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Tindakan"
+      ],
       "activate": [
         "aktifkan"
       ],
@@ -444,6 +447,9 @@
       ],
       "Download updated file": [
         "Unduh file yang diperbarui"
+      ],
+      "Duplicate": [
+        "Gandakan"
       ],
       "Edit": [
         "Sunting"
@@ -955,6 +961,9 @@
       "Save and verify": [
         "Simpan dan verifikasi"
       ],
+      "Save changes": [
+        "Simpan perubahan"
+      ],
       "Save SAML configuration": [
         "Simpan konfigurasi SAML"
       ],
@@ -984,6 +993,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Pilih ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Pilih semua"
       ],
       "Select billing cycle ${ billingText }": [
         "Pilih siklus pembayaran ${ billingText }"
@@ -1095,6 +1107,9 @@
       ],
       "Signing in": [
         "Masuk"
+      ],
+      "Skip": [
+        "Lewati"
       ],
       "Skip to main content": [
         "Lompati ke konten utama"
@@ -1690,14 +1705,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Pengelola Kata Sandi Premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Nikmati penawaran Black Friday untuk VPN Swiss berkecepatan tinggi"
-      ],
-      "Select your Black Friday offer": [
-        "Pilih penawaran Jumat Hitam Anda"
       ]
     },
     "bf2023: info": {
@@ -5709,6 +5716,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Tindakan"
+      ],
       "Best deal": [
         "Penawaran terbaik"
       ],
@@ -5750,6 +5760,9 @@
       ],
       "Password ends with": [
         "Kata sandi berakhir dengan"
+      ],
+      "Permissions": [
+        "Izin"
       ],
       "Protection": [
         "Perlindungan"
@@ -10531,9 +10544,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Hubungkan domain khusus (misalnya perusahaananda.com) untuk membuat alamat email bagi orang lain, kelola ${ MAIL_APP_NAME } untuk bisnis, sekolah, atau grup."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Hubungkan domain khusus Anda ke ${ BRAND_NAME } untuk mengatur alamat email khusus (mis., anda@perusahaananda.com). Wisaya kami akan memandu Anda dalam prosesnya."
       ],

@@ -42,6 +42,9 @@
       "Active sessions": [
         "Sessions actives"
       ],
+      "Admin permissions": [
+        "Droits administrateurs"
+      ],
       "Advanced account protection": [
         "Protection avancée des comptes"
       ],
@@ -316,6 +319,9 @@
       "About ${ name }": [
         "À propos de ${ name }"
       ],
+      "Actions": [
+        "Actions"
+      ],
       "activate": [
         "activer"
       ],
@@ -547,6 +553,9 @@
       "Connect to video conferencing": [
         "Se connecter à la vidéoconférence"
       ],
+      "Connect your domain": [
+        "Connectez votre domaine"
+      ],
       "Connected": [
         "Connecté"
       ],
@@ -604,6 +613,9 @@
       "Create folder": [
         "Créer un dossier"
       ],
+      "Create gateway": [
+        "Créer une passerelle"
+      ],
       "Create Gateway": [
         "Créer une passerelle"
       ],
@@ -615,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Créer une phrase de récupération"
+      ],
+      "Create subdomain": [
+        "Créer un sous-domaine"
       ],
       "Create users": [
         "Créer des utilisateurs"
@@ -765,6 +780,9 @@
       ],
       "Download updated file": [
         "Télécharger le fichier mis à jour"
+      ],
+      "Duplicate": [
+        "Dupliquer"
       ],
       "Edit": [
         "Modifier"
@@ -1336,6 +1354,9 @@
       "Save and verify": [
         "Enregistrer et vérifier"
       ],
+      "Save changes": [
+        "Enregistrer les modifications"
+      ],
       "Save SAML configuration": [
         "Enregistrer la configuration SAML"
       ],
@@ -1351,6 +1372,9 @@
       "Search settings": [
         "Rechercher dans les paramètres"
       ],
+      "Search users": [
+        "Rechercher des utilisateurs"
+      ],
       "Secure account": [
         "Sécuriser le compte"
       ],
@@ -1365,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Sélectionner ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Tout sélectionner"
       ],
       "Select billing cycle ${ billingText }": [
         "Sélectionner le cycle de facturation ${ billingText }"
@@ -1425,6 +1452,9 @@
       ],
       "Set up a custom domain": [
         "Configurer un domaine personnalisé"
+      ],
+      "Set up a domain": [
+        "Configurer un domaine"
       ],
       "Set up account recovery": [
         "Définir la récupération du compte"
@@ -1491,6 +1521,9 @@
       ],
       "Signing in": [
         "Connexion en cours"
+      ],
+      "Skip": [
+        "Ignorer"
       ],
       "Skip to main content": [
         "Passer au contenu principal"
@@ -1644,6 +1677,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilisez ${ VPN_SHORT_APP_NAME } pour la confidentialité des données"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilisez un sous-domaine ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Utiliser une autre carte"
@@ -2000,6 +2036,11 @@
         "Administrateur"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie de ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 nouveaux rôles d'administrateur"
@@ -2198,14 +2239,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Gestionnaire de mots de passe version premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Faites des économies sur le VPN suisse ultra-rapide grâce aux offres Black Friday"
-      ],
-      "Select your Black Friday offer": [
-        "Sélectionnez votre offre Black Friday"
       ]
     },
     "bf2023: info": {
@@ -3870,8 +3903,17 @@
       "Delete domain?": [
         "Supprimer le domaine ?"
       ],
+      "Delete subdomain?": [
+        "Supprimer le sous-domaine ?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "La récupération de ce sous-domaine pourrait prendre un certain temps."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Veuillez noter que si vous supprimez le domaine ${ domainName }, toutes les adresses y étant associées seront désactivées."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Veuillez noter que si vous supprimez le sous-domaine ${ domainName }, toutes les adresses qui lui sont associées seront désactivées."
       ]
     },
     "Delete group prompt": {
@@ -3937,6 +3979,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configurez d'abord cette option pour activer votre organisation et personnaliser votre adresse e-mail."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connectez un domaine dont vous êtes propriétaire ou réservez un sous-domaine ${ BRAND_NAME } pour activer votre organisation immédiatement."
       ],
       "Connect your ${ BRAND_NAME } Account to another service.": [
         "Connectez votre compte ${ BRAND_NAME } à un autre service."
@@ -4145,6 +4190,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Votre compte gratuit sur ${ MAIL_APP_NAME } dispose d'un espace de stockage limité, nous n'importerons donc que vos e-mails Gmail les plus récents."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Les adresses e-mail de votre équipe utiliseront ce domaine, par exemple vous@votredomaine.fr."
       ]
     },
     "description": {
@@ -4220,6 +4268,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS géré par ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Vérifié"
       ]
@@ -5069,6 +5120,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } ne parvient pas à se connecter à votre compte externe."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Les sous-domaines ${ BRAND_NAME } ne sont pas disponibles pour le moment. Veuillez réessayer plus tard ou connecter un domaine dont vous êtes propriétaire."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Vous pouvez aussi vérifier notre ${ statusPageLink }."
       ],
@@ -5514,6 +5568,9 @@
       "Tab closed": [
         "L'onglet est fermé."
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ce sous-domaine est déjà utilisé. Choisissez-en un autre."
+      ],
       "The administrator's approval expired before the new password was set": [
         "L'approbation de l'administrateur a expiré avant que le nouveau mot de passe ne soit défini."
       ],
@@ -5648,6 +5705,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Utilisez une adresse e-mail dont le domaine est configuré pour le SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilisez des lettres minuscules, chiffres et traits d’union."
       ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
@@ -6676,8 +6736,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Actions"
+      ],
       "App": [
         "Application"
+      ],
+      "Assigned to": [
+        "Assigné à"
       ],
       "Best deal": [
         "Meilleure offre"
@@ -6727,8 +6793,14 @@
       "Password ends with": [
         "Le mot de passe se termine par"
       ],
+      "Permissions": [
+        "Autorisations"
+      ],
       "Protection": [
         "Protection"
+      ],
+      "Role": [
+        "Rôle"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Faites de belles économies en profitant des meilleures offres de ${ VPN_APP_NAME }"
@@ -7173,6 +7245,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } a besoin de votre autorisation pour ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Accès à la page ${ areas }",
+        "Accès à la page ${ areas }"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "Les abonnements ${ BRAND_NAME } Business offrent à votre équipe tous les outils dont elle a besoin pour être productive et organisée dans son travail, tout en protégeant votre entreprise."
       ],
@@ -7204,6 +7280,14 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } calendrier fusionné",
         "${ calendarsToBeMergedCount } calendriers fusionnés"
+      ],
+      "${ changes } permission": [
+        "${ changes } autorisation",
+        "${ changes } autorisations"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes } / ${ total } autorisation",
+        "${ changes } / ${ total } autorisations"
       ],
       "${ count } group": [
         "${ count } groupe",
@@ -7243,6 +7327,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName } : aperçu en basse résolution"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } groupe sélectionné",
+        "${ groupCount } groupes sélectionnés"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } et ${ userPart } sélectionnés",
+        "${ groupPart } et ${ userPart } sélectionnés"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } des membres de votre famille utilise une authentification à deux facteurs.",
@@ -7408,6 +7500,9 @@
       "${ storage } storage": [
         "${ storage } d'espace de stockage"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vous appartient. Utilisez-le pour créer des adresses d’équipe. Vous pourrez y associer votre propre nom de domaine plus tard, quand vous serez prêt."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Il vous reste ${ timeRemaining } de votre période d'essai. ${ addPaymentMethodLink } pour ne pas perdre votre accès. ${ learnMoreLink }"
       ],
@@ -7417,6 +7512,10 @@
       "${ total } user found": [
         "${ total } utilisateur trouvé",
         "${ total } utilisateurs trouvés"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } utilisateur sélectionné",
+        "${ userCount } utilisateurs sélectionnés"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } cache votre trafic. ${ PASS_SHORT_APP_NAME } cache votre identité : alias de messagerie **hide-my-email** illimités et **alertes dark web** en cas de fuite de vos données."
@@ -7645,6 +7744,9 @@
       "All users": [
         "Tous les utilisateurs"
       ],
+      "All users selected": [
+        "Tous les utilisateurs sélectionnés"
+      ],
       "All your changes will be lost.": [
         "Toutes vos modifications seront perdues."
       ],
@@ -7691,6 +7793,9 @@
       "Amount below minimum (${ amount }).": [
         "Montant inférieur au minimum de (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rôle d'administrateur correspond à un ensemble de droits d'administration que vous pouvez attribuer aux membres de votre organisation."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Un administrateur a refusé votre réinitialisation de mot de passe. Contactez un administrateur si le problème persiste."
       ],
@@ -7708,6 +7813,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Êtes-vous sûr de vouloir annuler la modification du groupe ?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Voulez-vous vraiment supprimer le rôle ${ roleName } ?"
       ],
       "Are you sure you want to discard your changes?": [
         "Voulez-vous vraiment abandonner vos modifications ?"
@@ -7735,6 +7843,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Demandez à l'administrateur de votre organisation de configurer des passerelles."
+      ],
+      "Assigned directly": [
+        "Attribué directement"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Au moins ${ BETTER_PASSWORD_LENGTH } caractères"
@@ -7903,6 +8014,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Configurez l'authentification SAML pour votre organisation, via un fournisseur d'identité comme Okta, Microsoft Azure ou Google Identity Platform. Cela activera SAML pour l'ensemble de l'organisation."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Pour ajouter des utilisateurs, connectez un domaine personnalisé ou utilisez un sous-domaine ${ BRAND_NAME }."
+      ],
+      "Connect a custom domain to add users": [
+        "Pour ajouter des utilisateurs, connectez un domaine personnalisé."
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Connectez un domaine ou réservez un sous-domaine ${ BRAND_NAME } pour ajouter des utilisateurs."
+      ],
+      "Connect a domain to add users.": [
+        "Connectez un domaine pour ajouter des utilisateurs."
       ],
       "Connection data will be available in around 1 hour.": [
         "Les données de connexion seront disponibles dans environ 1 heure."
@@ -8255,6 +8378,9 @@
       "Enter a time-based one-time password from an app": [
         "Saisissez un mot de passe à usage unique et à durée limitée généré par une application"
       ],
+      "Enter a valid gateway name to continue": [
+        "Saisissez un nom de passerelle valide pour continuer"
+      ],
       "Enter code": [
         "Saisissez le code"
       ],
@@ -8501,6 +8627,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Si vous avez récemment réinitialisé votre mot de passe, vous pouvez ${ recoveryMethodLink } pour déverrouiller vos données. Si cela est dû à une ancienne réinitialisation de mot de passe, vous pouvez empêcher le message d'apparaître."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Si votre compte est géré par une organisation, contactez votre administrateur pour réinitialiser votre mot de passe."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Si votre organisation compte des personnalités publiques, gère des données sensibles ou pourrait être la cible de cyberattaques, nous vous encourageons vivement à activer ${ PROTON_SENTINEL_NAME } pour toutes les personnes de votre organisation."
       ],
@@ -8698,6 +8827,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Les principaux services de messagerie peuvent refuser ou filtrer vos messages en les considérant comme indésirables/spam si SPF/DKIM/DMARC sont manquants ou ne sont pas correctement configurés."
       ],
+      "Make a change to continue": [
+        "Effectuez une modification pour continuer"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Assurez-vous d'${ addARecoveryMethod } pour pouvoir vous reconnecter à votre compte si vous oubliez votre mot de passe."
       ],
@@ -8812,6 +8944,9 @@
       "No results found": [
         "Aucun résultat n'a été trouvé."
       ],
+      "No servers selected": [
+        "Aucun serveur sélectionné"
+      ],
       "No service accounts match your search.": [
         "Aucun compte de service ne correspond à votre recherche."
       ],
@@ -8823,6 +8958,9 @@
       ],
       "No spaces": [
         "Aucun espace"
+      ],
+      "No users or groups selected": [
+        "Aucun utilisateur ni groupe n'a été sélectionné"
       ],
       "None selected": [
         "Aucun sélectionné"
@@ -8964,6 +9102,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Nous vous inviterons régulièrement à vérifier votre mot de passe ${ BRAND_NAME } afin de s'assurer que vous ne l'oubliez pas. Ces demandes deviendront moins fréquentes au fil du temps."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Sélectionnez au moins un serveur dédié pour continuer"
+      ],
       "Please add a password for the user on row": [
         "Ajoutez un mot de passe pour l'utilisateur choisi.",
         "Ajoutez des mots de passe pour les utilisateurs choisis."
@@ -9019,6 +9160,9 @@
       ],
       "Podcast": [
         "Podcast"
+      ],
+      "Predefined roles can't be deleted": [
+        "Les rôles prédéfinis ne peuvent pas être supprimés."
       ],
       "Preference saved": [
         "Préférence enregistrée"
@@ -9122,6 +9266,12 @@
       "Registering your subscription…": [
         "Enregistrement de votre abonnement…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "Retirez des serveurs dans les pays qui dépassent leur limite."
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Retirez des serveurs pour ne pas dépasser le nombre de serveurs disponibles."
+      ],
       "Request a phone call": [
         "Demandez un appel téléphonique"
       ],
@@ -9175,6 +9325,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Sélectionnez un groupe pour afficher ses membres et ses paramètres."
+      ],
+      "Select at least one user or group to continue": [
+        "Sélectionnez au moins un utilisateur ou un groupe pour continuer"
       ],
       "Select one or multiple user affiliations": [
         "Sélectionnez une ou plusieurs affiliations pour l'utilisateur."
@@ -9302,6 +9455,9 @@
       ],
       "Storage used by this user": [
         "Espace de stockage utilisé par cet utilisateur"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Les sous-domaines ne peuvent pas être modifiés après leur création."
       ],
       "Submit": [
         "Envoyer"
@@ -9482,11 +9638,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Ce message ne parviendra pas à l'équipe support. Si vous rencontrez un problème avec notre service ou si vous avez besoin de plus d'assistance de notre part ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Ce nom ne peut pas être modifié ultérieurement."
+      ],
       "This page will continue to the next step.": [
         "Cette page continuera vers l'étape suivante."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Ce mot de passe est utilisé pour vous connecter à votre compte ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Ce rôle ne peut pas être modifié"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Ce service n’est pas accessible aux utilisateurs qui se connectent avec l’authentification unique."
@@ -9583,6 +9745,9 @@
       ],
       "To create your first user group, go to": [
         "Pour créer votre premier groupe d'utilisateurs, dirigez-vous vers"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Pour créer votre premier groupe d'utilisateurs, rendez-vous sur ${ groupsLink }."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Pour déchiffrer et afficher vos données verrouillées après une réinitialisation du mot de passe, sélectionnez une méthode de récupération."
@@ -9757,6 +9922,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Utilisez une adresse e-mail existante ou créez une adresse ${ protonDomain } gratuitement."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilisez uniquement des lettres, des chiffres et des traits d’union."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Utilisez le meilleur serveur en fonction de la charge actuelle et de la position : ${ formattedBestServerName }"
@@ -9962,6 +10130,10 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Avec ${ AUTHENTICATOR_APP_NAME }, vous pouvez :"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Avec ${ groupUserCount } utilisateur affecté au rôle via un groupe",
+        "Avec ${ groupUserCount } utilisateurs affectés au rôle via un groupe"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Avec un abonnement ${ boldProfessionalPlan }, vous pouvez acheter des ${ boldDedicatedServers } pour votre organisation et configurer des ${ boldGateways } pour contrôler les utilisateurs qui peuvent y accéder."
       ],
@@ -10028,6 +10200,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Vous utilisez plus d'espace de stockage que ce qui est prévu dans l'abonnement ${ downgradedPlanName }. Nous vous invitons à supprimer ou à retirer des données pour pouvoir passer à un abonnement inférieur."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Vous pouvez ajouter un domaine ou un sous-domaine ultérieurement dans les paramètres."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Vous pouvez aussi fusionner des calendriers importés avec des calendriers ${ BRAND_NAME } existants."
@@ -10148,6 +10323,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Vous devez activer votre clé privée d'organisation avec le mot de passe de clé d'organisation de sauvegarde fourni par l'administrateur de votre organisation."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Vous devez contrôler les paramètres DNS de ce domaine pour en vérifier la propriété."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Pour pouvoir ajouter PayPal comme méthode de paiement, vous devez associer une carte de paiement ou un compte bancaire à votre compte PayPal."
       ],
@@ -10255,6 +10433,9 @@
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vos données sont prêtes à être importées depuis ${ importedEmailAddressStrong } vers votre compte ${ BRAND_NAME }."
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vos adresses e-mail se termineront par @votre-sous-domaine.${ apex }. Saisissez ci-dessous un nom unique pour votre organisation."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
       ],
@@ -10345,6 +10526,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Votre abonnement sera automatiquement renouvelé le ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Les adresses e-mail de votre équipe se termineront par :"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Votre version d'essai se terminera dans ${ timeRemaining }."
@@ -10637,6 +10821,9 @@
       "Advanced": [
         "Paramètres avancés"
       ],
+      "All users": [
+        "Tous les utilisateurs"
+      ],
       "Allow": [
         "Adresses autorisées"
       ],
@@ -10681,6 +10868,9 @@
       ],
       "Apply policy to": [
         "Appliquez la politique à"
+      ],
+      "Apply to": [
+        "Appliquer à"
       ],
       "Ask members to set up 2FA": [
         "Demander aux membres de configurer l'A2F"
@@ -10871,6 +11061,9 @@
       ],
       "Dedicated servers": [
         "Serveurs dédiés"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Serveurs dédiés (${ serverCount })"
       ],
       "Default language": [
         "Langue par défaut"
@@ -11461,6 +11654,9 @@
       "Special characters": [
         "Avec des caractères spéciaux"
       ],
+      "Specific users": [
+        "Utilisateurs spécifiques"
+      ],
       "Start date": [
         "Date de début"
       ],
@@ -11481,6 +11677,9 @@
       ],
       "Strong password": [
         "Mot de passe sécurisé"
+      ],
+      "Subdomain name": [
+        "Nom du sous-domaine"
       ],
       "Subscription options": [
         "Options de l'abonnement"
@@ -11649,6 +11848,11 @@
     "Label (end date/advanced search)": {
       "To": [
         "À"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Ce sous-domaine est fourni par ${ BRAND_NAME } et ses enregistrements DNS sont gérés pour vous."
       ]
     },
     "Label for adding a new custom domain": {
@@ -12475,11 +12679,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Connectez votre domaine personnalisé (par ex. votreentreprise.com) pour créer des adresses e-mail pour d'autres personnes, gérez ${ MAIL_APP_NAME } pour une entreprise, une école ou un groupe."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Connectez votre domaine personnalisé à ${ BRAND_NAME } pour configurer des adresses e-mail personnalisées (par exemple, vous@votreentreprise.fr). Notre assistant vous guidera tout au long du processus."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Vous n'avez pas de domaine ? Réservez un sous-domaine sur ${ apex } (par exemple : votreentreprise.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Voir l'activité de ${ PASS_APP_NAME } au sein de votre organisation."
@@ -12697,12 +12901,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistant d'écriture ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès étendu"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès limité"
       ],
       "${ n } calendar": [
         "${ n } calendrier",
@@ -14713,6 +14911,9 @@
       "Edit billing address": [
         "Modifier l'adresse de facturation"
       ],
+      "Expiry": [
+        "Expiration"
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -14991,20 +15192,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } : politiques et autorisations"
+      ],
+      "Access control": [
+        "Contrôle d'accès"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Moniteur d'activité - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Moniteur d'activité - Passerelles ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Suivi de l'activité - Compte"
+      ],
+      "Admin roles": [
+        "Rôles administrateur"
+      ],
+      "Customization": [
+        "Personnalisation"
+      ],
+      "Data retention": [
+        "Conservation des données"
+      ],
+      "Domain names": [
+        "Noms de domaine"
+      ],
+      "Gateways": [
+        "Passerelles"
+      ],
+      "Groups": [
+        "Groupes"
+      ],
       "No permission": [
         "Aucune autorisation"
+      ],
+      "Organization key": [
+        "Clé de l'organisation"
       ],
       "Organization only": [
         "Organisation seulement"
       ],
+      "Password generation rule": [
+        "Règle de création de mot de passe"
+      ],
+      "Pause list": [
+        "Suspendre des listes"
+      ],
       "Receive from all": [
         "Recevoir de tous"
+      ],
+      "Reports": [
+        "Rapports"
+      ],
+      "SAML configuration": [
+        "Configuration SAML"
+      ],
+      "SCIM configuration": [
+        "Configuration SCIM"
+      ],
+      "Security policies": [
+        "Politiques de sécurité"
       ],
       "Send to all": [
         "Envoyer à tous"
       ],
+      "Service accounts": [
+        "Comptes de service"
+      ],
       "Setup incomplete": [
         "La configuration n'est pas terminée."
+      ],
+      "Shared servers": [
+        "Serveurs partagés"
+      ],
+      "User keys": [
+        "Clés d'utilisateur"
+      ],
+      "Users": [
+        "Utilisateurs"
+      ],
+      "Vault ownership": [
+        "Propriété du coffre-fort"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "assigner"
+      ],
+      "can approve password reset": [
+        "peut valider la réinitialisation du mot de passe"
+      ],
+      "create": [
+        "créer"
+      ],
+      "delete": [
+        "supprimer"
+      ],
+      "enable or disable accounts": [
+        "activer ou désactiver des comptes"
+      ],
+      "export": [
+        "exporter"
+      ],
+      "impersonation": [
+        "usurpation d'identité"
+      ],
+      "read": [
+        "lire"
+      ],
+      "update": [
+        "mettre à jour"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "E-mail"
+      ],
+      "Monitoring": [
+        "Surveillance"
+      ],
+      "Organization settings": [
+        "Paramètres de l'organisation"
+      ],
+      "Other": [
+        "Autre"
+      ],
+      "User management": [
+        "Gestion des utilisateurs"
       ]
     },
     "Placeholder": {
@@ -15163,6 +15479,9 @@
       ],
       "Your organization name": [
         "Nom de votre organisation"
+      ],
+      "your-organization": [
+        "votre-organisation"
       ],
       "yourdomain.com": [
         "votredomaine.fr"
@@ -18278,6 +18597,12 @@
       "Problem reported": [
         "Le problème a été signalé."
       ],
+      "Role created": [
+        "Le rôle a été créé"
+      ],
+      "Role deleted": [
+        "Le rôle a été supprimé"
+      ],
       "Service account deleted": [
         "Compte de service supprimé"
       ],
@@ -18753,6 +19078,9 @@
       "Add users to \"${ policyName }\"": [
         "Ajouter des utilisateurs à « ${ policyName } »"
       ],
+      "Admin roles": [
+        "Rôles administrateur"
+      ],
       "Advanced configuration": [
         "Configuration avancée"
       ],
@@ -18909,6 +19237,9 @@
       "Confirm": [
         "Confirmer"
       ],
+      "Confirm your subdomain": [
+        "Confirmez votre sous-domaine"
+      ],
       "Connect apps and devices": [
         "Connecter les applications et les appareils"
       ],
@@ -18981,6 +19312,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Créez votre adresse ${ BRAND_NAME }"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Créez votre sous-domaine ${ BRAND_NAME }"
       ],
       "Created": [
         "Création"
@@ -19069,6 +19403,9 @@
       "Delete account": [
         "Supprimer le compte"
       ],
+      "Delete admin role?": [
+        "Supprimer le rôle d'administrateur ?"
+      ],
       "Delete from list?": [
         "Supprimer de la liste ?"
       ],
@@ -19138,6 +19475,9 @@
       ],
       "Disconnected from Gmail": [
         "Déconnecté de Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Possédez-vous déjà un domaine ?"
       ],
       "Domain names": [
         "Noms de domaine"
@@ -19669,6 +20009,12 @@
       "Reverse charge not supported": [
         "Le régime de TVA intracommunautaire n'est pas pris en charge."
       ],
+      "Review changes": [
+        "Examiner les modifications"
+      ],
+      "Review new gateway": [
+        "Vérifier la nouvelle passerelle"
+      ],
       "Revoke certificate?": [
         "Révoquer le certificat ?"
       ],
@@ -19728,6 +20074,9 @@
       ],
       "Set up email forwarding": [
         "Configurer le transfert automatique des messages"
+      ],
+      "Set up your email domain": [
+        "Configurez votre domaine de messagerie"
       ],
       "Set up your organization": [
         "Configurez votre organisation"
@@ -19809,6 +20158,9 @@
       ],
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Commencez à protéger vos appareils avec l'application ${ VPN_APP_NAME }."
+      ],
+      "Started at": [
+        "Commencé le"
       ],
       "State": [
         "État"
@@ -20071,6 +20423,9 @@
       ],
       "Your storage": [
         "Votre espace de stockage"
+      ],
+      "Your subdomain is ready": [
+        "Votre sous-domaine est prêt"
       ],
       "Your subscriptions": [
         "Vos abonnements"
@@ -21218,6 +21573,9 @@
       ],
       "Skip verification?": [
         "Ignorer la vérification ?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Désactivez le statut de proxy de ces enregistrements en sélectionnant « DNS uniquement » (nuage gris), afin que les enregistrements DKIM fonctionnent avec ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Les paramètres de date et heure de votre appareil ne sont pas synchronisés. ${ learnMore }"

@@ -50,6 +50,9 @@
       "7d": [
         "7天"
       ],
+      "Actions": [
+        "動作"
+      ],
       "activate": [
         "啟用"
       ],
@@ -439,6 +442,9 @@
       ],
       "Download updated file": [
         "下載已更新檔案"
+      ],
+      "Duplicate": [
+        "再製"
       ],
       "Edit": [
         "編輯"
@@ -953,6 +959,9 @@
       "Save and verify": [
         "儲存並驗證"
       ],
+      "Save changes": [
+        "儲存變更"
+      ],
       "Save SAML configuration": [
         "儲存 SAML 設置"
       ],
@@ -968,6 +977,9 @@
       "Search settings": [
         "搜尋設定"
       ],
+      "Search users": [
+        "搜尋使用者"
+      ],
       "Secure account": [
         "保護帳號安全"
       ],
@@ -982,6 +994,9 @@
       ],
       "Select ${ planOrAppName }": [
         "選擇方案 ${ planOrAppName }"
+      ],
+      "Select all": [
+        "全選"
       ],
       "Select billing cycle ${ billingText }": [
         "選取繳款週期${ billingText }"
@@ -1093,6 +1108,9 @@
       ],
       "Signing in": [
         "正在登入"
+      ],
+      "Skip": [
+        "略過"
       ],
       "Skip to main content": [
         "跳至主要內容"
@@ -1709,14 +1727,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "進階版密碼管理器"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "使用黑色星期五優惠於高速VPN"
-      ],
-      "Select your Black Friday offer": [
-        "選取您的黑色星期五方案"
       ]
     },
     "bf2023: info": {
@@ -5735,6 +5745,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "動作"
+      ],
       "App": [
         "應用程式"
       ],
@@ -5779,6 +5792,9 @@
       ],
       "Password ends with": [
         "密碼結尾是"
+      ],
+      "Permissions": [
+        "權限"
       ],
       "Protection": [
         "安全"
@@ -6567,6 +6583,9 @@
       ],
       "All users": [
         "所有用戶"
+      ],
+      "All users selected": [
+        "已選取所有使用者"
       ],
       "All your changes will be lost.": [
         "一切您所作的變更將會消失。"
@@ -9051,6 +9070,9 @@
       "Advanced": [
         "進階"
       ],
+      "All users": [
+        "所有用者"
+      ],
       "Allow": [
         "允許"
       ],
@@ -9089,6 +9111,9 @@
       ],
       "Apply policy to": [
         "套用政策至"
+      ],
+      "Apply to": [
+        "適用於"
       ],
       "Ask members to set up 2FA": [
         "要求成員設定雙重驗證"
@@ -9800,6 +9825,9 @@
       ],
       "Special characters": [
         "特殊字元"
+      ],
+      "Specific users": [
+        "指定使用者"
       ],
       "Start date": [
         "開始日期"
@@ -10618,9 +10646,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "連線您的自訂網域（例如 yourcompany.com）為他人建立電子郵件地址，並為企業、學校或群組管理 ${ MAIL_APP_NAME }。"
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "連接您的自訂網域至 ${ BRAND_NAME } ，以進行設定自訂電郵位址 (例如: you@yourcompany.com)。我們的提示小精靈將會引導您完成整個過程。"
       ],
@@ -10840,12 +10865,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 撰寫幫手"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } 撰寫工具與擴充存取權"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } 撰寫工具與限制存取權"
       ],
       "${ n } calendar": [
         "${ n } 個行事曆"

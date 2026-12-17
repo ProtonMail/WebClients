@@ -280,6 +280,9 @@
       "${ BRAND_NAME } shop": [
         "Duka la ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Vitendo"
+      ],
       "activate": [
         "amsha"
       ],
@@ -678,6 +681,9 @@
       ],
       "Download updated file": [
         "Pakua faili iliyosasishwa"
+      ],
+      "Duplicate": [
+        "Nakili"
       ],
       "Edit": [
         "Hariri"
@@ -1204,6 +1210,9 @@
       "Save and verify": [
         "Hifadhi na thibitisha"
       ],
+      "Save changes": [
+        "Hifadhi mabadiliko"
+      ],
       "Save SAML configuration": [
         "Hifadhi mpangilio wa SAML"
       ],
@@ -1233,6 +1242,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Teua ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Teua zote"
       ],
       "Select billing cycle ${ billingText }": [
         "Teua mzunguko wa malipo ${ billingText }"
@@ -1347,6 +1359,9 @@
       ],
       "Signing in": [
         "Inaingia"
+      ],
+      "Skip": [
+        "Ruka"
       ],
       "Skip to main content": [
         "Ruka hadi maudhui makuu"
@@ -2014,14 +2029,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Kidhibiti cha manenosiri cha kiwango cha juu"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Okoa kwa ofa za Black Friday kwenye VPN ya Uswisi ya kasi ya juu"
-      ],
-      "Select your Black Friday offer": [
-        "Teua ofa yako ya Black Friday"
       ]
     },
     "bf2023: info": {
@@ -6207,6 +6214,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Vitendo"
+      ],
       "Best deal": [
         "Ofa bora zaidi"
       ],
@@ -6248,6 +6258,9 @@
       ],
       "Password ends with": [
         "Nenosiri linaishia kwa"
+      ],
+      "Permissions": [
+        "Ruhusa"
       ],
       "Protection": [
         "Ulinzi"
@@ -11404,9 +11417,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Unganisha kikoa chako maalum (mfano kampuniyako.ke) ili kuunda anwani za barua pepe kwa watu wengine na kudhibiti ${ MAIL_APP_NAME } kwa biashara, shule au kikundi."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Unganisha kikoa chako maalum na ${ BRAND_NAME } ili kusanidi anwani za barua pepe maalum (k.m. wewe@kampuniyako.ke). Msaidizi wetu atakuongoza katika mchakato huu."
       ],
@@ -11626,12 +11636,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME } wenye ufikiaji mpana"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Msaidizi wa uandishi wa ${ LUMO_SHORT_APP_NAME } wenye ufikiaji mdogo"
       ],
       "${ n } calendar": [
         "${ n } kalenda",

@@ -41,6 +41,9 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-ის მაღაზია"
       ],
+      "Actions": [
+        "ქმედებები"
+      ],
       "activate": [
         "აქტივაცია"
       ],
@@ -427,6 +430,9 @@
       ],
       "Download updated file": [
         "განახლებული ფაილის ჩამოტვირთვა"
+      ],
+      "Duplicate": [
+        "დუბლირება"
       ],
       "Edit": [
         "ჩასწორება"
@@ -941,6 +947,9 @@
       "Save and verify": [
         "შენახვა და შემოწმება"
       ],
+      "Save changes": [
+        "ცვლილებების შენახვა"
+      ],
       "Save SAML configuration": [
         "SAML-ის კონფიგურაციის შენახვა"
       ],
@@ -970,6 +979,9 @@
       ],
       "Select ${ planOrAppName }": [
         "აირჩიეთ ${ planOrAppName }"
+      ],
+      "Select all": [
+        "ყველაფრის მონიშვნა"
       ],
       "Select billing cycle ${ billingText }": [
         "აირჩიეთ გადახდის ციკლი ${ billingText }"
@@ -1081,6 +1093,9 @@
       ],
       "Signing in": [
         "შესვლა"
+      ],
+      "Skip": [
+        "გამოტოვება"
       ],
       "Skip to main content": [
         "მთავარ შინაარსზე გადასვლა"
@@ -1687,14 +1702,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "პაროლების მმართველის ფასიანი ვერსია"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "დაზოგეთ შავი პარასკევის ფასდაკლებებით ჩქაროსნულ VPN-ზე"
-      ],
-      "Select your Black Friday offer": [
-        "აირჩიეთ თქვენი შავი პარასკევის შეთავაზება"
       ]
     },
     "bf2023: info": {
@@ -5736,6 +5743,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "ქმედებები"
+      ],
       "Best deal": [
         "საუკეთესო შემოთავაზება"
       ],
@@ -5777,6 +5787,9 @@
       ],
       "Password ends with": [
         "პაროლი მთავრდება"
+      ],
+      "Permissions": [
+        "წვდომები"
       ],
       "Protection": [
         "დაცვა"
@@ -10643,9 +10656,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "დააკავშირეთ საკუთარი დომენი (მაგ. yourcompany.com) სხვა ადამიანებისთვის ელფოსტის მისამართების შესაქმნელად, მართეთ ${ MAIL_APP_NAME } ბიზნესის, სკოლის ან ჯგუფისთვის."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "მიუერთეთ თქვენი დომენი ${ BRAND_NAME }-ს და იქონიეთ ელფოსტის თქვენი მისამართები (მაგ: you@yourcompany.com). ჩვენი დამხმარე მთელს პროცესს გაგატარებთ."
       ],

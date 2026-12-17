@@ -307,6 +307,9 @@
       "About ${ name }": [
         "Über ${ name }"
       ],
+      "Actions": [
+        "Aktionen"
+      ],
       "activate": [
         "aktivieren"
       ],
@@ -753,6 +756,9 @@
       ],
       "Download updated file": [
         "Aktualisierte Datei herunterladen"
+      ],
+      "Duplicate": [
+        "Duplizieren"
       ],
       "Edit": [
         "Bearbeiten"
@@ -1318,6 +1324,9 @@
       "Save and verify": [
         "Speichern und verifizieren"
       ],
+      "Save changes": [
+        "Änderungen speichern"
+      ],
       "Save SAML configuration": [
         "SAML-Konfiguration speichern"
       ],
@@ -1347,6 +1356,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } auswählen"
+      ],
+      "Select all": [
+        "Alle auswählen"
       ],
       "Select billing cycle ${ billingText }": [
         "Abrechnungszeitraum auswählen: ${ billingText }"
@@ -1467,6 +1479,9 @@
       ],
       "Signing in": [
         "Anmeldung erfolgt"
+      ],
+      "Skip": [
+        "Überspringen"
       ],
       "Skip to main content": [
         "Zum Hauptinhalt springen"
@@ -2168,14 +2183,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium-Passwortmanager"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Spare mit Black-Friday-Angeboten für das Hochgeschwindigkeits-VPN aus der Schweiz"
-      ],
-      "Select your Black Friday offer": [
-        "Wähle dein Black Friday-Angebot"
       ]
     },
     "bf2023: info": {
@@ -4908,7 +4915,7 @@
         "Benötigte Zeit, bevor du ihnen automatisch Zugriff gewährst"
       ],
       "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
-        "Um auf dein Konto zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
+        "Um auf das Konto dieser Person zuzugreifen, melde dich in einem Browser bei ${ ACCOUNT_APP_NAME } an."
       ],
       "To disable this recovery method, remove all your recovery contacts.": [
         "Um diese Wiederherstellungsmethode zu deaktivieren, entferne alle deine Wiederherstellungskontakte."
@@ -5432,6 +5439,9 @@
       ],
       "Tab closed": [
         "Tab geschlossen"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Die Genehmigung des Administrators ist abgelaufen, bevor das neue Passwort festgelegt wurde"
       ],
       "The amount due has changed. Please try again.": [
         "Der fällige Betrag hat sich geändert. Bitte versuche es erneut."
@@ -6562,6 +6572,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Aktionen"
+      ],
       "App": [
         "App"
       ],
@@ -6606,6 +6619,9 @@
       ],
       "Password ends with": [
         "Passwort endet mit"
+      ],
+      "Permissions": [
+        "Berechtigungen"
       ],
       "Protection": [
         "Schutz"
@@ -10009,6 +10025,9 @@
       "Your account was successfully updated with this promotion": [
         "Dein Konto wurde erfolgreich durch diese Werbeaktion aktualisiert"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Die Genehmigung deines Administrators ist abgelaufen, bevor du ein neues Passwort festlegen konntest. Starte den Vorgang erneut und bitte deinen Administrator, das Zurücksetzen deines Passworts erneut zu genehmigen."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Dein Always-on-VPN-Geräteprofil kann bereitgestellt werden."
       ],
@@ -12196,9 +12215,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Verbinde deine eigene Domain (z. B. deinefirma.com), um E-Mail-Adressen für andere Personen zu erstellen und ${ MAIL_APP_NAME } für ein Unternehmen, eine Schule oder eine Gruppe zu verwalten."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Verbinde deine eigene Domain mit ${ BRAND_NAME }, um eigene E-Mail-Adressen einzurichten (z. B. du@deinefirma.de). Unser Assistent wird dich durch den Prozess führen."
       ],
@@ -12418,12 +12434,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit erweitertem Zugriff"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } Schreibassistent mit eingeschränktem Zugriff"
       ],
       "${ n } calendar": [
         "${ n } Kalender",
@@ -14210,7 +14220,7 @@
         "Keine Richtlinienverwaltung"
       ],
       "No reporting": [
-        "Nicht gemeldet"
+        "Keine Berichte"
       ],
       "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
         "Oder behalte ${ PLAN_NAMES[PLANS.PASS_BASIC] } dauerhaft – für immer kostenlos: ${ devices }, ${ vaults }. ${ switchLink }"
@@ -18436,6 +18446,9 @@
       ],
       "Apply gift code": [
         "Geschenkcode anwenden"
+      ],
+      "Approval expired": [
+        "Genehmigung abgelaufen"
       ],
       "Approve changes": [
         "Änderungen genehmigen"

@@ -280,6 +280,9 @@
       "${ BRAND_NAME } shop": [
         "Ọjà ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Àwọn ìṣe"
+      ],
       "activate": [
         "mú ṣiṣẹ́"
       ],
@@ -678,6 +681,9 @@
       ],
       "Download updated file": [
         "Gba fáìlì tí a mú dé ojú ìwọ̀n wọlé"
+      ],
+      "Duplicate": [
+        "Ṣe ẹ̀dà"
       ],
       "Edit": [
         "Ṣe àtúkọ rẹ̀"
@@ -1204,6 +1210,9 @@
       "Save and verify": [
         "Fipamọ́ àti jẹ́rìísí"
       ],
+      "Save changes": [
+        "Fipàmọ́ àtúnṣe"
+      ],
       "Save SAML configuration": [
         "Fi ìṣètò SAML pamọ́"
       ],
@@ -1233,6 +1242,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Ẹ yàn ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Yàn gbogbo wọn"
       ],
       "Select billing cycle ${ billingText }": [
         "Yan sáà ìdíyeléni ${ billingText }"
@@ -1347,6 +1359,9 @@
       ],
       "Signing in": [
         "Ó ń wọlé"
+      ],
+      "Skip": [
+        "Fò ó"
       ],
       "Skip to main content": [
         "Fò kọjá sí àkóri àkọ́kọ́"
@@ -2002,14 +2017,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Olùbójútó ọ̀rọ̀ ìgbaniwọlé àfikún àbùdá"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Fi owó pamọ́ pẹ̀lú àwọn àǹfààní Black Friday lórí VPN Swiss tí ó ga ní iyara"
-      ],
-      "Select your Black Friday offer": [
-        "Ẹ yàn ìṣèlànà Black Friday yín"
       ]
     },
     "bf2023: info": {
@@ -6150,6 +6157,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Ìṣe"
+      ],
       "Best deal": [
         "Àǹfààní tó dára jù"
       ],
@@ -6191,6 +6201,9 @@
       ],
       "Password ends with": [
         "Ọ̀rọ̀ ìgbaniwọlé ń parí pẹ̀lú"
+      ],
+      "Permissions": [
+        "Àwọn ẹ̀tọ́"
       ],
       "Protection": [
         "Ààbò"
@@ -11278,9 +11291,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "So àgbègbè ìkápá àkànṣe yín mọ́ (àpẹẹrẹ: ileiseyin.ng) láti lè ṣẹ̀dá àdírẹ́sì ímeèlì fún àwọn ènìyàn mìíràn àti láti bójú tó ${ MAIL_APP_NAME } fún iléiṣẹ́, iléìwé, tàbí ẹgbẹ́."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "So àgbègbè ìkápá àkànṣe yín mọ́ ${ BRAND_NAME } láti ṣètò àwọn àdírẹ́sì ímeèlì àkànṣe (fún àpẹẹrẹ, iwo@ileiseyin.ng). Amòhùnmàwòrán wa yió fi ọ̀nà hàn yín nígbà gbogbo ìṣẹ̀lẹ̀ náà."
       ],
@@ -11500,12 +11510,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Olùrànlọ́wọ́ ìkọwé ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Olùrànlọ́wọ́ ìkọ̀wé ${ LUMO_SHORT_APP_NAME } tí ó ní ìráàyèsí tó gbòòrò"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Olùrànlọ́wọ́ ìkọ̀wé ${ LUMO_SHORT_APP_NAME } tí ìráàyèsí rẹ̀ díwọ́n"
       ],
       "${ n } calendar": [
         "${ n } kàlẹ́ndà"

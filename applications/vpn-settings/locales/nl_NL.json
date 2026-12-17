@@ -42,6 +42,9 @@
       "Active sessions": [
         "Actieve sessies"
       ],
+      "Admin permissions": [
+        "Beheerdersmachtigingen"
+      ],
       "Advanced account protection": [
         "Geavanceerde accountbescherming"
       ],
@@ -86,6 +89,9 @@
       ],
       "Connected addresses": [
         "Verbonden adressen"
+      ],
+      "Connected apps": [
+        "Verbonden apps"
       ],
       "Connection events": [
         "Verbindingsgebeurtenissen"
@@ -270,6 +276,9 @@
       "Trusted contact": [
         "Vertrouwde contactpersoon"
       ],
+      "Trusted contacts": [
+        "Vertrouwde contactpersonen"
+      ],
       "Upgrade plan": [
         "Abonnement upgraden"
       ],
@@ -298,14 +307,29 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } winkel"
       ],
+      "24h": [
+        "24u"
+      ],
+      "30d": [
+        "30d"
+      ],
+      "7d": [
+        "7d"
+      ],
       "About ${ name }": [
         "Over ${ name }"
+      ],
+      "Actions": [
+        "Acties"
       ],
       "activate": [
         "activeer"
       ],
       "Activate": [
         "Activeren"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME } activeren"
       ],
       "Activate organization key": [
         "Organisatiesleutel activeren"
@@ -529,6 +553,9 @@
       "Connect to video conferencing": [
         "Verbinding maken met videovergadering"
       ],
+      "Connect your domain": [
+        "Verbind uw domein"
+      ],
       "Connected": [
         "Verbonden"
       ],
@@ -586,6 +613,9 @@
       "Create folder": [
         "Maak map"
       ],
+      "Create gateway": [
+        "Gateway aanmaken"
+      ],
       "Create Gateway": [
         "Gateway opzetten"
       ],
@@ -597,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Genereer herstelzin"
+      ],
+      "Create subdomain": [
+        "Subdomein aanmaken"
       ],
       "Create users": [
         "Gebruikers aanmaken"
@@ -747,6 +780,9 @@
       ],
       "Download updated file": [
         "Bijgewerkt bestand downloaden"
+      ],
+      "Duplicate": [
+        "Dupliceer"
       ],
       "Edit": [
         "Bewerken"
@@ -1282,6 +1318,9 @@
       "Review": [
         "Bekijken"
       ],
+      "Review & create": [
+        "Beoordelen en aanmaken"
+      ],
       "Review changes": [
         "Wijzigingen beoordelen"
       ],
@@ -1315,6 +1354,9 @@
       "Save and verify": [
         "Opslaan en verifiëren"
       ],
+      "Save changes": [
+        "Wijzigingen opslaan"
+      ],
       "Save SAML configuration": [
         "SAML-configuratie opslaan"
       ],
@@ -1330,6 +1372,9 @@
       "Search settings": [
         "Zoekinstellingen"
       ],
+      "Search users": [
+        "Gebruikers zoeken"
+      ],
       "Secure account": [
         "Account beveiligen"
       ],
@@ -1344,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Selecteer ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Alles selecteren"
       ],
       "Select billing cycle ${ billingText }": [
         "Selecteer factureringscyclus ${ billingText }"
@@ -1405,11 +1453,17 @@
       "Set up a custom domain": [
         "Een eigen domein instellen"
       ],
+      "Set up a domain": [
+        "Een domein instellen"
+      ],
       "Set up account recovery": [
         "Accountherstel instellen"
       ],
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
+      ],
+      "Set up emergency access": [
+        "Noodtoegang instellen"
       ],
       "Set up recovery": [
         "Herstel instellen"
@@ -1434,6 +1488,9 @@
       ],
       "Show all": [
         "Alles weergeven"
+      ],
+      "Show load history for ${ ip }": [
+        "Belastingsgeschiedenis voor ${ ip } tonen"
       ],
       "Show more": [
         "Meer weergeven"
@@ -1464,6 +1521,9 @@
       ],
       "Signing in": [
         "Aanmelden"
+      ],
+      "Skip": [
+        "Overslaan"
       ],
       "Skip to main content": [
         "Direct naar hoofdinhoud"
@@ -1618,6 +1678,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Gebruik ${ VPN_SHORT_APP_NAME } voor gegevensprivacy"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Gebruik een ${ BRAND_NAME }-subdomein"
+      ],
       "Use a different card": [
         "Gebruik een andere kaart"
       ],
@@ -1737,6 +1800,9 @@
     "Action for user session": {
       "Revoke": [
         "Intrekken"
+      ],
+      "Revoke session of ${ appName }": [
+        "Sessie van ${ appName } intrekken"
       ]
     },
     "Action subscription": {
@@ -1970,6 +2036,11 @@
         "beheerder"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie van ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 nieuwe beheerdersrollen"
@@ -2168,14 +2239,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium wachtwoordmanager"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Bespaar met Black Friday-deals op supersnel Swiss VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Selecteer uw Black Friday-aanbieding"
       ]
     },
     "bf2023: info": {
@@ -3784,6 +3847,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3837,8 +3903,17 @@
       "Delete domain?": [
         "Domein verwijderen?"
       ],
+      "Delete subdomain?": [
+        "Subdomein verwijderen?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Het kan even duren voordat u dit subdomein weer kunt terugkrijgen."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Houd er rekening mee dat als u dit domein verwijdert ${ domainName }, alle geassocieerde adressen uitgeschakeld worden."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Houd er rekening mee dat als u dit subdomein ${ domainName } verwijdert, alle adressen die hieraan zijn gekoppeld, worden uitgeschakeld."
       ]
     },
     "Delete group prompt": {
@@ -3863,6 +3938,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "De end-to-end-versleuteling van ${ BRAND_NAME } betekent dat alleen u uw gegevens kunt ontgrendelen. Stel nu herstelopties in om ervoor te zorgen dat u nooit de toegang verliest."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "De end-to-end-encryptie van ${ BRAND_NAME } betekent dat alleen uw beheerder uw gegevens kan ontgrendelen als u uw wachtwoord kwijtraakt."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "Met ${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } kunt u samenwerken met anderen in een veilige, versleutelde omgeving."
       ],
@@ -3874,6 +3952,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Voeg mappen en bestanden toe aan ${ DRIVE_APP_NAME } en nodig teamleden uit om ze te bekijken of te bewerken."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Videoconferentiekoppelingen toevoegen aan ${ CALENDAR_APP_NAME }-afspraken"
       ],
       "Also included": [
         "Ook inbegrepen"
@@ -3890,14 +3971,26 @@
       "Bring over your files and folders from another provider.": [
         "Breng uw bestanden en mappen over van een andere provider."
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Breng de e-mail, agenda’s en contacten van uw team in een paar stappen naar ${ BRAND_NAME } met de migratieassistent."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Bouw vertrouwen en merkherkenning op met professionele e-mailadressen met uw eigen domeinnaam."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureer dit eerst om uw organisatie te activeren en uw e-mailadres aan te passen."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Verbind uw ${ BRAND_NAME }-account met een andere service."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Verbind uw CRM, website, printers en meer."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Bepaal welke inloggegevens kunnen worden gebruikt om toegang te krijgen tot uw account."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Maak een Zoom vergadering en voeg aansluitgegevens met één klik toe aan uw evenement."
@@ -3992,11 +4085,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Zodra de verbinding is verbroken, kunt u geen e-mails meer verzenden of ontvangen als ${ address.Email } in ${ BRAND_NAME }. E-mails die naar dit adres worden verzonden, komen nog wel aan in Gmail, maar niet in ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Bescherm de toegang tot uw account en ontvang meldingen bij verdachte activiteit."
+      ],
+      "Review where and how your account has been used.": [
+        "Bekijk waar en hoe uw account is gebruikt."
+      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Stel accounts in voor alle gebruikers en nodig hen uit om lid te worden van ${ BRAND_NAME }."
       ],
       "Share error logs with ${ BRAND_NAME }": [
         "Deel foutenlogs met ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Prestatiegegevens en gebruiksstatistieken delen met ${ BRAND_NAME }"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Vereenvoudig het synchroniseren en plannen met gedeelde agenda's."
@@ -4006,6 +4108,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Hiermee krijgt u weer toegang tot uw ${ BRAND_NAME } account, maar uw versleutelde gegevens worden niet hersteld."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Hiermee kunt u opnieuw toegang krijgen tot uw ${ BRAND_NAME }-account als u uw wachtwoord kwijtraakt."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Hiermee kunt u opnieuw toegang krijgen tot uw ${ BRAND_NAME }-account."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Dit kan gebeuren als de toegangsrechten zijn ingetrokken of als uw wachtwoord is gewijzigd."
@@ -4049,6 +4157,12 @@
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Het spijt ons u te moeten zien vertrekken. Als u even tijd heeft, zouden we het zeer op prijs stellen te horen waarom u wilt annuleren. Uw feedback helpt ons ${ BRAND_NAME } beter te maken voor iedereen."
       ],
+      "Where you're signed in": [
+        "Waar u bent ingelogd"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Bepaal met noodtoegang wat er met uw gegevens gebeurt als u iets overkomt, en kies vertrouwde contactpersonen die veilig toegang hebben tot uw ${ BRAND_NAME }-account wanneer u dat zelf niet kunt."
+      ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "U kunt afspraken importeren in iCal formaat (. ics-bestand). Het bestand moet een maximale grootte hebben van ${ MAX_IMPORT_FILE_SIZE_STRING } en mag maximaal ${ MAX_IMPORT_EVENTS_STRING } afspraken bevatten. Als uw bestand groter is, splitst u het op in kleinere bestanden."
       ],
@@ -4076,6 +4190,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Uw gratis ${ MAIL_APP_NAME }-account wordt geleverd met beperkte opslagruimte, dus we importeren alleen uw meest recente Gmail-e-mails."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ]
     },
     "description": {
@@ -4151,6 +4268,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS beheerd door ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Geverifieerd"
       ]
@@ -5000,6 +5120,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan geen verbinding maken met uw externe account"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "De subdomeinen van ${ BRAND_NAME } zijn momenteel niet beschikbaar. Probeer het later nog eens, of koppel een domein dat u zelf bezit."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. U kunt ook onze ${ statusPageLink } bekijken"
       ],
@@ -5130,6 +5253,9 @@
       ],
       "Failed to update detailed monitoring.": [
         "Gedetailleerde monitoring kon niet worden bijgewerkt."
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Bestand te groot. Uw logo mag maximaal 10 MB zijn."
       ],
       "Folder name cannot be empty.": [
         "Mapnaam mag niet leeg zijn."
@@ -5442,6 +5568,12 @@
       "Tab closed": [
         "Tab gesloten"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Dat subdomein is al in gebruik. Kies een ander subdomein."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "De goedkeuring van de beheerder is verlopen voordat het nieuwe wachtwoord was ingesteld"
+      ],
       "The amount due has changed. Please try again.": [
         "Het verschuldigde bedrag is gewijzigd. Probeer het opnieuw."
       ],
@@ -5573,6 +5705,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Gebruik een e-mailadres op een domein dat voor SSO is geconfigureerd"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Gebruik kleine letters, cijfers en koppeltekens."
       ],
       "Username must begin with a letter or digit": [
         "Gebruikersnaam moet met een letter of cijfer beginnen"
@@ -6347,6 +6482,9 @@
       "Touch your security key to continue.": [
         "Raak uw beveiligingssleutel aan om door te gaan."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Gebruik een fysieke U2F- of FIDO2-sleutel"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Gebruik de vingerafdruk, het gezicht, de pincode of de schermvergrendeling van dit apparaat"
       ],
@@ -6595,8 +6733,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Acties"
+      ],
       "App": [
         "App"
+      ],
+      "Assigned to": [
+        "Toegewezen aan"
       ],
       "Best deal": [
         "Beste deal"
@@ -6610,6 +6754,9 @@
       "Device": [
         "Apparaat"
       ],
+      "Device and app": [
+        "Apparaat en app"
+      ],
       "Domain": [
         "Domein"
       ],
@@ -6621,6 +6768,9 @@
       ],
       "IP address": [
         "IP-adres"
+      ],
+      "IP, location and ISP": [
+        "IP, locatie en ISP"
       ],
       "Key type": [
         "Sleuteltype"
@@ -6640,8 +6790,14 @@
       "Password ends with": [
         "Wachtwoord eindigt met"
       ],
+      "Permissions": [
+        "Machtigingen"
+      ],
       "Protection": [
         "Bescherming"
+      ],
+      "Role": [
+        "Functie"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Bespaar fors op de beste ${ VPN_APP_NAME } deals"
@@ -7086,6 +7242,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } heeft uw toestemming tot ${ enableDesktopNotifications } nodig."
       ],
+      "${ areas } page access": [
+        "Toegang tot ${ areas } pagina",
+        "Toegang tot ${ areas } pagina’s"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ BRAND_NAME } Business-abonnementen bieden uw team alle samenwerkingstools die ze nodig hebben om productief en georganiseerd te werken, terwijl uw bedrijf wordt beschermd."
       ],
@@ -7117,6 +7277,14 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } samengevoegde agenda",
         "${ calendarsToBeMergedCount } samengevoegde agenda's"
+      ],
+      "${ changes } permission": [
+        "${ changes } toestemming",
+        "${ changes } toestemmingen"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } toestemming",
+        "${ changes }/${ total } toestemmingen"
       ],
       "${ count } group": [
         "${ count } groep",
@@ -7156,6 +7324,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: voorbeeld in lage resolutie"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } groep geselecteerd",
+        "${ groupCount } groepen geselecteerd"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } en ${ userPart } geselecteerd",
+        "${ groupPart } en ${ userPart } geselecteerd"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } van uw familieleden gebruiken tweestapsverificatie authenticatie",
@@ -7256,6 +7432,9 @@
       "${ planName } expires today.": [
         "${ planName } verloopt vandaag."
       ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } is alleen beschikbaar voor nieuwe accounts."
+      ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } voor organisaties is een geavanceerd accountbeschermingsprogramma dat wordt aangedreven door geavanceerde AI-systemen en specialisten die de klok rond werken om uw organisatie te beschermen tegen kwaadwillenden en beveiligingsbedreigingen."
       ],
@@ -7318,6 +7497,9 @@
       "${ storage } storage": [
         "${ storage } opslag"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } is van u. Gebruik het om teamadressen aan te maken. U kunt later uw eigen domein koppelen, zodra u daar klaar voor bent."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om verlies van toegang te voorkomen. ${ learnMoreLink }"
       ],
@@ -7327,6 +7509,10 @@
       "${ total } user found": [
         "${ total } gebruiker gevonden",
         "${ total } gebruikers gevonden"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } gebruiker geselecteerd",
+        "${ userCount } gebruikers geselecteerd"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbergt uw internetverkeer. ${ PASS_SHORT_APP_NAME } verbergt uw identiteit\n— oneindig **hide-my-email aliassen** en **dark-web waarschuwingen** als uw gegevens ooit uitlekken."
@@ -7441,6 +7627,9 @@
       "Account successfully updated": [
         "Account succesvol bijgewerkt"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Activeer ${ PROTON_SENTINEL_NAME } om locaties, internetprovider en verdachte activiteit bij te houden."
+      ],
       "active": [
         "actief"
       ],
@@ -7552,6 +7741,9 @@
       "All users": [
         "Alle gebruikers"
       ],
+      "All users selected": [
+        "Alle gebruikers geselecteerd"
+      ],
       "All your changes will be lost.": [
         "Alle wijzigingen gaan verloren."
       ],
@@ -7597,6 +7789,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Bedrag onder minimum (${ amount })."
+      ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Een beheerdersrol is een groep beheerdersmachtigingen die u kunt toewijzen aan de leden van uw organisatie."
       ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Een beheerder heeft uw wachtwoordreset geweigerd. Neem contact op met uw beheerder als het probleem zich blijft voordoen."
@@ -7706,6 +7901,9 @@
       "Beta": [
         "Bèta"
       ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Tussen ${ GATEWAY_NAME_MIN } en ${ GATEWAY_NAME_MAX } tekens"
+      ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Gefactureerd voor ${ monthlyDiscountedPriceElement } gedurende de eerste 6 maanden, wordt verlengd voor ${ monthlyRenewalPriceElement }."
       ],
@@ -7807,6 +8005,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Configureer SAML-authenticatie voor uw organisatie via een identiteitsprovider zoals Okta, Microsoft Azure of Google Identity Platform. Dit zal SAML voor de hele organisatie inschakelen."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Koppel een eigen domein of gebruik een ${ BRAND_NAME }-subdomein om gebruikers toe te voegen"
+      ],
+      "Connect a custom domain to add users": [
+        "Koppel een eigen domein om gebruikers toe te voegen"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Koppel een domein of claim een ${ BRAND_NAME }-subdomein om gebruikers toe te voegen."
+      ],
+      "Connect a domain to add users.": [
+        "Koppel een domein om gebruikers toe te voegen."
       ],
       "Connection data will be available in around 1 hour.": [
         "Verbindingsgegevens zullen beschikbaar zijn in ongeveer 1 uur."
@@ -8156,6 +8366,12 @@
       "Ensure your organization is always protected": [
         "Zorg ervoor dat uw organisatie altijd beschermd is"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Voer een tijdgebonden eenmalig wachtwoord van een app in"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Voer een geldige gatewaynaam in om door te gaan"
+      ],
       "Enter code": [
         "Voer code in"
       ],
@@ -8402,6 +8618,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Als u onlangs uw wachtwoord opnieuw hebt ingesteld, kunt u ${ recoveryMethodLink } gebruiken om uw gegevens te ontgrendelen. Als dit komt door een eerdere wachtwoordreset, kunt u voorkomen dat het bericht opnieuw wordt weergegeven."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Als uw account door een organisatie wordt beheerd, neem dan contact op met uw beheerder om uw wachtwoord opnieuw in te stellen."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Als uw organisatie publieke figuren heeft, gevoelige gegevens verwerkt, of het doelwit kan zijn van cyberaanvallen, wordt u sterk aangeraden om ${ PROTON_SENTINEL_NAME } in te schakelen voor iedereen binnen uw organisatie."
       ],
@@ -8551,6 +8770,9 @@
       "Let's get started by pressing the New group button above": [
         "Laten we beginnen door bovenin op de Nieuwe groep knop te klikken"
       ],
+      "Letters, digits, and dashes only": [
+        "Enkel letters, cijfers en streepjes"
+      ],
       "Link copied to clipboard": [
         "Link gekopieerd naar klembord"
       ],
@@ -8595,6 +8817,9 @@
       ],
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Belangrijke e-maildiensten kunnen uw e-mails afwijzen of filteren op spam als SPF/DKIM/DMARC ontbreekt of niet goed wordt ingesteld."
+      ],
+      "Make a change to continue": [
+        "Breng een wijziging aan om door te gaan"
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Zorg ervoor dat u ${ addARecoveryMethod }, zodat u terug toegang kunt krijgen tot uw account wanneer u uw wachtwoord vergeten bent."
@@ -8689,6 +8914,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Er zijn geen apparaat- of locatiegegevens beschikbaar voor dit inlogverzoek. Bevestig alleen als u op dit moment inlogt."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Nog geen gebeurtenissen. Schakel de accountmonitor in om gebeurtenissen te laden."
+      ],
       "No gateways": [
         "Geen gateways"
       ],
@@ -8707,6 +8935,9 @@
       "No results found": [
         "Geen resultaten gevonden"
       ],
+      "No servers selected": [
+        "Geen servers geselecteerd"
+      ],
       "No service accounts match your search.": [
         "Geen serviceaccounts komen overeen met uw zoekopdracht."
       ],
@@ -8715,6 +8946,12 @@
       ],
       "No single sign-on": [
         "Geen Single Sign-On"
+      ],
+      "No spaces": [
+        "Geen spaties"
+      ],
+      "No users or groups selected": [
+        "Geen gebruikers of groepen geselecteerd"
       ],
       "None selected": [
         "Geen geselecteerd"
@@ -8766,6 +9003,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Open de handleiding voor aanbevolen acties en nuttige koppelingen."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Open uw ${ dnsSettingsLink } om de records toe te voegen"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Open uw actieve sessie in de browser en ga naar **Instellingen → Alle instellingen → Herstel → Instellingen voor wachtwoordherstel.**"
@@ -8852,6 +9092,9 @@
       ],
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "U wordt regelmatig gevraagd uw wachtwoord voor ${ BRAND_NAME } te verifiëren, zodat u het niet vergeet. In de loop van de tijd wordt u minder vaak gevraagd."
+      ],
+      "Pick at least one dedicated server to continue": [
+        "Kies ten minste één dedicated server om door te gaan"
       ],
       "Please add a password for the user on row": [
         "Voeg een wachtwoord toe voor de gebruiker op de rij",
@@ -8957,6 +9200,12 @@
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Zet ${ mobileConfigArtifact } via uw MDM op elke beheerde Mac."
       ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Lees waar en hoe u de DNS van uw ${ providerName } bijwerkt ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Lees waar en hoe u uw DNS bijwerkt ${ guideLink }."
+      ],
       "Reading connections…": [
         "Verbindingen lezen…"
       ],
@@ -9004,6 +9253,12 @@
       ],
       "Registering your subscription…": [
         "Uw abonnement registreren…"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Verwijder enkele servers uit de landen die hun limiet overschrijden"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Verwijder enkele servers om binnen de beschikbare servers te blijven"
       ],
       "Request a phone call": [
         "Telefoongesprek aanvragen"
@@ -9059,6 +9314,9 @@
       "Select a group to view its members and settings.": [
         "Selecteer een groep om de leden en instellingen ervan te bekijken."
       ],
+      "Select at least one user or group to continue": [
+        "Selecteer ten minste één gebruiker of groep om door te gaan"
+      ],
       "Select one or multiple user affiliations": [
         "Selecteer één of meerdere gebruikers affiliaties"
       ],
@@ -9097,6 +9355,9 @@
       ],
       "Session timed out": [
         "Sessie verlopen"
+      ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Sessies verlopen na 60 dagen inactiviteit."
       ],
       "Set up a custom domain to use service accounts": [
         "Stel een eigen domein in om serviceaccounts te gebruiken"
@@ -9162,8 +9423,14 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "SSO-gebruikers kunnen niet inloggen op apparaten waarop always-on is afgedwongen."
       ],
+      "Start monitoring the dark web": [
+        "Begin met het monitoren van het darkweb"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Begin het te delen met contacten en gebruik het voor online diensten."
+      ],
+      "Starts with a letter": [
+        "Begint met een letter"
       ],
       "Storage allocated to other users in this organisation": [
         "Opslagruimte toegewezen aan andere gebruikers binnen deze organisatie"
@@ -9176,6 +9443,9 @@
       ],
       "Storage used by this user": [
         "Opslagruimte gebruikt door deze gebruiker"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeinen kunnen na aanmaak niet meer worden gewijzigd."
       ],
       "Submit": [
         "Versturen"
@@ -9356,11 +9626,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Dit bericht zal het supportteam niet bereiken. Als u een probleem heeft met onze dienst of als er vanuit onze kant actie ondernomen moet worden ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Deze naam kan later niet meer worden gewijzigd."
+      ],
       "This page will continue to the next step.": [
         "Deze pagina gaat verder naar de volgende stap."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Dit wachtwoord wordt gebruikt om in te loggen op uw ${ BRAND_NAME }-account."
+      ],
+      "This role can't be edited": [
+        "Deze rol kan niet worden bewerkt"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Deze service is niet beschikbaar voor gebruikers die inloggen met Single Sign-On."
@@ -9397,6 +9673,9 @@
       ],
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Dit verwijdert permanent alle gegevens en e-mailadressen die aan deze gebruiker zijn gekoppeld."
+      ],
+      "This will permanently delete your account and all of its data.": [
+        "Hiermee verwijdert u uw account en alle bijbehorende gegevens definitief."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Dit zal het apparaat **${ name }** afwijzen, die proberen in te loggen op uw ${ BRAND_NAME } account op **${ date }**."
@@ -9455,6 +9734,9 @@
       "To create your first user group, go to": [
         "Om uw eerste gebruikersgroep aan te maken, ga naar"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Ga naar ${ groupsLink } om uw eerste gebruikersgroep aan te maken."
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Om uw vergrendelde gegevens te decoderen en te bekijken na een wachtwoordreset, selecteert u een herstelmethode."
       ],
@@ -9509,6 +9791,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Download en installeer de ${ VPN_APP_NAME }-applicatie en maak verbinding met een server om uw verbinding te beveiligen."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Schakel ${ PROTON_SENTINEL_NAME } in om gedetailleerde accountactiviteit bij te houden."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Vul uw account op met credits die u kunt gebruiken om zich aan te melden bij een nieuw plan of uw huidige abonnement te vernieuwen. U krijgt één krediet voor elke ${ i18nCurrency } die u gebruikt."
       ],
@@ -9557,6 +9842,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unieke ID gegenereerd door uw identiteitsprovider, meestal in de vorm van een URL die de naam van de identiteitsprovider erin bevat (bv. https://idp.example.com/XXXXX)."
       ],
+      "Unique name": [
+        "Unieke naam"
+      ],
       "Unknown app": [
         "Onbekende app"
       ],
@@ -9599,6 +9887,9 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Upgrade om de ${ monitorLink } te ontgrendelen."
       ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Upgrade uw abonnement om ${ PROTON_SENTINEL_NAME } te krijgen"
+      ],
       "Upload your completed CSV file to create accounts": [
         "Upload uw voltooide CSV-bestand om accounts aan te maken"
       ],
@@ -9619,6 +9910,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Gebruik een bestaand e-mailadres of maak een gratis ${ protonDomain }-adres aan."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Gebruik uitsluitend letters, cijfers en koppeltekens."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Gebruik de beste servers volgens de huidige belasting en positie: ${ formattedBestServerName }"
@@ -9712,6 +10006,9 @@
       ],
       "We generated a strong password for you": [
         "We genereerden een sterk wachtwoord voor u"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "We raden sterk aan om meerdere servers op verschillende locaties te gebruiken voor redundantie."
       ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "We houden het dark web in de gaten voor instanties waar uw persoonlijke gegevens (zoals een e-mailadres of wachtwoord dat op een website van derden wordt gebruikt) worden gelekt of gecompromitteerd."
@@ -9888,6 +10185,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "U gebruikt meer opslag dan is inbegrepen in een ${ downgradedPlanName } abonnement. Wis of verwijder gegevens om te kunnen downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "U kunt later in de instellingen een domein of subdomein toevoegen."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "U kunt geïmporteerde agenda's ook samenvoegen met bestaande ${ BRAND_NAME }-agenda's."
       ],
@@ -10007,6 +10307,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "U moet de geheime sleutel van uw organisatie met het wachtwoord van uw backup organisatiesleutel, die u via uw organisatiebeheerder kan verkrijgen, activeren."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "U moet een kredietkaart of een bankrekening gekoppeld hebben aan uw PayPal-account om deze toe te voegen als betaalmethode."
       ],
@@ -10024,6 +10327,9 @@
       ],
       "You will need a ${ BRAND_NAME } address to use ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "U heeft een ${ BRAND_NAME }-adres nodig om ${ MAIL_APP_NAME } en ${ CALENDAR_APP_NAME } te gebruiken"
+      ],
+      "You will not be able to reactivate this account.": [
+        "U kunt dit account niet opnieuw activeren."
       ],
       "You will not be asked for a one-time code or a security key.": [
         "U wordt niet gevraagd om een eenmalige code of een beveiligingssleutel."
@@ -10087,6 +10393,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Uw toegang wordt binnenkort beperkt. ${ subscribeLink } om de voordelen van ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } te behouden of ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "Uw accountactiviteit is zichtbaar in de ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Uw account heeft minstens één onbetaalde factuur. Uw toegang wordt binnenkort beperkt. ${ payInvoiceLink }"
       ],
@@ -10099,11 +10408,17 @@
       "Your account was successfully updated with this promotion": [
         "Uw account werd succesvol bijgewerkt met deze promotie."
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "De goedkeuring van uw beheerder is verlopen voordat u een nieuw wachtwoord heeft ingesteld. Begin opnieuw en vraag uw beheerder om het opnieuw instellen van uw wachtwoord opnieuw goed te keuren."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Uw Always-on VPN-apparaatprofiel is klaar voor implementatie."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Uw gegevens zijn klaar om te importeren van ${ importedEmailAddressStrong } naar uw ${ BRAND_NAME } account."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
@@ -10147,6 +10462,9 @@
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
         "Uw organisatie beheert uw account. Deel deze bevestigingscode met een beheerder van uw organisatie zodat die uw wachtwoordreset kan goedkeuren."
       ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Uw organisatie beheert uw herstel-e-mailadres. Neem contact op met uw beheerder om het te wijzigen."
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Uw organisatie maakt gebruik van een enkele aanmelding (SSO). Druk op aanmelden om door te gaan met uw SSO-provider."
       ],
@@ -10161,6 +10479,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Uw telefoonnummer wordt alleen gebruikt voor deze eenmalige verificatie."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Uw abonnement bevat geen ${ DARK_WEB_MONITORING_NAME }. Vraag uw beheerder om te upgraden."
       ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Uw profiel en wijzigingen daarin zijn zichtbaar voor andere ${ BRAND_NAME }-gebruikers."
@@ -10181,11 +10502,17 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Uw geplande abonnement begint op ${ renewalTime } en wordt elke maand automatisch vernieuwd."
       ],
+      "Your session stays active until you sign out or change your password.": [
+        "Uw sessie blijft actief totdat u uitlogt of uw wachtwoord wijzigt."
+      ],
       "Your storage": [
         "Uw opslag"
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Uw abonnement wordt automatisch verlengd op ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "De e-mailadressen van uw team eindigen op:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Uw proefperiode eindigt over ${ timeRemaining }."
@@ -10478,6 +10805,9 @@
       "Advanced": [
         "Geavanceerd"
       ],
+      "All users": [
+        "Alle gebruikers"
+      ],
       "Allow": [
         "Geautoriseerde adressen"
       ],
@@ -10523,6 +10853,9 @@
       "Apply policy to": [
         "Policy toepassen op"
       ],
+      "Apply to": [
+        "Toepassen op"
+      ],
       "Ask members to set up 2FA": [
         "Vraag de leden om 2FA in te stellen"
       ],
@@ -10537,6 +10870,9 @@
       ],
       "Automatic email forwarding": [
         "Automatisch doorsturen van e-mail"
+      ],
+      "Average load": [
+        "Gemiddelde belasting"
       ],
       "Awarded": [
         "Toegekend"
@@ -10707,6 +11043,12 @@
       "Date": [
         "Datum"
       ],
+      "Dedicated servers": [
+        "Dedicated servers"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Dedicated servers (${ serverCount })"
+      ],
       "Default language": [
         "Standaardtaal"
       ],
@@ -10859,6 +11201,9 @@
       ],
       "Gateway name": [
         "Naam Gateway"
+      ],
+      "Gateway name requirements": [
+        "Vereisten voor gatewaynaam"
       ],
       "Get the deal": [
         "Pak deze deal"
@@ -11061,6 +11406,9 @@
       "Notification email address": [
         "E-mail adres voor meldingen"
       ],
+      "Now": [
+        "Nu"
+      ],
       "Numbers": [
         "Getallen"
       ],
@@ -11117,6 +11465,9 @@
       ],
       "Payment method": [
         "Betalingsmethode"
+      ],
+      "Peak load": [
+        "Piekbelasting"
       ],
       "Pending": [
         "In afwachting"
@@ -11223,6 +11574,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
       ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
+      ],
       "Search": [
         "Zoeken"
       ],
@@ -11284,6 +11638,9 @@
       "Special characters": [
         "Speciale tekens"
       ],
+      "Specific users": [
+        "Specifieke gebruikers"
+      ],
       "Start date": [
         "Begindatum"
       ],
@@ -11304,6 +11661,9 @@
       ],
       "Strong password": [
         "Sterk wachtwoord"
+      ],
+      "Subdomain name": [
+        "Subdomeinnaam"
       ],
       "Subscription options": [
         "Abonnementsopties"
@@ -11474,6 +11834,11 @@
         "Tot"
       ]
     },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Dit subdomein wordt aangeboden door ${ BRAND_NAME } en de bijbehorende DNS-records worden voor u beheerd."
+      ]
+    },
     "Label for adding a new custom domain": {
       "Add a domain that you own to your ${ MAIL_APP_NAME } account.": [
         "Voeg een domein toe waarvan u de eigenaar bent aan uw ${ MAIL_APP_NAME } account."
@@ -11563,6 +11928,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "DNS-instellingen van ${ providerName }"
+      ],
+      "Account monitor": [
+        "Accountmonitor"
+      ],
       "activity monitor": [
         "activiteitenmonitor"
       ],
@@ -11903,6 +12274,15 @@
       ],
       "Enable detailed events": [
         "Gedetailleerde gebeurtenissen inschakelen"
+      ],
+      "Records the IP addresses for each event": [
+        "Registreert de IP-adressen voor elke gebeurtenis"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "IP-adressen, locaties, internetproviders en verdachte activiteit bijhouden"
+      ],
+      "Tracks all authentication attempts": [
+        "Houdt alle verificatiepogingen bij"
       ]
     },
     "lumo_2026: feature": {
@@ -12228,6 +12608,9 @@
       "Approve": [
         "Goedkeuren"
       ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Keur dit alleen goed als u dit verzoek met de gebruiker heeft bevestigd. Hierdoor wordt de gebruiker op alle apparaten uitgelogd en stelt die daarna een nieuw wachtwoord in."
+      ],
       "Approve password reset?": [
         "Wachtwoordreset goedkeuren?"
       ],
@@ -12280,11 +12663,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Verbind uw eigen domein (bijv. uwbedrijf.com) om e-mailadressen voor andere personen aan te maken en ${ MAIL_APP_NAME } te beheren voor een bedrijf, school of groep."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Verbind uw aangepaste domein met ${ BRAND_NAME } om aangepaste e-mailadressen in te stellen (bijv. u@uwbedrijf.com). Onze wizard leidt u door het proces."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Hebt u nog geen domein? Claim dan een subdomein op ${ apex } (bijvoorbeeld uwbedrijf.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Bekijk de activiteit van ${ PASS_APP_NAME } binnen uw organisatie."
@@ -12502,12 +12885,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } schrijfassistent"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met uitgebreide toegang"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } schrijfassistent met beperkte toegang"
       ],
       "${ n } calendar": [
         "${ n } agenda",
@@ -14156,6 +14533,9 @@
       "File in PNG or JPEG format": [
         "Bestand in PNG- of JPEG-formaat"
       ],
+      "Square image": [
+        "Vierkante afbeelding"
+      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Gebruikers zullen uw logo zien in plaats van het ${ BRAND_NAME }-pictogram wanneer ze inlogt zijn op onze webapps."
       ]
@@ -14515,6 +14895,9 @@
       "Edit billing address": [
         "Factuuradres bewerken"
       ],
+      "Expiry": [
+        "Vervaldatum"
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -14793,20 +15176,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME }-beleidsregels voor toestemmingen"
+      ],
+      "Access control": [
+        "Toegangsbeheer"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Activiteitsmonitor – ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Activiteitenmonitor – ${ VPN_SHORT_APP_NAME }-gateways"
+      ],
+      "Activity monitor - Account": [
+        "Activiteitsmonitor – Account"
+      ],
+      "Admin roles": [
+        "Beheerdersfuncties"
+      ],
+      "Customization": [
+        "Aanpassing"
+      ],
+      "Data retention": [
+        "Bewaartermijn van gegevens"
+      ],
+      "Domain names": [
+        "Domeinnamen"
+      ],
+      "Gateways": [
+        "Gateways"
+      ],
+      "Groups": [
+        "Groepen"
+      ],
       "No permission": [
         "Geen toestemming"
+      ],
+      "Organization key": [
+        "Organisatiesleutel"
       ],
       "Organization only": [
         "Alleen organisatie"
       ],
+      "Password generation rule": [
+        "Regel voor het genereren van wachtwoorden"
+      ],
+      "Pause list": [
+        "Lijst pauzeren"
+      ],
       "Receive from all": [
         "Ontvang van alle"
+      ],
+      "Reports": [
+        "Rapporten"
+      ],
+      "SAML configuration": [
+        "SAML-configuratie"
+      ],
+      "SCIM configuration": [
+        "SCIM-configuratie"
+      ],
+      "Security policies": [
+        "Beveiligingsbeleid"
       ],
       "Send to all": [
         "Sturen aan alle"
       ],
+      "Service accounts": [
+        "Serviceaccounts"
+      ],
       "Setup incomplete": [
         "Set-up niet voltooid"
+      ],
+      "Shared servers": [
+        "Gedeelde servers"
+      ],
+      "User keys": [
+        "Gebruikerssleutels"
+      ],
+      "Users": [
+        "Gebruikers"
+      ],
+      "Vault ownership": [
+        "Eigenaarschap van de kluis"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "toewijzen"
+      ],
+      "can approve password reset": [
+        "kan wachtwoordherstel goedkeuren"
+      ],
+      "create": [
+        "aanmaken"
+      ],
+      "delete": [
+        "verwijderen"
+      ],
+      "enable or disable accounts": [
+        "accounts in- of uitschakelen"
+      ],
+      "export": [
+        "exporteren"
+      ],
+      "impersonation": [
+        "impersonatie"
+      ],
+      "read": [
+        "lezen"
+      ],
+      "update": [
+        "bijwerken"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitoring"
+      ],
+      "Organization settings": [
+        "Organisatie-instellingen"
+      ],
+      "Other": [
+        "Overig"
+      ],
+      "User management": [
+        "Gebruikersbeheer"
       ]
     },
     "Placeholder": {
@@ -14966,6 +15464,9 @@
       "Your organization name": [
         "Uw organisatienaam"
       ],
+      "your-organization": [
+        "uw-organisatie"
+      ],
       "yourdomain.com": [
         "uwdomein.com"
       ],
@@ -15086,6 +15587,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Onbekend"
       ],
       "Yahoo": [
         "Yahoo"
@@ -17202,6 +17706,9 @@
       "... waiting": [
         "... wachten"
       ],
+      "Activate": [
+        "Activeren"
+      ],
       "Add a phone number": [
         "Voeg een telefoonnummer toe"
       ],
@@ -17223,6 +17730,9 @@
       "Disabled": [
         "Uitgeschakeld"
       ],
+      "Enable": [
+        "Inschakelen"
+      ],
       "Enabled": [
         "Ingeschakeld"
       ],
@@ -17240,6 +17750,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Laatst gewijzigd op ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Laatste gebeurtenis ${ date }"
+      ],
+      "No events yet": [
+        "Nog geen gebeurtenissen"
       ],
       "Not saved": [
         "Niet opgeslagen"
@@ -18502,6 +19018,9 @@
       "Add external address?": [
         "Extern adres toevoegen?"
       ],
+      "Add new servers": [
+        "Nieuwe servers toevoegen"
+      ],
       "Add PayPal payment method": [
         "Voeg PayPal als betalingsmethode toe"
       ],
@@ -18531,6 +19050,9 @@
       ],
       "Add users to \"${ policyName }\"": [
         "Gebruikers toevoegen aan${ policyName }\""
+      ],
+      "Admin roles": [
+        "Beheerdersfuncties"
       ],
       "Advanced configuration": [
         "Geavanceerde configuratie"
@@ -18570,6 +19092,9 @@
       ],
       "Apply gift code": [
         "Geschenkcode toepassen"
+      ],
+      "Approval expired": [
+        "Goedkeuring verlopen"
       ],
       "Approve changes": [
         "Wijzigingen goedkeuren"
@@ -18685,6 +19210,9 @@
       "Confirm": [
         "Bevestigen"
       ],
+      "Confirm your subdomain": [
+        "Bevestig uw subdomein"
+      ],
       "Connect apps and devices": [
         "Apps en apparaten verbinden"
       ],
@@ -18734,6 +19262,9 @@
       "Create Gateway": [
         "Gateway aanmaken"
       ],
+      "Create gateway": [
+        "Gateway aanmaken"
+      ],
       "Create group": [
         "Groep aanmaken"
       ],
@@ -18754,6 +19285,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Maak uw ${ BRAND_NAME }-adres aan"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Maak uw ${ BRAND_NAME }-subdomein aan"
       ],
       "Created": [
         "Aangemaakt"
@@ -18796,6 +19330,9 @@
       ],
       "Dashboard": [
         "Dashboard"
+      ],
+      "Data and privacy": [
+        "Gegevens en privacy"
       ],
       "Data collection": [
         "Gegevensverzameling"
@@ -18909,6 +19446,9 @@
       "Disconnected from Gmail": [
         "Ontkoppeld van Gmail"
       ],
+      "Do you already own a domain?": [
+        "Hebt u al een domeinnaam?"
+      ],
       "Domain names": [
         "Domeinnamen"
       ],
@@ -18953,6 +19493,9 @@
       ],
       "Edit email address": [
         "Wijzig e-mailadres"
+      ],
+      "Edit gateway": [
+        "Gateway bewerken"
       ],
       "Edit Gateway ${ currentName }": [
         "Gateway ${ currentName } aanpassen"
@@ -19184,6 +19727,9 @@
       "Main password": [
         "Hoofdwachtwoord"
       ],
+      "Make a plan for your digital legacy": [
+        "Een plan maken voor uw digitale nalatenschap"
+      ],
       "Make your business stand out": [
         "Laat uw bedrijf opvallen"
       ],
@@ -19192,6 +19738,9 @@
       ],
       "Minicalendar": [
         "Mini-agenda"
+      ],
+      "Moving from ${ displayName }?": [
+        "Verhuist u van ${ displayName }?"
       ],
       "Multi-user support": [
         "Ondersteuning voor meerdere gebruikers"
@@ -19346,6 +19895,9 @@
       "Recovery file": [
         "Herstelbestand"
       ],
+      "Recovery options": [
+        "Herstelopties"
+      ],
       "Recovery phrase": [
         "Herstel zin"
       ],
@@ -19418,11 +19970,20 @@
       "Restore administrator privileges": [
         "Herstel beheerdersbevoegdheden"
       ],
+      "Restrict sign-in": [
+        "Inloggen beperken"
+      ],
       "Restrict sign-in?": [
         "Inloggen beperken?"
       ],
       "Reverse charge not supported": [
         "Omgekeerde btw niet ondersteund"
+      ],
+      "Review changes": [
+        "Wijzigingen controleren"
+      ],
+      "Review new gateway": [
+        "Nieuwe gateway controleren"
       ],
       "Revoke certificate?": [
         "Certificaat intrekken?"
@@ -19483,6 +20044,9 @@
       ],
       "Set up email forwarding": [
         "E-mail doorsturen instellen"
+      ],
+      "Set up your email domain": [
+        "Stel uw e-maildomein in"
       ],
       "Set up your organization": [
         "Stel uw organisatie in"
@@ -19565,6 +20129,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Begin met het beschermen van uw apparaten met de ${ VPN_APP_NAME } app."
       ],
+      "Started at": [
+        "Gestart op"
+      ],
       "State": [
         "Land/Staat"
       ],
@@ -19616,6 +20183,9 @@
       ],
       "Third-party apps and services": [
         "Apps en services van derden"
+      ],
+      "Threat protection": [
+        "Bedreigingsbescherming"
       ],
       "To preview this spreadsheet, download it.": [
         "Om een voorbeeld van dit spreadsheet te bekijken, download het."
@@ -19815,11 +20385,17 @@
       "Your referrals": [
         "Uw verwijzingen"
       ],
+      "Your sessions": [
+        "Uw sessies"
+      ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
       ],
       "Your storage": [
         "Uw opslag"
+      ],
+      "Your subdomain is ready": [
+        "Uw subdomein is klaar"
       ],
       "Your subscriptions": [
         "Uw abonnementen"
@@ -19984,6 +20560,12 @@
       "Edit label names": [
         "Labelnamen bewerken"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Schakel ${ PROTON_SENTINEL_NAME } in om deze informatie te zien"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Schakel gedetailleerde gebeurtenissen in om het IP-adres te zien"
+      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Eindpunt URL van identiteitsprovider (bv. https://idp.example.com/sso/saml)"
       ],
@@ -20031,6 +20613,12 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Oorspronkelijk IP-adres en Internet Service Provider (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Herkomst-IP-adres, geschatte locatie en internetserviceprovider (ISP)"
+      ],
+      "People who trust you to request access to their account": [
+        "Personen die u vertrouwen om toegang tot hun account aan te vragen"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Sla een zin van 12 woorden op waarmee u uw account en uw versleutelde gegevens direct kunt ontgrendelen als u uw wachtwoord bent vergeten."
@@ -20955,6 +21543,9 @@
       ],
       "Skip verification?": [
         "Verificatie overslaan?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Schakel de proxystatus van deze records uit naar alleen DNS (grijze wolk), zodat DKIM-records werken met ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "De datum- en tijdinstellingen op uw apparaat zijn niet meer gesynchroniseerd. ${ learnMore }"

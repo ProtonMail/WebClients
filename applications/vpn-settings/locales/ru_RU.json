@@ -70,6 +70,9 @@
       "${ BRAND_NAME } shop": [
         "Магазин «${ BRAND_NAME }»"
       ],
+      "Actions": [
+        "Действия"
+      ],
       "activate": [
         "включить"
       ],
@@ -459,6 +462,9 @@
       ],
       "Download updated file": [
         "Скачать обновленный файл"
+      ],
+      "Duplicate": [
+        "Дублировать"
       ],
       "Edit": [
         "Изменить"
@@ -976,6 +982,9 @@
       "Save and verify": [
         "Сохранить и подтвердить"
       ],
+      "Save changes": [
+        "Сохранить изменения"
+      ],
       "Save SAML configuration": [
         "Сохранить конфигурацию SAML"
       ],
@@ -1005,6 +1014,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Выбрать ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Выделить все"
       ],
       "Select billing cycle ${ billingText }": [
         "Выбрать платежный цикл ${ billingText }"
@@ -1116,6 +1128,9 @@
       ],
       "Signing in": [
         "Выполняется вход"
+      ],
+      "Skip": [
+        "Пропустить"
       ],
       "Skip to main content": [
         "Перейти к основному содержимому"
@@ -1750,14 +1765,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Платная версия менеджера паролей"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Скидки в Чёрную пятницу на высокоскоростной швейцарский VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Выберите предложение Черной пятницы"
       ]
     },
     "bf2023: info": {
@@ -5891,6 +5898,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Действия"
+      ],
       "Best deal": [
         "Лучшее предложение"
       ],
@@ -5932,6 +5942,9 @@
       ],
       "Password ends with": [
         "Пароль заканчивается на"
+      ],
+      "Permissions": [
+        "Разрешения"
       ],
       "Protection": [
         "Защита"
@@ -11005,9 +11018,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Подключите свой пользовательский домен (например, yourcompany.com), чтобы создавать адреса электронной почты для других людей и управлять ${ MAIL_APP_NAME } для компании, школы или группы."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Подключите свой пользовательский домен к ${ BRAND_NAME }, чтобы настроить пользовательские адреса электронной почты (например, you@yourcompany.com). Наш мастер проведет вас через весь процесс."
       ],

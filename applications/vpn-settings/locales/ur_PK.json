@@ -280,6 +280,9 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } شاپ"
       ],
+      "Actions": [
+        "کارروائیاں"
+      ],
       "activate": [
         "فعال"
       ],
@@ -678,6 +681,9 @@
       ],
       "Download updated file": [
         "اپ ڈیٹ شدہ فائل ڈاؤن لوڈ کریں"
+      ],
+      "Duplicate": [
+        "نقل بنائیں"
       ],
       "Edit": [
         "ترمیم کریں"
@@ -1204,6 +1210,9 @@
       "Save and verify": [
         "محفوظ کریں اور تصدیق کریں"
       ],
+      "Save changes": [
+        "تبدیلیاں محفوظ کریں"
+      ],
       "Save SAML configuration": [
         "SAML کنفیگریشن محفوظ کریں"
       ],
@@ -1233,6 +1242,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } منتخب کریں"
+      ],
+      "Select all": [
+        "سب کو منتخب کریں"
       ],
       "Select billing cycle ${ billingText }": [
         "${ billingText } کا بلنگ سائیکل منتخب کریں"
@@ -1347,6 +1359,9 @@
       ],
       "Signing in": [
         "سائن ان ہو رہا ہے"
+      ],
+      "Skip": [
+        "چھوڑیں"
       ],
       "Skip to main content": [
         "بنیادی مواد پر جائیں"
@@ -2006,14 +2021,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "پریمیم پاس ورڈ مینیجر"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "بلیک فرائیڈے ڈیلز کے ساتھ تیز رفتار Swiss VPN پر بچت کریں"
-      ],
-      "Select your Black Friday offer": [
-        "اپنی بلیک فرائیڈے آفر منتخب کریں"
       ]
     },
     "bf2023: info": {
@@ -6195,6 +6202,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "اقدامات"
+      ],
       "Best deal": [
         "بہترین پیشکش"
       ],
@@ -6236,6 +6246,9 @@
       ],
       "Password ends with": [
         "پاس ورڈ کا اختتام"
+      ],
+      "Permissions": [
+        "اجازتیں"
       ],
       "Protection": [
         "تحفظ"
@@ -11398,9 +11411,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "اپنا حسب ضرورت ڈومین کنیکٹ کریں، جیسے aapkicompany.pk، تاکہ دوسرے لوگوں کے لیے ای میل پتے بنائیں اور کسی کاروبار، اسکول یا گروپ کے لیے ${ MAIL_APP_NAME } کا انتظام کریں۔"
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "حسب ضرورت ای میل پتے سیٹ اپ کرنے کے لیے اپنا حسب ضرورت ڈومین ${ BRAND_NAME } سے کنیکٹ کریں (مثلاً، you@aapkicompany.pk)۔ ہمارا وزرڈ آپ کو پورے عمل میں رہنمائی کرے گا۔"
       ],
@@ -11620,12 +11630,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } رائٹنگ اسسٹنٹ"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "توسیع شدہ رسائی کے ساتھ ${ LUMO_SHORT_APP_NAME } رائٹنگ اسسٹنٹ"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "محدود رسائی کے ساتھ ${ LUMO_SHORT_APP_NAME } رائٹنگ اسسٹنٹ"
       ],
       "${ n } calendar": [
         "${ n } کیلنڈر",

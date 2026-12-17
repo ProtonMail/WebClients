@@ -283,6 +283,9 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 상점"
       ],
+      "Actions": [
+        "작업"
+      ],
       "activate": [
         "활성화"
       ],
@@ -708,6 +711,9 @@
       ],
       "Download updated file": [
         "업데이트된 파일 다운로드"
+      ],
+      "Duplicate": [
+        "복제"
       ],
       "Edit": [
         "편집"
@@ -1258,6 +1264,9 @@
       "Save and verify": [
         "저장 및 인증"
       ],
+      "Save changes": [
+        "변경 사항 저장"
+      ],
       "Save SAML configuration": [
         "SAML 구성 저장"
       ],
@@ -1273,6 +1282,9 @@
       "Search settings": [
         "검색 설정"
       ],
+      "Search users": [
+        "사용자 검색"
+      ],
       "Secure account": [
         "계정 보호"
       ],
@@ -1287,6 +1299,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } 선택"
+      ],
+      "Select all": [
+        "전체 선택"
       ],
       "Select billing cycle ${ billingText }": [
         "${ billingText } 결제 주기 선택"
@@ -1404,6 +1419,9 @@
       ],
       "Signing in": [
         "로그인 중"
+      ],
+      "Skip": [
+        "건너뛰기"
       ],
       "Skip to main content": [
         "본문으로 건너뛰기"
@@ -2062,14 +2080,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "프리미엄 암호 관리자"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "빠른 속도의 스위스 기반 VPN을 블랙 프라이데이 할인으로 절약하여 누려보세요"
-      ],
-      "Select your Black Friday offer": [
-        "나의 블랙 프라이데이 제안 선택"
       ]
     },
     "bf2023: info": {
@@ -6329,6 +6339,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "동작"
+      ],
       "App": [
         "앱"
       ],
@@ -6373,6 +6386,9 @@
       ],
       "Password ends with": [
         "비밀번호 마지막 글자"
+      ],
+      "Permissions": [
+        "권한"
       ],
       "Protection": [
         "보호"
@@ -7792,6 +7808,9 @@
       "Ensure your organization is always protected": [
         "조직의 보호 상태를 유지하세요"
       ],
+      "Enter a valid gateway name to continue": [
+        "계속하려면 올바른 게이트웨이 이름을 입력해 주세요"
+      ],
       "Enter code": [
         "코드 입력"
       ],
@@ -8221,6 +8240,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "주요 이메일 서비스는 SPF/DKIM/DMARC가 누락되었거나 제대로 설정되지 않은 경우 스팸으로 이메일을 거부하거나 필터링할 수 있습니다."
       ],
+      "Make a change to continue": [
+        "계속하려면 내용을 변경해 주세요"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "계정의 비밀번호를 잊어버렸을 때 다시 계정에 로그인할 수 있도록 ${ addARecoveryMethod }를 권장합니다."
       ],
@@ -8328,6 +8350,9 @@
       ],
       "No results found": [
         "결과를 찾을 수 없음"
+      ],
+      "No servers selected": [
+        "선택한 서버가 없습니다"
       ],
       "No service accounts match your search.": [
         "사용자가 검색한 항목과 일치하는 서비스 계정이 없습니다"
@@ -8463,6 +8488,9 @@
       ],
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "${ BRAND_NAME } 비밀번호를 앚어버리지 않도록 주기적으로 현재 비밀번호 확인을 요청합니다. 시간이 지날수록 요청 빈도는 줄어듭니다."
+      ],
+      "Pick at least one dedicated server to continue": [
+        "계속하려면 전용 서버를 하나 이상 선택해 주세요"
       ],
       "Please add a password for the user on row": [
         "입력란의 사용자 비밀번호를 추가하세요"
@@ -8611,6 +8639,12 @@
       "Registering your subscription…": [
         "구독 등록하는 중…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "한도를 초과한 국가에서 서버를 일부 제거해 주세요"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "사용 가능한 서버 수를 넘지 않도록 서버를 일부 제거해 주세요"
+      ],
       "Request a phone call": [
         "휴대폰 통화를 요청"
       ],
@@ -8664,6 +8698,9 @@
       ],
       "Select a group to view its members and settings.": [
         "구성원과 설정을 보려면 그룹을 선택하세요."
+      ],
+      "Select at least one user or group to continue": [
+        "계속하려면 사용자나 그룹을 하나 이상 선택해 주세요"
       ],
       "Select one or multiple user affiliations": [
         "한 명 또는 여러명 사용자의 소속을 선택하세요"
@@ -9999,6 +10036,9 @@
       "Advanced": [
         "고급"
       ],
+      "All users": [
+        "모든 사용자"
+      ],
       "Allow": [
         "허용"
       ],
@@ -10043,6 +10083,9 @@
       ],
       "Apply policy to": [
         "다음 항목에 정책 적용:"
+      ],
+      "Apply to": [
+        "적용 대상"
       ],
       "Ask members to set up 2FA": [
         "구성원에게 2단계 인증 설정 요청"
@@ -11687,9 +11730,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "사용자 지정 도메인(예를 들면, yourcompany.com)을 연결해 외부인들을 위한 이메일 주소를 만들고, 사업체, 학교 혹은 단체의 ${ MAIL_APP_NAME }을 관리하세요."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "커스텀 이메일 주소 (예: you@yourcompany.com)을 설정하려면 ${ BRAND_NAME }에 사용자의 지정 도메인을 연결하세요. 마법사가 이 과정을 가이드해 드립니다."
       ],
@@ -11909,12 +11949,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "확장된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "제한된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
       ],
       "${ n } calendar": [
         "캘린더 ${ n }개"
@@ -14065,6 +14099,9 @@
       ]
     },
     "Permission": {
+      "Groups": [
+        "그룹"
+      ],
       "No permission": [
         "권한 없음"
       ],
@@ -14079,6 +14116,11 @@
       ],
       "Setup incomplete": [
         "설치가 완료되지 않음"
+      ]
+    },
+    "Permission section": {
+      "Other": [
+        "기타"
       ]
     },
     "Placeholder": {
@@ -18521,6 +18563,9 @@
       ],
       "Reverse charge not supported": [
         "매입자 납부제도(Reverse charge)가 지원되지 않습니다."
+      ],
+      "Review new gateway": [
+        "새 게이트웨이 검토"
       ],
       "Revoke certificate?": [
         "인증서를 취소합니까?"

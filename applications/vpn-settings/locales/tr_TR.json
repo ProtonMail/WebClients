@@ -42,6 +42,9 @@
       "Active sessions": [
         "Etkin oturumlar"
       ],
+      "Admin permissions": [
+        "Yönetici izinleri"
+      ],
       "Advanced account protection": [
         "Gelişmiş hesap koruması"
       ],
@@ -316,6 +319,9 @@
       "About ${ name }": [
         "${ name } hakkında"
       ],
+      "Actions": [
+        "İşlemler"
+      ],
       "activate": [
         "kullanıma al"
       ],
@@ -547,6 +553,9 @@
       "Connect to video conferencing": [
         "Görüntülü görüşmeye bağlanın"
       ],
+      "Connect your domain": [
+        "Etki alanınızı bağlayın"
+      ],
       "Connected": [
         "Bağlı"
       ],
@@ -604,6 +613,9 @@
       "Create folder": [
         "Klasör oluştur"
       ],
+      "Create gateway": [
+        "Ağ geçidi oluştur"
+      ],
       "Create Gateway": [
         "Ağ geçidi ekle"
       ],
@@ -615,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Kurtarma ifadesi oluştur"
+      ],
+      "Create subdomain": [
+        "Alt etki alanı oluştur"
       ],
       "Create users": [
         "Kullanıcılar ekle"
@@ -765,6 +780,9 @@
       ],
       "Download updated file": [
         "Güncellenmiş dosyayı indir"
+      ],
+      "Duplicate": [
+        "Çoğalt"
       ],
       "Edit": [
         "Düzenle"
@@ -1336,6 +1354,9 @@
       "Save and verify": [
         "Kaydet ve doğrula"
       ],
+      "Save changes": [
+        "Değişiklikleri kaydet"
+      ],
       "Save SAML configuration": [
         "SAML yapılandırmasını kaydet"
       ],
@@ -1351,6 +1372,9 @@
       "Search settings": [
         "Ayar arayın"
       ],
+      "Search users": [
+        "Kullanıcıları ara"
+      ],
       "Secure account": [
         "Hesabı koruyun"
       ],
@@ -1365,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "${ planOrAppName } tarifesini seç"
+      ],
+      "Select all": [
+        "Tümünü seç"
       ],
       "Select billing cycle ${ billingText }": [
         "Fatura dönemini seçin ${ billingText }"
@@ -1425,6 +1452,9 @@
       ],
       "Set up a custom domain": [
         "Bir özel etki alanı ayarlayın"
+      ],
+      "Set up a domain": [
+        "Etki alanı ayarla"
       ],
       "Set up account recovery": [
         "Hesap kurtarma kurulumunu yap"
@@ -1491,6 +1521,9 @@
       ],
       "Signing in": [
         "Oturum açılıyor"
+      ],
+      "Skip": [
+        "Atla"
       ],
       "Skip to main content": [
         "Ana içeriğe git"
@@ -1644,6 +1677,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Veri gizliliği için ${ VPN_SHORT_APP_NAME } kullanın"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanı kullanın"
       ],
       "Use a different card": [
         "Başka bir kart kullanın"
@@ -2000,6 +2036,11 @@
         "Yönetici"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName } kopyası"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 yeni yönetici rolü"
@@ -2198,14 +2239,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Ücretli parola yöneticisi"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Yüksek hızlı İsviçre VPN hizmetini Efsane Cuma fırsatlarıyla indirimli olarak alın"
-      ],
-      "Select your Black Friday offer": [
-        "Efsane Cuma teklifinizi seçin"
       ]
     },
     "bf2023: info": {
@@ -3870,8 +3903,17 @@
       "Delete domain?": [
         "Etki alanı silinsin mi?"
       ],
+      "Delete subdomain?": [
+        "Alt etki alanı silinsin mi?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Bu alt etki alanını geri alabilmeniz biraz zaman alabilir."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "${ domainName } etki alanını silerseniz, ilişkili tüm adreslerin kullanımdan kaldırılacağını lütfen unutmayın."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "${ domainName } alt etki alanını silerseniz bu etki alanıyla ilişkili tüm adreslerin devre dışı bırakılacağını lütfen unutmayın."
       ]
     },
     "Delete group prompt": {
@@ -3937,6 +3979,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Sahip olduğunuz bir etki alanını bağlayın veya ${ BRAND_NAME } alt etki alanı talep ederek kuruluşunuzu hemen etkinleştirin."
       ],
       "Connect your ${ BRAND_NAME } Account to another service.": [
         "${ BRAND_NAME } Hesabınızı başka bir hizmete bağlayın."
@@ -4145,6 +4190,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca son Gmail e-postalarınız içe aktarılacak."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Ekibinizin e-posta adreslerinde bu format kullanılacak; siz@etkialaniniz.com."
       ]
     },
     "description": {
@@ -4220,6 +4268,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS, ${ BRAND_NAME } tarafından yönetilmektedir"
+      ],
       "Verified": [
         "Doğrulanmış"
       ]
@@ -5069,6 +5120,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } dış hesabınızla bağlantı kuramadı"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } alt etki alanları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya sahip olduğunuz bir etki alanını bağlayın."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ${ statusPageLink } üzerinden de kontrol edebilirsiniz."
       ],
@@ -5514,6 +5568,12 @@
       "Tab closed": [
         "Sekme kapatıldı"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Bu alt etki alanı alınmış. Başka bir tane seçin."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Yeni parola belirlenmeden önce yöneticinin onay süresi doldu"
+      ],
       "The amount due has changed. Please try again.": [
         "Ödenecek tutar değişti. Lütfen yeniden deneyin."
       ],
@@ -5645,6 +5705,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "SSO için yapılandırılmış etki alanındaki e-posta adresini kullanın"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Küçük harf, rakam ve tire kullanın."
       ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
@@ -6670,8 +6733,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "İşlemler"
+      ],
       "App": [
         "Uygulama"
+      ],
+      "Assigned to": [
+        "Atanan kişi"
       ],
       "Best deal": [
         "En iyi teklif"
@@ -6721,8 +6790,14 @@
       "Password ends with": [
         "Parola şununla bitiyor"
       ],
+      "Permissions": [
+        "İzinler"
+      ],
       "Protection": [
         "Koruma"
+      ],
+      "Role": [
+        "Rol"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "En iyi ${ VPN_APP_NAME } fırsatlarıyla büyük indirim kazanın"
@@ -7167,6 +7242,10 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName }, ${ enableDesktopNotifications } için izninizi istiyor."
       ],
+      "${ areas } page access": [
+        "${ areas } sayfa erişimi",
+        "${ areas } sayfa erişimi"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ BRAND_NAME } for Business tarifeleri ekibinize işlerinde verimli ve düzenli olmaları için gereken tüm iş birliği araçlarını sağlarken kuruluşunuzu da korur."
       ],
@@ -7198,6 +7277,14 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } birleştirilmiş takvim",
         "${ calendarsToBeMergedCount } birleştirilmiş takvim"
+      ],
+      "${ changes } permission": [
+        "${ changes } izin",
+        "${ changes } izin"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } izin",
+        "${ changes }/${ total } izin"
       ],
       "${ count } group": [
         "${ count } grup",
@@ -7237,6 +7324,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: düşük çözünürlüklü ön izleme"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } grup seçildi",
+        "${ groupCount } grup seçildi"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } ve ${ userPart } seçildi",
+        "${ groupPart } ve ${ userPart } seçildi"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } aile üyeniz iki adımlı doğrulama kullanıyor.",
@@ -7402,6 +7497,9 @@
       "${ storage } storage": [
         "${ storage } depolama alanı"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } size ait. Bunu ekip adresleri oluşturmak için kullanabilirsiniz. Hazır olduğunuzda daha sonra kendi etki alanınızı bağlayabilirsiniz."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Deneme sürenizin bitmesine ${ timeRemaining } kaldı. Erişiminizi kaybetmemek için ${ addPaymentMethodLink }. ${ learnMoreLink }"
       ],
@@ -7411,6 +7509,10 @@
       "${ total } user found": [
         "${ total } kullanıcı bulundu",
         "${ total } kullanıcı bulundu"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } kullanıcı seçildi",
+        "${ userCount } kullanıcı seçildi"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler.\nVerileriniz ele geçirilmesine karşı sınırsız **hide-my-email takma adları** ve **karanlık ağ uyarıları**."
@@ -7639,6 +7741,9 @@
       "All users": [
         "Tüm Kullanıcılar"
       ],
+      "All users selected": [
+        "Tüm kullanıcılar seçildi"
+      ],
       "All your changes will be lost.": [
         "Yaptığınız tüm değişiklikler kaybolacak."
       ],
@@ -7685,6 +7790,9 @@
       "Amount below minimum (${ amount }).": [
         "Tutar en az miktarın altında (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Yönetici rolü kuruluşunuzun üyelerine atayabileceğiniz bir dizi yönetici iznidir."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Bir yönetici parola sıfırlama talebinizi reddetti. Sorun devam ederse yöneticinizle iletişime geçin."
       ],
@@ -7702,6 +7810,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Bu grubu düzenlemeyi iptal etmek istediğinize emin misiniz?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "${ roleName } rolünü silmek istediğinizden emin misiniz?"
       ],
       "Are you sure you want to discard your changes?": [
         "Değişiklikleri silmek istediğinize emin misiniz?"
@@ -7729,6 +7840,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Kuruluş yöneticinizden ağ geçitlerini kurmasını isteyin."
+      ],
+      "Assigned directly": [
+        "Doğrudan atanmış"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "En az ${ BETTER_PASSWORD_LENGTH } karakter"
@@ -7897,6 +8011,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Okta, Microsoft Azure veya Google Identity Platform gibi bir kimlik hizmeti sağlayıcı ile kuruluşunuz için SAML kimlik doğrulamasını yapılandırın. Bu, tüm kuruluş için SAML özelliğini etkinleştirir."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Kullanıcı eklemek için özel etki alanı bağlayın veya ${ BRAND_NAME } alt etki alanını kullanın"
+      ],
+      "Connect a custom domain to add users": [
+        "Kullanıcı eklemek için özel etki alanınızı bağlayın"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Kullanıcı eklemek için etki alanı bağlayın veya ${ BRAND_NAME } alt etki alanını sahiplenin."
+      ],
+      "Connect a domain to add users.": [
+        "Kullanıcı eklemek için etki alanınızı bağlayın."
       ],
       "Connection data will be available in around 1 hour.": [
         "Bağlantı verileri yaklaşık 1 saat içinde hazır olacak."
@@ -8249,6 +8375,9 @@
       "Enter a time-based one-time password from an app": [
         "Bir uygulamadan zamana dayalı tek kullanımlık parolayı girin"
       ],
+      "Enter a valid gateway name to continue": [
+        "Devam etmek için geçerli bir ağ geçidi adı girin"
+      ],
       "Enter code": [
         "Kodu yazın"
       ],
@@ -8495,6 +8624,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Yakın zamanda parolanızı sıfırladıysanız, verilerinize erişmek için ${ recoveryMethodLink }. Bu durum, eski bir parola sıfırlamasından kaynaklanıyorsa, iletinin yeniden görünmesini engelleyebilirsiniz."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Hesabınız bir kuruluş tarafından yönetiliyorsa parolanızı sıfırlamak için yöneticinizle iletişime geçin."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Kuruluşunuzda tanınmış kişiler varsa, önemli veriler işleniyorsa veya siber saldırılara hedef olabilecekse, kuruluşunuzdaki herkes için ${ PROTON_SENTINEL_NAME } özelliğini kullanmanız önemle önerilir."
       ],
@@ -8692,6 +8824,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "SPF/DKIM/DMARC ayarları doğru değilse, büyük e-posta hizmeti sağlayıcıları e-postalarınızı istenmeyen olarak algılayarak reddebilir ya da süzebilir."
       ],
+      "Make a change to continue": [
+        "Devam etmek için bir değişiklik yapın"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Parolanızı unutursanız hesabınıza erişebileceğinizden emin olmak için ${ addARecoveryMethod }."
       ],
@@ -8806,6 +8941,9 @@
       "No results found": [
         "Herhangi bir sonuç bulunamadı"
       ],
+      "No servers selected": [
+        "Seçilen sunucu yok"
+      ],
       "No service accounts match your search.": [
         "Aramanızla eşleşen hizmet hesabı bulunamadı."
       ],
@@ -8817,6 +8955,9 @@
       ],
       "No spaces": [
         "Boşluk olmadan"
+      ],
+      "No users or groups selected": [
+        "Seçilen kullanıcı veya grup yok"
       ],
       "None selected": [
         "Hiçbir şey seçilmemiş"
@@ -8958,6 +9099,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Parolanızı unutmamanız için ${ BRAND_NAME } düzenli aralıklarla parolanızı doğrulamanızı ister. Zamanla bu isteklerin sıklığı azalır."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Devam etmek için en az bir özel sunucu seçin"
+      ],
       "Please add a password for the user on row": [
         "Lütfen satırdaki kullanıcının parolasını yazın",
         "Lütfen satırlardaki kullanıcıların parolalarını yazın"
@@ -9013,6 +9157,9 @@
       ],
       "Podcast": [
         "Podcast"
+      ],
+      "Predefined roles can't be deleted": [
+        "Önceden tanımlanmış roller silinemez"
       ],
       "Preference saved": [
         "Ayar kaydedildi"
@@ -9116,6 +9263,12 @@
       "Registering your subscription…": [
         "Aboneliğiniz kaydediliyor…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "Sınırlarının üzerinde olan ülkelerden bazı sunucuları kaldırın"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Kullanabileceğiniz sunucu sayısını korumak için bazı sunucuları kaldırın"
+      ],
       "Request a phone call": [
         "Telefon ile aranma isteği"
       ],
@@ -9169,6 +9322,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Üyelerini ve ayarlarını görüntülemek istediğiniz grubu seçin."
+      ],
+      "Select at least one user or group to continue": [
+        "Devam etmek için en az bir kullanıcı veya grup seçin"
       ],
       "Select one or multiple user affiliations": [
         "Bir ya da birkaç kullanıcı ilişkisi seçin"
@@ -9296,6 +9452,9 @@
       ],
       "Storage used by this user": [
         "Bu kullanıcının kullandığı depolama alanı"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Alt etki alanları oluşturulduktan sonra değiştirilemezler."
       ],
       "Submit": [
         "Gönder"
@@ -9476,11 +9635,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Hizmetimizle ilgili bir sorun yaşıyorsanız ya da tarafımızdan ek bir işlem yapılmasını istiyorsanız, bu ileti destek ekibimize ulaşmayacak ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Bu ad daha sonra değiştirilemez."
+      ],
       "This page will continue to the next step.": [
         "Bu sayfa bir sonraki adıma geçecek."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Bu parola ${ BRAND_NAME } hesabınızda oturum açmak için kullanılır"
+      ],
+      "This role can't be edited": [
+        "Bu rol düzenlenemez"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Bu hizmet, tek oturum açma ile oturum açan kullanıcılar tarafından kullanılamaz."
@@ -9577,6 +9742,9 @@
       ],
       "To create your first user group, go to": [
         "İlk kullanıcı grubunuzu oluşturmak için şuraya gidin"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "İlk kullanıcı grubunuzu oluşturmak için ${ groupsLink } adresine gidin."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Parola sıfırlandıktan sonra erişilmesi engellenen verilerinizin şifresini çözmek ve bunları görüntülemek için bir kurtarma yöntemi belirleyin."
@@ -9751,6 +9919,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Var olan bir e-posta adresini kullanın ya da ücretsiz ${ protonDomain } adresi açın."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Sadece harf, rakam ve tire kullanın."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Güncel yük ve konuma göre en iyi sunucuyu kullanın: ${ formattedBestServerName }"
@@ -9956,6 +10127,10 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "${ AUTHENTICATOR_APP_NAME } ile şunları yapabilirsiniz:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Bir grup aracılığıyla bu role ${ groupUserCount } kullanıcı atanmış",
+        "Bir grup aracılığıyla bu role ${ groupUserCount } kullanıcı atanmış"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "${ boldProfessionalPlan } tarifesi ile kuruluşunuz için ${ boldDedicatedServers } satın alabilir ve hangi kullanıcıların bunlara erişebileceğini belirlemek için ${ boldGateways } kurabilirsiniz."
       ],
@@ -10022,6 +10197,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } tarifesinin depolama alanından fazlasını kullanıyorsunuz. Tarifeyi düşürebilmek için lütfen bazı verileri silin ya da taşıyın."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Daha sonra Ayarlardan etki alanı veya alt etki alanı ekleyebilirsiniz."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Ayrıca içe aktarılan takvimleri var olan ${ BRAND_NAME } takvimleriyle birleştirebilirsiniz."
@@ -10142,6 +10320,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Kuruluşunuzun kişisel anahtarını, kuruluş yöneticiniz tarafından size sağlanan yedek kuruluş anahtarı parolasıyla kullanıma almanız gerekir."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Sahipliği doğrulamak için bu etki alanının DNS ayarlarını kontrol etmeniz gerekir."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Ödeme yöntemi olarak eklemek için, PayPal hesabınızla bağlantılı bir kredi kartı ya da banka hesabı olmalıdır."
       ],
@@ -10240,11 +10421,17 @@
       "Your account was successfully updated with this promotion": [
         "Hesabınız bu fırsata göre güncellendi"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Yeni bir parola belirlemeden önce yöneticinizin onay süresi doldu. Baştan başlayın ve yöneticinizden parola sıfırlama işleminizi yeniden onaylamasını isteyin."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Her zaman açık VPN aygıt profiliniz dağıtılmaya hazır."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Verileriniz ${ importedEmailAddressStrong } üzerinden ${ BRAND_NAME } hesabınız içine aktarılmaya hazır."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-posta adresiniz @altetkialanınız.${ apex } ile bitecek. Aşağıya kuruluşunuz için benzersiz bir ad girin."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posta adresiniz yalnızca bu tek seferlik doğrulama için kullanılacak."
@@ -10336,6 +10523,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Aboneliğiniz ${ renewalTime } tarihinde otomatik olarak yenilenecek."
+      ],
+      "Your team's email addresses will end in:": [
+        "Ekibinizin e-posta adresleri şununla bitecek:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Deneme süreniz ${ timeRemaining } sonra sona erecek."
@@ -10628,6 +10818,9 @@
       "Advanced": [
         "Gelişmiş"
       ],
+      "All users": [
+        "Tüm kullanıcılar"
+      ],
       "Allow": [
         "İzin verilen"
       ],
@@ -10672,6 +10865,9 @@
       ],
       "Apply policy to": [
         "İlkeyi şunlara uygula"
+      ],
+      "Apply to": [
+        "Şuna uygula"
       ],
       "Ask members to set up 2FA": [
         "Üyelerden iki adımlı doğrulamayı açmalarını isteyin"
@@ -10859,6 +11055,12 @@
       ],
       "Date": [
         "Tarih"
+      ],
+      "Dedicated servers": [
+        "Özel sunucular"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Özel sunucular (${ serverCount })"
       ],
       "Default language": [
         "Varsayılan dil"
@@ -11449,6 +11651,9 @@
       "Special characters": [
         "Özel karakterler"
       ],
+      "Specific users": [
+        "Belirli kullanıcılar"
+      ],
       "Start date": [
         "Başlangıç tarihi"
       ],
@@ -11469,6 +11674,9 @@
       ],
       "Strong password": [
         "Güçlü parola"
+      ],
+      "Subdomain name": [
+        "Alt etki alanı adı"
       ],
       "Subscription options": [
         "Abonelik seçenekleri"
@@ -11637,6 +11845,11 @@
     "Label (end date/advanced search)": {
       "To": [
         "Bitiş"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Bu alt etki alanı ${ BRAND_NAME } tarafından sağlanmaktadır ve DNS kayıtları sizin adınıza yönetilmektedir."
       ]
     },
     "Label for adding a new custom domain": {
@@ -12463,11 +12676,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Diğer kişilere e-posta adresleri oluşturmak, bir kuruluş, okul veya grup için ${ MAIL_APP_NAME } uygulamasını yönetmek üzere özel etki alanınızı (örn. kurulus.com) bağlayın."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Özel e-posta adresleri (siz@kurulusunuz.com gibi) oluşturmak için özel etki alanınızı ${ BRAND_NAME } ile ilişkilendirin. Süreç boyunca yardımcımız size yol gösterecek."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Etki alanınız yok mu? ${ apex } üzerinden alt etki alanı talep edin (örn. sirketiniz.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Kuruluşunuz genelindeki ${ PASS_APP_NAME } etkinliğini görüntüleyin."
@@ -12685,12 +12898,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Genişletilmiş erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Sınırlı erişim ile ${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
       "${ n } calendar": [
         "${ n } takvim",
@@ -14701,6 +14908,9 @@
       "Edit billing address": [
         "Fatura adresini düzenle"
       ],
+      "Expiry": [
+        "Sona erme"
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -14979,20 +15189,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } ilke izinleri"
+      ],
+      "Access control": [
+        "Erişim kontrolü"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Etkinlik izleyici - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Etkinlik izleyici - ${ VPN_SHORT_APP_NAME } Ağ Geçitleri"
+      ],
+      "Activity monitor - Account": [
+        "Etkinlik izleyici - Hesap"
+      ],
+      "Admin roles": [
+        "Yönetici rolleri"
+      ],
+      "Customization": [
+        "Özelleştirme"
+      ],
+      "Data retention": [
+        "Verileri saklama süresi"
+      ],
+      "Domain names": [
+        "Etki alanı adları"
+      ],
+      "Gateways": [
+        "Ağ geçitleri"
+      ],
+      "Groups": [
+        "Gruplar"
+      ],
       "No permission": [
         "İzin verilmemiş"
+      ],
+      "Organization key": [
+        "Kuruluş anahtarı"
       ],
       "Organization only": [
         "Yalnızca kuruluş"
       ],
+      "Password generation rule": [
+        "Parola oluşturma kuralı"
+      ],
+      "Pause list": [
+        "Durdurma listesi"
+      ],
       "Receive from all": [
         "Tümünden al"
+      ],
+      "Reports": [
+        "Raporlar"
+      ],
+      "SAML configuration": [
+        "SAML yapılandırması"
+      ],
+      "SCIM configuration": [
+        "SCIM yapılandırması"
+      ],
+      "Security policies": [
+        "Güvenlik ilkeleri"
       ],
       "Send to all": [
         "Tümüne gönder"
       ],
+      "Service accounts": [
+        "Hizmet hesapları"
+      ],
       "Setup incomplete": [
         "Kurulum tamamlanmamış"
+      ],
+      "Shared servers": [
+        "Paylaşımlı sunucular"
+      ],
+      "User keys": [
+        "Kullanıcı anahtarları"
+      ],
+      "Users": [
+        "Kullanıcılar"
+      ],
+      "Vault ownership": [
+        "Kasa sahipliği"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "ata"
+      ],
+      "can approve password reset": [
+        "parola sıfırlamasını onaylayabilir"
+      ],
+      "create": [
+        "oluştur"
+      ],
+      "delete": [
+        "sil"
+      ],
+      "enable or disable accounts": [
+        "hesapları etkinleştir veya devre dışı bırak"
+      ],
+      "export": [
+        "dışa aktar"
+      ],
+      "impersonation": [
+        "Taklit etme"
+      ],
+      "read": [
+        "oku"
+      ],
+      "update": [
+        "güncelle"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Posta"
+      ],
+      "Monitoring": [
+        "İzleme"
+      ],
+      "Organization settings": [
+        "Kuruluş ayarları"
+      ],
+      "Other": [
+        "Diğer"
+      ],
+      "User management": [
+        "Kullanıcı yönetimi"
       ]
     },
     "Placeholder": {
@@ -15151,6 +15476,9 @@
       ],
       "Your organization name": [
         "Kuruluşunuzun adı"
+      ],
+      "your-organization": [
+        "kuruluşunuz"
       ],
       "yourdomain.com": [
         "etkialaniniz.com"
@@ -18261,6 +18589,12 @@
       "Problem reported": [
         "Sorun bildirildi"
       ],
+      "Role created": [
+        "Rol oluşturuldu"
+      ],
+      "Role deleted": [
+        "Rol silindi"
+      ],
       "Service account deleted": [
         "Hizmet hesabı silindi"
       ],
@@ -18703,6 +19037,9 @@
       "Add external address?": [
         "Dış e-posta adresi eklensin mi?"
       ],
+      "Add new servers": [
+        "Yeni sunucu ekle"
+      ],
       "Add PayPal payment method": [
         "PayPal ödeme yöntemi ekle"
       ],
@@ -18732,6 +19069,9 @@
       ],
       "Add users to \"${ policyName }\"": [
         "\"${ policyName }\" ilkesine kullanıcılar ekleyin"
+      ],
+      "Admin roles": [
+        "Yönetici rolleri"
       ],
       "Advanced configuration": [
         "Gelişmiş yapılandırma"
@@ -18771,6 +19111,9 @@
       ],
       "Apply gift code": [
         "Hediye kodunu uygula"
+      ],
+      "Approval expired": [
+        "Onay süresi doldu"
       ],
       "Approve changes": [
         "Değişiklikleri onayla"
@@ -18886,6 +19229,9 @@
       "Confirm": [
         "Onayla"
       ],
+      "Confirm your subdomain": [
+        "Alt etki alanınızı onaylayın"
+      ],
       "Connect apps and devices": [
         "Uygulamaları ve aygıtları bağlayın"
       ],
@@ -18958,6 +19304,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "${ BRAND_NAME } adresinizi oluşturun"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } alt etki alanınızı oluşturun"
       ],
       "Created": [
         "Oluşturulma"
@@ -19046,6 +19395,9 @@
       "Delete account": [
         "Hesabı sil"
       ],
+      "Delete admin role?": [
+        "Yönetici rolü silinsin mi?"
+      ],
       "Delete from list?": [
         "Listeden silinsin mi?"
       ],
@@ -19115,6 +19467,9 @@
       ],
       "Disconnected from Gmail": [
         "Gmail bağlantısı kesildi"
+      ],
+      "Do you already own a domain?": [
+        "Zaten bir etki alanınız var mı?"
       ],
       "Domain names": [
         "Etki alanları"
@@ -19646,6 +20001,12 @@
       "Reverse charge not supported": [
         "Tersine KDV uygulaması desteklenmiyor"
       ],
+      "Review changes": [
+        "Değişiklikleri incele"
+      ],
+      "Review new gateway": [
+        "Yeni ağ geçidini incele"
+      ],
       "Revoke certificate?": [
         "Sertifika geçersiz kılınsın mı?"
       ],
@@ -19705,6 +20066,9 @@
       ],
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
+      ],
+      "Set up your email domain": [
+        "E-posta etki alanınızı ayarlayın"
       ],
       "Set up your organization": [
         "Kuruluşunuzu ayarlayın"
@@ -20051,6 +20415,9 @@
       ],
       "Your storage": [
         "Depolama alanınız"
+      ],
+      "Your subdomain is ready": [
+        "Alt etki alanınız hazır"
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
@@ -21198,6 +21565,9 @@
       ],
       "Skip verification?": [
         "Doğrulama atlansın mı?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Bu kayıtların proxy durumunu Yalnızca DNS (gri bulut) olarak ayarlayın. Böylece DKIM kayıtları ${ cloudflareName } ile çalışabilir."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Aygıtınızın tarih ve saat ayarları eşit değil. ${ learnMore }"

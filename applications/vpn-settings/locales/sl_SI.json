@@ -266,6 +266,9 @@
       "${ BRAND_NAME } shop": [
         "Trgovina ${ BRAND_NAME }"
       ],
+      "Actions": [
+        "Dejanja"
+      ],
       "activate": [
         "aktiviraj"
       ],
@@ -598,6 +601,9 @@
       ],
       "Download recovery file": [
         "Prenesite datoteko za obnovitev"
+      ],
+      "Duplicate": [
+        "Podvoji"
       ],
       "Edit": [
         "Uredi"
@@ -1034,6 +1040,9 @@
       "Save address": [
         "Shrani naslov"
       ],
+      "Save changes": [
+        "Shrani spremembe"
+      ],
       "Save SAML configuration": [
         "Shrani konfiguracijo SAML"
       ],
@@ -1060,6 +1069,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Izberite ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Označi vse"
       ],
       "Select billing cycle ${ billingText }": [
         "Izberite obračunski cikel ${ billingText }"
@@ -1165,6 +1177,9 @@
       ],
       "Signing in": [
         "Prijavljanje"
+      ],
+      "Skip": [
+        "Preskoči"
       ],
       "Skip verification": [
         "Preskoči preverjanje"
@@ -1640,14 +1655,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premijski upravitelj gesel"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Prihranite s ponudbami za črni petek za hitro švicarsko VPN"
-      ],
-      "Select your Black Friday offer": [
-        "Izberite vašo ponudbo za črni petek"
       ]
     },
     "bf2023: info": {
@@ -5180,6 +5187,9 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Dejanja"
+      ],
       "Best deal": [
         "Najboljša ponudba"
       ],
@@ -9349,9 +9359,6 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Povežite svojo domeno po meri (npr. vašepodjetje.com), da ustvarite e-poštne naslove za druge ljudi, upravljate ${ MAIL_APP_NAME } za podjetje, šolo ali skupino."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Povežite vašo domeno po meri v ${ BRAND_NAME } in pripravite e-poštne naslove po meri (npr. vi@vasepodjetje.com). Naš čarovnik vas bo vodil skozi postopek."
       ],
@@ -9515,12 +9522,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } pomočnik pri pisanju"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "${ LUMO_SHORT_APP_NAME } pomočnik pri pisanju z razširjenim dostopom"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "${ LUMO_SHORT_APP_NAME } pomočnik pri pisanju z omejenim dostopom"
       ],
       "${ n } calendar": [
         "${ n } koledar",

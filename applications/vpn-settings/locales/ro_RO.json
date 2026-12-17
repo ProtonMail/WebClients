@@ -42,6 +42,9 @@
       "Active sessions": [
         "Sesiuni active"
       ],
+      "Admin permissions": [
+        "Permisiuni administrator"
+      ],
       "Advanced account protection": [
         "Protecție avansată cont"
       ],
@@ -316,6 +319,9 @@
       "About ${ name }": [
         "Despre ${ name }"
       ],
+      "Actions": [
+        "Acțiuni"
+      ],
       "activate": [
         "activare"
       ],
@@ -547,6 +553,9 @@
       "Connect to video conferencing": [
         "Conectați-vă la conferințe video"
       ],
+      "Connect your domain": [
+        "Conectați-vă domeniul"
+      ],
       "Connected": [
         "Conectat"
       ],
@@ -604,6 +613,9 @@
       "Create folder": [
         "Creare folder"
       ],
+      "Create gateway": [
+        "Creare poartă de acces"
+      ],
       "Create Gateway": [
         "Creare poartă de acces"
       ],
@@ -615,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Creare frază de recuperare"
+      ],
+      "Create subdomain": [
+        "Creare subdomeniu"
       ],
       "Create users": [
         "Creare utilizatori"
@@ -765,6 +780,9 @@
       ],
       "Download updated file": [
         "Descărcare fișier actualizat"
+      ],
+      "Duplicate": [
+        "Duplicare"
       ],
       "Edit": [
         "Editare"
@@ -1336,6 +1354,9 @@
       "Save and verify": [
         "Salvare și verificare"
       ],
+      "Save changes": [
+        "Salvare modificări"
+      ],
       "Save SAML configuration": [
         "Salvare configurare SAML"
       ],
@@ -1351,6 +1372,9 @@
       "Search settings": [
         "Căutare setări"
       ],
+      "Search users": [
+        "Căutare utilizatori"
+      ],
       "Secure account": [
         "Cont securizat"
       ],
@@ -1365,6 +1389,9 @@
       ],
       "Select ${ planOrAppName }": [
         "Selectare ${ planOrAppName }"
+      ],
+      "Select all": [
+        "Selectare toate"
       ],
       "Select billing cycle ${ billingText }": [
         "Selectare ciclu de facturare la ${ billingText }"
@@ -1425,6 +1452,9 @@
       ],
       "Set up a custom domain": [
         "Configurați un domeniu personal"
+      ],
+      "Set up a domain": [
+        "Setați un domeniu"
       ],
       "Set up account recovery": [
         "Setare recuperare cont"
@@ -1491,6 +1521,9 @@
       ],
       "Signing in": [
         "Conectare"
+      ],
+      "Skip": [
+        "Omitere"
       ],
       "Skip to main content": [
         "Salt la conținutul principal"
@@ -1644,6 +1677,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Utilizați ${ VPN_SHORT_APP_NAME } pentru confidențialitatea datelor"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Folosire un subdomeniu ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Folosire alt card"
@@ -2012,6 +2048,11 @@
         "administrator"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copie a ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "Două roluri noi de administrator"
@@ -2211,14 +2252,6 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Manager de parole premium"
-      ]
-    },
-    "bf2023: header": {
-      "Save with Black Friday deals on a high-speed Swiss VPN": [
-        "Economisiți cu ofertele de Black Friday pentru un VPN elvețian de mare viteză"
-      ],
-      "Select your Black Friday offer": [
-        "Selectați oferta de Black Friday"
       ]
     },
     "bf2023: info": {
@@ -3897,8 +3930,17 @@
       "Delete domain?": [
         "Ștergeți domeniul?"
       ],
+      "Delete subdomain?": [
+        "Ștergeți subdomeniul?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Ar putea dura ceva timp până când veți putea recupera acest subdomeniu."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Dacă ștergeți domeniul ${ domainName }, toate adresele asociate acestuia vor fi dezactivate."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Dacă ștergeți subdomeniul ${ domainName }, toate adresele asociate acestuia vor fi dezactivate."
       ]
     },
     "Delete group prompt": {
@@ -3964,6 +4006,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conectați-vă un domeniu pe care îl dețineți sau revendicați un subdomeniu ${ BRAND_NAME } pentru a vă activa organizația imediat."
       ],
       "Connect your ${ BRAND_NAME } Account to another service.": [
         "Conectați-vă contul ${ BRAND_NAME } la un alt serviciu."
@@ -4173,6 +4218,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Contul gratuit ${ MAIL_APP_NAME } are un spațiu de stocare limitat, așa că se vor importa doar cele mai recente mesaje din Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adresele de e-mail ale echipei îl vor folosi, cum ar fi eu@domeniulmeu.com."
       ]
     },
     "description": {
@@ -4248,6 +4296,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gestionat de către ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Verificat"
       ]
@@ -5105,6 +5156,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } nu se poate conecta la contul extern."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomeniile ${ BRAND_NAME } nu sunt disponibile în acest moment.Reîncercați mai târziu sau conectați un domeniu pe care îl dețineți."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage } Puteți verifica situația și pe ${ statusPageLink }."
       ],
@@ -5557,6 +5611,9 @@
       "Tab closed": [
         "Filă închisă."
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Acest domeniu este luat. Alegeți altul."
+      ],
       "The administrator's approval expired before the new password was set": [
         "Aprobarea administratorului a expirat înainte ca noua parolă să fie setată."
       ],
@@ -5691,6 +5748,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Utilizați o adresă de e-mail de pe un domeniu configurat pentru SSO."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Folosiți litere mici, cifre și cratime."
       ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
@@ -6733,8 +6793,14 @@
       ]
     },
     "Header": {
+      "Actions": [
+        "Acțiuni"
+      ],
       "App": [
         "Aplicație"
+      ],
+      "Assigned to": [
+        "Atribuit către"
       ],
       "Best deal": [
         "Cea mai rentabilă"
@@ -6784,8 +6850,14 @@
       "Password ends with": [
         "Parola se termină cu"
       ],
+      "Permissions": [
+        "Permisiuni"
+      ],
       "Protection": [
         "Protecție"
+      ],
+      "Role": [
+        "Rol"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Economisiți mult la cele mai bune oferte de ${ VPN_APP_NAME }"
@@ -7239,6 +7311,11 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } necesită permisiunea pentru ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Acces la ${ areas } pagină",
+        "Acces la ${ areas } pagini",
+        "Acces la ${ areas } de pagini"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "Planurile ${ BRAND_NAME } Business vă oferă echipei toate instrumentele de colaborare de care are nevoie pentru a fi productivă și organizată în activitatea sa, protejându-vă în același timp afacerea."
       ],
@@ -7272,6 +7349,16 @@
         "Calendare îmbinate: ${ calendarsToBeMergedCount }",
         "Calendare îmbinate: ${ calendarsToBeMergedCount }",
         "Calendare îmbinate: ${ calendarsToBeMergedCount }"
+      ],
+      "${ changes } permission": [
+        "${ changes } permisiune",
+        "${ changes } permisiuni",
+        "${ changes } de permisiuni"
+      ],
+      "${ changes }/${ total } permission": [
+        "${ changes }/${ total } permisiune",
+        "${ changes }/${ total } permisiuni",
+        "${ changes }/${ total } de permisiuni"
       ],
       "${ count } group": [
         "${ count } grup",
@@ -7317,6 +7404,16 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: pictogramă cu rezoluție mică"
+      ],
+      "${ groupCount } group selected": [
+        "Grupuri selectate: ${ groupCount }",
+        "Grupuri selectate: ${ groupCount }",
+        "Grupuri selectate: ${ groupCount }"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "Selectat: ${ groupPart } și ${ userPart }",
+        "Selectat: ${ groupPart } și ${ userPart }",
+        "Selectat: ${ groupPart } și ${ userPart }"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } membru al familiei folosește autentificarea cu doi factori.",
@@ -7505,6 +7602,9 @@
       "${ storage } storage": [
         "Stocare ${ storage }"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } vă aparține. Folosiți-l pentru a crea adrese pentru echipă. Puteți conecta propriul domeniu mai târziu, oricând doriți."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Din perioada de probă au mai rămas ${ timeRemaining }. ${ addPaymentMethodLink } pentru a evita pierderea accesului. ${ learnMoreLink }"
       ],
@@ -7515,6 +7615,11 @@
         "Utilizatori găsiți: ${ total }",
         "Utilizatori găsiți: ${ total }",
         "Utilizatori găsiți: ${ total }"
+      ],
+      "${ userCount } user selected": [
+        "Utilizatori selectați: ${ userCount }",
+        "Utilizatori selectați: ${ userCount }",
+        "Utilizatori selectați: ${ userCount }"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } vă ascunde traficul. ${ PASS_SHORT_APP_NAME } vă ascunde identitatea — **aliasuri de tip „hide-my-email”** nelimitate și **alerte de pe internetul ascuns** în cazul în care datele vă sunt vreodată divulgate."
@@ -7751,6 +7856,9 @@
       "All users": [
         "Toți utilizatorii"
       ],
+      "All users selected": [
+        "Toți utilizatorii selectați"
+      ],
       "All your changes will be lost.": [
         "Toate modificările vor fi pierdute."
       ],
@@ -7798,6 +7906,9 @@
       "Amount below minimum (${ amount }).": [
         "Suma este sub minimul acceptat (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Un rol de administrator este un grup de permisiuni de administrare pe care îl puteți atribui membrilor organizației."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Un administrator a respins resetarea parolei. Contactați administratorul dacă problema persistă."
       ],
@@ -7815,6 +7926,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Anulați editarea grupului?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Sigur doriți să ștergeți rolul ${ roleName }?"
       ],
       "Are you sure you want to discard your changes?": [
         "Renunțați la modificări?"
@@ -7842,6 +7956,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Solicitați administratorului organizației să seteze porțile de acces."
+      ],
+      "Assigned directly": [
+        "Atribuit direct"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Cel puțin ${ BETTER_PASSWORD_LENGTH } caractere"
@@ -8010,6 +8127,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Configurați autentificarea SAML pentru organizația proprie printr-un furnizor de identitate precum Okta, Microsoft Azure sau Platforma de identitate Google. Acest lucru va activa SAML pentru întreaga organizație."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conectați un domeniu personal sau utilizați un subdomeniu ${ BRAND_NAME } pentru a adăuga utilizatori"
+      ],
+      "Connect a custom domain to add users": [
+        "Conectați un domeniu personal pentru a adăuga utilizatori"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Conectați un domeniu sau revendicați un subdomeniu ${ BRAND_NAME } pentru a adăuga utilizatori."
+      ],
+      "Connect a domain to add users.": [
+        "Conectați un domeniu pentru a adăuga utilizatori."
       ],
       "Connection data will be available in around 1 hour.": [
         "Datele de conectare vor fi disponibile peste aproximativ o oră."
@@ -8368,6 +8497,9 @@
       "Enter a time-based one-time password from an app": [
         "Introduceți o parolă unică bazată pe timp, dintr-o aplicație."
       ],
+      "Enter a valid gateway name to continue": [
+        "Introduceți un nume de poartă de acces valid pentru a continua"
+      ],
       "Enter code": [
         "Introduceți codul"
       ],
@@ -8614,6 +8746,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Dacă v-ați resetat recent parola, puteți folosi ${ recoveryMethodLink } pentru a vă debloca datele. Dacă acest lucru se datorează unei resetări a parolei vechi, puteți opri afișarea din nou a mesajului."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Dacă aveți contul gestionat de o organizație, contactați administratorul pentru a vă reseta parola."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Dacă organizația dvs. are persoane publice, gestionează date sensibile sau ar putea fi ținta atacurilor cibernetice, vă încurajăm cu tărie să activați ${ PROTON_SENTINEL_NAME } pentru toți membrii organizației."
       ],
@@ -8813,6 +8948,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Serviciile de e-mail majore v-ar putea refuza sau considera mesajele ca fiind nedorite dacă SPF/DKIM/DMARC/ lipsesc sau nu sunt setate corespunzător."
       ],
+      "Make a change to continue": [
+        "Efectuați o modificare pentru a continua"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Asigurați-vă că ați ${ addARecoveryMethod } astfel încât să puteți accesa contul chiar dacă uitați parola."
       ],
@@ -8927,6 +9065,9 @@
       "No results found": [
         "Nu s-au găsit rezultate"
       ],
+      "No servers selected": [
+        "Niciun server selectat"
+      ],
       "No service accounts match your search.": [
         "Niciun cont de serviciu nu corespunde căutării."
       ],
@@ -8938,6 +9079,9 @@
       ],
       "No spaces": [
         "Fără spații"
+      ],
+      "No users or groups selected": [
+        "Nu au fost selectați utilizatori sau grupuri."
       ],
       "None selected": [
         "Nimic selectat."
@@ -9081,6 +9225,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Vă solicită periodic să verificați parola din ${ BRAND_NAME } pentru a vă asigura că nu o uitați. Vi se va solicita mai rar în timp."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Selectați cel puțin un server dedicat pentru a continua"
+      ],
       "Please add a password for the user on row": [
         "Adăugați o parolă pentru utilizator pe rândul",
         "Adăugați o parolă pentru utilizatorii de pe rândurile",
@@ -9138,6 +9285,9 @@
       ],
       "Podcast": [
         "Podcast"
+      ],
+      "Predefined roles can't be deleted": [
+        "Rolurile predefinite nu pot fi șterse."
       ],
       "Preference saved": [
         "Preferință salvată"
@@ -9241,6 +9391,12 @@
       "Registering your subscription…": [
         "Se înregistrează abonamentul…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "Eliminași unele servere din țările care au depășit limita"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Eliminați unele servere pentru a vă încadra în numărul de servere pe care le aveți la dispoziție."
+      ],
       "Request a phone call": [
         "Solicitați un apel telefonic"
       ],
@@ -9294,6 +9450,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Selectați un grup pentru a vizualiza membrii și setările acestuia."
+      ],
+      "Select at least one user or group to continue": [
+        "Selectați cel puțin un utilizator sau un grup pentru a continua"
       ],
       "Select one or multiple user affiliations": [
         "Selectați una sau mai multe afilieri pentru utilizatori."
@@ -9422,6 +9581,9 @@
       ],
       "Storage used by this user": [
         "Spațiu folosit de utilizator"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomeniile nu pot fi modificate după creare."
       ],
       "Submit": [
         "Trimitere"
@@ -9602,11 +9764,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Acest mesaj nu va ajunge la echipa de asistență. Dacă aveți o problemă cu serviciul nostru sau aveți nevoie de acțiuni suplimentare din partea noastră ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Acest nume nu poate fi modificat ulterior."
+      ],
       "This page will continue to the next step.": [
         "Această pagină va continua cu pasul următor."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Această parolă este folosită pentru a vă conecta la contul ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Acest rol nu poate fi editat."
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Acest serviciu nu este disponibil pentru utilizatorii care se conectează cu ajutorul funcției de conectare unică."
@@ -9703,6 +9871,9 @@
       ],
       "To create your first user group, go to": [
         "Pentru a vă crea primul grup de utilizatori, accesați"
+      ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Pentru a crea primul grup de utilizatori, accesați ${ groupsLink }."
       ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Pentru a decripta și vedea datele blocate după resetarea parolei, selectați o metodă de recuperare."
@@ -9877,6 +10048,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Folosiți o adresă de e-mail existentă sau creați o adresă gratuită ${ protonDomain }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Folosește doar litere, cifre și cratime."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Folosire cel mai bun server ținând cont de încărcarea și poziția sa: ${ formattedBestServerName }"
@@ -10082,6 +10256,11 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Cu ${ AUTHENTICATOR_APP_NAME }, puteți:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Cu ${ groupUserCount } utilizator atribuit rolului prin intermediul unui grup.",
+        "Cu ${ groupUserCount } utilizatori atribuiți rolului prin intermediul unui grup.",
+        "Cu ${ groupUserCount } de utilizatori atribuiți rolului prin intermediul unui grup."
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Cu un plan ${ boldProfessionalPlan }, puteți achiziționa ${ boldDedicatedServers } pentru organizația proprie și puteți configura ${ boldGateways } pentru a controla care utilizatori le pot accesa."
       ],
@@ -10152,6 +10331,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Utilizați mai mult spațiu de stocare decât este inclus într-un plan ${ downgradedPlanName }. Ștergeți din date pentru a putea retrograda contul."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puteți adăuga un domeniu sau un subdomeniu mai târziu, în Setări."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Puteți și să îmbinați calendarele importate cu calendarele ${ BRAND_NAME } existente."
@@ -10277,6 +10459,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Trebuie să activați cheia privată a organizației cu parola de rezervă a cheii organizației primită de la administratorul organizației."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Trebuie să controlați setările pentru DNS-ul domeniului pentru a dovedi că îl dețineți."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Trebuie să aveți un card de credit sau un cont bancar asociat cu contul de PayPal pentru a-l adăuga ca metodă de plată."
       ],
@@ -10386,6 +10571,9 @@
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Datele vă sunt pregătite pentru importare din ${ importedEmailAddressStrong } în contul ${ BRAND_NAME }."
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Adresele de e-mail vi se vor termina în @subdomeniulmeu.${ apex }. Introduceți mai jos un nume unic pentru organizație."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Adresa va fi folosită doar pentru această verificare unică."
       ],
@@ -10477,6 +10665,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adresele de e-mail ale echipei se vor termina cu:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Perioada de evaluare se termină ${ timeRemaining }."
@@ -10776,6 +10967,9 @@
       "Advanced": [
         "Avansat"
       ],
+      "All users": [
+        "Toți utilizatorii"
+      ],
       "Allow": [
         "Permise"
       ],
@@ -10820,6 +11014,9 @@
       ],
       "Apply policy to": [
         "Aplicare regulă la"
+      ],
+      "Apply to": [
+        "Aplicare la"
       ],
       "Ask members to set up 2FA": [
         "Solicitați membrilor activarea A2F"
@@ -11011,6 +11208,9 @@
       ],
       "Dedicated servers": [
         "Servere dedicate"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servere dedicate (${ serverCount })"
       ],
       "Default language": [
         "Limba implicită"
@@ -11602,6 +11802,9 @@
       "Special characters": [
         "Caractere speciale"
       ],
+      "Specific users": [
+        "Anumiți utilizatori"
+      ],
       "Start date": [
         "Dată început"
       ],
@@ -11622,6 +11825,9 @@
       ],
       "Strong password": [
         "Parolă puternică"
+      ],
+      "Subdomain name": [
+        "Nume subdomeniu"
       ],
       "Subscription options": [
         "Opțiuni abonament"
@@ -11790,6 +11996,11 @@
     "Label (end date/advanced search)": {
       "To": [
         "Către"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Acest subdomeniu este oferit de ${ BRAND_NAME }, iar înregistrările sale DNS vă sunt gestionate."
       ]
     },
     "Label for adding a new custom domain": {
@@ -12252,7 +12463,7 @@
       "API access, with ${ credits } credit a month": [
         "Acces la API, cu ${ credits } credit pe lună",
         "Acces la API, cu ${ credits } credite pe lună",
-        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+        "Acces la API, cu ${ credits } de credite pe lună"
       ],
       "API access, with ${ credits } credit a month per user": [
         "Acces la API, cu ${ credits } credit pe lună per utilizator",
@@ -12635,11 +12846,11 @@
       ]
     },
     "Message": {
-      "Connect your custom domain (e.g. yourcompany.com) to create email addresses for other people, manage ${ MAIL_APP_NAME } for a business, school, or group.": [
-        "Conectați-vă domeniul personal (de ex. companiamea.com) pentru a crea adrese de e-mail pentru alte persoane și pentru a gestiona ${ MAIL_APP_NAME } pentru o afacere, o școală sau un grup."
-      ],
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Conectați domeniul personal la ${ BRAND_NAME } pentru a configura adrese de e-mail personale (de ex. eu@companiamea.com). Asistentul nostru automat vă va ghida în acest proces."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Nu aveți un domeniu? Obțineți un subdomeniu pe ${ apex } (ex.: companiamea.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Vizualizați activitatea ${ PASS_APP_NAME } în cadrul organizației proprii."
@@ -12857,12 +13068,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent de scriere ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces extins"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces limitat"
       ],
       "${ n } calendar": [
         "${ n } calendar",
@@ -14917,6 +15122,9 @@
       "Edit billing address": [
         "Editați adresa de facturare"
       ],
+      "Expiry": [
+        "Expirare"
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -15201,20 +15409,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Politici permisiuni ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Control acces"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitorizare activitate - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor activitate - Porți de acces ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitorizare activitate - cont"
+      ],
+      "Admin roles": [
+        "Roluri de administrator"
+      ],
+      "Customization": [
+        "Personalizare"
+      ],
+      "Data retention": [
+        "Păstrarea datelor"
+      ],
+      "Domain names": [
+        "Nume de domenii"
+      ],
+      "Gateways": [
+        "Porți de acces"
+      ],
+      "Groups": [
+        "Grupuri"
+      ],
       "No permission": [
         "Fără permisiune"
+      ],
+      "Organization key": [
+        "Cheie organizație"
       ],
       "Organization only": [
         "Doar de la organizație"
       ],
+      "Password generation rule": [
+        "Reguli generator de parole"
+      ],
+      "Pause list": [
+        "Listă suspendări"
+      ],
       "Receive from all": [
         "Primire de la toți"
+      ],
+      "Reports": [
+        "Rapoarte"
+      ],
+      "SAML configuration": [
+        "Configurație SAML"
+      ],
+      "SCIM configuration": [
+        "Configurație SCIM"
+      ],
+      "Security policies": [
+        "Politici de securitate"
       ],
       "Send to all": [
         "Trimitere către toți"
       ],
+      "Service accounts": [
+        "Conturi de serviciu"
+      ],
       "Setup incomplete": [
         "Setare incompletă"
+      ],
+      "Shared servers": [
+        "Servere partajate"
+      ],
+      "User keys": [
+        "Chei utilizator"
+      ],
+      "Users": [
+        "Utilizatori"
+      ],
+      "Vault ownership": [
+        "Proprietar seif"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "atribuire"
+      ],
+      "can approve password reset": [
+        "poate aproba resetarea parolei"
+      ],
+      "create": [
+        "creare"
+      ],
+      "delete": [
+        "ștergere"
+      ],
+      "enable or disable accounts": [
+        "activați sau dezactivați conturi"
+      ],
+      "export": [
+        "exportare"
+      ],
+      "impersonation": [
+        "personificare"
+      ],
+      "read": [
+        "citire"
+      ],
+      "update": [
+        "actualizare"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "E-mail"
+      ],
+      "Monitoring": [
+        "Monitorizare"
+      ],
+      "Organization settings": [
+        "Setări organizație"
+      ],
+      "Other": [
+        "Altele"
+      ],
+      "User management": [
+        "Gestionare utilizatori"
       ]
     },
     "Placeholder": {
@@ -15373,6 +15696,9 @@
       ],
       "Your organization name": [
         "Numele organizației"
+      ],
+      "your-organization": [
+        "organizația-proprie"
       ],
       "yourdomain.com": [
         "domeniuldvs.com"
@@ -18553,6 +18879,12 @@
       "Problem reported": [
         "Problemă raportată"
       ],
+      "Role created": [
+        "Rol creat."
+      ],
+      "Role deleted": [
+        "Rol șters."
+      ],
       "Service account deleted": [
         "Cont de serviciu șters."
       ],
@@ -19035,6 +19367,9 @@
       "Add users to \"${ policyName }\"": [
         "Adăugare utilizatori la „${ policyName }”"
       ],
+      "Admin roles": [
+        "Roluri de administrator"
+      ],
       "Advanced configuration": [
         "Configurație avansată"
       ],
@@ -19191,6 +19526,9 @@
       "Confirm": [
         "Confirmare"
       ],
+      "Confirm your subdomain": [
+        "Confirmați-vă subdomeniul"
+      ],
       "Connect apps and devices": [
         "Conectați aplicații și dispozitive"
       ],
@@ -19264,6 +19602,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "Creați-vă adresa ${ BRAND_NAME }"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Creați-vă subdomeniul ${ BRAND_NAME }"
       ],
       "Created": [
         "Creat"
@@ -19352,6 +19693,9 @@
       "Delete account": [
         "Ștergere cont"
       ],
+      "Delete admin role?": [
+        "Ștergeți rolul de administrator?"
+      ],
       "Delete from list?": [
         "Ștergeți din listă?"
       ],
@@ -19422,6 +19766,9 @@
       ],
       "Disconnected from Gmail": [
         "Deconectat de la Gmail"
+      ],
+      "Do you already own a domain?": [
+        "Dețineți deja un domeniu?"
       ],
       "Domain names": [
         "Nume de domenii"
@@ -19955,6 +20302,12 @@
       "Reverse charge not supported": [
         "Taxa inversă nu este suportată"
       ],
+      "Review changes": [
+        "Revizuire modificări"
+      ],
+      "Review new gateway": [
+        "Revizuire poartă de acces nouă"
+      ],
       "Revoke certificate?": [
         "Anulați certificatul?"
       ],
@@ -20014,6 +20367,9 @@
       ],
       "Set up email forwarding": [
         "Setare transferare mesaje"
+      ],
+      "Set up your email domain": [
+        "Setați-vă domeniul de e-mail"
       ],
       "Set up your organization": [
         "Setați organizația"
@@ -20361,6 +20717,9 @@
       ],
       "Your storage": [
         "Spațiu de stocare"
+      ],
+      "Your subdomain is ready": [
+        "Subdomeniul este pregătit"
       ],
       "Your subscriptions": [
         "Abonamente personale"
@@ -21526,6 +21885,9 @@
       ],
       "Skip verification?": [
         "Ignorați verificarea?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Dezactivați starea proxy pentru aceste înregistrări, setând-o la „Doar DNS” (nor gri), astfel încât înregistrările DKIM să funcționeze cu ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Setările de dată și oră de pe dispozitiv nu sunt sincronizate. ${ learnMore }"
