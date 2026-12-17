@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 
 import { useAccountSessions } from '@proton/account/accountSessions/hooks';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
@@ -23,7 +23,7 @@ vi.mock('react-router-dom', () => ({
 }));
 vi.mock('@proton/account/accountSessions/hooks', () => ({ useAccountSessions: vi.fn() }));
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: vi.fn() }));
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalog: vi.fn() }));
+vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalogForSubscriptions: vi.fn() }));
 vi.mock('@proton/account/organization/hooks', () => ({ useOrganization: vi.fn() }));
 vi.mock('@proton/account/user/hooks', () => ({ useUser: vi.fn() }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: vi.fn() }));
@@ -47,7 +47,10 @@ describe('useUserDropdownInfo upgrade link', () => {
     beforeEach(() => {
         vi.mocked(useUser).mockReturnValue([trialUser, false]);
         vi.mocked(useOrganization).mockReturnValue([undefined, false]);
-        vi.mocked(useEntitlementCatalog).mockReturnValue([catalog, false]);
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: catalog,
+            isLoading: false,
+        });
         vi.mocked(useTrialInfo).mockReturnValue({ hasAtLeastOneTrial: true, hasAtLeastOneB2BTrial: false });
         vi.mocked(useTrialOnlyPaymentMethods).mockReturnValue(false);
         vi.mocked(useReferral).mockReturnValue({} as ReturnType<typeof useReferral>);

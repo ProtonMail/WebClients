@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
 import type {
     EntitlementChecksForOrgAndUser,
@@ -10,11 +10,14 @@ import {
     createEntitlementResolverForSelection,
 } from '@proton/payments/core/entitlements/resolver';
 import { createHooks } from '@proton/redux-utilities/hooks';
+import noop from '@proton/utils/noop';
 
 import { useAllSubscriptions } from '../allSubscriptions/hooks';
 import { useAllEntitlements } from '../entitlements/hooks';
 import { useOrganization } from '../organization/hooks';
+import { useDispatch, useSelector } from '../store/hooks';
 import { useUser } from '../user/hooks';
+import { isEntitlementCatalogNeededFor } from './helpers';
 import { entitlementCatalogThunk, selectEntitlementCatalog } from './index';
 
 const hooks = createHooks(entitlementCatalogThunk, selectEntitlementCatalog);
@@ -24,9 +27,52 @@ const hooks = createHooks(entitlementCatalogThunk, selectEntitlementCatalog);
  *
  * This is plumbing for the resolver factories. To answer a question about the current organization or user, use
  * {@link useEntitlementChecksForOrgAndUser} instead; the catalog only knows about plans.
+ *
+ * Loads the catalog for every user, free users included. Use it only for plans the user doesn't have yet: checkout,
+ * plan selection and upsells. For the account's own subscriptions use {@link useEntitlementCatalogForSubscriptions},
+ * and for any other condition {@link useEntitlementCatalogWhen}.
  */
 export const useEntitlementCatalog = hooks.useValue;
 export const useGetEntitlementCatalog = hooks.useGet;
+
+/**
+ * Loads the catalog only while `isNeeded` is true, and returns it whenever it is already in the store.
+ * `isLoading` is true only while a needed catalog hasn't arrived; a failed request ends loading without a catalog.
+ *
+ * Use it when the condition isn't just "the account has subscriptions": a feature flag, or a subscription or catalog
+ * passed in by the caller. For the account's own subscriptions use {@link useEntitlementCatalogForSubscriptions}.
+ *
+ * @example
+ * const { entitlementCatalog, isLoading } = useEntitlementCatalogWhen(isFlagEnabled && hasSubscriptions);
+ */
+export const useEntitlementCatalogWhen = (isNeeded: boolean) => {
+    const dispatch = useDispatch();
+    const { value, error } = useSelector(selectEntitlementCatalog);
+
+    useEffect(() => {
+        if (isNeeded) {
+            dispatch(entitlementCatalogThunk()).catch(noop);
+        }
+    }, [dispatch, isNeeded]);
+
+    return { entitlementCatalog: value, isLoading: isNeeded && value === undefined && error === undefined };
+};
+
+/**
+ * Default way to read the catalog for questions about the account's own subscriptions. Loads it only when the account
+ * has subscriptions, so free users and members send no request. `isLoading` also covers loading the subscriptions.
+ *
+ * If you also need the subscriptions array, call `useAllSubscriptions()` next to it; both read the same store value.
+ *
+ * @example
+ * const { entitlementCatalog, isLoading } = useEntitlementCatalogForSubscriptions();
+ */
+export const useEntitlementCatalogForSubscriptions = () => {
+    const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
+    const { entitlementCatalog, isLoading } = useEntitlementCatalogWhen(isEntitlementCatalogNeededFor(subscriptions));
+
+    return { entitlementCatalog, isLoading: loadingSubscriptions || isLoading };
+};
 
 /**
  * Returns an EntitlementChecksForOrgAndUser and its loading state.
@@ -61,7 +107,7 @@ export const useGetEntitlementCatalog = hooks.useGet;
 export const useEntitlementChecksForOrgAndUser = (): [EntitlementChecksForOrgAndUser, boolean] => {
     const [allEntitlements, loadingEntitlements] = useAllEntitlements();
     const [allSubscriptions, loadingAllSubscriptions] = useAllSubscriptions();
-    const [entitlementCatalog, loadingEntitlementCatalog] = useEntitlementCatalog();
+    const { entitlementCatalog, isLoading: loadingEntitlementCatalog } = useEntitlementCatalogForSubscriptions();
     const [user] = useUser();
     const [organization, loadingOrganization] = useOrganization();
 

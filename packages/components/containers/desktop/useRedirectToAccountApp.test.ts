@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { PLANS } from '@proton/payments/core/constants';
@@ -36,7 +36,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/app-context/useConfig', () => ({
@@ -60,7 +60,7 @@ const getOpenedPlan = ({
 }) => {
     vi.mocked(useUser).mockReturnValue([buildUser(), false]);
     vi.mocked(useAllSubscriptions).mockReturnValue([plans.map((plan) => buildSubscription(plan)), false]);
-    vi.mocked(useEntitlementCatalog).mockReturnValue([catalog, false]);
+    vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({ entitlementCatalog: catalog, isLoading: false });
     vi.mocked(useConfig).mockReturnValue({ APP_NAME: appName } as ReturnType<typeof useConfig>);
 
     const { result } = renderHook(() => useRedirectToAccountApp());

@@ -9,7 +9,8 @@ import { type EntitlementsState, entitlementsThunk } from '../entitlements';
 import { type OrganizationState, organizationThunk } from '../organization';
 import type { SubscriptionState } from '../subscription';
 import { userThunk } from '../user';
-import { type EntitlementCatalogState, entitlementCatalogThunk } from './index';
+import { isEntitlementCatalogNeededFor } from './helpers';
+import { type EntitlementCatalogState, entitlementCatalogThunk, selectEntitlementCatalog } from './index';
 
 export const entitlementChecksForOrgAndUserThunk = (): ThunkAction<
     Promise<EntitlementChecksForOrgAndUser>,
@@ -17,14 +18,16 @@ export const entitlementChecksForOrgAndUserThunk = (): ThunkAction<
     ProtonThunkArguments,
     UnknownAction
 > => {
-    return async (dispatch) => {
-        const [entitlements, subscriptions, entitlementCatalog, user, organization] = await Promise.all([
+    return async (dispatch, getState) => {
+        const [entitlements, subscriptions, user, organization] = await Promise.all([
             dispatch(entitlementsThunk()),
             dispatch(allSubscriptionsThunk()),
-            dispatch(entitlementCatalogThunk()),
             dispatch(userThunk()),
             dispatch(organizationThunk()),
         ]);
+        const entitlementCatalog = isEntitlementCatalogNeededFor(subscriptions)
+            ? await dispatch(entitlementCatalogThunk())
+            : selectEntitlementCatalog(getState()).value;
         return createEntitlementResolverForOrgAndUser({
             entitlementCatalog,
             entitlements,

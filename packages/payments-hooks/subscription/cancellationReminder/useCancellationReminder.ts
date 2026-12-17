@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
 import useFeatures from '@proton/features/useFeatures';
@@ -14,7 +14,7 @@ import {
 
 export const useCancellationReminder = () => {
     const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
-    const [entitlementCatalog, loadingEntitlementCatalog] = useEntitlementCatalog();
+    const { entitlementCatalog, isLoading: loadingEntitlementCatalog } = useEntitlementCatalogForSubscriptions();
     const { APP_NAME } = useConfig();
     const {
         featuresFlags: [userRemindersFeature, subscriptionRemindersFeature],

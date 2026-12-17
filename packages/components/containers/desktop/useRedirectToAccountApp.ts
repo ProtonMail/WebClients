@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
@@ -25,7 +25,7 @@ export function useRedirectToAccountApp() {
     const hasInboxDesktopInAppPayments = useHasInboxDesktopInAppPayments();
     const [user] = useUser();
     const [allSubscriptions] = useAllSubscriptions();
-    const [entitlementCatalog] = useEntitlementCatalog();
+    const { entitlementCatalog } = useEntitlementCatalogForSubscriptions();
 
     return useCallback(
         (params?: Omit<OpenCallbackProps, 'app'> & { app?: ProductParam }) => {

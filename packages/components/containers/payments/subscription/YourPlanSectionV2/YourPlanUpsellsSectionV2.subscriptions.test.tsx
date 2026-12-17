@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalog, useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { CYCLE, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
@@ -126,6 +126,7 @@ vi.mock('../subscriptionModalContext', () => ({
 vi.mock('@proton/account/entitlementCatalog/hooks', async () => ({
     ...(await vi.importActual('@proton/account/entitlementCatalog/hooks')),
     useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
 }));
 vi.mock('@proton/payments-hooks/ui/context/paymentsContext', () => ({
     __esModule: true,
@@ -208,6 +209,7 @@ beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONACCOUNT } as ReturnType<typeof useConfig>);
     vi.mocked(useEntitlementCatalog).mockReturnValue([catalogWithMeetPlus, false]);
+    vi.mocked(useEntitlementCatalogWhen).mockReturnValue({ entitlementCatalog: catalogWithMeetPlus, isLoading: false });
     mockUseFlag().mockImplementation((name) => name === 'LumoMultiSubscriptions');
 });
 

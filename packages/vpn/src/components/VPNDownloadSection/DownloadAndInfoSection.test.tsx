@@ -1,7 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import {
+    useEntitlementCatalog,
+    useEntitlementCatalogForSubscriptions,
+    useEntitlementCatalogWhen,
+} from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import {
@@ -24,7 +28,11 @@ import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 import { VPNDownloadAndInfoSection } from './DownloadAndInfoSection';
 
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: vi.fn() }));
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalog: vi.fn() }));
+vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
+    useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogForSubscriptions: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
+}));
 vi.mock('@proton/account/subscription/hooks', () => ({ useSubscription: vi.fn() }));
 vi.mock('@proton/account/user/hooks', () => ({ useUser: vi.fn() }));
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
@@ -73,6 +81,14 @@ describe('VPNDownloadAndInfoSection', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
+        vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
+            entitlementCatalog: multiSubscriptionTestCatalog,
+            isLoading: false,
+        });
+        vi.mocked(useEntitlementCatalogForSubscriptions).mockReturnValue({
+            entitlementCatalog: multiSubscriptionTestCatalog,
+            isLoading: false,
+        });
         setLumoMultiSubscriptions(true);
         vi.mocked(useSubscriptionModal).mockReturnValue([openSubscriptionModal, false, true]);
         vi.mocked(useSubscriptionModalRaw).mockReturnValue(openSubscriptionModal);

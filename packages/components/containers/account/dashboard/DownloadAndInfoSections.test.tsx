@@ -1,7 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog, useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import {
+    useEntitlementCatalog,
+    useEntitlementCatalogWhen,
+    useEntitlementChecksForOrgAndUser,
+} from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import {
@@ -36,6 +40,7 @@ vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: 
 vi.mock('@proton/account/subscription/hooks', () => ({ useSubscription: vi.fn() }));
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
     useEntitlementCatalog: vi.fn(),
+    useEntitlementCatalogWhen: vi.fn(),
     useEntitlementChecksForOrgAndUser: vi.fn(),
 }));
 vi.mock('@proton/account/user/hooks', () => ({ useUser: vi.fn() }));
@@ -129,6 +134,10 @@ describe('dashboard download and Get more upsells', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
+        vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
+            entitlementCatalog: multiSubscriptionTestCatalog,
+            isLoading: false,
+        });
         vi.mocked(useSubscriptionModal).mockReturnValue([openSubscriptionModal, false, true]);
         vi.mocked(useSubscriptionModalRaw).mockReturnValue(openSubscriptionModal);
         setLumoMultiSubscriptions(true);

@@ -1,5 +1,5 @@
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogForSubscriptions } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
@@ -15,9 +15,8 @@ export const useGoUnlimited2025 = (): OfferHookReturnValue => {
     const protonConfig = useConfig();
     const [user, userLoading] = useUser();
     const [, subscriptionsLoading] = useAllSubscriptions();
-    const [, entitlementCatalogLoading] = useEntitlementCatalog();
     const multiSubscriptionContext = useMultiSubscriptionContext();
-    const isWaitingForCatalog = multiSubscriptionContext.subscriptions.length > 0 && entitlementCatalogLoading;
+    const { isLoading: isWaitingForCatalog } = useEntitlementCatalogForSubscriptions();
     const parentApp = getAppFromPathnameSafe(window.location.pathname);
     const isGoUnlimitedOffer2025Enabled = useFlag('GoUnlimitedOffer2025');
     const { feature } = useFeature(FeatureCode.OfferGoUnlimited2025);

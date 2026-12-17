@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext, useMemo } from 'react';
 
+import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -14,7 +15,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { type LumoOffer, getBuyableLumoPlans, getLumoOffer } from '../features/plan/lumoOffer';
 import { type LumoTier, getLumoTier, getTierUpgrades } from '../features/plan/lumoTier';
-import { useLumoEntitlementCatalog } from '../features/plan/useLumoEntitlementCatalog';
 import { LUMO_USER_TYPE } from '../types';
 import { isNativeMobileApp } from '../util/userAgent';
 import { useIsGuest } from './IsGuestProvider';
@@ -116,7 +116,7 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
     // The multi-subscription purchase rules need the entitlement catalog, and only subscribers need those rules.
     const needsEntitlementCatalog = lumoMultiSubscriptions && toSubscriptionList(subscription).length > 0;
-    const { entitlementCatalog, isLoading: isCatalogLoading } = useLumoEntitlementCatalog(needsEntitlementCatalog);
+    const { entitlementCatalog, isLoading: isCatalogLoading } = useEntitlementCatalogWhen(needsEntitlementCatalog);
 
     const isLoading = isUserLoading || isSubscriptionLoading || isOrganizationLoading;
 
