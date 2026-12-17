@@ -47,6 +47,19 @@ describe('FilePickerModal', () => {
         await driver.expect.attached(picker.row(first), false);
     });
 
+    it('opens a folder with a click in the empty checkbox space of its row, when several files can be picked', async () => {
+        const drive = createDrive({ outer: { name: 'Outer', children: manyFiles(1) }, ...manyFiles(3) });
+        renderWithDrive(<FilePickerModalHost multiple />, { drive: drive.drive });
+        await driver.root.getByText('Open').click();
+        await picker.waitForOpened();
+
+        // A real click at the cell's center: it must reach the row's click target, drawn over the empty cell.
+        await driver.actions.forceClick(picker.row('Outer').getByTestId('checkbox'));
+
+        await driver.expect.attached(picker.row('Photo 002.png'), false);
+        await driver.expect.visible(picker.row(first));
+    });
+
     it('does not pick the file that a double click on a folder lands on', async () => {
         await open({
             outer: { name: 'Outer', children: { file: { name: 'Inside.png', mime: 'image/png' } } },

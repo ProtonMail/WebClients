@@ -90,23 +90,18 @@ const createDevice = (name: string, rootFolderKey: string): Device => ({
     shareId: `device-share-${name}`,
 });
 
-// What the Drive serves, set from the controls of the story whose picker opens: the Docs page renders every story at once.
-const fakeDriveSettings = { thumbnails: true, computers: true, sharedWithMe: true };
-
-// Fake Drive data for every story, defined above: no server, no account, nothing saved.
+// Fake Drive data, defined above: no server, no account, nothing saved.
 const { drive } = createFakeDriveVolume(VOLUME);
 drive.iterateThumbnails = async function* (uids: string[]) {
     for (const nodeUid of uids) {
         const node = await drive.getNode(nodeUid);
-        yield fakeDriveSettings.thumbnails && node.mediaType?.startsWith('image/')
+        yield node.mediaType?.startsWith('image/')
             ? { nodeUid, ok: true as const, thumbnail: await drawThumbnail(nodeUid) }
             : { nodeUid, ok: false as const, error: 'No thumbnail' };
     }
 };
 drive.iterateDevices = async function* () {
-    yield* fakeDriveSettings.computers
-        ? [createDevice('MacBook Pro', 'documents'), createDevice('Office PC', 'photos')]
-        : [];
+    yield* [createDevice('MacBook Pro', 'documents'), createDevice('Office PC', 'photos')];
 };
 // The fake volume has no other users: what they shared lives in a folder of My files, which My files hides and
 // Shared with me lists, as nodes the user is a viewer of.
@@ -119,7 +114,7 @@ drive.iterateFolderChildrenNodeUids = async function* (...args) {
     }
 };
 drive.iterateSharedWithMeNodeUids = async function* () {
-    yield* fakeDriveSettings.sharedWithMe ? iterateFolderChildrenNodeUids(SHARED_WITH_ME_FOLDER) : [];
+    yield* iterateFolderChildrenNodeUids(SHARED_WITH_ME_FOLDER);
 };
 const iterateNodes = drive.iterateNodes.bind(drive);
 drive.iterateNodes = async function* (...args) {
@@ -134,46 +129,27 @@ drive.iterateNodes = async function* (...args) {
 };
 setDriveClientsForTest({ drive, photos: new FakeDrivePhotosClient() });
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const DEFAULT_TITLE = 'Add files from Proton Drive';
 
-type Args = Omit<FilePickerModalOptions, 'onPick'> & {
-    /** Story only: how long `onPick` runs, in milliseconds. Add shows a loader meanwhile. */
-    pickDelayMs: number;
-    /** Story only: `onPick` rejects, so the picker stays open and shows an error. */
-    pickFails: boolean;
-    /** Story only: images get a thumbnail. Without, every file shows its icon. */
-    thumbnails: boolean;
-    /** Story only: the Computers tab lists two computers. */
-    computers: boolean;
-    /** Story only: Shared with me lists a folder and files other users shared, as a viewer. */
-    sharedWithMe: boolean;
-};
-
-const FilePickerStory = ({ pickDelayMs, pickFails, thumbnails, computers, sharedWithMe, ...options }: Args) => {
+const FilePickerStory = (options: FilePickerModalOptions) => {
     const { filePickerModal, showFilePickerModal } = useFilePickerModal();
     const [picked, setPicked] = useState<PickedFile[]>([]);
-
-    const onPick = async (files: PickedFile[], { signal }: { signal: AbortSignal }) => {
-        await wait(pickDelayMs);
-        if (signal.aborted) {
-            return;
-        }
-        if (pickFails) {
-            throw new Error('onPick failed, as the story asked');
-        }
-        setPicked(files);
-    };
 
     return (
         <>
             <Button
                 color="norm"
-                onClick={() => {
-                    Object.assign(fakeDriveSettings, { thumbnails, computers, sharedWithMe });
-                    showFilePickerModal({ ...options, onPick });
-                }}
+                onClick={() =>
+                    showFilePickerModal({
+                        ...options,
+                        onPick: (files, pickOptions) => {
+                            setPicked(files);
+                            return options.onPick(files, pickOptions);
+                        },
+                    })
+                }
             >
-                Add files from Proton Drive
+                {DEFAULT_TITLE}
             </Button>
             {picked.length > 0 && (
                 <ul className="mt-4">
@@ -187,40 +163,79 @@ const FilePickerStory = ({ pickDelayMs, pickFails, thumbnails, computers, shared
     );
 };
 
+/** The code a host app writes for the current controls: the hook, not the story component. */
+const getHookSource = ({ title, multiple, maxItems, accept }: Partial<FilePickerModalOptions>) => {
+    const options = [
+        title && title !== DEFAULT_TITLE && `title: ${JSON.stringify(title)},`,
+        multiple === false && 'multiple: false,',
+        maxItems !== undefined && `maxItems: ${maxItems},`,
+        accept?.length && `accept: ${JSON.stringify(accept).replaceAll('"', "'")},`,
+        'onPick: async (files, { signal }) => {',
+        '    await attach(files, { signal });',
+        '},',
+    ]
+        .filter(Boolean)
+        .map((line) => `    ${line}`)
+        .join('\n');
+    return `import { useFilePickerModal } from '@proton/drive/public/filePickerModal';
+
+const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+
+showFilePickerModal({
+${options}
+});
+
+return <>{filePickerModal}</>;`;
+};
+
 const meta: Meta<typeof FilePickerStory> = {
     title: 'Drive/FilePickerModal',
     component: FilePickerStory,
     argTypes: {
-        title: { control: 'text', table: { category: 'Options' } },
-        multiple: { control: 'boolean', table: { category: 'Options' } },
-        maxItems: { control: { type: 'number', min: 1 }, table: { category: 'Options' } },
-        accept: { control: 'object', table: { category: 'Options' } },
-        pickDelayMs: { control: { type: 'range', min: 0, max: 5000, step: 250 }, table: { category: 'Story' } },
-        pickFails: { control: 'boolean', table: { category: 'Story' } },
-        thumbnails: { control: 'boolean', table: { category: 'Story' } },
-        computers: { control: 'boolean', table: { category: 'Story' } },
-        sharedWithMe: { control: 'boolean', table: { category: 'Story' } },
+        title: {
+            control: 'text',
+            description: 'Modal title.',
+            table: { defaultValue: { summary: DEFAULT_TITLE } },
+        },
+        multiple: {
+            control: 'boolean',
+            description: 'Allow picking several files. `false` replaces the selection on each pick.',
+            table: { defaultValue: { summary: 'true' } },
+        },
+        maxItems: {
+            control: { type: 'number', min: 1 },
+            description: 'The most files the user can pick, when `multiple` is on. The footer shows "Up to N".',
+            table: { defaultValue: { summary: 'none' } },
+        },
+        accept: {
+            control: 'object',
+            description:
+                'Like the `accept` attribute of a file input: `.pdf`, `application/pdf`, `image/*`. Other files stay listed, dimmed, with "Not supported". All files are accepted when empty.',
+            table: { defaultValue: { summary: '[]' } },
+        },
+        onPick: {
+            action: 'onPick',
+            description:
+                '`(files, { signal }) => void | Promise<void>`. Required. Gets the picked files on Add. While a returned promise runs, Add shows a loader; the picker closes once it resolves, stays open with an error if it rejects. `signal` aborts if the user closes the picker meanwhile.',
+        },
     },
+    // The picker's defaults, so the controls show them. `onPick` calls are logged in the Actions panel.
     args: {
+        title: DEFAULT_TITLE,
         multiple: true,
-        pickDelayMs: 0,
-        pickFails: false,
-        thumbnails: true,
-        computers: true,
-        sharedWithMe: true,
+        accept: [],
     },
     parameters: {
         docs: {
             description: {
                 component:
-                    'The shared Drive file picker, `useFilePickerModal` from `@proton/drive/public/filePickerModal`, with fake Drive data: no server or account, the files and folders are defined in the story (`@proton/drive/public/testing/fakeDrive`). Each story page opens it; here, click the button. "Options" are the picker\'s own; "Story" controls how the fake Drive and `onPick` behave.',
+                    'The shared Drive file picker, `useFilePickerModal` from `@proton/drive/public/filePickerModal`, with fake Drive data: no server or account, the files and folders are defined in the story (`@proton/drive/public/testing/fakeDrive`). Click the button to open it, and change its options with the controls.',
+            },
+            source: {
+                language: 'tsx',
+                transform: (_code: string, { args }: { args: Partial<FilePickerModalOptions> }) => getHookSource(args),
             },
         },
-    },
-    // Each story's own page opens the picker. Not the Docs page, which renders every story: Storybook doesn't run
-    // `play` there.
-    play: async ({ canvas, userEvent }) => {
-        await userEvent.click(canvas.getByRole('button', { name: 'Add files from Proton Drive' }));
     },
     tags: ['autodocs'],
 };
@@ -230,35 +245,3 @@ export default meta;
 type Story = StoryObj<typeof FilePickerStory>;
 
 export const Default: Story = {};
-
-export const SingleFile: Story = {
-    args: { multiple: false },
-};
-
-export const MaxItems: Story = {
-    args: { maxItems: 2 },
-};
-
-export const AcceptImagesOnly: Story = {
-    args: { accept: ['image/*'] },
-};
-
-export const AcceptPdfAndImages: Story = {
-    args: { accept: ['.pdf', 'image/*'] },
-};
-
-export const CustomTitle: Story = {
-    args: { title: 'Attach from Proton Drive' },
-};
-
-export const SlowPick: Story = {
-    args: { pickDelayMs: 3000 },
-};
-
-export const PickFails: Story = {
-    args: { pickFails: true },
-};
-
-export const WithoutThumbnails: Story = {
-    args: { thumbnails: false },
-};
