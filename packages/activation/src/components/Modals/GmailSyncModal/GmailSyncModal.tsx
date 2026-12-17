@@ -13,21 +13,14 @@ import useOAuthPopup from '../../../hooks/useOAuthPopup';
 import type { EASY_SWITCH_SOURCES, ImportToken, OAuthProps, TIME_PERIOD } from '../../../interface';
 import { EASY_SWITCH_FEATURES, OAUTH_PROVIDER } from '../../../interface';
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../logic/store';
-import {
-    SyncTokenStrategy,
-    changeCreateLoadingState,
-    createSyncItem,
-    createTokenItem,
-} from '../../../logic/sync/sync.actions';
+import { SyncTokenStrategy, changeCreateLoadingState, createSyncItem } from '../../../logic/sync/sync.actions';
 import type { Sync } from '../../../logic/sync/sync.interface';
 import { selectCreateSyncState } from '../../../logic/sync/sync.selectors';
-import {
-    trackAccountImportBYOESignInClicked,
-    trackAccountImportBYOEStarted,
-} from '../../../telemetry/accountImportFlow';
+import { trackAccountImportBYOEStarted } from '../../../telemetry/accountImportFlow';
 import AddBYOEModal from '../AddBYOEModal/AddBYOEModal';
 import GmailSyncModalAnimation from './GmailSyncModalAnimation';
 import SignInWithGoogle from './SignInWithGoogle';
+import { useBYOEGoogleSignIn } from './useBYOEGoogleSignIn';
 
 interface Props extends ModalProps {
     source: EASY_SWITCH_SOURCES;
@@ -102,6 +95,8 @@ const GmailSyncModal = ({
         });
     };
 
+    const { signInWithGoogle } = useBYOEGoogleSignIn({ source, onToken: onBYOECallback, expectedEmailAddress });
+
     useEffect(() => {
         // Without access to BYOE this modal only sets up a Gmail forwarding, which is not a BYOE creation
         if (hasAccessToBYOE) {
@@ -111,42 +106,6 @@ const GmailSyncModal = ({
             });
         }
     }, []);
-
-    const handleBYOEWithImport = (importEmails: boolean, importPeriod?: TIME_PERIOD) => {
-        trackAccountImportBYOESignInClicked({
-            hasImportEmails: importEmails,
-            importPeriod,
-        });
-
-        void triggerOAuthPopup({
-            provider: OAUTH_PROVIDER.GOOGLE,
-            features: [EASY_SWITCH_FEATURES.BYOE],
-            callback: async (oAuthProps: OAuthProps) => {
-                const { Code, Provider, RedirectUri } = oAuthProps;
-                dispatch(changeCreateLoadingState('pending'));
-                const res = await dispatch(
-                    createTokenItem({
-                        Code,
-                        Provider,
-                        RedirectUri,
-                        Source: source,
-                        errorNotification: getBYOEFailNotification(),
-                        Features: [EASY_SWITCH_FEATURES.BYOE],
-                        expectedEmailAddress,
-                    })
-                );
-                const payload = res.type.endsWith('fulfilled') ? res?.payload : undefined;
-
-                const hasError = res.type.endsWith('rejected');
-                onBYOECallback({
-                    hasError,
-                    importEmails,
-                    importPeriod,
-                    token: payload,
-                });
-            },
-        });
-    };
 
     const handleSyncSkip = () => {
         onSyncSkipCallback?.();
@@ -164,7 +123,7 @@ const GmailSyncModal = ({
             <FreeTrialBYOEModal
                 {...rest}
                 onClose={handleClose}
-                onSubmit={(importEmails) => handleBYOEWithImport(importEmails)}
+                onSubmit={(importEmails) => signInWithGoogle(importEmails)}
                 isLoading={loading}
             />
         );
@@ -175,7 +134,7 @@ const GmailSyncModal = ({
             <AddBYOEModal
                 {...rest}
                 onClose={handleClose}
-                onSubmit={handleBYOEWithImport}
+                onSubmit={signInWithGoogle}
                 expectedEmailAddress={expectedEmailAddress}
                 isLoading={loading}
             />
