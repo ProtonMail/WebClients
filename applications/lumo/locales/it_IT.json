@@ -115,6 +115,9 @@
       "Connect to video conferencing": [
         "Connettiti alla videoconferenza"
       ],
+      "Connect your domain": [
+        "Connetti il tuo dominio"
+      ],
       "Continue": [
         "Continua"
       ],
@@ -141,6 +144,9 @@
       ],
       "Create key": [
         "Crea chiave"
+      ],
+      "Create subdomain": [
+        "Crea sottodominio"
       ],
       "Decrease": [
         "Riduci"
@@ -426,7 +432,7 @@
         "Configura l'inoltro delle email"
       ],
       "Settings": [
-        "Consenti"
+        "Impostazioni"
       ],
       "Share your calendar with your team": [
         "Condividi il tuo calendario con il tuo team"
@@ -445,6 +451,9 @@
       ],
       "Sign out of all accounts": [
         "Esci da tutti gli account"
+      ],
+      "Skip": [
+        "Salta"
       ],
       "Sort by ${ sortLabel }": [
         "Ordina per ${ sortLabel }"
@@ -502,6 +511,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usa ${ VPN_SHORT_APP_NAME } per la privacy dei dati"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un sottodominio ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Usa una carta differente"
@@ -627,6 +639,11 @@
       ],
       "Writing assistant seats": [
         "Posti dell'assistente alla scrittura"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia di ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2426,6 +2443,9 @@
       "Check your access and create a key before your first API request.": [
         "Verifica i tuoi permessi di accesso e crea una chiave prima di effettuare la prima richiesta API."
       ],
+      "Check your balance and create a key before your first API request.": [
+        "Controlla il tuo saldo e crea una chiave prima di effettuare la tua prima richiesta API."
+      ],
       "Check your connection and try again. The rest of the docs still works.": [
         "Verifica la connessione e riprova. Il resto dei documenti funziona correttamente."
       ],
@@ -3074,6 +3094,9 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Hai raggiunto il tuo limite di immagini per questo periodo. Effettua l'upgrade per continuare a crearne."
       ],
+      "Your balance pays for API requests.": [
+        "Il tuo saldo copre i costi delle richieste API."
+      ],
       "Your memories are already up to date.": [
         "I tuoi ricordi sono già aggiornati."
       ],
@@ -3171,12 +3194,6 @@
       ],
       "API calls": [
         "Chiamate API"
-      ],
-      "API input": [
-        "Input dell'API"
-      ],
-      "API output": [
-        "Output dell'API"
       ],
       "Automatic top-up": [
         "Ricarica automatica"
@@ -3685,14 +3702,23 @@
       "Active": [
         "Attiva"
       ],
+      "API requests are paused.": [
+        "Le richieste API sono in pausa."
+      ],
       "API requests are paused. Top up your balance to resume requests.": [
         "Le richieste API sono state sospese. Ricarica il tuo credito per riprendere le richieste."
       ],
       "Automatic payments are off for your payment method.": [
         "I pagamenti automatici sono disattivati per il tuo metodo di pagamento."
       ],
+      "Automatic top-up failed.": [
+        "Verifica automatica non riuscita."
+      ],
       "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
         "La ricarica automatica non è andata a buon fine. Aggiorna il tuo metodo di pagamento per riprendere le ricariche automatiche."
+      ],
+      "Automatic top-up paused.": [
+        "Ricarica automatica sospesa."
       ],
       "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
         "La ricarica automatica è stata sospesa. Aggiorna il metodo di pagamento per riprendere le ricariche automatiche."
@@ -3708,6 +3734,9 @@
       ],
       "The last payment did not go through.": [
         "L'ultimo pagamento non è andato a buon fine."
+      ],
+      "Your API balance is running low.": [
+        "Il tuo saldo API si sta esaurendo."
       ],
       "Your API balance is running low. Top up your balance to avoid interruptions.": [
         "Il tuo credito API sta per esaurirsi. Ricarica il tuo credito per evitare interruzioni."
@@ -3875,6 +3904,9 @@
       ],
       "Check organization access": [
         "Verifica l'accesso all'organizzazione"
+      ],
+      "Check your balance": [
+        "Controlla il tuo saldo"
       ],
       "Choose your dictation language": [
         "Scegli la lingua della dettatura"
@@ -4536,6 +4568,12 @@
       ],
       "Copy": [
         "Copia"
+      ],
+      "Copy download link": [
+        "Copia il link per il download"
+      ],
+      "Copy download link for ${ filename }": [
+        "Copia il link per il download di ${ filename }"
       ],
       "Copy link & caption": [
         "Copia link e didascalia"
@@ -6114,8 +6152,8 @@
       "Choose a format to export \"${ conversation.title }\":": [
         "Scegli un formato per esportare “${ conversation.title }”:"
       ],
-      "Choose or drop your .zip or conversations.json file. We analyze your ${ PAPER_TRAIL_LIMITS.maxPrompts } most recent prompts.": [
-        "Scegli o trascina il file .zip o conversations.json. Verranno analizzati i ${ PAPER_TRAIL_LIMITS.maxPrompts } prompt più recenti."
+      "Choose or drop your export ZIP, conversations.json, or Claude manifest JSON. We analyze your ${ maxPrompts } most recent prompts.": [
+        "Scegli o trascina il file ZIP, conversations.json o il manifesto JSON di Claude. Verranno analizzati i ${ maxPrompts } prompt più recenti."
       ],
       "Choose that folder to add every skill in it, or one skill's folder to add just that one.": [
         "Seleziona quella cartella per aggiungere tutte le competenze che contiene, oppure la cartella di una singola competenza per aggiungere solo quella."
@@ -6341,6 +6379,9 @@
       ],
       "If a profile suggests you can pay more or that you’re in a hurry, you may see a higher price than the next person.": [
         "Se dal tuo profilo risulta che puoi pagare di più o che hai fretta, potresti vedere un prezzo più alto rispetto a quello che vedrebbe un'altra persona."
+      ],
+      "If Claude gives you a manifest JSON file, use the links inside it to download your conversation ZIP files. You can also upload the manifest in the next step and we’ll show you the links.": [
+        "Se Claude ti fornisce un file manifesto JSON, usa i link al suo interno per scaricare i file ZIP della conversazione. Puoi anche caricare il manifesto nel passaggio successivo e ti verrà mostrato il link."
       ],
       "Image": [
         "Immagine"
@@ -6568,6 +6609,9 @@
       ],
       "Read meeting notes or a transcript and pull out decisions, action items with owners and due dates, and open questions.": [
         "Leggi i verbali della riunione o la trascrizione e individua le decisioni, le azioni da intraprendere con i responsabili e le scadenze, nonché le questioni ancora in sospeso."
+      ],
+      "Reading file…": [
+        "Lettura del file in corso…"
       ],
       "Ready-made skills for common tasks.": [
         "Skill predefinite per le attività più comuni."
@@ -6972,6 +7016,13 @@
       "Waiting for your approval": [
         "In attesa di approvazione"
       ],
+      "We couldn’t find a conversation download link in this manifest. Download your conversations ZIP from Claude, then upload it here.": [
+        "Impossibile trovare un link per il download della conversazione in questo manifesto. Scarica il file ZIP della conversazione da Claude, poi caricalo qui."
+      ],
+      "We found ${ downloadCount } conversation download link in your manifest. While signed in to Claude, open it to download your chats. Then upload the ZIP or its conversations.json file.": [
+        "Abbiamo trovato ${ downloadCount } link per il download delle conversazioni nel tuo manifesto. Dopo aver effettuato l'accesso a Claude, aprilo per scaricare le tue chat. Quindi carica il file ZIP o il relativo file conversations.json.",
+        "Abbiamo trovato ${ downloadCount } link per il download delle conversazioni nel tuo manifesto. Dopo aver effettuato l'accesso a Claude, aprilo per scaricare le tue chat. Quindi carica il file ZIP o il relativo file conversations.json."
+      ],
       "We moved your ${ customLumoCount } Custom ${ LUMO_SHORT_APP_NAME } here. It works the same way, and you can now use it in any chat or scheduled task.": [
         "Il tuo ${ customLumoCount } personalizzato ${ LUMO_SHORT_APP_NAME } è stato spostato qui. Funziona allo stesso modo ed è possibile usarlo in qualsiasi chat o attività pianificata.",
         "I tuoi ${ customLumoCount } personalizzati ${ LUMO_SHORT_APP_NAME } sono stati spostati qui. Funzionano allo stesso modo ed è possibile usarli in qualsiasi chat o attività pianificata."
@@ -7023,6 +7074,9 @@
       ],
       "You may have unsaved changes. If you leave now, your edits will be lost.": [
         "Potrebbero esserci delle modifiche non salvate. Se esci ora, le tue modifiche andranno perse."
+      ],
+      "You uploaded a Claude manifest. It only lists the files in your export.": [
+        "Hai caricato un manifesto Claude. Esso elenca solo i file presenti nella tua esportazione."
       ],
       "You're uploading a skill set. Skill sets aren't available on your current plan. Upgrade to ${ plan } to add it.": [
         "Stai caricando un insieme di competenze. Gl'insiemi di competenze non sono ancora disponibili per il tuo piano. Aggiorna al piano ${ plan } per aggiungerli."
@@ -8058,6 +8112,9 @@
       ],
       "Copied to clipboard": [
         "Copiato negli appunti"
+      ],
+      "Download link copied to clipboard": [
+        "Link per il download copiato negli appunti"
       ]
     },
     "collider_2025:Option": {
@@ -8631,9 +8688,6 @@
         "${ urlCount } URL",
         "${ urlCount } URL"
       ],
-      "Analysed a file": [
-        "Ho analizzato un file"
-      ],
       "Analysing a file": [
         "Sto analizzando un file",
         "Sto analizzando dei file"
@@ -8662,9 +8716,6 @@
       ],
       "Checked prices": [
         "Verifica dei prezzi"
-      ],
-      "Checked the weather": [
-        "Ho controllato il meteo"
       ],
       "Checked the weather in ${ location }": [
         "Ho controllato le previsioni del tempo a ${ location }"
@@ -8801,9 +8852,6 @@
       ],
       "Licking the notes into shape": [
         "Riorganizza gli appunti"
-      ],
-      "Looked at your image": [
-        "Ho dato un'occhiata alla tua immagine"
       ],
       "Looked things up online": [
         "Ricerca online completata"
@@ -10777,6 +10825,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configura prima questa opzione per attivare la tua organizzazione e personalizzare il tuo indirizzo email."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Connetti un dominio in tuo possesso oppure richiedi un sottodominio ${ BRAND_NAME } per attivare immediatamente la tua organizzazione."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connetti il tuo CRM, sito web, stampanti e altro."
       ],
@@ -10827,6 +10878,9 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Siamo spiacenti di vederti andare via. Se hai un momento, apprezzeremmo molto sapere perché vorresti annullare. Il tuo feedback ci aiuta a rendere ${ BRAND_NAME } migliore per tutti."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Gli indirizzi email del tuo team lo useranno, come tu@iltuodominio.com."
       ]
     },
     "Downgrade account reason": {
@@ -10908,6 +10962,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "I sottodomini ${ BRAND_NAME } non sono disponibili al momento. Riprova più tardi o collega un dominio di tua proprietà."
+      ],
       "${ name } is empty and was not uploaded": [
         "${ name } è vuoto e non è stato caricato."
       ],
@@ -11281,6 +11338,9 @@
       "Tab closed": [
         "Scheda chiusa"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Quel sottodominio è già in uso. Scegline un altro."
+      ],
       "The amount due has changed. Please try again.": [
         "L'importo dovuto è cambiato. Per favore riprova."
       ],
@@ -11349,6 +11409,9 @@
       ],
       "Upload failed": [
         "Caricamento non riuscito"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa lettere minuscole, numeri e trattini."
       ],
       "Username must begin with a letter or digit": [
         "Il nome utente deve iniziare con una lettera o un numero."
@@ -11632,6 +11695,9 @@
       ],
       "${ storage } storage": [
         "${ storage } di archiviazione"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } è tuo. Usalo per creare indirizzi di team. Puoi collegare il tuo dominio in seguito, quando sarai pronto."
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } nasconde il tuo traffico. ${ PASS_SHORT_APP_NAME } nasconde la tua identità\n— **alias hide-my-email** illimitati e **avvisi sul dark web** in caso di perdite dei tuoi dati."
@@ -12047,6 +12113,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "Inizia a condividerlo con i contatti e utilizzalo per i servizi online."
       ],
+      "Subdomains can't be changed after creation.": [
+        "I sottodomini non possono essere modificati dopo la creazione."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Invia un deposito utilizzando il seguente indirizzo, oppure scansionando il codice QR fornito. Il tuo deposito verrà correttamente accreditato una volta confermato."
       ],
@@ -12095,6 +12164,9 @@
       ],
       "This may indicate that projects were deleted but their indexed files weren't cleaned up, or that spaces failed to load from IndexedDB.": [
         "Ci potrebbero essere progetti eliminati senza che i relativi file indicizzati siano stati ripuliti, oppure spazi che non sono stati caricati da IndexedDB."
+      ],
+      "This name can't be changed later.": [
+        "Questo nome non può essere modificato più tardi."
       ],
       "This request contains invisible characters, shown below as codes like [U+200B]. They can hide data being sent out. Only approve if you expected them.": [
         "La richiesta contiene caratteri invisibili, indicati di seguito come codici del tipo [U+200B]. Questi caratteri possono nascondere i dati inviati. Approva solo se ne hai previsto la presenza."
@@ -12156,6 +12228,9 @@
       ],
       "Uploading ${ progress }%": [
         "Caricamento in corso:${ progress }%"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo lettere, numeri e trattini."
       ],
       "Users": [
         "Utenti"
@@ -12220,6 +12295,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Stai utilizzando più spazio di archiviazione rispetto a quello incluso in un piano ${ downgradedPlanName }. Elimina o rimuovi dei dati per effettuare il downgrade."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puoi aggiungere un dominio o sottodominio più tardi nelle impostazioni."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Puoi cambiarlo in qualunque momento nelle ${ settingsLink }."
       ],
@@ -12255,6 +12333,9 @@
       "You may be redirected to your bank’s website.": [
         "Potresti essere reindirizzato al sito web della tua banca."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Devi controllare le impostazioni DNS di questo dominio per verificarne la proprietà."
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Perderai l'accesso alle funzionalità del piano ${ planTitle } a partire da questa data."
       ],
@@ -12270,6 +12351,9 @@
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "Il tuo account è attualmente configurato per applicare il regime di inversione contabile. Questo non è previsto per il piano selezionato. Per procedere, rimuovi il numero di partita IVA dall'indirizzo di fatturazione o seleziona un piano diverso."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "I tuoi indirizzi email termineranno con @iltuosottodominio.${ apex }. Inserisci un nome unico per la tua organizzazione qui sotto."
       ],
       "Your email will only be used for this one-time verification.": [
         "Questo indirizzo email verrà utilizzato esclusivamente per questa unica verifica."
@@ -12295,6 +12379,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Il tuo abbonamento si rinnoverà automaticamente il ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Gli indirizzi email del tuo team termineranno con:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Perderai anche l'accesso alle funzionalità di ${ boldPlanTitle }:"
@@ -12455,6 +12542,9 @@
       "Delete recovery-related information.": [
         "Elimina le informazioni di recupero."
       ],
+      "Domain name": [
+        "Nome dominio"
+      ],
       "Email address": [
         "Indirizzo email"
       ],
@@ -12586,6 +12676,9 @@
       ],
       "Street address": [
         "Indirizzo"
+      ],
+      "Subdomain name": [
+        "Nome del sottodominio"
       ],
       "Subscription options": [
         "Opzioni di abbonamento"
@@ -12726,6 +12819,19 @@
       ]
     },
     "lumo: Debug View": {
+      "${ heightLabel } · Mounted": [
+        "${ heightLabel } · Montata"
+      ],
+      "${ nearbyLimit }H–${ premeasureLimit }H": [
+        "Da${ nearbyLimit } a ${ premeasureLimit } ore"
+      ],
+      "${ rowCount } row": [
+        "${ rowCount } riga",
+        "${ rowCount } righe"
+      ],
+      "${ rowLabel } · Cached height": [
+        "${ rowLabel } · Altezza memorizzata nella cache"
+      ],
       "Acceleration": [
         "Accelerazione"
       ],
@@ -12752,6 +12858,9 @@
       ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Si comporta come se il backend avesse rifiutato un messaggio per questa chat: mostra il toast, sostituisce la finestra di composizione con “Avvia nuova chat” e salva il blocco su IndexedDB in modo che rimanga attivo anche dopo il ricaricamento della pagina. La funzione “Sblocca” lo rimuove da entrambi."
+      ],
+      "Beyond ${ premeasureLimit }H": [
+        "Oltre ${ premeasureLimit } ore"
       ],
       "Buffer size": [
         "Dimensione buffer"
@@ -12816,6 +12925,9 @@
       "Export unsynced only (JSON)": [
         "Esporta solo non sincronizzati (JSON)"
       ],
+      "Fast scrolling": [
+        "Scorrimento rapido"
+      ],
       "Forces either unavailable state, without burning a real quota or waiting for a flag rollout. \"unavailable_limit_reached\" pins the Max pool to 0 remaining, exactly as the backend would after the weekly cap; \"unavailable_high_load\" switches off the availability flag. Both disable the Max row in the picker, fall the selection back to Lite, and push maxModelAvailability to native. Persists across reloads until switched off.": [
         "Forza uno degli stati di non disponibilità, senza consumare la quota reale o attendere il rilascio di un flag. \"unavailable_limit_reached\" imposta il limite del pool Max a 0 rimanenti, esattamente come farebbe il backend dopo il limite settimanale; \"unavailable_high_load\" disattiva il flag di disponibilità. Entrambi disabilitano la riga Max nel selettore, reindirizzano la selezione su Lite e inviano maxModelAvailability al sistema nativo. Persiste tra i ricarichi finché non viene disattivato."
       ],
@@ -12830,6 +12942,9 @@
       ],
       "FPS": [
         "FPS"
+      ],
+      "Full list": [
+        "Elenco completo"
       ],
       "Generation errors": [
         "Errori di generazione"
@@ -12870,6 +12985,9 @@
       "Memory": [
         "Memoria"
       ],
+      "Message rows": [
+        "Righe dei messaggi"
+      ],
       "Messages": [
         "Messaggi"
       ],
@@ -12879,11 +12997,20 @@
       "Model usage limits": [
         "Limiti di utilizzo del modello"
       ],
+      "Mounted: ${ mounted } · Layout cached: ${ cached }": [
+        "Montate: ${ mounted } · Layout memorizzato nella cache: ${ cached }"
+      ],
+      "Move Debug View with the arrow keys": [
+        "Sposta la vista di debug con i tasti freccia."
+      ],
       "Native bridge: onLimitReachedError": [
         "Bridge nativo: onLimitReachedError"
       ],
       "Native composer bridge not detected — calls will be logged but no-op. Open the app inside the iOS/Android wrapper to exercise the bridge.": [
         "Bridge nativo del compositore non rilevato — le chiamate verranno registrate nei log ma saranno no-op. Apri l'app all'interno del wrapper iOS/Android per testare il bridge."
+      ],
+      "Nearby": [
+        "Qui vicino"
       ],
       "No": [
         "No"
@@ -12902,6 +13029,15 @@
       ],
       "on": [
         "attivo"
+      ],
+      "On screen": [
+        "Mostra a video"
+      ],
+      "On screen · ${ visibleRange }": [
+        "Sullo schermo ·${ visibleRange }"
+      ],
+      "Open a chat to inspect its rows.": [
+        "Apri una chat per visualizzarne le righe."
       ],
       "Open a conversation to enable generation error testing.": [
         "Apri una conversazione per attivare il test degli errori di generazione."
@@ -12924,11 +13060,20 @@
       "Organization member": [
         "Membro dell'organizzazione"
       ],
+      "Outermost": [
+        "Più esterno"
+      ],
       "Performance": [
         "Prestazioni"
       ],
+      "Peripheral": [
+        "Periferica"
+      ],
       "Personal": [
         "Personale"
+      ],
+      "Positioning": [
+        "Localizzazione"
       ],
       "Preview \"IndexedDB unavailable\" screen": [
         "Anteprima schermata \"IndexedDB non disponibile\""
@@ -12942,8 +13087,14 @@
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Visualizza un'anteprima della scheda «Passa a un piano superiore per lavorare con file più grandi» utilizzando un file di esempio.\n- Scheda nel compositore: viene mostrata sopra il campo di inserimento, come quando si allega un file troppo grande. L'invio del messaggio viene bloccato finché la scheda è attiva.\n- Nella chat: la scheda viene mostrata sotto la conversazione quando l'invio viene interrotto prima della lettura del file oppure quando viene fornita una risposta senza aver letto il file per intero (aprire prima una conversazione).\n- Nascosta per gli account Plus.\n- Non viene mantenuta tra le sessioni."
       ],
+      "Print layout": [
+        "Stampa layout"
+      ],
       "Rate": [
         "Tariffa"
+      ],
+      "Ready": [
+        "Pronto"
       ],
       "Real balance": [
         "Equilibrio reale"
@@ -12966,8 +13117,17 @@
       "Rendering": [
         "Rendering"
       ],
+      "Resize Debug View from the bottom right with the arrow keys": [
+        "Ridimensiona la vista di debug dall'angolo in basso a destra con i tasti direzionali"
+      ],
+      "Resize Debug View with the arrow keys": [
+        "Ridimensiona la vista di debug con i tasti freccia"
+      ],
       "Resource limit notifications": [
         "Notifiche di limite delle risorse"
+      ],
+      "Row ${ number } · ${ group }": [
+        "Riga ${ number } · ${ group }"
       ],
       "Runs the compaction engine over the displayed branch and inserts a compaction boundary, without generating a reply. \"Force summarization\" always runs the LLM summary step even when cheaper strategies already free up enough space.": [
         "Esegue il motore di compattazione sulla conversazione visualizzata e inserisce un punto di separazione della compattazione, senza generare una risposta. \"Forza riepilogo\" esegue sempre il riepilogo tramite LLM, anche quando strategie più economiche sono già sufficienti a liberare spazio."
@@ -13007,6 +13167,9 @@
       ],
       "Simulate server rejection": [
         "Simula il rifiuto da parte del server"
+      ],
+      "Skeletons: ${ skeletons }": [
+        "Scheletri: ${ skeletons }"
       ],
       "Smoothing (Spring-Mass)": [
         "Levigatura (Molla-Massa)"
@@ -13092,11 +13255,23 @@
       "Unsynced spaces": [
         "Spazi non sincronizzati"
       ],
+      "Up to ${ nearbyLimit }H": [
+        "Fino a ${ nearbyLimit }ore"
+      ],
       "Usage data": [
         "Dati di utilizzo"
       ],
       "Use real balance": [
         "Utilizza il saldo effettivo"
+      ],
+      "Virtualization": [
+        "Virtualizzazione"
+      ],
+      "Virtualized": [
+        "Virtualizzato"
+      ],
+      "Visible": [
+        "Visibile"
       ],
       "Weekly chat limit upsell": [
         "Limite di chat settimanale raggiunto"
@@ -13365,12 +13540,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente alla scrittura ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente alla scrittura ${ LUMO_SHORT_APP_NAME } con accesso esteso"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente di scrittura ${ LUMO_SHORT_APP_NAME } con accesso limitato"
       ],
       "${ n } calendar": [
         "${ n } calendario",
@@ -14373,6 +14542,9 @@
       "Edit billing address": [
         "Modifica indirizzo di fatturazione"
       ],
+      "Expiry": [
+        "Scadenza"
+      ],
       "Got it": [
         "Tutto chiaro"
       ],
@@ -14723,6 +14895,12 @@
       ],
       "Your organization name": [
         "Il nome della tua organizzazione"
+      ],
+      "your-organization": [
+        "la-tua-organizzazione"
+      ],
+      "yourdomain.com": [
+        "tuodominio.com"
       ],
       "ZIP code": [
         "Codice postale"
@@ -15422,6 +15600,9 @@
       "Computers": [
         "Computer"
       ],
+      "Confirm your subdomain": [
+        "Conferma il tuo sottodominio"
+      ],
       "Connect apps and devices": [
         "Connetti app e dispositivi"
       ],
@@ -15440,11 +15621,17 @@
       "Create a new folder": [
         "Crea una nuova cartella"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea il tuo sottodominio ${ BRAND_NAME }"
+      ],
       "Currency": [
         "Valuta"
       ],
       "Devices": [
         "Dispositivi"
+      ],
+      "Do you already own a domain?": [
+        "Possiedi già un dominio?"
       ],
       "Downgrade account": [
         "Effettua il downgrade dell'account"
@@ -15548,6 +15735,9 @@
       "Set up email forwarding": [
         "Configura l'inoltro delle email"
       ],
+      "Set up your email domain": [
+        "Configura il tuo dominio email"
+      ],
       "Set up your organization": [
         "Configura la tua organizzazione"
       ],
@@ -15625,6 +15815,9 @@
       ],
       "Your shorter address is now ready": [
         "Il tuo indirizzo breve ora è pronto"
+      ],
+      "Your subdomain is ready": [
+        "Il tuo sottodominio è pronto"
       ]
     },
     "Today icon tooltip in mini calendar": {

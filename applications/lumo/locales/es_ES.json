@@ -20,6 +20,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Añadir ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Agregar ${ count } archivo",
+        "Agregar ${ count } archivos"
+      ],
       "Add ${ name }": [
         "Añadir ${ name }"
       ],
@@ -86,6 +90,9 @@
       ],
       "Clear": [
         "Borrar"
+      ],
+      "Clear all": [
+        "Borrar todo"
       ],
       "Clear canvas": [
         "Limpiar lienzo"
@@ -195,6 +202,9 @@
       ],
       "Forgot password?": [
         "¿Contraseña olvidada?"
+      ],
+      "Forward": [
+        "Reenviar"
       ],
       "Get ${ planOrAppName }": [
         "Obtén ${ planOrAppName }"
@@ -427,8 +437,14 @@
       "Sign out of all accounts": [
         "Cerrar sesión en todas las cuentas"
       ],
+      "Skip": [
+        "Omitir"
+      ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Stop uploading": [
+        "Parar la subida"
       ],
       "Submit": [
         "Enviar"
@@ -1714,6 +1730,9 @@
       "Automatic top-up could not be saved. Please try again.": [
         "No se ha podido guardar la recarga automática. Inténtalo de nuevo."
       ],
+      "Chats can't be saved on this device, possibly because its storage for this app is full. They are still synced to your account.": [
+        "No se pueden guardar los chats en este dispositivo, posiblemente porque el almacenamiento para esta aplicación está lleno. Sin embargo, siguen sincronizados con tu cuenta."
+      ],
       "Could not download this file.": [
         "No se ha podido descargar este archivo."
       ],
@@ -1767,6 +1786,9 @@
       ],
       "File \"${ file.name }\" is too large (${ fileSizeFormatted }). Maximum allowed size is ${ maxSizeFormatted }.": [
         "El archivo \"${ file.name }\" es demasiado grande (${ fileSizeFormatted }). El tamaño máximo permitido es ${ maxSizeFormatted }."
+      ],
+      "File \"${ file.name }\" is too large. Maximum allowed size is ${ maxSize }.": [
+        "El archivo \"${ file.name }\" es demasiado grande para subirlo. El tamaño máximo permitido es (${ maxSize }."
       ],
       "File uploaded but failed to add to knowledge base": [
         "Archivo cargado pero no se pudo añadir a conocimiento base"
@@ -3130,12 +3152,6 @@
       ],
       "API calls": [
         "Llamadas a la API"
-      ],
-      "API input": [
-        "Entrada de API"
-      ],
-      "API output": [
-        "Salida de API"
       ],
       "Automatic top-up": [
         "Recarga automática"
@@ -6073,9 +6089,6 @@
       "Choose a format to export \"${ conversation.title }\":": [
         "Elige un formato para exportar «${ conversation.title }»:"
       ],
-      "Choose or drop your .zip or conversations.json file. We analyze your ${ PAPER_TRAIL_LIMITS.maxPrompts } most recent prompts.": [
-        "Elige o arrastra tu archivo .zip o conversations.json. Analizamos tus ${ PAPER_TRAIL_LIMITS.maxPrompts } consultas más recientes."
-      ],
       "Choose that folder to add every skill in it, or one skill's folder to add just that one.": [
         "Elige esa carpeta para añadir todas las skills que contiene, o la carpeta de una sola skill para añadir solo esa."
       ],
@@ -8590,6 +8603,9 @@
         "${ urlCount } URL",
         "${ urlCount } URLs"
       ],
+      "Analysed a file": [
+        "Se analizó un archivo"
+      ],
       "Analysing a file": [
         "Analizando un archivo",
         "Analizando archivos"
@@ -8618,6 +8634,9 @@
       ],
       "Checked prices": [
         "Consultó los precios"
+      ],
+      "Checked the weather": [
+        "Se verificó el clima"
       ],
       "Checked the weather in ${ location }": [
         "Consultó el tiempo en ${ location }"
@@ -8754,6 +8773,9 @@
       ],
       "Licking the notes into shape": [
         "Dándole forma a las notas"
+      ],
+      "Looked at your image": [
+        "Se analizó su imagen"
       ],
       "Looked things up online": [
         "Buscó información en línea"
@@ -10930,6 +10952,9 @@
       "Could not unlock this item": [
         "No se ha podido desbloquear este elemento"
       ],
+      "Couldn't load this folder.": [
+        "No se ha podido cargar esta carpeta."
+      ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "No se ha podido leer este archivo de tu dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Arrástralo de nuevo o cárgalo con el botón Cargar."
       ],
@@ -10966,6 +10991,9 @@
       "Expiration date cannot be in the past": [
         "La fecha de caducidad no puede ser una fecha pasada"
       ],
+      "Failed to add the files. Try again.": [
+        "No se pudieron agregar los archivos. Inténtalo de nuevo."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "No se ha podido descifrar la clave del marcador: ${ message }"
       ],
@@ -10998,6 +11026,9 @@
       ],
       "Failed to get inviter keys": [
         "No se han podido obtener las claves de la persona que invitó"
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Error al cargar los datos de la suscripción. Inténtalo de nuevo más tarde."
@@ -11524,6 +11555,10 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } incluye el asistente de escritura ${ BRAND_NAME } Scribe."
       ],
@@ -11639,6 +11674,9 @@
       ],
       "Chart spec view": [
         "Vista de la especificación del gráfico"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puedes subir archivos a esta carpeta."
       ],
       "Chunk": [
         "Segmento"
@@ -11872,6 +11910,9 @@
       "No results found for \"${ query }\"": [
         "No se encontraron resultados para \"${ query }\""
       ],
+      "Not supported": [
+        "No soportado"
+      ],
       "Number of dedicated servers in the organization": [
         "Número de servidores dedicados en la organización"
       ],
@@ -11931,6 +11972,10 @@
       ],
       "searchable sections": [
         "secciones buscables"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona hasta ${ maxItems } archivo",
+        "Selecciona hasta ${ maxItems } archivos"
       ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "Los pagos SEPA no están disponibles en este momento. Intenta de nuevo más tarde."
@@ -12047,11 +12092,18 @@
       "Unknown": [
         "Desconocido"
       ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Pasa a un plan superior ahora para obtener funciones premium, productos y almacenamiento a un precio especial."
       ],
       "Uploaded": [
         "Cargado"
+      ],
+      "Uploading ${ progress }%": [
+        "Subiendo ${ progress }%"
       ],
       "Users": [
         "Usuarios"
@@ -12132,6 +12184,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puedes activar las notificaciones para recibir alertas cuando lleguen mensajes de correo electrónico nuevos a esta carpeta."
+      ],
+      "You can't upload into this folder": [
+        "No puedes subir archivos a esta carpeta."
       ],
       "You cannot undo this action.": [
         "No se puede deshacer esta acción."
@@ -12345,6 +12400,9 @@
       "Delete recovery-related information.": [
         "Eliminar la información de recuperación."
       ],
+      "Domain name": [
+        "Nombre del dominio"
+      ],
       "Email address": [
         "Dirección de correo electrónico"
       ],
@@ -12356,6 +12414,9 @@
       ],
       "First name": [
         "Nombre"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
       ],
       "Folder location": [
         "Ubicación de la carpeta"
@@ -12613,6 +12674,13 @@
       ]
     },
     "lumo: Debug View": {
+      "${ heightLabel } · Mounted": [
+        "${ heightLabel } · Montado"
+      ],
+      "${ rowCount } row": [
+        "${ rowCount } fila",
+        "${ rowCount } filas"
+      ],
       "Acceleration": [
         "Aceleración"
       ],
@@ -12639,6 +12707,9 @@
       ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Se comporta como si el servidor hubiera rechazado un mensaje de este chat: muestra la notificación, sustituye el editor de mensajes por «Iniciar nuevo chat» y guarda el bloqueo en IndexedDB para que se mantenga tras recargar la página. Desbloquear lo elimina de ambos."
+      ],
+      "Beyond ${ premeasureLimit }H": [
+        "Más allá de ${ premeasureLimit }H"
       ],
       "Buffer size": [
         "Tamaño del búfer"
@@ -12703,6 +12774,9 @@
       "Export unsynced only (JSON)": [
         "Exportar solo no sincronizados (JSON)"
       ],
+      "Fast scrolling": [
+        "Desplazamiento rápido"
+      ],
       "Forces either unavailable state, without burning a real quota or waiting for a flag rollout. \"unavailable_limit_reached\" pins the Max pool to 0 remaining, exactly as the backend would after the weekly cap; \"unavailable_high_load\" switches off the availability flag. Both disable the Max row in the picker, fall the selection back to Lite, and push maxModelAvailability to native. Persists across reloads until switched off.": [
         "Fuerza cualquiera de los estados de no disponibilidad, sin consumir una cuota real ni esperar a que se active una marca. \"unavailable_limit_reached\" deja el grupo Max con 0 restantes, tal como lo haría el backend tras alcanzar el límite semanal; \"unavailable_high_load\" desactiva la marca de disponibilidad. Ambas opciones desactivan la fila Max del selector, devuelven la selección a Lite y establecen maxModelAvailability en native. Se mantiene tras recargar hasta que se desactive."
       ],
@@ -12757,6 +12831,9 @@
       "Memory": [
         "Memoria"
       ],
+      "Message rows": [
+        "Filas de mensajes"
+      ],
       "Messages": [
         "Mensajes"
       ],
@@ -12790,6 +12867,12 @@
       "on": [
         "activado"
       ],
+      "On screen": [
+        "En pantalla"
+      ],
+      "Open a chat to inspect its rows.": [
+        "Abre un chat para inspeccionar sus filas."
+      ],
       "Open a conversation to enable generation error testing.": [
         "Abre una conversación para activar las pruebas de errores de generación."
       ],
@@ -12817,6 +12900,9 @@
       "Personal": [
         "Personal"
       ],
+      "Positioning": [
+        "Posicionamiento"
+      ],
       "Preview \"IndexedDB unavailable\" screen": [
         "Visualizar la pantalla 'IndexedDB no disponible'"
       ],
@@ -12829,8 +12915,14 @@
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Muestra una vista previa de la tarjeta 'Actualiza para trabajar con archivos más grandes' con un archivo de ejemplo. Tarjeta del compositor: se muestra encima del compositor como cuando se adjunta un archivo grande, y Enviar queda retenido mientras está visible. En el chat: la tarjeta debajo de la conversación, para un envío detenido antes de leer o una respuesta dada sin leer todo el archivo (abre primero una conversación). Oculta para las cuentas Plus. No se guarda."
       ],
+      "Print layout": [
+        "Diseño de impresión"
+      ],
       "Rate": [
         "Tasa"
+      ],
+      "Ready": [
+        "Listo"
       ],
       "Real balance": [
         "Saldo real"
@@ -12853,8 +12945,14 @@
       "Rendering": [
         "Renderizado"
       ],
+      "Resize Debug View from the bottom right with the arrow keys": [
+        "Cambia el tamaño de la vista de depuración desde la parte inferior derecha con las teclas de flecha."
+      ],
       "Resource limit notifications": [
         "Notificaciones de límite de recursos"
+      ],
+      "Row ${ number } · ${ group }": [
+        "Fila ${ number } · ${ group }"
       ],
       "Runs the compaction engine over the displayed branch and inserts a compaction boundary, without generating a reply. \"Force summarization\" always runs the LLM summary step even when cheaper strategies already free up enough space.": [
         "Ejecuta el motor de compactación sobre la rama mostrada e inserta un límite de compactación, sin generar una respuesta. «Forzar resumen» ejecuta siempre el paso de resumen con LLM, aunque otras estrategias más económicas ya liberen espacio suficiente."
@@ -12979,11 +13077,17 @@
       "Unsynced spaces": [
         "Espacios no sincronizados"
       ],
+      "Up to ${ nearbyLimit }H": [
+        "Hasta ${ nearbyLimit }"
+      ],
       "Usage data": [
         "Datos de uso"
       ],
       "Use real balance": [
         "Usar saldo real"
+      ],
+      "Virtualized": [
+        "Virtualizado"
       ],
       "Weekly chat limit upsell": [
         "Oferta de mejora por límite semanal de chats"
@@ -13252,12 +13356,6 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistente de escritura ${ LUMO_SHORT_APP_NAME }"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso ampliado"
-      ],
-      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendario",
@@ -14611,6 +14709,9 @@
       "Your organization name": [
         "El nombre de tu organización"
       ],
+      "yourdomain.com": [
+        "tudominio.com"
+      ],
       "ZIP code": [
         "Código postal"
       ]
@@ -15456,8 +15557,17 @@
       "Special offer": [
         "Oferta especial"
       ],
+      "Stop uploading?": [
+        "¿Dejar de subir archivos?"
+      ],
       "Summary": [
         "Resumen"
+      ],
+      "This file has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Activar ${ DARK_WEB_MONITORING_NAME }"
