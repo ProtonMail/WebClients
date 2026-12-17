@@ -97,7 +97,7 @@ export const MyCalendars = ({ myCalendars, calendars, holidaysCalendars, dropdow
                     toggle={displayMyCalendars}
                     onToggle={toggleMyCalendars}
                     right={
-                        <div className="flex flex-nowrap items-center">
+                        <div className="flex flex-nowrap items-center gap-1">
                             {!isOtherCalendarsLimitReached ? (
                                 <Tooltip title={addCalendarText}>
                                     <SimpleDropdown

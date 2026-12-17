@@ -38,7 +38,6 @@ const QuickSettingsSectionRow = ({
         <label
             className={clsx(
                 'quickSettingsSectionRow flex flex-nowrap justify-space-between items-center gap-2 w-full',
-                isNgc && 'px-4',
                 isNgc && hasBottomBorder && 'border-bottom',
                 className
             )}

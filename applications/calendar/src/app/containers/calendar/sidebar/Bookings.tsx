@@ -67,7 +67,7 @@ export const Bookings = ({ headerRef, utcDate, disabled }: Props) => {
                                     <button
                                         type="button"
                                         disabled={disabled || !canCreateBooking}
-                                        className="flex navigation-link-header-group-control shrink-0"
+                                        className="flex navigation-link-header-group-control shrink-0 mt-1.5 mb-auto ml-1"
                                         onClick={handleCreate}
                                         data-testid="navigation-link:create-bookings-page"
                                     >
