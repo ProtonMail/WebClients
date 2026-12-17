@@ -17,8 +17,8 @@ const DrawerAppSection = ({ children, className }: Props) => {
     return (
         <div
             className={clsx(
-                'drawerAppSection w-full flex *:min-size-auto flex-column gap-2 shrink-0 justify-center py-2 rounded-lg',
-                !isNgc && 'shadow-norm px-4',
+                'drawerAppSection w-full flex *:min-size-auto flex-column gap-2 shrink-0 justify-center py-2 rounded-lg px-4',
+                !isNgc && 'shadow-norm',
                 className
             )}
         >

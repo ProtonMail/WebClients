@@ -8,6 +8,7 @@ import DropdownButton from '@proton/components/components/dropdown/DropdownButto
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
+import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { END_TYPE, FREQUENCY, type MONTHLY_TYPE, WEEKLY_TYPE } from '@proton/shared/lib/calendar/constants';
@@ -48,6 +49,8 @@ const FrequencyInput = ({ start, weekStartsOn, frequencyModel, onChange, classNa
 
     const currentDay = start.date.getDay();
     const options = useMonthlyOptions(start.date);
+
+    const isNgc = useIsNgc();
 
     const monthlyOptions = options.map((option) => {
         const description = OptionDescription(option.text);
@@ -214,7 +217,7 @@ const FrequencyInput = ({ start, weekStartsOn, frequencyModel, onChange, classNa
                 onClick={handleClick}
                 className={clsx('rounded-md border py-1 px-2 text-sm gap-2', className)}
                 style={{
-                    borderColor: 'var(--interaction-weak-major-3)',
+                    borderColor: isNgc ? undefined : 'var(--interaction-weak-major-3)',
                     backgroundColor: isOpen ? 'var(--interaction-weak-minor-1)' : undefined,
                 }}
                 {...rest}
