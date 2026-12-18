@@ -300,6 +300,11 @@ im.$media-expressions: $media-expressions;
 			min-block-size: em(44);
 			padding-inline-start: rem(5);
 
+			:where(:root[data-ngc]) & {
+				// whatever is the field color, composer stays background-norm
+				--field-background-color: var(--background-norm);
+			}
+
 			&:focus,
 			&:focus-within {
 				box-shadow: none;
