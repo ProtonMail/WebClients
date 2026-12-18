@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Bordered from '@proton/components/components/container/Bordered';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { getStaticURL } from '@proton/shared/lib/helpers/url';
 import envelopSvg from '@proton/styles/assets/img/illustrations/welcome-pane.svg';
 

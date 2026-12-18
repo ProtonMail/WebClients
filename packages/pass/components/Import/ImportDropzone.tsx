@@ -2,9 +2,9 @@ import type { FC, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import type { ButtonLikeOwnProps } from '@proton/atoms/Button/ButtonLike';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
-import Bordered from '@proton/components/components/container/Bordered';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import FileInput from '@proton/components/components/input/FileInput';
 import { IcFileLines } from '@proton/icons/icons/IcFileLines';

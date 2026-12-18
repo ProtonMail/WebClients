@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Bordered from '@proton/components/components/container/Bordered';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
 import type { ImportContactError } from '@proton/shared/lib/contacts/errors/ImportContactError';

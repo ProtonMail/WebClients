@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
-import Bordered from '@proton/components/components/container/Bordered';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import useSvgGraphicsBbox from '@proton/components/hooks/useSvgGraphicsBbox';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBrandAmex } from '@proton/icons/icons/IcBrandAmex';

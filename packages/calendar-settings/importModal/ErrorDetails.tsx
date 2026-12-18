@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import type { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
-import Bordered from '@proton/components/components/container/Bordered';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
 import { MAX_UID_CHARS_DISPLAY } from '@proton/shared/lib/calendar/constants';

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Bordered from '@proton/components/components/container/Bordered';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { IcBrandPaypal } from '@proton/icons/icons/IcBrandPaypal';
 import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { PayPalDetails } from '@proton/payments/core/interface';

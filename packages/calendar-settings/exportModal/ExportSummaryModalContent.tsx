@@ -1,10 +1,10 @@
 import { c, msgid } from 'ttag';
 
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { Href } from '@proton/atoms/Href/Href';
 import type { ExportCalendarModel, ExportError } from '@proton/calendar/interfaces/Export';
 import { EXPORT_ERRORS, EXPORT_EVENT_ERROR_TYPES } from '@proton/calendar/interfaces/Export';
 import Alert from '@proton/components/components/alert/Alert';
-import Bordered from '@proton/components/components/container/Bordered';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
