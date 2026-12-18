@@ -66,18 +66,20 @@ export function EmailOptInModal({ onClose, open, ...modalProps }: ModalStateProp
             .t`Get email updates for comments and suggestions added to your documents.`}</p>
 
           <div className="border-weak flex flex-col gap-4 rounded-xl border p-4">
-            <div className="flex items-center justify-between">
-              <span>{c('Label').t`Enable email notifications`}</span>
+            <div className="flex flex-nowrap items-center justify-between gap-4">
+              <label htmlFor="enable-notifications">{c('Label').t`Enable email notifications`}</label>
               <Toggle
+                className="shrink-0"
                 id="enable-notifications"
                 data-testid="enable-notifications"
                 checked={notificationsSwitchEnabled}
                 onChange={({ target: { checked } }) => setNotificationsSwitchEnabled(checked)}
               />
             </div>
-            <div className="flex items-center justify-between">
-              <span>{c('Label').t`Include document name in notification`}</span>
+            <div className="flex flex-nowrap items-center justify-between gap-4">
+              <label htmlFor="include-doc-name">{c('Label').t`Include document name in notification`}</label>
               <Toggle
+                className="shrink-0"
                 id="include-doc-name"
                 data-testid="include-doc-name"
                 checked={docNameSwitchEnabled}
