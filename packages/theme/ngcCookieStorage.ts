@@ -20,6 +20,14 @@ export const getStoredNgcApps = (): NgcApp[] => {
     return value.split(SEPARATOR).filter((app): app is NgcApp => getIsNgcApp(app as APP_NAMES));
 };
 
+/**
+ * Whether the app had the uplift the last time. Doesn't check the cookie against the list of apps (`ngcApps`), so
+ * that the boot scripts which run before the first paint don't need it.
+ */
+export const getIsStoredNgcApp = (app: NgcApp) => {
+    return getCookie(NGC_COOKIE_NAME)?.split(SEPARATOR).includes(app) ?? false;
+};
+
 export const setStoredNgcApp = (app: NgcApp, isNgc: boolean) => {
     const apps = getStoredNgcApps();
     if (apps.includes(app) === isNgc) {

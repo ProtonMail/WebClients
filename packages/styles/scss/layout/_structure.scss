@@ -154,11 +154,13 @@ html,
 	gap: var(--canvas-padding);
 }
 
-.canvas-radius {
+// Unlike the other canvas classes, these two would change the classic layout, so they only apply with the uplift.
+// The static boot screens can then draw the NGC layout for both
+:where(:root[data-ngc]) .canvas-radius {
 	border-radius: var(--canvas-radius);
 }
 
-.canvas-border {
+:where(:root[data-ngc]) .canvas-border {
 	border: var(--canvas-border) !important;
 }
 

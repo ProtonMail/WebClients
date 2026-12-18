@@ -3,6 +3,7 @@ import { type Ref, forwardRef } from 'react';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import MailShortcutsModal from '@proton/mail-settings/mail/MailShortcutsModal';
 
+import BootLayoutHints from '../BootLayoutHints';
 import AssistantIframe from '../components/assistant/AssistantIframe';
 import PrivateLayout from '../components/layout/PrivateLayout';
 import { LabelActionsContextProvider } from '../components/sidebar/EditLabelContext';
@@ -22,6 +23,7 @@ const MailAppShell = (_props: {}, ref: Ref<HTMLDivElement>) => {
     return (
         <PrivateLayout ref={ref}>
             <MailStartupModals />
+            <BootLayoutHints />
             <LabelActionsContextProvider>
                 <MailboxLayoutProvider>
                     <RouterMailboxContainer />

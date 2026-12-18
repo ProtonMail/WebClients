@@ -1,0 +1,67 @@
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/rem' as *;
+@use '~@proton/styles/scss/lib/include-media' as im;
+im.$breakpoints: $breakpoints-product;
+im.$media-expressions: $media-expressions;
+
+// The mailbox draws two-line items at full width on small screens, and the user's layout above `large`
+// (MailboxLayoutProvider). appBoot.ts sets data-boot-layout on <html> when the mailbox last used the column layout.
+.mail-loader-row-items {
+	display: none;
+}
+
+.mail-loader-column-items {
+	display: flex;
+	flex: 1;
+}
+
+@include im.media('<=large') {
+	// The row layout's padding (MailboxSkeletonItem.scss), as the full-width list isn't next to the message
+	.mail-loader-column-items.is-column .mailbox-skeleton-item {
+		padding-block: rem(10);
+	}
+}
+
+// appBoot.ts sets data-boot-tabs on <html> when the inbox last showed the category tabs (CategoriesTabs)
+.mail-loader-tabs {
+	display: none;
+}
+
+.mail-loader-tab {
+	gap: rem(18);
+	padding-inline: rem(16) rem(14);
+	block-size: rem(44);
+}
+
+[data-boot-tabs] {
+	.mail-loader-toolbar {
+		block-size: rem(44);
+		border-block-end: 0;
+	}
+
+	.mail-loader-tabs {
+		display: flex;
+	}
+}
+
+@include im.media('>large') {
+	:root:not([data-boot-layout='column']) {
+		.mail-loader-row-items {
+			display: flex;
+		}
+
+		.mail-loader-column-items {
+			display: none;
+		}
+	}
+
+	[data-boot-layout='column'] {
+		// Same width as the resizable list (RouterLabelContainer)
+		.mail-loader-column-items {
+			flex: none;
+			inline-size: clamp(#{rem(360)}, calc(var(--boot-message-list-ratio, 0.4) * 100%), 50%);
+			border-inline-end: 1px solid var(--border-weak);
+			box-sizing: content-box; // The list's border is outside its width
+		}
+	}
+}

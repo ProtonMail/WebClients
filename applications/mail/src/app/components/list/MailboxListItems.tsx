@@ -12,6 +12,7 @@ import { CHECKLIST_DISPLAY_TYPE } from '@proton/shared/lib/interfaces/Checklist'
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 import { CUSTOM_VIEWS, CUSTOM_VIEWS_LABELS } from '@proton/shared/lib/mail/constants';
 import { VIEW_MODE } from '@proton/shared/lib/mail/mailSettings';
+import clsx from '@proton/utils/clsx';
 
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
 import { useGetStartedChecklist } from '../../containers/onboardingChecklist/provider/GetStartedChecklistProvider';
@@ -149,9 +150,20 @@ const MailboxListItems = ({
         return byoeFlowInProgress || (total <= 1 && displayState === CHECKLIST_DISPLAY_TYPE.FULL);
     };
 
+    // Nothing to scroll to among the placeholders, and the scrollbar's gutter (our scrollbars always take space) would
+    // make them narrower than the loader they replace: the scrollbar appears with the mail
+    const onlyPlaceholders =
+        elements.length > 0 &&
+        elements.every((element) => {
+            return element.ID.startsWith(PLACEHOLDER_ID_PREFIX);
+        });
+
     return (
         <div
-            className="overflow-auto h-full flex flex-column flex-nowrap scrollbar-always-visible"
+            className={clsx(
+                'h-full flex flex-column flex-nowrap',
+                onlyPlaceholders ? 'overflow-hidden' : 'overflow-auto scrollbar-always-visible'
+            )}
             ref={scrollContainerRef}
         >
             <div className="w-full shrink-0" ref={listRef}>
@@ -203,7 +215,6 @@ const MailboxListItems = ({
                         <Fragment key={element.ID}>
                             {isPlaceholder ? (
                                 <SkeletonItem
-                                    conversationMode={conversationMode}
                                     isCompactView={isCompactView}
                                     loading={mailboxListLoading}
                                     columnLayout={columnLayout}

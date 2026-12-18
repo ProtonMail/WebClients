@@ -1,4 +1,4 @@
-import type { SyntheticEvent } from 'react';
+import { type SyntheticEvent, useLayoutEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
@@ -8,26 +8,21 @@ import PrivateAppContainer from '@proton/components/containers/app/PrivateAppCon
 import PrivateMainArea from '@proton/components/containers/layout/PrivateMainArea';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { APPS } from '@proton/shared/lib/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 
+import MailboxSkeletonItem from './components/list/MailboxSkeletonItem';
+import { syncSkeletonPulse } from './helpers/skeletonPulse';
+
+import './AppLoaderPage.scss';
+
 const folderWidths = ['45%', '40%', '35%', '45%', '40%', '30%', '35%', '45%'];
-const senderWidths = [
-    '8rem',
-    '10rem',
-    '7rem',
-    '9rem',
-    '11rem',
-    '8rem',
-    '10rem',
-    '7rem',
-    '9rem',
-    '8rem',
-    '11rem',
-    '10rem',
-];
-const subjectWidths = ['60%', '45%', '55%', '40%', '65%', '50%', '45%', '60%', '55%', '40%', '50%', '65%'];
+// The list's height on a 1440p monitor, below the header and toolbar
+const maxListHeight = 1300;
 const drawerButtons = [0, 1, 2, 3, 4];
+// The default category tabs' label widths in English: Primary, Social, Promotions, Newsletters
+const tabLabelWidths = ['3.0625rem', '2.375rem', '4.5rem', '4.6875rem'];
 
 // Ignore drops while loading: the browser would open the file instead of the app
 const preventDefaultEvent = (event: SyntheticEvent) => {
@@ -37,10 +32,24 @@ const preventDefaultEvent = (event: SyntheticEvent) => {
 // Mirrors the layout of the mailbox, which can't render before the store is ready
 const AppLoaderPage = () => {
     const appName = getAppName(APPS.PROTONMAIL);
-    const isProminent = useTheme().information.prominentHeader;
+    const isNgc = useIsNgc();
+    // The uplift has no prominent header (PrivateMainArea)
+    const isProminent = useTheme().information.prominentHeader && !isNgc;
+    const ref = useRef<HTMLDivElement>(null);
+
+    // Continues the pulse of app.ejs's static copy, which this one replaces
+    useLayoutEffect(() => {
+        syncSkeletonPulse(ref.current);
+    }, []);
 
     const sidebar = (
-        <aside className="sidebar flex flex-nowrap flex-column no-print" data-expanded={false}>
+        <aside
+            className={clsx(
+                'sidebar flex flex-nowrap flex-column no-print',
+                isNgc && 'ui-prominent canvas-border canvas-radius'
+            )}
+            data-expanded={false}
+        >
             <div className="logo-container hidden md:flex shrink-0 justify-space-between items-center flex-nowrap gap-0.5">
                 <SkeletonLoader width="8rem" height="2rem" />
                 <SkeletonLoader width="2.25rem" height="2.25rem" />
@@ -89,34 +98,44 @@ const AppLoaderPage = () => {
         </Header>
     );
 
-    // The default row layout
+    // As many items as fill tall screens, since the list's own placeholders always reach the bottom
+    const skeletonItems = (layout: 'row' | 'column', itemHeight: number) => {
+        return [...Array(Math.ceil(maxListHeight / itemHeight)).keys()].map((index) => {
+            return <MailboxSkeletonItem key={index} layout={layout} index={index} />;
+        });
+    };
+
     const messageList = (
         <section className="w-full flex flex-column flex-nowrap overflow-hidden">
             {/* Toolbar */}
             <div
-                className="flex items-center flex-nowrap gap-3 px-4 h-custom shrink-0 border-bottom border-weak"
-                style={{ '--h-custom': '3rem' }}
+                className="mail-loader-toolbar flex items-center flex-nowrap gap-3 px-4 h-custom shrink-0 border-bottom border-weak"
+                style={{ '--h-custom': '2.8125rem' }}
             >
                 <SkeletonLoader width="1.25rem" height="1.25rem" />
                 <SkeletonLoader width="4rem" height="1.25rem" className="hidden md:block" />
                 <SkeletonLoader width="4rem" height="1.75rem" className="hidden md:block ml-auto" />
                 <SkeletonLoader width="4rem" height="1.75rem" className="hidden md:block" />
             </div>
-            {senderWidths.map((senderWidth, index) => {
-                return (
-                    <div
-                        key={index}
-                        className="flex flex-nowrap items-center gap-3 px-4 py-3 shrink-0 border-bottom border-weak"
-                    >
-                        <SkeletonLoader width="2rem" height="2rem" className="shrink-0" index={index} />
-                        <div className="flex-1 flex flex-column md:flex-row flex-nowrap md:items-center gap-2 md:gap-6">
-                            <SkeletonLoader width={senderWidth} height="1rem" className="max-w-full" index={index} />
-                            <SkeletonLoader width={subjectWidths[index]} height="1rem" index={index} />
+            {/* Category tabs, shown by AppLoaderPage.scss */}
+            <div className="mail-loader-tabs flex-nowrap px-2 shrink-0 border-bottom border-weak">
+                {tabLabelWidths.map((width, index) => {
+                    return (
+                        <div key={index} className="mail-loader-tab flex items-center flex-nowrap">
+                            <SkeletonLoader width="1rem" height="1rem" className="shrink-0" index={index} />
+                            <SkeletonLoader width={width} height="0.9rem" index={index} />
                         </div>
-                        <SkeletonLoader width="3rem" height="1rem" className="shrink-0" index={index} />
-                    </div>
-                );
-            })}
+                    );
+                })}
+            </div>
+            {/* The list in the user's layout. AppLoaderPage.scss shows the one the mailbox would use, and the two-line
+                items at full width on small screens. Each passes the smallest height its items take, in pixels */}
+            <div className="flex-1 flex flex-nowrap overflow-hidden">
+                <div className="mail-loader-row-items flex-1 flex-column flex-nowrap">{skeletonItems('row', 48)}</div>
+                <div className="mail-loader-column-items is-column flex-column flex-nowrap">
+                    {skeletonItems('column', 59)}
+                </div>
+            </div>
         </section>
     );
 
@@ -134,6 +153,7 @@ const AppLoaderPage = () => {
 
     return (
         <div
+            ref={ref}
             className="h-full"
             aria-busy="true"
             onDragOver={preventDefaultEvent}
