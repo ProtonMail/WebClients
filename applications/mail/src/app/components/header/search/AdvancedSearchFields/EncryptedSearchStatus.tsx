@@ -14,6 +14,8 @@ import { isEncryptedSearchProgressShown, isEncryptedSearchSubtitleShown } from '
 
 interface Props {
     esIndexingProgressState: ESIndexingState;
+    /** Without it, the download is only stopped by turning content search off. */
+    canPause?: boolean;
 }
 
 function calculateEtaMessage(estimatedMinutes: number) {
@@ -35,7 +37,7 @@ function calculateEtaMessage(estimatedMinutes: number) {
  * The indexing state shown under the content search toggle: the oldest indexed date when the
  * index is limited, or the download progress with pause and resume.
  */
-const EncryptedSearchStatus = ({ esIndexingProgressState }: Props) => {
+const EncryptedSearchStatus = ({ esIndexingProgressState, canPause = true }: Props) => {
     const { enableContentSearch, esStatus, progressRecorderRef, pauseContentIndexing } = useEncryptedSearchContext();
 
     const { isEnablingContentSearch, isRefreshing, isContentIndexingPaused, contentIndexingDone, lastContentTime } =
@@ -94,7 +96,8 @@ const EncryptedSearchStatus = ({ esIndexingProgressState }: Props) => {
         />
     );
     const disablePauseResumeButton = contentIndexingDone && !isEnablingContentSearch;
-    const showPauseResumeButton = showProgress && (!contentIndexingDone || isEnablingContentSearch) && !isRefreshing;
+    const showPauseResumeButton =
+        canPause && showProgress && (!contentIndexingDone || isEnablingContentSearch) && !isRefreshing;
     const pauseResumeButton = isContentIndexingPaused ? (
         <Button
             shape="solid"
