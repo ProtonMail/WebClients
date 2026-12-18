@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { selectComposersCount } from '@proton/mail-composer/store/composers/composerSelectors';
 import clsx from '@proton/utils/clsx';
 
+import { MESSAGE_LIST_RATIO_KEY } from '../appBootLayout';
 import { useCategoryFlagWatcher } from '../components/categoryView/useCategoryFlagWatcher';
 import MailboxList from '../components/list/MailboxList';
 import { ResizableWrapper } from '../components/list/ResizableWrapper';
@@ -144,7 +145,7 @@ const RouterLabelContainerComponent = ({
                 defaultRatio={0.4}
                 className="view-column-detail"
                 resizeHandleRef={resizeAreaRef}
-                persistKey="messageListRatio"
+                persistKey={MESSAGE_LIST_RATIO_KEY}
                 resizingDisabled={hasRowMode || !showContentPanel}
                 onResizingChange={onResizingChange}
             >

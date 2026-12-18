@@ -4,10 +4,11 @@ import clsx from '@proton/utils/clsx';
 
 import './SkeletonLoader.scss';
 
-export type SkeletonLoaderRadius = 'sm' | 'xl';
+export type SkeletonLoaderRadius = 'sm' | 'md' | 'xl';
 
 const radiusClassNames: Record<SkeletonLoaderRadius, string> = {
     sm: 'rounded-sm',
+    md: 'rounded',
     xl: 'rounded-xl',
 };
 
