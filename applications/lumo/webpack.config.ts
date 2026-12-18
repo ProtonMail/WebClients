@@ -6,6 +6,7 @@ import webpack from 'webpack';
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config';
 import { getConfig } from '@proton/pack/webpack.config';
 import { addDevEntry } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 // Import custom optimization for better markdown/syntax highlighting chunking
@@ -76,6 +77,8 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         ...(typeof config.resolve.alias === 'object' && !Array.isArray(config.resolve.alias)
             ? config.resolve.alias
             : {}),
+        // Lumo is on the `react19` catalog
+        ...getReactResolve(__dirname).alias,
         dompurify: path.resolve(__dirname, 'node_modules/dompurify'),
     };
 
