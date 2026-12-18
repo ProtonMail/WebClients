@@ -21,6 +21,7 @@ import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import createApi from '@proton/shared/lib/api/createApi';
 import { handleLogoutFromURL } from '@proton/shared/lib/authentication/handleLogoutFromURL';
 import { getPersistedSessions } from '@proton/shared/lib/authentication/persistedSessionStorage';
+import { replaceUrl } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
 import { telemetry } from '@proton/shared/lib/telemetry';
@@ -42,7 +43,12 @@ const bootstrapApp = () => {
     const initialSessions = getPersistedSessions();
     writeAccountSessions(initialSessions);
     registerSessionListener({ type: 'all' });
-    handleLogoutFromURL({ api });
+    void handleLogoutFromURL({ api }).then((returnUrl) => {
+        // An app that signed out sends the user back to itself once the sessions are signed out here
+        if (returnUrl) {
+            replaceUrl(returnUrl);
+        }
+    });
     const authentication = createAuthentication({ initialAuth: false });
     init({ config, authentication, locales });
     telemetry.init({
