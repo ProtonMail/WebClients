@@ -17,8 +17,8 @@ import { getMember } from '../members/getMember';
 import { getIsMemberInManualApproveState } from '../members/memberUnprivatization';
 import { unprivatizeMembersManual } from '../members/unprivatizeMembers';
 import type { OrganizationState } from '../organization';
-import { assertCanUseOrganizationKey } from './actions';
-import { type OrganizationKeyState, organizationKeyThunk } from './index';
+import { getUsableOrganizationKeyThunk } from './actions';
+import type { OrganizationKeyState } from './index';
 
 export const changeMemberPassword = ({
     member: initialMember,
@@ -38,14 +38,11 @@ export const changeMemberPassword = ({
 > => {
     return async (dispatch) => {
         // Before unprivatizing the member
-        await dispatch(assertCanUseOrganizationKey());
+        const organizationKey = await dispatch(getUsableOrganizationKeyThunk());
 
         let member = initialMember;
 
-        const [organizationKey, memberAddresses] = await Promise.all([
-            dispatch(organizationKeyThunk()),
-            dispatch(getMemberAddresses({ member, retry: true })),
-        ]);
+        const memberAddresses = await dispatch(getMemberAddresses({ member, retry: true }));
 
         // If the member needs to get unprivatized, let's do it first
         if (getIsMemberInManualApproveState(member)) {
@@ -53,10 +50,6 @@ export const changeMemberPassword = ({
             if (updatedMember) {
                 member = updatedMember;
             }
-        }
-
-        if (!organizationKey?.privateKey) {
-            throw new Error('Missing private key');
         }
 
         const memberKeys = await getMemberKeys({ member, memberAddresses, organizationKey });

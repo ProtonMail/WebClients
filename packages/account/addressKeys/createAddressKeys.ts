@@ -1,3 +1,4 @@
+import type { PrivateKeyReference } from '@protontech/crypto';
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
 import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
@@ -10,6 +11,7 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import {
     getCanGenerateMemberKeys,
+    getDecryptedPrimaryMemberKey,
     getShouldSetupMemberKeys,
     setupMemberKeys,
 } from '@proton/shared/lib/keys/memberKeys';
@@ -23,8 +25,8 @@ import { type MemberState, memberThunk } from '../member';
 import { type MembersState, getMemberAddresses, upsertMember } from '../members';
 import { getMember } from '../members/getMember';
 import type { OrganizationState } from '../organization';
-import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
-import { assertCanUseOrganizationKey } from '../organizationKey/actions';
+import type { OrganizationKeyState } from '../organizationKey';
+import { getUsableOrganizationKeyThunk } from '../organizationKey/actions';
 import { type UserState, userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import { type UserSettingsState, userSettingsThunk } from '../userSettings';
@@ -57,8 +59,23 @@ type AddressKeyCreationPayload =
           type: 'non-private-member';
           payload: {
               member: Member;
-              setupPassword: string;
-              shouldSetupMemberKeys: boolean;
+              keys:
+                  | {
+                        // A member without keys gets them, protected by this password
+                        type: 'setup';
+                        password: string;
+                        organizationKey: PrivateKeyReference;
+                    }
+                  | {
+                        // A member with keys gets address keys, made with its decrypted key
+                        type: 'generate';
+                        memberUserKey: PrivateKeyReference;
+                        organizationKey: PrivateKeyReference;
+                    }
+                  | {
+                        // An SSO member without keys the organization can read gets them when setting up its own
+                        type: 'none';
+                    };
           };
       };
 
@@ -116,26 +133,28 @@ export const getCreateAddressKeysPayload = ({
             } as const;
         }
 
-        const shouldGenerateKeys = getCanGenerateMemberKeys(member);
-        const shouldSetupMemberKeys = shouldGenerateKeys && getShouldSetupMemberKeys(member);
+        if (!getCanGenerateMemberKeys(member)) {
+            return { type: 'non-private-member', payload: { member, keys: { type: 'none' } } } as const;
+        }
 
         // Before the caller creates the address, so that no address is left without keys
-        if (shouldGenerateKeys) {
-            await dispatch(assertCanUseOrganizationKey());
+        const { privateKey: organizationKey } = await dispatch(getUsableOrganizationKeyThunk());
+
+        if (getShouldSetupMemberKeys(member)) {
+            if (!memberPassword) {
+                throw new Error('Member password required when setting up keys');
+            }
+            return {
+                type: 'non-private-member',
+                payload: { member, keys: { type: 'setup', password: memberPassword, organizationKey } },
+            } as const;
         }
 
-        if (shouldSetupMemberKeys && !memberPassword) {
-            throw new Error('Member password required when setting up keys');
-        }
-
+        const memberUserKey = await getDecryptedPrimaryMemberKey(member, organizationKey);
         return {
             type: 'non-private-member',
-            payload: {
-                member,
-                shouldSetupMemberKeys,
-                setupPassword: memberPassword ?? '',
-            } as const,
-        };
+            payload: { member, keys: { type: 'generate', memberUserKey, organizationKey } },
+        } as const;
     };
 };
 
@@ -162,34 +181,27 @@ export const createAddressKeysThunk = ({
         const processMember = async (
             addressKeyCreationPayload: Extract<AddressKeyCreationPayload, { type: 'non-private-member' }>
         ) => {
-            const member = addressKeyCreationPayload.payload.member;
+            const { member, keys } = addressKeyCreationPayload.payload;
 
-            // An SSO member without keys the organization can read gets them when setting up their own keys
-            if (!getCanGenerateMemberKeys(member)) {
+            if (keys.type === 'none') {
                 return dispatch(getMemberAddresses({ member, cache: CacheType.None, retry: true }));
             }
 
-            const [user, organizationKey, memberAddresses, addresses, userKeys] = await Promise.all([
+            const [user, memberAddresses, addresses, userKeys] = await Promise.all([
                 dispatch(userThunk()),
-                dispatch(organizationKeyThunk()),
                 dispatch(getMemberAddresses({ member, retry: true })),
                 dispatch(addressesThunk()),
                 dispatch(userKeysThunk()),
             ]);
 
-            // getCreateAddressKeysPayload has validated the organization key
-            if (!organizationKey?.privateKey) {
-                throw new Error('Missing key');
-            }
-
-            if (addressKeyCreationPayload.payload.shouldSetupMemberKeys) {
+            if (keys.type === 'setup') {
                 await setupMemberKeys({
                     ownerAddresses: addresses,
                     keyGenConfig,
-                    organizationKey: organizationKey.privateKey,
+                    organizationKey: keys.organizationKey,
                     member,
                     memberAddresses,
-                    password: addressKeyCreationPayload.payload.setupPassword,
+                    password: keys.password,
                     api,
                     keyTransparencyVerify,
                 });
@@ -214,9 +226,10 @@ export const createAddressKeysThunk = ({
                     ownerAddresses: addresses,
                     memberAddressesToGenerate: addressesToGenerate,
                     member,
+                    memberUserKey: keys.memberUserKey,
                     memberAddresses,
                     onUpdate,
-                    organizationKey: organizationKey.privateKey,
+                    organizationKey: keys.organizationKey,
                     keyTransparencyVerify,
                 });
 

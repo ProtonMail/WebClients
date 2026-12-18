@@ -19,7 +19,7 @@ import type { MembersState } from '../members';
 import { getIsMemberInManualApproveState } from '../members/memberUnprivatization';
 import { unprivatizeMembersManual } from '../members/unprivatizeMembers';
 import type { OrganizationState } from '../organization';
-import { assertCanUseOrganizationKey, getOrganizationTokenThunk } from './actions';
+import { getUsableOrganizationKeyThunk, getOrganizationTokenThunk } from './actions';
 import type { OrganizationKeyState } from './index';
 
 export const accessMemberThunk = ({
@@ -34,7 +34,7 @@ export const accessMemberThunk = ({
 > => {
     return async (dispatch, _, extra) => {
         // Before unprivatizing the member or creating a session for them
-        await dispatch(assertCanUseOrganizationKey());
+        await dispatch(getUsableOrganizationKeyThunk());
 
         let member = initialMember;
         const silentApi = getSilentApi(extra.api);

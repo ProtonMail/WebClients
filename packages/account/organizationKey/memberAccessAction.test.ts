@@ -2,7 +2,7 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import { accessMemberThunk } from './memberAccessAction';
 
-vi.mock('./actions', () => ({ assertCanUseOrganizationKey: vi.fn(), getOrganizationTokenThunk: vi.fn() }));
+vi.mock('./actions', () => ({ getUsableOrganizationKeyThunk: vi.fn(), getOrganizationTokenThunk: vi.fn() }));
 
 describe('accessMemberThunk', () => {
     it('does not unprivatize or sign in as the member while the organization key cannot be used', async () => {

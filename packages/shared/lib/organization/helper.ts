@@ -164,6 +164,18 @@ export const getOrganizationKeyInfo = (
 
 export type OrganizationKeyInfo = ReturnType<typeof getOrganizationKeyInfo>;
 
+/** The signed-in admin can't use the organization key, an expected state that the message explains to them. */
+export class OrganizationKeyError extends Error {
+    name = 'OrganizationKeyError';
+
+    trace = false;
+
+    constructor(message: string) {
+        super(message);
+        Object.setPrototypeOf(this, OrganizationKeyError.prototype);
+    }
+}
+
 export const validateOrganizationKey = (info: OrganizationKeyInfo) => {
     if (info.state === OrganizationKeyState.NoKey) {
         return c('passwordless').t`You need access to the organization key to perform this operation.`;
