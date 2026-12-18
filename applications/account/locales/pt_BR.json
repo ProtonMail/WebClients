@@ -15301,6 +15301,45 @@
       ],
       "Enter a time-based one-time password from an app": [
         "Insira uma senha de uso único com validade limitada, gerada por um aplicativo"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para começar a rastejar as localizações, o provedor da Internet, e a atividade suspeita."
+      ],
+      "Assigned directly": [
+        "Atribuída diretamente"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conecte um domínio personalizado ou use um subdomínio da ${ BRAND_NAME } para adicionar usuários"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Insira um nome de gateway válido para continuar"
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Se sua conta é gerenciada pela sua organização, entre em contato com seu administrador para redefinir sua senha."
+      ],
+      "Make a change to continue": [
+        "Faça uma alteração para continuar"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Remova alguns servidores dos países que estão acima do limite"
+      ],
+      "Select at least one user or group to continue": [
+        "Selecione pelo menos um usuário ou grupo para continuar"
+      ],
+      "Start monitoring the dark web": [
+        "Começar a monitorar a Dark Web"
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Para começar a rastrear a atividade detalhada da conta, ative o ${ PROTON_SENTINEL_NAME }."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "A aprovação do seu administrador expirou antes de definir uma nova senha. Começar de novo e peça ao seu administrador que aprove novamente a redefinição da sua senha."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Seu plano não inclui o ${ DARK_WEB_MONITORING_NAME }. Peça ao seu administrador para fazer upgrade."
       ]
     },
     "info": {
@@ -22430,6 +22469,9 @@
       ],
       "update": [
         "atualizar"
+      ],
+      "enable or disable accounts": [
+        "ativar ou desativar contas"
       ]
     },
     "Permission section": {
@@ -30205,6 +30247,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Endereço de IP de origem, localização aproximada e provedor de serviços da Internet (ISP)"
       ]
     },
     "tooltip": {
@@ -31539,6 +31584,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Este subdomínio é fornecido pela ${ BRAND_NAME } e o registro de DNS é gerenciado por você."
       ]
     }
   }

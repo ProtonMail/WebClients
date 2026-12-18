@@ -14032,6 +14032,18 @@
       ],
       "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
         "A aprovação do seu administrador expirou antes de definir uma nova palavra-passe. Recomece e peça ao seu administrador que aprove novamente a redefinição da sua palavra-passe."
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Se a sua conta é gerida por uma organização, contacte o seu administrador para redefinir a sua palavra-passe."
+      ],
+      "Make a change to continue": [
+        "Efetue uma alteração para continuar"
+      ],
+      "No servers selected": [
+        "Nenhum servidor selecionado"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Remova alguns servidores dos países que excederam o limite"
       ]
     },
     "info": {
@@ -16446,6 +16458,12 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Apply to": [
+        "Aplicar para"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados: (${ serverCount })"
       ]
     },
     "label": {
@@ -20669,6 +20687,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "A sua subscrição beneficia atualmente de um desconto. Ao aderir a esta nova promoção, o desconto atual deixará de ser aplicado."
+      ],
+      "Expiry": [
+        "Expira"
       ]
     },
     "Payments.Error": {
@@ -27736,6 +27757,9 @@
       ],
       "Delete admin role?": [
         "Eliminar a função de administrador?"
+      ],
+      "Review changes": [
+        "Rever alterações"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
