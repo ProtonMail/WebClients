@@ -20,6 +20,12 @@ export class EmptyTrashNotification {
         });
     }
 
+    async verifyEmptyTrashEnabled() {
+        await this.driver.expect.enabled(this.emptyTrashButton, true, {
+            message: 'Empty trash button should be enabled',
+        });
+    }
+
     async verifyEmptyTrashVisible() {
         await this.driver.expect.visible(this.emptyTrashButton, { message: 'Empty trash button should be visible' });
     }

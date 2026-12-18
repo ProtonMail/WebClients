@@ -1,6 +1,13 @@
 import type { NodeEntity, NodeOrUid } from '@protontech/drive-sdk';
 
-import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '../../../sdk';
+import {
+    type Device,
+    DeviceType,
+    MemberRole,
+    NodeType,
+    NodeWithSameNameExistsValidationError,
+    ValidationError,
+} from '../../../sdk';
 import { NotificationsText } from '../pageObjects';
 import { FakeDriveClient } from './fakeDriveClients';
 import { createFakeSharing } from './fakeSharing';
@@ -24,7 +31,15 @@ export type FakeVolumeItem = {
     share?: { shareUrl: FakeShareUrl };
     children?: Record<string, FakeVolumeItem>;
 };
-export type FakeVolumeConfig = Record<string, FakeVolumeItem>;
+/** A computer, at the top level of the config: quark's device with its synced folders (`folders`). */
+type FakeVolumeDevice = {
+    type: 'windows' | 'mac' | 'linux';
+    synced?: boolean;
+    /** Device name, also the name of its root folder. Quark's default is `RootFolder`. */
+    name?: string;
+    folders: Record<string, FakeVolumeItem>;
+};
+export type FakeVolumeConfig = Record<string, FakeVolumeItem | FakeVolumeDevice>;
 /** A public link, in quark's shape. `expiresIn` is in seconds from now, `0` for an expired link. */
 export type FakeShareUrl = {
     permission?: 'read' | 'read_write';
@@ -32,6 +47,8 @@ export type FakeShareUrl = {
     expiresIn?: number;
     password?: string;
 };
+
+const DEVICE_TYPES = { windows: DeviceType.Windows, mac: DeviceType.MacOS, linux: DeviceType.Linux };
 
 const VOLUME_ID = 'volume';
 const uidOf = (node: NodeOrUid) => (typeof node === 'string' ? node : node.uid);
@@ -56,9 +73,11 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
 };
 
 /**
- * A fake Drive client serving My files from `config`.
+ * A fake Drive client serving My files and the computers from `config`.
  * Node uids are `volume~<path of config keys>` (`volume~folder.file2`), the root is `volume~root`.
- * Moves follow the backend rules and errors, public links are served as the SDK does.
+ * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
+ * Moves follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
+ * items with `state: 'Trashed'` are listed in the trash, devices are listed, public links are served as the SDK does.
  * Anything else throws: stub it on `drive` in the test.
  */
 export const createFakeDriveVolume = (
@@ -124,7 +143,31 @@ export const createFakeDriveVolume = (
             }
         }
     };
-    addItems(config, root.uid, '');
+    const devices = new Map<string, Device>();
+    for (const [key, item] of Object.entries(config)) {
+        if (!('folders' in item)) {
+            addItems({ [key]: item }, root.uid, '');
+            continue;
+        }
+        const name = item.name ?? 'RootFolder';
+        const shareId = `device-${key}`;
+        const deviceRoot = createFolderNode({
+            uid: `${VOLUME_ID}~${key}`,
+            name: { ok: true, value: name },
+            deprecatedShareId: shareId,
+        });
+        nodes.set(deviceRoot.uid, deviceRoot);
+        addItems(item.folders, deviceRoot.uid, key);
+        devices.set(`device~${key}`, {
+            uid: `device~${key}`,
+            type: DEVICE_TYPES[item.type],
+            name: { ok: true, value: name },
+            rootFolderUid: deviceRoot.uid,
+            creationTime: new Date('2024-01-01T00:00:00Z'),
+            lastSyncTime: item.synced ? new Date('2024-01-01T01:00:00Z') : undefined,
+            shareId,
+        });
+    }
 
     const getNode = async (node: NodeOrUid) => {
         const found = nodes.get(uidOf(node));
@@ -188,6 +231,26 @@ export const createFakeDriveVolume = (
                 yield { uid, ok: true };
             }
         }
+    };
+    drive.renameNode = async (nodeOrUid, newName) => {
+        const node = await getNode(nodeOrUid);
+        const existing = childrenOf(node.parentUid ?? '').find(
+            (child) => child.uid !== node.uid && nameOf(child) === newName
+        );
+        if (existing) {
+            throw new NodeWithSameNameExistsValidationError(NotificationsText.errorSameName, 2500, existing.uid);
+        }
+        throw new Error('A rename that succeeds is not served yet: stub drive.renameNode in the test');
+    };
+    drive.iterateTrashedNodeUids = async function* () {
+        for (const node of nodes.values()) {
+            if (node.trashTime) {
+                yield node.uid;
+            }
+        }
+    };
+    drive.iterateDevices = async function* () {
+        yield* devices.values();
     };
     drive.getSharingInfo = async (node) => sharing.getSharingInfo(uidOf(node));
     drive.shareNode = async (node, settings) => sharing.shareNode((await getNode(node)).uid, settings);

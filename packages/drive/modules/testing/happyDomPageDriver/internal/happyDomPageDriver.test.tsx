@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import ModalTwo from '@proton/components/components/modalTwo/Modal';
+
 import { createHappyDomPageDriver } from './happyDomPageDriver';
 
 const driver = createHappyDomPageDriver();
@@ -104,6 +106,25 @@ describe('createHappyDomPageDriver', () => {
 
         await driver.expect.visible(root.getByRole('dialog', { name: 'Rename' }));
         await driver.expect.visible(root.getByText('shown'));
+    });
+
+    it('treats a closing modal as hidden, though it stays in the page without its exit animation', async () => {
+        const { rerender } = render(
+            <ModalTwo open>
+                <p>content</p>
+            </ModalTwo>
+        );
+        await driver.expect.visible(root.getByRole('dialog'));
+
+        rerender(
+            <ModalTwo open={false}>
+                <p>content</p>
+            </ModalTwo>
+        );
+
+        await driver.expect.attached(root.getByText('content'), true);
+        await driver.expect.hidden(root.getByText('content'));
+        await driver.expect.hidden(root.getByRole('dialog'));
     });
 
     it('fills text as is, braces included, and checks the value', async () => {

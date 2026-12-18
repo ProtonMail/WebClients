@@ -30,6 +30,12 @@ export class RenameModal extends BaseModal {
         await this.waitForClosed();
     }
 
+    async verifyDeviceName(expectedName: string) {
+        await this.driver.expect.value(this.deviceName, expectedName, {
+            message: `Device name should be ${expectedName}`,
+        });
+    }
+
     async verifyDeviceErrorText(expectedText: string) {
         await this.driver.expect.visible(this.driver.root.getByText(expectedText), {
             message: `Should show error message: ${expectedText}`,

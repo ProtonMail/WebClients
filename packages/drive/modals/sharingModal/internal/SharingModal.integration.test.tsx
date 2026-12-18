@@ -9,7 +9,10 @@ import { buildAddress } from '@proton/account/testing/buildAddress';
 import { getModelState } from '@proton/account/testing/getModelState';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 
+import { createHappyDomPageDriver } from '../../../modules/testing/happyDomPageDriver';
+import { ShareModal } from '../../../modules/testing/pageObjects';
 import { useSharingModal } from './SharingModal';
+import { createDrive, openSharingModal } from './SharingModal.setup';
 import type { SharingModalInnerProps } from './useSharingModalState';
 
 const DRIVE_BASE = {
@@ -41,6 +44,9 @@ function SharingModalTestBed({ nodeUid, drive }: SharingModalInnerProps) {
 
     return <>{sharingModal}</>;
 }
+
+const driver = createHappyDomPageDriver();
+const shareModal = new ShareModal(driver);
 
 describe('SharingModal', () => {
     it('should show public link section to owners', async () => {
@@ -722,6 +728,21 @@ describe('SharingModal', () => {
         await waitFor(() => {
             expect(unshareNode).toHaveBeenCalledWith(viewedNode.uid, { users: [currentUserEmail] });
         });
+    });
+
+    // Same check as e2e share-via-link.test.ts "Button feedback after copying the link".
+    it('copies the link, and says so on the button', async () => {
+        // The clipboard is the browser's: only what the app writes to it is checked.
+        const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+        onTestFinished(() => writeText.mockRestore());
+        const { drive, uid } = await createDrive({ permission: 'read' }, 'text.txt');
+        await openSharingModal(driver, drive, uid);
+
+        await shareModal.toggleShareWithAnyone();
+        await shareModal.copyLink();
+
+        await shareModal.verifyLinkCopied();
+        expect(writeText).toHaveBeenCalledWith('https://drive.proton.me/urls/TOKEN1#PASSWORD1');
     });
 });
 

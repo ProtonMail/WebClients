@@ -22,8 +22,11 @@ const matches = (actual: string | null, expected: TextMatch, exact = false) => {
 };
 
 // happy-dom doesn't load the app's CSS: these are the rules that decide what is shown (modal, `.hidden`).
+// A closing modal never gets its animationend here, so it stays in the page: its exit class hides it.
+// onExit never runs, so the modal stays mounted with its state.
 const APP_STYLES = `
 .modal-two-dialog { display: flex; }
+.modal-two--out { display: none; }
 .hidden { display: none; }
 `;
 
@@ -347,7 +350,8 @@ const expectTrue = (condition: boolean, failure: string) => {
 
 /**
  * Runs the shared page objects on happy-dom, for component tests.
- * No layout or animations: closing modals, scrolling and virtualized lists need the browser.
+ * No layout or animations: a closing modal counts as hidden by its exit class, but it stays mounted and
+ * onExit never runs. Exit logic, reopening a modal, layout, scrolling and virtualized lists need the browser.
  */
 export const createHappyDomPageDriver = ({
     path = () => window.location.pathname,

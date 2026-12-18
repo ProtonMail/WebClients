@@ -1,6 +1,6 @@
 import type { ThumbnailType } from '@protontech/drive-sdk';
 
-import { type FakeVolumeConfig, createFakeDriveVolume } from '../../../modules/testing';
+import { type FakeVolumeItem, createFakeDriveVolume } from '../../../modules/testing';
 import { type Device, DeviceType } from '../../../sdk';
 import { useFilePickerModal } from './FilePickerModal';
 import type { FilePickerModalOptions } from './types';
@@ -8,7 +8,7 @@ import type { FilePickerModalOptions } from './types';
 const pad = (index: number) => String(index).padStart(3, '0');
 
 /** `count` image files in My files, `Photo 001.png` to `Photo <count>.png`, so the list sorts by number. */
-export const manyFiles = (count: number): FakeVolumeConfig =>
+export const manyFiles = (count: number): Record<string, FakeVolumeItem> =>
     Object.fromEntries(
         Array.from({ length: count }, (_, index) => {
             const name = `Photo ${pad(index + 1)}.png`;
@@ -30,7 +30,7 @@ const createDevice = (name: string): Device => ({
  * A volume with `config` in My files, and computers named `devices`. Thumbnails are not served: `requestedThumbnails`
  * lists the node UIDs the picker asked thumbnails for, in order.
  */
-export const createDrive = (config: FakeVolumeConfig, { devices = [] }: { devices?: string[] } = {}) => {
+export const createDrive = (config: Record<string, FakeVolumeItem>, { devices = [] }: { devices?: string[] } = {}) => {
     const { drive, root } = createFakeDriveVolume(config);
     const requestedThumbnails: string[] = [];
     drive.iterateThumbnails = async function* (uids: string[], _type?: ThumbnailType) {
