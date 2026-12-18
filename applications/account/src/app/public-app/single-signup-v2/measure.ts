@@ -1,4 +1,4 @@
-import { Clients } from '@proton/pass/constants';
+import type { TelemetryDownloadExtension, TelemetryGetExtension } from '@proton/pass/account/signup/telemetry';
 import { type CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
@@ -17,11 +17,6 @@ type TelemetryPaymentMethods = {
     paypal: TelemetryBoolean;
     cc: TelemetryBoolean;
 };
-
-export type TelemetryExtensionPlatform = 'ios' | 'ff' | 'android' | 'chrome' | 'safari' | 'edge' | 'brave' | 'unknown';
-
-type TelemetryGetExtension = `get_${TelemetryExtensionPlatform}`;
-export type TelemetryDownloadExtension = `download_${TelemetryExtensionPlatform}`;
 
 type SignupFinishEvents = {
     event: TelemetryAccountSignupEvents.signupFinish;
@@ -168,26 +163,4 @@ export const getSignupTelemetryData = (plansMap: PlansMap, subscriptionData: Sub
             amount_charged: subscriptionData.checkResult.AmountDue,
         },
     };
-};
-
-export const getTelemetryClientType = (clientType: 'safari' | Clients) => {
-    if (clientType === 'safari') {
-        return 'safari';
-    }
-    if (clientType === Clients.iOS) {
-        return 'ios';
-    }
-    if (clientType === Clients.Android) {
-        return 'android';
-    }
-    if (clientType === Clients.Chrome) {
-        return 'chrome';
-    }
-    if (clientType === Clients.Brave) {
-        return 'brave';
-    }
-    if (clientType === Clients.Firefox) {
-        return 'ff';
-    }
-    return 'unknown';
 };

@@ -1,38 +1,30 @@
-import { type FC, useEffect, useMemo } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
-import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcDesktop } from '@proton/icons/icons/IcDesktop';
 import { IcPassShieldOk } from '@proton/icons/icons/IcPassShieldOk';
-import { clients } from '@proton/pass/clients';
-import { Layout } from '@proton/pass/components/Onboarding/Layout/Layout';
-import { TwoColumns } from '@proton/pass/components/Onboarding/Layout/TwoColumns';
-import { OnboardingButton } from '@proton/pass/components/Onboarding/UI/OnboardingButton';
-import { ProbeState, useExtensionProbe } from '@proton/pass/components/Onboarding/useExtensionProbe';
-import { getBrowserClient } from '@proton/pass/lib/extension/utils/browser';
-import type { Maybe } from '@proton/pass/types/utils';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { PASS_WEB_APP_URL } from '@proton/shared/lib/pass/constants';
 
-import { useMetaTags } from '../hooks/useMetaTags';
-import { Footer } from '../signupCtx/flows/pass/components/Footer';
-import { getSignupFlow, measureSignupCtx } from '../signupCtx/flows/pass/measure';
-import { getTelemetryClientType } from '../single-signup-v2/measure';
-import { usePublicAppServices } from '../state-machine/PublicAppServices';
+import { clients } from '../../clients';
+import { Layout } from '../../components/Onboarding/Layout/Layout';
+import { TwoColumns } from '../../components/Onboarding/Layout/TwoColumns';
+import { OnboardingButton } from '../../components/Onboarding/UI/OnboardingButton';
+import { ProbeState, useExtensionProbe } from '../../components/Onboarding/useExtensionProbe';
+import { getBrowserClient } from '../../lib/extension/utils/browser';
+import type { Maybe } from '../../types/utils';
+import { getSignupFlow, getTelemetryClientType, measureSignupCtx } from '../signup/telemetry';
 import loginPng from './pass-account-onboarding-login.png';
 
-const PassAccountOnboardingContent: FC = () => {
-    useMetaTags({
-        title: c('Title').t`${PASS_APP_NAME}: Welcome`,
-        description: c('Title').t`Unlock the power of autofill with ${PASS_APP_NAME} in your browser`,
-    });
+type Props = { footer: ReactNode };
 
+export const PassAccountOnboarding: FC<Props> = ({ footer }) => {
     const api = useApi();
     /** The signup email travels in the history state: kept out of the URL,
      * browser history sync and server logs */
@@ -80,7 +72,7 @@ const PassAccountOnboardingContent: FC = () => {
     } as const;
 
     return (
-        <Layout footer={<Footer />}>
+        <Layout footer={footer}>
             <TwoColumns>
                 <div className="flex flex-column lg:flex-1 gap-8">
                     <h1 className="h2 text-semibold">
@@ -133,14 +125,5 @@ const PassAccountOnboardingContent: FC = () => {
                 </div>
             </TwoColumns>
         </Layout>
-    );
-};
-
-export const PassAccountOnboarding: FC = () => {
-    const services = usePublicAppServices();
-    return (
-        <UnauthenticatedApiProvider unauthenticatedApi={services.unauthenticatedApi}>
-            <PassAccountOnboardingContent />
-        </UnauthenticatedApiProvider>
     );
 };

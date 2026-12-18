@@ -1,19 +1,8 @@
 import { type FC, useEffect, useState } from 'react';
 
-import { FlagProvider, useFlagsStatus } from '@unleash/proxy-client-react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
-import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
-import { Layout } from '@proton/pass/components/Onboarding/Layout/Layout';
-import { OnboardingButton } from '@proton/pass/components/Onboarding/UI/OnboardingButton';
-import {
-    ProbeState,
-    getLoginUrl,
-    getSignupForkUrl,
-    useExtensionProbe,
-} from '@proton/pass/components/Onboarding/useExtensionProbe';
 import { TelemetryMeasurementGroups, TelemetryPassExtensionEvents } from '@proton/shared/lib/api/telemetry';
 import { ACCOUNT_APP_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { isSafari, replaceUrl } from '@proton/shared/lib/helpers/browser';
@@ -21,7 +10,14 @@ import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
-import { usePublicAppServices } from '../state-machine/PublicAppServices';
+import { Layout } from '../../components/Onboarding/Layout/Layout';
+import { OnboardingButton } from '../../components/Onboarding/UI/OnboardingButton';
+import {
+    ProbeState,
+    getLoginUrl,
+    getSignupForkUrl,
+    useExtensionProbe,
+} from '../../components/Onboarding/useExtensionProbe';
 import { PassExtensionOnboardingPinStep } from './PassExtensionOnboardingPinStep';
 import connectIllustration from './pass-extension-onboarding-connect-illustration.svg';
 
@@ -35,7 +31,7 @@ const getSignupUrl = (newOnboarding: boolean) => {
     return isSafari() ? '/pass/signup?plan=free' : '/pass/signup?mode=ctx';
 };
 
-const PassExtensionOnboardingContent: FC = () => {
+export const PassExtensionOnboarding: FC = () => {
     const api = useApi();
     const { state, link, pinned } = useExtensionProbe();
     const newOnboardingFlag = useFlag('PassAccountNewOnboarding');
@@ -109,30 +105,5 @@ const PassExtensionOnboardingContent: FC = () => {
                 </div>
             </div>
         </Layout>
-    );
-};
-
-const PassExtensionOnboardingWhenFlagsReady: FC = () => {
-    const { flagsReady } = useFlagsStatus();
-
-    if (!flagsReady) {
-        return (
-            <Layout>
-                <CircleLoader size="large" className="color-primary" />
-            </Layout>
-        );
-    }
-
-    return <PassExtensionOnboardingContent />;
-};
-
-export const PassExtensionOnboarding: FC = () => {
-    const services = usePublicAppServices();
-    return (
-        <UnauthenticatedApiProvider unauthenticatedApi={services.unauthenticatedApi}>
-            <FlagProvider unleashClient={services.unleashClient}>
-                <PassExtensionOnboardingWhenFlagsReady />
-            </FlagProvider>
-        </UnauthenticatedApiProvider>
     );
 };

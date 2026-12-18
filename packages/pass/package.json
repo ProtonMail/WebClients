@@ -4,6 +4,9 @@
     "license": "GPL-3.0",
     "sideEffects": false,
     "exports": {
+        "./account/onboarding/PassAccountOnboarding": "./account/onboarding/PassAccountOnboarding.tsx",
+        "./account/onboarding/PassExtensionOnboarding": "./account/onboarding/PassExtensionOnboarding.tsx",
+        "./account/signup/telemetry": "./account/signup/telemetry.ts",
         "./assets/desktop-onboarding/onboarding-1.png": "./assets/desktop-onboarding/onboarding-1.png",
         "./assets/desktop-onboarding/onboarding-2.png": "./assets/desktop-onboarding/onboarding-2.png",
         "./assets/desktop-onboarding/onboarding-3.png": "./assets/desktop-onboarding/onboarding-3.png",
