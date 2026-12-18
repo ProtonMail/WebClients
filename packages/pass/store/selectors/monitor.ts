@@ -10,16 +10,16 @@ import {
 } from '../../lib/items/item.predicates';
 import { getItemKey, intoSelectedItem } from '../../lib/items/item.utils';
 import { getDuplicatePasswords } from '../../lib/monitor/monitor.utils';
-import type { MonitorDomain } from '../../lib/monitor/types';
+import type { MonitorDomain, MonitorScope } from '../../lib/monitor/types';
 import { AddressType, MonitorCheckType } from '../../lib/monitor/types';
 import { PassFeature } from '../../types/api/features';
-import type { ShareId } from '../../types/crypto/pass-types';
 import type { ItemRevision } from '../../types/data/items';
 import type { Maybe, MaybeNull } from '../../types/utils';
 import { first } from '../../utils/array/first';
 import { and } from '../../utils/fp/predicates';
 import type { State } from '../types';
-import { selectVisibleLoginItems } from './items';
+import { selectAllLoginItems, selectVisibleLoginItems } from './items';
+import { createDedupeFilterSelector } from './shares';
 import { selectFeatureFlag } from './user';
 
 export const selectMonitorState = (state: State) => state.monitor;
@@ -34,28 +34,31 @@ export const selectCustomBreaches = (state: State) => state.monitor?.custom;
 export const selectProtonBreaches = (state: State) => state.monitor?.proton;
 export const selectMonitorPreview = (state: State): Maybe<MonitorDomain> => first(state.monitor?.preview ?? []);
 
-export const selectMonitoredLogins = (shareIds?: ShareId[]) =>
-    createSelector(selectVisibleLoginItems, (items) => items.filter(and(isActiveMonitored, belongsToShares(shareIds))));
+const selectDedupedLoginItems = createDedupeFilterSelector(selectAllLoginItems);
 
-export const selectLoginsEligibleForMonitorCheck = (checkType: MonitorCheckType, shareIds?: ShareId[]) =>
+const selectLoginsInScope = ({ shareIds, includeHidden }: MonitorScope = {}) =>
+    createSelector(includeHidden ? selectDedupedLoginItems : selectVisibleLoginItems, (items) => items.filter(belongsToShares(shareIds)));
+
+export const selectMonitoredLogins = (scope?: MonitorScope) =>
+    createSelector(selectLoginsInScope(scope), (items) => items.filter(isActiveMonitored));
+
+export const selectLoginsEligibleForMonitorCheck = (checkType: MonitorCheckType, scope?: MonitorScope) =>
     createSelector(
-        [selectVisibleLoginItems, selectFeatureFlag(PassFeature.PassMonitorPerCheckExclusion)],
+        [selectLoginsInScope(scope), selectFeatureFlag(PassFeature.PassMonitorPerCheckExclusion)],
         (items, perCheckExclusionEnabled) =>
-            items.filter(
-                and(belongsToShares(shareIds), perCheckExclusionEnabled ? isEligibleForMonitorCheck(checkType) : isActiveMonitored)
-            )
+            items.filter(perCheckExclusionEnabled ? isEligibleForMonitorCheck(checkType) : isActiveMonitored)
     );
 
-export const selectDuplicatePasswords = (shareIds?: ShareId[]) =>
-    createSelector(selectLoginsEligibleForMonitorCheck(MonitorCheckType.REUSED, shareIds), getDuplicatePasswords);
+export const selectDuplicatePasswords = (scope?: MonitorScope) =>
+    createSelector(selectLoginsEligibleForMonitorCheck(MonitorCheckType.REUSED, scope), getDuplicatePasswords);
 
 export const selectCompromisedPasswordsCache = (state: State) => state.compromisedPasswords.items;
 export const selectLastSyncedChange = (state: State) => state.compromisedPasswords.lastSyncedChange;
 export const selectCompromisedPasswordsProgress = (state: State) => state.compromisedPasswords.progress;
 
-export const selectCompromisedPasswords = (shareIds?: ShareId[]) =>
+export const selectCompromisedPasswords = (scope?: MonitorScope) =>
     createSelector(
-        [selectLoginsEligibleForMonitorCheck(MonitorCheckType.COMPROMISED, shareIds), selectCompromisedPasswordsCache],
+        [selectLoginsEligibleForMonitorCheck(MonitorCheckType.COMPROMISED, scope), selectCompromisedPasswordsCache],
         (items, cache) =>
             items.filter((item) => item.data.content.password.v.length && cache[getItemKey(item)]?.compromised).map(intoSelectedItem)
     );
@@ -63,9 +66,9 @@ export const selectCompromisedPasswords = (shareIds?: ShareId[]) =>
 /** Resolves to `null` until the compromised-passwords check is both
  * feature-flagged on and has synced at least once : distinguishes
  * "not available" from "available, 0 compromised passwords found". */
-export const selectCompromisedPasswordsReportCount = (shareIds?: ShareId[]) =>
+export const selectCompromisedPasswordsReportCount = (scope?: MonitorScope) =>
     createSelector(
-        [selectFeatureFlag(PassFeature.PassCompromisedPasswords), selectLastSyncedChange, selectCompromisedPasswords(shareIds)],
+        [selectFeatureFlag(PassFeature.PassCompromisedPasswords), selectLastSyncedChange, selectCompromisedPasswords(scope)],
         (enabled, lastSyncedChange, compromised): MaybeNull<number> => (enabled && lastSyncedChange > 0 ? compromised.length : null)
     );
 
@@ -102,13 +105,11 @@ export const selectIsItemCompromisedFromCache = (revision: ItemRevision) =>
         }
     );
 
-export const selectExcludedItems = (shareIds?: ShareId[]) =>
+export const selectExcludedItems = (scope?: MonitorScope) =>
     createSelector(
-        [selectVisibleLoginItems, selectFeatureFlag(PassFeature.PassMonitorPerCheckExclusion)],
+        [selectLoginsInScope(scope), selectFeatureFlag(PassFeature.PassMonitorPerCheckExclusion)],
         (items, perCheckExclusionEnabled) =>
-            items
-                .filter(and(belongsToShares(shareIds), perCheckExclusionEnabled ? and(isActive, hasAnyExclusion) : isExcluded))
-                .map(intoSelectedItem)
+            items.filter(perCheckExclusionEnabled ? and(isActive, hasAnyExclusion) : isExcluded).map(intoSelectedItem)
     );
 
 export const selectMonitorSettingByType = (type: AddressType) =>

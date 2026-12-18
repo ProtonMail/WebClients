@@ -38,7 +38,7 @@ function* checkCompromisedPasswordsWorker(payload: CompromisedPasswordsCheckDTO)
         if (!(yield select(selectCanCheckCompromisedPasswords))) return [];
 
         const logins: ReturnType<ReturnType<typeof selectLoginsEligibleForMonitorCheck>> = yield select(
-            selectLoginsEligibleForMonitorCheck(MonitorCheckType.COMPROMISED, payload.shareIds)
+            selectLoginsEligibleForMonitorCheck(MonitorCheckType.COMPROMISED, { shareIds: payload.shareIds, includeHidden: true })
         );
         const candidates = logins.filter((item) => item.data.content.password.v.length);
 

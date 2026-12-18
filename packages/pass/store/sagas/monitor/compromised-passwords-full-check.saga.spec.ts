@@ -32,15 +32,17 @@ vi.mock('../../selectors/user', async () => ({
 vi.mock('../../selectors/monitor', async () => ({
     ...(await vi.importActual('../../selectors/monitor')),
     selectCanCheckCompromisedPasswords: () => canCheck,
-    selectLoginsEligibleForMonitorCheck: () => () => logins,
+    selectLoginsEligibleForMonitorCheck: (_: unknown, scope?: { includeHidden?: boolean }) => () =>
+        scope?.includeHidden ? logins : logins.filter((item) => !item.hidden),
     selectCompromisedPasswordsCache: () => cache,
     selectLastSyncedChange: () => lastSyncedChange,
 }));
 
-const loginItem = (shareId: string, itemId: string, password: string, revision = 1) => ({
+const loginItem = (shareId: string, itemId: string, password: string, revision = 1, hidden = false) => ({
     shareId,
     itemId,
     revision,
+    hidden,
     data: { type: 'login', content: { password: obfuscate(password), autofillUrls: [] } },
 });
 
@@ -143,6 +145,25 @@ describe('compromisedPasswordsFullCheck saga', () => {
         expect(batch?.payload).toHaveLength(3);
         const sync = findAction((a) => a.type === 'monitor::compromised-passwords::sync');
         expect(sync?.payload.results).toHaveLength(3);
+    });
+
+    it('checks items of hidden vaults in the same run', async () => {
+        logins = [loginItem('s1', 'i1', 'visible'), loginItem('s2', 'i2', 'hidden', 1, true)];
+        checkPasswordCompromised.mockImplementation(async (password: string) => ({
+            status: 'checked',
+            compromised: password === 'hidden',
+            etag: 'etag',
+        }));
+
+        intent();
+        await saga.nextTick();
+        await saga.nextTick();
+
+        const sync = findAction((a) => a.type === 'monitor::compromised-passwords::sync');
+        expect(sync?.payload.results.map(({ item, entry }: any) => [item.itemId, entry.compromised])).toEqual([
+            ['i1', false],
+            ['i2', true],
+        ]);
     });
 
     it('never re-checks a password already known to be compromised', async () => {
