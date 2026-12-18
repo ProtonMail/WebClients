@@ -15,13 +15,13 @@ declare module '../ipc' {
     }
 }
 
-const factory: BiometricsFactory = (getWindow) => {
+const factory: BiometricsFactory = () => {
     const platformImplementation: BiometricsPlatformHandler = (() => {
         switch (platform()) {
             case 'win32':
-                return (require('./biometrics.windows').default as BiometricsFactory)(getWindow);
+                return (require('./biometrics.windows').default as BiometricsFactory)();
             case 'darwin':
-                return (require('./biometrics.macos').default as BiometricsFactory)(getWindow);
+                return (require('./biometrics.macos').default as BiometricsFactory)();
             default:
                 return {
                     canCheckPresence: () => Promise.resolve(false),

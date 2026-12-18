@@ -20,7 +20,7 @@ macro_rules! napi_res {
 }
 #[napi]
 pub mod biometric {
-    use napi::bindgen_prelude::{Buffer, Uint8Array};
+    use napi::bindgen_prelude::Uint8Array;
 
     use shared::biometrics::*;
 
@@ -32,8 +32,8 @@ pub mod biometric {
     /// Resolves `true` when verified and `false` when the user cancelled the prompt.
     /// Rejects with the platform message for any other failure.
     #[napi]
-    pub async fn check_presence(handle: Buffer, reason: String) -> napi::Result<bool> {
-        napi_res!(presence_outcome(Biometrics::check_presence(handle.into(), reason)))
+    pub async fn check_presence(reason: String) -> napi::Result<bool> {
+        napi_res!(presence_outcome(Biometrics::check_presence(reason)))
     }
 
     #[napi]

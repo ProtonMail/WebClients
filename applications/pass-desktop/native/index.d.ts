@@ -63,7 +63,7 @@ export declare namespace biometric {
      * Resolves `true` when verified and `false` when the user cancelled the prompt.
      * Rejects with the platform message for any other failure.
      */
-    export function checkPresence(handle: Buffer, reason: string): Promise<boolean>;
+    export function checkPresence(reason: string): Promise<boolean>;
     export function deleteSecret(key: string): Promise<void>;
     export function getSecret(key: string): Promise<Uint8Array>;
     export function setSecret(key: string, secret: Uint8Array): Promise<void>;

@@ -1,19 +1,17 @@
-use anyhow::{anyhow, ensure, Result};
+use anyhow::{ensure, Result};
 use widestring::U16CString;
 use windows::{
-    core::{factory, HSTRING, PCWSTR, PWSTR},
-    Foundation::IAsyncOperation,
-    Security::Credentials::UI::{UserConsentVerificationResult, UserConsentVerifier, UserConsentVerifierAvailability},
+    core::{PCWSTR, PWSTR},
+    Security::Credentials::UI::{UserConsentVerifier, UserConsentVerifierAvailability},
     Win32::{
-        Foundation::{FILETIME, HWND},
+        Foundation::FILETIME,
         Security::Credentials::{
             CredDeleteW, CredReadW, CredWriteW, CREDENTIALW, CRED_FLAGS, CRED_PERSIST_ENTERPRISE, CRED_TYPE_GENERIC,
         },
-        System::WinRT::IUserConsentVerifierInterop,
     },
 };
 
-use super::check::{convert, generic_check_presence};
+use super::check::generic_check_presence;
 
 pub struct Biometrics {}
 
@@ -27,17 +25,7 @@ impl super::BiometricsTrait for Biometrics {
         }
     }
 
-    fn check_presence(handle: Vec<u8>, reason: String) -> Result<()> {
-        let bytes: [u8; 8] = handle.try_into().map_err(|_| anyhow!("Invalid window handle"))?;
-        let window = HWND(isize::from_le_bytes(bytes));
-
-        let interop = factory::<UserConsentVerifier, IUserConsentVerifierInterop>()?;
-        let operation: IAsyncOperation<UserConsentVerificationResult> =
-            unsafe { interop.RequestVerificationForWindowAsync(window, &HSTRING::from(reason))? };
-        convert(operation.get()?)
-    }
-
-    fn new_check_presence(reason: String) -> Result<()> {
+    fn check_presence(reason: String) -> Result<()> {
         generic_check_presence(reason)
     }
 
