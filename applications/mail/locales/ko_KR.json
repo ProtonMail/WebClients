@@ -1802,6 +1802,18 @@
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the right": [
         "${ LUMO_SHORT_APP_NAME }를 오른쪽으로 이동"
+      ],
+      "Add filter": [
+        "필터 추가"
+      ],
+      "More options": [
+        "더 많은 옵션"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } 삭제"
+      ],
+      "Upload": [
+        "업로드"
       ]
     },
     "action": {
@@ -5601,6 +5613,30 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "검색 결과가 너무 많습니다. 검색을 제한하고 다시 시도해주세요."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
+      "No file to upload": [
+        "업로드할 파일 없음"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "알 수 없는 충돌 전략: ${ strategy }"
+      ],
+      "Unknown location": [
+        "알 수 없는 위치"
+      ],
+      "Upload failed": [
+        "업로드 실패"
+      ],
+      "We were not able to load some items": [
+        "일부 항목을 불러올 수 없습니다"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 복호화할 수 없는 기기"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 복호화할 수 없는 이름"
       ]
     },
     "error": {
@@ -9742,6 +9778,18 @@
       ],
       "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
         "한 달간 ${ emailCount }개 이하의 이메일이 존치되어 있으며 과거 이메일은 여기에 보존됩니다."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }개 선택됨"
+      ],
+      "This folder is empty": [
+        "이 폴더는 비어 있어요"
+      ],
+      "Uploaded": [
+        "업로드 완료"
+      ],
+      "You cannot undo this action.": [
+        "이 동작은 실행취소할 수 없습니다."
       ]
     },
     "info": {
@@ -11112,6 +11160,27 @@
       ],
       "Domain name": [
         "도메인 이름"
+      ],
+      "Folders": [
+        "폴더"
+      ],
+      "Item #${ position }": [
+        "항목 #${ position }"
+      ],
+      "Modified": [
+        "수정됨"
+      ],
+      "My files": [
+        "내 파일"
+      ],
+      "Search": [
+        "검색"
+      ],
+      "Shared with me": [
+        "나와 공유됨"
+      ],
+      "Size": [
+        "크기"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17178,6 +17247,24 @@
       ],
       "Not opened in a while": [
         "현재까지 열려있지 않음"
+      ],
+      "Computers": [
+        "컴퓨터"
+      ],
+      "Devices": [
+        "기기"
+      ],
+      "My files": [
+        "내 파일"
+      ],
+      "Photos": [
+        "사진"
+      ],
+      "Shared with me": [
+        "나와 공유됨"
+      ],
+      "Sort files/folders": [
+        "파일/폴더 분류"
       ]
     },
     "Title header for keys table": {

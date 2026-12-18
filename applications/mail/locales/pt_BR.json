@@ -1841,6 +1841,52 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Usar um subdomínio da ${ BRAND_NAME }"
+      ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } arquivo",
+        "Adicionar ${ count } arquivos"
+      ],
+      "Add filter": [
+        "Adicionar filtro"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Anexar do ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Limpar tudo"
+      ],
+      "Forward": [
+        "Encaminhar"
+      ],
+      "Hide selected files": [
+        "Ocultar os arquivos selecionados"
+      ],
+      "Keep uploading": [
+        "Continuar enviando"
+      ],
+      "More options": [
+        "Mais opções"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
+      ],
+      "Search messages": [
+        "Pesquisar mensagens"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Pesquisando na ${ folderName }. Alterar pasta"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Parar de enviar"
+      ],
+      "Upload": [
+        "Enviar"
       ]
     },
     "action": {
@@ -4477,6 +4523,24 @@
       ],
       "Your emails come with you": [
         "Seus e-mails vêm com você"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para continuar usando o assistente de escrita do ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para continuar usando o assistente de escrita do ${ LUMO_SHORT_APP_NAME }, adicione-o à sua assinatura."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para usar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para usar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }, adicione-o à sua assinatura."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Para usar o assistente de escrita e muito mais, faça upgrade para o ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "description": {
@@ -5742,6 +5806,54 @@
       ],
       "That subdomain is taken. Choose a different one.": [
         "Este subdomínio já está em uso. Escolha um outro diferente."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
+      ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este arquivo do seu dispositivo. Ele pode ter sido movido ou excluído, ou o navegador perdeu o acesso a ele. Solte-o novamente ou faça o envio usando o botão Enviar."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Não pode salvar “${ shownFileName }” em ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Erro ao adicionar o arquivo. Tente novamente."
+      ],
+      "Failed to load files": [
+        "Falha ao enviar os arquivos"
+      ],
+      "Failed to upload ${ name }": [
+        "Falha ao enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Falha ao enviar arquivos"
+      ],
+      "No file to upload": [
+        "Sem arquivos para enviar"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estratégia de conflito desconhecida: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Localização desconhecida"
+      ],
+      "Upload failed": [
+        "Falha no envio"
+      ],
+      "We were not able to load some items": [
+        "Não foi possível carregar alguns itens"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "“${ shownFileName }” não pode salvar em ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indecifrável"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nome indecifrável"
       ]
     },
     "error": {
@@ -10129,6 +10241,55 @@
       ],
       "Your team's email addresses will end in:": [
         "Os endereços de e-mail sa sua equipe terminará com:"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
+      ],
+      "${ label } filter added": [
+        "${ label } filtro adicionado"
+      ],
+      "${ label } filter removed": [
+        "${ label } filtro removido"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selecionados",
+        "${ selectedCount } selecionados"
+      ],
+      "Checking if you can upload into this folder": [
+        "Verificando se você pode enviar para esta pasta"
+      ],
+      "Not supported": [
+        "Não suportado"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } arquivos",
+        "Selecione até ${ maxItems } arquivos"
+      ],
+      "This folder is empty": [
+        "Esta pasta está vazia"
+      ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } arquivo",
+        "Até ${ maxItems } arquivos"
+      ],
+      "Uploaded": [
+        "Enviado"
+      ],
+      "Uploading ${ progress }%": [
+        "Enviando ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Você não pode enviar para esta pasta"
+      ],
+      "You cannot undo this action.": [
+        "Você não pode desfazer está ação."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
       ]
     },
     "info": {
@@ -11531,6 +11692,36 @@
       ],
       "Subdomain name": [
         "Nome de subdomínio"
+      ],
+      "Breadcrumb": [
+        "Trilha de navegação"
+      ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
+      "Folders": [
+        "Pastas"
+      ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "My files": [
+        "Meus arquivos"
+      ],
+      "Search": [
+        "Pesquisar"
+      ],
+      "Search 2.0": [
+        "Pesquisa 2.0"
+      ],
+      "Shared with me": [
+        "Compartilhado comigo"
+      ],
+      "Size": [
+        "Tamanho"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14726,6 +14917,9 @@
       ],
       "yourdomain.com": [
         "seudominio.com"
+      ],
+      "Search…": [
+        "Pesquisar..."
       ]
     },
     "Placeholder for contact group name": {
@@ -17963,6 +18157,36 @@
       ],
       "Your subdomain is ready": [
         "Seu subdomínio está pronto"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicionar arquivos do ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Computadores"
+      ],
+      "Devices": [
+        "Dispositivos"
+      ],
+      "Encryption built for tomorrow": [
+        "Criptografado desenhado para o amanhã"
+      ],
+      "My files": [
+        "Meus arquivos"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Shared with me": [
+        "Compartilhado comigo"
+      ],
+      "Sort files/folders": [
+        "Ordenar arquivos/pastas"
+      ],
+      "Stop uploading?": [
+        "Parar de enviar?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este arquivo tem uma assinatura faltando ou inválida"
       ]
     },
     "Title header for keys table": {
@@ -18730,6 +18954,27 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Cópia de ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Remover ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Abrir ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search filter": {
+      "Has attachment": [
+        "Tem anexo"
+      ],
+      "Has attachments": [
+        "Tem anexos"
+      ],
+      "Remove ${ label }": [
+        "Remover ${ label }"
       ]
     }
   }

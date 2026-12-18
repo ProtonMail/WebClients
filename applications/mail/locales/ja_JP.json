@@ -1811,6 +1811,18 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Add filter": [
+        "フィルタを追加"
+      ],
+      "More options": [
+        "詳細設定を表示"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } を削除"
+      ],
+      "Upload": [
+        "アップロード"
       ]
     },
     "action": {
@@ -5615,6 +5627,27 @@
       ],
       "Something went wrong. Reload the page and try again.": [
         "問題が発生しました。ページを再読み込みして、もう一度お試しください。"
+      ],
+      "No file to upload": [
+        "アップロードするファイルがありません"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "不明な競合解決戦略: ${ strategy }"
+      ],
+      "Unknown location": [
+        "不明な場所"
+      ],
+      "Upload failed": [
+        "アップロードに失敗しました"
+      ],
+      "We were not able to load some items": [
+        "一部のアイテムを読み込めませんでした"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 復号不可のデバイス"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 復号できない名前"
       ]
     },
     "error": {
@@ -9831,6 +9864,18 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "不要なものが整理された受信トレイまで、あと数クリックです。"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }個が選択済み"
+      ],
+      "This folder is empty": [
+        "このフォルダーは空です"
+      ],
+      "Uploaded": [
+        "アップロード完了"
+      ],
+      "You cannot undo this action.": [
+        "この操作は取り消すことができません。"
       ]
     },
     "info": {
@@ -11210,6 +11255,24 @@
       ],
       "Domain name": [
         "ドメイン名"
+      ],
+      "Item #${ position }": [
+        "アイテム #${ position }"
+      ],
+      "Modified": [
+        "更新日時"
+      ],
+      "My files": [
+        "マイファイル"
+      ],
+      "Search": [
+        "検索"
+      ],
+      "Shared with me": [
+        "自分と共有"
+      ],
+      "Size": [
+        "サイズ"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17394,6 +17457,24 @@
       ],
       "Set up your email domain": [
         "メールドメインの設定"
+      ],
+      "Computers": [
+        "コンピューター"
+      ],
+      "Devices": [
+        "デバイス"
+      ],
+      "My files": [
+        "マイファイル"
+      ],
+      "Photos": [
+        "写真"
+      ],
+      "Shared with me": [
+        "私と共有中"
+      ],
+      "Sort files/folders": [
+        "ファイル・フォルダーの並べ替え"
       ]
     },
     "Title header for keys table": {

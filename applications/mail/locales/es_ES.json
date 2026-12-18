@@ -1832,6 +1832,31 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Add ${ count } file": [
+        "Agregar ${ count } archivo",
+        "Agregar ${ count } archivos"
+      ],
+      "Add filter": [
+        "Añadir filtro"
+      ],
+      "Clear all": [
+        "Borrar todo"
+      ],
+      "Forward": [
+        "Reenviar"
+      ],
+      "More options": [
+        "Más opciones"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
+      "Stop uploading": [
+        "Parar la subida"
+      ],
+      "Upload": [
+        "Cargar"
       ]
     },
     "action": {
@@ -4464,6 +4489,24 @@
       ],
       "Your emails come with you": [
         "Sus correos vienen con usted"
+      ],
+      "request access from your admin": [
+        "Solicite acceso a su administrador"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para seguir usando el asistente de escritura ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para seguir usando el asistente de escritura ${ LUMO_SHORT_APP_NAME }, agréguelo a su suscripción."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para usar el asistente de escritura ${ LUMO_SHORT_APP_NAME } ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para usar el asistente de escritura ${ LUMO_SHORT_APP_NAME }, agréguelo a su suscripción."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Para tener acceso ilimitado al asistente de escritura y más, pásate a ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "description": {
@@ -5714,6 +5757,45 @@
       ],
       "Something went wrong. Reload the page and try again.": [
         "Algo salió mal. Vuelva a cargar la página e inténtelo de nuevo."
+      ],
+      "Couldn't load this folder.": [
+        "No se ha podido cargar esta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No se ha podido leer este archivo de tu dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Arrástralo de nuevo o cárgalo con el botón Cargar."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "No se puedo guardar “${ shownFileName }” en ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "No se pudieron agregar los archivos. Inténtalo de nuevo."
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
+      "No file to upload": [
+        "No hay ningún archivo para cargar"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estrategia de conflicto desconocida: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ubicación desconocida"
+      ],
+      "Upload failed": [
+        "Error al cargar"
+      ],
+      "We were not able to load some items": [
+        "No pudimos cargar algunos elementos"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "“${ shownFileName }” no se puede guardar en ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indescifrable"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nombre indescifrable"
       ]
     },
     "error": {
@@ -10092,6 +10174,46 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Estás a solo unos clics de tener una bandeja de entrada ordenada"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionado",
+        "${ selectedCount } seleccionados"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puedes subir archivos a esta carpeta."
+      ],
+      "Not supported": [
+        "No soportado"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Proteja sus correos electrónicos contra las futuras computadoras cuánticas activando el cifrado post cuántico."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona hasta ${ maxItems } archivo",
+        "Selecciona hasta ${ maxItems } archivos"
+      ],
+      "This folder is empty": [
+        "Esta carpeta está vacía."
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
+      "Uploaded": [
+        "Cargado"
+      ],
+      "Uploading ${ progress }%": [
+        "Subiendo ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "No puedes subir archivos a esta carpeta."
+      ],
+      "You cannot undo this action.": [
+        "No se puede deshacer esta acción."
       ]
     },
     "info": {
@@ -11491,6 +11613,30 @@
       ],
       "Domain name": [
         "Nombre del dominio"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Folders": [
+        "Carpetas"
+      ],
+      "Item #${ position }": [
+        "Elemento #${ position }"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Search": [
+        "Buscar"
+      ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
+      "Size": [
+        "Tamaño"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14305,6 +14451,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Tu suscripción tiene un descuento existente. Al cambiarte a esta nueva promoción, el descuento existente ya no se aplicará."
+      ],
+      "Expiry": [
+        "Expiración"
       ]
     },
     "Payments.Error": {
@@ -17896,6 +18045,36 @@
       ],
       "Your shorter address is now ready": [
         "Tu dirección en formato más corto ya está lista."
+      ],
+      "Computers": [
+        "Ordenadores"
+      ],
+      "Devices": [
+        "Dispositivos"
+      ],
+      "Encryption built for tomorrow": [
+        "Cifrado desarrollado para el mañana"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
+      "Sort files/folders": [
+        "Ordenar archivos/carpetas"
+      ],
+      "Stop uploading?": [
+        "¿Dejar de subir archivos?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o no válida."
       ]
     },
     "Title header for keys table": {

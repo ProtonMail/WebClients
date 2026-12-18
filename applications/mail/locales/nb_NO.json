@@ -1832,6 +1832,18 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Add filter": [
+        "Legg til filter"
+      ],
+      "More options": [
+        "Flere valg"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Upload": [
+        "Last opp"
       ]
     },
     "action": {
@@ -5715,6 +5727,30 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Søket samsvarte med for mange resultater. Begrens søket, og prøv på nytt."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
+      "No file to upload": [
+        "Ingen fil å laste opp"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukjent konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ukjent plassering"
+      ],
+      "Upload failed": [
+        "Opplasting mislyktes"
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke laste inn enkelte elementer"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Enhet som ikke kan dekrypteres"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Navn som ikke kan dekrypteres"
       ]
     },
     "error": {
@@ -10093,6 +10129,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du er bare noen få klikk unna en ryddig innboks"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgt"
+      ],
+      "This folder is empty": [
+        "Denne mappen er tom"
+      ],
+      "Uploaded": [
+        "Lastet opp"
+      ],
+      "You cannot undo this action.": [
+        "Du kan ikke angre denne handlingen."
       ]
     },
     "info": {
@@ -11492,6 +11541,27 @@
       ],
       "Domain name": [
         "Domenenavn"
+      ],
+      "Folders": [
+        "Mapper"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Endret"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Search": [
+        "Søk"
+      ],
+      "Shared with me": [
+        "Delt med meg"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17891,6 +17961,24 @@
       ],
       "Your shorter address is now ready": [
         "Den kortere adressen din er nå klar"
+      ],
+      "Computers": [
+        "Datamaskiner"
+      ],
+      "Devices": [
+        "Enheter"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Photos": [
+        "Bilder"
+      ],
+      "Shared with me": [
+        "Delt med meg"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Title header for keys table": {

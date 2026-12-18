@@ -1844,6 +1844,18 @@
       ],
       "Zoom out": [
         "Oddialiť"
+      ],
+      "Add filter": [
+        "Pridať filter"
+      ],
+      "More options": [
+        "Ďalšie možnosti"
+      ],
+      "Remove ${ file.name }": [
+        "Odstrániť ${ file.name }"
+      ],
+      "Upload": [
+        "Nahrať"
       ]
     },
     "action": {
@@ -5819,6 +5831,30 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Súbor sa nepodarilo načítať z vášho zariadenia. Mohol byť presunutý alebo vymazaný, prípadne k nemu prehliadač stratil prístup. Presuňte ho sem znova alebo ho nahrajte tlačidlom Nahrať."
+      ],
+      "No file to upload": [
+        "Žiaden súbor na nahranie"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznáma stratégia riešenia konfliktu: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Neznáma poloha"
+      ],
+      "Upload failed": [
+        "Nahrávanie zlyhalo"
+      ],
+      "We were not able to load some items": [
+        "Niektoré položky sa nám nepodarilo načítať."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nerozšifrovateľné zariadenie"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nerozšifrovateľný názov"
       ]
     },
     "error": {
@@ -10461,6 +10497,21 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Ste len pár kliknutí od prehľadnej doručenej pošty."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybraný",
+        "${ selectedCount } vybrané",
+        "${ selectedCount } vybraných",
+        "${ selectedCount } vybraných"
+      ],
+      "This folder is empty": [
+        "Tento priečinok je prázdny"
+      ],
+      "Uploaded": [
+        "Nahrané"
+      ],
+      "You cannot undo this action.": [
+        "Túto akciu nie je možné vrátiť späť."
       ]
     },
     "info": {
@@ -11876,6 +11927,27 @@
       ],
       "Domain name": [
         "Názov domény"
+      ],
+      "Folders": [
+        "Priečinky"
+      ],
+      "Item #${ position }": [
+        "Položka #${ position }"
+      ],
+      "Modified": [
+        "Upravené"
+      ],
+      "My files": [
+        "Moje súbory"
+      ],
+      "Search": [
+        "Hľadať"
+      ],
+      "Shared with me": [
+        "Zdieľané so mnou"
+      ],
+      "Size": [
+        "Veľkosť"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -18583,6 +18655,24 @@
       ],
       "Your shorter address is now ready": [
         "Vaša skrátená adresa je pripravená"
+      ],
+      "Computers": [
+        "Počítače"
+      ],
+      "Devices": [
+        "Zariadenia"
+      ],
+      "My files": [
+        "Moje súbory"
+      ],
+      "Photos": [
+        "Fotografie"
+      ],
+      "Shared with me": [
+        "Zdieľané so mnou"
+      ],
+      "Sort files/folders": [
+        "Zoradiť súbory/priečinky"
       ]
     },
     "Title header for keys table": {

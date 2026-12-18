@@ -1841,6 +1841,43 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Usar un subdominio de ${ BRAND_NAME }"
+      ],
+      "Add ${ count } file": [
+        "Añadir ${ count } archivo",
+        "Añadir ${ count } archivos"
+      ],
+      "Add filter": [
+        "Agregar filtro"
+      ],
+      "Clear all": [
+        "Borrar todo"
+      ],
+      "Forward": [
+        "Reenviar"
+      ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
+      ],
+      "More options": [
+        "Más opciones"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminar ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Detener la carga"
+      ],
+      "Upload": [
+        "Cargar"
       ]
     },
     "action": {
@@ -4486,6 +4523,21 @@
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Para usar el asistente de escritura y más, actualice a ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "request access from your admin": [
+        "pida acceso a su administrador"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para continuar usando el asistente de escritura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para continuar usando el asistente de escritura de ${ LUMO_SHORT_APP_NAME }, añádalo a su suscripción."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Para usar el asistente de escritura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Para usar el asistente de escritura de ${ LUMO_SHORT_APP_NAME }, añádalo a su suscripción."
       ]
     },
     "description": {
@@ -5757,6 +5809,57 @@
       ],
       "We hit a snag while encrypting your file.": [
         "Hemos tenido un problema al cifrar su archivo."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no fue cargado"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Se cargó ${ name } pero no se pudo añadir a la lista"
+      ],
+      "Couldn't load this folder.": [
+        "No se pudo cargar esta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No se pudo leer este archivo desde su dispositivo. Es posible que se haya movido o eliminado, o que el navegador haya perdido el acceso a él. Vuelva a arrastrarlo o cárguelo con el botón «Cargar»."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "No se pudo guardar «${ shownFileName }» en ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Error al añadir archivos. Intente de nuevo."
+      ],
+      "Failed to load files": [
+        "Error al cargar los archivos"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Error al cargar los archivos"
+      ],
+      "No file to upload": [
+        "Ningún archivo para cargar"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estrategia de conflicto desconocida: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ubicación desconocida"
+      ],
+      "Upload failed": [
+        "Error de carga"
+      ],
+      "We were not able to load some items": [
+        "No pudimos cargar algunos elementos"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "«${ shownFileName }» no se puede guardar en ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indescifrable"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nombre indescifrable"
       ]
     },
     "error": {
@@ -10159,6 +10262,58 @@
       ],
       "Your team's email addresses will end in:": [
         "Las direcciones de correo de su equipo terminarán en:"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementos"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionado",
+        "${ selectedCount } seleccionados"
+      ],
+      "Checking if you can upload into this folder": [
+        "Comprobando si puede cargar en esta carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que aún se cargan se cancelarán."
+      ],
+      "Not supported": [
+        "No soportado"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abra una carpeta de este dispositivo para cargar en ella"
+      ],
+      "Open a folder to upload into it": [
+        "Abra una carpeta para cargarlo en ella"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Proteja sus correos electrónicos contra las futuras computadoras cuánticas activando el cifrado postcuántico."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleccione hasta ${ maxItems } archivo",
+        "Seleccione hasta ${ maxItems } archivos"
+      ],
+      "This folder is empty": [
+        "Esta carpeta está vacía."
+      ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Hasta ${ maxItems } archivo",
+        "Hasta ${ maxItems } archivos"
+      ],
+      "Uploaded": [
+        "Cargado"
+      ],
+      "Uploading ${ progress }%": [
+        "Cargando ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "No puede cargar en esta carpeta"
+      ],
+      "You cannot undo this action.": [
+        "No puede deshacer esta acción."
       ]
     },
     "info": {
@@ -11561,6 +11716,33 @@
       ],
       "Subdomain name": [
         "Nombre del subdominio"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Folders": [
+        "Carpetas"
+      ],
+      "Item #${ position }": [
+        "Elemento #${ position }"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Search": [
+        "Buscar"
+      ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
+      "Size": [
+        "Tamaño"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17987,6 +18169,39 @@
       ],
       "Your subdomain is ready": [
         "Su subdominio está listo"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Dispositivos"
+      ],
+      "Devices": [
+        "Dispositivos"
+      ],
+      "Encryption built for tomorrow": [
+        "Cifrado diseñado para el futuro"
+      ],
+      "My files": [
+        "Mis archivos"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Shared with me": [
+        "Compartido conmigo"
+      ],
+      "Sort files/folders": [
+        "Ordenar archivos/carpetas"
+      ],
+      "Stop uploading?": [
+        "¿Detener la carga?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este archivo tiene una firma faltante o inválida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Esta carpeta tiene una firma faltante o inválida"
       ]
     },
     "Title header for keys table": {

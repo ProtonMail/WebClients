@@ -1769,6 +1769,15 @@
       ],
       "Zoom out": [
         "Зменшити"
+      ],
+      "Add filter": [
+        "Додати фільтр"
+      ],
+      "More options": [
+        "Додаткові параметри"
+      ],
+      "Upload": [
+        "Вивантажити"
       ]
     },
     "action": {
@@ -5593,6 +5602,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "За вашим пошуковим запитом знайдено надто багато результатів. Обмежте пошуковий запит і спробуйте знову."
+      ],
+      "No file to upload": [
+        "Немає файлу для вивантаження"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невідома стратегія вирішення конфліктів: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Невідоме розташування"
+      ],
+      "Upload failed": [
+        "Не вдалося вивантажити"
+      ],
+      "We were not able to load some items": [
+        "Нам не вдалося завантажити деякі елементи"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерозшифровний пристрій"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Нерозшифровна назва"
       ]
     },
     "error": {
@@ -9749,6 +9779,21 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Лише кілька кліків відділяють вас від вхідних без безладу"
+      ],
+      "${ selectedCount } selected": [
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "Ця тека порожня"
+      ],
+      "Uploaded": [
+        "Вивантажено"
+      ],
+      "You cannot undo this action.": [
+        "Цю дію не можна скасувати."
       ]
     },
     "info": {
@@ -11038,6 +11083,24 @@
       ],
       "Domain name": [
         "Ім'я домену"
+      ],
+      "Item #${ position }": [
+        "Елемент №${ position }"
+      ],
+      "Modified": [
+        "Змінено"
+      ],
+      "My files": [
+        "Мої файли"
+      ],
+      "Search": [
+        "Пошук"
+      ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
+      "Size": [
+        "Розмір"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17393,6 +17456,24 @@
       ],
       "Your shorter address is now ready": [
         "Ваша коротша адреса готова"
+      ],
+      "Computers": [
+        "Комп'ютери"
+      ],
+      "Devices": [
+        "Пристроїв"
+      ],
+      "My files": [
+        "Мої файли"
+      ],
+      "Photos": [
+        "Фото"
+      ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
+      "Sort files/folders": [
+        "Сортувати файли/теки"
       ]
     },
     "Title header for keys table": {

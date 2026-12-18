@@ -1770,6 +1770,18 @@
       ],
       "Zoom out": [
         "ज़ूम कम करें"
+      ],
+      "Add filter": [
+        "फिल्टर जोड़ें"
+      ],
+      "More options": [
+        "अधिक विकल्प"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } को हटाएं"
+      ],
+      "Upload": [
+        "अपलोड करें"
       ]
     },
     "action": {
@@ -5555,6 +5567,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "आपकी खोज का मिलान बहुत अधिक परिणामों से हुआ. कृपया अपनी खोज सीमित करें और पुन: प्रयास करें।"
+      ],
+      "No file to upload": [
+        "अपलोड करने के लिए कोई फाइल नहीं है"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "अज्ञात संघर्ष रणनीति: ${ strategy }"
+      ],
+      "Unknown location": [
+        "अज्ञात स्थान"
+      ],
+      "Upload failed": [
+        "अपलोड विफल"
+      ],
+      "We were not able to load some items": [
+        "हम कुछ आइटम लोड नहीं कर पाए"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ डिक्रिप्ट न होने योग्य डिवाइस"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ डिक्रिप्ट न किया जा सकने वाला नाम"
       ]
     },
     "error": {
@@ -9720,6 +9753,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "आप एक व्यवस्थित और साफ इन्बॉक्स से बस कुछ ही क्लिक दूर हैं"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } चयनित",
+        "${ selectedCount } चयनित"
+      ],
+      "This folder is empty": [
+        "ये फोल्डर खाली है"
+      ],
+      "Uploaded": [
+        "अपलोड हो चुका है"
+      ],
+      "You cannot undo this action.": [
+        "आप इस क्रिया को पूर्ववत नहीं कर सकते।"
       ]
     },
     "info": {
@@ -11098,6 +11144,27 @@
       ],
       "Domain name": [
         "डोमेन नाम"
+      ],
+      "Folders": [
+        "फोल्डर"
+      ],
+      "Item #${ position }": [
+        "आइटम #${ position }"
+      ],
+      "Modified": [
+        "बदलें गए"
+      ],
+      "My files": [
+        "मेरी फाइलें"
+      ],
+      "Search": [
+        "खोजें"
+      ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
+      "Size": [
+        "साइज़"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17072,6 +17139,24 @@
       ],
       "Your shorter address is now ready": [
         "आपका छोटा पता अब तैयार है"
+      ],
+      "Computers": [
+        "कंप्यूटर"
+      ],
+      "Devices": [
+        "डिवाइस"
+      ],
+      "My files": [
+        "मेरी फ़ाइलें"
+      ],
+      "Photos": [
+        "तस्वीरें"
+      ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
+      "Sort files/folders": [
+        "फाइलें/फ़ोल्डर क्रमबद्ध करें"
       ]
     },
     "Title header for keys table": {

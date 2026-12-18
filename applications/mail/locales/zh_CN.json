@@ -1829,6 +1829,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "使用 ${ BRAND_NAME } 子域名"
+      ],
+      "Add filter": [
+        "创建筛选规则"
+      ],
+      "More options": [
+        "更多选项"
+      ],
+      "Upload": [
+        "已上传"
       ]
     },
     "action": {
@@ -5681,6 +5690,27 @@
       ],
       "We hit a snag while encrypting your file.": [
         "加密您的文件时遇到问题。"
+      ],
+      "No file to upload": [
+        "没有要上传的文件"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "未知冲突策略：${ strategy }"
+      ],
+      "Unknown location": [
+        "未知位置"
+      ],
+      "Upload failed": [
+        "上传失败"
+      ],
+      "We were not able to load some items": [
+        "我们无法加载部分项目"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 无法解密的设备"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 无法解密的名称"
       ]
     },
     "error": {
@@ -9939,6 +9969,18 @@
       ],
       "Your team's email addresses will end in:": [
         "您团队的邮箱地址将以以下内容结尾："
+      ],
+      "${ selectedCount } selected": [
+        "已选择 ${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "此文件夹为空"
+      ],
+      "Uploaded": [
+        "已上传"
+      ],
+      "You cannot undo this action.": [
+        "您无法撤销此操作。"
       ]
     },
     "info": {
@@ -11330,6 +11372,27 @@
       ],
       "Subdomain name": [
         "子域名名称"
+      ],
+      "Folders": [
+        "文件夹"
+      ],
+      "Item #${ position }": [
+        "项目 #${ position }"
+      ],
+      "Modified": [
+        "修改时间"
+      ],
+      "My files": [
+        "我的文件"
+      ],
+      "Search": [
+        "搜索"
+      ],
+      "Shared with me": [
+        "与我共享"
+      ],
+      "Size": [
+        "大小"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17599,6 +17662,24 @@
       ],
       "Your subdomain is ready": [
         "您的子域名已准备就绪"
+      ],
+      "Computers": [
+        "电脑"
+      ],
+      "Devices": [
+        "设备"
+      ],
+      "My files": [
+        "我的文件"
+      ],
+      "Photos": [
+        "照片"
+      ],
+      "Shared with me": [
+        "与我共享"
+      ],
+      "Sort files/folders": [
+        "文件/文件夹排序"
       ]
     },
     "Title header for keys table": {

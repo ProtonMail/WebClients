@@ -1703,6 +1703,18 @@
       ],
       "Yes, organize it": [
         "Igen, rendezze"
+      ],
+      "Add filter": [
+        "Szűrő hozzáadása"
+      ],
+      "More options": [
+        "További lehetőségek"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
+      ],
+      "Upload": [
+        "Feltöltés"
       ]
     },
     "action": {
@@ -5057,6 +5069,12 @@
       ],
       "Invalid VAT number": [
         "Érvénytelen adószám"
+      ],
+      "Unknown location": [
+        "Ismeretlen hely"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nem dekódolható név"
       ]
     },
     "error": {
@@ -8808,6 +8826,19 @@
       ],
       "You've unsubscribed from ${ name }, and past emails stay right here.": [
         "${ name } levelezési listáról iratkozott le, a korábbi levelek megmaradnak."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } kijelölve",
+        "${ selectedCount } kijelölve"
+      ],
+      "This folder is empty": [
+        "Ez a mappa üres"
+      ],
+      "Uploaded": [
+        "Feltöltve"
+      ],
+      "You cannot undo this action.": [
+        "Ez a művelet nem vonható vissza."
       ]
     },
     "info": {
@@ -9974,6 +10005,21 @@
       ],
       "Row": [
         "Sor"
+      ],
+      "Modified": [
+        "Módosítva"
+      ],
+      "My files": [
+        "Saját fájlok"
+      ],
+      "Search": [
+        "Keresés"
+      ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
+      "Size": [
+        "Méret"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15497,6 +15543,24 @@
       ],
       "Verify your password": [
         "Jelszó megerősítése"
+      ],
+      "Computers": [
+        "Számítógépek"
+      ],
+      "Devices": [
+        "Eszköz"
+      ],
+      "My files": [
+        "Saját fájlok"
+      ],
+      "Photos": [
+        "Fényképek"
+      ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
+      "Sort files/folders": [
+        "Fájlok és mappák rendezése"
       ]
     },
     "Today icon tooltip in mini calendar": {

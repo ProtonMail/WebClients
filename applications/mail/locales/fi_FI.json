@@ -1714,6 +1714,15 @@
       ],
       "Zoom out": [
         "Loitonna"
+      ],
+      "Add filter": [
+        "Lisää suodatin"
+      ],
+      "More options": [
+        "Lisää asetuksia"
+      ],
+      "Upload": [
+        "Lähetä"
       ]
     },
     "action": {
@@ -5235,6 +5244,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Haullasi löytyi liikaa tuloksia. Rajoita hakua ja yritä uudelleen."
+      ],
+      "No file to upload": [
+        "Ei lähetettävää tiedostoa"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Tuntematon konfliktistrategia: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Tuntematon sijainti"
+      ],
+      "Upload failed": [
+        "Lähetys epäonnistui"
+      ],
+      "We were not able to load some items": [
+        "Emme voineet ladata joitakin kohteita"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Laite, jonka salausta ei voi purkaa"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nimen salausta ei pysty purkamaan"
       ]
     },
     "error": {
@@ -9019,6 +9049,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Olet vain muutaman klikkauksen päässä siististä postilaatikosta"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valittu",
+        "${ selectedCount } valittu"
+      ],
+      "This folder is empty": [
+        "Kansio on tyhjä"
+      ],
+      "Uploaded": [
+        "Tallennettu"
+      ],
+      "You cannot undo this action.": [
+        "Et voi kumota toimintoa."
       ]
     },
     "info": {
@@ -10289,6 +10332,27 @@
       ],
       "Encrypt": [
         "Salaa"
+      ],
+      "Folders": [
+        "Kansiot"
+      ],
+      "Item #${ position }": [
+        "Kohde #${ position }"
+      ],
+      "Modified": [
+        "Muokattu"
+      ],
+      "My files": [
+        "Omat tiedostot"
+      ],
+      "Search": [
+        "Haku"
+      ],
+      "Shared with me": [
+        "Jaettu minulle"
+      ],
+      "Size": [
+        "Koko"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -16200,6 +16264,24 @@
       ],
       "Your shorter address is now ready": [
         "Lyhyempi osoittesi on nyt valmis"
+      ],
+      "Computers": [
+        "Tietokoneet"
+      ],
+      "Devices": [
+        "Laitteet"
+      ],
+      "My files": [
+        "Omat tiedostot"
+      ],
+      "Photos": [
+        "Kuvat"
+      ],
+      "Shared with me": [
+        "Jaettu minulle"
+      ],
+      "Sort files/folders": [
+        "Järjestä tiedostot/kansiot"
       ]
     },
     "Title header for keys table": {
