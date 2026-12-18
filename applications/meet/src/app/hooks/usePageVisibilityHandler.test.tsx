@@ -58,6 +58,24 @@ const closePictureInPicture = (video: HTMLVideoElement) => {
     video.dispatchEvent(new Event('leavepictureinpicture', { bubbles: true }));
 };
 
+const stubDocumentPictureInPicture = () => {
+    const documentPictureInPicture = Object.assign(new EventTarget(), { window: null as Window | null });
+    window.documentPictureInPicture = documentPictureInPicture as DocumentPictureInPicture;
+    return documentPictureInPicture;
+};
+
+const openDocumentPictureInPicture = (documentPictureInPicture: ReturnType<typeof stubDocumentPictureInPicture>) => {
+    const pictureInPictureWindow = new EventTarget() as Window;
+    documentPictureInPicture.window = pictureInPictureWindow;
+    documentPictureInPicture.dispatchEvent(Object.assign(new Event('enter'), { window: pictureInPictureWindow }));
+};
+
+const closeDocumentPictureInPicture = (documentPictureInPicture: ReturnType<typeof stubDocumentPictureInPicture>) => {
+    const pictureInPictureWindow = documentPictureInPicture.window;
+    documentPictureInPicture.window = null;
+    pictureInPictureWindow?.dispatchEvent(new Event('pagehide'));
+};
+
 type HandlerEvent = 'visibilitychange' | 'enterpictureinpicture' | 'leavepictureinpicture';
 
 type VideoState = 'paused' | 'resumed';
@@ -78,6 +96,22 @@ const transitions: Transition[] = [
     ['hidden', 'closed', 'enterpictureinpicture', 'resumed'],
     ['hidden', 'open', 'visibilitychange', 'resumed'],
     ['hidden', 'open', 'leavepictureinpicture', 'paused'],
+];
+
+type DocumentPictureInPictureHandlerEvent = 'enter' | 'pagehide';
+
+type DocumentPictureInPictureTransition = [
+    visibility: 'visible' | 'hidden',
+    documentPictureInPicture: 'open' | 'closed',
+    event: DocumentPictureInPictureHandlerEvent,
+    endVideoState: VideoState,
+];
+
+const documentPictureInPictureTransitions: DocumentPictureInPictureTransition[] = [
+    ['visible', 'closed', 'enter', 'resumed'],
+    ['visible', 'open', 'pagehide', 'resumed'],
+    ['hidden', 'closed', 'enter', 'resumed'],
+    ['hidden', 'open', 'pagehide', 'paused'],
 ];
 
 describe('usePageVisibilityHandler', () => {
@@ -253,4 +287,54 @@ describe('usePageVisibilityHandler', () => {
             expect(videoStates.at(-1)).toBe(endVideoState);
         }
     );
+
+    describe('with Document Picture-in-Picture', () => {
+        let documentPictureInPicture: ReturnType<typeof stubDocumentPictureInPicture>;
+
+        beforeEach(() => {
+            documentPictureInPicture = stubDocumentPictureInPicture();
+        });
+
+        afterEach(() => {
+            delete window.documentPictureInPicture;
+        });
+
+        it.each(documentPictureInPictureTransitions)(
+            '%s page with Document Picture-in-Picture %s, on %s: videos end %s 500 ms later',
+            async (visibility, pictureInPicture, event, endVideoState) => {
+                renderHandler();
+                if (pictureInPicture === 'open') {
+                    openDocumentPictureInPicture(documentPictureInPicture);
+                }
+                if (visibility === 'hidden') {
+                    setVisibility('hidden');
+                }
+                await vi.advanceTimersByTimeAsync(500);
+                videoStates.length = 0;
+
+                const fireEvent = {
+                    enter: () => openDocumentPictureInPicture(documentPictureInPicture),
+                    pagehide: () => closeDocumentPictureInPicture(documentPictureInPicture),
+                } satisfies Record<DocumentPictureInPictureHandlerEvent, () => void>;
+                fireEvent[event]();
+                await vi.advanceTimersByTimeAsync(500);
+
+                expect(videoStates.at(-1)).toBe(endVideoState);
+            }
+        );
+
+        it('stops watching the Document Picture-in-Picture window once unmounted', async () => {
+            const { unmount } = renderHandler();
+            openDocumentPictureInPicture(documentPictureInPicture);
+            setVisibility('hidden');
+            await vi.advanceTimersByTimeAsync(500);
+            unmount();
+            videoStates.length = 0;
+
+            closeDocumentPictureInPicture(documentPictureInPicture);
+            await vi.advanceTimersByTimeAsync(500);
+
+            expect(videoStates).toEqual([]);
+        });
+    });
 });

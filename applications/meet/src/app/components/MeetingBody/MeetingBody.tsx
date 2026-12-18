@@ -11,7 +11,7 @@ import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectIsBreakoutSwitching } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectMeetingLink } from '@proton/meet/store/slices/currentMeeting';
 import { selectParticipantSideBarOpen } from '@proton/meet/store/slices/layoutSlice';
-import { selectIsSideBarOpen } from '@proton/meet/store/slices/uiStateSlice';
+import { selectIsSideBarOpen, selectShowsPromptInPictureInPictureWindow } from '@proton/meet/store/slices/uiStateSlice';
 import { selectIsGuest } from '@proton/meet/store/slices/userSlice';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
@@ -89,6 +89,12 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
     const { handleRotateCamera, isVideoEnabled } = useMediaManagementContext();
 
     const isSideBarOpen = useMeetSelector(selectIsSideBarOpen);
+    const showsNoDeviceInPictureInPictureWindow = useMeetSelector((state) =>
+        selectShowsPromptInPictureInPictureWindow(state, 'noDevice')
+    );
+    const showsPermissionRequestInPictureInPictureWindow = useMeetSelector((state) =>
+        selectShowsPromptInPictureInPictureWindow(state, 'permissionRequest')
+    );
 
     // Firefox/macOS leaves focus on browser chrome after joining; move it into the page so the
     // live region is observed immediately without the user having to click first.
@@ -199,9 +205,9 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
                     <ReactionStream />
                     <AudioRenderer isSpatialAudioEnabled={isSpatialAudioEnabled} />
                     <NoDeviceDetectedInfo />
-                    <NoDeviceDetectedModal />
+                    {!showsNoDeviceInPictureInPictureWindow && <NoDeviceDetectedModal />}
                     <NoPermissionInfo />
-                    <PermissionRequest />
+                    {!showsPermissionRequestInPictureInPictureWindow && <PermissionRequest />}
                     {isXSmallScreen && <MeetingReadyPopup meetingLink={meetingLink} closeBySlide={true} />}
                     <RecordingInProgressModal />
                 </div>

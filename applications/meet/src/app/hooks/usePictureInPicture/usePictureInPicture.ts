@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useRoomContext } from '@livekit/components-react';
-import { ConnectionState } from 'livekit-client';
+import type { LocalParticipant, Room } from 'livekit-client';
+import { ConnectionState, Track } from 'livekit-client';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -17,22 +18,47 @@ import { selectParticipantDecryptedNameMap } from '@proton/meet/store/slices/par
 import { selectMeetSettings } from '@proton/meet/store/slices/settings';
 import type { PictureInPictureTrigger } from '@proton/meet/telemetry/events';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { MEET_APP_NAME } from '@proton/shared/lib/constants';
 import { isChromiumBased, isFirefox, isMobile, isSafari } from '@proton/shared/lib/helpers/browser';
 
 import { useCameraTrackSubscriptionManager } from '../../contexts/CameraTrackSubscriptionCacheProvider/CameraTrackSubscriptionManagerProvider';
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
 import { useSortedParticipants } from '../../contexts/ParticipantsProvider/SortedParticipantsProvider';
 import { addSpecialCharactersForMessageDisplay } from '../../utils/addSpecialCharactersForMessageDisplay';
+import { mirrorDocumentStyles } from '../../utils/mirrorDocumentStyles';
+import { useDocumentPictureInPicture } from '../useDocumentPictureInPicture';
 import { useLatest } from '../useLatest';
 import { useMessagePlainText } from '../useMessagePlainText';
 import { useStableCallback } from '../useStableCallback';
 import { PiPSessionManager } from './PiPSessionManager';
 import { AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS } from './automaticPictureInPictureTriggers';
+import {
+    type AutomaticPictureInPictureTrigger,
+    type ScreenShareSurface,
+    opensPictureInPictureAutomatically,
+} from './opensPictureInPictureAutomatically';
 import { isDrawablePiPTile } from './types';
 import { usePiPMediaSession } from './usePiPMediaSession';
 import { usePiPMessages } from './usePiPMessages';
 import { usePiPRenderer } from './usePiPRenderer';
 import { usePiPTracks } from './usePiPTracks';
+
+const PICTURE_IN_PICTURE_WINDOW_SIZE = { width: 306, height: 571 };
+
+const getLocalScreenShareSurface = (localParticipant: LocalParticipant): ScreenShareSurface | undefined => {
+    const screenShareTrack = localParticipant.getTrackPublication(Track.Source.ScreenShare)?.track;
+
+    if (!screenShareTrack) {
+        return undefined;
+    }
+
+    return screenShareTrack.mediaStreamTrack.getSettings().displaySurface === 'browser' ? 'tab' : 'windowOrScreen';
+};
+
+const isAnyoneSharingScreen = (room: Room) =>
+    [room.localParticipant, ...room.remoteParticipants.values()].some(
+        (participant) => participant.isScreenShareEnabled
+    );
 
 const enableMediaSessionControls = async (reportMeetError: ReportMeetError) => {
     try {
@@ -74,6 +100,23 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
     const { onScreenShare, onTabSwitch } = AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS[automaticPictureInPicture];
 
     const [isPipActive, setIsPipActive] = useState(false);
+
+    const documentPictureInPicture = useDocumentPictureInPicture();
+    // The window's body rather than the window: React's dev render logging walks props, and from a window it reaches
+    // the opener's cross-origin frames and throws.
+    const [pipContainer, setPipContainer] = useState<HTMLElement | null>(null);
+    const pictureInPictureWindowRef = useRef<Window | null>(null);
+
+    const opensAutomatically = useStableCallback(
+        (trigger: AutomaticPictureInPictureTrigger, isAnyoneSharing: boolean) =>
+            opensPictureInPictureAutomatically({
+                setting: automaticPictureInPicture,
+                trigger,
+                isDocumentPictureInPicture: !!documentPictureInPicture,
+                isAnyoneSharing,
+                localScreenShareSurface: getLocalScreenShareSurface(room.localParticipant),
+            })
+    );
 
     // Use useLatest to avoid stale closures
     const participantDecryptedNameMap = useMeetSelector(selectParticipantDecryptedNameMap);
@@ -134,6 +177,10 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
             sendMeetActionsEvent(TelemetryMeetActionsEvents.picture_in_picture_toggled, { state: 'off', trigger });
         }
 
+        pictureInPictureWindowRef.current?.close();
+        pictureInPictureWindowRef.current = null;
+        setPipContainer(null);
+
         await pipCleanup();
 
         // Safari needs a warmup so we can pass strict Safari PiP requirements
@@ -145,6 +192,13 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
     };
 
     const stopPiP = () => stopPiPWithTrigger('screen_share_end');
+
+    // Stable, so the share track's `ended` listener sees a window opened after the share started.
+    const onScreenShareEnded = useStableCallback(() => {
+        if (!pictureInPictureWindowRef.current) {
+            void stopPiP();
+        }
+    });
 
     const pipSetup = async () => {
         if (isMobile()) {
@@ -160,7 +214,8 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
 
     // Start PiP
     const startPiP = useStableCallback(async (trigger: PictureInPictureTrigger = 'screen_share_start') => {
-        if (trigger === 'screen_share_start' && !onScreenShare) {
+        if (trigger === 'screen_share_start' && !opensAutomatically(trigger, isAnyoneSharingScreen(room))) {
+            preventBlur.current = false;
             return;
         }
 
@@ -171,6 +226,35 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
         isPipStartingRef.current = true;
 
         try {
+            if (documentPictureInPicture) {
+                if (documentPictureInPicture.window) {
+                    documentPictureInPicture.window.focus();
+                    return;
+                }
+
+                const pictureInPictureWindow =
+                    await documentPictureInPicture.requestWindow(PICTURE_IN_PICTURE_WINDOW_SIZE);
+                pictureInPictureWindow.document.title = MEET_APP_NAME;
+                mirrorDocumentStyles(pictureInPictureWindow);
+                pictureInPictureWindowRef.current = pictureInPictureWindow;
+
+                const closeWithOpener = () => pictureInPictureWindow.close();
+                window.addEventListener('pagehide', closeWithOpener);
+                pictureInPictureWindow.addEventListener(
+                    'pagehide',
+                    () => {
+                        window.removeEventListener('pagehide', closeWithOpener);
+                        void stopPiPWithTrigger('user_closed');
+                    },
+                    { once: true }
+                );
+
+                setPipContainer(pictureInPictureWindow.document.body);
+                setIsPipActive(true);
+                sendMeetActionsEvent(TelemetryMeetActionsEvents.picture_in_picture_toggled, { state: 'on', trigger });
+                return;
+            }
+
             if (isMobile() || isPipActive) {
                 return;
             }
@@ -204,7 +288,11 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
 
             return;
         } catch (error: any) {
-            if (!error.message.includes('user gesture')) {
+            const isRefusedWithoutUserActivation = documentPictureInPicture
+                ? error.name === 'NotAllowedError'
+                : error.message.includes('user gesture');
+
+            if (!isRefusedWithoutUserActivation) {
                 reportMeetError(`usePictureInPicture.startPiP: ${error.message}`, error);
 
                 notifications.createNotification({
@@ -285,9 +373,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
             return;
         }
 
-        const isScreenShareActive = [room.localParticipant, ...Array.from(room.remoteParticipants.values())].some(
-            (participant) => participant.isScreenShareEnabled
-        );
+        const isAnyoneSharing = isAnyoneSharingScreen(room);
 
         const handleWindowBlur = () => {
             if (preventBlur.current) {
@@ -298,7 +384,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
                 const isTabSwitch = document.hidden;
                 const leftBrowser = !document.hasFocus() && !isTabSwitch;
 
-                if (leftBrowser && isScreenShareActive && !isPipActiveRef.current) {
+                if (leftBrowser && !isPipActiveRef.current && opensAutomatically('window_blur', isAnyoneSharing)) {
                     await startPiP('window_blur');
                 }
             }, 200);
@@ -308,20 +394,17 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
         return () => {
             window.removeEventListener('blur', handleWindowBlur);
         };
-    }, [startPiP, isPipActive, room, onScreenShare]);
+    }, [startPiP, opensAutomatically, isPipActive, room, onScreenShare]);
 
     useEffect(() => {
         try {
             if ('mediaSession' in navigator && isChromiumBased() && !isMobile() && onTabSwitch !== 'never') {
                 // @ts-ignore - Only available in Chrome
                 navigator.mediaSession.setActionHandler('enterpictureinpicture', async () => {
-                    const isScreenShareActive = [
-                        room.localParticipant,
-                        ...Array.from(room.remoteParticipants.values()),
-                    ].some((participant) => participant.isScreenShareEnabled);
-                    const isAllowedNow = onTabSwitch === 'always' || isScreenShareActive;
-
-                    if (isAllowedNow && !preventBlur.current) {
+                    if (
+                        !preventBlur.current &&
+                        opensAutomatically('browser_media_control', isAnyoneSharingScreen(room))
+                    ) {
                         await startPiP('browser_media_control');
                     }
                 });
@@ -398,7 +481,9 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
     return {
         startPiP,
         stopPiP,
+        onScreenShareEnded,
         isPipActive,
+        pipContainer,
         canvas: sessionManager.getCanvas(),
         tracksLength: drawableTiles.length,
         pictureInPictureWarmup,

@@ -60,6 +60,8 @@ export const LeaveMeetingWarningModal = ({
             secondaryText={c('Action').t`Stay in meeting`}
             secondaryButtonClass={whiteboardDeletion ? 'tertiary' : 'secondary'}
             onSecondaryAction={onClose}
+            onClose={onClose}
+            showCloseButton={false}
         />
     );
 };

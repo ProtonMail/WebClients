@@ -172,7 +172,9 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     const {
         stopPiP,
         startPiP,
+        onScreenShareEnded,
         isPipActive,
+        pipContainer,
         canvas,
         tracksLength,
         preparePictureInPicture,
@@ -525,7 +527,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                             handleMeetingExpired={handleMeetingExpired}
                             handleMeetingLockToggle={handleMeetingLockToggle}
                             startPiP={startPiP}
-                            stopPiP={stopPiP}
+                            onScreenShareEnded={onScreenShareEnded}
+                            pipContainer={pipContainer}
                             pictureInPictureWarmup={pictureInPictureWarmup}
                             pipCleanup={pipCleanup}
                             preparePictureInPicture={preparePictureInPicture}

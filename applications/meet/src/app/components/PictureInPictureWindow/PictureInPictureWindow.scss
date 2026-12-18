@@ -1,0 +1,79 @@
+$large-radius: 1.25rem;
+
+.picture-in-picture-stage {
+	padding-block-start: 0.6875rem;
+	padding-inline: 0.6875rem;
+
+	// Keeps the tiles' raised layers (names at z-index 10) below the controls' menus, which open over the tiles.
+	isolation: isolate;
+}
+
+.picture-in-picture-screen-share {
+	max-block-size: 50%;
+	border-radius: $large-radius;
+}
+
+.picture-in-picture-people {
+	grid-template-rows: minmax(0, 9.9375rem);
+	grid-auto-rows: minmax(0, 7.75rem);
+}
+
+.picture-in-picture-tile--large {
+	grid-column: 1 / -1;
+	border-radius: $large-radius;
+}
+
+// `rounded-xl` would follow the account theme's radius (6px with Classic).
+.picture-in-picture-tile--small,
+.picture-in-picture-more-tile {
+	border-radius: 1rem;
+}
+
+.picture-in-picture-tile-border {
+	border-radius: inherit;
+}
+
+@media (width >= 30rem) {
+	.picture-in-picture-people {
+		grid-template-rows: none;
+		grid-auto-rows: minmax(0, 1fr);
+	}
+
+	.picture-in-picture-tile--large {
+		grid-column: auto;
+	}
+}
+
+.picture-in-picture-alerts {
+	inset-inline: 0.6875rem;
+	inset-block-end: 0.5rem;
+
+	.notification {
+		position: static;
+		inline-size: auto;
+		max-inline-size: none;
+		transform: none;
+	}
+}
+
+// The bar wraps at larger font sizes; `safe` keeps a control wider than the window reachable at its start
+// instead of overflowing on both sides.
+.picture-in-picture-controls {
+	justify-content: safe center;
+}
+
+.picture-in-picture-menu {
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline: 0;
+	z-index: 2;
+	inline-size: min(18.125rem, calc(100% - 1rem));
+	margin-inline: auto;
+	border-radius: $large-radius;
+}
+
+.picture-in-picture-leave-menu {
+	background-color: var(--background-norm);
+	box-shadow: var(--shadow-lg);
+	border: 1px solid var(--info-card-border);
+}

@@ -53,6 +53,8 @@ export const EndMeetingWarningModal = ({
             secondaryText={c('Action').t`Cancel`}
             secondaryButtonClass="tertiary"
             onSecondaryAction={onClose}
+            onClose={onClose}
+            showCloseButton={false}
         />
     );
 };

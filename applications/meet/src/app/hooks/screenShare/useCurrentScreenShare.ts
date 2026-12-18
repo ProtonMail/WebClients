@@ -45,11 +45,11 @@ const getScreenShareError = (error: any): ScreenShareError => {
 };
 
 export function useCurrentScreenShare({
-    stopPiP,
+    onScreenShareEnded,
     startPiP,
     preparePictureInPicture,
 }: {
-    stopPiP: () => void;
+    onScreenShareEnded: () => void;
     startPiP: () => void;
     preparePictureInPicture: () => void;
 }) {
@@ -83,7 +83,7 @@ export function useCurrentScreenShare({
         if (room.localParticipant.isScreenShareEnabled) {
             sendScreenShareToggled('off', 'success');
         }
-        stopPiP();
+        onScreenShareEnded();
         void room.localParticipant.setScreenShareEnabled(false);
     });
 
@@ -152,7 +152,7 @@ export function useCurrentScreenShare({
             const end = performance.now();
             const arePermissionsBlocked = end - start < 300;
 
-            stopPiP();
+            onScreenShareEnded();
 
             if (
                 err.message === 'Permission denied by user' ||
@@ -187,10 +187,10 @@ export function useCurrentScreenShare({
             return;
         }
 
-        screenShareTrack.on('ended', stopPiP);
+        screenShareTrack.on('ended', onScreenShareEnded);
 
         return () => {
-            screenShareTrack.off('ended', stopPiP);
+            screenShareTrack.off('ended', onScreenShareEnded);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [screenShareTrack]);

@@ -18,12 +18,14 @@ import {
 } from '@proton/meet/store/slices/currentMeeting';
 import { selectTotalParticipantCount } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
 import { clearRecording } from '@proton/meet/store/slices/recordingsSlice';
+import type { PictureInPictureTrigger } from '@proton/meet/telemetry/events';
 import { isSafari } from '@proton/shared/lib/helpers/browser';
 
 import { AutoCloseMeetingModal } from '../components/AutoCloseMeetingModal/AutoCloseMeetingModal';
 import { useDebugOverlay } from '../components/DebugOverlay/useDebugOverlay';
 import { MeetingAnnouncer } from '../components/MeetingAnnouncer/MeetingAnnouncer';
 import { MeetingBody } from '../components/MeetingBody/MeetingBody';
+import { PictureInPictureWindowRoot } from '../components/PictureInPictureWindow/PictureInPictureWindowRoot';
 import { ScreenShareErrorModal } from '../components/ScreenShareErrorModal/ScreenShareErrorModal';
 import { DebugOverlayContext } from '../contexts/DebugOverlayContext';
 import { MeetContext } from '../contexts/MeetContext';
@@ -47,8 +49,9 @@ interface MeetContainerProps {
     handleEndMeeting: () => Promise<void>;
     handleMeetingExpired: () => Promise<void>;
     handleMeetingLockToggle: () => Promise<void>;
-    startPiP: () => void;
-    stopPiP: () => void;
+    startPiP: (trigger?: PictureInPictureTrigger) => void;
+    onScreenShareEnded: () => void;
+    pipContainer: HTMLElement | null;
     pictureInPictureWarmup: () => void;
     pipCleanup: () => void;
     preparePictureInPicture: () => void;
@@ -68,7 +71,8 @@ export const MeetContainer = ({
     handleMeetingExpired,
     handleMeetingLockToggle,
     startPiP,
-    stopPiP,
+    onScreenShareEnded,
+    pipContainer,
     pictureInPictureWarmup,
     pipCleanup,
     preparePictureInPicture,
@@ -86,7 +90,7 @@ export const MeetContainer = ({
     const isConnectionLost = connectionStatus.phase === 'reconnecting' || connectionStatus.phase === 'disconnected';
 
     const { startScreenShare, stopScreenShare, screenShareError, dismissScreenShareError } = useCurrentScreenShare({
-        stopPiP,
+        onScreenShareEnded,
         startPiP,
         preparePictureInPicture,
     });
@@ -179,6 +183,8 @@ export const MeetContainer = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
+    const openPictureInPicture = useStableCallback(() => startPiP('more_menu'));
+
     const meetContextValue = useMemo(
         () => ({
             handleLeave: leaveWithStopRecording,
@@ -191,6 +197,7 @@ export const MeetContainer = ({
             getKeychainIndexInformation,
             getDecryptionKey,
             isConnectionLost,
+            openPictureInPicture,
         }),
         [
             leaveWithStopRecording,
@@ -203,6 +210,7 @@ export const MeetContainer = ({
             getKeychainIndexInformation,
             getDecryptionKey,
             isConnectionLost,
+            openPictureInPicture,
         ]
     );
 
@@ -228,6 +236,7 @@ export const MeetContainer = ({
                             </ErrorBoundary>
                         )}
                         <MeetingBody connectionStatus={connectionStatus} />
+                        {pipContainer && <PictureInPictureWindowRoot container={pipContainer} />}
                     </MeetContext.Provider>
                     <AutoCloseMeetingModal participantCount={totalParticipantCount} onLeave={leaveWithStopRecording} />
                     {screenShareError && (

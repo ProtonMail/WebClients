@@ -1,22 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { mirrorDocumentStyles } from '../../utils/mirrorDocumentStyles';
+
 const DETACHED_WINDOW_FEATURES = 'popup=yes,width=1100,height=800';
-
-const copyStyles = (target: Document) => {
-    document.querySelectorAll('style').forEach((style) => {
-        target.head.appendChild(style.cloneNode(true));
-    });
-
-    document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach((link) => {
-        const copy = target.createElement('link');
-        copy.rel = 'stylesheet';
-        copy.href = link.href;
-        target.head.appendChild(copy);
-    });
-
-    target.documentElement.className = document.documentElement.className;
-    target.body.className = document.body.className;
-};
 
 export const useDetachedWindow = (title: string) => {
     const [container, setContainer] = useState<HTMLElement | null>(null);
@@ -34,7 +20,7 @@ export const useDetachedWindow = (title: string) => {
         }
 
         detachedWindow.document.title = title;
-        copyStyles(detachedWindow.document);
+        mirrorDocumentStyles(detachedWindow);
         setContainer(detachedWindow.document.body);
     }, [title, container]);
 

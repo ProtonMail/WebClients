@@ -11,6 +11,7 @@ export interface MeetContextValues {
     getKeychainIndexInformation: () => (number | undefined)[];
     getDecryptionKey: () => CryptoKey | null;
     isConnectionLost: boolean;
+    openPictureInPicture: () => void;
 }
 
 export const MeetContext = createContext<MeetContextValues>({
@@ -24,6 +25,7 @@ export const MeetContext = createContext<MeetContextValues>({
     getKeychainIndexInformation: () => [],
     getDecryptionKey: () => null,
     isConnectionLost: false,
+    openPictureInPicture: () => {},
 });
 
 export const useMeetContext = () => {
