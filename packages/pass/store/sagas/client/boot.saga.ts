@@ -149,13 +149,10 @@ function* bootWorker({ payload }: ReturnType<typeof bootIntent>, options: RootSa
                  * which a cached boot skips: revalidate it here. */
                 yield put(withRevalidate(getOrganizationBranding.intent()));
 
-                if (legacySync) {
-                    /** In V2 mode these are covered by user events:
-                     *  - user access: `UserRefreshed`
-                     *  - org settings: `OrganizationInfoChanged` */
-                    yield put(withRevalidate(getUserAccessIntent(userID)));
-                    yield put(withRevalidate(getOrganizationSettings.intent()));
-                }
+                /** User events only signal changes to the user's data, not new
+                 * fields the API starts returning: the cache would miss them. */
+                yield put(withRevalidate(getUserAccessIntent(userID)));
+                yield put(withRevalidate(getOrganizationSettings.intent()));
             }
         }
 
