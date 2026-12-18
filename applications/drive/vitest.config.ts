@@ -40,7 +40,8 @@ export default mergeConfig(sharedVitestConfig, {
                     pool: 'vmThreads',
                     // vm contexts can leak memory: recycle a worker once it grows past this limit
                     vmMemoryLimit: '400MB',
-                    exclude: ['**/node_modules/**', ...FORKS_FILES],
+                    // `*.browser.test.*` run in Chromium with vitest.browser.config.ts.
+                    exclude: ['**/node_modules/**', '**/*.browser.test.{ts,tsx}', ...FORKS_FILES],
                 },
             },
             {

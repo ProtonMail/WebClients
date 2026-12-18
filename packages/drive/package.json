@@ -40,6 +40,7 @@
         "./modules/testing/pageObjects": "./modules/testing/pageObjects/index.ts",
         "./modules/testing/publicLink": "./modules/testing/publicLink/index.ts",
         "./modules/testing/renderWithDrive": "./modules/testing/renderWithDrive/index.ts",
+        "./modules/testing/vitestBrowserPageDriver": "./modules/testing/vitestBrowserPageDriver/index.ts",
         "./modules/thumbnails": "./modules/thumbnails/index.ts",
         "./modules/transferPerformance": "./modules/transferPerformance/index.ts",
         "./modules/upload": "./modules/upload/index.ts",
@@ -52,7 +53,8 @@
         "./public/testing/fakeDrive": "./public/testing/fakeDrive/index.ts",
         "./public/testing/pageObjects": "./public/testing/pageObjects/index.ts",
         "./public/thumbnails": "./public/thumbnails/index.ts",
-        "./sdk": "./sdk.ts"
+        "./sdk": "./sdk.ts",
+        "./vitest.browser.config": "./vitest.browser.config.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",

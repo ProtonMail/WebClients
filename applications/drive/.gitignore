@@ -1,3 +1,6 @@
 !config.ts
 config.ejs
 ./src/config.ejs
+# Browser test output: Vitest traces and attachments.
+__traces__/
+.vitest/

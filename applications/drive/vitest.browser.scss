@@ -1,0 +1,6 @@
+// The app's own styles from src/app/app.scss, without the design system: packages/drive/vitest.browser.scss loads it.
+@use '~@proton/styles/scss/specifics/placeholder-loading';
+
+@use './src/app/legacy/components/FileBrowser/FileBrowser';
+@use './src/app/legacy/components/layout/sidebar/DriveSidebar/DriveSidebar';
+@use './src/app/legacy/components/sections/sections';

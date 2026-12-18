@@ -3,5 +3,7 @@
     "compilerOptions": {
         "lib": ["dom", "dom.iterable", "esnext", "webworker"],
         "types": ["@proton/types", "global-types-monorepo", "webpack-env", "vitest/globals", "node"]
-    }
+    },
+    // The browser test config imports Playwright types, which pull in Electron's global DOM types.
+    "exclude": ["**/node_modules/*", "**/dist/*", "**/.*/", "vitest.browser.config.ts"]
 }
