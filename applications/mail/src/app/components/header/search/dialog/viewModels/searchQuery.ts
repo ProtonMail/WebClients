@@ -1,6 +1,7 @@
 import type { Location } from 'history';
 
-import { getHumanLabelID } from '@proton/mail/helpers/location';
+import { getHumanLabelID, isCategoryLabel } from '@proton/mail/helpers/location';
+import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { changeSearchParams } from '@proton/shared/lib/helpers/url';
 import { HUMAN_TO_LABEL_IDS } from '@proton/shared/lib/mail/constants';
 
@@ -23,6 +24,10 @@ export interface SearchQuery {
     filters: readonly SearchFilter[];
 }
 
+const getCategoryParam = (categoryID: string | undefined): string | undefined => {
+    return categoryID ? getHumanLabelID(categoryID) : undefined;
+};
+
 /** Nothing typed and no filter pill: there is nothing to search for. */
 export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean => {
     return !keyword.trim() && filters.length === 0;
@@ -42,6 +47,7 @@ export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): strin
         unread: hasSearchFilter(filters, 'unread') ? '1' : undefined,
         starred: hasSearchFilter(filters, 'starred') ? '1' : undefined,
         label: findSearchFilter(filters, 'label')?.label.id,
+        searchCategory: getCategoryParam(findSearchFilter(filters, 'category')?.categoryID),
     });
 };
 
@@ -71,6 +77,9 @@ export const getSearchQueryFromUrl = (location: Location, labelSource: SearchLab
     });
     if (label) {
         filters.push({ kind: 'label', label });
+    }
+    if (search.category && isCategoryLabel(search.category)) {
+        filters.push({ kind: 'category', categoryID: search.category as CategoryLabelID });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,

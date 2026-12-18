@@ -1,3 +1,5 @@
+import type { CategoryLabelID } from '@proton/shared/lib/constants';
+
 import type { SearchQuery } from './searchQuery';
 
 export interface SearchFolder {
@@ -17,6 +19,12 @@ export interface SearchLabel {
 /** The user's labels, backed by the labels of the store. */
 export interface SearchLabelSource {
     getLabels(): SearchLabel[];
+}
+
+/** The categories of the inbox tabs, in their order, backed by the category view settings. */
+export interface SearchCategorySource {
+    /** Empty without the category view. A disabled category has no tab: its mail shows in Primary. */
+    getCategories(): CategoryLabelID[];
 }
 
 export type StandardSearchFolder = 'allMail' | 'inbox' | 'sent' | 'drafts' | 'starred' | 'archive';

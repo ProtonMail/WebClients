@@ -37,7 +37,8 @@ const mockExtra: MailThunkExtra['extra'] = {
 const buildMailState = (params: Partial<ElementsStateParams>, deletedSinceLastLoad = 0): MailState =>
     ({
         elements: { ...newElementsState({ params }), deletedSinceLastLoad },
-    }) as MailState;
+        categories: { value: [] },
+    }) as unknown as MailState;
 
 const mockStaleApiResponse = () => {
     mockApiFn.mockResolvedValue({

@@ -7,6 +7,7 @@ import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnno
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
+import { useCategoriesView } from '../../../../categoryView/useCategoriesView';
 import { SearchViewModel } from './SearchViewModel';
 import { getSearchUrl } from './searchQuery';
 import { createStoreSearchFolderSource } from './storeSearchFolderSource';
@@ -32,9 +33,30 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
     const [labels] = useLabels();
     const [mailSettings] = useMailSettings();
     const announce = useAnnounce();
+    const { activeCategoriesTabs } = useCategoriesView();
 
-    const latest = useRef({ history, folders, labels, mailSettings, announce, prepareSearch, onClosed, onCleared });
-    latest.current = { history, folders, labels, mailSettings, announce, prepareSearch, onClosed, onCleared };
+    const latest = useRef({
+        history,
+        folders,
+        labels,
+        mailSettings,
+        activeCategoriesTabs,
+        announce,
+        prepareSearch,
+        onClosed,
+        onCleared,
+    });
+    latest.current = {
+        history,
+        folders,
+        labels,
+        mailSettings,
+        activeCategoriesTabs,
+        announce,
+        prepareSearch,
+        onClosed,
+        onCleared,
+    };
 
     const [viewModel] = useState(() => {
         return new SearchViewModel({
@@ -47,6 +69,13 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
                 getLabels: () => {
                     return (latest.current.labels ?? []).map(({ ID, Name }) => {
                         return { id: ID, name: Name };
+                    });
+                },
+            },
+            categorySource: {
+                getCategories: () => {
+                    return latest.current.activeCategoriesTabs.map(({ id }) => {
+                        return id;
                     });
                 },
             },

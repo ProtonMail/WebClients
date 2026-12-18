@@ -3,6 +3,7 @@ import { createSelector } from '@reduxjs/toolkit';
 import { ES_EXTRA_RESULTS_LIMIT } from '@proton/encrypted-search/constants';
 import type { ESStatus } from '@proton/encrypted-search/models/interfaces';
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
+import { selectDisabledCategoriesIDs } from '@proton/mail/store/labels/selector';
 import type { MailSettingState } from '@proton/mail/store/mailSettings';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
@@ -23,6 +24,7 @@ import {
     matchesLocation,
     sort as sortElements,
 } from '../../helpers/elements';
+import { getCategoryIDsShownIn } from '../../helpers/labels';
 import { expectedPageLength, isPageConsecutive } from '../../helpers/paging';
 import type { Element } from '../../models/element';
 import type { ESBaseMessage, ESMessageContent } from '../../models/encryptedSearch';
@@ -54,6 +56,25 @@ export const selectCategoryIDs = createSelector([selectParams], (params): Catego
     }
     return EMPTY_ARRAY;
 });
+
+/** The categories a search for a category runs in, whatever the folder: those its tab shows. */
+export const selectSearchedCategoryIDs = createSelector(
+    [selectSearch, selectDisabledCategoriesIDs],
+    (search, disabledCategoriesIDs): CategoryLabelID[] => {
+        if (!search.category) {
+            return EMPTY_ARRAY;
+        }
+        return getCategoryIDsShownIn(search.category as CategoryLabelID, disabledCategoriesIDs);
+    }
+);
+
+/** The categories a search runs in: those of the category searched for, else those of the inbox tab. */
+export const selectSearchCategoryIDs = createSelector(
+    [selectSearchedCategoryIDs, selectCategoryIDs],
+    (searchedCategoryIDs, categoryIDs): CategoryLabelID[] => {
+        return searchedCategoryIDs.length ? searchedCategoryIDs : categoryIDs;
+    }
+);
 
 /** Unlike {@link selectLoading}, stays true across ES's intermediate result batches. */
 export const esSearching = (state: MailState) => state.elements.pendingESSearches > 0;

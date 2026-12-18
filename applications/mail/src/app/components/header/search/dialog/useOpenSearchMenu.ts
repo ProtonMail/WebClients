@@ -24,6 +24,6 @@ export const useOpenSearchMenu = (viewModel: PublicOf<SearchViewModel>): OpenSea
     }
     return {
         isOpen: true,
-        itemsMenu: addFilterState.labelMenu ?? addFilterState.menu,
+        itemsMenu: addFilterState.labelMenu ?? addFilterState.categoryMenu ?? addFilterState.menu,
     };
 };

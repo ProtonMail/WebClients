@@ -1,10 +1,12 @@
 import { c } from 'ttag';
 
+import { getLabelFromCategoryId } from '@proton/mail/features/categoriesView/categoriesStringHelpers';
+
 import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import { ViewModel } from '../../../../../viewModel/ViewModel';
 import { MenuViewModel } from './MenuViewModel';
 import type { SearchMenuOwner, SearchMenuParent } from './SearchMenuOwner';
-import type { SearchLabelSource } from './searchDialogSources';
+import type { SearchCategorySource, SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import type { SearchIcon } from './searchIcons';
 
@@ -19,9 +21,10 @@ interface AddFilterState {
     /** The filters, set while + is open. */
     menu: PublicOf<MenuViewModel> | undefined;
     labelMenu: PublicOf<MenuViewModel> | undefined;
+    categoryMenu: PublicOf<MenuViewModel> | undefined;
 }
 
-const NO_FILTER_MENU = { labelMenu: undefined };
+const NO_FILTER_MENU = { labelMenu: undefined, categoryMenu: undefined };
 
 /** What + asks of the search it adds filters to. */
 export interface AddFilterParent extends SearchMenuParent {
@@ -31,6 +34,7 @@ export interface AddFilterParent extends SearchMenuParent {
 /** Where the menus of the filters get their choices from. */
 export interface AddFilterSources {
     labelSource: SearchLabelSource;
+    categorySource: SearchCategorySource;
 }
 
 /**
@@ -79,7 +83,8 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
 
     /** ←: back to the list of filters. Returns false in the list, which has nothing to go back to. */
     back(): boolean {
-        if (!this.state.labelMenu) {
+        const { labelMenu, categoryMenu } = this.state;
+        if (!labelMenu && !categoryMenu) {
             return false;
         }
         this.update(NO_FILTER_MENU);
@@ -88,18 +93,18 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
     }
 
     highlightNext() {
-        const { labelMenu, menu } = this.state;
-        (labelMenu ?? menu)?.highlightNext();
+        const { labelMenu, categoryMenu, menu } = this.state;
+        (labelMenu ?? categoryMenu ?? menu)?.highlightNext();
     }
 
     highlightPrevious() {
-        const { labelMenu, menu } = this.state;
-        (labelMenu ?? menu)?.highlightPrevious();
+        const { labelMenu, categoryMenu, menu } = this.state;
+        (labelMenu ?? categoryMenu ?? menu)?.highlightPrevious();
     }
 
     pickHighlighted() {
-        const { labelMenu, menu } = this.state;
-        (labelMenu ?? menu)?.pickHighlighted();
+        const { labelMenu, categoryMenu, menu } = this.state;
+        (labelMenu ?? categoryMenu ?? menu)?.pickHighlighted();
     }
 
     private pickOption(option: AddFilterOption) {
@@ -124,9 +129,24 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
         this.update({ ...NO_FILTER_MENU, labelMenu });
     }
 
+    private openCategoryMenu() {
+        const categories = this.sources.categorySource.getCategories();
+        const categoryMenu = new MenuViewModel({
+            items: categories.map((categoryID) => {
+                return { id: categoryID, label: getLabelFromCategoryId(categoryID), icon: { categoryID } };
+            }),
+            onPick: (index) => {
+                this.parent.addFilter({ kind: 'category', categoryID: categories[index] });
+            },
+        });
+        this.update({ ...NO_FILTER_MENU, categoryMenu });
+    }
+
     private getOptions(): AddFilterOption[] {
         // Label has nothing to offer without labels
         const hasLabels = this.sources.labelSource.getLabels().length > 0;
+        // Without the category view, mail has no categories to search in
+        const hasCategories = this.sources.categorySource.getCategories().length > 0;
         return [
             {
                 id: 'hasAttachments',
@@ -142,6 +162,18 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
                           icon: 'tag',
                           openMenu: () => {
                               this.openLabelMenu();
+                          },
+                      } satisfies AddFilterOption,
+                  ]
+                : []),
+            ...(hasCategories
+                ? [
+                      {
+                          id: 'category',
+                          label: c('Search filter').t`Category`,
+                          icon: 'drawerDividers',
+                          openMenu: () => {
+                              this.openCategoryMenu();
                           },
                       } satisfies AddFilterOption,
                   ]

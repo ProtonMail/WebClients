@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { messageByID } from '@proton/mail-message/store/messages/messagesSelectors';
-import { LEGACY_FORUM_CATEGORY_ID } from '@proton/mail/helpers/location';
 // eslint-disable-next-line proton/restricted-imports
 import { useConversationCounts, useGetConversationCounts } from '@proton/mail/store/counts/conversationCountsSlice';
 // eslint-disable-next-line proton/restricted-imports
@@ -28,7 +27,7 @@ import { useCategoriesView } from '../../components/categoryView/useCategoriesVi
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
 import { withoutUnknownLabel } from '../../helpers/elementSearch';
 import { isSearch } from '../../helpers/elements';
-import { getCustomViewFromRoute, isValidCustomViewLabel } from '../../helpers/labels';
+import { getCategoryIDsShownIn, getCustomViewFromRoute, isValidCustomViewLabel } from '../../helpers/labels';
 import { isConversationMode } from '../../helpers/mailSettings';
 import {
     categoryIDFromUrl,
@@ -263,21 +262,15 @@ export const useElements: UseElements = ({
             return;
         }
 
-        // Update the category IDs and push the disabled categories if the default category is selected.
         // Browsing the inbox defaults to the Primary tab; a search without a tab in the URL runs in the whole inbox.
-        const categoryIDs: CategoryLabelID[] = [];
-        const category = categoryIDFromUrl(location) ?? (isSearching ? undefined : MAILBOX_LABEL_IDS.CATEGORY_DEFAULT);
-        if (isCategoryViewEnabled && labelID === MAILBOX_LABEL_IDS.INBOX && category) {
-            categoryIDs.push(category);
-
-            if (category === MAILBOX_LABEL_IDS.CATEGORY_DEFAULT) {
-                // `23` refers to the forum category ID that we decided to remove
-                // This line needs to be removed once the API team has run the migration
-                // to erase the forum category from already categorised messages and conversations
-                const forumLabelID = LEGACY_FORUM_CATEGORY_ID as CategoryLabelID;
-                categoryIDs.push(...disabledCategoriesIDs, forumLabelID);
-            }
-        }
+        // A category searched for replaces the tab: it is not a tab of the list (see `selectSearchedCategoryIDs`).
+        const category = search.category
+            ? undefined
+            : (categoryIDFromUrl(location) ?? (isSearching ? undefined : MAILBOX_LABEL_IDS.CATEGORY_DEFAULT));
+        const categoryIDs: CategoryLabelID[] =
+            isCategoryViewEnabled && labelID === MAILBOX_LABEL_IDS.INBOX && category
+                ? getCategoryIDsShownIn(category, disabledCategoriesIDs)
+                : [];
 
         esEnabledRef.current = esEnabled;
         dbExistsRef.current = dbExists;

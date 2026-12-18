@@ -1,3 +1,5 @@
+import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
+
 import type { SearchFilter } from './searchFilters';
 import { getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
 
@@ -23,6 +25,12 @@ describe('pill text', () => {
 
         expect(getSearchFilterText(filter)).toEqual({ prefix: 'Label:', value: 'Board meetings' });
         expect(getSearchFilterLabel(filter)).toBe('Label: Board meetings');
+    });
+
+    it('shows a category with its prefix', () => {
+        expect(getSearchFilterLabel({ kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_PROMOTIONS })).toBe(
+            'Category: Promotions'
+        );
     });
 
     it('shows Has attachment without a prefix', () => {

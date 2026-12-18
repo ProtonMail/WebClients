@@ -20,7 +20,7 @@ import unique from '@proton/utils/unique';
 import { isElementMessage } from '../../helpers/elements';
 import type { Element } from '../../models/element';
 import type { MailState, MailThunkExtra } from '../store';
-import { selectCurrentContextIdentifier } from './elementsSelectors';
+import { selectCurrentContextIdentifier, selectSearchedCategoryIDs } from './elementsSelectors';
 import { refreshTaskRunningTimeout } from './elementsTaskRunning';
 import type {
     ESResults,
@@ -123,6 +123,7 @@ export const load = createAsyncThunk<
                 page,
                 pageSize,
                 params,
+                searchedCategoryIDs: selectSearchedCategoryIDs(state),
                 abortController,
                 pageFetchCount,
             },

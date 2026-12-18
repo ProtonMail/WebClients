@@ -11,7 +11,8 @@ export const isSearch = (searchParams: SearchParameters) =>
     !!searchParams.attachments ||
     !!searchParams.unread ||
     !!searchParams.starred ||
-    !!searchParams.label;
+    !!searchParams.label ||
+    !!searchParams.category;
 
 /**
  * Every criterion a search is made of. The `satisfies` makes adding a field to `SearchParameters`
@@ -29,6 +30,7 @@ const SEARCH_KEYS = Object.keys({
     unread: true,
     starred: true,
     label: true,
+    category: true,
 } satisfies Record<keyof SearchParameters, true>) as (keyof SearchParameters)[];
 
 /** Compares the criteria themselves, not the object identity: two separately parsed URLs match. */

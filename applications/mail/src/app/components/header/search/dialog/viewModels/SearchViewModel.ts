@@ -8,7 +8,13 @@ import { FolderPillViewModel } from './FolderPillViewModel';
 import { PillViewModel } from './PillViewModel';
 import type { SearchMenuOwner } from './SearchMenuOwner';
 import { getSearchBoxLabel } from './searchBoxLabel';
-import type { SearchAnnouncer, SearchFolderSource, SearchLabelSource, SearchNavigation } from './searchDialogSources';
+import type {
+    SearchAnnouncer,
+    SearchCategorySource,
+    SearchFolderSource,
+    SearchLabelSource,
+    SearchNavigation,
+} from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import { getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
 import { getSearchFilterIcon } from './searchIcons';
@@ -41,6 +47,7 @@ interface Dependencies {
     loading: boolean;
     folderSource: SearchFolderSource;
     labelSource: SearchLabelSource;
+    categorySource: SearchCategorySource;
     navigation: SearchNavigation;
     announcer: SearchAnnouncer;
     /** Runs before search opens, to get content search ready. */
@@ -59,6 +66,8 @@ export class SearchViewModel extends ViewModel<SearchState> {
     private readonly folderSource: SearchFolderSource;
 
     private readonly labelSource: SearchLabelSource;
+
+    private readonly categorySource: SearchCategorySource;
 
     private readonly navigation: SearchNavigation;
 
@@ -83,6 +92,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         loading,
         folderSource,
         labelSource,
+        categorySource,
         navigation,
         announcer,
         prepareSearch,
@@ -125,6 +135,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.pillParent = pillParent;
         this.folderSource = folderSource;
         this.labelSource = labelSource;
+        this.categorySource = categorySource;
         this.navigation = navigation;
         this.announcer = announcer;
         this.prepareSearch = prepareSearch;
@@ -170,7 +181,10 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.prepareSearch();
         this.update({
             isOpen: true,
-            addFilter: new AddFilterViewModel(this.pillParent, { labelSource: this.labelSource }),
+            addFilter: new AddFilterViewModel(this.pillParent, {
+                labelSource: this.labelSource,
+                categorySource: this.categorySource,
+            }),
         });
         return true;
     }

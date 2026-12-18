@@ -118,6 +118,8 @@ const CLEARED_LIST_QUERY = {
     page: undefined,
     // Left behind, a read of "the Inbox" silently covers only the category tab the user happens to be on.
     category: undefined,
+    // The search's `category` criterion, under another name in the URL than the inbox tab's
+    searchCategory: undefined,
 } satisfies Record<keyof SearchParameters, undefined> & Record<string, undefined>;
 
 export type ListQuery = Partial<Record<keyof typeof CLEARED_LIST_QUERY, string | undefined>>;
