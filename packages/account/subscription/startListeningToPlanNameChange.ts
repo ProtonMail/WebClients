@@ -5,7 +5,10 @@ import type { OrganizationState } from '../organization';
 import { selectOrganization } from '../organization';
 
 /**
- * Listen to subscription changes and update unleash feature flags after change.
+ * Refetches the Unleash flags when organization.PlanName changes, so plan-targeted flags apply at once instead of
+ * after the 10-minute refresh. It reads PlanName on purpose: Slim-API targets flags on organizationPlan, which is
+ * organization.PlanName (OrganizationContextCustomizer), so a refetch on any other change returns the same flags.
+ * Revisit when the backend can target every subscription of the organization (P2-2877).
  */
 export const startListeningToPlanNameChange = (startListening: SharedStartListening<OrganizationState>) => {
     startListening({

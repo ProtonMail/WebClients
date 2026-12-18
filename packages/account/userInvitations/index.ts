@@ -11,6 +11,7 @@ import { updateCollectionAsyncV6 } from '@proton/shared/lib/eventManager/updateC
 import { type UpdateCollectionV6, updateCollectionV6 } from '@proton/shared/lib/eventManager/updateCollectionV6';
 import updateCollection from '@proton/shared/lib/helpers/updateCollection';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
+import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type {
     PendingInvitation,
     PendingInvitation as PendingUserInvitation,
@@ -83,16 +84,22 @@ export const userInvitationsReducer = { [name]: slice.reducer };
 const userInvitationsActions = slice.actions;
 export const userInvitationsThunk = modelThunk.thunk;
 
+const invitationValidationOrganizationFields = [
+    'PlanFlags',
+    'MaxSpace',
+    'MaxAddresses',
+    'MaxMembers',
+    'State',
+] as const satisfies readonly (keyof Organization)[];
+
 export const userInvitationsListener = (startListening: SharedStartListening<UserInvitationsState>) => {
     startListening({
         predicate: (action, currentState, previousState) => {
-            // Force refresh the invitations when the organization changes since this could cause errors in the invitations
             const previousOrganization = selectOrganization(previousState).value;
             const currentOrganization = selectOrganization(currentState).value;
-            if ((['PlanName'] as const).some((key) => currentOrganization?.[key] !== previousOrganization?.[key])) {
-                return true;
-            }
-            return false;
+            return invitationValidationOrganizationFields.some(
+                (key) => currentOrganization?.[key] !== previousOrganization?.[key]
+            );
         },
         effect: (action, listenerApi) => {
             listenerApi.dispatch(userInvitationsThunk({ cache: CacheType.None })).catch(noop);
