@@ -6,7 +6,6 @@ import Info from '@proton/components/components/link/Info';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useFlag } from '@proton/unleash/useFlag';
-import clsx from '@proton/utils/clsx';
 
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
 import EncryptedSearchStatus from '../header/search/AdvancedSearchFields/EncryptedSearchStatus';
@@ -40,7 +39,7 @@ const ContentSearchQuickSettings = () => {
                 ellipsisOnText={false}
             />
             {isEncryptedSearchStatusShown(esStatus) && (
-                <div className={clsx(isNgc && 'px-4')}>
+                <div>
                     <EncryptedSearchStatus esIndexingProgressState={esIndexingProgressState} />
                 </div>
             )}
