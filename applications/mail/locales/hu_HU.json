@@ -1703,6 +1703,18 @@
       ],
       "Zoom out": [
         "Távolítás"
+      ],
+      "Add filter": [
+        "Szűrő hozzáadása"
+      ],
+      "More options": [
+        "További lehetőségek"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
+      ],
+      "Upload": [
+        "Feltöltés"
       ]
     },
     "action": {
@@ -5063,6 +5075,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A keresés túl sok találatot eredményezett. Korlátozza a keresést majd próbálja meg újra."
+      ],
+      "Unknown location": [
+        "Ismeretlen hely"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nem dekódolható név"
       ]
     },
     "error": {
@@ -8814,6 +8832,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Már csak néhány kattintás választja el a rendetlenség-mentes postaládától"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } kijelölve",
+        "${ selectedCount } kijelölve"
+      ],
+      "This folder is empty": [
+        "Ez a mappa üres"
+      ],
+      "Uploaded": [
+        "Feltöltve"
+      ],
+      "You cannot undo this action.": [
+        "Ez a művelet nem vonható vissza."
       ]
     },
     "info": {
@@ -9980,6 +10011,21 @@
       ],
       "ZIP code": [
         "Irányítószám"
+      ],
+      "Modified": [
+        "Módosítva"
+      ],
+      "My files": [
+        "Saját fájlok"
+      ],
+      "Search": [
+        "Keresés"
+      ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
+      "Size": [
+        "Méret"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15512,6 +15558,24 @@
       ],
       "Your shorter address is now ready": [
         "A rövidebb címe elkészült"
+      ],
+      "Computers": [
+        "Számítógépek"
+      ],
+      "Devices": [
+        "Eszköz"
+      ],
+      "My files": [
+        "Saját fájlok"
+      ],
+      "Photos": [
+        "Fényképek"
+      ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
+      "Sort files/folders": [
+        "Fájlok és mappák rendezése"
       ]
     },
     "Title header for keys table": {

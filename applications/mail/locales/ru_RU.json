@@ -1715,6 +1715,15 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Add filter": [
+        "Добавить фильтр"
+      ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
+      "Upload": [
+        "Загрузить"
       ]
     },
     "action": {
@@ -5302,6 +5311,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Ваш поиск дал слишком много результатов. Пожалуйста, ограничьте поиск и повторите попытку."
+      ],
+      "No file to upload": [
+        "Нет файлов для загрузки"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Неизвестная стратегия разрешения конфликтов: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Неизвестное местоположение"
+      ],
+      "Upload failed": [
+        "Не удалось загрузить"
+      ],
+      "We were not able to load some items": [
+        "Нам не удалось загрузить некоторые элементы"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерасшифровываемое устройство"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Нерасшифруемое имя"
       ]
     },
     "error": {
@@ -9311,6 +9341,21 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Вы всего в нескольких нажатиях от почтового ящика, свободного от хлама"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран"
+      ],
+      "This folder is empty": [
+        "Эта папка пуста"
+      ],
+      "Uploaded": [
+        "Загружено"
+      ],
+      "You cannot undo this action.": [
+        "Это действие нельзя отменить."
       ]
     },
     "info": {
@@ -10552,6 +10597,27 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "Folders": [
+        "Папки"
+      ],
+      "Item #${ position }": [
+        "Элемент №${ position }"
+      ],
+      "Modified": [
+        "Изменено"
+      ],
+      "My files": [
+        "Мои файлы"
+      ],
+      "Search": [
+        "Поиск"
+      ],
+      "Shared with me": [
+        "В общем доступе со мной"
+      ],
+      "Size": [
+        "Размер"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -16737,6 +16803,24 @@
       ],
       "Your shorter address is now ready": [
         "Ваш укороченный адрес готов"
+      ],
+      "Computers": [
+        "Компьютеры"
+      ],
+      "Devices": [
+        "Устройств"
+      ],
+      "My files": [
+        "Мои файлы"
+      ],
+      "Photos": [
+        "Фото"
+      ],
+      "Shared with me": [
+        "Поделись со мной"
+      ],
+      "Sort files/folders": [
+        "Сортировка файлов/папок"
       ]
     },
     "Title header for keys table": {

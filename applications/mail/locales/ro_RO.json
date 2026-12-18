@@ -1844,6 +1844,47 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Add ${ count } file": [
+        "Adăugare ${ count } fișier",
+        "Adăugare ${ count } fișiere",
+        "Adăugare ${ count } de fișiere"
+      ],
+      "Add filter": [
+        "Adăugare filtru"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Atașare din ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Golire toate"
+      ],
+      "Forward": [
+        "Transferare"
+      ],
+      "Hide selected files": [
+        "Ascundere fișiere selectate"
+      ],
+      "Keep uploading": [
+        "Continuare încărcare"
+      ],
+      "More options": [
+        "Mai multe opțiuni"
+      ],
+      "Open ${ row.name }": [
+        "Deschidere ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Eliminare ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sortare după ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Oprire încărcare"
+      ],
+      "Upload": [
+        "Încărcare"
       ]
     },
     "action": {
@@ -4523,6 +4564,21 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ați creat deja 10 aliasuri. Obțineți aliasuri nelimitate și 500 GiB de spațiu de stocare cu ${ BRAND_NAME } Unlimited."
+      ],
+      "request access from your admin": [
+        "solicitați accesul de la administrator"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pentru a continua să folosiți asistentul de scriere ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pentru a continua să folosiți asistentul de scriere ${ LUMO_SHORT_APP_NAME }, adăugați-l la abonament."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pentru a folosi asistentul de scriere ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pentru a folosi asistentul de scriere ${ LUMO_SHORT_APP_NAME }, adăugați-l la abonament."
       ]
     },
     "description": {
@@ -5805,6 +5861,57 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Căutarea a găsit prea multe rezultate. Vă rugăm să limitați căutarea și să reîncercați."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } este gol și nu a fost încărcat."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } a fost încărcat, dar nu a putut fi adăugat în listă."
+      ],
+      "Couldn't load this folder.": [
+        "Acest folder nu s-a putut încărca."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Nu s-a putut citi acest fișier de pe dispozitiv. Este posibil să fi fost mutat sau șters, ori navigatorul web a pierdut accesul la el. Trageți-l din nou în zonă sau încărcați-l folosind butonul de încărcare."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Nu s-a putut salva „${ shownFileName }” în ${ DRIVE_APP_NAME }."
+      ],
+      "Failed to add the files. Try again.": [
+        "Adăugarea fișierelor a eșuat. Reîncercați."
+      ],
+      "Failed to load files": [
+        "Încărcarea fișierelor a eșuat"
+      ],
+      "Failed to upload ${ name }": [
+        "Încărcarea lui ${ name } a eșuat."
+      ],
+      "Failed to upload files": [
+        "Nu s-a reușit încărcarea fișierelor."
+      ],
+      "No file to upload": [
+        "Niciun fișier de încărcat"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Conflict necunoscut strategie: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Loc necunoscut"
+      ],
+      "Upload failed": [
+        "Încărcare eșuată."
+      ],
+      "We were not able to load some items": [
+        "Nu s-au putut încărca unele articole."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "„${ shownFileName }” nu poate fi salvat în ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispozitiv nedecriptabil"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nume nedecriptabil."
       ]
     },
     "error": {
@@ -10312,12 +10419,12 @@
         "Asistentul personal privat de scriere"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
@@ -10339,6 +10446,62 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Sunteți la doar câteva clicuri distanță de un cont cu mesaje ordonate."
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } articol",
+        "${ itemCount } articole",
+        "${ itemCount } de articole"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selectat",
+        "${ selectedCount } selectate",
+        "${ selectedCount } selectate"
+      ],
+      "Checking if you can upload into this folder": [
+        "Se verifică dacă puteți încărca în acest folder."
+      ],
+      "Files still uploading will be cancelled.": [
+        "Fișierele care sunt încă în curs de încărcare vor fi anulate."
+      ],
+      "Not supported": [
+        "Nu este suportat"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Deschide un folder din acest dispozitiv pentru a încărca în el."
+      ],
+      "Open a folder to upload into it": [
+        "Deschideți un folder pentru a încărca în el."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Protejați-vă e-mailurile împotriva viitoarelor calculatoare cuantice activând criptarea post-cuantică."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selectare maxim ${ maxItems } fișier",
+        "Selectare maxim ${ maxItems } fișiere",
+        "Selectare maxim ${ maxItems } de fișiere"
+      ],
+      "This folder is empty": [
+        "Acest folder este gol."
+      ],
+      "Up to ${ maxItems }": [
+        "Până la ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maxim ${ maxItems } fișier",
+        "Maxim ${ maxItems } fișiere",
+        "Maxim ${ maxItems } de fișiere"
+      ],
+      "Uploaded": [
+        "Încărcat"
+      ],
+      "Uploading ${ progress }%": [
+        "Se încarcă ${ progress } %"
+      ],
+      "You can't upload into this folder": [
+        "Nu puteți încărca în acest folder."
+      ],
+      "You cannot undo this action.": [
+        "Nu puteți anula această acțiune."
       ]
     },
     "info": {
@@ -11749,6 +11912,33 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Breadcrumb": [
+        "Navigare ierarhică"
+      ],
+      "Folder ${ row.name }": [
+        "Folder ${ row.name }"
+      ],
+      "Folders": [
+        "Foldere"
+      ],
+      "Item #${ position }": [
+        "Articol #${ position }"
+      ],
+      "Modified": [
+        "Modificat"
+      ],
+      "My files": [
+        "Fișierele mele"
+      ],
+      "Search": [
+        "Căutare"
+      ],
+      "Shared with me": [
+        "Partajate cu mine"
+      ],
+      "Size": [
+        "Mărime"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12190,7 +12380,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"
@@ -18306,6 +18496,39 @@
       ],
       "Your subdomain is ready": [
         "Subdomeniul este pregătit"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adăugare fișiere din ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Calculatoare"
+      ],
+      "Devices": [
+        "Dispozitive"
+      ],
+      "Encryption built for tomorrow": [
+        "Criptare creată pentru viitor"
+      ],
+      "My files": [
+        "Fișierele mele"
+      ],
+      "Photos": [
+        "Fotografii"
+      ],
+      "Shared with me": [
+        "Partajate cu mine"
+      ],
+      "Sort files/folders": [
+        "Sortare fișiere/foldere"
+      ],
+      "Stop uploading?": [
+        "Opriți încărcarea?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Acest fișier are o semnătură lipsă sau nevalidă."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Acest folder are o semnătură lipsă sau nevalidă."
       ]
     },
     "Title header for keys table": {
@@ -19113,6 +19336,16 @@
       ],
       "Passcode:": [
         "Cod de acces:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Eliminare ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Deschidere ${ CALENDAR_APP_NAME }"
       ]
     }
   }

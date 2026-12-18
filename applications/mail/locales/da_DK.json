@@ -1817,6 +1817,18 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Add filter": [
+        "Tilføj filter"
+      ],
+      "More options": [
+        "Flere muligheder"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Upload": [
+        "Upload"
       ]
     },
     "action": {
@@ -5670,6 +5682,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Din søgning gav for mange resultater. Begræns din søgning, og forsøg igen."
+      ],
+      "No file to upload": [
+        "Ingen fil at uploade"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukendt konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ukendt placering"
+      ],
+      "Upload failed": [
+        "Upload mislykkedes"
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke indlæse nogle elementer"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Enhed, der ikke kan dekrypteres"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Navn, der ikke kan dekrypteres"
       ]
     },
     "error": {
@@ -9991,6 +10024,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du er få klik fra en ryddelig indbakke."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgte"
+      ],
+      "This folder is empty": [
+        "Denne mappe er tom"
+      ],
+      "Uploaded": [
+        "Uploadet"
+      ],
+      "You cannot undo this action.": [
+        "Du kan ikke fortryde denne handling."
       ]
     },
     "info": {
@@ -11387,6 +11433,27 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Folders": [
+        "Mapper"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Ændret"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Search": [
+        "Søg"
+      ],
+      "Shared with me": [
+        "Delt med mig"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17686,6 +17753,24 @@
       ],
       "Your shorter address is now ready": [
         "Din kortere adresse er nu klar"
+      ],
+      "Computers": [
+        "Computere"
+      ],
+      "Devices": [
+        "Enheder"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Shared with me": [
+        "Delt med mig"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Title header for keys table": {

@@ -1838,6 +1838,43 @@
       ],
       "Zoom out": [
         "Zoom uit"
+      ],
+      "Add ${ count } file": [
+        "${ count } bestand toevoegen",
+        "${ count } bestanden toevoegen"
+      ],
+      "Add filter": [
+        "Filter toevoegen"
+      ],
+      "Clear all": [
+        "Alles wissen"
+      ],
+      "Forward": [
+        "Doorsturen"
+      ],
+      "Hide selected files": [
+        "Geselecteerde bestanden verbergen"
+      ],
+      "Keep uploading": [
+        "Doorgaan met uploaden"
+      ],
+      "More options": [
+        "Meer opties"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } openen"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } verwijderen"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sorteren op ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Uploaden stoppen"
+      ],
+      "Upload": [
+        "Uploaden"
       ]
     },
     "action": {
@@ -5753,6 +5790,51 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Uw zoekopdracht leverde te veel resultaten op. Verfijn uw zoekopdracht en probeer het opnieuw."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } is leeg en is niet geüpload"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } is geüpload, maar kon niet aan de lijst worden toegevoegd"
+      ],
+      "Couldn't load this folder.": [
+        "Deze map kan niet worden geladen."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kan dit bestand niet lezen vanaf uw apparaat. Het is mogelijk verplaatst of verwijderd, of de browser heeft de toegang verloren. Sleep het opnieuw naar hier of upload het met de knop Uploaden."
+      ],
+      "Failed to add the files. Try again.": [
+        "Bestanden toevoegen is mislukt. Probeer het opnieuw."
+      ],
+      "Failed to load files": [
+        "Bestanden laden is mislukt"
+      ],
+      "Failed to upload ${ name }": [
+        "Uploaden van ${ name } is mislukt"
+      ],
+      "Failed to upload files": [
+        "Bestanden uploaden is mislukt"
+      ],
+      "No file to upload": [
+        "Geen bestand om te op te laden"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Onbekende conflictstrategie: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Onbekende locatie"
+      ],
+      "Upload failed": [
+        "Opladen mislukt"
+      ],
+      "We were not able to load some items": [
+        "Enkele items konden niet geladen worden."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Onversleutelbaar apparaat"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Onversleutelbare naam"
       ]
     },
     "error": {
@@ -10155,6 +10237,55 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "U bent slechts een paar klikken verwijderd van een overzichtelijke inbox"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } geselecteerd",
+        "${ selectedCount } geselecteerd"
+      ],
+      "Checking if you can upload into this folder": [
+        "Controleren of u in deze map kunt uploaden"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Bestanden die nog worden geüpload, worden geannuleerd."
+      ],
+      "Not supported": [
+        "Niet ondersteund"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Open een map op dit apparaat om erin te uploaden"
+      ],
+      "Open a folder to upload into it": [
+        "Open een map om erin te uploaden"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecteer maximaal ${ maxItems } bestand",
+        "Selecteer maximaal ${ maxItems } bestanden"
+      ],
+      "This folder is empty": [
+        "Deze map is leeg"
+      ],
+      "Up to ${ maxItems }": [
+        "Maximaal ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maximaal ${ maxItems } bestand",
+        "Maximaal ${ maxItems } bestanden"
+      ],
+      "Uploaded": [
+        "Geüpload"
+      ],
+      "Uploading ${ progress }%": [
+        "Uploaden ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "U kunt niet uploaden naar deze map"
+      ],
+      "You cannot undo this action.": [
+        "U kunt deze actie niet ongedaan maken."
       ]
     },
     "info": {
@@ -11557,6 +11688,33 @@
       ],
       "ZIP code": [
         "Postcode"
+      ],
+      "Breadcrumb": [
+        "Kruimelpad"
+      ],
+      "Folder ${ row.name }": [
+        "Map ${ row.name }"
+      ],
+      "Folders": [
+        "Mappen"
+      ],
+      "Item #${ position }": [
+        "Apparaat #${ position }"
+      ],
+      "Modified": [
+        "Gewijzigd"
+      ],
+      "My files": [
+        "Mijn bestanden"
+      ],
+      "Search": [
+        "Zoeken"
+      ],
+      "Shared with me": [
+        "Gedeeld met mij"
+      ],
+      "Size": [
+        "Grootte"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17960,6 +18118,36 @@
       ],
       "Your subdomain is ready": [
         "Uw subdomein is klaar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Bestanden toevoegen uit ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Computers"
+      ],
+      "Devices": [
+        "Apparaten"
+      ],
+      "My files": [
+        "Mijn bestanden"
+      ],
+      "Photos": [
+        "Foto's"
+      ],
+      "Shared with me": [
+        "Gedeeld met mij"
+      ],
+      "Sort files/folders": [
+        "Sorteer bestanden/mappen"
+      ],
+      "Stop uploading?": [
+        "Uploaden stoppen?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Dit bestand heeft een ontbrekende of ongeldige handtekening"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Deze map heeft een ontbrekende of ongeldige handtekening"
       ]
     },
     "Title header for keys table": {

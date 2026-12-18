@@ -1838,6 +1838,43 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Add ${ count } file": [
+        "Aggiungi ${ count } file",
+        "Aggiungi ${ count } file"
+      ],
+      "Add filter": [
+        "Aggiungi filtro"
+      ],
+      "Clear all": [
+        "Cancella tutto"
+      ],
+      "Forward": [
+        "Inoltra"
+      ],
+      "Hide selected files": [
+        "Nascondi i file selezionati."
+      ],
+      "Keep uploading": [
+        "Continua a caricare"
+      ],
+      "More options": [
+        "Più opzioni"
+      ],
+      "Open ${ row.name }": [
+        "Apri ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Rimuovi ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordina per ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Interrompi il caricamento."
+      ],
+      "Upload": [
+        "Carica"
       ]
     },
     "action": {
@@ -4485,6 +4522,21 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Hai già creato 10 alias. Ottieni alias illimitati e 500 GB di spazio di archiviazione con ${ BRAND_NAME } Unlimited."
+      ],
+      "request access from your admin": [
+        "richiedi l'accesso al tuo amministratore"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per continuare a utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per continuare a utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, aggiungilo al tuo abbonamento."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, aggiungilo al tuo abbonamento."
       ]
     },
     "description": {
@@ -5753,6 +5805,57 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "La tua ricerca ha restituito troppi risultati. Limita la ricerca e riprova."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } è vuoto e non è stato caricato."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } è stato caricato, ma non è stato possibile aggiungerlo all'elenco."
+      ],
+      "Couldn't load this folder.": [
+        "Impossibile caricare questa cartella."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Impossibile leggere questo file dal tuo dispositivo. Potrebbe essere stato spostato o eliminato, oppure il browser potrebbe aver perso l'accesso a esso. Trascinalo di nuovo o caricalo utilizzando sul pulsante Carica."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Impossibile salvare “${ shownFileName }” in ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Impossibile aggiungere i file. Riprova."
+      ],
+      "Failed to load files": [
+        "Caricamento dei file non riuscito"
+      ],
+      "Failed to upload ${ name }": [
+        "Impossibile caricare ${ name }"
+      ],
+      "Failed to upload files": [
+        "Caricamento dei file non riuscito"
+      ],
+      "No file to upload": [
+        "Nessun file da caricare"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Strategia di conflitto sconosciuta: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Posizione sconosciuta"
+      ],
+      "Upload failed": [
+        "Caricamento non riuscito"
+      ],
+      "We were not able to load some items": [
+        "Impossibile caricare alcuni elementi."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Impossibile salvare “${ shownFileName }” in ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indecifrabile"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nome indecifrabile"
       ]
     },
     "error": {
@@ -10155,6 +10258,58 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Sei a pochi clic da una posta in arrivo organizzata"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementi"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selezionato",
+        "${ selectedCount } selezionati"
+      ],
+      "Checking if you can upload into this folder": [
+        "Verifica se puoi caricare file in questa cartella."
+      ],
+      "Files still uploading will be cancelled.": [
+        "I file ancora in fase di caricamento verranno annullati."
+      ],
+      "Not supported": [
+        "Non supportato"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Apri una cartella di questo dispositivo per caricarvi i file."
+      ],
+      "Open a folder to upload into it": [
+        "Apri una cartella per caricarvi i file."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Proteggi le tue email dai futuri computer quantistici attivando la crittografia post-quantistica."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleziona fino a ${ maxItems } file",
+        "Seleziona fino a ${ maxItems } file"
+      ],
+      "This folder is empty": [
+        "Questa cartella è vuota"
+      ],
+      "Up to ${ maxItems }": [
+        "Fino a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fino a ${ maxItems } file",
+        "Fino a ${ maxItems } file"
+      ],
+      "Uploaded": [
+        "Caricato"
+      ],
+      "Uploading ${ progress }%": [
+        "Caricamento in corso:${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Non puoi caricare file in questa cartella."
+      ],
+      "You cannot undo this action.": [
+        "Non puoi annullare questa azione."
       ]
     },
     "info": {
@@ -11557,6 +11712,33 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Breadcrumb": [
+        "Nome del prodotto"
+      ],
+      "Folder ${ row.name }": [
+        "Cartella ${ row.name }"
+      ],
+      "Folders": [
+        "Cartelle"
+      ],
+      "Item #${ position }": [
+        "Elemento n. ${ position }"
+      ],
+      "Modified": [
+        "Modificato"
+      ],
+      "My files": [
+        "I miei file"
+      ],
+      "Search": [
+        "Cerca"
+      ],
+      "Shared with me": [
+        "Condivisi con me"
+      ],
+      "Size": [
+        "Dimensione"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17960,6 +18142,39 @@
       ],
       "Your subdomain is ready": [
         "Il tuo sottodominio è pronto"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Aggiungi file da ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Computer"
+      ],
+      "Devices": [
+        "Dispositivi"
+      ],
+      "Encryption built for tomorrow": [
+        "Crittografia pensata per il domani"
+      ],
+      "My files": [
+        "I miei file"
+      ],
+      "Photos": [
+        "Foto"
+      ],
+      "Shared with me": [
+        "Condiviso con me"
+      ],
+      "Sort files/folders": [
+        "Ordina file/cartelle"
+      ],
+      "Stop uploading?": [
+        "Interrompere il caricamento?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Questo file ha una firma mancante o non valida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Questa cartella ha una firma mancante o non valida"
       ]
     },
     "Title header for keys table": {

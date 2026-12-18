@@ -1699,6 +1699,15 @@
       ],
       "Zoom out": [
         "დაპატარავება"
+      ],
+      "Add filter": [
+        "ფილტრის დამატება"
+      ],
+      "More options": [
+        "მეტი პარამეტრი"
+      ],
+      "Upload": [
+        "ატვირთვა"
       ]
     },
     "action": {
@@ -5184,6 +5193,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "თქვენმა ძებნამ მეტისმეტად ბევრი შედეგი მოიტანა. დაადეთ უფრო მეტი ლიმიტი და თავიდან სცადეთ."
+      ],
+      "No file to upload": [
+        "ასატვირთი ფაილის გარეშე"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "უცნობი კონფლიქტის სტრატეგია: ${ strategy }"
+      ],
+      "Unknown location": [
+        "უცნობი მდებარეობა"
+      ],
+      "Upload failed": [
+        "ატვირთვა ჩავარდა"
+      ],
+      "We were not able to load some items": [
+        "ჩვენ ვერ ჩავტვირთეთ ზოგიერთი ელემენტი"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ არაგაშიფვრადი მოწყობილობა"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ არგაშიფვრადი სახელი"
       ]
     },
     "error": {
@@ -8880,6 +8910,19 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "გაჭედვისგან თავისუფალი საფოსტო ყუთისგან რამდენიმე წკაპი გაშორებთ"
+      ],
+      "${ selectedCount } selected": [
+        "მონიშნულია ${ selectedCount }",
+        "მონიშნულია ${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "ეს საქაღალდე ცარიელია"
+      ],
+      "Uploaded": [
+        "ატვირთულია"
+      ],
+      "You cannot undo this action.": [
+        "თქვენ არ შეგიძლიათ ამ ქმედების დაბრუნება."
       ]
     },
     "info": {
@@ -10111,6 +10154,24 @@
       ],
       "ZIP code": [
         "საფოსტო კოდი"
+      ],
+      "Item #${ position }": [
+        "ელემენტი #${ position }"
+      ],
+      "Modified": [
+        "შეცვლილია"
+      ],
+      "My files": [
+        "ჩემი ფაილები"
+      ],
+      "Search": [
+        "ძებნა"
+      ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
+      "Size": [
+        "ზომა"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15963,6 +16024,24 @@
       ],
       "Your shorter address is now ready": [
         "თქვენი მოკლე მისამართი ახლა მზადაა"
+      ],
+      "Computers": [
+        "კომპიუტერები"
+      ],
+      "Devices": [
+        "მოწყობილობები"
+      ],
+      "My files": [
+        "ჩემი ფაილები"
+      ],
+      "Photos": [
+        "ფოტოები"
+      ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
+      "Sort files/folders": [
+        "ფაილების/საქაღალდეების დალაგება"
       ]
     },
     "Title header for keys table": {

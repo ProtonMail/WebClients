@@ -1838,6 +1838,55 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Add ${ count } file": [
+        "Afegeix ${ count } fitxer",
+        "Afegeix ${ count } fitxers"
+      ],
+      "Add filter": [
+        "Afegeix un filtre"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Adjuntar des de ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Neteja-ho tot"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Cerca actual: ${ parts }. Canvia la cerca"
+      ],
+      "Forward": [
+        "Reenvia"
+      ],
+      "Hide selected files": [
+        "Amaga els fitxers seleccionats"
+      ],
+      "Keep uploading": [
+        "Continua carregant"
+      ],
+      "More options": [
+        "Més opcions"
+      ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Esborra ${ file.name }"
+      ],
+      "Search messages": [
+        "Cerca missatges"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "S'està cercant a ${ folderName }. Canvia de carpeta"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordena per ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Atura la càrrega"
+      ],
+      "Upload": [
+        "Carrega"
       ]
     },
     "action": {
@@ -4485,6 +4534,21 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ja heu creat 10 àlies. Obteniu àlies il·limitats i 500 GB d'emmagatzematge amb ${ BRAND_NAME } Unlimited."
+      ],
+      "request access from your admin": [
+        "sol·liciteu l'accés al vostre administrador/a"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per continuar fent servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per continuar fent servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, afegiu-lo a la vostra subscripció."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per fer servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per fer servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, afegiu-lo a la vostra subscripció."
       ]
     },
     "description": {
@@ -5753,6 +5817,57 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "La vostra cerca coincideix amb massa resultats. Limiteu-la i torneu-ho a provar."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } és buit i no s'ha carregat"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "S'ha carregat ${ name }, però no s'ha pogut afegir a la llista"
+      ],
+      "Couldn't load this folder.": [
+        "No s'ha pogut carregar aquesta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "No s'ha pogut desar “${ shownFileName }” a ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "No s'han pogut afegir els fitxers. Torneu-ho a provar."
+      ],
+      "Failed to load files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "Failed to upload ${ name }": [
+        "No s'ha pogut carregar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "No file to upload": [
+        "No hi ha cap fitxer per carregar"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "L'estratègia de conflicte és desconeguda: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ubicació desconeguda"
+      ],
+      "Upload failed": [
+        "No s'ha pogut carregar"
+      ],
+      "We were not able to load some items": [
+        "No s'han pogut carregar alguns elements"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "No es pot desar “$${ shownFileName }” a ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ No es pot desxifrar el dispositiu"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ No es pot desxifrar aquest nom"
       ]
     },
     "error": {
@@ -10155,6 +10270,64 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Sou tot just a uns quants clics d'una safata d'entrada ordenada"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
+      ],
+      "${ label } filter added": [
+        "S'ha afegit el filtre ${ label }"
+      ],
+      "${ label } filter removed": [
+        "S'ha esborrat el filtre ${ label }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionat",
+        "${ selectedCount } seleccionats"
+      ],
+      "Checking if you can upload into this folder": [
+        "S'està comprovant si podeu carregar fitxers en aquesta carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Els fitxers que encara s'estan carregant es cancel·laran."
+      ],
+      "Not supported": [
+        "No compatible"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Obriu una carpeta d'aquest dispositiu per a carregar-hi fitxers"
+      ],
+      "Open a folder to upload into it": [
+        "Obre una carpeta per carregar-hi fitxers"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Protegiu els vostres correus electrònics contra els futurs ordinadors quàntics activant el xifratge postquàntic."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona fins a ${ maxItems } fitxer",
+        "Selecciona fins a ${ maxItems } fitxers"
+      ],
+      "This folder is empty": [
+        "Aquesta carpeta és buida."
+      ],
+      "Up to ${ maxItems }": [
+        "Fins a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fins a ${ maxItems } fitxer",
+        "Fins a ${ maxItems } fitxers"
+      ],
+      "Uploaded": [
+        "Carregat"
+      ],
+      "Uploading ${ progress }%": [
+        "S'està carregant ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "No podeu carregar fitxers en aquesta carpeta"
+      ],
+      "You cannot undo this action.": [
+        "No pots desfer aquesta acció."
       ]
     },
     "info": {
@@ -11557,6 +11730,36 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegació"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Folders": [
+        "Carpetes"
+      ],
+      "Item #${ position }": [
+        "Element núm. ${ position }"
+      ],
+      "Modified": [
+        "Modificació"
+      ],
+      "My files": [
+        "Els meus fitxers"
+      ],
+      "Search": [
+        "Cerca"
+      ],
+      "Search 2.0": [
+        "Cerca 2.0"
+      ],
+      "Shared with me": [
+        "Compartit amb mi"
+      ],
+      "Size": [
+        "Mida"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14726,6 +14929,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Search…": [
+        "Cerca…"
       ]
     },
     "Placeholder for contact group name": {
@@ -17960,6 +18166,39 @@
       ],
       "Your subdomain is ready": [
         "El subdomini ja està llest"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Afegeix fitxers des de ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Ordinadors"
+      ],
+      "Devices": [
+        "Dispositius"
+      ],
+      "Encryption built for tomorrow": [
+        "Xifratge creat per al demà"
+      ],
+      "My files": [
+        "Els meus fitxers"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Shared with me": [
+        "Compartit amb mi"
+      ],
+      "Sort files/folders": [
+        "Ordenar fitxers/carpetes"
+      ],
+      "Stop uploading?": [
+        "Voleu aturar la càrrega?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Aquest fitxer no té signatura o la signatura no és vàlida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Aquesta carpeta no té signatura o la signatura no és vàlida"
       ]
     },
     "Title header for keys table": {
@@ -18722,6 +18961,27 @@
       ],
       "Passcode:": [
         "Codi d'accés:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Esborrar ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Obrir ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search filter": {
+      "Has attachment": [
+        "Té adjunt"
+      ],
+      "Has attachments": [
+        "Té adjunts"
+      ],
+      "Remove ${ label }": [
+        "Esborra ${ label }"
       ]
     }
   }

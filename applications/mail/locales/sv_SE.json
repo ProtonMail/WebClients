@@ -526,10 +526,10 @@
         "Ladda ner nu"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Downloading": [
-        "Laddar ned"
+        "Laddar ner"
       ],
       "Edit": [
         "Redigera"
@@ -1838,6 +1838,46 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Add ${ count } file": [
+        "Lägg till ${ count } fil",
+        "Lägg till ${ count } filer"
+      ],
+      "Add filter": [
+        "Lägg till filter"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Bifoga från ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Rensa alla"
+      ],
+      "Forward": [
+        "Vidarebefordra"
+      ],
+      "Hide selected files": [
+        "Dölj valda filer"
+      ],
+      "Keep uploading": [
+        "Fortsätt ladda upp"
+      ],
+      "More options": [
+        "Fler alternativ"
+      ],
+      "Open ${ row.name }": [
+        "Öppna ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Ta bort ${ file.name }"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sortera efter ${ sortLabel }"
+      ],
+      "Stop uploading": [
+        "Sluta ladda upp"
+      ],
+      "Upload": [
+        "Ladda upp"
       ]
     },
     "action": {
@@ -4485,6 +4525,21 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du har redan skapat 10 alias. Skaffa obegränsat antal alias och 500 GB lagringsutrymme med ${ BRAND_NAME } Unlimited."
+      ],
+      "request access from your admin": [
+        "begär åtkomst från din administratör"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "För att fortsätta använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "För att fortsätta använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, lägg till den i din prenumeration."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "För att använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "För att använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, lägg till den i din prenumeration."
       ]
     },
     "description": {
@@ -5394,7 +5449,7 @@
         "Process avbruten"
       ],
       "Public key could not be trusted": [
-        "Kunde inte lita på publik nyckel"
+        "Kunde inte lita på offentlig nyckel"
       ],
       "re-activate the previous key": [
         "återaktivera föregående nyckel"
@@ -5753,6 +5808,57 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Din sökning matchade för många resultat. Begränsa din sökning och försök igen."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } är tomt och laddades inte upp"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } laddades upp, men kunde inte läggas till listan"
+      ],
+      "Couldn't load this folder.": [
+        "Kunde inte läsa in den här mappen."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunde inte läsa den här filen från din enhet. Den kan ha flyttats eller tagits bort, eller så har webbläsaren förlorat åtkomst till den. Dra den på nytt, eller ladda upp den med Uppladdningsknappen."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Kunde inte spara ”${ shownFileName }” till ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Misslyckades med att lägga till filerna. Försök igen."
+      ],
+      "Failed to load files": [
+        "Misslyckades med att ladda filer"
+      ],
+      "Failed to upload ${ name }": [
+        "Misslyckades med att ladda upp ${ name }"
+      ],
+      "Failed to upload files": [
+        "Misslyckades med att ladda upp filer"
+      ],
+      "No file to upload": [
+        "Ingen fil att ladda upp"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Okänd konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Okänd plats"
+      ],
+      "Upload failed": [
+        "Uppladdning misslyckades"
+      ],
+      "We were not able to load some items": [
+        "Vi kunde inte ladda några objekt"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "”${ shownFileName }” kan inte sparas till ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Okrypterbar enhet"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Odekrypterbart namn"
       ]
     },
     "error": {
@@ -7841,8 +7947,8 @@
         "Kommer du ihåg ditt lösenord?"
       ],
       "Do you want to download this attachment anyway?": [
-        "Vill du ladda ned denna bilaga ändå?",
-        "Vill du ladda ned dessa bilagor ändå?"
+        "Vill du ladda ner denna bilaga ändå?",
+        "Vill du ladda ner dessa bilagor ändå?"
       ],
       "Do you want to re-sign the contact details and in the process trust the keys with the following fingerprints?": [
         "Vill du signera kontaktuppgifterna igen och samtidigt lita på nycklarna med följande fingeravtryck?"
@@ -7884,7 +7990,7 @@
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
       ],
       "Downloading assistant… ${ progressDisplay } GB": [
-        "Laddar ned assistent … ${ progressDisplay } GB"
+        "Laddar ner assistent … ${ progressDisplay } GB"
       ],
       "Downloading paused": [
         "Nedladdning pausad"
@@ -7929,7 +8035,7 @@
         "På grund av mottagarens konfiguration kan det här meddelandet inte skickas med ett utgångsdatum till ${ firstRecipients }."
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date.": [
-        "På grund av mottagarens konfiguration kan det här meddelandet inte skickas med ett utgångsdatum."
+        "På grund av mottagarens konfiguration kan detta meddelande inte skickas med ett utgångsdatum."
       ],
       "Duplicate key updated": [
         "Duplicerad nyckel uppdaterad"
@@ -8353,7 +8459,7 @@
         "Laddar ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+        "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading message": [
         "Laddar meddelande"
@@ -8744,7 +8850,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please update ${ MAIL_APP_NAME } to keep using the app. ${ downloadUpdate }": [
-        "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen ${ downloadUpdate }"
+        "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
         "Använd en annan webbläsare eller ladda ned filen."
@@ -9255,7 +9361,7 @@
         "Avsändaren har begärt ett läskvitto."
       ],
       "The verification of ${ contactNames } has failed: the contact is not signed correctly.\nThis may be the result of a password reset.\nYou must re-sign the contact in order to send a message to ${ contactAddresses } or edit the contact.": [
-        "Verifieringen av ${ contactNames } misslyckades: kontakten är inte undertecknad korrekt.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakten igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakten.",
+        "Verifieringen av ${ contactNames } har misslyckats: kontakten är inte korrekt signerad.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakten igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakten.",
         "Verifieringen av ${ contactNames } misslyckades: kontakterna är inte undertecknade korrekt.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakterna igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakterna."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
@@ -9483,7 +9589,7 @@
         "För att avsluta prenumeration från denna e-postlista kommer du att tas till följande URL där instruktioner kommer att ges av avsändaren av nyhetsbrevet:"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
-        "För att använda Adressverifiering måste du lita på en eller flera tillgängliga offentliga nycklar, inklusive den du vill använda för att skicka. Detta förhindrar krypteringsnycklarna att förfalskas."
+        "För att använda adressverifiering måste du lita på en eller flera tillgängliga offentliga nycklar, inklusive den du vill använda för att skicka. Detta förhindrar krypteringsnycklarna att förfalskas."
       ],
       "Today": [
         "Idag"
@@ -10155,6 +10261,58 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du är bara några klick bort från en skräpfri inkorg"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } objekt",
+        "${ itemCount } objekt"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vald",
+        "${ selectedCount } valda"
+      ],
+      "Checking if you can upload into this folder": [
+        "Kontrollera om du kan ladda upp till den här mappen"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Filer som fortfarande laddas upp kommer att avbrytas."
+      ],
+      "Not supported": [
+        "Stöds inte"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Öppna en mapp på den här enheten för att uppladda till den"
+      ],
+      "Open a folder to upload into it": [
+        "Öppna en mapp för att ladda upp i den."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Skydda din e-post mot framtida kvantdatorer genom att slå på postkvantkryptering."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Välj upp till ${ maxItems } fil",
+        "Välj upp till ${ maxItems } filer"
+      ],
+      "This folder is empty": [
+        "Denna mapp är tom"
+      ],
+      "Up to ${ maxItems }": [
+        "Upp till ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Upp till ${ maxItems } fil",
+        "Upp till ${ maxItems } filer"
+      ],
+      "Uploaded": [
+        "Uppladdad"
+      ],
+      "Uploading ${ progress }%": [
+        "Uppladdar ${ progress }%"
+      ],
+      "You can't upload into this folder": [
+        "Du kan inte ladda upp till den här mappen"
+      ],
+      "You cannot undo this action.": [
+        "Du kan inte ångra denna åtgärd."
       ]
     },
     "info": {
@@ -10231,10 +10389,10 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”lita på nyckel” kopplas den här publika nyckeln till denna avsändare och e-postmeddelanden från den här adressen kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” associeras denna offentliga nyckel med denna avsändare och e-postmeddelanden från denna adress verifieras automatiskt kryptografiskt."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”Lita på nyckeln” skapas en ny kontakt och denna publika nyckel kopplas till denna avsändare. E-postmeddelanden från denna adress kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” skapas en ny kontakt och denna offentliga nyckel associeras med denna avsändare. E-postmeddelanden från denna adress verifieras automatiskt kryptografiskt."
       ],
       "Do you want to trust the primary public key with the following fingerprint?": [
         "Vill du lita på den primära offentliga nyckeln med följande fingeravtryck?",
@@ -11557,6 +11715,33 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Breadcrumb": [
+        "Synlig sökväg"
+      ],
+      "Folder ${ row.name }": [
+        "Mapp ${ row.name }"
+      ],
+      "Folders": [
+        "Mappar"
+      ],
+      "Item #${ position }": [
+        "Objekt #${ position }"
+      ],
+      "Modified": [
+        "Ändrad"
+      ],
+      "My files": [
+        "Mina filer"
+      ],
+      "Search": [
+        "Sök"
+      ],
+      "Shared with me": [
+        "Delat med mig"
+      ],
+      "Size": [
+        "Storlek"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11634,7 +11819,7 @@
     },
     "Labels": {
       "Loading your newsletter subscriptions...": [
-        "Laddar dina nyhetsbrevsprenumerationer…"
+        "Laddar dina nyhetsbrevsprenumerationer …"
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
         "Nyhetsbrev eller e-postlistor som du avslutar prenumeration på kommer visas här."
@@ -13133,7 +13318,7 @@
         "Tvinga utloggning från användares sessioner när användaruppgifterna tros ha äventyrats"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-stöd är begränsat till användning av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
+        "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
       ],
       "Increase or reallocate storage for a user": [
         "Öka eller omfördela lagringsutrymme för en användare"
@@ -13649,7 +13834,7 @@
         "Distraktionsfritt e-postande"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
@@ -16794,7 +16979,7 @@
         "Ladda ned ${ VPN_APP_NAME }"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivera ${ DARK_WEB_MONITORING_NAME }"
@@ -17966,6 +18151,39 @@
       ],
       "Your subdomain is ready": [
         "Din underdomän är klar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Lägg till filer från ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Datorer"
+      ],
+      "Devices": [
+        "Enheter"
+      ],
+      "Encryption built for tomorrow": [
+        "Kryptering byggd för morgondagen"
+      ],
+      "My files": [
+        "Mina filer"
+      ],
+      "Photos": [
+        "Foton"
+      ],
+      "Shared with me": [
+        "Delat med mig"
+      ],
+      "Sort files/folders": [
+        "Sortera filer/mappar"
+      ],
+      "Stop uploading?": [
+        "Sluta ladda upp?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Denna fil har en saknad eller ogiltig signatur."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Denna mapp har en saknad eller ogiltig signatur."
       ]
     },
     "Title header for keys table": {
@@ -18418,8 +18636,8 @@
         "Några av kontakterna som ska slås samman visar fel. Granska dem individuellt"
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
-        "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande ladda ner den här bilagan, men den kan ha manipulerats.",
-        "Några av de bifogade filernas signaturer kunde inte verifieras.\nDu kan fortfarande ladda ner de här bilagorna, men de kan ha manipulerats."
+        "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande ladda ner denna bilaga, men den kan ha manipulerats.",
+        "Några av de bifogade filernas signaturer kunde inte verifieras.\nDu kan fortfarande ladda ner dessa bilagor, men de kan ha manipulerats."
       ],
       "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
         "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande spara den till ${ DRIVE_APP_NAME }, men den kan ha manipulerats."
@@ -18728,6 +18946,16 @@
       ],
       "Passcode:": [
         "Lösenkod:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Ta bort ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Öppna ${ CALENDAR_APP_NAME }"
       ]
     }
   }
