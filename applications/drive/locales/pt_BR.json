@@ -1470,6 +1470,24 @@
       ],
       "Pause": [
         "Pausar"
+      ],
+      "Exit full screen": [
+        "Sair da tela cheia"
+      ],
+      "Full screen": [
+        "Tela cheia"
+      ],
+      "Mute": [
+        "Silenciar"
+      ],
+      "Play": [
+        "Reproduzir"
+      ],
+      "Resume playback": [
+        "Retomar reprodução"
+      ],
+      "Unmute": [
+        "Ativar som"
       ]
     },
     "Action: Docs": {
@@ -8354,6 +8372,9 @@
       ],
       "You must control this domain's DNS settings to verify ownership.": [
         "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+      ],
+      "Loading video…": [
+        "Carregando vídeo..."
       ]
     },
     "info": {
@@ -9303,6 +9324,21 @@
       ],
       "Subdomain name": [
         "Nome de subdomínio"
+      ],
+      "Audio & subtitles": [
+        "Áudio e legendas"
+      ],
+      "Audio track": [
+        "Faixa de áudio"
+      ],
+      "Playback position": [
+        "Posição de reprodução"
+      ],
+      "Playback speed": [
+        "Velocidade de reprodução"
+      ],
+      "Volume": [
+        "Volume"
       ]
     },
     "Label for contact group color": {
@@ -16605,6 +16641,11 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Cópia de ${ translatedName }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Desativar"
       ]
     }
   }

@@ -1475,6 +1475,36 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Connect your domain": [
+        "Pripojiť vlastnú doménu"
+      ],
+      "Create subdomain": [
+        "Vytvoriť subdoménu"
+      ],
+      "Exit full screen": [
+        "Ukončiť režim celej obrazovky"
+      ],
+      "Full screen": [
+        "Celá obrazovka"
+      ],
+      "Mute": [
+        "Stlmiť"
+      ],
+      "Pause": [
+        "Pozastaviť"
+      ],
+      "Play": [
+        "Prehrať"
+      ],
+      "Resume playback": [
+        "Pokračovať v prehrávaní"
+      ],
+      "Unmute": [
+        "Zapnúť zvuk"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Použiť subdoménu ${ BRAND_NAME }"
       ]
     },
     "Action: Docs": {
@@ -3450,6 +3480,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Aby sa váš tím bez problémov zapojil do ${ BRAND_NAME }, importujte svoje údaje z Google, Outlooku a ďalších zdrojov."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Pripojte vlastnú doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME } a aktivujte organizáciu hneď."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
       ]
     },
     "description": {
@@ -4756,6 +4792,15 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Táto subdoména je obsadená. Vyberte inú."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Použite malé písmená, číslice a spojovníky."
       ]
     },
     "error": {
@@ -8638,6 +8683,33 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
+      ],
+      "Loading video…": [
+        "Načítava sa video…"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomény po vytvorení nie je možné zmeniť."
+      ],
+      "This name can't be changed later.": [
+        "Tento názov neskôr nebude možné zmeniť."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Použite len písmená, číslice a spojovníky."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Na overenie vlastníctva musíte mať prístup k nastaveniam DNS tejto domény."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
+      ],
+      "Your team's email addresses will end in:": [
+        "Emailové adresy vášho tímu budú končiť na:"
       ]
     },
     "info": {
@@ -9593,6 +9665,27 @@
       ],
       "Domain name": [
         "Názov domény"
+      ],
+      "Audio & subtitles": [
+        "Zvuk a titulky"
+      ],
+      "Audio track": [
+        "Zvuková stopa"
+      ],
+      "Playback position": [
+        "Pozícia prehrávania"
+      ],
+      "Playback speed": [
+        "Rýchlosť prehrávania"
+      ],
+      "Subdomain name": [
+        "Názov subdomény"
+      ],
+      "Subtitles": [
+        "Titulky"
+      ],
+      "Volume": [
+        "Hlasitosť"
       ]
     },
     "Label for contact group color": {
@@ -12584,6 +12677,9 @@
       ],
       "Your account is too old for the Born Private initiative.": [
         "Váš účet je príliš starý na iniciatívu Born Private."
+      ],
+      "Expiry": [
+        "Vypršanie platnosti"
       ]
     },
     "Payments.Error": {
@@ -12907,6 +13003,9 @@
       ],
       "yourdomain.com": [
         "vasadomena.com"
+      ],
+      "your-organization": [
+        "vasa-organizacia"
       ]
     },
     "Placeholder for contact group name": {
@@ -15868,6 +15967,21 @@
       ],
       "Your import is paused to save space": [
         "Import je pozastavený, aby sa ušetrilo miesto"
+      ],
+      "Confirm your subdomain": [
+        "Potvrďte subdoménu"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Vytvorte si subdoménu ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Už vlastníte doménu?"
+      ],
+      "Set up your email domain": [
+        "Nastavte si emailovú doménu"
+      ],
+      "Your subdomain is ready": [
+        "Vaša subdoména je pripravená"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -17050,6 +17164,16 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Znížiť úroveň na ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Vyp."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
       ]
     }
   }

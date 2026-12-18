@@ -1484,6 +1484,27 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Выкарыстоўваць паддамены ${ BRAND_NAME }"
+      ],
+      "Exit full screen": [
+        "Выйсці з поўнаэкраннага рэжыму"
+      ],
+      "Full screen": [
+        "Поўнаэкранны рэжым"
+      ],
+      "Mute": [
+        "Выключыць гук"
+      ],
+      "Pause": [
+        "Прыпыніць"
+      ],
+      "Play": [
+        "Прайграць"
+      ],
+      "Resume playback": [
+        "Працягнуць прайграванне"
+      ],
+      "Unmute": [
+        "Уключыць гук"
       ]
     },
     "Action: Docs": {
@@ -7914,7 +7935,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -8542,6 +8563,9 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
+      ],
+      "Loading video…": [
+        "Загружаецца відэа…"
       ]
     },
     "info": {
@@ -9500,6 +9524,24 @@
       ],
       "Subdomain name": [
         "Імя паддамена"
+      ],
+      "Audio & subtitles": [
+        "Аўдыя і субцітры"
+      ],
+      "Audio track": [
+        "Гукавая дарожка"
+      ],
+      "Playback position": [
+        "Пазіцыя прайгравання"
+      ],
+      "Playback speed": [
+        "Хуткасць прайгравання"
+      ],
+      "Subtitles": [
+        "Субцітры"
+      ],
+      "Volume": [
+        "Гук"
       ]
     },
     "Label for contact group color": {
@@ -16951,6 +16993,11 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Панізіць да ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Адключыць"
       ]
     }
   }
