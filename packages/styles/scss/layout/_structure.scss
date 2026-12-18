@@ -354,6 +354,9 @@ html,
 :where(:root[data-ngc]) .sidebar {
 	overflow: hidden auto;
 	border-radius: var(--canvas-radius);
+	@include im.media('>small') {
+		inline-size: rem($ngc-width-sidebar);
+	}
 }
 
 // The easing of the state the sidebar enters: opening on .sidebar, closing on .sidebar--collapsed
@@ -394,6 +397,10 @@ html,
 	@include im.media('>small') {
 		block-size: rem($header-height);
 		inline-size: rem($width-sidebar);
+
+		:where(:root[data-ngc]) & {
+			inline-size: rem($ngc-width-sidebar);
+		}
 
 		& > a {
 			align-self: center;
