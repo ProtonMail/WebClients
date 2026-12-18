@@ -36,6 +36,8 @@ describe('FilePickerModal on a small screen', () => {
         // happy-dom has no layout: the virtual list needs a viewport to render its rows.
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 400 });
+        Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 800 });
+        Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 400 });
     });
 
     beforeEach(() => {

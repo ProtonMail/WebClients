@@ -68,9 +68,11 @@ const getActivator = (uid: string) => {
 
 describe('DriveExplorer grid', () => {
     beforeAll(() => {
-        // @tanstack/virtual-core reads offsetWidth/offsetHeight to size the viewport
+        // @tanstack/virtual-core sizes the viewport from clientWidth/clientHeight and the rows from offsetHeight
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 1024 });
+        Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 800 });
+        Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 1024 });
     });
 
     it.each([14, 16, 20])('sizes tiles and the gap between rows in rem at a %ipx root font size', (rootFontSize) => {
