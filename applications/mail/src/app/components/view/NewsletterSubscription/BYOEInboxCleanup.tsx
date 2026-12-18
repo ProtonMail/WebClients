@@ -26,8 +26,8 @@ import type { BYOEInboxCleanupOutcome } from './interface';
  * sender was unsubscribed, the alias spotlight shows on the Security center button. It's dropped for this cleanup when
  * the side panel is hidden, when Security center is already open (they're already looking at aliases, and on narrower
  * screens the drawer covers the button the spotlight points at) or on a small screen (where it can't render). It shows
- * once ever: only while `BYOEInboxCleanupAliasSpotlight` is still true, and Mail sets that to false once the spotlight
- * has shown.
+ * once per BYOE connection: only while `BYOEInboxCleanupAliasSpotlight` is true, which the connection sets and Mail
+ * sets back to false once the spotlight has shown.
  */
 export const BYOEInboxCleanup = () => {
     const introduction = useFeature<boolean>(FeatureCode.NewsletterSubscriptionViewOnboarding);

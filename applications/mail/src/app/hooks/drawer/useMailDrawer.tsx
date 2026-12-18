@@ -65,7 +65,7 @@ const useMailDrawer = () => {
                 dispatch(layoutActions.setAliasSpotlightDue(false));
             }}
             onAliasSpotlightDisplayed={() => {
-                // Shown once ever: it's only offered while this is still true
+                // Shown once per BYOE connection: the connection sets this to true again
                 updateAliasSpotlight(false).catch(noop);
                 trackAliasSpotlightShown();
             }}
