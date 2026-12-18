@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 /** A filter pill. Each kind appears at most once in a search. */
-export type SearchFilter = { kind: 'hasAttachments' } | { kind: 'unread' };
+export type SearchFilter = { kind: 'hasAttachments' } | { kind: 'unread' } | { kind: 'starred' };
 
 export type SearchFilterKind = SearchFilter['kind'];
 
@@ -17,6 +17,8 @@ export const getSearchFilterText = (filter: SearchFilter): SearchFilterText => {
             return { value: c('Search filter').t`Has attachment` };
         case 'unread':
             return { value: c('Search filter').t`Unread` };
+        case 'starred':
+            return { value: c('Search filter').t`Starred` };
     }
 };
 

@@ -9,6 +9,10 @@ describe('isSearch', () => {
         expect(isSearch({ unread: 1 })).toBe(true);
     });
 
+    it('is a search with only the starred criterion', () => {
+        expect(isSearch({ starred: 1 })).toBe(true);
+    });
+
     it('is not a search without any criterion', () => {
         expect(isSearch({})).toBe(false);
     });

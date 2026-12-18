@@ -39,6 +39,7 @@ export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): strin
         keyword: keywordToString(keyword),
         attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
         unread: hasSearchFilter(filters, 'unread') ? '1' : undefined,
+        starred: hasSearchFilter(filters, 'starred') ? '1' : undefined,
     });
 };
 
@@ -59,6 +60,9 @@ export const getSearchQueryFromUrl = (location: Location): SearchQuery | undefin
     }
     if (filterFromUrl(location).Unread === 1) {
         filters.push({ kind: 'unread' });
+    }
+    if (search.starred === 1) {
+        filters.push({ kind: 'starred' });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,

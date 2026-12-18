@@ -420,7 +420,7 @@ describe('SearchViewModel', () => {
 
             const { menu } = openAddFilter(viewModel);
 
-            expect(itemLabels(menu)).toEqual(['Has attachments', 'Unread']);
+            expect(itemLabels(menu)).toEqual(['Has attachments', 'Unread', 'Starred']);
             expect(menu.getSnapshot().highlightedIndex).toBe(0);
         });
 

@@ -112,6 +112,7 @@ const CLEARED_LIST_QUERY = {
     wildcard: undefined,
     attachments: undefined,
     unread: undefined,
+    starred: undefined,
     sort: undefined,
     page: undefined,
     // Left behind, a read of "the Inbox" silently covers only the category tab the user happens to be on.

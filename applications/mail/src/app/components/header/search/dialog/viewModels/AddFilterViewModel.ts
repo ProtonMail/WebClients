@@ -89,6 +89,12 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
                 icon: 'envelopeDot',
                 filter: { kind: 'unread' },
             },
+            {
+                id: 'starred',
+                label: c('Search filter').t`Starred`,
+                icon: 'star',
+                filter: { kind: 'starred' },
+            },
         ];
     }
 }

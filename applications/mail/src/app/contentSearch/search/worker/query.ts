@@ -1,6 +1,7 @@
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import { isCategoryLabel } from '@proton/mail/helpers/location';
 import { Expression, Func, TermValue } from '@proton/proton-foundation-search';
+import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import { normalizeIndexedEmail } from '../../engine/addresses';
 
@@ -31,14 +32,41 @@ function createBasicQuery(query: string): Expression {
         .or(Expression.attr('attachment', Func.Matches, TermValue.text(query)));
 }
 
+function labelEquals(labelId: string): Expression {
+    return Expression.attr('labelId', Func.Equals, TermValue.text(labelId));
+}
+
 function anyLabel(labelIds: string[]): Expression | undefined {
     return labelIds.reduce(
         (previousExp, labelId) => {
-            const exp = Expression.attr('labelId', Func.Equals, TermValue.text(labelId));
+            const exp = labelEquals(labelId);
             return previousExp ? previousExp.or(exp) : exp;
         },
         undefined as Expression | undefined
     );
+}
+
+/**
+ * Which labels a message must have, like server search's `getLabelConstraints`: in any of the folders, with all of
+ * the labels (Starred is a label), and in any of the categories. A category narrows the mailbox down rather than
+ * widening it: Primary means in the inbox AND in the Primary category, so a message moved out of the inbox, which
+ * keeps its category, must not match.
+ */
+interface LabelConstraints {
+    anyFolder: string[];
+    allLabels: string[];
+    anyCategory: string[];
+}
+
+function createLabelsQuery({ anyFolder, allLabels, anyCategory }: LabelConstraints): Expression | undefined {
+    const constraints = [anyLabel(anyFolder), ...allLabels.map(labelEquals), anyLabel(anyCategory)].filter(
+        (constraint): constraint is Expression => {
+            return constraint !== undefined;
+        }
+    );
+    return constraints.reduce<Expression | undefined>((previousExp, constraint) => {
+        return previousExp ? previousExp.and(constraint) : constraint;
+    }, undefined);
 }
 
 function createExtentedQuery(params: {
@@ -48,7 +76,7 @@ function createExtentedQuery(params: {
     addressId?: string;
     afterDate?: number;
     beforeDate?: number;
-    labelIds?: string[];
+    labels?: LabelConstraints;
     hasAttachments?: boolean;
 }): Expression {
     let exp: Expression | undefined = undefined;
@@ -81,20 +109,9 @@ function createExtentedQuery(params: {
     if (params.beforeDate !== undefined) {
         exp = and(Expression.attr('time', Func.LessThanOrEqual, TermValue.int(BigInt(params.beforeDate))));
     }
-    if (params.labelIds !== undefined) {
-        // A category narrows the mailbox down rather than widening it: Primary means in the inbox AND in the
-        // Primary category, so a message moved out of the inbox, which keeps its category, must not match.
-        const mailboxLabelIds = params.labelIds.filter((id) => {
-            return !isCategoryLabel(id);
-        });
-        const categoryLabelIds = params.labelIds.filter((id) => {
-            return isCategoryLabel(id);
-        });
-        for (const labelsExp of [anyLabel(mailboxLabelIds), anyLabel(categoryLabelIds)]) {
-            if (labelsExp) {
-                exp = and(labelsExp);
-            }
-        }
+    const labelsExp = params.labels && createLabelsQuery(params.labels);
+    if (labelsExp) {
+        exp = and(labelsExp);
     }
     if (params.hasAttachments !== undefined) {
         exp = and(Expression.attr('hasAttachments', Func.Equals, TermValue.bool(params.hasAttachments)));
@@ -107,6 +124,19 @@ function createExtentedQuery(params: {
     }
 }
 
+/** The search runs in the mailbox of the URL (a folder) and its category; Starred comes from the search itself. */
+const getLabelConstraints = ({ labelIDs, search }: NormalizedSearchParams): LabelConstraints => {
+    return {
+        anyFolder: labelIDs.filter((id) => {
+            return !isCategoryLabel(id);
+        }),
+        allLabels: search.starred === 1 ? [MAILBOX_LABEL_IDS.STARRED] : [],
+        anyCategory: labelIDs.filter((id) => {
+            return isCategoryLabel(id);
+        }),
+    };
+};
+
 export const buildQuery = (params: NormalizedSearchParams) => {
     return createExtentedQuery({
         keywords: params.search.keyword,
@@ -114,7 +144,7 @@ export const buildQuery = (params: NormalizedSearchParams) => {
         to: params.search.to,
         afterDate: params.search.begin,
         beforeDate: params.search.end,
-        labelIds: params.labelIDs,
+        labels: getLabelConstraints(params),
         addressId: params.search.address,
         hasAttachments: params.filter.Attachments === 1 || params.search.attachments === 1 ? true : undefined,
     });

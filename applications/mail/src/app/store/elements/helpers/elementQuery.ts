@@ -3,6 +3,7 @@ import isDeepEqual from 'lodash/isEqual';
 import { getConversation, queryConversations } from '@proton/shared/lib/api/conversations';
 import type { MailboxItemsQueryParams } from '@proton/shared/lib/api/mailbox';
 import { getMessage, queryMessageMetadata } from '@proton/shared/lib/api/messages';
+import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { omit, pick } from '@proton/shared/lib/helpers/object';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { CUSTOM_VIEWS_LABELS } from '@proton/shared/lib/mail/constants';
@@ -26,6 +27,11 @@ const getQueryElementsParameters = ({
 
     // Use [INBOX, CATEGORY_ID] when we're viewing a category to only show elements in both INBOX and CATEGORY_ID
     effectiveLabelID = appendCategoryIDsInInbox(effectiveLabelID, categoryIDs);
+
+    // The server requires every label of the list, and any one of its folders: starred, in the searched folder
+    if (search.starred === 1) {
+        effectiveLabelID = [...[effectiveLabelID].flat(), MAILBOX_LABEL_IDS.STARRED];
+    }
 
     // Only send NewsletterSubscriptionID when we're actually in the newsletter subscriptions view
     const shouldIncludeNewsletterSubscriptionID = labelID === CUSTOM_VIEWS_LABELS.NEWSLETTER_SUBSCRIPTIONS;

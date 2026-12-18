@@ -164,7 +164,9 @@ export const categoryIDFromUrl = (location: Location): CategoryLabelID | undefin
 };
 
 export const extractSearchParameters = (location: Location): SearchParameters => {
-    const { address, from, to, keyword, begin, end, wildcard, attachments, unread } = getSearchParams(location.hash);
+    const { address, from, to, keyword, begin, end, wildcard, attachments, unread, starred } = getSearchParams(
+        location.hash
+    );
     return {
         address,
         from,
@@ -175,6 +177,7 @@ export const extractSearchParameters = (location: Location): SearchParameters =>
         wildcard: stringToInt(wildcard),
         attachments: stringToInt(attachments),
         unread: stringToInt(unread),
+        starred: stringToInt(starred),
     };
 };
 

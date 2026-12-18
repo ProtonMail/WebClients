@@ -2,6 +2,7 @@ import type { IconComponent } from '@proton/icons/component';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
 import { IcPaperClip } from '@proton/icons/icons/IcPaperClip';
+import { IcStar } from '@proton/icons/icons/IcStar';
 
 import { getStandardFolders } from '../../../../helpers/labels';
 import type { SearchIcon, SearchIconName } from './viewModels/searchIcons';
@@ -9,6 +10,7 @@ import type { SearchIcon, SearchIconName } from './viewModels/searchIcons';
 const ICONS: Record<SearchIconName, IconComponent> = {
     paperClip: IcPaperClip,
     envelopeDot: IcEnvelopeDot,
+    star: IcStar,
 };
 
 export const getSearchIcon = (icon: SearchIcon): IconComponent => {
