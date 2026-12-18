@@ -188,6 +188,18 @@ describe('DocsAdapter runtime services', () => {
     await waitFor(() => expect(host.dependencies.subscriptSuperscriptEnabled).toBe(true))
   })
 
+  it("passes Docs' What's new dismissals from the client, null until it answers, and sends new ones", async () => {
+    const host = setup()
+    expect(host.dependencies.whatsNewDismissed).toBeNull()
+    expect(host.clientInvoker.getWhatsNewDismissed).toHaveBeenCalledWith('docs')
+
+    await waitFor(() => expect(host.dependencies.whatsNewDismissed).toEqual([]))
+    act(() => host.dependencies.dismissWhatsNew?.(['dark-mode']))
+
+    expect(host.dependencies.whatsNewDismissed).toEqual(['dark-mode'])
+    expect(host.clientInvoker.dismissWhatsNew).toHaveBeenCalledWith('docs', ['dark-mode'])
+  })
+
   it('updates contact display names and exposes current role and locale metadata', () => {
     const host = setup()
     expect(host.dependencies).toMatchObject({ canEdit: false, canComment: false, languageCode: 'en' })

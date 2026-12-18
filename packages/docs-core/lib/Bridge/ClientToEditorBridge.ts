@@ -42,8 +42,14 @@ export class ClientToEditorBridge {
     private readonly orchestrator: EditorOrchestratorInterface,
     private readonly eventBus: InternalEventBusInterface,
     private readonly syncedEditorState: SyncedEditorState,
+    whatsNewDismissals: Pick<EditorRequiresClientMethods, 'getWhatsNewDismissed' | 'dismissWhatsNew'>,
   ) {
-    this.editorRequestHandler = new EditorToClientRequestHandler(this.editorFrame, this.orchestrator, this.eventBus)
+    this.editorRequestHandler = new EditorToClientRequestHandler(
+      this.editorFrame,
+      this.orchestrator,
+      this.eventBus,
+      whatsNewDismissals,
+    )
 
     this.syncedEditorState.subscribeToAnyProperty((property, value) => {
       void this.editorInvoker.syncProperty(property, value)

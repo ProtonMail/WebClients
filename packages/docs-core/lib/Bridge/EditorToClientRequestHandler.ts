@@ -4,6 +4,7 @@ import type {
   EditorRequiresClientMethods,
   FileMenuAction,
   AppPlatform,
+  WhatsNewProduct,
 } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { CommentInterface } from '@proton/docs-shared/CommentInterface'
 import type { CommentThreadInterface } from '@proton/docs-shared/CommentThreadInterface'
@@ -45,6 +46,8 @@ export class EditorToClientRequestHandler implements EditorRequiresClientMethods
     private editorFrame: HTMLIFrameElement,
     private readonly docOrchestrator: EditorOrchestratorInterface,
     private readonly eventBus: InternalEventBusInterface,
+    /** Kept by the client app, which keeps the logic behind them */
+    private readonly whatsNewDismissals: Pick<EditorRequiresClientMethods, 'getWhatsNewDismissed' | 'dismissWhatsNew'>,
   ) {}
 
   async editorRequestsPropagationOfUpdate(message: RtsMessagePayload, debugSource: BroadcastSource): Promise<void> {
@@ -252,5 +255,13 @@ export class EditorToClientRequestHandler implements EditorRequiresClientMethods
 
   setSheetsThemeChoice(choice: ThemeChoice): void {
     this.docOrchestrator.setSheetsThemeChoice(choice)
+  }
+
+  async getWhatsNewDismissed(product: WhatsNewProduct): Promise<string[]> {
+    return this.whatsNewDismissals.getWhatsNewDismissed(product)
+  }
+
+  async dismissWhatsNew(product: WhatsNewProduct, ids: string[]): Promise<void> {
+    return this.whatsNewDismissals.dismissWhatsNew(product, ids)
   }
 }
