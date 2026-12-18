@@ -139,12 +139,18 @@ export class BaseModal {
     async verifyToggleEnabled(toggle: PageLocator, { enabled }: { enabled: boolean } = { enabled: true }) {
         // Disabling it from the main share modal closes the modal.
         if (await this.driver.actions.isVisible(toggle)) {
-            await this.driver.expect.attribute(
-                this.driver.actions.css(toggle, 'div').first(),
-                'class',
-                enabled ? 'toggle-container toggle-container--checked' : 'toggle-container',
-                { message: `Toggle should be ${enabled ? 'enabled' : 'disabled'}`, timeout: 1000 }
-            );
+            // Only the checked class: the toggle has others, as `toggle-container--ngc` with the NGC uplift, so
+            // "toggle-container toggle-container--checked toggle-container--ngc" is enabled. Not the checkbox, whose
+            // state can lag behind the toggle's while an action runs.
+            const container = this.driver.actions.css(toggle, 'div').first();
+            const checkedClass = /\btoggle-container--checked\b/;
+            const options = { message: `Toggle should be ${enabled ? 'enabled' : 'disabled'}`, timeout: 1000 };
+            await (enabled
+                ? this.driver.expect.attribute(container, 'class', checkedClass, options)
+                : this.driver.expect.notAttribute(container, 'class', checkedClass, options));
+            // Settled, as the whole class compared before: a toggle still loading is neither, and not every caller
+            // waits for the loader first (`verifyExpirationToggle`)
+            await this.driver.expect.notAttribute(container, 'class', /\btoggle-container--loading\b/, options);
         }
     }
 
