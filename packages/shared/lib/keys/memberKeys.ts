@@ -42,6 +42,17 @@ export const getDecryptedMemberKey = async (
     return CryptoProxy.importPrivateKey({ armoredKey: PrivateKey, passphrase: decryptedToken });
 };
 
+/**
+ * Decrypt it before creating an address, so that a failure doesn't leave the address without keys.
+ */
+export const getDecryptedPrimaryMemberKey = async (member: tsMember, organizationKey: PrivateKeyReference) => {
+    const primaryKey = member.Keys.find(({ Primary }) => Primary === 1);
+    if (!primaryKey) {
+        throw new Error('Member keys are not set up');
+    }
+    return getDecryptedMemberKey(primaryKey, organizationKey);
+};
+
 interface SetupMemberKeySharedArguments {
     api: Api;
     member: tsMember;

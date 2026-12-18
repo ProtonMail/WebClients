@@ -50,7 +50,7 @@ import {
     getReEncryptedPublicMemberTokensPayloadLegacy,
     getReEncryptedPublicMemberTokensPayloadV2,
 } from '@proton/shared/lib/keys/organizationKeys';
-import { validateOrganizationKey } from '@proton/shared/lib/organization/helper';
+import { OrganizationKeyError, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
@@ -76,27 +76,15 @@ import { selectOrganizationKeyInfo } from './selectors';
 
 const keyGenConfig = KEYGEN_CONFIGS[KEYGEN_TYPES.CURVE25519];
 
-/** The signed-in admin can't use the organization key, an expected state that the message explains to them. */
-class OrganizationKeyError extends Error {
-    name = 'OrganizationKeyError';
-
-    trace = false;
-
-    constructor(message: string) {
-        super(message);
-        Object.setPrototypeOf(this, OrganizationKeyError.prototype);
-    }
-}
-
-/** Throws an {@link OrganizationKeyError} unless the signed-in admin can use the organization key, once it has loaded. */
-export const assertCanUseOrganizationKey = (): ThunkAction<
-    Promise<void>,
+/** The decrypted organization key. Throws an {@link OrganizationKeyError} unless the signed-in admin can use it. */
+export const getUsableOrganizationKeyThunk = (): ThunkAction<
+    Promise<Extract<CachedOrganizationKey, { privateKey: PrivateKeyReference }>>,
     OrganizationKeyState & OrganizationState & AddressesState,
     ProtonThunkArguments,
     UnknownAction
 > => {
     return async (dispatch, getState) => {
-        await Promise.all([
+        const [, organizationKey] = await Promise.all([
             dispatch(organizationThunk()),
             dispatch(organizationKeyThunk()),
             dispatch(addressesThunk()),
@@ -105,6 +93,11 @@ export const assertCanUseOrganizationKey = (): ThunkAction<
         if (error) {
             throw new OrganizationKeyError(error);
         }
+        // Only a decrypted key passes validateOrganizationKey
+        if (!organizationKey?.privateKey) {
+            throw new Error('Missing organization key');
+        }
+        return organizationKey;
     };
 };
 

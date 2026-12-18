@@ -3,7 +3,7 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import { changeMemberPassword } from './memberPasswordAction';
 
-vi.mock('./actions', () => ({ assertCanUseOrganizationKey: vi.fn() }));
+vi.mock('./actions', () => ({ getUsableOrganizationKeyThunk: vi.fn() }));
 
 describe('changeMemberPassword', () => {
     it('does not unprivatize or change the member while the organization key cannot be used', async () => {

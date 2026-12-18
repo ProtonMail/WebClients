@@ -9,7 +9,7 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
-import { setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
+import { getDecryptedPrimaryMemberKey, setupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { missingKeysMemberProcess } from '@proton/shared/lib/keys/missingKeysMemberProcess';
 import { missingKeysSelfProcess } from '@proton/shared/lib/keys/missingKeysSelfProcess';
 import { validateOrganizationKey } from '@proton/shared/lib/organization/helper';
@@ -46,6 +46,7 @@ vi.mock('@proton/shared/lib/keys/memberKeys', async () => {
 
     return {
         getCanGenerateMemberKeys,
+        getDecryptedPrimaryMemberKey: vi.fn(async () => 'member-user-key'),
         getShouldSetupMemberKeys,
         setupMemberKeys: vi.fn(async () => ({})),
     };
@@ -58,7 +59,11 @@ vi.mock('@proton/shared/lib/keys/missingKeysMemberProcess', () => ({
 }));
 
 vi.mock('@proton/shared/lib/organization/helper', async () => {
+    const { OrganizationKeyError } = await vi.importActual<Record<string, any>>(
+        '@proton/shared/lib/organization/helper'
+    );
     return {
+        OrganizationKeyError,
         getOrganizationKeyInfo: vi.fn(() => ({})),
         validateOrganizationKey: vi.fn(() => undefined),
     };
@@ -92,6 +97,7 @@ vi.mock('@proton/account/members/getMember', async () => {
 const mockedMissingKeysSelfProcess = missingKeysSelfProcess as MockedFunction<any>;
 const mockedMissingKeysMemberProcess = missingKeysMemberProcess as MockedFunction<any>;
 const mockedSetupMemberKeys = setupMemberKeys as MockedFunction<any>;
+const mockedGetDecryptedPrimaryMemberKey = getDecryptedPrimaryMemberKey as MockedFunction<any>;
 const mockedValidateOrganizationKey = validateOrganizationKey as MockedFunction<any>;
 const organizationKeyError = 'The organization key must be activated first.';
 
@@ -338,7 +344,7 @@ describe('createAddressKeysThunk', () => {
 
             expect(payload).toMatchObject({
                 type: 'non-private-member',
-                payload: { member: { ID: 'target-member-id' }, shouldSetupMemberKeys: true },
+                payload: { member: { ID: 'target-member-id' }, keys: { type: 'setup', password: 'member-password' } },
             });
             expect(mockedSetupMemberKeys).toHaveBeenCalledWith(
                 expect.objectContaining({ member: targetMember, password: 'member-password' })
@@ -356,11 +362,25 @@ describe('createAddressKeysThunk', () => {
 
             expect(payload).toMatchObject({
                 type: 'non-private-member',
-                payload: { shouldSetupMemberKeys: false },
+                payload: { keys: { type: 'generate', memberUserKey: 'member-user-key' } },
             });
-            expect(mockedMissingKeysMemberProcess).toHaveBeenCalledTimes(1);
+            expect(mockedMissingKeysMemberProcess).toHaveBeenCalledWith(
+                expect.objectContaining({ memberUserKey: 'member-user-key' })
+            );
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
             expect(mockedMissingKeysSelfProcess).not.toHaveBeenCalled();
+        });
+
+        it("a member whose key the organization key can't decrypt is rejected before its address is created", async () => {
+            const { store } = setup({
+                user: getUser({ Private: MEMBER_PRIVATE.UNREADABLE, isAdmin: true }),
+                organizationKey: organizationKeyWithAccess,
+            });
+            mockedGetDecryptedPrimaryMemberKey.mockRejectedValueOnce(new Error('Decryption failed'));
+
+            await expect(store.dispatch(getCreateAddressKeysPayload({ member: targetMemberWithKeys }))).rejects.toThrow(
+                'Decryption failed'
+            );
         });
 
         it('a private member is left alone because the admin cannot generate keys for them', async () => {
@@ -419,7 +439,7 @@ describe('createAddressKeysThunk', () => {
             // SSO members set up their keys through the backup password screen, never here.
             expect(payload).toMatchObject({
                 type: 'non-private-member',
-                payload: { shouldSetupMemberKeys: false },
+                payload: { keys: { type: 'generate' } },
             });
             expect(mockedMissingKeysMemberProcess).toHaveBeenCalledTimes(1);
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
@@ -439,7 +459,7 @@ describe('createAddressKeysThunk', () => {
 
             expect(payload).toMatchObject({
                 type: 'non-private-member',
-                payload: { shouldSetupMemberKeys: false },
+                payload: { keys: { type: 'none' } },
             });
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
         });
@@ -484,7 +504,7 @@ describe('createAddressKeysThunk', () => {
             // Self is never "set up" here even without keys, so no password is required.
             expect(payload).toMatchObject({
                 type: 'non-private-member',
-                payload: { member: { ID: 'self-member-id' }, shouldSetupMemberKeys: false },
+                payload: { member: { ID: 'self-member-id' }, keys: { type: 'generate' } },
             });
             expect(mockedMissingKeysMemberProcess).toHaveBeenCalledTimes(1);
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();

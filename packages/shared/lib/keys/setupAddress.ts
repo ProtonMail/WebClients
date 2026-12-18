@@ -1,19 +1,27 @@
 import { c } from 'ttag';
 
 import { Product } from '../ProductEnum';
+import { getSelfMember } from '../api/members';
+import { getOrganization, getOrganizationKeys } from '../api/organization';
 import { updateUsername } from '../api/settings';
 import { queryCheckUsernameAvailability } from '../api/user';
 import { getProduct } from '../apps/helper';
 import type { ProductParam } from '../apps/product';
 import { getRequiresAddress, getRequiresProtonAddress } from '../authentication/apps';
-import { APPS, type APP_NAMES, KEYGEN_CONFIGS, KEYGEN_TYPES } from '../constants';
+import { APPS, type APP_NAMES, DEFAULT_KEYGEN_TYPE, KEYGEN_CONFIGS, KEYGEN_TYPES } from '../constants';
 import { getEmailParts, removePlusAliasLocalPart } from '../helpers/email';
 import type { Address } from '../interfaces/Address';
 import type { Api } from '../interfaces/Api';
+import type { DecryptedKey } from '../interfaces/Key';
 import type { PreAuthKTVerify } from '../interfaces/KeyTransparency';
+import type { Member } from '../interfaces/Member';
+import type { Organization } from '../interfaces/Organization';
+import type { OrganizationKey } from '../interfaces/OrganizationKey';
 import type { User, User as tsUser } from '../interfaces/User';
+import { OrganizationKeyError, getOrganizationKeyInfo, validateOrganizationKey } from '../organization/helper';
 import { isPrivate } from '../user/helpers';
 import {
+    getCanSetupProtonAddress,
     getIsBYOEAccount,
     getIsExternalAccount,
     getIsExternalUserWithoutProtonAddressCreation,
@@ -22,8 +30,11 @@ import {
     getRequiresMailKeySetup,
 } from './accountType';
 import { createAddressKeyLegacy, createAddressKeyV2 } from './add/addAddressKeyHelper';
+import { getCachedOrganizationKey } from './getDecryptedOrganizationKey';
 import { getDecryptedUserKeysHelper } from './getDecryptedUserKeys';
 import { getHasMigratedAddressKeys } from './keyMigration';
+import { getDecryptedPrimaryMemberKey } from './memberKeys';
+import { missingKeysMemberProcess } from './missingKeysMemberProcess';
 import { handleSetupAddress } from './setupAddressKeys';
 import { handleSetupKeys } from './setupKeys';
 
@@ -121,6 +132,42 @@ const handleSetupUsernameAndAddress = async ({
     return handleSetupAddress({ api, domain, username: actualUsername });
 };
 
+/**
+ * The organization must be able to read a non-private user's address keys, so the API wants their token encrypted to
+ * and signed with its key too. Only an administrator can use it, which getCanSetupProtonAddress requires. Checked like
+ * the private app's getUsableOrganizationKeyThunk, to tell why it can't be used.
+ */
+const getNonPrivateAddressKeyArguments = async ({
+    api,
+    userKeys,
+    keyPassword,
+    addresses,
+}: {
+    api: Api;
+    userKeys: DecryptedKey[];
+    keyPassword: string;
+    addresses: Address[];
+}) => {
+    const [{ Organization }, Key, { Member: member }] = await Promise.all([
+        api<{ Organization: Organization }>(getOrganization()),
+        api<OrganizationKey>(getOrganizationKeys()),
+        api<{ Member: Member }>(getSelfMember()),
+    ]);
+    const organizationKey = await getCachedOrganizationKey({ userKeys, keyPassword, Key });
+    const error = validateOrganizationKey(getOrganizationKeyInfo(Organization, organizationKey, addresses));
+    if (error) {
+        throw new OrganizationKeyError(error);
+    }
+    if (!organizationKey.privateKey) {
+        throw new Error('Missing organization key');
+    }
+    return {
+        member,
+        memberUserKey: await getDecryptedPrimaryMemberKey(member, organizationKey.privateKey),
+        organizationKey: organizationKey.privateKey,
+    };
+};
+
 const handleCreateAddressAndKey = async ({
     username,
     domain,
@@ -141,11 +188,29 @@ const handleCreateAddressAndKey = async ({
     if (!passphrase) {
         throw new Error('Password required to generate keys');
     }
-    const [address] = await handleSetupUsernameAndAddress({ api, username, user, domain });
     const userKeys = await getDecryptedUserKeysHelper(user, passphrase);
     const hasV6UserKeys = userKeys.some((key) => key.privateKey.isPrivateKeyV6());
     const keyTransparencyVerify = preAuthKTVerify(userKeys);
-    if (getHasMigratedAddressKeys(addresses)) {
+    // Before the address, so that it isn't left without keys
+    const nonPrivateKeys = isPrivate(user)
+        ? undefined
+        : await getNonPrivateAddressKeyArguments({ api, userKeys, keyPassword: passphrase, addresses });
+    const [address] = await handleSetupUsernameAndAddress({ api, username, user, domain });
+    if (nonPrivateKeys) {
+        // As the private app creates a non-private member's keys, its own included
+        const [result] = await missingKeysMemberProcess({
+            api,
+            ...nonPrivateKeys,
+            keyGenConfig: KEYGEN_CONFIGS[DEFAULT_KEYGEN_TYPE],
+            ownerAddresses: addresses,
+            memberAddresses: addresses,
+            memberAddressesToGenerate: [address],
+            keyTransparencyVerify,
+        });
+        if (result?.type === 'error') {
+            throw result.e;
+        }
+    } else if (getHasMigratedAddressKeys(addresses)) {
         const [, updatedActiveKeys] = await createAddressKeyV2({
             api,
             userKeys,
@@ -258,7 +323,16 @@ export const handleAddressGeneration = async ({
 };
 
 export const getRequiresAddressSetup = (toApp: APP_NAMES, user: tsUser) => {
-    if (!user || !isPrivate(user)) {
+    if (!user) {
+        return false;
+    }
+
+    // A non-private user's keys must also be readable with the organization key, and the API refuses them otherwise.
+    // Without keys of its own, the user can't decrypt the organization key to give it that access, so only an
+    // administrator in the private app can set them up (setupMemberKeys). A non-private administrator with keys can
+    // decrypt it, so it only needs an address key, which handleCreateAddressAndKey makes readable to the organization.
+    const canCreateItsKeys = isPrivate(user) || (getCanSetupProtonAddress(user) && user.Keys.length > 0);
+    if (!canCreateItsKeys) {
         return false;
     }
 

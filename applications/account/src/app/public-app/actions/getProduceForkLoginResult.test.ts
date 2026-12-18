@@ -9,7 +9,7 @@ import {
     getProduceForkUrl,
     produceFork,
 } from '@proton/shared/lib/authentication/fork/produce';
-import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES, USER_ROLES } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { type UserModel, UserType } from '@proton/shared/lib/interfaces/User';
@@ -86,6 +86,15 @@ const externalUserWithoutProtonAddressCreation: Partial<UserModel> = {
 
 // Signed up with an external address
 const externalUser: Partial<UserModel> = { Type: UserType.EXTERNAL };
+
+// Not private, with the keys an administrator has, so it can create its address key itself
+const nonPrivateExternalAdmin: Partial<UserModel> = { ...externalUser, Private: 0, Role: USER_ROLES.ADMIN_ROLE };
+
+// The same administrator, with a BYOE address that Mail works with
+const nonPrivateBYOEAdmin: Partial<UserModel> = {
+    ...nonPrivateExternalAdmin,
+    Flags: { ...buildUser().Flags, 'has-a-byoe-address': true },
+};
 
 // Like a provisioned global SSO member: managed, with keys, and without a Proton address
 const globalSSOUser: Partial<UserModel> = {
@@ -176,6 +185,30 @@ describe('getProduceForkLoginResult', () => {
             expect(mockProduceFork).not.toHaveBeenCalled();
         }
     );
+
+    it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])(
+        'asks a non-private external administrator for its Proton address before forking to %s',
+        async (app) => {
+            const result = await setup({ user: nonPrivateExternalAdmin, app });
+
+            expect(result).toMatchObject({ type: 'setup-address', payload: { app } });
+            expect(mockProduceFork).not.toHaveBeenCalled();
+        }
+    );
+
+    it('forks a non-private external administrator with a BYOE address to Mail without asking for a Proton address', async () => {
+        const result = await setup({ user: nonPrivateBYOEAdmin, app: APPS.PROTONMAIL });
+
+        expect(result.type).toBe('done');
+        expect(mockProduceFork).toHaveBeenCalled();
+    });
+
+    it('asks a non-private external administrator with a BYOE address for its Proton address before forking to Calendar', async () => {
+        const result = await setup({ user: nonPrivateBYOEAdmin, app: APPS.PROTONCALENDAR });
+
+        expect(result).toMatchObject({ type: 'setup-address', payload: { app: APPS.PROTONCALENDAR } });
+        expect(mockProduceFork).not.toHaveBeenCalled();
+    });
 
     it('does not ask a picked account without keys for its password when it can only ask its administrator', async () => {
         const session = {

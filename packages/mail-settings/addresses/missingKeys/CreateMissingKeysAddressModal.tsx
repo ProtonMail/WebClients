@@ -94,7 +94,7 @@ const CreateMissingKeysAddressModal = ({ member, addressesToGenerate, ...rest }:
         if (payload.type === 'user') {
             createNotification({ text: c('Info').t`Keys created` });
         } else if (payload.type === 'non-private-member') {
-            if (payload.payload.shouldSetupMemberKeys) {
+            if (payload.payload.keys.type === 'setup') {
                 createNotification({ text: c('Info').t`User activated` });
             } else {
                 createNotification({ text: c('Info').t`Keys created` });
