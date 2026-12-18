@@ -1,6 +1,6 @@
 import { BasePage } from './BasePage';
 import type { Notifications } from './Notifications';
-import { MimeType, PreviewType, WAIT_FOR_EVENT_LOOP } from './constants';
+import { MimeType, PreviewType } from './constants';
 import type { PageDriver, PageLocator } from './driver';
 
 export class PreviewPage extends BasePage {
@@ -121,20 +121,6 @@ export class PreviewPage extends BasePage {
             await this.driver.expect.attached(actions.css(root, `.file-preview-${type}`).first(), true, {
                 message: 'Correct preview type should be present',
             });
-        }
-    }
-
-    async verifyVideoPreview() {
-        await this.driver.expect.visible(this.video, {
-            message: 'Video preview should be visible',
-            timeout: WAIT_FOR_EVENT_LOOP,
-        });
-
-        const videoSrc = await this.driver.actions.getAttribute(this.video, 'src');
-        // /sw/stream is new video streaming & blob is legacy
-        // can be either depending on FF so we try both for now
-        if (!(videoSrc?.includes('/sw/stream') || /blob:https?:\/\//.test(videoSrc ?? ''))) {
-            throw new Error(`Video src "${videoSrc}" should be a streaming or blob URL`);
         }
     }
 
