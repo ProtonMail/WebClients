@@ -13,8 +13,7 @@ import ExternalSSOConsumer from './fork/ExternalSSOConsumer';
 import SessionLimit from './fork/SessionLimit';
 import useLocationWithoutLocale from './hooks/useLocationWithoutLocale';
 import OAuthPartnersContainer from './oauthPartners/OAuthPartnersContainer';
-import { PassAccountOnboarding } from './pass/PassAccountOnboarding';
-import { PassExtensionOnboarding } from './pass/PassExtensionOnboarding';
+import { PassAccountOnboardingPage, PassExtensionOnboardingPage } from './pass/PassOnboardingPages';
 import CallScheduledPage from './standalone/CallScheduledPage';
 import CloseTicketContainer from './standalone/CloseTicketContainer';
 import DisableAccountContainer from './standalone/DisableAccountContainer';
@@ -118,10 +117,10 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
                 <CallScheduledPage />
             </Route>
             <Route path={ACCOUNT_PATHS.PASS_EXTENSION_ONBOARDING}>
-                <PassExtensionOnboarding />
+                <PassExtensionOnboardingPage />
             </Route>
             <Route path={ACCOUNT_PATHS.PASS_ACCOUNT_ONBOARDING}>
-                <PassAccountOnboarding />
+                <PassAccountOnboardingPage />
             </Route>
             <Route path="*">{children}</Route>
         </Switch>

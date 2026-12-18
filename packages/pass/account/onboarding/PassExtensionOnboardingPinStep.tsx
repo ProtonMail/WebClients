@@ -2,12 +2,12 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
-import { Layout } from '@proton/pass/components/Onboarding/Layout/Layout';
-import { TwoColumns } from '@proton/pass/components/Onboarding/Layout/TwoColumns';
-import { OnboardingButton } from '@proton/pass/components/Onboarding/UI/OnboardingButton';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import passIcon from '@proton/styles/assets/img/pass/protonpass-icon.svg';
 
+import { Layout } from '../../components/Onboarding/Layout/Layout';
+import { TwoColumns } from '../../components/Onboarding/Layout/TwoColumns';
+import { OnboardingButton } from '../../components/Onboarding/UI/OnboardingButton';
 import extensionMenuIcon from './pass-extension-onboarding-menu.svg';
 import pinTutorialGif from './pass-extension-onboarding-pin-tutorial.gif';
 import extensionPinIcon from './pass-extension-onboarding-pin.svg';

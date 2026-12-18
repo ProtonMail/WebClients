@@ -6,16 +6,15 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import useLoading from '@proton/hooks/useLoading';
+import { getTelemetryClientType, measureSignupCtx } from '@proton/pass/account/signup/telemetry';
 import { clients } from '@proton/pass/clients';
 import { Clients } from '@proton/pass/constants';
 import { getBrowserClient } from '@proton/pass/lib/extension/utils/browser';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
-import { getTelemetryClientType } from '../../../../single-signup-v2/measure';
 import browserImage from '../assets/images/browser.svg';
 import { Layout } from '../components/Layout';
-import { measureSignupCtx } from '../measure';
 
 type Props = {
     onContinue: () => Promise<void>;

@@ -4,7 +4,34 @@ import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import noop from '@proton/utils/noop';
 
-import type { TelemetryDownloadExtension } from '../../../single-signup-v2/measure';
+import { Clients } from '../../constants';
+
+export type TelemetryExtensionPlatform = 'ios' | 'ff' | 'android' | 'chrome' | 'safari' | 'edge' | 'brave' | 'unknown';
+
+export type TelemetryGetExtension = `get_${TelemetryExtensionPlatform}`;
+export type TelemetryDownloadExtension = `download_${TelemetryExtensionPlatform}`;
+
+export const getTelemetryClientType = (clientType: 'safari' | Clients) => {
+    if (clientType === 'safari') {
+        return 'safari';
+    }
+    if (clientType === Clients.iOS) {
+        return 'ios';
+    }
+    if (clientType === Clients.Android) {
+        return 'android';
+    }
+    if (clientType === Clients.Chrome) {
+        return 'chrome';
+    }
+    if (clientType === Clients.Brave) {
+        return 'brave';
+    }
+    if (clientType === Clients.Firefox) {
+        return 'ff';
+    }
+    return 'unknown';
+};
 
 type OnboardingVariant = 'old' | 'new';
 

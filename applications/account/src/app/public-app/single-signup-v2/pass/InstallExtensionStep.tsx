@@ -5,6 +5,8 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import type { TelemetryExtensionPlatform } from '@proton/pass/account/signup/telemetry';
+import { getTelemetryClientType } from '@proton/pass/account/signup/telemetry';
 import { clients } from '@proton/pass/clients';
 import { Clients } from '@proton/pass/constants';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
@@ -23,8 +25,6 @@ import Content from '../../layout/Content';
 import Header from '../../layout/Header';
 import Main from '../../layout/Main';
 import type { Measure } from '../interface';
-import type { TelemetryExtensionPlatform } from '../measure';
-import { getTelemetryClientType } from '../measure';
 import appStore from './logos/app-store.svg';
 import brave from './logos/brave.svg';
 import chrome from './logos/chrome.svg';
