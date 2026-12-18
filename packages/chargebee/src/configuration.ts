@@ -1,14 +1,9 @@
 import { sanitizeChargebeeCssVariables } from '../lib/css-variables';
 import { sanitizeObject } from '../lib/sanitize-object';
 import {
-    type CbApplePayConfig,
     type CbCardConfig,
-    type CbDirectDebitConfig,
-    type CbGooglePayConfig,
-    type CbIdealConfig,
     type CbIframeConfig,
-    type CbPaypalConfig,
-    type CbSavedCardConfig,
+    type ChargebeeIframeType,
     type Translations,
     translationKeysSet,
 } from '../lib/types';
@@ -44,30 +39,26 @@ function getCardConfiguration(configInput: CbCardConfig): CbIframeConfig {
     return { ...sharedConfig, ...cardProps };
 }
 
-function getConfigWithoutExtraProperties(
-    configInput:
-        | CbPaypalConfig
-        | CbSavedCardConfig
-        | CbDirectDebitConfig
-        | CbApplePayConfig
-        | CbGooglePayConfig
-        | CbIdealConfig
-): CbIframeConfig {
+function getConfigWithoutExtraProperties(configInput: Exclude<CbIframeConfig, CbCardConfig>): CbIframeConfig {
     return sanitizeSharedConfig(configInput);
 }
 
-export function setConfiguration(config: CbIframeConfig) {
-    const allowedPaymentMethodTypes: CbIframeConfig['paymentMethodType'][] = [
-        'card',
-        'paypal',
-        'saved-card',
-        'direct-debit',
-        'apple-pay',
-        'google-pay',
-        'ideal',
-    ];
+const allowedPaymentMethodTypes = {
+    card: true,
+    paypal: true,
+    'saved-card': true,
+    'direct-debit': true,
+    'apple-pay': true,
+    'google-pay': true,
+    ideal: true,
+} satisfies Record<ChargebeeIframeType, true>;
 
-    if (!config || !config.paymentMethodType || !allowedPaymentMethodTypes.includes(config.paymentMethodType)) {
+export function setConfiguration(config: CbIframeConfig) {
+    if (
+        !config ||
+        typeof config.paymentMethodType !== 'string' ||
+        !Object.prototype.hasOwnProperty.call(allowedPaymentMethodTypes, config.paymentMethodType)
+    ) {
         // oxlint-disable-next-line no-console
         console.error('Invalid configuration type', config?.paymentMethodType);
         return;

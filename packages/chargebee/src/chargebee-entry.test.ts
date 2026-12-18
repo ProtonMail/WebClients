@@ -3,14 +3,16 @@ import { vi } from 'vitest';
 
 import { setLocation } from '@proton/vitest-config/setLocation';
 
+import { loadApplePaySdk } from '../lib/loadApplePaySdk';
 import type { AuthorizedPaymentIntent, BinData, DirectDebitCustomer, PaymentIntent } from '../lib/types';
 import { resetChargebee } from './chargebee';
 import { FALLBACK_EMAIL, formatCustomer, initialize, toReportableError } from './chargebee-entry';
-import { resetCheckpoints } from './checkpoints';
+import { getCheckpoints, resetCheckpoints } from './checkpoints';
 import type { DirectDebitSubmitEvent, GetHeightEvent, SetConfigurationEvent } from './message-bus';
 import { getMessageBus } from './message-bus';
 
 vi.mock('./ui-utils');
+vi.mock('../lib/loadApplePaySdk', () => ({ loadApplePaySdk: vi.fn(async () => {}) }));
 
 setLocation('https://account-api.proton.me');
 
@@ -178,6 +180,19 @@ function receiveMessage(type: string) {
         });
     });
 }
+
+/** Messages the iframe posts to the parent arrive as strings; the ones the tests send are objects. */
+function collectOutgoingMessages() {
+    const messages: string[] = [];
+    window.addEventListener('message', (event: MessageEvent) => {
+        if (typeof event.data === 'string') {
+            messages.push(event.data);
+        }
+    });
+    return messages;
+}
+
+const flushMessages = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 describe('initialize', () => {
     it('should create message bus with onSetConfiguration and onGetHeight handlers', async () => {
@@ -1067,5 +1082,261 @@ describe('iDEAL', () => {
                 },
             })
         );
+    });
+
+    it('should answer the payment intent and report the click on both the ideal and the apm event', async () => {
+        const outgoing = collectOutgoingMessages();
+
+        await clickIdealButtonWithName('Andy Yen');
+        await flushMessages();
+
+        expect(outgoing).toEqual(
+            [
+                { type: 'set-ideal-payment-intent-response', correlationId: 'ideal-123', status: 'success' },
+                { type: 'ideal-clicked', status: 'success', data: {} },
+                { type: 'apm-clicked', method: 'ideal', status: 'success', data: {} },
+            ].map((message) => JSON.stringify(message))
+        );
+    });
+});
+
+describe('payment buttons', () => {
+    const buttonTypes = ['paypal', 'apple-pay', 'google-pay'] as const;
+    type ButtonType = (typeof buttonTypes)[number];
+
+    const checkpointPrefixes: Record<ButtonType, string> = {
+        paypal: 'paypal',
+        'apple-pay': 'apple_pay',
+        'google-pay': 'google_pay',
+    };
+
+    const expectedMountOptions: Record<ButtonType, object> = {
+        paypal: { style: { height: 36 } },
+        'apple-pay': {},
+        'google-pay': { buttonColor: 'black', buttonRadius: 8, buttonSizeMode: 'fill' },
+    };
+
+    const paymentIntent = { id: 'pi_1', email: 'customer@example.com' } as PaymentIntent;
+    const authorizedPaymentIntent = { id: 'pi_1', status: 'authorized' } as AuthorizedPaymentIntent;
+    const observeMock = vi.fn();
+
+    let buttonHandler: {
+        setPaymentIntent: ReturnType<typeof vi.fn>;
+        mountPaymentButton: ReturnType<typeof vi.fn>;
+        handlePayment: ReturnType<typeof vi.fn>;
+    };
+    let wrapperAtLoad: string | null;
+    let wrapperAtSdkLoad: string | null;
+
+    const getWrapper = () => document.getElementById('chargebee-form-wrapper')!;
+
+    beforeEach(() => {
+        wrapperAtLoad = null;
+        wrapperAtSdkLoad = null;
+        buttonHandler = {
+            setPaymentIntent: vi.fn(),
+            mountPaymentButton: vi.fn(async (selector: string) => {
+                document.querySelector(selector)!.appendChild(document.createElement('div'));
+            }),
+            handlePayment: vi.fn(() => new Promise(() => {})),
+        };
+        loadMock.mockImplementationOnce(async () => {
+            wrapperAtLoad = getWrapper().innerHTML;
+            return buttonHandler;
+        });
+        vi.mocked(loadApplePaySdk).mockImplementationOnce(async () => {
+            wrapperAtSdkLoad = getWrapper().innerHTML;
+        });
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                observe = observeMock;
+                disconnect = vi.fn();
+            }
+        );
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    const renderButton = (type: ButtonType) =>
+        initChargebee({ ...defaultSetConfigurationEvent, paymentMethodType: type });
+
+    async function setPaymentIntent(type: ButtonType, extra: object = {}) {
+        sendEventToChargebee({ type: `set-${type}-payment-intent`, correlationId: 'pi-1', paymentIntent, ...extra });
+        await flushMessages();
+    }
+
+    const getCallbacks = () => buttonHandler.handlePayment.mock.calls[0][0];
+
+    const getCheckpointsFrom = (name: string) => {
+        const names = getCheckpoints().map((checkpoint) => checkpoint.name);
+        return names.slice(names.indexOf(name));
+    };
+
+    it.each(buttonTypes)('%s should render its button container before loading the handler', async (type) => {
+        await renderButton(type);
+
+        const wrapper = getWrapper();
+        expect(wrapper.childElementCount).toBe(1);
+        expect(wrapper.firstElementChild!.outerHTML).toBe(`<div id="${type}-button"></div>`);
+        expect(wrapper.textContent!.trim()).toBe('');
+        expect(wrapperAtLoad).toContain(`<div id="${type}-button"></div>`);
+        expect(loadMock).toHaveBeenCalledTimes(1);
+        expect(loadMock).toHaveBeenCalledWith(type);
+    });
+
+    it('apple-pay should load the Apple Pay SDK after the template and before the handler', async () => {
+        await renderButton('apple-pay');
+
+        expect(loadApplePaySdk).toHaveBeenCalledTimes(1);
+        expect(wrapperAtSdkLoad).toContain('<div id="apple-pay-button"></div>');
+        expect(vi.mocked(loadApplePaySdk).mock.invocationCallOrder[0]).toBeLessThan(
+            loadMock.mock.invocationCallOrder[0]
+        );
+    });
+
+    it.each(['paypal', 'google-pay'] as const)('%s should not load the Apple Pay SDK', async (type) => {
+        await renderButton(type);
+
+        expect(loadApplePaySdk).not.toHaveBeenCalled();
+    });
+
+    it.each(buttonTypes)('%s should set the payment intent, then mount the button with its options', async (type) => {
+        await renderButton(type);
+        await setPaymentIntent(type);
+
+        expect(buttonHandler.setPaymentIntent).toHaveBeenCalledWith(paymentIntent);
+        expect(buttonHandler.mountPaymentButton).toHaveBeenCalledTimes(1);
+        expect(buttonHandler.mountPaymentButton).toHaveBeenCalledWith(`#${type}-button`, expectedMountOptions[type]);
+        expect(buttonHandler.setPaymentIntent.mock.invocationCallOrder[0]).toBeLessThan(
+            buttonHandler.mountPaymentButton.mock.invocationCallOrder[0]
+        );
+        expect(buttonHandler.handlePayment).toHaveBeenCalledTimes(1);
+        expect(buttonHandler.mountPaymentButton.mock.invocationCallOrder[0]).toBeLessThan(
+            buttonHandler.handlePayment.mock.invocationCallOrder[0]
+        );
+    });
+
+    it('paypal should mount the button at the height sent by the parent', async () => {
+        await renderButton('paypal');
+        await setPaymentIntent('paypal', { paypalButtonHeight: 48 });
+
+        expect(buttonHandler.mountPaymentButton).toHaveBeenCalledWith('#paypal-button', { style: { height: 48 } });
+    });
+
+    it.each(['apple-pay', 'google-pay'] as const)('%s should fit the drawn button to our height', async (type) => {
+        await renderButton(type);
+        await setPaymentIntent(type);
+
+        expect(observeMock).toHaveBeenCalledWith(document.querySelector(`#${type}-button`)!.firstElementChild);
+    });
+
+    it('paypal should not fit the drawn button', async () => {
+        await renderButton('paypal');
+        await setPaymentIntent('paypal');
+
+        expect(observeMock).not.toHaveBeenCalled();
+    });
+
+    it.each(buttonTypes)('%s should hand only its own callbacks to the handler', async (type) => {
+        await renderButton(type);
+        await setPaymentIntent(type);
+
+        const expectedKeys = ['cancel', 'click', 'error', 'success', ...(type === 'google-pay' ? ['challenge'] : [])];
+        expect(Object.keys(getCallbacks()).sort()).toEqual(expectedKeys.sort());
+    });
+
+    it.each(buttonTypes)('%s should post the same messages and checkpoints for each event', async (type) => {
+        const outgoing = collectOutgoingMessages();
+        await renderButton(type);
+        await setPaymentIntent(type);
+
+        const callbacks = getCallbacks();
+        callbacks.click();
+        callbacks.cancel();
+        callbacks.error(paymentIntent, { code: 'declined' });
+        callbacks.success(authorizedPaymentIntent);
+        if (type === 'google-pay') {
+            callbacks.challenge('https://3ds.example');
+        }
+        await flushMessages();
+
+        expect(outgoing).toEqual(
+            [
+                { type: 'set-configuration-response', correlationId: 'id-1', status: 'success', data: {} },
+                { type: `set-${type}-payment-intent-response`, correlationId: 'pi-1', status: 'success' },
+                { type: `${type}-clicked`, status: 'success', data: {} },
+                { type: `${type}-cancelled`, status: 'success', data: {} },
+                { type: `${type}-failed`, status: 'failure', error: { code: 'declined' } },
+                { type: `${type}-authorized`, status: 'success', data: { paymentIntent: authorizedPaymentIntent } },
+                ...(type === 'google-pay'
+                    ? [{ type: '3ds-challenge', status: 'success', data: { url: 'https://3ds.example' } }]
+                    : []),
+            ].map((message) => JSON.stringify(message))
+        );
+
+        const prefix = checkpointPrefixes[type];
+        expect(getCheckpointsFrom(`rendering_${prefix}`)).toEqual([
+            `rendering_${prefix}`,
+            `${prefix}_loaded`,
+            'rendered',
+            `${prefix}_set_payment_intent`,
+            `${prefix}_clicked`,
+            `${prefix}_cancelled`,
+            `${prefix}_payment_failed`,
+            `${prefix}_payment_success`,
+            ...(type === 'google-pay' ? ['google_pay_3ds_challenge'] : []),
+        ]);
+    });
+
+    const failures = [
+        {
+            stage: 'mounting',
+            code: 'applePayNotSupported',
+            fail: () => buttonHandler.mountPaymentButton.mockRejectedValueOnce({ code: 'applePayNotSupported' }),
+        },
+        {
+            stage: 'setting the payment intent',
+            code: 'invalid_intent',
+            fail: () =>
+                buttonHandler.setPaymentIntent.mockImplementationOnce(() => {
+                    throw { code: 'invalid_intent' };
+                }),
+        },
+    ];
+
+    describe.each(failures)('when $stage fails', ({ code, fail }) => {
+        it.each(buttonTypes)('%s should answer with the failure', async (type) => {
+            const outgoing = collectOutgoingMessages();
+            await renderButton(type);
+            fail();
+            await setPaymentIntent(type);
+
+            expect(outgoing.filter((message) => message.includes('-payment-intent-response'))).toEqual([
+                JSON.stringify({
+                    type: `set-${type}-payment-intent-response`,
+                    correlationId: 'pi-1',
+                    status: 'failure',
+                    error: { code },
+                }),
+            ]);
+            expect(buttonHandler.handlePayment).not.toHaveBeenCalled();
+
+            const mountFailed = getCheckpoints().filter((checkpoint) => checkpoint.name.endsWith('_mount_failed'));
+            expect(mountFailed).toEqual([
+                expect.objectContaining({ name: `${checkpointPrefixes[type]}_mount_failed`, data: { code } }),
+            ]);
+        });
+    });
+
+    it.each(buttonTypes)('%s should swallow a payment the handler rejects', async (type) => {
+        const swallowRejection = vi.fn();
+        buttonHandler.handlePayment.mockReturnValueOnce({ catch: swallowRejection });
+        await renderButton(type);
+        await setPaymentIntent(type);
+
+        expect(swallowRejection).toHaveBeenCalledTimes(1);
     });
 });

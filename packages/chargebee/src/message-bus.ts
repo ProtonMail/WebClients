@@ -9,15 +9,14 @@ import type {
     ApmClickedMessage,
     ApmFailedMessage,
     ApmMethod,
-    ApplePayAuthorizedPayload,
     ApplePayAvailability,
-    ApplePayCancelledMessage,
-    ApplePayClickedMessage,
-    ApplePayFailedMessage,
     BinData,
     CardFormRenderMode,
     CbIframeConfig,
     CbIframeResponseStatus,
+    ChargebeeButtonEvent,
+    ChargebeeButtonEventPayloads,
+    ChargebeeButtonType,
     ChargebeeSavedCardAuthorizationSuccess,
     ChargebeeSubmitDirectDebitEventPayload,
     ChargebeeSubmitEventPayload,
@@ -25,22 +24,14 @@ import type {
     ChargebeeVerifySavedCardEventPayload,
     FormValidationErrors,
     GetHeightResponsePayload,
-    GooglePayAuthorizedPayload,
-    GooglePayCancelledMessage,
-    GooglePayClickedMessage,
-    GooglePayFailedMessage,
     IdealAuthorizedPayload,
     IdealCancelledMessage,
     IdealClickedMessage,
     IdealFailedMessage,
     MessageBusResponse,
-    PaypalAuthorizedPayload,
-    PaypalCancelledMessage,
-    PaypalClickedMessage,
-    PaypalFailedMessage,
     SavedCardVerificationFailureMessage,
     SavedCardVerificationSuccessMessage,
-    SetIdealPaymentIntentPayload,
+    SetButtonPaymentIntentPayload,
     ThreeDsChallengeMessage,
     ThreeDsChallengePayload,
     ThreeDsFailedMessage,
@@ -53,22 +44,12 @@ import {
     apmCancelledMessageType,
     apmClickedMessageType,
     apmFailedMessageType,
-    applePayAuthorizedMessageType,
-    applePayCancelledMessageType,
-    applePayClickedMessageType,
-    applePayFailedMessageType,
-    googlePayAuthorizedMessageType,
-    googlePayCancelledMessageType,
-    googlePayClickedMessageType,
-    googlePayFailedMessageType,
+    getButtonMessageType,
+    getSetPaymentIntentMessageType,
     idealAuthorizedMessageType,
     idealCancelledMessageType,
     idealClickedMessageType,
     idealFailedMessageType,
-    paypalAuthorizedMessageType,
-    paypalCancelledMessageType,
-    paypalClickedMessageType,
-    paypalFailedMessageType,
     threeDsChallengeMessageType,
     unhandledError,
 } from '../lib/types';
@@ -80,6 +61,13 @@ function isChargebeeEvent(event: any): boolean {
 }
 
 type SendResponseToParent<T> = (response: MessageBusResponse<T>) => void;
+
+type ButtonEventMessageArgs = {
+    authorized: [data: ChargebeeButtonEventPayloads['authorized']];
+    failed: [error: any];
+    clicked: [];
+    cancelled: [];
+};
 
 // SetConfigurationEvent
 
@@ -108,16 +96,6 @@ type OnSubmitHandler = (
     sendResponseToParent: SendResponseToParent<ChargebeeSubmitEventResponse>
 ) => void;
 
-export type SetPaypalPaymentIntentEvent = {
-    type: 'set-paypal-payment-intent';
-    correlationId: string;
-    paypalButtonHeight?: number;
-} & ChargebeeSubmitEventPayload;
-
-function isSetPaypalPaymentIntentEvent(event: any): event is SetPaypalPaymentIntentEvent {
-    return event?.type === 'set-paypal-payment-intent';
-}
-
 // GetHeightEvent
 
 export type GetHeightEvent = {
@@ -128,11 +106,6 @@ export type GetHeightEvent = {
 function isGetHeightEvent(event: any): event is GetHeightEvent {
     return event?.type === 'get-height';
 }
-
-export type OnSetPaypalPaymentIntentHandler = (
-    event: SetPaypalPaymentIntentEvent,
-    sendResponseToParent: SendResponseToParent<void>
-) => void;
 
 // GetBinEvent
 
@@ -232,23 +205,6 @@ export type OnDirectDebitSubmitHandler = (
     sendResponseToParent: SendResponseToParent<{}>
 ) => void;
 
-const setApplePayPaymentIntentMessageType = 'set-apple-pay-payment-intent';
-
-export type SetApplePayPaymentIntentEvent = {
-    type: typeof setApplePayPaymentIntentMessageType;
-    correlationId: string;
-    applePayButtonHeight?: number;
-} & ChargebeeSubmitEventPayload;
-
-function isSetApplePayPaymentIntentEvent(event: any): event is SetApplePayPaymentIntentEvent {
-    return event?.type === setApplePayPaymentIntentMessageType;
-}
-
-export type OnSetApplePayPaymentIntentHandler = (
-    event: SetApplePayPaymentIntentEvent,
-    sendResponseToParent: SendResponseToParent<void>
-) => void;
-
 type GetCanMakePaymentsWithActiveCardEvent = {
     type: 'get-can-make-payments-with-active-card';
     correlationId: string;
@@ -264,43 +220,29 @@ type OnGetCanMakePaymentsWithActiveCardHandler = (
     sendResponseToParent: SendResponseToParent<ApplePayAvailability>
 ) => void;
 
-const setGooglePayPaymentIntentMessageType = 'set-google-pay-payment-intent';
-
-export type SetGooglePayPaymentIntentEvent = {
-    type: typeof setGooglePayPaymentIntentMessageType;
+export type SetPaymentIntentEvent<T extends ChargebeeButtonType> = {
+    type: ReturnType<typeof getSetPaymentIntentMessageType<T>>;
     correlationId: string;
-    googlePayButtonHeight?: number;
-} & ChargebeeSubmitEventPayload;
+    paypalButtonHeight?: number;
+} & SetButtonPaymentIntentPayload<T>;
 
-function isSetGooglePayPaymentIntentEvent(event: any): event is SetGooglePayPaymentIntentEvent {
-    return event?.type === setGooglePayPaymentIntentMessageType;
-}
-
-export type OnSetGooglePayPaymentIntentHandler = (
-    event: SetGooglePayPaymentIntentEvent,
+export type OnSetPaymentIntentHandler<T extends ChargebeeButtonType> = (
+    event: SetPaymentIntentEvent<T>,
     sendResponseToParent: SendResponseToParent<void>
 ) => void;
 
-export type SetIdealPaymentIntentEvent = {
-    type: 'set-ideal-payment-intent';
-    correlationId: string;
-} & SetIdealPaymentIntentPayload;
+type SetPaymentIntentHandlers = { [T in ChargebeeButtonType]?: OnSetPaymentIntentHandler<T> };
 
-export type OnSetIdealPaymentIntentHandler = (
-    event: SetIdealPaymentIntentEvent,
-    sendResponseToParent: SendResponseToParent<void>
-) => void;
-
-const setIdealPaymentIntentMessageType = 'set-ideal-payment-intent';
-
-function isSetIdealPaymentIntentEvent(event: any): event is SetIdealPaymentIntentEvent {
-    return event?.type === setIdealPaymentIntentMessageType;
+/** Only the buttons this iframe renders have a handler, so the payment intent of any other button is ignored. */
+function getSetPaymentIntentButtonType(messageBus: MessageBus, event: any): ChargebeeButtonType | undefined {
+    return (Object.keys(messageBus.setPaymentIntentHandlers) as ChargebeeButtonType[]).find(
+        (type) => getSetPaymentIntentMessageType(type) === event?.type
+    );
 }
 
 export interface ParentMessagesProps {
     onSetConfiguration?: (event: SetConfigurationEvent, sendResponseToParent: SendResponseToParent<{}>) => void;
     onSubmit?: OnSubmitHandler;
-    onSetPaypalPaymentIntent?: OnSetPaypalPaymentIntentHandler;
     onGetHeight?: (event: GetHeightEvent, sendResponseToParent: SendResponseToParent<GetHeightResponsePayload>) => void;
     onGetBin?: OnGetBinHandler;
     onValidateForm?: OnValidateFormHandler;
@@ -308,10 +250,7 @@ export interface ParentMessagesProps {
     onChangeRenderMode?: OnChangeRenderModeHandler;
     onUpdateFields?: OnUpdateFieldsHandler;
     onDirectDebitSubmit?: OnDirectDebitSubmitHandler;
-    onSetApplePayPaymentIntent?: OnSetApplePayPaymentIntentHandler;
     onGetCanMakePaymentsWithActiveCard?: OnGetCanMakePaymentsWithActiveCardHandler;
-    onSetGooglePayPaymentIntent?: OnSetGooglePayPaymentIntentHandler;
-    onSetIdealPaymentIntent?: OnSetIdealPaymentIntentHandler;
 }
 
 // the event handler function must be async to make sure that we catch all errors, sync and async
@@ -336,6 +275,8 @@ const getEventListener = (messageBus: MessageBus) => async (e: MessageEvent) => 
     const { event, unparsedLength } = parseEvent(e.data);
 
     try {
+        const setPaymentIntentButtonType = getSetPaymentIntentButtonType(messageBus, event);
+
         if (isSetConfigurationEvent(event)) {
             // Do not remove await here or anywhere else in the function. It ensures that all errors are caught
             await messageBus.onSetConfiguration(event, (result) => {
@@ -349,14 +290,6 @@ const getEventListener = (messageBus: MessageBus) => async (e: MessageEvent) => 
             await messageBus.onSubmit(event, (result) => {
                 messageBus.sendMessage({
                     type: 'chargebee-submit-response',
-                    correlationId: event.correlationId,
-                    ...result,
-                });
-            });
-        } else if (isSetPaypalPaymentIntentEvent(event)) {
-            await messageBus.onSetPaypalPaymentIntent(event, (result) => {
-                messageBus.sendMessage({
-                    type: 'set-paypal-payment-intent-response',
                     correlationId: event.correlationId,
                     ...result,
                 });
@@ -417,26 +350,10 @@ const getEventListener = (messageBus: MessageBus) => async (e: MessageEvent) => 
                     ...result,
                 });
             });
-        } else if (isSetApplePayPaymentIntentEvent(event)) {
-            await messageBus.onSetApplePayPaymentIntent(event, (result) => {
+        } else if (setPaymentIntentButtonType) {
+            await messageBus.setPaymentIntentHandlers[setPaymentIntentButtonType]!(event, (result) => {
                 messageBus.sendMessage({
-                    type: `${setApplePayPaymentIntentMessageType}-response`,
-                    correlationId: event.correlationId,
-                    ...result,
-                });
-            });
-        } else if (isSetGooglePayPaymentIntentEvent(event)) {
-            await messageBus.onSetGooglePayPaymentIntent(event, (result) => {
-                messageBus.sendMessage({
-                    type: `${setGooglePayPaymentIntentMessageType}-response`,
-                    correlationId: event.correlationId,
-                    ...result,
-                });
-            });
-        } else if (isSetIdealPaymentIntentEvent(event)) {
-            await messageBus.onSetIdealPaymentIntent(event, (result) => {
-                messageBus.sendMessage({
-                    type: `${setIdealPaymentIntentMessageType}-response`,
+                    type: `${event.type}-response`,
                     correlationId: event.correlationId,
                     ...result,
                 });
@@ -471,8 +388,6 @@ export class MessageBus {
 
     public onSubmit;
 
-    public onSetPaypalPaymentIntent;
-
     public onGetHeight;
 
     public onGetBin;
@@ -487,19 +402,15 @@ export class MessageBus {
 
     public onDirectDebitSubmit;
 
-    public onSetApplePayPaymentIntent;
-
     public onGetCanMakePaymentsWithActiveCard;
 
-    public onSetGooglePayPaymentIntent;
-    public onSetIdealPaymentIntent;
+    public readonly setPaymentIntentHandlers: SetPaymentIntentHandlers = {};
 
     private eventListener: ((e: MessageEvent) => void) | null = null;
 
     constructor({
         onSetConfiguration,
         onSubmit,
-        onSetPaypalPaymentIntent,
         onGetHeight,
         onGetBin,
         onValidateForm,
@@ -507,14 +418,10 @@ export class MessageBus {
         onChangeRenderMode,
         onUpdateFields,
         onDirectDebitSubmit,
-        onSetApplePayPaymentIntent,
         onGetCanMakePaymentsWithActiveCard,
-        onSetGooglePayPaymentIntent,
-        onSetIdealPaymentIntent,
     }: ParentMessagesProps) {
         this.onSetConfiguration = onSetConfiguration ?? noop;
         this.onSubmit = onSubmit ?? noop;
-        this.onSetPaypalPaymentIntent = onSetPaypalPaymentIntent ?? noop;
         this.onGetHeight = onGetHeight ?? noop;
         this.onGetBin = onGetBin ?? noop;
         this.onValidateForm = onValidateForm ?? noop;
@@ -522,10 +429,12 @@ export class MessageBus {
         this.onChangeRenderMode = onChangeRenderMode ?? noop;
         this.onUpdateFields = onUpdateFields ?? noop;
         this.onDirectDebitSubmit = onDirectDebitSubmit ?? noop;
-        this.onSetApplePayPaymentIntent = onSetApplePayPaymentIntent ?? noop;
         this.onGetCanMakePaymentsWithActiveCard = onGetCanMakePaymentsWithActiveCard ?? noop;
-        this.onSetGooglePayPaymentIntent = onSetGooglePayPaymentIntent ?? noop;
-        this.onSetIdealPaymentIntent = onSetIdealPaymentIntent ?? noop;
+    }
+
+    onSetPaymentIntent<T extends ChargebeeButtonType>(type: T, handler: OnSetPaymentIntentHandler<T>) {
+        // A write through a generic key is checked against every handler type at once, so narrow the record to T.
+        (this.setPaymentIntentHandlers as { [K in T]?: OnSetPaymentIntentHandler<K> })[type] = handler;
     }
 
     initialize() {
@@ -540,46 +449,18 @@ export class MessageBus {
         }
     }
 
-    sendPaypalAuthorizedMessage(data: PaypalAuthorizedPayload) {
-        const message: MessageBusResponse<PaypalAuthorizedPayload> = {
-            status: 'success',
-            data,
-        };
+    sendButtonMessage<E extends ChargebeeButtonEvent>(
+        type: ChargebeeButtonType,
+        event: E,
+        ...args: ButtonEventMessageArgs[E]
+    ) {
+        const messageType = getButtonMessageType(type, event);
+        if (event === 'failed') {
+            this.sendMessage({ type: messageType, status: 'failure', error: args[0] });
+            return;
+        }
 
-        this.sendMessage({
-            type: paypalAuthorizedMessageType,
-            ...message,
-        });
-    }
-
-    sendPaypalFailedMessage(error: any) {
-        const message: PaypalFailedMessage = {
-            type: paypalFailedMessageType,
-            status: 'failure',
-            error,
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendPaypalClickedMessage() {
-        const message: PaypalClickedMessage = {
-            type: paypalClickedMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendPaypalCancelledMessage() {
-        const message: PaypalCancelledMessage = {
-            type: paypalCancelledMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
+        this.sendMessage({ type: messageType, status: 'success', data: event === 'authorized' ? args[0] : {} });
     }
 
     send3dsChallengeMessage(data: ThreeDsChallengePayload, correlationId?: string) {
@@ -670,90 +551,6 @@ export class MessageBus {
             error,
             correlationId,
         });
-    }
-
-    sendApplePayAuthorizedMessage(data: ApplePayAuthorizedPayload) {
-        const message: MessageBusResponse<ApplePayAuthorizedPayload> = {
-            status: 'success',
-            data,
-        };
-
-        this.sendMessage({
-            type: applePayAuthorizedMessageType,
-            ...message,
-        });
-    }
-
-    sendApplePayFailedMessage(error: any) {
-        const message: ApplePayFailedMessage = {
-            type: applePayFailedMessageType,
-            status: 'failure',
-            error,
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendApplePayClickedMessage() {
-        const message: ApplePayClickedMessage = {
-            type: applePayClickedMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendApplePayCancelledMessage() {
-        const message: ApplePayCancelledMessage = {
-            type: applePayCancelledMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendGooglePayAuthorizedMessage(data: GooglePayAuthorizedPayload) {
-        const message: MessageBusResponse<GooglePayAuthorizedPayload> = {
-            status: 'success',
-            data,
-        };
-
-        this.sendMessage({
-            type: googlePayAuthorizedMessageType,
-            ...message,
-        });
-    }
-
-    sendGooglePayFailedMessage(error: any) {
-        const message: GooglePayFailedMessage = {
-            type: googlePayFailedMessageType,
-            status: 'failure',
-            error,
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendGooglePayClickedMessage() {
-        const message: GooglePayClickedMessage = {
-            type: googlePayClickedMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
-    }
-
-    sendGooglePayCancelledMessage() {
-        const message: GooglePayCancelledMessage = {
-            type: googlePayCancelledMessageType,
-            status: 'success',
-            data: {},
-        };
-
-        this.sendMessage(message);
     }
 
     sendApmAuthorizedMessage(method: ApmMethod, data: ApmAuthorizedPayload) {
