@@ -95,6 +95,16 @@ describe('buildQuery', () => {
         it('adds no label clause for an empty label list', () => {
             expect(q({ labelIDs: [], search: { keyword: 'x' } })).toBe('x');
         });
+
+        it('requires Starred on top of the folder, instead of widening it', () => {
+            expect(q({ labelIDs: ['0'], search: { starred: 1 } })).toBe('labelId=\\0 AND labelId=\\10');
+        });
+
+        it('requires Starred within any of the folders and the category', () => {
+            expect(q({ labelIDs: ['L1', 'L2', '24'], search: { starred: 1 } })).toBe(
+                '(labelId=L1 OR labelId=L2) AND labelId=\\10 AND labelId=\\24'
+            );
+        });
     });
 
     describe('attachments filter', () => {

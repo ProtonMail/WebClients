@@ -25,4 +25,6 @@ export interface SearchParameters {
      * part of the search, so a search made only of it is still a search.
      */
     unread?: number;
+    /** 1 to only find starred messages, in whatever folder the search runs in. */
+    starred?: number;
 }

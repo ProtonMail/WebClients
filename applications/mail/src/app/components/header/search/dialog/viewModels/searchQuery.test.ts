@@ -66,6 +66,15 @@ describe('getSearchUrl', () => {
     });
 });
 
+describe('getSearchUrl with Starred', () => {
+    it('carries Starred as a search criterion, next to the folder', () => {
+        const url = getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'starred' }] });
+
+        expect(url).toBe('/inbox#starred=1');
+        expect(extractSearchParameters(toLocation(url))).toMatchObject({ starred: 1 });
+    });
+});
+
 describe('isEmptySearchQuery', () => {
     it('is empty with only blank words', () => {
         expect(isEmptySearchQuery({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '  ', filters: [] })).toBe(true);
@@ -105,6 +114,10 @@ describe('getSearchQueryFromUrl', () => {
         expect(getSearchQueryFromUrl(toLocation('/inbox#keyword=invoice&filter=unread'))?.filters).toEqual([
             { kind: 'unread' },
         ]);
+    });
+
+    it('reads Starred back', () => {
+        expect(getSearchQueryFromUrl(toLocation('/inbox#starred=1'))?.filters).toEqual([{ kind: 'starred' }]);
     });
 
     it('is undefined when the page is not a search', () => {
