@@ -54,6 +54,18 @@ export class VideoPlayer {
         await this.driver.expect.visible(enter);
     }
 
+    async showSubtitleTrack(value: string) {
+        const { root, actions, expect } = this.driver;
+        const menu = actions.getByTitle(root, /^(Audio & subtitles|Subtitles)$/);
+        const select = root.getByRole('combobox', { name: 'Subtitles', exact: true });
+        await menu.click();
+        await expect.visible(select);
+        await actions.selectOption(select, value);
+        await expect.value(select, value);
+        await actions.press(select, 'Escape');
+        await expect.hidden(select);
+    }
+
     async openAudioMenu() {
         await this.audioMenu.click();
         await this.driver.expect.visible(this.audio);

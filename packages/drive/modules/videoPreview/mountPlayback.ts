@@ -6,6 +6,8 @@ import {
 
 import type { Result } from '../../sdk';
 import type { PlaybackErrorCode } from './playbackError';
+import { setupSubtitles } from './setupSubtitles';
+import type { SubtitleFailureCode, SubtitleSource } from './subtitleSource';
 
 export interface VideoPlaybackDriver {
     play(request: {
@@ -24,10 +26,14 @@ export function mountPlayback(
     autoplay: boolean,
     muted: boolean,
     onFailure: (error: PlaybackErrorCode, phase: 'playback' | 'seek') => void,
-    labels: VideoControlLabels
+    labels: VideoControlLabels,
+    openSubtitles?: (signal: AbortSignal, video: HTMLVideoElement) => Promise<SubtitleSource | undefined>,
+    onSubtitleFailure?: (code: SubtitleFailureCode) => void
 ) {
     const video = document.createElement('video');
     video.dataset.testid = 'video-player:video';
+    const subtitleLifetime = new AbortController();
+    let discoveredSubtitles = false;
     let audioId: number | undefined;
     video.playsInline = true;
     video.disableRemotePlayback = true;
@@ -123,6 +129,24 @@ export function mountPlayback(
                 void video.play().catch(update);
             }
             phase = 'playback';
+            if (openSubtitles && !discoveredSubtitles && typeof VTTCue === 'function') {
+                discoveredSubtitles = true;
+                const { signal } = subtitleLifetime;
+                // Captions are optional. Discover them only after the first picture is ready.
+                void openSubtitles(signal, video)
+                    .then((source) => {
+                        if (source && !signal.aborted) {
+                            setupSubtitles(video, source, labels.subtitles, signal, () =>
+                                onSubtitleFailure?.('subtitle_scan')
+                            );
+                        }
+                    })
+                    .catch(() => {
+                        if (!signal.aborted) {
+                            onSubtitleFailure?.('subtitle_discovery');
+                        }
+                    });
+            }
         }
         update();
     };
@@ -149,6 +173,7 @@ export function mountPlayback(
     };
     restart(0, autoplay && !document.hidden);
     return () => {
+        subtitleLifetime.abort();
         current?.abort();
         driver.dispose();
         if (video.srcObject) {

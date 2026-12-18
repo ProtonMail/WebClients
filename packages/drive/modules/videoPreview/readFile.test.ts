@@ -44,3 +44,55 @@ it('skips queued reads for a cancelled request and reuses a block already in fli
         port2.close();
     }
 });
+
+it.each([
+    { buffering: true, order: [0, 2 * BLOCK_SIZE, BLOCK_SIZE] },
+    { buffering: false, order: [0, BLOCK_SIZE, 2 * BLOCK_SIZE] },
+])('prioritizes playback reads only while buffering ($buffering)', async ({ buffering, order }) => {
+    const { port1, port2 } = new MessageChannel();
+    const gate = Promise.withResolvers<void>();
+    const started = Promise.withResolvers<void>();
+    const read = vi.fn(async (offset: number, length: number) => {
+        if (offset === 0) {
+            started.resolve();
+            await gate.promise;
+        }
+        return new Blob([new Uint8Array(length)]);
+    });
+    const close = serveFileRanges(port1 as unknown as MessagePort, 4 * BLOCK_SIZE, read, vi.fn());
+
+    try {
+        const file = createFileReader(port2 as unknown as MessagePort, 4 * BLOCK_SIZE);
+        const first = file(0, 1);
+        await started.promise;
+        const subtitles = file.subtitles(BLOCK_SIZE, 1, undefined, () => buffering);
+        const playback = file(2 * BLOCK_SIZE, 1);
+        gate.resolve();
+        await Promise.all([first, subtitles, playback]);
+        expect(read.mock.calls.map(([offset]) => offset)).toEqual(order);
+    } finally {
+        gate.resolve();
+        close();
+        port2.close();
+    }
+});
+
+it('keeps playback blocks cached during subtitle scans and reuses a prefetched subtitle block', async () => {
+    const { port1, port2 } = new MessageChannel();
+    const size = 22 * BLOCK_SIZE;
+    const read = vi.fn(async (_offset: number, length: number) => new Blob([new Uint8Array(length)]));
+    const close = serveFileRanges(port1 as unknown as MessagePort, size, read, vi.fn());
+
+    try {
+        const file = createFileReader(port2 as unknown as MessagePort, size);
+        await file(0, 16 * BLOCK_SIZE);
+        await file.subtitles(16 * BLOCK_SIZE, 6 * BLOCK_SIZE);
+        read.mockClear();
+        await file(0, 1);
+        await file(21 * BLOCK_SIZE, 1);
+        expect(read).not.toHaveBeenCalled();
+    } finally {
+        close();
+        port2.close();
+    }
+});

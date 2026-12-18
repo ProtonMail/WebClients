@@ -4,16 +4,38 @@ import { BLOCK_SIZE } from './rangeSize';
 /** Serializes access to the file port. The cache belongs to this frame and dies with it. */
 export function createFileReader(port: MessagePort, size: number) {
     const blocks = new Map<number, Uint8Array<ArrayBuffer>>();
+    const subtitleBlocks = new Map<number, Uint8Array<ArrayBuffer>>();
+    let playbackPending = 0;
     let tail = Promise.resolve();
-    const getBlock = (offset: number, signal?: AbortSignal) => {
-        const cached = blocks.get(offset);
+    function getCachedBlock(offset: number, forSubtitles: boolean) {
+        const cached = blocks.get(offset) ?? subtitleBlocks.get(offset);
+        if (cached && !forSubtitles && subtitleBlocks.delete(offset)) {
+            cacheBlock(blocks, 16, offset, cached);
+        }
+        return cached;
+    }
+
+    async function getBlock(
+        offset: number,
+        signal: AbortSignal | undefined,
+        forSubtitles: boolean,
+        yieldToPlayback?: () => boolean
+    ) {
+        const cached = getCachedBlock(offset, forSubtitles);
         if (cached) {
             return cached;
         }
+        // An in-flight range cannot be preempted. At each block boundary let pending video reads go first.
+        while (yieldToPlayback?.() && playbackPending > 0) {
+            signal?.throwIfAborted();
+            await tail;
+        }
+        if (!forSubtitles) {
+            playbackPending++;
+        }
         const pending = tail.then(async () => {
             signal?.throwIfAborted();
-            // A different caller may have loaded this block while the request was queued.
-            const cached = blocks.get(offset);
+            const cached = getCachedBlock(offset, forSubtitles);
             if (cached) {
                 return cached;
             }
@@ -31,22 +53,32 @@ export function createFileReader(port: MessagePort, size: number) {
             });
             // Keep a completed block for the next track even if its caller was cancelled.
             const bytes = new Uint8Array(await blob.arrayBuffer());
-            blocks.set(offset, bytes);
-            if (blocks.size > 16) {
-                const oldest = blocks.keys().next();
-                if (!oldest.done) {
-                    blocks.delete(oldest.value);
-                }
+            if (forSubtitles) {
+                cacheBlock(subtitleBlocks, 4, offset, bytes);
+            } else {
+                cacheBlock(blocks, 16, offset, bytes);
             }
             return bytes;
         });
-        tail = pending.then(
+        const finished = pending.finally(() => {
+            if (!forSubtitles) {
+                playbackPending--;
+            }
+        });
+        tail = finished.then(
             () => {},
             () => {}
         );
-        return pending;
-    };
-    return async (start: number, length: number, signal?: AbortSignal): Promise<Uint8Array<ArrayBuffer>> => {
+        return finished;
+    }
+
+    async function read(
+        start: number,
+        length: number,
+        signal?: AbortSignal,
+        forSubtitles = false,
+        yieldToPlayback?: () => boolean
+    ): Promise<Uint8Array<ArrayBuffer>> {
         if (
             !Number.isSafeInteger(start) ||
             start < 0 ||
@@ -62,12 +94,32 @@ export function createFileReader(port: MessagePort, size: number) {
         while (copied < output.length) {
             const position = start + copied;
             const offset = position - (position % BLOCK_SIZE);
-            const block = await getBlock(offset, signal);
+            const block = await getBlock(offset, signal, forSubtitles, yieldToPlayback);
             signal?.throwIfAborted();
             const chunk = block.subarray(position - offset, position - offset + output.length - copied);
             output.set(chunk, copied);
             copied += chunk.length;
         }
         return output;
-    };
+    }
+
+    return Object.assign(read, {
+        subtitles: (start: number, length: number, signal?: AbortSignal, yieldToPlayback: () => boolean = () => true) =>
+            read(start, length, signal, true, yieldToPlayback),
+    });
+}
+
+function cacheBlock(
+    cache: Map<number, Uint8Array<ArrayBuffer>>,
+    limit: number,
+    offset: number,
+    bytes: Uint8Array<ArrayBuffer>
+) {
+    cache.set(offset, bytes);
+    if (cache.size > limit) {
+        const oldest = cache.keys().next();
+        if (!oldest.done) {
+            cache.delete(oldest.value);
+        }
+    }
 }

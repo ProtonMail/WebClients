@@ -1,4 +1,4 @@
-import type { AudioChoice } from './createVideoControls';
+import type { AudioChoice, VideoControlLabels } from './createVideoControls';
 import { setIcon, styleControl } from './streamControls';
 
 function createField(select: HTMLSelectElement, text: string) {
@@ -23,9 +23,14 @@ function createField(select: HTMLSelectElement, text: string) {
     return field;
 }
 
-export function createVideoTrackMenu(label: string, selectAudio: (id: number) => void, signal: AbortSignal) {
+export function createVideoTrackMenu(
+    video: HTMLVideoElement,
+    labels: VideoControlLabels,
+    selectAudio: (id: number) => void,
+    signal: AbortSignal
+) {
     const audio = document.createElement('select');
-    audio.setAttribute('aria-label', label);
+    audio.setAttribute('aria-label', labels.audio);
     audio.addEventListener('change', () => selectAudio(Number(audio.value)), { signal });
     const element = document.createElement('details');
     const summary = document.createElement('summary');
@@ -52,9 +57,59 @@ export function createVideoTrackMenu(label: string, selectAudio: (id: number) =>
         borderRadius: '18px',
     });
 
-    setIcon(summary, 'tracks', label);
-    element.hidden = true;
-    panel.append(createField(audio, label));
+    const subtitles = document.createElement('select');
+    subtitles.setAttribute('aria-label', labels.subtitles);
+    const audioField = createField(audio, labels.audio);
+    const subtitleField = createField(subtitles, labels.subtitles);
+    panel.append(audioField, subtitleField);
+    let textTracks: TextTrack[] = [];
+
+    function refreshVisibility() {
+        const hasAudio = audio.options.length > 1;
+        const hasSubtitles = textTracks.length > 0;
+        audioField.hidden = !hasAudio;
+        subtitleField.hidden = !hasSubtitles;
+        element.hidden = !hasAudio && !hasSubtitles;
+        if (element.hidden) {
+            element.open = false;
+        }
+        let label = labels.audio;
+        if (hasSubtitles) {
+            label = hasAudio ? labels.tracks : labels.subtitles;
+        }
+        setIcon(summary, 'tracks', label);
+    }
+
+    const syncSubtitles = () => {
+        const selected = textTracks.findIndex((track) => track.mode === 'showing');
+        subtitles.value = selected < 0 ? '' : String(selected);
+    };
+    const refreshSubtitles = () => {
+        textTracks = Array.from(video.textTracks ?? []).filter(
+            ({ kind }) => kind === 'subtitles' || kind === 'captions'
+        );
+        subtitles.replaceChildren(
+            new Option(labels.off, ''),
+            ...textTracks.map(
+                (track, index) => new Option(track.label || track.language || String(index + 1), String(index))
+            )
+        );
+        syncSubtitles();
+        refreshVisibility();
+    };
+    subtitles.addEventListener(
+        'change',
+        () => {
+            textTracks.forEach((track, index) => {
+                track.mode = subtitles.value === String(index) ? 'showing' : 'disabled';
+            });
+        },
+        { signal }
+    );
+    video.textTracks?.addEventListener?.('addtrack', refreshSubtitles, { signal });
+    video.textTracks?.addEventListener?.('removetrack', refreshSubtitles, { signal });
+    video.textTracks?.addEventListener?.('change', syncSubtitles, { signal });
+    refreshSubtitles();
     element.append(summary, panel);
 
     element.addEventListener(
@@ -85,14 +140,12 @@ export function createVideoTrackMenu(label: string, selectAudio: (id: number) =>
         setOptions(choices: AudioChoice[], selected: number) {
             audio.replaceChildren(
                 ...choices.map(
-                    ({ id, name }, index) => new Option([String(index + 1), name || label].join(' · '), String(id))
+                    ({ id, name }, index) =>
+                        new Option([String(index + 1), name || labels.audio].join(' · '), String(id))
                 )
             );
             audio.value = String(selected);
-            element.hidden = choices.length < 2;
-            if (element.hidden) {
-                element.open = false;
-            }
+            refreshVisibility();
         },
     };
 }

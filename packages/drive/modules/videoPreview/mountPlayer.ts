@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { traceError } from '@proton/shared/lib/helpers/sentry';
+
 import type { SeekableReadableStream } from '../../sdk';
 import { sandboxedLibraryOptions } from '../sandbox/createSandboxedLibrary';
 import { createSandbox } from '../sandbox/host';
@@ -65,7 +67,12 @@ export function mountVideoPlayer(
             }
             return new Blob(chunks);
         },
-        fail
+        fail,
+        (code) =>
+            traceError(new Error('Proton Stream subtitles unavailable'), {
+                level: 'debug',
+                tags: { component: 'drive-proton-stream', phase: 'subtitles', errorType: code },
+            })
     );
     void frame
         .mountPlayer(channel.port2, size, duration, !document.hidden, shouldMuteAutoplay(navigator), getVideoLabels())

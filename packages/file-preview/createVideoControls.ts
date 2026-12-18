@@ -1,5 +1,6 @@
 import { createStreamLoader } from './createStreamLoader';
 import { createVideoTrackMenu } from './createVideoTrackMenu';
+import { keepCaptionsAboveControls } from './keepCaptionsAboveControls';
 import { setIcon, styleControl } from './streamControls';
 import { createStreamSlider } from './streamSlider';
 
@@ -12,6 +13,9 @@ export interface VideoControlLabels {
     seek: string;
     speed: string;
     audio: string;
+    subtitles: string;
+    off: string;
+    tracks: string;
     fullscreen: string;
     exitFullscreen: string;
     loading: string;
@@ -70,7 +74,7 @@ export function createVideoControls(
     surface.append(video);
     const listeners = new AbortController();
     const { signal } = listeners;
-    const tracks = createVideoTrackMenu(labels.audio, actions.selectAudio, signal);
+    const tracks = createVideoTrackMenu(video, labels, actions.selectAudio, signal);
     const playback = document.createElement('div');
     const row = document.createElement('div');
     const time = document.createElement('span');
@@ -317,7 +321,11 @@ export function createVideoControls(
     row.append(play, mute, sound.element, time, tools);
     playback.append(timeline.element, row);
     surface.append(playback, pausedOverlay, loading.element);
-    const observer = new ResizeObserver(updateLayout);
+    const captions = keepCaptionsAboveControls(video, playback, signal);
+    const observer = new ResizeObserver(() => {
+        updateLayout();
+        captions.update();
+    });
     observer.observe(surface);
     updateLayout();
     let keyboard = false;
@@ -351,6 +359,7 @@ export function createVideoControls(
         if (playback.style.opacity !== '0') {
             playback.style.opacity = '0';
             playback.style.pointerEvents = 'none';
+            captions.update();
         }
     };
     const showControls = () => {
@@ -358,6 +367,7 @@ export function createVideoControls(
         if (playback.style.opacity !== '1') {
             playback.style.opacity = '1';
             playback.style.pointerEvents = 'auto';
+            captions.update();
         }
         if (!video.paused && !video.ended) {
             idle = setTimeout(() => {
@@ -437,6 +447,7 @@ export function createVideoControls(
         dispose() {
             listeners.abort();
             observer.disconnect();
+            captions.destroy();
             clearTimeout(idle);
             loading.show(false);
             surface.remove();

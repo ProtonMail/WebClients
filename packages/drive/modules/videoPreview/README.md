@@ -23,19 +23,25 @@ Drive preview                   Isolated iframe
 
 Partial reads cannot establish whole-file integrity or verify the file signature. Keep the parser inside the opaque frame. The visible media frame allows local blob playback, autoplay and fullscreen. It has no network or worker access.
 
+## Embedded subtitles
+
+The player discovers embedded text tracks in MKV and WebM after the first picture is ready. The track menu starts with subtitles off. Selecting a track reads ahead in the same isolated frame and renders native cues. A seek cancels the previous scan. Cues are bounded and expired cues are removed. The scan pauses at the cue limit and resumes as playback frees space. Subtitle reads reuse cached playback blocks, keep their own misses in a 1 MiB cache and yield to pending playback reads while the video is buffering. ASS and SSA tracks supply plain dialogue without their original styling. Unsupported or malformed subtitle tracks and distant seeks without an index can leave captions unavailable. The parser does not read subtitles in live WebM clusters with unknown sizes.
+
 ## Diagnosing fallbacks
 
 A driver returns a `Result`. The sandbox converts exceptions into the codes in `playbackError.ts`. Drive validates the startup result and later failure messages before closing the frame and trying its usual player. Closing a preview or replacing a pending seek does not count as a failure.
 
 Search Sentry for `component:drive-proton-stream` at debug level. Add `phase:startup`, `phase:range`, `phase:playback` or `phase:seek` to narrow the search. For example, `format:mp4 errorType:delayed_start` finds MP4 previews that fell back because the first picture was late. The format comes from the declared file type and is limited to `mkv`, `webm`, `mp4` and `quicktime`. Never include the original error, track metadata, file details or raw MIME parameters.
 
-TODO(telemetry) — Measure eligible, skipped and attempted previews, time to first frame, completed and cancelled seeks, and the final outcome after fallback. Track each failure code alongside successes to calculate rates. A Sentry event only records the handoff to the usual player. It cannot tell us whether the user ultimately watched the video.
+TODO(telemetry) — Measure eligible, skipped and attempted previews, time to first frame, completed and cancelled seeks, and the final outcome after fallback. Track each failure code alongside successes to calculate rates. A fallback event only records the handoff to the usual player. It cannot tell us whether the user ultimately watched the video.
+
+Optional subtitle failures are reported at debug level with `component:drive-proton-stream`, `phase:subtitles` and either `errorType:subtitle_discovery` or `errorType:subtitle_scan`. The host reports each code once per preview. Unsupported containers and cancelled scans do not produce these reports.
 
 ## Adding support in follow-up MRs
 
 | Change | Where it belongs | Regression to cover |
 | --- | --- | --- |
-| Captions | Add an optional subtitle source per container. | Malformed cues leave playback working. |
+| MP4 and MOV subtitles | Add a subtitle source for QuickTime and MP4. | Unsupported subtitle formats leave playback working. |
 | Dolby and TrueHD adapters | Try conversion after browser passthrough. Review worker permissions separately for TrueHD. | A decoder failure falls back to a compatible track. |
 | MPEG transport streams | Add a driver for broadcast timestamps. Review upload classification separately. | TypeScript source files keep their verified text preview. |
 
@@ -53,4 +59,11 @@ ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c copy two-tracks.mov
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c copy -movflags frag_keyframe+empty_moov+default_base_moof delayed-video.mp4
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c:v libx264 -bf 0 -g 4 -c:a copy -movflags frag_keyframe+empty_moov+default_base_moof two-tracks-fragmented.mp4
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c:v libvpx-vp9 -vf scale=160:90,format=yuv420p -g 4 -c:a libopus -ar 48000 -frame_duration 60 two-tracks.webm
+```
+
+To regenerate the WebM subtitle fixture, export the MKV dialogue to WebVTT and add it to the existing WebM.
+
+```sh
+ffmpeg -i two-tracks.mkv -map 0:s:0 captions.vtt
+ffmpeg -i two-tracks.webm -i captions.vtt -map 0 -map 1 -c copy with-subtitles.webm
 ```
