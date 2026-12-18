@@ -139,7 +139,15 @@ export const pageFromUrl = (location: Pick<Location, 'hash'>) => stringToPage(ge
 export const sortFromUrl = (location: Location, labelID?: string) =>
     stringToSort(getSearchParams(location.hash).sort, labelID);
 
-export const filterFromUrl = (location: Location) => stringToFilter(getSearchParams(location.hash).filter);
+/** The list filter, with the search's Unread criterion applied as the Unread filter it is. */
+export const filterFromUrl = (location: Location): Filter => {
+    const { filter, unread } = getSearchParams(location.hash);
+    const listFilter = stringToFilter(filter);
+    if (stringToInt(unread) === 1) {
+        return { ...listFilter, Unread: 1 };
+    }
+    return listFilter;
+};
 
 export const categoryIDFromUrl = (location: Location): CategoryLabelID | undefined => {
     const humanCategory = getSearchParams(location.hash).category;
@@ -156,7 +164,7 @@ export const categoryIDFromUrl = (location: Location): CategoryLabelID | undefin
 };
 
 export const extractSearchParameters = (location: Location): SearchParameters => {
-    const { address, from, to, keyword, begin, end, wildcard, attachments } = getSearchParams(location.hash);
+    const { address, from, to, keyword, begin, end, wildcard, attachments, unread } = getSearchParams(location.hash);
     return {
         address,
         from,
@@ -166,6 +174,7 @@ export const extractSearchParameters = (location: Location): SearchParameters =>
         end: stringToInt(end),
         wildcard: stringToInt(wildcard),
         attachments: stringToInt(attachments),
+        unread: stringToInt(unread),
     };
 };
 
@@ -176,13 +185,22 @@ export const setSortInUrl = (location: Location, sort: Sort) =>
     changeSearchParams(location.pathname, location.hash, { page: undefined, sort: sortToString(sort) });
 
 export const setFilterInUrl = (location: Location, filter: Filter) =>
-    changeSearchParams(location.pathname, location.hash, { page: undefined, filter: filterToString(filter) });
+    changeSearchParams(location.pathname, location.hash, {
+        page: undefined,
+        filter: filterToString(filter),
+        unread: undefined,
+    });
 
 export const resetFilterAndSort = (location: Location) =>
-    changeSearchParams(location.pathname, location.hash, { page: undefined, filter: undefined, sort: undefined });
+    changeSearchParams(location.pathname, location.hash, {
+        page: undefined,
+        filter: undefined,
+        unread: undefined,
+        sort: undefined,
+    });
 
 export const resetFilter = (location: Location) =>
-    changeSearchParams(location.pathname, location.hash, { filter: undefined });
+    changeSearchParams(location.pathname, location.hash, { filter: undefined, unread: undefined });
 
 export const resetSort = (location: Location) =>
     changeSearchParams(location.pathname, location.hash, { sort: undefined });

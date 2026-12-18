@@ -5,6 +5,10 @@ describe('isSearch', () => {
         expect(isSearch({ attachments: 1 })).toBe(true);
     });
 
+    it('is a search with only the unread criterion', () => {
+        expect(isSearch({ unread: 1 })).toBe(true);
+    });
+
     it('is not a search without any criterion', () => {
         expect(isSearch({})).toBe(false);
     });

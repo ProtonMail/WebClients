@@ -104,6 +104,15 @@ const addHasAttachments = (viewModel: SearchViewModel) => {
     viewModel.confirm();
 };
 
+/** Highlights the item with this id in the menu on screen, and confirms it. */
+const pickItem = (viewModel: SearchViewModel, menu: PublicOf<MenuViewModel>, id: string) => {
+    const index = menu.getSnapshot().items.findIndex((item) => {
+        return item.id === id;
+    });
+    menu.highlight(index);
+    viewModel.confirm();
+};
+
 const itemLabels = (menu: PublicOf<MenuViewModel>) => {
     return menu.getSnapshot().items.map(({ label }) => {
         return label;
@@ -406,12 +415,12 @@ describe('SearchViewModel', () => {
             expect(addFilter.getSnapshot().menu).toBeUndefined();
         });
 
-        it('lists Has attachments, highlighted', () => {
+        it('lists the filters it adds in one click, the first one highlighted', () => {
             const { viewModel } = openSearch();
 
             const { menu } = openAddFilter(viewModel);
 
-            expect(itemLabels(menu)).toEqual(['Has attachments']);
+            expect(itemLabels(menu)).toEqual(['Has attachments', 'Unread']);
             expect(menu.getSnapshot().highlightedIndex).toBe(0);
         });
 
@@ -422,6 +431,15 @@ describe('SearchViewModel', () => {
 
             expect(getFilters(viewModel)).toEqual([{ kind: 'hasAttachments' }]);
             expect(getOpenMenus(viewModel)).toEqual([]);
+        });
+
+        it('adds Unread after the pills already there', () => {
+            const { viewModel } = openSearch();
+            addHasAttachments(viewModel);
+
+            pickItem(viewModel, openAddFilter(viewModel).menu, 'unread');
+
+            expect(getFilters(viewModel)).toEqual([{ kind: 'hasAttachments' }, { kind: 'unread' }]);
         });
 
         it('replaces a pill of the same kind instead of adding a second one', () => {
