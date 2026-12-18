@@ -6,10 +6,12 @@ import { serveFileRanges } from './ranges';
 const open = (read = vi.fn(async (_start: number, length: number) => new Blob([new Uint8Array(length)]))) => {
     const { port1, port2 } = new MessageChannel();
     const fail = vi.fn();
-    const close = serveFileRanges(port1 as unknown as MessagePort, 1024 * 1024, read, fail);
+    const report = vi.fn();
+    const close = serveFileRanges(port1 as unknown as MessagePort, 1024 * 1024, read, fail, report);
     return {
         read,
         fail,
+        report,
         port: port2,
         close: () => {
             close();
@@ -50,7 +52,23 @@ describe('the preview file port', () => {
         }
     });
 
+    it('reports a subtitle diagnostic once and continues serving reads', async () => {
+        const { port, fail, report, close } = open();
+        try {
+            const response = new Promise<Blob>((resolve) => port.once('message', resolve));
+            port.postMessage({ subtitleFailure: 'subtitle_discovery' });
+            port.postMessage({ subtitleFailure: 'subtitle_discovery' });
+            port.postMessage({ offset: 0, length: 10 });
+            expect((await response).size).toBe(10);
+            expect(report).toHaveBeenCalledExactlyOnceWith('subtitle_discovery');
+            expect(fail).not.toHaveBeenCalled();
+        } finally {
+            close();
+        }
+    });
+
     it.each([
+        { subtitleFailure: 'subtitle_scan', detail: 'private-file.mkv' },
         { error: 'private-file.mov', phase: 'playback' },
         { error: 'driver', phase: 'seek', message: 'private-file.mov' },
         { error: 'driver', phase: 'private-file.mov' },

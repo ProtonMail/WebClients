@@ -1,9 +1,14 @@
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback, type VideoPlaybackDriver } from './mountPlayback';
+import type { SubtitleFailureCode } from './subtitleSource';
+import { openMkvSubtitles } from './subtitles';
 import { getVideoLabels } from './videoLabels';
 
-export async function mountTestVideo() {
-    const file = await (await fetch(new URL('./fixtures/two-tracks.mkv', import.meta.url))).blob();
+export async function mountTestVideo({
+    subtitles = false,
+    fixture = 'two-tracks.mkv',
+}: { subtitles?: boolean | 'malformed'; fixture?: string } = {}) {
+    const file = await (await fetch(new URL(`./fixtures/${fixture}`, import.meta.url))).blob();
     const container = document.body.appendChild(document.createElement('div'));
     Object.assign(container.style, { width: '100%', height: '80vh' });
     const gate = Promise.withResolvers<void>();
@@ -17,6 +22,7 @@ export async function mountTestVideo() {
     }, file.size);
     let latest: Parameters<VideoPlaybackDriver['play']>[0];
     const failures: string[] = [];
+    const subtitleFailures: SubtitleFailureCode[] = [];
     // Observe the requests reaching the real driver, including the selected track after a seek.
     const dispose = mountPlayback(
         container,
@@ -30,7 +36,18 @@ export async function mountTestVideo() {
         false,
         true,
         (code) => failures.push(code),
-        getVideoLabels()
+        getVideoLabels(),
+        subtitles
+            ? (signal) =>
+                  openMkvSubtitles(async (offset, length, scanSignal = signal) => {
+                      scanSignal.throwIfAborted();
+                      if (subtitles === 'malformed') {
+                          return Uint8Array.of(0);
+                      }
+                      return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer());
+                  }, file.size)
+            : undefined,
+        (code) => subtitleFailures.push(code)
     );
     return {
         get video() {
@@ -46,6 +63,7 @@ export async function mountTestVideo() {
             gate.resolve();
         },
         failures,
+        subtitleFailures,
         resize(width: number) {
             container.style.width = width + 'px';
         },

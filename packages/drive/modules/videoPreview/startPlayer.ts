@@ -6,6 +6,7 @@ import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback } from './mountPlayback';
 import { classifyPlaybackError, type PlaybackErrorCode } from './playbackError';
 import { createFileReader } from './readFile';
+import { openMkvSubtitles } from './subtitles';
 
 export function createPlayerApi() {
     // Each iframe serves one file. Play, pause and seek all reuse the mounted player.
@@ -24,14 +25,31 @@ export function createPlayerApi() {
         }
         started = true;
         try {
-            const driver = createMediabunnyDriver(createFileReader(port, size), size, duration);
+            const read = createFileReader(port, size);
+            const driver = createMediabunnyDriver(read, size, duration);
             const dispose = mountPlayback(
                 preparePreviewRoot(),
                 driver,
                 autoplay,
                 muted,
                 (error, phase) => port.postMessage({ error, phase }),
-                labels
+                labels,
+                async (signal, video) => {
+                    // Queue fairly once video can keep playing. Strict priority during
+                    // prefetch would let playback evict subtitle blocks before the scan.
+                    const videoNeedsData = () => video.readyState < video.HAVE_FUTURE_DATA;
+                    const subtitleRead = (offset: number, length: number, scanSignal = signal) =>
+                        read.subtitles(offset, length, scanSignal, videoNeedsData);
+                    const prefix = await subtitleRead(0, 4);
+                    if (
+                        prefix.length !== 4 ||
+                        new DataView(prefix.buffer, prefix.byteOffset, 4).getUint32(0) !== 0x1a45dfa3
+                    ) {
+                        return;
+                    }
+                    return openMkvSubtitles(subtitleRead, size);
+                },
+                (subtitleFailure) => port.postMessage({ subtitleFailure })
             );
             window.addEventListener(
                 'pagehide',
