@@ -6,6 +6,7 @@ import chunk from '@proton/utils/chunk';
 
 import { MAX_BATCH_PER_IMPORT_REQUEST } from '../../../constants';
 import type { FolderLimits, FoldersById } from '../../../lib/folders/folder.utils';
+import { nameUnnamedFields } from '../../../lib/import/helpers/fields';
 import { planImportFolders } from '../../../lib/import/helpers/folders';
 import { type ImportReport, formatIgnoredItem, getSampleLoginPreview } from '../../../lib/import/helpers/report';
 import type { ImportFolder, ImportVault } from '../../../lib/import/types';
@@ -166,9 +167,10 @@ function* importWorker(
      * depend on the target share and the user's plan */
     const folderWarnings: string[] = [];
 
+    const vaults = data.vaults.map((vault) => ({ ...vault, items: vault.items.map(nameUnnamedFields) }));
     const sanitized = URLAdvancedModesEnabled
-        ? data.vaults
-        : data.vaults.map((vault) => ({
+        ? vaults
+        : vaults.map((vault) => ({
               ...vault,
               items: vault.items.map((item) =>
                   item.type === 'login'
