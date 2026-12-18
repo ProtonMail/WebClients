@@ -212,6 +212,7 @@ const AdvancedSearch = ({
             starred: UNDEFINED,
             label: UNDEFINED,
             searchCategory: UNDEFINED,
+            datePreset: UNDEFINED,
             sort: UNDEFINED, // Make sure to reset sort parameter when performing an advanced search
             page: UNDEFINED, // Reset page parameter when performing an advanced search so that search results are shown from the first page
         });

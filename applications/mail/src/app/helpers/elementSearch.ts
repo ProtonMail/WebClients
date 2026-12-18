@@ -1,4 +1,5 @@
-import type { Filter, SearchParameters } from '@proton/shared/lib/mail/search';
+import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
+import type { Filter, SearchParameters, Sort } from '@proton/shared/lib/mail/search';
 
 export const isSearch = (searchParams: SearchParameters) =>
     !!searchParams.address ||
@@ -54,3 +55,17 @@ export const hasAttachmentsFilter = (filter?: Filter) => filter?.Attachments ===
 /** Whether only messages with attachments are listed, through the list filter or the search. */
 export const isAttachmentsOnly = (filter: Filter | undefined, search: SearchParameters) =>
     hasAttachmentsFilter(filter) || search.attachments === 1;
+
+/**
+ * The order of a list. The server rejects a keyword search between dates sorted by snooze time, the sort of the inbox
+ * and Snoozed, so such a search sorts by time. The server query and the list share it, so they agree on the order.
+ */
+export const getSearchSort = (sort: Sort, search: SearchParameters, labelID: string): Sort => {
+    const hasDates = search.begin !== undefined || search.end !== undefined;
+    if (sort.sort !== 'SnoozeTime' || !search.keyword || !hasDates) {
+        return sort;
+    }
+    // Snoozed reverses the order to list what comes back first, which means nothing by time
+    const desc = labelID === MAILBOX_LABEL_IDS.SNOOZED ? !sort.desc : sort.desc;
+    return { sort: 'Time', desc };
+};

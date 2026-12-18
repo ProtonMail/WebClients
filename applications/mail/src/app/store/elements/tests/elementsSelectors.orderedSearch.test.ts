@@ -287,3 +287,41 @@ describe('bypass filter — ordered search results', () => {
         expect(state.bypassFilter).toEqual([]);
     });
 });
+
+describe('elements selector — sort of a keyword search between dates', () => {
+    const visibleIDs = (sort: ElementsStateParams['sort'], search: ElementsStateParams['search']) => {
+        const params: ElementsStateParams = {
+            ...newElementsState().params,
+            labelID: MAILBOX_LABEL_IDS.INBOX,
+            conversationMode: false,
+            sort,
+            search,
+        };
+        const state = newElementsState({ params, beforeFirstLoad: false }) as Draft<ElementsState>;
+        // `back` came back from snooze: older, but snoozed until after `recent` arrived
+        addESResults(state, {
+            type: 'elements/addESResults',
+            payload: {
+                page: 0,
+                elements: [message('back', 10, { SnoozeTime: 30 }), message('recent', 20)],
+                params,
+                pageSize: MAIL_PAGE_SIZE.FIFTY,
+                ordered: false,
+            },
+        });
+        return elementsSelector(toMailState(state)).map(({ ID }) => {
+            return ID;
+        });
+    };
+
+    it('sorts by time, like the server, instead of snooze time', () => {
+        expect(visibleIDs({ sort: 'SnoozeTime', desc: true }, { keyword: 'invoice', begin: 1 })).toEqual([
+            'recent',
+            'back',
+        ]);
+    });
+
+    it('keeps sorting by snooze time without dates', () => {
+        expect(visibleIDs({ sort: 'SnoozeTime', desc: true }, { keyword: 'invoice' })).toEqual(['back', 'recent']);
+    });
+});

@@ -44,8 +44,16 @@ interface Props {
 
 /** The menu of +: the filters it adds, or the menu of the one picked, under a back header. */
 export const AddFilterMenu = ({ id, viewModel }: Props) => {
-    const { menu, labelMenu, categoryMenu } = useViewModel(viewModel);
+    const { menu, dateMenu, labelMenu, categoryMenu } = useViewModel(viewModel);
 
+    if (dateMenu) {
+        const title = c('Search filter').t`Date`;
+        return (
+            <BackHeader title={title} viewModel={viewModel}>
+                <SearchFilterMenu id={id} label={title} viewModel={dateMenu} />
+            </BackHeader>
+        );
+    }
     if (labelMenu) {
         const title = c('Search filter').t`Label`;
         return (

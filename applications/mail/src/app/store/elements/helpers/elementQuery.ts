@@ -10,6 +10,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { CUSTOM_VIEWS_LABELS } from '@proton/shared/lib/mail/constants';
 import range from '@proton/utils/range';
 
+import { getSearchSort } from '../../../helpers/elementSearch';
 import { appendCategoryIDsInInbox, convertCustomViewLabelsToAlmostAllMail } from '../../../helpers/labels';
 import type { Element } from '../../../models/element';
 import type { ElementsStateParams, QueryParams, QueryResults, RetryData } from '../elementsTypes';
@@ -43,6 +44,8 @@ const getQueryElementsParameters = ({
         effectiveLabelID = [...[effectiveLabelID].flat(), ...requiredLabelIDs];
     }
 
+    const searchSort = getSearchSort(sort, search, labelID);
+
     // Only send NewsletterSubscriptionID when we're actually in the newsletter subscriptions view
     const shouldIncludeNewsletterSubscriptionID = labelID === CUSTOM_VIEWS_LABELS.NEWSLETTER_SUBSCRIPTIONS;
 
@@ -51,8 +54,8 @@ const getQueryElementsParameters = ({
         PageSize: pageSize,
         Limit: pageSize,
         LabelID: effectiveLabelID,
-        Sort: sort.sort,
-        Desc: sort.desc ? 1 : 0,
+        Sort: searchSort.sort,
+        Desc: searchSort.desc ? 1 : 0,
         Begin: search.begin,
         End: search.end,
         // BeginID,

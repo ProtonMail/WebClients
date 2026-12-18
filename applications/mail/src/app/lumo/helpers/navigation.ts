@@ -120,6 +120,8 @@ const CLEARED_LIST_QUERY = {
     category: undefined,
     // The search's `category` criterion, under another name in the URL than the inbox tab's
     searchCategory: undefined,
+    // Names the preset `begin` came from; left behind, search would show a date filter the URL no longer has
+    datePreset: undefined,
 } satisfies Record<keyof SearchParameters, undefined> & Record<string, undefined>;
 
 export type ListQuery = Partial<Record<keyof typeof CLEARED_LIST_QUERY, string | undefined>>;

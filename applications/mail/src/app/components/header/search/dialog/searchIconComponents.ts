@@ -1,4 +1,5 @@
 import type { IconComponent } from '@proton/icons/component';
+import { IcCalendarDay } from '@proton/icons/icons/IcCalendarDay';
 import { IcDrawerDividers } from '@proton/icons/icons/IcDrawerDividers';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
@@ -16,6 +17,7 @@ const ICONS: Record<SearchIconName, IconComponent> = {
     star: IcStar,
     tag: IcTag,
     drawerDividers: IcDrawerDividers,
+    calendarDay: IcCalendarDay,
 };
 
 export const getSearchIcon = (icon: SearchIcon): IconComponent => {

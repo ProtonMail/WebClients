@@ -116,8 +116,8 @@ const getOpenMenus = (viewModel: SearchViewModel) => {
 
 /** The menus of + set in place of its list of filters: never more than one. */
 const getFilterMenus = (viewModel: SearchViewModel) => {
-    const { labelMenu, categoryMenu } = getAddFilter(viewModel).getSnapshot();
-    return [labelMenu, categoryMenu].filter((menu) => {
+    const { dateMenu, labelMenu, categoryMenu } = getAddFilter(viewModel).getSnapshot();
+    return [dateMenu, labelMenu, categoryMenu].filter((menu) => {
         return !!menu;
     });
 };
@@ -170,6 +170,16 @@ const openCategoryMenu = (viewModel: SearchViewModel) => {
         throw new Error('category menu did not open');
     }
     return { addFilter, categoryMenu };
+};
+
+const openDateMenu = (viewModel: SearchViewModel) => {
+    const { addFilter, menu } = openAddFilter(viewModel);
+    pickItem(viewModel, menu, 'date');
+    const dateMenu = addFilter.getSnapshot().dateMenu;
+    if (!dateMenu) {
+        throw new Error('date menu did not open');
+    }
+    return { addFilter, dateMenu };
 };
 
 const itemLabels = (menu: PublicOf<MenuViewModel>) => {
@@ -479,12 +489,12 @@ describe('SearchViewModel', () => {
 
             const { menu } = openAddFilter(viewModel);
 
-            expect(itemLabels(menu)).toEqual(['Has attachments', 'Label', 'Category', 'Unread', 'Starred']);
+            expect(itemLabels(menu)).toEqual(['Has attachments', 'Date', 'Label', 'Category', 'Unread', 'Starred']);
             expect(
                 menu.getSnapshot().items.map(({ opensMenu }) => {
                     return opensMenu;
                 })
-            ).toEqual([false, true, true, false, false]);
+            ).toEqual([false, true, true, true, false, false]);
             expect(menu.getSnapshot().highlightedIndex).toBe(0);
         });
 
@@ -639,6 +649,20 @@ describe('SearchViewModel', () => {
 
             expect(getFilters(viewModel)).toEqual([{ kind: 'category', categoryID: '20' }]);
             expect(getFilterPills(viewModel)[0].getSnapshot().icon).toEqual({ categoryID: '20' });
+        });
+    });
+
+    describe('Date menu', () => {
+        it('lists the presets, and adds the picked one as a Date pill', () => {
+            const { viewModel } = openSearch();
+            const { dateMenu } = openDateMenu(viewModel);
+
+            expect(dateMenu.getSnapshot().items).toHaveLength(2);
+
+            pickItem(viewModel, dateMenu, 'last30Days');
+
+            expect(getFilters(viewModel)).toEqual([{ kind: 'date', preset: 'last30Days' }]);
+            expect(getOpenMenus(viewModel)).toEqual([]);
         });
     });
 

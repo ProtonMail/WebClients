@@ -6,6 +6,7 @@ import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import { ViewModel } from '../../../../../viewModel/ViewModel';
 import { MenuViewModel } from './MenuViewModel';
 import type { SearchMenuOwner, SearchMenuParent } from './SearchMenuOwner';
+import { SEARCH_DATE_PRESETS, getSearchDatePresetName } from './searchDates';
 import type { SearchCategorySource, SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import type { SearchIcon } from './searchIcons';
@@ -20,11 +21,12 @@ type AddFilterOption = { id: string; label: string; icon: SearchIcon } & (
 interface AddFilterState {
     /** The filters, set while + is open. */
     menu: PublicOf<MenuViewModel> | undefined;
+    dateMenu: PublicOf<MenuViewModel> | undefined;
     labelMenu: PublicOf<MenuViewModel> | undefined;
     categoryMenu: PublicOf<MenuViewModel> | undefined;
 }
 
-const NO_FILTER_MENU = { labelMenu: undefined, categoryMenu: undefined };
+const NO_FILTER_MENU = { dateMenu: undefined, labelMenu: undefined, categoryMenu: undefined };
 
 /** What + asks of the search it adds filters to. */
 export interface AddFilterParent extends SearchMenuParent {
@@ -83,8 +85,8 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
 
     /** ←: back to the list of filters. Returns false in the list, which has nothing to go back to. */
     back(): boolean {
-        const { labelMenu, categoryMenu } = this.state;
-        if (!labelMenu && !categoryMenu) {
+        const { dateMenu, labelMenu, categoryMenu } = this.state;
+        if (!dateMenu && !labelMenu && !categoryMenu) {
             return false;
         }
         this.update(NO_FILTER_MENU);
@@ -93,18 +95,18 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
     }
 
     highlightNext() {
-        const { labelMenu, categoryMenu, menu } = this.state;
-        (labelMenu ?? categoryMenu ?? menu)?.highlightNext();
+        const { dateMenu, labelMenu, categoryMenu, menu } = this.state;
+        (dateMenu ?? labelMenu ?? categoryMenu ?? menu)?.highlightNext();
     }
 
     highlightPrevious() {
-        const { labelMenu, categoryMenu, menu } = this.state;
-        (labelMenu ?? categoryMenu ?? menu)?.highlightPrevious();
+        const { dateMenu, labelMenu, categoryMenu, menu } = this.state;
+        (dateMenu ?? labelMenu ?? categoryMenu ?? menu)?.highlightPrevious();
     }
 
     pickHighlighted() {
-        const { labelMenu, categoryMenu, menu } = this.state;
-        (labelMenu ?? categoryMenu ?? menu)?.pickHighlighted();
+        const { dateMenu, labelMenu, categoryMenu, menu } = this.state;
+        (dateMenu ?? labelMenu ?? categoryMenu ?? menu)?.pickHighlighted();
     }
 
     private pickOption(option: AddFilterOption) {
@@ -114,6 +116,18 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
         }
         option.openMenu();
         this.parent.requestFieldFocus();
+    }
+
+    private openDateMenu() {
+        const dateMenu = new MenuViewModel({
+            items: SEARCH_DATE_PRESETS.map((preset) => {
+                return { id: preset, label: getSearchDatePresetName(preset) };
+            }),
+            onPick: (index) => {
+                this.parent.addFilter({ kind: 'date', preset: SEARCH_DATE_PRESETS[index] });
+            },
+        });
+        this.update({ ...NO_FILTER_MENU, dateMenu });
     }
 
     private openLabelMenu() {
@@ -153,6 +167,14 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
                 label: c('Search filter').t`Has attachments`,
                 icon: 'paperClip',
                 filter: { kind: 'hasAttachments' },
+            },
+            {
+                id: 'date',
+                label: c('Search filter').t`Date`,
+                icon: 'calendarDay',
+                openMenu: () => {
+                    this.openDateMenu();
+                },
             },
             ...(hasLabels
                 ? [
