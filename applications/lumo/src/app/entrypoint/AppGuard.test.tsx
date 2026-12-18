@@ -6,6 +6,8 @@ import AppGuard from './AppGuard';
 vi.mock('../indexedDb/generationRecoveryDb', () => ({ deleteGuestGenerationRecovery: vi.fn() }));
 vi.mock('./auth/AuthApp', () => ({ __esModule: true, default: () => <div>Account app</div> }));
 vi.mock('./guest/GuestApp', () => ({ __esModule: true, default: () => <div>Guest app</div> }));
+// lottie-web needs a canvas, which happy-dom doesn't have. On React 19 the boot loader stays up long enough to load it.
+vi.mock('lottie-react', () => ({ __esModule: true, default: () => null }));
 
 afterEach(() => {
     window.history.replaceState({}, '', '/');

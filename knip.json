@@ -114,7 +114,8 @@
                 "src/app/workers/search/searchWorker.ts",
                 "webpack.config.{js,ts}"
             ],
-            "project": ["src/**/*.{ts,tsx,scss,sass}"]
+            "project": ["src/**/*.{ts,tsx,scss,sass}"],
+            "ignoreDependencies": ["react-router"]
         },
         "applications/mail": {
             "entry": ["src/app/index.{ts,tsx}", "src/app/eo.tsx", "src/app/appBoot.ts", "webpack.config.{js,ts}"],
