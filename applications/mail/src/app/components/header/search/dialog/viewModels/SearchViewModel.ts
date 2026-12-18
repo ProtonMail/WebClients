@@ -4,6 +4,7 @@ import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import { ViewModel } from '../../../../../viewModel/ViewModel';
 import type { AddFilterParent } from './AddFilterViewModel';
 import { AddFilterViewModel } from './AddFilterViewModel';
+import { COLLAPSED_FILTERS_MIN, CollapsedFiltersPillViewModel } from './CollapsedFiltersPillViewModel';
 import { FolderPillViewModel } from './FolderPillViewModel';
 import { PillViewModel } from './PillViewModel';
 import type { SearchMenuOwner } from './SearchMenuOwner';
@@ -36,6 +37,8 @@ interface SearchState {
     folderPill: PublicOf<FolderPillViewModel>;
     /** One pill per filter, in the order they were added. */
     filterPills: readonly PublicOf<PillViewModel>[];
+    /** With several filters, the closed box shows this one pill in place of the folder and filter pills. */
+    collapsedFiltersPill: PublicOf<CollapsedFiltersPillViewModel> | undefined;
     /** The + button, while search is open. */
     addFilter: PublicOf<AddFilterViewModel> | undefined;
     keyword: string;
@@ -133,6 +136,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
             label: getSearchBoxLabel(undefined),
             folderPill,
             filterPills: [],
+            collapsedFiltersPill: undefined,
             addFilter: undefined,
             keyword: '',
             fieldFocusRequest: 0,
@@ -210,12 +214,10 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.onClosed();
     }
 
-    /** Empties the box until the next page, and opens an empty search. */
+    /** Leaves search, back to the folder it ran in. */
     clear() {
         this.onCleared();
-        this.currentSearch = undefined;
-        this.showSearch(undefined);
-        this.open();
+        this.leaveSearch();
     }
 
     setKeyword(keyword: string) {
@@ -318,6 +320,19 @@ export class SearchViewModel extends ViewModel<SearchState> {
     private setFilters(filters: readonly SearchFilter[]) {
         this.filters = filters;
         this.update({
+            collapsedFiltersPill:
+                filters.length >= COLLAPSED_FILTERS_MIN
+                    ? new CollapsedFiltersPillViewModel({
+                          folder: this.state.folderPill.folder,
+                          filters,
+                          onRemove: () => {
+                              this.removeAllFilters();
+                          },
+                          onOpen: () => {
+                              this.open();
+                          },
+                      })
+                    : undefined,
             filterPills: filters.map((filter) => {
                 return new PillViewModel({
                     id: filter.kind,
@@ -340,20 +355,50 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.announcer.announce(c('Info').t`${label} filter added`);
     }
 
-    /** Opens search first when the pill's × was clicked in the closed box. */
+    /** In the closed box, the search runs again without the filter. */
     private removeFilter(removed: SearchFilter) {
-        if (!this.open()) {
+        const filters = this.filters.filter((filter) => {
+            return filter !== removed;
+        });
+        if (this.state.isOpen) {
+            this.setFilters(filters);
+            this.requestFieldFocus();
+        } else if (!this.searchAgain(filters)) {
             return;
         }
-        this.setFilters(
-            this.filters.filter((filter) => {
-                return filter !== removed;
-            })
-        );
-        this.requestFieldFocus();
         const label = getSearchFilterLabel(removed);
         // translator: Read by screen readers when a search filter is removed, e.g. "Has attachment filter removed"
         this.announcer.announce(c('Info').t`${label} filter removed`);
+    }
+
+    /** The × of the closed box's "N filters" pill: the search runs again with only its folder and words. */
+    private removeAllFilters() {
+        if (this.searchAgain([])) {
+            // translator: Read by screen readers when the × of the "N filters" search pill removed every filter
+            this.announcer.announce(c('Info').t`All filters removed`);
+        }
+    }
+
+    /** Runs the closed box's search again with these filters, or leaves search when nothing is left. */
+    private searchAgain(filters: readonly SearchFilter[]): boolean {
+        if (this.state.loading) {
+            return false;
+        }
+        this.setFilters(filters);
+        if (isEmptySearchQuery(this.query)) {
+            this.leaveSearch();
+        } else {
+            this.navigation.showResults(this.query);
+        }
+        return true;
+    }
+
+    /** Empties the box until the next page, which is the folder the search ran in. */
+    private leaveSearch() {
+        const { folder } = this.state.folderPill;
+        this.currentSearch = undefined;
+        this.showSearch(undefined);
+        this.navigation.showFolder(folder.id);
     }
 
     /** Opens search first when the folder pill was clicked in the closed box. */

@@ -94,6 +94,12 @@
 	}
 }
 
+// Takes the pointer the rest of the content leaves to the button behind, for its tooltip
+.search-box-collapsed-pill {
+	pointer-events: auto;
+	cursor: text;
+}
+
 .search-box-keyword {
 	flex: 1 1 auto;
 	min-inline-size: 0;

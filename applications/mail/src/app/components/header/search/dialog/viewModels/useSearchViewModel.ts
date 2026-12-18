@@ -9,7 +9,7 @@ import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
 import { useCategoriesView } from '../../../../categoryView/useCategoriesView';
 import { SearchViewModel } from './SearchViewModel';
-import { getSearchUrl } from './searchQuery';
+import { getFolderUrl, getSearchUrl } from './searchQuery';
 import { createStoreSearchFolderSource } from './storeSearchFolderSource';
 import { useCurrentSearch } from './useCurrentSearch';
 
@@ -82,6 +82,9 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
             navigation: {
                 showResults: (query) => {
                     latest.current.history.push(getSearchUrl(query, new Date()));
+                },
+                showFolder: (folderID) => {
+                    latest.current.history.push(getFolderUrl(folderID));
                 },
             },
             announcer: {

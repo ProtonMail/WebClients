@@ -40,6 +40,8 @@ export interface SearchFolderSource {
 
 export interface SearchNavigation {
     showResults(query: SearchQuery): void;
+    /** Leaves search, back to the folder. */
+    showFolder(folderID: string): void;
 }
 
 /** Gives the time date presets and the custom range picker are relative to. */

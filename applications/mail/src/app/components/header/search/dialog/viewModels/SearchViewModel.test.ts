@@ -39,7 +39,7 @@ const createSearch = ({
     labels = LABELS,
     categories = TABS,
 }: Options = {}) => {
-    const navigation = { showResults: vi.fn() };
+    const navigation = { showResults: vi.fn(), showFolder: vi.fn() };
     const announcer = { announce: vi.fn() };
     const prepareSearch = vi.fn();
     const onClosed = vi.fn();
@@ -242,19 +242,35 @@ describe('SearchViewModel', () => {
             expect(navigation.showResults).not.toHaveBeenCalled();
         });
 
-        it('opens search and removes the pill when its × is clicked, without searching', () => {
+        it('searches again without the filter when its × is clicked, without opening search', () => {
             const { viewModel, navigation, announcer } = createSearch({
-                search: { ...SEARCH, query: { ...SEARCH.query, filters: [{ kind: 'hasAttachments' }] } },
+                search: {
+                    ...SEARCH,
+                    query: { ...SEARCH.query, filters: [{ kind: 'hasAttachments' }, { kind: 'unread' }] },
+                },
             });
-            const before = viewModel.getSnapshot().fieldFocusRequest;
 
             getFilterPills(viewModel)[0].remove();
 
-            expect(viewModel.getSnapshot()).toMatchObject({ isOpen: true, keyword: 'invoice' });
-            expect(getFilters(viewModel)).toEqual([]);
-            expect(viewModel.getSnapshot().fieldFocusRequest).not.toBe(before);
+            expect(viewModel.getSnapshot().isOpen).toBe(false);
+            expect(navigation.showResults).toHaveBeenCalledWith({
+                folderID: ALL_MAIL.id,
+                keyword: 'invoice',
+                filters: [{ kind: 'unread' }],
+            });
             expect(announcer.announce).toHaveBeenLastCalledWith('Has attachment filter removed');
+        });
+
+        it('leaves search for its folder when the × of the last filter leaves no words', () => {
+            const { viewModel, navigation } = createSearch({
+                search: { ...SEARCH, query: { ...SEARCH.query, keyword: '', filters: [{ kind: 'hasAttachments' }] } },
+            });
+
+            getFilterPills(viewModel)[0].remove();
+
             expect(navigation.showResults).not.toHaveBeenCalled();
+            expect(navigation.showFolder).toHaveBeenCalledWith(ALL_MAIL.id);
+            expect(viewModel.getSnapshot()).toMatchObject({ isOpen: false, showsSearch: false });
         });
 
         it('does nothing when a pill is clicked while loading', () => {
@@ -280,6 +296,76 @@ describe('SearchViewModel', () => {
             viewModel.setSearch(nextSearch);
 
             expect(viewModel.getSnapshot()).toMatchObject({ showsSearch: true, keyword: 'receipt' });
+        });
+    });
+
+    describe('collapsed filters', () => {
+        const withFilters = (keyword = 'invoice'): CurrentSearch => {
+            return {
+                ...SEARCH,
+                query: { ...SEARCH.query, keyword, filters: [{ kind: 'hasAttachments' }, { kind: 'unread' }] },
+            };
+        };
+
+        const getCollapsedPill = (viewModel: SearchViewModel) => {
+            const pill = viewModel.getSnapshot().collapsedFiltersPill;
+            if (!pill) {
+                throw new Error('filters are not collapsed');
+            }
+            return pill;
+        };
+
+        it('does not collapse a single filter', () => {
+            const { viewModel } = createSearch({
+                search: { ...SEARCH, query: { ...SEARCH.query, filters: [{ kind: 'hasAttachments' }] } },
+            });
+
+            expect(viewModel.getSnapshot().collapsedFiltersPill).toBeUndefined();
+        });
+
+        it('collapses two filters into one pill that lists the folder and each filter', () => {
+            const { viewModel } = createSearch({ search: withFilters() });
+
+            expect(getCollapsedPill(viewModel).getSnapshot()).toMatchObject({
+                text: { value: '2 filters' },
+                label: '2 filters',
+                removable: true,
+                details: ['All mail', 'Has attachment', 'Unread'],
+            });
+            expect(getFilterPills(viewModel)).toHaveLength(2);
+        });
+
+        it('searches again with only the folder and words when its × is clicked', () => {
+            const { viewModel, navigation, announcer } = createSearch({ search: withFilters() });
+
+            getCollapsedPill(viewModel).remove();
+
+            expect(viewModel.getSnapshot().isOpen).toBe(false);
+            expect(navigation.showResults).toHaveBeenCalledWith({
+                folderID: ALL_MAIL.id,
+                keyword: 'invoice',
+                filters: [],
+            });
+            expect(viewModel.getSnapshot().collapsedFiltersPill).toBeUndefined();
+            expect(announcer.announce).toHaveBeenLastCalledWith('All filters removed');
+        });
+
+        it('leaves search for its folder when its × leaves no words', () => {
+            const { viewModel, navigation } = createSearch({ search: withFilters('') });
+
+            getCollapsedPill(viewModel).remove();
+
+            expect(navigation.showResults).not.toHaveBeenCalled();
+            expect(navigation.showFolder).toHaveBeenCalledWith(ALL_MAIL.id);
+        });
+
+        it('does nothing when its × is clicked while loading', () => {
+            const { viewModel, navigation } = createSearch({ search: withFilters(), loading: true });
+
+            getCollapsedPill(viewModel).remove();
+
+            expect(navigation.showResults).not.toHaveBeenCalled();
+            expect(getFilters(viewModel)).toHaveLength(2);
         });
     });
 
@@ -348,14 +434,23 @@ describe('SearchViewModel', () => {
             expect(viewModel.getSnapshot().keyword).toBe('receipt');
         });
 
-        it('clears the search until the next page, and opens an empty search', () => {
-            const { viewModel, onCleared } = createSearch({ search: SEARCH });
+        it('clears the search and goes back to its folder, without opening search', () => {
+            const folder = customFolder('f-work', 'Work');
+            const { viewModel, onCleared, navigation } = createSearch({
+                search: {
+                    query: { folderID: folder.id, keyword: 'invoice', filters: [{ kind: 'unread' }] },
+                    folder,
+                },
+                customFolders: [folder],
+            });
 
             viewModel.clear();
 
             expect(onCleared).toHaveBeenCalledTimes(1);
+            expect(navigation.showFolder).toHaveBeenCalledWith(folder.id);
+            expect(navigation.showResults).not.toHaveBeenCalled();
             expect(viewModel.getSnapshot()).toMatchObject({
-                isOpen: true,
+                isOpen: false,
                 showsSearch: false,
                 label: 'Search messages',
                 keyword: '',

@@ -53,6 +53,11 @@ export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean =
     return !keyword.trim() && filters.length === 0;
 };
 
+/** The URL of a folder, without any search. */
+export const getFolderUrl = (folderID: string): string => {
+    return `/${getHumanLabelID(folderID)}`;
+};
+
 /**
  * The URL of the results page for a query. It starts from an empty hash, so nothing from the page the search was
  * opened on (sort, page, list filter, category) carries over into the new search.
@@ -61,7 +66,7 @@ export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean =
  * filter to search results. Date presets are relative to `now`, the moment the search runs.
  */
 export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery, now: Date): string => {
-    return changeSearchParams(`/${getHumanLabelID(folderID)}`, '', {
+    return changeSearchParams(getFolderUrl(folderID), '', {
         keyword: keywordToString(keyword),
         attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
         unread: hasSearchFilter(filters, 'unread') ? '1' : undefined,
