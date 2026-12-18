@@ -1470,6 +1470,27 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Χρησιμοποιήστε έναν υποτομέα ${ BRAND_NAME }"
+      ],
+      "Exit full screen": [
+        "Έξοδος από πλήρη οθόνη"
+      ],
+      "Full screen": [
+        "Πλήρης οθόνη"
+      ],
+      "Mute": [
+        "Σίγαση"
+      ],
+      "Pause": [
+        "Παύση"
+      ],
+      "Play": [
+        "Αναπαραγωγή"
+      ],
+      "Resume playback": [
+        "Συνέχιση αναπαραγωγής"
+      ],
+      "Unmute": [
+        "Κατάργηση σίγασης"
       ]
     },
     "Action: Docs": {
@@ -8450,6 +8471,9 @@
       ],
       "Your team's email addresses will end in:": [
         "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου της ομάδας σας θα τελειώνουν σε:"
+      ],
+      "Loading video…": [
+        "Φόρτωση βίντεο…"
       ]
     },
     "info": {
@@ -9396,6 +9420,24 @@
       ],
       "Subdomain name": [
         "Όνομα υποτομέα"
+      ],
+      "Audio & subtitles": [
+        "Ήχος και υπότιτλοι"
+      ],
+      "Audio track": [
+        "Αρχείο ήχου"
+      ],
+      "Playback position": [
+        "Θέση αναπαραγωγής"
+      ],
+      "Playback speed": [
+        "Ταχύτητα αναπαραγωγής"
+      ],
+      "Subtitles": [
+        "Υπότιτλοι"
+      ],
+      "Volume": [
+        "Ένταση ήχου"
       ]
     },
     "Label for contact group color": {
@@ -16566,6 +16608,11 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Αντίγραφο του ${ translatedName }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Απενεργοποιημένο"
       ]
     }
   }

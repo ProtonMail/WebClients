@@ -1461,6 +1461,27 @@
       ],
       "Resume in settings": [
         "In den Einstellungen fortsetzen"
+      ],
+      "Exit full screen": [
+        "Vollbild verlassen"
+      ],
+      "Full screen": [
+        "Vollbild"
+      ],
+      "Mute": [
+        "Stummschaltung"
+      ],
+      "Pause": [
+        "Pausieren"
+      ],
+      "Play": [
+        "Abspielen"
+      ],
+      "Resume playback": [
+        "Wiedergabe fortsetzen"
+      ],
+      "Unmute": [
+        "Stummschaltung aufheben"
       ]
     },
     "Action: Docs": {
@@ -8384,6 +8405,9 @@
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
         "Dein Speicherplatz ist fast aufgebraucht. Deshalb wurde dein Import angehalten, damit genügend Speicherplatz für neue E-Mails bleibt. Du kannst ihn trotzdem in den Einstellungen fortsetzen oder dein Abonnement erweitern, um mehr Speicherplatz zu erhalten."
+      ],
+      "Loading video…": [
+        "Video wird geladen…"
       ]
     },
     "info": {
@@ -9327,6 +9351,24 @@
       ],
       "Domain name": [
         "Domainname"
+      ],
+      "Audio & subtitles": [
+        "Audio & Untertitel"
+      ],
+      "Audio track": [
+        "Audiospur"
+      ],
+      "Playback position": [
+        "Wiedergabeposition"
+      ],
+      "Playback speed": [
+        "Wiedergabegeschwindigkeit"
+      ],
+      "Subtitles": [
+        "Untertitel"
+      ],
+      "Volume": [
+        "Lautstärke"
       ]
     },
     "Label for contact group color": {
@@ -16637,6 +16679,11 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Kopie von ${ translatedName }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Aus"
       ]
     }
   }
