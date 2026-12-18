@@ -47,6 +47,7 @@ export const defaultESContextMail: EncryptedSearchFunctionsMail = {
     startSearchSession: () => {},
     endSearchSession: () => {},
     providesOrderedResults: false,
+    isContentSearchV2Active: false,
 };
 export const MAIL_EVENTLOOP_NAME = 'core';
 

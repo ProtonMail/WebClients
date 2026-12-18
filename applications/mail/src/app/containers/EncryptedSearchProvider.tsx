@@ -348,6 +348,7 @@ const EncryptedSearchProvider = ({ children }: Props) => {
         endSearchSession: endSearchSessionRouted,
         // Content search sorts its results itself; legacy ES leaves sorting to the element list.
         providesOrderedResults: isV2Active,
+        isContentSearchV2Active: isV2Active,
     };
 
     return <EncryptedSearchContext.Provider value={esFunctions}>{children}</EncryptedSearchContext.Provider>;

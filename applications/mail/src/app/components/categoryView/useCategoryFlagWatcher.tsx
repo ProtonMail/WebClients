@@ -10,7 +10,13 @@ import { CacheType } from '@proton/redux-utilities/interface';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { LABEL_IDS_TO_HUMAN } from '@proton/shared/lib/mail/constants';
 
-import { categoryIDFromUrl, removeCategoryFromCurrentUrl, setCategoryInCurrentUrl } from '../../helpers/mailboxUrl';
+import { isSearch } from '../../helpers/elementSearch';
+import {
+    categoryIDFromUrl,
+    extractSearchParameters,
+    removeCategoryFromCurrentUrl,
+    setCategoryInCurrentUrl,
+} from '../../helpers/mailboxUrl';
 import { getParametersFromPath } from '../../hooks/mailbox/useElements';
 import { reset } from '../../store/elements/elementsActions';
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
@@ -58,7 +64,10 @@ export const useCategoryFlagWatcher = () => {
         }
 
         const categoryID = categoryIDFromUrl(location);
-        if ((isCategoryViewEnabled && !categoryID) || (categoryID && disabledCategories?.includes(categoryID))) {
+        // A search without a tab runs in the whole inbox, so only browsing is sent to the default tab
+        const isBrowsingWithoutTab =
+            isCategoryViewEnabled && !categoryID && !isSearch(extractSearchParameters(location));
+        if (isBrowsingWithoutTab || (categoryID && disabledCategories?.includes(categoryID))) {
             dispatch(
                 reset({
                     params: { labelID: MAILBOX_LABEL_IDS.INBOX },

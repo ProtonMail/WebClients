@@ -1,0 +1,69 @@
+import { useEffect, useRef, useState } from 'react';
+import { useHistory } from 'react-router-dom';
+
+import type { Location } from 'history';
+
+import { useFolders } from '@proton/mail/store/labels/hooks';
+import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
+
+import { SearchViewModel } from './SearchViewModel';
+import { getSearchUrl } from './searchQuery';
+import { createStoreSearchFolderSource } from './storeSearchFolderSource';
+import { useCurrentSearch } from './useCurrentSearch';
+
+interface Options {
+    location: Location;
+    loading: boolean;
+    prepareSearch: () => void;
+    onClosed: () => void;
+    onCleared: () => void;
+}
+
+/**
+ * Builds the header search's view model, with the adapters it reads the store and navigates through, and keeps the
+ * search it shows in sync with the page. The adapters read the latest store values, and the latest callbacks run,
+ * through a ref.
+ */
+export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed, onCleared }: Options) => {
+    const search = useCurrentSearch(location);
+    const history = useHistory();
+    const [folders] = useFolders();
+    const [mailSettings] = useMailSettings();
+
+    const latest = useRef({ history, folders, mailSettings, prepareSearch, onClosed, onCleared });
+    latest.current = { history, folders, mailSettings, prepareSearch, onClosed, onCleared };
+
+    const [viewModel] = useState(() => {
+        return new SearchViewModel({
+            search,
+            loading,
+            folderSource: createStoreSearchFolderSource(() => {
+                return latest.current;
+            }),
+            navigation: {
+                showResults: (query) => {
+                    latest.current.history.push(getSearchUrl(query));
+                },
+            },
+            prepareSearch: () => {
+                latest.current.prepareSearch();
+            },
+            onClosed: () => {
+                latest.current.onClosed();
+            },
+            onCleared: () => {
+                latest.current.onCleared();
+            },
+        });
+    });
+
+    useEffect(() => {
+        viewModel.setSearch(search);
+    }, [viewModel, search]);
+
+    useEffect(() => {
+        viewModel.setLoading(loading);
+    }, [viewModel, loading]);
+
+    return viewModel;
+};

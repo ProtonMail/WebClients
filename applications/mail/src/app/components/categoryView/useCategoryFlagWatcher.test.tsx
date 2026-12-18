@@ -6,7 +6,12 @@ import { selectDisabledCategoriesIDs } from '@proton/mail/store/labels/selector'
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { LABEL_IDS_TO_HUMAN } from '@proton/shared/lib/mail/constants';
 
-import { categoryIDFromUrl, removeCategoryFromCurrentUrl, setCategoryInCurrentUrl } from '../../helpers/mailboxUrl';
+import {
+    categoryIDFromUrl,
+    extractSearchParameters,
+    removeCategoryFromCurrentUrl,
+    setCategoryInCurrentUrl,
+} from '../../helpers/mailboxUrl';
 import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { useCategoriesView } from './useCategoriesView';
@@ -45,6 +50,7 @@ describe('useCategoryFlagWatcher', () => {
         vi.mocked(useMailDispatch).mockReturnValue(mockDispatch);
         vi.mocked(useCategoriesView).mockReturnValue(noCategoryAccess);
         vi.mocked(categoryIDFromUrl).mockReturnValue(undefined);
+        vi.mocked(extractSearchParameters).mockReturnValue({});
         vi.mocked(setCategoryInCurrentUrl).mockReturnValue(CATEGORY_DEFAULT_URL);
         vi.mocked(removeCategoryFromCurrentUrl).mockReturnValue(INBOX_URL);
     });
@@ -89,6 +95,13 @@ describe('useCategoryFlagWatcher', () => {
         });
 
         it('does not redirect when category view is disabled', () => {
+            renderHook(() => useCategoryFlagWatcher());
+            expect(mockReplace).not.toHaveBeenCalled();
+        });
+
+        it('does not redirect a search, which runs in the whole inbox', () => {
+            vi.mocked(useCategoriesView).mockReturnValue(hasCategoryAccess);
+            vi.mocked(extractSearchParameters).mockReturnValue({ keyword: 'invoice' });
             renderHook(() => useCategoryFlagWatcher());
             expect(mockReplace).not.toHaveBeenCalled();
         });

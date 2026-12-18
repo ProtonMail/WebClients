@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { Location } from 'history';
 
@@ -12,13 +12,18 @@ import { ADVANCED_SEARCH_OVERLAY_CLOSE_EVENT } from '@proton/mail-composer/const
 import { useClickMailContent } from '@proton/mail-composer/hooks/useClickMailContent';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
+import { useFlag } from '@proton/unleash/useFlag';
 import generateUID from '@proton/utils/generateUID';
 
 import { useEncryptedSearchContext } from '../../../containers/EncryptedSearchProvider';
 import { extractSearchParameters } from '../../../helpers/mailboxUrl';
+import { useViewModel } from '../../../viewModel/useViewModel';
 import AdvancedSearch from './AdvancedSearch';
 import MailSearchInput from './MailSearchInput';
 import SearchOverlay from './SearchOverlay';
+import { SearchBox } from './dialog/SearchBox';
+import { SearchDialog } from './dialog/SearchDialog';
+import { useSearchViewModel } from './dialog/viewModels/useSearchViewModel';
 
 import './Search.scss';
 
@@ -32,12 +37,23 @@ const MailSearch = ({ location, columnMode }: Props) => {
     const { anchorRef, isOpen, open, close } = usePopperAnchor<HTMLInputElement>();
     const searchParams = extractSearchParameters(location);
     const [searchInputValue, setSearchInputValue] = useState(searchParams.keyword || '');
+    const searchBoxRef = useRef<HTMLSpanElement>(null);
     const [, loadingLabels] = useLabels();
     const [, loadingFolders] = useFolders();
     const [, loadingAddresses] = useAddresses();
-    const { esStatus, cacheIndexedDB, closeDropdown, esIndexingProgressState, endSearchSession } =
-        useEncryptedSearchContext();
+    const {
+        esStatus,
+        cacheIndexedDB,
+        closeDropdown,
+        esIndexingProgressState,
+        endSearchSession,
+        isContentSearchV2Active,
+    } = useEncryptedSearchContext();
     const { dropdownOpened, esEnabled } = esStatus;
+
+    // Sessions where content search v1 answers searches keep the advanced search form
+    const isSearchDialogEnabled = useFlag('MailWebSearchDialog');
+    const showSearchDialog = isSearchDialogEnabled && (isContentSearchV2Active || !esEnabled);
 
     // Show more from inside AdvancedSearch to persist the state when the overlay is closed
     const { state: showMore, toggle: toggleShowMore } = useToggle(false);
@@ -48,6 +64,22 @@ const MailSearch = ({ location, columnMode }: Props) => {
 
     const loading = loadingLabels || loadingFolders || loadingAddresses;
 
+    const search = useSearchViewModel({
+        location,
+        loading,
+        prepareSearch: () => {
+            void cacheIndexedDB();
+        },
+        onClosed: () => {
+            closeDropdown();
+        },
+        onCleared: () => {
+            endSearchSession('clearField');
+            sendClearSearchFieldsReport(esEnabled);
+        },
+    });
+    const { isOpen: isSearchOpen } = useViewModel(search);
+
     useEffect(() => {
         if (!isOpen) {
             closeDropdown();
@@ -57,7 +89,11 @@ const MailSearch = ({ location, columnMode }: Props) => {
 
     useEffect(() => {
         if (dropdownOpened) {
-            open();
+            if (showSearchDialog) {
+                search.open();
+            } else {
+                open();
+            }
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-D67056
     }, [dropdownOpened]);
@@ -67,11 +103,21 @@ const MailSearch = ({ location, columnMode }: Props) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-A14646
     }, [location]);
 
-    useClickMailContent(() => {
+    const closeSearch = useCallback(() => {
         close();
+        search.close();
+    }, [close, search]);
+
+    useClickMailContent(() => {
+        closeSearch();
     });
 
     const handleOpen = () => {
+        if (showSearchDialog) {
+            search.open();
+            return;
+        }
+
         if (isOpen) {
             return;
         }
@@ -85,14 +131,14 @@ const MailSearch = ({ location, columnMode }: Props) => {
 
     // Listen to close events from composer or iframes
     useEffect(() => {
-        document.addEventListener('dropdownclose', close);
-        document.addEventListener(ADVANCED_SEARCH_OVERLAY_CLOSE_EVENT, close);
+        document.addEventListener('dropdownclose', closeSearch);
+        document.addEventListener(ADVANCED_SEARCH_OVERLAY_CLOSE_EVENT, closeSearch);
 
         return () => {
-            document.removeEventListener('dropdownclose', close);
-            document.removeEventListener(ADVANCED_SEARCH_OVERLAY_CLOSE_EVENT, close);
+            document.removeEventListener('dropdownclose', closeSearch);
+            document.removeEventListener(ADVANCED_SEARCH_OVERLAY_CLOSE_EVENT, closeSearch);
         };
-    }, [close]);
+    }, [closeSearch]);
 
     const handleClearSearchField = () => {
         setSearchInputValue('');
@@ -106,6 +152,8 @@ const MailSearch = ({ location, columnMode }: Props) => {
                 <div className="topnav-listItem flex shrink-0">
                     <TopNavbarListItemSearchButton onClick={handleOpen} />
                 </div>
+            ) : showSearchDialog ? (
+                <SearchBox ref={searchBoxRef} viewModel={search} adaptWidth={columnMode} />
             ) : (
                 <MailSearchInput
                     loading={loading}
@@ -116,17 +164,21 @@ const MailSearch = ({ location, columnMode }: Props) => {
                     adaptWidth={columnMode}
                 />
             )}
-            <SearchOverlay id={uid} isOpen={isOpen} anchorRef={anchorRef} onClose={close}>
-                <AdvancedSearch
-                    // We hide ES on mobile
-                    showEncryptedSearch={!isMobile()}
-                    onClose={close}
-                    esIndexingProgressState={esIndexingProgressState}
-                    showMore={showMore}
-                    toggleShowMore={toggleShowMore}
-                    searchInputValue={searchInputValue}
-                />
-            </SearchOverlay>
+            {showSearchDialog ? (
+                isSearchOpen && <SearchDialog viewModel={search} anchorRef={searchBoxRef} />
+            ) : (
+                <SearchOverlay id={uid} isOpen={isOpen} anchorRef={anchorRef} onClose={close}>
+                    <AdvancedSearch
+                        // We hide ES on mobile
+                        showEncryptedSearch={!isMobile()}
+                        onClose={close}
+                        esIndexingProgressState={esIndexingProgressState}
+                        showMore={showMore}
+                        toggleShowMore={toggleShowMore}
+                        searchInputValue={searchInputValue}
+                    />
+                </SearchOverlay>
+            )}
         </>
     );
 };
