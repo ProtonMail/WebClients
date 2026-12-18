@@ -1,3 +1,4 @@
+import { memo } from 'react';
 // Sync Prism build: stable default export (PrismAsync default was undefined under some split-chunk + interop cases).
 import PrismHighlighter from 'react-syntax-highlighter/dist/esm/prism';
 
@@ -5,7 +6,7 @@ import type { ThemeTypes } from '@proton/theme/constants';
 
 import './LumoMarkdownCodeBlockHighlighter.scss';
 
-export interface LumoMarkdownCodeBlockHighlighterProps {
+interface LumoMarkdownCodeBlockHighlighterProps {
     code: string;
     language: string;
     theme: ThemeTypes;
@@ -15,7 +16,7 @@ export interface LumoMarkdownCodeBlockHighlighterProps {
 /**
  * Loaded via React.lazy() from `LumoMarkdownCodeBlock` so the syntax-highlighter chunk loads on demand.
  */
-export default function LumoMarkdownCodeBlockHighlighter({
+function LumoMarkdownCodeBlockHighlighter({
     code,
     language,
     className = 'lumo-bg-artifact-code-bg',
@@ -32,3 +33,5 @@ export default function LumoMarkdownCodeBlockHighlighter({
         </PrismHighlighter>
     );
 }
+
+export default memo(LumoMarkdownCodeBlockHighlighter);
