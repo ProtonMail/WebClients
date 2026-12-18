@@ -112,11 +112,7 @@ export function setRemainingLimits(limits: LumoRemainingLimits, options: SetRema
             limitCategory: appliedLimitCategory,
             modelTier: options.modelTier ?? getTierForLimitCategory(appliedLimitCategory),
         };
-    } else if (
-        exhaustedLimitNotice &&
-        typeof limits[exhaustedLimitNotice.limitCategory] === 'number' &&
-        limits[exhaustedLimitNotice.limitCategory]! > 0
-    ) {
+    } else if (exhaustedLimitNotice && hasQuotaLeft(limits[exhaustedLimitNotice.limitCategory])) {
         exhaustedLimitNotice = null;
     }
 
