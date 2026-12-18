@@ -13,7 +13,7 @@ import { createMemoryStore } from '@proton/pass/utils/store';
 import { InactiveSessionError } from '@proton/shared/lib/api/helpers/errors';
 import { createOfflineError } from '@proton/shared/lib/fetch/ApiError';
 
-import { clearBrowserMocks } from '../../../../__mocks__/webextension-polyfill';
+import browser, { clearBrowserMocks } from '../../../../__mocks__/webextension-polyfill';
 import * as permissionUtils from '../../../../lib/utils/permissions';
 import { WorkerMessageType } from '../../../../types/messages';
 import type * as ChannelMock from '../../__mocks__/channel';
@@ -267,6 +267,34 @@ describe('Extension AuthService', () => {
                 auth.config.onLogoutComplete?.('userId', undefined, false);
                 expect(ctx.setStatus).toHaveBeenCalledWith(AppStatus.UNAUTHORIZED);
                 expect(ctx.setBooted).toHaveBeenCalledWith(false);
+            });
+
+            test('should keep the unsent B2B events of every user', async () => {
+                (browser.storage.local.get as Mock).mockResolvedValueOnce({
+                    'b2bEvents::user-a': '{}',
+                    'b2bEvents::user-b': '{}',
+                    salt: 'salt',
+                });
+
+                auth.config.onLogoutComplete?.('user-b', undefined, false);
+
+                await vi.waitFor(() =>
+                    expect(ctx.service.storage.local.clear).toHaveBeenCalledWith({
+                        preserve: expect.arrayContaining(['b2bEvents::user-a', 'b2bEvents::user-b']),
+                    })
+                );
+            });
+
+            test('should keep the signing out user B2B events when the storage cannot be listed', async () => {
+                (browser.storage.local.get as Mock).mockRejectedValueOnce(new Error('storage error'));
+
+                auth.config.onLogoutComplete?.('user-b', undefined, false);
+
+                await vi.waitFor(() =>
+                    expect(ctx.service.storage.local.clear).toHaveBeenCalledWith({
+                        preserve: expect.arrayContaining(['features', 'b2bEvents::user-b']),
+                    })
+                );
             });
         });
 

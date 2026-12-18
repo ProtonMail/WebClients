@@ -47,7 +47,7 @@ export const createStorageService = () => {
     const local: ExtensionStorage<LocalStoreData> = {
         getItem: (key) => localStorage.getItem(key).catch(() => null),
         getItems: (keys) => localStorage.getItems(keys).catch(() => ({})),
-        setItem: handleStorageError(localStorage.setItem),
+        setItem: handleStorageError<typeof localStorage.setItem>(localStorage.setItem),
         setItems: handleStorageError(localStorage.setItems),
         removeItem: (key) => localStorage.removeItem(key).catch(noop),
         removeItems: (keys) => localStorage.removeItems(keys).catch(noop),

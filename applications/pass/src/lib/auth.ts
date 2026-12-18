@@ -4,7 +4,6 @@ import type { History, LocationDescriptorObject } from 'history';
 import isDeepEqual from 'lodash/isEqual';
 import type { ServiceWorkerClient } from 'proton-pass-web/app/ServiceWorker/client/client';
 import { store } from 'proton-pass-web/app/Store/store';
-import { B2BEvents } from 'proton-pass-web/lib/b2b';
 import { deletePassDB } from 'proton-pass-web/lib/database';
 import { logStore } from 'proton-pass-web/lib/logger';
 import { spotlight } from 'proton-pass-web/lib/spotlight';
@@ -300,7 +299,6 @@ export const createAuthService = ({
              * in the `onLogoutComplete` hook. */
             spotlight.reset();
             telemetry.stop();
-            B2BEvents.stop();
 
             store.dispatch(cacheCancel());
             store.dispatch(stopEventPolling());

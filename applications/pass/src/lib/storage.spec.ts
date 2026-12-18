@@ -2,7 +2,6 @@ import * as db from 'proton-pass-web/lib/database';
 import {
     B2B_STORAGE_KEY,
     TELEMETRY_STORAGE_KEY,
-    getB2BEventsStorageKey,
     getSessionKey,
     getSettingsStorageKey,
     getTelemetryStorageKey,
@@ -11,6 +10,7 @@ import {
 import type { Mock } from 'vitest';
 
 import type { EncryptedAuthSession } from '@proton/pass/lib/auth/session';
+import { getB2BEventsStorageKey } from '@proton/pass/lib/b2b/b2b.utils';
 
 import { clearUserLocalData } from './storage';
 
@@ -38,8 +38,12 @@ describe('storage', () => {
 
             expect(removeItem).toHaveBeenCalledWith(getSessionKey(localID));
             expect(removeItem).toHaveBeenCalledWith(getSettingsStorageKey(localID));
-            expect(removeItem).toHaveBeenCalledWith(getB2BEventsStorageKey(localID));
             expect(removeItem).toHaveBeenCalledWith(getTelemetryStorageKey(localID));
+        });
+
+        test('keeps unsent B2B events for the next sign-in', () => {
+            clearUserLocalData(123);
+            expect(removeItem).not.toHaveBeenCalledWith(expect.stringContaining(`${B2B_STORAGE_KEY}::`));
         });
     });
 
@@ -62,17 +66,28 @@ describe('storage', () => {
             [0, 42].forEach((localID) => {
                 localStorage.setItem(getSettingsStorageKey(localID), 'settings');
                 localStorage.setItem(getTelemetryStorageKey(localID), 'telemetry');
-                localStorage.setItem(getB2BEventsStorageKey(localID), 'b2b');
             });
 
             await localGarbageCollect([{ UserID: '1', LocalID: 0 } as EncryptedAuthSession]);
             expect(removeItem).toHaveBeenCalledWith(getSettingsStorageKey(42));
             expect(removeItem).toHaveBeenCalledWith(getTelemetryStorageKey(42));
-            expect(removeItem).toHaveBeenCalledWith(getB2BEventsStorageKey(42));
 
             expect(removeItem).not.toHaveBeenCalledWith(getSettingsStorageKey(0));
             expect(removeItem).not.toHaveBeenCalledWith(getTelemetryStorageKey(0));
-            expect(removeItem).not.toHaveBeenCalledWith(getB2BEventsStorageKey(0));
+        });
+
+        test('should remove B2B events indexed by LocalID by previous versions', async () => {
+            localStorage.setItem(`${B2B_STORAGE_KEY}::0`, 'b2b');
+            await localGarbageCollect([{ UserID: '1', LocalID: 0 } as EncryptedAuthSession]);
+
+            expect(removeItem).toHaveBeenCalledWith(`${B2B_STORAGE_KEY}::0`);
+        });
+
+        test('keeps B2B events of signed out users', async () => {
+            localStorage.setItem(getB2BEventsStorageKey('42abc'), 'b2b');
+            await localGarbageCollect([]);
+
+            expect(removeItem).not.toHaveBeenCalledWith(getB2BEventsStorageKey('42abc'));
         });
     });
 });

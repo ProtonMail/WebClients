@@ -39,6 +39,9 @@ const browser = {
             passwordSavingEnabled: { get: vi.fn(), set: vi.fn() },
         },
     },
+    storage: {
+        local: { get: vi.fn().mockResolvedValue({}) },
+    },
     alarms: {
         create: vi.fn().mockResolvedValue({}),
         clear: vi.fn().mockResolvedValue(undefined),

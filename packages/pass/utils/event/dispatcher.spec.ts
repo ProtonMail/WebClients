@@ -3,7 +3,12 @@ import type { Mock } from 'vitest';
 import identity from '@proton/utils/identity';
 
 import { msToEpoch } from '../time/epoch';
-import { type EventDispatcher, type EventDispatcherOptions, createEventDispatcher } from './dispatcher';
+import {
+    type EventDispatcher,
+    EventDispatchError,
+    type EventDispatcherOptions,
+    createEventDispatcher,
+} from './dispatcher';
 
 const nonEmptyBundle = JSON.stringify({ sendTime: msToEpoch(Date.now() + 60_000), events: ['evt_1'], retryCount: 0 });
 const pastBundle = JSON.stringify({ sendTime: msToEpoch(Date.now() - 1_000), events: ['evt_1'], retryCount: 0 });
@@ -181,18 +186,121 @@ describe('EventDispatcher', () => {
             expect(storage.setItem).toHaveBeenCalledWith(key, expect.stringContaining('"retryCount":1'));
         });
 
-        test('should not retry after reaching max retries', async () => {
-            const maxRetriesBundle = JSON.stringify({
+        test('should drop the bundle when the last retry fails', async () => {
+            const lastRetryBundle = JSON.stringify({
                 sendTime: msToEpoch(Date.now() - 1000),
                 events: ['evt_1'],
-                retryCount: 3,
+                retryCount: 2,
             });
 
-            storage.getItem.mockResolvedValue(maxRetriesBundle);
+            storage.getItem.mockResolvedValue(lastRetryBundle);
+            dispatch.mockRejectedValue(new Error('Dispatch failed'));
             await dispatcher.send();
 
-            expect(dispatch).not.toHaveBeenCalled();
+            expect(dispatch).toHaveBeenCalled();
             expect(storage.removeItem).toHaveBeenCalledWith(key);
+        });
+
+        test('should wait for the next push or start to retry when no retry delay is set', async () => {
+            storage.getItem.mockResolvedValue(pastBundle);
+            dispatch.mockRejectedValue(new Error('Dispatch failed'));
+            await dispatcher.send();
+
+            expect(alarm.set).not.toHaveBeenCalled();
+            expect(storage.setItem).toHaveBeenCalledWith(
+                key,
+                expect.stringContaining(`"sendTime":${JSON.parse(pastBundle).sendTime}`)
+            );
+        });
+
+        test('should retry once the retry delay has passed', async () => {
+            dispatcher = createEventDispatcher({ ...options, getRetryDelay: () => 300 });
+            localStorage.setItem(key, pastBundle);
+            dispatch.mockRejectedValue(new Error('Dispatch failed'));
+            await dispatcher.send();
+
+            expect(alarm.set).toHaveBeenCalledWith(expect.closeTo(Date.now() + 300_000, -4));
+        });
+
+        test('should not force a send while a retry is pending', async () => {
+            localStorage.setItem(
+                key,
+                JSON.stringify({
+                    sendTime: msToEpoch(Date.now() + 60_000),
+                    events: ['evt_1'],
+                    retryCount: 1,
+                })
+            );
+            await dispatcher.send({ force: true });
+
+            expect(dispatch).not.toHaveBeenCalled();
+        });
+
+        test('should only keep the events that failed', async () => {
+            localStorage.setItem(key, JSON.stringify({ sendTime: 0, events: ['evt_1', 'evt_2'], retryCount: 0 }));
+            dispatch.mockRejectedValue(new EventDispatchError(['evt_2'], false));
+            await dispatcher.send();
+
+            expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ events: ['evt_2'], retryCount: 1 });
+        });
+
+        test('should not count an offline failure as a retry', async () => {
+            localStorage.setItem(key, JSON.stringify({ sendTime: 0, events: ['evt_1'], retryCount: 2 }));
+            dispatch.mockRejectedValue(new EventDispatchError(['evt_1'], true));
+            await dispatcher.send();
+
+            expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ events: ['evt_1'], retryCount: 2 });
+        });
+
+        test('should send before the send time when forced', async () => {
+            storage.getItem.mockResolvedValue(nonEmptyBundle);
+            await dispatcher.send({ force: true });
+
+            expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ events: ['evt_1'] }));
+        });
+
+        test('should keep events pushed while a bundle is being sent', async () => {
+            localStorage.setItem(key, JSON.stringify({ sendTime: 0, events: ['evt_1'], retryCount: 0 }));
+            let resolveDispatch: () => void = () => {};
+            dispatch.mockImplementation(() => new Promise<void>((resolve) => (resolveDispatch = resolve)));
+
+            const sending = dispatcher.send();
+            await vi.waitFor(() => expect(dispatch).toHaveBeenCalled());
+            const pushing = dispatcher.push('evt_2');
+            resolveDispatch();
+            await Promise.all([sending, pushing]);
+
+            expect(JSON.parse(localStorage.getItem(key)!).events).toEqual(['evt_2']);
+        });
+
+        test('should keep failed events under the key they were read from when the user changes during a send', async () => {
+            let currentKey = 'user-a';
+            localStorage.setItem('user-a', JSON.stringify({ sendTime: 0, events: ['evt_1'], retryCount: 0 }));
+            dispatch.mockImplementation(async () => {
+                currentKey = 'user-b';
+                throw new Error('500');
+            });
+
+            dispatcher = createEventDispatcher({ ...options, getStorageKey: () => currentKey });
+            await dispatcher.send();
+
+            expect(JSON.parse(localStorage.getItem('user-a')!).events).toEqual(['evt_1']);
+            expect(localStorage.getItem('user-b')).toBeNull();
+        });
+
+        test('should clear the sent events of the user they were read from when the user changes during a send', async () => {
+            let currentKey = 'user-a';
+            localStorage.setItem('user-a', JSON.stringify({ sendTime: 0, events: ['evt_1'], retryCount: 0 }));
+            localStorage.setItem('user-b', JSON.stringify({ sendTime: 0, events: ['evt_2'], retryCount: 0 }));
+            dispatch.mockImplementation(async () => {
+                currentKey = 'user-b';
+            });
+
+            dispatcher = createEventDispatcher({ ...options, getStorageKey: () => currentKey });
+            await dispatcher.send();
+
+            expect(localStorage.getItem('user-a')).toBeNull();
+            expect(JSON.parse(localStorage.getItem('user-b')!).events).toEqual(['evt_2']);
         });
     });
 });

@@ -1,4 +1,5 @@
 import type { AuthSession } from '../../lib/auth/session';
+import type { B2BEventsStorageKey } from '../../lib/b2b/b2b.utils';
 import type { QA_STATE_KEY } from '../../lib/qa/service';
 import type { ItemFilters, SelectedItem } from '../data/items';
 import type { Maybe, MaybeNull } from '../utils';
@@ -60,7 +61,7 @@ export type SessionStoreData = AuthSession & {
 };
 
 export type LocalStoreData = {
-    b2bEvents: string;
+    [key: B2BEventsStorageKey]: string;
     encryptedCacheKey?: string;
     features: string;
     featureVariants: string;

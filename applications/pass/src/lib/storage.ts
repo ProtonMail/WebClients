@@ -20,7 +20,6 @@ const getStorageKey = (prefix: string) => (localID?: number) =>
 export const getSessionKey = (localId?: number) => `${STORAGE_PREFIX}${localId ?? 0}`;
 export const getLocalIDFromSessionKey = (key: string) => parseInt(key.replace(STORAGE_PREFIX, ''), 10);
 
-export const getB2BEventsStorageKey = getStorageKey(B2B_STORAGE_KEY);
 export const getSettingsStorageKey = getStorageKey(SETTINGS_STORAGE_KEY);
 export const getTelemetryStorageKey = getStorageKey(TELEMETRY_STORAGE_KEY);
 export const getSpotlightStorageKey = getStorageKey(SPOTLIGHT_STORAGE_KEY);
@@ -28,17 +27,17 @@ export const getSpotlightStorageKey = getStorageKey(SPOTLIGHT_STORAGE_KEY);
 const LOCALID_STORAGE_KEYS = [
     SETTINGS_STORAGE_KEY,
     TELEMETRY_STORAGE_KEY,
-    B2B_STORAGE_KEY,
     SPOTLIGHT_STORAGE_KEY,
     FORCE_SYNC_STORAGE_PREFIX,
 ];
 const LOCALID_STORAGE_RE = new RegExp(`^(?:${LOCALID_STORAGE_KEYS.join('|')})::(\\d+)`);
+/** B2B events used to be indexed by LocalID, they are now indexed by UserID */
+const LEGACY_B2B_STORAGE_RE = new RegExp(`^${B2B_STORAGE_KEY}::\\d+$`);
 
 export const clearUserLocalData = (localID: number) => {
     localStorage.removeItem(getSessionKey(localID));
     localStorage.removeItem(getSettingsStorageKey(localID));
     localStorage.removeItem(getTelemetryStorageKey(localID));
-    localStorage.removeItem(getB2BEventsStorageKey(localID));
     localStorage.removeItem(getSpotlightStorageKey(localID));
     localStorage.removeItem(getForceSyncStorageKey(localID));
     localStorage.removeItem(getBiometricsStorageKey(localID));
@@ -73,6 +72,8 @@ export const localGarbageCollect = async (encryptedSessions: EncryptedAuthSessio
     /** Check for localID indexed storage keys : if we do not have a valid
      * session for this entry, remove it */
     Object.keys(localStorage).forEach((key) => {
+        if (LEGACY_B2B_STORAGE_RE.test(key)) localStorage.removeItem(key);
+
         const match = key.match(LOCALID_STORAGE_RE);
         if (match) {
             const localID = parseInt(match[1], 10);
