@@ -4,7 +4,7 @@ Proton Stream lets Drive preview and seek through large videos without downloadi
 
 ## First driver
 
-The first driver uses MediaBunny to read Matroska (MKV), WebM, MP4 (including fragmented MP4) and QuickTime (MOV). Enable `DriveWebVideoStreaming` and open a supported file with browser-decodable tracks, for example H.264 and AAC. The browser supplies the controls. If streaming is unavailable, oversized videos show a download prompt without loading a thumbnail or buffering the file, regardless of the rollout value. Disabling the flag applies to the next preview and requires no file migration.
+The first driver uses MediaBunny to read Matroska (MKV), WebM, MP4 (including fragmented MP4) and QuickTime (MOV). Enable `DriveWebVideoStreaming` and open a supported file with browser-decodable tracks, for example H.264 and AAC. The sandbox mounts shared playback controls with a seek bar, buffering status, volume, speed and fullscreen. If streaming is unavailable, oversized videos show a download prompt without loading a thumbnail or buffering the file, regardless of the rollout value. Disabling the flag applies to the next preview and requires no file migration.
 
 ## From a file to a frame
 
@@ -13,12 +13,13 @@ Drive preview                   Isolated iframe
   streaming.ts                    videoPlayer.sandboxed.ts
     mountVideoPlayer ── port ──►    createFileReader
     seekable SDK stream             MediaBunny driver
-                                    mountPlayback → <video>
+                                    mountPlayback → controls + <video>
 ```
 
 1. Drive checks the flag, stored video MIME type and file header. MKV and WebM share an EBML signature. MP4 and MOV usually start with `ftyp`. Older MOV files may start with `moov`, `mdat` or `wide`. MediaBunny identifies the actual format inside the frame. The app loads the player on demand. Uploads and file classification stay unchanged.
 2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. It cannot supply a file ID or URL. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. Startup returns a typed result. The host handles a failed result, a rejected call and a later playback failure through the same fallback. Closing the preview or falling back closes the port and destroys the frame.
 3. The driver probes up to 16 MiB of metadata, including any duration lookup for fragmented MP4. MKV uses the first compatible audio track. The other formats keep the primary soundtrack and fall back to native playback if it is unsupported. WebM stays in WebM. Other inputs use fragmented MP4. MP4 and MOV with an initial video gap over 250 ms go back to native playback to avoid a stall at time zero. The player owns the video element. An unbuffered seek cancels the current playback request and starts another at the preceding keyframe. Buffered seeks stay in the browser. Each unbuffered seek gets a fresh parser and reuses the frame’s block cache. After probing, the driver allows up to 32 MiB of reads and 32 MiB of encoded packets between MP4 fragments or WebM clusters. Exceeding either limit triggers fallback, as does losing the current frame when freeing buffer space.
+4. A driver can offer compatible audio tracks by ID. Track names stay inside the sandbox. Changing tracks restarts playback at the same position and can briefly buffer. Later seeks reuse the selected ID. The controls remember play or pause while the new source loads.
 
 Partial reads cannot establish whole-file integrity or verify the file signature. Keep the parser inside the opaque frame. The visible media frame allows local blob playback, autoplay and fullscreen. It has no network or worker access.
 
@@ -34,7 +35,6 @@ TODO(telemetry) — Measure eligible, skipped and attempted previews, time to fi
 
 | Change | Where it belongs | Regression to cover |
 | --- | --- | --- |
-| Custom controls and track selection | Extend the driver with track choices. Attach shared controls in `mountPlayback`. | Switch languages while paused and playing without losing position. |
 | Captions | Add an optional subtitle source per container. | Malformed cues leave playback working. |
 | Dolby and TrueHD adapters | Try conversion after browser passthrough. Review worker permissions separately for TrueHD. | A decoder failure falls back to a compatible track. |
 | MPEG transport streams | Add a driver for broadcast timestamps. Review upload classification separately. | TypeScript source files keep their verified text preview. |
@@ -43,7 +43,7 @@ A new driver implements `VideoPlaybackDriver`. It receives a range reader inside
 
 ## Tests
 
-Run `pnpm --filter @proton/drive test:browser:stream` with Chromium, Firefox and WebKit installed. The synthetic 72-second videos exercise native playback, a buffered seek, a seek to 65 seconds, rewind and disposal. Unit tests cover the port protocol and preview routing.
+Run `pnpm --filter @proton/drive test:browser:stream` with Chromium, Firefox and WebKit installed. The synthetic 72-second videos exercise native playback, a buffered seek, a seek to 65 seconds, rewind and disposal. The shared VideoPlayer page object exercises the controls in the player document, including the audio menu, a delayed seek, fullscreen and a small layout. Unit tests cover the port protocol and preview routing.
 
 To regenerate the format fixtures from the synthetic MKV, run these commands in `fixtures/` with FFmpeg. Copying the original H.264 stream into fragmented MP4 produces a one-second video offset. The aligned variant disables B-frames.
 

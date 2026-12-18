@@ -5,6 +5,7 @@ import { sandboxedLibraryOptions } from '../sandbox/createSandboxedLibrary';
 import { createSandbox } from '../sandbox/host';
 import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { serveFileRanges } from './ranges';
+import { getVideoLabels } from './videoLabels';
 import type { PlayerApi } from './videoPlayer.sandboxed';
 
 const startupResult = z.discriminatedUnion('ok', [
@@ -67,7 +68,7 @@ export function mountVideoPlayer(
         fail
     );
     void frame
-        .mountPlayer(channel.port2, size, duration, !document.hidden, shouldMuteAutoplay(navigator))
+        .mountPlayer(channel.port2, size, duration, !document.hidden, shouldMuteAutoplay(navigator), getVideoLabels())
         .then((result) => {
             const parsed = startupResult.safeParse(result);
             if (!parsed.success) {

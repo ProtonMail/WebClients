@@ -502,6 +502,9 @@ export const createHappyDomPageDriver = ({
                 );
             },
             pressKey: (key) => user.keyboard(`{${key}}`),
+            selectOption: async (locator, value) => {
+                await user.selectOptions(await actionable(locator), value);
+            },
             setChecked: async (locator, checked, { force } = {}) => {
                 const checkbox = force ? await findElement(locator) : await actionable(locator);
                 if (isChecked(checkbox) !== checked) {

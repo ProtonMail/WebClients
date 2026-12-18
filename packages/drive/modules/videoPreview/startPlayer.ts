@@ -1,3 +1,5 @@
+import type { VideoControlLabels } from '@proton/file-preview/createVideoControls';
+
 import type { Result } from '../../sdk';
 import { preparePreviewRoot } from '../sandbox/sandboxed';
 import { createMediabunnyDriver } from './mediabunnyDriver';
@@ -13,7 +15,8 @@ export function createPlayerApi() {
         size: number,
         duration: number | undefined,
         autoplay: boolean,
-        muted: boolean
+        muted: boolean,
+        labels: VideoControlLabels
     ): Promise<Result<true, PlaybackErrorCode>> {
         if (started) {
             port.close();
@@ -22,8 +25,13 @@ export function createPlayerApi() {
         started = true;
         try {
             const driver = createMediabunnyDriver(createFileReader(port, size), size, duration);
-            const dispose = mountPlayback(preparePreviewRoot(), driver, autoplay, muted, (error, phase) =>
-                port.postMessage({ error, phase })
+            const dispose = mountPlayback(
+                preparePreviewRoot(),
+                driver,
+                autoplay,
+                muted,
+                (error, phase) => port.postMessage({ error, phase }),
+                labels
             );
             window.addEventListener(
                 'pagehide',

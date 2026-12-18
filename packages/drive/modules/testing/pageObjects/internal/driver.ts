@@ -99,6 +99,8 @@ export interface PageActions {
     dispatchClick(locator: PageLocator): Promise<void>;
     /** Presses `key` (a key name, as `ArrowRight`) on whatever has the focus, as Playwright's `page.keyboard.press`. */
     pressKey(key: string): Promise<void>;
+    /** Choose a native select option by its value. */
+    selectOption(locator: PageLocator, value: string): Promise<void>;
     /** Checks or unchecks a checkbox (clicks it only when its state differs), as Playwright's `setChecked`. */
     setChecked(locator: PageLocator, checked: boolean, options?: { force?: boolean }): Promise<void>;
     /** Double clicks, skipping the actionability checks (as Playwright's `force: true`). */

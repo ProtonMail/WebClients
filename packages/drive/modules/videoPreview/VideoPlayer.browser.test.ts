@@ -1,0 +1,119 @@
+import { afterEach, beforeEach, expect, it } from 'vitest';
+
+import { VideoPlayer } from '../testing/pageObjects';
+import { createVitestBrowserPageDriver } from '../testing/vitestBrowserPageDriver';
+import { mountTestVideo } from './VideoPlayer.setup';
+
+const driver = createVitestBrowserPageDriver();
+const player = new VideoPlayer(driver);
+let media: Awaited<ReturnType<typeof mountTestVideo>>;
+
+beforeEach(async () => {
+    media = await mountTestVideo();
+    await player.waitForPaused();
+});
+
+afterEach(() => {
+    media.close();
+    expect(media.failures).toEqual([]);
+});
+
+async function waitForPosition(seconds: number) {
+    const { video } = media;
+    await expect
+        .poll(() => !video.seeking && video.readyState >= 3 && Math.abs(video.currentTime - seconds) < 1)
+        .toBe(true);
+}
+
+it('plays, pauses, resumes from the overlay and pauses by clicking the picture', async () => {
+    await player.button('Play').click();
+    await player.waitForPlaying();
+    await expect.poll(() => media.video.currentTime).toBeGreaterThan(0);
+    await player.button('Pause').click();
+    await player.waitForPaused();
+    await player.resume.click();
+    await player.waitForPlaying();
+    await player.video.click();
+    await player.waitForPaused();
+    expect(media.video.paused).toBe(true);
+});
+
+it('unmutes with the volume slider and restores the level after muting', async () => {
+    await driver.actions.press(player.volume, 'ArrowRight');
+    await driver.expect.visible(player.button('Mute'));
+    expect(media.video.volume).toBeCloseTo(0.05);
+    await player.button('Mute').click();
+    await driver.expect.value(player.volume, '0');
+    await player.button('Unmute').click();
+    await driver.expect.value(player.volume, '0.05');
+    expect(media.video.muted).toBe(false);
+});
+
+it('changes speed and keeps it across a seek outside the buffer', async () => {
+    await player.changeSpeed(2);
+    expect(media.video.playbackRate).toBe(2);
+    await player.seekTo(65);
+    await waitForPosition(65);
+    await player.waitForPaused();
+    expect(media.video.playbackRate).toBe(2);
+});
+
+it('dismisses the audio menu with Escape and by clicking outside it', async () => {
+    await player.openAudioMenu();
+    await player.closeAudioMenu();
+    await player.openAudioMenu();
+    await player.button('Unmute').click();
+    await driver.expect.hidden(player.audio);
+});
+
+it('switches audio while paused and playing, then honors pause during a delayed seek', async () => {
+    await driver.actions.press(player.video, 'ArrowRight');
+    await waitForPosition(5);
+    const second = await player.selectAudioTrack('last');
+    await player.waitForPaused();
+    await waitForPosition(5);
+    expect(media.audioId).toBe(second);
+    expect(media.video.paused).toBe(true);
+    await player.resume.click();
+    await player.waitForPlaying();
+    const first = await player.selectAudioTrack('first');
+    await player.waitForPlaying();
+    await waitForPosition(5);
+    expect(media.audioId).toBe(first);
+    expect(first).not.toBe(second);
+    expect(media.video.paused).toBe(false);
+    media.delayReads();
+    await player.seekTo(65);
+    await driver.expect.visible(player.loading);
+    await player.button('Pause').click();
+    await driver.expect.visible(player.button('Play'));
+    media.releaseReads();
+    await waitForPosition(65);
+    await player.waitForPaused();
+    expect(media.audioId).toBe(first);
+    expect(media.video.paused).toBe(true);
+});
+
+it('previews a timestamp on hover without seeking, then seeks with the timeline', async () => {
+    await player.verifyTimelineHint('0:36');
+    expect(media.video.currentTime).toBe(0);
+    await player.position.click();
+    await waitForPosition(36);
+    await player.waitForPaused();
+});
+
+it('keeps mute and audio choices available when the small layout hides the volume slider', async () => {
+    await driver.expect.visible(player.volume);
+    media.resize(350);
+    await driver.expect.hidden(player.volume);
+    await player.button('Unmute').click();
+    await driver.expect.visible(player.button('Mute'));
+    await player.verifyAudioTrackCount(2);
+    media.resize(640);
+    await driver.expect.visible(player.volume);
+});
+
+it('enters and exits fullscreen without starting playback', async () => {
+    await player.enterAndExitFullscreen();
+    await player.waitForPaused();
+});

@@ -48,7 +48,6 @@ export async function openMediaSource(
     mime: string,
     duration: number,
     start: number,
-    resume: boolean,
     signal: AbortSignal
 ) {
     if (!MediaSourceClass.isTypeSupported(mime)) {
@@ -72,17 +71,6 @@ export async function openMediaSource(
         { once: true, signal }
     );
 
-    if (resume) {
-        video.addEventListener(
-            'canplay',
-            () => {
-                if (!document.hidden) {
-                    void video.play().catch(() => {});
-                }
-            },
-            { once: true, signal }
-        );
-    }
     return { ms, buffer };
 }
 
