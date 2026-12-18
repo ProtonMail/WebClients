@@ -1023,6 +1023,66 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Vaš besplatni probni period za stolnu aplikaciju završava ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "About ${ name }": [
+        "O usluzi ${ name }"
+      ],
+      "Add ${ name }": [
+        "Dodaj ${ name }"
+      ],
+      "Add a payment method": [
+        "Dodaj način plaćanja"
+      ],
+      "Add payment method": [
+        "Dodaj način plaćanja"
+      ],
+      "Cancel trial": [
+        "Otkaži probno razdoblje"
+      ],
+      "Connect your domain": [
+        "Poveži svoju domenu"
+      ],
+      "Create subdomain": [
+        "Stvori poddomenu"
+      ],
+      "Dismiss notification": [
+        "Zatvori obavijest"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "prijeđite na niži paket ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Idi na današnji dan"
+      ],
+      "Google Drive": [
+        "Google Drive"
+      ],
+      "Next contact": [
+        "Sljedeći kontakt"
+      ],
+      "No, it wasn't me": [
+        "Ne, nisam ja"
+      ],
+      "Preview logs": [
+        "Pregledaj zapisnike"
+      ],
+      "Previous contact": [
+        "Prethodni kontakt"
+      ],
+      "review your active sessions": [
+        "pregledajte svoje aktivne sesije"
+      ],
+      "Special Offer": [
+        "Posebna ponuda"
+      ],
+      "Switch to ${ planName }": [
+        "Prijeđi na paket ${ planName }"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Koristi poddomenu za ${ BRAND_NAME }"
+      ],
+      "Yes, it was me": [
+        "Da, ja sam"
       ]
     },
     "action": {
@@ -1152,6 +1212,25 @@
       ],
       "Writing assistant seats": [
         "Licence za asistenta za pisanje"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME } (za ${ quantity } korisnika)",
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME } (za ${ quantity } korisnika)",
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME } (za ${ quantity } korisnika)"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Korisnička mjesta za pomoćnika za pisanje ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } korisničko mjesto za pomoćnika za pisanje ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } korisnička mjesta za pomoćnika za pisanje ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } korisničkih mjesta za pomoćnika za pisanje ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Managed Service Provider": [
+        "Managed Service Provider"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organizacije s dodatkom Managed Service Provider mogu stvarati podređene organizacije i upravljati njima."
       ]
     },
     "Alarm notification": {
@@ -1214,6 +1293,9 @@
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
         "Podignite produktivnost e-pošte na novu razinu. Neka vam ${ BRAND_NAME } Scribe pomogne pisati, odgovarati na e-poštu i provjeravati pravopis u e-porukama."
+      ],
+      "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
+        "Učinkovitije radite s e-poštom. Uz ${ LUMO_SHORT_APP_NAME } pišite poruke, odgovarajte na njih i provjeravajte tekst."
       ]
     },
     "Attached ics file error": {
@@ -1272,6 +1354,9 @@
       ],
       "You have reached the trial limit.": [
         "Dosegnuli ste probno ograničenje."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "U probnom razdoblju pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME } može biti dostupan za najviše ${ TRIAL_MAX_SCRIBE_SEATS } korisnika."
       ]
     },
     "b2b_trials_Action": {
@@ -1457,6 +1542,9 @@
       ],
       "Website access problem": [
         "Problem s pristupom web stanici"
+      ],
+      "Admin Console problem": [
+        "Problem s administratorskom konzolom"
       ]
     },
     "Button": {
@@ -1756,6 +1844,15 @@
         "Ukupno za ${ cycle } mjesec",
         "Ukupno za ${ cycle } mjeseca",
         "Ukupno za ${ cycle } mjeseci"
+      ],
+      "Amount due": [
+        "Iznos za plaćanje"
+      ],
+      "Amount due after trial": [
+        "Iznos za plaćanje nakon probnog razdoblja"
+      ],
+      "Amount due now": [
+        "Iznos za plaćanje sada"
       ]
     },
     "Collapsible tooltip": {
@@ -2867,6 +2964,9 @@
       ],
       "/user per month": [
         "/korisnik mjesečno"
+      ],
+      "for the first month": [
+        "za prvi mjesec"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3132,6 +3232,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Uskoro ćete primiti sigurnu e-poštu s pojedinostima."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Povežite domenu čiji ste vlasnik ili preuzmite poddomenu za ${ BRAND_NAME } kako biste odmah aktivirali svoju organizaciju."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Adrese e-pošte vašeg tima koristit će tu domenu, primjerice you@yourdomain.com."
       ]
     },
     "description": {
@@ -3988,6 +4094,30 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Vaša Zoom veza je istekla. Ponovno se povežite za nastavak."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Poddomene za ${ BRAND_NAME } trenutačno nisu dostupne. Pokušajte ponovno kasnije ili povežite domenu čiji ste vlasnik."
+      ],
+      "A contact with this email address already exists": [
+        "Kontakt s ovom adresom e-pošte već postoji"
+      ],
+      "Could not grant access to the organization key": [
+        "Nije bilo moguće dodijeliti pristup ključu organizacije"
+      ],
+      "Meeting not created. Try again.": [
+        "Sastanak nije izrađen. Pokušaj ponovno."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ta je poddomena zauzeta. Odaberite drugu."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Koristite mala slova, brojeve i spojnice."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Za uvoz pošte, kalendara i kontakata potrebna vam je adresa e-pošte za ${ BRAND_NAME }."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "Dosegnuli ste najveći broj povezanih adresa"
       ]
     },
     "error": {
@@ -4353,6 +4483,9 @@
       ],
       "Your account is using ${ usedSpace } of storage, which exceeds the ${ inviteSpace } you were allocated. Delete some data or ask the plan admin to increase your storage.": [
         "Vaš korisnički račun koristi ${ usedSpace } pohrane, što prelazi ${ inviteSpace } koji vam je dodijeljen. Izbrišite neke podatke ili zatražite od administratora plana da poveća vašu pohranu."
+      ],
+      "You're invited to link your ${ BRAND_NAME } Account to this family group and enjoy all its premium features.": [
+        "Pozvani ste da povežete svoj korisnički račun za ${ BRAND_NAME } s ovom obiteljskom grupom i koristite sve njezine premium značajke."
       ]
     },
     "familyOffer_2023:Onboarding Proton": {
@@ -4397,6 +4530,15 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Nešto je pošlo po zlu prilikom provjere autentičnosti Vašeg sigurnosnog ključa. Pokušajte ponovno."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Zahtjev za sigurnosni ključ je otkazan ili je isteklo vrijeme čekanja. Pokušaj ponovno."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Ovaj preglednik ne podržava sigurnosne ključeve. Pokušajte s drugim preglednikom."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Tvoj uređaj nije mogao dovršiti zahtjev za sigurnosni ključ. Pokušaj ponovno ili se prijavi na drugi način."
       ]
     },
     "fido2: Info": {
@@ -4405,6 +4547,12 @@
       ],
       "Security key": [
         "Sigurnosni ključ"
+      ],
+      "Still waiting?": [
+        "Još čekaš?"
+      ],
+      "Touch your security key to continue.": [
+        "Dodirni sigurnosni ključ za nastavak."
       ]
     },
     "fido2: Label": {
@@ -4557,6 +4705,12 @@
       ],
       "Username": [
         "Korisničko ime"
+      ],
+      "App": [
+        "Aplikacija"
+      ],
+      "Time": [
+        "Vrijeme"
       ]
     },
     "Hint": {
@@ -4584,6 +4738,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikacije za ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6425,6 +6582,148 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Dosegnuli ste ograničenje mjesta za zakazivanje (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dan",
+        "${ daysRemaining } dana",
+        "${ daysRemaining } dana"
+      ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Logotip usluge ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "${ LUMO_APP_NAME } includes the writing assistant": [
+        "${ LUMO_APP_NAME } uključuje pomoćnika za pisanje"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Potrebno je odobriti ${ requestCount } novu prijavu na vaš korisnički račun za ${ BRAND_NAME }.",
+        "Potrebno je odobriti ${ requestCount } nove prijave na vaš korisnički račun za ${ BRAND_NAME }.",
+        "Potrebno je odobriti ${ requestCount } novih prijava na vaš korisnički račun za ${ BRAND_NAME }."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Poddomena ${ subdomain } pripada vama. Koristite je za izradu adresa za svoj tim. Svoju domenu možete povezati kasnije, kad budete spremni."
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Do kraja probnog razdoblja preostaje ${ timeRemaining }. ${ addPaymentMethodLink } kako biste zadržali pristup. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Do kraja probnog razdoblja preostaje ${ timeRemaining }. ${ addPaymentMethodLink } kako biste zadržali pretplatu. ${ learnMoreLink }"
+      ],
+      "1 device per user": [
+        "1 uređaj po korisniku"
+      ],
+      "1 vault per user": [
+        "1 trezor po korisniku"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Jamstvo povrata novca u roku od 30 dana: otkažite u roku od 30 dana od kupnje i obratite se službi ${ customerSupportLink } radi povrata novca."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Potrebno je odobriti novu prijavu na vaš korisnički račun za ${ BRAND_NAME }."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Netko se pokušao prijaviti na vaš korisnički račun za ${ BRAND_NAME } vašom lozinkom. Potvrdite da ste se vi pokušali prijaviti kako biste nastavili."
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "Nakon ažuriranja Mac može zatražiti lozinku. Unesite lozinku kojom otključavate Mac pa kliknite Uvijek dopusti kako biste ostali prijavljeni. ${ learnMore }"
+      ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Zatražite od administratora da nadogradi paket ili ukloni stranicu s bočne trake „Stranice za zakazivanje” u aplikaciji ${ CALENDAR_APP_NAME }."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Ovisno o upitu, pomoćnik s umjetnom inteligencijom može zatražiti više informacija ili predložiti rješenje prije nego što te poveže sa savjetnikom. ${ learnMoreLink }"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Popusti se izračunavaju prema redovnim mjesečnim cijenama. Po završetku obračunskog razdoblja pretplata će se obnoviti po redovnoj godišnjoj cijeni."
+      ],
+      "Do you remember your password?": [
+        "Sjećate li se svoje lozinke?"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Ako ste izgubili pristup aplikaciji autentifikatora, možete upotrijebiti 1 od 16 kodova za oporavak koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Uvozimo vaše podatke iz računa ${ fromEmail }."
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Zapisnici nam pomažu razumjeti što se dogodilo prije problema. Sadrže radnje u aplikaciji i poruke o pogreškama, bez sadržaja poruka."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Za ovu prijavu nema podataka o uređaju ili lokaciji. Potvrdite je samo ako se upravo sada prijavljujete."
+      ],
+      "No payment is required.": [
+        "Plaćanje nije potrebno."
+      ],
+      "Please update ${ MAIL_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "Ažurirajte ${ MAIL_APP_NAME } kako biste nastavili koristiti aplikaciju. ${ downloadUpdate }"
+      ],
+      "Sign-in approved": [
+        "Prijava je odobrena"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Netko drugi možda zna vašu lozinku. Odmah je promijenite i ${ reviewSessions } kako biste provjerili da nitko drugi nema pristup."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Poddomena se nakon izrade više ne može promijeniti."
+      ],
+      "This name can't be changed later.": [
+        "Taj naziv poslije nije moguće promijeniti."
+      ],
+      "This sign-in request is no longer pending": [
+        "Ovaj zahtjev za prijavu više nije na čekanju"
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Da biste dodali novu stranicu za zakazivanje, uklonite postojeću s bočne trake „Stranice za zakazivanje” u aplikaciji ${ CALENDAR_APP_NAME }."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Radi zaštite računa potvrdite svoj identitet prije nastavka."
+      ],
+      "UnionPay logo": [
+        "Logotip UnionPay"
+      ],
+      "Unknown app": [
+        "Nepoznata aplikacija"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Koristite samo slova, brojeve i spojnice."
+      ],
+      "View request": [
+        "Prikaži zahtjev"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Preusmjerit ćemo vas na ${ IDEAL_WERO_BRAND_NAME } u novoj kartici preglednika kako biste dovršili transakciju. Ako koristite blokator skočnih prozora, isključite ga kako biste nastavili."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Korisnička mjesta za pomoćnika za pisanje više nisu u prodaji."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Domenu ili poddomenu možete dodati kasnije u odjeljku Postavke."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Imate neplaćen račun ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "Imate neplaćen račun s rokom plaćanja ${ dueDate } ${ payInvoiceLink }"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Za potvrdu vlasništva morate imati pristup postavkama DNS-a za tu domenu."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Vaš će pristup uskoro biti ograničen. ${ subscribeLink } da biste zadržali pogodnosti paketa ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ili ${ downgradeLink }."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše adrese e-pošte završavat će na @yoursubdomain.${ apex }. U nastavku unesite jedinstven naziv za svoju organizaciju."
+      ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Vaše je besplatno probno razdoblje završilo. Pretplatite se sada kako bi vaš tim zadržao pristup, a korisnički računi ostali sigurni."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše besplatno probno razdoblje završava za ${ daysRemainingText }. ${ subscribeLink } prije datuma ${ trialEndsOnFormatted } da biste zadržali pogodnosti paketa ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Adrese e-pošte vašeg tima završavat će na:"
       ]
     },
     "info": {
@@ -7183,6 +7482,30 @@
       ],
       "Domain name": [
         "Naziv domene"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Lozinka računa ${ BRAND_NAME }"
+      ],
+      "${ length }/${ maxLength } characters": [
+        "${ length }/${ maxLength } znakova"
+      ],
+      "Account holder name": [
+        "Ime vlasnika računa"
+      ],
+      "Client": [
+        "Klijent"
+      ],
+      "Client version": [
+        "Verzija klijenta"
+      ],
+      "Let our AI help with this request": [
+        "Dopusti da naš AI pomogne s ovim zahtjevom"
+      ],
+      "Scrollable content": [
+        "Sadržaj koji se može pomicati"
+      ],
+      "Subdomain name": [
+        "Naziv poddomene"
       ]
     },
     "label": {
@@ -7362,6 +7685,12 @@
       ],
       "What’s this?": [
         "Što je ovo?"
+      ],
+      "Customer Support": [
+        "Korisnička podrška"
+      ],
+      "Pay it": [
+        "Plati račun"
       ]
     },
     "Link label (optional)": {
@@ -7472,6 +7801,12 @@
       ],
       "for ${ price }": [
         "za ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Dodaj pomoćnika za pisanje ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "meet_2025: Addon": {
@@ -7490,6 +7825,9 @@
         "${ seats } licenca za ${ MEET_APP_NAME }",
         "${ seats } licence za ${ MEET_APP_NAME }",
         "${ seats } licenci za ${ MEET_APP_NAME }"
+      ],
+      "${ price } per seat": [
+        "${ price } po korisniku"
       ]
     },
     "meet_2025: Feature": {
@@ -8302,6 +8640,17 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skeniramo dark web kako bismo provjerili jesu li vaše ${ BRAND_NAME } adrese ili pseudonimi procurili i odmah vas upozoravamo ako išta pronađemo."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Pomoćnik za pisanje ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ n } device": [
+        "${ n } uređaj",
+        "${ n } uređaja",
+        "${ n } uređaja"
+      ],
+      "Unlimited items": [
+        "Neograničen broj stavki"
       ]
     },
     "new_plans: feature highlight": {
@@ -8398,6 +8747,12 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Neograničena privatnost i više pohrane za do 2 osobe."
+      ],
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } s posljednjim znamenkama ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Trajno besplatno za male timove kojima je potrebno sigurno dijeljenje računa i upravljanje korisnicima."
       ]
     },
     "new_plans: label": {
@@ -8639,6 +8994,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Možete imati više od jednog administratora. Svi administratori mogu dodavati i upravljati korisnicima, ali samo glavni administrator ima kontrolu nad naplatom."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Izrađujte i uređujte dokumente šifrirane s kraja na kraj i surađujte na njima."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Izrađujte i uređujte proračunske tablice šifrirane s kraja na kraj i surađujte na njima."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -8972,6 +9333,9 @@
       ],
       "Your subscription renews soon": [
         "Vaša se pretplata uskoro obnavlja"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Posljednja prilika za prvi mjesec paketa ${ plan } po ovoj cijeni."
       ]
     },
     "Offer fearue": {
@@ -9018,6 +9382,9 @@
       ],
       "Unlimited aliases to protect your identity": [
         "Neograničeni pseudonimi za zaštitu vašeg identiteta"
+      ],
+      "Short @pm.me address": [
+        "Kratka adresa @pm.me"
       ]
     },
     "Onboarding": {
@@ -9092,6 +9459,30 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Vaša puna pretplata na ${ planTitle } započinje ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodajte način plaćanja** kako biste i nakon isteka probnog razdoblja mogli koristiti sve značajke."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Do tada možete otkazati pretplatu u bilo kojem trenutku.** Paket ${ planTitle } možete besplatno koristiti do kraja probnog razdoblja."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Predomislili ste se nakon probnog razdoblja?** Otkažite pretplatu u roku od 30 dana od prve uplate i vratit ćemo vam iznos za neiskorišteno razdoblje."
+      ],
+      "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
+        "**Nakon što započne redovna pretplata...** I dalje je možete otkazati u roku od 30 dana i ostvariti razmjerni povrat."
+      ],
+      "Add a payment method": [
+        "Dodajte način plaćanja"
+      ],
+      "If you continue after your trial,": [
+        "Ako nastavite nakon probnog razdoblja,"
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "kako biste i nakon isteka probnog razdoblja mogli koristiti sve značajke."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat."
       ]
     },
     "Option": {
@@ -9223,6 +9614,45 @@
       ],
       "Team policies": [
         "Pravila tima"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } uređaj po korisniku",
+        "${ PASS_BASIC_DEVICES } uređaja po korisniku",
+        "${ PASS_BASIC_DEVICES } uređaja po korisniku"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Ograničenje od ${ PASS_BASIC_MAX_USERS } korisničkog mjesta",
+        "Ograničenje od ${ PASS_BASIC_MAX_USERS } korisnička mjesta",
+        "Ograničenje od ${ PASS_BASIC_MAX_USERS } korisničkih mjesta"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor po korisniku",
+        "${ PASS_BASIC_VAULTS } trezora po korisniku",
+        "${ PASS_BASIC_VAULTS } trezora po korisniku"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Paket ${ passBasicPlanTitle } je besplatan. Vaš račun ostaje aktivan. Vaše lozinke, pristupni ključevi i bilješke sigurni su u trezoru i spremni za automatsko popunjavanje."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez značajke ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez upravljanja pravilima"
+      ],
+      "No reporting": [
+        "Bez izvješća"
+      ],
+      "Unlimited devices": [
+        "Neograničen broj uređaja"
+      ],
+      "Unlimited seats": [
+        "Neograničen broj korisničkih mjesta"
+      ],
+      "Unlimited vaults": [
+        "Neograničen broj trezora"
+      ],
+      "You'll lose access to:": [
+        "Izgubit ćete pristup sljedećim mogućnostima:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9446,6 +9876,21 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Vaša pretplata trenutačno ima postojeći popust. Prelazak na ovu novu promociju znači da se postojeći popust više neće primjenjivati."
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Prelaskom na drugi paket prihvaćate naše ${ termsLink }."
+      ],
+      "Expiry": [
+        "Datum isteka"
+      ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Plati putem usluge ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Paket se ne može promijeniti iz sljedećih razloga:"
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "Trenutačno nije moguće ugovoriti ovu pretplatu. Pokušajte ponovno."
       ]
     },
     "Payments.Error": {
@@ -9466,11 +9911,20 @@
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
         "Vaša kartica je odbijena. Molimo pokušajte s drugom karticom ili kontaktirajte vašu banku da autorizira ovu naplatu."
+      ],
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Pokretanje usluge ${ IDEAL_WERO_BRAND_NAME } nije uspjelo. Pokušajte ponovno kasnije."
+      ],
+      "Please enter the account holder name": [
+        "Unesite ime vlasnika računa"
       ]
     },
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Nešto je pošlo po zlu. Provjera Google Paya nije uspjela."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Došlo je do pogreške. Provjera putem usluge ${ IDEAL_WERO_BRAND_NAME } nije uspjela."
       ]
     },
     "Payments.info": {
@@ -9743,6 +10197,9 @@
       ],
       "yourdomain.com": [
         "vasadomena.hr"
+      ],
+      "your-organization": [
+        "vasa-organizacija"
       ]
     },
     "Placeholder for contact group name": {
@@ -9949,6 +10406,9 @@
       ],
       "User Admin": [
         "Administrator korisnika"
+      ],
+      "Organization Admin": [
+        "Administrator organizacije"
       ]
     },
     "RSVP Note": {
@@ -10661,6 +11121,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Vaš plan je kupljen pomoću iOS apl. Stoga, za izmjene svog plana ili ažuriranje pojedinosti o plaćanju, morat ćete otići na Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Za Apple App Store: prijavite se na svoj račun u trgovini Apple App Store pa odaberite ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Za Google Play: prijavite se na svoj račun u Trgovini Play pa odaberite ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Upravljajte pretplatama na platformama Google Play i Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaši su paketi kupljeni putem aplikacija za Android i iOS. Za promjenu paketa ili ažuriranje podataka o plaćanju otvorite trgovinu u kojoj ste kupili pojedini paket."
       ]
     },
     "subscription downgrading info": {
@@ -12134,6 +12606,36 @@
       ],
       "Your shorter address is now ready": [
         "Vaša kraća adresa je sada spremna"
+      ],
+      "Are you trying to sign in?": [
+        "Pokušavate li se prijaviti?"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Confirm your subdomain": [
+        "Potvrdite svoju poddomenu"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Izradite svoju poddomenu za ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Imate li već svoju domenu?"
+      ],
+      "Set up your email domain": [
+        "Postavite svoju domenu e-pošte"
+      ],
+      "Sign-in blocked": [
+        "Prijava je blokirana"
+      ],
+      "Special offer": [
+        "Posebna ponuda"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Pretplatite se na paket ${ planTitle }"
+      ],
+      "Your subdomain is ready": [
+        "Vaša je poddomena spremna"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12260,6 +12762,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Verzija 6 OpenPGP ključa"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodajte metodu oporavka podataka kako biste ih mogli otključati ako zaboravite lozinku."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Dodajte adresu e-pošte ili telefonski broj za oporavak kako biste mogli ponovno postaviti lozinku ako je zaboravite."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Izradite frazu za oporavak kako biste mogli oporaviti podatke ako zaboravite lozinku."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Izradite frazu za oporavak kako biste zaštitili svoj račun od gubitka podataka."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Dio vaših podataka je zaključan. Otključajte ih s pomoću metode oporavka."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Vaša je datoteka za oporavak zastarjela. Preuzmite novu kako biste i dalje mogli oporaviti podatke."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Vaša je fraza za oporavak zastarjela. Nabavite novu kako biste i dalje mogli oporaviti podatke."
       ]
     },
     "tooltip": {
@@ -12341,6 +12864,15 @@
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Moći ćete dodijeliti uloge nakon što korisnik prihvati pozivnicu."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Korisnik će pri sljedećoj prijavi dobiti administratorska prava."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Nadogradite na paket koji podržava uloge administratora."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Ne možete mijenjati vlastite uloge. Zamolite drugog administratora da ih promijeni."
       ]
     },
     "Validation": {
@@ -12544,6 +13076,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Vaše probno razdoblje završava ${ textDate }. Nećemo Vam ništa naplatiti, ako otkažete prije ${ textDate }. ${ action }"
+      ],
+      "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
+        "Ova je radnja nepovratna. Za nastavak u polje unesite riječ ${ boldDanger }."
       ]
     },
     "Warning in modal to accept calendar invitation; Description": {
@@ -12840,6 +13375,211 @@
       ],
       "Passcode:": [
         "Pristupni kôd:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopija uloge ${ translatedName }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Jamstvo povrata novca u roku od 30 dana: otkažite pretplatu u roku od 30 dana od kupnje i obratite se našoj službi ${ customerSupportLink } radi povrata."
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "Aplikacija ${ appName } za računalo"
+      ]
+    },
+    "Event popover close button": {
+      "Close": [
+        "Zatvori"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Dvostruko veća ograničenja korištenja od paketa Basic"
+      ],
+      "5x Plus usage": [
+        "Pet puta veća ograničenja korištenja od paketa Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Pristup API-ju uz ${ credits } kredit mjesečno",
+        "Pristup API-ju uz ${ credits } kredita mjesečno",
+        "Pristup API-ju uz ${ credits } kredita mjesečno"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Pristup API-ju uz ${ credits } kredit mjesečno po korisniku",
+        "Pristup API-ju uz ${ credits } kredita mjesečno po korisniku",
+        "Pristup API-ju uz ${ credits } kredita mjesečno po korisniku"
+      ],
+      "Everything in Basic, and:": [
+        "Sve iz paketa Basic, uz:"
+      ],
+      "Everything in Free, and:": [
+        "Sve iz paketa Free, uz:"
+      ],
+      "Everything in Plus, and:": [
+        "Sve iz paketa Plus, uz:"
+      ],
+      "Extended image generation": [
+        "Povećano ograničenje generiranja slika"
+      ],
+      "Includes:": [
+        "Uključuje:"
+      ],
+      "Limited image generation": [
+        "Ograničen broj generiranih slika"
+      ],
+      "Limited messages and chat history": [
+        "Ograničen broj poruka i ograničena povijest razgovora"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Ograničen broj vještina, projekata i zakazanih zadataka"
+      ],
+      "Maximum image generation": [
+        "Najveći broj generiranih slika"
+      ],
+      "Maximum Skills and Projects": [
+        "Najveći broj vještina i projekata"
+      ],
+      "More image generation": [
+        "Više generiranih slika"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Više vještina, projekata i zakazanih zadataka"
+      ],
+      "More usage": [
+        "Veća ograničenja korištenja"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Za programiranje i razvoj"
+      ],
+      "For everyday chats": [
+        "Za svakodnevne razgovore"
+      ],
+      "For getting more done": [
+        "Za više obavljenog posla"
+      ]
+    },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "Isprobaj sada"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Sada imate pristup novoj verziji aplikacije ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdi prelazak na niži paket"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Zadrži ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Prijeđi na niži paket ${ passBasicPlanTitle }"
+      ]
+    },
+    "Payment Method": {
+      "Bank Account": [
+        "Bankovni račun"
+      ]
+    },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Potvrdom ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja usluga plaćanja, da buduća plaćanja vaše pretplate naplaćuju s ovog bankovnog računa putem SEPA izravnog terećenja. Svoju banku ovlašćujete da tereti račun za te iznose. Prvo plaćanje izvršavate sada putem usluge ${ IDEAL_WERO_BRAND_NAME }. Pretplata se automatski obnavlja dok je ne otkažete. Obavijestit ćemo vas prije svake naplate. Za plaćanja izravnim terećenjem možete zatražiti povrat od svoje banke u roku od 8 tjedana od datuma terećenja, u skladu s uvjetima ugovora s bankom. To se ne odnosi na plaćanje koje sada izvršavate putem usluge ${ IDEAL_WERO_BRAND_NAME }."
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Promjena adrese za naplatu može utjecati na porez na budućim računima."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay - kartica s posljednjim znamenkama ${ Last4 }"
+      ],
+      "Bank transfer - ${ iban }": [
+        "Bankovna doznaka - ${ iban }"
+      ],
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay - kartica s posljednjim znamenkama ${ Last4 }"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } po korisniku"
+      ],
+      "${ storage } shared": [
+        "${ storage } zajedničkog prostora"
+      ],
+      "10 years": [
+        "10 godina"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Poslužitelji aplikacije ${ VPN_APP_NAME } većeg kapaciteta. Svaki poslužitelj dijeli znatno manje ljudi, a IP adrese pripadaju tvrtki ${ BRAND_NAME }. „Brzo povezivanje” automatski odabire te poslužitelje kada su dostupni."
+      ],
+      "Calendars": [
+        "Kalendari"
+      ],
+      "Custom email domains": [
+        "Prilagođene domene e-pošte"
+      ],
+      "Email addresses": [
+        "Adrese e-pošte"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email pseudonimi"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Nazvan je po podupirateljima kampanje grupnog financiranja koji su 2014. omogućili nastanak usluge ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }. Sve premium usluge tvrtke ${ BRAND_NAME } u jednom paketu."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nove usluge tvrtke ${ BRAND_NAME } bez dodatnih troškova"
+      ],
+      "Password vaults": [
+        "Trezori lozinki"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive i Pass"
+      ],
+      "Previous versions": [
+        "Prethodne verzije"
+      ],
+      "Storage": [
+        "Prostor za pohranu"
+      ],
+      "Subscribers only": [
+        "Samo za pretplatnike"
+      ],
+      "Ultra servers": [
+        "Poslužitelji Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Poslužitelji Ultra rezervirani za vas"
+      ],
+      "Unlimited": [
+        "Neograničeno"
+      ],
+      "Up to ${ limit }": [
+        "Do ${ limit }"
+      ],
+      "Users": [
+        "Korisnici"
+      ],
+      "VPN devices at once": [
+        "Istodobno povezanih uređaja na VPN"
       ]
     }
   }
