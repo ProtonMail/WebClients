@@ -91,18 +91,13 @@ export const handleLogout = async ({
 
     authentication.logout();
 
-    // If a custom redirect URL is provided, use it directly
-    if (options.logoutRedirectUrl) {
-        replaceUrl(options.logoutRedirectUrl);
-        return;
-    }
-
     if (mode === 'standalone') {
-        replaceUrl(getStandaloneLogoutURL({ options }));
+        replaceUrl(options.logoutRedirectUrl || getStandaloneLogoutURL({ appName, options }));
         return;
     }
 
-    // In full sso logouts, account will need to do more work to clear the parent session
+    // In full sso logouts, account will need to do more work to clear the parent session,
+    // then it returns to `logoutRedirectUrl` if there is one
     if (type === 'full') {
         replaceUrl(getLogoutURL({ appName, options }));
         return;

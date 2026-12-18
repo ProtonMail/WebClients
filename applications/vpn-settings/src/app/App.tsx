@@ -34,7 +34,7 @@ import { extraThunkArguments } from './store/thunk';
 const bootstrapApp = () => {
     const history = createHistory();
     const api = createApi({ config });
-    handleLogoutFromURL({ api });
+    void handleLogoutFromURL({ api });
     const authentication = bootstrap.createAuthentication();
     bootstrap.init({ config, authentication, locales });
     initSafariFontFixClassnames();

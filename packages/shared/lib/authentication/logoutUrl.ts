@@ -5,9 +5,11 @@ import isEnumValue from '@proton/utils/isEnumValue';
 import { getAppHref } from '../apps/helper';
 import { getAppFromPathnameSafe, getSlugFromApp } from '../apps/slugHelper';
 import type { APP_NAMES } from '../constants';
-import { APPS, SSO_PATHS } from '../constants';
+import { APPS, APPS_CONFIGURATION, SSO_PATHS } from '../constants';
+import { getPathFromLocation } from '../helpers/url';
 import { AccessType } from './accessType';
 import { ForkSearchParameters } from './fork/constants';
+import { getValidatedApp } from './fork/validation';
 import type { ExtraSessionForkData } from './interface';
 import type {
     LegacySerializedSignoutUserData,
@@ -17,6 +19,7 @@ import type {
     SignoutUserData,
 } from './logoutInterface';
 import { stripLocalBasenameFromPathname } from './pathnameHelper';
+import { appendReturnUrlParams, getReturnUrlParameter } from './returnUrl';
 
 const clearRecoveryParam = 'clear-recovery';
 
@@ -72,6 +75,19 @@ const serializeSessions = (sessions: SignoutUserData[]): string => {
     ).toBase64({ alphabet: 'base64url', omitPadding: true });
 };
 
+/**
+ * Where the app asked to go back to after the sign-out: a path on a forkable app's own host, so it can't redirect
+ * elsewhere. It's the app and not `product`, since several apps share a product (Translate is Lumo's). Apps without
+ * a subdomain (the browser extensions) have no host of their own: the path would land on the bare domain.
+ */
+const getLogoutReturnUrl = (hashParams: URLSearchParams) => {
+    const app = getValidatedApp(hashParams.get(ForkSearchParameters.App) || '');
+    const returnUrl = getReturnUrlParameter(hashParams);
+    if (app && APPS_CONFIGURATION[app].subdomain && returnUrl) {
+        return getAppHref(returnUrl, app);
+    }
+};
+
 export const parseLogoutURL = (url: URL) => {
     const searchParams = new URLSearchParams(url.search);
     const hashParams = new URLSearchParams(url.hash.slice(1));
@@ -83,29 +99,39 @@ export const parseLogoutURL = (url: URL) => {
         clearDeviceRecoveryData: searchParams.get(clearRecoveryParam) === 'true',
         sessions,
         type,
+        returnUrl: getLogoutReturnUrl(hashParams),
     };
 };
 
-const addLogoutUrlParameters = (url: URL, options: SignoutActionOptions) => {
+const addLogoutUrlParameters = (url: URL, appName: APP_NAMES, options: SignoutActionOptions) => {
     if (options.reason) {
         url.searchParams.set('reason', options.reason);
     }
     if (options.clearDeviceRecovery) {
         url.searchParams.set(clearRecoveryParam, JSON.stringify(true));
     }
+    const hashParams = new URLSearchParams();
     if (options.users) {
-        const hashParams = new URLSearchParams();
         hashParams.set('sessions', serializeSessions(options.users));
-        url.hash = hashParams.toString();
+    }
+    if (options.logoutRedirectUrl) {
+        // In the fragment, so the path never reaches the server: Meet's has the meeting password in its hash
+        const path = getPathFromLocation(new URL(options.logoutRedirectUrl, window.location.href));
+        hashParams.set(ForkSearchParameters.App, appName);
+        appendReturnUrlParams(hashParams, { url: path });
+    }
+    const hash = hashParams.toString();
+    if (hash) {
+        url.hash = hash;
     }
     if (options.type) {
         url.searchParams.set('type', options.type);
     }
 };
 
-export const getStandaloneLogoutURL = ({ options }: { options: SignoutActionOptions }) => {
+export const getStandaloneLogoutURL = ({ appName, options }: { appName: APP_NAMES; options: SignoutActionOptions }) => {
     const url = new URL(SSO_PATHS.LOGIN, window.location.origin);
-    addLogoutUrlParameters(url, options);
+    addLogoutUrlParameters(url, appName, options);
     return url.toString();
 };
 
@@ -141,6 +167,6 @@ export const getLogoutURL = ({ appName, options }: { appName: APP_NAMES; options
     if (product) {
         url.searchParams.set('product', product);
     }
-    addLogoutUrlParameters(url, options);
+    addLogoutUrlParameters(url, appName, options);
     return url.toString();
 };

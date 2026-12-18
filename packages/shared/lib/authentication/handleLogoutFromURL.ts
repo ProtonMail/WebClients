@@ -18,21 +18,20 @@ export const clearSession = ({
     api: Api;
     revokeSession?: boolean;
 }) => {
-    if (revokeSession) {
-        const uidApi = getSilentApi(getUIDApi(session.UID, api));
-        uidApi(revoke()).catch(noop);
-    }
-    removePersistedSession(session).catch(noop);
+    const revoked = revokeSession ? getSilentApi(getUIDApi(session.UID, api))(revoke()).catch(noop) : undefined;
+    return Promise.all([revoked, removePersistedSession(session).catch(noop)]);
 };
 
-export const handleLogoutFromURL = ({ api }: { api: Api }) => {
+/** Signs out of the sessions in a logout URL. Resolves, once they're signed out, with where the app asked to go back to. */
+export const handleLogoutFromURL = async ({ api }: { api: Api }) => {
     const params = parseLogoutURL(new URL(window.location.href));
 
     if (!params.logout) {
         return;
     }
 
-    window.location.hash = '';
+    // Replaces the entry rather than adding one: Back would otherwise land on the fragment and be sent on again
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
 
     if (params.clearDeviceRecoveryData) {
         params.sessions.forEach(({ id }) => {
@@ -48,7 +47,7 @@ export const handleLogoutFromURL = ({ api }: { api: Api }) => {
 
     const silentApi = getSilentApi(api);
     const persistedSessions = getPersistedSessions();
-    params.sessions.forEach((user) => {
+    const clearedSessions = params.sessions.map((user) => {
         // Ignore oauth sessions, they are only used in BEX.
         // This is to avoid signing out the oauth session if the same user has signed out with srp.
         const source = [SessionSource.Proton, SessionSource.Saml];
@@ -68,7 +67,9 @@ export const handleLogoutFromURL = ({ api }: { api: Api }) => {
                       source,
                   });
         if (session) {
-            clearSession({ session, api: silentApi, revokeSession });
+            return clearSession({ session, api: silentApi, revokeSession });
         }
     });
+    await Promise.all(clearedSessions);
+    return params.returnUrl;
 };
