@@ -25,7 +25,11 @@ Partial reads cannot establish whole-file integrity or verify the file signature
 
 ## Embedded subtitles
 
-The player discovers embedded text tracks in MKV and WebM after the first picture is ready. The track menu starts with subtitles off. Selecting a track reads ahead in the same isolated frame and renders native cues. A seek cancels the previous scan. Cues are bounded and expired cues are removed. The scan pauses at the cue limit and resumes as playback frees space. Subtitle reads reuse cached playback blocks, keep their own misses in a 1 MiB cache and yield to pending playback reads while the video is buffering. ASS and SSA tracks supply plain dialogue without their original styling. Unsupported or malformed subtitle tracks and distant seeks without an index can leave captions unavailable. The parser does not read subtitles in live WebM clusters with unknown sizes.
+The player discovers embedded text tracks in MKV, WebM, MP4 and QuickTime after the first picture is ready. The track menu starts with subtitles off. Selecting a track reads ahead in the same isolated frame and renders native cues. A seek cancels the previous scan. Cues are bounded and expired cues are removed. The scan pauses at the cue limit and resumes as playback frees space. Subtitle reads reuse cached playback blocks, keep their own misses in a 1 MiB cache and yield to pending playback reads while the video is buffering. ASS and SSA tracks supply plain dialogue without their original styling. Unsupported or malformed subtitle tracks and distant seeks without an index can leave captions unavailable. The parser does not read subtitles in live WebM clusters with unknown sizes.
+
+The [MP4 and MOV subtitle reader](mp4/subtitles.ts) works with MP4, which is based on the ISO Base Media File Format (ISO BMFF), and the closely related QuickTime File Format used by MOV. Both organize track metadata and media data in boxes. A sample is one timed piece of a track's data, such as a subtitle entry or a gap with no text.
+
+For non-fragmented MP4 and MOV, the sandbox scans up to 4 MiB of movie metadata. It indexes only supported text tracks (`tx3g` or QuickTime `text`) and requests their samples by offset as playback advances. Chapter tracks and tracks over the sample budget are omitted. Fragmented movies and other subtitle formats are follow-ups.
 
 ## Diagnosing fallbacks
 
@@ -41,7 +45,8 @@ Optional subtitle failures are reported at debug level with `component:drive-pro
 
 | Change | Where it belongs | Regression to cover |
 | --- | --- | --- |
-| MP4 and MOV subtitles | Add a subtitle source for QuickTime and MP4. | Unsupported subtitle formats leave playback working. |
+| Load sandbox code by format | Use the detected format to load only the driver and optional decoders that the preview needs. | Format-specific code stays out of unrelated previews. File parsing stays inside the opaque iframe with the same network restrictions. |
+| Fragmented MP4 and other timed text formats | Extend the MP4 and QuickTime subtitle reader. | Unsupported tracks leave playback working. |
 | Dolby and TrueHD adapters | Try conversion after browser passthrough. Review worker permissions separately for TrueHD. | A decoder failure falls back to a compatible track. |
 | MPEG transport streams | Add a driver for broadcast timestamps. Review upload classification separately. | TypeScript source files keep their verified text preview. |
 
@@ -66,4 +71,20 @@ To regenerate the WebM subtitle fixture, export the MKV dialogue to WebVTT and a
 ```sh
 ffmpeg -i two-tracks.mkv -map 0:s:0 captions.vtt
 ffmpeg -i two-tracks.webm -i captions.vtt -map 0 -map 1 -c copy with-subtitles.webm
+```
+
+Generate the timed text fixtures from the same MKV dialogue.
+
+```sh
+ffmpeg -i two-tracks.mkv -map 0:s:0 captions.srt
+sed 's/First caption/Alternate first caption/;s/Later caption/Alternate later caption/' captions.srt > alternate.srt
+ffmpeg -i two-tracks.mkv -i alternate.srt -map 0:v -map 0:a -map 0:s -map 1:s -c copy -c:s mov_text -metadata:s:s:0 language=eng -metadata:s:s:1 language=fra with-subtitles.mp4
+ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -map 0:s -c copy -c:s mov_text with-subtitles.mov
+```
+
+Generate the chapter fixtures using an FFmetadata file with two chapters named Opening chapter and Closing chapter, split at 30 seconds and ending at 72 seconds.
+
+```sh
+ffmpeg -i with-subtitles.mov -i chapters.ffmeta -map 0 -map_chapters 1 -c copy with-subtitles-and-chapters.mov
+ffmpeg -i two-tracks.mp4 -i chapters.ffmeta -map 0 -map_chapters 1 -c copy chapters-only.mp4
 ```

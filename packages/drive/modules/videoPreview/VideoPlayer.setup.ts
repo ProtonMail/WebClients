@@ -1,7 +1,7 @@
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback, type VideoPlaybackDriver } from './mountPlayback';
+import { openEmbeddedSubtitles } from './openSubtitles';
 import type { SubtitleFailureCode } from './subtitleSource';
-import { openMkvSubtitles } from './subtitles';
 import { getVideoLabels } from './videoLabels';
 
 export async function mountTestVideo({
@@ -39,8 +39,8 @@ export async function mountTestVideo({
         getVideoLabels(),
         subtitles
             ? (signal) =>
-                  openMkvSubtitles(async (offset, length, scanSignal = signal) => {
-                      scanSignal.throwIfAborted();
+                  openEmbeddedSubtitles(async (offset, length, scanSignal = signal) => {
+                      scanSignal?.throwIfAborted();
                       if (subtitles === 'malformed') {
                           return Uint8Array.of(0);
                       }
