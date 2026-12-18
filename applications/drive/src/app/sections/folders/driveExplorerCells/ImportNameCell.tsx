@@ -2,8 +2,8 @@ import { c } from 'ttag';
 
 import { ApiImporterError } from '@proton/activation/src/api/api.interface';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';

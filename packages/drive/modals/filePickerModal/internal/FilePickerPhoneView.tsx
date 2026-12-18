@@ -5,12 +5,12 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
 import DropdownCaret from '@proton/components/components/dropdown/DropdownCaret';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import TimeIntl from '@proton/components/components/time/TimeIntl';
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';

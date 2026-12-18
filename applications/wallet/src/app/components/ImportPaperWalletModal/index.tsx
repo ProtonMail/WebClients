@@ -8,8 +8,8 @@ import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { WasmAccountSweeper, type WasmApiWalletAccount, type WasmBitcoinUnit, type WasmPsbt } from '@proton/andromeda';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import useModalState, {
     type ModalStateProps,
     useModalStateWithData,
