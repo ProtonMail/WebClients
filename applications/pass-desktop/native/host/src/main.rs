@@ -9,7 +9,7 @@ use dirs::data_local_dir;
 use ftail::Ftail;
 use ipc::{forward_to_ipc, Ipc};
 use log::{info, LevelFilter};
-use native_message::NativeMessage;
+use native_message::{MessageType, NativeMessage};
 use native_messaging::event_loop;
 use native_messaging::host::{NmError, Sender};
 use std::fs::{create_dir_all, remove_file};
@@ -50,10 +50,10 @@ async fn handle_message(request: String, send: Sender, ipc: Arc<Mutex<Option<Ipc
     info!("Request received {:?}", msg);
 
     // Keychain reads and deletions are answered here, without the desktop app running
-    let response = match msg.message_type.as_str() {
-        "unlock" => unlock(&msg).await.or_else(|e| e.to_response(&msg))?,
-        "delete-lock-secret" => delete_lock_secret(&msg).or_else(|e| e.to_response(&msg))?,
-        _ => forward_to_ipc(request, ipc, &msg).await?,
+    let response = match msg.message_type {
+        MessageType::Unlock => unlock(&msg).await.or_else(|e| e.to_response(&msg))?,
+        MessageType::DeleteLockSecret => delete_lock_secret(&msg).or_else(|e| e.to_response(&msg))?,
+        MessageType::Other(_) => forward_to_ipc(request, ipc, &msg).await?,
     };
 
     send.send(&response).await?;

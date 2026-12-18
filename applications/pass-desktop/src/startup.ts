@@ -27,7 +27,7 @@ export const startup = async (app: Electron.App, ctx: PassElectronContext) => {
     // Initialize IPC handlers
     window(() => ctx.window);
     system(() => ctx.window);
-    biometrics(() => ctx.window);
+    biometrics();
     navigation(ctx);
     sessionStorage(() => ctx.session);
     client();

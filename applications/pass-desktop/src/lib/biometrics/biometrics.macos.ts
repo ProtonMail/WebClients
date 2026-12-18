@@ -8,10 +8,10 @@ import { assertPresenceVerified } from './errors';
 import type { BiometricsFactory, BiometricsPlatformHandler } from './types';
 
 const factory: BiometricsFactory = () => {
-    /** The native check does not use the window handle on macOS. A cancelled prompt is told
-     * apart from a failure by its error code, not by the localized message of the OS. */
+    /** A cancelled prompt is told apart from a failure by its error code,
+     * not by the localized message of the OS. */
     const checkPresence = async (reason = 'unlock Proton Pass') =>
-        assertPresenceVerified(await macBiometrics.checkPresence(Buffer.alloc(0), reason));
+        assertPresenceVerified(await macBiometrics.checkPresence(reason));
 
     const biometrics: BiometricsPlatformHandler = {
         canCheckPresence: () => Promise.resolve(true),

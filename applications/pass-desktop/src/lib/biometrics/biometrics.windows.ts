@@ -7,12 +7,9 @@ import { biometric as winBiometrics } from 'proton-pass-desktop-native';
 import { assertPresenceVerified } from './errors';
 import type { BiometricsFactory, BiometricsPlatformHandler } from './types';
 
-const factory: BiometricsFactory = (getWindow) => {
-    const checkPresence = async (reason = 'Proton Pass wants to unlock') => {
-        const handle = getWindow()?.getNativeWindowHandle();
-        if (!handle) throw new Error('Failed to acquire window handle');
-        assertPresenceVerified(await winBiometrics.checkPresence(handle, reason));
-    };
+const factory: BiometricsFactory = () => {
+    const checkPresence = async (reason = 'Proton Pass wants to unlock') =>
+        assertPresenceVerified(await winBiometrics.checkPresence(reason));
 
     const biometrics: BiometricsPlatformHandler = {
         canCheckPresence: () => winBiometrics.canCheckPresence().catch(() => false),

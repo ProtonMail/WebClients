@@ -1,6 +1,6 @@
 //! Secrets are stored in the login keychain under its default ACL, which binds each item
 //! to the code signature of the app that created it. Touch ID is checked separately
-//! (`new_check_presence`) before the read.
+//! (`check_presence`) before the read.
 //!
 //! Binding the read itself to Touch ID (`SecAccessControl` on a data-protection keychain
 //! item) was evaluated in IDTEAM-6206 and left out. It requires `keychain-access-groups`,
@@ -32,11 +32,7 @@ impl super::BiometricsTrait for Biometrics {
         }
     }
 
-    fn check_presence(_handle: Vec<u8>, reason: String) -> Result<()> {
-        generic_check_presence(reason)
-    }
-
-    fn new_check_presence(reason: String) -> Result<()> {
+    fn check_presence(reason: String) -> Result<()> {
         generic_check_presence(reason)
     }
 
