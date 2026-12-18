@@ -19,6 +19,8 @@
         "lint": "oxlint --quiet",
         "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone --handle-support-and-errors --convert-logical-css",
         "test": "vitest",
+        "test:browser": "pnpm --filter @proton/drive exec playwright install chromium && vitest run --config vitest.browser.config.ts",
+        "test:browser:ci": "vitest run --config vitest.browser.config.ts",
         "test:ci": "vitest run",
         "test:watch": "vitest"
     },
