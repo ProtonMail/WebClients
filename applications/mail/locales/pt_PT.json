@@ -1875,6 +1875,9 @@
       ],
       "Upload": [
         "Enviar"
+      ],
+      "Connect your domain": [
+        "Ligue o seu domínio"
       ]
     },
     "action": {
@@ -5734,6 +5737,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome não desencriptável"
+      ],
+      "Cannot send an empty message. Message is not sent.": [
+        "Não pode enviar uma mensagem em branco. A mensagem não é enviada."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ]
     },
     "error": {
@@ -10089,6 +10098,15 @@
       ],
       "You cannot undo this action.": [
         "Esta ação não pode ser desfeita."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
       ]
     },
     "info": {
@@ -11488,6 +11506,9 @@
       ],
       "Size": [
         "Tamanho"
+      ],
+      "Sieve script": [
+        "Comando Sieve"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13685,6 +13706,21 @@
       ],
       "How do you plan to use ${ MAIL_APP_NAME }?": [
         "Como planeia utilizar o ${ MAIL_APP_NAME }?"
+      ],
+      "A review or article": [
+        "Um comentário ou artigo"
+      ],
+      "A search engine or app store": [
+        "Um mecanismo de procura ou loja de aplicações"
+      ],
+      "Haven't decided yet": [
+        "Ainda não decidiu"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Tornar o ${ BRAND_NAME } no meu ''e-mail'' principal"
+      ],
+      "Use it for private or sensitive mail": [
+        "Utilize-o para correio privado ou sensível"
       ]
     },
     "Onboarding Proton": {
@@ -14623,6 +14659,9 @@
       ],
       "Search…": [
         "Procurar..."
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ]
     },
     "Placeholder for contact group name": {
@@ -16491,6 +16530,9 @@
       ],
       "File saved securely to ${ DRIVE_APP_NAME }": [
         "Ficheiro guardado com segurança no ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "\"${ shownFileName }\" guardado com segurança no ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17881,6 +17923,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Esta pasta tem uma assinatura em falta ou inválida"
+      ],
+      "Search results": [
+        "Resultados da procura"
       ]
     },
     "Title header for keys table": {
@@ -18663,6 +18708,18 @@
       ],
       "Remove ${ label }": [
         "Remover ${ label }"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Label": [
+        "Etiqueta"
+      ],
+      "Label:": [
+        "Etiqueta:"
+      ],
+      "Starred": [
+        "Com estrela"
       ]
     }
   }

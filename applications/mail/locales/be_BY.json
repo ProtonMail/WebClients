@@ -1892,6 +1892,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Выкарыстоўваць паддамены ${ BRAND_NAME }"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Бягучы пошук: ${ parts }. Змяніць пошук"
+      ],
+      "Search messages": [
+        "Пошук паведамленняў"
       ]
     },
     "action": {
@@ -2491,7 +2497,7 @@
     },
     "Calendar attachment tooltip": {
       "Has a calendar event": [
-        "Мае падзею ў календары"
+        "Ёсць падзея ў календары"
       ]
     },
     "Calendar invite buttons label": {
@@ -6358,7 +6364,7 @@
         "Фільтрацыя і сартаванне лістоў"
       ],
       "Has attachments": [
-        "Змяшчаюць укладанні"
+        "Змяшчае далучэнні"
       ],
       "Read": [
         "Прачытаныя"
@@ -10356,7 +10362,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -10468,6 +10474,12 @@
       ],
       "You cannot undo this action.": [
         "Гэта дзеянне немагчыма адрабіць."
+      ],
+      "${ label } filter added": [
+        "Фільтр дададзены: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Фільтр выдалены: ${ label }"
       ]
     },
     "info": {
@@ -11910,6 +11922,9 @@
       ],
       "Size": [
         "Памер"
+      ],
+      "Search 2.0": [
+        "Пошук 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15178,6 +15193,9 @@
       ],
       "your-organization": [
         "ваша арганізацыя"
+      ],
+      "Search…": [
+        "Пошук…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18597,6 +18615,9 @@
       ],
       "Stop uploading?": [
         "Спыніць запампоўванне?"
+      ],
+      "Search results": [
+        "Вынікі пошуку"
       ]
     },
     "Title header for keys table": {
@@ -19434,6 +19455,49 @@
       ],
       "Passcode:": [
         "Код доступу:"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "За апошнія 30 дзён"
+      ],
+      "Last 7 days": [
+        "За апошнія 7 дзён"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Катэгорыя"
+      ],
+      "Category:": [
+        "Катэгорыя:"
+      ],
+      "Date": [
+        "Дата"
+      ],
+      "Date:": [
+        "Дата:"
+      ],
+      "Has attachment": [
+        "Ёсць далучэнне"
+      ],
+      "Has attachments": [
+        "Змяшчае далучэнні"
+      ],
+      "Label": [
+        "Метка"
+      ],
+      "Label:": [
+        "Метка:"
+      ],
+      "Remove ${ label }": [
+        "Выдаліць ${ label }"
+      ],
+      "Starred": [
+        "З зорачкай"
+      ],
+      "Unread": [
+        "Непрачытаныя"
       ]
     }
   }

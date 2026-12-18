@@ -1844,6 +1844,18 @@
       ],
       "Upload": [
         "Hochladen"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Aus ${ DRIVE_APP_NAME } anhängen"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Aktuelle Suche: ${ parts }. Suche ändern"
+      ],
+      "Search messages": [
+        "Nachrichten durchsuchen"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "In ${ folderName } wird gesucht. Ordner wechseln"
       ]
     },
     "action": {
@@ -10151,6 +10163,12 @@
       ],
       "You cannot undo this action.": [
         "Diese Aktion kann nicht widerrufen werden."
+      ],
+      "${ label } filter added": [
+        "Filter ${ label } hinzugefügt"
+      ],
+      "${ label } filter removed": [
+        "Filter ${ label } entfernt"
       ]
     },
     "info": {
@@ -11571,6 +11589,9 @@
       ],
       "Size": [
         "Größe"
+      ],
+      "Search 2.0": [
+        "Suche 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14754,6 +14775,9 @@
       ],
       "yourdomain.com": [
         "ihredomain.com"
+      ],
+      "Search…": [
+        "Suchen…"
       ]
     },
     "Placeholder for contact group name": {
@@ -17997,6 +18021,9 @@
       ],
       "Sort files/folders": [
         "Dateien/Ordner sortieren"
+      ],
+      "Search results": [
+        "Suchergebnisse"
       ]
     },
     "Title header for keys table": {
@@ -18764,6 +18791,59 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Kopie von ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName } entfernen"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } öffnen"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "Letzte 30 Tage"
+      ],
+      "Last 7 days": [
+        "Letzte 7 Tage"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Kategorie"
+      ],
+      "Category:": [
+        "Kategorie:"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date:": [
+        "Datum:"
+      ],
+      "Has attachment": [
+        "Anhang vorhanden"
+      ],
+      "Has attachments": [
+        "Anhang vorhanden"
+      ],
+      "Label": [
+        "Kategorie"
+      ],
+      "Label:": [
+        "Kategorie:"
+      ],
+      "Remove ${ label }": [
+        "${ label } entfernen"
+      ],
+      "Starred": [
+        "Markiert"
+      ],
+      "Unread": [
+        "Ungelesen"
       ]
     }
   }

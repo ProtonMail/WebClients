@@ -1857,6 +1857,9 @@
       ],
       "Upload": [
         "Cargar"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Adjuntar desde ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -18075,6 +18078,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Esta carpeta tiene una firma faltante o no válida."
+      ],
+      "Search results": [
+        "Resultados de búsqueda"
       ]
     },
     "Title header for keys table": {
@@ -18837,6 +18843,38 @@
       ],
       "Passcode:": [
         "Código de acceso:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Eliminar ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Abrir ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "Últimos 30 días"
+      ],
+      "Last 7 days": [
+        "Últimos 7 días"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Categoría"
+      ],
+      "Category:": [
+        "Categoría:"
+      ],
+      "Date": [
+        "Fecha"
+      ],
+      "Date:": [
+        "Fecha:"
       ]
     }
   }

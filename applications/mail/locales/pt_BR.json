@@ -1887,6 +1887,9 @@
       ],
       "Upload": [
         "Enviar"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Pesquisa atual: ${ parts }. Alterar pesquisa"
       ]
     },
     "action": {
@@ -18187,6 +18190,9 @@
       ],
       "This file has a missing or invalid signature": [
         "Este arquivo tem uma assinatura faltando ou inválida"
+      ],
+      "Search results": [
+        "Resultado da busca"
       ]
     },
     "Title header for keys table": {
@@ -18975,6 +18981,15 @@
       ],
       "Remove ${ label }": [
         "Remover ${ label }"
+      ],
+      "Label": [
+        "Marcador"
+      ],
+      "Label:": [
+        "Marcador:"
+      ],
+      "Starred": [
+        "Favorito"
       ]
     }
   }

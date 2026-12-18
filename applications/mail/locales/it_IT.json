@@ -1878,6 +1878,18 @@
       ],
       "Upload": [
         "Carica"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Allega da ${ DRIVE_APP_NAME }"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Ricerca corrente: ${ parts }. Cambia ricerca"
+      ],
+      "Search messages": [
+        "Cerca messaggi"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Ricerca in ${ folderName }. Cambia cartella"
       ]
     },
     "action": {
@@ -10314,6 +10326,15 @@
       ],
       "You cannot undo this action.": [
         "Non puoi annullare questa azione."
+      ],
+      "${ label } filter added": [
+        "${ label } filtro aggiunto"
+      ],
+      "${ label } filter removed": [
+        "${ label } filtro rimosso"
+      ],
+      "All filters removed": [
+        "Tutti i filtri rimossi"
       ]
     },
     "info": {
@@ -11743,6 +11764,12 @@
       ],
       "Size": [
         "Dimensione"
+      ],
+      "Custom date range": [
+        "Intervallo di date personalizzato"
+      ],
+      "Search 2.0": [
+        "Ricerca 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14932,6 +14959,9 @@
       ],
       "your-organization": [
         "la-tua-organizzazione"
+      ],
+      "Search…": [
+        "Ricerca in corso..."
       ]
     },
     "Placeholder for contact group name": {
@@ -18202,6 +18232,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Questa cartella ha una firma mancante o non valida"
+      ],
+      "Search results": [
+        "Ricerca risultati"
       ]
     },
     "Title header for keys table": {
@@ -18969,6 +19002,72 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Copia di ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Rimuovi ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Apri ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Ultimi 30 giorni"
+      ],
+      "Last 7 days": [
+        "Ultimi 7 giorni"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtro",
+        "${ count } filtri"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Custom range": [
+        "Intervallo personalizzato"
+      ],
+      "Custom range…": [
+        "Intervallo personalizzato…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Possiede un allegato"
+      ],
+      "Has attachments": [
+        "Contiene degli allegati"
+      ],
+      "Label": [
+        "Etichetta"
+      ],
+      "Label:": [
+        "Etichetta:"
+      ],
+      "Remove ${ label }": [
+        "Rimuovi ${ label }"
+      ],
+      "Starred": [
+        "Preferiti"
+      ],
+      "Unread": [
+        "Non letto"
       ]
     }
   }

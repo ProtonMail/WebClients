@@ -1888,6 +1888,15 @@
       ],
       "Yes, organize it": [
         "Da, razvrstaj poruke"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Trenutačna pretraga: ${ parts }. Promijeni pretragu"
+      ],
+      "Search messages": [
+        "Pretraži poruke"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Pretraga u mapi „${ folderName }”. Promijeni mapu"
       ]
     },
     "action": {
@@ -5242,7 +5251,7 @@
         "Primarni ključ dohvaćen za korisnika usluge ${ BRAND_NAME } nije valjan za slanje"
       ],
       "Problem downloading the writing assistant. If you're using private mode, try using normal browsing mode or run the writing assistant on servers.": [
-        "Problem s učitavanjem asistenta za pisanje. Ako koristite privatni način, pokušajte koristiti uobičajeni način pregledavanja ili pokrenite asistenta za pisanje na poslužiteljima."
+        "Došlo je do problema pri preuzimanju asistenta za pisanje. Ako upotrebljavate privatni način pregledavanja, pokušajte prijeći na uobičajeni način pregledavanja ili pokrenite asistenta za pisanje na poslužiteljima."
       ],
       "Problem downloading the writing assistant. Please try again.": [
         "Problem s učitavanjem pomoćnika za pisanje. Pokušajte ponovno."
@@ -8614,7 +8623,7 @@
         "Ispiši e-poštu"
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
-        "Privatno pregledavanje (ili \"anonimni\" način rada) korisno je samo za skrivanje vaše aktivnosti na vašem uređaju. Оно sprječava vaš preglednik da sprema povijest i kolačiće, ali vas ne čini nevidljivima. Vaš ISP, mrežni administrator i web stranice koje posjećujete i dalje mogu vidjeti što radite na mreži."
+        "Privatno pregledavanje (ili „anonimni način rada”) skriva Vašu aktivnost samo na uređaju kojim se služite. Preglednik tada ne sprema povijest pregledavanja ni kolačiće, ali time ne postajete nevidljivi. Vaš davatelj internetskih usluga (ISP), mrežni administrator i mrežne stranice koje posjećujete i dalje mogu vidjeti što radite na mreži."
       ],
       "Private by design.": [
         "Privatno po dizajnu."
@@ -9656,10 +9665,10 @@
         "Vaša poruka će istječi sutra."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "Vaš sljedeći datum naplate je ${ renewalTime }. Možete otkazati u bilo kojem trenutku."
+        "Sljedeća naplata bit će ${ renewalTime }. Pretplatu možete otkazati u bilo kojem trenutku."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
-        "Vaš sljedeći datum naplate je ${ renewalTime }. Možete otkazati u bilo kojem trenutku. Molimo kontaktirajte podršku ako trebate trenutnu promjenu plana."
+        "Sljedeća naplata bit će ${ renewalTime }. Pretplatu možete otkazati u bilo kojem trenutku. Ako želite odmah promijeniti plan, obratite se podršci."
       ],
       "Your online activity is protected": [
         "Vaša aktivnost na mreži je zaštićena"
@@ -9784,7 +9793,7 @@
         "1 trezor po korisniku"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Jamstvo povrata novca u roku od 30 dana: otkažite u roku od 30 dana od kupnje i obratite se službi ${ customerSupportLink } radi povrata novca."
+        "Jamstvo povrata novca vrijedi 30 dana. Za povrat novca otkažite pretplatu u roku od 30 dana od kupnje i obratite nam se putem poveznice „${ customerSupportLink }”."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "Potrebno je odobriti novu prijavu na vaš korisnički račun za ${ BRAND_NAME }."
@@ -10452,6 +10461,12 @@
       ],
       "Your team's email addresses will end in:": [
         "Adrese e-pošte vašeg tima završavat će na:"
+      ],
+      "${ label } filter added": [
+        "Dodan je filtar „${ label }”."
+      ],
+      "${ label } filter removed": [
+        "Uklonjen je filtar „${ label }”."
       ]
     },
     "info": {
@@ -11889,6 +11904,9 @@
       ],
       "Write-chain drain after last line": [
         "Dovršetak reda zapisivanja nakon posljednjeg retka"
+      ],
+      "Search 2.0": [
+        "Pretraga 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14128,10 +14146,10 @@
         "Ako trebate pomoć,"
       ],
       "Once your full subscription starts...": [
-        "Kada vaša puna pretplata započne..."
+        "Kad započne redovna pretplata…"
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
-        "Još uvijek možete poništiti unutar 30 dana i dobiti povrat sredstava proporcionalno vremenu korištenja."
+        "I dalje možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Možete koristiti ${ planTitle } dok probna verzija ne završi i nećete biti terećeni."
@@ -14149,10 +14167,10 @@
         "**Do tada možete otkazati pretplatu u bilo kojem trenutku.** Paket ${ planTitle } možete besplatno koristiti do kraja probnog razdoblja."
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Predomislili ste se nakon probnog razdoblja?** Otkažite pretplatu u roku od 30 dana od prve uplate i vratit ćemo vam iznos za neiskorišteno razdoblje."
+        "**Predomislili ste se nakon probnog razdoblja?** Otkažite pretplatu u roku od 30 dana od prve uplate i vratit ćemo Vam iznos za neiskorišteno razdoblje."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**Nakon što započne redovna pretplata...** I dalje je možete otkazati u roku od 30 dana i ostvariti razmjerni povrat."
+        "**Kad započne redovna pretplata…** I dalje možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "Add a payment method": [
         "Dodajte način plaćanja"
@@ -14164,7 +14182,7 @@
         "kako biste i nakon isteka probnog razdoblja mogli koristiti sve značajke."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
-        "možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat."
+        "možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ]
     },
     "Option": {
@@ -14538,7 +14556,7 @@
         "Cijena obnove podložna je promjenama u skladu s ${ termsAndConditionsLink }."
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "Obnavlja se po cijeni od ${ renewPriceStr }, poništi bilo kada."
+        "Cijena obnove iznosi ${ renewPriceStr }. Pretplatu možete otkazati u bilo kojem trenutku."
       ],
       "Tax ${ rate }%": [
         "Porez ${ rate }%"
@@ -14717,7 +14735,7 @@
     },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
-        "Potvrdom ovog plaćanja, ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja usluga plaćanja, da nalože vašoj banci da sukladno tome tereti vaš korisnički račun. Povrat novca možete dobiti unutar 8 tjedana od datuma terećenja, pod uvjetima vašeg ugovora s vašom bankom."
+        "Potvrdom ovog plaćanja ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja platnih usluga, da Vašoj banci nalože terećenje Vašeg bankovnog računa za iznos plaćanja. Povrat novca možete dobiti u roku od 8 tjedana od datuma terećenja pod uvjetima iz ugovora s bankom."
       ],
       "Street address, postal code, and city": [
         "Adresa, poštanski kôd i grad"
@@ -14986,6 +15004,9 @@
       ],
       "your-organization": [
         "vasa-organizacija"
+      ],
+      "Search…": [
+        "Pretraži…"
       ]
     },
     "Placeholder for contact group name": {
@@ -15191,7 +15212,7 @@
         "Više opcija dijeljenja"
       ],
       "Once your full subscription starts, you can still cancel within 30 days and get a prorated refund.": [
-        "Nakon što započne vaša puna pretplata, još uvijek je možete otkazati unutar 30 dana i dobiti razmjerni povrat novca."
+        "Kad započne redovna pretplata, i dalje je možete otkazati u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "Refer friends": [
         "Preporuči prijatelje"
@@ -17842,7 +17863,7 @@
         "Prioritetna podrška:"
       ],
       "Private browsing vs VPN": [
-        "Privatno pretraživanje protiv VPN-a"
+        "Usporedba privatnog pregledavanja i VPN-a"
       ],
       "Processing...": [
         "Obrada..."
@@ -18314,6 +18335,9 @@
       ],
       "Your subdomain is ready": [
         "Vaša je poddomena spremna"
+      ],
+      "Search results": [
+        "Rezultati pretrage"
       ]
     },
     "Title header for keys table": {
@@ -19092,7 +19116,7 @@
     },
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Jamstvo povrata novca u roku od 30 dana: otkažite pretplatu u roku od 30 dana od kupnje i obratite se našoj službi ${ customerSupportLink } radi povrata."
+        "Jamstvo povrata novca vrijedi 30 dana. Za povrat novca otkažite pretplatu u roku od 30 dana od kupnje i obratite nam se putem poveznice „${ customerSupportLink }”."
       ]
     },
     "Browser": {
@@ -19239,7 +19263,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Potvrdom ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja usluga plaćanja, da buduća plaćanja vaše pretplate naplaćuju s ovog bankovnog računa putem SEPA izravnog terećenja. Svoju banku ovlašćujete da tereti račun za te iznose. Prvo plaćanje izvršavate sada putem usluge ${ IDEAL_WERO_BRAND_NAME }. Pretplata se automatski obnavlja dok je ne otkažete. Obavijestit ćemo vas prije svake naplate. Za plaćanja izravnim terećenjem možete zatražiti povrat od svoje banke u roku od 8 tjedana od datuma terećenja, u skladu s uvjetima ugovora s bankom. To se ne odnosi na plaćanje koje sada izvršavate putem usluge ${ IDEAL_WERO_BRAND_NAME }."
+        "Potvrdom ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja platnih usluga, da buduće iznose pretplate naplaćuju s ovog bankovnog računa SEPA izravnim terećenjem. Svoju banku ovlašćujete da za te iznose tereti račun. Prvu uplatu obavljate sada putem usluge ${ IDEAL_WERO_BRAND_NAME }. Pretplata se automatski obnavlja dok je ne otkažete. Obavijestit ćemo Vas prije svake naplate. Za plaćanja izravnim terećenjem možete od svoje banke zatražiti povrat novca u roku od 8 tjedana od datuma terećenja pod uvjetima iz ugovora s bankom. To se ne odnosi na uplatu koju sada obavljate putem usluge ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.InfoBanner": {
@@ -19354,6 +19378,49 @@
       ],
       "VPN devices at once": [
         "Istodobno povezanih uređaja na VPN"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "Posljednjih 30 dana"
+      ],
+      "Last 7 days": [
+        "Posljednjih 7 dana"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Kategorija"
+      ],
+      "Category:": [
+        "Kategorija:"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date:": [
+        "Datum:"
+      ],
+      "Has attachment": [
+        "Ima privitak"
+      ],
+      "Has attachments": [
+        "Ima privitke"
+      ],
+      "Label": [
+        "Oznaka"
+      ],
+      "Label:": [
+        "Oznaka:"
+      ],
+      "Remove ${ label }": [
+        "Ukloni filtar „${ label }”"
+      ],
+      "Starred": [
+        "Sa zvjezdicom"
+      ],
+      "Unread": [
+        "Nepročitano"
       ]
     }
   }

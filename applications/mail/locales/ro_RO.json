@@ -1888,6 +1888,15 @@
       ],
       "Upload": [
         "Încărcare"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Căutare curentă: ${ parts }. Modificare căutare."
+      ],
+      "Search messages": [
+        "Căutare mesaje"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Se caută în ${ folderName }. Modificare folder."
       ]
     },
     "action": {
@@ -10506,6 +10515,12 @@
       ],
       "You cannot undo this action.": [
         "Nu puteți anula această acțiune."
+      ],
+      "${ label } filter added": [
+        "Filtru adăugat: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Filtru eliminat: ${ label }"
       ]
     },
     "info": {
@@ -11943,6 +11958,9 @@
       ],
       "Size": [
         "Mărime"
+      ],
+      "Search 2.0": [
+        "Căutare 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15192,6 +15210,9 @@
       ],
       "yourdomain.com": [
         "domeniuldvs.com"
+      ],
+      "Search…": [
+        "Căutare…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18556,6 +18577,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Acest folder are o semnătură lipsă sau nevalidă."
+      ],
+      "Search results": [
+        "Rezultate căutare"
       ]
     },
     "Title header for keys table": {
@@ -19378,6 +19402,49 @@
     "Action: calendar widget": {
       "Open ${ CALENDAR_APP_NAME }": [
         "Deschidere ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "Ultimele 30 de zile"
+      ],
+      "Last 7 days": [
+        "Ultimele 7 zile"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Cu atașamente"
+      ],
+      "Has attachments": [
+        "Cu atașamente"
+      ],
+      "Label": [
+        "Eticheta"
+      ],
+      "Label:": [
+        "Eticheta:"
+      ],
+      "Remove ${ label }": [
+        "Eliminare ${ label }"
+      ],
+      "Starred": [
+        "Cu stea"
+      ],
+      "Unread": [
+        "Necitite"
       ]
     }
   }

@@ -1878,6 +1878,18 @@
       ],
       "Upload": [
         "Ανέβασμα"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Επισύναψη από το ${ DRIVE_APP_NAME }"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Τρέχουσα αναζήτηση: ${ parts }. Αλλαγή αναζήτησης"
+      ],
+      "Search messages": [
+        "Αναζήτηση μηνυμάτων"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Αναζήτηση στο ${ folderName }. Αλλαγή φακέλου"
       ]
     },
     "action": {
@@ -10314,6 +10326,12 @@
       ],
       "You cannot undo this action.": [
         "Δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια."
+      ],
+      "${ label } filter added": [
+        "${ label } φίλτρο προστέθηκε"
+      ],
+      "${ label } filter removed": [
+        "${ label } φίλτρο αφαιρέθηκε"
       ]
     },
     "info": {
@@ -11743,6 +11761,9 @@
       ],
       "Size": [
         "Μέγεθος"
+      ],
+      "Search 2.0": [
+        "Αναζήτηση 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14932,6 +14953,9 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "Search…": [
+        "Αναζήτηση…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18202,6 +18226,9 @@
       ],
       "This folder has a missing or invalid signature": [
         "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "Search results": [
+        "Αποτελέσματα αναζήτησης"
       ]
     },
     "Title header for keys table": {
@@ -18969,6 +18996,59 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Αντίγραφο του ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Αφαίρεση ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Άνοιγμα ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search date": {
+      "Last 30 days": [
+        "Τελευταίες 30 ημέρες"
+      ],
+      "Last 7 days": [
+        "Τελευταίες 7 ημέρες"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "Κατηγορία"
+      ],
+      "Category:": [
+        "Κατηγορία:"
+      ],
+      "Date": [
+        "Ημερομηνία"
+      ],
+      "Date:": [
+        "Ημερομηνία:"
+      ],
+      "Has attachment": [
+        "Έχει συνημμένο"
+      ],
+      "Has attachments": [
+        "Έχει συνημμένα"
+      ],
+      "Label": [
+        "Ετικέτα"
+      ],
+      "Label:": [
+        "Ετικέτα:"
+      ],
+      "Remove ${ label }": [
+        "Αφαίρεση ${ label }"
+      ],
+      "Starred": [
+        "Με αστέρι"
+      ],
+      "Unread": [
+        "Μη αναγνωσμένα"
       ]
     }
   }
