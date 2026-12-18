@@ -50,6 +50,8 @@ export const WALLET_SHORT_APP_NAME = PROTON_APPS.Wallet.shortName;
 export const WALLET_APP_NAME = PROTON_APPS.Wallet.name;
 export const LUMO_SHORT_APP_NAME = PROTON_APPS.Lumo.shortName;
 export const LUMO_APP_NAME = PROTON_APPS.Lumo.name;
+export const TRANSLATE_SHORT_APP_NAME = 'Translate';
+export const TRANSLATE_APP_NAME = `${BRAND_NAME} ${TRANSLATE_SHORT_APP_NAME}`;
 export const PROTON_SENTINEL_NAME = 'Proton Sentinel';
 export const DARK_WEB_MONITORING_NAME = 'Dark Web Monitoring';
 export const AUTHENTICATOR_SHORT_APP_NAME = PROTON_APPS.Authenticator.shortName;
@@ -84,6 +86,7 @@ export const APPS = {
     PROTONMEET: 'proton-meet',
     PROTONSPACES: 'proton-spaces',
     PROTONCONSOLE: 'proton-console',
+    PROTONTRANSLATE: 'proton-translate',
 } as const;
 
 interface AppConfiguration {
@@ -346,6 +349,17 @@ export const APPS_CONFIGURATION: { [key in APP_NAMES]: AppConfiguration } = {
         icon: 'brand-proton',
         settingsSlug: 'meet',
         product: Product.Meet,
+    },
+    [APPS.PROTONTRANSLATE]: {
+        publicPath: '',
+        subdomain: 'translate',
+        name: TRANSLATE_APP_NAME,
+        bareName: TRANSLATE_SHORT_APP_NAME,
+        isNew: true,
+        clientID: 'web-translate',
+        icon: 'brand-proton',
+        settingsSlug: 'lumo',
+        product: Product.Lumo,
     },
     [APPS.PROTONSPACES]: {
         publicPath: '',
