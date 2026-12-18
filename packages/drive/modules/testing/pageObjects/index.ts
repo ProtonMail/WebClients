@@ -104,3 +104,4 @@ export {
     TransferStatus,
 } from './internal/TransferManager';
 export { TrashPage, TrashToolbarBtns } from './internal/TrashPage';
+export { VideoPlayer } from './internal/VideoPlayer';

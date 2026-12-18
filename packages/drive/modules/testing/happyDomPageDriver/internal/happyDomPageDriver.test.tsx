@@ -13,6 +13,20 @@ const { root, actions } = driver;
 const fast = { timeout: 200 };
 
 describe('createHappyDomPageDriver', () => {
+    it('selects a native option by value and fires change', async () => {
+        const changed = vi.fn();
+        render(
+            <select aria-label="Speed" onChange={changed}>
+                <option value="1">Normal</option>
+                <option value="2">Double</option>
+            </select>
+        );
+        const speed = root.getByRole('combobox', { name: 'Speed' });
+        await actions.selectOption(speed, '2');
+        await driver.expect.value(speed, '2');
+        expect(changed).toHaveBeenCalledOnce();
+    });
+
     it('finds a role by a substring of its name, ignoring case, or by its whole name when exact', async () => {
         render(<button>Move to folder</button>);
 

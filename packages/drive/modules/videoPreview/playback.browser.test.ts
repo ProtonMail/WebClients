@@ -1,9 +1,12 @@
 import { expect, it, vi } from 'vitest';
 
+import { VideoPlayer } from '../testing/pageObjects';
+import { createVitestBrowserPageDriver } from '../testing/vitestBrowserPageDriver';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback } from './mountPlayback';
 import { serveFileRanges } from './ranges';
 import { createFileReader } from './readFile';
+import { getVideoLabels } from './videoLabels';
 
 it.each(['two-tracks.mkv', 'two-tracks.mp4', 'two-tracks-fragmented.mp4', 'two-tracks.mov', 'two-tracks.webm'])(
     'plays %s through the file port and replaces a pending seek even when returning to the old buffer',
@@ -34,13 +37,14 @@ async function checkPlayback(name: string) {
     const driver = createMediabunnyDriver(read, file.size);
     const playFrom = driver.play;
     const play = vi.spyOn(driver, 'play');
-    const dispose = mountPlayback(container, driver, false, true, fail);
+    const dispose = mountPlayback(container, driver, false, true, fail, getVideoLabels());
     try {
         const video = container.querySelector('video');
         if (!video) {
             throw new Error('Player did not mount a video');
         }
-        expect(video.controls).toBe(true);
+        expect(video.controls).toBe(false);
+        await new VideoPlayer(createVitestBrowserPageDriver()).verifyAudioTrackCount(2);
         await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(2);
         await video.play();
         await expect.poll(() => video.currentTime).toBeGreaterThan(0);
@@ -103,7 +107,7 @@ it('can jump outside the buffer as soon as playback starts', async () => {
     const driver = await fixtureDriver('two-tracks-fragmented.mp4');
     const container = document.body.appendChild(document.createElement('div'));
     const fail = vi.fn();
-    const dispose = mountPlayback(container, driver, false, true, fail);
+    const dispose = mountPlayback(container, driver, false, true, fail, getVideoLabels());
     try {
         const video = container.querySelector('video');
         if (!video) {
@@ -127,7 +131,7 @@ it('falls back before attaching a fragmented MP4 whose first picture starts a se
     const driver = await fixtureDriver('delayed-video.mp4');
     const container = document.body.appendChild(document.createElement('div'));
     const fail = vi.fn();
-    const dispose = mountPlayback(container, driver, false, true, fail);
+    const dispose = mountPlayback(container, driver, false, true, fail, getVideoLabels());
     try {
         await expect.poll(() => fail.mock.calls.length).toBe(1);
         expect(fail).toHaveBeenCalledWith('delayed_start', 'playback');
@@ -150,7 +154,8 @@ it('labels a failed seek and ignores the superseded playback result', async () =
         },
         false,
         true,
-        fail
+        fail,
+        getVideoLabels()
     );
     try {
         const video = container.querySelector('video');
@@ -173,7 +178,7 @@ it('skips autoplay when the tab becomes hidden while loading', async () => {
     const container = document.body.appendChild(document.createElement('div'));
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
-    const dispose = mountPlayback(container, driver, true, true, vi.fn());
+    const dispose = mountPlayback(container, driver, true, true, vi.fn(), getVideoLabels());
     try {
         hidden.mockReturnValue(true);
         await expect.poll(() => container.querySelector('video')?.readyState).toBeGreaterThanOrEqual(3);

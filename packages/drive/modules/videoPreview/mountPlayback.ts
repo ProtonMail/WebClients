@@ -1,3 +1,9 @@
+import {
+    createVideoControls,
+    type AudioChoice,
+    type VideoControlLabels,
+} from '@proton/file-preview/createVideoControls';
+
 import type { Result } from '../../sdk';
 import type { PlaybackErrorCode } from './playbackError';
 
@@ -5,7 +11,8 @@ export interface VideoPlaybackDriver {
     play(request: {
         video: HTMLVideoElement;
         time: number;
-        resume: boolean;
+        audioId?: number;
+        onAudioTracks: (choices: AudioChoice[], selected: number) => void;
         signal: AbortSignal;
     }): Promise<Result<void, PlaybackErrorCode>>;
     dispose(): void;
@@ -16,36 +23,93 @@ export function mountPlayback(
     driver: VideoPlaybackDriver,
     autoplay: boolean,
     muted: boolean,
-    onFailure: (error: PlaybackErrorCode, phase: 'playback' | 'seek') => void
+    onFailure: (error: PlaybackErrorCode, phase: 'playback' | 'seek') => void,
+    labels: VideoControlLabels
 ) {
     const video = document.createElement('video');
-    // TODO: Mount shared controls here when drivers expose track choices.
-    video.controls = true;
+    video.dataset.testid = 'video-player:video';
+    let audioId: number | undefined;
     video.playsInline = true;
     video.disableRemotePlayback = true;
     video.muted = muted;
-    Object.assign(video.style, { width: '100%', height: '100%' });
-    container.replaceChildren(video);
+
     let current: AbortController | undefined;
     let phase: 'playback' | 'seek' = 'playback';
     let pendingSeek:
-        | { time: number; previousSrc: string; previousSrcObject: HTMLVideoElement['srcObject'] }
+        | { time: number; resume: boolean; previousSrc: string; previousSrcObject: HTMLVideoElement['srcObject'] }
         | undefined;
-    const restart = (time: number, resume: boolean) => {
+    const playing = () => pendingSeek?.resume ?? !video.paused;
+    const controls = createVideoControls(video, labels, {
+        toggle() {
+            if (pendingSeek) {
+                pendingSeek.resume = !pendingSeek.resume;
+                if (!pendingSeek.resume) {
+                    video.pause();
+                }
+                update();
+            } else if (video.paused) {
+                void video.play().catch(update);
+            } else {
+                video.pause();
+            }
+        },
+        seek(time) {
+            if (pendingSeek) {
+                restart(time, pendingSeek.resume);
+            } else {
+                video.currentTime = time;
+            }
+        },
+        selectAudio(id) {
+            audioId = id;
+            restart(pendingSeek?.time ?? video.currentTime, playing());
+        },
+    });
+    container.replaceChildren(controls.player);
+    function update() {
+        controls.update(playing(), pendingSeek?.time);
+    }
+    for (const event of [
+        'timeupdate',
+        'durationchange',
+        'play',
+        'pause',
+        'waiting',
+        'seeking',
+        'seeked',
+        'playing',
+        'ended',
+    ]) {
+        video.addEventListener(event, update);
+    }
+    function restart(time: number, resume: boolean) {
         if (current) {
             phase = 'seek';
             current.abort();
+            video.pause();
         }
         const controller = new AbortController();
         current = controller;
-        pendingSeek = { time, previousSrc: video.currentSrc, previousSrcObject: video.srcObject };
+        pendingSeek = { time, resume, previousSrc: video.currentSrc, previousSrcObject: video.srcObject };
+        update();
         // TODO(telemetry): Track initial playback, completed seeks and superseded requests separately.
-        void driver.play({ video, time, resume, signal: controller.signal }).then((result) => {
-            if (!controller.signal.aborted && !result.ok) {
-                onFailure(result.error, phase);
-            }
-        });
-    };
+        void driver
+            .play({
+                video,
+                time,
+                audioId,
+                signal: controller.signal,
+                onAudioTracks(choices, selected) {
+                    audioId = selected;
+                    controls.setAudioTracks(choices, selected);
+                },
+            })
+            .then((result) => {
+                if (!controller.signal.aborted && !result.ok) {
+                    onFailure(result.error, phase);
+                }
+            });
+    }
     video.oncanplay = () => {
         // The old source can still emit canplay while the replacement is probing metadata.
         if (
@@ -53,16 +117,21 @@ export function mountPlayback(
             video.readyState >= video.HAVE_FUTURE_DATA &&
             (video.currentSrc !== pendingSeek.previousSrc || video.srcObject !== pendingSeek.previousSrcObject)
         ) {
+            const { resume } = pendingSeek;
             pendingSeek = undefined;
+            if (resume && !document.hidden) {
+                void video.play().catch(update);
+            }
             phase = 'playback';
         }
+        update();
     };
     video.onseeking = () => {
         const time = video.currentTime;
         if (pendingSeek) {
             // A seek into the old buffer still supersedes the pending replacement.
             if (Math.abs(time - pendingSeek.time) >= 0.05) {
-                restart(time, !video.paused);
+                restart(time, playing());
             }
             return;
         }
@@ -71,7 +140,7 @@ export function mountPlayback(
                 return;
             }
         }
-        restart(time, !video.paused);
+        restart(time, playing());
     };
     video.onerror = () => {
         if (video.error) {
@@ -85,6 +154,6 @@ export function mountPlayback(
         if (video.srcObject) {
             video.srcObject = null;
         }
-        video.remove();
+        controls.dispose();
     };
 }

@@ -175,6 +175,9 @@ export const createVitestBrowserPageDriver = ({
             );
         },
         pressKey: (key) => userEvent.keyboard(`{${key}}`),
+        selectOption: async (locator, value) => {
+            await native(locator).selectOptions(value);
+        },
         setChecked: async (locator, checked, { force } = {}) => {
             const checkbox = await find(locator);
             const isChecked =

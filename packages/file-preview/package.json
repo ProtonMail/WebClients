@@ -4,6 +4,7 @@
     "license": "GPL-3.0",
     "sideEffects": false,
     "exports": {
+        "./createVideoControls": "./createVideoControls.ts",
         "./ComicBookPreview": "./ComicBookPreview.tsx",
         "./FilePreview": "./FilePreview.tsx",
         "./NavigationControl": "./NavigationControl.tsx"

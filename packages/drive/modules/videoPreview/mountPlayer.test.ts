@@ -2,6 +2,7 @@ import { MessageChannel as NodeMessageChannel } from 'node:worker_threads';
 
 import { mountVideoPlayer } from './mountPlayer';
 import { createPlayerApi } from './startPlayer';
+import { getVideoLabels } from './videoLabels';
 import type { PlayerApi } from './videoPlayer.sandboxed';
 
 const { frame, createDriver, mount } = vi.hoisted(() => ({
@@ -35,10 +36,10 @@ it('mounts only one player per frame and disposes it once on pagehide', async ()
     const first = new MessageChannel();
     const second = new MessageChannel();
     try {
-        await expect(mountPlayer(first.port2, 42, undefined, false, true)).resolves.toMatchObject({
+        await expect(mountPlayer(first.port2, 42, undefined, false, true, getVideoLabels())).resolves.toMatchObject({
             ok: true,
         });
-        await expect(mountPlayer(second.port2, 42, undefined, false, true)).resolves.toEqual({
+        await expect(mountPlayer(second.port2, 42, undefined, false, true, getVideoLabels())).resolves.toEqual({
             ok: false,
             error: 'duplicate_mount',
         });
