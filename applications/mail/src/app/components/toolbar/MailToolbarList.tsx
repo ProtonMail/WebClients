@@ -7,6 +7,7 @@ import { Vr } from '@proton/atoms/Vr/Vr';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { getLabelNameForToolbar, isLabelIDNewsletterSubscription } from '../../helpers/labels';
 import { pageFromUrl, setPageInUrl } from '../../helpers/mailboxUrl';
@@ -29,6 +30,7 @@ import ReadUnreadButtons from './actions/ReadUnreadButtons';
 import SelectAll from './actions/SelectAll';
 import { FilterList } from './filter-list/FilterList';
 import { MoreDropdown } from './more-dropdown/MoreDropdown';
+import { getToolbarTitle } from './toolbarTitle';
 import { useMailboxToolbarBreakpoints } from './useMailToolbarResponsive';
 
 interface Props {
@@ -56,7 +58,11 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
 
     const [labels] = useLabels();
     const [folders] = useFolders();
-    const labelName = getLabelNameForToolbar(labelID, labels, folders);
+    const isSearchDialogEnabled = useFlag('MailWebSearchDialog');
+    const labelName = getToolbarTitle(
+        getLabelNameForToolbar(labelID, labels, folders),
+        isSearchDialogEnabled && isSearching
+    );
     const isUserInNewsletterSubscription = isLabelIDNewsletterSubscription(labelID);
 
     const handlePage = (pageNumber: number) => {

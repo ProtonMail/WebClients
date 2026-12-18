@@ -6,6 +6,7 @@ import { Vr } from '@proton/atoms/Vr/Vr';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { getLabelName } from '../../helpers/labels';
 import { isColumnMode } from '../../helpers/mailSettings';
@@ -31,6 +32,7 @@ import MoveButtons from './actions/MoveButtons';
 import NavigationControls from './actions/NavigationControls';
 import ReadUnreadButtons from './actions/ReadUnreadButtons';
 import { MoreDropdown } from './more-dropdown/MoreDropdown';
+import { getToolbarTitle } from './toolbarTitle';
 import { useMailboxToolbarBreakpoints } from './useMailToolbarResponsive';
 
 interface Props {
@@ -57,7 +59,8 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
 
     const [labels] = useLabels();
     const [folders] = useFolders();
-    const labelName = getLabelName(labelID, labels, folders);
+    const isSearchDialogEnabled = useFlag('MailWebSearchDialog');
+    const labelName = getToolbarTitle(getLabelName(labelID, labels, folders), isSearchDialogEnabled && isSearching);
 
     const isInDeletedFolder = labelID === MAILBOX_LABEL_IDS.SOFT_DELETED;
 

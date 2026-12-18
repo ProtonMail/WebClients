@@ -9,6 +9,7 @@ import clsx from '@proton/utils/clsx';
 
 import type { PublicOf } from '../../../../viewModel/PublicOf';
 import { useViewModel } from '../../../../viewModel/useViewModel';
+import { CollapsedFiltersPill } from './CollapsedFiltersPill';
 import { FolderPill } from './FolderPill';
 import { SearchPill } from './SearchPill';
 import type { SearchViewModel } from './viewModels/SearchViewModel';
@@ -22,12 +23,13 @@ interface Props {
 }
 
 /**
- * The header search box while search is closed. It shows the current search the way the search dialog does, and
- * opens it: clicking a pill or its × opens search first, then does what it does there. The ref is the row of pills,
- * which the dialog opens right over.
+ * The header search box while search is closed. It shows the current search the way the search dialog does, with
+ * several filters collapsed into one pill, and opens it: clicking the folder pill opens search with its menu, while a
+ * pill's × searches again without that filter. The ref is the row of pills, which the dialog opens right over.
  */
 const SearchBoxBase = ({ viewModel, adaptWidth }: Props, ref: Ref<HTMLSpanElement>) => {
-    const { isOpen, showsSearch, folderPill, filterPills, keyword, label, loading } = useViewModel(viewModel);
+    const { isOpen, showsSearch, folderPill, filterPills, collapsedFiltersPill, keyword, label, loading } =
+        useViewModel(viewModel);
 
     return (
         // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- the header search box stays the div it was
@@ -51,10 +53,17 @@ const SearchBoxBase = ({ viewModel, adaptWidth }: Props, ref: Ref<HTMLSpanElemen
                         {/* The dialog shows the search while open, right over the box */}
                         {isOpen ? null : showsSearch ? (
                             <span className="search-box-pills">
-                                <FolderPill viewModel={folderPill} />
-                                {filterPills.map((pill) => {
-                                    return <SearchPill key={pill.id} viewModel={pill} />;
-                                })}
+                                {/* With several filters, one pill stands for them all so the words stay visible */}
+                                {collapsedFiltersPill ? (
+                                    <CollapsedFiltersPill viewModel={collapsedFiltersPill} />
+                                ) : (
+                                    <>
+                                        <FolderPill viewModel={folderPill} />
+                                        {filterPills.map((pill) => {
+                                            return <SearchPill key={pill.id} viewModel={pill} />;
+                                        })}
+                                    </>
+                                )}
                                 {keyword && <span className="search-box-keyword text-ellipsis">{keyword}</span>}
                             </span>
                         ) : (

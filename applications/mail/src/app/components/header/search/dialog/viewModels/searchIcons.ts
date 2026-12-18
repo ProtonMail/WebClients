@@ -3,7 +3,14 @@ import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import type { SearchFolder } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 
-export type SearchIconName = 'paperClip' | 'envelopeDot' | 'star' | 'tag' | 'drawerDividers' | 'calendarDay';
+export type SearchIconName =
+    | 'paperClip'
+    | 'envelopeDot'
+    | 'star'
+    | 'tag'
+    | 'drawerDividers'
+    | 'calendarDay'
+    | 'sliders';
 
 /** The icon of a pill or a menu item, as view models describe it. */
 export type SearchIcon = SearchIconName | { folder: SearchFolder } | { categoryID: CategoryLabelID };

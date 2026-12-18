@@ -4,6 +4,7 @@ import { IcDrawerDividers } from '@proton/icons/icons/IcDrawerDividers';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
 import { IcPaperClip } from '@proton/icons/icons/IcPaperClip';
+import { IcSliders } from '@proton/icons/icons/IcSliders';
 import { IcStar } from '@proton/icons/icons/IcStar';
 import { IcTag } from '@proton/icons/icons/IcTag';
 import { getCategoryIconComponent } from '@proton/mail/features/categoriesView/CategoryIcon';
@@ -18,6 +19,7 @@ const ICONS: Record<SearchIconName, IconComponent> = {
     tag: IcTag,
     drawerDividers: IcDrawerDividers,
     calendarDay: IcCalendarDay,
+    sliders: IcSliders,
 };
 
 export const getSearchIcon = (icon: SearchIcon): IconComponent => {
