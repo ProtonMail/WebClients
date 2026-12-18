@@ -180,6 +180,8 @@ describe('FolderBrowser keyboard a11y (cell content)', () => {
         featureFlagStore.setState({ isEnabled: () => false });
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 1024 });
+        Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 800 });
+        Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 1024 });
         // jsdom has no Web Animations API, used by the import progress illustration.
         Object.defineProperty(Element.prototype, 'animate', { configurable: true, value: () => ({ cancel() {} }) });
     });

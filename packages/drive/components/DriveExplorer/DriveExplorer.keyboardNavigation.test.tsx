@@ -70,10 +70,12 @@ function getActivator(uid: string): HTMLElement {
 
 describe('DriveExplorer keyboard navigation', () => {
     beforeAll(() => {
-        // @tanstack/virtual-core reads offsetWidth/offsetHeight to size the viewport;
-        // jsdom returns 0 for both so without this the virtualizer renders no rows.
+        // @tanstack/virtual-core sizes the viewport from clientWidth/clientHeight and the rows from offsetHeight;
+        // jsdom returns 0 for all of them so without this the virtualizer renders no rows.
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 1024 });
+        Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 800 });
+        Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 1024 });
     });
 
     it('ArrowDown moves focus to the next row activator', async () => {
