@@ -69,6 +69,7 @@ import { MailDebugButton } from '../debug/MailDebugButton';
 import ClearBrowserDataModal from '../header/ClearBrowserDataModal';
 import MailDefaultHandlerModal from '../header/MailDefaultHandlerModal';
 import OneTimeCodeQuickSettings from '../onetimecode/OneTimeCodeQuickSettings';
+import ContentSearchQuickSettings from './ContentSearchQuickSettings';
 import LumoInMailToggle from './LumoInMailToggle';
 import LumoModelSetting from './LumoModelSetting';
 
@@ -386,6 +387,8 @@ const MailQuickSettings = () => {
                     }
                 />
             </DrawerAppSection>
+
+            <ContentSearchQuickSettings />
 
             <OneTimeCodeQuickSettings />
 
