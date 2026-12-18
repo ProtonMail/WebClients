@@ -6,6 +6,8 @@ Proton Stream lets Drive preview and seek through large videos without downloadi
 
 The first driver uses MediaBunny to read Matroska (MKV), WebM, MP4 (including fragmented MP4) and QuickTime (MOV). Enable `DriveWebVideoStreaming` and open a supported file with browser-decodable tracks, for example H.264 and AAC. The sandbox mounts shared playback controls with a seek bar, buffering status, volume, speed and fullscreen. If streaming is unavailable, oversized videos show a download prompt without loading a thumbnail or buffering the file, regardless of the rollout value. Disabling the flag applies to the next preview and requires no file migration.
 
+Keep Proton Stream changes behind `DriveWebVideoStreaming`. Preserve the native preview routing and stream behavior when the flag is off. Apply shared fixes to the existing preview when the bug also occurs with the flag off, and cover that path with a regression test.
+
 ## From a file to a frame
 
 ```mermaid
@@ -53,11 +55,13 @@ flowchart TD
 The decision to load Dolby considers all selectable audio tracks, so the menu can offer convertible tracks even when playback starts with a compatible one. A subtitle error leaves the video playing.
 
 1. Drive checks the flag, stored video MIME type and file header. MKV and WebM share an EBML signature. MP4 and MOV usually start with `ftyp`. Older MOV files may start with `moov`, `mdat` or `wide`. MediaBunny identifies the actual format inside the frame. The app loads the player on demand. Uploads and file classification stay unchanged.
-2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. It cannot supply a file ID or URL. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. Startup returns a typed result. The host handles a failed result, a rejected call and a later playback failure through the same fallback. Closing the preview or falling back closes the port and destroys the frame.
+2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. Drive serves the header it already inspected and passes the open SDK stream to the first player for the remaining bytes. On a cache miss, the host reads a 4 MiB page or the remaining bytes up to the end of the file. It keeps the four most recently used pages in memory so that interleaved reads of nearby or distant metadata and tracks can reuse the bytes. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. If the fallback uses the Service Worker, Drive waits for it to control the tab before handing the media URL to the browser. Closing the preview aborts the SDK downloader. Disposing the player closes both ports, clears its cache and destroys the frame.
 3. The driver probes up to 16 MiB of metadata, including any duration lookup for fragmented MP4. MKV uses the first compatible audio track. The other formats keep the primary soundtrack and fall back to native playback if it is unsupported. WebM stays in WebM. Other inputs use fragmented MP4. MP4 and MOV with an initial video gap over 250 ms go back to native playback to avoid a stall at time zero. The player owns the video element. An unbuffered seek cancels the current playback request and starts another at the preceding keyframe. Buffered seeks stay in the browser. Each unbuffered seek gets a fresh parser and reuses the frame’s block cache. After probing, the driver allows up to 32 MiB of reads and 32 MiB of encoded packets between MP4 fragments or WebM clusters. Exceeding either limit triggers fallback, as does losing the current frame when freeing buffer space.
 4. A driver can offer compatible audio tracks by ID. Track names stay inside the sandbox. Changing tracks restarts playback at the same position and can briefly buffer. Later seeks reuse the selected ID. The controls remember play or pause while the new source loads.
 
 Partial reads cannot establish whole-file integrity or verify the file signature. Keep the parser inside the opaque frame. The visible media frame allows local blob playback, autoplay and fullscreen. It has no network or worker access.
+
+MP4 and MOV with a selected AAC-LC track that describes its channels in a Program Config Element hand off to a native video element with Proton Stream controls. Drive serves the original file through the download Service Worker. Browser Media Source support checks can accept AAC-LC and then fail on this layout when the player appends the remuxed stream. The fallback uses `unsupported_aac_layout` and requires the existing Proton Stream flag. This native path shows subtitle tracks exposed by the browser. It does not offer the sandbox's audio track picker or embedded subtitle reader.
 
 ## Dolby Digital and Dolby Digital Plus
 
@@ -83,6 +87,11 @@ TODO(telemetry) — Retain the detected container and selected audio and video c
 
 Optional subtitle failures are reported at debug level with `component:drive-proton-stream`, `phase:subtitles` and either `errorType:subtitle_discovery` or `errorType:subtitle_scan`. The host reports each code once per preview. Unsupported containers and cancelled scans do not produce these reports.
 
+## Known issues
+
+- AAC-LC with an explicit program configuration depends on native playback support. In a local trial with the reported six-channel track, WebCodecs advertised AAC support in Chromium, Firefox and WebKit, but only Chromium decoded the source packets successfully. The trial also produced AAC output in Chromium.
+- DTS has no software decoder in Proton Stream. Playback depends on the native capabilities of the browser, and a file with a single DTS soundtrack may be unavailable in the preview.
+
 ## Adding support in follow-up MRs
 
 The Dolby adapter uses the targeted [FFmpeg/WebAssembly build](ffmpeg/README.md) as a last resort when the browser cannot play AC-3 or E-AC-3 directly. If another codec needs software decoding, evaluate extending this build. Enable only the decoders needed for supported tracks. Keep the FFmpeg revision, toolchain and build commands pinned so others can reproduce the binary. Measure compressed size and startup time before sharing a build across adapters. Verify that only previews that need conversion download the decoder and that decoding stays inside the isolated player.
@@ -92,6 +101,7 @@ The Dolby adapter uses the targeted [FFmpeg/WebAssembly build](ffmpeg/README.md)
 | Load a new format-specific driver | Give it its own sandbox entry and select it from the bounded header check when possible. If selection requires track metadata, use a validated request from the initial sandbox probe. | Unrelated previews only request their own sandbox bundle. File parsing stays inside the opaque iframe with the same network restrictions. |
 | Fragmented MP4 and other timed text formats | Extend the MP4 and QuickTime subtitle reader. | Unsupported tracks leave playback working. |
 | TrueHD adapter | Prefer browser passthrough. Evaluate FFmpeg conversion only for unsupported tracks. Review worker permissions separately. | A decoder failure preserves the normal playback fallback. |
+| TODO: WebCodecs for audio conversion | Evaluate it for tracks that cannot play with the original file. Probe actual decoding because a positive capability check can still fail on the source packets. | Verify audio channel mapping, synchronization and seeks before enabling a new conversion path. |
 | MPEG transport streams | Add a driver for broadcast timestamps. Review upload classification separately. | TypeScript source files keep their verified text preview. |
 | TODO: Performance and load testing | Compare browser-native playback and software conversion on large videos. Measure CPU usage, peak memory and GPU utilization during playback and repeated seeks. Load-test concurrent previews on a test environment and measure backend requests, bytes per second, latency and throttling responses. Use those results to set rate and concurrency limits for backend reads, cancel superseded reads, and back off on throttling. | Rapid seeks and concurrent previews stay within the backend read budget. Playback recovers after throttling. |
 
@@ -111,6 +121,7 @@ ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c copy two-tracks.mov
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c copy -movflags frag_keyframe+empty_moov+default_base_moof delayed-video.mp4
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c:v libx264 -bf 0 -g 4 -c:a copy -movflags frag_keyframe+empty_moov+default_base_moof two-tracks-fragmented.mp4
 ffmpeg -i two-tracks.mkv -map 0:v -map 0:a -c:v libvpx-vp9 -vf scale=160:90,format=yuv420p -g 4 -c:a libopus -ar 48000 -frame_duration 60 two-tracks.webm
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=24' -f lavfi -i 'aevalsrc=0.12*sin(2*PI*440*t)|0.12*sin(2*PI*480*t)|0.12*sin(2*PI*520*t)|0.08*sin(2*PI*60*t)|0.12*sin(2*PI*560*t)|0.12*sin(2*PI*600*t):s=48000:c=5.1(side)' -t 2.2 -c:v libx264 -pix_fmt yuv420p -g 24 -c:a aac -aac_pce 1 -b:a 128k -movflags +faststart aac-program-config.mp4
 ```
 
 To regenerate the WebM subtitle fixture, export the MKV dialogue to WebVTT and add it to the existing WebM.

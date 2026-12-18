@@ -5,6 +5,7 @@ export const playbackErrorCodes = [
     'unsupported_browser',
     'unsupported_video',
     'unsupported_audio',
+    'unsupported_aac_layout',
     'unsupported_codec',
     'missing_video',
     'missing_audio',

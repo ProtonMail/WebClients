@@ -142,6 +142,20 @@ it('falls back before attaching a fragmented MP4 whose first picture starts a se
     }
 });
 
+it('uses the native preview for MP4 with an explicit AAC program configuration', async () => {
+    const driver = await fixtureDriver('aac-program-config.mp4');
+    const container = document.body.appendChild(document.createElement('div'));
+    const fail = vi.fn();
+    const dispose = mountPlayback(container, driver, false, true, fail, getVideoLabels());
+    try {
+        await expect.poll(() => fail.mock.calls[0]).toEqual(['unsupported_aac_layout', 'playback']);
+        expect(container.querySelector('video')?.readyState).toBe(0);
+    } finally {
+        dispose();
+        container.remove();
+    }
+});
+
 it('labels a failed seek and ignores the superseded playback result', async () => {
     const pending = Promise.withResolvers<{ ok: false; error: 'driver' }>();
     const container = document.body.appendChild(document.createElement('div'));

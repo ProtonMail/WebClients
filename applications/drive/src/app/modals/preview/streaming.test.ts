@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
-import { mountVideoPlayer } from '@proton/drive/modules/videoPreview';
+import { mountNativeVideoPlayer, mountVideoPlayer } from '@proton/drive/modules/videoPreview';
 import type { DownloadController, ProtonDriveClient, SeekableReadableStream } from '@proton/drive/sdk';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
 
@@ -9,7 +9,10 @@ import { isFragmentedMp4, startMseStream } from './mseStreaming';
 import { useVideoStreaming } from './streaming';
 
 vi.mock('../../modules/fileSaver/download');
-vi.mock('@proton/drive/modules/videoPreview', () => ({ mountVideoPlayer: vi.fn() }));
+vi.mock('@proton/drive/modules/videoPreview', () => ({
+    mountNativeVideoPlayer: vi.fn(),
+    mountVideoPlayer: vi.fn(),
+}));
 vi.mock('@proton/shared/lib/helpers/sentry', async () => ({
     ...(await vi.importActual('@proton/shared/lib/helpers/sentry')),
     traceError: vi.fn(),
@@ -24,21 +27,24 @@ vi.mock('./mseStreaming', async () => ({
     startMseStream: vi.fn(),
 }));
 
-function createFakeSeekableStream(header = new Uint8Array(0)): SeekableReadableStream {
+function createFakeSeekableStream(header = new Uint8Array(0), done = true): SeekableReadableStream {
     return Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
         seek: async () => {},
         read: async (): Promise<{ value: Uint8Array<ArrayBuffer>; done: boolean }> => ({
             value: header,
-            done: true,
+            done,
         }),
     });
 }
 
-function createFakeDrive(header?: Uint8Array<ArrayBuffer>): Pick<ProtonDriveClient, 'getFileDownloader'> {
+function createFakeDrive(
+    header?: Uint8Array<ArrayBuffer>,
+    getSeekableStream = () => createFakeSeekableStream(header)
+): Pick<ProtonDriveClient, 'getFileDownloader'> {
     return {
         getFileDownloader: async () => ({
             getClaimedSizeInBytes: () => header?.length,
-            getSeekableStream: () => createFakeSeekableStream(header),
+            getSeekableStream,
             downloadToStream: (): DownloadController => {
                 throw new Error('not implemented in fake');
             },
@@ -95,12 +101,35 @@ describe('useVideoStreaming', () => {
     it('keeps native MSE for a fragmented MP4 when Proton Stream is off', async () => {
         vi.mocked(isFragmentedMp4).mockReturnValue(true);
         vi.mocked(startMseStream).mockReturnValue({ url: 'blob:mock', dispose: vi.fn(), onSeek: vi.fn() });
-        const drive = createFakeDrive(Uint8Array.of(0, 0, 0, 12, 0x66, 0x74, 0x79, 0x70));
+        const header = isoBox('ftyp');
+        const headerStream = createFakeSeekableStream(header, false);
+        const nativeStream = createFakeSeekableStream();
+        const getSeekableStream = vi.fn(() => nativeStream).mockReturnValueOnce(headerStream);
+        const drive = createFakeDrive(header, getSeekableStream);
         const { result } = renderHook(() => useVideoStreaming({ drive, nodeUid: 'node-1', mimeType: 'video/mp4' }));
 
         await waitForUrl(() => result.current?.url, 'blob:mock');
         expect(result.current?.mountPlayer).toBeUndefined();
         expect(mockedInitDownloadSW).not.toHaveBeenCalled();
+        const mseOptions = vi.mocked(startMseStream).mock.lastCall?.[0];
+        expect(mseOptions?.initSegment).toEqual(header);
+        expect(mseOptions?.createStream()).toBe(nativeStream);
+        expect(getSeekableStream).toHaveBeenCalledTimes(2);
+    });
+
+    it('waits for the service worker to take control with Proton Stream off', async () => {
+        const controlled = Promise.withResolvers<void>();
+        mockedInitDownloadSW.mockReturnValueOnce(controlled.promise);
+        const { result } = renderHook(() =>
+            useVideoStreaming({ drive: createFakeDrive(), nodeUid: 'node-1', mimeType: 'video/mp4' })
+        );
+
+        await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+        expect(mockedInitDownloadSW).toHaveBeenCalledOnce();
+        expect(result.current).toMatchObject({ url: undefined, isLoading: true });
+
+        await act(async () => controlled.resolve());
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
     });
 
     it('falls back to a buffered preview without a service worker when Proton Stream is off', () => {
@@ -147,6 +176,43 @@ describe('useVideoStreaming', () => {
         expect(mockedInitDownloadSW).not.toHaveBeenCalled();
     });
 
+    it('hands the sandbox the inspected bytes and reuses the open SDK stream once', async () => {
+        const stream = createFakeSeekableStream(ebml, false);
+        const getSeekableStream = vi.fn(() => createFakeSeekableStream(ebml)).mockReturnValueOnce(stream);
+        const drive = createFakeDrive(ebml, getSeekableStream);
+        const { result } = renderHook(() =>
+            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/webm' })
+        );
+
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        result.current?.mountPlayer?.(document.createElement('div'));
+        const mountCall = vi.mocked(mountVideoPlayer).mock.lastCall;
+        expect(mountCall?.[5]).toEqual(ebml);
+        expect(mountCall?.[2]()).toBe(stream);
+        expect(getSeekableStream).toHaveBeenCalledOnce();
+        expect(mountCall?.[2]()).not.toBe(stream);
+        expect(getSeekableStream).toHaveBeenCalledTimes(2);
+    });
+
+    it('aborts the SDK downloader when the preview closes', async () => {
+        const client = createFakeDrive(ebml);
+        const getFileDownloader = vi.fn(client.getFileDownloader);
+        const { result, unmount } = renderHook(() =>
+            useVideoStreaming({
+                enableStreamPlayer: true,
+                drive: { getFileDownloader },
+                nodeUid: 'node-1',
+                mimeType: 'video/webm',
+            })
+        );
+
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        const signal = getFileDownloader.mock.calls[0][1];
+        expect(signal?.aborted).toBe(false);
+        unmount();
+        expect(signal?.aborted).toBe(true);
+    });
+
     it.each([
         ['video/webm', isoBox('ftyp')],
         ['video/x-matroska', Uint8Array.of(0)],
@@ -190,6 +256,40 @@ describe('useVideoStreaming', () => {
         result.current?.mountPlayer?.(document.createElement('div'));
         act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'unsupported_audio', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+        expect(result.current?.mountPlayer).toBeUndefined();
+    });
+
+    it('plays the original with Proton Stream controls after the sandbox rejects an AAC layout', async () => {
+        vi.mocked(isFragmentedMp4).mockReturnValue(true);
+        const swReady = Promise.withResolvers<void>();
+        mockedInitDownloadSW.mockReturnValueOnce(swReady.promise);
+        const drive = createFakeDrive(isoBox('ftyp'));
+        const { result } = renderHook(() =>
+            useVideoStreaming({ enableStreamPlayer: true, drive, nodeUid: 'node-1', mimeType: 'video/mp4' })
+        );
+
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        result.current?.mountPlayer?.(document.createElement('div'));
+        act(() =>
+            vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'unsupported_aac_layout', phase: 'playback' })
+        );
+        expect(result.current).toMatchObject({ isLoading: true, url: undefined });
+        expect(result.current?.mountPlayer).toBeUndefined();
+
+        await act(async () => swReady.resolve());
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+        expect(startMseStream).not.toHaveBeenCalled();
+        const mount = document.createElement('div');
+        const dispose = vi.fn();
+        vi.mocked(mountNativeVideoPlayer).mockReturnValueOnce(dispose);
+        expect(result.current?.mountPlayer?.(mount)).toBe(dispose);
+        expect(mountNativeVideoPlayer).toHaveBeenCalledWith(
+            mount,
+            '/sw/stream/stream-id-for-node-1',
+            result.current?.onVideoPlaybackError
+        );
+        act(() => vi.mocked(mountNativeVideoPlayer).mock.lastCall?.[2](new Event('error')));
+        expect(result.current).toBeUndefined();
     });
 
     it('reports a synchronous startup exception once without its message, cause, node or MIME parameters', async () => {
