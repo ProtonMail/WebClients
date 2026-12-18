@@ -11,6 +11,8 @@ import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { Comment, CommentThread, CommentsSnapshot, SessionComments } from '@proton-docs/realtime-sdk'
 import { c } from 'ttag'
 
+import { whatsNewDismissals } from '~/utils/whatsNewDismissals'
+
 import {
   type CommentChangeCall,
   type CommentChangeFailure,
@@ -325,6 +327,7 @@ export function createClientHandler({
     getAppPlatform: async () => (isRunningInNativeMobileWeb() ? 'nativeMobileWeb' : 'web'),
     fetchExternalImageAsBase64,
     handleFileMenuAction: async (action) => onFileMenuAction(action),
+    ...whatsNewDismissals,
 
     // Sheets only, and doc2 opens text documents only
     storeSpreadsheetPatches: async () => {},

@@ -57,6 +57,7 @@ import { getEventSubscriber } from '~/drive-sdk/event-subscriber'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocsUrlBar } from '~/utils/docs-url-bar'
+import { whatsNewDismissals } from '~/utils/whatsNewDismissals'
 import { getLogsAsJSON } from '~/utils/downloadLogs'
 import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import {
@@ -595,6 +596,7 @@ export function DocumentViewer({
         orchestrator,
         application.eventBus,
         application.syncedEditorState,
+        whatsNewDismissals,
       )
 
       setBridge(clientToEditorBridge)

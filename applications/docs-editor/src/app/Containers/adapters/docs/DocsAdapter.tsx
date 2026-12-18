@@ -24,6 +24,7 @@ import { createDocsCommentsService } from './create-docs-comments-service'
 import { toDocsDateFormat } from './toDocsDateFormat'
 import { useDocsLocalization } from './useDocsLocalization'
 import { showHostBackdrop } from '../../../Bridge/HostBackdrop'
+import { useWhatsNewDismissals } from '../useWhatsNewDismissals'
 
 const hostTelemetryEvents: Record<DocsEditorTelemetryEvent, TelemetryDocsEditorEvents> = {
   [DocsEditorTelemetryEvents.table_of_contents_available]: TelemetryDocsEditorEvents.table_of_contents_available,
@@ -75,6 +76,7 @@ export function DocsAdapter({
   const pageBreaksEnabled = useFeatureFlag(clientInvoker, 'DocsPageBreaksEnabled')
   const subscriptSuperscriptEnabled = useFeatureFlag(clientInvoker, 'DocsSubscriptSuperscriptEnabled')
   const darkThemeEnabled = useFeatureFlag(clientInvoker, 'DocsDarkTheme')
+  const { whatsNewDismissed, dismissWhatsNew } = useWhatsNewDismissals(clientInvoker, 'docs')
   const [languageCode, setLanguageCode] = useState(application.languageCode)
   useEffect(() => application.subscribeToLocale(setLanguageCode), [application])
   const messages = useDocsLocalization()
@@ -190,6 +192,8 @@ export function DocsAdapter({
       reportTelemetry,
       isDevOrBlack,
       showHostBackdrop,
+      whatsNewDismissed,
+      dismissWhatsNew,
     }),
     [
       userName,
@@ -224,6 +228,8 @@ export function DocsAdapter({
       getDocumentUrl,
       replaceDocumentUrl,
       reportTelemetry,
+      whatsNewDismissed,
+      dismissWhatsNew,
     ],
   )
 

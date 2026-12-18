@@ -59,6 +59,9 @@ export const FileMenuActionEvent = 'FileMenuAction' as const
 
 export type AppPlatform = 'web' | 'nativeMobileWeb'
 
+/** Which editor's What's new: each keeps its own dismissals, though both announce dark mode. */
+export type WhatsNewProduct = 'docs' | 'sheets'
+
 export interface EditorRequiresClientMethods {
   editorRequestsPropagationOfUpdate(message: RtsMessagePayload, debugSource: BroadcastSource): Promise<void>
   editorReportingEvent(event: EditorEvent, data: EditorEventData[EditorEvent]): Promise<void>
@@ -140,4 +143,12 @@ export interface EditorRequiresClientMethods {
 
   /** A theme picked in the Sheets File menu's Theme item, for the client to remember and apply. */
   setSheetsThemeChoice(choice: ThemeChoice): void
+
+  /**
+   * The What's new features dismissed in that editor, kept in the client's storage: WebKit can keep the
+   * editor iframe's, on another site, in memory only.
+   */
+  getWhatsNewDismissed(product: WhatsNewProduct): Promise<string[]>
+  /** Adds features dismissed in that editor's What's new to those `getWhatsNewDismissed` returns. */
+  dismissWhatsNew(product: WhatsNewProduct, ids: string[]): Promise<void>
 }

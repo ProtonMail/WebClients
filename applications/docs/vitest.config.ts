@@ -20,6 +20,7 @@ const domFiles = [
   'src/app/utils/flags.test.ts',
   'src/app/utils/iosFocusZoom.test.ts',
   'src/app/utils/printShortcut.test.ts',
+  'src/app/utils/whatsNewDismissals.test.ts',
   'src/app/routes/**/doc2/__utils/{ClientEditorBridge,convertInFrame,createClientHandler,debugDownloads,signRealtimeDocumentUpdate,documentFileActions,downloadExport,fetchExternalImageAsBase64,loadDocument,publicRedirects,resolveOpenAction,verifySignature}.test.ts',
   'src/app/routes/**/doc2/__utils/comments/verifyCommentSignature.test.ts',
   'src/app/components/document/public/utils.test.ts',

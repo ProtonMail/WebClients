@@ -5,6 +5,7 @@ import type {
   EditorRequiresClientMethods,
   FileMenuAction,
   AppPlatform,
+  WhatsNewProduct,
 } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { EditorToClientInvokationMessage } from '@proton/docs-shared/Bridge/EditorToClientMessage'
 import type { PendingMessage } from '@proton/docs-shared/Bridge/PendingMessage'
@@ -242,6 +243,14 @@ export class ClientInvoker implements EditorRequiresClientMethods {
 
   async setSheetsThemeChoice(choice: ThemeChoice): Promise<void> {
     return this.invokeClientMethod('setSheetsThemeChoice', [choice])
+  }
+
+  async getWhatsNewDismissed(product: WhatsNewProduct): Promise<string[]> {
+    return this.invokeClientMethod('getWhatsNewDismissed', [product])
+  }
+
+  async dismissWhatsNew(product: WhatsNewProduct, ids: string[]): Promise<void> {
+    return this.invokeClientMethod('dismissWhatsNew', [product, ids])
   }
 
   async storeSpreadsheetAction(type: SheetsActionType, content: unknown): Promise<void> {

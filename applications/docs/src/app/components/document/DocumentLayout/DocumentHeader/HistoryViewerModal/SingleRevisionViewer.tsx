@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ClientToEditorBridge } from '@proton/docs-core/Bridge/ClientToEditorBridge'
 import { useApplication } from '~/utils/application-context'
 import { useEditorThemeFor } from '~/utils/editorTheme'
+import { whatsNewDismissals } from '~/utils/whatsNewDismissals'
 import { tmpConvertNewDocTypeToOld } from '@proton/docs-shared/Doc/convert-doc-type'
 import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
 import type { FeatureFlag } from '@proton/unleash/Flags'
@@ -52,7 +53,13 @@ export function SingleRevisionViewer({ state, onEditorInvokerRef, documentType }
         },
       } as unknown as EditorOrchestratorInterface
 
-      const bridge = new ClientToEditorBridge(frame, orchestrator, new InternalEventBus(), new SyncedEditorState())
+      const bridge = new ClientToEditorBridge(
+        frame,
+        orchestrator,
+        new InternalEventBus(),
+        new SyncedEditorState(),
+        whatsNewDismissals,
+      )
 
       bridge.logger.setEnabled(false)
 

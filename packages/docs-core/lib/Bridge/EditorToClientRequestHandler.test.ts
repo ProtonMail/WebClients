@@ -4,11 +4,14 @@ import { TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetr
 import type { EditorOrchestratorInterface } from '../Services/Orchestrator/EditorOrchestratorInterface'
 import { EditorToClientRequestHandler } from './EditorToClientRequestHandler'
 
+const noWhatsNewDismissals = { getWhatsNewDismissed: async () => [], dismissWhatsNew: async () => {} }
+
 describe('EditorToClientRequestHandler.openLink', () => {
   const handler = new EditorToClientRequestHandler(
     document.createElement('iframe'),
     {} as EditorOrchestratorInterface,
     {} as InternalEventBusInterface,
+    noWhatsNewDismissals,
   )
 
   /** The URLs `openLink` follows, by clicking a link in a new tab. */
@@ -58,6 +61,7 @@ describe('EditorToClientRequestHandler.editorReportingSheetsTelemetry', () => {
       document.createElement('iframe'),
       { editorReportingSheetsTelemetry } as unknown as EditorOrchestratorInterface,
       {} as InternalEventBusInterface,
+      noWhatsNewDismissals,
     )
 
     await handler.editorReportingSheetsTelemetry(TelemetryDocsSheetsEditorEvents.feature_used, { feature: 'sort' })

@@ -43,5 +43,7 @@ export function createClientInvokerFixture(): EditorRequiresClientMethods {
     reportSheetsYjsDriftDetected: vi.fn(),
     showYjsDriftDetectedErrorModal: vi.fn(),
     setSheetsThemeChoice: vi.fn(),
+    getWhatsNewDismissed: vi.fn(async () => []),
+    dismissWhatsNew: vi.fn(async () => {}),
   }
 }

@@ -30,6 +30,7 @@ import { useSheetsFeatureFlags } from './utils/use-sheets-feature-flags'
 import { useSheetsTheme } from './utils/useSheetsTheme'
 import type { SheetsEditorSource } from './sheets-editor-source'
 import { showHostBackdrop } from '../../../Bridge/HostBackdrop'
+import { useWhatsNewDismissals } from '../useWhatsNewDismissals'
 
 type SheetsAdapterProps = PropsWithChildren<{
   clientInvoker: EditorRequiresClientMethods
@@ -58,6 +59,7 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
   const { theme, setThemeSetting } = useSheetsTheme(clientInvoker)
   const appPlatform = useResolvedAppPlatform(clientInvoker)
   const featureFlags = useSheetsFeatureFlags(clientInvoker)
+  const { whatsNewDismissed, dismissWhatsNew } = useWhatsNewDismissals(clientInvoker, 'sheets')
 
   const { userName, receivedEverythingFromRTS, canOrganize } = useSyncedState()
   const canEdit = application.getRole().canEdit()
@@ -136,8 +138,9 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
         void clientInvoker.showYjsDriftDetectedErrorModal(driftLogDetails)
       },
       setThemeSetting,
+      dismissWhatsNew,
     }),
-    [clientInvoker, createNotification, setThemeSetting],
+    [clientInvoker, createNotification, setThemeSetting, dismissWhatsNew],
   )
 
   const session = useMemo<SheetsSession>(
@@ -155,6 +158,8 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       appPlatform,
       theme,
       featureFlags,
+      // Until the platform is known too, as Sheets hides What's new in the mobile apps
+      whatsNewDismissed: appPlatform === null ? null : whatsNewDismissed,
       localization,
     }),
     [
@@ -166,6 +171,7 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       logger,
       theme,
       featureFlags,
+      whatsNewDismissed,
       localization,
       receivedEverythingFromRTS,
       userName,
