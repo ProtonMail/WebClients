@@ -130,7 +130,38 @@ it('falls back before attaching a fragmented MP4 whose first picture starts a se
     const dispose = mountPlayback(container, driver, false, true, fail);
     try {
         await expect.poll(() => fail.mock.calls.length).toBe(1);
+        expect(fail).toHaveBeenCalledWith('delayed_start', 'playback');
         expect(container.querySelector('video')?.readyState).toBe(0);
+    } finally {
+        dispose();
+        container.remove();
+    }
+});
+
+it('labels a failed seek and ignores the superseded playback result', async () => {
+    const pending = Promise.withResolvers<{ ok: false; error: 'driver' }>();
+    const container = document.body.appendChild(document.createElement('div'));
+    const fail = vi.fn();
+    const dispose = mountPlayback(
+        container,
+        {
+            play: async ({ time }) => (time ? { ok: false, error: 'read_limit' } : pending.promise),
+            dispose: vi.fn(),
+        },
+        false,
+        true,
+        fail
+    );
+    try {
+        const video = container.querySelector('video');
+        if (!video) {
+            throw new Error('Player did not mount a video');
+        }
+        video.currentTime = 65;
+        video.dispatchEvent(new Event('seeking'));
+        pending.resolve({ ok: false, error: 'driver' });
+        await expect.poll(() => fail.mock.calls.length).toBe(1);
+        expect(fail).toHaveBeenCalledWith('read_limit', 'seek');
     } finally {
         dispose();
         container.remove();

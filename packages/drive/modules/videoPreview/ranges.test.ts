@@ -50,6 +50,31 @@ describe('the preview file port', () => {
         }
     });
 
+    it.each([
+        { error: 'private-file.mov', phase: 'playback' },
+        { error: 'driver', phase: 'seek', message: 'private-file.mov' },
+        { error: 'driver', phase: 'private-file.mov' },
+    ])('rejects untrusted error messages without forwarding any fields', async (data) => {
+        const { port, fail, read, close } = open();
+        try {
+            port.postMessage(data);
+            await vi.waitFor(() => expect(fail).toHaveBeenCalledWith('protocol', 'range'));
+            expect(read).not.toHaveBeenCalled();
+        } finally {
+            close();
+        }
+    });
+
+    it('classifies a failed SDK read without forwarding its exception', async () => {
+        const { port, fail, close } = open(vi.fn().mockRejectedValue(new Error('private-file.mov')));
+        try {
+            port.postMessage({ offset: 0, length: 1 });
+            await vi.waitFor(() => expect(fail).toHaveBeenCalledWith('range_read', 'range'));
+        } finally {
+            close();
+        }
+    });
+
     it('rejects overlapping requests and discards any outstanding response', async () => {
         let finish!: (data: Blob) => void;
         const read = vi.fn(

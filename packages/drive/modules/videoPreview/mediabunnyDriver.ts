@@ -18,6 +18,7 @@ import {
 import { createMediaOutput, openMediaSource } from './mediaOutput';
 import type { VideoPlaybackDriver } from './mountPlayback';
 import { createPlaybackBudget } from './playbackBudget';
+import { PlaybackError, withPlaybackResult } from './playbackError';
 
 declare global {
     interface Window {
@@ -32,11 +33,11 @@ export function createMediabunnyDriver(
 ): VideoPlaybackDriver {
     const MediaSourceClass = window.MediaSource ?? window.ManagedMediaSource;
     if (!MediaSourceClass) {
-        throw new Error('MediaSource unavailable');
+        throw new PlaybackError('unsupported_browser');
     }
     let activeInput: Input | undefined;
     return {
-        async play(request) {
+        play: withPlaybackResult(async (request) => {
             const { signal } = request;
             // A demuxer can keep scanning unindexed clusters after the writer stops.
             // Give each seek its own input so it cannot use the next request's signal.
@@ -62,14 +63,14 @@ export function createMediabunnyDriver(
             try {
                 const track = await input.getPrimaryVideoTrack();
                 if (!track) {
-                    throw new Error('No video track');
+                    throw new PlaybackError('missing_video');
                 }
                 const format = await input.getFormat();
                 const isIso = format === MP4 || format === QTFF;
                 // A long initial gap can leave MediaSource waiting at time zero. Let Drive handle
                 // these timelines natively while allowing short codec delays.
                 if (isIso && (await track.getFirstTimestamp()) > 0.25) {
-                    throw new Error('Delayed video start');
+                    throw new PlaybackError('delayed_start');
                 }
                 // Fragmented MP4 may omit the duration. Keep the lookup under the metadata read budget.
                 const duration =
@@ -77,7 +78,7 @@ export function createMediabunnyDriver(
                     declaredDuration ||
                     (isIso ? await track.computeDuration() : undefined);
                 if (!duration || !Number.isFinite(duration) || duration <= 0) {
-                    throw new Error('Invalid duration');
+                    throw new PlaybackError('invalid_duration');
                 }
                 const outputFormat =
                     format === WEBM
@@ -97,18 +98,18 @@ export function createMediabunnyDriver(
                     tracks = tracks.slice(0, 32);
                 } else if (tracks.length > 1) {
                     if (tracks.length > 32) {
-                        throw new Error('Too many audio tracks');
+                        throw new PlaybackError('track_limit');
                     }
                     const primary = await input.getPrimaryAudioTrack();
                     if (!primary) {
-                        throw new Error('Missing primary audio track');
+                        throw new PlaybackError('missing_audio');
                     }
                     tracks = [primary];
                 }
                 const audio = await firstPlayableAudio(tracks, track, MediaSourceClass, outputFormat);
                 // TODO: Try audio conversion adapters here after exhausting native passthrough.
                 if (tracks.length && !audio) {
-                    throw new Error('Unsupported audio');
+                    throw new PlaybackError('unsupported_audio');
                 }
                 budget.startFragment();
                 await playFrom(request, MediaSourceClass, track, audio, duration, budget, outputFormat);
@@ -119,7 +120,7 @@ export function createMediabunnyDriver(
                     activeInput = undefined;
                 }
             }
-        },
+        }),
         dispose: () => activeInput?.dispose(),
     };
 }
@@ -146,7 +147,7 @@ async function firstPlayableAudio(
 ): Promise<PlaybackAudioTrack | undefined> {
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoConfig) {
-        throw new Error('Unsupported video codec');
+        throw new PlaybackError('unsupported_video');
     }
     const supportedCodecs = format.getSupportedAudioCodecs();
 
@@ -192,7 +193,7 @@ async function playFrom(
     const videoCodec = await videoTrack.getCodec();
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoCodec || !videoConfig) {
-        throw new Error('Unsupported video codec');
+        throw new PlaybackError('unsupported_video');
     }
     const mime = getPlaybackMimeType(format, videoConfig.codec, audio?.config.codec);
 

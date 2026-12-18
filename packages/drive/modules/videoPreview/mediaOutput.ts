@@ -1,5 +1,7 @@
 import { AppendOnlyStreamTarget, Output, type OutputFormat } from 'mediabunny';
 
+import { PlaybackError } from './playbackError';
+
 function waitFor(target: EventTarget, event: string, signal: AbortSignal) {
     signal.throwIfAborted();
     return new Promise<void>((resolve, reject) => {
@@ -10,7 +12,7 @@ function waitFor(target: EventTarget, event: string, signal: AbortSignal) {
             if (e.type === event) {
                 resolve();
             } else {
-                reject(new Error('Media operation interrupted'));
+                reject(new PlaybackError('media_output'));
             }
         };
         target.addEventListener(event, finish);
@@ -50,7 +52,7 @@ export async function openMediaSource(
     signal: AbortSignal
 ) {
     if (!MediaSourceClass.isTypeSupported(mime)) {
-        throw new Error('Unsupported codecs');
+        throw new PlaybackError('unsupported_codec');
     }
     signal.throwIfAborted();
 
@@ -99,7 +101,7 @@ export function createMediaOutput(
     signal: AbortSignal
 ) {
     if (!('WritableStream' in window)) {
-        throw new Error('Streaming output unavailable');
+        throw new PlaybackError('unsupported_browser');
     }
     // oxlint-disable-next-line compat/compat -- checked above; Drive falls back on older browsers.
     const StreamWriter = window.WritableStream;
@@ -118,7 +120,7 @@ export function createMediaOutput(
                 return;
             }
         }
-        throw new Error('Eviction removed the current frame');
+        throw new PlaybackError('buffer_eviction');
     };
     const output = new Output({
         format,

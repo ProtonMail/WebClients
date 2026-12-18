@@ -22,6 +22,14 @@ Drive preview                   Isolated iframe
 
 Partial reads cannot establish whole-file integrity or verify the file signature. Keep the parser inside the opaque frame. The visible media frame allows local blob playback, autoplay and fullscreen. It has no network or worker access.
 
+## Diagnosing fallbacks
+
+A driver returns a `Result`. The sandbox converts exceptions into the codes in `playbackError.ts`. Drive validates the startup result and later failure messages before closing the frame and trying its usual player. Closing a preview or replacing a pending seek does not count as a failure.
+
+Search Sentry for `component:drive-proton-stream` at debug level. Add `phase:startup`, `phase:range`, `phase:playback` or `phase:seek` to narrow the search. For example, `format:mp4 errorType:delayed_start` finds MP4 previews that fell back because the first picture was late. The format comes from the declared file type and is limited to `mkv`, `webm`, `mp4` and `quicktime`. Never include the original error, track metadata, file details or raw MIME parameters.
+
+TODO(telemetry) — Measure eligible, skipped and attempted previews, time to first frame, completed and cancelled seeks, and the final outcome after fallback. Track each failure code alongside successes to calculate rates. A Sentry event only records the handoff to the usual player. It cannot tell us whether the user ultimately watched the video.
+
 ## Adding support in follow-up MRs
 
 | Change | Where it belongs | Regression to cover |

@@ -5,7 +5,10 @@ import { createPlayerApi } from './startPlayer';
 import type { PlayerApi } from './videoPlayer.sandboxed';
 
 const { frame, createDriver, mount } = vi.hoisted(() => ({
-    frame: { mountPlayer: vi.fn<PlayerApi['mountPlayer']>(), destroy: vi.fn() },
+    frame: {
+        mountPlayer: vi.fn<(...args: Parameters<PlayerApi['mountPlayer']>) => Promise<unknown>>(),
+        destroy: vi.fn(),
+    },
     createDriver: vi.fn(),
     mount: vi.fn(),
 }));
@@ -37,7 +40,7 @@ it('mounts only one player per frame and disposes it once on pagehide', async ()
         });
         await expect(mountPlayer(second.port2, 42, undefined, false, true)).resolves.toEqual({
             ok: false,
-            error: 'playback-failed',
+            error: 'duplicate_mount',
         });
         expect(mount).toHaveBeenCalledOnce();
         expect(dispose).not.toHaveBeenCalled();
@@ -56,10 +59,11 @@ it('returns a safe result for a driver startup exception and falls back once', a
     });
     const fail = vi.fn();
     const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
-    await expect(frame.mountPlayer.mock.results[0].value).resolves.toEqual({ ok: false, error: 'playback-failed' });
+    await expect(frame.mountPlayer.mock.results[0].value).resolves.toEqual({ ok: false, error: 'startup' });
     dispose();
     expect(fail).toHaveBeenCalledOnce();
     expect(frame.destroy).toHaveBeenCalledOnce();
+    expect(fail).toHaveBeenCalledWith({ code: 'startup', phase: 'startup' });
     expect(mount).not.toHaveBeenCalled();
 });
 
@@ -71,9 +75,10 @@ it('uses the same fallback for playback failures after startup', async () => {
         await expect(frame.mountPlayer.mock.results[0].value).resolves.toEqual({ ok: true, value: true });
         expect(fail).not.toHaveBeenCalled();
         const reportFailure = mount.mock.calls[0][4];
-        reportFailure();
-        reportFailure();
+        reportFailure('unsupported_video', 'playback');
+        reportFailure('unsupported_video', 'playback');
         await vi.waitFor(() => expect(fail).toHaveBeenCalledOnce());
+        expect(fail).toHaveBeenCalledWith({ code: 'unsupported_video', phase: 'playback' });
     } finally {
         dispose();
     }
@@ -90,4 +95,15 @@ it('ignores a startup rejection after the preview closes', async () => {
     await expect(pending.promise).rejects.toThrow('Closed');
     expect(fail).not.toHaveBeenCalled();
     expect(frame.destroy).toHaveBeenCalledOnce();
+});
+
+it('rejects untrusted startup error text before calling the host', async () => {
+    frame.mountPlayer.mockResolvedValueOnce({ ok: false, error: 'private-file.mov' });
+    const fail = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
+    try {
+        await vi.waitFor(() => expect(fail).toHaveBeenCalledWith({ code: 'protocol', phase: 'startup' }));
+    } finally {
+        dispose();
+    }
 });
