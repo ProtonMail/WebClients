@@ -40,8 +40,6 @@ export type CbButtonConfig<T extends ChargebeeButtonType = ChargebeeButtonType> 
     paymentMethodType: T;
 } & SharedConfig;
 
-export type CbPaypalConfig = CbButtonConfig<'paypal'>;
-
 export type CbSavedCardConfig = {
     paymentMethodType: 'saved-card';
 } & SharedConfig;
@@ -49,12 +47,6 @@ export type CbSavedCardConfig = {
 export type CbDirectDebitConfig = {
     paymentMethodType: 'direct-debit';
 } & SharedConfig;
-
-export type CbApplePayConfig = CbButtonConfig<'apple-pay'>;
-
-export type CbGooglePayConfig = CbButtonConfig<'google-pay'>;
-
-export type CbIdealConfig = CbButtonConfig<'ideal'>;
 
 export type CbIframeConfig = CbCardConfig | CbSavedCardConfig | CbDirectDebitConfig | CbButtonConfig;
 
@@ -109,11 +101,6 @@ export interface BinData {
 export type ChargebeeSubmitEventResponse = {
     authorized: true;
     authorizedPaymentIntent: AuthorizedPaymentIntent;
-};
-
-export const paypalAuthorizedMessageType = 'paypal-authorized';
-export type PaypalAuthorizedPayload = {
-    paymentIntent: AuthorizedPaymentIntent;
 };
 
 export type MessageBusResponseSuccess<T> = {
@@ -235,21 +222,6 @@ export function isSavedCardVerificationFailureMessage(obj: any): obj is SavedCar
     return obj && obj.type === 'chargebee-verify-saved-card-response' && obj.status === 'failure';
 }
 
-export const paypalFailedMessageType = 'paypal-failed';
-export type PaypalFailedMessage = MessageBusResponseFailure & {
-    type: typeof paypalFailedMessageType;
-};
-
-export const paypalClickedMessageType = 'paypal-clicked';
-export type PaypalClickedMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof paypalClickedMessageType;
-};
-
-export const paypalCancelledMessageType = 'paypal-cancelled';
-export type PaypalCancelledMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof paypalCancelledMessageType;
-};
-
 export const unhandledError = 'chargebee-unhandled-error';
 export type UnhandledErrorMessage = MessageBusResponseFailure & {
     type: typeof unhandledError;
@@ -288,26 +260,6 @@ export interface ChargebeeSubmitDirectDebitEventPayload {
     bankAccount: DirectDebitBankAccount;
 }
 
-export const applePayAuthorizedMessageType = 'apple-pay-authorized';
-export type ApplePayAuthorizedPayload = {
-    paymentIntent: AuthorizedPaymentIntent;
-};
-
-export const applePayFailedMessageType = 'apple-pay-failed';
-export type ApplePayFailedMessage = MessageBusResponseFailure & {
-    type: typeof applePayFailedMessageType;
-};
-
-export const applePayClickedMessageType = 'apple-pay-clicked';
-export type ApplePayClickedMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof applePayClickedMessageType;
-};
-
-export const applePayCancelledMessageType = 'apple-pay-cancelled';
-export type ApplePayCancelledMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof applePayCancelledMessageType;
-};
-
 export type ApplePayAvailability = {
     // To remove when ApplePayCapabilities is no more in use
     canMakePaymentsWithActiveCard: boolean;
@@ -315,26 +267,6 @@ export type ApplePayAvailability = {
 };
 
 export type ApplePayAvailabilityResponse = MessageBusResponseSuccess<ApplePayAvailability>;
-
-export const googlePayAuthorizedMessageType = 'google-pay-authorized';
-export type GooglePayAuthorizedPayload = {
-    paymentIntent: AuthorizedPaymentIntent;
-};
-
-export const googlePayFailedMessageType = 'google-pay-failed';
-export type GooglePayFailedMessage = MessageBusResponseFailure & {
-    type: typeof googlePayFailedMessageType;
-};
-
-export const googlePayClickedMessageType = 'google-pay-clicked';
-export type GooglePayClickedMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof googlePayClickedMessageType;
-};
-
-export const googlePayCancelledMessageType = 'google-pay-cancelled';
-export type GooglePayCancelledMessage = MessageBusResponseSuccess<{}> & {
-    type: typeof googlePayCancelledMessageType;
-};
 
 export type SetIdealPaymentIntentPayload = {
     paymentIntent: PaymentIntent;
@@ -363,15 +295,8 @@ export type IdealCancelledMessage = MessageBusResponseSuccess<{}> & {
 };
 
 /**
- * Generic bus for redirect-based alternative payment methods (iDEAL, KakaoPay, …). Every method
- * emits the same four events and tags them with `method`, so the host dispatches on the tag
- * instead of gaining a new event quadruple per method.
- *
- * A new method widens `ApmMethod` and calls `MessageBus.sendApm*Message` with its tag — it does
- * not get, or need, `send<Method>*Message` wrappers of its own. Those exist only for iDEAL,
- * which predates this bus and so has to keep emitting its legacy `ideal-*` events alongside the
- * generic ones. That legacy pair goes away once every host has been on the generic listener for
- * a full release.
+ * iDEAL also emits these `apm-*` copies of its `ideal-*` events. Hosts listen to `${iframeType}-*`,
+ * so nothing reads `apm-*`; a new method uses the `${type}-*` events, not this bus.
  */
 export type ApmMethod = 'ideal';
 

@@ -6,13 +6,14 @@ import { setLocation } from '@proton/vitest-config/setLocation';
 
 import type {
     BinData,
+    ChargebeeButtonEvent,
+    ChargebeeButtonType,
     ChargebeeSubmitEventResponse,
     FormValidationErrors,
     GetHeightResponsePayload,
     IdealAuthorizedPayload,
     MessageBusResponse,
     PaymentIntent,
-    PaypalAuthorizedPayload,
     ThreeDsChallengePayload,
 } from '../lib/types';
 import { chargebeeWrapperVersion } from './checkpoints';
@@ -23,7 +24,6 @@ import type {
     GetHeightEvent,
     ParentMessagesProps,
     SetConfigurationEvent,
-    SetPaypalPaymentIntentEvent,
     ValidateFormEvent,
     VerifySavedCardEvent,
 } from './message-bus';
@@ -42,7 +42,6 @@ beforeEach(() => {
     const config: ParentMessagesProps = {
         onSetConfiguration: vi.fn(),
         onSubmit: vi.fn(),
-        onSetPaypalPaymentIntent: vi.fn(),
         onGetHeight: vi.fn(),
         onGetBin: vi.fn(),
         onValidateForm: vi.fn(),
@@ -229,58 +228,6 @@ it('should listen to submit event', () => {
     );
 });
 
-it('should listen to set paypal payment intent event', () => {
-    const event: SetPaypalPaymentIntentEvent = {
-        type: 'set-paypal-payment-intent',
-        correlationId: 'id-1',
-        paymentIntent: {
-            type: 'payment_intent',
-        } as any,
-
-        // todo: perhaps remove it
-        countryCode: 'US',
-        zip: '12345',
-    };
-
-    fireEvent(
-        window,
-        new MessageEvent('message', {
-            data: event,
-            source: window.parent,
-            origin: expectedParentOrigin,
-        })
-    );
-
-    expect(messageBus?.onSetPaypalPaymentIntent).toHaveBeenCalled();
-    const firstArg = (messageBus?.onSetPaypalPaymentIntent as Mock).mock.calls[0][0];
-    expect(firstArg).toEqual(event);
-
-    const secondArg = (messageBus?.onSetPaypalPaymentIntent as Mock).mock.calls[0][1];
-    expect(secondArg).toBeInstanceOf(Function);
-
-    const response: MessageBusResponse<ChargebeeSubmitEventResponse> = {
-        status: 'success',
-        data: {
-            authorized: false,
-            approvalUrl: 'https://proton.me',
-        } as any, // todo: fix types
-    };
-
-    secondArg(response);
-    expect(window.parent.postMessage).toHaveBeenCalledWith(
-        JSON.stringify({
-            type: 'set-paypal-payment-intent-response',
-            correlationId: event.correlationId,
-            status: 'success',
-            data: {
-                authorized: false,
-                approvalUrl: 'https://proton.me',
-            },
-        }),
-        expectedParentOrigin
-    );
-});
-
 it('should listen to get height event', () => {
     const event: GetHeightEvent = {
         type: 'get-height',
@@ -450,28 +397,6 @@ it('should listen to verify saved card event', () => {
                 authorized: false,
                 approvalUrl: 'https://proton.me',
             },
-        }),
-        expectedParentOrigin
-    );
-});
-
-it('should send paypal authorized message', () => {
-    const data: PaypalAuthorizedPayload = {
-        paymentIntent: {
-            type: 'payment_intent',
-        } as any,
-    };
-
-    messageBus?.sendPaypalAuthorizedMessage(data);
-    const expectedMessage = {
-        status: 'success',
-        data,
-    };
-
-    expect(window.parent.postMessage).toHaveBeenCalledWith(
-        JSON.stringify({
-            type: 'paypal-authorized',
-            ...expectedMessage,
         }),
         expectedParentOrigin
     );
@@ -809,5 +734,103 @@ it('should send ideal cancelled message on both the legacy and the generic apm e
         method: 'ideal',
         status: 'success',
         data: {},
+    });
+});
+
+describe('payment buttons', () => {
+    afterEach(() => {
+        getMessageBus().destroy();
+    });
+
+    function createBusWith(type: ChargebeeButtonType, handler: Mock) {
+        getMessageBus().destroy();
+        createMessageBus({}).onSetPaymentIntent(type, handler);
+    }
+
+    function sendFromParent(event: object) {
+        fireEvent(
+            window,
+            new MessageEvent('message', { data: event, source: window.parent, origin: expectedParentOrigin })
+        );
+    }
+
+    it.each(['paypal', 'apple-pay', 'google-pay', 'ideal'] as const)(
+        'should hand set-%s-payment-intent to its handler and post the response',
+        (type) => {
+            const handler = vi.fn();
+            createBusWith(type, handler);
+            const event = { type: `set-${type}-payment-intent`, correlationId: 'pi-1', paymentIntent: { id: 'pi_1' } };
+
+            sendFromParent(event);
+
+            expect(handler).toHaveBeenCalledTimes(1);
+            expect(handler).toHaveBeenCalledWith(event, expect.any(Function));
+
+            handler.mock.calls[0][1]({ status: 'failure', error: { code: 'declined' } });
+            expect(window.parent.postMessage).toHaveBeenCalledTimes(1);
+            expect(window.parent.postMessage).toHaveBeenCalledWith(
+                JSON.stringify({
+                    type: `set-${type}-payment-intent-response`,
+                    correlationId: 'pi-1',
+                    status: 'failure',
+                    error: { code: 'declined' },
+                }),
+                expectedParentOrigin
+            );
+        }
+    );
+
+    it('should ignore the payment intent of a button it does not render', () => {
+        const handler = vi.fn();
+        createBusWith('paypal', handler);
+
+        sendFromParent({ type: 'set-apple-pay-payment-intent', correlationId: 'pi-1', paymentIntent: { id: 'pi_1' } });
+
+        expect(handler).not.toHaveBeenCalled();
+        expect(window.parent.postMessage).not.toHaveBeenCalled();
+    });
+
+    const buttonEventPayloads = {
+        authorized: { paymentIntent: { id: 'pi_1' } },
+        failed: { code: 'declined' },
+        clicked: undefined,
+        cancelled: undefined,
+    };
+
+    function send(type: Exclude<ChargebeeButtonType, 'ideal'>, kind: ChargebeeButtonEvent) {
+        const bus = getMessageBus();
+        switch (kind) {
+            case 'authorized':
+                return bus.sendButtonMessage(type, kind, buttonEventPayloads.authorized as any);
+            case 'failed':
+                return bus.sendButtonMessage(type, kind, buttonEventPayloads.failed);
+            default:
+                return bus.sendButtonMessage(type, kind);
+        }
+    }
+
+    const expectedButtonMessages = {
+        authorized: (type: string) => ({
+            type: `${type}-authorized`,
+            status: 'success',
+            data: buttonEventPayloads.authorized,
+        }),
+        failed: (type: string) => ({ type: `${type}-failed`, status: 'failure', error: buttonEventPayloads.failed }),
+        clicked: (type: string) => ({ type: `${type}-clicked`, status: 'success', data: {} }),
+        cancelled: (type: string) => ({ type: `${type}-cancelled`, status: 'success', data: {} }),
+    };
+
+    const buttonEvents = (['paypal', 'apple-pay', 'google-pay'] as const).flatMap((type) =>
+        (['authorized', 'failed', 'clicked', 'cancelled'] as const).map((kind) => [type, kind] as const)
+    );
+
+    it.each(buttonEvents)('should post the %s %s message', (type, kind) => {
+        send(type, kind);
+
+        expect(window.parent.postMessage).toHaveBeenCalledTimes(1);
+        expect(window.parent.postMessage).toHaveBeenCalledWith(
+            JSON.stringify(expectedButtonMessages[kind](type)),
+            expectedParentOrigin
+        );
     });
 });
