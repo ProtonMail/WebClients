@@ -1003,9 +1003,9 @@ patchedDependencies:
   '@lexical/list@0.54.0': 6658ce01d16a79d7c306ed075450ab40f5d586f9a228ead1e792a0fffb4c5e8b
   '@lexical/markdown@0.54.0': f86fad6dc74f88e4906ca1ed1af2687506d45aafb3fec691e8504b28c6dea34d
   '@lexical/rich-text@0.54.0': 001bb1cea34bbf49e45e43601d856492bdde9cc564d593d3d170376a753aa363
-  '@lexical/selection@0.54.0': beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883
+  '@lexical/selection@0.54.0': 466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64
   '@lexical/table@0.54.0': d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84
-  '@lexical/yjs@0.54.0': 52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89
+  '@lexical/yjs@0.54.0': 893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7
   '@mlc-ai/web-llm@0.2.32': f2db861fd9b2307065c0dd450cb8471d7a1aff76a29cd7e383fb2555e831b1eb
   '@pdf-lib/standard-fonts@1.0.0': d6f2355d44f27790cc3b1497d17218c245fcceb9d07c5c7f48b7419c6d4b41f6
   '@workadventure/noise-suppression@0.2.0': 4e30a175fcdabc00fed270597b2f8e92444619880cb8b899b929e28df439ff68
@@ -2510,7 +2510,7 @@ importers:
         version: 0.54.0(patch_hash=001bb1cea34bbf49e45e43601d856492bdde9cc564d593d3d170376a753aa363)(@typescript/typescript6@6.0.2)
       '@lexical/selection':
         specifier: catalog:docs
-        version: 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+        version: 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/table':
         specifier: catalog:docs
         version: 0.54.0(patch_hash=d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84)(@typescript/typescript6@6.0.2)
@@ -2522,10 +2522,10 @@ importers:
         version: 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/yjs':
         specifier: catalog:docs
-        version: 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+        version: 0.54.0(patch_hash=893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton-docs/docs-editor':
-        specifier: 0.45.17
-        version: 0.45.17(3ab01cc9495b907d342d55dd64cd7ba0)
+        specifier: 0.48.0
+        version: 0.48.0(cbf44222343c7ed64014a7bdaadad9a2)
       '@proton-docs/sheets-editor':
         specifier: 0.14.26
         version: 0.14.26(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
@@ -7910,7 +7910,7 @@ importers:
         version: 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@lexical/yjs':
         specifier: catalog:docs
-        version: 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+        version: 0.54.0(patch_hash=893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
@@ -18710,8 +18710,8 @@ packages:
   '@protobufjs/utf8@1.1.1':
     resolution: {integrity: sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==}
 
-  '@proton-docs/docs-editor@0.45.17':
-    resolution: {integrity: sha256-+jHHYXTRVZn6ocvurKRCFA5xUVpYWJLqNYWA7NLQ9i4=}
+  '@proton-docs/docs-editor@0.48.0':
+    resolution: {integrity: sha256-30LBQORw75Kcg2KV1YX5zla8HeGZKEkYouZZFty4y0A=}
     peerDependencies:
       '@lexical/clipboard': 0.54.0
       '@lexical/code': 0.54.0
@@ -33947,7 +33947,7 @@ snapshots:
       '@lexical/html': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/list': 0.54.0(patch_hash=6658ce01d16a79d7c306ed075450ab40f5d586f9a228ead1e792a0fffb4c5e8b)(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
       '@types/trusted-types': 2.0.7
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
@@ -34078,7 +34078,7 @@ snapshots:
     dependencies:
       '@lexical/extension': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
     optionalDependencies:
@@ -34152,7 +34152,7 @@ snapshots:
       '@lexical/link': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/list': 0.54.0(patch_hash=6658ce01d16a79d7c306ed075450ab40f5d586f9a228ead1e792a0fffb4c5e8b)(@typescript/typescript6@6.0.2)
       '@lexical/rich-text': 0.54.0(patch_hash=001bb1cea34bbf49e45e43601d856492bdde9cc564d593d3d170376a753aa363)(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/text': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
@@ -34185,7 +34185,7 @@ snapshots:
       '@lexical/clipboard': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/dragon': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/extension': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
     optionalDependencies:
@@ -34235,7 +34235,7 @@ snapshots:
       '@lexical/table': 0.54.0(patch_hash=d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84)(@typescript/typescript6@6.0.2)
       '@lexical/text': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/yjs': 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+      '@lexical/yjs': 0.54.0(patch_hash=893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -34257,7 +34257,7 @@ snapshots:
       '@lexical/dragon': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/extension': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/html': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
     optionalDependencies:
@@ -34267,7 +34267,7 @@ snapshots:
     dependencies:
       lexical: 0.31.2
 
-  '@lexical/selection@0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)':
+  '@lexical/selection@0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)':
     dependencies:
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
@@ -34312,7 +34312,7 @@ snapshots:
   '@lexical/utils@0.54.0(@typescript/typescript6@6.0.2)':
     dependencies:
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
@@ -34324,10 +34324,10 @@ snapshots:
       lexical: 0.31.2
       yjs: 13.6.27
 
-  '@lexical/yjs@0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
+  '@lexical/yjs@0.54.0(patch_hash=893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
     dependencies:
       '@lexical/internal': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       lexical: 0.54.0(patch_hash=458bdcf2828428a83145140bc73f5190eb2abde5d2423e60f05f2cbdaf48f6ae)(@typescript/typescript6@6.0.2)
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
@@ -36296,7 +36296,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.1': {}
 
-  '@proton-docs/docs-editor@0.45.17(3ab01cc9495b907d342d55dd64cd7ba0)':
+  '@proton-docs/docs-editor@0.48.0(cbf44222343c7ed64014a7bdaadad9a2)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@emoji-mart/data': 1.2.1
@@ -36315,11 +36315,11 @@ snapshots:
       '@lexical/overflow': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/react': 0.54.0(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yjs@13.6.27)
       '@lexical/rich-text': 0.54.0(patch_hash=001bb1cea34bbf49e45e43601d856492bdde9cc564d593d3d170376a753aa363)(@typescript/typescript6@6.0.2)
-      '@lexical/selection': 0.54.0(patch_hash=beb9382d9d2e6ae3975ea4b1aa0b19cdaf77da14e292b9526c96bfb3d4596883)(@typescript/typescript6@6.0.2)
+      '@lexical/selection': 0.54.0(patch_hash=466d8af3b49ab38d5373c27ff9736b6b4d2060d2ac739940ba7a90589cb6ee64)(@typescript/typescript6@6.0.2)
       '@lexical/table': 0.54.0(patch_hash=d175090bb01605f97fc01b63c120cac5f44392d8fd38a8f3cd80493d1f7e0a84)(@typescript/typescript6@6.0.2)
       '@lexical/text': 0.54.0(@typescript/typescript6@6.0.2)
       '@lexical/utils': 0.54.0(@typescript/typescript6@6.0.2)
-      '@lexical/yjs': 0.54.0(patch_hash=52c1501d520698b0ec50a69fe74fc42cee84ec89992603c10bdac587b1e3bd89)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+      '@lexical/yjs': 0.54.0(patch_hash=893c9a46cf17d1c0167da2cacda5c173f1b54a77df5ecc53a479279747db19c7)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@protontech/crypto': 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
       clsx: 2.1.1
       docx: 8.5.0
