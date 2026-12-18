@@ -407,6 +407,12 @@ export class ShareModal extends BaseModal {
         await this.shareWithAnyoneCopyUrlButton.click();
     }
 
+    async verifyLinkCopied() {
+        await this.driver.expect.text(this.shareWithAnyoneCopyUrlButton, /Link copied/, {
+            message: 'Button should show "Link copied" text',
+        });
+    }
+
     async verifySubmitButton({ enabled }: { enabled: boolean }) {
         await this.driver.expect.enabled(this.shareButton, enabled, {
             message: `Share button should be ${enabled ? 'enabled' : 'disabled'}`,

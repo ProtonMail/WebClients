@@ -159,6 +159,21 @@ export class SharedUrlLinkPage extends BasePage {
         });
     }
 
+    async verifyFileNotLoaded(fileName: string) {
+        await this.driver.expect.hidden(this.getFileName(fileName), {
+            message: `File "${fileName}" should not be visible`,
+        });
+    }
+
+    async verifyPasswordRequested() {
+        await this.driver.expect.visible(
+            this.driver.root.getByRole('heading', { name: 'This link is password protected' }),
+            {
+                message: 'Password protected heading should be visible',
+            }
+        );
+    }
+
     async verifyFolderIsLoaded(folderName: string) {
         await this.driver.expect.visible(this.fileBrowser.breadcrumbs.filter({ hasText: folderName }), {
             message: 'Should be inside folder',

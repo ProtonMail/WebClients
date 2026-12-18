@@ -29,7 +29,7 @@ function SharingModalHost({ drive, nodeUid }: { drive: FakeDriveClient; nodeUid:
 }
 
 /** Opens the sharing modal of `nodeUid`. */
-const openSharingModal = async (driver: PageDriver, drive: FakeDriveClient, nodeUid: string) => {
+export const openSharingModal = async (driver: PageDriver, drive: FakeDriveClient, nodeUid: string) => {
     renderWithDrive(<SharingModalHost drive={drive} nodeUid={nodeUid} />, { drive });
     await driver.root.getByText('Open').click();
 };

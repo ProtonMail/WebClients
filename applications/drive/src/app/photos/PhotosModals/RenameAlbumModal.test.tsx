@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import type { ModalStateReturnObj } from '@proton/components/components/modalTwo/useModalState';
+import { createHappyDomPageDriver } from '@proton/drive/modules/testing/happyDomPageDriver';
+import { RenameAlbumModal as RenameAlbumModalPage } from '@proton/drive/modules/testing/pageObjects';
 import { validateNodeName } from '@proton/drive/modules/validation';
 import { MAX_NAME_LENGTH } from '@proton/shared/lib/drive/constants';
 
@@ -30,6 +32,9 @@ const submit = () => {
     // The modal's dialog is marked aria-hidden in JSDOM, so `hidden: true` is needed to query its buttons.
     fireEvent.click(screen.getByRole('button', { name: 'Rename', hidden: true }));
 };
+
+const driver = createHappyDomPageDriver();
+const renameAlbumModal = new RenameAlbumModalPage(driver);
 
 describe('RenameAlbumModal', () => {
     it('has a length warning to check against', () => {
@@ -87,5 +92,27 @@ describe('RenameAlbumModal', () => {
 
         expect(screen.getByLabelText('Album name')).toHaveValue('Holidays');
         expect(screen.queryByText(validateNodeName('') as string)).not.toBeInTheDocument();
+    });
+
+    // Same check as e2e rename-album.test.ts "character limit should show error".
+    it('shows the error with a name longer than 255 characters', async () => {
+        const { renameAlbum } = renderModal('Holidays');
+        await renameAlbumModal.waitForOpened();
+
+        await renameAlbumModal.inputName('h'.repeat(MAX_NAME_LENGTH + 1));
+        await renameAlbumModal.submit();
+
+        await renameAlbumModal.verifyErrorNameLength();
+        expect(renameAlbum).not.toHaveBeenCalled();
+    });
+
+    // Same check as e2e rename-album.test.ts "empty name should have disabled submit".
+    it('disables the submit with an empty name', async () => {
+        renderModal('Holidays');
+        await renameAlbumModal.waitForOpened();
+
+        await renameAlbumModal.inputName('');
+
+        await renameAlbumModal.verifySubmitButtonState({ enabled: false });
     });
 });
