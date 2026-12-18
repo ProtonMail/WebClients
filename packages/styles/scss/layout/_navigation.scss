@@ -96,7 +96,7 @@ $padding-inline-end-link: var(--space-2) !default;
 	}
 
 	.navigation-item {
-		max-inline-size: rem(236);
+		max-inline-size: rem(266);
 
 		@include im.media('<=small') {
 			max-inline-size: rem(258);
