@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Bordered from '@proton/components/components/container/Bordered';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { IcBank } from '@proton/icons/icons/IcBank';
 import { SepaAuthorizationText } from '@proton/payments-hooks/ui/components/SepaAuthorizationText';
 import type { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';

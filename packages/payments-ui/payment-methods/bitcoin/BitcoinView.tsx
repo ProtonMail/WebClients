@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
+import { Bordered } from '@proton/atoms/Bordered/Bordered';
 import { Button } from '@proton/atoms/Button/Button';
-import Bordered from '@proton/components/components/container/Bordered';
 import Price from '@proton/components/components/price/Price';
 import type { BitcoinHook } from '@proton/payments-hooks/react-extensions/useBitcoin';
 import { getMaxBitcoinAmount, getMinBitcoinAmount } from '@proton/payments/core/amount-limits';
