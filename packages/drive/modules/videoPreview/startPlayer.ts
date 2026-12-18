@@ -4,9 +4,9 @@ import type { Result } from '../../sdk';
 import { preparePreviewRoot } from '../sandbox/sandboxed';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback } from './mountPlayback';
+import { openEmbeddedSubtitles } from './openSubtitles';
 import { classifyPlaybackError, type PlaybackErrorCode } from './playbackError';
 import { createFileReader } from './readFile';
-import { openMkvSubtitles } from './subtitles';
 
 export function createPlayerApi() {
     // Each iframe serves one file. Play, pause and seek all reuse the mounted player.
@@ -40,14 +40,7 @@ export function createPlayerApi() {
                     const videoNeedsData = () => video.readyState < video.HAVE_FUTURE_DATA;
                     const subtitleRead = (offset: number, length: number, scanSignal = signal) =>
                         read.subtitles(offset, length, scanSignal, videoNeedsData);
-                    const prefix = await subtitleRead(0, 4);
-                    if (
-                        prefix.length !== 4 ||
-                        new DataView(prefix.buffer, prefix.byteOffset, 4).getUint32(0) !== 0x1a45dfa3
-                    ) {
-                        return;
-                    }
-                    return openMkvSubtitles(subtitleRead, size);
+                    return openEmbeddedSubtitles(subtitleRead, size);
                 },
                 (subtitleFailure) => port.postMessage({ subtitleFailure })
             );
