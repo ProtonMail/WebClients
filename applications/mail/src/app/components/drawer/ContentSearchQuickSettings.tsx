@@ -13,7 +13,7 @@ import EncryptedSearchToggle from '../header/search/AdvancedSearchFields/Encrypt
 import { isEncryptedSearchStatusShown } from '../header/search/AdvancedSearchFields/encryptedSearchStatusHelpers';
 
 const ContentSearchQuickSettings = () => {
-    const { esIndexingProgressState, esStatus } = useEncryptedSearchContext();
+    const { esIndexingProgressState, esStatus, isContentSearchV2Active } = useEncryptedSearchContext();
     const isNgc = useIsNgc();
     // Without the search dialog, the search dropdown still has this setting
     const isSearchDialogEnabled = useFlag('MailWebSearchDialog');
@@ -40,7 +40,11 @@ const ContentSearchQuickSettings = () => {
             />
             {isEncryptedSearchStatusShown(esStatus) && (
                 <div>
-                    <EncryptedSearchStatus esIndexingProgressState={esIndexingProgressState} />
+                    <EncryptedSearchStatus
+                        esIndexingProgressState={esIndexingProgressState}
+                        // Content search v2 stops its download when turned off
+                        canPause={!isContentSearchV2Active}
+                    />
                 </div>
             )}
         </DrawerAppSection>

@@ -5,6 +5,7 @@ import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import { useIndexedDBSupport } from '@proton/encrypted-search/useIndexedDBSupport';
+import clsx from '@proton/utils/clsx';
 
 import { useEncryptedSearchContext } from '../../../../containers/EncryptedSearchProvider';
 import EnableEncryptedSearchModal from './EnableEncryptedSearchModal';
@@ -19,8 +20,14 @@ interface Props {
  * confirmation and starts the download; once downloaded, it only switches the local index on or off.
  */
 const EncryptedSearchToggle = ({ id }: Props) => {
-    const { esStatus, toggleEncryptedSearch } = useEncryptedSearchContext();
-    const { isEnablingContentSearch, esEnabled, isEnablingEncryptedSearch, contentIndexingDone } = esStatus;
+    const { esStatus, toggleEncryptedSearch, isContentSearchV2Active } = useEncryptedSearchContext();
+    const {
+        isEnablingContentSearch,
+        esEnabled,
+        isEnablingEncryptedSearch,
+        contentIndexingDone,
+        isContentIndexingPaused,
+    } = esStatus;
 
     const [enableESModalProps, setEnableESModalOpen, renderEnableESModal] = useModalState();
 
@@ -28,6 +35,16 @@ const EncryptedSearchToggle = ({ id }: Props) => {
     const { isSupported: isIndexedDBSupported, error } = useIndexedDBSupport();
 
     const isActivated = isEncryptedSearchToggleShown(esStatus);
+    // While the first download runs, content search is on. Content search v2 can be turned off meanwhile, which stops
+    // the download and keeps what it got: turning it on again resumes. A download paused before shows as off.
+    const isOn = isContentSearchV2Active
+        ? isEnablingContentSearch || (contentIndexingDone && esEnabled)
+        : isEnablingContentSearch || isContentIndexingPaused || (contentIndexingDone && esEnabled);
+    // Lighter, like a disabled toggle, while the download runs, though it can be turned off
+    const isDownloading = isContentSearchV2Active && isEnablingContentSearch;
+    const isLocked = isContentSearchV2Active
+        ? contentIndexingDone && esStatus.isRefreshing
+        : isEncryptedSearchProgressShown(esStatus);
 
     const getTooltip = () => {
         if (isEnablingEncryptedSearch) {
@@ -52,22 +69,14 @@ const EncryptedSearchToggle = ({ id }: Props) => {
         <>
             {error && <Info className="color-danger mr-2" title={error} />}
             <Tooltip title={getTooltip()}>
-                <span>
+                <span className={clsx(isDownloading && 'opacity-50')}>
                     <Toggle
                         id={id}
                         className="ml-auto shrink-0"
-                        checked={
-                            isActivated
-                                ? contentIndexingDone && esEnabled && !isEnablingContentSearch
-                                : isEnablingEncryptedSearch
-                        }
+                        checked={isActivated ? isOn : isEnablingEncryptedSearch}
                         loading={isEnablingEncryptedSearch}
                         onChange={handleChange}
-                        disabled={
-                            isActivated
-                                ? isEncryptedSearchProgressShown(esStatus)
-                                : isEnablingEncryptedSearch || !isIndexedDBSupported
-                        }
+                        disabled={isActivated ? isLocked : isEnablingEncryptedSearch || !isIndexedDBSupported}
                     />
                 </span>
             </Tooltip>

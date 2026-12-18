@@ -25,8 +25,12 @@ vi.mock('../../containers/EncryptedSearchProvider', () => {
 const toggleEncryptedSearch = vi.fn();
 const pauseContentIndexing = vi.fn();
 
-const mockContext = (esStatus: Partial<EncryptedSearchFunctionsMail['esStatus']>) => {
+const mockContext = (
+    esStatus: Partial<EncryptedSearchFunctionsMail['esStatus']>,
+    { isContentSearchV2Active = true }: { isContentSearchV2Active?: boolean } = {}
+) => {
     vi.mocked(useEncryptedSearchContext).mockReturnValue({
+        isContentSearchV2Active,
         esStatus: {
             esEnabled: false,
             isEnablingContentSearch: false,
@@ -85,12 +89,37 @@ describe('ContentSearchQuickSettings', () => {
         expect(getToggle()).toBeDisabled();
     });
 
-    it('shows the download progress and lets the user pause it', () => {
-        mockContext({ isEnablingContentSearch: true, esEnabled: true });
+    it('shows content search as on during the download, which turning it off stops', () => {
+        mockContext({ isEnablingContentSearch: true });
         render(<ContentSearchQuickSettings />);
 
-        expect(getToggle()).toBeDisabled();
+        expect(getToggle()).toBeChecked();
+        expect(getToggle()).toBeEnabled();
         expect(screen.getByText(/10 out of 100/)).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Pause' })).not.toBeInTheDocument();
+
+        fireEvent.click(getToggle());
+        expect(toggleEncryptedSearch).toHaveBeenCalled();
+    });
+
+    it('shows a download paused before as off, which turning on resumes', () => {
+        mockContext({ isContentIndexingPaused: true });
+        render(<ContentSearchQuickSettings />);
+
+        expect(getToggle()).not.toBeChecked();
+        expect(getToggle()).toBeEnabled();
+        expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+
+        fireEvent.click(getToggle());
+        expect(toggleEncryptedSearch).toHaveBeenCalled();
+    });
+
+    it('keeps pause with content search v1, which only stops its download that way', () => {
+        mockContext({ isEnablingContentSearch: true, esEnabled: true }, { isContentSearchV2Active: false });
+        render(<ContentSearchQuickSettings />);
+
+        expect(getToggle()).toBeChecked();
+        expect(getToggle()).toBeDisabled();
 
         fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
         expect(pauseContentIndexing).toHaveBeenCalled();
