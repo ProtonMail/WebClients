@@ -58,11 +58,9 @@ describe('getSearchUrl', () => {
     });
 
     it('makes a search of Unread alone', () => {
-        const query = { folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'unread' as const }] };
-        const url = getSearchUrl(query);
-
-        expect(url).toBe('/inbox#unread=1');
-        expect(getSearchQueryFromUrl(toLocation(url))).toEqual(query);
+        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'unread' }] })).toBe(
+            '/inbox#unread=1'
+        );
     });
 });
 
@@ -72,6 +70,19 @@ describe('getSearchUrl with Starred', () => {
 
         expect(url).toBe('/inbox#starred=1');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ starred: 1 });
+    });
+});
+
+describe('getSearchUrl with a label', () => {
+    it('carries the label ID as a search criterion', () => {
+        const url = getSearchUrl({
+            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+            keyword: '',
+            filters: [{ kind: 'label', label: { id: 'label-id', name: 'Work' } }],
+        });
+
+        expect(url).toBe('/all-mail#label=label-id');
+        expect(extractSearchParameters(toLocation(url))).toMatchObject({ label: 'label-id' });
     });
 });
 
@@ -91,7 +102,25 @@ describe('isEmptySearchQuery', () => {
     });
 });
 
+const LABELS = [{ id: 'label-id', name: 'Work' }];
+
+const readQuery = (url: string) => {
+    return getSearchQueryFromUrl(toLocation(url), {
+        getLabels: () => {
+            return LABELS;
+        },
+    });
+};
+
 describe('getSearchQueryFromUrl', () => {
+    it('reads back a search of Unread alone', () => {
+        expect(readQuery('/inbox#unread=1')).toEqual({
+            folderID: MAILBOX_LABEL_IDS.INBOX,
+            keyword: '',
+            filters: [{ kind: 'unread' }],
+        });
+    });
+
     it('reads back the query of a search URL', () => {
         const query = {
             folderID: MAILBOX_LABEL_IDS.SENT,
@@ -99,11 +128,11 @@ describe('getSearchQueryFromUrl', () => {
             filters: [{ kind: 'hasAttachments' as const }],
         };
 
-        expect(getSearchQueryFromUrl(toLocation(getSearchUrl(query)))).toEqual(query);
+        expect(readQuery(getSearchUrl(query))).toEqual(query);
     });
 
     it('reads a custom folder by its ID', () => {
-        expect(getSearchQueryFromUrl(toLocation('/folder-id#keyword=invoice'))).toEqual({
+        expect(readQuery('/folder-id#keyword=invoice')).toEqual({
             folderID: 'folder-id',
             keyword: 'invoice',
             filters: [],
@@ -111,17 +140,22 @@ describe('getSearchQueryFromUrl', () => {
     });
 
     it('reads Unread back from the list filter of a search', () => {
-        expect(getSearchQueryFromUrl(toLocation('/inbox#keyword=invoice&filter=unread'))?.filters).toEqual([
-            { kind: 'unread' },
-        ]);
+        expect(readQuery('/inbox#keyword=invoice&filter=unread')?.filters).toEqual([{ kind: 'unread' }]);
     });
 
     it('reads Starred back', () => {
-        expect(getSearchQueryFromUrl(toLocation('/inbox#starred=1'))?.filters).toEqual([{ kind: 'starred' }]);
+        expect(readQuery('/inbox#starred=1')?.filters).toEqual([{ kind: 'starred' }]);
+    });
+
+    it('reads the label back by its ID, leaving out a label that no longer exists', () => {
+        expect(readQuery('/inbox#label=label-id')?.filters).toEqual([
+            { kind: 'label', label: { id: 'label-id', name: 'Work' } },
+        ]);
+        expect(readQuery('/inbox#label=deleted')?.filters).toEqual([]);
     });
 
     it('is undefined when the page is not a search', () => {
-        expect(getSearchQueryFromUrl(toLocation('/inbox'))).toBeUndefined();
-        expect(getSearchQueryFromUrl(toLocation('/inbox#filter=unread&page=2'))).toBeUndefined();
+        expect(readQuery('/inbox')).toBeUndefined();
+        expect(readQuery('/inbox#filter=unread&page=2')).toBeUndefined();
     });
 });

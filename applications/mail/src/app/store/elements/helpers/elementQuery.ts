@@ -28,9 +28,13 @@ const getQueryElementsParameters = ({
     // Use [INBOX, CATEGORY_ID] when we're viewing a category to only show elements in both INBOX and CATEGORY_ID
     effectiveLabelID = appendCategoryIDsInInbox(effectiveLabelID, categoryIDs);
 
-    // The server requires every label of the list, and any one of its folders: starred, in the searched folder
-    if (search.starred === 1) {
-        effectiveLabelID = [...[effectiveLabelID].flat(), MAILBOX_LABEL_IDS.STARRED];
+    // The server requires every label of the list, and any one of its folders: starred or labelled, in the folder
+    const requiredLabelIDs = [
+        ...(search.starred === 1 ? [MAILBOX_LABEL_IDS.STARRED] : []),
+        ...(search.label ? [search.label] : []),
+    ];
+    if (requiredLabelIDs.length) {
+        effectiveLabelID = [...[effectiveLabelID].flat(), ...requiredLabelIDs];
     }
 
     // Only send NewsletterSubscriptionID when we're actually in the newsletter subscriptions view

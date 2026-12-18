@@ -56,6 +56,20 @@ const expectedQuery = (params?: Partial<MailboxItemsQueryParams>) => ({
 
 describe('elementQuery.ts', () => {
     describe('queryElementsInBatch', () => {
+        it('asks for starred messages with the label in the searched folder', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: { ...baseElementsStateParams, labelID: '0', search: { starred: 1, label: 'L9' } },
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ LabelID: ['0', '10', 'L9'] }));
+        });
+
         it('asks for starred messages in the searched folder', async () => {
             const mockedApi = vi.fn();
             mockElementsApiCall(mockedApi, { count: 1 });

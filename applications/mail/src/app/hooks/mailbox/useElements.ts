@@ -26,6 +26,7 @@ import noop from '@proton/utils/noop';
 
 import { useCategoriesView } from '../../components/categoryView/useCategoriesView';
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
+import { withoutUnknownLabel } from '../../helpers/elementSearch';
 import { isSearch } from '../../helpers/elements';
 import { getCustomViewFromRoute, isValidCustomViewLabel } from '../../helpers/labels';
 import { isConversationMode } from '../../helpers/mailSettings';
@@ -219,6 +220,12 @@ export const useElements: UseElements = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-C6E240
     }, [labels.length, folders.length]);
 
+    // A search's `label` criterion is a label, never a folder, like the search box reads it
+    const searchLabelIDs = useMemo(() => {
+        return labels.map(({ ID }: Label) => ID);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- same as labelIDs
+    }, [labels.length]);
+
     useEffect(() => {
         // The router redirects users to the inbox when they visit the root path
         // We ignore it to avoid resetting elements state unnecessarily
@@ -230,7 +237,7 @@ export const useElements: UseElements = ({
         const labelID = getLabelIDFromRawID(labelIDs, rawLabelID);
         const sort = sortFromUrl(location, labelID);
         const filter = filterFromUrl(location);
-        const search = extractSearchParameters(location);
+        const search = withoutUnknownLabel(extractSearchParameters(location), searchLabelIDs);
         const isSearching = isSearch(search);
         const conversationMode = isConversationMode(labelID, mailSettings, location);
 
@@ -328,6 +335,7 @@ export const useElements: UseElements = ({
         location.hash,
         mailSettings.ViewMode,
         labelIDs,
+        searchLabelIDs,
         esEnabled,
         dbExists,
         onPage,

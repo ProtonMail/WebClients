@@ -18,6 +18,13 @@ describe('withSearchFilter', () => {
 });
 
 describe('pill text', () => {
+    it('shows a label with its prefix', () => {
+        const filter: SearchFilter = { kind: 'label', label: { id: 'l', name: 'Board meetings' } };
+
+        expect(getSearchFilterText(filter)).toEqual({ prefix: 'Label:', value: 'Board meetings' });
+        expect(getSearchFilterLabel(filter)).toBe('Label: Board meetings');
+    });
+
     it('shows Has attachment without a prefix', () => {
         expect(getSearchFilterText({ kind: 'hasAttachments' })).toEqual({ value: 'Has attachment' });
         expect(getSearchFilterLabel({ kind: 'hasAttachments' })).toBe('Has attachment');

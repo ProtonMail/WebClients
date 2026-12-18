@@ -206,10 +206,11 @@ const AdvancedSearch = ({
             end: end ? String(getUnixTime(add(end, { days: 1 }))) : UNDEFINED,
             wildcard: wildcard ? String(wildcard) : UNDEFINED,
             filter,
-            // Set by the search dialog; this form carries attachments in `filter` and has no Unread or Starred, so it drops them
+            // Set by the search dialog; this form carries attachments in `filter` and has no Unread, Starred or Label, so it drops them
             attachments: UNDEFINED,
             unread: UNDEFINED,
             starred: UNDEFINED,
+            label: UNDEFINED,
             sort: UNDEFINED, // Make sure to reset sort parameter when performing an advanced search
             page: UNDEFINED, // Reset page parameter when performing an advanced search so that search results are shown from the first page
         });

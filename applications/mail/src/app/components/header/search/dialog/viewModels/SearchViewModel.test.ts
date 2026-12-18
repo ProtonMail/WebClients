@@ -3,11 +3,16 @@ import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import type { MenuViewModel } from './MenuViewModel';
 import { SearchViewModel } from './SearchViewModel';
-import type { SearchFolder } from './searchDialogSources';
+import type { SearchFolder, SearchLabel } from './searchDialogSources';
 import { createFolderSource, customFolder } from './testSources';
 import type { CurrentSearch } from './useCurrentSearch';
 
 const ALL_MAIL = { id: MAILBOX_LABEL_IDS.ALL_MAIL, name: 'All mail', isCustom: false, depth: 0 };
+
+const LABELS = [
+    { id: 'l-work', name: 'Work' },
+    { id: 'l-invoices', name: 'Invoices' },
+];
 
 const SEARCH: CurrentSearch = { query: { folderID: ALL_MAIL.id, keyword: 'invoice', filters: [] }, folder: ALL_MAIL };
 
@@ -15,9 +20,10 @@ interface Options {
     search?: CurrentSearch;
     loading?: boolean;
     customFolders?: SearchFolder[];
+    labels?: SearchLabel[];
 }
 
-const createSearch = ({ search, loading = false, customFolders = [] }: Options = {}) => {
+const createSearch = ({ search, loading = false, customFolders = [], labels = LABELS }: Options = {}) => {
     const navigation = { showResults: vi.fn() };
     const announcer = { announce: vi.fn() };
     const prepareSearch = vi.fn();
@@ -27,6 +33,11 @@ const createSearch = ({ search, loading = false, customFolders = [] }: Options =
         search,
         loading,
         folderSource: createFolderSource(customFolders),
+        labelSource: {
+            getLabels: () => {
+                return labels;
+            },
+        },
         navigation,
         announcer,
         prepareSearch,
@@ -83,6 +94,14 @@ const getOpenMenus = (viewModel: SearchViewModel) => {
     });
 };
 
+/** The menus of + set in place of its list of filters: never more than one. */
+const getFilterMenus = (viewModel: SearchViewModel) => {
+    const { labelMenu } = getAddFilter(viewModel).getSnapshot();
+    return [labelMenu].filter((menu) => {
+        return !!menu;
+    });
+};
+
 const getOpenMenuNames = (viewModel: SearchViewModel) => {
     return getOpenMenus(viewModel).map(([name]) => {
         return name;
@@ -111,6 +130,16 @@ const pickItem = (viewModel: SearchViewModel, menu: PublicOf<MenuViewModel>, id:
     });
     menu.highlight(index);
     viewModel.confirm();
+};
+
+const openLabelMenu = (viewModel: SearchViewModel) => {
+    const { addFilter, menu } = openAddFilter(viewModel);
+    pickItem(viewModel, menu, 'label');
+    const labelMenu = addFilter.getSnapshot().labelMenu;
+    if (!labelMenu) {
+        throw new Error('label menu did not open');
+    }
+    return { addFilter, labelMenu };
 };
 
 const itemLabels = (menu: PublicOf<MenuViewModel>) => {
@@ -412,16 +441,30 @@ describe('SearchViewModel', () => {
             openAddFilter(viewModel);
             openFolderMenu(viewModel);
             expect(getOpenMenuNames(viewModel)).toEqual(['folder']);
-            expect(addFilter.getSnapshot().menu).toBeUndefined();
+            expect(addFilter.getSnapshot()).toMatchObject({ menu: undefined, labelMenu: undefined });
         });
 
-        it('lists the filters it adds in one click, the first one highlighted', () => {
+        it('lists the filters, with Label opening a menu of its own, the first one highlighted', () => {
             const { viewModel } = openSearch();
 
             const { menu } = openAddFilter(viewModel);
 
-            expect(itemLabels(menu)).toEqual(['Has attachments', 'Unread', 'Starred']);
+            expect(itemLabels(menu)).toEqual(['Has attachments', 'Label', 'Unread', 'Starred']);
+            expect(
+                menu.getSnapshot().items.map(({ opensMenu }) => {
+                    return opensMenu;
+                })
+            ).toEqual([false, true, false, false]);
             expect(menu.getSnapshot().highlightedIndex).toBe(0);
+        });
+
+        it('leaves Label out when there are no labels', () => {
+            const { viewModel } = openSearch({ labels: [] });
+
+            const { menu } = openAddFilter(viewModel);
+
+            expect(itemLabels(menu)).not.toContain('Label');
+            expect(itemLabels(menu)).toContain('Has attachments');
         });
 
         it('adds the picked filter as a pill and closes', () => {
@@ -449,6 +492,69 @@ describe('SearchViewModel', () => {
             addHasAttachments(viewModel);
 
             expect(getFilters(viewModel)).toEqual([{ kind: 'hasAttachments' }]);
+        });
+    });
+
+    describe('Label menu', () => {
+        it('opens in place of the filters, the first label highlighted', () => {
+            const { viewModel } = openSearch();
+
+            const { labelMenu } = openLabelMenu(viewModel);
+
+            expect(getFilterMenus(viewModel)).toEqual([labelMenu]);
+            expect(itemLabels(labelMenu)).toEqual(['Work', 'Invoices']);
+            expect(labelMenu.getSnapshot().highlightedIndex).toBe(0);
+        });
+
+        it('moves its own highlight with the arrow keys', () => {
+            const { viewModel } = openSearch();
+            const { labelMenu } = openLabelMenu(viewModel);
+
+            viewModel.highlightNext();
+
+            expect(labelMenu.getSnapshot().highlightedIndex).toBe(1);
+        });
+
+        it('goes back to the filters with ←, and the focus goes back to the field', () => {
+            const { viewModel } = openSearch();
+            const { addFilter } = openLabelMenu(viewModel);
+            const before = viewModel.getSnapshot().fieldFocusRequest;
+
+            expect(viewModel.goBack()).toBe(true);
+
+            expect(getFilterMenus(viewModel)).toEqual([]);
+            expect(addFilter.getSnapshot().menu).toBeDefined();
+            expect(viewModel.getSnapshot().fieldFocusRequest).not.toBe(before);
+            expect(viewModel.goBack()).toBe(false);
+        });
+
+        it('adds a Label pill, and replaces it in place when another label is picked', () => {
+            const { viewModel } = openSearch();
+            addHasAttachments(viewModel);
+            openLabelMenu(viewModel);
+            viewModel.confirm();
+            pickItem(viewModel, openAddFilter(viewModel).menu, 'unread');
+
+            openLabelMenu(viewModel);
+            viewModel.highlightNext();
+            viewModel.confirm();
+
+            expect(getFilters(viewModel)).toEqual([
+                { kind: 'hasAttachments' },
+                { kind: 'label', label: { id: 'l-invoices', name: 'Invoices' } },
+                { kind: 'unread' },
+            ]);
+            expect(getOpenMenus(viewModel)).toEqual([]);
+        });
+
+        it('starts from the filters again when + reopens', () => {
+            const { viewModel } = openSearch();
+            const { addFilter } = openLabelMenu(viewModel);
+            viewModel.cancel();
+
+            addFilter.toggleMenu();
+
+            expect(getFilterMenus(viewModel)).toEqual([]);
         });
     });
 
