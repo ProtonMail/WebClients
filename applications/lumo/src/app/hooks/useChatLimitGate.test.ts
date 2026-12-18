@@ -1,15 +1,24 @@
-import { renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 
-import { setRemainingLimits } from '../services/usageLimitsStore';
+import { fetchUsageLimits } from '@proton/lumo-api-client/core/network';
+
+import { getExhaustedLimitNotice, setRemainingLimits } from '../services/usageLimitsStore';
 import { LUMO_USER_TYPE } from '../types';
 import { useChatLimitGate } from './useChatLimitGate';
+import { usePrefetchUsageLimits } from './usePrefetchUsageLimits';
+
+const api = vi.fn();
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }));
+vi.mock('@proton/lumo-api-client/core/network', () => ({ fetchUsageLimits: vi.fn() }));
 
 const dispatch = vi.fn();
 let plan = { hasLumoPlus: true, lumoUserType: LUMO_USER_TYPE.PAID };
 let modelTier = 'lumo-max';
 let hasTierErrors = false;
 
-vi.mock('../providers/LumoPlanProvider', () => ({ useLumoPlan: () => plan }));
+vi.mock('../providers/LumoPlanProvider', () => ({
+    useLumoPlan: () => ({ ...plan, lumoTier: 'plus', isLumoPlanLoading: false }),
+}));
 vi.mock('../providers/ModelTierProvider', () => ({ useOptionalModelTier: () => ({ modelTier }) }));
 vi.mock('../redux/hooks', () => ({ useLumoDispatch: () => dispatch }));
 vi.mock('./useMaxModelAvailability', () => ({ useMaxModelAvailability: () => ({ isMaxAvailableByFlag: true }) }));
@@ -30,6 +39,25 @@ describe('useChatLimitGate', () => {
         plan = { hasLumoPlus: true, lumoUserType: LUMO_USER_TYPE.PAID };
         modelTier = 'lumo-max';
         hasTierErrors = false;
+    });
+
+    it('unblocks the same composer and clears its warning when focus returns after a refill', async () => {
+        vi.mocked(fetchUsageLimits).mockResolvedValueOnce({ lite: 0, max: 0 }).mockResolvedValue({ lite: 5, max: 5 });
+        setRemainingLimits({ lite: 1, max: 1 });
+        const { result } = renderHook(() => {
+            usePrefetchUsageLimits();
+            return useChatLimitGate();
+        });
+        await waitFor(() => expect(result.current.isBlocked).toBe(true));
+        act(() => result.current.ensureTierError());
+        expect(getExhaustedLimitNotice()?.limitCategory).toBe('max');
+
+        await act(async () => {
+            window.dispatchEvent(new Event('focus'));
+        });
+
+        expect(result.current.isBlocked).toBe(false);
+        expect(getExhaustedLimitNotice()).toBeNull();
     });
 
     it('blocks a paid user whose selected model has no messages left', () => {

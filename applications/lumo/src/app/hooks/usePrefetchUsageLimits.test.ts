@@ -1,8 +1,13 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { fetchUsageLimits } from '@proton/lumo-api-client/core/network';
 
-import { getRemainingLimits, setRemainingLimits, useRemainingLimits } from '../services/usageLimitsStore';
+import {
+    getExhaustedLimitNotice,
+    getRemainingLimits,
+    setRemainingLimits,
+    useRemainingLimits,
+} from '../services/usageLimitsStore';
 import { reloadUsageLimits, usePrefetchUsageLimits } from './usePrefetchUsageLimits';
 
 const api = vi.fn();
@@ -23,6 +28,112 @@ describe('usePrefetchUsageLimits', () => {
         vi.mocked(fetchUsageLimits).mockReset();
         plan = { lumoTier: 'free', hasLumoPlus: false, isLumoPlanLoading: false };
         setRemainingLimits({});
+    });
+
+    describe('quota recovery', () => {
+        const advanceTime = (ms: number) =>
+            act(async () => {
+                await vi.advanceTimersByTimeAsync(ms);
+            });
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+        });
+
+        afterEach(() => {
+            vi.restoreAllMocks();
+            vi.useRealTimers();
+        });
+
+        it('retries a failed refresh while Max alone is exhausted and stops after recovery', async () => {
+            vi.mocked(fetchUsageLimits)
+                .mockResolvedValueOnce({ lite: 5, max: 1 })
+                .mockRejectedValueOnce(new Error('offline'))
+                .mockResolvedValue({ lite: 5, max: null });
+            renderPrefetch();
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(0);
+                setRemainingLimits({ lite: 5, max: 0 }, { appliedLimitCategory: 'max' });
+            });
+
+            await advanceTime(60_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(1);
+
+            await advanceTime(540_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(2);
+            expect(getRemainingLimits()?.max).toBe(0);
+            expect(getExhaustedLimitNotice()?.limitCategory).toBe('max');
+
+            await advanceTime(600_000);
+            expect(getRemainingLimits()?.max).toBeNull();
+            expect(getExhaustedLimitNotice()).toBeNull();
+            window.dispatchEvent(new Event('focus'));
+            await advanceTime(1_200_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(3);
+        });
+
+        it('pauses while hidden, refreshes Lite on return and cleans up on unmount', async () => {
+            const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+            vi.mocked(fetchUsageLimits)
+                .mockResolvedValueOnce({ lite: 0, max: 5 })
+                .mockResolvedValue({ lite: 3, max: 5 });
+            const { unmount } = renderPrefetch();
+            await advanceTime(0);
+
+            visibility.mockReturnValue('hidden');
+            document.dispatchEvent(new Event('visibilitychange'));
+            window.dispatchEvent(new Event('focus'));
+            await advanceTime(1_800_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(1);
+
+            visibility.mockReturnValue('visible');
+            await act(async () => {
+                document.dispatchEvent(new Event('visibilitychange'));
+            });
+            expect(getRemainingLimits()?.lite).toBe(3);
+            act(() => setRemainingLimits({ lite: 0, max: 5 }));
+
+            unmount();
+            window.dispatchEvent(new Event('focus'));
+            document.dispatchEvent(new Event('visibilitychange'));
+            await vi.advanceTimersByTimeAsync(1_200_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(2);
+        });
+
+        it('does not start a recovery request while a plan reload is pending', async () => {
+            const upgrade = Promise.withResolvers<{ lite: number; max: number }>();
+            vi.mocked(fetchUsageLimits).mockResolvedValueOnce({ lite: 0, max: 0 }).mockReturnValue(upgrade.promise);
+            const { rerender } = renderPrefetch();
+            await advanceTime(0);
+
+            plan = { lumoTier: 'plus', hasLumoPlus: true, isLumoPlanLoading: false };
+            rerender();
+            window.dispatchEvent(new Event('focus'));
+            await advanceTime(600_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(2);
+
+            await act(async () => {
+                upgrade.resolve({ lite: 10, max: 10 });
+            });
+            expect(getRemainingLimits()).toEqual({ lite: 10, max: 10 });
+        });
+
+        it('shares a pending refresh across events and ticks and respects newer chat usage', async () => {
+            const pending = Promise.withResolvers<{ lite: number; max: number }>();
+            vi.mocked(fetchUsageLimits).mockResolvedValueOnce({ lite: 0, max: 0 }).mockReturnValue(pending.promise);
+            renderPrefetch();
+            await advanceTime(0);
+            window.dispatchEvent(new Event('focus'));
+            document.dispatchEvent(new Event('visibilitychange'));
+            await advanceTime(1_200_000);
+            expect(fetchUsageLimits).toHaveBeenCalledTimes(2);
+
+            await act(async () => {
+                setRemainingLimits({ lite: 2, max: 1 });
+                pending.resolve({ lite: 0, max: 0 });
+            });
+            expect(getRemainingLimits()).toEqual({ lite: 2, max: 1 });
+        });
     });
 
     it('loads the limits once per plan, whatever the plan', async () => {
@@ -132,7 +243,7 @@ describe('usePrefetchUsageLimits', () => {
         );
         renderPrefetch();
 
-        setRemainingLimits({ lite: 5, max: 2, images: 20 });
+        act(() => setRemainingLimits({ lite: 5, max: 2, images: 20 }));
         answer({ lite: 70, max: 20, images: 20 });
         await new Promise((resolve) => {
             setTimeout(resolve, 0);
