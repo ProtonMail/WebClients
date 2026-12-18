@@ -4,6 +4,7 @@ import { getBusDriver } from '@proton/drive/modules/busDriver';
 import type { SortConfig } from '@proton/drive/modules/sorting';
 import { SortField, sortItems } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
+import shallowEqual from '@proton/utils/shallowEqual';
 
 import { defaultSharedByMeSortConfig, getSharedByMeSortValue } from './sharedByMe.sorting';
 import type { SharedByMeItem } from './sharedByMe.types';
@@ -43,14 +44,35 @@ interface SharedByMeStore {
     unsubscribeToEvents: (context: string) => Promise<void>;
 }
 
+const initialSorting = {
+    sortField: SortField.name,
+    direction: SORT_DIRECTION.ASC,
+    sortConfig: defaultSharedByMeSortConfig,
+};
+
+// sortItems is stable and Map.set keeps an item's position, so an update that
+// changes no sorted value keeps the order. The current Set is kept when the
+// order is unchanged, so that the list doesn't re-render.
+const resort = (
+    items: Map<string, SharedByMeItem>,
+    { sortConfig, direction, sortedItemUids }: Pick<SharedByMeStore, 'sortConfig' | 'direction' | 'sortedItemUids'>
+) => {
+    const sortedUids = sortItems(
+        Array.from(items.values()),
+        sortConfig,
+        direction,
+        getSharedByMeSortValue,
+        (i) => i.nodeUid
+    );
+    return shallowEqual(sortedUids, [...sortedItemUids]) ? sortedItemUids : new Set(sortedUids);
+};
+
 export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
     return {
         sharedByMeItems: new Map(),
         sortedItemUids: new Set(),
 
-        sortField: SortField.name,
-        direction: SORT_DIRECTION.ASC,
-        sortConfig: defaultSharedByMeSortConfig,
+        ...initialSorting,
 
         isLoading: false,
         hasEverLoaded: false,
@@ -63,16 +85,9 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
             set((state) => {
                 const newSharedByMeItems = new Map(state.sharedByMeItems);
                 newSharedByMeItems.set(item.nodeUid, item);
-                const sortedUids = sortItems(
-                    Array.from(newSharedByMeItems.values()),
-                    state.sortConfig,
-                    state.direction,
-                    getSharedByMeSortValue,
-                    (i) => i.nodeUid
-                );
                 return {
                     sharedByMeItems: newSharedByMeItems,
-                    sortedItemUids: new Set(sortedUids),
+                    sortedItemUids: resort(newSharedByMeItems, state),
                 };
             });
         },
@@ -88,9 +103,10 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
                 const newSharedByMeItems = new Map(state.sharedByMeItems);
                 newSharedByMeItems.set(uid, updatedItem);
 
+                // Creation time and public link values arrive only through updates.
                 return {
-                    ...state,
                     sharedByMeItems: newSharedByMeItems,
+                    sortedItemUids: resort(newSharedByMeItems, state),
                 };
             });
         },
@@ -116,7 +132,7 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
             set({
                 sharedByMeItems: new Map(),
                 sortedItemUids: new Set(),
-                sortConfig: defaultSharedByMeSortConfig,
+                ...initialSorting,
             });
         },
 
@@ -168,28 +184,23 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
         },
 
         subscribeToEvents: async (context: string) => {
-            const { activeContexts } = get();
+            const { activeContexts, eventSubscription } = get();
 
             const newActiveContexts = new Set(activeContexts);
             newActiveContexts.add(context);
             set({ activeContexts: newActiveContexts });
+
+            if (!eventSubscription) {
+                set({ eventSubscription: subscribeToSharedByMeEvents(get) });
+            }
 
             const eventManager = getBusDriver();
             await Promise.all([
                 eventManager.subscribeSdkEventsMyUpdates(context),
                 eventManager.subscribePhotosEventsMyUpdates(context),
             ]);
-
-            const unsubscribeFromEvents = subscribeToSharedByMeEvents(get);
-            set({ eventSubscription: unsubscribeFromEvents });
         },
         unsubscribeToEvents: async (context: string) => {
-            const eventManager = getBusDriver();
-            await Promise.all([
-                eventManager.unsubscribeSdkEventsMyUpdates(context),
-                eventManager.unsubscribePhotosEventsMyUpdates(context),
-            ]);
-
             const { activeContexts, eventSubscription } = get();
             const newActiveContexts = new Set(activeContexts);
             newActiveContexts.delete(context);
@@ -199,6 +210,12 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
                 eventSubscription();
                 set({ eventSubscription: null });
             }
+
+            const eventManager = getBusDriver();
+            await Promise.all([
+                eventManager.unsubscribeSdkEventsMyUpdates(context),
+                eventManager.unsubscribePhotosEventsMyUpdates(context),
+            ]);
         },
     };
 });
