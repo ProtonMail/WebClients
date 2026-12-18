@@ -1,14 +1,10 @@
-import { memo } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 
-import ItemCheckbox from '@proton/components/containers/items/ItemCheckbox';
-import clsx from '@proton/utils/clsx';
-
+import { syncSkeletonPulse } from '../../helpers/skeletonPulse';
 import type { Element } from '../../models/element';
-import ItemColumnLayout from './ItemColumnLayout';
-import ItemRowLayout from './ItemRowLayout';
+import MailboxSkeletonItem from './MailboxSkeletonItem';
 
 interface Props {
-    conversationMode: boolean;
     isCompactView: boolean;
     loading: boolean;
     columnLayout: boolean;
@@ -16,47 +12,26 @@ interface Props {
     index: number;
 }
 
-const SkeletonItem = ({ conversationMode, isCompactView, loading, element, columnLayout, index }: Props) => {
-    const ItemLayout = columnLayout ? ItemColumnLayout : ItemRowLayout;
+const SkeletonItem = ({ isCompactView, loading, element, columnLayout, index }: Props) => {
+    const ref = useRef<HTMLDivElement>(null);
+
+    // Continues the pulse of the loader it replaces
+    useLayoutEffect(() => {
+        syncSkeletonPulse(ref.current);
+    }, [loading, columnLayout]);
 
     return (
-        <div
-            className={clsx(
-                'item-container-wrapper relative',
-                (isCompactView || !columnLayout) && 'border-bottom border-weak'
-            )}
-        >
-            <div
-                className={clsx([
-                    'flex-1 flex flex-nowrap cursor-pointer group-hover-opacity-container unread',
-                    loading && 'item-is-loading',
-                    columnLayout ? 'item-container item-container--column' : 'item-container item-container--row',
-                ])}
-                style={{ '--index': index }}
-                data-element-id={element.ID}
-                data-shortcut-target="item-container"
-                data-testid={`message-item:${element.Subject}`}
-                data-testorder={element.Order}
-            >
-                <ItemCheckbox
-                    ID={element.ID}
-                    checked={false}
-                    compactClassName="mr-3 stop-propagation"
-                    normalClassName="mr-3"
-                    variant="small"
-                />
-                <ItemLayout
-                    isCompactView={isCompactView}
-                    loading={loading}
-                    element={element}
-                    conversationMode={conversationMode}
-                    showIcon={false}
-                    unread={false}
-                    isSelected={false}
-                    showHoverButtons={false}
-                />
-            </div>
-        </div>
+        <MailboxSkeletonItem
+            ref={ref}
+            layout={columnLayout ? 'column' : 'row'}
+            compact={isCompactView}
+            index={index}
+            className={loading ? 'item-is-loading' : 'visibility-hidden'}
+            data-element-id={element.ID}
+            data-shortcut-target="item-container"
+            data-testid={`message-item:${element.Subject}`}
+            data-testorder={element.Order}
+        />
     );
 };
 

@@ -1,0 +1,45 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+@use '~@proton/styles/scss/specifics/placeholder-loading';
+
+// The padding of the list's items (DelightItem.scss), from the density (DensityInjector) and from whether the list is
+// next to the message (MailboxListContainer)
+.mailbox-skeleton-item {
+	margin-block-start: -1px; // Like the list's items, which overlap the item above
+	padding-block: rem(10);
+
+	.is-compact & {
+		padding-block: rem(6);
+	}
+
+	.is-column & {
+		padding-block: rem(16);
+	}
+
+	.is-compact .is-column & {
+		padding-block: rem(8);
+	}
+
+	// The list staggers its pulse by 20ms (placeholder-loading), SkeletonLoader by 40ms
+	.skeleton-loader {
+		animation-delay: calc(var(--index, 0) * 20ms);
+	}
+
+	// Takes the space of the list's dividers, which the next item covers
+	&--divider {
+		border-block-end: 1px solid transparent;
+	}
+}
+
+// Where ItemCheckbox.scss places the compact density's checkbox
+.mailbox-skeleton-item-compact-checkbox {
+	margin-inline-start: -1px;
+
+	.mailbox-skeleton-item--column & {
+		margin-inline-start: -2px;
+	}
+}
+
+// The list pulses its star icon instead of drawing a placeholder
+.mailbox-skeleton-item-star {
+	@extend %placeholder-loading;
+}

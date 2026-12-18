@@ -1,6 +1,6 @@
 import { APPS } from '@proton/shared/lib/constants';
 
-import { getStoredNgcApps, setStoredNgcApp } from './ngcCookieStorage';
+import { getIsStoredNgcApp, getStoredNgcApps, setStoredNgcApp } from './ngcCookieStorage';
 
 const cookies = vi.hoisted(() => ({ store: {} as Record<string, string | undefined> }));
 
@@ -50,5 +50,13 @@ describe('ngcCookieStorage', () => {
         cookies.store.NgcUplift = `${APPS.PROTONMAIL}.proton-pass.nope`;
 
         expect(getStoredNgcApps()).toEqual([APPS.PROTONMAIL]);
+    });
+
+    it('tells whether one app had the uplift', () => {
+        expect(getIsStoredNgcApp(APPS.PROTONMAIL)).toBe(false);
+
+        cookies.store.NgcUplift = `${APPS.PROTONDRIVE}.${APPS.PROTONMAIL}`;
+        expect(getIsStoredNgcApp(APPS.PROTONMAIL)).toBe(true);
+        expect(getIsStoredNgcApp(APPS.PROTONCALENDAR)).toBe(false);
     });
 });
