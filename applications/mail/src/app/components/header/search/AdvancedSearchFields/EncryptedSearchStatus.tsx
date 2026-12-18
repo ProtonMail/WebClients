@@ -73,8 +73,8 @@ const EncryptedSearchStatus = ({ esIndexingProgressState }: Props) => {
         // translator: currentProgress is a number representing the current message being fetched, totalProgress is the total number of message in the mailbox
         progressStatus = (
             <>
-                <span>{c('Info').t`Message download status:`}</span>
-                <span className="ml-2">
+                <span className="mr-2">{c('Info').t`Message download status:`}</span>
+                <span className="text-tabular-nums inline-block">
                     {c('Info').ngettext(
                         msgid`${currentProgress} out of ${totalProgress}`,
                         `${currentProgress} out of ${totalProgress}`,
