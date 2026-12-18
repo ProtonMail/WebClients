@@ -3,6 +3,14 @@ import { PLANS } from '@proton/payments/core/constants';
 import type { PassPlanResponse } from '../../types/api/pass';
 import { PlanType } from '../../types/api/pass';
 import type { B2BEvent, B2BEventName } from '../../types/data/b2b';
+import type { Maybe } from '../../types/utils';
+
+export type B2BEventsStorageKey = `b2bEvents::${string}`;
+
+/** Indexed by UserID: events are only sent with the session of the user
+ * who created them, and outlive sign-out until their next sign-in. */
+export const getB2BEventsStorageKey = (userID: Maybe<string>): B2BEventsStorageKey => `b2bEvents::${userID ?? ''}`;
+export const isB2BEventsStorageKey = (key: string): key is B2BEventsStorageKey => key.startsWith('b2bEvents::');
 
 export const isB2BEvent =
     <T extends B2BEventName>(name: T) =>

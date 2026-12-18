@@ -12,6 +12,7 @@ import type { AuthService, AuthServiceConfig } from '@proton/pass/lib/auth/servi
 import { createAuthService as createCoreAuthService } from '@proton/pass/lib/auth/service';
 import { SESSION_KEYS } from '@proton/pass/lib/auth/session';
 import type { AuthStore } from '@proton/pass/lib/auth/store';
+import { getB2BEventsStorageKey, isB2BEventsStorageKey } from '@proton/pass/lib/b2b/b2b.utils';
 import { getOfflineVerifier } from '@proton/pass/lib/cache/crypto';
 import {
     clientAuthorized,
@@ -146,7 +147,7 @@ export const createAuthService = (api: Api, authStore: AuthStore) => {
             if (BUILD_TARGET === 'safari') void sendSafariMessage({ credentials: intoSafariCredentials(session) });
         }),
 
-        onLogoutComplete: withContext((ctx, _) => {
+        onLogoutComplete: withContext((ctx, userID) => {
             /* important to call setStatus before dispatching the
              * the `stateDestroy` action : we might have active
              * clients currently consuming the store data */
@@ -168,7 +169,16 @@ export const createAuthService = (api: Api, authStore: AuthStore) => {
 
             void ctx.service.settings.clear();
             void ctx.service.storage.session.clear();
-            void ctx.service.storage.local.clear({ preserve: ['features', 'pass::qa'] });
+            /** Unsent B2B events of every user go out at their next sign-in */
+            void browser.storage.local
+                .get(null)
+                .catch(() => ({}))
+                .then((items) => {
+                    const b2bEventsKeys = Object.keys(items).filter(isB2BEventsStorageKey);
+                    return ctx.service.storage.local.clear({
+                        preserve: ['features', 'pass::qa', getB2BEventsStorageKey(userID), ...b2bEventsKeys],
+                    });
+                });
             void fileStorage.clearAll();
             void alarms.clearAutoLock();
             void alarms.clearAutoResume();

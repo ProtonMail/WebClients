@@ -2,15 +2,28 @@ import identity from '@proton/utils/identity';
 import noop from '@proton/utils/noop';
 
 import type { AnyStorage } from '../../types/worker/storage';
-import { asyncLock, asyncQueue } from '../fp/promises';
+import { asyncQueue } from '../fp/promises';
 import { logger } from '../logger';
 import type { AbstractAlarm } from '../time/alarm';
 import { UNIX_MINUTE } from '../time/constants';
 import { getEpoch } from '../time/epoch';
 
-export type EventBundle<Event> = { sendTime: number; events: Event[]; retryCount: number };
+export type EventBundle<Event> = {
+    sendTime: number;
+    events: Event[];
+    retryCount: number;
+};
 
-type EventDispatchResult = { ok: true } | { ok: false; retry: boolean };
+/** Thrown by `dispatch` when part of the bundle could not be sent: only
+ * the `failed` events are kept. Offline failures don't use up a retry. */
+export class EventDispatchError<Event> extends Error {
+    constructor(
+        readonly failed: Event[],
+        readonly offline: boolean
+    ) {
+        super('Event dispatch failed');
+    }
+}
 
 export type EventDispatcherOptions<Event, StorageKey extends string> = {
     id: string;
@@ -21,13 +34,19 @@ export type EventDispatcherOptions<Event, StorageKey extends string> = {
     getEnabled: () => boolean;
     getSendTime: () => number;
     getStorageKey: () => StorageKey;
+    /** Seconds to wait before retrying a failed send. Without it, a
+     * failed bundle waits for the next push or `start` to be retried */
+    getRetryDelay?: (retryCount: number) => number;
     prepare?: (event: Event) => Event;
 };
 
 type EventPushOptions<Event> = { dedupeKey?: keyof Event };
+type EventSendOptions = { force?: boolean };
+
 export interface EventDispatcher<Event> {
     push: (event: Event, options?: EventPushOptions<Event>) => Promise<boolean>;
-    send: () => Promise<void>;
+    /** `force` sends the bundle before its send time, unless a failed send is waiting for its retry */
+    send: (options?: EventSendOptions) => Promise<void>;
     start: () => Promise<void>;
     stop: () => void;
 }
@@ -44,55 +63,29 @@ export const createEventDispatcher = <Event, StorageKey extends string = string>
         getEnabled,
         getSendTime,
         getStorageKey,
+        getRetryDelay,
         prepare = identity,
     } = options;
     const log = (message: string) => logger.info(`[EventDispatcher::${id}] ${message}`);
 
     const shouldSetAlarm = async (): Promise<boolean> => (await alarm.when()) === undefined;
     const createBundle = (): EventBundle<Event> => ({ sendTime: getSendTime(), events: [], retryCount: 0 });
-    const saveBundle = (bundle: EventBundle<Event>) => storage.setItem(getStorageKey(), JSON.stringify(bundle));
-    const resetBundle = () => storage.removeItem(getStorageKey());
+    const saveBundle = (bundle: EventBundle<Event>, key = getStorageKey()) =>
+        storage.setItem(key, JSON.stringify(bundle));
+    const resetBundle = (key = getStorageKey()) => storage.removeItem(key);
     const shouldSendBundle = ({ sendTime }: { sendTime: number }): boolean => sendTime - getEpoch() <= 0;
 
     /** Resolves any currently cached event bundle or creates a
      * new one if it does not exist or if we cannot parse it  */
-    const resolveBundle = async (): Promise<EventBundle<Event>> => {
+    const resolveBundle = async (key = getStorageKey()): Promise<EventBundle<Event>> => {
         try {
-            const bundle = await storage.getItem(getStorageKey());
+            const bundle = await storage.getItem(key);
             if (!bundle) throw new Error();
             return JSON.parse(bundle);
         } catch {
             return createBundle();
         }
     };
-
-    const send = asyncLock(async (): Promise<void> => {
-        const bundle = await resolveBundle();
-        const { events, retryCount } = bundle;
-
-        if (events.length === 0 || !shouldSendBundle(bundle)) return;
-
-        /* If bundle is non-empty and should be sent, dispatch.
-         * On success, clear the locally stored bundle. On failure,
-         * increase the retry count for future attempts. */
-        const result = await (async (): Promise<EventDispatchResult> => {
-            if (retryCount >= maxRetries || !getEnabled()) return { ok: false, retry: false };
-
-            return dispatch(bundle)
-                .then<EventDispatchResult>(() => ({ ok: true }))
-                .catch<EventDispatchResult>(() => ({ ok: false, retry: true }));
-        })();
-
-        const shouldReset = result.ok || !result.retry;
-
-        if (result.ok) log(`Dispatched current bundle [${events.length} event(s)]`);
-        if (shouldReset) return resetBundle();
-        else {
-            log(`Failed sending out bundle. Retrying later...`);
-            bundle.retryCount += 1;
-            await saveBundle(bundle);
-        }
-    });
 
     const setAlarm = async () => {
         if (!getEnabled()) return;
@@ -108,6 +101,49 @@ export const createEventDispatcher = <Event, StorageKey extends string = string>
             await alarm.set((getEpoch() + when) * 1000);
         }
     };
+
+    /** Storage updates run one at a time: an event pushed
+     * while a bundle is being sent is never overwritten. */
+    const exclusive = asyncQueue(<T>(task: () => Promise<T>) => task());
+
+    const onDispatchFailure = async (bundle: EventBundle<Event>, error: unknown, key: StorageKey) => {
+        const partial = error instanceof EventDispatchError;
+        const retryCount = partial && error.offline ? bundle.retryCount : bundle.retryCount + 1;
+        const events = partial ? error.failed : bundle.events;
+
+        if (retryCount >= maxRetries) {
+            log(`Failed sending out bundle. Dropping it after ${retryCount} attempt(s)`);
+            return resetBundle(key);
+        }
+
+        log(`Failed sending out bundle. Retrying later...`);
+        if (!getRetryDelay) return saveBundle({ ...bundle, events, retryCount }, key);
+
+        await saveBundle({ sendTime: getEpoch() + getRetryDelay(retryCount), events, retryCount }, key);
+        await alarm.reset();
+        await setAlarm();
+    };
+
+    const send = (options?: EventSendOptions) =>
+        exclusive(async (): Promise<void> => {
+            /** Read once: the user may sign out while the bundle is being sent */
+            const key = getStorageKey();
+            const bundle = await resolveBundle(key);
+            const { events } = bundle;
+
+            const forced = options?.force && bundle.retryCount === 0;
+            if (events.length === 0 || !(forced || shouldSendBundle(bundle))) return;
+            if (!getEnabled()) return resetBundle(key);
+
+            try {
+                await dispatch(bundle);
+            } catch (error) {
+                return onDispatchFailure(bundle, error, key);
+            }
+
+            log(`Dispatched current bundle [${events.length} event(s)]`);
+            return resetBundle(key);
+        });
 
     const stop = () => {
         log(`Stopping dispatcher...`);
@@ -128,8 +164,7 @@ export const createEventDispatcher = <Event, StorageKey extends string = string>
         } catch {}
     };
 
-    /** Use an `asyncQueue` to allow saving events concurrently */
-    const push = asyncQueue(async (event: Event, options?: EventPushOptions<Event>): Promise<boolean> => {
+    const pushEvent = async (event: Event, options?: EventPushOptions<Event>): Promise<boolean> => {
         try {
             if (!getEnabled()) return false;
 
@@ -151,7 +186,9 @@ export const createEventDispatcher = <Event, StorageKey extends string = string>
         } catch {
             return false;
         }
-    });
+    };
+
+    const push = (event: Event, options?: EventPushOptions<Event>) => exclusive(() => pushEvent(event, options));
 
     return { stop, start, push, send };
 };
