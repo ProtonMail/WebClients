@@ -338,6 +338,8 @@ export enum MailFeatureFlag {
     ScribeToLumo = 'ScribeToLumo',
     // reworked local search using foundation search
     ContentSearch = 'ContentSearch',
+    // The new search dialog (folder and filter pills), for content search v2 and server search
+    MailWebSearchDialog = 'MailWebSearchDialog',
     // Gates the booking page entry point in the composer footer (moved into the More options menu on small screens)
     BookingsInComposerEnabled = 'BookingsInComposerEnabled',
     // Runs the composer editor on roosterjs 9, through its roosterjs 8 compatible adapter
