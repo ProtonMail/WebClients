@@ -2,13 +2,15 @@ import type { VideoControlLabels } from '@proton/file-preview/createVideoControl
 
 import type { Result } from '../../sdk';
 import { preparePreviewRoot } from '../sandbox/sandboxed';
-import { createMediabunnyDriver } from './mediabunnyDriver';
-import { mountPlayback } from './mountPlayback';
-import { openEmbeddedSubtitles } from './openSubtitles';
+import { type VideoPlaybackDriver, mountPlayback } from './mountPlayback';
 import { classifyPlaybackError, type PlaybackErrorCode } from './playbackError';
 import { createFileReader } from './readFile';
+import type { MediaRangeReader, SubtitleSource } from './subtitleSource';
 
-export function createPlayerApi() {
+export function createPlayerApi(
+    createDriver: (read: MediaRangeReader, size: number, duration?: number) => VideoPlaybackDriver,
+    openSubtitles?: (read: MediaRangeReader, size: number) => Promise<SubtitleSource | undefined>
+) {
     // Each iframe serves one file. Play, pause and seek all reuse the mounted player.
     let started = false;
     async function mountPlayer(
@@ -26,7 +28,7 @@ export function createPlayerApi() {
         started = true;
         try {
             const read = createFileReader(port, size);
-            const driver = createMediabunnyDriver(read, size, duration);
+            const driver = createDriver(read, size, duration);
             const dispose = mountPlayback(
                 preparePreviewRoot(),
                 driver,
@@ -34,14 +36,15 @@ export function createPlayerApi() {
                 muted,
                 (error, phase) => port.postMessage({ error, phase }),
                 labels,
-                async (signal, video) => {
-                    // Queue fairly once video can keep playing. Strict priority during
-                    // prefetch would let playback evict subtitle blocks before the scan.
-                    const videoNeedsData = () => video.readyState < video.HAVE_FUTURE_DATA;
-                    const subtitleRead = (offset: number, length: number, scanSignal = signal) =>
-                        read.subtitles(offset, length, scanSignal, videoNeedsData);
-                    return openEmbeddedSubtitles(subtitleRead, size);
-                },
+                openSubtitles &&
+                    (async (signal, video) => {
+                        // Queue fairly once video can keep playing. Strict priority during
+                        // prefetch would let playback evict subtitle blocks before the scan.
+                        const videoNeedsData = () => video.readyState < video.HAVE_FUTURE_DATA;
+                        const subtitleRead = (offset: number, length: number, scanSignal = signal) =>
+                            read.subtitles(offset, length, scanSignal, videoNeedsData);
+                        return openSubtitles(subtitleRead, size);
+                    }),
                 (subtitleFailure) => port.postMessage({ subtitleFailure })
             );
             window.addEventListener(

@@ -19,6 +19,8 @@ export const playbackErrorCodes = [
     'buffer_quota',
     'media_output',
     'media_decode',
+    'audio_conversion',
+    'needs_dolby',
     'driver',
     'startup',
     'duplicate_mount',

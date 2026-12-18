@@ -1,5 +1,6 @@
 import { MessageChannel as NodeMessageChannel } from 'node:worker_threads';
 
+import { createSandbox } from '../sandbox/host';
 import { mountVideoPlayer } from './mountPlayer';
 import { createPlayerApi } from './startPlayer';
 import { getVideoLabels } from './videoLabels';
@@ -14,14 +15,14 @@ const { frame, createDriver, mount } = vi.hoisted(() => ({
     mount: vi.fn(),
 }));
 
-vi.mock('../sandbox/host', () => ({ createSandbox: () => frame }));
-vi.mock('./mediabunnyDriver', () => ({ createMediabunnyDriver: createDriver }));
+vi.mock('../sandbox/host', () => ({ createSandbox: vi.fn(() => frame) }));
+vi.mock('./ffmpeg/asset', () => ({ ffmpegAssetUrl: '/assets/proton-stream-ffmpeg.wasm' }));
 vi.mock('./mountPlayback', () => ({ mountPlayback: mount }));
 
 beforeEach(() => {
     vi.stubGlobal('MessageChannel', NodeMessageChannel);
     vi.clearAllMocks();
-    frame.mountPlayer.mockImplementation(createPlayerApi().mountPlayer);
+    frame.mountPlayer.mockImplementation(createPlayerApi(createDriver).mountPlayer);
 });
 
 afterEach(() => {
@@ -32,7 +33,7 @@ afterEach(() => {
 it('mounts only one player per frame and disposes it once on pagehide', async () => {
     const dispose = vi.fn();
     mount.mockReturnValueOnce(dispose);
-    const { mountPlayer } = createPlayerApi();
+    const { mountPlayer } = createPlayerApi(createDriver);
     const first = new MessageChannel();
     const second = new MessageChannel();
     try {
@@ -108,3 +109,50 @@ it('rejects untrusted startup error text before calling the host', async () => {
         dispose();
     }
 });
+
+it.each(['playback', 'seek'])(
+    'loads the Dolby bundle only on request during %s and keeps the iframe title',
+    async (phase) => {
+        const retire = vi.fn();
+        mount.mockReturnValue(retire);
+        const fail = vi.fn();
+        const dispose = mountVideoPlayer(document.createElement('div'), 42, vi.fn(), fail);
+
+        try {
+            await expect(frame.mountPlayer.mock.results[0].value).resolves.toMatchObject({ ok: true });
+            expect(createSandbox).toHaveBeenCalledTimes(1);
+            expect(createSandbox).toHaveBeenNthCalledWith(
+                1,
+                expect.objectContaining({
+                    name: 'videoPlayer',
+                    assets: undefined,
+                    sandboxed: expect.objectContaining({ url: expect.stringMatching(/videoPlayer\.sandboxed/) }),
+                })
+            );
+            // The mock exposes the playback callback attached to the first sandbox's file port.
+            const firstPort = frame.mountPlayer.mock.calls[0][0];
+            firstPort.postMessage({ error: 'needs_dolby', phase });
+            // Give the second mock frame its own player lifetime.
+            frame.mountPlayer.mockImplementation(createPlayerApi(createDriver).mountPlayer);
+            await vi.waitFor(() => expect(createSandbox).toHaveBeenCalledTimes(2));
+            expect(frame.destroy).toHaveBeenCalledOnce();
+            expect(createSandbox).toHaveBeenNthCalledWith(
+                2,
+                expect.objectContaining({
+                    name: 'videoPlayer',
+                    assets: { ffmpeg: '/assets/proton-stream-ffmpeg.wasm' },
+                    sandboxed: expect.objectContaining({ url: expect.stringMatching(/videoPlayerDolby\.sandboxed/) }),
+                })
+            );
+            await expect(frame.mountPlayer.mock.results[1].value).resolves.toMatchObject({ ok: true });
+            expect(fail).not.toHaveBeenCalled();
+            frame.mountPlayer.mock.calls[1][0].postMessage({ error: 'needs_dolby', phase: 'playback' });
+            await vi.waitFor(() =>
+                expect(fail).toHaveBeenCalledExactlyOnceWith({ code: 'protocol', phase: 'playback' })
+            );
+            expect(createSandbox).toHaveBeenCalledTimes(2);
+        } finally {
+            dispose();
+        }
+    }
+);

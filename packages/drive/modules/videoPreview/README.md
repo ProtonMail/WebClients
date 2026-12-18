@@ -8,13 +8,49 @@ The first driver uses MediaBunny to read Matroska (MKV), WebM, MP4 (including fr
 
 ## From a file to a frame
 
-```text
-Drive preview                   Isolated iframe
-  streaming.ts                    videoPlayer.sandboxed.ts
-    mountVideoPlayer ── port ──►    createFileReader
-    seekable SDK stream             MediaBunny driver
-                                    mountPlayback → controls + <video>
+```mermaid
+flowchart TD
+    subgraph Host["Drive preview"]
+        Open["Open a video"] --> Eligible{"Flag enabled and file eligible?"}
+        Standard["Load the standard player"]
+        Dolby["Replace the frame and load the Dolby player once"]
+        Ranges["Serve bounded file ranges from Drive"]
+        Report["Validate the failure code and report it to Sentry"]
+        Fallback["Use the usual preview or offer a download"]
+    end
+    subgraph Frame["Isolated player iframe"]
+        Probe["MediaBunny reads the container and tracks"]
+        NeedsDolby{"Does a selectable track need Dolby conversion?"}
+        Remux["Package video and audio for the browser"]
+        Convert["Decode Dolby audio and encode stereo AAC or Opus"]
+        Video["Browser decodes video and audio and shows the first picture"]
+        Captions["Find embedded subtitles with the MKV/WebM or MP4/MOV reader"]
+        Cues["Read text as needed and display cues for the selected track"]
+        Failure["Return a playback failure code"]
+    end
+    Eligible -->|Yes| Standard
+    Eligible -->|No| Fallback
+    Standard --> Probe
+    Probe <-->|Range requests and bytes| Ranges
+    Probe --> NeedsDolby
+    Probe -->|Unreadable or unsupported tracks| Failure
+    NeedsDolby -->|No| Remux
+    NeedsDolby -->|Yes, standard player is active| Dolby
+    Dolby -->|Probe again before playback| Probe
+    NeedsDolby -->|Yes, a Dolby track is selected| Convert
+    NeedsDolby -->|Yes, a compatible track is selected| Remux
+    Convert --> Remux
+    Convert -->|Conversion failure| Failure
+    Remux --> Video
+    Remux -->|Playback failure| Failure
+    Video -->|Decode failure| Failure
+    Video --> Captions
+    Captions --> Cues
+    Captions <-->|Range requests and bytes| Ranges
+    Failure --> Report --> Fallback
 ```
+
+The decision to load Dolby considers all selectable audio tracks, so the menu can offer convertible tracks even when playback starts with a compatible one. A subtitle error leaves the video playing.
 
 1. Drive checks the flag, stored video MIME type and file header. MKV and WebM share an EBML signature. MP4 and MOV usually start with `ftyp`. Older MOV files may start with `moov`, `mdat` or `wide`. MediaBunny identifies the actual format inside the frame. The app loads the player on demand. Uploads and file classification stay unchanged.
 2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. It cannot supply a file ID or URL. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. Startup returns a typed result. The host handles a failed result, a rejected call and a later playback failure through the same fallback. Closing the preview or falling back closes the port and destroys the frame.
@@ -22,6 +58,10 @@ Drive preview                   Isolated iframe
 4. A driver can offer compatible audio tracks by ID. Track names stay inside the sandbox. Changing tracks restarts playback at the same position and can briefly buffer. Later seeks reuse the selected ID. The controls remember play or pause while the new source loads.
 
 Partial reads cannot establish whole-file integrity or verify the file signature. Keep the parser inside the opaque frame. The visible media frame allows local blob playback, autoplay and fullscreen. It has no network or worker access.
+
+## Dolby Digital and Dolby Digital Plus
+
+Proton Stream starts with the standard player sandbox. It copies AC-3 and E-AC-3 as-is when the browser can play the original track through Media Source. If a selectable Dolby track needs conversion, the initial metadata probe asks the host to open the Dolby player once, before playback starts. The two builds use the same iframe title and network policy. The host also gives the Dolby player the [FFmpeg WebAssembly decoder](ffmpeg/README.md) through the sandbox asset channel. The Dolby player repeats the metadata probe. For conversion, FFmpeg decodes the audio, then the player mixes it down to stereo and MediaBunny encodes it as AAC or Opus, depending on browser support. The conversion keeps the picture and timestamps, bounds packet sizes and limits silence padding. Conversion supports 1, 2, 6 or 8 channels and audio gaps of up to one second. Dolby Atmos metadata is not preserved by stereo conversion. MKV still prefers an audio track that can be copied when opening a preview. MP4 and MOV still start with their primary soundtrack.
 
 ## Embedded subtitles
 
@@ -39,18 +79,25 @@ Search Sentry for `component:drive-proton-stream` at debug level. Add `phase:sta
 
 TODO(telemetry) — Measure eligible, skipped and attempted previews, time to first frame, completed and cancelled seeks, and the final outcome after fallback. Track each failure code alongside successes to calculate rates. A fallback event only records the handoff to the usual player. It cannot tell us whether the user ultimately watched the video.
 
+TODO(telemetry) — Retain the detected container and selected audio and video codec families once the sandbox identifies them. Validate these values against fixed lists before tagging a fallback in Sentry. For early crashes without codec information, evaluate a separate sandbox probe with a strict byte and time budget. Report unknown when metadata is unavailable. Never log raw codec strings, track names or file details.
+
 Optional subtitle failures are reported at debug level with `component:drive-proton-stream`, `phase:subtitles` and either `errorType:subtitle_discovery` or `errorType:subtitle_scan`. The host reports each code once per preview. Unsupported containers and cancelled scans do not produce these reports.
 
 ## Adding support in follow-up MRs
 
+The Dolby adapter uses the targeted [FFmpeg/WebAssembly build](ffmpeg/README.md) as a last resort when the browser cannot play AC-3 or E-AC-3 directly. If another codec needs software decoding, evaluate extending this build. Enable only the decoders needed for supported tracks. Keep the FFmpeg revision, toolchain and build commands pinned so others can reproduce the binary. Measure compressed size and startup time before sharing a build across adapters. Verify that only previews that need conversion download the decoder and that decoding stays inside the isolated player.
+
 | Change | Where it belongs | Regression to cover |
 | --- | --- | --- |
-| Load sandbox code by format | Use the detected format to load only the driver and optional decoders that the preview needs. | Format-specific code stays out of unrelated previews. File parsing stays inside the opaque iframe with the same network restrictions. |
+| Load a new format-specific driver | Give it its own sandbox entry and select it from the bounded header check when possible. If selection requires track metadata, use a validated request from the initial sandbox probe. | Unrelated previews only request their own sandbox bundle. File parsing stays inside the opaque iframe with the same network restrictions. |
 | Fragmented MP4 and other timed text formats | Extend the MP4 and QuickTime subtitle reader. | Unsupported tracks leave playback working. |
-| Dolby and TrueHD adapters | Try conversion after browser passthrough. Review worker permissions separately for TrueHD. | A decoder failure falls back to a compatible track. |
+| TrueHD adapter | Prefer browser passthrough. Evaluate FFmpeg conversion only for unsupported tracks. Review worker permissions separately. | A decoder failure preserves the normal playback fallback. |
 | MPEG transport streams | Add a driver for broadcast timestamps. Review upload classification separately. | TypeScript source files keep their verified text preview. |
+| TODO: Performance and load testing | Compare browser-native playback and software conversion on large videos. Measure CPU usage, peak memory and GPU utilization during playback and repeated seeks. Load-test concurrent previews on a test environment and measure backend requests, bytes per second, latency and throttling responses. Use those results to set rate and concurrency limits for backend reads, cancel superseded reads, and back off on throttling. | Rapid seeks and concurrent previews stay within the backend read budget. Playback recovers after throttling. |
 
-A new driver implements `VideoPlaybackDriver`. It receives a range reader inside the frame, attaches media for each playback request, honors cancellation and releases resources on disposal. Keep SDK access in the host. Add fixtures and tests with each format.
+A sandbox entry supplies its driver and optional subtitle reader to `createPlayerApi`. The shared player does not import a container parser. MKV, WebM, MP4 and MOV currently share one MediaBunny driver. Separate builds for those formats still pull in both demuxers. Keep them together until the build can exclude enough format-specific code to justify separate bundles.
+
+A new driver implements `VideoPlaybackDriver`. It receives a range reader inside the frame, attaches media for each playback request, honors cancellation and releases resources on disposal. Keep SDK access in the host. Add fixtures and tests for playback and bundle selection with each new driver.
 
 ## Tests
 
@@ -87,4 +134,11 @@ Generate the chapter fixtures using an FFmetadata file with two chapters named O
 ```sh
 ffmpeg -i with-subtitles.mov -i chapters.ffmeta -map 0 -map_chapters 1 -c copy with-subtitles-and-chapters.mov
 ffmpeg -i two-tracks.mp4 -i chapters.ffmeta -map 0 -map_chapters 1 -c copy chapters-only.mp4
+```
+
+The Dolby test fixtures use short synthetic clips. Remux the first E-AC-3 track to exercise the MP4 input path.
+
+```sh
+ffmpeg -i eac3-5.1.mkv -map 0:v -map 0:a:0 -c copy -movflags +faststart eac3-5.1.mp4
+ffmpeg -f lavfi -i 'aevalsrc=0.15*sin(2*PI*440*t)|0.6*sin(2*PI*80*t):s=48000:c=FC+LFE' -frames:a 1 -c:a ac3 -b:a 96k ac3-mono-lfe.ac3
 ```
