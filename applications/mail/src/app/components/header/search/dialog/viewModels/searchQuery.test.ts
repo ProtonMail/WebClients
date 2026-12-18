@@ -1,6 +1,6 @@
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
-import { extractSearchParameters } from '../../../../../helpers/mailboxUrl';
+import { extractSearchParameters, filterFromUrl } from '../../../../../helpers/mailboxUrl';
 import { getSearchQueryFromUrl, getSearchUrl, isEmptySearchQuery } from './searchQuery';
 
 const toLocation = (url: string) => {
@@ -40,6 +40,30 @@ describe('getSearchUrl', () => {
         expect(url).toBe('/inbox#attachments=1');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ attachments: 1, keyword: undefined });
     });
+
+    it('carries Unread as a criterion the list applies as its Unread filter', () => {
+        const url = getSearchUrl({
+            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+            keyword: 'invoice',
+            filters: [{ kind: 'unread' }, { kind: 'hasAttachments' }],
+        });
+
+        expect(url).toBe('/all-mail#keyword=invoice&attachments=1&unread=1');
+        expect(filterFromUrl(toLocation(url))).toEqual({ Unread: 1 });
+        expect(extractSearchParameters(toLocation(url))).toMatchObject({
+            keyword: 'invoice',
+            attachments: 1,
+            unread: 1,
+        });
+    });
+
+    it('makes a search of Unread alone', () => {
+        const query = { folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'unread' as const }] };
+        const url = getSearchUrl(query);
+
+        expect(url).toBe('/inbox#unread=1');
+        expect(getSearchQueryFromUrl(toLocation(url))).toEqual(query);
+    });
 });
 
 describe('isEmptySearchQuery', () => {
@@ -75,6 +99,12 @@ describe('getSearchQueryFromUrl', () => {
             keyword: 'invoice',
             filters: [],
         });
+    });
+
+    it('reads Unread back from the list filter of a search', () => {
+        expect(getSearchQueryFromUrl(toLocation('/inbox#keyword=invoice&filter=unread'))?.filters).toEqual([
+            { kind: 'unread' },
+        ]);
     });
 
     it('is undefined when the page is not a search', () => {

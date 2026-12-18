@@ -1,4 +1,5 @@
 import type { IconComponent } from '@proton/icons/component';
+import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
 import { IcPaperClip } from '@proton/icons/icons/IcPaperClip';
 
@@ -7,6 +8,7 @@ import type { SearchIcon, SearchIconName } from './viewModels/searchIcons';
 
 const ICONS: Record<SearchIconName, IconComponent> = {
     paperClip: IcPaperClip,
+    envelopeDot: IcEnvelopeDot,
 };
 
 export const getSearchIcon = (icon: SearchIcon): IconComponent => {

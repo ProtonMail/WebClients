@@ -18,6 +18,7 @@ const IS_SENSITIVE_SEARCH_PARAM: Record<keyof SearchParameters, boolean> = {
     wildcard: true,
     // Only ever 1, nothing the user typed
     attachments: false,
+    unread: false,
 };
 const SENSITIVE_SEARCH_PARAMS = Object.keys(IS_SENSITIVE_SEARCH_PARAM).filter((key) => {
     return IS_SENSITIVE_SEARCH_PARAM[key as keyof SearchParameters];

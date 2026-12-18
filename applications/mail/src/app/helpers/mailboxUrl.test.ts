@@ -4,12 +4,14 @@ import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import {
     type MailUrlParams,
+    filterFromUrl,
     getInboxRedirectUrl,
     getInboxUrl,
     getUrlPathname,
     removeCategoryFromCurrentUrl,
     setCategoryInCurrentUrl,
     setCategoryInUrl,
+    setFilterInUrl,
     setParamsInLocation,
     sortFromUrl,
 } from './mailboxUrl';
@@ -173,6 +175,17 @@ describe('Mailbox URL tests', () => {
             expect(getInboxRedirectUrl({ isCategoryViewEnabled: false, isCategoryViewEnabledSettled: true })).toBe(
                 '/inbox'
             );
+        });
+    });
+
+    describe('unread search criterion', () => {
+        it('applies as the Unread filter', () => {
+            expect(filterFromUrl({ pathname: '/inbox', hash: '#unread=1' } as Location)).toEqual({ Unread: 1 });
+        });
+
+        it('is replaced by a list filter change', () => {
+            const location = { pathname: '/inbox', hash: '#keyword=x&unread=1' } as Location;
+            expect(setFilterInUrl(location, { Unread: 0 })).toBe('/inbox#keyword=x&filter=read');
         });
     });
 });

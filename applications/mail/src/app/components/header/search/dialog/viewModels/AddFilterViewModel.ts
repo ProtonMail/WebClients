@@ -83,6 +83,12 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
                 icon: 'paperClip',
                 filter: { kind: 'hasAttachments' },
             },
+            {
+                id: 'unread',
+                label: c('Search filter').t`Unread`,
+                icon: 'envelopeDot',
+                filter: { kind: 'unread' },
+            },
         ];
     }
 }

@@ -5,7 +5,12 @@ import { changeSearchParams } from '@proton/shared/lib/helpers/url';
 import { HUMAN_TO_LABEL_IDS } from '@proton/shared/lib/mail/constants';
 
 import { isSearch } from '../../../../../helpers/elementSearch';
-import { extractSearchParameters, getParamsFromPathname, keywordToString } from '../../../../../helpers/mailboxUrl';
+import {
+    extractSearchParameters,
+    filterFromUrl,
+    getParamsFromPathname,
+    keywordToString,
+} from '../../../../../helpers/mailboxUrl';
 import type { SearchFilter } from './searchFilters';
 import { hasSearchFilter } from './searchFilters';
 
@@ -25,11 +30,15 @@ export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean =
 /**
  * The URL of the results page for a query. It starts from an empty hash, so nothing from the page the search was
  * opened on (sort, page, list filter, category) carries over into the new search.
+ *
+ * Unread is the `unread=1` criterion, which the list applies as its Unread filter: both engines already apply that
+ * filter to search results.
  */
 export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): string => {
     return changeSearchParams(`/${getHumanLabelID(folderID)}`, '', {
         keyword: keywordToString(keyword),
         attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
+        unread: hasSearchFilter(filters, 'unread') ? '1' : undefined,
     });
 };
 
@@ -47,6 +56,9 @@ export const getSearchQueryFromUrl = (location: Location): SearchQuery | undefin
     const filters: SearchFilter[] = [];
     if (search.attachments === 1) {
         filters.push({ kind: 'hasAttachments' });
+    }
+    if (filterFromUrl(location).Unread === 1) {
+        filters.push({ kind: 'unread' });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,
