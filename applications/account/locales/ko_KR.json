@@ -5678,6 +5678,15 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "회원님의 플랜은 총 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 지원합니다"
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "어떤 자격 증명이 회원님의 계정에 접근할 수 있는지 관리하세요."
+      ],
+      "Monitoring and advanced defense against attacks.": [
+        "공격에 대항하는 모니터링과 고급 보호 체계를 만나보세요."
+      ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Proton이 회원님의 계정에 접근하여 의심스러운 활동에 대해 알림을 보내드립니다."
       ]
     },
     "description": {
@@ -9577,6 +9586,9 @@
       ],
       "Username": [
         "사용자 이름"
+      ],
+      "Device and app": [
+        "기기 및 앱"
       ]
     },
     "Header for addresses table": {
@@ -14323,6 +14335,21 @@
       ],
       "Zoom meeting": [
         "Zoom 미팅"
+      ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "아직 별다른 이벤트가 없네요. 이벤트를 불러오기 시작하려면 계정 모니터링을 활성화하세요."
+      ],
+      "Start monitoring the dark web": [
+        "다그 웹 모니터링 시작"
+      ],
+      "When sign-in is restricted, only your username **${ username }** can be used to sign in. Your other addresses can’t be linked back to your account, even if someone knows them.": [
+        "로그인이 제한된 경우 사용자 이름 **${ username }**만 로그인에 사용할 수 있습니다. 다른 이메일 주소는 심지어 타인이 알고 있는 경우에도 불구하고 사용자의 계정과 연결될 수 없습니다."
+      ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "계정 활동은 ${ accountMonitorLink }에서 확인할 수 있습니다."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "회원님의 계정에서는 ${ DARK_WEB_MONITORING_NAME }을 사용할 수 없습니다. 관리자에게 업그레이드를 문의하시기 바랍니다."
       ]
     },
     "info": {
@@ -16705,6 +16732,9 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "Restrict sign-in to username": [
+        "사용자 이름에 대한 로그인 제한"
       ]
     },
     "label": {
@@ -17130,6 +17160,9 @@
       ],
       "What’s this?": [
         "복구 관련 정보란?"
+      ],
+      "Account monitor": [
+        "활동 모니터링"
       ]
     },
     "Link (Scribe)": {
@@ -17277,6 +17310,12 @@
       ],
       "Enable detailed events": [
         "상세한 이벤트 기록 활성화"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "IP 주소, 위치, 인터넷 서비스 제공자 및 의심스러운 활동에 대해 추적합니다"
+      ],
+      "Tracks all authentication attempts": [
+        "모든 인증 시도 추적"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -17642,6 +17681,9 @@
       ],
       "Requested at": [
         "요청됨:"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "해당 사용자의 요청을 확인한 경우에만 승인하십시오. 이 작업은 해당 사용자의 계정에 연결된 모든 기기에서 로그아웃되며 새 비밀번호를 설정하도록 조치됩니다."
       ]
     },
     "Members table usage": {
@@ -20461,6 +20503,9 @@
       ],
       "Team policies": [
         "팀 정책"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } 없음"
       ]
     },
     "PassFamilyPlan2024": {
@@ -20960,11 +21005,23 @@
       ],
       "Setup incomplete": [
         "설치가 완료되지 않음"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "활동 모니터링 - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "계정 모니터링 - ${ VPN_SHORT_APP_NAME } 게이트웨이"
+      ],
+      "Activity monitor - Account": [
+        "활동 모니터링 - 계정"
       ]
     },
     "Permission section": {
       "Other": [
         "기타"
+      ],
+      "Monitoring": [
+        "모니터링"
       ]
     },
     "Personal calendar section description": {
@@ -27778,6 +27835,15 @@
       ],
       "Your subscriptions": [
         "구독"
+      ],
+      "Account monitor and security logs": [
+        "계정 모니터링 및 보안 로그"
+      ],
+      "Restrict sign-in": [
+        "로그인 제한"
+      ],
+      "Threat protection": [
+        "사이버 위협 보호"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29453,6 +29519,11 @@
       ],
       "Yearly, ${ untilString }": [
         "연간, ${ untilString }"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }을 활성화하려면 업그레이드"
       ]
     }
   }

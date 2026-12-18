@@ -3199,7 +3199,7 @@
         "Saiba como partilhar um único item, uma ligação encriptada ou um cofre através do ${ PASS_APP_NAME }."
       ],
       "Navigating an internet full of data brokers, spam, scams, and malware feels increasingly difficult. That’s why ${ PASS_APP_NAME } goes beyond helping you manage, store, and autofill your passwords. We give you the tools to take control of your privacy and protect your inboxes with hide-my-email aliases.": [
-        "Navegar numa internet cheia de corretores de dados, spam, burlas e malware parece cada vez mais difícil. É por isso que o ${ PASS_APP_NAME } vai mais além do que ajudá-lo a gerir, armazenar e preencher automaticamente as suas palavras-passe. Damos-lhe as ferramentas para assumir o controlo da sua privacidade e proteger as suas caixas de entrada com aliases de hide-my-email."
+        "Navegar numa Internet cheia de corretores de dados, lixo eletrónico, burlas, e programas maliciosos parece cada vez mais difícil. É por isso que o ${ PASS_APP_NAME } vai mais além do que ajudá-lo(a) a gerir, guardar e preencher automaticamente as suas palavras-passe. Nós propocionámos-lhe as ferramentas para assumir o controlo da sua privacidade e proteger as suas caixas de entrada com pseudónimos de \"hide-my-email\"."
       ],
       "Protect all your household devices at the same time with ${ PLAN_NAMES[PLANS.BUNDLE] }.": [
         "Proteja todos os dispositivos do seu agregado familiar ao mesmo tempo com o ${ PLAN_NAMES[PLANS.BUNDLE] }."
@@ -8085,6 +8085,9 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "A aprovação do seu administrador expirou antes de definir uma nova palavra-passe"
       ]
     },
     "error": {
@@ -14013,6 +14016,22 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Tem a certeza de que deseja eliminar a função ${ roleName }?"
+      ],
+      "Assigned directly": [
+        "Atribuída diretamente"
+      ],
+      "Predefined roles can't be deleted": [
+        "As funções predefinidas não podem ser eliminadas"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Com ${ groupUserCount } utilizador atribuído à função através de um grupo",
+        "Com ${ groupUserCount } utilizadores atribuídos à função através de um grupo"
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "A aprovação do seu administrador expirou antes de definir uma nova palavra-passe. Recomece e peça ao seu administrador que aprove novamente a redefinição da sua palavra-passe."
       ]
     },
     "info": {
@@ -25194,6 +25213,12 @@
       ],
       "Your address has been activated": [
         "O seu endereço foi ativado"
+      ],
+      "Role created": [
+        "Função criada"
+      ],
+      "Role deleted": [
+        "Função eliminada"
       ]
     },
     "Success message": {
@@ -27705,6 +27730,12 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "Approval expired": [
+        "Aprovação expirou"
+      ],
+      "Delete admin role?": [
+        "Eliminar a função de administrador?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

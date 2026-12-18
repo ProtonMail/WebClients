@@ -6008,6 +6008,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
       ]
     },
     "description": {
@@ -15295,6 +15298,9 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "Enter a time-based one-time password from an app": [
+        "Insira uma senha de uso único com validade limitada, gerada por um aplicativo"
       ]
     },
     "info": {
@@ -17779,7 +17785,7 @@
         "Seu e-mail de recuperação"
       ],
       "Your recovery phone number": [
-        "O seu número de telefone de recuperação"
+        "Seu número de telefone de recuperação"
       ],
       "Zero-access architecture": [
         "Arquitetura de acesso zero"
@@ -18384,6 +18390,9 @@
       ],
       "Tracks all authentication attempts": [
         "Rastreia todas as tentativas de autenticação"
+      ],
+      "Records the IP addresses for each event": [
+        "Registra os endereços de IP para cada evento"
       ]
     },
     "lumo_2026: feature": {
@@ -22392,6 +22401,12 @@
       ],
       "Vault ownership": [
         "Proprietário do cofre"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } políticas de permissões"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor de atividade - Gateways do ${ VPN_SHORT_APP_NAME }"
       ]
     },
     "Permission action": {
