@@ -100,11 +100,11 @@ export class Sidebar {
     }
 
     async verifyFolderData(folderData: string[]) {
+        // Retried: the rows can still be rendering after the loaders are gone.
+        await this.driver.expect.count(this.fileBrowser.allItems, folderData.length, {
+            message: `Should have ${folderData.length} folders`,
+        });
         const folderNames = await this.fileBrowser.getAllItemsName();
-
-        if (folderNames.length !== folderData.length) {
-            throw new Error(`Should have ${folderData.length} folders, got ${folderNames.length}`);
-        }
 
         const missing = folderNames.filter((name) => !folderData.includes(name));
         if (missing.length > 0) {

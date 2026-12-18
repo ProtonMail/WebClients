@@ -6,10 +6,11 @@ import {
     MemberRole,
     NodeType,
     NodeWithSameNameExistsValidationError,
+    ServerError,
     ValidationError,
 } from '../../../sdk';
 import { NotificationsText } from '../pageObjects';
-import { FakeDriveClient } from './fakeDriveClients';
+import { FakeDriveClient, FakeDrivePhotosClient } from './fakeDriveClients';
 import { createFakeSharing } from './fakeSharing';
 import { createMockNodeEntity } from './nodeEntity';
 
@@ -78,7 +79,8 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
  * Moves follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed, public links are served as the SDK does.
- * Anything else throws: stub it on `drive` in the test.
+ * `photos` serves an empty Photos root, which the app loads on start.
+ * Anything else throws: stub it on `drive` or `photos` in the test.
  */
 export const createFakeDriveVolume = (
     config: FakeVolumeConfig = {},
@@ -183,9 +185,20 @@ export const createFakeDriveVolume = (
     const findChild = (parentUid: string, name: string | undefined) =>
         childrenOf(parentUid).find((child) => nameOf(child) === name);
 
+    const shareIds = new Set([root.deprecatedShareId, ...[...devices.values()].map((device) => device.shareId)]);
+
     const drive = new FakeDriveClient();
     drive.getMyFilesRootFolder = async () => root;
     drive.getNode = getNode;
+    // As the app's URLs: `/<share id>/folder/<node id>`. The SDK only loads the share, so any node id gives a uid.
+    // An unknown share fails as the backend does with an id it cannot read (400, 2061). The SDK throws an
+    // `APICodeError`, which it does not export: this is its parent class, with the same message and code.
+    drive.getNodeUid = async (shareId, nodeId) => {
+        if (!shareIds.has(shareId)) {
+            throw Object.assign(new ServerError('Invalid ID'), { code: 2061, statusCode: 400 });
+        }
+        return `${VOLUME_ID}~${nodeId}`;
+    };
     drive.getNodeHierarchy = async (node) => {
         const hierarchy = [await getNode(node)];
         while (hierarchy[0].parentUid) {
@@ -258,5 +271,13 @@ export const createFakeDriveVolume = (
     drive.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
     drive.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
 
-    return { drive, root };
+    const photos = new FakeDrivePhotosClient();
+    const photosRoot = createFolderNode({
+        uid: 'photos~root',
+        name: { ok: true, value: 'root' },
+        deprecatedShareId: 'photos-share',
+    });
+    photos.getMyPhotosRootFolder = async () => photosRoot;
+
+    return { drive, photos, root };
 };

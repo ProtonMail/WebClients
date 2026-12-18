@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MemberRole } from '../../../sdk';
+import { MemberRole, ServerError } from '../../../sdk';
 import { createFakeDriveVolume } from './fakeDriveVolume';
 
 const createVolume = () =>
@@ -36,6 +36,17 @@ describe('createFakeDriveVolume', () => {
         expect(intoItself).toMatchObject({ ok: false, error });
         expect(intoSub).toMatchObject({ ok: false, error });
         expect((await drive.getNode('volume~folder')).parentUid).toBe('volume~root');
+    });
+
+    it('makes a node uid from the share and node id of an app URL, and fails for an unknown share, as the SDK', async () => {
+        const { drive } = createVolume();
+
+        expect(await drive.getNodeUid('share', 'folder.sub')).toBe('volume~folder.sub');
+        // The SDK only loads the share: it does not check the node.
+        expect(await drive.getNodeUid('share', 'unknown')).toBe('volume~unknown');
+        const error = drive.getNodeUid('unknown', 'folder.sub');
+        await expect(error).rejects.toBeInstanceOf(ServerError);
+        await expect(error).rejects.toMatchObject({ message: 'Invalid ID', code: 2061 });
     });
 
     it('rejects a public link expiring in the past, as the SDK', async () => {
