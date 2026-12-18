@@ -33,7 +33,6 @@ export const organizationThemeListener = (
             return (
                 bootstrapEvent.match(action) ||
                 Boolean(
-                    currentOrganization?.PlanName !== previousOrganization?.PlanName ||
                     currentOrganization?.Settings !== previousOrganization?.Settings ||
                     currentOrganization?.Name !== previousOrganization?.Name ||
                     selectEntitlements(currentState).value !== selectEntitlements(previousState).value
