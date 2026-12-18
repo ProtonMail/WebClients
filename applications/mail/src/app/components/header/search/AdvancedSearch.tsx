@@ -85,9 +85,18 @@ const getRecipients = (value = '') =>
 const formatRecipients = (recipients: Recipient[] = []) => recipients.map(({ Address }) => Address).join(',');
 
 const initializeModel = (history: History, selectedLabelID: string, searchInputValue: string) => {
-    const { keyword, address, wildcard, from = '', to, begin, end } = extractSearchParameters(history.location);
+    const {
+        keyword,
+        address,
+        wildcard,
+        from = '',
+        to,
+        begin,
+        end,
+        attachments,
+    } = extractSearchParameters(history.location);
     const filterUrl = filterFromUrl(history.location);
-    const hasAttachments = filterUrl.Attachments === 1;
+    const hasAttachments = filterUrl.Attachments === 1 || attachments === 1;
     const filter = hasAttachments ? 'has-file' : UNDEFINED;
 
     const category = categoryIDFromUrl(history.location);
@@ -197,6 +206,8 @@ const AdvancedSearch = ({
             end: end ? String(getUnixTime(add(end, { days: 1 }))) : UNDEFINED,
             wildcard: wildcard ? String(wildcard) : UNDEFINED,
             filter,
+            // Set by the search dialog; this form carries attachments in `filter`
+            attachments: UNDEFINED,
             sort: UNDEFINED, // Make sure to reset sort parameter when performing an advanced search
             page: UNDEFINED, // Reset page parameter when performing an advanced search so that search results are shown from the first page
         });

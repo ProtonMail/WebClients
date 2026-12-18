@@ -1,5 +1,6 @@
-import type { Sort } from '@proton/shared/lib/mail/search';
+import type { SearchParameters, Sort } from '@proton/shared/lib/mail/search';
 
+import { isSameSearch } from '../../../helpers/elementSearch';
 import { sortToString } from '../../../helpers/mailboxUrl';
 
 /**
@@ -16,14 +17,14 @@ export interface ParamsTransitionInput {
     /** Params currently in the store */
     previous: {
         sort: Sort;
-        searchKeyword: string | undefined;
+        search: SearchParameters;
         newsletterSubscriptionID: string | undefined;
     };
     /** Params read from the new location */
     next: {
         labelID: string | undefined;
         sort: Sort;
-        searchKeyword: string | undefined;
+        search: SearchParameters;
         isSearching: boolean;
     };
     encryptedSearch: {
@@ -40,8 +41,8 @@ export interface ParamsTransitionInput {
 const isInNewsletterView = ({ previous, next }: ParamsTransitionInput) =>
     previous.newsletterSubscriptionID !== undefined && next.labelID !== undefined;
 
-const hasSearchKeywordChanged = ({ previous, next }: ParamsTransitionInput) =>
-    next.searchKeyword !== previous.searchKeyword;
+/** Any criterion, not only the keyword: the same words with another date range or sender are another search. */
+const hasSearchChanged = ({ previous, next }: ParamsTransitionInput) => !isSameSearch(previous.search, next.search);
 
 /**
  * Both flags decide whether a search goes to the index or to the server (see `isES`), and they
@@ -71,8 +72,8 @@ export const getParamsTransition = (input: ParamsTransitionInput): ParamsTransit
         return 'goToFirstPage';
     }
 
-    // 2. A new search keyword always resets, even in the newsletter view.
-    if (hasSearchKeywordChanged(input)) {
+    // 2. A new search always resets, even in the newsletter view.
+    if (hasSearchChanged(input)) {
         return 'reset';
     }
 

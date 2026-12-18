@@ -3,6 +3,7 @@ import { useHistory } from 'react-router-dom';
 
 import type { Location } from 'history';
 
+import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
 import { useFolders } from '@proton/mail/store/labels/hooks';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
@@ -29,9 +30,10 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
     const history = useHistory();
     const [folders] = useFolders();
     const [mailSettings] = useMailSettings();
+    const announce = useAnnounce();
 
-    const latest = useRef({ history, folders, mailSettings, prepareSearch, onClosed, onCleared });
-    latest.current = { history, folders, mailSettings, prepareSearch, onClosed, onCleared };
+    const latest = useRef({ history, folders, mailSettings, announce, prepareSearch, onClosed, onCleared });
+    latest.current = { history, folders, mailSettings, announce, prepareSearch, onClosed, onCleared };
 
     const [viewModel] = useState(() => {
         return new SearchViewModel({
@@ -43,6 +45,11 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
             navigation: {
                 showResults: (query) => {
                     latest.current.history.push(getSearchUrl(query));
+                },
+            },
+            announcer: {
+                announce: (message) => {
+                    latest.current.announce(message);
                 },
             },
             prepareSearch: () => {

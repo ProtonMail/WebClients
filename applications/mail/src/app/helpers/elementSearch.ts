@@ -7,7 +7,8 @@ export const isSearch = (searchParams: SearchParameters) =>
     !!searchParams.from ||
     !!searchParams.keyword ||
     !!searchParams.to ||
-    !!searchParams.wildcard;
+    !!searchParams.wildcard ||
+    !!searchParams.attachments;
 
 /**
  * Every criterion a search is made of. The `satisfies` makes adding a field to `SearchParameters`
@@ -21,6 +22,7 @@ const SEARCH_KEYS = Object.keys({
     keyword: true,
     to: true,
     wildcard: true,
+    attachments: true,
 } satisfies Record<keyof SearchParameters, true>) as (keyof SearchParameters)[];
 
 /** Compares the criteria themselves, not the object identity: two separately parsed URLs match. */
@@ -29,3 +31,7 @@ export const isSameSearch = (a: SearchParameters, b: SearchParameters) => SEARCH
 export const isEmpty = (filter: Filter) => !Object.keys(filter).length;
 
 export const hasAttachmentsFilter = (filter?: Filter) => filter?.Attachments === 1;
+
+/** Whether only messages with attachments are listed, through the list filter or the search. */
+export const isAttachmentsOnly = (filter: Filter | undefined, search: SearchParameters) =>
+    hasAttachmentsFilter(filter) || search.attachments === 1;

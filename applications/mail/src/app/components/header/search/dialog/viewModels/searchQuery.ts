@@ -6,20 +6,30 @@ import { HUMAN_TO_LABEL_IDS } from '@proton/shared/lib/mail/constants';
 
 import { isSearch } from '../../../../../helpers/elementSearch';
 import { extractSearchParameters, getParamsFromPathname, keywordToString } from '../../../../../helpers/mailboxUrl';
+import type { SearchFilter } from './searchFilters';
+import { hasSearchFilter } from './searchFilters';
 
-/** What the search dialog searches for. Later filters add their own fields. */
+/** What the search dialog searches for. */
 export interface SearchQuery {
     folderID: string;
     keyword: string;
+    /** In the order they were added. */
+    filters: readonly SearchFilter[];
 }
+
+/** Nothing typed and no filter pill: there is nothing to search for. */
+export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean => {
+    return !keyword.trim() && filters.length === 0;
+};
 
 /**
  * The URL of the results page for a query. It starts from an empty hash, so nothing from the page the search was
  * opened on (sort, page, list filter, category) carries over into the new search.
  */
-export const getSearchUrl = ({ folderID, keyword }: SearchQuery): string => {
+export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): string => {
     return changeSearchParams(`/${getHumanLabelID(folderID)}`, '', {
         keyword: keywordToString(keyword),
+        attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
     });
 };
 
@@ -33,8 +43,14 @@ export const getSearchQueryFromUrl = (location: Location): SearchQuery | undefin
         return undefined;
     }
     const rawLabelID = getParamsFromPathname(location.pathname)?.params.labelID ?? '';
+    // The URL doesn't keep the order the pills were added in, so they come back in the + menu's order
+    const filters: SearchFilter[] = [];
+    if (search.attachments === 1) {
+        filters.push({ kind: 'hasAttachments' });
+    }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,
         keyword: search.keyword ?? '',
+        filters,
     };
 };

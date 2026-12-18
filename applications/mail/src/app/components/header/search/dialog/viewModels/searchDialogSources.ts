@@ -23,3 +23,8 @@ export interface SearchFolderSource {
 export interface SearchNavigation {
     showResults(query: SearchQuery): void;
 }
+
+/** Tells screen reader users about changes they may not see, such as a pill removed with Backspace. */
+export interface SearchAnnouncer {
+    announce(message: string): void;
+}

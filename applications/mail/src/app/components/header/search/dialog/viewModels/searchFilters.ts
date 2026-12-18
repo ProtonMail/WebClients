@@ -1,0 +1,44 @@
+import { c } from 'ttag';
+
+/** A filter pill. Each kind appears at most once in a search. */
+export type SearchFilter = { kind: 'hasAttachments' };
+
+export type SearchFilterKind = SearchFilter['kind'];
+
+/** What a pill shows: an optional weak prefix ("From:") and its value. */
+export interface SearchFilterText {
+    prefix?: string;
+    value: string;
+}
+
+export const getSearchFilterText = (filter: SearchFilter): SearchFilterText => {
+    switch (filter.kind) {
+        case 'hasAttachments':
+            return { value: c('Search filter').t`Has attachment` };
+    }
+};
+
+/** The pill's text in one string, for labels and announcements. */
+export const getSearchFilterLabel = (filter: SearchFilter): string => {
+    const { prefix, value } = getSearchFilterText(filter);
+    return prefix ? `${prefix} ${value}` : value;
+};
+
+export const hasSearchFilter = (filters: readonly SearchFilter[], kind: SearchFilterKind): boolean => {
+    return filters.some((filter) => {
+        return filter.kind === kind;
+    });
+};
+
+/** Adds the filter after the others, or in place of the filter of the same kind. */
+export const withSearchFilter = (filters: readonly SearchFilter[], filter: SearchFilter): SearchFilter[] => {
+    const index = filters.findIndex(({ kind }) => {
+        return kind === filter.kind;
+    });
+    if (index === -1) {
+        return [...filters, filter];
+    }
+    return filters.map((existing, existingIndex) => {
+        return existingIndex === index ? filter : existing;
+    });
+};

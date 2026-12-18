@@ -83,6 +83,15 @@
 	gap: rem(4);
 	min-inline-size: 0;
 	overflow: hidden;
+
+	// One line here
+	.search-dialog-pill--filter {
+		max-inline-size: none;
+	}
+
+	.search-dialog-pill-value {
+		white-space: nowrap;
+	}
 }
 
 .search-box-keyword {

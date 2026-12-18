@@ -82,7 +82,7 @@ export const testMetadata = (
         (search.from && !sender.some((string) => string.includes(search.from!))) ||
         (search.to && !recipients.some((string) => string.includes(search.to!))) ||
         // In some cases NumAttachment is undefined for some reason, and are returned in search results.
-        (filter?.Attachments && (NumAttachments ?? 0) === 0) ||
+        ((filter?.Attachments || search.attachments) && (NumAttachments ?? 0) === 0) ||
         (typeof filter?.Unread !== 'undefined' && filter?.Unread !== Unread)
     ) {
         return false;
@@ -102,13 +102,20 @@ export const shouldOnlySortResults = (
     const {
         labelIDs,
         filter,
-        search: { address, from, to, begin, end },
+        search: { address, from, to, begin, end, attachments },
         normalizedKeywords,
     } = normalisedSearchParams;
     const {
         labelIDs: prevLabelIDs,
         filter: prevFilter,
-        search: { address: prevAddress, from: prevFrom, to: prevTo, begin: prevBegin, end: prevEnd },
+        search: {
+            address: prevAddress,
+            from: prevFrom,
+            to: prevTo,
+            begin: prevBegin,
+            end: prevEnd,
+            attachments: prevAttachments,
+        },
         normalizedKeywords: prevNormalisedKeywords,
     } = previousNormSearchParams;
 
@@ -122,6 +129,7 @@ export const shouldOnlySortResults = (
         to !== prevTo ||
         begin !== prevBegin ||
         end !== prevEnd ||
+        attachments !== prevAttachments ||
         !!normalizedKeywords !== !!prevNormalisedKeywords ||
         filter?.Attachments !== prevFilter?.Attachments ||
         filter?.Unread !== prevFilter?.Unread

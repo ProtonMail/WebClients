@@ -10,14 +10,23 @@ describe('getSearchBoxLabel', () => {
     });
 
     it('reads the folder and the words of the current search', () => {
-        expect(getSearchBoxLabel({ query: { folderID: ALL_MAIL.id, keyword: ' invoice ' }, folder: ALL_MAIL })).toBe(
-            'Current search: All mail, invoice. Change search'
-        );
+        expect(
+            getSearchBoxLabel({ query: { folderID: ALL_MAIL.id, keyword: ' invoice ', filters: [] }, folder: ALL_MAIL })
+        ).toBe('Current search: All mail, invoice. Change search');
+    });
+
+    it('reads the filters between the folder and the words', () => {
+        expect(
+            getSearchBoxLabel({
+                query: { folderID: ALL_MAIL.id, keyword: 'invoice', filters: [{ kind: 'hasAttachments' }] },
+                folder: ALL_MAIL,
+            })
+        ).toBe('Current search: All mail, Has attachment, invoice. Change search');
     });
 
     it('reads only the folder without words', () => {
-        expect(getSearchBoxLabel({ query: { folderID: ALL_MAIL.id, keyword: '' }, folder: ALL_MAIL })).toBe(
-            'Current search: All mail. Change search'
-        );
+        expect(
+            getSearchBoxLabel({ query: { folderID: ALL_MAIL.id, keyword: '', filters: [] }, folder: ALL_MAIL })
+        ).toBe('Current search: All mail. Change search');
     });
 });

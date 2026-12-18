@@ -1,10 +1,19 @@
+import { c } from 'ttag';
+
 import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import { ViewModel } from '../../../../../viewModel/ViewModel';
+import type { AddFilterParent } from './AddFilterViewModel';
+import { AddFilterViewModel } from './AddFilterViewModel';
 import { FolderPillViewModel } from './FolderPillViewModel';
-import type { SearchMenuOwner, SearchMenuParent } from './SearchMenuOwner';
+import { PillViewModel } from './PillViewModel';
+import type { SearchMenuOwner } from './SearchMenuOwner';
 import { getSearchBoxLabel } from './searchBoxLabel';
-import type { SearchFolderSource, SearchNavigation } from './searchDialogSources';
+import type { SearchAnnouncer, SearchFolderSource, SearchNavigation } from './searchDialogSources';
+import type { SearchFilter } from './searchFilters';
+import { getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
+import { getSearchFilterIcon } from './searchIcons';
 import type { SearchQuery } from './searchQuery';
+import { isEmptySearchQuery } from './searchQuery';
 import type { CurrentSearch } from './useCurrentSearch';
 
 interface SearchState {
@@ -17,6 +26,10 @@ interface SearchState {
     /** The closed box's accessible name, which reads the search it shows. */
     label: string;
     folderPill: PublicOf<FolderPillViewModel>;
+    /** One pill per filter, in the order they were added. */
+    filterPills: readonly PublicOf<PillViewModel>[];
+    /** The + button, while search is open. */
+    addFilter: PublicOf<AddFilterViewModel> | undefined;
     keyword: string;
     /** Changes each time the focus has to go back to the field, with the caret at the end. */
     fieldFocusRequest: number;
@@ -28,6 +41,7 @@ interface Dependencies {
     loading: boolean;
     folderSource: SearchFolderSource;
     navigation: SearchNavigation;
+    announcer: SearchAnnouncer;
     /** Runs before search opens, to get content search ready. */
     prepareSearch: () => void;
     /** Runs once search closed. */
@@ -45,22 +59,35 @@ export class SearchViewModel extends ViewModel<SearchState> {
 
     private readonly navigation: SearchNavigation;
 
+    private readonly announcer: SearchAnnouncer;
+
     private readonly prepareSearch: () => void;
 
     private readonly onClosed: () => void;
 
     private readonly onCleared: () => void;
 
-    private readonly pillParent: SearchMenuParent;
+    private readonly pillParent: AddFilterParent;
 
     private currentSearch: CurrentSearch | undefined;
 
+    private filters: readonly SearchFilter[] = [];
+
     private menuOwner: SearchMenuOwner | undefined;
 
-    constructor({ search, loading, folderSource, navigation, prepareSearch, onClosed, onCleared }: Dependencies) {
+    constructor({
+        search,
+        loading,
+        folderSource,
+        navigation,
+        announcer,
+        prepareSearch,
+        onClosed,
+        onCleared,
+    }: Dependencies) {
         // The pills exist before `this` does, and only call search back once it does
         let self: SearchViewModel | undefined;
-        const pillParent: SearchMenuParent = {
+        const pillParent: AddFilterParent = {
             menuOpening: (owner) => {
                 return self?.menuOpening(owner) ?? false;
             },
@@ -69,6 +96,9 @@ export class SearchViewModel extends ViewModel<SearchState> {
             },
             requestFieldFocus: () => {
                 self?.requestFieldFocus();
+            },
+            addFilter: (filter) => {
+                self?.addFilter(filter);
             },
         };
         const folderPill = new FolderPillViewModel(
@@ -82,6 +112,8 @@ export class SearchViewModel extends ViewModel<SearchState> {
             showsSearch: false,
             label: getSearchBoxLabel(undefined),
             folderPill,
+            filterPills: [],
+            addFilter: undefined,
             keyword: '',
             fieldFocusRequest: 0,
         });
@@ -89,6 +121,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.pillParent = pillParent;
         this.folderSource = folderSource;
         this.navigation = navigation;
+        this.announcer = announcer;
         this.prepareSearch = prepareSearch;
         this.onClosed = onClosed;
         this.onCleared = onCleared;
@@ -100,6 +133,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         return {
             folderID: this.state.folderPill.folder.id,
             keyword: this.state.keyword,
+            filters: this.filters,
         };
     }
 
@@ -129,7 +163,10 @@ export class SearchViewModel extends ViewModel<SearchState> {
             return false;
         }
         this.prepareSearch();
-        this.update({ isOpen: true });
+        this.update({
+            isOpen: true,
+            addFilter: new AddFilterViewModel(this.pillParent),
+        });
         return true;
     }
 
@@ -138,7 +175,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
             return;
         }
         this.closeMenu();
-        this.update({ isOpen: false });
+        this.update({ isOpen: false, addFilter: undefined });
         this.showSearch(this.currentSearch);
         this.onClosed();
     }
@@ -179,6 +216,16 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.search();
     }
 
+    /** →: picks the highlighted menu item. Returns false when no menu is open, leaving the key to the field. */
+    goForward(): boolean {
+        if (!this.menuOwner) {
+            return false;
+        }
+        this.menuOwner.pickHighlighted();
+        this.requestFieldFocus();
+        return true;
+    }
+
     /** Esc: closes the open menu, or search when no menu is open. */
     cancel() {
         if (this.menuOwner) {
@@ -189,8 +236,16 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.close();
     }
 
+    /** Backspace with the caret at the start of the field. The folder pill stays. */
+    removeLastFilter() {
+        const lastFilter = this.filters[this.filters.length - 1];
+        if (lastFilter) {
+            this.removeFilter(lastFilter);
+        }
+    }
+
     search() {
-        if (!this.state.keyword.trim()) {
+        if (isEmptySearchQuery(this.query)) {
             return;
         }
         this.navigation.showResults(this.query);
@@ -212,6 +267,48 @@ export class SearchViewModel extends ViewModel<SearchState> {
             keyword: search?.query.keyword ?? '',
             folderPill,
         });
+        this.setFilters(search?.query.filters ?? []);
+    }
+
+    private setFilters(filters: readonly SearchFilter[]) {
+        this.filters = filters;
+        this.update({
+            filterPills: filters.map((filter) => {
+                return new PillViewModel({
+                    id: filter.kind,
+                    icon: getSearchFilterIcon(filter),
+                    text: getSearchFilterText(filter),
+                    label: getSearchFilterLabel(filter),
+                    onRemove: () => {
+                        this.removeFilter(filter);
+                    },
+                });
+            }),
+        });
+    }
+
+    private addFilter(filter: SearchFilter) {
+        this.closeMenu();
+        this.setFilters(withSearchFilter(this.filters, filter));
+        const label = getSearchFilterLabel(filter);
+        // translator: Read by screen readers when a search filter is added, e.g. "Has attachment filter added"
+        this.announcer.announce(c('Info').t`${label} filter added`);
+    }
+
+    /** Opens search first when the pill's × was clicked in the closed box. */
+    private removeFilter(removed: SearchFilter) {
+        if (!this.open()) {
+            return;
+        }
+        this.setFilters(
+            this.filters.filter((filter) => {
+                return filter !== removed;
+            })
+        );
+        this.requestFieldFocus();
+        const label = getSearchFilterLabel(removed);
+        // translator: Read by screen readers when a search filter is removed, e.g. "Has attachment filter removed"
+        this.announcer.announce(c('Info').t`${label} filter removed`);
     }
 
     /** Opens search first when the folder pill was clicked in the closed box. */

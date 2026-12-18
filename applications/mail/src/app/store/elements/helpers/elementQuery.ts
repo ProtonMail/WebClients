@@ -45,7 +45,7 @@ const getQueryElementsParameters = ({
         To: search.to,
         From: search.from,
         // Subject,
-        Attachments: filter.Attachments,
+        Attachments: filter.Attachments ?? search.attachments,
         Unread: filter.Unread,
         AddressID: search.address,
         // ID,

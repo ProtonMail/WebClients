@@ -11,10 +11,13 @@ import generateUID from '@proton/utils/generateUID';
 
 import type { PublicOf } from '../../../../viewModel/PublicOf';
 import { useOptionalViewModel, useViewModel } from '../../../../viewModel/useViewModel';
+import { AddFilterButton } from './AddFilterButton';
 import { FolderPill } from './FolderPill';
 import { SearchFilterMenu } from './SearchFilterMenu';
 import { SearchMenuPopover } from './SearchMenuPopover';
+import { SearchPill } from './SearchPill';
 import { getMenuItemID } from './searchMenuItems';
+import { useOpenSearchMenu } from './useOpenSearchMenu';
 import type { SearchViewModel } from './viewModels/SearchViewModel';
 
 import './SearchDialog.scss';
@@ -62,10 +65,10 @@ interface Props {
 }
 
 export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
-    const { folderPill, keyword, fieldFocusRequest } = useViewModel(viewModel);
+    const { folderPill, filterPills, addFilter, keyword, fieldFocusRequest } = useViewModel(viewModel);
     const { menu: folderMenu } = useViewModel(folderPill);
-    const folderMenuState = useOptionalViewModel(folderMenu);
-    const isMenuOpen = !!folderMenu;
+    const { isOpen: isMenuOpen, itemsMenu } = useOpenSearchMenu(viewModel);
+    const itemsMenuState = useOptionalViewModel(itemsMenu);
 
     const [uid] = useState(() => {
         return generateUID('search-dialog');
@@ -99,7 +102,8 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
             return;
         }
         setMenuPosition(getMenuPosition(rootRef.current, opener));
-    }, [isMenuOpen, menuID]);
+        // The pills before + can move it to another line, so the + menu follows it
+    }, [isMenuOpen, menuID, filterPills]);
 
     useEffect(() => {
         const handleMouseDown = ({ target }: MouseEvent) => {
@@ -141,6 +145,11 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
                     event.preventDefault();
                 }
                 break;
+            case 'ArrowRight':
+                if (viewModel.goForward()) {
+                    event.preventDefault();
+                }
+                break;
         }
     };
 
@@ -148,10 +157,18 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
         if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
             event.preventDefault();
             viewModel.confirm();
+            return;
+        }
+        if (event.key === 'Backspace') {
+            const { selectionStart, selectionEnd } = event.currentTarget;
+            if (selectionStart === 0 && selectionEnd === 0) {
+                event.preventDefault();
+                viewModel.removeLastFilter();
+            }
         }
     };
 
-    const activeDescendant = folderMenuState ? getMenuItemID(menuID, folderMenuState.highlightedIndex) : undefined;
+    const activeDescendant = itemsMenuState ? getMenuItemID(menuID, itemsMenuState.highlightedIndex) : undefined;
 
     return (
         <Portal>
@@ -169,7 +186,11 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
                         <IcMagnifier size={4} className="search-dialog-input-icon shrink-0 color-weak" />
                         <div className="search-dialog-pills">
                             <FolderPill viewModel={folderPill} menuID={menuID} />
+                            {filterPills.map((pill) => {
+                                return <SearchPill key={pill.id} viewModel={pill} />;
+                            })}
                             <div className="search-dialog-field-unit">
+                                {addFilter && <AddFilterButton viewModel={addFilter} menuID={menuID} />}
                                 <input
                                     ref={fieldRef}
                                     type="text"
@@ -207,6 +228,9 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
                         <SearchMenuPopover>
                             {folderMenu && (
                                 <SearchFilterMenu id={menuID} label={c('Label').t`Search in`} viewModel={folderMenu} />
+                            )}
+                            {!folderMenu && itemsMenu && (
+                                <SearchFilterMenu id={menuID} label={c('Action').t`Add filter`} viewModel={itemsMenu} />
                             )}
                         </SearchMenuPopover>
                     </div>
