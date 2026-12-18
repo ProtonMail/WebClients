@@ -3,10 +3,10 @@ import { type ReactNode, useCallback, useLayoutEffect, useMemo, useRef, useState
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import CollapsingBreadcrumbs from '@proton/components/components/collapsingBreadcrumbs/CollapsingBreadcrumbs';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';

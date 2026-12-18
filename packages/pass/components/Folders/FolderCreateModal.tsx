@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 
 import { useMemoSelector } from '../../hooks/useMemoSelector';
 import { useRequest } from '../../hooks/useRequest';

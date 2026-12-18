@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 
 import { createHappyDomPageDriver } from '../../happyDomPageDriver';
 import { FileBrowser } from './FileBrowser';

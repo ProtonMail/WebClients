@@ -1,4 +1,4 @@
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import { splitExtension } from '@proton/shared/lib/helpers/file';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 

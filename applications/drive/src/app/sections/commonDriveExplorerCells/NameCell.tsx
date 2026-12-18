@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import { MiddleEllipsis } from '@proton/atoms/MiddleEllipsis/MiddleEllipsis';
 import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
 import { SignatureIcon } from '@proton/drive/components/SignatureIcon/SignatureIcon';
 import { getNodeTypeDescription } from '@proton/drive/modules/intl';
