@@ -15,10 +15,11 @@ import {
     Mp4OutputFormat,
 } from 'mediabunny';
 
+import { type DolbyAudioAdapter, getDolbyOutput } from './dolbyOutput';
 import { createMediaOutput, openMediaSource } from './mediaOutput';
 import type { VideoPlaybackDriver } from './mountPlayback';
 import { createPlaybackBudget } from './playbackBudget';
-import { PlaybackError, withPlaybackResult } from './playbackError';
+import { PlaybackError, classifyPlaybackError, withPlaybackResult } from './playbackError';
 
 declare global {
     interface Window {
@@ -29,7 +30,8 @@ declare global {
 export function createMediabunnyDriver(
     read: (offset: number, length: number, signal: AbortSignal) => Promise<Uint8Array<ArrayBuffer>>,
     size: number,
-    declaredDuration?: number
+    declaredDuration?: number,
+    addDolbyAudio?: DolbyAudioAdapter
 ): VideoPlaybackDriver {
     const MediaSourceClass = window.MediaSource ?? window.ManagedMediaSource;
     if (!MediaSourceClass) {
@@ -109,11 +111,18 @@ export function createMediabunnyDriver(
                 const candidates =
                     request.audioId === undefined ? tracks : tracks.filter(({ id }) => id === request.audioId);
                 const choices = await playableAudio(candidates, track, MediaSourceClass, outputFormat, signal);
-                const id = request.audioId ?? (format === MATROSKA ? choices[0]?.track.id : tracks[0]?.id);
+                const id =
+                    request.audioId ??
+                    (format === MATROSKA
+                        ? (choices.find(({ mode }) => mode === 'copy') ?? choices[0])?.track.id
+                        : tracks[0]?.id);
                 const audio = choices.find(({ track }) => track.id === id);
-                // TODO: Try audio conversion adapters here after exhausting native passthrough.
                 if (tracks.length && !audio) {
                     throw new PlaybackError('unsupported_audio');
+                }
+                // Request the full player before exposing tracks or attaching a media source.
+                if (audio && !addDolbyAudio && choices.some(({ mode }) => mode === 'dolby')) {
+                    throw new PlaybackError('needs_dolby');
                 }
                 if (audio && request.audioId === undefined) {
                     const options = await Promise.all(
@@ -130,7 +139,7 @@ export function createMediabunnyDriver(
                     request.onAudioTracks(options, audio.track.id);
                 }
                 budget.startFragment();
-                await playFrom(request, MediaSourceClass, track, audio, duration, budget, outputFormat);
+                await playFrom(request, MediaSourceClass, track, audio, duration, budget, outputFormat, addDolbyAudio);
             } finally {
                 signal.removeEventListener('abort', dispose);
                 input.dispose();
@@ -143,11 +152,10 @@ export function createMediabunnyDriver(
     };
 }
 
-type PlaybackAudioTrack = {
-    track: InputAudioTrack;
-    codec: AudioCodec;
-    config: AudioDecoderConfig;
-};
+type PlaybackAudioTrack = { track: InputAudioTrack; codecString: string } & (
+    | { mode: 'copy'; codec: AudioCodec; config: AudioDecoderConfig }
+    | { mode: 'dolby'; codec: 'aac' | 'opus'; sampleRate: number }
+);
 
 type PlaybackFormat = Mp4OutputFormat | WebMOutputFormat;
 
@@ -171,11 +179,14 @@ async function playableAudio(
     }
     const supportedCodecs = format.getSupportedAudioCodecs();
 
+    const supportsAudio = (codec: string) =>
+        MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, codec));
+    const dolbyOutputs = new Map<number, ReturnType<typeof getDolbyOutput>>();
     for (const track of tracks) {
         signal.throwIfAborted();
         try {
             const codec = await track.getCodec();
-            if (!codec || !supportedCodecs.includes(codec)) {
+            if (!codec || (!supportedCodecs.includes(codec) && codec !== 'ac3' && codec !== 'eac3')) {
                 continue;
             }
             // Mediabunny may scan for the first packet to distinguish DTS variants.
@@ -189,11 +200,24 @@ async function playableAudio(
                 continue;
             }
             const config = await track.getDecoderConfig();
-            if (
-                config &&
-                MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, config.codec))
-            ) {
-                choices.push({ track, codec, config });
+            if (!config) {
+                continue;
+            }
+            if (supportedCodecs.includes(codec) && supportsAudio(config.codec)) {
+                choices.push({ track, mode: 'copy', codec, config, codecString: config.codec });
+            } else if ((codec === 'ac3' || codec === 'eac3') && [1, 2, 6, 8].includes(config.numberOfChannels)) {
+                let output = dolbyOutputs.get(config.sampleRate);
+                if (!output) {
+                    output = getDolbyOutput(
+                        config.sampleRate,
+                        (codec, codecString) => supportedCodecs.includes(codec) && supportsAudio(codecString)
+                    );
+                    dolbyOutputs.set(config.sampleRate, output);
+                }
+                const target = await output;
+                if (target) {
+                    choices.push({ track, mode: 'dolby', sampleRate: config.sampleRate, ...target });
+                }
             }
         } catch {
             // A malformed audio track should not prevent use of the other tracks.
@@ -210,14 +234,15 @@ async function playFrom(
     audio: PlaybackAudioTrack | undefined,
     duration: number,
     budget: ReturnType<typeof createPlaybackBudget>,
-    format: PlaybackFormat
+    format: PlaybackFormat,
+    addDolbyAudio?: DolbyAudioAdapter
 ) {
     const videoCodec = await videoTrack.getCodec();
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoCodec || !videoConfig) {
         throw new PlaybackError('unsupported_video');
     }
-    const mime = getPlaybackMimeType(format, videoConfig.codec, audio?.config.codec);
+    const mime = getPlaybackMimeType(format, videoConfig.codec, audio?.codecString);
 
     const { ms, buffer } = await openMediaSource(video, MediaSourceClass, mime, duration, start, signal);
     const writer = createMediaOutput(video, buffer, format, start, signal);
@@ -228,9 +253,13 @@ async function playFrom(
             rotation: format.supportsVideoTransformationMetadata ? await videoTrack.getRotation() : undefined,
             decoderConfig: videoConfig,
         });
-        const audioSource = audio ? new EncodedAudioPacketSource(audio.codec) : undefined;
-        if (audioSource && audio) {
-            output.addAudioTrack(audioSource, { decoderConfig: audio.config });
+        const encoded = audio?.mode === 'copy' ? new EncodedAudioPacketSource(audio.codec) : undefined;
+        const convert =
+            audio?.mode === 'dolby'
+                ? addDolbyAudio?.(output, audio.codec, audio.sampleRate, duration, signal)
+                : undefined;
+        if (encoded && audio?.mode === 'copy') {
+            output.addAudioTrack(encoded, { decoderConfig: audio.config });
         }
         signal.throwIfAborted();
         await output.start();
@@ -246,18 +275,32 @@ async function playFrom(
             videoSource.close();
         };
         const copyAudio = async () => {
-            if (!audioSource || !audio) {
+            if (!audio) {
                 return;
             }
             const packets = new EncodedPacketSink(audio.track);
             const first = keyframe ? await packets.getPacket(keyframe.timestamp) : null;
             signal.throwIfAborted();
-            for await (const packet of packets.packets(first ?? undefined)) {
-                signal.throwIfAborted();
-                budget.addPacket(packet.byteLength);
-                await audioSource.add(packet, { decoderConfig: audio.config });
+            async function* budgetedPackets() {
+                for await (const packet of packets.packets(first ?? undefined)) {
+                    signal.throwIfAborted();
+                    budget.addPacket(packet.byteLength);
+                    yield packet;
+                }
             }
-            audioSource.close();
+            if (convert) {
+                try {
+                    await convert(budgetedPackets());
+                } catch (error) {
+                    signal.throwIfAborted();
+                    throw new PlaybackError(classifyPlaybackError(error, 'audio_conversion'));
+                }
+            } else if (audio.mode === 'copy' && encoded) {
+                for await (const packet of budgetedPackets()) {
+                    await encoded.add(packet, { decoderConfig: audio.config });
+                }
+                encoded.close();
+            }
         };
         await Promise.all([copyVideo(), copyAudio()]);
         signal.throwIfAborted();

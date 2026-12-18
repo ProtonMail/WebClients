@@ -128,6 +128,11 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
             test: /proton_foundation_search_bg\.wasm$/,
             type: 'asset/resource',
         });
+        // The host transfers this binary to the video sandbox through getAsset().
+        config.module?.rules.push({
+            test: /proton-stream-ffmpeg\.wasm$/,
+            type: 'asset/resource',
+        });
 
         // react-router-dom-v5-compat is React Router 6 behind v5's API: it imports its own react-router, 6, which the
         // app's react-router alias (getReactResolve, 5) would replace

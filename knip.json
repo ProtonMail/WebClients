@@ -296,7 +296,11 @@
             "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/drive": {
-            "entry": ["modules/sandbox/createSandboxedLibrary.ts", "modules/sandbox/sandboxed/index.ts"],
+            "entry": [
+                "modules/sandbox/createSandboxedLibrary.ts",
+                "modules/sandbox/sandboxed/index.ts",
+                "modules/videoPreview/*.sandboxed.ts"
+            ],
             "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/encrypted-search": {
