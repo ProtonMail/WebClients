@@ -42,6 +42,11 @@ export interface SearchNavigation {
     showResults(query: SearchQuery): void;
 }
 
+/** Gives the time date presets and the custom range picker are relative to. */
+export interface SearchClock {
+    now(): Date;
+}
+
 /** Tells screen reader users about changes they may not see, such as a pill removed with Backspace. */
 export interface SearchAnnouncer {
     announce(message: string): void;

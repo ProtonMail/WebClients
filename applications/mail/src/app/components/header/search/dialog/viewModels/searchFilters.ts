@@ -3,8 +3,8 @@ import { c } from 'ttag';
 import { getLabelFromCategoryId } from '@proton/mail/features/categoriesView/categoriesStringHelpers';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
 
-import type { SearchDatePreset } from './searchDates';
-import { getSearchDatePresetName } from './searchDates';
+import type { SearchDateRange } from './searchDates';
+import { getSearchDateRangeName } from './searchDates';
 import type { SearchLabel } from './searchDialogSources';
 
 /** A filter pill. Each kind appears at most once in a search. */
@@ -14,7 +14,7 @@ export type SearchFilter =
     | { kind: 'starred' }
     | { kind: 'label'; label: SearchLabel }
     | { kind: 'category'; categoryID: CategoryLabelID }
-    | { kind: 'date'; preset: SearchDatePreset };
+    | { kind: 'date'; range: SearchDateRange };
 
 export type SearchFilterKind = SearchFilter['kind'];
 
@@ -40,7 +40,7 @@ export const getSearchFilterText = (filter: SearchFilter): SearchFilterText => {
             return { prefix: c('Search filter').t`Category:`, value: getLabelFromCategoryId(filter.categoryID) };
         case 'date':
             // translator: Prefix of a search filter pill, followed by a date range: "Date: Last 7 days"
-            return { prefix: c('Search filter').t`Date:`, value: getSearchDatePresetName(filter.preset) };
+            return { prefix: c('Search filter').t`Date:`, value: getSearchDateRangeName(filter.range) };
     }
 };
 

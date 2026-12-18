@@ -6,7 +6,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { IcChevronLeft } from '@proton/icons/icons/IcChevronLeft';
 
 import type { PublicOf } from '../../../../viewModel/PublicOf';
-import { useViewModel } from '../../../../viewModel/useViewModel';
+import { useOptionalViewModel, useViewModel } from '../../../../viewModel/useViewModel';
+import { DateFilterMenu } from './DateFilterMenu';
 import { SearchFilterMenu } from './SearchFilterMenu';
 import type { AddFilterViewModel } from './viewModels/AddFilterViewModel';
 
@@ -45,12 +46,13 @@ interface Props {
 /** The menu of +: the filters it adds, or the menu of the one picked, under a back header. */
 export const AddFilterMenu = ({ id, viewModel }: Props) => {
     const { menu, dateMenu, labelMenu, categoryMenu } = useViewModel(viewModel);
+    const dateMenuState = useOptionalViewModel(dateMenu);
 
     if (dateMenu) {
-        const title = c('Search filter').t`Date`;
+        const title = dateMenuState?.picker ? c('Search filter').t`Custom range` : c('Search filter').t`Date`;
         return (
             <BackHeader title={title} viewModel={viewModel}>
-                <SearchFilterMenu id={id} label={title} viewModel={dateMenu} />
+                <DateFilterMenu id={id} viewModel={dateMenu} />
             </BackHeader>
         );
     }

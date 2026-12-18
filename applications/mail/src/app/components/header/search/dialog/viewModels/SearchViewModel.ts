@@ -8,15 +8,17 @@ import { FolderPillViewModel } from './FolderPillViewModel';
 import { PillViewModel } from './PillViewModel';
 import type { SearchMenuOwner } from './SearchMenuOwner';
 import { getSearchBoxLabel } from './searchBoxLabel';
+import { isSearchDayRange } from './searchDates';
 import type {
     SearchAnnouncer,
     SearchCategorySource,
+    SearchClock,
     SearchFolderSource,
     SearchLabelSource,
     SearchNavigation,
 } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
-import { getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
+import { findSearchFilter, getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
 import { getSearchFilterIcon } from './searchIcons';
 import type { SearchQuery } from './searchQuery';
 import { isEmptySearchQuery } from './searchQuery';
@@ -50,6 +52,7 @@ interface Dependencies {
     categorySource: SearchCategorySource;
     navigation: SearchNavigation;
     announcer: SearchAnnouncer;
+    clock: SearchClock;
     /** Runs before search opens, to get content search ready. */
     prepareSearch: () => void;
     /** Runs once search closed. */
@@ -73,6 +76,8 @@ export class SearchViewModel extends ViewModel<SearchState> {
 
     private readonly announcer: SearchAnnouncer;
 
+    private readonly clock: SearchClock;
+
     private readonly prepareSearch: () => void;
 
     private readonly onClosed: () => void;
@@ -95,6 +100,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         categorySource,
         navigation,
         announcer,
+        clock,
         prepareSearch,
         onClosed,
         onCleared,
@@ -138,6 +144,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.categorySource = categorySource;
         this.navigation = navigation;
         this.announcer = announcer;
+        this.clock = clock;
         this.prepareSearch = prepareSearch;
         this.onClosed = onClosed;
         this.onCleared = onCleared;
@@ -184,6 +191,10 @@ export class SearchViewModel extends ViewModel<SearchState> {
             addFilter: new AddFilterViewModel(this.pillParent, {
                 labelSource: this.labelSource,
                 categorySource: this.categorySource,
+                clock: this.clock,
+                getDayRange: () => {
+                    return this.getDayRange();
+                },
             }),
         });
         return true;
@@ -278,6 +289,12 @@ export class SearchViewModel extends ViewModel<SearchState> {
         }
         this.navigation.showResults(this.query);
         this.close();
+    }
+
+    /** The days of the Date pill, if they were picked in the custom range picker. */
+    private getDayRange() {
+        const range = findSearchFilter(this.filters, 'date')?.range;
+        return range && isSearchDayRange(range) ? range : undefined;
     }
 
     /** Shows the pills and words of this search, or of an empty one, as they were before any change. */

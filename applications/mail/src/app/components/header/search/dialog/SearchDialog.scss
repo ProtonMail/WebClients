@@ -244,3 +244,41 @@
 	font-weight: var(--font-weight-medium);
 	line-height: rem(14);
 }
+
+.search-dialog-menu-separator {
+	block-size: 1px;
+	margin-block: rem(4);
+	border: 0;
+	background-color: var(--border-weak);
+}
+
+// The custom date range picker, in place of the + menu's entries
+.search-dialog-date-range {
+	display: flex;
+	flex-direction: column;
+}
+
+.search-dialog-date-fields {
+	display: flex;
+	gap: rem(8);
+	padding-block-end: rem(4);
+	padding-inline: rem(8);
+}
+
+.search-dialog-date-field {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.search-dialog-calendar {
+	padding-block: rem(16) rem(12);
+	padding-inline: rem(10);
+}
+
+.search-dialog-date-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: rem(8);
+	padding-block: rem(4);
+	padding-inline: rem(8);
+}

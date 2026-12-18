@@ -4,10 +4,11 @@ import { getLabelFromCategoryId } from '@proton/mail/features/categoriesView/cat
 
 import type { PublicOf } from '../../../../../viewModel/PublicOf';
 import { ViewModel } from '../../../../../viewModel/ViewModel';
+import { DateFilterMenuViewModel } from './DateFilterMenuViewModel';
 import { MenuViewModel } from './MenuViewModel';
 import type { SearchMenuOwner, SearchMenuParent } from './SearchMenuOwner';
-import { SEARCH_DATE_PRESETS, getSearchDatePresetName } from './searchDates';
-import type { SearchCategorySource, SearchLabelSource } from './searchDialogSources';
+import type { SearchDayRange } from './searchDates';
+import type { SearchCategorySource, SearchClock, SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import type { SearchIcon } from './searchIcons';
 
@@ -21,7 +22,7 @@ type AddFilterOption = { id: string; label: string; icon: SearchIcon } & (
 interface AddFilterState {
     /** The filters, set while + is open. */
     menu: PublicOf<MenuViewModel> | undefined;
-    dateMenu: PublicOf<MenuViewModel> | undefined;
+    dateMenu: PublicOf<DateFilterMenuViewModel> | undefined;
     labelMenu: PublicOf<MenuViewModel> | undefined;
     categoryMenu: PublicOf<MenuViewModel> | undefined;
 }
@@ -37,6 +38,9 @@ export interface AddFilterParent extends SearchMenuParent {
 export interface AddFilterSources {
     labelSource: SearchLabelSource;
     categorySource: SearchCategorySource;
+    clock: SearchClock;
+    /** The days of the Date pill already there, if they were picked in the custom range picker. */
+    getDayRange: () => SearchDayRange | undefined;
 }
 
 /**
@@ -89,7 +93,9 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
         if (!dateMenu && !labelMenu && !categoryMenu) {
             return false;
         }
-        this.update(NO_FILTER_MENU);
+        if (!dateMenu?.back()) {
+            this.update(NO_FILTER_MENU);
+        }
         this.parent.requestFieldFocus();
         return true;
     }
@@ -119,12 +125,15 @@ export class AddFilterViewModel extends ViewModel<AddFilterState> implements Sea
     }
 
     private openDateMenu() {
-        const dateMenu = new MenuViewModel({
-            items: SEARCH_DATE_PRESETS.map((preset) => {
-                return { id: preset, label: getSearchDatePresetName(preset) };
-            }),
-            onPick: (index) => {
-                this.parent.addFilter({ kind: 'date', preset: SEARCH_DATE_PRESETS[index] });
+        const dateMenu = new DateFilterMenuViewModel({
+            clock: this.sources.clock,
+            getDayRange: this.sources.getDayRange,
+            onPick: (filter) => {
+                this.parent.addFilter(filter);
+            },
+            onCancel: () => {
+                this.closeMenu();
+                this.parent.requestFieldFocus();
             },
         });
         this.update({ ...NO_FILTER_MENU, dateMenu });

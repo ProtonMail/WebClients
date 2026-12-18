@@ -96,6 +96,13 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
         focusField();
     }, [fieldFocusRequest]);
 
+    // A menu that had the focus (the date range picker) takes it away when it closes: give it back to the field
+    useEffect(() => {
+        if (!isMenuOpen && !rootRef.current?.contains(document.activeElement)) {
+            focusField();
+        }
+    }, [isMenuOpen]);
+
     useLayoutEffect(() => {
         const opener = getMenuOpener(rootRef.current, menuID);
         if (!isMenuOpen || !rootRef.current || !opener) {

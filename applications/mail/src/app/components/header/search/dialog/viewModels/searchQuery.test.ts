@@ -123,13 +123,32 @@ describe('getSearchUrl with a category', () => {
 describe('getSearchUrl with a date', () => {
     it('carries the preset as its begin relative to now, open-ended, and its name', () => {
         const url = getSearchUrl(
-            { folderID: MAILBOX_LABEL_IDS.ALL_MAIL, keyword: '', filters: [{ kind: 'date', preset: 'last7Days' }] },
+            {
+                folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+                keyword: '',
+                filters: [{ kind: 'date', range: { preset: 'last7Days' } }],
+            },
             NOW
         );
 
         const begin = getUnixTime(new Date(2026, 8, 9));
         expect(url).toBe(`/all-mail#begin=${begin}&datePreset=last7Days`);
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ begin });
+    });
+
+    it('carries a custom range with both days included, without a preset name', () => {
+        const url = getSearchUrl(
+            {
+                folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+                keyword: '',
+                filters: [{ kind: 'date', range: { from: new Date(2026, 8, 1), to: new Date(2026, 8, 30) } }],
+            },
+            NOW
+        );
+
+        const begin = getUnixTime(new Date(2026, 8, 1));
+        const end = getUnixTime(new Date(2026, 9, 1));
+        expect(url).toBe(`/all-mail#begin=${begin}&end=${end}`);
     });
 });
 
@@ -152,11 +171,15 @@ describe('isEmptySearchQuery', () => {
 const LABELS = [{ id: 'label-id', name: 'Work' }];
 
 const readQuery = (url: string) => {
-    return getSearchQueryFromUrl(toLocation(url), {
-        getLabels: () => {
-            return LABELS;
+    return getSearchQueryFromUrl(
+        toLocation(url),
+        {
+            getLabels: () => {
+                return LABELS;
+            },
         },
-    });
+        NOW
+    );
 };
 
 describe('getSearchQueryFromUrl', () => {
@@ -209,9 +232,23 @@ describe('getSearchQueryFromUrl', () => {
 
     it('reads a date preset back by its name', () => {
         expect(readQuery('/all-mail#begin=1786485600&datePreset=last7Days')?.filters).toEqual([
-            { kind: 'date', preset: 'last7Days' },
+            { kind: 'date', range: { preset: 'last7Days' } },
         ]);
-        expect(readQuery('/all-mail#begin=1786485600&datePreset=unknown')?.filters).toEqual([]);
+        expect(readQuery('/all-mail#begin=1786485600&datePreset=unknown')?.filters).toEqual([
+            { kind: 'date', range: { from: new Date(1786485600 * 1000), to: NOW } },
+        ]);
+    });
+
+    it('reads other dates back as the days they cover', () => {
+        const begin = getUnixTime(new Date(2026, 8, 1));
+        const end = getUnixTime(new Date(2026, 9, 1));
+
+        expect(readQuery(`/all-mail#begin=${begin}&end=${end}`)?.filters).toEqual([
+            { kind: 'date', range: { from: new Date(2026, 8, 1), to: new Date(2026, 8, 30) } },
+        ]);
+        expect(readQuery(`/all-mail#begin=${begin}`)?.filters).toEqual([
+            { kind: 'date', range: { from: new Date(2026, 8, 1), to: NOW } },
+        ]);
     });
 
     it('leaves the date preset out once the dates are gone from the URL', () => {
