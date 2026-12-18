@@ -53,6 +53,11 @@ export const createVisibilityFilterSelector = <T extends { shareId: string }>(fi
         return entries.filter(({ shareId }) => shareIds.includes(shareId));
     });
 
+export const createDedupeFilterSelector = <T extends { shareId: string }>(filterableSelector: (state: State) => T[]) =>
+    createSelector([filterableSelector, selectShareDedupeState], (entries, shareIds) =>
+        entries.filter(({ shareId }) => shareIds.includes(shareId))
+    );
+
 export const selectItemShares = createSelector([selectDedupedShares], (s) => s.filter(isItemShare));
 
 export const selectVisibleWritableShares = createSelector([selectVisibleShares], (v) => v.filter(isShareWritable));

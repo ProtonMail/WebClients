@@ -1,4 +1,5 @@
 import type { ItemUpdateFlagsRequest } from '../../types/api/pass';
+import type { ShareId } from '../../types/crypto/pass-types';
 import type { SelectedItem } from '../../types/data/items';
 import { ItemFlag } from '../../types/data/items';
 import type { MaybeNull } from '../../types/utils';
@@ -9,6 +10,8 @@ export enum MonitorCheckType {
     COMPROMISED = 'compromised',
     MISSING_2FA = '2fa',
 }
+
+export type MonitorScope = { shareIds?: ShareId[]; includeHidden?: boolean };
 
 type MonitorCheckSkipFlagKey = keyof Pick<
     ItemUpdateFlagsRequest,

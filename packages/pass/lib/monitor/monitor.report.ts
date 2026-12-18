@@ -15,6 +15,7 @@ import { prop } from '../../utils/fp/lens';
 import { getEpoch } from '../../utils/time/epoch';
 import { isBusinessPlan } from '../organization/helpers';
 import type { MonitorService } from './service';
+import type { MonitorScope } from './types';
 
 export const createMonitorReport = debounce(
     async ({
@@ -29,12 +30,15 @@ export const createMonitorReport = debounce(
         try {
             if (!isBusinessPlan(selectPassPlan(state))) return;
 
-            const shareIds = selectOwnedVaults(state).map(prop('shareId'));
-            const reusedCount = selectDuplicatePasswords(shareIds)(state).length;
-            const excludedCount = selectExcludedItems(shareIds)(state).length;
-            const compromisedCount = selectCompromisedPasswordsReportCount(shareIds)(state);
-            const missing2FAs = await monitor.checkMissing2FAs({ shareIds });
-            const weakPasswords = await monitor.checkWeakPasswords({ shareIds });
+            const scope: MonitorScope = {
+                shareIds: selectOwnedVaults(state).map(prop('shareId')),
+                includeHidden: true,
+            };
+            const reusedCount = selectDuplicatePasswords(scope)(state).length;
+            const excludedCount = selectExcludedItems(scope)(state).length;
+            const compromisedCount = selectCompromisedPasswordsReportCount(scope)(state);
+            const missing2FAs = await monitor.checkMissing2FAs(scope);
+            const weakPasswords = await monitor.checkWeakPasswords(scope);
 
             await dispatch(
                 {
