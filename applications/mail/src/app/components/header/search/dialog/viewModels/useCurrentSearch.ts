@@ -30,7 +30,7 @@ export const useCurrentSearch = (location: Location): CurrentSearch | undefined 
                 });
             },
         };
-        const query = getSearchQueryFromUrl(location, labelSource);
+        const query = getSearchQueryFromUrl(location, labelSource, new Date());
         if (!query) {
             return undefined;
         }

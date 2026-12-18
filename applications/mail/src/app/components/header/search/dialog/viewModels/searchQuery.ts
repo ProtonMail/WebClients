@@ -1,4 +1,4 @@
-import { getUnixTime } from 'date-fns';
+import { fromUnixTime, getUnixTime, subDays } from 'date-fns';
 import type { Location } from 'history';
 
 import { getHumanLabelID, isCategoryLabel } from '@proton/mail/helpers/location';
@@ -13,7 +13,8 @@ import {
     getParamsFromPathname,
     keywordToString,
 } from '../../../../../helpers/mailboxUrl';
-import { getSearchDatePresetBounds, isSearchDatePreset } from './searchDates';
+import type { SearchDateRange } from './searchDates';
+import { getSearchDateRangeBounds, isSearchDatePreset, isSearchDayRange } from './searchDates';
 import type { SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import { findSearchFilter, hasSearchFilter } from './searchFilters';
@@ -32,18 +33,18 @@ const getCategoryParam = (categoryID: string | undefined): string | undefined =>
 
 /**
  * The date range as the results page reads it, in seconds: `begin` inclusive, `end` the start of the day after the
- * last one, like the advanced search form. The preset's name goes along so the pill can be shown again.
+ * last one, like the advanced search form. A preset's name goes along so the pill can be shown again.
  */
 const getDateParams = (filters: readonly SearchFilter[], now: Date) => {
     const date = findSearchFilter(filters, 'date');
     if (!date) {
         return {};
     }
-    const { begin, end } = getSearchDatePresetBounds(date.preset, now);
+    const { begin, end } = getSearchDateRangeBounds(date.range, now);
     return {
         begin: String(getUnixTime(begin)),
         end: end ? String(getUnixTime(end)) : undefined,
-        datePreset: date.preset,
+        datePreset: isSearchDayRange(date.range) ? undefined : date.range.preset,
     };
 };
 
@@ -72,10 +73,35 @@ export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery, now: D
 };
 
 /**
+ * A preset is shown again by its name rather than the days it covered then. Other dates are the days from `begin` to
+ * the day before `end`, or to today without `end`.
+ */
+const getDateRangeFromUrl = (
+    location: Location,
+    begin: number | undefined,
+    end: number | undefined,
+    now: Date
+): SearchDateRange | undefined => {
+    // A hash writer that doesn't know about `datePreset` may have cleared the dates alone
+    if (!begin) {
+        return undefined;
+    }
+    const { datePreset } = getSearchParams(location.hash);
+    if (isSearchDatePreset(datePreset)) {
+        return { preset: datePreset };
+    }
+    return { from: fromUnixTime(begin), to: end ? subDays(fromUnixTime(end), 1) : now };
+};
+
+/**
  * The query of the results page the URL shows, so search opens again on it, ready to refine. Undefined when the
  * page isn't a search. A label that no longer exists is left out.
  */
-export const getSearchQueryFromUrl = (location: Location, labelSource: SearchLabelSource): SearchQuery | undefined => {
+export const getSearchQueryFromUrl = (
+    location: Location,
+    labelSource: SearchLabelSource,
+    now: Date
+): SearchQuery | undefined => {
     const search = extractSearchParameters(location);
     if (!isSearch(search)) {
         return undefined;
@@ -101,11 +127,9 @@ export const getSearchQueryFromUrl = (location: Location, labelSource: SearchLab
     if (search.category && isCategoryLabel(search.category)) {
         filters.push({ kind: 'category', categoryID: search.category as CategoryLabelID });
     }
-    // The dates came from a preset: show it again by its name rather than the days it covered then. Only while the
-    // URL still has them: a hash writer that doesn't know about `datePreset` may have cleared the dates alone.
-    const { datePreset } = getSearchParams(location.hash);
-    if (isSearchDatePreset(datePreset) && search.begin !== undefined) {
-        filters.push({ kind: 'date', preset: datePreset });
+    const dateRange = getDateRangeFromUrl(location, search.begin, search.end, now);
+    if (dateRange) {
+        filters.push({ kind: 'date', range: dateRange });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,

@@ -34,7 +34,7 @@ describe('pill text', () => {
     });
 
     it('shows a date preset by its name', () => {
-        expect(getSearchFilterLabel({ kind: 'date', preset: 'last7Days' })).toBe('Date: Last 7 days');
+        expect(getSearchFilterLabel({ kind: 'date', range: { preset: 'last7Days' } })).toBe('Date: Last 7 days');
     });
 
     it('shows Has attachment without a prefix', () => {

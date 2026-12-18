@@ -59,6 +59,11 @@ const createSearch = ({
             },
         },
         navigation,
+        clock: {
+            now: () => {
+                return new Date(2026, 8, 15, 14, 30);
+            },
+        },
         announcer,
         prepareSearch,
         onClosed,
@@ -655,14 +660,88 @@ describe('SearchViewModel', () => {
     describe('Date menu', () => {
         it('lists the presets, and adds the picked one as a Date pill', () => {
             const { viewModel } = openSearch();
-            const { dateMenu } = openDateMenu(viewModel);
+            const { menu } = openDateMenu(viewModel).dateMenu.getSnapshot();
 
-            expect(dateMenu.getSnapshot().items).toHaveLength(2);
+            // The two presets, then Custom range…
+            expect(menu.getSnapshot().items).toHaveLength(3);
+            expect(menu.getSnapshot().items[2]).toMatchObject({
+                id: 'customRange',
+                opensMenu: true,
+                startsGroup: {},
+            });
 
-            pickItem(viewModel, dateMenu, 'last30Days');
+            pickItem(viewModel, menu, 'last30Days');
 
-            expect(getFilters(viewModel)).toEqual([{ kind: 'date', preset: 'last30Days' }]);
+            expect(getFilters(viewModel)).toEqual([{ kind: 'date', range: { preset: 'last30Days' } }]);
             expect(getOpenMenus(viewModel)).toEqual([]);
+        });
+    });
+
+    describe('Custom range picker', () => {
+        const openPicker = (viewModel: SearchViewModel) => {
+            const { addFilter, dateMenu } = openDateMenu(viewModel);
+            pickItem(viewModel, dateMenu.getSnapshot().menu, 'customRange');
+            const { picker } = dateMenu.getSnapshot();
+            if (!picker) {
+                throw new Error('the picker did not open');
+            }
+            return { addFilter, dateMenu, picker };
+        };
+
+        it('opens in place of the presets, with a back header to them', () => {
+            const { viewModel } = openSearch();
+            const { addFilter, dateMenu } = openPicker(viewModel);
+
+            expect(viewModel.goBack()).toBe(true);
+            expect(dateMenu.getSnapshot().picker).toBeUndefined();
+            expect(addFilter.getSnapshot().dateMenu).toBe(dateMenu);
+        });
+
+        it('adds the applied range as a Date pill, replacing a preset in place', () => {
+            const { viewModel } = openSearch();
+            addHasAttachments(viewModel);
+            pickItem(viewModel, openDateMenu(viewModel).dateMenu.getSnapshot().menu, 'last7Days');
+
+            const { picker } = openPicker(viewModel);
+            picker.pickDay(new Date(2026, 8, 1));
+            picker.pickDay(new Date(2026, 8, 30));
+            picker.apply();
+
+            expect(getFilters(viewModel)).toEqual([
+                { kind: 'hasAttachments' },
+                { kind: 'date', range: { from: new Date(2026, 8, 1), to: new Date(2026, 8, 30) } },
+            ]);
+            expect(getOpenMenus(viewModel)).toEqual([]);
+        });
+
+        it('closes without changes on Cancel, and the focus goes back to the field', () => {
+            const { viewModel } = openSearch();
+            const { picker } = openPicker(viewModel);
+            picker.pickDay(new Date(2026, 8, 1));
+            const before = viewModel.getSnapshot().fieldFocusRequest;
+
+            picker.cancel();
+
+            expect(getFilters(viewModel)).toEqual([]);
+            expect(getOpenMenus(viewModel)).toEqual([]);
+            expect(viewModel.getSnapshot().fieldFocusRequest).not.toBe(before);
+        });
+
+        it("reopens on the Date pill's custom range", () => {
+            const { viewModel } = openSearch();
+            const first = openPicker(viewModel).picker;
+            first.pickDay(new Date(2026, 5, 3));
+            first.pickDay(new Date(2026, 6, 20));
+            first.apply();
+
+            const { picker } = openPicker(viewModel);
+
+            expect(picker.getSnapshot()).toMatchObject({
+                from: new Date(2026, 5, 3),
+                to: new Date(2026, 6, 20),
+                activeField: 'to',
+            });
+            expect(picker.calendar.getSnapshot().month).toEqual(new Date(2026, 6, 1));
         });
     });
 

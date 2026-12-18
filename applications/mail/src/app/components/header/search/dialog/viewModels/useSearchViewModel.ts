@@ -89,6 +89,11 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
                     latest.current.announce(message);
                 },
             },
+            clock: {
+                now: () => {
+                    return new Date();
+                },
+            },
             prepareSearch: () => {
                 latest.current.prepareSearch();
             },

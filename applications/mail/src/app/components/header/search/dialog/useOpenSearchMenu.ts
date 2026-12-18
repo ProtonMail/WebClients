@@ -6,7 +6,7 @@ import type { SearchViewModel } from './viewModels/SearchViewModel';
 interface OpenSearchMenu {
     /** A menu shows under the folder pill or +. */
     isOpen: boolean;
-    /** The menu whose items the field's arrow keys move through. */
+    /** The menu whose items the field's arrow keys move through, unless the date range picker shows instead. */
     itemsMenu: PublicOf<MenuViewModel> | undefined;
 }
 
@@ -15,6 +15,7 @@ export const useOpenSearchMenu = (viewModel: PublicOf<SearchViewModel>): OpenSea
     const { folderPill, addFilter } = useViewModel(viewModel);
     const { menu: folderMenu } = useViewModel(folderPill);
     const addFilterState = useOptionalViewModel(addFilter);
+    const dateMenuState = useOptionalViewModel(addFilterState?.dateMenu);
 
     if (folderMenu) {
         return { isOpen: true, itemsMenu: folderMenu };
@@ -22,9 +23,11 @@ export const useOpenSearchMenu = (viewModel: PublicOf<SearchViewModel>): OpenSea
     if (!addFilterState?.menu) {
         return { isOpen: false, itemsMenu: undefined };
     }
+    if (dateMenuState) {
+        return { isOpen: true, itemsMenu: dateMenuState.picker ? undefined : dateMenuState.menu };
+    }
     return {
         isOpen: true,
-        itemsMenu:
-            addFilterState.dateMenu ?? addFilterState.labelMenu ?? addFilterState.categoryMenu ?? addFilterState.menu,
+        itemsMenu: addFilterState.labelMenu ?? addFilterState.categoryMenu ?? addFilterState.menu,
     };
 };
