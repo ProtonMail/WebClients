@@ -15,4 +15,9 @@ export interface SearchParameters {
     begin?: number;
     end?: number;
     wildcard?: number;
+    /**
+     * 1 to only find messages with attachments. Unlike the list's `Attachments` filter, it is part of the
+     * search, so a search made only of it is still a search.
+     */
+    attachments?: number;
 }

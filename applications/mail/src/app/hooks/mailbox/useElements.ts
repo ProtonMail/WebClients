@@ -237,10 +237,10 @@ export const useElements: UseElements = ({
         const transition = getParamsTransition({
             previous: {
                 sort: stateParams.sort,
-                searchKeyword: stateParams.search.keyword,
+                search: stateParams.search,
                 newsletterSubscriptionID: stateParams.newsletterSubscriptionID,
             },
-            next: { labelID, sort, searchKeyword: search.keyword, isSearching },
+            next: { labelID, sort, search, isSearching },
             encryptedSearch: {
                 esEnabled,
                 previousEsEnabled: esEnabledRef.current,

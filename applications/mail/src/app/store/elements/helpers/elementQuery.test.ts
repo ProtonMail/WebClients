@@ -56,6 +56,20 @@ const expectedQuery = (params?: Partial<MailboxItemsQueryParams>) => ({
 
 describe('elementQuery.ts', () => {
     describe('queryElementsInBatch', () => {
+        it('asks for messages with attachments when the search has the attachments criterion', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: { ...baseElementsStateParams, search: { attachments: 1 } },
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ Attachments: 1 }));
+        });
+
         describe('when pageSize is 50 (matches `MAX_MESSAGES_FETCH_CHUNK_SIZE`)', () => {
             describe('when api returns empty Elements array', () => {
                 it('should return empty result', async () => {

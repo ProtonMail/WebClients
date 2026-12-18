@@ -116,6 +116,6 @@ export const buildQuery = (params: NormalizedSearchParams) => {
         beforeDate: params.search.end,
         labelIds: params.labelIDs,
         addressId: params.search.address,
-        hasAttachments: params.filter.Attachments === 1 ? true : undefined,
+        hasAttachments: params.filter.Attachments === 1 || params.search.attachments === 1 ? true : undefined,
     });
 };

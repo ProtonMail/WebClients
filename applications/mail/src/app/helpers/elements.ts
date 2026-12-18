@@ -29,6 +29,7 @@ import {
     getNumAttachments as conversationNumAttachments,
     getLabelsSetForConversation,
 } from './conversation';
+import { isAttachmentsOnly } from './elementSearch';
 import { getDate, isElementConversation, isElementMessage } from './elementTypeGuards';
 import { getLabelsSetForMessage } from './message';
 import { getSnoozeDate } from './snooze';
@@ -307,7 +308,7 @@ const matchesSearchCriteria = (
 ) => {
     // Include inline content in the result because messages containing only embedded content
     // are returned by the api with the attachment filter
-    if (filter.Attachments === 1 && !hasAttachments(element, true)) {
+    if (isAttachmentsOnly(filter, search) && !hasAttachments(element, true)) {
         return false;
     }
 

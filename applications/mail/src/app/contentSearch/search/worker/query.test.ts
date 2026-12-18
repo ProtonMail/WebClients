@@ -105,6 +105,10 @@ describe('buildQuery', () => {
         it('omits the clause when Attachments is 0', () => {
             expect(q({ filter: { Attachments: 0 }, search: { keyword: 'x' } })).toBe('x');
         });
+
+        it('adds hasAttachments=true for the attachments search criterion', () => {
+            expect(q({ search: { attachments: 1 } })).toBe('hasAttachments=true');
+        });
     });
 
     it('ignores the Unread filter (it is not indexed)', () => {

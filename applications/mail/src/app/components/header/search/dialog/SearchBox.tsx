@@ -10,6 +10,7 @@ import clsx from '@proton/utils/clsx';
 import type { PublicOf } from '../../../../viewModel/PublicOf';
 import { useViewModel } from '../../../../viewModel/useViewModel';
 import { FolderPill } from './FolderPill';
+import { SearchPill } from './SearchPill';
 import type { SearchViewModel } from './viewModels/SearchViewModel';
 
 import './SearchDialog.scss';
@@ -22,11 +23,11 @@ interface Props {
 
 /**
  * The header search box while search is closed. It shows the current search the way the search dialog does, and
- * opens it: clicking the folder pill opens search first, then its menu. The ref is the row of pills, which the
- * dialog opens right over.
+ * opens it: clicking a pill or its × opens search first, then does what it does there. The ref is the row of pills,
+ * which the dialog opens right over.
  */
 const SearchBoxBase = ({ viewModel, adaptWidth }: Props, ref: Ref<HTMLSpanElement>) => {
-    const { isOpen, showsSearch, folderPill, keyword, label, loading } = useViewModel(viewModel);
+    const { isOpen, showsSearch, folderPill, filterPills, keyword, label, loading } = useViewModel(viewModel);
 
     return (
         // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- the header search box stays the div it was
@@ -51,6 +52,9 @@ const SearchBoxBase = ({ viewModel, adaptWidth }: Props, ref: Ref<HTMLSpanElemen
                         {isOpen ? null : showsSearch ? (
                             <span className="search-box-pills">
                                 <FolderPill viewModel={folderPill} />
+                                {filterPills.map((pill) => {
+                                    return <SearchPill key={pill.id} viewModel={pill} />;
+                                })}
                                 {keyword && <span className="search-box-keyword text-ellipsis">{keyword}</span>}
                             </span>
                         ) : (

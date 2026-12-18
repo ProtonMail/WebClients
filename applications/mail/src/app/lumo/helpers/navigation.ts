@@ -110,11 +110,12 @@ const CLEARED_LIST_QUERY = {
     filter: undefined,
     address: undefined,
     wildcard: undefined,
+    attachments: undefined,
     sort: undefined,
     page: undefined,
     // Left behind, a read of "the Inbox" silently covers only the category tab the user happens to be on.
     category: undefined,
-};
+} satisfies Record<keyof SearchParameters, undefined> & Record<string, undefined>;
 
 export type ListQuery = Partial<Record<keyof typeof CLEARED_LIST_QUERY, string | undefined>>;
 

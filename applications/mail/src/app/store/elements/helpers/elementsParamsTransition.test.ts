@@ -9,13 +9,13 @@ const oldestFirst: Sort = { sort: 'Time', desc: false };
 const getInput = (overrides: Partial<ParamsTransitionInput> = {}): ParamsTransitionInput => ({
     previous: {
         sort: newestFirst,
-        searchKeyword: undefined,
+        search: {},
         newsletterSubscriptionID: undefined,
     },
     next: {
         labelID: 'inbox',
         sort: newestFirst,
-        searchKeyword: undefined,
+        search: {},
         isSearching: false,
     },
     encryptedSearch: {
@@ -71,12 +71,30 @@ describe('getParamsTransition', () => {
         });
     });
 
+    describe('search', () => {
+        it('resets when another criterion changes with the same keyword', () => {
+            const input = getInput({
+                previous: { ...getInput().previous, search: { keyword: 'hello' } },
+                next: { ...getInput().next, search: { keyword: 'hello', attachments: 1 }, isSearching: true },
+            });
+            expect(getParamsTransition(input)).toBe('reset');
+        });
+
+        it('resets when the date range changes with the same keyword', () => {
+            const input = getInput({
+                previous: { ...getInput().previous, search: { keyword: 'hello', begin: 100 } },
+                next: { ...getInput().next, search: { keyword: 'hello', begin: 200 }, isSearching: true },
+            });
+            expect(getParamsTransition(input)).toBe('reset');
+        });
+    });
+
     describe('search keyword', () => {
         it('resets when the keyword is set', () => {
             const input = getInput({
                 next: {
                     ...getInput().next,
-                    searchKeyword: 'hello',
+                    search: { keyword: 'hello' },
                     isSearching: true,
                 },
             });
@@ -85,17 +103,17 @@ describe('getParamsTransition', () => {
 
         it('resets when the keyword is removed', () => {
             const input = getInput({
-                previous: { ...getInput().previous, searchKeyword: 'hello' },
+                previous: { ...getInput().previous, search: { keyword: 'hello' } },
             });
             expect(getParamsTransition(input)).toBe('reset');
         });
 
         it('does not reset when the keyword is the same', () => {
             const input = getInput({
-                previous: { ...getInput().previous, searchKeyword: 'hello' },
+                previous: { ...getInput().previous, search: { keyword: 'hello' } },
                 next: {
                     ...getInput().next,
-                    searchKeyword: 'hello',
+                    search: { keyword: 'hello' },
                     isSearching: true,
                 },
             });
@@ -106,12 +124,12 @@ describe('getParamsTransition', () => {
     describe('encrypted search', () => {
         const searching = {
             ...getInput().next,
-            searchKeyword: 'hello',
+            search: { keyword: 'hello' },
             isSearching: true,
         };
         const searchingPrevious = {
             ...getInput().previous,
-            searchKeyword: 'hello',
+            search: { keyword: 'hello' },
         };
 
         it('resets when esEnabled changes during a search', () => {
@@ -211,7 +229,7 @@ describe('getParamsTransition', () => {
                 previous,
                 next: {
                     ...getInput().next,
-                    searchKeyword: undefined,
+                    search: {},
                     isSearching: true,
                 },
                 encryptedSearch: {
@@ -229,7 +247,7 @@ describe('getParamsTransition', () => {
                 previous,
                 next: {
                     ...getInput().next,
-                    searchKeyword: 'hello',
+                    search: { keyword: 'hello' },
                     isSearching: true,
                 },
             });

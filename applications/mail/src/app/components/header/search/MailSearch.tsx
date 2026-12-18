@@ -4,6 +4,7 @@ import type { Location } from 'history';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
+import { LiveAnnouncerProvider } from '@proton/components/components/liveAnnouncer/LiveAnnouncerProvider';
 import TopNavbarListItemSearchButton from '@proton/components/components/topnavbar/TopNavbarListItemSearchButton';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useSearchTelemetry } from '@proton/encrypted-search/useSearchTelemetry';
@@ -32,7 +33,7 @@ interface Props {
     columnMode: boolean;
 }
 
-const MailSearch = ({ location, columnMode }: Props) => {
+const MailSearchContent = ({ location, columnMode }: Props) => {
     const [uid] = useState(generateUID('advanced-search-overlay'));
     const { anchorRef, isOpen, open, close } = usePopperAnchor<HTMLInputElement>();
     const searchParams = extractSearchParameters(location);
@@ -180,6 +181,15 @@ const MailSearch = ({ location, columnMode }: Props) => {
                 </SearchOverlay>
             )}
         </>
+    );
+};
+
+/** Search announces what it does through live regions, which exist before it announces anything. */
+const MailSearch = (props: Props) => {
+    return (
+        <LiveAnnouncerProvider>
+            <MailSearchContent {...props} />
+        </LiveAnnouncerProvider>
     );
 };
 

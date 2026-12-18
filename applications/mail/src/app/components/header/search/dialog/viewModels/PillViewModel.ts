@@ -11,23 +11,34 @@ interface SearchPillText {
 export interface PillDescription {
     icon: SearchIcon;
     text: SearchPillText;
-    /** The pill's text in one string: its accessible name. */
+    /** The pill's text in one string: its accessible name, and the name of its ×. */
     label: string;
 }
 
-export type PillState = PillDescription;
+export interface PillState extends PillDescription {
+    removable: boolean;
+}
 
 interface Options extends PillDescription {
     id: string;
+    /** Makes the pill removable with ×. */
+    onRemove?: () => void;
 }
 
-/** A pill of the search. */
+/** A pill of the search: the folder, or a filter. */
 export class PillViewModel<State extends PillState = PillState> extends ViewModel<State> {
     readonly id: string;
 
-    constructor({ id, icon, text, label }: Options, extraState?: Omit<State, keyof PillState>) {
-        super({ ...extraState, icon, text, label } as State);
+    private readonly onRemove: (() => void) | undefined;
+
+    constructor({ id, icon, text, label, onRemove }: Options, extraState?: Omit<State, keyof PillState>) {
+        super({ ...extraState, icon, text, label, removable: !!onRemove } as State);
         this.id = id;
+        this.onRemove = onRemove;
+    }
+
+    remove() {
+        this.onRemove?.();
     }
 
     /** Shows another value, such as another folder. */
