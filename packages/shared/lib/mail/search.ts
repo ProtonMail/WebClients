@@ -29,4 +29,9 @@ export interface SearchParameters {
     starred?: number;
     /** The ID of a label every result must have, on top of the folder the search runs in. */
     label?: string;
+    /**
+     * The ID of the category every result must be in, whatever folder the search runs in. It replaces the category
+     * of the inbox tab the search may run from.
+     */
+    category?: string;
 }

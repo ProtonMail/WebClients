@@ -1,6 +1,7 @@
 import type { Mock } from 'vitest';
 
 import type { MailboxItemsQueryParams } from '@proton/shared/lib/api/mailbox';
+import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import range from '@proton/utils/range';
 
 import type { ElementsStateParams } from '../elementsTypes';
@@ -68,6 +69,30 @@ describe('elementQuery.ts', () => {
             });
 
             expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ LabelID: ['0', '10', 'L9'] }));
+        });
+
+        it('replaces the inbox tab categories with those of the category searched for', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: {
+                    ...baseElementsStateParams,
+                    labelID: '0',
+                    categoryIDs: [MAILBOX_LABEL_IDS.CATEGORY_SOCIAL],
+                    search: { category: MAILBOX_LABEL_IDS.CATEGORY_DEFAULT },
+                },
+                searchedCategoryIDs: [MAILBOX_LABEL_IDS.CATEGORY_DEFAULT, MAILBOX_LABEL_IDS.CATEGORY_UPDATES],
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(
+                expectedQuery({
+                    LabelID: ['0', MAILBOX_LABEL_IDS.CATEGORY_DEFAULT, MAILBOX_LABEL_IDS.CATEGORY_UPDATES],
+                })
+            );
         });
 
         it('asks for starred messages in the searched folder', async () => {

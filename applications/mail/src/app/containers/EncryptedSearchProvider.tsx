@@ -41,7 +41,7 @@ import type {
     EncryptedSearchFunctionsMail,
 } from '../models/encryptedSearch';
 import type { Event } from '../models/event';
-import { selectCategoryIDs } from '../store/elements/elementsSelectors';
+import { selectSearchCategoryIDs } from '../store/elements/elementsSelectors';
 import { useMailSelector } from '../store/hooks';
 import { extendStore } from '../store/store';
 
@@ -64,7 +64,7 @@ const EncryptedSearchProvider = ({ children }: Props) => {
     const api = useApi();
     const { welcomeFlags } = useWelcomeFlags();
     const { isESEnabledInbox } = useISESEnabledElectron();
-    const categoryIDs = useMailSelector(selectCategoryIDs);
+    const categoryIDs = useMailSelector(selectSearchCategoryIDs);
     const { isSearch, page } = parseSearchParams(history.location, categoryIDs);
     const { isSupported: isIDBSupported } = useIndexedDBSupport();
 

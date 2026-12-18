@@ -26,6 +26,7 @@ import {
     applyLabelChangesOnOneMessageOfAConversation,
     canMoveAll,
     convertCustomViewLabelsToAlmostAllMail,
+    getCategoryIDsShownIn,
     getCustomViewFromRoute,
     getFolderName,
     getLabelName,
@@ -408,6 +409,28 @@ describe('label', () => {
         it('should return the original label for non-custom view labels', () => {
             expect(convertCustomViewLabelsToAlmostAllMail('customlabel1')).toEqual('customlabel1');
             expect(convertCustomViewLabelsToAlmostAllMail(MAILBOX_LABEL_IDS.INBOX)).toEqual(MAILBOX_LABEL_IDS.INBOX);
+        });
+    });
+
+    describe('getCategoryIDsShownIn', () => {
+        it('shows the disabled categories and the legacy forum category in Primary', () => {
+            expect(
+                getCategoryIDsShownIn(MAILBOX_LABEL_IDS.CATEGORY_DEFAULT, [
+                    MAILBOX_LABEL_IDS.CATEGORY_UPDATES,
+                    MAILBOX_LABEL_IDS.CATEGORY_TRANSACTIONS,
+                ])
+            ).toEqual([
+                MAILBOX_LABEL_IDS.CATEGORY_DEFAULT,
+                MAILBOX_LABEL_IDS.CATEGORY_UPDATES,
+                MAILBOX_LABEL_IDS.CATEGORY_TRANSACTIONS,
+                '23',
+            ]);
+        });
+
+        it('shows only its own category in another tab', () => {
+            expect(
+                getCategoryIDsShownIn(MAILBOX_LABEL_IDS.CATEGORY_SOCIAL, [MAILBOX_LABEL_IDS.CATEGORY_UPDATES])
+            ).toEqual([MAILBOX_LABEL_IDS.CATEGORY_SOCIAL]);
         });
     });
 

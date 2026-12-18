@@ -3,6 +3,7 @@ import isDeepEqual from 'lodash/isEqual';
 import { getConversation, queryConversations } from '@proton/shared/lib/api/conversations';
 import type { MailboxItemsQueryParams } from '@proton/shared/lib/api/mailbox';
 import { getMessage, queryMessageMetadata } from '@proton/shared/lib/api/messages';
+import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { omit, pick } from '@proton/shared/lib/helpers/object';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -19,14 +20,19 @@ const getQueryElementsParameters = ({
     page,
     pageSize,
     params: { labelID, sort, search, filter, newsletterSubscriptionID, categoryIDs },
+    searchedCategoryIDs,
 }: Pick<QueryParams, 'page' | 'pageSize'> & {
     params: ElementsStateParams;
+    searchedCategoryIDs: CategoryLabelID[];
 }): MailboxItemsQueryParams => {
     // Use ALMOST_ALL_MAIL as the LabelID when we're viewing a custom view like a newsletter subscription
     let effectiveLabelID: string | string[] = convertCustomViewLabelsToAlmostAllMail(labelID);
 
-    // Use [INBOX, CATEGORY_ID] when we're viewing a category to only show elements in both INBOX and CATEGORY_ID
-    effectiveLabelID = appendCategoryIDsInInbox(effectiveLabelID, categoryIDs);
+    // Use [INBOX, CATEGORY_ID] when we're viewing a category to only show elements in both INBOX and CATEGORY_ID.
+    // The category searched for replaces the inbox tab's.
+    effectiveLabelID = searchedCategoryIDs.length
+        ? [effectiveLabelID, ...searchedCategoryIDs]
+        : appendCategoryIDsInInbox(effectiveLabelID, categoryIDs);
 
     // The server requires every label of the list, and any one of its folders: starred or labelled, in the folder
     const requiredLabelIDs = [
@@ -78,6 +84,7 @@ export const queryElementsInBatch = async (
         page,
         pageSize,
         params,
+        searchedCategoryIDs = [],
         abortController,
         pageFetchCount = PAGE_FETCH_COUNT,
     }: {
@@ -85,6 +92,8 @@ export const queryElementsInBatch = async (
         page: number;
         pageSize: number;
         params: ElementsStateParams;
+        /** The categories of the category searched for, see `selectSearchedCategoryIDs` */
+        searchedCategoryIDs?: CategoryLabelID[];
         abortController?: AbortController;
         pageFetchCount?: number;
     },
@@ -96,6 +105,7 @@ export const queryElementsInBatch = async (
         page,
         pageSize,
         params,
+        searchedCategoryIDs,
     });
 
     abortController?.abort();

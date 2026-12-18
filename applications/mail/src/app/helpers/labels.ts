@@ -15,7 +15,7 @@ import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { IcTrashClock } from '@proton/icons/icons/IcTrashClock';
 import type { LabelChanges, UnreadStatus } from '@proton/mail-message/helpers/labels';
 import type { Conversation } from '@proton/mail-message/models/conversation';
-import { labelIncludes } from '@proton/mail/helpers/location';
+import { LEGACY_FORUM_CATEGORY_ID, labelIncludes } from '@proton/mail/helpers/location';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
@@ -348,6 +348,20 @@ export const convertCustomViewLabelsToAlmostAllMail = (labelID: string) => {
     }
 
     return labelID;
+};
+
+/** The categories whose mail a category tab shows: Primary also shows the mail of the disabled categories. */
+export const getCategoryIDsShownIn = (
+    categoryID: CategoryLabelID,
+    disabledCategoriesIDs: CategoryLabelID[]
+): CategoryLabelID[] => {
+    if (categoryID !== MAILBOX_LABEL_IDS.CATEGORY_DEFAULT) {
+        return [categoryID];
+    }
+    // `23` refers to the forum category ID that we decided to remove
+    // This line needs to be removed once the API team has run the migration
+    // to erase the forum category from already categorised messages and conversations
+    return [categoryID, ...disabledCategoriesIDs, LEGACY_FORUM_CATEGORY_ID as CategoryLabelID];
 };
 
 export const appendCategoryIDsInInbox = (labelID: string, categoryIDs: CategoryLabelID[]) => {

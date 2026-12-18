@@ -1,3 +1,4 @@
+import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import type { PublicOf } from '../../../../../viewModel/PublicOf';
@@ -14,6 +15,13 @@ const LABELS = [
     { id: 'l-invoices', name: 'Invoices' },
 ];
 
+const TABS: CategoryLabelID[] = [
+    MAILBOX_LABEL_IDS.CATEGORY_DEFAULT,
+    MAILBOX_LABEL_IDS.CATEGORY_SOCIAL,
+    MAILBOX_LABEL_IDS.CATEGORY_PROMOTIONS,
+    MAILBOX_LABEL_IDS.CATEGORY_NEWSLETTERS,
+];
+
 const SEARCH: CurrentSearch = { query: { folderID: ALL_MAIL.id, keyword: 'invoice', filters: [] }, folder: ALL_MAIL };
 
 interface Options {
@@ -21,9 +29,16 @@ interface Options {
     loading?: boolean;
     customFolders?: SearchFolder[];
     labels?: SearchLabel[];
+    categories?: CategoryLabelID[];
 }
 
-const createSearch = ({ search, loading = false, customFolders = [], labels = LABELS }: Options = {}) => {
+const createSearch = ({
+    search,
+    loading = false,
+    customFolders = [],
+    labels = LABELS,
+    categories = TABS,
+}: Options = {}) => {
     const navigation = { showResults: vi.fn() };
     const announcer = { announce: vi.fn() };
     const prepareSearch = vi.fn();
@@ -36,6 +51,11 @@ const createSearch = ({ search, loading = false, customFolders = [], labels = LA
         labelSource: {
             getLabels: () => {
                 return labels;
+            },
+        },
+        categorySource: {
+            getCategories: () => {
+                return categories;
             },
         },
         navigation,
@@ -96,8 +116,8 @@ const getOpenMenus = (viewModel: SearchViewModel) => {
 
 /** The menus of + set in place of its list of filters: never more than one. */
 const getFilterMenus = (viewModel: SearchViewModel) => {
-    const { labelMenu } = getAddFilter(viewModel).getSnapshot();
-    return [labelMenu].filter((menu) => {
+    const { labelMenu, categoryMenu } = getAddFilter(viewModel).getSnapshot();
+    return [labelMenu, categoryMenu].filter((menu) => {
         return !!menu;
     });
 };
@@ -140,6 +160,16 @@ const openLabelMenu = (viewModel: SearchViewModel) => {
         throw new Error('label menu did not open');
     }
     return { addFilter, labelMenu };
+};
+
+const openCategoryMenu = (viewModel: SearchViewModel) => {
+    const { addFilter, menu } = openAddFilter(viewModel);
+    pickItem(viewModel, menu, 'category');
+    const categoryMenu = addFilter.getSnapshot().categoryMenu;
+    if (!categoryMenu) {
+        throw new Error('category menu did not open');
+    }
+    return { addFilter, categoryMenu };
 };
 
 const itemLabels = (menu: PublicOf<MenuViewModel>) => {
@@ -449,12 +479,12 @@ describe('SearchViewModel', () => {
 
             const { menu } = openAddFilter(viewModel);
 
-            expect(itemLabels(menu)).toEqual(['Has attachments', 'Label', 'Unread', 'Starred']);
+            expect(itemLabels(menu)).toEqual(['Has attachments', 'Label', 'Category', 'Unread', 'Starred']);
             expect(
                 menu.getSnapshot().items.map(({ opensMenu }) => {
                     return opensMenu;
                 })
-            ).toEqual([false, true, false, false]);
+            ).toEqual([false, true, true, false, false]);
             expect(menu.getSnapshot().highlightedIndex).toBe(0);
         });
 
@@ -464,6 +494,15 @@ describe('SearchViewModel', () => {
             const { menu } = openAddFilter(viewModel);
 
             expect(itemLabels(menu)).not.toContain('Label');
+            expect(itemLabels(menu)).toContain('Has attachments');
+        });
+
+        it('leaves Category out when the category view is off', () => {
+            const { viewModel } = openSearch({ categories: [] });
+
+            const { menu } = openAddFilter(viewModel);
+
+            expect(itemLabels(menu)).not.toContain('Category');
             expect(itemLabels(menu)).toContain('Has attachments');
         });
 
@@ -555,6 +594,51 @@ describe('SearchViewModel', () => {
             addFilter.toggleMenu();
 
             expect(getFilterMenus(viewModel)).toEqual([]);
+        });
+    });
+
+    describe('Category menu', () => {
+        it('lists the inbox tabs', () => {
+            const { viewModel } = openSearch();
+
+            const { categoryMenu } = openCategoryMenu(viewModel);
+
+            expect(itemLabels(categoryMenu)).toEqual(['Primary', 'Social', 'Promotions', 'Newsletters']);
+        });
+
+        it('leaves out the categories without a tab, whose mail shows in Primary', () => {
+            const { viewModel } = openSearch({
+                categories: [MAILBOX_LABEL_IDS.CATEGORY_DEFAULT, MAILBOX_LABEL_IDS.CATEGORY_NEWSLETTERS],
+            });
+
+            const { categoryMenu } = openCategoryMenu(viewModel);
+
+            expect(itemLabels(categoryMenu)).toEqual(['Primary', 'Newsletters']);
+        });
+
+        it('changes menu in place when going back and picking another filter', () => {
+            const { viewModel } = openSearch();
+            const { addFilter } = openCategoryMenu(viewModel);
+
+            viewModel.goBack();
+            const { menu } = addFilter.getSnapshot();
+            if (!menu) {
+                throw new Error('+ closed');
+            }
+            pickItem(viewModel, menu, 'label');
+
+            expect(getFilterMenus(viewModel)).toEqual([addFilter.getSnapshot().labelMenu]);
+        });
+
+        it('adds a Category pill with the icon of the category', () => {
+            const { viewModel } = openSearch();
+            openCategoryMenu(viewModel);
+
+            viewModel.highlightNext();
+            viewModel.confirm();
+
+            expect(getFilters(viewModel)).toEqual([{ kind: 'category', categoryID: '20' }]);
+            expect(getFilterPills(viewModel)[0].getSnapshot().icon).toEqual({ categoryID: '20' });
         });
     });
 

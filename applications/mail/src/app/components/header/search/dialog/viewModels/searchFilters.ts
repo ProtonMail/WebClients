@@ -1,5 +1,8 @@
 import { c } from 'ttag';
 
+import { getLabelFromCategoryId } from '@proton/mail/features/categoriesView/categoriesStringHelpers';
+import type { CategoryLabelID } from '@proton/shared/lib/constants';
+
 import type { SearchLabel } from './searchDialogSources';
 
 /** A filter pill. Each kind appears at most once in a search. */
@@ -7,7 +10,8 @@ export type SearchFilter =
     | { kind: 'hasAttachments' }
     | { kind: 'unread' }
     | { kind: 'starred' }
-    | { kind: 'label'; label: SearchLabel };
+    | { kind: 'label'; label: SearchLabel }
+    | { kind: 'category'; categoryID: CategoryLabelID };
 
 export type SearchFilterKind = SearchFilter['kind'];
 
@@ -28,6 +32,9 @@ export const getSearchFilterText = (filter: SearchFilter): SearchFilterText => {
         case 'label':
             // translator: Prefix of a search filter pill, followed by a label name: "Label: Work"
             return { prefix: c('Search filter').t`Label:`, value: filter.label.name };
+        case 'category':
+            // translator: Prefix of a search filter pill, followed by a category name: "Category: Social"
+            return { prefix: c('Search filter').t`Category:`, value: getLabelFromCategoryId(filter.categoryID) };
     }
 };
 

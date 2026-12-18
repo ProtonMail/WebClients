@@ -149,24 +149,25 @@ export const filterFromUrl = (location: Location): Filter => {
     return listFilter;
 };
 
-export const categoryIDFromUrl = (location: Location): CategoryLabelID | undefined => {
-    const humanCategory = getSearchParams(location.hash).category;
+/** Category IDs travel in the URL by their human ID, like the inbox's `category`. */
+const humanToCategoryID = (humanCategory: string | undefined): CategoryLabelID | undefined => {
     if (!humanCategory) {
         return undefined;
     }
-
     const category = HUMAN_TO_LABEL_IDS[humanCategory];
     if (category && isCategoryLabel(category)) {
         return category as CategoryLabelID;
     }
-
     return undefined;
 };
 
+export const categoryIDFromUrl = (location: Location): CategoryLabelID | undefined => {
+    return humanToCategoryID(getSearchParams(location.hash).category);
+};
+
 export const extractSearchParameters = (location: Location): SearchParameters => {
-    const { address, from, to, keyword, begin, end, wildcard, attachments, unread, starred, label } = getSearchParams(
-        location.hash
-    );
+    const { address, from, to, keyword, begin, end, wildcard, attachments, unread, starred, label, searchCategory } =
+        getSearchParams(location.hash);
     return {
         address,
         from,
@@ -179,6 +180,7 @@ export const extractSearchParameters = (location: Location): SearchParameters =>
         unread: stringToInt(unread),
         starred: stringToInt(starred),
         label,
+        category: humanToCategoryID(searchCategory),
     };
 };
 

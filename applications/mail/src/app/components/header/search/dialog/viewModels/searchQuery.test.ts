@@ -86,6 +86,21 @@ describe('getSearchUrl with a label', () => {
     });
 });
 
+describe('getSearchUrl with a category', () => {
+    it('carries the category by its human ID, apart from the inbox tab', () => {
+        const url = getSearchUrl({
+            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+            keyword: '',
+            filters: [{ kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL }],
+        });
+
+        expect(url).toBe('/all-mail#searchCategory=social');
+        expect(extractSearchParameters(toLocation(url))).toMatchObject({
+            category: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL,
+        });
+    });
+});
+
 describe('isEmptySearchQuery', () => {
     it('is empty with only blank words', () => {
         expect(isEmptySearchQuery({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '  ', filters: [] })).toBe(true);
@@ -152,6 +167,12 @@ describe('getSearchQueryFromUrl', () => {
             { kind: 'label', label: { id: 'label-id', name: 'Work' } },
         ]);
         expect(readQuery('/inbox#label=deleted')?.filters).toEqual([]);
+    });
+
+    it('reads the category back', () => {
+        expect(readQuery('/all-mail#searchCategory=social')?.filters).toEqual([
+            { kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL },
+        ]);
     });
 
     it('is undefined when the page is not a search', () => {
