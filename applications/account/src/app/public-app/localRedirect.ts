@@ -11,22 +11,6 @@ import { getPathFromLocation, joinPaths } from '@proton/shared/lib/helpers/url';
 import { ACCOUNT_PATHS, UNAUTHENTICATED_ROUTES } from '../accountPaths';
 import type { ProductParams } from './signup/searchParams';
 
-const getContinueToUrl = (searchParams: URLSearchParams) => {
-    const continueTo = searchParams.get('continueTo') || '';
-    // Only allowing tv for now
-    if (VPN_TV_PATHS.includes(continueTo)) {
-        const toApp = APPS.PROTONVPN_SETTINGS;
-        return {
-            location: {
-                pathname: joinPaths(getSlugFromApp(toApp), continueTo),
-                search: '',
-                hash: '',
-            },
-            app: toApp,
-        };
-    }
-};
-
 /**
  * Removes basename and localID from the pathname
  */
@@ -52,17 +36,30 @@ export interface LocalRedirect {
 
 export const getLocalRedirect = (location: H.Location, productParams: ProductParams): LocalRedirect | undefined => {
     const searchParams = new URLSearchParams(location.search);
-    const continueTo = getContinueToUrl(searchParams);
-    // TODO: Migrate this to returnUrl
-    if (continueTo) {
+    // shortcut: vpn-settings sent the TV page as continueTo before it used returnUrl, delete once that vpn-settings release is live
+    const continueTo = searchParams.get('continueTo') || '';
+    if (VPN_TV_PATHS.includes(continueTo)) {
         return {
-            location: continueTo.location,
-            toApp: continueTo.app,
+            location: {
+                pathname: joinPaths(getSlugFromApp(APPS.PROTONVPN_SETTINGS), continueTo),
+                search: '',
+                hash: '',
+            },
+            toApp: APPS.PROTONVPN_SETTINGS,
             type: 'prompt-login',
         };
     }
     const returnUrl = getReturnUrl(searchParams);
     if (returnUrl && returnUrl.target === 'account') {
+        // The VPN TV sign-in, which VPN sends its SSO users to, always asks for the account to sign in with
+        const vpnSlug = getSlugFromApp(APPS.PROTONVPN_SETTINGS);
+        if (VPN_TV_PATHS.some((path) => joinPaths(vpnSlug, path) === returnUrl.location.pathname)) {
+            return {
+                location: returnUrl.location,
+                toApp: APPS.PROTONVPN_SETTINGS,
+                type: 'prompt-login',
+            };
+        }
         const toApp = getAppFromPathname(returnUrl.location.pathname);
         return {
             location: returnUrl.location,

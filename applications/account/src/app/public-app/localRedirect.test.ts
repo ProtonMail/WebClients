@@ -1,5 +1,8 @@
+import { APPS } from '@proton/shared/lib/constants';
+
 import { ACCOUNT_PATHS } from '../accountPaths';
 import { getLocalRedirect } from './localRedirect';
+import { redirectToAccountSSO } from './sign-in/useSignInMachine';
 import { getProductParams } from './signup/searchParams';
 
 const getRedirectPathname = (pathname: string) =>
@@ -25,5 +28,46 @@ describe('getLocalRedirect', () => {
         ['/dashboard', '/dashboard'],
     ])('sends %s to the signed-in app', (pathname, redirect) => {
         expect(getRedirectPathname(pathname)).toBe(redirect);
+    });
+
+    /** The account SSO page VPN sends its SSO user to, from the VPN page they opened. */
+    const getAccountSSOUrl = (externalRedirect: string) => {
+        const assign = vi.fn();
+        vi.stubGlobal('location', { ...window.location, assign });
+        try {
+            redirectToAccountSSO({ externalRedirect, username: 'user@example.com' });
+        } finally {
+            vi.unstubAllGlobals();
+        }
+        return new URL(assign.mock.calls[0][0]);
+    };
+
+    const getRedirect = (url: URL) =>
+        getLocalRedirect(
+            { pathname: url.pathname, search: url.search, hash: '', state: undefined },
+            getProductParams(url.pathname, url.searchParams)
+        );
+
+    it.each(['/tv', '/appletv', '/firetv'])('asks for the account on the VPN TV sign-in %s', (path) => {
+        const url = getAccountSSOUrl(path);
+        expect(url.searchParams.get('returnUrl')).toBe(encodeURIComponent(`/vpn${path}`));
+        expect(getRedirect(url)).toEqual({
+            location: { pathname: `/vpn${path}`, search: '', hash: '' },
+            toApp: APPS.PROTONVPN_SETTINGS,
+            type: 'prompt-login',
+        });
+    });
+
+    it("doesn't send VPN's other pages back", () => {
+        expect(getAccountSSOUrl('/dashboard').search).toBe('?username=user%40example.com&flow=redirect');
+    });
+
+    it('still reads the TV page from the legacy continueTo parameter', () => {
+        expect(getRedirect(new URL('https://account.proton.me/sso/login?continueTo=/tv'))).toEqual({
+            location: { pathname: '/vpn/tv', search: '', hash: '' },
+            toApp: APPS.PROTONVPN_SETTINGS,
+            type: 'prompt-login',
+        });
+        expect(getRedirect(new URL('https://account.proton.me/sso/login?continueTo=/dashboard'))).toBe(undefined);
     });
 });

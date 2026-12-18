@@ -129,7 +129,7 @@ export interface PublicAppMachineContext {
     queryAppIntent: APP_NAMES | undefined;
     /**
      * Where a sign-in goes in this app instead of the app switcher: a page the user opened signed out, such as settings,
-     * or the one a `continueTo` or return URL names.
+     * or the one a return URL names.
      */
     localRedirect: LocalRedirect | undefined;
     /**

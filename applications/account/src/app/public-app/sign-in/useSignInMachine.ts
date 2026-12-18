@@ -5,6 +5,10 @@ import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { normalizeProduct } from '@proton/shared/lib/apps/product';
+import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
+import { appendReturnUrlParams } from '@proton/shared/lib/authentication/returnUrl';
+import { APPS, VPN_TV_PATHS } from '@proton/shared/lib/constants';
+import { joinPaths } from '@proton/shared/lib/helpers/url';
 import noop from '@proton/utils/noop';
 
 import type { OnLoginCallback } from '../authSession';
@@ -20,7 +24,7 @@ import { createSSOActors } from './steps/sso/state-machine/ssoActors';
 import { ssoStateMachine } from './steps/sso/state-machine/ssoStateMachine';
 
 /** Sends SSO users of other apps (VPN) to account's SSO page, which can open the provider window. */
-const redirectToAccountSSO = ({
+export const redirectToAccountSSO = ({
     externalRedirect,
     productParam,
     username,
@@ -32,8 +36,12 @@ const redirectToAccountSSO = ({
     const url = new URL('https://account.proton.me/sso/login');
     url.searchParams.set('username', username);
     url.searchParams.set('flow', 'redirect');
-    if (externalRedirect && externalRedirect !== '/') {
-        url.searchParams.set('continueTo', externalRedirect);
+    // Only the TV sign-in comes back to VPN, which account reads from the return URL
+    if (externalRedirect && VPN_TV_PATHS.includes(externalRedirect)) {
+        appendReturnUrlParams(url.searchParams, {
+            url: joinPaths(getSlugFromApp(APPS.PROTONVPN_SETTINGS), externalRedirect),
+            target: 'account',
+        });
     }
     const normalizedProductParam = normalizeProduct(productParam);
     if (normalizedProductParam) {
