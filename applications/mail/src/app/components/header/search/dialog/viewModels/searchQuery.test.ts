@@ -1,7 +1,11 @@
+import { getUnixTime } from 'date-fns';
+
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import { extractSearchParameters, filterFromUrl } from '../../../../../helpers/mailboxUrl';
 import { getSearchQueryFromUrl, getSearchUrl, isEmptySearchQuery } from './searchQuery';
+
+const NOW = new Date(2026, 8, 15, 14, 30);
 
 const toLocation = (url: string) => {
     const [pathname, hash = ''] = url.split('#');
@@ -10,43 +14,49 @@ const toLocation = (url: string) => {
 
 describe('getSearchUrl', () => {
     it('searches the folder by its human ID', () => {
-        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.ALL_MAIL, keyword: 'invoice', filters: [] })).toBe(
+        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.ALL_MAIL, keyword: 'invoice', filters: [] }, NOW)).toBe(
             '/all-mail#keyword=invoice'
         );
-        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.STARRED, keyword: 'invoice', filters: [] })).toBe(
+        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.STARRED, keyword: 'invoice', filters: [] }, NOW)).toBe(
             '/starred#keyword=invoice'
         );
     });
 
     it('searches a custom folder by its ID', () => {
-        expect(getSearchUrl({ folderID: 'folder-id', keyword: 'invoice', filters: [] })).toBe(
+        expect(getSearchUrl({ folderID: 'folder-id', keyword: 'invoice', filters: [] }, NOW)).toBe(
             '/folder-id#keyword=invoice'
         );
     });
 
     it('trims the keyword and encodes it', () => {
-        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '  big invoice ', filters: [] })).toBe(
+        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '  big invoice ', filters: [] }, NOW)).toBe(
             '/inbox#keyword=big+invoice'
         );
     });
 
     it('carries Has attachment as a search criterion the results page reads back', () => {
-        const url = getSearchUrl({
-            folderID: MAILBOX_LABEL_IDS.INBOX,
-            keyword: '',
-            filters: [{ kind: 'hasAttachments' }],
-        });
+        const url = getSearchUrl(
+            {
+                folderID: MAILBOX_LABEL_IDS.INBOX,
+                keyword: '',
+                filters: [{ kind: 'hasAttachments' }],
+            },
+            NOW
+        );
 
         expect(url).toBe('/inbox#attachments=1');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ attachments: 1, keyword: undefined });
     });
 
     it('carries Unread as a criterion the list applies as its Unread filter', () => {
-        const url = getSearchUrl({
-            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
-            keyword: 'invoice',
-            filters: [{ kind: 'unread' }, { kind: 'hasAttachments' }],
-        });
+        const url = getSearchUrl(
+            {
+                folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+                keyword: 'invoice',
+                filters: [{ kind: 'unread' }, { kind: 'hasAttachments' }],
+            },
+            NOW
+        );
 
         expect(url).toBe('/all-mail#keyword=invoice&attachments=1&unread=1');
         expect(filterFromUrl(toLocation(url))).toEqual({ Unread: 1 });
@@ -58,15 +68,18 @@ describe('getSearchUrl', () => {
     });
 
     it('makes a search of Unread alone', () => {
-        expect(getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'unread' }] })).toBe(
-            '/inbox#unread=1'
-        );
+        expect(
+            getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'unread' }] }, NOW)
+        ).toBe('/inbox#unread=1');
     });
 });
 
 describe('getSearchUrl with Starred', () => {
     it('carries Starred as a search criterion, next to the folder', () => {
-        const url = getSearchUrl({ folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'starred' }] });
+        const url = getSearchUrl(
+            { folderID: MAILBOX_LABEL_IDS.INBOX, keyword: '', filters: [{ kind: 'starred' }] },
+            NOW
+        );
 
         expect(url).toBe('/inbox#starred=1');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ starred: 1 });
@@ -75,11 +88,14 @@ describe('getSearchUrl with Starred', () => {
 
 describe('getSearchUrl with a label', () => {
     it('carries the label ID as a search criterion', () => {
-        const url = getSearchUrl({
-            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
-            keyword: '',
-            filters: [{ kind: 'label', label: { id: 'label-id', name: 'Work' } }],
-        });
+        const url = getSearchUrl(
+            {
+                folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+                keyword: '',
+                filters: [{ kind: 'label', label: { id: 'label-id', name: 'Work' } }],
+            },
+            NOW
+        );
 
         expect(url).toBe('/all-mail#label=label-id');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({ label: 'label-id' });
@@ -88,16 +104,32 @@ describe('getSearchUrl with a label', () => {
 
 describe('getSearchUrl with a category', () => {
     it('carries the category by its human ID, apart from the inbox tab', () => {
-        const url = getSearchUrl({
-            folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
-            keyword: '',
-            filters: [{ kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL }],
-        });
+        const url = getSearchUrl(
+            {
+                folderID: MAILBOX_LABEL_IDS.ALL_MAIL,
+                keyword: '',
+                filters: [{ kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL }],
+            },
+            NOW
+        );
 
         expect(url).toBe('/all-mail#searchCategory=social');
         expect(extractSearchParameters(toLocation(url))).toMatchObject({
             category: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL,
         });
+    });
+});
+
+describe('getSearchUrl with a date', () => {
+    it('carries the preset as its begin relative to now, open-ended, and its name', () => {
+        const url = getSearchUrl(
+            { folderID: MAILBOX_LABEL_IDS.ALL_MAIL, keyword: '', filters: [{ kind: 'date', preset: 'last7Days' }] },
+            NOW
+        );
+
+        const begin = getUnixTime(new Date(2026, 8, 9));
+        expect(url).toBe(`/all-mail#begin=${begin}&datePreset=last7Days`);
+        expect(extractSearchParameters(toLocation(url))).toMatchObject({ begin });
     });
 });
 
@@ -143,7 +175,7 @@ describe('getSearchQueryFromUrl', () => {
             filters: [{ kind: 'hasAttachments' as const }],
         };
 
-        expect(readQuery(getSearchUrl(query))).toEqual(query);
+        expect(readQuery(getSearchUrl(query, NOW))).toEqual(query);
     });
 
     it('reads a custom folder by its ID', () => {
@@ -173,6 +205,17 @@ describe('getSearchQueryFromUrl', () => {
         expect(readQuery('/all-mail#searchCategory=social')?.filters).toEqual([
             { kind: 'category', categoryID: MAILBOX_LABEL_IDS.CATEGORY_SOCIAL },
         ]);
+    });
+
+    it('reads a date preset back by its name', () => {
+        expect(readQuery('/all-mail#begin=1786485600&datePreset=last7Days')?.filters).toEqual([
+            { kind: 'date', preset: 'last7Days' },
+        ]);
+        expect(readQuery('/all-mail#begin=1786485600&datePreset=unknown')?.filters).toEqual([]);
+    });
+
+    it('leaves the date preset out once the dates are gone from the URL', () => {
+        expect(readQuery('/all-mail#keyword=invoice&datePreset=last7Days')?.filters).toEqual([]);
     });
 
     it('is undefined when the page is not a search', () => {

@@ -109,6 +109,63 @@ describe('elementQuery.ts', () => {
             expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ LabelID: ['0', '10'] }));
         });
 
+        it('sorts a keyword search between dates by time rather than snooze time, which the server rejects', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: {
+                    ...baseElementsStateParams,
+                    labelID: '0',
+                    sort: { sort: 'SnoozeTime', desc: true },
+                    search: { keyword: 'invoice', begin: 1796857200, end: 1797116400 },
+                },
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ Sort: 'Time', Begin: 1796857200 }));
+        });
+
+        it('sorts a keyword search between dates in Snoozed by time, newest first', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: {
+                    ...baseElementsStateParams,
+                    labelID: MAILBOX_LABEL_IDS.SNOOZED,
+                    sort: { sort: 'SnoozeTime', desc: false },
+                    search: { keyword: 'invoice', begin: 1796857200 },
+                },
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ Sort: 'Time', Desc: 1 }));
+        });
+
+        it('keeps sorting by snooze time without dates', async () => {
+            const mockedApi = vi.fn();
+            mockElementsApiCall(mockedApi, { count: 1 });
+
+            await queryElementsInBatch({
+                api: mockedApi,
+                page: 0,
+                pageSize: 50,
+                params: {
+                    ...baseElementsStateParams,
+                    labelID: '0',
+                    sort: { sort: 'SnoozeTime', desc: true },
+                    search: { keyword: 'invoice' },
+                },
+            });
+
+            expect(mockedApi.mock.calls[0][0]).toMatchObject(expectedQuery({ Sort: 'SnoozeTime' }));
+        });
+
         it('asks for messages with attachments when the search has the attachments criterion', async () => {
             const mockedApi = vi.fn();
             mockElementsApiCall(mockedApi, { count: 1 });

@@ -33,6 +33,10 @@ describe('pill text', () => {
         );
     });
 
+    it('shows a date preset by its name', () => {
+        expect(getSearchFilterLabel({ kind: 'date', preset: 'last7Days' })).toBe('Date: Last 7 days');
+    });
+
     it('shows Has attachment without a prefix', () => {
         expect(getSearchFilterText({ kind: 'hasAttachments' })).toEqual({ value: 'Has attachment' });
         expect(getSearchFilterLabel({ kind: 'hasAttachments' })).toBe('Has attachment');

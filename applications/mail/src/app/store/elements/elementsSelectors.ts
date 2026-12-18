@@ -14,6 +14,7 @@ import type { SearchParameters } from '@proton/shared/lib/mail/search';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { DEFAULT_PLACEHOLDERS_COUNT, MAX_ELEMENT_LIST_LOAD_RETRIES } from '../../constants';
+import { getSearchSort } from '../../helpers/elementSearch';
 import {
     filterElementsInState,
     getContextIdentifierFromParams,
@@ -244,7 +245,7 @@ export const elements = createSelector(
               })
             : [];
 
-        const sorted = sortElements(filtered, sort, labelID);
+        const sorted = sortElements(filtered, getSearchSort(sort, search, labelID), labelID);
 
         // We only keep a slice of the cached elements: the ones we want to display in the current List view
         return sorted.slice(startIndex, endIndex);

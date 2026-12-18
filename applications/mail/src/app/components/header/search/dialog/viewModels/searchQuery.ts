@@ -1,8 +1,9 @@
+import { getUnixTime } from 'date-fns';
 import type { Location } from 'history';
 
 import { getHumanLabelID, isCategoryLabel } from '@proton/mail/helpers/location';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
-import { changeSearchParams } from '@proton/shared/lib/helpers/url';
+import { changeSearchParams, getSearchParams } from '@proton/shared/lib/helpers/url';
 import { HUMAN_TO_LABEL_IDS } from '@proton/shared/lib/mail/constants';
 
 import { isSearch } from '../../../../../helpers/elementSearch';
@@ -12,6 +13,7 @@ import {
     getParamsFromPathname,
     keywordToString,
 } from '../../../../../helpers/mailboxUrl';
+import { getSearchDatePresetBounds, isSearchDatePreset } from './searchDates';
 import type { SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import { findSearchFilter, hasSearchFilter } from './searchFilters';
@@ -28,6 +30,23 @@ const getCategoryParam = (categoryID: string | undefined): string | undefined =>
     return categoryID ? getHumanLabelID(categoryID) : undefined;
 };
 
+/**
+ * The date range as the results page reads it, in seconds: `begin` inclusive, `end` the start of the day after the
+ * last one, like the advanced search form. The preset's name goes along so the pill can be shown again.
+ */
+const getDateParams = (filters: readonly SearchFilter[], now: Date) => {
+    const date = findSearchFilter(filters, 'date');
+    if (!date) {
+        return {};
+    }
+    const { begin, end } = getSearchDatePresetBounds(date.preset, now);
+    return {
+        begin: String(getUnixTime(begin)),
+        end: end ? String(getUnixTime(end)) : undefined,
+        datePreset: date.preset,
+    };
+};
+
 /** Nothing typed and no filter pill: there is nothing to search for. */
 export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean => {
     return !keyword.trim() && filters.length === 0;
@@ -38,9 +57,9 @@ export const isEmptySearchQuery = ({ keyword, filters }: SearchQuery): boolean =
  * opened on (sort, page, list filter, category) carries over into the new search.
  *
  * Unread is the `unread=1` criterion, which the list applies as its Unread filter: both engines already apply that
- * filter to search results.
+ * filter to search results. Date presets are relative to `now`, the moment the search runs.
  */
-export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): string => {
+export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery, now: Date): string => {
     return changeSearchParams(`/${getHumanLabelID(folderID)}`, '', {
         keyword: keywordToString(keyword),
         attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
@@ -48,6 +67,7 @@ export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): strin
         starred: hasSearchFilter(filters, 'starred') ? '1' : undefined,
         label: findSearchFilter(filters, 'label')?.label.id,
         searchCategory: getCategoryParam(findSearchFilter(filters, 'category')?.categoryID),
+        ...getDateParams(filters, now),
     });
 };
 
@@ -80,6 +100,12 @@ export const getSearchQueryFromUrl = (location: Location, labelSource: SearchLab
     }
     if (search.category && isCategoryLabel(search.category)) {
         filters.push({ kind: 'category', categoryID: search.category as CategoryLabelID });
+    }
+    // The dates came from a preset: show it again by its name rather than the days it covered then. Only while the
+    // URL still has them: a hash writer that doesn't know about `datePreset` may have cleared the dates alone.
+    const { datePreset } = getSearchParams(location.hash);
+    if (isSearchDatePreset(datePreset) && search.begin !== undefined) {
+        filters.push({ kind: 'date', preset: datePreset });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,

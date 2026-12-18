@@ -81,7 +81,7 @@ export const useSearchViewModel = ({ location, loading, prepareSearch, onClosed,
             },
             navigation: {
                 showResults: (query) => {
-                    latest.current.history.push(getSearchUrl(query));
+                    latest.current.history.push(getSearchUrl(query, new Date()));
                 },
             },
             announcer: {
