@@ -256,11 +256,11 @@ export const useElements: UseElements = ({
             return;
         }
 
-        // Update the category IDs and push the disabled categories if the default category is selected
+        // Update the category IDs and push the disabled categories if the default category is selected.
+        // Browsing the inbox defaults to the Primary tab; a search without a tab in the URL runs in the whole inbox.
         const categoryIDs: CategoryLabelID[] = [];
-        if (isCategoryViewEnabled && labelID === MAILBOX_LABEL_IDS.INBOX) {
-            const categoryInURL = categoryIDFromUrl(location);
-            const category = categoryInURL ?? MAILBOX_LABEL_IDS.CATEGORY_DEFAULT;
+        const category = categoryIDFromUrl(location) ?? (isSearching ? undefined : MAILBOX_LABEL_IDS.CATEGORY_DEFAULT);
+        if (isCategoryViewEnabled && labelID === MAILBOX_LABEL_IDS.INBOX && category) {
             categoryIDs.push(category);
 
             if (category === MAILBOX_LABEL_IDS.CATEGORY_DEFAULT) {

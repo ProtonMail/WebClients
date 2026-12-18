@@ -1,0 +1,25 @@
+import type { SearchQuery } from './searchQuery';
+
+export interface SearchFolder {
+    id: string;
+    name: string;
+    /** A folder the user created, as opposed to the ones every mailbox has. */
+    isCustom: boolean;
+    /** How deep a custom folder sits in the folder tree, 0 for top-level folders. */
+    depth: number;
+}
+
+export type StandardSearchFolder = 'allMail' | 'inbox' | 'sent' | 'drafts' | 'starred' | 'archive';
+
+/** The folders search can run in, backed by the folders and mail settings of the store. */
+export interface SearchFolderSource {
+    getStandardFolder(folder: StandardSearchFolder): SearchFolder;
+    /** The user's folders in tree order, each parent before its subfolders. */
+    getCustomFolders(): SearchFolder[];
+    /** Any folder by its ID, including those the menu doesn't list (Trash, Spam…), or undefined if it isn't one. */
+    getFolder(id: string): SearchFolder | undefined;
+}
+
+export interface SearchNavigation {
+    showResults(query: SearchQuery): void;
+}

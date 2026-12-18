@@ -94,6 +94,8 @@ export interface EncryptedSearchFunctionsMail extends Pick<
      * owning both membership and order. When false, the element list re-filters and re-sorts them.
      */
     providesOrderedResults: boolean;
+    /** Whether content search v2 is the engine in charge this session. Settled at startup. */
+    isContentSearchV2Active: boolean;
 }
 
 export type ESMessage = ESItem<ESBaseMessage, ESMessageContent>;

@@ -1,0 +1,100 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+// Laid out like the search dialog's input row, so the dialog opens with its pills right over these.
+
+.search-box {
+	display: flex;
+	align-items: center;
+	gap: rem(4);
+	block-size: rem(40);
+	padding-inline-end: rem(4);
+	border-radius: var(--border-radius-md);
+	background-color: var(--background-weak);
+
+	:where(:root[data-ngc]) & {
+		border-radius: var(--border-radius-xl);
+	}
+}
+
+.search-box-field {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	align-self: stretch;
+	min-inline-size: 0;
+	padding-inline: rem(16) rem(8);
+	border-radius: inherit;
+}
+
+// Covers the whole field behind the pills, which only take the clicks on themselves
+.search-box-open {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	outline: none;
+	background: none;
+	color: var(--text-norm);
+	text-align: start;
+	cursor: text;
+
+	&:focus-visible {
+		box-shadow:
+			inset 0 0 0 2px var(--focus-outline),
+			0 0 0 4px var(--focus-ring);
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+}
+
+.search-box-content {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: rem(8);
+	min-inline-size: 0;
+	block-size: rem(28);
+	pointer-events: none;
+
+	button {
+		pointer-events: auto;
+	}
+}
+
+// The box's Background/weak is the same grey as the pills' Interaction/weak in dark themes: a step up keeps them apart
+.search-box .search-dialog-pill {
+	background-color: var(--interaction-weak-major-1);
+
+	&:hover {
+		background-color: var(--interaction-weak-major-2);
+	}
+}
+
+// One line: pills that don't fit are cut off, the words end with "…"
+.search-box-pills {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: rem(4);
+	min-inline-size: 0;
+	overflow: hidden;
+}
+
+.search-box-keyword {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	padding-inline-start: rem(4);
+	font-size: rem(15);
+	line-height: rem(22);
+}
+
+.search-box-placeholder {
+	color: var(--text-hint);
+	font-size: rem(15);
+	line-height: rem(22);
+}

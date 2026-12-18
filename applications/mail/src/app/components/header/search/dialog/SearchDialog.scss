@@ -1,0 +1,163 @@
+@use 'sass:map';
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/rem' as *;
+
+// Sizes and spacing come from the "Search / …" components of the search design.
+
+.search-dialog {
+	position: fixed;
+	z-index: map.get($z-indexes, 'modals');
+
+	// Over the pills of the header search box, the dialog's magnifier and pills where the box's ones were
+	inset-block-start: calc(var(--search-dialog-top) - #{rem(14)});
+	inset-inline-start: calc(var(--search-dialog-left) - #{rem(16)});
+	inline-size: min(#{rem(640)}, calc(100vw - var(--search-dialog-left)));
+
+	&--centered {
+		inset-block-start: rem(16);
+		inset-inline-start: 50%;
+		inline-size: min(#{rem(640)}, calc(100vw - #{rem(32)}));
+		transform: translateX(-50%);
+	}
+}
+
+.search-dialog-popover {
+	overflow: hidden;
+	border: 1px solid var(--border-norm);
+	border-radius: var(--border-radius-md);
+	background-color: var(--background-norm);
+	box-shadow: var(--shadow-lifted);
+	color: var(--text-norm);
+
+	:where(:root[data-ngc]) & {
+		border-radius: var(--border-radius-xl);
+	}
+}
+
+.search-dialog-input {
+	display: flex;
+	align-items: flex-start;
+	gap: rem(8);
+	padding-block: rem(14);
+	padding-inline: rem(16) rem(14);
+}
+
+.search-dialog-input-icon {
+	margin-block: rem(6);
+}
+
+.search-dialog-pills {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: rem(6) rem(4);
+	min-inline-size: 0;
+}
+
+.search-dialog-pill {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: rem(4);
+	block-size: rem(28);
+	padding-block: rem(5);
+	padding-inline: rem(6) rem(4);
+	border: 0;
+	border-radius: rem(6);
+	outline: none;
+	background-color: var(--interaction-weak);
+	color: var(--text-norm);
+	font-size: rem(12);
+	font-weight: var(--font-weight-medium);
+	line-height: rem(18);
+
+	&:hover {
+		background-color: var(--interaction-weak-hover);
+	}
+
+	&.is-selected {
+		box-shadow: inset 0 0 0 1px var(--focus-outline);
+	}
+
+	&:focus-visible {
+		box-shadow:
+			inset 0 0 0 2px var(--focus-outline),
+			0 0 0 4px var(--focus-ring);
+	}
+}
+
+// What follows the pills needs this much room on its line, or it moves to the next one
+.search-dialog-field-unit {
+	display: flex;
+	flex: 1 0 rem(220);
+	align-items: center;
+	gap: rem(8);
+	block-size: rem(28);
+
+	// Its 220px, not the field's default width, decide when + and the field move to the next line
+	min-inline-size: 0;
+}
+
+.search-dialog-field {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	background: none;
+	color: var(--text-norm);
+	font-size: rem(15);
+	line-height: rem(22);
+	caret-color: var(--primary);
+
+	&::placeholder {
+		color: var(--text-hint);
+	}
+}
+
+.search-dialog-menu-position {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+}
+
+.search-dialog-menu {
+	min-block-size: 0;
+	inline-size: rem(256);
+	padding: rem(6);
+	overflow-y: auto;
+	border: 1px solid var(--border-norm);
+	border-radius: rem(10);
+	background-color: var(--background-norm);
+	box-shadow: var(--shadow-lifted);
+	color: var(--text-norm);
+}
+
+.search-dialog-menu-item {
+	--search-dialog-menu-item-depth: 0;
+
+	display: flex;
+	align-items: center;
+	gap: rem(10);
+	block-size: rem(32);
+	padding-block: rem(6);
+	padding-inline: calc(#{rem(8)} + var(--search-dialog-menu-item-depth) * #{rem(16)}) rem(8);
+	border-radius: rem(6);
+	font-size: rem(13);
+	line-height: rem(20);
+	cursor: pointer;
+
+	&.is-active {
+		background-color: var(--interaction-default-hover);
+	}
+}
+
+.search-dialog-menu-heading {
+	padding-block: rem(8) rem(4);
+	padding-inline: rem(8);
+	color: var(--text-weak);
+	font-size: rem(11);
+	font-weight: var(--font-weight-medium);
+	line-height: rem(14);
+}
