@@ -45,6 +45,7 @@ const productParamToHeader: { [key in NonNullable<ProductParam>]: AllowedProduct
     'proton-vpn-settings': 'vpn',
     'proton-wallet': 'wallet',
     'proton-spaces': 'spaces',
+    'proton-translate': 'lumo',
     business: 'business',
     generic: 'generic',
 };

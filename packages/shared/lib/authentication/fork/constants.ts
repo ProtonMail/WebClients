@@ -30,6 +30,7 @@ export const ForkableApps = new Set(
         APPS.PROTONMEET,
         APPS.PROTONSPACES,
         APPS.PROTONCONSOLE,
+        APPS.PROTONTRANSLATE,
     ].filter(Boolean)
 );
 
