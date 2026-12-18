@@ -11,8 +11,9 @@ import {
     getParamsFromPathname,
     keywordToString,
 } from '../../../../../helpers/mailboxUrl';
+import type { SearchLabelSource } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
-import { hasSearchFilter } from './searchFilters';
+import { findSearchFilter, hasSearchFilter } from './searchFilters';
 
 /** What the search dialog searches for. */
 export interface SearchQuery {
@@ -40,14 +41,15 @@ export const getSearchUrl = ({ folderID, keyword, filters }: SearchQuery): strin
         attachments: hasSearchFilter(filters, 'hasAttachments') ? '1' : undefined,
         unread: hasSearchFilter(filters, 'unread') ? '1' : undefined,
         starred: hasSearchFilter(filters, 'starred') ? '1' : undefined,
+        label: findSearchFilter(filters, 'label')?.label.id,
     });
 };
 
 /**
  * The query of the results page the URL shows, so search opens again on it, ready to refine. Undefined when the
- * page isn't a search.
+ * page isn't a search. A label that no longer exists is left out.
  */
-export const getSearchQueryFromUrl = (location: Location): SearchQuery | undefined => {
+export const getSearchQueryFromUrl = (location: Location, labelSource: SearchLabelSource): SearchQuery | undefined => {
     const search = extractSearchParameters(location);
     if (!isSearch(search)) {
         return undefined;
@@ -63,6 +65,12 @@ export const getSearchQueryFromUrl = (location: Location): SearchQuery | undefin
     }
     if (search.starred === 1) {
         filters.push({ kind: 'starred' });
+    }
+    const label = labelSource.getLabels().find(({ id }) => {
+        return id === search.label;
+    });
+    if (label) {
+        filters.push({ kind: 'label', label });
     }
     return {
         folderID: HUMAN_TO_LABEL_IDS[rawLabelID] ?? rawLabelID,

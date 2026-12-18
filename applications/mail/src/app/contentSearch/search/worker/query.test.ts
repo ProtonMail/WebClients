@@ -100,6 +100,12 @@ describe('buildQuery', () => {
             expect(q({ labelIDs: ['0'], search: { starred: 1 } })).toBe('labelId=\\0 AND labelId=\\10');
         });
 
+        it('requires the searched label and Starred, each on top of the folder', () => {
+            expect(q({ labelIDs: ['0'], search: { starred: 1, label: 'L9' } })).toBe(
+                'labelId=\\0 AND labelId=\\10 AND labelId=L9'
+            );
+        });
+
         it('requires Starred within any of the folders and the category', () => {
             expect(q({ labelIDs: ['L1', 'L2', '24'], search: { starred: 1 } })).toBe(
                 '(labelId=L1 OR labelId=L2) AND labelId=\\10 AND labelId=\\24'

@@ -124,13 +124,16 @@ function createExtentedQuery(params: {
     }
 }
 
-/** The search runs in the mailbox of the URL (a folder) and its category; Starred comes from the search itself. */
+/** The search runs in the mailbox of the URL (a folder) and its category; Starred and the label come from the search. */
 const getLabelConstraints = ({ labelIDs, search }: NormalizedSearchParams): LabelConstraints => {
     return {
         anyFolder: labelIDs.filter((id) => {
             return !isCategoryLabel(id);
         }),
-        allLabels: search.starred === 1 ? [MAILBOX_LABEL_IDS.STARRED] : [],
+        allLabels: [
+            ...(search.starred === 1 ? [MAILBOX_LABEL_IDS.STARRED] : []),
+            ...(search.label ? [search.label] : []),
+        ],
         anyCategory: labelIDs.filter((id) => {
             return isCategoryLabel(id);
         }),

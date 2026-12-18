@@ -1,7 +1,13 @@
 import { c } from 'ttag';
 
+import type { SearchLabel } from './searchDialogSources';
+
 /** A filter pill. Each kind appears at most once in a search. */
-export type SearchFilter = { kind: 'hasAttachments' } | { kind: 'unread' } | { kind: 'starred' };
+export type SearchFilter =
+    | { kind: 'hasAttachments' }
+    | { kind: 'unread' }
+    | { kind: 'starred' }
+    | { kind: 'label'; label: SearchLabel };
 
 export type SearchFilterKind = SearchFilter['kind'];
 
@@ -19,6 +25,9 @@ export const getSearchFilterText = (filter: SearchFilter): SearchFilterText => {
             return { value: c('Search filter').t`Unread` };
         case 'starred':
             return { value: c('Search filter').t`Starred` };
+        case 'label':
+            // translator: Prefix of a search filter pill, followed by a label name: "Label: Work"
+            return { prefix: c('Search filter').t`Label:`, value: filter.label.name };
     }
 };
 
@@ -30,6 +39,15 @@ export const getSearchFilterLabel = (filter: SearchFilter): string => {
 
 export const hasSearchFilter = (filters: readonly SearchFilter[], kind: SearchFilterKind): boolean => {
     return filters.some((filter) => {
+        return filter.kind === kind;
+    });
+};
+
+export const findSearchFilter = <Kind extends SearchFilterKind>(
+    filters: readonly SearchFilter[],
+    kind: Kind
+): Extract<SearchFilter, { kind: Kind }> | undefined => {
+    return filters.find((filter): filter is Extract<SearchFilter, { kind: Kind }> => {
         return filter.kind === kind;
     });
 };

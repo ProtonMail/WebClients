@@ -19,8 +19,11 @@ export const useOpenSearchMenu = (viewModel: PublicOf<SearchViewModel>): OpenSea
     if (folderMenu) {
         return { isOpen: true, itemsMenu: folderMenu };
     }
-    if (addFilterState?.menu) {
-        return { isOpen: true, itemsMenu: addFilterState.menu };
+    if (!addFilterState?.menu) {
+        return { isOpen: false, itemsMenu: undefined };
     }
-    return { isOpen: false, itemsMenu: undefined };
+    return {
+        isOpen: true,
+        itemsMenu: addFilterState.labelMenu ?? addFilterState.menu,
+    };
 };

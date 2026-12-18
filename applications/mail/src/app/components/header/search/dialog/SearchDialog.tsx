@@ -12,6 +12,7 @@ import generateUID from '@proton/utils/generateUID';
 import type { PublicOf } from '../../../../viewModel/PublicOf';
 import { useOptionalViewModel, useViewModel } from '../../../../viewModel/useViewModel';
 import { AddFilterButton } from './AddFilterButton';
+import { AddFilterMenu } from './AddFilterMenu';
 import { FolderPill } from './FolderPill';
 import { SearchFilterMenu } from './SearchFilterMenu';
 import { SearchMenuPopover } from './SearchMenuPopover';
@@ -150,6 +151,11 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
                     event.preventDefault();
                 }
                 break;
+            case 'ArrowLeft':
+                if (viewModel.goBack()) {
+                    event.preventDefault();
+                }
+                break;
         }
     };
 
@@ -163,7 +169,9 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
             const { selectionStart, selectionEnd } = event.currentTarget;
             if (selectionStart === 0 && selectionEnd === 0) {
                 event.preventDefault();
-                viewModel.removeLastFilter();
+                if (!viewModel.goBack()) {
+                    viewModel.removeLastFilter();
+                }
             }
         }
     };
@@ -229,9 +237,7 @@ export const SearchDialog = ({ viewModel, anchorRef }: Props) => {
                             {folderMenu && (
                                 <SearchFilterMenu id={menuID} label={c('Label').t`Search in`} viewModel={folderMenu} />
                             )}
-                            {!folderMenu && itemsMenu && (
-                                <SearchFilterMenu id={menuID} label={c('Action').t`Add filter`} viewModel={itemsMenu} />
-                            )}
+                            {!folderMenu && addFilter && <AddFilterMenu id={menuID} viewModel={addFilter} />}
                         </SearchMenuPopover>
                     </div>
                 )}

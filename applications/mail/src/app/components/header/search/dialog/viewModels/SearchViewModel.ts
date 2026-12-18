@@ -8,7 +8,7 @@ import { FolderPillViewModel } from './FolderPillViewModel';
 import { PillViewModel } from './PillViewModel';
 import type { SearchMenuOwner } from './SearchMenuOwner';
 import { getSearchBoxLabel } from './searchBoxLabel';
-import type { SearchAnnouncer, SearchFolderSource, SearchNavigation } from './searchDialogSources';
+import type { SearchAnnouncer, SearchFolderSource, SearchLabelSource, SearchNavigation } from './searchDialogSources';
 import type { SearchFilter } from './searchFilters';
 import { getSearchFilterLabel, getSearchFilterText, withSearchFilter } from './searchFilters';
 import { getSearchFilterIcon } from './searchIcons';
@@ -40,6 +40,7 @@ interface Dependencies {
     search: CurrentSearch | undefined;
     loading: boolean;
     folderSource: SearchFolderSource;
+    labelSource: SearchLabelSource;
     navigation: SearchNavigation;
     announcer: SearchAnnouncer;
     /** Runs before search opens, to get content search ready. */
@@ -56,6 +57,8 @@ interface Dependencies {
  */
 export class SearchViewModel extends ViewModel<SearchState> {
     private readonly folderSource: SearchFolderSource;
+
+    private readonly labelSource: SearchLabelSource;
 
     private readonly navigation: SearchNavigation;
 
@@ -79,6 +82,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         search,
         loading,
         folderSource,
+        labelSource,
         navigation,
         announcer,
         prepareSearch,
@@ -120,6 +124,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         self = this;
         this.pillParent = pillParent;
         this.folderSource = folderSource;
+        this.labelSource = labelSource;
         this.navigation = navigation;
         this.announcer = announcer;
         this.prepareSearch = prepareSearch;
@@ -165,7 +170,7 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.prepareSearch();
         this.update({
             isOpen: true,
-            addFilter: new AddFilterViewModel(this.pillParent),
+            addFilter: new AddFilterViewModel(this.pillParent, { labelSource: this.labelSource }),
         });
         return true;
     }
@@ -224,6 +229,15 @@ export class SearchViewModel extends ViewModel<SearchState> {
         this.menuOwner.pickHighlighted();
         this.requestFieldFocus();
         return true;
+    }
+
+    /** ←: back out of the menu of a filter, to the filters of +. Returns false when there is nothing to go back to. */
+    goBack(): boolean {
+        const addFilter = this.state.addFilter;
+        if (!addFilter || this.menuOwner !== addFilter) {
+            return false;
+        }
+        return addFilter.back();
     }
 
     /** Esc: closes the open menu, or search when no menu is open. */

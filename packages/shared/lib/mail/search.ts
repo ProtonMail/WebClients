@@ -27,4 +27,6 @@ export interface SearchParameters {
     unread?: number;
     /** 1 to only find starred messages, in whatever folder the search runs in. */
     starred?: number;
+    /** The ID of a label every result must have, on top of the folder the search runs in. */
+    label?: string;
 }

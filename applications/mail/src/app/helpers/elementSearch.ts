@@ -10,7 +10,8 @@ export const isSearch = (searchParams: SearchParameters) =>
     !!searchParams.wildcard ||
     !!searchParams.attachments ||
     !!searchParams.unread ||
-    !!searchParams.starred;
+    !!searchParams.starred ||
+    !!searchParams.label;
 
 /**
  * Every criterion a search is made of. The `satisfies` makes adding a field to `SearchParameters`
@@ -27,10 +28,22 @@ const SEARCH_KEYS = Object.keys({
     attachments: true,
     unread: true,
     starred: true,
+    label: true,
 } satisfies Record<keyof SearchParameters, true>) as (keyof SearchParameters)[];
 
 /** Compares the criteria themselves, not the object identity: two separately parsed URLs match. */
 export const isSameSearch = (a: SearchParameters, b: SearchParameters) => SEARCH_KEYS.every((key) => a[key] === b[key]);
+
+/**
+ * The search without a `label` the user doesn't have (deleted, or from an old URL), which the search box shows no
+ * pill for either: the results match what search says it filters by.
+ */
+export const withoutUnknownLabel = (search: SearchParameters, labelIDs: readonly string[]): SearchParameters => {
+    if (search.label === undefined || labelIDs.includes(search.label)) {
+        return search;
+    }
+    return { ...search, label: undefined };
+};
 
 export const isEmpty = (filter: Filter) => !Object.keys(filter).length;
 

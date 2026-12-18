@@ -1,4 +1,4 @@
-import { isAttachmentsOnly, isSameSearch, isSearch } from './elementSearch';
+import { isAttachmentsOnly, isSameSearch, isSearch, withoutUnknownLabel } from './elementSearch';
 
 describe('isSearch', () => {
     it('is a search with only the attachments criterion', () => {
@@ -29,5 +29,21 @@ describe('isAttachmentsOnly', () => {
         expect(isAttachmentsOnly({ Attachments: 1 }, {})).toBe(true);
         expect(isAttachmentsOnly({}, { attachments: 1 })).toBe(true);
         expect(isAttachmentsOnly({}, {})).toBe(false);
+    });
+});
+
+describe('withoutUnknownLabel', () => {
+    it('keeps a label the user has', () => {
+        expect(withoutUnknownLabel({ keyword: 'x', label: 'label-id' }, ['label-id'])).toEqual({
+            keyword: 'x',
+            label: 'label-id',
+        });
+    });
+
+    it('drops a label the user does not have', () => {
+        expect(withoutUnknownLabel({ keyword: 'x', label: 'deleted-id' }, ['label-id'])).toEqual({
+            keyword: 'x',
+            label: undefined,
+        });
     });
 });

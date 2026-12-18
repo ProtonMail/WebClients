@@ -9,6 +9,16 @@ export interface SearchFolder {
     depth: number;
 }
 
+export interface SearchLabel {
+    id: string;
+    name: string;
+}
+
+/** The user's labels, backed by the labels of the store. */
+export interface SearchLabelSource {
+    getLabels(): SearchLabel[];
+}
+
 export type StandardSearchFolder = 'allMail' | 'inbox' | 'sent' | 'drafts' | 'starred' | 'archive';
 
 /** The folders search can run in, backed by the folders and mail settings of the store. */
