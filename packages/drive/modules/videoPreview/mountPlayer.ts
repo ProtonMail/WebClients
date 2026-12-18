@@ -3,8 +3,19 @@ import { z } from 'zod';
 import type { SeekableReadableStream } from '../../sdk';
 import { sandboxedLibraryOptions } from '../sandbox/createSandboxedLibrary';
 import { createSandbox } from '../sandbox/host';
+import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { serveFileRanges } from './ranges';
 import type { PlayerApi } from './videoPlayer.sandboxed';
+
+const startupResult = z.discriminatedUnion('ok', [
+    z.strictObject({ ok: z.literal(true), value: z.literal(true) }),
+    z.strictObject({ ok: z.literal(false), error: z.enum(playbackErrorCodes) }),
+]);
+
+export type VideoPreviewFailure = {
+    code: PlaybackErrorCode | 'protocol' | 'sandbox';
+    phase: 'startup' | 'range' | 'playback' | 'seek';
+};
 
 function shouldMuteAutoplay(nav: Navigator) {
     return !('userActivation' in nav && nav.userActivation.hasBeenActive);
@@ -14,18 +25,17 @@ export function mountVideoPlayer(
     mount: HTMLElement,
     size: number,
     createStream: () => SeekableReadableStream,
-    onFailure: () => void,
+    onFailure: (failure: VideoPreviewFailure) => void,
     duration?: number
 ) {
     const options = sandboxedLibraryOptions('videoPlayer');
     const frame = createSandbox<PlayerApi>({ ...options, mount, csp: { ...options.csp, allowBlobMedia: true } });
     const channel = new MessageChannel();
     let disposed = false;
-    const fail = () => {
+    const fail = (code: VideoPreviewFailure['code'], phase: VideoPreviewFailure['phase']) => {
         if (!disposed) {
-            // TODO: Count sandbox fallbacks here without recording file details or parser errors.
             dispose();
-            onFailure();
+            onFailure({ code, phase });
         }
     };
     let stream: SeekableReadableStream | undefined;
@@ -59,11 +69,14 @@ export function mountVideoPlayer(
     void frame
         .mountPlayer(channel.port2, size, duration, !document.hidden, shouldMuteAutoplay(navigator))
         .then((result) => {
-            if (!z.strictObject({ ok: z.literal(true), value: z.literal(true) }).safeParse(result).success) {
-                fail();
+            const parsed = startupResult.safeParse(result);
+            if (!parsed.success) {
+                fail('protocol', 'startup');
+            } else if (!parsed.data.ok) {
+                fail(parsed.data.error, 'startup');
             }
         })
-        .catch(fail);
+        .catch(() => fail('sandbox', 'startup'));
 
     function dispose() {
         if (disposed) {

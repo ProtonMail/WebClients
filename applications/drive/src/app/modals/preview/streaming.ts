@@ -3,10 +3,12 @@ import { type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'r
 import { EnrichedError, errorToString, sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { logging } from '@proton/drive/modules/logging';
 import { canHtmlVideoPlay } from '@proton/drive/modules/thumbnails';
+import type { VideoPreviewFailure } from '@proton/drive/modules/videoPreview';
 import type { ProtonDriveClient, SeekableReadableStream } from '@proton/drive/sdk';
 import { useHandler } from '@proton/hooks/useHandler';
 import metrics from '@proton/metrics/metricsInstance';
 import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
+import { traceError } from '@proton/shared/lib/helpers/sentry';
 
 import { initDownloadSW } from '../../modules/fileSaver/download';
 import { getStreamContainer } from '../../utils/isPreviewOrFallbackAvailable';
@@ -43,6 +45,20 @@ function matchesContainer(
     const box = String.fromCharCode(...head.subarray(4, 8));
     // Older QuickTime files can start directly with movie, media or padding data.
     return box === 'ftyp' || (container === 'quicktime' && ['moov', 'mdat', 'wide'].includes(box));
+}
+
+function reportStreamFallback(
+    { code, phase }: VideoPreviewFailure,
+    container: NonNullable<ReturnType<typeof getStreamContainer>>,
+    mimeType?: string
+) {
+    // The format is a closed set. Never attach raw MIME parameters, file details or the original error.
+    const ebmlFormat = sanitizeMimeType(mimeType) === 'video/webm' ? 'webm' : 'mkv';
+    const format = container === 'ebml' ? ebmlFormat : container;
+    traceError(new Error('Proton Stream fell back to native playback'), {
+        level: 'debug',
+        tags: { component: 'drive-proton-stream', errorType: code, phase, format },
+    });
 }
 
 class ServiceWorkerTimeoutError extends Error {}
@@ -365,6 +381,8 @@ export function useVideoStreaming({
                 startServiceWorkerStreaming();
             };
 
+            // TODO(telemetry): Count eligible, skipped and attempted previews by format, including
+            // mismatched headers and missing sizes. Keep flag-off previews out of the trial counts.
             if (
                 container &&
                 head &&
@@ -381,17 +399,20 @@ export function useVideoStreaming({
                     }
                     const openStream = createStream;
                     const size = claimedTotalSize;
-                    const onFailure = () => {
+                    const onFailure = (failure: VideoPreviewFailure) => {
                         if (!signal.aborted && streamingModeRef.current === 'sandbox') {
                             setMountPlayer(undefined);
+                            // TODO(telemetry): Record each fallback reason and its final outcome
+                            // (native playback, buffered preview or download) independently of Sentry.
                             startNativeVideo();
+                            reportStreamFallback(failure, container, mimeType);
                         }
                     };
                     setMountPlayer(() => (mount: HTMLElement) => {
                         try {
                             return mountVideoPlayer(mount, size, openStream, onFailure, mediaDuration);
                         } catch {
-                            onFailure();
+                            onFailure({ code: 'sandbox', phase: 'startup' });
                             return () => {};
                         }
                     });
@@ -401,6 +422,7 @@ export function useVideoStreaming({
                     if (signal.aborted) {
                         return;
                     }
+                    reportStreamFallback({ code: 'sandbox', phase: 'startup' }, container, mimeType);
                 }
             }
 

@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
+import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
 
+const playbackFailure = z.strictObject({ error: z.enum(playbackErrorCodes), phase: z.enum(['playback', 'seek']) });
 const readRequest = z.strictObject({
     offset: z.int().nonnegative(),
     length: z.int().positive().max(BLOCK_SIZE),
@@ -12,7 +14,7 @@ export function serveFileRanges(
     port: MessagePort,
     size: number,
     read: (start: number, length: number) => Promise<Blob>,
-    onFailure: () => void
+    onFailure: (code: PlaybackErrorCode | 'protocol', phase: 'playback' | 'seek' | 'range') => void
 ) {
     let closed = false;
     let busy = false;
@@ -20,24 +22,29 @@ export function serveFileRanges(
         closed = true;
         port.close();
     };
-    const fail = () => {
+    const fail = (code: PlaybackErrorCode | 'protocol', phase: 'playback' | 'seek' | 'range' = 'range') => {
         if (!closed) {
             close();
-            onFailure();
+            onFailure(code, phase);
         }
     };
-    port.onmessageerror = fail;
+    port.onmessageerror = () => fail('protocol');
     port.onmessage = async ({ data }: MessageEvent<unknown>) => {
         if (closed) {
             return;
         }
-        if (data === 'playback-failed') {
-            fail();
+        const request = readRequest.safeParse(data);
+        if (!request.success) {
+            const failure = playbackFailure.safeParse(data);
+            if (failure.success) {
+                fail(failure.data.error, failure.data.phase);
+            } else {
+                fail('protocol');
+            }
             return;
         }
-        const request = readRequest.safeParse(data);
-        if (busy || !request.success || request.data.offset > size - request.data.length) {
-            fail();
+        if (busy || request.data.offset > size - request.data.length) {
+            fail('invalid_range');
             return;
         }
         busy = true;
@@ -51,7 +58,7 @@ export function serveFileRanges(
                 port.postMessage(blob);
             }
         } catch {
-            fail();
+            fail('range_read');
         } finally {
             busy = false;
         }

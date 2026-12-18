@@ -2,6 +2,7 @@ import type { Result } from '../../sdk';
 import { preparePreviewRoot } from '../sandbox/sandboxed';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback } from './mountPlayback';
+import { classifyPlaybackError, type PlaybackErrorCode } from './playbackError';
 import { createFileReader } from './readFile';
 
 export function createPlayerApi() {
@@ -13,16 +14,16 @@ export function createPlayerApi() {
         duration: number | undefined,
         autoplay: boolean,
         muted: boolean
-    ): Promise<Result<true, 'playback-failed'>> {
+    ): Promise<Result<true, PlaybackErrorCode>> {
         if (started) {
             port.close();
-            return { ok: false, error: 'playback-failed' };
+            return { ok: false, error: 'duplicate_mount' };
         }
         started = true;
         try {
             const driver = createMediabunnyDriver(createFileReader(port, size), size, duration);
-            const dispose = mountPlayback(preparePreviewRoot(), driver, autoplay, muted, () =>
-                port.postMessage('playback-failed')
+            const dispose = mountPlayback(preparePreviewRoot(), driver, autoplay, muted, (error, phase) =>
+                port.postMessage({ error, phase })
             );
             window.addEventListener(
                 'pagehide',
@@ -33,9 +34,9 @@ export function createPlayerApi() {
                 { once: true }
             );
             return { ok: true, value: true };
-        } catch {
+        } catch (error) {
             port.close();
-            return { ok: false, error: 'playback-failed' };
+            return { ok: false, error: classifyPlaybackError(error, 'startup') };
         }
     }
     return { mountPlayer };

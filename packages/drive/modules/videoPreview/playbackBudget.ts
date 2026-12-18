@@ -1,3 +1,5 @@
+import { PlaybackError } from './playbackError';
+
 const MAX_FRAGMENT_BYTES = 32 * 1024 * 1024;
 
 // An unindexed seek can scan clusters without yielding a packet. A long GOP can
@@ -9,13 +11,13 @@ export function createPlaybackBudget() {
         read(bytes: number) {
             readBytesLeft -= bytes;
             if (readBytesLeft < 0) {
-                throw new Error('Video exceeded the read budget');
+                throw new PlaybackError('read_limit');
             }
         },
         addPacket(bytes: number) {
             packetBytesLeft -= bytes;
             if (packetBytesLeft < 0) {
-                throw new Error('Video fragment too large');
+                throw new PlaybackError('packet_limit');
             }
         },
         startFragment() {

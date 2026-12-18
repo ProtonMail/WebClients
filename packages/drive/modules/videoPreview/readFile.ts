@@ -1,3 +1,4 @@
+import { PlaybackError } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
 
 /** Serializes access to the file port. The cache belongs to this frame and dies with it. */
@@ -18,12 +19,12 @@ export function createFileReader(port: MessagePort, size: number) {
             }
             const length = Math.min(BLOCK_SIZE, size - offset);
             const blob = await new Promise<Blob>((resolve, reject) => {
-                port.onmessageerror = () => reject(new Error('Range read failed'));
+                port.onmessageerror = () => reject(new PlaybackError('range_read'));
                 port.onmessage = ({ data }: MessageEvent<unknown>) => {
                     if (data instanceof Blob && data.size === length) {
                         resolve(data);
                     } else {
-                        reject(new Error('Invalid range response'));
+                        reject(new PlaybackError('invalid_range'));
                     }
                 };
                 port.postMessage({ offset, length });
@@ -53,7 +54,7 @@ export function createFileReader(port: MessagePort, size: number) {
             length < 0 ||
             length > 16 * 1024 * 1024
         ) {
-            throw new Error('Invalid media read');
+            throw new PlaybackError('invalid_range');
         }
         signal?.throwIfAborted();
         const output = new Uint8Array(Math.max(0, Math.min(length, size - start)));

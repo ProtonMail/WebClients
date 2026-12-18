@@ -172,8 +172,12 @@ describe('useVideoStreaming', () => {
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         result.current?.mountPlayer?.(document.createElement('div'));
-        act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]());
+        act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'delayed_start', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, 'blob:fallback');
+        expect(traceError).toHaveBeenCalledWith(expect.any(Error), {
+            level: 'debug',
+            tags: { component: 'drive-proton-stream', errorType: 'delayed_start', phase: 'playback', format: 'mp4' },
+        });
         expect(mockedInitDownloadSW).not.toHaveBeenCalled();
     });
 
@@ -184,8 +188,36 @@ describe('useVideoStreaming', () => {
         );
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         result.current?.mountPlayer?.(document.createElement('div'));
-        act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]());
+        act(() => vi.mocked(mountVideoPlayer).mock.lastCall?.[3]({ code: 'unsupported_audio', phase: 'playback' }));
         await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+    });
+
+    it('reports a synchronous startup exception once without its message, cause, node or MIME parameters', async () => {
+        const drive = createFakeDrive(ebml);
+        vi.mocked(mountVideoPlayer).mockImplementationOnce(() => {
+            throw new Error('private-file.webm');
+        });
+        const { result } = renderHook(() =>
+            useVideoStreaming({
+                enableStreamPlayer: true,
+                drive,
+                nodeUid: 'private-node',
+                mimeType: 'video/webm; name=private-file.webm',
+            })
+        );
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        act(() => {
+            result.current?.mountPlayer?.(document.createElement('div'));
+        });
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-private-node');
+        expect(traceError).toHaveBeenCalledOnce();
+        const [error, context] = vi.mocked(traceError).mock.calls[0];
+        expect(error).toEqual(new Error('Proton Stream fell back to native playback'));
+        expect(error).not.toHaveProperty('cause');
+        expect(context).toEqual({
+            level: 'debug',
+            tags: { component: 'drive-proton-stream', errorType: 'sandbox', phase: 'startup', format: 'webm' },
+        });
     });
 
     it('changes the Service Worker stream URL when nodeUid changes, so the <video> reloads', async () => {
