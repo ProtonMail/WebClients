@@ -120,6 +120,9 @@ export function createMediabunnyDriver(
                 if (tracks.length && !audio) {
                     throw new PlaybackError('unsupported_audio');
                 }
+                if (isIso && audio?.mode === 'copy' && audio.codec === 'aac' && usesAacProgramConfig(audio.config)) {
+                    throw new PlaybackError('unsupported_aac_layout');
+                }
                 // Request the full player before exposing tracks or attaching a media source.
                 if (audio && !addDolbyAudio && choices.some(({ mode }) => mode === 'dolby')) {
                     throw new PlaybackError('needs_dolby');
@@ -158,6 +161,24 @@ type PlaybackAudioTrack = { track: InputAudioTrack; codecString: string } & (
 );
 
 type PlaybackFormat = Mp4OutputFormat | WebMOutputFormat;
+
+function usesAacProgramConfig({ description }: AudioDecoderConfig): boolean {
+    if (!description) {
+        return false;
+    }
+    const bytes = ArrayBuffer.isView(description)
+        ? new Uint8Array(description.buffer, description.byteOffset, description.byteLength)
+        : new Uint8Array(description);
+    if (bytes.length < 2 || bytes[0] >> 3 !== 2) {
+        return false;
+    }
+    // AAC-LC AudioSpecificConfig starts with a 5-bit audio object type and a 4-bit sample-rate index.
+    // Index 15 is followed by a 24-bit explicit rate. A zero channel configuration uses a PCE.
+    const sampleRateIndex = ((bytes[0] & 7) << 1) | (bytes[1] >> 7);
+    const channelByte = sampleRateIndex === 15 ? 4 : 1;
+    // Media Source can claim support for AAC-LC but reject this layout after appending media.
+    return bytes.length > channelByte && (bytes[channelByte] & 0x78) === 0;
+}
 
 function getPlaybackMimeType(format: PlaybackFormat, videoCodec: string, audioCodec?: string) {
     const codecs = audioCodec ? `${videoCodec},${audioCodec}` : videoCodec;

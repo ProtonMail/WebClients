@@ -217,18 +217,13 @@ export function useVideoStreaming({
         const { signal } = abortController;
 
         const initServiceWorker = () => {
-            initDownloadSW().catch((err) => {
-                if (!signal.aborted) {
-                    handleBrokenVideo(err);
-                    abortController.abort();
-                }
-            });
-
             swTimeoutRef.current = setTimeout(() => {
                 handleBrokenVideo(new ServiceWorkerTimeoutError('Service Worker timeout: not ready within 15 seconds'));
             }, SW_READY_TIMEOUT);
 
-            void navigator.serviceWorker.ready
+            // An active worker may not control this tab yet. Until it does, the server can
+            // return the app's HTML for /sw/stream/ instead of the worker's video response.
+            void initDownloadSW()
                 .then(() => {
                     if (signal.aborted) {
                         return;
@@ -313,6 +308,7 @@ export function useVideoStreaming({
                 markPlaybackFailed();
                 return;
             }
+            setIsServiceWorkerReady(false);
             setMode('sw');
             initServiceWorker();
             streamPromiseRef.current = initStreamPromise(signal);
@@ -327,18 +323,21 @@ export function useVideoStreaming({
         const start = async () => {
             let head: Uint8Array<ArrayBuffer> | undefined;
             let createStream: (() => SeekableReadableStream) | undefined;
+            let headerStream: SeekableReadableStream | undefined;
             let claimedTotalSize: number | undefined;
             try {
                 const downloader = await getFileDownloader(nodeUid, signal);
                 createStream = () => downloader.getSeekableStream();
                 claimedTotalSize = downloader.getClaimedSizeInBytes();
-                // Read the head from a throwaway stream only to detect/sniff; the
-                // MSE helper makes its own stream and reads from the start again.
                 const detectStream = createStream();
                 await detectStream.seek(0);
                 // Copy the SDK's `Uint8Array<ArrayBufferLike>` into an
                 // ArrayBuffer-backed view for the typed MSE helpers.
-                head = new Uint8Array((await detectStream.read(MSE_HEAD_BYTES)).value);
+                const { value, done } = await detectStream.read(MSE_HEAD_BYTES);
+                head = new Uint8Array(value);
+                if (container && !done) {
+                    headerStream = detectStream;
+                }
             } catch (error) {
                 if (error instanceof Error && error.name === 'AbortError') {
                     return;
@@ -350,11 +349,11 @@ export function useVideoStreaming({
                 return;
             }
 
-            const startNativeVideo = () => {
+            const startNativeVideo = (allowMse = true) => {
                 if (signal.aborted) {
                     return;
                 }
-                if (head && createStream && isFragmentedMp4(head)) {
+                if (allowMse && head && createStream && isFragmentedMp4(head)) {
                     try {
                         const handle = startMseStream({
                             // The helper owns its stream fully: it creates one at the
@@ -393,24 +392,39 @@ export function useVideoStreaming({
                 claimedTotalSize > 0
             ) {
                 try {
-                    const { mountVideoPlayer } = await import('@proton/drive/modules/videoPreview');
+                    const { mountNativeVideoPlayer, mountVideoPlayer } =
+                        await import('@proton/drive/modules/videoPreview');
                     if (signal.aborted) {
                         return;
                     }
-                    const openStream = createStream;
+                    const openFreshStream = createStream;
+                    const openStream = () => {
+                        // Hand the player the stream's unconsumed data after the inspected header.
+                        // Remounts and subsequent streams open their own SDK reader.
+                        const stream = headerStream;
+                        headerStream = undefined;
+                        return stream ?? openFreshStream();
+                    };
+                    const initialBytes = head;
                     const size = claimedTotalSize;
                     const onFailure = (failure: VideoPreviewFailure) => {
                         if (!signal.aborted && streamingModeRef.current === 'sandbox') {
-                            setMountPlayer(undefined);
+                            const playOriginal = failure.code === 'unsupported_aac_layout';
+                            setMountPlayer(
+                                playOriginal
+                                    ? () => (mount: HTMLElement) =>
+                                          mountNativeVideoPlayer(mount, `/sw/stream/${streamId}`, handleBrokenVideo)
+                                    : undefined
+                            );
                             // TODO(telemetry): Record each fallback reason and its final outcome
                             // (native playback, buffered preview or download) independently of Sentry.
-                            startNativeVideo();
+                            startNativeVideo(!playOriginal);
                             reportStreamFallback(failure, container, mimeType);
                         }
                     };
                     setMountPlayer(() => (mount: HTMLElement) => {
                         try {
-                            return mountVideoPlayer(mount, size, openStream, onFailure, mediaDuration);
+                            return mountVideoPlayer(mount, size, openStream, onFailure, mediaDuration, initialBytes);
                         } catch {
                             onFailure({ code: 'sandbox', phase: 'startup' });
                             return () => {};
@@ -478,6 +492,7 @@ export function useVideoStreaming({
             url: `/sw/stream/${streamId}`,
             onVideoPlaybackError: handleBrokenVideo,
             isLoading: false,
+            mountPlayer,
         };
     }
 
