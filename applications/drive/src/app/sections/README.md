@@ -130,7 +130,7 @@ export const createItemChecker = (items: SectionItem[]): SectionItemChecker => {
 
 The store is a data mirror of the view. It holds two parallel structures:
 
-- **`sortedItemUids: Set<string>`** — the sorted list of IDs currently visible. Only mutated on add/remove or when sort order changes.
+- **`sortedItemUids: Set<string>`** — the sorted list of IDs currently visible. Only mutated on add/remove, when sort order changes, or when an update changes a value the active sort uses.
 - **`items: Map<string, SectionItem>`** — the full item data. Mutated on any data change (rename, metadata update, etc.).
 
 The view subscribes to `sortedItemUids` to know _what_ to render and _in what order_. When it needs item data, it reads from the Map by uid. This separation means updating an item's name does not cause the entire list to re-render — only the row that reads that item re-renders.
@@ -161,13 +161,15 @@ interface SectionStore {
 
 ### Mutation rules
 
-| Operation                  | Touches `sortedItemUids` | Touches `items`                         |
-| -------------------------- | ------------------------ | --------------------------------------- |
-| Add item (`setItem`)       | Yes — add uid            | Yes — set in Map                        |
-| Update item (`updateItem`) | No                       | Yes — merge partial into existing entry |
-| Remove item (`removeItem`) | Yes — delete uid         | Yes — delete from Map                   |
-| Clear (`clearAll`)         | Yes — new empty Set      | Yes — new empty Map                     |
-| Sort (`setSorting`)        | Yes — reordered Set      | No                                      |
+| Operation                  | Touches `sortedItemUids`                      | Touches `items`                         |
+| -------------------------- | --------------------------------------------- | --------------------------------------- |
+| Add item (`setItem`)       | Yes — add uid                                 | Yes — set in Map                        |
+| Update item (`updateItem`) | Re-sorted in Folder, Devices and Shared by me | Yes — merge partial into existing entry |
+| Remove item (`removeItem`) | Yes — delete uid                              | Yes — delete from Map                   |
+| Clear (`clearAll`)         | Yes — new empty Set                           | Yes — new empty Map                     |
+| Sort (`setSorting`)        | Yes — reordered Set                           | No                                      |
+
+Re-sorting on `updateItem` keeps the view's order right when an update changes a value the active sort uses (a rename, or sort values that arrive after the item, like Shared by me's creation time). Folder, Devices and Shared by me re-sort on every `updateItem`. Trash, whose sort values only change through `setItem`, and the public folder don't. Shared with me has no `updateItem`: its updates go through `setSharedWithMeItem`, which re-sorts. Shared by me keeps its `sortedItemUids` Set when the order is unchanged; Folder and Devices create a new `sortedItemUids` array on every re-sort.
 
 ### Reading from the store
 
@@ -217,13 +219,13 @@ export const subscribeToSectionEvents = (): (() => void) => {
 
 Typical event-to-store mapping:
 
-| Event           | Store action                         |
-| --------------- | ------------------------------------ |
-| `CREATED_NODES` | `setItem` (add to Map + Set)         |
-| `RENAMED_NODES` | `updateItem` (update Map only)       |
-| `UPDATED_NODES` | `updateItem` (update Map only)       |
-| `MOVED_NODES`   | `removeItem` if out of scope         |
-| `DELETED_NODES` | `removeItem` (remove from Map + Set) |
+| Event           | Store action                                                             |
+| --------------- | ------------------------------------------------------------------------ |
+| `CREATED_NODES` | `setItem` (add to Map + Set)                                             |
+| `RENAMED_NODES` | `updateItem` (update Map; re-sorted in Folder, Devices and Shared by me) |
+| `UPDATED_NODES` | `updateItem` (update Map; re-sorted in Folder, Devices and Shared by me) |
+| `MOVED_NODES`   | `removeItem` if out of scope                                             |
+| `DELETED_NODES` | `removeItem` (remove from Map + Set)                                     |
 
 - Lives in its own file, not inside the store or the view.
 - Only writes to the store — never reads from React state or triggers UI directly.
@@ -268,7 +270,7 @@ This method:
 2. Applies it immediately to reorder all current items
 3. Updates `sortedItemUids` with the new order (items Map stays untouched)
 
-`sortItems` (from `@proton/drive/modules/sorting`) takes the items, sort config (field + comparator pairs), and the section's `getSectionSortValue` to extract comparable values. The result is a new ordered array of uids. If the order hasn't changed, avoid creating a new Set instance to prevent unnecessary re-renders.
+`sortItems` (from `@proton/drive/modules/sorting`) takes the items, sort config (field + comparator pairs), and the section's `getSectionSortValue` to extract comparable values. The result is a new ordered array of uids. If the order hasn't changed, keep the current instance to prevent unnecessary re-renders: Shared by me does, on every re-sort; Folder and Devices create a new array each time.
 
 ## Common Buttons (`sections/commonButtons/`)
 
