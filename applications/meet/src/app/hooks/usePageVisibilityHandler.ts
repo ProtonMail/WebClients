@@ -49,7 +49,10 @@ export const usePageVisibilityHandler = ({ joinedRoom }: UsePageVisibilityHandle
         }
 
         const pauseOrResumeVideos = async () => {
-            const areVideosOutOfSight = document.visibilityState === 'hidden' && !document.pictureInPictureElement;
+            const areVideosOutOfSight =
+                document.visibilityState === 'hidden' &&
+                !document.pictureInPictureElement &&
+                !window.documentPictureInPicture?.window;
 
             if (areVideosOutOfSight) {
                 try {
@@ -139,14 +142,25 @@ export const usePageVisibilityHandler = ({ joinedRoom }: UsePageVisibilityHandle
             schedulePauseOrResumeVideos();
         };
 
+        let documentPictureInPictureWindow: Window | null = null;
+
+        const handleDocumentPictureInPictureEnter = (event: DocumentPictureInPictureEvent) => {
+            documentPictureInPictureWindow = event.window;
+            documentPictureInPictureWindow.addEventListener('pagehide', schedulePauseOrResumeVideos, { once: true });
+            schedulePauseOrResumeVideos();
+        };
+
         document.addEventListener('visibilitychange', handleVisibilityChange);
         document.addEventListener('enterpictureinpicture', schedulePauseOrResumeVideos);
         document.addEventListener('leavepictureinpicture', schedulePauseOrResumeVideos);
+        window.documentPictureInPicture?.addEventListener('enter', handleDocumentPictureInPictureEnter);
 
         return () => {
             document.removeEventListener('visibilitychange', handleVisibilityChange);
             document.removeEventListener('enterpictureinpicture', schedulePauseOrResumeVideos);
             document.removeEventListener('leavepictureinpicture', schedulePauseOrResumeVideos);
+            window.documentPictureInPicture?.removeEventListener('enter', handleDocumentPictureInPictureEnter);
+            documentPictureInPictureWindow?.removeEventListener('pagehide', schedulePauseOrResumeVideos);
             cancelScheduledPauseOrResumeVideos();
         };
     }, [

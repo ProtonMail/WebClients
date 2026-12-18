@@ -141,7 +141,7 @@ describe('useCurrentScreenShare', () => {
         renderHook(
             () =>
                 useCurrentScreenShare({
-                    stopPiP: vi.fn(),
+                    onScreenShareEnded: vi.fn(),
                     startPiP: vi.fn(),
                     preparePictureInPicture: vi.fn(),
                     ...props,
@@ -539,7 +539,7 @@ describe('useCurrentScreenShare', () => {
         expect(mockRoom.off).toHaveBeenCalledWith('trackPublished', expect.any(Function));
     });
 
-    it('should listen for track ended event and call stopPiP', () => {
+    it('should listen for track ended event and call onScreenShareEnded', () => {
         const mockTrack = {
             on: vi.fn(),
             off: vi.fn(),
@@ -550,11 +550,11 @@ describe('useCurrentScreenShare', () => {
             localParticipant: mockLocalParticipant,
         });
 
-        const stopPiP = vi.fn();
+        const onScreenShareEnded = vi.fn();
 
-        renderUseCurrentScreenShare({ stopPiP });
+        renderUseCurrentScreenShare({ onScreenShareEnded });
 
-        expect(mockTrack.on).toHaveBeenCalledWith('ended', stopPiP);
+        expect(mockTrack.on).toHaveBeenCalledWith('ended', onScreenShareEnded);
     });
 
     it('should clean up track ended event listener when track changes', () => {
@@ -568,11 +568,11 @@ describe('useCurrentScreenShare', () => {
             localParticipant: mockLocalParticipant,
         });
 
-        const stopPiP = vi.fn();
+        const onScreenShareEnded = vi.fn();
 
-        const { rerender } = renderUseCurrentScreenShare({ stopPiP });
+        const { rerender } = renderUseCurrentScreenShare({ onScreenShareEnded });
 
-        expect(mockTrack1.on).toHaveBeenCalledWith('ended', stopPiP);
+        expect(mockTrack1.on).toHaveBeenCalledWith('ended', onScreenShareEnded);
 
         // Change to a different track
         const mockTrack2 = {
@@ -584,8 +584,8 @@ describe('useCurrentScreenShare', () => {
         rerender();
 
         // Should clean up old listener
-        expect(mockTrack1.off).toHaveBeenCalledWith('ended', stopPiP);
+        expect(mockTrack1.off).toHaveBeenCalledWith('ended', onScreenShareEnded);
         // Should add new listener
-        expect(mockTrack2.on).toHaveBeenCalledWith('ended', stopPiP);
+        expect(mockTrack2.on).toHaveBeenCalledWith('ended', onScreenShareEnded);
     });
 });

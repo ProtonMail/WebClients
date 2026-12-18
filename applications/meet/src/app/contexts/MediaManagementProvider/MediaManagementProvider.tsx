@@ -40,6 +40,7 @@ import {
 import { PermissionsModalType } from '@proton/meet/store/slices/deviceManagementSlice/types';
 import {
     PermissionPromptStatus,
+    selectShowsPromptInPictureInPictureWindow,
     setNoDeviceDetected,
     setPermissionPromptStatus,
 } from '@proton/meet/store/slices/uiStateSlice';
@@ -286,6 +287,9 @@ export const MediaManagementProvider = ({
 
     const cameraPermission = useMeetSelector(selectCameraPermission);
     const microphonePermission = useMeetSelector(selectMicrophonePermission);
+    const showsPermissionsModalInPictureInPictureWindow = useMeetSelector((state) =>
+        selectShowsPromptInPictureInPictureWindow(state, 'permissionsModal')
+    );
 
     const { isMicrophoneEnabled, isCameraEnabled } = useLocalParticipant();
 
@@ -774,7 +778,7 @@ export const MediaManagementProvider = ({
         >
             <BackgroundEffectsContext.Provider value={backgroundEffects}>
                 <CustomBackgroundsProvider>
-                    {!permissionsLoading && <PermissionsModal />}
+                    {!permissionsLoading && !showsPermissionsModalInPictureInPictureWindow && <PermissionsModal />}
                     {children}
                 </CustomBackgroundsProvider>
             </BackgroundEffectsContext.Provider>

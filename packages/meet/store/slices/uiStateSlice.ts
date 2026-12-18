@@ -4,6 +4,8 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { MeetState } from '../rootReducer';
 import { currentBreakoutRoomChanged } from './breakoutRoomsSlice';
 import { roomJoined } from './connectionSlice';
+import { showPermissionsModal } from './deviceManagementSlice';
+import { PermissionsModalType } from './deviceManagementSlice/types';
 import { ParticipantsLayouts, SpotlightSources, setParticipantsLayout, setSpotlightSource } from './layoutSlice';
 import { closeWhiteboard } from './whiteboardSlice';
 
@@ -78,10 +80,20 @@ interface UIState {
     participantCountMismatchBannerDismissed: boolean;
     transcriptionEnabled: boolean;
     joinError: JoinError | null;
-    /** The Document picture-in-picture window while it is open, null while it is closed. */
-    pictureInPictureWindow: { chatOpen: boolean } | null;
+    /**
+     * The Document picture-in-picture window while it is open, null while it is closed. `inUse` is whether the
+     * user last pointed, typed or clicked in it rather than the call tab; `promptsInWindow` holds, per prompt,
+     * its value when that prompt last opened, so each prompt stays in the window it opened in.
+     */
+    pictureInPictureWindow: {
+        chatOpen: boolean;
+        inUse: boolean;
+        promptsInWindow: Record<PictureInPictureWindowPrompt, boolean>;
+    } | null;
     screenShareWarningEndsMeeting: boolean;
 }
+
+type PictureInPictureWindowPrompt = 'permissionRequest' | 'noDevice' | 'permissionsModal';
 
 const initialState: UIState = {
     meetingReadyPopupOpen: false,
@@ -114,6 +126,12 @@ const initialState: UIState = {
     joinError: null,
     pictureInPictureWindow: null,
     screenShareWarningEndsMeeting: false,
+};
+
+const placePrompt = (state: UIState, prompt: PictureInPictureWindowPrompt) => {
+    if (state.pictureInPictureWindow) {
+        state.pictureInPictureWindow.promptsInWindow[prompt] = state.pictureInPictureWindow.inUse;
+    }
 };
 
 const takesWhiteboardOffStage = (action: UnknownAction) =>
@@ -189,9 +207,15 @@ const slice = createSlice({
         },
         setPermissionPromptStatus: (state, action: PayloadAction<PermissionPromptStatus>) => {
             state.permissionPromptStatus = action.payload;
+            if (action.payload !== PermissionPromptStatus.CLOSED) {
+                placePrompt(state, 'permissionRequest');
+            }
         },
         setNoDeviceDetected: (state, action: PayloadAction<PermissionPromptStatus>) => {
             state.noDeviceDetected = action.payload;
+            if (action.payload !== PermissionPromptStatus.CLOSED) {
+                placePrompt(state, 'noDevice');
+            }
         },
         setParticipantListTab: (state, action: PayloadAction<ParticipantListTabs>) => {
             state.participantListTab = action.payload;
@@ -218,7 +242,11 @@ const slice = createSlice({
             state.joinError = action.payload;
         },
         pictureInPictureWindowOpened: (state) => {
-            state.pictureInPictureWindow = { chatOpen: false };
+            state.pictureInPictureWindow = {
+                chatOpen: false,
+                inUse: false,
+                promptsInWindow: { permissionRequest: false, noDevice: false, permissionsModal: false },
+            };
         },
         pictureInPictureWindowClosed: (state) => {
             state.pictureInPictureWindow = null;
@@ -230,6 +258,11 @@ const slice = createSlice({
         },
         setScreenShareWarningEndsMeeting: (state, action: PayloadAction<boolean>) => {
             state.screenShareWarningEndsMeeting = action.payload;
+        },
+        setPictureInPictureWindowInUse: (state, action: PayloadAction<boolean>) => {
+            if (state.pictureInPictureWindow) {
+                state.pictureInPictureWindow.inUse = action.payload;
+            }
         },
         resetUiState: (state) => {
             state.meetingReadyPopupOpen = initialState.meetingReadyPopupOpen;
@@ -260,6 +293,11 @@ const slice = createSlice({
                 state.screenShareWarningEndsMeeting = false;
             }
         });
+        builder.addCase(showPermissionsModal, (state, action) => {
+            if (action.payload.modal !== PermissionsModalType.NONE) {
+                placePrompt(state, 'permissionsModal');
+            }
+        });
         builder.addMatcher(takesWhiteboardOffStage, (state) => {
             state.sideBarState[MeetingSideBars.WhiteboardShortcuts] = false;
         });
@@ -288,6 +326,7 @@ export const {
     pictureInPictureWindowOpened,
     pictureInPictureWindowClosed,
     setPictureInPictureChatOpen,
+    setPictureInPictureWindowInUse,
 } = slice.actions;
 
 // Selectors
@@ -307,6 +346,8 @@ export const selectJoinError = (state: MeetState) => state.uiState.joinError;
 export const selectScreenShareWarningEndsMeeting = (state: MeetState) => state.uiState.screenShareWarningEndsMeeting;
 export const selectIsSideBarOpen = (state: MeetState) =>
     Object.values(state.uiState.sideBarState).some((value) => value);
+export const selectShowsPromptInPictureInPictureWindow = (state: MeetState, prompt: PictureInPictureWindowPrompt) =>
+    state.uiState.pictureInPictureWindow?.promptsInWindow[prompt] ?? false;
 export const selectPictureInPictureChatOpen = (state: MeetState) =>
     state.uiState.pictureInPictureWindow?.chatOpen ?? false;
 /** The chat the user sees: the picture-in-picture window's while it is open, the call's side bar otherwise. */

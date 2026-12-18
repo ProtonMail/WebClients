@@ -387,6 +387,7 @@ enum MeetFeatureFlag {
     MeetDesktopMacSigningMigrationBanner = 'MeetDesktopMacSigningMigrationBanner',
     MeetDesktopScreenPickerEnabled = 'MeetDesktopScreenPickerEnabled',
     MeetDisableBuiltInBrowserNoiseCancellation = 'MeetDisableBuiltInBrowserNoiseCancellation',
+    MeetDocumentPictureInPicture = 'MeetDocumentPictureInPicture',
     MeetDtlnPerfMonitor = 'MeetDtlnPerfMonitor',
     MeetDynacast = 'MeetDynacast',
     MeetE2eeDebugStats = 'MeetE2eeDebugStats',

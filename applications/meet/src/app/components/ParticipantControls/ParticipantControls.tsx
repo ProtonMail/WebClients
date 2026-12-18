@@ -10,7 +10,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { useToolbarRovingFocus } from '@proton/hooks/useToolbarRovingFocus';
 import { IcMeetCamera } from '@proton/icons/icons/IcMeetCamera';
 import { IcMeetCameraOff } from '@proton/icons/icons/IcMeetCameraOff';
-import { IcMeetMicrophone } from '@proton/icons/icons/IcMeetMicrophone';
 import { IcMeetMicrophoneOff } from '@proton/icons/icons/IcMeetMicrophoneOff';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
@@ -28,7 +27,6 @@ import { PopUpControls, selectPopupState, togglePopupState } from '@proton/meet/
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import clsx from '@proton/utils/clsx';
 
-import { CircleButton } from '../../atoms/CircleButton/CircleButton';
 import { Pagination } from '../../atoms/Pagination/Pagination';
 import { MEETING_CONTROLS_TOOLBAR_ID } from '../../constants';
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
@@ -39,12 +37,14 @@ import { getCameraButtonAriaLabel, getMicrophoneButtonAriaLabel } from '../../ut
 import { cameraShortcutLabel, microphoneShortcutLabel } from '../../utils/mediaShortcuts';
 import { AudioPlaybackPrompt } from '../AudioPlaybackPrompt/AudioPlaybackPrompt';
 import { AudioSettings } from '../AudioSettings/AudioSettings';
+import { CameraButton } from '../CameraButton';
 import { ChatButton } from '../ChatButton';
 import { EmojiReactionButton } from '../EmojiReactionButton/EmojiReactionButton';
 import { LeaveMeetingPopup } from '../LeaveMeetingPopup/LeaveMeetingPopup';
 import { useDetachedWindow } from '../MeetingDebug/useDetachedWindow';
 import { MeetingName } from '../MeetingName/MeetingName';
 import { MeetingSnackbars } from '../MeetingSnackbars/MeetingSnackbars';
+import { MicrophoneButton } from '../MicrophoneButton';
 import { MicrophoneWithVolumeWithMicrophoneState } from '../MicrophoneWithVolume';
 import { ParticipantsButton } from '../ParticipantsButton';
 import { ScreenShareButton } from '../ScreenShareButton';
@@ -231,31 +231,8 @@ export const ParticipantControls = () => {
                         </>
                     ) : (
                         <>
-                            <CircleButton
-                                IconComponent={isMicrophoneEnabled ? IcMeetMicrophone : IcMeetMicrophoneOff}
-                                variant={isMicrophoneEnabled ? 'default' : 'danger'}
-                                loading={isMicrophoneInitializing}
-                                onClick={() => {
-                                    void handleMicrophoneToggle();
-                                }}
-                                indicatorContent={microphoneHasWarning ? '!' : undefined}
-                                indicatorStatus={microphoneHasWarning ? 'warning' : 'success'}
-                                ariaLabel={microphoneLabel}
-                            />
-                            <CircleButton
-                                IconComponent={isCameraEnabled ? IcMeetCamera : IcMeetCameraOff}
-                                variant={isCameraEnabled ? 'default' : 'danger'}
-                                loading={isCameraInitializing || isCameraToggleLoading}
-                                onClick={() => {
-                                    const result = handleCameraToggle();
-                                    if (result) {
-                                        void withCameraToggleLoading(result);
-                                    }
-                                }}
-                                indicatorContent={cameraHasWarning ? '!' : undefined}
-                                indicatorStatus={cameraHasWarning ? 'warning' : 'success'}
-                                ariaLabel={cameraLabel}
-                            />
+                            <MicrophoneButton />
+                            <CameraButton />
                         </>
                     )}
 

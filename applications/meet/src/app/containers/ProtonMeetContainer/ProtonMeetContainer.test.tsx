@@ -122,7 +122,9 @@ vi.mock('../../hooks/usePictureInPicture/usePictureInPicture', () => ({
     usePictureInPicture: () => ({
         stopPiP: vi.fn().mockResolvedValue(undefined),
         startPiP: vi.fn(),
+        onScreenShareEnded: vi.fn(),
         isPipActive: false,
+        pipContainer: null,
         canvas: null,
         tracksLength: 0,
         preparePictureInPicture: vi.fn(),

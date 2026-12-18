@@ -24,7 +24,8 @@ export type PictureInPictureTrigger =
     | 'window_blur'
     | 'browser_media_control'
     | 'user_closed'
-    | 'screen_share_end';
+    | 'screen_share_end'
+    | 'more_menu';
 type LayoutTrigger = 'manual' | 'auto_screen_share';
 type SuccessOutcome = 'success' | 'failed';
 export type PermissionOutcome = 'granted' | 'denied' | 'dismissed';

@@ -9,12 +9,14 @@ interface ScreenShareLeaveWarningModalProps {
     onClose: () => void;
     onConfirm: () => void;
     endingMeeting: boolean;
+    loading: boolean;
 }
 
 export const ScreenShareLeaveWarningModal = ({
     onClose,
     onConfirm,
     endingMeeting,
+    loading,
 }: ScreenShareLeaveWarningModalProps) => {
     const title = endingMeeting ? c('Info').t`End Meeting for everyone?` : c('Info').t`Leave meeting and stop sharing?`;
     const message = endingMeeting
@@ -22,6 +24,11 @@ export const ScreenShareLeaveWarningModal = ({
         : c('Info').t`Leaving the meeting will stop your screen sharing.`;
     const primaryText = endingMeeting ? c('Action').t`End meeting` : c('Action').t`Leave meeting`;
     const secondaryText = endingMeeting ? c('Action').t`Cancel` : c('Action').t`Stay in meeting`;
+
+    const handleCancel = () => {
+        sendMeetActionsEvent(TelemetryMeetActionsEvents.screen_share_leave_warning_answered, { action: 'cancel' });
+        onClose();
+    };
 
     return (
         <ConfirmationModal
@@ -37,6 +44,7 @@ export const ScreenShareLeaveWarningModal = ({
             message={message}
             primaryText={primaryText}
             primaryButtonClass="danger"
+            primaryLoading={loading}
             onPrimaryAction={() => {
                 sendMeetActionsEvent(TelemetryMeetActionsEvents.screen_share_leave_warning_answered, {
                     action: 'continue',
@@ -45,12 +53,9 @@ export const ScreenShareLeaveWarningModal = ({
             }}
             secondaryText={secondaryText}
             secondaryButtonClass="tertiary"
-            onSecondaryAction={() => {
-                sendMeetActionsEvent(TelemetryMeetActionsEvents.screen_share_leave_warning_answered, {
-                    action: 'cancel',
-                });
-                onClose();
-            }}
+            onSecondaryAction={handleCancel}
+            onClose={handleCancel}
+            showCloseButton={false}
         />
     );
 };

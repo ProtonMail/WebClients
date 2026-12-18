@@ -110,6 +110,7 @@ const renderOpenPopup = ({
         getKeychainIndexInformation: vi.fn(),
         getDecryptionKey: vi.fn(),
         isConnectionLost,
+        openPictureInPicture: vi.fn(),
     };
 
     render(
@@ -207,6 +208,19 @@ describe('LeaveMeetingPopup', () => {
         expect(screen.getByText('Leave meeting and stop sharing?')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Leave Meeting' })).not.toHaveFocus();
         expect(handleLeave).not.toHaveBeenCalled();
+    });
+
+    it('ends the meeting once when the sharing host clicks End meeting again while it is ending', async () => {
+        const handleEndMeeting = vi.fn(() => new Promise<void>(() => {}));
+        renderOpenPopup({ screenSharing: true, handleEndMeeting });
+
+        await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+        const confirmation = screen.getByRole('dialog', { name: 'End Meeting for everyone?' });
+        const endMeetingButton = within(confirmation).getByRole('button', { name: 'End meeting' });
+        await userEvent.click(endMeetingButton);
+        await userEvent.click(endMeetingButton);
+
+        expect(handleEndMeeting).toHaveBeenCalledTimes(1);
     });
 
     it('does not end the meeting and says why when the connection is lost while the confirmation is open', async () => {

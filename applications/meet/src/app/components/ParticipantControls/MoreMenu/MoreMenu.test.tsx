@@ -13,8 +13,10 @@ vi.mock('@proton/meet/store/hooks', () => ({
     useMeetSelector: () => undefined,
 }));
 
+const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
+
 vi.mock('@proton/unleash/useFlag', () => ({
-    useFlag: () => false,
+    useFlag: (name: string) => flags.enabled.has(name),
 }));
 
 vi.mock('@proton/components/hooks/useActiveBreakpoint', () => ({
@@ -170,5 +172,35 @@ describe('MoreMenu sheet', () => {
             .getAllByRole('button')
             .map((button) => button.textContent);
         expect(rowNames.slice(-2)).toEqual(['Debug overlay', 'Meeting debug']);
+    });
+});
+
+describe('MoreMenu picture-in-picture entry in a browser with Document Picture-in-Picture', () => {
+    const pictureInPictureEntry = () => within(sheet()).queryByRole('button', { name: 'Open picture-in-picture' });
+
+    beforeEach(() => {
+        window.documentPictureInPicture = new EventTarget() as DocumentPictureInPicture;
+    });
+
+    afterEach(() => {
+        delete window.documentPictureInPicture;
+        flags.enabled.clear();
+    });
+
+    it('is hidden when the MeetDocumentPictureInPicture flag is off', () => {
+        render(<MoreMenu variant="sheet" />);
+
+        openMenu();
+
+        expect(pictureInPictureEntry()).not.toBeInTheDocument();
+    });
+
+    it('is shown when the MeetDocumentPictureInPicture flag is on', () => {
+        flags.enabled.add('MeetDocumentPictureInPicture');
+        render(<MoreMenu variant="sheet" />);
+
+        openMenu();
+
+        expect(pictureInPictureEntry()).toBeInTheDocument();
     });
 });

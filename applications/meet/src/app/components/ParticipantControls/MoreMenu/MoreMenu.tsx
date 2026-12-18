@@ -15,6 +15,7 @@ import { IcMeetWhiteboard } from '@proton/icons/icons/IcMeetWhiteboard';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 import { IcSquares } from '@proton/icons/icons/IcSquares';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
+import { IcWindowImage } from '@proton/icons/icons/IcWindowImage';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectCanManageBreakoutRooms } from '@proton/meet/store/slices/breakoutRoomsSlice';
 import { selectMeetingLink } from '@proton/meet/store/slices/currentMeeting';
@@ -32,7 +33,9 @@ import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { CircleButton } from '../../../atoms/CircleButton/CircleButton';
+import { useMeetContext } from '../../../contexts/MeetContext';
 import { useLiveCaptionsFeatureEnabled } from '../../../hooks/captions/useLiveCaptionsFeatureEnabled';
+import { useDocumentPictureInPicture } from '../../../hooks/useDocumentPictureInPicture';
 import { useHelpAndFeedback } from '../../../hooks/useHelpAndFeedback';
 import { useWhiteboardControl } from '../../../hooks/whiteboard/useWhiteboardControl';
 import { MeetingReadyPopup } from '../../MeetingReadyPopup/MeetingReadyPopup';
@@ -54,6 +57,7 @@ interface Props {
 
 export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Props) => {
     const dispatch = useMeetDispatch();
+    const { openPictureInPicture } = useMeetContext();
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
     const { viewportWidth } = useActiveBreakpoint();
 
@@ -61,6 +65,7 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
     const isLiveCaptionsFeatureEnabled = useLiveCaptionsFeatureEnabled();
     const isBreakoutRoomsEnabled = useFlag('MeetBreakoutRooms');
     const canManageBreakoutRooms = useMeetSelector(selectCanManageBreakoutRooms);
+    const documentPictureInPicture = useDocumentPictureInPicture();
 
     const transcriptionEnabled = useMeetSelector(selectTranscriptionEnabled);
     const meetingReadyPopupOpen = useMeetSelector(selectMeetingReadyPopupOpen);
@@ -134,6 +139,12 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
                 label: c('Action').t`Breakout rooms`,
                 onClick: () => dispatch(toggleSideBarState(MeetingSideBars.BreakoutRooms)),
             },
+        documentPictureInPicture && {
+            id: 'picture-in-picture',
+            Icon: IcWindowImage,
+            label: c('Action').t`Open picture-in-picture`,
+            onClick: openPictureInPicture,
+        },
         {
             id: 'settings',
             Icon: IcMeetSettings,
