@@ -5,6 +5,7 @@ import type { ContentKind } from './normalize';
 // characters) so the source stays lint-clean and readable.
 const INVISIBLE_CHARS_RE = /[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g;
 const WHITESPACE_RE = /\s+/g;
+const URL_RE = /\b(?:https?:\/\/|www\.)\S+/gi;
 
 // Lookbehind is unsupported in Safari 14; we consume the leading boundary and
 // capture the code in group 1 instead.
@@ -33,8 +34,13 @@ export function prune(doc: Document): Document {
     return doc;
 }
 
+// A space, not an empty string, so the words either side of a URL stay apart.
+export function stripUrls(text: string): string {
+    return text.replace(URL_RE, ' ');
+}
+
 export function clean(text: string): string {
-    const normalized = text.normalize('NFKC').replace(INVISIBLE_CHARS_RE, '');
+    const normalized = stripUrls(text.normalize('NFKC').replace(INVISIBLE_CHARS_RE, ''));
     return normalized.replace(WHITESPACE_RE, ' ').trim();
 }
 
@@ -91,5 +97,6 @@ export function prepareBody(kind: ContentKind, body: string): PreparedBody {
             collapsedHtml: collapseTagWhitespace(body),
         };
     }
-    return { doc: null, visibleText: body, segments: body.split(/\r?\n/), collapsedHtml: '' };
+    const visibleText = stripUrls(body);
+    return { doc: null, visibleText, segments: visibleText.split(/\r?\n/), collapsedHtml: '' };
 }

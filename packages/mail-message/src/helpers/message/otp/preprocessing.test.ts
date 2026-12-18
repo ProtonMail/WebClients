@@ -1,4 +1,4 @@
-import { clean, collapseTagWhitespace, parse, prepareBody, prune } from './preprocessing';
+import { clean, collapseTagWhitespace, parse, prepareBody, prune, stripUrls } from './preprocessing';
 
 describe('OTP preprocessing', () => {
     describe('prune', () => {
@@ -35,6 +35,15 @@ describe('OTP preprocessing', () => {
         it('applies NFKC normalization', () => {
             expect(clean('１２３')).toBe('123'); // full-width digits
             expect(clean('ﬁ')).toBe('fi'); // ligature
+        });
+    });
+
+    describe('stripUrls', () => {
+        it('removes http, https and www URLs and keeps the words either side apart', () => {
+            expect(stripUrls('a http://x.io/123456 b')).toBe('a   b');
+            expect(stripUrls('a https://x.io/v/123456 b')).toBe('a   b');
+            expect(stripUrls('a www.x.io/123456 b')).toBe('a   b');
+            expect(stripUrls('see:https://x.io/123456')).toBe('see: ');
         });
     });
 

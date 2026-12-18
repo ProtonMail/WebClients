@@ -114,6 +114,26 @@ describe('OneTimeCodeDetector', () => {
         });
     });
 
+    describe('links', () => {
+        const pageUrl = 'https://example.atlassian.net/wiki/spaces/TEAM/pages/2462777350/Security+review+process';
+        const titledLink = `<a href="${pageUrl}" title="${pageUrl}">${pageUrl}</a>`;
+
+        it('ignores a page id in the title of a pasted link', () => {
+            const body = `<html><body><p>See ${titledLink}.</p></body></html>`;
+            expect(extract({ subject: 'Design notes: security considerations', body })).toBeNull();
+        });
+
+        it('ignores digits at the end of a visible URL', () => {
+            const body = 'Confirm your email at https://example.com/verify/73920184';
+            expect(extract({ subject: 'Confirm your email', body, mimeType: MIME_TYPES.PLAINTEXT })).toBeNull();
+        });
+
+        it('still finds a real code next to a titled link', () => {
+            const body = `<html><body><p>See ${titledLink}.</p><p>Your verification code is 845213</p></body></html>`;
+            expect(extract({ subject: 'Sign in', body })).toBe('845213');
+        });
+    });
+
     describe('extractFromTitle', () => {
         const extractFromTitle = (subject: string, timestamp = 0): string | null =>
             OneTimeCodeDetector.extractFromTitle({ subject, timestamp }).code;
