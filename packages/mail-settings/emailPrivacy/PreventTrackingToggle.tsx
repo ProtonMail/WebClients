@@ -1,4 +1,4 @@
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';

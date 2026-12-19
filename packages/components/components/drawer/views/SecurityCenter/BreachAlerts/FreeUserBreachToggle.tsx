@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import ProtonSentinelPlusLogo from '@proton/styles/assets/img/illustrations/sentinel-shield-bolt-breach-alert.svg';
@@ -9,7 +10,6 @@ import clsx from '@proton/utils/clsx';
 
 import { getUpsellText } from '../../../../../containers/credentialLeak/helpers';
 import type { SampleBreach } from '../../../../../containers/credentialLeak/models';
-import Toggle from '../../../../toggle/Toggle';
 import DrawerAppSection from '../../shared/DrawerAppSection';
 
 interface Props {

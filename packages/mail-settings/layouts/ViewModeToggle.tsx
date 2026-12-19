@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import useToggle from '@proton/hooks/useToggle';
 import { VIEW_MODE } from '@proton/shared/lib/mail/mailSettings';
 

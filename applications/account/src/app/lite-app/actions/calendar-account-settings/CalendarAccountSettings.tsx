@@ -9,10 +9,10 @@ import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useU
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { Href } from '@proton/atoms/Href/Href';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import CrashReportsToggle from '@proton/components/containers/privacy/CrashReportsToggle';
 import DataCollectionDescription from '@proton/components/containers/privacy/DataCollectionDescription';
 import TelemetryToggle from '@proton/components/containers/privacy/TelemetryToggle';

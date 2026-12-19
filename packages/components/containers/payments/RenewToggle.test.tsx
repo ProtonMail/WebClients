@@ -10,9 +10,8 @@ import RenewToggle, { useRenewToggle } from './RenewToggle';
 
 vi.mock('@proton/atoms/Portal/Portal');
 // Works around "checked" not updating on <input type="checkbox" />
-vi.mock('../../components/toggle/Toggle', () => ({
-    __esModule: true,
-    default: vi.fn().mockImplementation(({ id, checked, onChange, ...rest }: any) => (
+vi.mock('@proton/atoms/Toggle/Toggle', () => ({
+    Toggle: vi.fn().mockImplementation(({ id, checked, onChange, ...rest }: any) => (
         <button type="button" id={id} onClick={() => onChange(!checked)} {...rest}>
             {checked ? 'CHECKED' : ''}
         </button>

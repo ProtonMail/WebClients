@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { Input } from '@proton/atoms/Input/Input';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import TotpInput from '@proton/components/components/v2/input/TotpInput';
 
 const meta: Meta<typeof TotpInput> = {

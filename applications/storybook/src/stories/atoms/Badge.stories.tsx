@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Badge, type BadgeType, CLASSNAMES } from '@proton/atoms/Badge/Badge';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 
 const meta: Meta<typeof Badge> = {
     title: 'Atoms/Badge',

@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
 import { modelToNotifications } from '@proton/calendar/alarms/modelToNotifications';
 import { getIsHolidaysCalendar, getShowDuration } from '@proton/calendar/calendar';
@@ -12,7 +13,6 @@ import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults'
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';

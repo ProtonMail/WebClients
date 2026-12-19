@@ -5,7 +5,7 @@ import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail
 import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import SettingsDivider from '@proton/components/containers/account/SettingsDivider';
 import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';

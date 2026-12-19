@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import QuickSettingsSectionRow from '@proton/components/components/drawer/views/quickSettings/QuickSettingsSectionRow';
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
 import Info from '@proton/components/components/link/Info';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import { useCategoriesData } from '@proton/mail/features/categoriesView/useCategoriesData';
 import { useCategoriesToggle } from '@proton/mail/features/categoriesView/useCategoriesToggle';

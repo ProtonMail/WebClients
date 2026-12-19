@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import QuickSettingsSectionRow from '@proton/components/components/drawer/views/quickSettings/QuickSettingsSectionRow';
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
 import Info from '@proton/components/components/link/Info';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
 import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { MailFeatureFlag } from '@proton/unleash/Flags';

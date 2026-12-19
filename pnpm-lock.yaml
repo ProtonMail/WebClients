@@ -6287,6 +6287,9 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/theme':
+        specifier: workspace:^
+        version: link:../theme
       '@proton/utils':
         specifier: workspace:^
         version: link:../utils

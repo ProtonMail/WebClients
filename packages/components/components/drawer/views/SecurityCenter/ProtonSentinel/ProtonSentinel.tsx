@@ -8,6 +8,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { disableHighSecurity, enableHighSecurity } from '@proton/shared/lib/api/settings';
@@ -24,7 +25,6 @@ import { getDisabledString, getEnabledString } from '../../../../../containers/c
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
 import useSettingsLink from '../../../../link/useSettingsLink';
 import { useModalStateObject } from '../../../../modalTwo/useModalState';
-import Toggle from '../../../../toggle/Toggle';
 import DrawerAppSection from '../../shared/DrawerAppSection';
 import DrawerNgcInset from '../../shared/DrawerNgcInset';
 import { sendSecurityCenterReport } from '../securityCenterTelemetry';

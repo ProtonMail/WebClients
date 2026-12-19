@@ -6,9 +6,9 @@ import EasySwitchStoreInitializer from '@proton/activation/src/logic/EasySwitchS
 import EasySwitchStoreProvider from '@proton/activation/src/logic/StoreProvider';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ReachedLimitForwardingModal from '@proton/byoe/src/components/ReachedLimitForwardingModal/ReachedLimitForwardingModal';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import useToggle from '@proton/hooks/useToggle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import icon from '@proton/styles/assets/img/byoe/mobile-gmail-app-icon.svg';

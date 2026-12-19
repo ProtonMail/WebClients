@@ -1,4 +1,4 @@
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 
 interface Props {
     id?: string;

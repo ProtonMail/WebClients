@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -17,7 +18,6 @@ import ThemeSyncModeDropdown from '../../../../containers/themes/ThemeSyncModeDr
 import useEarlyAccess from '../../../../hooks/useEarlyAccess';
 import useShowThemeSelection from '../../../../hooks/useShowThemeSelection';
 import Info from '../../../link/Info';
-import Toggle from '../../../toggle/Toggle';
 import DrawerAppHeadline from '../shared/DrawerAppHeadline';
 import DrawerAppSection from '../shared/DrawerAppSection';
 import QuickSettingsRemindersSection from './QuickSettingsRemindersSection';

@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { APPS } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import {
@@ -14,7 +15,6 @@ import InputFieldStacked from '../../components/inputFieldStacked/InputFieldStac
 import InputFieldStackedGroup from '../../components/inputFieldStacked/InputFieldStackedGroup';
 import Info from '../../components/link/Info';
 import Logo from '../../components/logo/Logo';
-import Toggle from '../../components/toggle/Toggle';
 import { SettingsIconRow } from './SettingsIconRow';
 import { SettingsValueRow } from './SettingsValueRow';
 import type { EmailSubscription } from './constants/email-subscriptions';

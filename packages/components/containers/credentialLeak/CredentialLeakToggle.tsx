@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
-import Toggle from '../../components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
+
 import useSearchParamsEffect from '../../hooks/useSearchParamsEffect';
 import { SettingsIconRow } from '../account/SettingsIconRow';
 import { SettingsToggleRow } from '../account/SettingsToggleRow';

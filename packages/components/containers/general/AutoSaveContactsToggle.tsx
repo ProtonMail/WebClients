@@ -1,8 +1,7 @@
 import type { ChangeEvent } from 'react';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
-
-import Toggle from '../../components/toggle/Toggle';
 
 interface Props {
     autoSaveContacts: boolean;
