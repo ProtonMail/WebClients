@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
-import Checkbox from '../../input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
+
 import Label from '../../label/Label';
 
 interface Props {

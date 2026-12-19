@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { Tab } from '@proton/components/components/tabs/Tabs';

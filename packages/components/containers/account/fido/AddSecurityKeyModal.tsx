@@ -7,6 +7,7 @@ import { useFido2Action } from '@proton/account/fido/useFido2Action';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -19,7 +20,6 @@ import type { RegisterCredentials } from '@proton/shared/lib/webauthn/interface'
 import physicalKeyRegistered from '@proton/styles/assets/img/illustrations/physical-key-registered.svg';
 
 import Form from '../../../components/form/Form';
-import Checkbox from '../../../components/input/Checkbox';
 import type { ModalProps } from '../../../components/modalTwo/Modal';
 import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';

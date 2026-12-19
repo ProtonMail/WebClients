@@ -9,6 +9,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import { StepDot } from '@proton/atoms/StepDot/StepDot';
 import { StepDots } from '@proton/atoms/StepDots/StepDots';
@@ -24,7 +25,6 @@ import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
 import Form from '../../components/form/Form';
-import Checkbox from '../../components/input/Checkbox';
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import ModalTwo from '../../components/modalTwo/Modal';
 import ModalTwoContent from '../../components/modalTwo/ModalContent';

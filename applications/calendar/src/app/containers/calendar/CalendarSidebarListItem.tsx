@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import {
@@ -16,7 +17,6 @@ import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
 import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';

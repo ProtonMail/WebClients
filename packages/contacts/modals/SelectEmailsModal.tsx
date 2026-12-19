@@ -5,10 +5,10 @@ import { c, msgid } from 'ttag';
 
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Alert from '@proton/components/components/alert/Alert';
 import Field from '@proton/components/components/container/Field';
 import Row from '@proton/components/components/container/Row';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import Label from '@proton/components/components/label/Label';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';

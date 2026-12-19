@@ -1,4 +1,4 @@
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { toVCard } from '@proton/shared/lib/contacts/helpers/csv';
 import { display as getDisplay } from '@proton/shared/lib/contacts/helpers/csvFormat';
 import type { PreVcardsProperty } from '@proton/shared/lib/interfaces/contacts/Import';

@@ -2,11 +2,11 @@ import { c } from 'ttag';
 
 import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeetProductAccess';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { BookingLocation } from '@proton/calendar/bookings/types';
 import { getBookingEventDurationOptions } from '@proton/calendar/eventDefaults';
 import { MinimumNoticeMode } from '@proton/calendar/interfaces/Bookings';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import RadioGroup from '@proton/components/components/input/RadioGroup';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';

@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
-import type { CheckboxProps } from '@proton/components/components/input/Checkbox';
-import Checkbox from '@proton/components/components/input/Checkbox';
+import type { CheckboxProps } from '@proton/atoms/Checkbox/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 
 interface Props extends Omit<CheckboxProps, 'onChange'> {
     checked: boolean;

@@ -3,9 +3,9 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Form from '@proton/components/components/form/Form';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import RadioGroup from '@proton/components/components/input/RadioGroup';
 import BasicModal from '@proton/components/components/modalTwo/BasicModal';
 import type { ModalProps, ModalSize } from '@proton/components/components/modalTwo/Modal';

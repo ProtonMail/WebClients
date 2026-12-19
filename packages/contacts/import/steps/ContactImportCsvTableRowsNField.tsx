@@ -1,4 +1,4 @@
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import type { ContactValue } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { PreVcardsProperty } from '@proton/shared/lib/interfaces/contacts/Import';
 

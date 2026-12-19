@@ -8,9 +8,9 @@ import { RecoveryKitAction } from '@proton/account/recovery/recoveryKit/Recovery
 import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import Form from '@proton/components/components/form/Form';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import Label from '@proton/components/components/label/Label';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import LoadingTextStepper from '@proton/components/components/loader/LoadingTextStepper';
