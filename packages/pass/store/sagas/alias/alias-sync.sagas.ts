@@ -1,9 +1,10 @@
-import { put } from 'redux-saga/effects';
+import { put, takeEvery } from 'redux-saga/effects';
 
 import { enableAliasSync, getAliasSyncStatus, toggleAliasStatus } from '../../../lib/alias/alias.requests';
 import { parseItemRevision } from '../../../lib/items/item.parser';
 import { syncPendingAliases } from '../../../lib/sync/common/alias';
 import { aliasPendingCreate, aliasSyncEnable, aliasSyncStatus, aliasSyncStatusToggle } from '../../actions/creators/alias';
+import { matchSyncAction } from '../../actions/creators/client';
 import { userAccessRequest } from '../../actions/requests';
 import { requestInvalidate } from '../../request/actions';
 import { createRequestSaga } from '../../request/sagas';
@@ -27,6 +28,15 @@ const aliasSyncPendingSaga = createRequestSaga({
     call: syncPendingAliases,
 });
 
+function* aliasSyncPendingOnSyncV2() {
+    yield takeEvery(matchSyncAction, function* ({ payload }) {
+        if (payload?.v !== 2) return;
+
+        const { aliasSyncEnabled, pendingAliasToSync } = payload.access.userData;
+        if (aliasSyncEnabled && pendingAliasToSync > 0) yield put(aliasPendingCreate.intent());
+    });
+}
+
 const aliasSyncStatusSaga = createRequestSaga({
     actions: aliasSyncStatus,
     call: getAliasSyncStatus,
@@ -43,4 +53,4 @@ const aliasSyncToggleStatusSaga = createRequestSaga({
     },
 });
 
-export default [aliasSyncEnableSaga, aliasSyncPendingSaga, aliasSyncStatusSaga, aliasSyncToggleStatusSaga];
+export default [aliasSyncEnableSaga, aliasSyncPendingSaga, aliasSyncPendingOnSyncV2, aliasSyncStatusSaga, aliasSyncToggleStatusSaga];

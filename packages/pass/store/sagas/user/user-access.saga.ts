@@ -28,8 +28,7 @@ function* userAccessWorker({ getAuthStore }: RootSagaOptions, { meta }: ReturnTy
         const access: HydratedAccessState = yield getUserAccess();
 
         if (SYNC_STRATEGY === SyncStrategy.LEGACY) {
-            /** Sync pending aliases from SimpleLogin. If we're in sync v2
-             * we rely on the `PendingAliasToCreateChanged` user event. */
+            /** Sync v2 imports pending aliases in `alias-sync.sagas.ts` */
             const { aliasSyncEnabled, pendingAliasToSync } = access.userData;
             if (aliasSyncEnabled && pendingAliasToSync > 0) yield put(aliasPendingCreate.intent());
         }
