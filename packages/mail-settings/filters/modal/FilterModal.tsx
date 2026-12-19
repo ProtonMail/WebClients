@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import Form from '@proton/components/components/form/Form';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';

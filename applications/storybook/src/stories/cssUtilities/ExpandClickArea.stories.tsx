@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 
 const meta: Meta = {
     title: 'CSS Utilities/Expand Click Area',

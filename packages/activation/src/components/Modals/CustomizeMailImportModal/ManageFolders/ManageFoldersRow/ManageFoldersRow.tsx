@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import debounce from 'lodash/debounce';
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import { IcFolder } from '@proton/icons/icons/IcFolder';
 import clsx from '@proton/utils/clsx';

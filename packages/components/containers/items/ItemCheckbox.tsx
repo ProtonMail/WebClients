@@ -1,13 +1,13 @@
 import type { ChangeEvent, FocusEventHandler, MouseEventHandler, ReactElement } from 'react';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { DENSITY } from '@proton/shared/lib/constants';
 import { toValidHtmlId } from '@proton/shared/lib/dom/toValidHtmlId';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
-import Checkbox from '../../components/input/Checkbox';
 import { getAvatarColor } from '../../helpers/getAvatarColor';
 import ContactImage from '../contacts/ContactImage';
 

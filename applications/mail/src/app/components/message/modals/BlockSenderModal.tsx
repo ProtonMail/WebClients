@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Label from '@proton/components/components/label/Label';
 import AppLink from '@proton/components/components/link/AppLink';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';

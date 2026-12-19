@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Label from '@proton/components/components/label/Label';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import { CategoryIcon } from '@proton/mail/features/categoriesView/CategoryIcon';

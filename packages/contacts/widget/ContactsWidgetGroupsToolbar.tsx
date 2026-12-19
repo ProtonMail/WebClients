@@ -3,8 +3,8 @@ import type { ChangeEvent } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';

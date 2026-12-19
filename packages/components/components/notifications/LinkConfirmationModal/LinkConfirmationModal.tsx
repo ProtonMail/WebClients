@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { openNewTab } from '@proton/shared/lib/helpers/browser';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 import { CONFIRM_LINK } from '@proton/shared/lib/mail/mailSettings';
 
-import Checkbox from '../../input/Checkbox';
 import Label from '../../label/Label';
 import type { ModalProps } from '../../modalTwo/Modal';
 import ModalTwo from '../../modalTwo/Modal';

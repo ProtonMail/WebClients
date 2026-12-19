@@ -2,13 +2,13 @@ import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useLoading from '@proton/hooks/useLoading';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
 const meta: Meta<typeof Checkbox> = {
-    title: 'Components/Checkbox',
+    title: 'Atoms/Checkbox',
     args: {
         id: 'checkbox',
         children: 'Checkbox label',

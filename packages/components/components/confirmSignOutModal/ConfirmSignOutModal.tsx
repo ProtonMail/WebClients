@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Href } from '@proton/atoms/Href/Href';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { getHasRecoveryMessage } from '@proton/shared/lib/recoveryFile/storage';
 
 import type { PrivateAuthenticationStore } from '../../containers/app/interface';
-import Checkbox from '../input/Checkbox';
 import Label from '../label/Label';
 import type { PromptProps } from '../prompt/Prompt';
 import Prompt from '../prompt/Prompt';
