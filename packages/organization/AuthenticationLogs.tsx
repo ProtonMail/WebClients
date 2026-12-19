@@ -10,6 +10,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import AddressesInput, { AddressesInputItem } from '@proton/components/components/addressesInput/AddressesInput';
 import DateInput from '@proton/components/components/input/DateInput';
 import Label from '@proton/components/components/label/Label';
@@ -18,7 +19,6 @@ import useModalState from '@proton/components/components/modalTwo/useModalState'
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import AddressesAutocompleteTwo from '@proton/components/components/v2/addressesAutocomplete/AddressesAutocomplete';
 import { InputField } from '@proton/components/components/v2/field/InputField';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';

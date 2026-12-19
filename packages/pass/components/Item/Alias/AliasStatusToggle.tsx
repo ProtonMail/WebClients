@@ -2,8 +2,8 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Toggle from '@proton/components/components/toggle/Toggle';
 
 import { useRequest } from '../../../hooks/useRequest';
 import { isDisabledAlias } from '../../../lib/items/item.predicates';

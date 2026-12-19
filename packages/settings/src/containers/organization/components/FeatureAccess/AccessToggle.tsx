@@ -1,6 +1,6 @@
 import type { PropsWithChildren, ReactElement } from 'react';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import clsx from '@proton/utils/clsx';
 

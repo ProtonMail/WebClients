@@ -4,7 +4,7 @@ import { useHistory, useRouteMatch } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { metaKey } from '@proton/shared/lib/helpers/browser';
 
 import { GuestChatDisclaimerModal } from '../../../components/Guest/GuestChatDisclaimerModal';

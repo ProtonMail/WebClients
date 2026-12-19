@@ -1,7 +1,7 @@
 import type { FieldProps } from 'formik';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
-import type { ToggleProps } from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
+import type { ToggleProps } from '@proton/atoms/Toggle/Toggle';
 
 type ToggleGroupFieldProps = FieldProps & ToggleProps;
 

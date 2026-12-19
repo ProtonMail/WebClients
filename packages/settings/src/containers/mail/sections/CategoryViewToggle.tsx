@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react';
 
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { useCategoriesToggle } from '@proton/mail/features/categoriesView/useCategoriesToggle';
 

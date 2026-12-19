@@ -12,6 +12,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Href } from '@proton/atoms/Href/Href';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Details from '@proton/components/components/container/Details';
 import Row from '@proton/components/components/container/Row';
 import Summary from '@proton/components/components/container/Summary';
@@ -22,7 +23,6 @@ import { useModalTwoPromise, useModalTwoStatic } from '@proton/components/compon
 import Option from '@proton/components/components/option/Option';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';

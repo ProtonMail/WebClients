@@ -2,11 +2,10 @@ import type { FC } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import { Slider } from '@proton/atoms/Slider/Slider';
-import { SliderSizeEnum } from '@proton/atoms/Slider/Slider';
+import { Slider, SliderSizeEnum } from '@proton/atoms/Slider/Slider';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import clsx from '@proton/utils/clsx';
 
 import type { PasswordGeneratorResult } from '../../hooks/usePasswordGenerator';
