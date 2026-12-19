@@ -1,9 +1,8 @@
 import { c } from 'ttag';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
-
-import Toggle from '../../components/toggle/Toggle';
 
 interface Props {
     id: string;

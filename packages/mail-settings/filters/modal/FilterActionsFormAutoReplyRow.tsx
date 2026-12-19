@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Alert from '@proton/components/components/alert/Alert';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import type { SimpleEditorActions } from '@proton/components/containers/editor/SimpleEditorContext';
 import { useSimpleEditor } from '@proton/components/containers/editor/SimpleEditorContext';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';

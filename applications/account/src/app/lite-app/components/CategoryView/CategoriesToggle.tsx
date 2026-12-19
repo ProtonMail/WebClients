@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { useCategoriesToggle } from '@proton/mail/features/categoriesView/useCategoriesToggle';
 
 import MobileSection from '../MobileSection';

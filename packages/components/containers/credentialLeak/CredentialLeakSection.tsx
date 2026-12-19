@@ -11,6 +11,7 @@ import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
@@ -35,7 +36,6 @@ import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
 import { useModalStateObject } from '../../components/modalTwo/useModalState';
-import Toggle from '../../components/toggle/Toggle';
 import DWMUpsellModal from '../../components/upsell/modals/DWMUpsellModal';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import useErrorHandler from '../../hooks/useErrorHandler';

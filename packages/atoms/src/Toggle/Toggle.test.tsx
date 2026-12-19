@@ -1,10 +1,10 @@
 import { fireEvent, render } from '@testing-library/react';
 
-import Toggle from './Toggle';
+import { Toggle } from './Toggle';
 
 describe('Toggle component', () => {
     const id = 'pref';
-    const getInput = (container) => container.querySelector('.toggle-checkbox');
+    const getInput = (container: HTMLElement) => container.querySelector<HTMLInputElement>('.toggle-checkbox')!;
 
     it('should be checked', () => {
         const mockOnChange = vi.fn();
@@ -27,7 +27,7 @@ describe('Toggle component', () => {
         const { container } = render(<Toggle id={id} checked={false} onChange={mockOnChange} />);
 
         expect(mockOnChange).toHaveBeenCalledTimes(0);
-        fireEvent.click(container.firstChild);
+        fireEvent.click(container.firstChild!);
         expect(mockOnChange).toHaveBeenCalledTimes(1);
     });
 
@@ -35,7 +35,7 @@ describe('Toggle component', () => {
         const mockOnChange = vi.fn();
         const { container } = render(<Toggle id={id} checked={false} disabled onChange={mockOnChange} />);
 
-        fireEvent.click(container.firstChild);
+        fireEvent.click(container.firstChild!);
         expect(mockOnChange).toHaveBeenCalledTimes(0);
     });
 
@@ -44,7 +44,7 @@ describe('Toggle component', () => {
         const inputNode = getInput(container);
 
         expect(inputNode.id).toBe(id);
-        expect(container.querySelector('label').htmlFor).toBe(id);
+        expect(container.querySelector('label')!.htmlFor).toBe(id);
     });
 
     it('should link the label to the input when no id is passed', () => {
@@ -52,7 +52,7 @@ describe('Toggle component', () => {
         const inputNode = getInput(container);
 
         expect(inputNode.id).not.toBe('');
-        expect(container.querySelector('label').htmlFor).toBe(inputNode.id);
+        expect(container.querySelector('label')!.htmlFor).toBe(inputNode.id);
     });
 
     it('should give each toggle a unique id when no id is passed', () => {

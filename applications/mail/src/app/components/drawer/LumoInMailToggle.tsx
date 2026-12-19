@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import useLumoInMailPreference from '@proton/components/components/drawer/views/lumoAgent/useLumoInMailPreference';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useLumoMailTelemetry } from '../../lumo/telemetry/useLumoMailTelemetry';

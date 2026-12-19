@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import Label from '@proton/components/components/label/Label';
 import Info from '@proton/components/components/link/Info';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getColorName } from '@proton/shared/lib/colors';

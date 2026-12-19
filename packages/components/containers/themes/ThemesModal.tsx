@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ColorScheme, ThemeModeSetting } from '@proton/theme/constants';
@@ -12,7 +13,6 @@ import ModalTwo from '../../components/modalTwo/Modal';
 import ModalTwoContent from '../../components/modalTwo/ModalContent';
 import ModalTwoFooter from '../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../components/modalTwo/ModalHeader';
-import Toggle from '../../components/toggle/Toggle';
 import ThemeCards from './ThemeCards';
 import ThemeSyncModeCard from './ThemeSyncModeCard';
 

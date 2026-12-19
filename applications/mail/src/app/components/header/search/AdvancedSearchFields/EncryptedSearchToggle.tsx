@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { useIndexedDBSupport } from '@proton/encrypted-search/useIndexedDBSupport';
 import clsx from '@proton/utils/clsx';
 

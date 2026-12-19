@@ -1,10 +1,9 @@
 import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
+import type { ToggleProps } from '@proton/atoms/Toggle/Toggle';
 import clsx from '@proton/utils/clsx';
-
-import Toggle from '../../components/toggle/Toggle';
-import type { ToggleProps } from '../../components/toggle/Toggle';
 
 const SettingsToggleRowContext = createContext<{ id: string }>({ id: '' });
 

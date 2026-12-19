@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import PrimaryTimezoneSelector from '@proton/calendar-settings/settings/PrimaryTimezoneSelector';
 import SecondaryTimezoneSelector from '@proton/calendar-settings/settings/SecondaryTimezoneSelector';
 import ShowSecondaryTimezoneToggle from '@proton/calendar-settings/settings/ShowSecondaryTimezoneToggle';
@@ -23,7 +24,6 @@ import DrawerAppSection from '@proton/components/components/drawer/views/shared/
 import DrawerNgcInset from '@proton/components/components/drawer/views/shared/DrawerNgcInset';
 import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import ShortcutsToggle from '@proton/components/containers/general/ShortcutsToggle';
 import WeekStartSelector from '@proton/components/containers/general/WeekStartSelector';
 import useEventManager from '@proton/components/hooks/useEventManager';

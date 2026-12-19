@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import InviteLocaleSelector from '@proton/calendar-settings/settings/InviteLocaleSelector';
 import PrimaryTimezoneSelector from '@proton/calendar-settings/settings/PrimaryTimezoneSelector';
 import {
@@ -14,7 +15,6 @@ import {
 import { useIsMeetVideoConferenceEnabled } from '@proton/calendar-settings/settings/useIsMeetVideoConferenceEnabled';
 import { calendarSettingsActions } from '@proton/calendar/calendarUserSettings';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import LanguageSelector from '@proton/components/containers/general/LanguageSelector';
 import TimeFormatSelector from '@proton/components/containers/general/TimeFormatSelector';
 import WeekStartSelector from '@proton/components/containers/general/WeekStartSelector';
