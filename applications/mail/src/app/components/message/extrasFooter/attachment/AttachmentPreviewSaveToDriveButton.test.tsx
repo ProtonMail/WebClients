@@ -1,4 +1,4 @@
-import { fireEvent, within } from '@testing-library/react';
+import { act, fireEvent, within } from '@testing-library/react';
 
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
@@ -22,12 +22,13 @@ describe('AttachmentPreviewSaveToDriveButton', () => {
             { preloadedState: { attachmentDriveSaves: saves } }
         );
 
-        return { ...view, onSaveToDrive, button: view.getByRole('button', { name: 'Save to Proton Drive' }) };
+        return { ...view, onSaveToDrive, button: view.getByTestId('file-preview:actions:save-to-drive') };
     };
 
     it('is named Save to Proton Drive', async () => {
-        const { button } = await renderButton(archive);
+        const { button, getByRole } = await renderButton(archive);
 
+        expect(getByRole('button', { name: 'Save to Proton Drive' })).toBe(button);
         expect(button.querySelector('svg.logo.glyph-only')).toBeInTheDocument();
     });
 
@@ -40,9 +41,9 @@ describe('AttachmentPreviewSaveToDriveButton', () => {
     });
 
     it('is busy and does nothing on click while that attachment saves', async () => {
-        const { button, onSaveToDrive } = await renderButton(archive, savingArchive);
+        const { button, onSaveToDrive } = await renderButton(archive, { ID1: { status: 'saving' } });
 
-        expect(button).toBeDisabled();
+        expect(button).toHaveAttribute('aria-disabled', 'true');
         expect(button).toHaveAttribute('aria-busy', 'true');
         expect(within(button).getByTestId('circle-loader')).toBeInTheDocument();
 
@@ -51,10 +52,28 @@ describe('AttachmentPreviewSaveToDriveButton', () => {
         expect(onSaveToDrive).not.toHaveBeenCalled();
     });
 
-    it('keeps its loader out of the busy icon button style that hides a direct svg child', async () => {
+    it('shows the ring and the saving tooltip while the attachment saves', async () => {
+        const { button, findByText } = await renderButton(archive, savingArchive);
+
+        expect(button.querySelector('.progress-ring-arc')).toHaveAttribute('stroke-dasharray', '40, 100');
+
+        act(() => button.focus());
+
+        await findByText('Saving to Proton Drive… 40%');
+    });
+
+    it('names the button Saving to Proton Drive without the percentage', async () => {
+        const { button, getByRole } = await renderButton(archive, savingArchive);
+
+        expect(getByRole('button', { name: 'Saving to Proton Drive…' })).toBe(button);
+    });
+
+    it('keeps its ring out of the busy icon button style that hides a direct svg child', async () => {
         const { button } = await renderButton(archive, savingArchive);
 
-        expect(within(button).getByTestId('circle-loader').parentElement).not.toBe(button);
+        const ring = button.querySelector('svg.progress-ring');
+
+        expect(ring?.parentElement?.parentElement).toBe(button);
     });
 
     it('is usable again once the save has ended', async () => {
@@ -70,7 +89,7 @@ describe('AttachmentPreviewSaveToDriveButton', () => {
 
     it('shows another attachment’s state when given another attachment', async () => {
         const { button, onSaveToDrive, rerender, getByRole } = await renderButton(archive, savingArchive);
-        expect(button).toBeDisabled();
+        expect(button).toHaveAttribute('aria-disabled', 'true');
 
         await rerender(<AttachmentPreviewSaveToDriveButton attachment={photo} onSaveToDrive={onSaveToDrive} />);
 

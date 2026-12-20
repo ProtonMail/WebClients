@@ -289,7 +289,10 @@ describe('AttachmentsList', () => {
 
             it('with the flag off, no row, no line and no status show', async () => {
                 mockUseFlag(false);
-                const { queryByTestId, queryByText } = await renderList({ ID3: { status: 'saving', percentage: 25 } });
+                const { queryByTestId, queryByText } = await renderList({
+                    ID3: { status: 'saving', percentage: 25 },
+                    ID4: { status: 'saved', drivePath: '/volume/file' },
+                });
 
                 expect(queryByTestId('attachment-drive-save-row')).toBe(null);
                 expect(queryByText(oneFileLine)).toBe(null);
@@ -306,7 +309,14 @@ describe('AttachmentsList', () => {
                         secondaryAction={AttachmentAction.Download}
                         collapsable={false}
                     />,
-                    { preloadedState: { attachmentDriveSaves: { ID3: { status: 'saving', percentage: 25 } } } }
+                    {
+                        preloadedState: {
+                            attachmentDriveSaves: {
+                                ID3: { status: 'saving', percentage: 25 },
+                                ID4: { status: 'saved', drivePath: '/volume/file' },
+                            },
+                        },
+                    }
                 );
 
                 expect(queryByTestId('attachment-drive-save-row')).toBe(null);
@@ -379,8 +389,7 @@ describe('AttachmentsList', () => {
                     ID4: { status: 'saved', drivePath: '/volume/file' },
                 });
 
-                const [archiveItem, photoItem] = getAllByTestId('attachment-item');
-                within(archiveItem).getByText('25%');
+                const photoItem = getAllByTestId('attachment-item')[1];
                 within(photoItem).getByText('Saved to Drive');
             });
         });

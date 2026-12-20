@@ -1,8 +1,10 @@
 import { act, fireEvent, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import useAppLink from '@proton/components/components/link/useAppLink';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { PendingUpload } from '@proton/mail-composer/attachments/uploadTypes';
+import { APPS } from '@proton/shared/lib/constants';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import { clearAll } from '../../../../helpers/tests/helper';
@@ -12,6 +14,7 @@ import AttachmentItem from './AttachmentItem';
 import { useSaveToDriveSpotlight } from './useSaveToDriveSpotlight';
 
 vi.mock('./useSaveToDriveSpotlight', () => ({ useSaveToDriveSpotlight: vi.fn() }));
+vi.mock('@proton/components/components/link/useAppLink');
 
 const archive = { ID: 'ID1', Name: 'archive.zip', MIMEType: 'application/zip', Size: 10 } as Attachment;
 
@@ -241,24 +244,28 @@ describe('AttachmentItem', () => {
                 { preloadedState: { attachmentDriveSaves: saves } }
             );
 
-            const saveToDrive = view.getByRole('button', { name: saveToDriveName });
+            // The open icon has its own test id, as specs must never find it as the Save to Drive button
+            const driveButtonTestId = saves.ID1?.status === 'saved' ? 'open-in-drive' : 'save-to-drive';
+            const driveButton = view.getByTestId(`attachment-item:archive.zip--${driveButtonTestId}`);
 
             return {
                 ...view,
-                saveToDrive,
+                driveButton,
                 download: view.getByTestId('attachment-item:archive.zip--secondary-action'),
                 primary: view.getByTestId('attachment-item:archive.zip--primary-action'),
-                zone: saveToDrive.closest('.message-attachmentSecondaryAction'),
+                zone: driveButton.closest('.message-attachmentSecondaryAction'),
                 chip: view.getByTestId('attachment-item').firstElementChild,
             };
         };
 
         it('shows the loader in place of the Drive logo and disables Save to Drive and download while the attachment is saving', async () => {
-            const { saveToDrive, download, primary, zone, chip } = await renderWithSave({ saves: savingArchive });
+            const { driveButton, download, primary, zone, chip } = await renderWithSave({
+                saves: { ID1: { status: 'saving' } },
+            });
 
-            expect(within(saveToDrive).getByTestId('circle-loader')).toBeInTheDocument();
-            expect(saveToDrive.querySelector('svg.logo')).not.toBeInTheDocument();
-            expect(saveToDrive).toBeDisabled();
+            expect(within(driveButton).getByTestId('circle-loader')).toBeInTheDocument();
+            expect(driveButton.querySelector('svg.logo')).not.toBeInTheDocument();
+            expect(driveButton).toHaveAttribute('aria-disabled', 'true');
             within(download).getByText('Download archive.zip');
             expect(download).toBeDisabled();
             expect(primary).toHaveAttribute('aria-disabled', 'true');
@@ -266,15 +273,92 @@ describe('AttachmentItem', () => {
             expect(chip).toHaveClass('message-attachmentList-item--loading');
         });
 
-        it.each([
-            { saves: { ID1: { status: 'saved' as const, drivePath: '/volume/file' } }, end: 'saved' },
-            { saves: { ID1: { status: 'failed' as const } }, end: 'failed' },
-        ])('shows the Drive logo again once the save has $end', async ({ saves }) => {
-            const { saveToDrive } = await renderWithSave({ saves });
+        it("shows the ring with the save's percentage", async () => {
+            const { driveButton } = await renderWithSave({ saves: savingArchive });
 
-            expect(saveToDrive.querySelector('svg.logo')).toBeInTheDocument();
-            expect(within(saveToDrive).queryByTestId('circle-loader')).toBe(null);
-            expect(saveToDrive).toBeEnabled();
+            expect(driveButton.querySelector('.progress-ring-arc')).toHaveAttribute('stroke-dasharray', '40, 100');
+        });
+
+        it('shows the saving tooltip with the percentage on focus', async () => {
+            const { driveButton, findByText } = await renderWithSave({ saves: savingArchive });
+
+            act(() => driveButton.focus());
+
+            await findByText('Saving to Proton Drive… 40%');
+        });
+
+        it('names the saving button Saving archive.zip to Proton Drive, without the percentage', async () => {
+            const { driveButton, getByRole } = await renderWithSave({ saves: savingArchive });
+
+            expect(getByRole('button', { name: 'Saving archive.zip to Proton Drive' })).toBe(driveButton);
+        });
+
+        it('ignores clicks on Save to Drive while it saves', async () => {
+            const onSaveToDrive = vi.fn(noop);
+            const { driveButton } = await renderWithSave({ onSaveToDrive, saves: savingArchive });
+
+            fireEvent.click(driveButton);
+
+            expect(onSaveToDrive).not.toHaveBeenCalled();
+        });
+
+        it('shows the Drive logo again once the save has failed', async () => {
+            const { driveButton } = await renderWithSave({ saves: { ID1: { status: 'failed' } } });
+
+            expect(driveButton.querySelector('svg.logo')).toBeInTheDocument();
+            expect(within(driveButton).queryByTestId('circle-loader')).toBe(null);
+            expect(driveButton).toBeEnabled();
+        });
+
+        const savedArchive = { ID1: { status: 'saved' as const, drivePath: '/volume/file' } };
+
+        it('shows the open icon with its tooltip once saved', async () => {
+            const { driveButton, getByRole, findByText } = await renderWithSave({ saves: savedArchive });
+
+            expect(getByRole('button', { name: 'Open archive.zip in Proton Drive' })).toBe(driveButton);
+            expect(driveButton.querySelector('svg.logo')).toBe(null);
+
+            act(() => driveButton.focus());
+
+            await findByText('Open in Proton Drive');
+        });
+
+        it("opens the saved file in Drive in a new tab and doesn't save again", async () => {
+            const appLink = vi.fn();
+            vi.mocked(useAppLink).mockReturnValue(appLink);
+            const onSaveToDrive = vi.fn(noop);
+            const { driveButton } = await renderWithSave({ onSaveToDrive, saves: savedArchive });
+
+            fireEvent.click(driveButton);
+
+            expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
+            expect(onSaveToDrive).not.toHaveBeenCalled();
+        });
+
+        it('disables the open icon while a download runs', async () => {
+            const downloading = deferred();
+            const appLink = vi.fn();
+            vi.mocked(useAppLink).mockReturnValue(appLink);
+            const { driveButton, download } = await renderWithSave({
+                onSecondary: vi.fn(() => downloading.promise),
+                saves: savedArchive,
+            });
+
+            fireEvent.click(download);
+
+            expect(driveButton).toBeDisabled();
+
+            await act(async () => downloading.resolve());
+            await waitFor(() => expect(driveButton).toBeEnabled());
+
+            fireEvent.click(driveButton);
+            expect(appLink).toHaveBeenCalledTimes(1);
+        });
+
+        it('keeps the buttons showing once saved', async () => {
+            const { zone } = await renderWithSave({ saves: savedArchive });
+
+            expect(zone).toHaveClass('message-attachmentSecondaryAction--saved');
         });
 
         it('ignores download and preview clicks while the attachment is saving', async () => {
@@ -314,25 +398,25 @@ describe('AttachmentItem', () => {
         it('ignores Save to Drive while a download runs', async () => {
             const downloading = deferred();
             const onSaveToDrive = vi.fn(noop);
-            const { saveToDrive, download, zone } = await renderWithSave({
+            const { driveButton, download, zone } = await renderWithSave({
                 onSecondary: vi.fn(() => downloading.promise),
                 onSaveToDrive,
             });
 
             fireEvent.click(download);
-            fireEvent.click(saveToDrive);
+            fireEvent.click(driveButton);
 
             expect(onSaveToDrive).not.toHaveBeenCalled();
             expect(zone).toHaveAttribute('aria-busy', 'true');
 
             await act(async () => downloading.resolve());
-            await waitFor(() => expect(saveToDrive).toBeEnabled());
+            await waitFor(() => expect(driveButton).toBeEnabled());
 
-            fireEvent.click(saveToDrive);
+            fireEvent.click(driveButton);
             expect(onSaveToDrive).toHaveBeenCalledTimes(1);
         });
 
-        it('shows the save row after the attachment while it saves', async () => {
+        it('shows the save row after the attachment once saved', async () => {
             const { getByTestId } = await mailTestRender(
                 <AttachmentItem
                     attachment={archive}
@@ -342,7 +426,7 @@ describe('AttachmentItem', () => {
                     onSecondary={noop}
                     onSaveToDrive={() => Promise.resolve()}
                 />,
-                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saving' } } } }
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', drivePath: '/volume/file' } } } }
             );
 
             const container = getByTestId('attachment-item');
@@ -377,7 +461,7 @@ describe('AttachmentItem', () => {
                     onPrimary={noop}
                     onSecondary={noop}
                 />,
-                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saving' } } } }
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', drivePath: '/volume/file' } } } }
             );
 
             expect(queryByTestId('attachment-drive-save-row')).toBe(null);
