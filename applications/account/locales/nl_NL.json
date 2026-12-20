@@ -155,7 +155,7 @@
         "Desktop- en mobiele apps"
       ],
       "Digital legacy": [
-        "Digitaal achterhaald"
+        "Digitale nalatenschap"
       ],
       "Downgrade to Free": [
         "Downgraden naar Free"
@@ -5862,7 +5862,7 @@
         "Stel automatisch doorsturen van inkomende e-mails in op een ander e-mailadres."
       ],
       "Share error logs with ${ BRAND_NAME }": [
-        "Deel foutenlogs met ${ BRAND_NAME }"
+        "Foutenlogboeken delen met ${ BRAND_NAME }"
       ],
       "Share performance data and usage statistics with ${ BRAND_NAME }": [
         "Prestatiegegevens en gebruiksstatistieken delen met ${ BRAND_NAME }"
@@ -14119,7 +14119,7 @@
         "Dit wachtwoord wordt gebruikt om in te loggen op uw ${ BRAND_NAME }-account."
       ],
       "This role can't be edited": [
-        "Deze rol kan niet worden bewerkt"
+        "Deze functie kan niet worden bewerkt"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Deze service is niet beschikbaar voor gebruikers die inloggen met Single Sign-On."
@@ -15210,7 +15210,7 @@
         "Uw adres is gekoppeld. We importeren uw e-mails."
       ],
       "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
-        "De goedkeuring van uw beheerder is verlopen voordat u een nieuw wachtwoord heeft ingesteld. Begin opnieuw en vraag uw beheerder om het opnieuw instellen van uw wachtwoord opnieuw goed te keuren."
+        "De goedkeuring van uw beheerder is verlopen voordat u een nieuw wachtwoord heeft ingesteld. Begin opnieuw en vraag uw beheerder om het opnieuw instellen van uw wachtwoord goed te keuren."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Uw Always-on VPN-apparaatprofiel is klaar voor implementatie."
@@ -15389,6 +15389,19 @@
       ],
       "Zoom meeting": [
         "Zoom meeting"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Weet u zeker dat u de functie ${ roleName } wilt verwijderen?"
+      ],
+      "Assigned directly": [
+        "Rechtstreeks toegewezen"
+      ],
+      "Predefined roles can't be deleted": [
+        "Vooraf gedefinieerde functies kunnen niet worden verwijderd"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Met ${ groupUserCount } gebruiker die via een groep aan de functie is toegewezen",
+        "Met ${ groupUserCount } gebruikers die via een groep aan de functie zijn toegewezen"
       ]
     },
     "info": {
@@ -17059,7 +17072,7 @@
         "Beheerde Bedrijven"
       ],
       "Managed service provider (MSP)": [
-        "Managed Service Provider (MSP)"
+        "Managed serviceprovider (MSP)"
       ],
       "Managers": [
         "Managers"
@@ -27105,6 +27118,12 @@
       ],
       "Your address has been activated": [
         "Uw adres is geactiveerd"
+      ],
+      "Role created": [
+        "Functie aangemaakt"
+      ],
+      "Role deleted": [
+        "Functie verwijderd"
       ]
     },
     "Success message": {
@@ -27540,7 +27559,7 @@
         "Accountmonitor"
       ],
       "Account monitor and security logs": [
-        "Account monitor en beveiligingslogs"
+        "Accountmonitor en beveiligingslogboeken"
       ],
       "Account recovery": [
         "Accountherstel"
@@ -29386,7 +29405,7 @@
         "Begin met het beschermen van uw apparaten met de ${ VPN_APP_NAME } app."
       ],
       "Start your free trial": [
-        "Start uw gratis proefperiode"
+        "Uw gratis proefperiode starten"
       ],
       "Started at": [
         "Gestart op"
@@ -29787,6 +29806,9 @@
       ],
       "Your subscriptions": [
         "Uw abonnementen"
+      ],
+      "Delete admin role?": [
+        "Beheerdersfunctie verwijderen?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

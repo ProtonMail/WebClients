@@ -2356,6 +2356,15 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
+      "Create gateway": [
+        "Criar porta de entrada"
+      ],
+      "Set up a domain": [
+        "Configurar um subdomínio"
       ]
     },
     "action": {
@@ -3199,7 +3208,7 @@
         "Saiba como partilhar um único item, uma ligação encriptada ou um cofre através do ${ PASS_APP_NAME }."
       ],
       "Navigating an internet full of data brokers, spam, scams, and malware feels increasingly difficult. That’s why ${ PASS_APP_NAME } goes beyond helping you manage, store, and autofill your passwords. We give you the tools to take control of your privacy and protect your inboxes with hide-my-email aliases.": [
-        "Navegar numa internet cheia de corretores de dados, spam, burlas e malware parece cada vez mais difícil. É por isso que o ${ PASS_APP_NAME } vai mais além do que ajudá-lo a gerir, armazenar e preencher automaticamente as suas palavras-passe. Damos-lhe as ferramentas para assumir o controlo da sua privacidade e proteger as suas caixas de entrada com aliases de hide-my-email."
+        "Navegar numa Internet cheia de corretores de dados, lixo eletrónico, burlas, e programas maliciosos parece cada vez mais difícil. É por isso que o ${ PASS_APP_NAME } vai mais além do que ajudá-lo(a) a gerir, guardar e preencher automaticamente as suas palavras-passe. Nós propocionámos-lhe as ferramentas para assumir o controlo da sua privacidade e proteger as suas caixas de entrada com pseudónimos de \"hide-my-email\"."
       ],
       "Protect all your household devices at the same time with ${ PLAN_NAMES[PLANS.BUNDLE] }.": [
         "Proteja todos os dispositivos do seu agregado familiar ao mesmo tempo com o ${ PLAN_NAMES[PLANS.BUNDLE] }."
@@ -5303,6 +5312,15 @@
       ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Se eliminar este domínio ${ domainName }, todos os endereços associados a ele serão desativados."
+      ],
+      "Delete subdomain?": [
+        "Eliminar o subdomínio?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Pode demorar algum tempo até conseguir reivindicar novamente este subdomínio."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Por favor, note que se eliminar este subdomínio ${ domainName }, todos os endereços associados com o mesmo serão desativados."
       ]
     },
     "Delete group prompt": {
@@ -5663,6 +5681,15 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço Gmail",
         "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Receba novas mensagens do Gmail no ${ MAIL_APP_NAME }. As suas mensagens antigas ficam no Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -5763,6 +5790,9 @@
     "Domain label": {
       "Verified": [
         "Verificado"
+      ],
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS gerido por ${ BRAND_NAME }"
       ]
     },
     "Domain modal": {
@@ -8085,6 +8115,21 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "A desencriptação do código do marcador falhou: ${ message }"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ocorreu algo de errado. Recarregue a página e tente novamente."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "A aprovação do seu administrador expirou antes de definir uma nova palavra-passe"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ]
     },
     "error": {
@@ -14013,6 +14058,91 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Tem a certeza de que deseja eliminar a função ${ roleName }?"
+      ],
+      "Assigned directly": [
+        "Atribuída diretamente"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Interligue um domínio personalizado ou utilize um subdomínio do ${ BRAND_NAME } para adicionar utilizadores"
+      ],
+      "Connect a custom domain to add users": [
+        "Interligue um domínio personalizado para adicionar utilizadores"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Interligue um domínio ou reivindique um subdomínio do ${ BRAND_NAME } para adicionar utilizadores."
+      ],
+      "Connect a domain to add users.": [
+        "Interligue um domínio para adicionar utilizadores."
+      ],
+      "Enter a valid gateway name to continue": [
+        "Insira um nome da porta de entrada válido para continuar"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Se a sua conta é gerida por uma organização, contacte o seu administrador para redefinir a sua palavra-passe."
+      ],
+      "Know when it's done": [
+        "Saiba quando estiver concluído"
+      ],
+      "Make a change to continue": [
+        "Efetue uma alteração para continuar"
+      ],
+      "No servers selected": [
+        "Nenhum servidor selecionado"
+      ],
+      "Pick at least one dedicated server to continue": [
+        "Escolha pelo menos um servidor dedicado para continuar."
+      ],
+      "Predefined roles can't be deleted": [
+        "As funções predefinidas não podem ser eliminadas"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Remova alguns servidores dos países que excederam o limite"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Remova alguns servidores para ficar dentro do limite de servidores que tem disponíveis"
+      ],
+      "Select at least one user or group to continue": [
+        "Selecione pelo menos um utilizador ou grupo para continuar"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
+      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
+        "Este endereço do Gmail está registado com outra conta da ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, IA ${ LUMO_SHORT_APP_NAME } , e outros). Nós estamos a trabalhar para tornar esta ligação perfeita, mas por enquanto precisará de seguir alguns passos."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
+      ],
+      "We'll copy them from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nós iremos copiá-los do Google Drive para ${ DRIVE_APP_NAME }"
+      ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Com ${ groupUserCount } utilizador atribuído à função através de um grupo",
+        "Com ${ groupUserCount } utilizadores atribuídos à função através de um grupo"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "A aprovação do seu administrador expirou antes de definir uma nova palavra-passe. Recomece e peça ao seu administrador que aprove novamente a redefinição da sua palavra-passe."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ]
     },
     "info": {
@@ -16427,6 +16557,12 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Apply to": [
+        "Aplicar para"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados: (${ serverCount })"
       ]
     },
     "label": {
@@ -17502,6 +17638,9 @@
       ],
       "Your free trial has ended. Access to your account will soon be disabled. ${ action }": [
         "O seu teste gratuito terminou. O acesso à sua conta será desativado em breve. ${ action }"
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Não tem um domínio? Reivindique um subdomínio no ${ apex } (exemplo, yourcompany.${ apex })."
       ]
     },
     "Message display when a new app version is available": {
@@ -19251,6 +19390,9 @@
       ],
       "Your subscription renews soon": [
         "A sua subscrição renova em breve."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ]
     },
     "Offer fearue": {
@@ -19375,6 +19517,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ]
     },
     "Option": {
@@ -20650,6 +20795,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "A sua subscrição beneficia atualmente de um desconto. Ao aderir a esta nova promoção, o desconto atual deixará de ser aplicado."
+      ],
+      "Expiry": [
+        "Expira"
       ]
     },
     "Payments.Error": {
@@ -21012,6 +21160,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ]
     },
     "placeholder": {
@@ -25194,6 +25345,12 @@
       ],
       "Your address has been activated": [
         "O seu endereço foi ativado"
+      ],
+      "Role created": [
+        "Função criada"
+      ],
+      "Role deleted": [
+        "Função eliminada"
       ]
     },
     "Success message": {
@@ -27705,6 +27862,27 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "Approval expired": [
+        "Aprovação expirou"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
+      ],
+      "Delete admin role?": [
+        "Eliminar a função de administrador?"
+      ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "Atenção: este Gmail está associado a outra conta do ${ BRAND_NAME }"
+      ],
+      "More storage needed to finish your import": [
+        "É necessário mais espaço para terminar a sua importação"
+      ],
+      "Review changes": [
+        "Rever alterações"
+      ],
+      "Review new gateway": [
+        "Rever nova porta de entrada"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29412,6 +29590,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Este subdomínio é fornecido por ${ BRAND_NAME }, e os registos de DNS são geridos por si."
       ]
     }
   }

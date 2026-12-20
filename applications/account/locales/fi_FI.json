@@ -4758,12 +4758,12 @@
         "Huomioithan, ettet voi osoitteen ${ address } poiston jälkeen enää lähettää tai vastaanottaa viestejä sitä käyttäen."
       ],
       "You can only delete 1 address per year.": [
-        "Voit poistaa vuoden sisällä vain yhden osoitteen."
+        "Voit poistaa vain yhden osoitteen vuodessa."
       ]
     },
     "Delete address tooltip": {
       "You can only delete 1 address per year": [
-        "Voit poistaa vuoden sisällä vain yhden osoitteen"
+        "Voit poistaa vain yhden osoitteen vuodessa"
       ],
       "You've reached the limit of address deletions for this user.": [
         "Olet saavuttanut tämän käyttäjän osoitteiden poistojen enimmäismäärän."
@@ -5269,7 +5269,7 @@
         "Poista alennus"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "${ PLAN_NAMES[PLANS.PASS] }-tilauksesi on erityishintaan ${ price } vuodessa. Jos vaihdat maksuttomaan tilaukseen, menetät alennuksen ikuisesti, vaikka päivittäisit uudelleen tulevaisuudessa."
+        "Nykyinen ${ PLAN_NAMES[PLANS.PASS] }-tilauksellasi on erityinen vuosihinta ${ price } ja jos alennat sen maksuttomaan Free-tilaukseen, menetät edun pysyvästi vaikka palaisitkin joskus maksulliseen tilaukseen."
       ]
     },
     "Download": {
@@ -7253,6 +7253,9 @@
       ],
       "Zero keys reactivated": [
         "Yhtään avainta ei aktivoitu uudelleen"
+      ],
+      "Some items could not be loaded": [
+        "Kaikkia kohteita ei voitu ladata"
       ]
     },
     "error": {
@@ -11165,7 +11168,7 @@
         "kuukaudessa, laskutetaan ${ price }"
       ],
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
-        "Pyytää sinua säännöllisesti vahvistamaan ${ BRAND_NAME }-salasanasi varmistaakseen, ettet unohda sitä. Kyselyitä esitetään ajan mittaan harvemmin."
+        "Pyytää sinua ajoittain syöttämään ${ BRAND_NAME }-salasanasi, jottet unohda sitä. Kyselyitä esitetään ajan mittaan harvemmin."
       ],
       "PGP clients are more likely to automatically detect your PGP keys if outgoing messages are signed.": [
         "PGP-asiakasohjelmat havaitsevat todennäköisemmin PGP-avaimenne automaattisesti, jos lähtevät viestit on allekirjoitettu."
@@ -14441,7 +14444,7 @@
         "Salasana"
       ],
       "Password check-ins": [
-        "Salasanalla kirjautumiset"
+        "Salasanatarkastukset"
       ],
       "Password strength": [
         "Salasanan vahvuus"
@@ -17359,7 +17362,7 @@
         "Päivittäiset sähköposti-ilmoitukset"
       ],
       "Disabling this means you won't get in-app notifications about promotions, new features, new ${ BRAND_NAME } services, and reminders.": [
-        "Jos poista tämän käytöstä, et enää saa sovelluksensisäisiä ilmoituksia kampanjoista, uusista ominaisuuksista ja ${ BRAND_NAME }-palveluista, etkä muistutuksista."
+        "Jos poistat tämän käytöstä, et enää saa sovelluksensisäisiä ilmoituksia kampanjoista, uusista ominaisuuksista ja ${ BRAND_NAME }-palveluista, etkä muistutuksista."
       ],
       "During your first month of using a ${ BRAND_NAME } product": [
         "Ensimmäisen ${ BRAND_NAME }-tuotteen käyttökuukautesi aikana"
@@ -18584,10 +18587,10 @@
         "Varmista, että painat salasanasi mieleesi tai säilytät sitä turvallisesti, sillä se on avain tietojesi salauksen purkamiseen."
       ],
       "Turn off check-ins": [
-        "Poista sisäänkirjautumiset käytöstä"
+        "Poista salasanatarkastukset käytöstä"
       ],
       "Turn off password check-ins?": [
-        "Poistetaanko salasanan syöttövaatimus käytöstä?"
+        "Poistetaanko salasanatarkastukset käytöstä?"
       ]
     },
     "passwordless": {
@@ -20326,7 +20329,7 @@
         "Teidän ei tarvitse avata tai lukea tiedostoa – ladatkaa se vain ja tallentakaa se turvalliseen paikkaan."
       ],
       "Your recovery checklist": [
-        "Palautuksen tarkistuslistanne"
+        "Palautuksen tarkistuslistasi"
       ],
       "Your security setup": [
         "Turvallisuusasetuksenne"
@@ -22502,7 +22505,7 @@
         "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille ja tiedostoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, files, and passwords. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille, tiedostoille ja salasanoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planNumberOfCalendars } calendar per user": [
         "${ planNumberOfCalendars } kalenteri/käyttäjä",
@@ -23018,10 +23021,10 @@
         "Organisaation nimi päivitettiin"
       ],
       "Password check-ins disabled": [
-        "Salasanalla tehdyt kirjautumiset poistettu käytöstä"
+        "Salasanatarkastukset eivät ole käytössä"
       ],
       "Password check-ins enabled": [
-        "Salasanalla kirjautuminen on käytössä"
+        "Salasanatarkastukset ovat käytössä"
       ],
       "Password copied to clipboard": [
         "Salasana kopioitiin leikepöydälle"
@@ -26621,7 +26624,7 @@
         "Jos poistat tämän sähköpostiosoitteen, et voi enää palauttaa tiliäsi."
       ],
       "By removing this phone number, you will no longer be able to recover your account.": [
-        "Jos poistatte tämän puhelinnumeron, ette voi enää palauttaa tiliänne."
+        "Jos poistat puhelinnumeron, et voi enää palauttaa tiliäsi."
       ],
       "If you cancel this import, you won't be able to resume it. ${ BRAND_NAME } saved all progress in your account. Cancel anyway?": [
         "Jos perut tuonnin, et voi jatkaa sitä. ${ BRAND_NAME } tallensi tilanteen tilillesi. Perutaanko tuonti silti?"
