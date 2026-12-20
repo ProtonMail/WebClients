@@ -6,18 +6,20 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ProgressRing } from '@proton/charts/ProgressRing';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
+import useAppLink from '@proton/components/components/link/useAppLink';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { WithLoading } from '@proton/hooks/useLoading';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
+import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import type { AttachmentHandler } from '@proton/mail-composer/attachments/attachmentListTypes';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { PendingUpload } from '@proton/mail-composer/attachments/uploadTypes';
 import { isAttachmentUpload } from '@proton/mail-composer/hooks/composer/useAttachments/helpers';
-import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
@@ -27,7 +29,7 @@ import clsx from '@proton/utils/clsx';
 
 import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
-import SaveToDriveButtonContent, { getSaveToDriveTitle } from './SaveToDriveButtonContent';
+import SaveToDriveButtonContent, { getSaveToDriveTitle, getSavingToDriveTitle } from './SaveToDriveButtonContent';
 import SaveToDriveSpotlight from './SaveToDriveSpotlight';
 
 const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
@@ -73,7 +75,7 @@ interface Props {
 
     onPrimary: AttachmentHandler;
     onSecondary: AttachmentHandler;
-    /** Shows a Save to Drive button on a received attachment, and its save row while it saves. */
+    /** Shows a Save to Drive button on a received attachment, and its save row once the save ends. */
     onSaveToDrive?: (attachment: Attachment) => Promise<void>;
     /** Points the Save to Drive spotlight at this attachment's Drive logo, when it offers Save to Drive. */
     saveToDriveSpotlight?: { isBodyReady: boolean; isDismissed: boolean };
@@ -98,6 +100,10 @@ const AttachmentItem = ({
     const driveSave = useAttachmentDriveSaveState(attachment?.ID);
     // Gated: a forward draft in the composer reuses the original attachments' IDs
     const saving = canSaveToDrive && driveSave?.status === 'saving';
+    const savingPercentage = driveSave?.status === 'saving' ? driveSave.percentage : undefined;
+    const savedDrivePath = canSaveToDrive && driveSave?.status === 'saved' ? driveSave.drivePath : undefined;
+    const isSavedToDrive = savedDrivePath !== undefined;
+    const appLink = useAppLink();
     const busy = loading || saving;
     // Synchronous lock: every control on the chip (icon, name, secondary and Save to Drive buttons) can trigger an action,
     // and on files that cannot be previewed both primary and secondary actions download.
@@ -175,12 +181,41 @@ const AttachmentItem = ({
     };
 
     const handleSaveToDrive = () => {
-        if (!attachment || !onSaveToDrive || actionInProgressRef.current) {
+        // Save to Drive is only aria-disabled while saving, so its tooltip still opens, and it still gets clicks
+        if (!attachment || !onSaveToDrive || actionInProgressRef.current || saving) {
             return;
         }
 
         // The save's own state, kept app-wide, locks it against a second save
         void onSaveToDrive(attachment);
+    };
+
+    const handleOpenInDrive = () => {
+        if (savedDrivePath === undefined || actionInProgressRef.current) {
+            return;
+        }
+
+        appLink(savedDrivePath, APPS.PROTONDRIVE, true);
+    };
+
+    const getDriveButtonTitle = () => {
+        if (isSavedToDrive) {
+            return c('Tooltip').t`Open in ${DRIVE_APP_NAME}`;
+        }
+        if (saving) {
+            return getSavingToDriveTitle(savingPercentage);
+        }
+        return getSaveToDriveTitle();
+    };
+
+    const getDriveButtonLabel = () => {
+        if (isSavedToDrive) {
+            return c('Action').t`Open ${name} in ${DRIVE_APP_NAME}`;
+        }
+        if (saving) {
+            return c('Info').t`Saving ${name} to ${DRIVE_APP_NAME}`;
+        }
+        return c('Action').t`Save ${name} to ${DRIVE_APP_NAME}`;
     };
 
     const AttachmentIcon = getFileIcon(attachment?.MIMEType || 'unknown');
@@ -206,20 +241,25 @@ const AttachmentItem = ({
 
     const saveButtons = (
         <>
-            <Tooltip title={getSaveToDriveTitle()}>
+            <Tooltip title={getDriveButtonTitle()}>
+                {/* One button for save and open, so keyboard focus stays on it when the save ends */}
                 <button
                     ref={driveButtonRef}
                     type="button"
                     className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
-                    onClick={handleSaveToDrive}
-                    aria-label={c('Action').t`Save ${name} to ${DRIVE_APP_NAME}`}
-                    disabled={busy}
+                    onClick={isSavedToDrive ? handleOpenInDrive : handleSaveToDrive}
+                    aria-label={getDriveButtonLabel()}
+                    disabled={loading}
+                    aria-disabled={saving}
                     aria-busy={saving}
-                    data-testid={`attachment-item:${name}--save-to-drive`}
+                    data-testid={`attachment-item:${name}--${isSavedToDrive ? 'open-in-drive' : 'save-to-drive'}`}
                 >
                     <span className="message-attachmentSecondaryAction-download flex shrink-0">
-                        {/* Logo one size up, as the glyph has built-in padding and should match the download icon's size */}
-                        <SaveToDriveButtonContent saving={saving} logoSize={5} loaderSize="small" />
+                        {isSavedToDrive ? (
+                            <IcArrowOutSquare className="m-auto" />
+                        ) : (
+                            <SaveToDriveButtonContent saving={saving} percentage={savingPercentage} logoSize={5} />
+                        )}
                     </span>
                 </button>
             </Tooltip>
@@ -291,6 +331,7 @@ const AttachmentItem = ({
                             saveToDriveSpotlight &&
                                 isSaveToDriveSpotlightShown &&
                                 'message-attachmentSecondaryAction--spotlight',
+                            isSavedToDrive && 'message-attachmentSecondaryAction--saved',
                         ])}
                         aria-busy={busy}
                     >

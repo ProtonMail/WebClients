@@ -2,23 +2,6 @@
 @use '~@proton/styles/scss/lib/rem' as *;
 @use '~@proton/styles/scss/lib/easing' as *;
 
-@mixin attachment-drive-save-sweep {
-	background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.45) 50%, transparent 100%);
-	background-size: 40% 100%;
-	background-repeat: no-repeat;
-	animation: attachment-drive-save-sweep 1.4s ease-in-out infinite;
-}
-
-@mixin attachment-drive-save-still {
-	animation: none;
-	background-image: none;
-
-	&::-webkit-progress-value {
-		animation: none;
-		background-image: none;
-	}
-}
-
 .message-attachments {
 	font-size: rem(14);
 }
@@ -73,7 +56,8 @@
 	&:focus,
 	&:focus-within,
 	&[aria-busy='true'],
-	&--spotlight {
+	&--spotlight,
+	&--saved {
 		background-color: transparent;
 
 		.message-attachmentSecondaryAction-size {
@@ -114,7 +98,8 @@
 	&:hover,
 	&:focus-within,
 	&[aria-busy='true'],
-	&.message-attachmentSecondaryAction--spotlight {
+	&.message-attachmentSecondaryAction--spotlight,
+	&.message-attachmentSecondaryAction--saved {
 		.message-attachmentSecondaryAction-download {
 			background-color: transparent;
 		}
@@ -127,6 +112,10 @@
 			background-color: var(--interaction-default-hover);
 		}
 	}
+}
+
+.save-to-drive-ring .progress-ring-arc {
+	animation: none;
 }
 
 .message-attachment {
@@ -156,51 +145,6 @@
 
 	&-icon {
 		inline-size: rem(20);
-	}
-
-	&-percentage {
-		min-inline-size: 2.75em;
-	}
-
-	.message-attachmentDriveSaveRow-bar {
-		min-inline-size: 0;
-		background-color: var(--background-strong);
-
-		&::-webkit-progress-bar {
-			background-color: var(--background-strong);
-		}
-	}
-
-	.message-attachmentDriveSaveRow-bar--busy {
-		@include attachment-drive-save-sweep;
-
-		&::-webkit-progress-value {
-			background-color: var(--background-strong);
-
-			@include attachment-drive-save-sweep;
-		}
-
-		&::-moz-progress-bar {
-			background: transparent;
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			@include attachment-drive-save-still;
-		}
-
-		.feature-animations-off & {
-			@include attachment-drive-save-still;
-		}
-	}
-}
-
-@keyframes attachment-drive-save-sweep {
-	from {
-		background-position: -50% center;
-	}
-
-	to {
-		background-position: 150% center;
 	}
 }
 
