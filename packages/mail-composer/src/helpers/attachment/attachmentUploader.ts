@@ -237,13 +237,24 @@ export const uploadEO = async (
 };
 
 /**
+ * Whether adding files of `addedBytes` to an email already holding `usedBytes` goes over the attachment limit.
+ * A missing size counts as zero.
+ */
+export const isAttachmentSizeExceeded = (usedBytes: number, addedBytes: (number | undefined)[]) => {
+    const added = addedBytes.reduce<number>((acc, size) => acc + (size || 0), 0);
+    return usedBytes + added > ATTACHMENT_MAX_SIZE;
+};
+
+/**
  * Is current attachments plus eventual files to upload will exceed the max size
  */
 const isSizeExceeded = (message: MessageState, files: File[] = []) => {
     const attachments = getAttachments(message.data);
     const attachmentsSize = attachments.reduce((acc, attachment) => acc + (attachment.Size || 0), 0);
-    const filesSize = files.reduce((acc, file) => acc + (file.size || 0), 0);
-    return attachmentsSize + filesSize > ATTACHMENT_MAX_SIZE;
+    const filesSizes = files.map((file) => {
+        return file.size;
+    });
+    return isAttachmentSizeExceeded(attachmentsSize, filesSizes);
 };
 
 /**
