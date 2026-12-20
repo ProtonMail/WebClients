@@ -1,4 +1,4 @@
-@use './plan-tier-card-grid' as *;
+@use '~@proton/lumo-plans/components/plan-tier-card-grid' as *;
 
 .lumo-account-plan-cards__grid {
 	display: grid;

@@ -2,12 +2,12 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
+import { PlanTierFeatureList } from '@proton/lumo-plans/components/PlanTierCard';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import { useLumoBusinessUrl } from '../../../upsells/components/B2BUpsellLink';
-import { PlanTierFeatureList } from './PlanTierCard';
 
 /** How organizations get Lumo. */
 const getBusinessFeatures = () => {

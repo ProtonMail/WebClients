@@ -1,0 +1,57 @@
+.translate-footer {
+	// As the header: what is in the middle sits under the line between the two panes.
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	padding-block: var(--lumo-space-2) var(--lumo-space-10);
+	padding-inline: var(--lumo-space-24);
+	color: var(--translate-text-secondary);
+
+	@media (width <= 680px) {
+		display: none;
+	}
+
+	&__link {
+		color: inherit;
+		transition: color var(--lumo-duration-150) var(--lumo-easing-standard);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--translate-text);
+		}
+
+		// The links have no padding: the ring keeps off their text.
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: 3px;
+			border-radius: var(--lumo-radius-4);
+		}
+	}
+
+	// The cat's drawing has room on its sides already.
+	&__lumo {
+		gap: 3px;
+	}
+
+	// Cancels the room the cat's drawing has above and below it, so the footer isn't taller.
+	&__lumo-cat {
+		margin-block: -4px -2px;
+	}
+
+	// The name's drawing masks the text colour, at the drawing's proportions.
+	&__lumo-name {
+		inline-size: 41px;
+		block-size: 12px;
+		background-color: currentcolor;
+		mask-size: contain;
+		mask-repeat: no-repeat;
+		mask-position: center;
+	}
+
+	&__privacy {
+		justify-self: start;
+	}
+
+	&__about {
+		justify-self: end;
+	}
+}

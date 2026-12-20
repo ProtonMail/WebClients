@@ -1,13 +1,12 @@
 import { c, msgid } from 'ttag';
 
+import type { LumoOffer } from '@proton/lumo-plans/lumoOffer';
+import type { LumoTier } from '@proton/lumo-plans/lumoTier';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import { createEntitlementResolverForSelection } from '@proton/payments/core/entitlements/resolver';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
-
-import type { LumoOffer } from './lumoOffer';
-import type { LumoTier } from './lumoTier';
 
 /** The app-counted limits that have a limit popup. */
 export type LimitFeature = 'projects' | 'skills' | 'schedules';

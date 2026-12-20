@@ -12,6 +12,7 @@ import { ConversationProvider } from '../../providers/ConversationProvider';
 import { DeviceSettingsProvider } from '../../providers/DeviceSettingsProvider';
 import { IsGuestProvider } from '../../providers/IsGuestProvider';
 import { LumoPlanProvider } from '../../providers/LumoPlanProvider';
+import { LumoPlansBridge } from '../../providers/LumoPlansBridge';
 import { OnboardingProvider } from '../../providers/OnboardingProvider';
 import { ScheduleServiceProvider } from '../../providers/ScheduleServiceProvider';
 import { UsageLimitsTierSync } from '../../providers/UsageLimitsTierSync';
@@ -33,23 +34,25 @@ const RouterContainer = () => {
                     <ConversationProvider>
                         <IsGuestProvider isGuest={false}>
                             <LumoPlanProvider>
-                                <ScheduleServiceProvider>
-                                    <LumoUpsellModalProvider>
-                                        <DesktopFeatureFlags />
-                                        <UsageLimitsTierSync />
-                                        <ChatRetentionEnforcer />
-                                        <ConversationIndexer />
-                                        <SafeUserProvider>
-                                            <Router>
-                                                <Switch>
-                                                    <Route path="/u/:sessionId">
-                                                        <InnerApp />
-                                                    </Route>
-                                                </Switch>
-                                            </Router>
-                                        </SafeUserProvider>
-                                    </LumoUpsellModalProvider>
-                                </ScheduleServiceProvider>
+                                <LumoPlansBridge>
+                                    <ScheduleServiceProvider>
+                                        <LumoUpsellModalProvider>
+                                            <DesktopFeatureFlags />
+                                            <UsageLimitsTierSync />
+                                            <ChatRetentionEnforcer />
+                                            <ConversationIndexer />
+                                            <SafeUserProvider>
+                                                <Router>
+                                                    <Switch>
+                                                        <Route path="/u/:sessionId">
+                                                            <InnerApp />
+                                                        </Route>
+                                                    </Switch>
+                                                </Router>
+                                            </SafeUserProvider>
+                                        </LumoUpsellModalProvider>
+                                    </ScheduleServiceProvider>
+                                </LumoPlansBridge>
                             </LumoPlanProvider>
                         </IsGuestProvider>
                     </ConversationProvider>

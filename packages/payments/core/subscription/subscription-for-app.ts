@@ -18,7 +18,8 @@ export const appsByProductFlag: Record<ProductFlag, readonly APP_NAMES[]> = {
     ],
     [EntitlementName.FlagsPass]: [APPS.PROTONPASS, APPS.PROTONPASSBROWSEREXTENSION],
     [EntitlementName.FlagsVpn]: [APPS.PROTONVPN_SETTINGS, APPS.PROTONVPNBROWSEREXTENSION],
-    [EntitlementName.FlagsLumo]: [APPS.PROTONLUMO],
+    // Translate is sold through Lumo plans.
+    [EntitlementName.FlagsLumo]: [APPS.PROTONLUMO, APPS.PROTONTRANSLATE],
     [EntitlementName.FlagsMeet]: [APPS.PROTONMEET],
     [EntitlementName.FlagsWallet]: [APPS.PROTONWALLET],
 };

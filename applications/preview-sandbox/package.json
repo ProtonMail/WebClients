@@ -15,7 +15,7 @@
     "dependencies": {
         "@proton/shared": "workspace:^",
         "@proton/utils": "workspace:^",
-        "docx-preview": "^0.4.1"
+        "docx-preview": "catalog:"
     },
     "devDependencies": {
         "@proton/oxlint-config": "workspace:^",

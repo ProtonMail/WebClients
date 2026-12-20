@@ -7,6 +7,25 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
+import type { PlanTierCardProps } from '@proton/lumo-plans/components/PlanTierCard';
+import { PlanTierCard } from '@proton/lumo-plans/components/PlanTierCard';
+import { PlansLoadError } from '@proton/lumo-plans/components/PlansLoadError';
+import {
+    formatLumoPrice,
+    getLumoPlanDetails,
+    getLumoSavingsLabel,
+    getTierCardVariant,
+    getTierPurchaseAction,
+} from '@proton/lumo-plans/components/utils';
+import { getTierCardPrice, getYearlySwitchSavings } from '@proton/lumo-plans/lumoPricing';
+import type { AccountPlanCardsLayout, LumoSubscription } from '@proton/lumo-plans/lumoSubscription';
+import {
+    canSwitchToYearly,
+    getAccountPlanCardsLayout,
+    isYearlySwitchScheduled,
+} from '@proton/lumo-plans/lumoSubscription';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
+import { useLumoPlanPurchase } from '@proton/lumo-plans/useLumoPlanPurchase';
 import { CYCLE } from '@proton/payments/core/constants';
 import { subscriptionExpires } from '@proton/payments/core/subscription/helpers';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
@@ -17,22 +36,7 @@ import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import { useLumoUpsellModal } from '../../../upsells/providers/LumoUpsellModalProvider';
-import { getTierCardPrice, getYearlySwitchSavings } from '../lumoPricing';
-import type { AccountPlanCardsLayout, LumoSubscription } from '../lumoSubscription';
-import { canSwitchToYearly, getAccountPlanCardsLayout, isYearlySwitchScheduled } from '../lumoSubscription';
-import { useLumoPlanOptions } from '../useLumoPlanOptions';
-import { useLumoPlanPurchase } from '../useLumoPlanPurchase';
 import { BusinessPlanCard } from './BusinessPlanCard';
-import type { PlanTierCardProps } from './PlanTierCard';
-import { PlanTierCard } from './PlanTierCard';
-import { PlansLoadError } from './PlansLoadError';
-import {
-    formatLumoPrice,
-    getLumoPlanDetails,
-    getLumoSavingsLabel,
-    getTierCardVariant,
-    getTierPurchaseAction,
-} from './utils';
 
 import './AccountPlanCards.scss';
 

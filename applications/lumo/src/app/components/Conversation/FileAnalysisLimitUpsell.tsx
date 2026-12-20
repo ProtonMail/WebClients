@@ -1,8 +1,8 @@
 import { c, msgid } from 'ttag';
 
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import {
     type FileAnalysisLimitNotice,

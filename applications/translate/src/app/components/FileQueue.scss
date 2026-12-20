@@ -1,0 +1,65 @@
+@use '../corners' as *;
+
+.translate-queue {
+	// The line of a document's name (lumo-body-medium)
+	--queue-name-line: 1.25rem;
+
+	inline-size: 16rem;
+	border-inline-end: 1px solid var(--lumo-border);
+
+	// The room between the count and the buttons, scrolling when the documents need more: each keeps its height,
+	// rather than all being squeezed into the room and drawn over each other.
+	&__list {
+		flex: 1 1 0;
+		min-block-size: 0;
+		overflow: auto;
+
+		> li {
+			flex-shrink: 0;
+		}
+	}
+
+	// A line, without moving anything, where documents are scrolled out of view above or below.
+	&__head--over-more {
+		box-shadow: inset 0 -1px 0 var(--lumo-border);
+	}
+
+	&__actions--under-more {
+		box-shadow: inset 0 1px 0 var(--lumo-border);
+	}
+
+	// The icons of a document are centred on the line of its name: the file's 16px icon in that 20px line, and the
+	// buttons' 30px, overlapping the padding above, so the document is no higher for them.
+	&__file-icon {
+		margin-block-start: calc((var(--queue-name-line) - 16px) / 2);
+	}
+
+	&__action {
+		margin-block: calc((var(--queue-name-line) - var(--translate-icon-button)) / 2) 0;
+	}
+
+	&__document {
+		@include corners(item);
+
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
+
+		&--selected,
+		&--selected:hover {
+			background: var(--lumo-control-fill-low);
+			box-shadow: inset 0 0 0 1px var(--lumo-border);
+		}
+	}
+
+	&--bar {
+		inline-size: auto;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--lumo-border);
+	}
+
+	// The list over the page, in the dialog: its own padding is the dialog's.
+	&__sheet &__list {
+		padding: 0;
+	}
+}

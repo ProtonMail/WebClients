@@ -13,7 +13,7 @@ import { useAccountSpotlights } from '@proton/components/containers/account/spot
 import { StartUsingPassSpotlight } from '@proton/components/containers/account/spotlights/passB2bOnboardingSpotlights/PassB2bOnboardingSpotlights';
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS, MEET_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, MEET_SHORT_APP_NAME, TRANSLATE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { useB2BAdminNavigation } from '@proton/vpn/contexts/navigation';
 
 import { HideMsp } from './HideMsp';
@@ -33,6 +33,8 @@ interface AccountSidebarProps {
     routes: Routes;
 }
 
+const getBackToAppTitle = (appName: string) => c('Navigation').t`Back to ${appName}`;
+
 const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }: AccountSidebarProps) => {
     const adminSidebar = useB2BAdminNavigation();
 
@@ -45,6 +47,7 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
         [APPS.PROTONWALLET]: c('wallet_signup_2024:Navigation').t`Wallet`,
         [APPS.PROTONMEET]: MEET_SHORT_APP_NAME,
         [APPS.PROTONLUMO]: c('collider_2025: Navigation').t`Conversations`,
+        [APPS.PROTONTRANSLATE]: TRANSLATE_SHORT_APP_NAME,
     };
     const backButtonCopyTitle = {
         [APPS.PROTONMAIL]: c('Navigation').t`Back to inbox`,
@@ -54,7 +57,8 @@ const AccountSidebar = ({ app, appSlug, logo, expanded, onToggleExpand, routes }
         [APPS.PROTONDOCS]: c('Navigation').t`Back to documents`,
         [APPS.PROTONWALLET]: c('wallet_signup_2024:Navigation').t`Back to wallet`,
         [APPS.PROTONLUMO]: c('collider_2025: Navigation').t`Back to conversations`,
-        [APPS.PROTONMEET]: c('Navigation').t`Back to ${MEET_SHORT_APP_NAME}`,
+        [APPS.PROTONMEET]: getBackToAppTitle(MEET_SHORT_APP_NAME),
+        [APPS.PROTONTRANSLATE]: getBackToAppTitle(TRANSLATE_SHORT_APP_NAME),
     };
 
     const backButtonText = backButtonCopy[app as keyof typeof backButtonCopy];

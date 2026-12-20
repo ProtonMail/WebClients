@@ -20,6 +20,7 @@ import { IcArrowDownToSquare } from '@proton/icons/icons/IcArrowDownToSquare';
 import { IcArrowUpBigLine } from '@proton/icons/icons/IcArrowUpBigLine';
 import { IcBell } from '@proton/icons/icons/IcBell';
 import { IcBuildings } from '@proton/icons/icons/IcBuildings';
+import { IcChartLine } from '@proton/icons/icons/IcChartLine';
 import { IcCreditCard } from '@proton/icons/icons/IcCreditCard';
 import { IcHouse } from '@proton/icons/icons/IcHouse';
 import { IcKey } from '@proton/icons/icons/IcKey';
@@ -39,6 +40,7 @@ import {
     isManagedExternally,
 } from '@proton/payments/core/subscription/helpers';
 import { getPlanNamesOfSubscriptions } from '@proton/payments/core/subscription/plan-names';
+import { getIsLumoProductApp } from '@proton/shared/lib/authentication/apps';
 import { SessionAccessTypeFlag } from '@proton/shared/lib/authentication/sessionAccessType';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import {
@@ -659,12 +661,15 @@ export const getAccountAppRoutes = ({
     const planNamesOfOrganization = getPlanNamesOfSubscriptions(allSubscriptions, organization?.PlanName ?? PLANS.FREE);
     const hasConsumerPassPlan = planNamesOfOrganization.some(getIsConsumerPassPlan);
     const showPassB2BOnboarding = getShowPassOrgSetupChecklist({ app, isAdmin, entitlements });
+    // Lumo and Translate each have a page for their API's usage. The Translate API is part of the Lumo API, so both
+    // come with the Lumo API entitlement
+    const showApiUsage = getIsLumoProductApp(app) && entitlements.hasLumoApi;
 
     const showStorageSection = !(
         hasConsumerPassPlan ||
         allSubscriptions.some(hasPassBasic) ||
         (isFree && app === APPS.PROTONPASS) ||
-        (isFree && app === APPS.PROTONLUMO) ||
+        (isFree && getIsLumoProductApp(app)) ||
         (isFree && app === APPS.PROTONMEET)
     );
 
@@ -696,7 +701,7 @@ export const getAccountAppRoutes = ({
             app === APPS.PROTONPASS ||
             app === APPS.PROTONMEET ||
             app === APPS.PROTONACCOUNT ||
-            app === APPS.PROTONLUMO
+            getIsLumoProductApp(app)
         ) &&
         !isSSOUser &&
         !(app === APPS.PROTONDRIVE && entitlements.isB2B);
@@ -828,6 +833,23 @@ export const getAccountAppRoutes = ({
                           cancellableOnlyViaSupport,
                           showPassB2BOnboarding
                       ),
+            },
+            apiUsage: {
+                id: 'api-usage',
+                text: c('Title').t`API usage`,
+                to: '/api-usage',
+                icon: IcChartLine,
+                available: showApiUsage,
+                subsections: [
+                    {
+                        id: 'api-usage-overview',
+                        keywords: [
+                            c('account_search_index').t`API usage`,
+                            c('account_search_index').t`API credits`,
+                            c('account_search_index').t`Tokens`,
+                        ],
+                    },
+                ],
             },
             subscription: {
                 id: 'subscription',
@@ -1097,7 +1119,7 @@ export const getAccountAppRoutes = ({
                 text: c('Title').t`Appearance`,
                 to: '/appearance',
                 icon: IcPaintRoller,
-                available: app !== APPS.PROTONLUMO,
+                available: !getIsLumoProductApp(app),
                 subsections: [
                     {
                         text: c('Title').t`Theme`,

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
@@ -25,7 +26,6 @@ import {
     useIsDesktopOnboardingBlocking,
 } from '../desktopOnboarding/DesktopOnboardingProvider';
 import { getDesktopOnboardingSurface } from '../desktopOnboarding/desktopOnboardingSurface';
-import { useLumoPlanOptions } from '../plan/useLumoPlanOptions';
 import { CodeOnboardingModal } from './CodeOnboardingModal';
 import type { CodeOnboardingStep } from './codeOnboardingSteps';
 import { getCodeOnboardingSteps, shouldShowUltraStep } from './codeOnboardingSteps';

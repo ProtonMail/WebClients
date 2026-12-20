@@ -3,7 +3,17 @@
 // <head> script, so keep this file free of imports: slugHelper alone would make the script 8 times bigger.
 
 /** Settings slugs (`APPS_CONFIGURATION[app].settingsSlug`) of the apps whose settings have a back button */
-export const sidebarBackButtonSlugs = ['mail', 'calendar', 'drive', 'pass', 'docs', 'wallet', 'meet', 'lumo'];
+export const sidebarBackButtonSlugs = [
+    'mail',
+    'calendar',
+    'drive',
+    'pass',
+    'docs',
+    'wallet',
+    'meet',
+    'lumo',
+    'translate',
+];
 
 /** Whether the settings at `pathname`, with or without a `/u/<localID>` prefix, have a back button */
 export const getHasSidebarBackButton = (pathname: string) => {

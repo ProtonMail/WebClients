@@ -9,14 +9,14 @@ import { ApiUsageDashboard } from './ApiUsageDashboard';
 
 vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
-vi.mock('./useApiUsageSummary', () => ({
+vi.mock('@proton/lumo-usage/useApiUsageSummary', () => ({
     useApiUsageSummary: () => ({ dates: [], rows: [], isLoading: false, error: false }),
 }));
 vi.mock('@proton/account/bootstrap', () => ({
     coreEventManagerV6: () => ({ subscribe: () => () => {}, start: () => {}, reset: () => {} }),
 }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-lumo' }) }));
-vi.mock('./ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
+vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
 vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
     LumoCreditsModal: ({ open, onClose, onSuccess }: { open: boolean; onClose: () => void; onSuccess: () => void }) =>
         open ? (

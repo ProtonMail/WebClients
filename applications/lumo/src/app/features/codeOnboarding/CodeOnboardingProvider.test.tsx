@@ -5,6 +5,7 @@ import type { Mock } from 'vitest';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
@@ -23,7 +24,6 @@ import {
     useIsDesktopOnboardingBlocking,
 } from '../desktopOnboarding/DesktopOnboardingProvider';
 import { getDesktopOnboardingSurface } from '../desktopOnboarding/desktopOnboardingSurface';
-import { useLumoPlanOptions } from '../plan/useLumoPlanOptions';
 import { CodeOnboardingProvider, LUMO_CODE_PAGE_URL } from './CodeOnboardingProvider';
 import { getCodeOnboardingRecord } from './codeOnboardingStorage';
 
@@ -53,7 +53,7 @@ vi.mock('../../redux/selectors', () => ({
 vi.mock('../../upsells/providers/LumoUpsellModalProvider', () => ({
     openLumoUpsellModal: vi.fn(),
 }));
-vi.mock('../plan/useLumoPlanOptions', () => ({
+vi.mock('@proton/lumo-plans/useLumoPlanOptions', () => ({
     useLumoPlanOptions: vi.fn(),
 }));
 vi.mock('../desktopOnboarding/desktopOnboardingSurface', () => ({

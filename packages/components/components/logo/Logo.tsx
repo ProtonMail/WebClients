@@ -15,6 +15,7 @@ import MeetLogo from './MeetLogo';
 import PassLogo from './PassLogo';
 import SheetsLogo from './SheetsLogo';
 import SpacesLogo from './SpacesLogo';
+import TranslateLogo from './TranslateLogo';
 import VpnLogo from './VpnLogo';
 import WalletLogo from './WalletLogo';
 
@@ -33,6 +34,7 @@ const {
     PROTONAUTHENTICATOR,
     PROTONSPACES,
     PROTONCONSOLE,
+    PROTONTRANSLATE,
 } = APPS;
 
 export interface LogoProps extends LogoBaseProps {
@@ -95,6 +97,10 @@ const Logo = ({ appName, fallback = null, ...rest }: LogoProps) => {
 
     if (appName === PROTONSPACES) {
         return <SpacesLogo {...rest} />;
+    }
+
+    if (appName === PROTONTRANSLATE) {
+        return <TranslateLogo {...rest} />;
     }
 
     return fallback;

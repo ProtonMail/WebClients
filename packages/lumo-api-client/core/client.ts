@@ -186,12 +186,15 @@ export class LumoApiClient {
         // The model's prose reaches us only as chunks, but it has to go back into the chain or a
         // resumed turn replays a history in which the assistant never spoke.
         let roundReply = '';
+        // Whether the stream of the round going on sent its terminal marker (see `AssistantCallResult.isComplete`).
+        let isRoundComplete = false;
         const roundChunkCallback: ChunkCallback = async (message) => {
             if (message.type === 'token_data' && message.target === 'message') {
                 roundReply += message.content;
             }
             // Suppress intermediate `done` events while client tool rounds may continue.
             if (message.type === 'done') {
+                isRoundComplete = true;
                 return;
             }
             return chunkCallback?.(message);
@@ -359,6 +362,8 @@ export class LumoApiClient {
                 const responseContext: ResponseContext = this.initializeResponseContext(requestContext);
 
                 const toolCheckpoint = recoveryState && ['tool-pending', 'tool-running'].includes(recoveryState.phase);
+                // A round resumed past its stream had that stream complete before.
+                isRoundComplete = Boolean(toolCheckpoint);
                 const { pendingClientToolCalls, status } = toolCheckpoint
                     ? { pendingClientToolCalls: recoveryState?.pendingCalls ?? [], status: 'succeeded' as Status }
                     : await this.runSseReceiveLoop(
@@ -470,7 +475,7 @@ export class LumoApiClient {
 
         const sentCount = this.stripTrailingEmptyAssistant(turns).length;
         const producedTurns = this.withAssistantReply(currentTurns, roundReply).slice(sentCount);
-        return { status: finalStatus, turns: currentTurns, producedTurns };
+        return { status: finalStatus, turns: currentTurns, producedTurns, isComplete: isRoundComplete };
     }
 
     private isGenerationStopped(signal: AbortSignal | undefined): boolean {
@@ -506,7 +511,11 @@ export class LumoApiClient {
         const enableSmoothing = options.enableSmoothing ?? this.config.enableSmoothing;
         const target = options.target ?? 'message';
         const thisNotifyResponse = this.notifyResponse.bind(this);
-        const chunkCapture = makeChunkParserTransformStreamWithCapture(target, Boolean(options.recoveryState));
+        const chunkCapture = makeChunkParserTransformStreamWithCapture(
+            target,
+            Boolean(options.recoveryState),
+            this.config.maxResponseLineLength
+        );
 
         // Final status will be changed to succeeded on success
         let finalStatus: Status = 'failed';
@@ -547,7 +556,11 @@ export class LumoApiClient {
                 .pipeThrough(makeAbortTransformStream(signal)) // deals with AbortSignal
                 .pipeThrough(makeUtf8DecodingTransformStream()) // bytes -> utf8
                 .pipeThrough(chunkCapture.stream) // utf8 -> chunk objects
-                .pipeThrough(makeDecryptionTransformStream(encryption)) // U2L decryption
+                .pipeThrough(
+                    makeDecryptionTransformStream(encryption, {
+                        requireEncrypted: this.config.requireEncryptedResponses ?? false,
+                    })
+                ) // U2L decryption
                 .pipeThrough(makeImageLoggerTransformStream()) // noop - logs image_data
                 .pipeThrough(makeContextUpdaterTransformStream(responseContext)) // bookkeeping (read-only)
                 .pipeThrough(makeSmoothingTransformStream(enableSmoothing, signal))

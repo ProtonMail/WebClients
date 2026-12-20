@@ -10,7 +10,7 @@ import { ApiUsageDashboard } from './ApiUsageDashboard';
 
 vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
-vi.mock('./useApiUsageSummary', () => {
+vi.mock('@proton/lumo-usage/useApiUsageSummary', () => {
     const dates = Array.from({ length: 90 }, (_, index) => `day-${index}`);
     const fiveCreditsPerDay = dates.slice(-30).map((date) => ({
         Date: date,
@@ -27,7 +27,7 @@ vi.mock('@proton/account/bootstrap', () => ({
     coreEventManagerV6: () => ({ subscribe: () => () => {}, start: () => {}, reset: () => {} }),
 }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-lumo' }) }));
-vi.mock('./ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
+vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
 vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
     LumoCreditsModal: ({ open, onClose }: { open: boolean; onClose: () => void }) =>
         open ? <button onClick={onClose}>Close top-up</button> : null,

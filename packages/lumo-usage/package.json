@@ -1,0 +1,57 @@
+{
+    "name": "@proton/lumo-usage",
+    "description": "Lumo usage: the usage API, its figures and the token usage chart, shared by Lumo's API settings and Translate's account settings",
+    "license": "GPL-3.0",
+    "author": "",
+    "sideEffects": false,
+    "type": "module",
+    "exports": {
+        "./ApiTokenUsageChart": "./ApiTokenUsageChart.tsx",
+        "./apiTokenPricing": "./apiTokenPricing.ts",
+        "./apiUsage": "./apiUsage.ts",
+        "./tokenSeries": "./tokenSeries.ts",
+        "./productUsage": "./productUsage.ts",
+        "./usage": "./usage.ts",
+        "./usageFormat": "./usageFormat.ts",
+        "./useApiUsageSummary": "./useApiUsageSummary.ts"
+    },
+    "scripts": {
+        "check:types": "tsc --checkers 1",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
+        "lint": "oxlint --quiet",
+        "test": "vitest",
+        "test:ci": "pnpm run test --run",
+        "test:watch": "pnpm run test --watch"
+    },
+    "dependencies": {
+        "@proton/app-context": "workspace:^",
+        "@proton/charts": "workspace:^",
+        "@proton/shared": "workspace:^",
+        "ttag": "catalog:"
+    },
+    "devDependencies": {
+        "@proton/oxlint-config": "workspace:^",
+        "@proton/types": "workspace:^",
+        "@proton/vitest-config": "workspace:^",
+        "@testing-library/dom": "catalog:",
+        "@testing-library/react": "catalog:",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "@types/webpack-env": "catalog:",
+        "@typescript/native": "catalog:",
+        "@vitejs/plugin-react": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "oxlint": "catalog:",
+        "oxlint-tsgolint": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "react": "^18.3.1 || ^19.0.0",
+        "react-dom": "^18.3.1 || ^19.0.0"
+    }
+}

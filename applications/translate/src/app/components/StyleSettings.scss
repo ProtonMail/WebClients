@@ -1,0 +1,81 @@
+@use '../corners' as *;
+
+.translate-style {
+	&__columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--lumo-space-12);
+
+		// The groups' padding sits outside the column, so their labels line up with the heading above.
+		margin-inline: calc(-1 * var(--lumo-space-12));
+	}
+
+	&__choice {
+		@include corners(item);
+
+		cursor: pointer;
+
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
+
+		&:has(input:focus-visible) {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
+	}
+
+	// A menu paints its chosen item with the selection colours, which it sets to a plate as pale as a field: text
+	// selected in the context field would not show. The settings have a field and no menu items, so they take
+	// the colours of a selection on the page back.
+	&__panel {
+		--selection-background-color: var(--lumo-control-brand-fill);
+		--selection-text-color: var(--lumo-control-brand-text);
+	}
+
+	// Its text ends where the settings do: the button's padding sits outside. The row is no higher with it than with
+	// the title alone, so nothing moves when it comes and goes.
+	&__reset {
+		margin-block: calc(-1 * var(--lumo-space-6));
+		margin-inline-end: calc(-1 * var(--lumo-space-8));
+	}
+
+	// A long context scrolls rather than pushing the settings off the screen. Doubled so the rule wins over the
+	// field's own.
+	&__context#{&}__context {
+		max-block-size: 144px;
+
+		// As high as the buttons: Lumo's fields are taller.
+		padding-block: var(--lumo-space-8);
+	}
+
+	// One pane above the other: the icon alone leaves the room to the language's name.
+	&__label {
+		@media (width <= 680px) {
+			display: none;
+		}
+	}
+
+	// On the icon's corner, as a badge: it takes no room, so the button keeps its size and neither its neighbours nor
+	// the open settings move when an option changes. The ring of the bar's colour parts it from the icon's lines.
+	&__dot {
+		position: absolute;
+		inset-block-start: -2px;
+		inset-inline-end: -3px;
+		inline-size: var(--lumo-space-6);
+		block-size: var(--lumo-space-6);
+		background: var(--lumo-glyph-brand-text);
+		box-shadow: 0 0 0 2px var(--translate-surface);
+		animation: translate-style-dot-in 150ms ease-out;
+
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+}
+
+@keyframes translate-style-dot-in {
+	from {
+		transform: scale(0);
+	}
+}

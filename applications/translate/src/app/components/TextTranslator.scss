@@ -1,0 +1,142 @@
+.translate-text {
+	&__body {
+		font-family: var(--lumo-font-sans);
+		font-weight: normal;
+
+		&--large {
+			font-size: 1.75rem;
+			line-height: 2.25rem;
+		}
+
+		&--medium {
+			font-size: 1.5rem;
+			line-height: 2rem;
+		}
+
+		&--small {
+			font-size: 1.25rem;
+			line-height: 1.75rem;
+		}
+
+		&--smallest {
+			font-size: 1.125rem;
+			line-height: 1.625rem;
+		}
+	}
+
+	// The text field is as high as its text, so that what follows sits right under it: by `field-sizing` where the
+	// browser has it, otherwise by an unseen copy of the text in the same cell.
+	&__grow {
+		display: grid;
+
+		// Room for the clear button, which sits over the top corner of the text.
+		padding-inline-end: var(--lumo-space-40);
+
+		&::after {
+			// The space keeps a last, empty line.
+			content: attr(data-value) ' ';
+			visibility: hidden;
+			white-space: pre-wrap;
+		}
+
+		&::after,
+		& > textarea {
+			grid-area: 1 / 1;
+			min-inline-size: 0;
+			overflow-wrap: anywhere;
+		}
+
+		@supports (field-sizing: content) {
+			&::after {
+				content: none;
+			}
+		}
+	}
+
+	&__input {
+		overflow: hidden;
+
+		// One line of text is lower than a text field usually is.
+		min-block-size: 0;
+		padding: 0;
+		background: transparent;
+		font: inherit;
+		outline: none;
+		// stylelint-disable-next-line property-no-unknown -- newer than the linter's list of properties
+		field-sizing: content;
+
+		&::placeholder {
+			color: var(--lumo-glyph-low);
+		}
+	}
+
+	&__output {
+		// Room for the sign that it is being translated, as the text field has for its clear button.
+		padding-inline-end: var(--lumo-space-40);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		transition: color 0.15s ease-out;
+	}
+
+	&__working {
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+		font-size: 1.5rem;
+	}
+
+	&__pane {
+		--translate-pane-gap: var(--lumo-space-16);
+
+		padding: var(--translate-pane-gap);
+
+		@media (width > 680px) {
+			--translate-pane-gap: var(--lumo-space-24);
+		}
+	}
+
+	// What scrolls in a pane. It is wider than its text by the padding it adds back, so what reaches past the text
+	// on either side is not cut: the plate of the first button, the outline of a phrase, the plates of the
+	// alternatives. It is as high as the pane,
+	// with the pane's room over and under the text as padding of its own: text that scrolls reaches the edges of
+	// the pane, and is not cut short of them.
+	&__scroll {
+		// Holds what is placed absolutely in it, as browser extensions do with a badge beside the text field. Such a
+		// thing otherwise isn't cut or scrolled by the pane: it sits where the text ends, and makes the two panes
+		// scroll away together.
+		position: relative;
+		margin-block: calc(-1 * var(--translate-pane-gap));
+		margin-inline: calc(-1 * var(--lumo-space-12));
+		padding-block: var(--translate-pane-gap);
+		padding-inline: var(--lumo-space-12);
+	}
+
+	// The first button's icon lines up with the text above it, not the button's edge.
+	&__actions {
+		margin-inline-start: calc(-1 * var(--translate-icon-inset));
+
+		// As high as the icon buttons, so the row keeps its height when "Alternatives" comes and goes.
+		.button:not(.button-for-icon) {
+			line-height: 1rem;
+		}
+
+		// The dictation button is centred in a control narrower than it; as wide, its icon lines up too.
+		.lumo-dictation-control:not(.lumo-dictation-control--active) {
+			inline-size: var(--translate-icon-button);
+		}
+	}
+
+	// Centred on the text's first line, its icon ending where the text can, as the count under it does.
+	&__clear {
+		inset-block-start: calc((1lh - var(--translate-icon-button)) / 2);
+		inset-inline-end: calc(-1 * var(--translate-icon-inset));
+	}
+
+	&__tools {
+		margin-block-end: calc(-1 * var(--lumo-space-12));
+	}
+
+	&__actions [aria-pressed='true'] {
+		background: var(--lumo-control-fill-mid);
+		color: var(--lumo-glyph-brand-text);
+	}
+}

@@ -2,9 +2,10 @@ import { renderHook, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useApi } from '@proton/app-context/useApi';
+import type { UsageEntry } from '@proton/lumo-usage/usage';
+import { getLastUtcDates } from '@proton/lumo-usage/usageFormat';
 
-import type { UsageEntry } from '../remote/usage';
-import { getLastUtcDates, getTokenUsageDays, useAllPersonalAccessTokensUsage } from './usePersonalAccessTokenUsage';
+import { getTokenUsageDays, useAllPersonalAccessTokensUsage } from './usePersonalAccessTokenUsage';
 
 vi.mock('@proton/app-context/useApi');
 

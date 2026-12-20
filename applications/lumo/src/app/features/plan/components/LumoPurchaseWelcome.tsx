@@ -7,13 +7,13 @@ import Modal, { ModalContext } from '@proton/components/components/modalTwo/Moda
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { getLumoPlanDetails } from '@proton/lumo-plans/components/utils';
 import { getLumoTierAllFeatures } from '@proton/payments-hooks/features/lumo';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import lumoCat from '@proton/styles/assets/img/lumo/lumo-cat-happy.svg';
 
 import type { IconName } from '../../../components/LumoIcon/LumoIcon';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
-import { getLumoPlanDetails } from './utils';
 
 import './LumoPurchaseWelcome.scss';
 

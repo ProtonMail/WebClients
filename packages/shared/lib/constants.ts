@@ -358,7 +358,7 @@ export const APPS_CONFIGURATION: { [key in APP_NAMES]: AppConfiguration } = {
         isNew: true,
         clientID: 'web-translate',
         icon: 'brand-proton',
-        settingsSlug: 'lumo',
+        settingsSlug: 'translate',
         product: Product.Lumo,
     },
     [APPS.PROTONSPACES]: {

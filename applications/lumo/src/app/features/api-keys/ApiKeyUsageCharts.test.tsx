@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 
+import type { UsageRow } from '@proton/lumo-usage/apiUsage';
+
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
 import { ApiKeyUsageExpanded } from './ApiKeyUsageCharts';
-import type { UsageRow } from './apiUsage';
 
-vi.mock('./ApiTokenUsageChart', () => ({
+vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({
     ApiTokenUsageChart: ({ days, series }: { days: unknown[]; series: { getLabel: () => string }[] }) => (
         <div data-testid="token-usage-chart" data-series={series.map(({ getLabel }) => getLabel()).join()}>
             {JSON.stringify(days)}

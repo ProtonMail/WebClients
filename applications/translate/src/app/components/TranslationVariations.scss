@@ -1,0 +1,83 @@
+@use '../corners' as *;
+
+.translate-variations {
+	&__phrase {
+		cursor: pointer;
+		text-decoration: underline dotted var(--lumo-glyph-brand-mid);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.3em;
+
+		&:hover,
+		&[aria-expanded='true'] {
+			color: var(--lumo-glyph-brand-text);
+			text-decoration-style: solid;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: 2px;
+			border-radius: 2px;
+		}
+	}
+
+	&__menu {
+		z-index: 30;
+		inline-size: min(352px, calc(100vw - var(--lumo-space-16)));
+		margin: 0;
+		color: inherit;
+
+		// A <dialog> is centred horizontally by default; it's placed from the left here.
+		inset-inline-end: auto;
+
+		// On the elevated panel, the lowest fill is the panel's own colour in dark mode: one step up shows.
+		--translate-option-hover: var(--lumo-control-fill);
+	}
+}
+
+// A list of full-width options with no background until hovered: the other translations under a short
+// translation, the variants of a phrase in its menu, and the suggested changes in the rewrite card.
+.translate-alternatives {
+	// The options' padding sits outside the column, so their text lines up with the title above.
+	// With the element, to win over the margin a list is given elsewhere.
+	@at-root ul#{&}__list {
+		margin-block: 0;
+		margin-inline: calc(-1 * var(--lumo-space-12));
+	}
+
+	&__option {
+		overflow-wrap: anywhere;
+		@include corners(item);
+
+		&:hover:not(:disabled) {
+			background: var(--translate-option-hover, var(--lumo-control-fill-low));
+		}
+
+		&[aria-pressed='true'],
+		&[aria-busy='true'] {
+			color: var(--lumo-glyph-brand-text);
+		}
+
+		// The others while a suggestion is being sent.
+		&:disabled:not([aria-busy='true']) {
+			color: var(--lumo-glyph-disabled);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
+	}
+
+	&__sparkle {
+		color: var(--lumo-glyph-brand-text);
+
+		.translate-alternatives__option:disabled:not([aria-busy='true']) & {
+			color: inherit;
+		}
+	}
+
+	// Level with the first line of the text, whatever its height.
+	&__check {
+		margin-block-start: var(--lumo-space-2);
+	}
+}

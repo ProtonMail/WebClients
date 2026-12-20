@@ -22,7 +22,7 @@ vi.mock('../hooks/useLumoPlan', () => ({
 vi.mock('../providers/IsGuestProvider', () => ({
     useIsGuest: () => false,
 }));
-vi.mock('../features/plan/useLumoPlanOptions', () => ({
+vi.mock('@proton/lumo-plans/useLumoPlanOptions', () => ({
     useLumoPlanOptions: () => ({ upgradePlanName: undefined }),
 }));
 vi.mock('./providers/LumoUpsellModalProvider', () => ({

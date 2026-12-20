@@ -1,0 +1,14 @@
+// The icons are drawn for 24px, with lines of 1.5. At 16px and under those are too thin beside the text, so the
+// small ones get lines of 2: wider strokes where an icon is made of strokes, and a stroke around its shapes where it
+// is made of outlines of them.
+.translate-icon--small {
+	[stroke-width] {
+		stroke-width: 2;
+	}
+
+	[fill='currentColor'] {
+		stroke: currentcolor;
+		stroke-width: 0.5;
+		stroke-linejoin: round;
+	}
+}

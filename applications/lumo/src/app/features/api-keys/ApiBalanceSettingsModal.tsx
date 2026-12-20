@@ -10,9 +10,9 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Toggle from '@proton/components/components/toggle/Toggle';
+import { formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 
-import { formatCredits } from '../api-docs/apiTokenPricing';
 import { getSpendingLimitSummary, parseApiAmount } from './apiKeysHelpers';
 
 const MIN_AUTO_TOP_UP_AMOUNT = 25;

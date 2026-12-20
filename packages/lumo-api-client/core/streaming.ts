@@ -113,13 +113,21 @@ export class StreamProcessor {
         suggestedQuestions: 0,
     };
 
-    constructor(defaultTarget: LumoCompletionTarget = 'message') {
+    /** See `maxResponseLineLength` in `LumoApiClientConfig`. */
+    private maxLineLength: number;
+
+    constructor(defaultTarget: LumoCompletionTarget = 'message', maxLineLength = Infinity) {
         this.defaultTarget = defaultTarget;
+        this.maxLineLength = maxLineLength;
     }
 
     processChunk(chunk: string): GenerationResponseMessage[] {
         const lines = (this.leftover + chunk).split('\n');
         this.leftover = lines.pop() || '';
+        if (this.leftover.length > this.maxLineLength) {
+            // A line that never ends would be kept and split again with every chunk.
+            throw new Error('A line of the response stream is longer than allowed');
+        }
         const parsedData: GenerationResponseMessage[] = [];
 
         for (const line of lines) {

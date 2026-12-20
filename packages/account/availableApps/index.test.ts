@@ -74,6 +74,39 @@ describe('fetchAvailableApps', () => {
         expect(selectAvailableApps(store.getState())).toEqual([APPS.PROTONMAIL, APPS.PROTONMEET, APPS.PROTONSPACES]);
     });
 
+    it('lists Translate after Lumo, which it comes with, when Meet is not listed', async () => {
+        const api = vi.fn(async () => toResponse(['Lumo', 'Mail']));
+        const { store } = setup({ api });
+
+        await store.dispatch(fetchAvailableApps());
+
+        expect(selectAvailableApps(store.getState())).toEqual([APPS.PROTONMAIL, APPS.PROTONLUMO, APPS.PROTONTRANSLATE]);
+    });
+
+    it('lists Translate after Meet, before Spaces', async () => {
+        const api = vi.fn(async () => toResponse(['Spaces', 'Meet', 'Lumo', 'Mail']));
+        const { store } = setup({ api });
+
+        await store.dispatch(fetchAvailableApps());
+
+        expect(selectAvailableApps(store.getState())).toEqual([
+            APPS.PROTONMAIL,
+            APPS.PROTONLUMO,
+            APPS.PROTONMEET,
+            APPS.PROTONTRANSLATE,
+            APPS.PROTONSPACES,
+        ]);
+    });
+
+    it('does not list Translate without Lumo', async () => {
+        const api = vi.fn(async () => toResponse(['Meet', 'Mail']));
+        const { store } = setup({ api });
+
+        await store.dispatch(fetchAvailableApps());
+
+        expect(selectAvailableApps(store.getState())).toEqual([APPS.PROTONMAIL, APPS.PROTONMEET]);
+    });
+
     it('stores no apps in an MSP session, without asking the API', async () => {
         const api = vi.fn(async () => toResponse(['Mail']));
         const { store } = setup({ api, user: { Flags: { ...buildUser().Flags, 'org-access': true } } });

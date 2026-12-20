@@ -7,7 +7,7 @@ import {
     getIsCalendarApp,
     getIsDocsApp,
     getIsDriveApp,
-    getIsLumoApp,
+    getIsLumoProductApp,
     getIsMailApp,
     getIsMeetApp,
     getIsPassApp,
@@ -49,7 +49,7 @@ export const getLoginUrl = (localePath: string, app: APP_NAMES | undefined) => {
         if (getIsWalletApp(app)) {
             return { path: ACCOUNT_PATHS.WALLET_SIGN_IN };
         }
-        if (getIsLumoApp(app)) {
+        if (getIsLumoProductApp(app)) {
             return { path: ACCOUNT_PATHS.LUMO_SIGN_IN };
         }
         if (getIsMeetApp(app)) {
@@ -115,7 +115,7 @@ const getSignupUrl = (
         if (getIsWalletApp(app)) {
             return { path: ACCOUNT_PATHS.WALLET_SIGNUP, params };
         }
-        if (getIsLumoApp(app)) {
+        if (getIsLumoProductApp(app)) {
             return { path: ACCOUNT_PATHS.LUMO_SIGNUP, params };
         }
         if (getIsMeetApp(app)) {

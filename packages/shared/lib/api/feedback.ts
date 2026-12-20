@@ -13,7 +13,7 @@ export interface AssistantFeedback {
     PromptTokens?: number;
     CompletionTokens?: number;
     ShareWithApertus?: boolean;
-    Component: 'Mail' | 'Lumo';
+    Component: 'Mail' | 'Lumo' | 'Translate';
     Body: string;
     Prompt?: string;
     ModelOutput?: string;

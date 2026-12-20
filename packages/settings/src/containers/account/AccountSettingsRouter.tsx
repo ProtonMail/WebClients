@@ -42,7 +42,7 @@ import CreditsSection from '@proton/payments-ui/containers/payments/CreditsSecti
 import PaymentMethodsSection from '@proton/payments-ui/containers/payments/methods/PaymentMethodsSection';
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';
 import { AutomaticSubscriptionModal } from '@proton/payments-ui/ui/subscriptions/AutomaticSubscriptionModal';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { VPNDownloadAndInfoSection } from '@proton/vpn/components/VPNDownloadSection';
 import { VpnAlsoInYourPlanSection } from '@proton/vpn/components/VpnAlsoInYourPlanSection';
 import { VpnBlogSection } from '@proton/vpn/components/VpnBlogSection';
@@ -51,6 +51,7 @@ import FamilyPlanSection from './FamilyPlanSection';
 import { SettingsLinkRedirect, type SettingsLinkRedirectRule } from './SettingsLinkRedirect';
 import UpgradePage from './UpgradePage';
 import UsernameSection from './UsernameSection';
+import ApiUsageSection from './apiUsage/ApiUsageSection';
 import AccountDashboard from './dashboard/dashboard';
 import DigitalLegacyBanner from './dataPrivacy/DigitalLegacyBanner';
 import EmailSubscriptionSettings from './notifications/EmailSubscriptionSettings';
@@ -76,6 +77,7 @@ const AccountSettingsRouter = ({
             vpnDashboardV2,
             subscription,
             dashboard,
+            apiUsage,
             upgrade,
             easySwitch,
             referral,
@@ -165,6 +167,13 @@ const AccountSettingsRouter = ({
                             <AccountDashboard app={app} config={dashboard} />
                         </PaymentsContextProvider>
                     </SettingsLinkRedirect>
+                </Route>
+            )}
+            {getIsSectionAvailable(apiUsage) && (app === APPS.PROTONLUMO || app === APPS.PROTONTRANSLATE) && (
+                <Route path={getSectionPath(path, apiUsage)}>
+                    <PrivateMainSettingsArea config={apiUsage}>
+                        <ApiUsageSection app={app} />
+                    </PrivateMainSettingsArea>
                 </Route>
             )}
             {getIsSectionAvailable(subscription) && (

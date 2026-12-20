@@ -8,19 +8,19 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { fillColorVariable } from '@proton/charts/palette';
+import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
 import { MOCK_LUMO_CREDIT_RESPONSE } from '@proton/payments/testing/lumo-credit';
 import { MEMBER_ROLE } from '@proton/shared/lib/constants';
 import { MEMBER_STATE } from '@proton/shared/lib/interfaces/Member';
 
 import { ApiUsageDashboard } from './ApiUsageDashboard';
 import { useApiUsageMembers } from './useApiUsageMembers';
-import { useApiUsageSummary } from './useApiUsageSummary';
 import { useMembersLumoApi } from './useMembersLumoApi';
 
 vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-lumo' }) }));
-vi.mock('./ApiTokenUsageChart', () => ({
+vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({
     ApiTokenUsageChart: ({ days, series }: { days: Record<string, number>[]; series: { key: string }[] }) => (
         <div data-testid="token-usage-chart" data-days={days.length} data-series={series.map(({ key }) => key).join()}>
             {days.reduce(
@@ -43,7 +43,7 @@ vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
     LumoCreditsModal: ({ open }: { open: boolean }) => (open ? <div>Credits modal</div> : null),
 }));
 
-vi.mock('./useApiUsageSummary');
+vi.mock('@proton/lumo-usage/useApiUsageSummary');
 vi.mock('./useApiUsageMembers');
 vi.mock('./useMembersLumoApi');
 vi.mock('@proton/account/members/hooks');

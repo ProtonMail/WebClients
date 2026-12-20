@@ -1,0 +1,29 @@
+.translate-option-group {
+	// The track has no border, and its corners follow those of the choice inside, the radius of the one being the
+	// radius of the other plus the space between them.
+	&__choices {
+		background-color: var(--lumo-control-tab-track);
+	}
+
+	&__choice {
+		cursor: pointer;
+		transition:
+			background-color var(--lumo-duration-150) var(--lumo-easing-standard),
+			color var(--lumo-duration-150) var(--lumo-easing-standard);
+
+		&:not(:has(input:checked)):hover {
+			background-color: var(--lumo-control-tab-hover);
+			color: var(--lumo-glyph);
+		}
+
+		&:has(input:focus-visible) {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: 1px;
+		}
+	}
+
+	&:disabled &__choice {
+		cursor: not-allowed;
+		opacity: 0.48;
+	}
+}

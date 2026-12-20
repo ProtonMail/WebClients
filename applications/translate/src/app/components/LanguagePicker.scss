@@ -1,0 +1,155 @@
+@use '../corners' as *;
+
+.translate-picker {
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: 2;
+	max-block-size: 100%;
+
+	@media (width > 680px) {
+		&--source {
+			inset-inline-end: 50%;
+		}
+
+		&--target {
+			inset-inline-start: 50%;
+
+			// In place of the line between the panes, which it covers.
+			border-inline-start: 1px solid var(--lumo-border);
+		}
+	}
+
+	// Lined up with the options' marks.
+	&__search-icon {
+		inset-inline-start: var(--lumo-space-8);
+		color: var(--lumo-glyph-mid);
+		pointer-events: none;
+	}
+
+	&__search {
+		// What is typed starts where the names under it do, past the room kept for their marks.
+		padding-inline-start: calc(1rem + 2 * var(--lumo-space-8));
+		background: transparent;
+		outline: none;
+
+		&::placeholder {
+			color: var(--lumo-glyph-low);
+		}
+
+		// Without the browser's own clear button: a name is short to delete.
+		&::-webkit-search-cancel-button {
+			display: none;
+		}
+	}
+
+	// What scrolls. Each list in it keeps the height of its languages: squeezed into the room there is, a list
+	// would spill over the one after it, and nothing would scroll.
+	&__lists > * {
+		flex-shrink: 0;
+	}
+
+	&__grid {
+		columns: 6 176px;
+		column-gap: var(--lumo-space-8);
+
+		> li {
+			break-inside: avoid;
+		}
+	}
+
+	&__row {
+		@include corners(item);
+
+		color: var(--lumo-glyph);
+
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
+
+		// What Enter in the search field picks.
+		&[data-default] {
+			background: var(--lumo-control-fill);
+		}
+
+		&[data-selected] {
+			background: color-mix(in srgb, var(--lumo-glyph-brand-text) 8%, transparent);
+			color: var(--lumo-glyph-brand-text);
+		}
+	}
+
+	&__option {
+		padding: var(--lumo-space-8);
+		@include corners(item);
+
+		color: inherit;
+		text-align: start;
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
+	}
+
+	// Doubled so the colour wins over the button's own.
+	&__remove#{&}__remove {
+		color: var(--lumo-glyph-mid);
+
+		&:hover {
+			color: var(--lumo-glyph);
+		}
+	}
+
+	// Lined up with the start of the options, where their marks are.
+	&__heading {
+		padding-inline-start: var(--lumo-space-8);
+	}
+
+	&__name {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	// Holds the option's icon, when it has one, so every name starts at the same place.
+	&__mark {
+		inline-size: 1rem;
+		color: var(--lumo-glyph-mid);
+	}
+
+	&__row[data-selected] &__mark {
+		color: inherit;
+	}
+
+	&__quick {
+		display: none;
+
+		@media (width <= 680px) {
+			display: flex;
+		}
+	}
+
+	&__chip-mark {
+		color: var(--lumo-glyph-mid);
+	}
+
+	&__chip {
+		color: var(--lumo-glyph);
+
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
+
+		&[data-default] {
+			background: var(--lumo-control-fill);
+		}
+
+		&[aria-pressed='true'] {
+			border-color: var(--lumo-glyph-brand-text);
+			color: var(--lumo-glyph-brand-text);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: 1px;
+		}
+	}
+}

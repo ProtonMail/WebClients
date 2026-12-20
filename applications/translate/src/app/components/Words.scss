@@ -1,0 +1,27 @@
+.translate-word {
+	border-radius: var(--lumo-radius-4, 4px);
+	cursor: pointer;
+	transition:
+		background-color var(--lumo-duration-100) var(--lumo-easing-standard),
+		box-shadow var(--lumo-duration-100) var(--lumo-easing-standard);
+
+	@media (hover: hover) {
+		&:hover {
+			// The shadow widens the plate without moving the text around it.
+			background: var(--lumo-control-fill-mid);
+			box-shadow: 0 0 0 2px var(--lumo-control-fill-mid);
+		}
+	}
+
+	&--new {
+		@media (prefers-reduced-motion: no-preference) {
+			animation: translate-word-in 240ms var(--lumo-easing-standard) both;
+		}
+	}
+}
+
+@keyframes translate-word-in {
+	from {
+		opacity: 0;
+	}
+}

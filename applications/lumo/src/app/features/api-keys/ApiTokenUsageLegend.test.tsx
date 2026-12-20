@@ -1,8 +1,9 @@
 import { render } from '@testing-library/react';
 
 import { fillColorVariable } from '@proton/charts/palette';
+import { USAGE_TOKEN_SERIES, groupTokenSeriesBySource } from '@proton/lumo-usage/tokenSeries';
 
-import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES, groupTokenSeriesBySource } from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend } from './ApiTokenUsageLegend';
 
 const describeSeries = (source: 'all' | 'api' | 'chat') =>
     USAGE_TOKEN_SERIES[source].map(({ key, fill, light, hatched, getLabel }) => [
@@ -53,7 +54,7 @@ const swatchColors = (container: HTMLElement) =>
         swatch.style.getPropertyValue('--swatch')
     );
 
-const lighter = (color: string) => `color-mix(in srgb, ${color} 45%, var(--lumo-panel))`;
+const lighter = (color: string) => `color-mix(in srgb, ${color} 45%, var(--lumo-panel, var(--background-norm)))`;
 
 describe('ApiTokenUsageLegend', () => {
     it('names each source before its series, and hatches the cached input swatch', () => {

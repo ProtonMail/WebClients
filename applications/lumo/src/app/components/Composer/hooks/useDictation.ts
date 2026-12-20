@@ -2,9 +2,9 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { DEFAULT_LUMO_PUB_KEY } from '@proton/lumo-api-client/core/encryption';
 import { RequestEncryptionParams } from '@proton/lumo-api-client/core/encryptionParams';
+import { downsampleTo16kHzPCM16, int16ArrayToBase64 } from '@proton/lumo-api-client/core/realtime-audio';
 
 import { ENABLE_U2L_ENCRYPTION } from '../../../llm/config';
-import { downsampleTo16kHzPCM16, int16ArrayToBase64 } from '../../../util/pcmAudio';
 
 // Same-origin as the rest of the app's /api/* calls — see utilities/local-sso/local.cfg
 // for how this gets routed to $LUMO_SCHEDULER (or prod) in local dev.

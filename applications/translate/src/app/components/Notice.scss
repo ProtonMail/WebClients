@@ -1,0 +1,25 @@
+@use '../corners' as *;
+
+// A card rather than red text: a limit a plan lifts reads as an offer, and a problem as something that can be dealt
+// with.
+.translate-notice {
+	@include corners(tab);
+
+	max-inline-size: 36rem;
+	padding: var(--lumo-space-16);
+	border: 1px solid var(--translate-line);
+	background: var(--translate-surface-raised);
+
+	&--upsell {
+		border-color: color-mix(in srgb, var(--translate-accent) 24%, transparent);
+		background: color-mix(in srgb, var(--translate-accent) 6%, var(--translate-surface));
+	}
+
+	&--upsell &__icon {
+		color: var(--translate-accent);
+	}
+
+	&--problem &__icon {
+		color: var(--lumo-signal-danger);
+	}
+}

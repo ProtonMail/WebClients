@@ -1,6 +1,6 @@
 import { PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { getIsLumoApp, getIsMeetApp, getIsPassApp } from '@proton/shared/lib/authentication/apps';
+import { getIsLumoProductApp, getIsMeetApp, getIsPassApp } from '@proton/shared/lib/authentication/apps';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -103,7 +103,7 @@ export const getSignupConfiguration = ({
         });
     }
 
-    if (getIsLumoApp(toApp)) {
+    if (getIsLumoProductApp(toApp)) {
         return getLumoConfiguration({
             defaultPlan: signupParameters.defaultPlan,
             plansMap: model.plansMap,

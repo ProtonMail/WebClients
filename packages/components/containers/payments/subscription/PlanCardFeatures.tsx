@@ -318,10 +318,12 @@ const PlanCardFeatures = ({ planName, features, audience, app }: Props) => {
     };
 
     // Reorder: if the current app is in the list, move it to the front
-    const currentAppIndex = defaultProductOrder.indexOf(app as ProductApp);
+    // Translate is sold through Lumo plans, so its settings put Lumo's features first
+    const currentApp = app === APPS.PROTONTRANSLATE ? APPS.PROTONLUMO : app;
+    const currentAppIndex = defaultProductOrder.indexOf(currentApp as ProductApp);
     const productOrder =
         currentAppIndex > 0
-            ? [app as ProductApp, ...defaultProductOrder.filter((p) => p !== app)]
+            ? [currentApp as ProductApp, ...defaultProductOrder.filter((p) => p !== currentApp)]
             : defaultProductOrder;
 
     return (

@@ -1,0 +1,149 @@
+.translate-book-frame {
+	min-block-size: var(--book-room, auto);
+	scroll-margin-block-end: var(--lumo-space-16);
+}
+
+.translate-book {
+	position: relative;
+	flex: none;
+
+	// The whole page fits in the room there is for it. Where that isn't said, it fits between the header and the
+	// footer of the window, with the controls below it.
+	inline-size: min(100%, max(288px, var(--book-room, calc(100dvh - 224px)) * var(--book-ratio)));
+	perspective: 2240px;
+	perspective-origin: 50% 40%;
+	touch-action: pan-y pinch-zoom;
+
+	&__page,
+	&__shade,
+	&__sheet {
+		position: absolute;
+		inset: 0;
+	}
+
+	// Nothing around the page: it meets the edges of its side, so its corners are square, and its shadow is short
+	// enough not to fall on the page beside it.
+	&--bare &__page {
+		border-radius: 0;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+	}
+
+	&__page {
+		overflow: hidden;
+		background: white;
+		border-radius: var(--lumo-radius-4);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.08),
+			0 12px 32px rgb(0 0 0 / 0.1);
+	}
+
+	&__progress {
+		inline-size: 192px;
+		block-size: 16px;
+	}
+
+	&__shade {
+		background: linear-gradient(90deg, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.04) 35%, transparent 60%);
+		pointer-events: none;
+		animation: translate-book-shade var(--book-turn) ease-in-out both;
+	}
+
+	&__sheet {
+		pointer-events: none;
+		transform-style: preserve-3d;
+		transform-origin: 0 50%;
+		animation: translate-book-turn var(--book-turn) var(--book-delay) cubic-bezier(0.45, 0.05, 0.35, 1) both;
+	}
+
+	&__strip {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		inline-size: 12.5%;
+		transform-style: preserve-3d;
+		transform-origin: 0 50%;
+		animation: translate-book-bend var(--book-turn) var(--book-delay) linear both;
+
+		// Each hangs on the edge of the one before.
+		.translate-book__strip {
+			inset-inline-start: 100%;
+			inline-size: 100%;
+		}
+	}
+
+	&__face {
+		position: absolute;
+		inset: 0;
+
+		// A hair wider, so that no gaps show between the strips
+		inline-size: calc(100% + 0.75px);
+		block-size: 100%;
+		background: white;
+		backface-visibility: hidden;
+		animation: translate-book-fade var(--book-turn) var(--book-delay) linear both;
+	}
+
+	&__face--back {
+		// One gradient across all strips. Seen from behind, each is mirrored.
+		background: linear-gradient(270deg, rgb(226 226 233), rgb(250 250 252) 45%, rgb(240 240 245)) no-repeat;
+		background-size: 800% 100%;
+		background-position: calc((7 - var(--strip)) * 100% / 7) 0;
+		transform: rotateY(180deg);
+	}
+
+	&__sheet--back,
+	&__sheet--back &__strip,
+	&__sheet--back &__face {
+		animation-direction: reverse;
+	}
+}
+
+@keyframes translate-book-turn {
+	from {
+		transform: rotateY(0deg);
+	}
+
+	to {
+		transform: rotateY(-178deg);
+	}
+}
+
+// The free edge is lifted first and arrives last.
+@keyframes translate-book-bend {
+	0%,
+	100% {
+		transform: rotateY(0deg);
+	}
+
+	28% {
+		transform: rotateY(-7deg);
+	}
+
+	72% {
+		transform: rotateY(5deg);
+	}
+}
+
+// Past the spine there is nothing for the sheet to lie on.
+@keyframes translate-book-fade {
+	0%,
+	62% {
+		opacity: 1;
+	}
+
+	92%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes translate-book-shade {
+	0%,
+	100% {
+		opacity: 0;
+	}
+
+	35% {
+		opacity: 1;
+	}
+}

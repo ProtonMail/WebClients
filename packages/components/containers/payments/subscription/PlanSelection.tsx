@@ -249,7 +249,7 @@ export function useAccessiblePlans({
     const isPassSettingsApp = app === APPS.PROTONPASS || app === APPS.PROTONAUTHENTICATOR;
     const isDriveSettingsApp = app === APPS.PROTONDRIVE || app === APPS.PROTONDOCS;
     const isWalletSettingsApp = app === APPS.PROTONWALLET;
-    const isLumoSettingsApp = app === APPS.PROTONLUMO;
+    const isLumoSettingsApp = app === APPS.PROTONLUMO || app === APPS.PROTONTRANSLATE;
     const isMeetSettingsApp = app === APPS.PROTONMEET;
     const isGenericSettingsApp = app === APPS.PROTONACCOUNT;
     const isPassSimpleLoginLifetimeEnabled = useFlag('PassSimpleLoginLifetimeOffer');
@@ -574,7 +574,7 @@ const PlanSelection = (props: Props) => {
     });
 
     const isMeetSettingsApp = app === APPS.PROTONMEET;
-    const isLumoSettingsApp = app === APPS.PROTONLUMO;
+    const isLumoSettingsApp = app === APPS.PROTONLUMO || app === APPS.PROTONTRANSLATE;
 
     const isTabShown = (tabAudience: Audience, tabPlans: Plan[]) =>
         tabPlans.length > 0 && availableCurrenciesByAudience[tabAudience].length > 0;

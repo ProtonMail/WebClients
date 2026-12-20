@@ -192,6 +192,9 @@ catalogs:
     '@axe-core/playwright':
       specifier: ^4.14.0
       version: 4.14.0
+    '@cantoo/pdf-lib':
+      specifier: ^2.11.1
+      version: 2.11.1
     '@dnd-kit/abstract':
       specifier: ^0.5.3
       version: 0.5.3
@@ -246,6 +249,9 @@ catalogs:
     '@electron/fuses':
       specifier: ^2.1.3
       version: 2.1.3
+    '@embedpdf/pdfium':
+      specifier: ^2.15.1
+      version: 2.15.1
     '@emoji-mart/data':
       specifier: ^1.0.3
       version: 1.2.1
@@ -495,6 +501,9 @@ catalogs:
     diff-dom:
       specifier: ^5.2.1
       version: 5.2.1
+    docx-preview:
+      specifier: ^0.4.1
+      version: 0.4.1
     dompurify:
       specifier: ^3.5.1
       version: 3.5.1
@@ -546,6 +555,12 @@ catalogs:
     happy-dom:
       specifier: ^21.0.4
       version: 21.0.4
+    harfbuzzjs:
+      specifier: ^1.6.4
+      version: 1.6.4
+    heic-to:
+      specifier: ^1.6.7
+      version: 1.6.7
     history:
       specifier: ^4.10.1
       version: 4.10.1
@@ -555,6 +570,9 @@ catalogs:
     html2canvas:
       specifier: 1.4.1
       version: 1.4.1
+    hyphenopoly:
+      specifier: ^6.1.0
+      version: 6.1.0
     ibantools:
       specifier: 4.5.4
       version: 4.5.4
@@ -594,6 +612,9 @@ catalogs:
     loud-rejection:
       specifier: ^2.2.0
       version: 2.2.0
+    lucide-react:
+      specifier: ^1.84.0
+      version: 1.84.0
     markdown-it:
       specifier: ^14.3.3
       version: 14.3.3
@@ -612,6 +633,9 @@ catalogs:
     node-loader:
       specifier: ^2.1.0
       version: 2.1.0
+    onnxruntime-web:
+      specifier: ^1.27.0
+      version: 1.27.0
     oxfmt:
       specifier: 0.83.0
       version: 0.83.0
@@ -633,6 +657,9 @@ catalogs:
     postcss:
       specifier: ^8.5.34
       version: 8.5.34
+    pptx-svg:
+      specifier: ^0.6.10
+      version: 0.6.10
     react:
       specifier: ^18.3.1
       version: 18.3.1
@@ -3232,9 +3259,15 @@ importers:
       '@proton/lumo-api-client':
         specifier: workspace:^
         version: link:../../packages/lumo-api-client
+      '@proton/lumo-plans':
+        specifier: workspace:^
+        version: link:../../packages/lumo-plans
       '@proton/lumo-ui':
         specifier: workspace:^
         version: link:../../packages/lumo-ui
+      '@proton/lumo-usage':
+        specifier: workspace:^
+        version: link:../../packages/lumo-usage
       '@proton/metrics':
         specifier: workspace:^
         version: link:../../packages/metrics
@@ -3380,7 +3413,7 @@ importers:
         specifier: 'catalog:'
         version: 2.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
-        specifier: ^1.84.0
+        specifier: 'catalog:'
         version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
       mdast-util-gfm:
         specifier: ^3.1.0
@@ -4888,7 +4921,7 @@ importers:
         specifier: workspace:^
         version: link:../../packages/utils
       docx-preview:
-        specifier: ^0.4.1
+        specifier: 'catalog:'
         version: 0.4.1
     devDependencies:
       '@proton/oxlint-config':
@@ -5057,6 +5090,202 @@ importers:
       wait-on:
         specifier: 'catalog:'
         version: 9.5.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
+
+  applications/translate:
+    dependencies:
+      '@cantoo/pdf-lib':
+        specifier: 'catalog:'
+        version: 2.11.1(html-entities@2.5.2)
+      '@embedpdf/pdfium':
+        specifier: 'catalog:'
+        version: 2.15.1
+      '@proton/account':
+        specifier: workspace:^
+        version: link:../../packages/account
+      '@proton/app-context':
+        specifier: workspace:^
+        version: link:../../packages/app-context
+      '@proton/atoms':
+        specifier: workspace:^
+        version: link:../../packages/atoms
+      '@proton/colors':
+        specifier: workspace:^
+        version: link:../../packages/colors
+      '@proton/components':
+        specifier: workspace:^
+        version: link:../../packages/components
+      '@proton/drive':
+        specifier: workspace:^
+        version: link:../../packages/drive
+      '@proton/hooks':
+        specifier: workspace:^
+        version: link:../../packages/hooks
+      '@proton/icons':
+        specifier: workspace:^
+        version: link:../../packages/icons
+      '@proton/lumo-api-client':
+        specifier: workspace:^
+        version: link:../../packages/lumo-api-client
+      '@proton/lumo-plans':
+        specifier: workspace:^
+        version: link:../../packages/lumo-plans
+      '@proton/lumo-ui':
+        specifier: workspace:^
+        version: link:../../packages/lumo-ui
+      '@proton/pack':
+        specifier: workspace:^
+        version: link:../../packages/pack
+      '@proton/payments':
+        specifier: workspace:^
+        version: link:../../packages/payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../../packages/payments-hooks
+      '@proton/payments-ui':
+        specifier: workspace:^
+        version: link:../../packages/payments-ui
+      '@proton/polyfill':
+        specifier: workspace:^
+        version: link:../../packages/polyfill
+      '@proton/redux-shared-store':
+        specifier: workspace:^
+        version: link:../../packages/redux-shared-store
+      '@proton/redux-shared-store-types':
+        specifier: workspace:^
+        version: link:../../packages/redux-shared-store-types
+      '@proton/shared':
+        specifier: workspace:^
+        version: link:../../packages/shared
+      '@proton/styles':
+        specifier: workspace:^
+        version: link:../../packages/styles
+      '@proton/theme':
+        specifier: workspace:^
+        version: link:../../packages/theme
+      '@proton/unleash':
+        specifier: workspace:^
+        version: link:../../packages/unleash
+      '@proton/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
+      '@protontech/crypto':
+        specifier: 'catalog:'
+        version: 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
+      '@reduxjs/toolkit':
+        specifier: 'catalog:'
+        version: 2.15.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      docx-preview:
+        specifier: 'catalog:'
+        version: 0.4.1
+      fflate:
+        specifier: 'catalog:'
+        version: 0.8.3
+      harfbuzzjs:
+        specifier: 'catalog:'
+        version: 1.6.4
+      heic-to:
+        specifier: 'catalog:'
+        version: 1.6.7
+      hyphenopoly:
+        specifier: 'catalog:'
+        version: 6.1.0
+      onnxruntime-web:
+        specifier: 'catalog:'
+        version: 1.27.0
+      pptx-svg:
+        specifier: 'catalog:'
+        version: 0.6.10
+      react:
+        specifier: catalog:react19
+        version: 19.3.1
+      react-dom:
+        specifier: catalog:react19
+        version: 19.3.1(react@19.3.1)
+      react-router-dom:
+        specifier: 'catalog:'
+        version: 5.3.4(react@19.3.1)
+      ttag:
+        specifier: 'catalog:'
+        version: 1.8.12
+    devDependencies:
+      '@proton/i18n':
+        specifier: workspace:^
+        version: link:../../packages/i18n
+      '@proton/oxlint-config':
+        specifier: workspace:^
+        version: link:../../packages/oxlint-config
+      '@proton/types':
+        specifier: workspace:^
+        version: link:../../packages/types
+      '@proton/vitest-config':
+        specifier: workspace:^
+        version: link:../../packages/vitest-config
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: catalog:react19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: catalog:react19
+        version: 19.3.0(@types/react@19.3.3)
+      '@types/react-router-dom':
+        specifier: 'catalog:'
+        version: 5.3.3(@types/react@19.3.3)
+      '@types/webpack-env':
+        specifier: 'catalog:'
+        version: 1.18.8
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@unleash/proxy-client-react':
+        specifier: 'catalog:'
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      '@xmldom/xmldom':
+        specifier: 'catalog:'
+        version: 0.9.12
+      cross-env:
+        specifier: 'catalog:'
+        version: 10.1.0
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      path-browserify:
+        specifier: 'catalog:'
+        version: 1.0.1
+      react-redux:
+        specifier: 'catalog:'
+        version: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
+      react-router:
+        specifier: 'catalog:'
+        version: 5.3.4(react@19.3.1)
+      sass:
+        specifier: 'catalog:'
+        version: 1.97.1
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      webpack:
+        specifier: 'catalog:'
+        version: 5.113.0(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(webpack-cli@7.3.1)
 
   applications/verify:
     dependencies:
@@ -8099,7 +8328,7 @@ importers:
         specifier: 'catalog:'
         version: 4.46.0
       heic-to:
-        specifier: ^1.6.7
+        specifier: 'catalog:'
         version: 1.6.7
       idb:
         specifier: 'catalog:'
@@ -8904,6 +9133,103 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
+  packages/lumo-plans:
+    dependencies:
+      '@proton/account':
+        specifier: workspace:^
+        version: link:../account
+      '@proton/app-context':
+        specifier: workspace:^
+        version: link:../app-context
+      '@proton/atoms':
+        specifier: workspace:^
+        version: link:../atoms
+      '@proton/components':
+        specifier: workspace:^
+        version: link:../components
+      '@proton/payments':
+        specifier: workspace:^
+        version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
+      '@proton/redux-shared-store':
+        specifier: workspace:^
+        version: link:../redux-shared-store
+      '@proton/shared':
+        specifier: workspace:^
+        version: link:../shared
+      '@proton/styles':
+        specifier: workspace:^
+        version: link:../styles
+      '@proton/unleash':
+        specifier: workspace:^
+        version: link:../unleash
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.84.0(@types/react@18.3.32)(react@18.3.1)
+      ttag:
+        specifier: 'catalog:'
+        version: 1.8.12
+    devDependencies:
+      '@proton/oxlint-config':
+        specifier: workspace:^
+        version: link:../oxlint-config
+      '@proton/types':
+        specifier: workspace:^
+        version: link:../types
+      '@proton/vitest-config':
+        specifier: workspace:^
+        version: link:../vitest-config
+      '@testing-library/dom':
+        specifier: 'catalog:'
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 18.3.32
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 18.3.7(@types/react@18.3.32)
+      '@types/webpack-env':
+        specifier: 'catalog:'
+        version: 1.18.8
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vitest@5.1.2)
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
   packages/lumo-ui:
     dependencies:
       '@proton/atoms':
@@ -9064,6 +9390,76 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
+
+  packages/lumo-usage:
+    dependencies:
+      '@proton/app-context':
+        specifier: workspace:^
+        version: link:../app-context
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../charts
+      '@proton/shared':
+        specifier: workspace:^
+        version: link:../shared
+      ttag:
+        specifier: 'catalog:'
+        version: 1.8.12
+    devDependencies:
+      '@proton/oxlint-config':
+        specifier: workspace:^
+        version: link:../oxlint-config
+      '@proton/types':
+        specifier: workspace:^
+        version: link:../types
+      '@proton/vitest-config':
+        specifier: workspace:^
+        version: link:../vitest-config
+      '@testing-library/dom':
+        specifier: 'catalog:'
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@types/react':
+        specifier: 'catalog:'
+        version: 18.3.32
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 18.3.7(@types/react@18.3.32)
+      '@types/webpack-env':
+        specifier: 'catalog:'
+        version: 1.18.8
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vitest@5.1.2)
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/mail:
     dependencies:
@@ -11857,6 +12253,12 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
+      '@proton/lumo-plans':
+        specifier: workspace:^
+        version: link:../lumo-plans
+      '@proton/lumo-usage':
+        specifier: workspace:^
+        version: link:../lumo-usage
       '@proton/mail':
         specifier: workspace:^
         version: link:../mail
@@ -14716,6 +15118,11 @@ packages:
   '@bugsnag/safe-json-stringify@6.0.0':
     resolution: {integrity: sha512-htzFO1Zc57S8kgdRK9mLcPVTW1BY2ijfH7Dk2CeZmspTWKdKqSo1iwmqrq2WtRjFlo8aRZYgLX0wFrDXF/9DLA==}
 
+  '@cantoo/pdf-lib@2.11.1':
+    resolution: {integrity: sha512-lYuRJFfXgoP8WVE8HYSeoLfDcnSXmjMLmdZS7YvmYHngbcZfiqDOruHrZBqjYizkrNa4ad1yW4WCrPYyb26T3Q==}
+    peerDependencies:
+      html-entities: '>=2.3.2'
+
   '@capsizecss/unpack@4.0.1':
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
@@ -15077,6 +15484,9 @@ packages:
     resolution: {integrity: sha512-hyRE175pWNxU3R0k7B7Zwm4KpSgK/Ql+7yqUPRfnYc9K06uVPJDLvXH6oXpl/RAKbLu0Y114xuH6BdjDhF/pKA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
+
+  '@embedpdf/pdfium@2.15.1':
+    resolution: {integrity: sha512-qDH4gEkGSQT0iM+07Hpm3LyvoB7PEFbW3Qyk6+LPkEYLJYfHagkHM1OzYlDq2EDOhJRguykTkzdMOT3/w27x5Q==}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -22917,6 +23327,10 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
+  culori@4.0.2:
+    resolution: {integrity: sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
   currently-unhandled@0.4.1:
     resolution: {integrity: sha512-/fITjgjGU50vjQ4FH6eUoYu+iUoUKIXws2hL15JJpIR+BbTxaXQsMuuyjtNh2WqsSBS5nsaZHFsFecyw5CCAng==}
     engines: {node: '>=0.10.0'}
@@ -24564,6 +24978,9 @@ packages:
     resolution: {integrity: sha512-VIZB+ibDhx7ObhAe7OVtoEbuP4h/MuOTHJ+J8h/eBXotJYl0fBgR72xDFCKgIh22OJZIOVNxBMWuhAr10r8HdA==}
     engines: {node: '>=6'}
 
+  harfbuzzjs@1.6.4:
+    resolution: {integrity: sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ==}
+
   has-ansi@2.0.0:
     resolution: {integrity: sha512-C8vBJ8DwUCx19vhm7urhTuUsr4/IyP6l4VzNQDv+ryHQObW3TTTp9yB68WpYgRe2bbaGuZ/se74IqFeVnMnLZg==}
     engines: {node: '>=0.10.0'}
@@ -24869,6 +25286,10 @@ packages:
   hyperdyperid@1.2.0:
     resolution: {integrity: sha512-Y93lCzHYgGWdrJ66yIktxiaGULYc6oGiABxhcO5AufBeOyoIdZF7bIfLaOrbM0iGIOXQQgxxRrFEnb+Y6w1n4A==}
     engines: {node: '>=10.18'}
+
+  hyphenopoly@6.1.0:
+    resolution: {integrity: sha512-exXJMFxLaNAHxl5gQ9JSKNak3M4asJpPonHgctniD7d4Ql6Ba1QQaw7tDBzaoJ8Qmpr4QL5Afo98zESBtvQ0qA==}
+    engines: {node: '>=22'}
 
   i18next@27.1.5:
     resolution: {integrity: sha512-KLrH2SWYWiI8Rx+ZbJ4+fdl5Ny2i8V9bJ6TkJ5YFrSyHgeUIGxoueQTZaafcHZcr1ENFqBicpu7ofr3SCSYDgA==}
@@ -27532,6 +27953,10 @@ packages:
   powershell-utils@0.2.0:
     resolution: {integrity: sha512-ZlsFlG7MtSFCoc5xreOvBAozCJ6Pf06opgJjh9ONEv418xpZSAzNjstD36C6+JwOnfSqOW/9uDkqKjezTdxZhw==}
     engines: {node: '>=20'}
+
+  pptx-svg@0.6.10:
+    resolution: {integrity: sha512-QE8CHaF574FhZ8iNlkGaojn/x0eaqx71OMkUcI914tSIN24pNjWBs3OTqh6GrF2vhYFDnIljDuhh7qjEqgkgZg==}
+    engines: {node: '>=22'}
 
   pptxgenjs@4.0.1:
     resolution: {integrity: sha512-TeJISr8wouAuXw4C1F/mC33xbZs/FuEG6nH9FG1Zj+nuPcGMP5YRHl6X+j3HSUnS1f3at6k75ZZXPMZlA5Lj9A==}
@@ -32176,6 +32601,14 @@ snapshots:
 
   '@bugsnag/safe-json-stringify@6.0.0': {}
 
+  '@cantoo/pdf-lib@2.11.1(html-entities@2.5.2)':
+    dependencies:
+      culori: 4.0.2
+      fflate: 0.8.3
+      html-entities: 2.5.2
+      node-html-better-parser: 1.5.9
+      tslib: 2.8.1
+
   '@capsizecss/unpack@4.0.1':
     dependencies:
       fontkitten: 1.0.3
@@ -32838,6 +33271,8 @@ snapshots:
       postject: 1.0.0-alpha.6
     transitivePeerDependencies:
       - supports-color
+
+  '@embedpdf/pdfium@2.15.1': {}
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:
@@ -41670,6 +42105,8 @@ snapshots:
 
   csstype@3.2.3: {}
 
+  culori@4.0.2: {}
+
   currently-unhandled@0.4.1:
     dependencies:
       array-find-index: 1.0.2
@@ -43626,6 +44063,8 @@ snapshots:
 
   hard-rejection@2.1.0: {}
 
+  harfbuzzjs@1.6.4: {}
+
   has-ansi@2.0.0:
     dependencies:
       ansi-regex: 2.1.1
@@ -44093,6 +44532,8 @@ snapshots:
   husky@9.1.7: {}
 
   hyperdyperid@1.2.0: {}
+
+  hyphenopoly@6.1.0: {}
 
   i18next@27.1.5(@typescript/typescript6@6.0.2):
     optionalDependencies:
@@ -45252,6 +45693,12 @@ snapshots:
   lru-queue@0.1.0:
     dependencies:
       es5-ext: 0.10.64
+
+  lucide-react@1.84.0(@types/react@18.3.32)(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+    optionalDependencies:
+      '@types/react': 18.3.32
 
   lucide-react@1.84.0(@types/react@18.3.32)(react@19.3.1):
     dependencies:
@@ -47313,6 +47760,8 @@ snapshots:
   powershell-utils@0.1.0: {}
 
   powershell-utils@0.2.0: {}
+
+  pptx-svg@0.6.10: {}
 
   pptxgenjs@4.0.1:
     dependencies:

@@ -2,9 +2,10 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { getSwatchClassName, getSwatchStyle } from '@proton/lumo-usage/tokenSeries';
+import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
+
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
-import { getSwatchClassName, getSwatchStyle } from './ApiTokenUsageLegend';
-import { formatTokenCount } from './apiKeysHelpers';
 
 export const ApiUsageMetricCard = ({
     icon,

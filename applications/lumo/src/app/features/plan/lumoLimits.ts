@@ -1,10 +1,10 @@
+import type { LumoTier } from '@proton/lumo-plans/lumoTier';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { getEntitlementQuantityForMember } from '@proton/payments/core/entitlements/helpers';
 import type { Entitlements } from '@proton/payments/core/entitlements/interface';
 
 import { SCHEDULE_TIER_LIMITS, getScheduleLimit } from '../schedules/scheduleEntitlements';
 import { SKILL_TIER_LIMITS, getSkillTier } from '../skills/skillEntitlements';
-import type { LumoTier } from './lumoTier';
 
 /**
  * Chargebee has no "unlimited" value: plans that have no limit are given the largest 32-bit integer
