@@ -24,6 +24,7 @@ const TRANSPILE_NODE_MODULES = [
     '@scure/base',
     'pdfjs-dist',
     'chart.js',
+    'client-zip',
 ];
 const TRANSPILE_EXCLUDE_FILES = ['mailparser.js'];
 
