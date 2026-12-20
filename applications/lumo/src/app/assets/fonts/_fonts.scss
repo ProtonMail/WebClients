@@ -1,0 +1,64 @@
+@font-face {
+	font-family: 'ABC Arizona';
+	src: url('./assets/fonts/ABCArizonaSansVariable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'ABC Arizona Flare';
+	src: url('./assets/fonts/ABCArizonaFlareVariable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'ABC Arizona';
+	src: url('./assets/fonts/ABCArizonaFlareVariable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Syne;
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src:
+		url(~@proton/styles/assets/fonts/Syne-Medium.woff2) format('woff2'),
+		url(~@proton/styles/assets/fonts/Syne-Medium.woff) format('woff'),
+		url(~@proton/styles/assets/fonts/Syne-Medium.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: OpenRunde;
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src:
+		url(~@proton/styles/assets/fonts/OpenRunde-Regular.woff) format('woff'),
+		url(~@proton/styles/assets/fonts/OpenRunde-Regular.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: OpenRunde;
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src:
+		url(~@proton/styles/assets/fonts/OpenRunde-Medium.woff) format('woff'),
+		url(~@proton/styles/assets/fonts/OpenRunde-Medium.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: OpenRunde;
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src:
+		url(~@proton/styles/assets/fonts/OpenRunde-Semibold.woff) format('woff'),
+		url(~@proton/styles/assets/fonts/OpenRunde-Semibold.woff2) format('woff2');
+}
