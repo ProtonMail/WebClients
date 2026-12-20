@@ -92,6 +92,7 @@ import {
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import { getIsLumoProductApp } from '@proton/shared/lib/authentication/apps';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, DRIVE_SHORT_APP_NAME, FREE_VPN_CONNECTIONS, MAIL_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
@@ -689,7 +690,7 @@ const SubscriptionPanel = ({
                     if (hasLumoBusiness(subscription)) {
                         return getLumoBusiness();
                     }
-                    if (user.isFree && app === APPS.PROTONLUMO) {
+                    if (user.isFree && getIsLumoProductApp(app)) {
                         return getLumoFree();
                     }
                     if (hasMeetBusiness(subscription)) {

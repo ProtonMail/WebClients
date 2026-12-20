@@ -4,9 +4,9 @@ import { clsx } from 'clsx';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useLumoPlan } from '../../hooks/useLumoPlan';

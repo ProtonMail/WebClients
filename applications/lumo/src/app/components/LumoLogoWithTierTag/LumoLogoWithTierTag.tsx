@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 
 import { clsx } from 'clsx';
 
+import type { LumoTier } from '@proton/lumo-plans/lumoTier';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoLogov6Dark from '@proton/styles/assets/img/lumo/lumo-logo-v6-dark.svg';
 import lumoLogov6 from '@proton/styles/assets/img/lumo/lumo-logo-v6.svg';
 
-import type { LumoTier } from '../../features/plan/lumoTier';
 import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { ThemeTypes, useLumoTheme } from '../../providers/LumoThemeProvider';
 

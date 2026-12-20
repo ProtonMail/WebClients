@@ -5,6 +5,10 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { PlansLoadError } from '@proton/lumo-plans/components/PlansLoadError';
+import { getTierPurchaseAction } from '@proton/lumo-plans/components/utils';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
+import { useLumoPlanPurchase } from '@proton/lumo-plans/useLumoPlanPurchase';
 import { getLumoTierFeatures } from '@proton/payments-hooks/features/lumo';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { LUMO_MONTHLY_API_CREDIT } from '@proton/payments/core/plan/lumo-limits';
@@ -13,10 +17,6 @@ import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/const
 import type { IconName } from '../../../components/LumoIcon/LumoIcon';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';
 import { useLumoUpsellModal } from '../../../upsells/providers/LumoUpsellModalProvider';
-import { useLumoPlanOptions } from '../useLumoPlanOptions';
-import { useLumoPlanPurchase } from '../useLumoPlanPurchase';
-import { PlansLoadError } from './PlansLoadError';
-import { getTierPurchaseAction } from './utils';
 
 interface Props {
     /** Access message for users without an available upgrade. */

@@ -1,0 +1,48 @@
+.translate-document {
+	// Two halves, whatever is in them: a long file name must not push the line between them aside.
+	&__pane {
+		flex: 1 1 0;
+		min-inline-size: 0;
+	}
+
+	&__pane--translation {
+		border-inline-start: 1px solid var(--lumo-border);
+	}
+
+	// As wide inside as what scrolls above it, scrollbar or not: the line between the sides stays in one piece.
+	&__bottom {
+		overflow: hidden;
+		scrollbar-gutter: stable;
+	}
+
+	// As high as the row of tools under an image.
+	&__tools {
+		box-sizing: content-box;
+		min-block-size: 36px;
+	}
+
+	&__scroll {
+		scrollbar-gutter: stable;
+	}
+
+	// Where both sides show, a page of a book is as high as what scrolls here, and no higher: the whole page shows
+	// without scrolling, with nothing around it.
+	@media (width > 680px) {
+		&__scroll {
+			container-type: size;
+
+			--book-room: 100cqb;
+		}
+	}
+
+	@media (width <= 680px) {
+		// With both of its classes, so the rule wins over the display a flex utility sets on the row of tools.
+		&__pane#{&}__pane--original {
+			display: none;
+		}
+
+		&__pane--translation {
+			border-inline-start: none;
+		}
+	}
+}

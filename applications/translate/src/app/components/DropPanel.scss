@@ -1,0 +1,20 @@
+.translate-drop {
+	&__panel {
+		border: 1px solid var(--lumo-border);
+		background: var(--lumo-panel-elevated);
+		box-shadow: var(--lumo-elevation-1);
+	}
+
+	&__icon {
+		color: var(--lumo-glyph-brand-text);
+	}
+
+	&__description {
+		text-wrap: pretty;
+	}
+}
+
+// Not one of the sides: no line between it and the side before it.
+.translate-workspace__content--split > .translate-drop {
+	border: none;
+}

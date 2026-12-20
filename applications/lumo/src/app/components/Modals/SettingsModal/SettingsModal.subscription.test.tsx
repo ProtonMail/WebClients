@@ -30,6 +30,7 @@ import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/c
 import { formatUser } from '@proton/shared/lib/user/helpers';
 
 import { LumoPlanProvider } from '../../../providers/LumoPlanProvider';
+import { LumoPlansBridge } from '../../../providers/LumoPlansBridge';
 import type * as LumoTheme from '../../../providers/LumoThemeProvider';
 import type * as UserAgent from '../../../util/userAgent';
 import { getNativeAppInfo, isNativeMobileApp } from '../../../util/userAgent';
@@ -165,7 +166,9 @@ const settings = () => (
         <MemoryRouter>
             <ModalPositionsProvider>
                 <LumoPlanProvider>
-                    <SettingsModal open />
+                    <LumoPlansBridge>
+                        <SettingsModal open />
+                    </LumoPlansBridge>
                 </LumoPlanProvider>
             </ModalPositionsProvider>
         </MemoryRouter>

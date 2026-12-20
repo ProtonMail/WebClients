@@ -1,0 +1,169 @@
+@use '~@proton/styles/scss/proton-lumo' as *;
+@use '~@proton/lumo-ui/styles/lumo-design-system.scss';
+@use '~@proton/styles/scss/lib/config';
+@use '~@proton/styles/scss/lib/include-media' as im;
+@use './corners' as *;
+
+im.$media-expressions: config.$media-expressions;
+
+html,
+body,
+.app-root {
+	block-size: 100%;
+}
+
+// The colours of the Translate design. Light: the design's own. Dark: for each role, whichever of the design's dark
+// colour and Lumo's has the stronger contrast, which gives Lumo's darker frame and surface with its text, and the
+// design's raised surface, quieter texts and violet. The lines are the exception: Lumo's fainter ones, as quiet on the
+// surface as the light theme's are. The app follows the system setting.
+:root {
+	// Proton's styles set text in InterVariable, one file with every weight; Lumo's set it in the same typeface as
+	// Inter, three more files of one weight each. Both are the same letters: Lumo's text uses InterVariable too, and a
+	// visit downloads one font file instead of four.
+	--lumo-font-sans: 'InterVariable', 'Inter', sans-serif;
+
+	// A small icon button, around its 16px icon. A row of them starts and ends this inset outside the text's edge,
+	// so that the icons, not the buttons, line up with the text.
+	--translate-icon-button: 30px;
+	--translate-icon-inset: 7px;
+	--translate-frame: whitesmoke;
+	--translate-surface: white;
+	--translate-surface-raised: white;
+	--translate-line: #e2e0e8;
+	--translate-text: #17151f;
+	--translate-text-secondary: #4c4958;
+	--translate-text-muted: #6b6878;
+	--translate-accent: #6d4aff;
+	--translate-accent-fill: #6d4aff;
+	--translate-accent-fill-hover: #4a2dc5;
+
+	// Error text: Lumo's red is harsh as text, most of all in the dark theme. 5.4:1 here and 7.3:1 there.
+	--translate-danger-text: var(--red-600);
+
+	// Behind the control in use or under the pointer, on the frame as on the surface.
+	--translate-plate: color-mix(in srgb, var(--translate-text-muted) 10%, transparent);
+
+	@media (prefers-color-scheme: dark) {
+		--translate-frame: var(--neutral-975);
+		--translate-surface: var(--neutral-900);
+		--translate-surface-raised: #2b292f;
+		--translate-line: var(--neutral-800);
+		--translate-text: var(--neutral-50);
+		--translate-text-secondary: #c9c5d0;
+		--translate-text-muted: #9e9aa4;
+		--translate-accent: #c9bfff;
+		--translate-accent-fill: #6d4aff;
+		--translate-accent-fill-hover: #4a2dc5;
+		--translate-danger-text: #ec8593;
+	}
+
+	// For the corners mixin: superellipses where the browser draws them, with radii twice as large.
+	--translate-corner-shape: round;
+	--translate-corner-scale: 1;
+
+	@supports (corner-shape: superellipse(2)) {
+		--translate-corner-shape: superellipse(2.05);
+		--translate-corner-scale: 2;
+	}
+}
+
+html:root {
+	// Dialogs too, which open outside of the layout. The root raises the rule over Lumo's corners for buttons. Icon
+	// buttons have the same corners as those with text.
+	.button:where(:not(.button-pill, .radius-full)) {
+		@include corners(button);
+	}
+
+	// Touch screens keep the hover state of the last button tapped: there, buttons only change while pressed.
+	@include im.media('touch') {
+		.button {
+			--button-hover-background-color: var(--button-default-background-color);
+			--button-hover-border-color: var(--button-default-border-color);
+			--button-hover-text-color: var(--button-default-text-color);
+		}
+	}
+
+	// Actions beside a text, such as copy or clear: grey until hovered, pressed, focused or switched on.
+	.button.translate-quiet {
+		--button-default-text-color: var(--lumo-glyph-mid);
+
+		&:focus-visible,
+		&[aria-pressed='true'] {
+			--button-default-text-color: var(--lumo-glyph);
+		}
+	}
+
+	// Borderless icon buttons that end a row: their icon, not the button, ends where the text beside it can.
+	.translate-flush-end {
+		margin-inline-end: calc(-1 * var(--translate-icon-inset));
+	}
+
+	// Text only: danger buttons and fields keep Lumo's red.
+	.lumo-color-signal-danger {
+		color: var(--translate-danger-text);
+	}
+
+	.translate-app {
+		background: var(--translate-frame);
+	}
+
+	.translate-app__surface {
+		position: relative;
+		isolation: isolate;
+		margin-inline: var(--lumo-space-8);
+		margin-block-end: var(--lumo-space-8);
+		overflow: hidden;
+		@include corners(frame);
+
+		background: var(--translate-surface);
+
+		// The line around it, over the content, which paints up to the edge.
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 10;
+			border: 1px solid var(--translate-line);
+			@include corners(frame);
+
+			pointer-events: none;
+		}
+
+		// No frame on a phone: only the line under the header stays.
+		@media (width <= 680px) {
+			margin: 0;
+			border-radius: 0;
+
+			&::after {
+				border-inline: 0;
+				border-block-end: 0;
+				border-radius: 0;
+			}
+		}
+	}
+}
+
+// A button without a plate has none when it can't be used either: Lumo fills every such button, which here makes
+// the buttons under a translation look pressed while it is translated. Its glyph alone is greyed.
+.button[class*='button-ghost-']:is([disabled], .is-disabled):not([aria-busy='true'], .no-disabled-styles) {
+	--button-default-background-color: transparent;
+
+	background-color: transparent;
+}
+
+// The layout is painted with Lumo's roles, which take these colours here: one surface for both sides, with their
+// lines, text and accent, and the fill of the filled buttons. What opens outside of it, such as a menu or a dialog,
+// keeps Lumo's own.
+.translate-app {
+	--interaction-norm: var(--translate-accent-fill);
+	--interaction-norm-major-1: var(--translate-accent-fill-hover);
+	--interaction-norm-major-2: var(--translate-accent-fill-hover);
+	--lumo-page: var(--translate-surface);
+	--lumo-panel: var(--translate-surface);
+	--lumo-panel-elevated: var(--translate-surface-raised);
+	--lumo-border: var(--translate-line);
+	--lumo-glyph: var(--translate-text);
+	--lumo-glyph-mid: var(--translate-text-muted);
+	--lumo-glyph-brand-text: var(--translate-accent);
+	--lumo-control-border-focus: var(--translate-accent);
+}

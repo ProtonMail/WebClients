@@ -643,7 +643,8 @@
 			background-origin: content-box;
 		}
 
-		&.dropdown-item:where(.dropdown-item + *) {
+		// Between the items of a menu. Not in the app switcher, whose items are the cells of a grid with its own gap.
+		&.dropdown-item:where(.dropdown-item + :not(.apps-dropdown-item)) {
 			margin-block-start: var(--lumo-space-2);
 		}
 

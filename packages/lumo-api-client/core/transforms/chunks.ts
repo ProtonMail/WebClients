@@ -35,9 +35,10 @@ const makeChunkParserTransformerWithCapture = (
 
 export const makeChunkParserTransformStreamWithCapture = (
     defaultTarget: LumoCompletionTarget = 'message',
-    stopAtDone = false
+    stopAtDone = false,
+    maxLineLength = Infinity
 ): ChunkParserCapture => {
-    const processor = new StreamProcessor(defaultTarget);
+    const processor = new StreamProcessor(defaultTarget, maxLineLength);
 
     return {
         stream: new TransformStream(makeChunkParserTransformerWithCapture(processor, stopAtDone)),

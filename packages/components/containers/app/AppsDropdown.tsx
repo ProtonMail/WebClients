@@ -3,7 +3,7 @@ import { Fragment, forwardRef } from 'react';
 
 import { c } from 'ttag';
 
-import { unauthenticatedApps } from '@proton/account/availableApps/apps';
+import { unauthenticatedSwitcherApps } from '@proton/account/availableApps/apps';
 import { useAvailableApps } from '@proton/account/availableApps/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
@@ -114,7 +114,7 @@ AppsDropdown.displayName = 'AppsDropdown';
 
 export const UnAuthenticatedAppsDropdown = forwardRef<HTMLButtonElement, AppsDropdownProps>(
     (props: AppsDropdownProps, ref: ForwardedRef<HTMLButtonElement>) => (
-        <AppsDropdown ref={ref} {...props} availableApps={unauthenticatedApps} />
+        <AppsDropdown ref={ref} {...props} availableApps={unauthenticatedSwitcherApps} />
     )
 );
 

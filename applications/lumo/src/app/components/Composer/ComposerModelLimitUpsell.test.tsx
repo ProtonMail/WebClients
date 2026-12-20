@@ -12,7 +12,7 @@ let tierErrors: { errorMessage: string }[] = [];
 
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => isLumoPlans2026 }));
 vi.mock('../../hooks/useLumoPlan', () => ({ useLumoPlan: () => plan }));
-vi.mock('../../features/plan/useLumoPlanOptions', () => ({ useLumoPlanOptions: () => planOptions }));
+vi.mock('@proton/lumo-plans/useLumoPlanOptions', () => ({ useLumoPlanOptions: () => planOptions }));
 vi.mock('../../providers/ModelTierProvider', () => ({
     getSelectedModelTier: (tier: string) => tier,
     useModelTier: () => ({ modelTier }),

@@ -12,12 +12,12 @@ import React, {
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
 import { UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import useGuestSafeOfferConfig from '../hooks/useGuestSafeOfferConfig';
 
 import './OfferModal.scss';
@@ -27,7 +27,7 @@ import './OfferModal.scss';
 // a user action (clicking upgrade) or when an offer is available, so lazy-load them to keep
 // that UI off the first-paint (guest/composer) critical path.
 const LumoPlusUpsellModal = lazy(() => import('../LumoPlusUpsellModal'));
-const LumoPlanOptionsModal = lazy(() => import('../../features/plan/components/LumoPlanOptionsModal'));
+const LumoPlanOptionsModal = lazy(() => import('@proton/lumo-plans/components/LumoPlanOptionsModal'));
 const LumoPurchaseWelcome = lazy(() => import('../../features/plan/components/LumoPurchaseWelcome'));
 const OfferModalRenderer = lazy(() => import('./OfferModalRenderer'));
 

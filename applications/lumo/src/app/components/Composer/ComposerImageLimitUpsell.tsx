@@ -2,11 +2,11 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { LumoTier } from '@proton/lumo-plans/lumoTier';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
-import type { LumoTier } from '../../features/plan/lumoTier';
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { isLimitExhausted, useRemainingLimits } from '../../services/usageLimitsStore';
 import { ComposerMode } from '../../types';

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
-
-import type { UsageMemberRow, UsageMembersResponse } from '../../remote/usage';
-import { getUsageMembersRequest } from '../../remote/usage';
+import type { UsageMemberRow, UsageMembersResponse } from '@proton/lumo-usage/usage';
+import { getUsageMembersRequest } from '@proton/lumo-usage/usage';
 
 type ApiUsageMembersState = {
     rows: UsageMemberRow[];

@@ -1,0 +1,32 @@
+.translate-morph {
+	display: grid;
+
+	&__layer {
+		grid-area: 1 / 1;
+		min-inline-size: 0;
+		min-block-size: 0;
+	}
+
+	&__layer--new {
+		mask-image: linear-gradient(100deg, black 42%, transparent 58%);
+		mask-repeat: no-repeat;
+		mask-size: 300% 100%;
+		animation: translate-morph-sweep 0.45s ease-in-out both;
+
+		// The end of the animation removes the layers below, so it has to run, even when nothing should move.
+		@media (prefers-reduced-motion: reduce) {
+			mask-image: none;
+			animation-duration: 1ms;
+		}
+	}
+}
+
+@keyframes translate-morph-sweep {
+	from {
+		mask-position: 100% 0;
+	}
+
+	to {
+		mask-position: 0 0;
+	}
+}

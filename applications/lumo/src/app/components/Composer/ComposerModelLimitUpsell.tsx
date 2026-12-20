@@ -2,9 +2,9 @@ import { useCallback, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { getSelectedModelTier, useModelTier } from '../../providers/ModelTierProvider';
 import { useLumoSelector } from '../../redux/hooks';

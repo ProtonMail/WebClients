@@ -10,8 +10,9 @@ export const getCryptoWorkerOptions = (
 ): CryptoWorkerOptions => {
     const defaultOptions = { openpgpConfigOptions, awaitOnFirstUse: true };
     // The account and vpn app typically requires less crypto workers than others, mainly for SRP and key management.
+    // Translate only encrypts its requests to Lumo, and a file now and then when one is saved to Drive.
     // This is to avoid loading too many workers to prevent load issues.
-    if (appName === APPS.PROTONACCOUNT || appName === APPS.PROTONVPN_SETTINGS) {
+    if (appName === APPS.PROTONACCOUNT || appName === APPS.PROTONVPN_SETTINGS || appName === APPS.PROTONTRANSLATE) {
         return {
             ...defaultOptions,
             poolSize: clamp(navigator.hardwareConcurrency, 1, 2),

@@ -53,13 +53,13 @@ const result = (opts: WebpackEnvArguments): Configuration => {
     config.plugins = config.plugins || [];
 
     const customKey = loadCustomLumoPubKey();
-    if (customKey) {
-        config.plugins.push(
-            new webpack.DefinePlugin({
-                LUMO_CUSTOM_PUB_KEY: JSON.stringify(customKey),
-            })
-        );
-    }
+    // Always defined, as `undefined` without a custom key: otherwise `typeof LUMO_CUSTOM_PUB_KEY` in the client
+    // looks for a global of that name at runtime, which an element with that id could provide.
+    config.plugins.push(
+        new webpack.DefinePlugin({
+            LUMO_CUSTOM_PUB_KEY: customKey ? JSON.stringify(customKey) : 'undefined',
+        })
+    );
 
     // Exclude all mock-related files from production builds
     if (webpackOptions.isProduction) {

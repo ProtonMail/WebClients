@@ -1,0 +1,71 @@
+.translate-onboarding-root.translate-onboarding-root {
+	padding: clamp(0.5rem, 4vmin, 3.5rem);
+}
+
+.translate-onboarding {
+	// Narrow enough that the short points don't sprawl.
+	--size: 26rem;
+
+	overflow: hidden auto;
+
+	// Opens from its middle, where Proton's modals open from the top edge.
+	transform-origin: center;
+
+	&__hero {
+		background: linear-gradient(
+			180deg,
+			color-mix(in srgb, var(--lumo-control-brand-fill) 14%, transparent) 0%,
+			transparent 100%
+		);
+		padding-block: clamp(1.25rem, 4vh, 2rem) clamp(0.75rem, 2vh, 1rem);
+	}
+
+	// Over the wash of the hero: its plate lets the wash through, where an opaque one would cut a square out of it.
+	&__close {
+		--button-hover-background-color: color-mix(
+			in srgb,
+			var(--lumo-glyph) calc(var(--lumo-opacity-8) * 100%),
+			transparent
+		);
+		--button-active-background-color: color-mix(
+			in srgb,
+			var(--lumo-glyph) calc(var(--lumo-opacity-16) * 100%),
+			transparent
+		);
+	}
+
+	&__title {
+		font-size: 1.375rem;
+		line-height: 1.25;
+		font-weight: var(--font-weight-bold);
+		text-wrap: balance;
+	}
+
+	// A divider between the links, at half the text's strength.
+	&__links {
+		color: var(--translate-text-secondary);
+
+		& > li + li::before {
+			content: '';
+			block-size: 1em;
+			margin-inline: var(--lumo-space-12);
+			border-inline-start: 1px solid color-mix(in srgb, currentcolor 50%, transparent);
+		}
+	}
+
+	&__link {
+		color: inherit;
+		transition: color var(--lumo-duration-150) var(--lumo-easing-standard);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--translate-text);
+		}
+	}
+
+	&__icon {
+		inline-size: 2rem;
+		block-size: 2rem;
+		background-color: color-mix(in srgb, var(--lumo-control-brand-fill) 12%, transparent);
+	}
+}

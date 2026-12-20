@@ -3,12 +3,12 @@ import type { PublicKeyReference } from '@protontech/crypto';
 import { differenceInCalendarDays } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import { formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import { LUMO_SHORT_APP_NAME, MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import type { PersonalAccessToken } from '../../remote/personalAccessToken';
-import { formatCredits } from '../api-docs/apiTokenPricing';
 
 export const EXPIRATION_OPTIONS = [
     { value: '30', text: c('collider_2025: Option').t`30 days` },
@@ -76,12 +76,6 @@ export const getNoSeatNotice = (isOrgAdmin: boolean) =>
         : c('collider_2025: Info')
               .t`Ask your organization administrator to assign you a ${LUMO_SHORT_APP_NAME} seat to create API keys.`;
 
-export const formatTokenCount = (n: number): string => {
-    if (n >= 999_950) return `${(n / 1_000_000).toFixed(1)}M`;
-    if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-    return String(n);
-};
-
 const DAYS_IN_A_YEAR = 365;
 
 export const getBalanceEstimate = (balance: number, averageDailySpend: number) => {
@@ -141,9 +135,6 @@ export const parseApiAmount = (value: string): number | null => {
     const amount = Number(value);
     return Number.isFinite(amount) && amount >= 0 ? amount : null;
 };
-
-export const shortDayLabel = (isoDate: string) =>
-    new Date(isoDate).toLocaleDateString(dateLocale.code, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 /** Placeholder sparkline shown when a key has no usage yet */
 export const GHOST_DATA = [3, 5, 7, 4, 8, 6, 3, 5, 9, 4, 7, 6, 3, 8, 5, 4, 7, 3, 6, 9, 4, 5, 8, 3, 7, 6, 4, 8, 5, 7];

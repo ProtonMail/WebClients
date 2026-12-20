@@ -8,20 +8,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
-import { LumoCreditsModal } from '@proton/payments-ui/ui/containers/LumoCreditsModal';
-import type { LumoCreditAutoTopUpStatus } from '@proton/payments/core/api/lumoCredit';
-
-import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
-import { useDebugApiCreditBalance, useDebugApiEmptyUsage } from '../../services/apiUsageDebugStore';
-import { type ApiTokenPricingModelId, formatCredits } from '../api-docs/apiTokenPricing';
-import { ApiBalanceSettingsModal, getAutoTopUpSummary } from './ApiBalanceSettingsModal';
-import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
-import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
-import { ApiUsageMembers } from './ApiUsageMembers';
-import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
-import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { formatTokenCount, getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
+import { ApiTokenUsageChart } from '@proton/lumo-usage/ApiTokenUsageChart';
+import { type ApiTokenPricingModelId, formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import {
     type UsagePeriod,
     type UsageRow,
@@ -37,8 +25,22 @@ import {
     isChatHiddenByModelFilter,
     shouldShowChatUsage,
     sumUsage,
-} from './apiUsage';
-import { useApiUsageSummary } from './useApiUsageSummary';
+} from '@proton/lumo-usage/apiUsage';
+import { USAGE_TOKEN_SERIES } from '@proton/lumo-usage/tokenSeries';
+import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
+import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
+import { LumoCreditsModal } from '@proton/payments-ui/ui/containers/LumoCreditsModal';
+import type { LumoCreditAutoTopUpStatus } from '@proton/payments/core/api/lumoCredit';
+
+import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
+import { useDebugApiCreditBalance, useDebugApiEmptyUsage } from '../../services/apiUsageDebugStore';
+import { ApiBalanceSettingsModal, getAutoTopUpSummary } from './ApiBalanceSettingsModal';
+import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
+import { ApiTokenUsageLegend, LUMO_CHART_TOOLTIP_CLASS_NAME } from './ApiTokenUsageLegend';
+import { ApiUsageMembers } from './ApiUsageMembers';
+import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
+import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
+import { getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
 import { useLumoCredits } from './useLumoCredits';
 
 const downloadUsageCsv = (csv: string, lastDate: string | undefined) => {
@@ -151,6 +153,7 @@ const ApiUsageOverviewContent = ({
                         days={getSourceUsageDays(filteredRows, dates)}
                         series={series}
                         formatBalance={getCostLabel}
+                        tooltipClassName={LUMO_CHART_TOOLTIP_CLASS_NAME}
                     />
                 </div>
             </section>

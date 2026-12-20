@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 
-import { unauthenticatedApps } from '@proton/account/availableApps/apps';
+import { unauthenticatedSwitcherApps } from '@proton/account/availableApps/apps';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 
@@ -20,7 +20,7 @@ describe('UnAuthenticatedAppsDropdown', () => {
 
         openDropdown();
 
-        expect(getListedApps()).toEqual(getAppNames(unauthenticatedApps));
+        expect(getListedApps()).toEqual(getAppNames(unauthenticatedSwitcherApps));
     });
 
     it('ignores the available apps from the store', () => {
@@ -30,7 +30,7 @@ describe('UnAuthenticatedAppsDropdown', () => {
 
         openDropdown();
 
-        expect(getListedApps()).toEqual(getAppNames(unauthenticatedApps));
+        expect(getListedApps()).toEqual(getAppNames(unauthenticatedSwitcherApps));
     });
 });
 

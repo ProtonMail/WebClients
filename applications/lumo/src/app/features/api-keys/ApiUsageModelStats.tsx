@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
-import { formatTokenCount } from './apiKeysHelpers';
-import { type ApiModelUsage, getCostLabel } from './apiUsage';
+import { type ApiModelUsage, getCostLabel } from '@proton/lumo-usage/apiUsage';
+import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
 
 const UsageFigure = ({ label, value }: { label: string; value: string }) => (
     <div className="flex flex-column gap-0.5">

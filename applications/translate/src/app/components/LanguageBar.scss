@@ -1,0 +1,225 @@
+@use '../corners' as *;
+
+.translate-languages {
+	// As high as the modes of the header.
+	--languages-tab-size: 38px;
+
+	// The shortcuts have 12px of padding of their own: with 12px more, the first language's name and the last
+	// button's label are in line with the text and tools below, 24px in from the pane's edges.
+	&__side {
+		padding-block-start: var(--lumo-space-6);
+		padding-inline: var(--lumo-space-12);
+	}
+
+	&--split &__side--target {
+		border-inline-start: 1px solid var(--lumo-border);
+		background: var(--lumo-panel);
+	}
+
+	// Clear of the swap button
+	@media (width > 680px) {
+		&--split &__side--target &__tabs {
+			margin-inline-start: var(--lumo-space-4);
+		}
+	}
+
+	// No scroll bar, not even Proton's thin one for every element (`html:not(.feature-scrollbars-off) *`, which a single
+	// class doesn't outweigh): where scroll bars take room, it would appear when the names don't fit and push them up.
+	&__tabs#{&}__tabs {
+		scrollbar-width: none;
+	}
+
+	// One pixel lower than the side, over the line under the bar: the line under the chosen language covers it there.
+	&__tabs {
+		align-self: flex-end;
+		gap: var(--lumo-space-4);
+		block-size: calc(var(--languages-tab-size) + 1px);
+		margin-block-end: -1px;
+		overflow-x: auto;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			scroll-behavior: smooth;
+		}
+
+		// A side without room for every shortcut scrolls them: the end with more beyond it fades out, so a name there
+		// reads as going on rather than as cut short.
+		--languages-fade-direction: to right;
+		--languages-fade: var(--lumo-space-32);
+
+		&:dir(rtl) {
+			--languages-fade-direction: to left;
+		}
+
+		&--more-after {
+			mask-image: linear-gradient(
+				var(--languages-fade-direction),
+				#000 calc(100% - var(--languages-fade)),
+				transparent
+			);
+		}
+
+		&--more-before {
+			mask-image: linear-gradient(var(--languages-fade-direction), transparent, #000 var(--languages-fade));
+		}
+
+		&--more-before#{&}--more-after {
+			mask-image: linear-gradient(
+				var(--languages-fade-direction),
+				transparent,
+				#000 var(--languages-fade),
+				#000 calc(100% - var(--languages-fade)),
+				transparent
+			);
+		}
+	}
+
+	&__tab {
+		position: relative;
+
+		// The name is centred in the side, not counting the pixel over the line.
+		padding-block-end: 1px;
+		padding-inline: var(--lumo-space-12);
+
+		// In view when its name and the line under it are: a side that cuts a little of the padding of its last
+		// shortcut does not scroll back and forth as languages are chosen.
+		scroll-margin-inline: calc(-1 * var(--lumo-space-8));
+		color: var(--lumo-glyph-mid);
+		white-space: nowrap;
+
+		// It moves at once, with the colour of the names: fading, the old and the new language are both half chosen
+		// for a moment.
+		&::after {
+			content: '';
+			position: absolute;
+			inset-inline: var(--lumo-space-8);
+			inset-block-end: 0;
+			block-size: 2px;
+			border-radius: var(--lumo-radius-full);
+			background: transparent;
+		}
+
+		&:hover {
+			color: var(--lumo-glyph);
+		}
+
+		&[aria-pressed='true'] {
+			color: var(--lumo-glyph-brand-text);
+
+			&::after {
+				background: var(--lumo-glyph-brand-text);
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+			@include corners(icon-button);
+		}
+	}
+
+	&__current {
+		display: none;
+		padding-block: var(--lumo-space-6);
+		padding-inline: var(--lumo-space-8);
+		@include corners(item);
+
+		color: var(--lumo-glyph);
+
+		&:hover,
+		&[aria-expanded='true'] {
+			background: var(--lumo-control-fill-low);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
+	}
+
+	// Doubled so the colours win over the button's own.
+	&__more#{&}__more {
+		--button-default-text-color: var(--lumo-glyph-mid);
+
+		&[aria-expanded='true'] {
+			--button-default-background-color: var(--button-hover-background-color);
+		}
+	}
+
+	// Where the line under the bar crosses the one between the two sides, in both writing directions: half of it
+	// hangs over the content, and over the list of languages when that is open.
+	&__swap {
+		position: absolute;
+		inset-block-end: -1px;
+		inset-inline: 0;
+		z-index: 3;
+		inline-size: fit-content;
+		margin-inline: auto;
+		transform: translateY(50%);
+	}
+
+	// Doubled so the size and the colours win over the button's own.
+	&__swap-button#{&}__swap-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 32px;
+		block-size: 32px;
+		padding: 0;
+
+		--button-default-border-color: var(--lumo-border);
+		--button-hover-border-color: var(--lumo-border);
+		--button-active-border-color: var(--lumo-border);
+		--button-default-text-color: var(--lumo-glyph-mid);
+	}
+
+	@media (width <= 680px) {
+		&__side {
+			position: relative;
+			justify-content: center;
+			block-size: 52px;
+			padding-block-start: 0;
+		}
+
+		// Doubled so the rule wins over the display set by the flex utility and by the button.
+		& &__tabs,
+		& &__more {
+			display: none;
+		}
+
+		&__current {
+			display: inline-flex;
+		}
+
+		&--split &__side--target {
+			border-inline-start: none;
+			background: none;
+		}
+
+		// Room for the swap button between the names and for the style settings at the end, and as much at the start:
+		// each name is in the middle of its side.
+		&__side--source {
+			padding-inline: var(--lumo-space-40) var(--lumo-space-24);
+		}
+
+		&__side--target {
+			padding-inline: var(--lumo-space-24) var(--lumo-space-40);
+		}
+
+		// The style button's icon ends where the text under it can, 16px in: its padding and border, 13px, reach
+		// further out.
+		&__end {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: calc(var(--lumo-space-16) - 13px);
+		}
+
+		&__swap {
+			inset-block: 0;
+			transform: none;
+		}
+	}
+}

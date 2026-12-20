@@ -1,0 +1,31 @@
+.translate-pdf {
+	// Beside the buttons where the row has room for a few words of it, and on a line of its own above them otherwise:
+	// with no width of its own, the row would squeeze it to a word a line.
+	&__notice {
+		flex: 1 1 16rem;
+	}
+
+	&__progress {
+		display: flex;
+		flex: none;
+		inline-size: 96px;
+
+		// The words alone say how far it is where the bar would push the buttons to a second line.
+		@media (width <= 1100px) {
+			display: none;
+		}
+	}
+
+	// One above the other, it is narrow enough to lie between two pages and not on them.
+	&__controls {
+		// Over the bottom of the pages, just above the tools (see `overlay` in DocumentPanes.tsx).
+		inset-inline: 0;
+		inset-block-end: var(--lumo-space-16);
+		z-index: 1;
+		inline-size: fit-content;
+		margin-inline: auto;
+		border-radius: var(--lumo-radius-12);
+		background: var(--lumo-panel-elevated);
+		box-shadow: var(--lumo-elevation-3);
+	}
+}

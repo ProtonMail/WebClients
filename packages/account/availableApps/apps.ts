@@ -67,12 +67,24 @@ export const queryAvailableAppsWithTiers = async (
     options: Parameters<typeof queryAvailableProducts>[0]
 ): Promise<AvailableApp[]> => getAvailableAppsFromResponse(await queryAvailableProducts(options));
 
+/**
+ * Translate comes with Lumo: neither @protontech/proton-apps nor the API lists it. It goes after Meet, or after Lumo
+ * when Meet isn't listed.
+ */
+const withTranslate = (apps: APP_NAMES[]): APP_NAMES[] => {
+    if (!apps.includes(APPS.PROTONLUMO)) {
+        return apps;
+    }
+    const after = apps.includes(APPS.PROTONMEET) ? APPS.PROTONMEET : APPS.PROTONLUMO;
+    return apps.flatMap((app) => (app === after ? [app, APPS.PROTONTRANSLATE] : [app]));
+};
+
 /** The apps the session's user can switch to, in app switcher order. Silent, so callers decide what a failure means */
 export const queryAvailableApps = async (
     options: Parameters<typeof queryAvailableProducts>[0]
 ): Promise<APP_NAMES[]> => {
     const products = (await queryAvailableProducts(options)).map(({ Product: product }) => product);
-    return getAppSwitcherApps(products).flatMap(({ id }) => getAppForProduct(id) ?? []);
+    return withTranslate(getAppSwitcherApps(products).flatMap(({ id }) => getAppForProduct(id) ?? []));
 };
 
 /**
@@ -82,3 +94,6 @@ export const queryAvailableApps = async (
 export const unauthenticatedApps: AvailableAppName[] = APP_SWITCHER_APPS.flatMap(
     ({ id }) => getAppForProduct(id) ?? []
 );
+
+/** The apps the signed-out app switcher lists */
+export const unauthenticatedSwitcherApps = withTranslate(unauthenticatedApps);

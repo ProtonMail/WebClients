@@ -21,6 +21,8 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import { getCurrentLumoSubscription } from '@proton/lumo-plans/lumoSubscription';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { ADDON_PREFIXES, PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { getUnreadableSubscriptionsReason } from '@proton/payments/core/entitlements/unreadable-subscriptions';
@@ -37,8 +39,6 @@ import { isOrganizationDuo, isOrganizationFamily } from '@proton/shared/lib/orga
 import { getPlanName as getSubscriptionPlanName } from '@proton/shared/lib/payments/subscription/helpers/plan-info';
 
 import { AccountPlanCards } from '../../../features/plan/components/AccountPlanCards';
-import { getCurrentLumoSubscription } from '../../../features/plan/lumoSubscription';
-import { useLumoPlanOptions } from '../../../features/plan/useLumoPlanOptions';
 import { useLumoUserSettings } from '../../../hooks';
 import { useDictationLanguage } from '../../../hooks/useDictationLanguage';
 import { useDriveFolderIndexing } from '../../../hooks/useDriveFolderIndexing';

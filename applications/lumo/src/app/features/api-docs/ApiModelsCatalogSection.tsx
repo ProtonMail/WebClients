@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { formatCredits, getApiModelPricing } from '@proton/lumo-usage/apiTokenPricing';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { ApiDocsSectionHeader, ApiTag } from './ApiDocsElements';
 import type { ApiModel } from './apiModels';
-import { formatCredits, getApiModelPricing } from './apiTokenPricing';
 
 import './ApiModelsCatalogSection.scss';
 

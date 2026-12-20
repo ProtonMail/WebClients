@@ -463,6 +463,11 @@ enum PaymentsFeatureFlag {
     Vpn2024SignupExperiment = 'Vpn2024SignupExperiment',
 }
 
+enum TranslateFeatureFlag {
+    // Choosing files from Proton Drive and saving translations to it
+    TranslateDrive = 'TranslateDrive',
+}
+
 enum VPNFeatureFlag {
     PurchaseAttributionSurveyEnabled = 'PurchaseAttributionSurveyEnabled',
 }
@@ -491,5 +496,6 @@ export type FeatureFlag =
     | `${MailKillSwitchFlag}`
     | `${MeetFeatureFlag}`
     | `${PaymentsFeatureFlag}`
+    | `${TranslateFeatureFlag}`
     | `${VPNFeatureFlag}`
     | `${WalletFeatureFlag}`;

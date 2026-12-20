@@ -21,7 +21,7 @@ import {
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
-import { getIsLumoApp, getIsPassApp, getIsVPNApp, getToAppName } from '@proton/shared/lib/authentication/apps';
+import { getIsLumoProductApp, getIsPassApp, getIsVPNApp, getToAppName } from '@proton/shared/lib/authentication/apps';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
 import type {
     ActiveSession,
@@ -281,7 +281,7 @@ export const selectClientType = ({ context }: PublicAppSnapshot) => {
     if (getIsPassApp(preAppIntent)) {
         return CLIENT_TYPES.PASS;
     }
-    if (getIsLumoApp(preAppIntent)) {
+    if (getIsLumoProductApp(preAppIntent)) {
         return CLIENT_TYPES.LUMO;
     }
     return CLIENT_TYPES.MAIL;

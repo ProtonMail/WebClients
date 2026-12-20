@@ -1,11 +1,6 @@
-import {
-    formatDate,
-    formatTokenCount,
-    getBalanceEstimate,
-    getExpiryLabel,
-    getSpendingLimitSummary,
-    shortDayLabel,
-} from './apiKeysHelpers';
+import { formatTokenCount, shortDayLabel } from '@proton/lumo-usage/usageFormat';
+
+import { formatDate, getBalanceEstimate, getExpiryLabel, getSpendingLimitSummary } from './apiKeysHelpers';
 
 describe('getExpiryLabel', () => {
     const decemberAt = (day: number, hour: number) => new Date(2026, 11, day, hour).getTime() / 1000;

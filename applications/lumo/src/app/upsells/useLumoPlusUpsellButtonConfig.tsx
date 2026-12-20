@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -13,7 +14,6 @@ import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 
 import { LUMO_PLUS_UPGRADE_PATH, LUMO_SIGNUP_PATH } from '../constants';
-import { useLumoPlanOptions } from '../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../hooks/useLumoPlan';
 import { useIsGuest } from '../providers/IsGuestProvider';
 import { sendSubscriptionModalInitializedEvent, sendSubscriptionModalSubscribedEvent } from '../util/telemetry';

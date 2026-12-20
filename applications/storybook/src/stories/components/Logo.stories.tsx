@@ -11,6 +11,7 @@ import MailLogo from '@proton/components/components/logo/MailLogo';
 import MeetLogo from '@proton/components/components/logo/MeetLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import ProtonLogo from '@proton/components/components/logo/ProtonLogo';
+import TranslateLogo from '@proton/components/components/logo/TranslateLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
 import VpnPassLogo from '@proton/components/components/logo/VpnPassLogo';
 import WalletLogo from '@proton/components/components/logo/WalletLogo';
@@ -25,6 +26,7 @@ const appNames: Required<LogoProps>['appName'][] = [
     APPS.PROTONDOCS,
     APPS.PROTONWALLET,
     APPS.PROTONMEET,
+    APPS.PROTONTRANSLATE,
 ];
 
 const variants: Required<LogoProps>['variant'][] = ['with-wordmark', 'glyph-only', 'wordmark-only'];
@@ -115,6 +117,7 @@ export const Individual: Story = {
             <WalletLogo />
             <VpnPassLogo />
             <MeetLogo />
+            <TranslateLogo />
         </div>
     ),
 };

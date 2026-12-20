@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
 import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { SidebarUpsellSection } from '../../layouts/sidebar/components/SidebarUpsellSection';
 import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import BasicUpgradeButton from '../primitives/BasicUpgradeButton';

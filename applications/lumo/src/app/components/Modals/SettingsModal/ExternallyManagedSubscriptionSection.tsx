@@ -8,13 +8,13 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { getBillingCycleText } from '@proton/components/containers/payments/subscription/YourPlanSectionV2/helpers';
+import { getLumoPlanDetails } from '@proton/lumo-plans/components/utils';
 import { CYCLE, PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
-import { getLumoPlanDetails } from '../../../features/plan/components/utils';
 import { LumoIcon } from '../../LumoIcon/LumoIcon';
 import MobileManageSubscriptionButton from './MobileManageSubscriptionButton';
 

@@ -1,0 +1,54 @@
+.translate-selection {
+	&__menu,
+	&__card {
+		z-index: 30;
+	}
+
+	&__card {
+		inline-size: min(352px, calc(100vw - var(--lumo-space-16)));
+
+		// A limit of at least half the screen, so a card too tall for the space below flips above the word.
+		max-block-size: max(var(--available-height), 50dvh - var(--lumo-space-32));
+		margin: 0;
+		color: inherit;
+
+		// A <dialog> is centred horizontally by default; it's placed from the left here.
+		inset-inline-end: auto;
+
+		// As in the menu of a phrase: on the elevated panel, the lowest fill is the panel's own colour in dark
+		// mode, so the options take one step up.
+		--translate-option-hover: var(--lumo-control-fill);
+
+		> * {
+			flex-shrink: 0;
+		}
+	}
+
+	&__field {
+		block-size: 36px;
+		padding-inline: var(--lumo-space-12) var(--lumo-space-4);
+		background: var(--lumo-control-fill);
+		outline: 2px solid transparent;
+		outline-offset: -2px;
+		transition: outline-color var(--lumo-duration-150) var(--lumo-easing-standard);
+
+		&:focus-within {
+			outline-color: var(--lumo-control-border-focus);
+		}
+	}
+
+	&__input {
+		background: transparent;
+		outline: none;
+
+		&::placeholder {
+			color: var(--lumo-glyph-mid);
+		}
+	}
+}
+
+// The words the menu or the card is about. Kept when the focus moves to the card, which clears the selection.
+/* stylelint-disable-next-line selector-type-no-unknown -- ::highlight(<name>) */
+::highlight(translate-selection) {
+	background-color: rgb(109 74 255 / 0.2);
+}

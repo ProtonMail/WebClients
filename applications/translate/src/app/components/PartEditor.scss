@@ -1,0 +1,73 @@
+.translate-parts {
+	&__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-block-end: 1px solid var(--lumo-border);
+	}
+
+	&__original,
+	&__translation {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&__translation {
+		border-inline-start: 1px solid var(--lumo-border);
+
+		&--edited {
+			box-shadow: inset 3px 0 0 var(--translate-accent);
+		}
+	}
+
+	&__bar {
+		background: var(--translate-frame);
+	}
+
+	&__field,
+	&__comment,
+	&__document-comment {
+		inline-size: 100%;
+		padding-block: var(--lumo-space-8);
+		padding-inline: var(--lumo-space-12);
+		border: 1px solid var(--lumo-border);
+		border-radius: var(--lumo-space-8);
+		background: var(--lumo-panel-elevated);
+		resize: none;
+		font: inherit;
+
+		&:focus-visible {
+			outline: 2px solid var(--lumo-control-border-focus);
+			outline-offset: 1px;
+		}
+	}
+
+	&__comment {
+		border-style: dashed;
+	}
+
+	&__alternative {
+		&:hover,
+		&:focus-visible {
+			background: var(--lumo-control-fill-low);
+		}
+	}
+
+	&__note {
+		color: var(--translate-accent);
+	}
+
+	&__chip {
+		max-inline-size: 100%;
+		background: var(--lumo-control-fill-low);
+	}
+
+	@media (width <= 680px) {
+		&__row {
+			grid-template-columns: 1fr;
+		}
+
+		&__translation {
+			border-inline-start: 0;
+		}
+	}
+}

@@ -1,0 +1,15 @@
+.translate-workspace {
+	// Under the list of languages, over the content.
+	&__backdrop {
+		z-index: 1;
+	}
+
+	&__content--split > * + * {
+		border-inline-start: 1px solid var(--lumo-border);
+
+		@media (width <= 680px) {
+			border-inline-start: none;
+			border-block-start: 1px solid var(--lumo-border);
+		}
+	}
+}

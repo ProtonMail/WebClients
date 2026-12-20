@@ -5,7 +5,7 @@ import {
     API_TOKEN_CREDITS_PER_MILLION,
     type ApiTokenCreditsPerMillion,
     formatCredits,
-} from '../api-docs/apiTokenPricing';
+} from '@proton/lumo-usage/apiTokenPricing';
 
 export const ApiPayAsYouGoCard = () => {
     const rows: { id: keyof ApiTokenCreditsPerMillion; label: string }[] = [

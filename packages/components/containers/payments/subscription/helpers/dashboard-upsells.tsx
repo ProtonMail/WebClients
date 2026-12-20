@@ -91,6 +91,7 @@ import { getPlanToCheck } from '@proton/payments/core/subscription/plan-to-check
 import { isForbiddenModification } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
+import { getIsLumoProductApp } from '@proton/shared/lib/authentication/apps';
 import { MAX_CALENDARS_PAID } from '@proton/shared/lib/calendar/constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import {
@@ -796,7 +797,7 @@ const isUpsellAllowedByLumoRules = (upsell: Upsell, multiSubscriptionContext: Mu
 
 const canUpsellB2CLumoToSubscriber = (app: APP_NAMES, multiSubscriptionContext: MultiSubscriptionContext): boolean => {
     return (
-        app === APPS.PROTONLUMO &&
+        getIsLumoProductApp(app) &&
         canSelectB2CLumoPlan(multiSubscriptionContext) &&
         !hasB2CLumoSubscription(multiSubscriptionContext)
     );
@@ -836,7 +837,7 @@ export const resolveUpsellsToDisplay = ({
         const hasDriveFree = isFree && app === APPS.PROTONDRIVE;
         const hasPassFree = isFree && app === APPS.PROTONPASS && !user.hasPassLifetime;
         const hasVPNFree = isFree && app === APPS.PROTONVPN_SETTINGS;
-        const hasLumoFree = isFree && app === APPS.PROTONLUMO;
+        const hasLumoFree = isFree && getIsLumoProductApp(app);
         const hasMeetFree = isFree && app === APPS.PROTONMEET;
 
         // Please remove this once bundlebiz2025 is available for all users.

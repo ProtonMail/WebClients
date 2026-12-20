@@ -107,7 +107,6 @@
             "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/lumo": {
-            "ignore": ["src/app/features/plan/useLumoPlanOptions.ts"],
             "entry": [
                 "src/app/index.{ts,tsx}",
                 "src/app/services/workers/fileProcessingWorker.ts",
@@ -184,6 +183,10 @@
         "applications/storybook": {
             "entry": ["src/stories/**/*.stories.{ts,tsx}", "src/stories/**/*.mdx"],
             "project": ["src/**/*.{ts,tsx,mdx,scss}"]
+        },
+        "applications/translate": {
+            "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}", "favicon.config.js"],
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/verify": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}", "src/app/Verify.scss"],

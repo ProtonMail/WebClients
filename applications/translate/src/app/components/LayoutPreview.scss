@@ -1,0 +1,253 @@
+.translate-image {
+	// Its size comes from the pane alone, never from the image, and the image is fitted into it: with the same room on
+	// both sides, the original and its translation are at the same place and size.
+	&__card {
+		container-type: size;
+	}
+
+	&__fit {
+		flex: none;
+		inline-size: min(var(--image-width) * 1px, 100cqi, 100cqb * var(--image-ratio));
+		aspect-ratio: var(--image-ratio);
+
+		.translate-layout__picture {
+			inline-size: 100%;
+		}
+	}
+
+	// Doubled so the rule wins over the one that lets what is in a flex container shrink to nothing.
+	& &__tools {
+		box-sizing: content-box;
+		min-block-size: 36px;
+	}
+
+	@media (width <= 680px) {
+		.translate-image__pane {
+			flex: none;
+		}
+
+		// Empty, they have no height: the line between them would double the one under the language bar.
+		.translate-image__pane:empty {
+			display: none;
+		}
+
+		.translate-image__source,
+		.translate-image__picture {
+			flex: none;
+			block-size: 256px;
+		}
+
+		.translate-image__output {
+			flex: none;
+			min-block-size: 128px;
+			overflow: visible;
+		}
+	}
+}
+
+.translate-layout {
+	// What is beside it wraps to the next line before its choices get too narrow.
+	&__views {
+		flex: 1 1 320px;
+	}
+
+	// Takes the shape of the image in it, so that the marks over the text line up.
+	&__image {
+		position: relative;
+		max-inline-size: 100%;
+	}
+
+	&__picture {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+
+	&__lines {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		pointer-events: none;
+
+		polygon {
+			fill: var(--lumo-glyph-brand);
+			fill-opacity: 0.22;
+			stroke: var(--lumo-glyph-brand);
+			stroke-opacity: 0.5;
+			stroke-width: 1;
+			vector-effect: non-scaling-stroke;
+			transition: opacity 0.5s;
+		}
+
+		.translate-layout__line--done {
+			opacity: 0;
+		}
+	}
+
+	&__page {
+		position: relative;
+		flex: none;
+		inline-size: 100%;
+		overflow: hidden;
+		background: white;
+
+		.translate-morph {
+			grid-template: 100% / 100%;
+		}
+	}
+
+	&__page-picture {
+		display: block;
+		transition: opacity 0.5s;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	&__page--untranslated &__page-picture {
+		opacity: 0.5;
+	}
+
+	&__part {
+		position: absolute;
+		padding: 0;
+		border: 0;
+		border-radius: 3.2px;
+		background: transparent;
+		box-shadow: 0 0 0 var(--lumo-space-4) transparent;
+		cursor: pointer;
+		mix-blend-mode: multiply;
+		transition:
+			background-color var(--lumo-duration-150) var(--lumo-easing-standard),
+			box-shadow var(--lumo-duration-150) var(--lumo-easing-standard);
+
+		&:hover,
+		&:focus-visible {
+			background: color-mix(in srgb, var(--lumo-glyph-brand) 10%, transparent);
+			box-shadow: 0 0 0 var(--lumo-space-4) color-mix(in srgb, var(--lumo-glyph-brand) 10%, transparent);
+			outline: none;
+		}
+
+		&:focus-visible {
+			box-shadow:
+				0 0 0 var(--lumo-space-4) color-mix(in srgb, var(--lumo-glyph-brand) 10%, transparent),
+				0 0 0 calc(var(--lumo-space-4) + 2px) var(--lumo-control-border-focus);
+		}
+
+		&--active,
+		&--active:hover {
+			background: color-mix(in srgb, var(--lumo-glyph-brand) 18%, transparent);
+			box-shadow: 0 0 0 var(--lumo-space-4) color-mix(in srgb, var(--lumo-glyph-brand) 18%, transparent);
+		}
+
+		&--edited::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(-1 * var(--lumo-space-8));
+			inline-size: 2px;
+			border-radius: 1px;
+			background: var(--translate-accent);
+		}
+
+		&--commented::after {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(-1 * var(--lumo-space-6));
+			inset-inline-end: calc(-1 * var(--lumo-space-6));
+			inline-size: var(--lumo-space-8);
+			block-size: var(--lumo-space-8);
+			border-radius: 50%;
+			background: var(--translate-accent);
+		}
+	}
+
+	&__place {
+		position: absolute;
+		overflow: hidden;
+		border-radius: 3.2px;
+		background: color-mix(in srgb, var(--lumo-glyph-brand) 16%, transparent);
+		box-shadow: 0 0 0 var(--lumo-space-4) color-mix(in srgb, var(--lumo-glyph-brand) 16%, transparent);
+		mix-blend-mode: multiply;
+	}
+
+	// The shine that passes over it: an element that is moved, which costs no repaint.
+	&__place::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+
+		// stylelint-disable-next-line liberty/use-logical-spec -- moves from the left in both writing directions
+		left: 0;
+		inline-size: 60%;
+		background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+		transform: translateX(100%);
+	}
+
+	&__place::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 0;
+		block-size: calc(var(--share, 0) * 100%);
+		background: color-mix(in srgb, var(--lumo-glyph-brand) 18%, transparent);
+	}
+
+	&__page--waiting::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 0;
+		block-size: 25%;
+		background: linear-gradient(180deg, transparent, var(--lumo-glyph-brand) 50%, transparent);
+		opacity: 0.15;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&__lines {
+			animation: translate-layout-pulse 1.4s ease-in-out infinite;
+		}
+
+		&__page--waiting::after {
+			animation: translate-layout-scan 2s linear infinite;
+		}
+
+		&__place {
+			transition: all 0.25s cubic-bezier(0.3, 0, 0.2, 1);
+		}
+
+		&__place::before {
+			animation: translate-layout-shine 1.6s linear infinite;
+		}
+
+		&__place::after {
+			transition: block-size 0.4s ease-out;
+		}
+	}
+}
+
+@keyframes translate-layout-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes translate-layout-shine {
+	from {
+		transform: translateX(-100%);
+	}
+
+	to {
+		transform: translateX(166.67%);
+	}
+}
+
+@keyframes translate-layout-scan {
+	from {
+		transform: translateY(-105%);
+	}
+
+	to {
+		transform: translateY(405%);
+	}
+}

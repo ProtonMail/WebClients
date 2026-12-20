@@ -1,0 +1,17 @@
+@use 'sass:map';
+
+// The corners of the design, as round corners. Where the browser draws superellipses, the app sets the shape and
+// doubles the radii (`index.scss`), which looks the same size.
+$radii: (
+	frame: 18px,
+	tab: 12px,
+	button: 8px,
+	item: 7px,
+	icon-button: 4px,
+);
+
+@mixin corners($name) {
+	border-radius: calc(#{map.get($radii, $name)} * var(--translate-corner-scale));
+	// stylelint-disable-next-line property-no-unknown -- newer than the linter's list of properties
+	corner-shape: var(--translate-corner-shape);
+}

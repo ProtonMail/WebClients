@@ -45,6 +45,13 @@ export const getIsLumoApp = (toApp?: APP_NAMES) => {
     return toApp === APPS.PROTONLUMO;
 };
 
+/**
+ * Lumo, or an app sold through Lumo plans (Translate): they sign in and sign up on Lumo's pages, with Lumo's plans.
+ */
+export const getIsLumoProductApp = (toApp?: APP_NAMES) => {
+    return getIsLumoApp(toApp) || toApp === APPS.PROTONTRANSLATE;
+};
+
 export const getIsMeetApp = (toApp?: APP_NAMES) => {
     return toApp === APPS.PROTONMEET;
 };

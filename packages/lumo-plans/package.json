@@ -1,0 +1,75 @@
+{
+    "name": "@proton/lumo-plans",
+    "description": "Lumo plan picker and purchase flow, shared by the apps sold through Lumo plans (Lumo, Translate)",
+    "license": "GPL-3.0",
+    "author": "",
+    "sideEffects": [
+        "*.scss"
+    ],
+    "type": "module",
+    "exports": {
+        "./LumoPlansContext": "./LumoPlansContext.tsx",
+        "./lumoOffer": "./lumoOffer.ts",
+        "./lumoPlanOptions": "./lumoPlanOptions.ts",
+        "./lumoPlanState": "./lumoPlanState.ts",
+        "./lumoPricing": "./lumoPricing.ts",
+        "./lumoSubscription": "./lumoSubscription.ts",
+        "./lumoTier": "./lumoTier.ts",
+        "./useLumoPlanOptions": "./useLumoPlanOptions.ts",
+        "./useLumoPlanPurchase": "./useLumoPlanPurchase.ts",
+        "./useLumoPlanState": "./useLumoPlanState.ts",
+        "./components/LumoPlanOptionsModal": "./components/LumoPlanOptionsModal.tsx",
+        "./components/PlanTierCard": "./components/PlanTierCard.tsx",
+        "./components/PlansLoadError": "./components/PlansLoadError.tsx",
+        "./components/utils": "./components/utils.ts",
+        "./components/plan-tier-card-grid": "./components/_plan-tier-card-grid.scss"
+    },
+    "scripts": {
+        "check:types": "tsc --checkers 1",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
+        "lint": "oxlint --quiet",
+        "test": "vitest",
+        "test:ci": "pnpm run test --run",
+        "test:watch": "pnpm run test --watch"
+    },
+    "dependencies": {
+        "@proton/account": "workspace:^",
+        "@proton/app-context": "workspace:^",
+        "@proton/atoms": "workspace:^",
+        "@proton/components": "workspace:^",
+        "@proton/payments": "workspace:^",
+        "@proton/payments-hooks": "workspace:^",
+        "@proton/redux-shared-store": "workspace:^",
+        "@proton/shared": "workspace:^",
+        "@proton/styles": "workspace:^",
+        "@proton/unleash": "workspace:^",
+        "clsx": "catalog:",
+        "lucide-react": "catalog:",
+        "ttag": "catalog:"
+    },
+    "devDependencies": {
+        "@proton/oxlint-config": "workspace:^",
+        "@proton/types": "workspace:^",
+        "@proton/vitest-config": "workspace:^",
+        "@testing-library/dom": "catalog:",
+        "@testing-library/react": "catalog:",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "@types/webpack-env": "catalog:",
+        "@typescript/native": "catalog:",
+        "@vitejs/plugin-react": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "oxlint": "catalog:",
+        "oxlint-tsgolint": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "react": "^18.3.1 || ^19.0.0",
+        "react-dom": "^18.3.1 || ^19.0.0"
+    }
+}

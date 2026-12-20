@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
 import { PLANS } from '@proton/payments/core/constants';
+import { getIsLumoProductApp } from '@proton/shared/lib/authentication/apps';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 
 import bundle from './logo/plan-bundle.svg';
@@ -169,7 +170,7 @@ const getSrc = ({ planName, app, dark }: Pick<Props, 'planName' | 'app' | 'dark'
     if (app === APPS.PROTONMEET) {
         return meetFree;
     }
-    if (app === APPS.PROTONLUMO) {
+    if (getIsLumoProductApp(app)) {
         return lumoFree;
     }
 

@@ -10,11 +10,11 @@ import { ApiUsageDashboard } from './ApiUsageDashboard';
 
 vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
-vi.mock('./useApiUsageSummary', () => ({
+vi.mock('@proton/lumo-usage/useApiUsageSummary', () => ({
     useApiUsageSummary: () => ({ dates: [], rows: [], isLoading: false, error: false }),
 }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-lumo' }) }));
-vi.mock('./ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
+vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({ ApiTokenUsageChart: () => null }));
 vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({ LumoCreditsModal: () => null }));
 
 const getUrl = 'payments/v5/products/lumo-credit';

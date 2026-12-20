@@ -1,13 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
+import { useLumoPlanOptions } from '@proton/lumo-plans/useLumoPlanOptions';
+
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useRemainingLimits } from '../../services/usageLimitsStore';
 import { ComposerMode } from '../../types';
 import { ComposerImageLimitUpsell, getImageLimitUpsellCopy } from './ComposerImageLimitUpsell';
 
 vi.mock('../../hooks/useLumoPlan', () => ({ useLumoPlan: vi.fn() }));
-vi.mock('../../features/plan/useLumoPlanOptions', () => ({ useLumoPlanOptions: vi.fn() }));
+vi.mock('@proton/lumo-plans/useLumoPlanOptions', () => ({ useLumoPlanOptions: vi.fn() }));
 vi.mock('../../services/usageLimitsStore', () => ({
     isLimitExhausted: (remaining: number | undefined) => remaining === 0,
     useRemainingLimits: vi.fn(),

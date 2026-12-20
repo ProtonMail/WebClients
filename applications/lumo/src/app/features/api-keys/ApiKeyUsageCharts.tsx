@@ -4,15 +4,17 @@ import { c } from 'ttag';
 
 import { Sparkline } from '@proton/charts/Sparkline';
 import type { TooltipHover } from '@proton/charts/VerticalBarChart.types';
+import { ApiTokenUsageChart } from '@proton/lumo-usage/ApiTokenUsageChart';
+import { getSourceUsageDays, getUsageByModel, sumUsage } from '@proton/lumo-usage/apiUsage';
+import { USAGE_TOKEN_SERIES } from '@proton/lumo-usage/tokenSeries';
+import { formatTokenCount, shortDayLabel } from '@proton/lumo-usage/usageFormat';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
-import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES } from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend, LUMO_CHART_TOOLTIP_CLASS_NAME } from './ApiTokenUsageLegend';
 import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { GHOST_DATA, formatTokenCount, shortDayLabel } from './apiKeysHelpers';
-import { getSourceUsageDays, getUsageByModel, sumUsage } from './apiUsage';
+import { GHOST_DATA } from './apiKeysHelpers';
 
 export const UsageSparklineCompact = ({ usage }: { usage: TokenUsageState }) => {
     const { days, totalTokenCount, totalApiCalls, isLoading, error } = usage;
@@ -175,6 +177,7 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
                         )}
                         series={USAGE_TOKEN_SERIES.api}
                         height={228}
+                        tooltipClassName={LUMO_CHART_TOOLTIP_CLASS_NAME}
                     />
                 </div>
             </div>

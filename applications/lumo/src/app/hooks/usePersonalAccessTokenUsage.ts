@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
-import { DAY } from '@proton/shared/lib/constants';
-
-import { type UsageRow, toUsageRows } from '../features/api-keys/apiUsage';
-import type { UsageDay, UsageSummaryResponse } from '../remote/usage';
-import { getInputTokens, getUsageSummaryRequest } from '../remote/usage';
+import { type UsageRow, toUsageRows } from '@proton/lumo-usage/apiUsage';
+import type { UsageDay, UsageSummaryResponse } from '@proton/lumo-usage/usage';
+import { getInputTokens, getUsageSummaryRequest } from '@proton/lumo-usage/usage';
+import { getLastUtcDates } from '@proton/lumo-usage/usageFormat';
 
 export interface TokenUsageDay {
     Date: string;
@@ -21,11 +20,6 @@ export interface TokenUsageState {
     isLoading: boolean;
     error: boolean;
 }
-
-const toISODate = (date: Date) => date.toISOString().slice(0, 10);
-
-export const getLastUtcDates = (dayCount: number, now: Date): string[] =>
-    Array.from({ length: dayCount }, (_, i) => toISODate(new Date(now.getTime() - (dayCount - 1 - i) * DAY)));
 
 export const getTokenUsageDays = (days: UsageDay[]): TokenUsageDay[] =>
     days.map((day) => ({

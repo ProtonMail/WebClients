@@ -10,11 +10,6 @@ import { Input } from '@proton/atoms/Input/Input';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import useLoading from '@proton/hooks/useLoading';
-import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
-
-import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
-import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { formatTokenCount } from './apiKeysHelpers';
 import {
     type ApiMemberUsage,
     filterMembersBySearch,
@@ -23,7 +18,12 @@ import {
     getMemberApiAccess,
     isApiAccessOnForEveryone,
     getCostLabel,
-} from './apiUsage';
+} from '@proton/lumo-usage/apiUsage';
+import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+
+import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
+import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
 import { useApiUsageMembers } from './useApiUsageMembers';
 import { useMembersLumoApi } from './useMembersLumoApi';
 
