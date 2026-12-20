@@ -35,20 +35,20 @@
         "@types/react-dom": "catalog:",
         "@typescript/native": "catalog:",
         "husky": "^9.1.7",
-        "knip": "^6.55.0",
-        "lint-staged": "^17.6.3",
+        "knip": "^6.56.2",
+        "lint-staged": "^17.7.0",
         "nyc": "^17.1.0",
         "oxfmt": "catalog:",
         "oxlint": "catalog:",
         "oxlint-tsgolint": "catalog:",
         "sort-package-json": "^4.1.0",
         "stylelint": "catalog:",
-        "turbo": "2.11.13"
+        "turbo": "2.11.17"
     },
-    "packageManager": "pnpm@12.25.1",
+    "packageManager": "pnpm@12.30.1",
     "engines": {
         "node": "^26.15.1",
-        "pnpm": "^12.25.1"
+        "pnpm": "^12.30.1"
     },
     "publishConfig": {
         "registry": "https://pkg.protontech.ch/npm/web-npm/"

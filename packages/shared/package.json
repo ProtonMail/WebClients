@@ -566,7 +566,7 @@
         "@protontech/telemetry": "^2.4.0",
         "@protontech/tidy-url": "^1.18.6",
         "@protontech/timezone-support": "catalog:",
-        "@scure/base": "^2.4.0",
+        "@scure/base": "^2.5.1",
         "@sentry/browser": "catalog:",
         "@sentry/types": "catalog:",
         "@types/node": "catalog:",
@@ -577,13 +577,13 @@
         "file-saver": "^2.0.5",
         "history": "catalog:",
         "ical.js": "catalog:",
-        "linkify-it": "^5.0.2",
+        "linkify-it": "^5.0.4",
         "lodash": "catalog:",
         "papaparse": "catalog:",
         "tinycolor2": "catalog:",
         "tldts": "catalog:",
         "ttag": "catalog:",
-        "ua-parser-js": "^1.0.41"
+        "ua-parser-js": "^1.0.42"
     },
     "devDependencies": {
         "@proton/i18n": "workspace:^",
