@@ -13,7 +13,8 @@ interface NgcState {
     app: NgcApp | undefined;
 }
 
-const NgcContext = createContext(false);
+/** Whether the NGC uplift applies. Exported for static renders, such as the boot screens, that only need the value */
+export const NgcContext = createContext(false);
 const SetNgcContext = createContext<(state: NgcState) => void>(() => {});
 
 /**
