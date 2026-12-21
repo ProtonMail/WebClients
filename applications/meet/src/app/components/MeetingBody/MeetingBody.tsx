@@ -128,8 +128,8 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
                         <CircleLoader
                             srLabelHidden
                             aria-hidden="true"
-                            className="shrink-0 w-custom h-custom"
-                            style={{ '--w-custom': '1rem', '--h-custom': '1rem' }}
+                            className="shrink-0 color-primary"
+                            style={{ fontSize: '1rem' }}
                         />
                         <span>{c('Info').t`Connection lost. Reconnecting…`}</span>
                     </TopBanner>

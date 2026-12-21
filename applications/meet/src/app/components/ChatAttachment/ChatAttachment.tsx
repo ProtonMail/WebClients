@@ -246,7 +246,7 @@ const MediaPlaceholder = ({ thumbnailUrl, children }: { thumbnailUrl?: string; c
                 className="flex items-center justify-center bg-weak w-custom h-custom"
                 style={{ ...MEDIA_RADIUS_STYLE, '--w-custom': '12rem', '--h-custom': '8rem' }}
             >
-                {!children && <CircleLoader srLabelHidden />}
+                {!children && <CircleLoader srLabelHidden className="color-primary" />}
             </div>
         )}
         {children && <div className="absolute inset-0 flex items-center justify-center">{children}</div>}

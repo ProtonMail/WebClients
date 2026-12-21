@@ -545,7 +545,7 @@ export const ChatMessage = ({
             disabled={!canSend(message)}
         >
             {chatMessageLoading ? (
-                <CircleLoader aria-hidden="true" className="color-norm w-4 h-4" />
+                <CircleLoader aria-hidden="true" style={{ fontSize: '1rem' }} />
             ) : (
                 <IcMeetSend size={isThread ? 4 : 5} className="ml-0.5 color-norm" />
             )}

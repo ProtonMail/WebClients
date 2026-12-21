@@ -37,7 +37,7 @@ export const WhiteboardLayout = () => {
                 />
             ) : (
                 <div className="h-full w-full flex items-center justify-center">
-                    <CircleLoader size="large" />
+                    <CircleLoader size="large" className="color-primary" />
                 </div>
             )}
             {pendingClear && (

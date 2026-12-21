@@ -54,11 +54,7 @@ export const BackgroundEffectInitializingOverlay = ({
                 </>
             ) : (
                 <>
-                    <CircleLoader
-                        aria-hidden="true"
-                        className="color-primary w-custom h-custom"
-                        style={{ '--w-custom': '2.5rem', '--h-custom': '2.5rem' }}
-                    />
+                    <CircleLoader aria-hidden="true" className="color-primary" style={{ fontSize: '2.5rem' }} />
                     <span className={textClassName}>
                         {initializingBackgroundEffect && getInitializingText(initializingBackgroundEffect)}
                     </span>

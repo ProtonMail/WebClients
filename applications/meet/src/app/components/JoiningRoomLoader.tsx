@@ -41,11 +41,7 @@ export const JoiningRoomLoader = ({ participantCount, header, subtitle }: Joinin
         >
             <h2 className="mt-6 mb-4 text-center text-semibold">{displayHeader}</h2>
             {displaySubtitle && <div className="color-weak mb-8 text-center">{displaySubtitle}</div>}
-            <CircleLoader
-                aria-hidden="true"
-                className="color-primary w-custom h-custom"
-                style={{ '--w-custom': '5.3rem', '--h-custom': '5.3rem', '--stroke-width': 1.3 }}
-            />
+            <CircleLoader aria-hidden="true" className="color-primary" style={{ fontSize: '2.5rem' }} />
         </output>
     );
 };

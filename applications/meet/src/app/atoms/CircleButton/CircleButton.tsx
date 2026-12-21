@@ -74,12 +74,7 @@ export const CircleButton = ({
 
     const getToggleIcon = () => {
         if (loading) {
-            return (
-                <CircleLoader
-                    className="w-custom h-custom"
-                    style={{ '--w-custom': '1.5rem', '--h-custom': '1.5rem', '--stroke-width': 1.3 }}
-                />
-            );
+            return <CircleLoader style={{ fontSize: '1.5rem' }} />;
         }
 
         return <IconComponent viewBox={iconViewPort} size={size} />;

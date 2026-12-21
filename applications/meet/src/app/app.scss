@@ -667,3 +667,9 @@ button {
 	-webkit-text-fill-color: transparent;
 	text-decoration: none;
 }
+
+// 32px / 1em keeps the ring 2px only while the loader is sized with font-size (CircleLoader draws it at 1em).
+.circle-loader .circle-loader-track,
+.circle-loader .circle-loader-circle {
+	stroke-width: calc(1px * tan(atan2(32px, 1em)));
+}
