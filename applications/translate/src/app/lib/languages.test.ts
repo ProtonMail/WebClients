@@ -1,3 +1,5 @@
+import { vi } from 'vitest';
+
 import {
     createCustomLanguage,
     getCustomLanguageRule,
@@ -70,6 +72,22 @@ describe('language names', () => {
     it('names a regional variant after its language, with the short name of the region', () => {
         expect(getLanguageDisplayName('en-GB', 'en')).toBe('English (UK)');
         expect(getLanguageDisplayName('pt-BR', 'en')).toBe('Portuguese (Brazil)');
+    });
+
+    it('names a language in English where the browser has no name for it, never by its code', () => {
+        // As Chrome on Android, whose names leave out Belarusian and Bosnian: the code by default, nothing if asked
+        const names = vi.spyOn(Intl, 'DisplayNames').mockImplementation(function (
+            _locales?: unknown,
+            options?: Intl.DisplayNamesOptions
+        ) {
+            return { of: (code: string) => (options?.fallback === 'none' ? undefined : code) };
+        } as unknown as typeof Intl.DisplayNames);
+        try {
+            expect(getLanguageDisplayName('be', 'en')).toBe('Belarusian');
+            expect(getLanguageDisplayName('bs', 'en')).toBe('Bosnian');
+        } finally {
+            names.mockRestore();
+        }
     });
 
     it('names the two Chinese by their script', () => {
