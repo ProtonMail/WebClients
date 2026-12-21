@@ -4,9 +4,9 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { Marks } from '@proton/atoms/Marks/Marks';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import { useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
-import Marks from '@proton/components/components/text/Marks';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { useOnline } from '@proton/pass/components/Core/ConnectivityProvider';

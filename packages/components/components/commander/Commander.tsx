@@ -4,6 +4,7 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Kbd } from '@proton/atoms/Kbd/Kbd';
+import { Mark } from '@proton/atoms/Mark/Mark';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import type { IconComponent } from '@proton/icons/component';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
@@ -14,7 +15,6 @@ import DropdownMenuButton from '../dropdown/DropdownMenuButton';
 import Form from '../form/Form';
 import type { ModalProps } from '../modalTwo/Modal';
 import ModalTwo from '../modalTwo/Modal';
-import Mark from '../text/Mark';
 import { InputField as InputFieldTwo } from '../v2/field/InputField';
 
 import './Commander.scss';

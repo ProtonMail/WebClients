@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 
-import Mark from './Mark';
+import { Mark } from './Mark';
 
 describe('Mark component', () => {
     const input = `Eh, toi, l'ours mal léché`;

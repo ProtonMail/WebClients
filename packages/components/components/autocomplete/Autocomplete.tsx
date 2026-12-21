@@ -1,12 +1,12 @@
 import type { ReactNode, RefObject } from 'react';
 import { useRef } from 'react';
 
+import { Marks } from '@proton/atoms/Marks/Marks';
 import type { MatchChunk } from '@proton/shared/lib/helpers/regex';
 
 import type { Props as InputProps } from '../input/Input';
 import Input from '../input/Input';
 import Option from '../option/Option';
-import Marks from '../text/Marks';
 import AutocompleteList from './AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from './useAutocomplete';
 

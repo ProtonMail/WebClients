@@ -4,10 +4,10 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 import Option from '@proton/components/components/option/Option';
-import Marks from '@proton/components/components/text/Marks';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { isValidHttpUrl } from '@proton/shared/lib/helpers/url';

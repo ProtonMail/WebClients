@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { Mark } from '@proton/atoms/Mark/Mark';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import SearchInput from '@proton/components/components/input/SearchInput';
-import Mark from '@proton/components/components/text/Mark';
 import clsx from '@proton/utils/clsx';
 import generateUID from '@proton/utils/generateUID';
 

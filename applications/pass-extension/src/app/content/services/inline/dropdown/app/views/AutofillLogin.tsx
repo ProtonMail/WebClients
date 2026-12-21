@@ -3,7 +3,7 @@ import { type FC, useCallback, useEffect, useMemo } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import Marks from '@proton/components/components/text/Marks';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import { IcArrowWithinSquare } from '@proton/icons/icons/IcArrowWithinSquare';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { usePassCore } from '@proton/pass/components/Core/PassCoreProvider';

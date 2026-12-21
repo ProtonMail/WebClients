@@ -2,6 +2,7 @@ import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
 import type { Input } from '@proton/atoms/Input/Input';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
 import { canonicalizeEmail } from '@proton/shared/lib/helpers/email';
@@ -23,7 +24,6 @@ import {
 import AutocompleteList from '../../autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '../../autocomplete/useAutocomplete';
 import Option from '../../option/Option';
-import Marks from '../../text/Marks';
 import { InputField } from '../field/InputField';
 import type { InputFieldProps } from '../field/InputField';
 

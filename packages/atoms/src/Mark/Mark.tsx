@@ -4,14 +4,14 @@ import { memo } from 'react';
 import { escapeRegex, getMatches } from '@proton/shared/lib/helpers/regex';
 import { normalize } from '@proton/shared/lib/helpers/string';
 
-import Marks from './Marks';
+import { Marks } from '../Marks/Marks';
 
 interface Props {
     children?: ReactNode;
     value?: string;
 }
 
-const Mark = ({ children: text, value: search }: Props) => {
+export const Mark = memo(function Mark({ children: text, value: search }: Props) {
     if (!search || typeof text !== 'string') {
         return <>{text}</>;
     }
@@ -20,6 +20,4 @@ const Mark = ({ children: text, value: search }: Props) => {
     const regex = new RegExp(escapeRegex(normalizedSearchText), 'gi');
     const chunks = getMatches(regex, normalizedText);
     return <Marks chunks={chunks}>{text}</Marks>;
-};
-
-export default memo(Mark);
+});

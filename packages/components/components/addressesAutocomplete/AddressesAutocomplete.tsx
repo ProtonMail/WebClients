@@ -1,6 +1,7 @@
 import type { KeyboardEvent, RefObject } from 'react';
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
+import { Marks } from '@proton/atoms/Marks/Marks';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { IcCircleFilled } from '@proton/icons/icons/IcCircleFilled';
@@ -14,7 +15,6 @@ import AutocompleteList from '../autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '../autocomplete/useAutocomplete';
 import type { Props as InputProps } from '../input/Input';
 import Input from '../input/Input';
-import Marks from '../text/Marks';
 import AddressesAutocompleteOption from './AddressesAutocompleteOption';
 import type { AddressesAutocompleteItem, GroupsWithContactsMap } from './helper';
 import {
