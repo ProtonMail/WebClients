@@ -14,7 +14,7 @@ export type SelectedPasskey = SelectedItem & { name: string; username: string; c
 
 type WebAuthnIntercept<T> = { intercept: false } | { intercept: true; response: T };
 
-export type PasskeyQueryPayload = { credentialIds: number[][]; domain: string };
+export type PasskeyQueryPayload = { credentialIds: number[][]; domain: string; rpId: string };
 
 export type PasskeyCreatePayload = { domain?: string; request: string };
 export type PasskeyCreateResponse = WebAuthnIntercept<WasmGeneratePasskeyResponse>;
