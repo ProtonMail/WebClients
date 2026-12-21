@@ -16,6 +16,7 @@ export interface ConsumeForkParameters {
     payloadType: 'offline' | 'default';
     forkType: ForkType | undefined;
     returnUrl?: string;
+    roundTripSecret?: string;
 }
 
 const getValidatedSource = (string: string | null): SessionSource => {
@@ -40,7 +41,7 @@ export const getConsumeForkParameters = (searchParams: URLSearchParams): Consume
     const payloadType = searchParams.get(ForkSearchParameters.PayloadType) || '';
     const source = getValidatedSource(searchParams.get(ForkSearchParameters.Source));
 
-    const state = unparsedState.slice(0, 100);
+    const [state, roundTripSecret] = unparsedState.slice(0, 100).split('.');
     const key = base64StringKey.length ? getValidatedRawKey(base64StringKey) : undefined;
 
     if (!selector || !key) {
@@ -58,5 +59,6 @@ export const getConsumeForkParameters = (searchParams: URLSearchParams): Consume
         payloadVersion: getValidatedPayloadVersion(payloadVersion),
         payloadType: payloadType === 'offline' ? payloadType : 'default',
         returnUrl: getReturnUrlParameter(searchParams),
+        roundTripSecret: roundTripSecret || undefined,
     };
 };

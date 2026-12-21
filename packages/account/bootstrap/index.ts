@@ -185,6 +185,7 @@ export interface SessionPayloadData<IncludeUser extends boolean> {
     basename: string | undefined;
     url?: string;
     reloadDocument?: boolean;
+    roundTripSecret?: string;
 }
 
 interface PerformanceMeasure {
@@ -202,6 +203,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
     localID: localIDParam,
     performanceMeasure,
     resumeOptions = { user: false as IncludeUser },
+    forkEntryPath = FORK_PATH,
 }: {
     pathname: string;
     authentication: AuthenticationStore;
@@ -209,6 +211,8 @@ export const loadSession = async <IncludeUser extends boolean = false>({
     searchParams: URLSearchParams;
     unauthenticatedReturnUrl?: string;
     localID?: number;
+    /** Where the fork comes back, when the app asked Account for another path than /login, see `requestFork` */
+    forkEntryPath?: string;
     performanceMeasure?: {
         consumeFork: PerformanceMeasure;
         resumeSession: PerformanceMeasure;
@@ -239,7 +243,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
 
     try {
         if (localID === undefined) {
-            if (pathname.startsWith(FORK_PATH)) {
+            if (pathname.startsWith(forkEntryPath)) {
                 performanceMeasure?.consumeFork.start();
                 const result = await maybeConsumeFork({ api, mode: authentication.mode });
                 performanceMeasure?.consumeFork.end();
@@ -254,6 +258,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
                         basename: authentication.basename,
                         url: result.forkState.url,
                         reloadDocument: result.forkState.reloadDocument,
+                        roundTripSecret: result.forkState.roundTripSecret,
                     };
                 }
             }

@@ -20,6 +20,7 @@ import type { Api } from '../../interfaces/Api';
 import type { User } from '../../interfaces/User';
 import type { SessionSource } from '../SessionInterface';
 import { getUser } from '../getUser';
+import { appendReturnUrlParams } from '../returnUrl';
 import { getForkDecryptedBlob } from './blob';
 import {
     ExtraSessionForkSearchParameters,
@@ -62,7 +63,11 @@ export const requestFork = ({
     searchParams.append(ForkSearchParameters.App, fromApp);
 
     const state = crypto.getRandomValues(new Uint8Array(32)).toBase64({ alphabet: 'base64url', omitPadding: true });
-    searchParams.append(ForkSearchParameters.State, state);
+    // The secret is not saved with the fork state, it only comes back with the login redirect
+    searchParams.append(
+        ForkSearchParameters.State,
+        extra?.roundTripSecret ? `${state}.${extra.roundTripSecret}` : state
+    );
     searchParams.append(ForkSearchParameters.Version, `${ForkVersion}`);
     if (localID !== undefined) {
         searchParams.append(ForkSearchParameters.LocalID, `${localID}`);
@@ -96,6 +101,10 @@ export const requestFork = ({
     }
     if (extra?.email) {
         searchParams.append(ExtraSessionForkSearchParameters.Email, `${extra.email}`);
+    }
+
+    if (extra?.forkEntryPath) {
+        appendReturnUrlParams(searchParams, { url: extra.forkEntryPath });
     }
 
     setForkStateData(state, {
