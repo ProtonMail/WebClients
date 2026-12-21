@@ -11,7 +11,7 @@ import { useLumoPlanState } from '@proton/lumo-plans/useLumoPlanState';
 import SubscriptionModalProvider from '@proton/payments-ui/containers/payments/subscription/SubscriptionModalProvider';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import { isPaid } from '@proton/shared/lib/user/helpers';
+import { hasPaidPass, isPaid } from '@proton/shared/lib/user/helpers';
 
 import { PlanPairModal } from '../components/PlanPairModal';
 import type { PlanPair } from '../lib/planPairs';
@@ -32,13 +32,14 @@ const takeShowPlansAfterSignIn = () => {
 
 /**
  * Lumo API access, as Lumo's API page reads it, makes API, whose translations draw on the API credits. Any other paid
- * Proton plan makes Paid. Until the entitlements are loaded, an account with API access counts as Paid.
+ * Proton plan makes Paid, Pass bought for life or through SimpleLogin included: neither is a subscription, so `isPaid`
+ * alone misses them. Until the entitlements are loaded, an account with API access counts as Paid.
  */
 const getTier = (user: UserModel | undefined, hasLumoApi: boolean): TranslateTier => {
     if (hasLumoApi) {
         return 'api';
     }
-    return user && isPaid(user) ? 'paid' : 'registered';
+    return user && (isPaid(user) || hasPaidPass(user)) ? 'paid' : 'registered';
 };
 
 /** Translate is web only, so plans are always sold here. */
