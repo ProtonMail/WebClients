@@ -14,3 +14,15 @@
 
 	@include plan-tier-card-rows;
 }
+
+.lumo-account-plan-cards__grid--single {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+// The business card alone in its row: pitch and action, then the features beside them when there is room.
+.lumo-business-plan-card--wide {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: var(--lumo-space-20) var(--lumo-space-32);
+	align-items: start;
+}

@@ -80,4 +80,5 @@ const thunk = ({ api: apiOverride, cache }: { api?: Api; cache?: CacheType } = {
 };
 
 export const entitlementsReducer = { [name]: slice.reducer };
+export const entitlementsFulfilled = slice.actions.fulfilled;
 export const entitlementsThunk = thunk;

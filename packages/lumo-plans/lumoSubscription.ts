@@ -58,11 +58,11 @@ const showsCurrentPlanCard = ({ tier, subscription }: LumoSubscription) => {
 };
 
 /**
- * The Settings subscription panel. `upgrades` are the plans on sale above the current one, lowest first.
+ * The Settings subscription panel. `upgrades` are the highest plans on sale above the current one, lowest first.
  *
  * | Current | Billed monthly                         | Billed yearly            |
  * | ------- | -------------------------------------- | ------------------------ |
- * | Free    | Basic, Plus                            | -                        |
+ * | Free    | Plus, Ultra                            | -                        |
  * | Basic   | Plus, Ultra                            | Plus, Ultra              |
  * | Plus    | Plus (switch to yearly), Ultra         | Ultra                    |
  * | Ultra   | Ultra (switch to yearly), business     | business                 |

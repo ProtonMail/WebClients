@@ -150,3 +150,12 @@ describe('LumoPlanProvider with LumoMultiSubscriptions off', () => {
         expect(plan.offer).toEqual({ kind: 'none' });
     });
 });
+
+describe('LumoPlanProvider for Visionary', () => {
+    it('finds Visionary when it is not the primary subscription', () => {
+        const plan = renderPlan({ subscriptions: [webMailPlus, buildSubscription(PLANS.VISIONARY)], hasSeat: true });
+
+        expect(plan.isVisionary).toBe(true);
+        expect(plan.lumoTier).toBe('visionary');
+    });
+});

@@ -39,6 +39,7 @@ import { isOrganizationDuo, isOrganizationFamily } from '@proton/shared/lib/orga
 import { getPlanName as getSubscriptionPlanName } from '@proton/shared/lib/payments/subscription/helpers/plan-info';
 
 import { AccountPlanCards } from '../../../features/plan/components/AccountPlanCards';
+import { LumoIncludedPlanCard } from '../../../features/plan/components/LumoIncludedPlanCard';
 import { useLumoUserSettings } from '../../../hooks';
 import { useDictationLanguage } from '../../../hooks/useDictationLanguage';
 import { useDriveFolderIndexing } from '../../../hooks/useDriveFolderIndexing';
@@ -532,7 +533,8 @@ const getPlanName = (hasLumoSeat: boolean, isVisionary: boolean, hasLumoB2B: boo
         // translator: Generic badge for a Lumo business seat whose subscription name is unavailable.
         return c('collider_2025: Title').t`${LUMO_SHORT_APP_NAME} Business`;
     }
-    if (hasLumoSeat || isVisionary) {
+    // Visionary includes Lumo and gets its own "Visionary" badge, so it needs no generic Lumo badge.
+    if (hasLumoSeat && !isVisionary) {
         // translator: Badge next to the user's account name. ${LUMO_SHORT_APP_NAME} is the product name.
         return c('collider_2025: Title').t`${LUMO_SHORT_APP_NAME} Plus`;
     }
@@ -763,6 +765,12 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
                     <AccountPlanCards
                         current={currentLumoSubscription}
                         loading={<AccountSubscriptionSkeleton showActions={false} />}
+                    />
+                ) : isVisionary ? (
+                    <LumoIncludedPlanCard
+                        title={PLAN_NAMES[PLANS.VISIONARY]}
+                        // translator: describes the Visionary plan, which includes Lumo. ${LUMO_SHORT_APP_NAME} is the product name
+                        description={c('lumo_2026: Info').t`The best of ${LUMO_SHORT_APP_NAME}, at no extra cost`}
                     />
                 ) : (
                     <LumoSettingsUpsellSection />

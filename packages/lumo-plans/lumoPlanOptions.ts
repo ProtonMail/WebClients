@@ -33,7 +33,7 @@ export interface LumoPlanOptions {
      * then every plan the user can buy. Empty unless `upgradeAction` is `plan-cards`.
      */
     planTable: LumoPlanCard[];
-    /** Settings "Upgrade your plan": the next plans above the current one, at most two. */
+    /** Settings "Upgrade your plan": the highest plans the user can buy, at most two, lowest first. */
     settingsCards: LumoTierPlan[];
     /** The "Recommended" badge, when that plan is on offer. */
     recommended?: LumoTierPlan;
@@ -94,7 +94,8 @@ export const getLumoPlanOptions = ({
         upgradeAction: 'plan-cards',
         currentPlan,
         planTable: currentPlan ? [currentPlan, ...cards] : cards,
-        settingsCards: cards.slice(0, SETTINGS_CARD_COUNT),
+        // The highest plans on offer: a free user sees Plus next to Ultra, Basic stays in the plan table.
+        settingsCards: cards.slice(-SETTINGS_CARD_COUNT),
         recommended: cards.includes(RECOMMENDED_LUMO_PLAN) ? RECOMMENDED_LUMO_PLAN : undefined,
     };
 };

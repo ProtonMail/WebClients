@@ -163,5 +163,8 @@ const modelThunk = (options?: {
 };
 
 export const subscriptionReducer = { [name]: slice.reducer };
+export const subscriptionFulfilled = slice.actions.fulfilled;
+/** Whether a subscription value is a placeholder (`dummy`, such as the free subscription) or the fetched one. */
+export { ValueType as SubscriptionValueType };
 export const subscriptionThunk = modelThunk;
 export * from './startListeningToPlanNameChange';
