@@ -25,6 +25,8 @@ export const handleSwitchAccountFork = (
     return requestFork({
         fromApp: appName,
         forkType,
+        // A click from a signed in app: Back from account returns to it
+        navigation: 'push',
         ...(extra ? { extra } : {}),
     });
 };

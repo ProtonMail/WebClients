@@ -55,6 +55,7 @@ export const PageHeader = ({ showAppSwitcher = true, isInstantJoin = false, upse
         requestFork({
             fromApp: APPS.PROTONMEET,
             forkType: ForkType.SIGNUP,
+            navigation: 'push',
             extra: {
                 returnUrl,
             },

@@ -20,6 +20,7 @@ export const MeetSignIn = forwardRef<HTMLButtonElement, Props>(
             requestFork({
                 fromApp: APPS.PROTONMEET,
                 forkType: ForkType.LOGIN,
+                navigation: 'push',
                 extra: {
                     returnUrl,
                 },
