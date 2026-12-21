@@ -71,27 +71,46 @@ function finishAbandonedGeneration(store: RecoveryStore, id: string): void {
     store.dispatch(updateConversationStatus({ id, status: ConversationStatus.COMPLETED }));
 }
 
-async function restoreCheckpoint(store: RecoveryStore, record: RecoveryRecord): Promise<boolean> {
+function isRecoveryComplete(record: RecoveryRecord): boolean {
+    return record.checkpoint.phase === 'completed' && record.checkpoint.title?.phase !== 'streaming';
+}
+
+async function restoreCheckpoint(
+    store: RecoveryStore,
+    record: RecoveryRecord,
+    isActive: () => boolean,
+    { restoreAttachments = true } = {}
+): Promise<boolean> {
     const id = record.conversation.id;
-    const state = store.getState();
     const localConversation = await extraThunkArguments.dbApi?.getConversationById(id);
+    if (!isActive()) {
+        return false;
+    }
     if (localConversation?.deleted) {
         await generationRecoveryStore().remove(id, record.checkpoint.jobId);
         return false;
     }
-    if (!state.spaces[record.space.id]) {
+    if (isActive() && !store.getState().spaces[record.space.id]) {
         store.dispatch(addSpace(record.space));
     }
-    if (!state.conversations[id]) {
+    if (isActive() && !store.getState().conversations[id]) {
         store.dispatch(addConversation(record.conversation));
     }
-    for (const entry of record.attachments) {
-        const attachment = await restoreRecoveryAttachment(entry, extraThunkArguments.dbApi);
-        if (!store.getState().attachments[attachment.id]) {
-            store.dispatch(addAttachment(attachment));
+    if (restoreAttachments) {
+        for (const entry of record.attachments) {
+            const attachment = await restoreRecoveryAttachment(entry, extraThunkArguments.dbApi, isActive);
+            if (!attachment || !isActive()) {
+                return false;
+            }
+            if (!store.getState().attachments[attachment.id]) {
+                store.dispatch(addAttachment(attachment));
+            }
         }
     }
     for (const message of record.ancestors) {
+        if (!isActive()) {
+            return false;
+        }
         if (!store.getState().messages[message.id]) {
             store.dispatch(addMessage(message));
         }
@@ -216,14 +235,14 @@ async function observeCheckpoint(attempt: RecoveryAttempt): Promise<void> {
     if (!record || record.conversation.ghost || !attempt.isActive()) {
         return;
     }
-    if (!(await restoreCheckpoint(attempt.store, record)) || !attempt.isActive()) {
+    if (!(await restoreCheckpoint(attempt.store, record, attempt.isActive)) || !attempt.isActive()) {
         return;
     }
     const localMessage = attempt.store.getState().messages[record.message.id];
     if (!localMessage || localMessage.placeholder) {
         attempt.store.dispatch(addMessage(record.message));
     }
-    if (record.checkpoint.phase !== 'completed' || record.checkpoint.title?.phase === 'streaming') {
+    if (!isRecoveryComplete(record)) {
         attempt.store.dispatch(updateConversationStatus({ id: attempt.id, status: ConversationStatus.GENERATING }));
     }
 }
@@ -260,10 +279,12 @@ async function recoverCheckpoint(attempt: RecoveryAttempt): Promise<void> {
         if (extraThunkArguments.dbApi && !generationRegistry.canRecover()) {
             return;
         }
-        if (!(await restoreCheckpoint(store, record)) || !isActive()) {
+        const completed = isRecoveryComplete(record);
+        const restoreAttachments = completed || (id === conversationId && !paused.has(id));
+        if (!(await restoreCheckpoint(store, record, isActive, { restoreAttachments })) || !isActive()) {
             return;
         }
-        if (record.checkpoint.phase === 'completed' && record.checkpoint.title?.phase !== 'streaming') {
+        if (completed) {
             await saveCompletion(record);
             return;
         }
@@ -305,12 +326,18 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             return;
         }
         let active = true;
+        let checkedOffline = false;
         const isActive = () => active;
         const restore = async () => {
-            if (!active || document.visibilityState === 'hidden' || !navigator.onLine) {
+            const online = navigator.onLine;
+            if (online) {
+                checkedOffline = false;
+            } else if (checkedOffline || !conversationId) {
                 return;
             }
-            const storage = generationRecoveryStore();
+            if (!active || document.visibilityState === 'hidden') {
+                return;
+            }
             if (conversationId && generationRegistry.isInProgress(conversationId)) {
                 return;
             }
@@ -319,6 +346,18 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             }
             checking.current = true;
             try {
+                const storage = generationRecoveryStore();
+                if (!online && conversationId) {
+                    const record = await storage.get<RecoveryRecord>(conversationId);
+                    if (!active || generationRegistry.isInProgress(conversationId)) {
+                        return;
+                    }
+                    checkedOffline = true;
+                    if (record && !record.conversation.ghost && !isRecoveryComplete(record)) {
+                        await restoreCheckpoint(store, record, isActive);
+                    }
+                    return;
+                }
                 for (const id of await storage.expiredIds()) {
                     finishAbandonedGeneration(store, id);
                 }
@@ -404,10 +443,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             try {
                 const storage = generationRecoveryStore();
                 const canReconcile = (record: RecoveryRecord | undefined) =>
-                    !record ||
-                    ((!recoveryReady || !navigator.onLine) &&
-                        record.checkpoint.phase === 'completed' &&
-                        record.checkpoint.title?.phase !== 'streaming');
+                    !record || ((!recoveryReady || !navigator.onLine) && isRecoveryComplete(record));
                 // Leave existing checkpoints to the recovery scan when it can process them.
                 if (!canReconcile(await storage.get<RecoveryRecord>(conversationId)) || !active) {
                     return;
@@ -424,7 +460,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
                     }
                     if (!record) {
                         finishAbandonedGeneration(store, conversationId);
-                    } else if ((await restoreCheckpoint(store, record)) && active) {
+                    } else if ((await restoreCheckpoint(store, record, () => active)) && active) {
                         await saveRecoveredCompletion(api, store, record);
                     }
                 });

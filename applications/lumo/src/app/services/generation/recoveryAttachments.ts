@@ -88,14 +88,31 @@ export class RecoveryAttachmentWriter {
     }
 }
 
-export async function restoreRecoveryAttachment(entry: RecoveryAttachment, dbApi?: DbApi): Promise<Attachment> {
+export async function restoreRecoveryAttachment(
+    entry: RecoveryAttachment,
+    dbApi?: DbApi,
+    isActive: () => boolean = () => true
+): Promise<Attachment | undefined> {
+    if (!isActive()) {
+        return;
+    }
     let attachment = entry.attachment;
     if (entry.storage === 'account') {
         const stored = await dbApi?.getAttachmentById(attachment.id);
+        if (!isActive()) {
+            return;
+        }
         if (stored === undefined || stored.deleted || stored.encrypted === undefined) {
             throw new Error('Recovery attachment is unavailable locally');
         }
-        const decoded = await deserializeAttachment(stored, await getSpaceDek({ spaceKey: entry.spaceKey }));
+        const key = await getSpaceDek({ spaceKey: entry.spaceKey });
+        if (!isActive()) {
+            return;
+        }
+        const decoded = await deserializeAttachment(stored, key);
+        if (!isActive()) {
+            return;
+        }
         if (decoded === null) {
             throw new Error('Recovery attachment could not be decrypted');
         }
@@ -103,14 +120,14 @@ export async function restoreRecoveryAttachment(entry: RecoveryAttachment, dbApi
         if (decoded.data !== undefined) {
             attachmentDataCache.setData(attachment.id, decoded.data);
         }
-        if (decoded.imagePreview !== undefined) {
+        if (isActive() && decoded.imagePreview !== undefined) {
             attachmentDataCache.setImagePreview(attachment.id, decoded.imagePreview);
         }
     } else if (entry.storage === undefined) {
         if (entry.data !== undefined) {
             attachmentDataCache.setData(attachment.id, Uint8Array.fromBase64(entry.data));
         }
-        if (entry.imagePreview !== undefined) {
+        if (isActive() && entry.imagePreview !== undefined) {
             attachmentDataCache.setImagePreview(attachment.id, Uint8Array.fromBase64(entry.imagePreview));
         }
     }

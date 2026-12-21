@@ -1,4 +1,4 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { quickChat } from '@proton/lumo-api-client/assistant';
@@ -19,6 +19,7 @@ import {
     generationRecoveryStore,
     logGenerationRecoveryError,
 } from '../services/generation/recovery';
+import * as recoveryAttachments from '../services/generation/recoveryAttachments';
 import { ConversationStatus, Role, SpaceType } from '../types';
 import { useGenerationRecovery } from './useGenerationRecovery';
 import { useLumoFlags } from './useLumoFlags';
@@ -228,6 +229,93 @@ describe('returning to a running generation', () => {
         expect(generationRegistry.isInProgress('chat')).toBe(true);
         expect(database.get).not.toHaveBeenCalled();
         expect(sendMessageWithRedux).not.toHaveBeenCalled();
+    });
+
+    describe('attachment recovery polling', () => {
+        const conversation = { id: 'chat', spaceId: 'space' };
+        const attachment = {
+            id: 'file',
+            filename: 'report.pdf',
+            mimeType: 'application/pdf',
+            uploadedAt: '2026-10-30',
+        };
+        const record = {
+            checkpoint: newRecoveryState([{ role: Role.User, content: 'Hello' }], 'message'),
+            conversation,
+            space: { id: 'space' },
+            message: { id: 'reply' },
+            ancestors: [],
+            attachments: [{ attachment, storage: 'account', spaceKey: '' }],
+        };
+        const ids = vi.fn(async () => ['chat']);
+        const dispatch = vi.fn();
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+            record.checkpoint.phase = 'streaming';
+            vi.mocked(generationRecoveryStore).mockReturnValue({
+                get: async () => record,
+                ids,
+                expiredIds: async () => [],
+            } as unknown as ReturnType<typeof generationRecoveryStore>);
+            vi.mocked(useLumoStore).mockReturnValue({
+                dispatch,
+                getState: () => ({
+                    spaces: { space: record.space },
+                    conversations: { chat: conversation },
+                    messages: {},
+                    attachments: {},
+                    credentials: { masterKeyState: { status: 'loading' } },
+                }),
+            } as unknown as ReturnType<typeof useLumoStore>);
+        });
+
+        afterEach(() => vi.useRealTimers());
+
+        it('skips file restoration while a tool retry is paused and still recovers a completed reply', async () => {
+            const restoreFile = vi
+                .spyOn(recoveryAttachments, 'restoreRecoveryAttachment')
+                .mockResolvedValue(attachment);
+            const { result } = renderHook(() => useGenerationRecovery('chat', true));
+            await act(async () => vi.advanceTimersByTimeAsync(0));
+            expect(restoreFile).toHaveBeenCalledTimes(1);
+            const confirmToolRetry = vi.mocked(sendMessageWithRedux).mock.calls[0]?.[2]?.confirmToolRetry;
+            let approval: Promise<boolean> | undefined;
+            await act(async () => {
+                approval = confirmToolRetry?.();
+            });
+            render(result.current.modal);
+            await act(async () => screen.getByRole('button', { name: 'Keep paused' }).click());
+            await expect(approval).resolves.toBe(false);
+            await act(async () => vi.advanceTimersByTimeAsync(15_000));
+            expect(restoreFile).toHaveBeenCalledTimes(1);
+            expect(sendMessageWithRedux).toHaveBeenCalledTimes(1);
+
+            record.checkpoint.phase = 'completed';
+            await act(async () => vi.advanceTimersByTimeAsync(5_000));
+            expect(restoreFile).toHaveBeenCalledTimes(2);
+            expect(dispatch).toHaveBeenCalledWith(
+                updateConversationStatus({ id: 'chat', status: ConversationStatus.COMPLETED })
+            );
+        });
+
+        it('attempts a failing offline file restore once and tries again on reconnect', async () => {
+            const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+            const restoreFile = vi
+                .spyOn(recoveryAttachments, 'restoreRecoveryAttachment')
+                .mockRejectedValue(new Error('Recovery attachment is unavailable locally'));
+            await act(async () => {
+                renderHook(() => useGenerationRecovery('chat', true));
+            });
+            await act(async () => vi.advanceTimersByTimeAsync(15_000));
+            expect(restoreFile).toHaveBeenCalledTimes(1);
+
+            online.mockReturnValue(true);
+            await act(async () => {
+                window.dispatchEvent(new Event('online'));
+            });
+            expect(restoreFile).toHaveBeenCalledTimes(2);
+        });
     });
 
     const failures = [
