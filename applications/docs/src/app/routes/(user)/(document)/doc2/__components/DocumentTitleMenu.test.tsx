@@ -15,6 +15,15 @@ import type { DocumentRole } from '../__utils/getDocumentRole'
 import { DocumentTitleMenu } from './DocumentTitleMenu'
 import { useWordCountState } from './WordCount'
 
+let mockEnvironment: string | undefined
+let mockIsDevOrBlack = false
+vi.mock('@proton/account/earlyAccess/versionCookie', () => ({
+  get versionCookieAtLoad() {
+    return mockEnvironment
+  },
+}))
+vi.mock('@proton/shared/lib/env', () => ({ isDevOrBlack: () => mockIsDevOrBlack }))
+
 let mockIsSheetsEnabled = true
 let mockIsDownloadLogsAllowed = true
 let mockIsODTEnabled = true
@@ -71,6 +80,8 @@ const FILE_ACTION_ITEMS: [string, FileMenuAction][] = [
 
 describe('DocumentTitleMenu', () => {
   beforeEach(() => {
+    mockEnvironment = undefined
+    mockIsDevOrBlack = false
     mockIsSheetsEnabled = true
     mockIsDownloadLogsAllowed = true
     mockIsODTEnabled = true
@@ -350,6 +361,22 @@ describe('DocumentTitleMenu', () => {
 
     expect(onFileMenuAction).toHaveBeenCalledWith({ type: 'toggle-debug-mode' })
   })
+
+  test.each(['alpha', 'dev', 'beta', 'live'])(
+    'debug toggle visibility on %s survives Ctrl+Shift and reopening the menu',
+    async (environment) => {
+      mockEnvironment = environment === 'alpha' || environment === 'beta' ? environment : undefined
+      mockIsDevOrBlack = environment === 'dev'
+      const { onFileMenuAction } = await openMenu('Viewer')
+      const alwaysVisible = environment === 'alpha' || environment === 'dev'
+      expect(menuItemNames().includes('Toggle debug mode')).toBe(alwaysVisible)
+      await userEvent.keyboard('{Control>}{Shift}{/Control}')
+      await userEvent.click(menuItem('Toggle debug mode'))
+      expect(onFileMenuAction).toHaveBeenCalledWith({ type: 'toggle-debug-mode' })
+      await userEvent.click(screen.getByTestId('document-name-dropdown'))
+      expect(menuItemNames().includes('Toggle debug mode')).toBe(alwaysVisible)
+    },
+  )
 
   describe('Make a copy', () => {
     const exportInvoker = { getCurrentSelection: vi.fn() }

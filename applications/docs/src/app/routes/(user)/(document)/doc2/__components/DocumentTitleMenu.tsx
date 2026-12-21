@@ -12,6 +12,7 @@ import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdow
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils'
 import { Toggle } from '@proton/atoms/Toggle/Toggle'
 import { getAppVersion } from '@proton/components/helpers/appVersion'
+import { isDevOrBlack } from '@proton/shared/lib/env'
 import { versionCookieAtLoad } from '@proton/account/earlyAccess/versionCookie'
 import useAppTitle from '@proton/components/hooks/useAppTitle'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
@@ -494,7 +495,7 @@ export function DocumentTitleMenu({
             </DropdownMenuButton>
           )}
 
-          {showDebugToggle && (
+          {(showDebugToggle || versionCookieAtLoad === 'alpha' || isDevOrBlack()) && (
             <DropdownMenuButton
               className="flex items-center text-left"
               onClick={() => onFileMenuAction({ type: 'toggle-debug-mode' })}
