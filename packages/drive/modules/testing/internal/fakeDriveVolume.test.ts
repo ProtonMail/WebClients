@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MemberRole, ServerError } from '../../../sdk';
+import { MemberRole, ServerError, ValidationError } from '../../../sdk';
 import { createFakeDriveVolume } from './fakeDriveVolume';
 
 const createVolume = () =>
@@ -47,6 +47,34 @@ describe('createFakeDriveVolume', () => {
         const error = drive.getNodeUid('unknown', 'folder.sub');
         await expect(error).rejects.toBeInstanceOf(ServerError);
         await expect(error).rejects.toMatchObject({ message: 'Invalid ID', code: 2061 });
+    });
+
+    it('removes a device with its folders and links, as the backend', async () => {
+        const { drive } = createFakeDriveVolume({
+            mac: {
+                type: 'mac',
+                synced: true,
+                folders: { docs: { name: 'Docs', share: { shareUrl: {} }, children: {} } },
+            },
+        });
+
+        await drive.deleteDevice('device~mac');
+
+        expect(await Array.fromAsync(drive.iterateDevices())).toEqual([]);
+        await expect(drive.getNode('volume~mac')).rejects.toThrow('Unknown node');
+        await expect(drive.getNode('volume~mac.docs')).rejects.toThrow('Unknown node');
+        await expect(drive.getNodeUid('device-mac', 'mac')).rejects.toMatchObject({ code: 2061 });
+        expect(await drive.getSharingInfo('volume~mac.docs')).toBeUndefined();
+    });
+
+    it('fails to remove an unknown or removed device, as the backend', async () => {
+        const { drive } = createFakeDriveVolume({ mac: { type: 'mac', folders: {} } });
+        await drive.deleteDevice('device~mac');
+
+        const error = drive.deleteDevice('device~mac');
+
+        await expect(error).rejects.toBeInstanceOf(ValidationError);
+        await expect(error).rejects.toMatchObject({ message: 'Device not found', code: 2501 });
     });
 
     it('rejects a public link expiring in the past, as the SDK', async () => {

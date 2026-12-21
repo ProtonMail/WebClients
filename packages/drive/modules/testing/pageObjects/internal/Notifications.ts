@@ -10,6 +10,9 @@ export class Notifications {
     readonly undoAction: PageLocator;
     readonly closeNotificationButton: PageLocator;
 
+    /** The notification texts a test expects: the allowed ones and those it verified. Any other one is unexpected. */
+    readonly expectedNotifications: string[] = ['A volume is already active'];
+
     constructor(driver: PageDriver) {
         this.driver = driver;
 
@@ -53,6 +56,7 @@ export class Notifications {
         notificationLocator: PageLocator,
         timeout = NOTIFICATION_TIMEOUT
     ) {
+        this.expectedNotifications.push(expectedText);
         await this.driver.expect.visible(notificationLocator.getByText(expectedText), {
             message: `Notification should be visible`,
             timeout,
