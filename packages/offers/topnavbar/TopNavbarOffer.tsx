@@ -3,7 +3,6 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { useConfig } from '@proton/app-context/useConfig';
@@ -11,7 +10,7 @@ import PromotionButton from '@proton/components/components/button/PromotionButto
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcBagPercent } from '@proton/icons/icons/IcBagPercent';
-import { CYCLE } from '@proton/payments/core/constants';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { subscriptionModalClassName } from '@proton/payments/core/subscription/subscription-modal-constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, OPEN_OFFER_MODAL_EVENT } from '@proton/shared/lib/constants';
@@ -22,6 +21,7 @@ import useOfferFlags from '../hooks/useOfferFlags';
 import useOfferModal from '../hooks/useOfferModal';
 import usePreloadOfferImage from '../hooks/usePreloadOfferImage';
 import type { OfferConfig } from '../interface';
+import { hasMailSubscriptionOnYearlyOrTwoYearCycle } from './hasMailSubscriptionOnYearlyOrTwoYearCycle';
 
 interface Props {
     app: APP_NAMES;
@@ -37,7 +37,7 @@ const TopNavbarOffer = ({ app, offerConfig, ignoreVisited, ignoreOnboarding, sho
     const isVPNApp = protonConfig.APP_NAME === APPS.PROTONVPN_SETTINGS;
     const onceRef = useRef(false); // This is used to prevent the offer modal from being shown more than once
     const [user] = useUser();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const history = useHistory();
     const location = useLocation();
     const { isVisited, isReplayConsumed, loading: loadingOfferFlags } = useOfferFlags(offerConfig);
@@ -82,7 +82,7 @@ const TopNavbarOffer = ({ app, offerConfig, ignoreVisited, ignoreOnboarding, sho
         // Common conditions that would prevent the offer modal from showing
         if (
             loadingOfferFlags ||
-            loadingSubscription ||
+            loadingMultiSubscriptionContext ||
             !offerConfig.autoPopUp ||
             // Hide the autopopup during the welcome flow and re-trigger it when the welcome flow completes.
             (!welcomeFlags.isDone && !ignoreOnboarding) ||
@@ -106,7 +106,7 @@ const TopNavbarOffer = ({ app, offerConfig, ignoreVisited, ignoreOnboarding, sho
             onceRef.current ||
             // Hide for paid mail cycle 12/24
             (user.hasPaidMail &&
-                [CYCLE.YEARLY, CYCLE.TWO_YEARS].includes(subscription?.Cycle as any) &&
+                hasMailSubscriptionOnYearlyOrTwoYearCycle(multiSubscriptionContext) &&
                 !combinedIgnoreVisited)
         ) {
             return;
@@ -120,7 +120,14 @@ const TopNavbarOffer = ({ app, offerConfig, ignoreVisited, ignoreOnboarding, sho
         onceRef.current = true;
         setFetchOffer(true);
         setOfferModalOpen(true);
-    }, [loadingOfferFlags, loadingSubscription, user.hasPaidMail, subscription, welcomeFlags.isDone, isReplayConsumed]);
+    }, [
+        loadingOfferFlags,
+        loadingMultiSubscriptionContext,
+        user.hasPaidMail,
+        multiSubscriptionContext,
+        welcomeFlags.isDone,
+        isReplayConsumed,
+    ]);
 
     if (hasEstimationError || (shouldPrefetch && !initialized)) {
         return null;

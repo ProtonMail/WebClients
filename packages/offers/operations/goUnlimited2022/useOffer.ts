@@ -1,7 +1,6 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 
 import useOfferFlags from '../../hooks/useOfferFlags';
 import type { Operation } from '../../interface';
@@ -10,12 +9,12 @@ import { getIsEligible } from './eligibility';
 
 export const useGoUnlimited2022 = (): Operation => {
     const [user, userLoading] = useUser();
-    const [subscription, loading] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const { isActive, loading: flagsLoading } = useOfferFlags(goUnlimited2022Config);
     const protonConfig = useConfig();
-    const isLoading = flagsLoading || userLoading || loading;
-    const isEligible = getIsEligible({ user, subscription, multiSubscriptionContext, protonConfig }) && isActive;
+    const isLoading = flagsLoading || userLoading || loadingMultiSubscriptionContext;
+    const isEligible =
+        getIsEligible({ user, multiSubscriptionContext, protonConfig, offerConfig: goUnlimited2022Config }) && isActive;
     const isValid = isEligible && isActive;
 
     return { isValid, config: goUnlimited2022Config, isLoading, isEligible };

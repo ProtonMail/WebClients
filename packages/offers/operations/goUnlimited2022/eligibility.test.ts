@@ -2,17 +2,29 @@ import { subDays } from 'date-fns';
 
 import { CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { buildMultiSubscriptionContextFromSubscription } from '@proton/payments/testing/buildMultiSubscriptionContext';
+import {
+    buildLumoSubscription,
+    buildMultiSubscriptionContext,
+    buildMultiSubscriptionContextFromSubscription,
+} from '@proton/payments/testing/buildMultiSubscriptionContext';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
+import { goUnlimited2022Config } from './configuration';
 import { getIsEligible as getIsEligibleForContext } from './eligibility';
 
-const getIsEligible = (args: Omit<Parameters<typeof getIsEligibleForContext>[0], 'multiSubscriptionContext'>) =>
+const getIsEligible = ({
+    subscription,
+    ...args
+}: Omit<Parameters<typeof getIsEligibleForContext>[0], 'multiSubscriptionContext' | 'offerConfig'> & {
+    subscription: Subscription;
+}) =>
     getIsEligibleForContext({
         ...args,
-        multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(args.subscription),
+        offerConfig: goUnlimited2022Config,
+        multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(subscription),
     });
 
 const protonConfig = {
@@ -247,5 +259,45 @@ describe('go unlimites 2022 tests', () => {
                 })
             ).toBe(false);
         });
+    });
+});
+
+describe('go unlimited 2022 with several subscriptions', () => {
+    const eightDaysAgo = Math.floor(subDays(Date.now(), 8).getTime() / 1000);
+    const yearlyMailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail', Cycle: CYCLE.YEARLY, CreateTime: eightDaysAgo });
+    const monthlyMailPlus = buildSubscription(PLANS.MAIL, {
+        ID: 'mail',
+        Cycle: CYCLE.MONTHLY,
+        CreateTime: eightDaysAgo,
+    });
+    const lumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'lumo', Cycle: CYCLE.YEARLY, CreateTime: eightDaysAgo });
+    const passPlus = buildSubscription(PLANS.PASS, { ID: 'pass', Cycle: CYCLE.YEARLY, CreateTime: eightDaysAgo });
+
+    const isEligibleWith = (subscriptions: Subscription[]) =>
+        getIsEligibleForContext({
+            user: defaultUser,
+            protonConfig,
+            offerConfig: goUnlimited2022Config,
+            multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions),
+        });
+
+    it('offers Unlimited to a yearly Mail Plus user whose first subscription is Lumo Plus', () => {
+        expect(isEligibleWith([lumoPlus, yearlyMailPlus])).toBe(true);
+    });
+
+    it('offers Unlimited to a yearly Mail Plus user whose first subscription is Mail Plus', () => {
+        expect(isEligibleWith([yearlyMailPlus, lumoPlus])).toBe(true);
+    });
+
+    it('does not offer Unlimited when the Mail Plus subscription next to Lumo Plus is monthly', () => {
+        expect(isEligibleWith([lumoPlus, monthlyMailPlus])).toBe(false);
+    });
+
+    it('does not offer Unlimited to a user with Lumo Plus only', () => {
+        expect(isEligibleWith([lumoPlus])).toBe(false);
+    });
+
+    it('does not offer Unlimited when it cannot replace both Mail Plus and Pass Plus', () => {
+        expect(isEligibleWith([yearlyMailPlus, passPlus])).toBe(false);
     });
 });

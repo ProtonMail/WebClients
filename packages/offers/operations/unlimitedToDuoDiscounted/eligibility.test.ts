@@ -3,7 +3,11 @@ import { subDays } from 'date-fns';
 import { CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { buildMultiSubscriptionContextFromSubscription } from '@proton/payments/testing/buildMultiSubscriptionContext';
+import {
+    buildLumoSubscription,
+    buildMultiSubscriptionContext,
+    buildMultiSubscriptionContextFromSubscription,
+} from '@proton/payments/testing/buildMultiSubscriptionContext';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
@@ -11,10 +15,15 @@ import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/c
 import { configuration } from './configuration';
 import { getIsEligible as getIsEligibleForContext } from './eligibility';
 
-const getIsEligible = (args: Omit<Parameters<typeof getIsEligibleForContext>[0], 'multiSubscriptionContext'>) =>
+const getIsEligible = ({
+    subscription,
+    ...args
+}: Omit<Parameters<typeof getIsEligibleForContext>[0], 'multiSubscriptionContext'> & {
+    subscription: Subscription | undefined;
+}) =>
     getIsEligibleForContext({
         ...args,
-        multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(args.subscription),
+        multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(subscription),
     });
 
 const IN_WINDOW_12M = 330;
@@ -179,5 +188,37 @@ describe('unlimitedToDuoDiscounted eligibility', () => {
         const protonConfig = appConfig('proton-docs');
 
         expect(getIsEligible({ ...baseProps, protonConfig, subscription: buildSubscription() })).toBe(false);
+    });
+});
+
+describe('unlimitedToDuoDiscounted eligibility with several subscriptions', () => {
+    const lumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'lumo', Cycle: CYCLE.YEARLY });
+    const storeLumoPlus = { ...lumoPlus, External: SubscriptionPlatform.iOS };
+    const unlimited = { ...buildSubscription(), ID: 'unlimited' };
+
+    const isEligibleWith = (subscriptions: Subscription[], lumoMultiSubscriptions: boolean) =>
+        getIsEligibleForContext({
+            ...baseProps,
+            multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions, lumoMultiSubscriptions),
+        });
+
+    it.each([
+        { name: 'web Lumo Plus', other: lumoPlus, lumoMultiSubscriptions: true },
+        { name: 'store Lumo Plus', other: storeLumoPlus, lumoMultiSubscriptions: true },
+        { name: 'store Lumo Plus, flag off', other: storeLumoPlus, lumoMultiSubscriptions: false },
+    ] as const)(
+        'should not be eligible next to $name, because Duo cannot be bought next to it',
+        ({ other, lumoMultiSubscriptions }) => {
+            expect(isEligibleWith([other, unlimited], lumoMultiSubscriptions)).toBe(false);
+            expect(isEligibleWith([unlimited, other], lumoMultiSubscriptions)).toBe(false);
+        }
+    );
+
+    it('should be eligible with Unlimited alone in the subscription list', () => {
+        expect(isEligibleWith([unlimited], true)).toBe(true);
+    });
+
+    it('should not be eligible with Lumo Plus and Mail Plus', () => {
+        expect(isEligibleWith([lumoPlus, buildSubscription({ plan: PLANS.MAIL })], true)).toBe(false);
     });
 });
