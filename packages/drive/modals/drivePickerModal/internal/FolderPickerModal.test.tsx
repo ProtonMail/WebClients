@@ -23,7 +23,9 @@ const savePicker = new FolderPickerModal(driver, { submit: 'Save here' });
 
 const openSave = async () => {
     const { drive } = createDrive(config);
-    renderWithDrive(<SaveHost onPick={onPick} />, { drive });
+    // Only the client supplied at open time has Documents.
+    const { drive: backgroundDrive } = createDrive({});
+    renderWithDrive(<SaveHost drive={drive} onPick={onPick} />, { drive: backgroundDrive });
     await driver.root.getByText('Open').click();
     await driver.expect.visible(savePicker.row('Documents'));
     return drive;
@@ -80,6 +82,7 @@ describe('FolderPickerModal', () => {
         const picker = new FolderPickerModal(driver, { submit: 'Select here' });
         renderWithDrive(
             <SaveHost
+                drive={drive}
                 onPick={onPick}
                 initialFolderUid="volume~docs"
                 excludedUids={['volume~docs.moving']}

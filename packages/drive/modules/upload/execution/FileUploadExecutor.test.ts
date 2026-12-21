@@ -4,6 +4,7 @@ import type { Mock, MockedFunction } from 'vitest';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
 
 import { generateExtendedAttributes } from '../../extendedAttributes/extendedAttributesGenerator';
+import { FakeDriveClient } from '../../testing';
 import { generateThumbnail } from '../../thumbnails';
 import { UploadDriveClientRegistry } from '../UploadDriveClientRegistry';
 import { useUploadControllerStore } from '../store/uploadController.store';
@@ -181,6 +182,15 @@ describe('FileUploadExecutor', () => {
                 uploadedBytes: 500,
                 isForPhotos: false,
             });
+        });
+
+        it('uses the queued client even if the registry has another session', async () => {
+            const drive = new FakeDriveClient();
+            const getUploader = vi.fn().mockResolvedValue({ uploadFromStream: mockUploadFromStream });
+            drive.getFileUploader = getUploader;
+            await executor.execute({ ...createFileTask(), drive });
+            expect(getUploader).toHaveBeenCalledOnce();
+            expect(mockGetFileUploader).not.toHaveBeenCalled();
         });
 
         it('should use getFileUploader for new file upload', async () => {

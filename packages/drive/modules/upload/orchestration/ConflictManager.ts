@@ -22,7 +22,8 @@ const getResolutionData = async (
     nodeType: NodeType,
     parentUid: string,
     error: NodeWithSameNameExistsValidationError,
-    strategy: UploadConflictStrategy
+    strategy: UploadConflictStrategy,
+    client: FileUploadItem['drive']
 ): Promise<ResolutionResult> => {
     switch (strategy) {
         case UploadConflictStrategy.Skip:
@@ -34,7 +35,7 @@ const getResolutionData = async (
                 isUnfinishedUpload: error.isUnfinishedUpload,
             };
         case UploadConflictStrategy.Rename:
-            const drive = UploadDriveClientRegistry.getDriveClient();
+            const drive = client ?? UploadDriveClientRegistry.getDriveClient();
             const availableName = await drive.getAvailableName(parentUid, name, nodeType);
             return { action: UploadConflictStrategy.Rename, newName: availableName };
         default:
@@ -173,7 +174,14 @@ export class ConflictManager {
         const isFolder = item.type === NodeType.Folder;
 
         try {
-            const resolution = await getResolutionData(item.name, item.type, item.parentUid, error, strategy);
+            const resolution = await getResolutionData(
+                item.name,
+                item.type,
+                item.parentUid,
+                error,
+                strategy,
+                item.drive
+            );
             switch (resolution.action) {
                 case UploadConflictStrategy.Skip:
                     queueStore.updateQueueItems(uploadId, {

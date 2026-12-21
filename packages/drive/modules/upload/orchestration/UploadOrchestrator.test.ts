@@ -175,6 +175,7 @@ describe('UploadOrchestrator', () => {
             mockGetQueue.mockReturnValue([{ uploadId: 'file1', type: NodeType.File, status: UploadStatus.Pending }]);
 
             const startPromise1 = orchestrator.start();
+            mockIsSubscribed.mockReturnValue(true);
             const startPromise2 = orchestrator.start();
 
             vi.advanceTimersByTime(200);

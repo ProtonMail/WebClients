@@ -2,7 +2,8 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { sendErrorReport } from '../../../legacy/errorHandling';
 import { setNotificationsManager } from '../../../modules/notifications';
-import { NodeType, getDrive } from '../../../sdk';
+import { FakeDriveClient, createMockNodeEntity } from '../../../modules/testing';
+import { NodeType } from '../../../sdk';
 import { iteratePickerItems } from './iteratePickerItems';
 import { FilePickerLocation } from './types';
 import type { FilePickerItem, FilePickerModalOptions } from './types';
@@ -34,11 +35,7 @@ vi.mock('./useFilePickerUpload', () => ({
     },
 }));
 vi.mock('../../../legacy/errorHandling', () => ({ handleSdkError: vi.fn(), sendErrorReport: vi.fn() }));
-vi.mock('../../../sdk', async () => ({
-    ...(await vi.importActual('../../../sdk')),
-    getDrive: vi.fn(() => ({})),
-}));
-
+const drive = new FakeDriveClient();
 const mockIterate = vi.mocked(iteratePickerItems);
 const items = async function* (values: FilePickerItem[]) {
     yield* values;
@@ -74,7 +71,9 @@ const onPick = vi.fn();
 const onClose = vi.fn();
 
 const renderState = (props: Partial<FilePickerModalOptions> = {}) =>
-    renderHook(() => useFilePickerModalState({ open: true, mode: 'file', onClose, onExit: vi.fn(), onPick, ...props }));
+    renderHook(() =>
+        useFilePickerModalState({ drive, open: true, mode: 'file', onClose, onExit: vi.fn(), onPick, ...props })
+    );
 
 const loadedRows = (result: { current: ReturnType<typeof useFilePickerModalState> }) => {
     const { listing } = result.current;
@@ -96,10 +95,11 @@ const rowOf = (result: { current: ReturnType<typeof useFilePickerModalState> }, 
 describe('useFilePickerModalState', () => {
     it('does not start saving after closing during root lookup', async () => {
         mockLoad.mockResolvedValue([]);
-        const getMyFilesRootFolder = vi.fn(async () => ({ uid: 'root' }));
-        vi.mocked(getDrive).mockReturnValue({ getMyFilesRootFolder } as never);
+        const getMyFilesRootFolder = vi
+            .spyOn(drive, 'getMyFilesRootFolder')
+            .mockResolvedValue(createMockNodeEntity({ uid: 'root', type: NodeType.Folder }));
         const { result } = renderHook(() =>
-            useFilePickerModalState({ open: true, mode: 'folder', onClose, onExit: vi.fn(), onPick })
+            useFilePickerModalState({ drive, open: true, mode: 'folder', onClose, onExit: vi.fn(), onPick })
         );
         await act(async () => {
             result.current.submit();
@@ -111,7 +111,6 @@ describe('useFilePickerModalState', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
-        vi.mocked(getDrive).mockReset();
         setNotificationsManager({ createNotification } as never);
         uploadHook.hasUploadsInProgress = false;
         mockLoad.mockResolvedValue([
@@ -128,7 +127,7 @@ describe('useFilePickerModalState', () => {
         expect(result.current.listing.status).toBe('loading');
         await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
         expect(mockIterate).toHaveBeenCalledWith(
-            {},
+            drive,
             { location: FilePickerLocation.MyFiles, crumbs: [] },
             expect.anything()
         );

@@ -80,10 +80,21 @@ export class UploadEventHandler {
     }
 
     async handleEvent(event: UploadEvent): Promise<void> {
+        if (this.hasSubscriptions()) {
+            await this.notifySubscribers(event);
+        }
+        const handler = this.eventHandlers[event.type];
+        if (handler) {
+            await (handler as (event: UploadEvent) => void | Promise<void>)(event);
+        }
+    }
+
+    private async notifySubscribers(event: UploadEvent): Promise<void> {
         const isForPhotos = 'isForPhotos' in event && event.isForPhotos;
         const driveClient = isForPhotos
             ? UploadDriveClientRegistry.getDrivePhotosClient()
-            : UploadDriveClientRegistry.getDriveClient();
+            : (useUploadQueueStore.getState().getItem(event.uploadId)?.drive ??
+              UploadDriveClientRegistry.getDriveClient());
         const results = await Promise.allSettled(
             Array.from(this.eventSubscriptions.values()).map((callback) => {
                 return callback(event, driveClient);
@@ -96,11 +107,6 @@ export class UploadEventHandler {
                     eventType: event.type,
                 });
             }
-        }
-
-        const handler = this.eventHandlers[event.type];
-        if (handler) {
-            await (handler as (event: UploadEvent) => void | Promise<void>)(event);
         }
     }
 
@@ -137,7 +143,7 @@ export class UploadEventHandler {
         const queueStore = useUploadQueueStore.getState();
         const isPaused = event.isForPhotos
             ? this.sdkPhotosTransferActivity.isPaused()
-            : this.sdkTransferActivity.isPaused();
+            : this.sdkTransferActivity.isPaused(queueStore.getItem(event.uploadId)?.drive);
         this.uploadSpeedMetrics.onFileProgress(event.uploadId, event.uploadedBytes, isPaused);
         if (isPaused || queueStore.getItem(event.uploadId)?.status === UploadStatus.Cancelled) {
             return;

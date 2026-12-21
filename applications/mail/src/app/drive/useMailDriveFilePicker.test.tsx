@@ -20,11 +20,13 @@ vi.mock('@proton/shared/lib/helpers/sentry', async () => ({
     traceInitiativeError: vi.fn(),
 }));
 
+const drive = {} as ProtonDriveClient;
+
 vi.mock('./DriveStarter', async () => {
     const { useEffect } = await vi.importActual<typeof ReactModule>('react');
     const MockDriveStarter = ({ onReady }: { onReady: (drive: ProtonDriveClient) => void }) => {
         useEffect(() => {
-            onReady({} as ProtonDriveClient);
+            onReady(drive);
         }, [onReady]);
         return null;
     };
@@ -124,6 +126,7 @@ describe('useMailDriveFilePicker', () => {
         fireEvent.click(await findDriveButton());
 
         expect(showDrivePickerModal).toHaveBeenCalledTimes(1);
+        expect(showDrivePickerModal.mock.calls[0][0].drive).toBe(drive);
         expect(showDrivePickerModal.mock.calls[0][0].mode).toBe('file');
         expect(showDrivePickerModal.mock.calls[0][0].multiple).not.toBe(false);
     });

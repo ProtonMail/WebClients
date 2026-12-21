@@ -29,6 +29,7 @@ function getReadyFolderTasks(
     return readyFolders.map((entry) => ({
         uploadId: entry.uploadId,
         type: NodeType.Folder,
+        drive: entry.drive,
         name: entry.name,
         parentUid: entry.parentUid,
         batchId: entry.batchId,
@@ -70,6 +71,7 @@ function getReadyFileTasks(
         return {
             uploadId: entry.uploadId,
             type: NodeType.File,
+            drive: entry.drive,
             name: entry.name,
             parentUid: entry.parentUid,
             batchId: entry.batchId,

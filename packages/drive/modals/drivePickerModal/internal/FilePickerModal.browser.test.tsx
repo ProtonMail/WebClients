@@ -15,7 +15,7 @@ const last = `Photo ${FILE_COUNT}.png`;
 
 const open = async (config = manyFiles(FILE_COUNT)) => {
     const drive = createDrive(config);
-    renderWithDrive(<FilePickerModalHost />, { drive: drive.drive });
+    renderWithDrive(<FilePickerModalHost drive={drive.drive} />, { drive: drive.drive });
     await driver.root.getByText('Open').click();
     await picker.waitForOpened();
     await driver.expect.visible(picker.row(first));
@@ -49,7 +49,7 @@ describe('FilePickerModal', () => {
 
     it('opens a folder with a click in the empty checkbox space of its row, when several files can be picked', async () => {
         const drive = createDrive({ outer: { name: 'Outer', children: manyFiles(1) }, ...manyFiles(3) });
-        renderWithDrive(<FilePickerModalHost multiple />, { drive: drive.drive });
+        renderWithDrive(<FilePickerModalHost drive={drive.drive} multiple />, { drive: drive.drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
 
@@ -134,7 +134,7 @@ describe('FilePickerModal', () => {
     it('closes on Escape in the list, whatever is picked', async () => {
         const onPick = vi.fn();
         const drive = createDrive(manyFiles(3));
-        renderWithDrive(<FilePickerModalHost onPick={onPick} />, { drive: drive.drive });
+        renderWithDrive(<FilePickerModalHost drive={drive.drive} onPick={onPick} />, { drive: drive.drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
         await driver.expect.visible(picker.row(first));
@@ -172,7 +172,7 @@ describe('FilePickerModal', () => {
             video: { name: 'Presentation.mp4', mime: 'video/mp4', content: { type: 'size', size: '32MB' } },
         });
         const onPick = vi.fn();
-        renderWithDrive(<FilePickerModalHost onPick={onPick} />, { drive });
+        renderWithDrive(<FilePickerModalHost drive={drive} onPick={onPick} />, { drive });
         await driver.root.getByText('Open').click();
         await driver.expect.visible(picker.row('Presentation.mp4'));
         await picker.pickFile('Presentation.mp4');

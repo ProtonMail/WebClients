@@ -15,7 +15,7 @@ const files = (...names: string[]) => Object.fromEntries(names.map((name) => [na
 
 const open = async (config: Parameters<typeof createDrive>[0], options: Partial<FilePickerModalOptions> = {}) => {
     const { drive } = createDrive(config);
-    renderWithDrive(<FilePickerModalHost {...options} />, { drive });
+    renderWithDrive(<FilePickerModalHost drive={drive} {...options} />, { drive });
     await driver.root.getByText('Open').click();
     await picker.waitForOpened();
     await driver.expect.visible(picker.row(Object.values(config)[0].name));
@@ -84,7 +84,7 @@ describe('FilePickerModal', () => {
                     : node;
             }
         };
-        renderWithDrive(<FilePickerModalHost onPick={onPick} />, { drive });
+        renderWithDrive(<FilePickerModalHost drive={drive} onPick={onPick} />, { drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
 
@@ -172,7 +172,7 @@ describe('FilePickerModal', () => {
 
         it('lists the computers from their tab, and goes back to My files', async () => {
             const { drive } = createDrive(files('report'), { devices: ['MacBook Pro'] });
-            renderWithDrive(<FilePickerModalHost />, { drive });
+            renderWithDrive(<FilePickerModalHost drive={drive} />, { drive });
             await driver.root.getByText('Open').click();
             await picker.waitForOpened();
             await driver.expect.visible(picker.row('report.pdf'));
@@ -207,7 +207,7 @@ describe('FilePickerModal', () => {
                 }
                 return iterate(...args);
             };
-            renderWithDrive(<FilePickerModalHost />, { drive });
+            renderWithDrive(<FilePickerModalHost drive={drive} />, { drive });
             await driver.root.getByText('Open').click();
             await picker.waitForOpened();
             await driver.expect.visible(picker.row('report.pdf'));
@@ -232,7 +232,7 @@ describe('FilePickerModal', () => {
                     await held;
                     yield* iterate(...args);
                 })();
-            renderWithDrive(<FilePickerModalHost />, { drive });
+            renderWithDrive(<FilePickerModalHost drive={drive} />, { drive });
             await driver.root.getByText('Open').click();
             // Not waitForOpened: it waits for the loaders to go.
             await driver.expect.visible(picker.modal);

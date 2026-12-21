@@ -1,5 +1,6 @@
 import { NodeType } from '@protontech/drive-sdk';
 
+import { FakeDriveClient } from '../testing';
 import { UploadManager } from './UploadManager';
 import { EMPTY_FOLDER_PLACEHOLDER_FILE, EMPTY_FOLDER_PLACEHOLDER_MIMETYPE } from './constants';
 import { useUploadControllerStore } from './store/uploadController.store';
@@ -12,6 +13,7 @@ import {
     isPhotosUploadItem,
 } from './types';
 import { FileUnreadableError } from './utils/findUnreadableFiles';
+import { getNextTasks } from './utils/schedulerHelpers';
 import { uploadLogError } from './utils/uploadLogger';
 
 vi.mock('./utils/uploadLogger');
@@ -69,6 +71,34 @@ describe('UploadManager', () => {
 
     afterEach(() => {
         uploadManager.clearUploadQueue();
+    });
+
+    it('keeps concurrent uploads and their folders bound to the originating client', async () => {
+        const first = new FakeDriveClient();
+        const second = new FakeDriveClient();
+        await Promise.all([
+            uploadManager.upload([createFileWithPath('one.txt', 'Folder/one.txt')], 'root', first),
+            uploadManager.upload([new File(['two'], 'two.txt')], 'root', second),
+        ]);
+        expect(getQueueItem('Folder').drive).toBe(first);
+        expect(getQueueItem('one.txt').drive).toBe(first);
+        expect(getQueueItem('two.txt').drive).toBe(second);
+
+        const tasks = getNextTasks(
+            useUploadQueueStore.getState().getQueue(),
+            {
+                activePreparingFiles: 0,
+                activeUploadingFiles: 0,
+                activeFolders: 0,
+                activeBytesTotal: 0,
+                taskLoads: new Map(),
+            },
+            2,
+            2
+        );
+        expect(tasks).toHaveLength(2);
+        expect(tasks.find((task) => task.type === NodeType.Folder)?.drive).toBe(first);
+        expect(tasks.find((task) => task.type === NodeType.File)?.drive).toBe(second);
     });
 
     describe('upload with mixed files and folders', () => {

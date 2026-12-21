@@ -146,7 +146,8 @@ const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ mess
     const open = useCallback(() => {
         // Read when called: the client is started by another instance of the Drive hook, so no render of this
         // component says when it is ready.
-        if (!getDrive()) {
+        const drive = getDrive();
+        if (!drive) {
             createNotification({
                 type: 'info',
                 text: c('collider_2025: Info').t`${DRIVE_SHORT_APP_NAME} is still loading. Try again in a moment.`,
@@ -159,6 +160,7 @@ const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ mess
             return;
         }
         showDrivePickerModal({
+            drive,
             mode: 'file',
             maxItems: remainingSlots,
             accept: getAcceptAttributeString().split(','),

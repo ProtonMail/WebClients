@@ -112,6 +112,19 @@ describe('SDKTransferActivity', () => {
         });
     });
 
+    it('only pauses transfers owned by the client that emitted the event', () => {
+        manager.subscribe(mockDrive, mockDrive);
+        mockGetQueue.mockReturnValue([
+            { uploadId: 'picker', drive: mockDrive, status: UploadStatus.InProgress },
+            { uploadId: 'other', drive: {}, status: UploadStatus.InProgress },
+            { uploadId: 'default', status: UploadStatus.InProgress },
+        ]);
+        mockOnMessage.mock.calls[0][1]();
+        expect(manager.isPaused(mockDrive)).toBe(true);
+        expect(manager.isPaused()).toBe(false);
+        expect(mockUpdateQueueItems).toHaveBeenCalledWith(['picker'], { status: UploadStatus.PausedServer });
+    });
+
     describe('isPaused', () => {
         it('should return false initially', () => {
             expect(manager.isPaused()).toBe(false);

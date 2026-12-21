@@ -8,7 +8,7 @@ import { PhotosUploadExecutor } from '../execution/PhotosUploadExecutor';
 import { CapacityManager } from '../scheduling/CapacityManager';
 import { useUploadQueueStore } from '../store/uploadQueue.store';
 import type { UploadEventSubscriberCallback, UploadTask } from '../types';
-import { type UploadConflictStrategy, type UploadConflictType, UploadStatus } from '../types';
+import { type UploadConflictStrategy, type UploadConflictType, UploadStatus, isTerminalStatus } from '../types';
 import { getBlockedDescendants } from '../utils/dependencyHelpers';
 import { getNextTasks } from '../utils/schedulerHelpers';
 import { uploadLogDebug } from '../utils/uploadLogger';
@@ -86,19 +86,21 @@ export class UploadOrchestrator {
      * Main orchestration loop
      */
     async start(): Promise<void> {
+        const queueStore = useUploadQueueStore.getState();
+        const queue = queueStore.getQueue();
+        const haveQueuedItems = queue.length > 0;
+        const clients = new Set(
+            queue
+                .filter((item) => item.type !== NodeType.Photo && !isTerminalStatus(item.status))
+                .map((item) => item.drive)
+        );
+        for (const client of clients) {
+            if (!this.sdkTransferActivity.isSubscribed(client)) {
+                this.sdkTransferActivity.subscribe(client ?? UploadDriveClientRegistry.getDriveClient(), client);
+            }
+        }
         if (this.isRunning) {
             return;
-        }
-
-        const queueStore = useUploadQueueStore.getState();
-        const haveQueuedItems = queueStore.getQueue().length > 0;
-
-        const needDriveClientSubscribe =
-            haveQueuedItems &&
-            queueStore.getQueue().some((queue) => queue.type === NodeType.File || queue.type === NodeType.Folder) &&
-            !this.sdkTransferActivity.isSubscribed();
-        if (needDriveClientSubscribe) {
-            this.sdkTransferActivity.subscribe(UploadDriveClientRegistry.getDriveClient());
         }
 
         const needDrivePhotosClientSubscribe =

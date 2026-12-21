@@ -1,3 +1,4 @@
+import type { DrivePickerClient } from '../../../internal/DrivePickerClient';
 import type { NodeType } from '../../../sdk';
 
 export enum FilePickerLocation {
@@ -123,6 +124,7 @@ export type FolderPickerModalOptions = {
     onPick: (folder: PickedFolder, options: { signal: AbortSignal }) => void | Promise<void>;
 };
 
-export type DrivePickerModalOptions =
+export type DrivePickerModalOptions = { drive: DrivePickerClient } & (
     | (FilePickerModalOptions & { mode: 'file' })
-    | (FolderPickerModalOptions & { mode: 'folder' });
+    | (FolderPickerModalOptions & { mode: 'folder' })
+);

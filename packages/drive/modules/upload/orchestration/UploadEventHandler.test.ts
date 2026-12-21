@@ -198,6 +198,16 @@ describe('UploadEventHandler', () => {
             });
         });
 
+        it('notifies subscribers with the client that queued the upload', async () => {
+            const drive = { getNode: vi.fn() };
+            mockGetItem.mockReturnValue({ drive });
+            const subscriber = vi.fn();
+            handler.subscribeToEvents('picker', subscriber);
+            const event = { type: 'file:queued' as const, uploadId: 'task123', isForPhotos: false };
+            await handler.handleEvent(event);
+            expect(subscriber).toHaveBeenCalledWith(event, drive);
+        });
+
         it('should mark file as finished even when a subscriber fails', async () => {
             const error = new Error('Item not found');
             handler.subscribeToEvents('failing', vi.fn().mockRejectedValue(error));

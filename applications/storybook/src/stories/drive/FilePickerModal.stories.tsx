@@ -146,6 +146,7 @@ const FilePickerStory = (options: FilePickerModalOptions) => {
                 onClick={() =>
                     showDrivePickerModal({
                         ...options,
+                        drive,
                         mode: 'file',
                         onPick: (files, pickOptions) => {
                             setPicked(files);
@@ -171,6 +172,7 @@ const FilePickerStory = (options: FilePickerModalOptions) => {
 /** The code a host app writes for the current controls: the hook, not the story component. */
 const getHookSource = ({ title, multiple, maxItems, accept }: Partial<FilePickerModalOptions>) => {
     const options = [
+        'drive,',
         "mode: 'file',",
         title && title !== DEFAULT_TITLE && `title: ${JSON.stringify(title)},`,
         multiple === false && 'multiple: false,',
@@ -259,7 +261,9 @@ const DestinationStory = () => {
         <>
             <Button
                 color="norm"
-                onClick={() => showDrivePickerModal({ mode: 'folder', onPick: ({ name }) => setDestination(name) })}
+                onClick={() =>
+                    showDrivePickerModal({ drive, mode: 'folder', onPick: ({ name }) => setDestination(name) })
+                }
             >
                 Save to folder
             </Button>
@@ -276,7 +280,7 @@ export const Destination: Story = {
         docs: {
             source: {
                 transform: () =>
-                    "showDrivePickerModal({ mode: 'folder', onPick: ({ uid, name }) => save(uid, name) });",
+                    "showDrivePickerModal({ drive, mode: 'folder', onPick: ({ uid, name }) => save(uid, name) });",
             },
         },
     },
