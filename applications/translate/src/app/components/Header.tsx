@@ -17,6 +17,7 @@ import { getFooterItems, getHeaderItems } from '../lib/navigation';
 import { useAccount } from '../providers/AccountProvider';
 import { AppsMenuButton } from './AppsMenuButton';
 import { HeaderMenu } from './HeaderMenu';
+import { ThemeMenu } from './ThemeMenu';
 import { TranslateLogo } from './TranslateLogo';
 import { IconChevronDown, IconFile, IconGallery, IconGear, IconLanguage } from './icons';
 
@@ -157,6 +158,8 @@ export const Header = ({ mode, documentsActivity, onModeChange, onHome, onPrivac
             </nav>
 
             <div className="flex flex-nowrap items-center justify-end gap-2 text-nowrap">
+                {/* On a phone, the menu has it */}
+                {isWide && <ThemeMenu />}
                 {headerItems.map(renderItem)}
                 {isSignedIn ? (
                     <>

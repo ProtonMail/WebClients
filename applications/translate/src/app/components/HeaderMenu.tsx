@@ -9,6 +9,7 @@ import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMen
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 
 import type { NavItem } from '../lib/navigation';
+import { ThemeChoices } from './ThemeMenu';
 import { IconMenu } from './icons';
 
 const renderItem = (item: NavItem) => {
@@ -38,7 +39,7 @@ interface Props {
     footerItems: NavItem[];
 }
 
-/** On a phone: the header's and the footer's links in one menu. */
+/** On a phone: the header's and the footer's links in one menu, and the theme. */
 export const HeaderMenu = ({ headerItems, footerItems }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
     const label = c('Label').t`Menu`;
@@ -62,6 +63,9 @@ export const HeaderMenu = ({ headerItems, footerItems }: Props) => {
                 <DropdownMenu>{headerItems.map(renderItem)}</DropdownMenu>
                 <hr className="my-2" />
                 <DropdownMenu>{footerItems.map(renderItem)}</DropdownMenu>
+                <hr className="my-2" />
+                <p className="m-0 px-3 py-1 lumo-body-small lumo-color-glyph-mid">{c('Label').t`Appearance`}</p>
+                <ThemeChoices onChoose={close} />
             </Dropdown>
         </>
     );

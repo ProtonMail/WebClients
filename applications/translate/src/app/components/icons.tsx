@@ -382,6 +382,14 @@ export const IconSparkle = (props: IconProps) => (
     </Icon>
 );
 
+// Drawn for Translate: Reicon has no light-and-dark icon. A circle, its right half filled.
+export const IconAppearance = (props: IconProps) => (
+    <Icon {...props}>
+        <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.5" fill="none" />
+        <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
+    </Icon>
+);
+
 // Drawn for Translate: Reicon has no crossed-out sparkle. The mask's width is a style, so small sizes don't widen it.
 export const IconSparkleSlash = (props: IconProps) => {
     const maskId = useId();
