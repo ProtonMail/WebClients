@@ -78,7 +78,8 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * Node uids are `volume~<path of config keys>` (`volume~folder.file2`), the root is `volume~root`.
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
  * Moves follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
- * items with `state: 'Trashed'` are listed in the trash, devices are listed, public links are served as the SDK does.
+ * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
+ * public links are served as the SDK does.
  * `photos` serves an empty Photos root, which the app loads on start.
  * Anything else throws: stub it on `drive` or `photos` in the test.
  */
@@ -264,6 +265,26 @@ export const createFakeDriveVolume = (
     };
     drive.iterateDevices = async function* () {
         yield* devices.values();
+    };
+    drive.deleteDevice = async (device) => {
+        const uid = typeof device === 'string' ? device : device.uid;
+        const removed = devices.get(uid);
+        // As the backend (422, 2501) for a device it does not have or already removed. The SDK throws a
+        // `NotFoundAPIError`, which it does not export: this is its parent class, with the same message and code.
+        if (!removed) {
+            throw new ValidationError('Device not found', 2501);
+        }
+        devices.delete(uid);
+        shareIds.delete(removed.shareId);
+        // As the backend: the device's share, root folder and everything in it go too, with their links.
+        const removeFolder = (folderUid: string) => {
+            nodes.delete(folderUid);
+            sharing.forget(folderUid);
+            for (const node of [...nodes.values()].filter((child) => child.parentUid === folderUid)) {
+                removeFolder(node.uid);
+            }
+        };
+        removeFolder(removed.rootFolderUid);
     };
     drive.getSharingInfo = async (node) => sharing.getSharingInfo(uidOf(node));
     drive.shareNode = async (node, settings) => sharing.shareNode((await getNode(node)).uid, settings);

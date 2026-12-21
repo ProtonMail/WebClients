@@ -89,6 +89,8 @@ export const createFakeSharing = () => {
     };
 
     return {
+        /** Drops the sharing of a removed node. */
+        forget: (uid: string) => sharing.delete(uid),
         getSharingInfo: (uid: string) => sharing.get(uid),
         isShared: (uid: string) => sharing.has(uid),
         setUrlAccess,

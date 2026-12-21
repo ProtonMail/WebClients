@@ -1,12 +1,41 @@
 import { test } from 'vitest';
 
 import type { FakeDriveClient, FakeVolumeConfig } from '@proton/drive/modules/testing';
-import { FileBrowser, Notifications, Sidebar, Toolbar } from '@proton/drive/modules/testing/pageObjects';
+import {
+    ComputersPage,
+    FileBrowser,
+    Notifications,
+    RemoveDeviceModal,
+    Sidebar,
+    Toolbar,
+} from '@proton/drive/modules/testing/pageObjects';
 import { createVitestBrowserPageDriver } from '@proton/drive/modules/testing/vitestBrowserPageDriver';
 
 import { currentAppPath, renderDriveApp } from './renderDriveApp';
 
 const driver = createVitestBrowserPageDriver({ path: currentAppPath });
+
+// Same element as the Notifications page object.
+const NOTIFICATION_SELECTOR = '.notification .notification__content';
+
+/** Records the text of every notification shown, until stopped. */
+const recordNotifications = () => {
+    const texts = new Set<string>();
+    const record = () => {
+        for (const element of document.querySelectorAll(NOTIFICATION_SELECTOR)) {
+            texts.add(element.textContent ?? '');
+        }
+    };
+    const observer = new MutationObserver(record);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return {
+        stop: () => {
+            record();
+            observer.disconnect();
+            return [...texts];
+        },
+    };
+};
 
 type DriveFixtures = {
     /** My files, as the e2e `volumeConfig`. */
@@ -20,6 +49,8 @@ type DriveFixtures = {
     sidebar: Sidebar;
     toolbar: Toolbar;
     fileBrowser: FileBrowser;
+    computersPage: ComputersPage;
+    removeDeviceModal: RemoveDeviceModal;
 };
 
 /**
@@ -30,14 +61,26 @@ export const driveTest = test.extend<DriveFixtures>({
     volumeConfig: {},
     url: '/',
     app: [
-        async ({ volumeConfig, url }, provide) => {
+        // Needs `notifications` to record the notifications from the first render.
+        async ({ volumeConfig, url, notifications: _ }, provide) => {
             await provide(await renderDriveApp({ volume: volumeConfig, url }));
         },
         { auto: true },
     ],
     drive: async ({ app }, provide) => provide(app.drive),
-    notifications: async ({}, provide) => provide(new Notifications(driver)),
+    // As the e2e fixture: fails the test on any notification it did not verify.
+    notifications: async ({}, provide) => {
+        const notifications = new Notifications(driver);
+        const recorder = recordNotifications();
+        await provide(notifications);
+        const unexpected = recorder.stop().filter((text) => !notifications.expectedNotifications.includes(text));
+        if (unexpected.length > 0) {
+            throw new Error(`Caught an unexpected notification: ${JSON.stringify(unexpected)}`);
+        }
+    },
     sidebar: async ({}, provide) => provide(new Sidebar(driver)),
     toolbar: async ({}, provide) => provide(new Toolbar(driver)),
     fileBrowser: async ({}, provide) => provide(new FileBrowser(driver)),
+    computersPage: async ({ notifications }, provide) => provide(new ComputersPage(driver, notifications)),
+    removeDeviceModal: async ({}, provide) => provide(new RemoveDeviceModal(driver)),
 });
