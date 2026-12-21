@@ -75,6 +75,22 @@ describe('SessionsSection', () => {
         expect(getRevokeButtons(getRow('Proton Mail for Android'), 'Proton Mail for Android')).toHaveLength(1);
     });
 
+    it('asks to update the apps of sessions that cannot use post-quantum keys', async () => {
+        setup({
+            sessions: [
+                buildSession('current', { PgpV6Capable: true }),
+                buildSession('outdated', { LocalizedClientName: 'Some old Proton app', PgpV6Capable: false }),
+                buildSession('unknown', { LocalizedClientName: 'Proton Mail for iOS' }),
+            ],
+        });
+
+        await screen.findByText('Proton Account for web');
+        const badgeText = 'Update app to enable PQC support';
+        expect(within(getRow('Some old Proton app')).getAllByText(badgeText).length).toBeGreaterThan(0);
+        expect(within(getRow('Proton Account for web')).queryByText(badgeText)).not.toBeInTheDocument();
+        expect(within(getRow('Proton Mail for iOS')).queryByText(badgeText)).not.toBeInTheDocument();
+    });
+
     it('is a table of sessions, so each value is announced with its column', async () => {
         setup({ sessions: [buildSession('current')] });
 

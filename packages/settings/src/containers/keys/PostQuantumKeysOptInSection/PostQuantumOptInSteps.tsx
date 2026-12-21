@@ -70,7 +70,7 @@ export const ConfirmStep = ({
                     >
                         {getBoldFormattedText(
                             c('PQC compatibility warning')
-                                .t`**You must update all ${BRAND_NAME} apps**: your new keys won't work on older app versions.`
+                                .t`**Update all ${BRAND_NAME} apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.`
                         )}
                     </Banner>
                     {showForwardingWarning && (
