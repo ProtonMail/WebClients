@@ -275,9 +275,8 @@ export const StyleSettings = ({ style: applied, onChange: onApply, care }: Props
                             <p className="m-0 lumo-body-small lumo-color-glyph-mid">
                                 {care.onLocked
                                     ? c('Info')
-                                          .t`Careful takes several times longer, and makes fewer mistakes of meaning. Included with paid plans.`
-                                    : c('Info')
-                                          .t`Careful takes several times longer, and makes fewer mistakes of meaning.`}
+                                          .t`Careful mode takes a bit longer but makes fewer mistakes. Included with paid plans.`
+                                    : c('Info').t`Careful mode takes a bit longer but makes fewer mistakes.`}
                             </p>
                         </section>
                     )}

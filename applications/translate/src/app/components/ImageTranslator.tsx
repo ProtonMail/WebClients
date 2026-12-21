@@ -237,7 +237,7 @@ export const ImageTranslator = ({
             }
             setError(
                 prepareError instanceof UnsupportedImageError
-                    ? c('Error').t`This image format isn't supported. Use JPEG, PNG, WebP, GIF or HEIC.`
+                    ? c('Error').t`This image format isn't supported. Use JPEG, PNG, WebP, GIF, or HEIC.`
                     : c('Error').t`The image couldn't be read. Try another one.`
             );
         } finally {
@@ -306,7 +306,7 @@ export const ImageTranslator = ({
                         icon={!isPreparing && <IconGallery size={12} />}
                         title={c('Title').t`Translate the text in an image`}
                         description={c('Info')
-                            .t`Drop or paste an image here, or choose one from your files. JPEG, PNG, WebP, GIF or HEIC.`}
+                            .t`Drop or paste an image here, or choose one from your files. JPEG, PNG, WebP, GIF, or HEIC.`}
                     >
                         {isPreparing ? (
                             <CircleLoader size="medium" className="lumo-color-glyph-mid" />
