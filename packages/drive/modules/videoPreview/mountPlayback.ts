@@ -14,6 +14,8 @@ export interface VideoPlaybackDriver {
         video: HTMLVideoElement;
         time: number;
         audioId?: number;
+        onUnsupportedDts: () => void;
+        retryAudio: () => void;
         onAudioTracks: (choices: AudioChoice[], selected: number) => void;
         signal: AbortSignal;
     }): Promise<Result<void, PlaybackErrorCode>>;
@@ -28,12 +30,19 @@ export function mountPlayback(
     onFailure: (error: PlaybackErrorCode, phase: 'playback' | 'seek') => void,
     labels: VideoControlLabels,
     openSubtitles?: (signal: AbortSignal, video: HTMLVideoElement) => Promise<SubtitleSource | undefined>,
-    onSubtitleFailure?: (code: SubtitleFailureCode) => void
+    onSubtitleFailure?: (code: SubtitleFailureCode) => void,
+    onPlaybackEvent?: (event: string) => void
 ) {
     const video = document.createElement('video');
     video.dataset.testid = 'video-player:video';
     const subtitleLifetime = new AbortController();
+    if (onPlaybackEvent) {
+        for (const event of ['playing', 'pause', 'seeking', 'ended']) {
+            video.addEventListener(event, () => onPlaybackEvent(event), { signal: subtitleLifetime.signal });
+        }
+    }
     let discoveredSubtitles = false;
+    let clearCaptions: (() => void) | undefined;
     let audioId: number | undefined;
     video.playsInline = true;
     video.disableRemotePlayback = true;
@@ -60,6 +69,8 @@ export function mountPlayback(
             }
         },
         seek(time) {
+            // A superseding seek can restart the driver without a native seeking event.
+            clearCaptions?.();
             if (pendingSeek) {
                 restart(time, pendingSeek.resume);
             } else {
@@ -105,6 +116,14 @@ export function mountPlayback(
                 time,
                 audioId,
                 signal: controller.signal,
+                retryAudio() {
+                    audioId = undefined;
+                    restart(pendingSeek?.time ?? video.currentTime, playing());
+                },
+                onUnsupportedDts() {
+                    controls.setAudioTracks([], 0);
+                    controls.showAudioUnavailable(labels.dtsUnavailable);
+                },
                 onAudioTracks(choices, selected) {
                     audioId = selected;
                     controls.setAudioTracks(choices, selected);
@@ -136,7 +155,7 @@ export function mountPlayback(
                 void openSubtitles(signal, video)
                     .then((source) => {
                         if (source && !signal.aborted) {
-                            setupSubtitles(video, source, labels.subtitles, signal, () =>
+                            clearCaptions = setupSubtitles(video, source, labels.subtitles, signal, () =>
                                 onSubtitleFailure?.('subtitle_scan')
                             );
                         }

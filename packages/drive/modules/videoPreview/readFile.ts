@@ -5,10 +5,12 @@ import { BLOCK_SIZE } from './rangeSize';
 export function createFileReader(port: MessagePort, size: number) {
     const blocks = new Map<number, Uint8Array<ArrayBuffer>>();
     const subtitleBlocks = new Map<number, Uint8Array<ArrayBuffer>>();
+    // The container index is often at EOF. Subtitle discovery revisits it after playback starts.
+    const tailBlocks = new Map<number, Uint8Array<ArrayBuffer>>();
     let playbackPending = 0;
     let tail = Promise.resolve();
     function getCachedBlock(offset: number, forSubtitles: boolean) {
-        const cached = blocks.get(offset) ?? subtitleBlocks.get(offset);
+        const cached = blocks.get(offset) ?? subtitleBlocks.get(offset) ?? tailBlocks.get(offset);
         if (cached && !forSubtitles && subtitleBlocks.delete(offset)) {
             cacheBlock(blocks, 16, offset, cached);
         }
@@ -53,6 +55,9 @@ export function createFileReader(port: MessagePort, size: number) {
             });
             // Keep a completed block for the next track even if its caller was cancelled.
             const bytes = new Uint8Array(await blob.arrayBuffer());
+            if (size - offset <= 2 * BLOCK_SIZE) {
+                tailBlocks.set(offset, bytes);
+            }
             if (forSubtitles) {
                 cacheBlock(subtitleBlocks, 4, offset, bytes);
             } else {

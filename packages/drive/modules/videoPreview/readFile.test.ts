@@ -96,3 +96,21 @@ it('keeps playback blocks cached during subtitle scans and reuses a prefetched s
         port2.close();
     }
 });
+
+it('keeps the file index available for subtitle discovery after the playback cache rolls over', async () => {
+    const { port1, port2 } = new MessageChannel();
+    const size = 24 * BLOCK_SIZE;
+    const read = vi.fn(async (_offset: number, length: number) => new Blob([new Uint8Array(length)]));
+    const close = serveFileRanges(port1 as unknown as MessagePort, size, read, vi.fn());
+    try {
+        const file = createFileReader(port2 as unknown as MessagePort, size);
+        await file(size - BLOCK_SIZE - 1, 2);
+        await file(0, 17 * BLOCK_SIZE);
+        read.mockClear();
+        await file.subtitles(size - BLOCK_SIZE - 1, 2);
+        expect(read).not.toHaveBeenCalled();
+    } finally {
+        close();
+        port2.close();
+    }
+});

@@ -159,7 +159,31 @@ export function setupSubtitles(
     }
 
     let session: ReturnType<typeof start> | undefined;
+    function reset() {
+        session?.stop();
+        session = undefined;
+    }
+    function clearForSeek() {
+        const track = session?.entry.track;
+        if (!track || track.mode !== 'showing' || !track.activeCues?.length) {
+            reset();
+            return;
+        }
+        // Withdraw the displayed text before removing cues. Keep the user's selection
+        // even if the replacement source takes a long time to produce a frame.
+        track.mode = 'hidden';
+        try {
+            reset();
+        } finally {
+            track.mode = 'showing';
+        }
+    }
     function update() {
+        // A replacement MediaSource can reset the clock to zero before the final seek.
+        // Avoid starting a scan for an intermediate target, especially on a backward seek.
+        if (video.seeking) {
+            return;
+        }
         const showing = tracks.find(({ track }) => track.mode === 'showing');
         if (showing !== session?.entry) {
             session?.stop();
@@ -170,15 +194,11 @@ export function setupSubtitles(
     video.textTracks.addEventListener('change', update, { signal });
     video.addEventListener('play', update, { signal });
     video.addEventListener('timeupdate', update, { signal });
-    video.addEventListener(
-        'seeking',
-        () => {
-            session?.stop();
-            session = undefined;
-            update();
-        },
-        { signal }
-    );
-    signal.addEventListener('abort', () => session?.stop(), { once: true });
+    video.addEventListener('seeking', clearForSeek, { signal });
+    video.addEventListener('emptied', reset, { signal });
+    video.addEventListener('seeked', update, { signal });
+    video.addEventListener('canplay', update, { signal });
+    signal.addEventListener('abort', reset, { once: true });
     update();
+    return clearForSeek;
 }

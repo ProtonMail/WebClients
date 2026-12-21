@@ -126,14 +126,9 @@ it('serves the inspected header and only requests missing bytes from the SDK', a
     const read = vi.fn().mockResolvedValue({ value: Uint8Array.of(5, 6), done: false });
     const createStream = vi.fn(() => Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), { seek, read }));
     const fail = vi.fn();
-    const dispose = mountVideoPlayer(
-        document.createElement('div'),
-        6,
-        createStream,
-        fail,
-        undefined,
-        Uint8Array.of(1, 2, 3, 4)
-    );
+    const dispose = mountVideoPlayer(document.createElement('div'), 6, createStream, fail, {
+        initialBytes: Uint8Array.of(1, 2, 3, 4),
+    });
 
     try {
         const port = frame.mountPlayer.mock.calls[0][0];
@@ -266,3 +261,264 @@ it.each(['playback', 'seek'])(
         }
     }
 );
+
+it('starts the next SDK page before sequential playback asks for it and reuses it', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const seek = vi.fn();
+    const read = vi.fn(async (length: number) => ({ value: new Uint8Array(length), done: false }));
+    const dispose = mountVideoPlayer(
+        document.createElement('div'),
+        page * 3,
+        () => Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), { seek, read }),
+        vi.fn()
+    );
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        await requestRange(port, 0, block);
+        expect(seek).toHaveBeenCalledOnce();
+        await requestRange(port, block, block);
+        expect(seek.mock.calls).toEqual([[0], [page]]);
+        await requestRange(port, page, block);
+        expect(read).toHaveBeenCalledTimes(2);
+    } finally {
+        dispose();
+    }
+});
+
+it('overlaps two background SDK reads, shares an in-flight page and keeps distant seeks independent', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const gate = Promise.withResolvers<void>();
+    const started: number[] = [];
+    const signals: AbortSignal[] = [];
+    function reader(background: boolean) {
+        let position = 0;
+        return Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek(offset: number) {
+                position = offset;
+            },
+            async read(length: number) {
+                started.push(position / page);
+                if (background) {
+                    await gate.promise;
+                }
+                return { value: new Uint8Array(length).fill(position / page), done: false };
+            },
+        });
+    }
+    const fail = vi.fn();
+    const dispose = mountVideoPlayer(document.createElement('div'), page * 10, () => reader(false), fail, {
+        openReader: async (signal) => {
+            signals.push(signal);
+            return reader(true);
+        },
+    });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        for (let i = 0; i < 5; i++) {
+            await requestRange(port, i * block, block);
+        }
+        expect(started).toEqual([0, 1, 2]);
+        const seek = await requestRange(port, 8 * page, 1);
+        expect(new Uint8Array(await seek.arrayBuffer())[0]).toBe(8);
+        const waiting = requestRange(port, 2 * page, 1);
+        gate.resolve();
+        expect(new Uint8Array(await (await waiting).arrayBuffer())[0]).toBe(2);
+        expect(started).toEqual([0, 1, 2, 8]);
+        expect(fail).not.toHaveBeenCalled();
+    } finally {
+        gate.resolve();
+        dispose();
+    }
+    expect(signals).toHaveLength(2);
+    expect(signals.every((signal) => signal.aborted)).toBe(true);
+});
+
+it('keeps recently consumed audio pages when speculative video reads complete', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const seek = vi.fn();
+    const reader = () =>
+        Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek,
+            read: async (length: number) => ({ value: new Uint8Array(length), done: false }),
+        });
+    const dispose = mountVideoPlayer(document.createElement('div'), page * 9, reader, vi.fn(), {
+        openReader: async () => reader(),
+    });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        await requestRange(port, 0, block);
+        for (let i = 0; i < 4; i++) {
+            await requestRange(port, 3 * page + i * block, block);
+        }
+        expect(seek.mock.calls).toEqual([[0], [3 * page], [4 * page], [5 * page]]);
+        await requestRange(port, block, block);
+        expect(seek).toHaveBeenCalledTimes(4);
+    } finally {
+        dispose();
+    }
+});
+
+it('keeps demand reads independent of queued downloads and releases slots on pause, seek and idle', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    vi.useFakeTimers();
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const signals: AbortSignal[] = [];
+    const reader = () =>
+        Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek: vi.fn(),
+            read: async (length: number) => ({ value: new Uint8Array(length), done: false }),
+        });
+    const gate = Promise.withResolvers<void>();
+    const dispose = mountVideoPlayer(document.createElement('div'), page * 9, reader, vi.fn(), {
+        openReader: async (signal) => {
+            signals.push(signal);
+            await gate.promise;
+            return reader();
+        },
+    });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        const playback = (event: string) => port.postMessage({ event });
+        const sequential = async (offset: number) => {
+            await requestRange(port, offset, block);
+            await requestRange(port, offset + block, block);
+        };
+        await sequential(0);
+        expect(signals).toHaveLength(2);
+        expect((await requestRange(port, page, block)).size).toBe(block);
+        playback('pause');
+        await sequential(page);
+        expect(signals).toHaveLength(2);
+        expect(signals.every((signal) => signal.aborted)).toBe(true);
+        gate.resolve();
+        playback('playing');
+        await sequential(page);
+        expect(signals).toHaveLength(4);
+        playback('seeking');
+        await requestRange(port, page * 5, block);
+        expect(signals.every((signal) => signal.aborted)).toBe(true);
+        await requestRange(port, page * 5 + block, block);
+        expect(signals).toHaveLength(6);
+        vi.advanceTimersByTime(5000);
+        expect(signals.every((signal) => signal.aborted)).toBe(true);
+    } finally {
+        gate.resolve();
+        dispose();
+        vi.useRealTimers();
+    }
+});
+
+it('retries unavailable background readers after a cooldown', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    vi.useFakeTimers();
+    const block = 256 * 1024;
+    const reader = () =>
+        Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek: vi.fn(),
+            read: async (length: number) => ({ value: new Uint8Array(length), done: false }),
+        });
+    const openReader = vi
+        .fn(async () => reader())
+        .mockRejectedValueOnce(new Error())
+        .mockRejectedValueOnce(new Error());
+    const dispose = mountVideoPlayer(document.createElement('div'), block * 64, reader, vi.fn(), { openReader });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        for (let i = 0; i < 3; i++) {
+            await requestRange(port, block * i, block);
+        }
+        expect(openReader).toHaveBeenCalledTimes(2);
+        vi.advanceTimersByTime(5100);
+        await requestRange(port, block * 3, block);
+        expect(openReader).toHaveBeenCalledTimes(4);
+    } finally {
+        dispose();
+        vi.useRealTimers();
+    }
+});
+
+it('only opens a third background reader when both reads are still pending halfway through a page', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const gate = Promise.withResolvers<void>();
+    const reader = (slow = false) =>
+        Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek: vi.fn(),
+            read: async (length: number) => {
+                if (slow) {
+                    await gate.promise;
+                }
+                return { value: new Uint8Array(length), done: false };
+            },
+        });
+    const openReader = vi.fn(async () => reader(true));
+    const dispose = mountVideoPlayer(document.createElement('div'), page * 8, reader, vi.fn(), { openReader });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        await requestRange(port, 0, block);
+        await requestRange(port, block, block);
+        expect(openReader).toHaveBeenCalledTimes(2);
+        for (let i = 2; i < 8; i++) {
+            await requestRange(port, i * block, block);
+        }
+        expect(openReader).toHaveBeenCalledTimes(3);
+        const waiting = requestRange(port, page, block);
+        gate.resolve();
+        expect((await waiting).size).toBe(block);
+    } finally {
+        gate.resolve();
+        dispose();
+    }
+});
+
+it('overlaps the first media page with prefetch and advances past interleaved reads after a tail index', async () => {
+    vi.stubGlobal('Blob', NodeBlob);
+    const page = 4 * 1024 * 1024;
+    const block = 256 * 1024;
+    const started: number[] = [];
+    const first = Promise.withResolvers<void>();
+    const reader = () => {
+        let position = 0;
+        return Object.assign(new ReadableStream<Uint8Array<ArrayBuffer>>(), {
+            seek(offset: number) {
+                position = offset;
+            },
+            async read(length: number) {
+                started.push(position);
+                if (position === block) {
+                    await first.promise;
+                }
+                return { value: new Uint8Array(length), done: false };
+            },
+        });
+    };
+    const dispose = mountVideoPlayer(document.createElement('div'), 8 * page, reader, vi.fn(), {
+        initialBytes: new Uint8Array(block),
+        openReader: async () => reader(),
+    });
+    try {
+        const port = frame.mountPlayer.mock.calls[0][0];
+        await requestRange(port, 8 * page - block, block);
+        const loading = requestRange(port, 2 * block, block);
+        await vi.waitFor(() => expect(started).toEqual(expect.arrayContaining([7 * page, block, page, 2 * page])));
+        first.resolve();
+        await loading;
+        await requestRange(port, page + block, block);
+        expect(started).toContain(3 * page);
+        await requestRange(port, 3 * block, block);
+        await requestRange(port, 2 * page + block, block);
+        expect(started).toContain(4 * page);
+        expect(started).toHaveLength(6);
+    } finally {
+        first.resolve();
+        dispose();
+    }
+});

@@ -16,6 +16,8 @@ export function getVideoLabels(): VideoControlLabels {
         off: c('Action to disable subtitles').t`Off`,
         tracks: c('Label').t`Audio & subtitles`,
         audio: c('Label').t`Audio track`,
+        dtsUnavailable: c('Info')
+            .t`This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.`,
         fullscreen: c('Action').t`Full screen`,
         exitFullscreen: c('Action').t`Exit full screen`,
         loading: c('Info').t`Loading video…`,

@@ -1,7 +1,8 @@
 import { QUALITY_HIGH, canEncodeAudio, type EncodedPacket, type Output } from 'mediabunny';
 
-export type DolbyAudioAdapter = (
+export type AudioTranscoder = (
     output: Output,
+    input: 'dolby' | 'dts',
     codec: 'aac' | 'opus',
     sampleRate: number,
     duration: number,
@@ -13,7 +14,7 @@ const audioOutputs = [
     { codec: 'opus', codecString: 'opus' },
 ] as const;
 
-export async function getDolbyOutput(
+export async function getTranscodeOutput(
     sampleRate: number,
     supportsCodec: (codec: 'aac' | 'opus', codecString: string) => boolean
 ) {

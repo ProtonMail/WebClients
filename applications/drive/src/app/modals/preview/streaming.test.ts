@@ -187,11 +187,40 @@ describe('useVideoStreaming', () => {
         await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
         result.current?.mountPlayer?.(document.createElement('div'));
         const mountCall = vi.mocked(mountVideoPlayer).mock.lastCall;
-        expect(mountCall?.[5]).toEqual(ebml);
+        expect(mountCall?.[4]?.initialBytes).toEqual(ebml);
         expect(mountCall?.[2]()).toBe(stream);
         expect(getSeekableStream).toHaveBeenCalledOnce();
         expect(mountCall?.[2]()).not.toBe(stream);
         expect(getSeekableStream).toHaveBeenCalledTimes(2);
+    });
+
+    it('pins the header and background readers to the same revision', async () => {
+        const fake = createFakeDrive(ebml);
+        const drive = {
+            getFileDownloader: vi.fn(fake.getFileDownloader),
+            getNode: vi
+                .fn<ProtonDriveClient['getNode']>()
+                .mockResolvedValue({ activeRevision: { uid: 'rev' } } as Awaited<
+                    ReturnType<ProtonDriveClient['getNode']>
+                >),
+            getFileRevisionDownloader: vi.fn(fake.getFileDownloader),
+        };
+        const { result } = renderHook(() =>
+            useVideoStreaming({
+                drive,
+                nodeUid: 'node',
+                mimeType: 'video/webm',
+                enableStreamPlayer: true,
+            })
+        );
+        await waitFor(() => expect(result.current?.mountPlayer).toEqual(expect.any(Function)));
+        result.current?.mountPlayer?.(document.createElement('div'));
+        const openReader = vi.mocked(mountVideoPlayer).mock.lastCall?.[4]?.openReader;
+        const signal = new AbortController().signal;
+        await openReader?.(signal);
+        expect(drive.getFileRevisionDownloader).toHaveBeenNthCalledWith(1, 'rev', expect.any(AbortSignal));
+        expect(drive.getFileRevisionDownloader).toHaveBeenNthCalledWith(2, 'rev', signal);
+        expect(drive.getFileDownloader).not.toHaveBeenCalled();
     });
 
     it('aborts the SDK downloader when the preview closes', async () => {
@@ -242,6 +271,7 @@ describe('useVideoStreaming', () => {
         await waitForUrl(() => result.current?.url, 'blob:fallback');
         expect(traceError).toHaveBeenCalledWith(expect.any(Error), {
             level: 'debug',
+            fingerprint: ['proton-stream', 'playback', 'delayed_start'],
             tags: { component: 'drive-proton-stream', errorType: 'delayed_start', phase: 'playback', format: 'mp4' },
         });
         expect(mockedInitDownloadSW).not.toHaveBeenCalled();
@@ -286,7 +316,8 @@ describe('useVideoStreaming', () => {
         expect(mountNativeVideoPlayer).toHaveBeenCalledWith(
             mount,
             '/sw/stream/stream-id-for-node-1',
-            result.current?.onVideoPlaybackError
+            result.current?.onVideoPlaybackError,
+            undefined
         );
         act(() => vi.mocked(mountNativeVideoPlayer).mock.lastCall?.[2](new Event('error')));
         expect(result.current).toBeUndefined();
@@ -315,7 +346,8 @@ describe('useVideoStreaming', () => {
         expect(error).toEqual(new Error('Proton Stream fell back to native playback'));
         expect(error).not.toHaveProperty('cause');
         expect(context).toEqual({
-            level: 'debug',
+            level: 'warning',
+            fingerprint: ['proton-stream', 'startup', 'sandbox'],
             tags: { component: 'drive-proton-stream', errorType: 'sandbox', phase: 'startup', format: 'webm' },
         });
     });
@@ -340,7 +372,7 @@ describe('useVideoStreaming', () => {
         unmount();
     });
 
-    it('reports playback errors with the mimeType and media error code as tags', async () => {
+    it('reports playback errors with bounded media state and no raw event data', async () => {
         vi.spyOn(HTMLMediaElement.prototype, 'canPlayType').mockReturnValue('probably');
         const { result, unmount } = renderHook(() =>
             useVideoStreaming({ drive: createFakeDrive(), nodeUid: 'node-1', mimeType: 'video/mp4' })
@@ -350,16 +382,65 @@ describe('useVideoStreaming', () => {
         act(() => {
             result.current?.onVideoPlaybackError({
                 type: 'error',
-                target: { error: { code: 4 } },
+                target: { error: { code: 4, message: 'private-url' }, readyState: 1, networkState: 3 },
             });
         });
 
         expect(traceError).toHaveBeenCalledTimes(1);
         expect(traceError).toHaveBeenCalledWith(
             expect.any(Error),
-            expect.objectContaining({ tags: { mimeType: 'video/mp4', mediaErrorCode: 4 } })
+            expect.objectContaining({
+                tags: {
+                    component: 'drive-video-preview',
+                    mode: 'sw',
+                    format: 'mp4',
+                    errorType: 'media',
+                    mediaErrorCode: 4,
+                    readyState: 1,
+                    networkState: 3,
+                },
+            })
         );
 
+        unmount();
+    });
+
+    it('serves the next file without waiting for a stale Service Worker read', async () => {
+        const pending = Promise.withResolvers<{ value: Uint8Array<ArrayBuffer>; done: boolean }>();
+        const read = vi.fn(() => pending.promise);
+        const oldStream = Object.assign(createFakeSeekableStream(), { read });
+        const drive = createFakeDrive(
+            undefined,
+            vi
+                .fn(() => createFakeSeekableStream())
+                .mockReturnValueOnce(createFakeSeekableStream())
+                .mockReturnValueOnce(oldStream)
+        );
+        const { result, rerender, unmount } = renderHook(
+            (nodeUid: string) => useVideoStreaming({ drive, nodeUid, mimeType: 'video/mp4' }),
+            { initialProps: 'one' }
+        );
+        const request = (id: string) => {
+            const handler = vi
+                .mocked(navigator.serviceWorker.addEventListener)
+                .mock.calls.filter(([type]) => type === 'message')
+                .at(-1)?.[1] as (event: Partial<MessageEvent>) => void;
+            const port = { postMessage: vi.fn() };
+            handler({
+                data: { type: 'get_stream_chunk', streamId: 'stream-id-for-' + id, range: [0, 9] },
+                ports: [port as unknown as MessagePort],
+            });
+            return port;
+        };
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-one');
+        const stale = request('one');
+        await waitFor(() => expect(read).toHaveBeenCalledOnce());
+        rerender('two');
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-two');
+        const current = request('two');
+        await waitFor(() => expect(current.postMessage).toHaveBeenCalledOnce());
+        await act(async () => pending.resolve({ done: true, value: new Uint8Array(0) }));
+        expect(stale.postMessage).not.toHaveBeenCalled();
         unmount();
     });
 
@@ -381,6 +462,26 @@ describe('useVideoStreaming', () => {
 
         unmount();
     });
+
+    it.each([{ range: null }, { range: [-1, 0] }, { range: [0, 4194304] }])(
+        'answers an invalid range with an empty chunk %j',
+        async ({ range }) => {
+            const { result, unmount } = renderHook(() =>
+                useVideoStreaming({ drive: createFakeDrive(), nodeUid: 'node-1', mimeType: 'video/mp4' })
+            );
+            await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+            const handler = vi
+                .mocked(navigator.serviceWorker.addEventListener)
+                .mock.calls.find(([type]) => type === 'message')?.[1] as (event: Partial<MessageEvent>) => void;
+            const port = { postMessage: vi.fn() };
+            handler({
+                data: { type: 'get_stream_chunk', streamId: 'stream-id-for-node-1', range },
+                ports: [port as unknown as MessagePort],
+            });
+            await waitFor(() => expect(port.postMessage).toHaveBeenCalledWith({ data: new Uint8Array() }));
+            unmount();
+        }
+    );
 
     it.each([
         ['video/mp4', 'video/mp4'],

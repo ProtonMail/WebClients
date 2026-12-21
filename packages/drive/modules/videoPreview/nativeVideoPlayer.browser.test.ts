@@ -10,10 +10,11 @@ it('plays and seeks the original MP4 with Proton Stream controls and releases it
     const onError = vi.fn();
     const driver = createVitestBrowserPageDriver();
     const player = new VideoPlayer(driver);
-    const dispose = mountNativeVideoPlayer(mount, url, onError);
+    const dispose = mountNativeVideoPlayer(mount, url, onError, 95);
     const video = mount.querySelector('video');
     try {
         assert(video);
+        expect(mount.textContent).toContain('0:00 / 1:35');
         await expect.poll(() => video.readyState).toBeGreaterThanOrEqual(video.HAVE_FUTURE_DATA);
         if (video.paused) {
             await player.resume.click();
