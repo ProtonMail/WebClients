@@ -7,7 +7,11 @@ import clsx from '@proton/utils/clsx';
 import type { FilePickerViewProps } from './FilePickerModalView';
 
 /** What the list shows instead of rows: a loader, an error with a retry, or the empty folder. Nothing otherwise. */
-export const FilePickerListState = ({ listing, retry }: Pick<FilePickerViewProps, 'listing' | 'retry'>) => {
+export const FilePickerListState = ({
+    listing,
+    retry,
+    emptyLabel,
+}: Pick<FilePickerViewProps, 'listing' | 'retry'> & { emptyLabel?: string }) => {
     const className = 'flex flex-column items-center justify-center gap-3 py-12';
     // Once the first items are in, the list shows them and the loader moves to the header and the last row.
     if (listing.status === 'loading' && listing.rows.length === 0) {
@@ -39,7 +43,7 @@ export const FilePickerListState = ({ listing, retry }: Pick<FilePickerViewProps
         );
     }
     if (listing.status === 'loaded' && listing.rows.length === 0) {
-        return <div className={clsx(className, 'color-weak')}>{c('Info').t`This folder is empty`}</div>;
+        return <div className={clsx(className, 'color-weak')}>{emptyLabel ?? c('Info').t`This folder is empty`}</div>;
     }
     return null;
 };

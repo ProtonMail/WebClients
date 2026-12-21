@@ -1,6 +1,6 @@
 import { WritableStream as WebWritableStream } from 'node:stream/web';
 
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { AbortError, ConnectionError, ValidationError } from '@proton/drive/sdk';
 import { ATTACHMENT_MAX_SIZE } from '@proton/mail-composer/constants';

@@ -1,4 +1,4 @@
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 import { ATTACHMENT_MAX_SIZE } from '@proton/mail-composer/constants';
 
 import { createAttachmentByteBudget, isPickedBatchTooBig } from '../pickedDriveFilesSize';

@@ -77,7 +77,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * A fake Drive client serving My files and the computers from `config`.
  * Node uids are `volume~<path of config keys>` (`volume~folder.file2`), the root is `volume~root`.
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
- * Moves follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
+ * Moves and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
  * public links are served as the SDK does.
  * `photos` serves an empty Photos root, which the app loads on start.
@@ -265,6 +265,24 @@ export const createFakeDriveVolume = (
     };
     drive.iterateDevices = async function* () {
         yield* devices.values();
+    };
+    drive.createFolder = async (parent, name) => {
+        const parentUid = (await getNode(parent)).uid;
+        const existing = findChild(parentUid, name);
+        if (existing) {
+            throw new NodeWithSameNameExistsValidationError(
+                'A file or folder with this name already exists',
+                2500,
+                existing.uid
+            );
+        }
+        const folder = createFolderNode({
+            uid: `${VOLUME_ID}~created${nodes.size}`,
+            parentUid,
+            name: { ok: true, value: name },
+        });
+        nodes.set(folder.uid, folder);
+        return withSharing(folder);
     };
     drive.deleteDevice = async (device) => {
         const uid = typeof device === 'string' ? device : device.uid;

@@ -1,15 +1,18 @@
-# File picker modal
+# Drive picker modal
 
-The shared Drive file picker, for other apps to pick files from the user's Drive.
+The shared Drive picker lets apps select files or choose a destination folder.
 
-Other apps import it from `@proton/drive/public/filePickerModal`.
+Other apps import it from `@proton/drive/public/drivePickerModal`.
+
+## File mode
 
 ```tsx
-import { useFilePickerModal } from '@proton/drive/public/filePickerModal';
+import { useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 
-const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
 
-showFilePickerModal({
+showDrivePickerModal({
+    mode: 'file',
     maxItems: 5,
     accept: ['.pdf', 'image/*'],
     // [{ uid, name, mediaType, size, modificationTime, hasSignatureIssues }]
@@ -18,7 +21,7 @@ showFilePickerModal({
     },
 });
 
-return <>{filePickerModal}</>;
+return <>{drivePickerModal}</>;
 ```
 
 ## Options
@@ -30,6 +33,8 @@ return <>{filePickerModal}</>;
 | `maxItems` | none | The most files the user can pick. The footer shows "Up to N". |
 | `accept` | all | Like the `accept` attribute of a file input: `.pdf`, `application/pdf`, `image/*`. Other files stay listed, dimmed, with "Not supported". |
 | `onPick` | required | Gets the picked files when the user confirms. It may return a promise: Add shows a loader until it settles, and a second click doesn't call it again. The picker closes once it resolves. The second argument is `{ signal }`: it is aborted if the user closes the picker (Cancel, close, Escape) while the promise runs, so stop your work then. After an abort the picker ignores what your promise returns or throws, and never closes a picker opened later. If it throws or rejects, the picker stays open with the picks and shows a generic error. The picker doesn't report your error to Sentry, as its message may hold file names: report it yourself, without names. Names come as the picker shows them, with right-to-left override characters replaced like in the Drive explorer. Read their content, thumbnail or revisions through `@proton/drive/sdk` with each `uid`. |
+
+The picker returns the file UID and metadata regardless of size. The app decides whether to download the file or offer a public link. For link sharing, use `getDrive().shareNode` from `@proton/drive/sdk` with `urlAccess` after the user chooses to share.
 
 `size`, `mediaType` and `modificationTime` of a picked file are what the uploader claimed: Drive's server doesn't check them. Never use `size` as a limit (a file may be larger than it says): apply limits to the bytes you download.
 
@@ -53,7 +58,26 @@ Proton Docs and Sheets documents have no file content to read, so they are alway
 - The "N selected" button lists the picked files, each with a remove button, and "Clear all".
 - Below the `small` breakpoint the picker is full screen: the title is the location menu, sort is a button above the list, and the selection opens in the bottom bar.
 
+## Folder mode
+
+`useDrivePickerModal` returns a single modal for both modes. Call `showDrivePickerModal` with `mode: 'file'` to select files or `mode: 'folder'` to return one writable destination.
+
+```tsx
+showDrivePickerModal({
+    mode: 'folder',
+    onPick: async ({ uid, name }, { signal }) => {
+        await saveAttachment(uid, signal);
+        if (!signal.aborted) {
+            notifySaved(name);
+        }
+    },
+});
+```
+
+The picker starts at My files. Set `initialFolderUid` to start elsewhere, `excludedUids` to hide folders, and `getDisabledReason(folder)` to return a localized reason to prevent confirmation. For example, an app can ask the user to choose a subfolder. The picker still checks write permissions. Location lists, computer roots, view-only folders and unknown permissions cannot receive uploads.
+
+`title` and `submitLabel` default to “Save to folder” and “Save here”. Set `allowCreateFolder: false` to hide New folder. Creating a folder opens it immediately. Confirmation returns its UID and sanitized display name. The host owns transfers, conflicts and notifications. Closing aborts the signal. A rejected callback keeps the picker open.
+
 ## TODO
 
-- Move and copy modes, which reuse this modal to pick a destination folder (today: `moveItemsModal`, `copyItemsModal`).
 - A "Recent" tab, once the Drive SDK can list recently accessed nodes.

@@ -166,4 +166,21 @@ describe('FilePickerModal', () => {
         await driver.root.getByRole('button', { name: 'Stop uploading', exact: true }).click();
         await picker.waitForClosed();
     });
+
+    it('returns a large file and its metadata so the host can offer a link', async () => {
+        const { drive } = createDrive({
+            video: { name: 'Presentation.mp4', mime: 'video/mp4', content: { type: 'size', size: '32MB' } },
+        });
+        const onPick = vi.fn();
+        renderWithDrive(<FilePickerModalHost onPick={onPick} />, { drive });
+        await driver.root.getByText('Open').click();
+        await driver.expect.visible(picker.row('Presentation.mp4'));
+        await picker.pickFile('Presentation.mp4');
+        await picker.add();
+        await picker.waitForClosed();
+        expect(onPick).toHaveBeenCalledWith(
+            [expect.objectContaining({ uid: 'volume~video', name: 'Presentation.mp4', size: 32 * 1024 * 1024 })],
+            expect.anything()
+        );
+    });
 });

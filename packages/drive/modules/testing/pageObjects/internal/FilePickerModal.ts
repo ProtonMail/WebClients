@@ -5,7 +5,7 @@ type FilePickerLocation = 'My files' | 'Shared with me' | 'Computers';
 type FilePickerSortField = 'Name' | 'Modified' | 'Size';
 
 /**
- * The shared file picker (`@proton/drive/public/filePickerModal`), on both layouts: a modal with a table of rows on
+ * The shared file picker (`@proton/drive/public/drivePickerModal`), on both layouts: a modal with a table of rows on
  * large screens, and a full screen list below the `small` breakpoint (small screen). The same action has the same
  * method on both: the class finds the layout in the page and does it the way that layout does.
  *
@@ -41,8 +41,9 @@ export class FilePickerModal extends BaseModal {
     /** Every file and folder row in the page, on either layout. */
     private readonly rows: PageLocator;
 
-    constructor(driver: PageDriver) {
-        super(driver);
+    /** `submit`: the name of the button that confirms, for folder mode ("Move here", "Copy here"). */
+    constructor(driver: PageDriver, options?: { submit?: string }) {
+        super(driver, options);
         const { root, actions } = driver;
 
         this.addButton = this.modal.getByRole('button', { name: /^Add( \d+ files?)?$/ });
@@ -71,7 +72,7 @@ export class FilePickerModal extends BaseModal {
      * table, the small screen one has a sort button. That button is looked up in any dialog, not only the last one: a
      * menu of the small screen (or one still closing) is a dialog of its own, above the picker.
      */
-    private async isSmallScreen() {
+    protected async isSmallScreen() {
         const { root, actions, expect } = this.driver;
         const smallScreenSort = root.getByRole('dialog').getByRole('button', { name: /^Sort by / });
         await expect.visible(actions.or(this.list, smallScreenSort).first(), {

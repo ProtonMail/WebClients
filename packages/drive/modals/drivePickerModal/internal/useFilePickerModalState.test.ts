@@ -2,11 +2,11 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { sendErrorReport } from '../../../legacy/errorHandling';
 import { setNotificationsManager } from '../../../modules/notifications';
-import { NodeType } from '../../../sdk';
+import { NodeType, getDrive } from '../../../sdk';
 import { iteratePickerItems } from './iteratePickerItems';
 import { FilePickerLocation } from './types';
-import type { FilePickerItem } from './types';
-import { type UseFilePickerModalStateProps, useFilePickerModalState } from './useFilePickerModalState';
+import type { FilePickerItem, FilePickerModalOptions } from './types';
+import { useFilePickerModalState } from './useFilePickerModalState';
 
 vi.mock('./iteratePickerItems', () => ({ iteratePickerItems: vi.fn() }));
 type OnUploaded = (item: unknown, uploadedFrom: unknown) => void;
@@ -73,8 +73,8 @@ const folder = (uid: string): FilePickerItem => ({
 const onPick = vi.fn();
 const onClose = vi.fn();
 
-const renderState = (props: Partial<UseFilePickerModalStateProps> = {}) =>
-    renderHook(() => useFilePickerModalState({ open: true, onClose, onExit: vi.fn(), onPick, ...props }));
+const renderState = (props: Partial<FilePickerModalOptions> = {}) =>
+    renderHook(() => useFilePickerModalState({ open: true, mode: 'file', onClose, onExit: vi.fn(), onPick, ...props }));
 
 const loadedRows = (result: { current: ReturnType<typeof useFilePickerModalState> }) => {
     const { listing } = result.current;
@@ -94,8 +94,24 @@ const rowOf = (result: { current: ReturnType<typeof useFilePickerModalState> }, 
 };
 
 describe('useFilePickerModalState', () => {
+    it('does not start saving after closing during root lookup', async () => {
+        mockLoad.mockResolvedValue([]);
+        const getMyFilesRootFolder = vi.fn(async () => ({ uid: 'root' }));
+        vi.mocked(getDrive).mockReturnValue({ getMyFilesRootFolder } as never);
+        const { result } = renderHook(() =>
+            useFilePickerModalState({ open: true, mode: 'folder', onClose, onExit: vi.fn(), onPick })
+        );
+        await act(async () => {
+            result.current.submit();
+            result.current.onClose();
+        });
+        expect(getMyFilesRootFolder).toHaveBeenCalled();
+        expect(onPick).not.toHaveBeenCalled();
+    });
+
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.mocked(getDrive).mockReset();
         setNotificationsManager({ createNotification } as never);
         uploadHook.hasUploadsInProgress = false;
         mockLoad.mockResolvedValue([

@@ -2,7 +2,7 @@ import type { ThumbnailType } from '@protontech/drive-sdk';
 
 import { type FakeVolumeItem, createFakeDriveVolume } from '../../../modules/testing';
 import { type Device, DeviceType } from '../../../sdk';
-import { useFilePickerModal } from './FilePickerModal';
+import { useDrivePickerModal } from './FilePickerModal';
 import type { FilePickerModalOptions } from './types';
 
 const pad = (index: number) => String(index).padStart(3, '0');
@@ -46,11 +46,11 @@ export const createDrive = (config: Record<string, FakeVolumeItem>, { devices = 
 };
 
 export function FilePickerModalHost(options: Partial<FilePickerModalOptions>) {
-    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
     return (
         <>
-            <button onClick={() => showFilePickerModal({ onPick: () => {}, ...options })}>Open</button>
-            {filePickerModal}
+            <button onClick={() => showDrivePickerModal({ mode: 'file', onPick: () => {}, ...options })}>Open</button>
+            {drivePickerModal}
         </>
     );
 }

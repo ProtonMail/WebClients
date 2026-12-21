@@ -8,7 +8,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useAppLink from '@proton/components/components/link/useAppLink';
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton';
-import { useFilePickerModal } from '@proton/drive/public/filePickerModal';
+import { useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 import { getDrive, useDrive } from '@proton/drive/sdk';
 import { APPS, DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { isPaid } from '@proton/shared/lib/user/helpers';
@@ -45,7 +45,7 @@ const DriveConnection = ({ onReady }: Props) => {
     const { APP_NAME, APP_VERSION } = useConfig();
     const [user] = useUser();
     const { init } = useDrive();
-    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
     const { createNotification } = useNotifications();
     const appLink = useAppLink();
 
@@ -63,7 +63,8 @@ const DriveConnection = ({ onReady }: Props) => {
 
     const chooseFile = ({ accept, getMaxBytes, onFile, onTooLarge }: DriveFileRequest) => {
         const drive = getStartedDrive();
-        showFilePickerModal({
+        showDrivePickerModal({
+            mode: 'file',
             title: c('Title').t`Choose a file from ${DRIVE_APP_NAME}`,
             multiple: false,
             accept,
@@ -148,7 +149,7 @@ const DriveConnection = ({ onReady }: Props) => {
         return () => onReady(undefined);
     }, [onReady]);
 
-    return filePickerModal;
+    return drivePickerModal;
 };
 
 export default DriveConnection;

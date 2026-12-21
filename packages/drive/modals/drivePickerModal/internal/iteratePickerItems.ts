@@ -2,7 +2,7 @@ import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 
 import { getDeviceName, getNodeName, iterateNodesFromUidsGenerator } from '../../../modules/nodes';
 import type { NodeEntity, ProtonDriveClient } from '../../../sdk';
-import { NodeType } from '../../../sdk';
+import { MemberRole, NodeType } from '../../../sdk';
 import type { FilePickerItem, FilePickerPath } from './types';
 import { FilePickerLocation } from './types';
 
@@ -45,6 +45,8 @@ export const toPickerItem = (node: NodeEntity): FilePickerItem | undefined => {
             !node.keyAuthor.ok ||
             !node.nameAuthor.ok ||
             Boolean(node.activeRevision && !node.activeRevision.contentAuthor.ok),
+        // Only a share root carries the user's membership: folders inside it take the role of the open folder.
+        isViewOnly: node.membership?.role === MemberRole.Viewer,
     };
 };
 

@@ -3,7 +3,7 @@ import { Suspense, createContext, lazy, useCallback, useContext, useState } from
 
 import { useAvailableApps } from '@proton/account/availableApps/hooks';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
-import type { FilePickerModalOptions } from '@proton/drive/public/filePickerModal';
+import type { DrivePickerModalOptions } from '@proton/drive/public/drivePickerModal';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { APPS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives } from '@proton/shared/lib/helpers/sentry';
@@ -16,7 +16,7 @@ const MailDriveFilePicker = lazy(
     () => import(/* webpackChunkName: "mail-drive-file-picker" */ './MailDriveFilePicker')
 );
 
-export type ShowDriveFilePicker = (options: FilePickerModalOptions) => void;
+export type ShowDriveFilePicker = (options: DrivePickerModalOptions) => void;
 
 // Null until the Drive client has started, and whenever neither Save to Drive nor Send from Drive is available.
 const MailDriveContext = createContext<ProtonDriveClient | null>(null);

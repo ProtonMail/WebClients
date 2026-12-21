@@ -2,7 +2,7 @@ import { type ReactNode, createRef } from 'react';
 
 import { act, render } from '@testing-library/react';
 
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 
 import { MAX_ASSET_SIZE, MAX_PROVISIONAL_ATTACHMENTS } from '../../constants';
 import { DriveFileTooLargeError } from '../../hooks/useDriveSDK';
@@ -11,7 +11,7 @@ import { DriveFilePicker, type DriveFilePickerHandle } from './DriveFilePicker';
 const createNotification = vi.fn();
 const downloadFile = vi.fn();
 const handleLocalFileProcessing = vi.fn();
-const showFilePickerModal = vi.fn();
+const showDrivePickerModal = vi.fn();
 const captureMessage = vi.fn();
 const hideComposer = vi.fn();
 let attachmentCount = 0;
@@ -21,8 +21,8 @@ let isGuest = false;
 let isFlagOn = true;
 
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification }) }));
-vi.mock('@proton/drive/public/filePickerModal', () => ({
-    useFilePickerModal: () => ({ filePickerModal: pickerElement, showFilePickerModal }),
+vi.mock('@proton/drive/public/drivePickerModal', () => ({
+    useDrivePickerModal: () => ({ drivePickerModal: pickerElement, showDrivePickerModal }),
 }));
 vi.mock('@proton/drive/sdk', () => ({ getDrive: () => (isDriveStarted ? {} : undefined) }));
 vi.mock('@proton/shared/lib/helpers/sentry', () => ({
@@ -59,7 +59,7 @@ const renderPicker = () => {
 const open = () => {
     const ref = renderPicker();
     act(() => ref.current!.open());
-    const onPick = showFilePickerModal.mock.calls[0][0].onPick as (
+    const onPick = showDrivePickerModal.mock.calls[0][0].onPick as (
         files: PickedFile[],
         options: { signal: AbortSignal }
     ) => Promise<void>;
@@ -102,7 +102,7 @@ describe('DriveFilePicker', () => {
     it('lets the user pick only as many files as the composer has room for', () => {
         attachmentCount = MAX_PROVISIONAL_ATTACHMENTS - 2;
         open();
-        expect(showFilePickerModal).toHaveBeenCalledWith(expect.objectContaining({ maxItems: 2 }));
+        expect(showDrivePickerModal).toHaveBeenCalledWith(expect.objectContaining({ mode: 'file', maxItems: 2 }));
     });
 
     it('keeps the picker open until the downloads end, then processes the files in the picked order', async () => {
@@ -275,7 +275,7 @@ describe('DriveFilePicker', () => {
 
             act(() => ref.current!.open());
 
-            expect(showFilePickerModal).not.toHaveBeenCalled();
+            expect(showDrivePickerModal).not.toHaveBeenCalled();
             expect(createNotification).toHaveBeenCalledWith(
                 expect.objectContaining({ type: 'info', text: expect.stringContaining('still loading') })
             );
@@ -288,7 +288,7 @@ describe('DriveFilePicker', () => {
 
             act(() => ref.current!.open());
 
-            expect(showFilePickerModal).toHaveBeenCalledTimes(1);
+            expect(showDrivePickerModal).toHaveBeenCalledTimes(1);
         });
     });
 
