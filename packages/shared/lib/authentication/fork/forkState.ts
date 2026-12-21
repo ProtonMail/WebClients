@@ -24,6 +24,8 @@ export interface ForkState {
     url: string;
     returnUrl?: string;
     reloadDocument?: boolean;
+    /** Never saved, it comes back with the login redirect, see `ExtraSessionForkData.roundTripSecret` */
+    roundTripSecret?: string;
 }
 
 export const setForkStateData = (stateKey: string, data?: ForkState) => {
@@ -47,6 +49,7 @@ export const getForkStateData = (stateKey: string, parameters: ConsumeForkParame
         return {
             url: parameters.returnUrl || returnUrl || url,
             reloadDocument,
+            roundTripSecret: parameters.roundTripSecret,
         };
     } catch (e: any) {
         return defaultForkState;

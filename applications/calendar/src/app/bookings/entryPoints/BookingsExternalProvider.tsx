@@ -3,17 +3,19 @@ import React, { createContext, useContext } from 'react';
 
 interface BookingExternalContextInterface {
     isGuest: boolean;
+    draftKey?: string;
 }
 
 const BookingExternalContext = createContext<BookingExternalContextInterface | undefined>(undefined);
 
 interface BookingExternalProviderProps {
     isGuest: boolean;
+    draftKey?: string;
     children: ReactNode;
 }
 
-export const BookingExternalProvider = ({ isGuest, children }: BookingExternalProviderProps) => {
-    return <BookingExternalContext.Provider value={{ isGuest }}>{children}</BookingExternalContext.Provider>;
+export const BookingExternalProvider = ({ isGuest, draftKey, children }: BookingExternalProviderProps) => {
+    return <BookingExternalContext.Provider value={{ isGuest, draftKey }}>{children}</BookingExternalContext.Provider>;
 };
 
 export const useBookingsProvider = () => {

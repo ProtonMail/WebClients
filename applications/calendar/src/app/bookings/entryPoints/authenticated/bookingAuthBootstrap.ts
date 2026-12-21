@@ -26,6 +26,7 @@ import config from '../../../config';
 import locales from '../../../locales';
 import type { CalendarState } from '../../../store/store';
 import { extendStore, setupStore } from '../../../store/store';
+import { BOOKING_FORK_ENTRY_PATH } from '../../constants';
 import type { BookingBootstrapResult } from '../interface';
 
 export const bookingAuthBootstrap = async (): Promise<BookingBootstrapResult | 'redirect'> => {
@@ -48,6 +49,7 @@ export const bookingAuthBootstrap = async (): Promise<BookingBootstrapResult | '
             api,
             pathname: window.location.pathname,
             searchParams: new URLSearchParams(window.location.search),
+            forkEntryPath: BOOKING_FORK_ENTRY_PATH,
         });
 
         const history = createHistory({ sessionResult, pathname: window.location.pathname });
@@ -84,6 +86,7 @@ export const bookingAuthBootstrap = async (): Promise<BookingBootstrapResult | '
         store.dispatch(bootstrapEvent({ type: 'complete' }));
         return {
             store,
+            draftKey: sessionResult.roundTripSecret,
         };
     };
 
@@ -95,8 +98,7 @@ export const bookingAuthBootstrap = async (): Promise<BookingBootstrapResult | '
                 fromApp: APPS.PROTONCALENDAR,
                 extra: {
                     localID: (e.extra.localID ?? -1) >= 0 ? e.extra.localID : undefined,
-                    // Reload document true so that it redirects from calendar chunk to booking chunk (TODO: Find a better solution with Account)
-                    reloadDocument: true,
+                    forkEntryPath: BOOKING_FORK_ENTRY_PATH,
                     // In case no sessions exist, redirect back to /guest
                     unauthenticatedReturnUrl: '/guest',
                 },

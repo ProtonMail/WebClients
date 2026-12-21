@@ -200,6 +200,23 @@ body:has(.booking-main-container) {
 		}
 	}
 
+	&-login-icon {
+		inline-size: rem(64);
+		block-size: rem(64);
+		background-color: #efebff;
+		color: #6d4aff;
+	}
+
+	&-login-progress {
+		block-size: rem(6);
+		background-color: #efebff;
+
+		&-bar {
+			background-color: #6d4aff;
+			transition: inline-size 1s linear;
+		}
+	}
+
 	&-button-confirm-booking {
 		&-container {
 			&#{&} {
