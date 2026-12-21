@@ -13,6 +13,15 @@ import { DocumentTitleDropdown } from './DocumentTitleDropdown'
 // The title menu's Download, and the telemetry it sends once the file is saved: file.downloaded for every format, and
 // odt.downloaded too for .odt
 
+let mockEnvironment: string | undefined
+let mockIsDevOrBlack = false
+vi.mock('@proton/account/earlyAccess/versionCookie', () => ({
+  get versionCookieAtLoad() {
+    return mockEnvironment
+  },
+}))
+vi.mock('@proton/shared/lib/env', () => ({ isDevOrBlack: () => mockIsDevOrBlack }))
+
 const api = vi.fn() as unknown as Api
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }))
 vi.mock('~/utils/docsTelemetry')
@@ -69,6 +78,8 @@ const editorController = {
 
 afterEach(() => {
   mockIsPublicMode = false
+  mockEnvironment = undefined
+  mockIsDevOrBlack = false
   vi.clearAllMocks()
 })
 
@@ -150,6 +161,22 @@ test('the PDF download reports file.downloaded as it prints', async () => {
   expect(mockPrintAsPDF).toHaveBeenCalledOnce()
   expect(reportDocumentDownloaded).toHaveBeenCalledExactlyOnceWith(api, 'pdf')
 })
+
+test.each(['alpha', 'dev', 'beta', 'live'])(
+  'debug toggle visibility on %s survives reopening the menu',
+  async (environment) => {
+    mockEnvironment = environment === 'alpha' || environment === 'beta' ? environment : undefined
+    mockIsDevOrBlack = environment === 'dev'
+    renderDropdown()
+    const alwaysVisible = environment === 'alpha' || environment === 'dev'
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await userEvent.click(screen.getByTestId('document-name-dropdown'))
+      await screen.findByTestId('dropdown-download')
+      expect(!!screen.queryByText('Toggle debug mode')).toBe(alwaysVisible)
+      await userEvent.keyboard('{Escape}')
+    }
+  },
+)
 
 async function download(testId: string) {
   await userEvent.click(screen.getByTestId('document-name-dropdown'))

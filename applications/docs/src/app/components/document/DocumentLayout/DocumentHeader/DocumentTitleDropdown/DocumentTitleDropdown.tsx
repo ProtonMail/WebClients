@@ -12,6 +12,7 @@ import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { getAppVersion } from '@proton/components/helpers/appVersion'
+import { isDevOrBlack } from '@proton/shared/lib/env'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { mergeRegister } from '@lexical/utils'
@@ -1031,7 +1032,7 @@ export function DocumentTitleDropdown({
             </DropdownMenuButton>
           )}
 
-          {showDebugToggle && (
+          {(showDebugToggle || versionCookieAtLoad === 'alpha' || isDevOrBlack()) && (
             <DropdownMenuButton
               className="flex items-center text-left"
               onClick={toggleDebugMode}
