@@ -39,9 +39,7 @@ import { usePaymentMethodFlags } from './usePaymentMethodFlags';
 import {
     useApplePayDependencies,
     useChargebeeCardVerifyPayment,
-    useChargebeeIdealHandles,
-    useChargebeePaypalHandles,
-    useGooglePayDependencies,
+    usePendingModalHandles,
 } from './validators/validators';
 
 type PaymentFacadeProps = {
@@ -180,12 +178,16 @@ export const usePaymentFacade = ({
         onVerificationSuccess: () => reportPaymentEvent('verification_success', paymentMethodType),
     });
 
-    const chargebeePaypalModalHandles = useChargebeePaypalHandles(
-        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL)
+    const chargebeePaypalModalHandles = usePendingModalHandles(
+        PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL,
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
+        { showErrorBeforeClick: false }
     );
 
-    const chargebeeIdealModalHandles = useChargebeeIdealHandles(
-        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL)
+    const chargebeeIdealModalHandles = usePendingModalHandles(
+        PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL,
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL),
+        { showErrorBeforeClick: false }
     );
 
     const [applePayAttempt, setApplePayAttempt] = useState(0);
@@ -194,9 +196,10 @@ export const usePaymentFacade = ({
         onPendingModalClosed: () => setApplePayAttempt((attempt) => attempt + 1),
     });
 
-    const { googlePayModalHandles } = useGooglePayDependencies(
-        chargebeeHandles,
-        paymentEventReportersFor(PAYMENT_METHOD_TYPES.GOOGLE_PAY)
+    const googlePayModalHandles = usePendingModalHandles(
+        PAYMENT_METHOD_TYPES.GOOGLE_PAY,
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
+        { showErrorBeforeClick: true }
     );
 
     const [processingPayment, withProcessingPayment] = useLoading();

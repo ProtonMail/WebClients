@@ -209,6 +209,15 @@ describe('useApplePayDependencies', () => {
                 expect(getModal().props.hasRedirect).toBe(hasRedirect);
             });
 
+            it('reads the offered flow when clicked, not when rendered', async () => {
+                const result = await renderAndSettle();
+                setOfferedApplePayFlow(hasRedirect ? 'native' : 'qr');
+
+                act(() => result.current.applePayModalHandles.onClick());
+
+                expect(getModal().props.hasRedirect).toBe(!hasRedirect);
+            });
+
             it.each(['onAuthorize', 'onCancel', 'onFailure', 'onMountFailure'] as const)(
                 'is hidden on %s',
                 async (handle) => {

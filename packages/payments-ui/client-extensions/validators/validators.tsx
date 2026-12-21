@@ -15,8 +15,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useModals from '@proton/components/hooks/useModals';
 import { abortSignalAny } from '@proton/payments-hooks/client-extensions/validators/AbortSignalAny';
 import type { ApplePayModalHandles } from '@proton/payments-hooks/payment-processors/useApplePay';
-import type { ChargebeePaypalModalHandles } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
-import type { GooglePayModalHandles } from '@proton/payments-hooks/payment-processors/useGooglePay';
 import {
     type ApplePayFlow,
     getOfferedApplePayFlow,
@@ -223,17 +221,34 @@ const useOneErrorPerAttempt = ({
     return { startAttempt, endAttempt, showError };
 };
 
-export function useChargebeePaypalHandles({
-    onPaymentFailure,
-    onVerificationCancelled,
-    onVerificationSuccess,
-}: {
+type PaymentEventReporters = {
     onPaymentFailure: () => void;
     onVerificationCancelled: () => void;
     onVerificationSuccess: () => void;
-}): ChargebeePaypalModalHandles {
+};
+
+type PendingModalOptions = {
+    showErrorBeforeClick: boolean;
+    getHasRedirect?: () => boolean;
+    onPendingModalClosed?: () => void;
+};
+
+type PendingModalHandles = {
+    onClick: () => void;
+    onAuthorize: () => void;
+    onFailure: (error?: any) => void;
+    onCancel: () => void;
+    on3DSChallenge: () => void;
+    hideModal: () => void;
+};
+
+export const usePendingModalHandles = (
+    type: PAYMENT_METHOD_TYPES,
+    { onPaymentFailure, onVerificationCancelled, onVerificationSuccess }: PaymentEventReporters,
+    { showErrorBeforeClick, getHasRedirect, onPendingModalClosed }: PendingModalOptions
+): PendingModalHandles => {
     const { createModal, removeModal } = useModals();
-    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: false });
+    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick });
     const modalIdRef = useRef<string | null>(null);
 
     const hideModal = () => {
@@ -245,117 +260,40 @@ export function useChargebeePaypalHandles({
         modalIdRef.current = null;
     };
 
-    const onCancel = () => {
-        onVerificationCancelled();
-        hideModal();
-    };
-
-    const showModal = () => {
-        if (modalIdRef.current) {
-            hideModal();
-        }
-
-        const id = createModal(
-            <PendingValidationModal
-                type={PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL}
-                onClose={() => {
-                    onVerificationCancelled();
-                    hideModal();
-                }}
-            />
-        );
-        modalIdRef.current = id;
-    };
-
-    const onFailure = (error: any) => {
-        onPaymentFailure();
-        hideModal();
-        showError(error);
-    };
-
-    const onAuthorize = () => {
-        endAttempt();
-        onVerificationSuccess();
-        hideModal();
-    };
-
-    const onClick = () => {
-        showModal();
-        startAttempt();
-    };
-
     return {
-        onCancel,
-        onFailure,
-        onAuthorize,
-        onClick,
-    };
-}
-
-export function useChargebeeIdealHandles({
-    onPaymentFailure,
-    onVerificationCancelled,
-    onVerificationSuccess,
-}: {
-    onPaymentFailure: () => void;
-    onVerificationCancelled: () => void;
-    onVerificationSuccess: () => void;
-}) {
-    const { createModal, removeModal } = useModals();
-    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: false });
-    const modalIdRef = useRef<string | null>(null);
-
-    const hideModal = () => {
-        if (!modalIdRef.current) {
-            return;
-        }
-
-        removeModal(modalIdRef.current);
-        modalIdRef.current = null;
-    };
-
-    const onCancel = () => {
-        onVerificationCancelled();
-        hideModal();
-    };
-
-    const onClick = () => {
-        if (modalIdRef.current) {
+        onClick: () => {
             hideModal();
-        }
-
-        const id = createModal(
-            <PendingValidationModal
-                type={PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL}
-                onClose={() => {
-                    onVerificationCancelled();
-                    hideModal();
-                }}
-            />
-        );
-        modalIdRef.current = id;
-        startAttempt();
+            modalIdRef.current = createModal(
+                <PendingValidationModal
+                    type={type}
+                    hasRedirect={getHasRedirect?.()}
+                    onClose={() => {
+                        hideModal();
+                        onVerificationCancelled();
+                        onPendingModalClosed?.();
+                    }}
+                />
+            );
+            startAttempt();
+        },
+        onAuthorize: () => {
+            endAttempt();
+            hideModal();
+            onVerificationSuccess();
+        },
+        onFailure: (error?: any) => {
+            hideModal();
+            onPaymentFailure();
+            showError(error);
+        },
+        onCancel: () => {
+            hideModal();
+            onVerificationCancelled();
+        },
+        on3DSChallenge: hideModal,
+        hideModal,
     };
-
-    const onFailure = (error: any) => {
-        onPaymentFailure();
-        hideModal();
-        showError(error);
-    };
-
-    const onAuthorize = () => {
-        endAttempt();
-        onVerificationSuccess();
-        hideModal();
-    };
-
-    return {
-        onCancel,
-        onFailure,
-        onAuthorize,
-        onClick,
-    };
-}
+};
 
 export const useApplePayDependencies = (
     chargebeeHandles: ChargebeeIframeHandles,
@@ -364,10 +302,7 @@ export const useApplePayDependencies = (
         onVerificationCancelled,
         onVerificationSuccess,
         onPendingModalClosed,
-    }: {
-        onPaymentFailure: () => void;
-        onVerificationCancelled: () => void;
-        onVerificationSuccess: () => void;
+    }: PaymentEventReporters & {
         /**
          * Closing the pending modal gives up the attempt, and no cancel event reports that. Re-initializing unblocks the
          * QR button and swaps the token, so a late approval of the abandoned attempt can't complete the payment.
@@ -377,9 +312,15 @@ export const useApplePayDependencies = (
 ) => {
     const [isApplePayAvailable, setIsApplePayAvailable] = useState(false);
     const [hasApplePayFailedToMount, setHasApplePayFailedToMount] = useState(false);
-    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: true });
-    const { createModal, removeModal } = useModals();
-    const modalIdRef = useRef<string | null>(null);
+    const { hideModal, ...pendingModalHandles } = usePendingModalHandles(
+        PAYMENT_METHOD_TYPES.APPLE_PAY,
+        { onPaymentFailure, onVerificationCancelled, onVerificationSuccess },
+        {
+            showErrorBeforeClick: true,
+            getHasRedirect: () => getOfferedApplePayFlow() === 'qr',
+            onPendingModalClosed,
+        }
+    );
     const applePayCapabilitiesEnabled = useFlag('ApplePayCapabilities');
 
     /** Iframe-only: the check needs Apple's SDK, which the app's `script-src 'self'` forbids */
@@ -435,49 +376,8 @@ export const useApplePayDependencies = (
         return () => flagChanged.abort();
     }, [applePayCapabilitiesEnabled]);
 
-    const hideModal = () => {
-        if (!modalIdRef.current) {
-            return;
-        }
-
-        removeModal(modalIdRef.current);
-        modalIdRef.current = null;
-    };
-
-    const showPendingModal = () => {
-        hideModal();
-
-        modalIdRef.current = createModal(
-            <PendingValidationModal
-                type={PAYMENT_METHOD_TYPES.APPLE_PAY}
-                hasRedirect={getOfferedApplePayFlow() === 'qr'}
-                onClose={() => {
-                    hideModal();
-                    onVerificationCancelled();
-                    onPendingModalClosed();
-                }}
-            />
-        );
-        startAttempt();
-    };
-
     const applePayModalHandles: ApplePayModalHandles = {
-        onAuthorize: () => {
-            endAttempt();
-            hideModal();
-            onVerificationSuccess();
-        },
-        // covers the page until Chargebee reports back, which can be long after the native sheet has closed
-        onClick: showPendingModal,
-        onFailure: (error?: any) => {
-            hideModal();
-            onPaymentFailure();
-            showError(error);
-        },
-        onCancel: () => {
-            hideModal();
-            onVerificationCancelled();
-        },
+        ...pendingModalHandles,
         onMountFailure: () => {
             hideModal();
             setOfferedApplePayFlow(null);
@@ -486,74 +386,4 @@ export const useApplePayDependencies = (
     };
 
     return { canUseApplePay: isApplePayAvailable && !hasApplePayFailedToMount, applePayModalHandles };
-};
-
-export const useGooglePayDependencies = (
-    chargebeeHandles: ChargebeeIframeHandles,
-    {
-        onPaymentFailure,
-        onVerificationSuccess,
-        onVerificationCancelled,
-    }: {
-        onPaymentFailure: () => void;
-        onVerificationSuccess: () => void;
-        onVerificationCancelled: () => void;
-    }
-) => {
-    const { startAttempt, endAttempt, showError } = useOneErrorPerAttempt({ showErrorBeforeClick: true });
-    const modalIdRef = useRef<string | null>(null);
-    const { createModal, removeModal } = useModals();
-
-    const hideModal = () => {
-        if (!modalIdRef.current) {
-            return;
-        }
-
-        removeModal(modalIdRef.current);
-        modalIdRef.current = null;
-    };
-
-    const showModal = () => {
-        if (modalIdRef.current) {
-            hideModal();
-        }
-
-        const id = createModal(
-            <PendingValidationModal
-                type={PAYMENT_METHOD_TYPES.GOOGLE_PAY}
-                onClose={() => {
-                    hideModal();
-                    onVerificationCancelled();
-                }}
-            />
-        );
-        modalIdRef.current = id;
-    };
-
-    const googlePayModalHandles: GooglePayModalHandles = {
-        onAuthorize: () => {
-            endAttempt();
-            hideModal();
-            onVerificationSuccess();
-        },
-        onClick: () => {
-            showModal();
-            startAttempt();
-        },
-        onFailure: (error?: any) => {
-            onPaymentFailure();
-            showError(error);
-            hideModal();
-        },
-        onCancel: () => {
-            onVerificationCancelled();
-            hideModal();
-        },
-        on3DSChallenge: () => {
-            hideModal();
-        },
-        onInitialize: () => {},
-    };
-
-    return { googlePayModalHandles };
 };
