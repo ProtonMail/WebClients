@@ -279,6 +279,18 @@
 		padding: 1rem;
 		box-shadow: 0 0.5rem 0.75rem rgb(0 0 0 / 0.24);
 		scrollbar-gutter: stable;
+
+		// Narrower than this, the style panel would come within 0.5rem of the centred toolbar's end, so it moves under it.
+		@container (width < 79.1875rem) {
+			inset-block-start: 4.125rem;
+		}
+	}
+
+	// Once a pen is detected, Excalidraw adds its pen mode button and the toolbar grows by 2.875rem.
+	&:has(.ToolIcon__penMode) .App-menu__left {
+		@container (width < 82.0625rem) {
+			inset-block-start: 4.125rem;
+		}
 	}
 
 	.App-menu__left .panelColumn {
@@ -414,12 +426,5 @@
 	// The design has no collaborator avatars there: Meet shows who is in the meeting, and every cursor on the board carries its name.
 	.layer-ui__wrapper__top-right .UserList__wrapper {
 		display: none;
-	}
-}
-
-// Narrower than this, the style panel would cover the end of the centred toolbar, so it moves under it.
-@container (width < 1276px) {
-	.meet-whiteboard .excalidraw .App-menu__left {
-		inset-block-start: 4.125rem;
 	}
 }
