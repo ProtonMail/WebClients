@@ -31,7 +31,7 @@
     },
     "workspaces": {
         ".": {
-            "entry": [],
+            "entry": [".agents/proton-clients-mode/setup.mjs"],
             "project": [],
             "ignoreDependencies": [
                 "turbo",
