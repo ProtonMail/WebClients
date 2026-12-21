@@ -125,6 +125,7 @@ const PublicAppMainRoutes = () => {
                                         ACCOUNT_PATHS.WALLET_SIGNUP,
                                         ACCOUNT_PATHS.LUMO_SIGNUP,
                                         ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.TRANSLATE_SIGNUP,
                                         ACCOUNT_PATHS.MEET_SIGNUP,
                                         ACCOUNT_PATHS.MEET_SIGNUP_B2B,
                                         ACCOUNT_PATHS.SPACES_SIGNUP,

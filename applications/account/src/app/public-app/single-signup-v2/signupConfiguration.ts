@@ -1,6 +1,11 @@
 import { PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { getIsLumoProductApp, getIsMeetApp, getIsPassApp } from '@proton/shared/lib/authentication/apps';
+import {
+    getIsLumoProductApp,
+    getIsMeetApp,
+    getIsPassApp,
+    getIsTranslateApp,
+} from '@proton/shared/lib/authentication/apps';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -104,7 +109,7 @@ export const getSignupConfiguration = ({
     }
 
     if (getIsLumoProductApp(toApp)) {
-        return getLumoConfiguration({
+        const configuration = getLumoConfiguration({
             defaultPlan: signupParameters.defaultPlan,
             plansMap: model.plansMap,
             freePlan: model.freePlan,
@@ -113,6 +118,8 @@ export const getSignupConfiguration = ({
             isLumoPlans2026Enabled,
             signupParameters,
         });
+        // Translate has no business signup, and Lumo's audience tabs would leave /translate/signup
+        return getIsTranslateApp(toApp) ? { ...configuration, audiences: undefined } : configuration;
     }
 
     if (getIsMeetApp(toApp)) {

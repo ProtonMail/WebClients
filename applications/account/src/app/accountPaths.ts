@@ -49,6 +49,8 @@ export const ACCOUNT_PATHS = {
     LUMO_SIGNUP: '/lumo/signup',
     LUMO_SIGNUP_B2B: '/lumo/signup/business',
     LUMO_SIGN_IN: '/lumo',
+    TRANSLATE_SIGNUP: '/translate/signup',
+    TRANSLATE_SIGN_IN: '/translate',
     MEET_SIGNUP: '/meet/signup',
     MEET_SIGNUP_B2C: '/meet/signup/plan',
     MEET_SIGNUP_B2B: '/meet/signup/business',

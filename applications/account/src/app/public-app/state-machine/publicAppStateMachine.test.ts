@@ -27,6 +27,7 @@ import {
     selectIsSignInForAnotherApp,
     selectLoggingIn,
     selectSessionsFailed,
+    selectSignInPath,
     selectSigningInLocalID,
     selectToAppName,
     selectToOAuthName,
@@ -366,6 +367,13 @@ describe('publicAppStateMachine', () => {
             expect(selectClientType({ context: vpn })).toBe(CLIENT_TYPES.VPN);
             expect(selectClientType({ context: contextOf(ACCOUNT_PATHS.PASS_SIGN_IN) })).toBe(CLIENT_TYPES.PASS);
             expect(selectClientType({ context: contextOf(ACCOUNT_PATHS.LOGIN) })).toBe(CLIENT_TYPES.MAIL);
+        });
+
+        it('gives Translate its own sign-in page, with Lumo as client type', () => {
+            const translate = contextOf(ACCOUNT_PATHS.TRANSLATE_SIGN_IN);
+            expect(selectToAppName({ context: translate })).toBe(getToAppName(APPS.PROTONTRANSLATE));
+            expect(selectClientType({ context: translate })).toBe(CLIENT_TYPES.LUMO);
+            expect(selectSignInPath({ context: translate })).toBe(ACCOUNT_PATHS.TRANSLATE_SIGN_IN);
         });
     });
 
@@ -970,6 +978,19 @@ describe('publicAppStateMachine', () => {
             const forkState = {
                 type: SSOType.Proton,
                 payload: { forkParameters: { app: APPS.PROTONPASS } },
+            } as unknown as ProduceForkData;
+            const { actor } = start({ pathname, initialSessionsLength: 0, forkState });
+            expect(actor.getSnapshot().context.forkState).toBe(resumed ? forkState : null);
+        });
+
+        it.each([
+            { pathname: ACCOUNT_PATHS.TRANSLATE_SIGN_IN, resumed: true },
+            { pathname: ACCOUNT_PATHS.TRANSLATE_SIGNUP, resumed: true },
+            { pathname: ACCOUNT_PATHS.LUMO_SIGN_IN, resumed: false },
+        ])('resumes a saved Translate fork on $pathname: $resumed', ({ pathname, resumed }) => {
+            const forkState = {
+                type: SSOType.Proton,
+                payload: { forkParameters: { app: APPS.PROTONTRANSLATE } },
             } as unknown as ProduceForkData;
             const { actor } = start({ pathname, initialSessionsLength: 0, forkState });
             expect(actor.getSnapshot().context.forkState).toBe(resumed ? forkState : null);

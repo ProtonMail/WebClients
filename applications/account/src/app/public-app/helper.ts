@@ -7,11 +7,12 @@ import {
     getIsCalendarApp,
     getIsDocsApp,
     getIsDriveApp,
-    getIsLumoProductApp,
+    getIsLumoApp,
     getIsMailApp,
     getIsMeetApp,
     getIsPassApp,
     getIsSpacesApp,
+    getIsTranslateApp,
     getIsVPNApp,
     getIsWalletApp,
 } from '@proton/shared/lib/authentication/apps';
@@ -49,7 +50,10 @@ export const getLoginUrl = (localePath: string, app: APP_NAMES | undefined) => {
         if (getIsWalletApp(app)) {
             return { path: ACCOUNT_PATHS.WALLET_SIGN_IN };
         }
-        if (getIsLumoProductApp(app)) {
+        if (getIsTranslateApp(app)) {
+            return { path: ACCOUNT_PATHS.TRANSLATE_SIGN_IN };
+        }
+        if (getIsLumoApp(app)) {
             return { path: ACCOUNT_PATHS.LUMO_SIGN_IN };
         }
         if (getIsMeetApp(app)) {
@@ -115,7 +119,10 @@ const getSignupUrl = (
         if (getIsWalletApp(app)) {
             return { path: ACCOUNT_PATHS.WALLET_SIGNUP, params };
         }
-        if (getIsLumoProductApp(app)) {
+        if (getIsTranslateApp(app)) {
+            return { path: ACCOUNT_PATHS.TRANSLATE_SIGNUP, params };
+        }
+        if (getIsLumoApp(app)) {
             return { path: ACCOUNT_PATHS.LUMO_SIGNUP, params };
         }
         if (getIsMeetApp(app)) {
