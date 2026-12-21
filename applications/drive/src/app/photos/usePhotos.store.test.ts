@@ -27,10 +27,6 @@ const getPhotoItems = () => usePhotosStore.getState().photoItems;
 const getTimelineUids = () => Array.from(usePhotosStore.getState().photoTimelineUids).sort();
 
 describe('usePhotosStore', () => {
-    beforeEach(() => {
-        usePhotosStore.setState(usePhotosStore.getInitialState(), true);
-    });
-
     describe('setPhotoItem', () => {
         it('adds the photo and keeps the other photos', () => {
             const store = usePhotosStore.getState();

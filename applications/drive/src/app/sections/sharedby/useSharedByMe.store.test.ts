@@ -1,29 +1,17 @@
-import {
-    type SortConfig,
-    SortField,
-    dateComparator,
-    nodeTypeComparator,
-    numberComparator,
-    stringComparator,
-} from '@proton/drive/modules/sorting';
+import type { SortConfig } from '@proton/drive/modules/sorting';
+import { SortField } from '@proton/drive/modules/sorting';
 import { NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
+import { defaultAccessCountCellConfig } from './driveExplorerCells/AccessCountCell';
+import { defaultCreatedCellConfig } from './driveExplorerCells/CreatedCell';
 import { defaultSharedByMeSortConfig } from './sharedByMe.sorting';
 import type { SharedByMeItem } from './sharedByMe.types';
 import { useSharedByMeStore } from './useSharedByMe.store';
 
-// Same levels as the Created and Access count columns of the Shared by me view
-const creationTimeSortConfig: SortConfig = [
-    { field: SortField.creationTime, comparator: dateComparator },
-    { field: SortField.nodeType, comparator: nodeTypeComparator },
-    { field: SortField.name, comparator: stringComparator, direction: SORT_DIRECTION.ASC },
-];
-const accessCountSortConfig: SortConfig = [
-    { field: SortField.numberOfInitializedDownloads, comparator: numberComparator },
-    { field: SortField.nodeType, comparator: nodeTypeComparator },
-    { field: SortField.name, comparator: stringComparator, direction: SORT_DIRECTION.ASC },
-];
+// The sort configs of the Created and Access count columns of the Shared by me view
+const creationTimeSortConfig = defaultCreatedCellConfig.sortConfig as SortConfig;
+const accessCountSortConfig = defaultAccessCountCellConfig.sortConfig as SortConfig;
 
 const makeItem = (nodeUid: string, name: string, overrides: Partial<SharedByMeItem> = {}): SharedByMeItem => ({
     nodeUid,
@@ -46,10 +34,6 @@ const makePublicLink = (numberOfInitializedDownloads: number): SharedByMeItem['p
 const getSortedUids = () => Array.from(useSharedByMeStore.getState().sortedItemUids);
 
 describe('useSharedByMeStore', () => {
-    beforeEach(() => {
-        useSharedByMeStore.setState(useSharedByMeStore.getInitialState(), true);
-    });
-
     it('starts sorted by name, ascending, with the default sort config', () => {
         const { sortField, direction, sortConfig } = useSharedByMeStore.getState();
 
