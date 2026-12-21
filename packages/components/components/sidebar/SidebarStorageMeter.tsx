@@ -1,4 +1,4 @@
-import Meter from '../progress/Meter';
+import { Meter } from '@proton/atoms/Meter/Meter';
 
 import './SidebarStorageMeter.scss';
 

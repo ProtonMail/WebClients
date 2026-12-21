@@ -28,7 +28,7 @@ Added missing documentation for `position: sticky` helpers.
 
 ## 0.0.8 (15 February, 2021)
 
-Added "variant" property to meter (default, thin). Enhanced documentation for [Meter](/docs/components-meter) with props table & additional examples for different meter variants.
+Added "variant" property to meter (default, thin). Enhanced documentation for [Meter](/docs/atoms-meter) with props table & additional examples for different meter variants.
 
 ## 0.0.7 (3 February, 2021)
 

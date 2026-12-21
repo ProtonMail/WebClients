@@ -1,4 +1,4 @@
-@use '../lib/em' as *;
+@use '~@proton/styles/scss/lib/em' as *;
 
 .meter-bar {
 	--size: #{em(10)};
