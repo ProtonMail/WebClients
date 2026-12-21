@@ -1,4 +1,5 @@
 import { c } from 'ttag';
+import { v4 as uuidv4 } from 'uuid';
 
 import { ENABLE_FOUNDATION_SEARCH } from '../../config/search';
 import type { AesGcmCryptoKey } from '../../crypto/types';
@@ -46,19 +47,50 @@ const searchBlobAd = (name: string) => `lumo.search.blob.constant.${name}`;
 
 class UnreadableSearchBlobError extends Error {}
 
-/** The documents in a manifest's JSON, with sizes filled in; undefined when it isn't a manifest. */
-const parseManifestDocuments = (json: string): DriveDocument[] | undefined => {
+type DriveManifest = {
+    state: 'complete' | 'rehydrating';
+    generation?: string;
+    documents: DriveDocument[];
+};
+
+type BM25Snapshot = {
+    generation: string;
+    index: string;
+    recoveryComplete?: boolean;
+};
+
+type DriveRecovery = {
+    finished: Promise<void>;
+    resolve: () => void;
+    finalizing: boolean;
+};
+
+const parseManifest = (json: string): DriveManifest | undefined => {
     let parsed: unknown;
     try {
         parsed = JSON.parse(json);
     } catch {
         return undefined;
     }
-    if (!Array.isArray(parsed)) {
+
+    const legacy = Array.isArray(parsed);
+    const state =
+        !legacy && typeof parsed === 'object' && parsed !== null && 'state' in parsed ? parsed.state : 'complete';
+    const entries =
+        !legacy && typeof parsed === 'object' && parsed !== null && 'documents' in parsed ? parsed.documents : parsed;
+    if ((state !== 'complete' && state !== 'rehydrating') || !Array.isArray(entries)) {
         return undefined;
     }
+    const generation =
+        !legacy && typeof parsed === 'object' && parsed !== null && 'generation' in parsed
+            ? parsed.generation
+            : undefined;
+    if (generation !== undefined && (typeof generation !== 'string' || generation.length === 0)) {
+        return undefined;
+    }
+
     const encoder = new TextEncoder();
-    return (parsed as DriveDocument[]).map((doc) => {
+    const documents = (entries as DriveDocument[]).map((doc) => {
         if (!doc.size && doc.content) {
             try {
                 return { ...doc, size: encoder.encode(doc.content).byteLength };
@@ -68,6 +100,7 @@ const parseManifestDocuments = (json: string): DriveDocument[] | undefined => {
         }
         return doc;
     });
+    return { state, generation: typeof generation === 'string' ? generation : undefined, documents };
 };
 
 /** FNV-1a: cheap, and only compared for equality. */
@@ -151,6 +184,11 @@ export class SearchService {
 
     // In-memory drive documents indexed for search
     private driveDocuments: DriveDocument[] = [];
+    private manifestState: DriveManifest['state'] = 'complete';
+    private driveRecovery?: DriveRecovery;
+    private manifestWrite = Promise.resolve(true);
+    private driveIndexGeneration: string = uuidv4();
+    private persistedDriveGeneration?: string;
     // BM25 index for relevance-based ranking
     private bm25Index: BM25Index = new BM25Index();
     private static readonly BM25_INDEX_BLOB = 'bm25_index';
@@ -165,6 +203,7 @@ export class SearchService {
     >();
     private manifestReady: Promise<void> | null = null;
     private static readonly MANIFEST_BLOB = 'drive_manifest';
+    private static readonly MANIFEST_GENERATION = 'drive_manifest_generation';
     private static readonly SEARCH_INDEX_KEY_BLOB = 'search_index_key';
     // Search index key (unwrapped) for deriving the search DEK
     private searchIndexKey: string | null = null;
@@ -313,7 +352,7 @@ export class SearchService {
             throw new Error('Search worker unavailable');
         }
         await this.workerReady;
-        const id = message.id ?? crypto.randomUUID();
+        const id = message.id ?? uuidv4();
         const payload = { ...message, id, userId: this.userId, searchIndexKey };
         const timeoutMs = message.type === WorkerMessageType.Search ? SEARCH_TIMEOUT_MS : WRITE_TIMEOUT_MS;
         return new Promise((resolve, reject) => {
@@ -350,11 +389,18 @@ export class SearchService {
     }
 
     /** Encrypts `plaintext` under the search DEK, bound to the blob's name. Never stores it otherwise. */
-    private async saveEncryptedBlob(dbApi: DbApi, name: string, plaintext: string): Promise<void> {
+    private async saveEncryptedBlob(dbApi: DbApi, name: string, plaintext: string, generation?: string): Promise<void> {
         const { encryptUint8Array } = await import('../../crypto');
         const dek = await this.getSearchDek();
         const encrypted = await encryptUint8Array(new TextEncoder().encode(plaintext), dek, searchBlobAd(name));
-        await dbApi.saveSearchBlob(name, encrypted);
+        if (generation === undefined) {
+            await dbApi.saveSearchBlob(name, encrypted);
+        } else {
+            await dbApi.saveSearchBlob(name, encrypted, undefined, {
+                name: SearchService.MANIFEST_GENERATION,
+                data: generation,
+            });
+        }
     }
 
     /**
@@ -380,6 +426,8 @@ export class SearchService {
 
     private async loadManifest(): Promise<void> {
         this.driveDocuments = [];
+        this.persistedDriveGeneration = undefined;
+        this.manifestState = 'complete';
         this.bm25Index = new BM25Index();
         if (!this.userId) return;
         const dbApi = new DbApi(this.userId);
@@ -397,12 +445,15 @@ export class SearchService {
             }
             return;
         }
-        const documents = json === undefined ? undefined : parseManifestDocuments(json);
-        if (!documents) {
+        const manifest = json === undefined ? undefined : parseManifest(json);
+        if (!manifest) {
             return;
         }
-        this.driveDocuments = documents;
-        await this.loadBM25Index(dbApi);
+        this.driveDocuments = manifest.documents;
+        this.driveIndexGeneration = manifest.generation ?? uuidv4();
+        this.persistedDriveGeneration = manifest.generation;
+        this.manifestState = this.rehydrationActive ? 'rehydrating' : manifest.state;
+        await this.loadBM25Index(dbApi, manifest.generation);
     }
 
     /**
@@ -413,9 +464,10 @@ export class SearchService {
     private async migrateLegacyManifest(dbApi: DbApi): Promise<void> {
         const blob = await dbApi.loadSearchBlob(SearchService.MANIFEST_BLOB).catch(() => null);
         const text = typeof blob === 'string' ? blob : blob ? new TextDecoder('utf-8').decode(blob) : undefined;
-        const documents = text === undefined ? undefined : parseManifestDocuments(text);
+        const documents = text === undefined ? undefined : parseManifest(text)?.documents;
         if (!documents) {
             console.warn('[SearchService] Discarding a drive manifest that is not readable');
+            await dbApi.removeSearchBlob(SearchService.MANIFEST_GENERATION).catch(() => {});
             await dbApi.removeSearchBlob(SearchService.MANIFEST_BLOB).catch(() => {});
             await dbApi.removeSearchBlob(SearchService.BM25_INDEX_BLOB).catch(() => {});
             return;
@@ -423,45 +475,188 @@ export class SearchService {
         this.driveDocuments = documents;
         this.rebuildBM25Index();
         try {
-            await this.saveEncryptedBlob(dbApi, SearchService.MANIFEST_BLOB, JSON.stringify(documents));
-            await this.saveEncryptedBlob(dbApi, SearchService.BM25_INDEX_BLOB, this.bm25Index.serialize());
+            const manifest: DriveManifest = {
+                state: 'complete',
+                generation: this.driveIndexGeneration,
+                documents,
+            };
+            const bm25Snapshot: BM25Snapshot = {
+                generation: this.driveIndexGeneration,
+                index: this.bm25Index.serialize(),
+            };
+            await this.saveEncryptedBlob(
+                dbApi,
+                SearchService.MANIFEST_BLOB,
+                JSON.stringify(manifest),
+                manifest.generation
+            );
+            this.persistedDriveGeneration = manifest.generation;
+            await this.saveEncryptedBlob(dbApi, SearchService.BM25_INDEX_BLOB, JSON.stringify(bm25Snapshot));
             console.log('[SearchService] Migrated a plaintext drive manifest to encrypted storage');
         } catch (error) {
-            // Documents stay usable in memory; the plaintext is replaced on the next successful save.
             console.warn('[SearchService] Could not encrypt the migrated drive manifest', error);
         }
     }
 
-    private async persistManifest(): Promise<void> {
-        if (!this.userId) return;
-        const dbApi = new DbApi(this.userId);
-        await dbApi.initialize();
+    async withDriveRecoveryLock(recover: () => Promise<void>): Promise<void> {
+        if (!this.userId || !globalThis.navigator?.locks) {
+            await recover();
+            return;
+        }
+
+        await navigator.locks.request(`lumo-drive-recovery:${this.userId}`, async () => {
+            await this.withDriveManifestWrite(async () => {}, true);
+            await recover();
+        });
+    }
+
+    private async withDriveManifestWrite<T>(write: () => Promise<T>, recheckRecovery = false): Promise<T> {
+        if (!this.userId || !globalThis.navigator?.locks) {
+            await this.ensureManifestReady();
+            return write();
+        }
+
+        const userId = this.userId;
+        return navigator.locks.request(`lumo-drive-manifest:${userId}`, async () => {
+            if (this.manifestReady) {
+                await this.manifestReady;
+                const dbApi = new DbApi(userId);
+                await dbApi.initialize();
+                const storedGeneration = await dbApi.loadSearchBlob(SearchService.MANIFEST_GENERATION);
+                if (
+                    (storedGeneration ?? undefined) !== this.persistedDriveGeneration ||
+                    (recheckRecovery && (!this.driveDocuments.length || this.manifestState === 'rehydrating'))
+                ) {
+                    this.manifestReady = this.loadManifest();
+                }
+            }
+            await this.ensureManifestReady();
+            return write();
+        });
+    }
+
+    startRehydration(): boolean {
+        if (
+            !this.manifestReady ||
+            this.driveRecovery ||
+            (this.driveDocuments.length && this.manifestState === 'complete')
+        ) {
+            return false;
+        }
+        const { promise, resolve } = Promise.withResolvers<void>();
+        this.driveRecovery = { finished: promise, resolve, finalizing: false };
+        this.manifestState = 'rehydrating';
+        return true;
+    }
+
+    get rehydrationActive(): boolean {
+        return this.driveRecovery !== undefined;
+    }
+
+    async waitForRehydration(): Promise<void> {
+        await this.driveRecovery?.finished;
+    }
+
+    async finishRehydration(complete: boolean): Promise<void> {
+        const recovery = this.driveRecovery;
+        if (!recovery) {
+            return;
+        }
+        if (recovery.finalizing) {
+            await recovery.finished;
+            return;
+        }
+        recovery.finalizing = true;
+
         try {
-            await this.saveEncryptedBlob(dbApi, SearchService.MANIFEST_BLOB, JSON.stringify(this.driveDocuments));
-        } catch (error) {
-            console.warn('Failed to persist drive manifest', error);
+            for (;;) {
+                const generation = this.driveIndexGeneration;
+                if (!(await this.manifestWrite)) {
+                    return;
+                }
+                if (generation !== this.driveIndexGeneration) {
+                    continue;
+                }
+                if (!(await this.persistBM25Index(complete))) {
+                    return;
+                }
+                if (generation === this.driveIndexGeneration) {
+                    this.manifestState = complete ? 'complete' : 'rehydrating';
+                    return;
+                }
+            }
+        } finally {
+            this.driveRecovery = undefined;
+            recovery.resolve();
         }
     }
 
-    private async persistBM25Index(): Promise<void> {
-        if (!this.userId) return;
-        const dbApi = new DbApi(this.userId);
-        await dbApi.initialize();
+    private persistManifest(): Promise<boolean> {
+        const userId = this.userId;
+        if (!userId) return Promise.resolve(false);
+        this.manifestWrite = this.manifestWrite.then(async () => {
+            try {
+                const dbApi = new DbApi(userId);
+                await dbApi.initialize();
+                const manifest: DriveManifest = {
+                    state: this.manifestState,
+                    generation: this.driveIndexGeneration,
+                    documents: this.driveDocuments,
+                };
+                await this.saveEncryptedBlob(
+                    dbApi,
+                    SearchService.MANIFEST_BLOB,
+                    JSON.stringify(manifest),
+                    manifest.generation
+                );
+                this.persistedDriveGeneration = manifest.generation;
+                return true;
+            } catch (error) {
+                console.warn('Failed to persist drive manifest', error);
+                return false;
+            }
+        });
+        return this.manifestWrite;
+    }
+
+    private async persistBM25Index(recoveryComplete?: boolean): Promise<boolean> {
+        if (!this.userId) return false;
         try {
-            await this.saveEncryptedBlob(dbApi, SearchService.BM25_INDEX_BLOB, this.bm25Index.serialize());
+            const dbApi = new DbApi(this.userId);
+            await dbApi.initialize();
+            const snapshot: BM25Snapshot = {
+                generation: this.driveIndexGeneration,
+                index: this.bm25Index.serialize(),
+                recoveryComplete,
+            };
+            await this.saveEncryptedBlob(dbApi, SearchService.BM25_INDEX_BLOB, JSON.stringify(snapshot));
+            return true;
         } catch (error) {
             console.warn('Failed to persist BM25 index', error);
+            return false;
         }
     }
 
-    private async loadBM25Index(dbApi: DbApi): Promise<void> {
+    private async loadBM25Index(dbApi: DbApi, manifestGeneration?: string): Promise<void> {
         try {
             const json = await this.loadEncryptedBlob(dbApi, SearchService.BM25_INDEX_BLOB);
             if (!json) {
                 this.rebuildBM25Index();
                 return;
             }
-            this.bm25Index = BM25Index.deserialize(json);
+            const parsed = JSON.parse(json) as Partial<BM25Snapshot>;
+            const snapshot =
+                typeof parsed.generation === 'string' && typeof parsed.index === 'string'
+                    ? (parsed as BM25Snapshot)
+                    : undefined;
+            if (snapshot?.generation !== manifestGeneration) {
+                this.rebuildBM25Index();
+                return;
+            }
+            this.bm25Index = BM25Index.deserialize(snapshot?.index ?? json);
+            if (!this.rehydrationActive && snapshot?.recoveryComplete === true) {
+                this.manifestState = 'complete';
+            }
             console.log('[SearchService] Loaded BM25 index:', this.bm25Index.getStats());
         } catch (error) {
             console.warn('Failed to load BM25 index, rebuilding:', error);
@@ -473,7 +668,7 @@ export class SearchService {
         this.bm25Index = new BM25Index();
         for (const doc of this.driveDocuments) {
             if (doc.content) {
-                this.bm25Index.addDocument(doc.id, buildSearchableText(doc));
+                this.bm25Index.addDocument(doc.id, buildSearchableText(doc, true));
             }
         }
     }
@@ -801,15 +996,11 @@ export class SearchService {
         });
     }
 
-    // Index Drive documents for search
     async indexDocuments(documents: DriveDocument[]): Promise<{ success: boolean; error?: string }> {
-        if (this.userId && !this.manifestReady) {
-            this.manifestReady = this.loadManifest();
-        }
-        if (this.manifestReady) {
-            await this.manifestReady;
-        }
+        return this.withDriveManifestWrite(() => this.indexDocumentsInternal(documents));
+    }
 
+    private async indexDocumentsInternal(documents: DriveDocument[]): Promise<{ success: boolean; error?: string }> {
         const docsWithContent = documents.filter((d) => d.content && d.content.length);
         if (!docsWithContent.length) {
             return { success: false, error: 'No content to index' };
@@ -828,7 +1019,7 @@ export class SearchService {
         });
 
         for (const oldDoc of oldDocsToRemove) {
-            this.bm25Index.removeDocument(oldDoc.id, buildSearchableText(oldDoc));
+            this.bm25Index.removeDocument(oldDoc.id, buildSearchableText(oldDoc, true));
         }
 
         const remaining = this.driveDocuments.filter((existing) => {
@@ -836,13 +1027,13 @@ export class SearchService {
             return !incomingParentIds.has(parentId) && !incomingParentIds.has(existing.id);
         });
         this.driveDocuments = [...remaining, ...processedDocs];
+        this.driveIndexGeneration = uuidv4();
 
         for (const doc of processedDocs) {
             this.bm25Index.addDocument(doc.id, buildSearchableText(doc, true));
         }
 
-        await this.persistManifest();
-        await this.persistBM25Index();
+        await this.persistIndexChanges();
         return { success: true };
     }
 
@@ -857,14 +1048,22 @@ export class SearchService {
     }
 
     async clearDriveDocuments(): Promise<void> {
+        await this.withDriveManifestWrite(() => this.clearDriveDocumentsInternal());
+    }
+
+    private async clearDriveDocumentsInternal(): Promise<void> {
+        this.manifestState = 'complete';
         this.driveDocuments = [];
+        this.driveIndexGeneration = uuidv4();
         this.bm25Index.clear();
         this.manifestReady = null;
         if (this.userId) {
             const dbApi = new DbApi(this.userId);
             await dbApi.initialize();
             try {
+                await dbApi.removeSearchBlob(SearchService.MANIFEST_GENERATION);
                 await dbApi.removeSearchBlob(SearchService.MANIFEST_BLOB);
+                this.persistedDriveGeneration = undefined;
                 await dbApi.removeSearchBlob(SearchService.BM25_INDEX_BLOB);
             } catch (error) {
                 console.warn('Failed to remove drive manifest/index', error);
@@ -875,74 +1074,93 @@ export class SearchService {
     private removeDocumentsMatchingInternal(predicate: (doc: DriveDocument) => boolean): number {
         const docsToRemove = this.driveDocuments.filter(predicate);
         for (const doc of docsToRemove) {
-            this.bm25Index.removeDocument(doc.id, buildSearchableText(doc));
+            this.bm25Index.removeDocument(doc.id, buildSearchableText(doc, true));
         }
         const removeIds = new Set(docsToRemove.map((doc) => doc.id));
         this.driveDocuments = this.driveDocuments.filter((doc) => !removeIds.has(doc.id));
+        if (docsToRemove.length > 0) {
+            this.driveIndexGeneration = uuidv4();
+        }
         return docsToRemove.length;
     }
 
     private async persistIndexChanges(): Promise<void> {
         await this.persistManifest();
-        await this.persistBM25Index();
+        if (!this.rehydrationActive) {
+            await this.persistBM25Index();
+        }
+    }
+
+    private async removeDocumentsMatching(predicate: (doc: DriveDocument) => boolean): Promise<number> {
+        return this.withDriveManifestWrite(async () => {
+            const removed = this.removeDocumentsMatchingInternal(predicate);
+            if (removed > 0) {
+                await this.persistIndexChanges();
+            }
+            return removed;
+        });
     }
 
     async removeDocument(documentId: string): Promise<void> {
-        const removed = this.removeDocumentsMatchingInternal(
-            (doc) => doc.id === documentId || doc.parentDocumentId === documentId
-        );
-        if (removed > 0) {
-            await this.persistIndexChanges();
-        }
+        await this.removeDocumentsMatching((doc) => doc.id === documentId || doc.parentDocumentId === documentId);
+    }
+
+    async removeDriveFileFromFolders(documentId: string, folderIds: ReadonlySet<string>): Promise<string | undefined> {
+        return this.withDriveManifestWrite(async () => {
+            const folderId = this.getDocumentById(documentId)?.folderId;
+            if (folderId === undefined || !folderIds.has(folderId)) {
+                return undefined;
+            }
+            const removed = this.removeDocumentsMatchingInternal(
+                (doc) => doc.folderId === folderId && (doc.id === documentId || doc.parentDocumentId === documentId)
+            );
+            if (removed > 0) {
+                await this.persistIndexChanges();
+            }
+            return folderId;
+        });
     }
 
     async removeDocumentsByFolder(folderId: string): Promise<void> {
-        const removed = this.removeDocumentsMatchingInternal((doc) => doc.folderId === folderId);
-        if (removed > 0) {
-            await this.persistIndexChanges();
-        }
+        await this.removeDocumentsMatching((doc) => doc.folderId === folderId);
+    }
+
+    async removeDocumentsMissingFromFolder(folderId: string, currentDocumentIds: Set<string>): Promise<number> {
+        return this.removeDocumentsMatching((doc) => {
+            const documentId = doc.parentDocumentId ?? doc.id;
+            return doc.folderId === folderId && !currentDocumentIds.has(documentId);
+        });
     }
 
     async removeDocumentsBySpace(spaceId: string): Promise<void> {
-        const removed = this.removeDocumentsMatchingInternal((doc) => doc.spaceId === spaceId);
-        if (removed > 0) {
-            await this.persistIndexChanges();
-        }
+        await this.removeDocumentsMatching((doc) => doc.spaceId === spaceId);
     }
 
     /**
      * Remove Drive-indexed documents for a project without touching uploaded project files.
      */
     async removeDriveDocumentsBySpace(spaceId: string): Promise<void> {
-        const removed = this.removeDocumentsMatchingInternal(
-            (doc) => doc.spaceId === spaceId && doc.folderPath !== 'Uploaded Files'
-        );
-        if (removed > 0) {
-            await this.persistIndexChanges();
-        }
+        await this.removeDocumentsMatching((doc) => doc.spaceId === spaceId && doc.folderPath !== 'Uploaded Files');
     }
 
     /**
      * Remove project search index entries that no longer match project knowledge sources.
      */
     async reconcileStaleProjectDocuments(projects: ProjectKnowledgeSnapshot[]): Promise<number> {
-        await this.ensureManifestReady();
+        return this.withDriveManifestWrite(async () => {
+            const staleIds = new Set(findStaleProjectDocumentIds(this.driveDocuments, projects));
+            const removed = this.removeDocumentsMatchingInternal(
+                (doc) =>
+                    staleIds.has(doc.id) || (doc.parentDocumentId !== undefined && staleIds.has(doc.parentDocumentId))
+            );
 
-        const staleIds = new Set(findStaleProjectDocumentIds(this.driveDocuments, projects));
-        if (staleIds.size === 0) {
-            return 0;
-        }
+            if (removed > 0) {
+                console.log('[SearchService] Reconciled stale project documents:', removed);
+                await this.persistIndexChanges();
+            }
 
-        const removed = this.removeDocumentsMatchingInternal(
-            (doc) => staleIds.has(doc.id) || (doc.parentDocumentId !== undefined && staleIds.has(doc.parentDocumentId))
-        );
-
-        if (removed > 0) {
-            console.log('[SearchService] Reconciled stale project documents:', removed);
-            await this.persistIndexChanges();
-        }
-
-        return removed;
+            return removed;
+        });
     }
 
     /**

@@ -61,6 +61,7 @@ import { LumoSettingsUpsellSection } from '../../../upsells/composed/LumoSetting
 import { sendArtifactCreationDefaultChangedEvent } from '../../../util/telemetry';
 import { isNativeMobileApp } from '../../../util/userAgent';
 import { getInitials } from '../../../util/username';
+import { LumoDatabaseAdapter } from '../../../workers/search/adapters/DatabaseAdapter';
 import LumoThemeButton from '../../Buttons/LumoThemeButton';
 import { ChatSearchSelect, FileSearchSelect } from '../../ChatSearchSelect/ChatSearchSelect';
 import { DictationLanguageSelect } from '../../Composer/DictationLanguageSelect';
@@ -268,7 +269,7 @@ const GeneralSettingsPanelAuth = ({ onClose }: { onClose?: () => void }) => {
         try {
             const db = new DbApi(userId);
             await db.initialize();
-            await db.clearAllSearchBlobs(['search_index_key', 'bm25_index', 'drive_manifest']);
+            await new LumoDatabaseAdapter(db).clearEngineBlobs();
             await new Promise((resolve) => setTimeout(resolve, 500));
 
             const searchService = SearchService.get(userId);

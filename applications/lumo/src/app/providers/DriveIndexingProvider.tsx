@@ -6,8 +6,9 @@ import { useLumoUserSettings } from '../hooks';
 import { type DriveEvent, type EventSubscription, useDriveSDK } from '../hooks/useDriveSDK';
 import { useFileProcessing } from '../hooks/useFileProcessing';
 import { useLumoSelector } from '../redux/hooks';
+import { selectMasterKeysBundle } from '../redux/selectors';
 import type { IndexedDriveFolder } from '../redux/slices/lumoUserSettings';
-import { registerDriveIndexingCancelHandler } from '../services/driveFolderIndexingState';
+import { isFolderIndexingCancelled } from '../services/driveFolderIndexingState';
 import { SearchService } from '../services/search/searchService';
 import type { DriveDocument } from '../types/documents';
 import { collectDriveFolderFiles } from '../util/collectDriveFolderFiles';
@@ -16,6 +17,8 @@ import { useIsGuest } from './IsGuestProvider';
 
 // Debounce time for processing events (ms)
 const EVENT_DEBOUNCE_MS = 2000;
+const REHYDRATION_BATCH_SIZE = 8;
+const REHYDRATION_MAX_CHARS = 2 * 1024 * 1024;
 const MAX_ANCESTOR_DEPTH = 100;
 
 // Drive event types from the SDK
@@ -66,6 +69,16 @@ const DEFAULT_EVENT_INDEXING_STATUS: EventIndexingStatus = {
 const noop = () => {};
 
 const EMPTY_INDEXED_FOLDERS: IndexedDriveFolder[] = [];
+const pendingEventsByUser = new Map<string, Map<string, DriveEvent>>();
+
+const getPendingEvents = (userId: string): Map<string, DriveEvent> => {
+    let events = pendingEventsByUser.get(userId);
+    if (!events) {
+        events = new Map();
+        pendingEventsByUser.set(userId, events);
+    }
+    return events;
+};
 
 const DEFAULT_CONTEXT_VALUE: DriveIndexingContextType = {
     isSubscribed: false,
@@ -92,6 +105,7 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
     } = useDriveSDK();
     const { lumoUserSettings, updateSettings } = useLumoUserSettings();
     const spacesPullSettled = useLumoSelector((state) => state.initialization.spacesPullSettled);
+    const hasMasterKeys = useLumoSelector((state) => Boolean(selectMasterKeysBundle(state)));
     const [isSubscribed, setIsSubscribed] = useState(false);
     const fileProcessingService = useFileProcessing();
     const [subscribedScopes, setSubscribedScopes] = useState<string[]>([]);
@@ -110,9 +124,10 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
 
     // Refs for subscription management
     const subscriptionsRef = useRef<Map<string, EventSubscription>>(new Map());
-    const pendingEventsRef = useRef<Map<string, DriveEvent>>(new Map());
     const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
-    const hasCheckedRehydrationRef = useRef(false);
+    const rehydrationRunRef = useRef(false);
+    const hasFinishedRehydrationCheckRef = useRef(false);
+    const [hasFinishedRehydrationCheck, setHasFinishedRehydrationCheck] = useState(false);
 
     // Keep indexed folders in a ref so callbacks can access latest value
     const indexedFoldersRef = useRef<IndexedDriveFolder[]>(indexedFolders);
@@ -120,8 +135,7 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         indexedFoldersRef.current = indexedFolders;
     }, [indexedFolders]);
 
-    const clearPendingTreeEvents = useCallback(() => {
-        pendingEventsRef.current.clear();
+    const clearEventTimer = useCallback(() => {
         if (debounceTimerRef.current) {
             clearTimeout(debounceTimerRef.current);
             debounceTimerRef.current = null;
@@ -138,37 +152,49 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         setIsSubscribed(false);
     }, []);
 
-    useEffect(() => registerDriveIndexingCancelHandler(clearPendingTreeEvents), [clearPendingTreeEvents]);
+    useEffect(() => clearEventTimer, [clearEventTimer]);
 
-    // Auto-rehydrate folders on startup if folders exist in settings but manifest is empty
-    // This handles the case when opening the app in a new browser where IndexedDB is empty.
-    // Waits for the initial spaces pull: downloading and parsing every Drive file competes with it for the main
-    // thread and IndexedDB, which delays projects and chats from appearing.
     useEffect(() => {
         if (
-            hasCheckedRehydrationRef.current ||
+            hasFinishedRehydrationCheck ||
             !isDriveInitialized ||
             !spacesPullSettled ||
-            indexedFolders.length === 0
+            !hasMasterKeys ||
+            indexedFolders.length === 0 ||
+            rehydrationRunRef.current
         ) {
             return;
         }
+        rehydrationRunRef.current = true;
+        let ownsRehydration = false;
+        const searchService = SearchService.get(userId);
 
         const checkAndRehydrate = async () => {
-            hasCheckedRehydrationRef.current = true;
+            await searchService.ensureManifestReady();
 
-            const searchService = SearchService.get(userId);
-            const documents = await searchService.getDriveDocuments();
-
-            console.log('[DriveIndexingProvider] Auto-rehydration check:', {
-                indexedFoldersCount: indexedFolders.length,
-                documentsInManifest: documents.length,
-            });
-
-            // If we have indexed folders but no documents, trigger rehydration
-            if (indexedFolders.length > 0 && documents.length === 0) {
-                console.log('[DriveIndexingProvider] Manifest empty but folders exist - triggering auto-rehydration');
-
+            if (searchService.startRehydration()) {
+                ownsRehydration = true;
+                let recoveryComplete = true;
+                const scannedFolders = new Map<string, Set<string>>();
+                const checkpoints = new Map<
+                    string,
+                    Map<string, Pick<DriveDocument, 'name' | 'revisionUid' | 'modifiedTime'>>
+                >();
+                for (const {
+                    id,
+                    parentDocumentId,
+                    folderId,
+                    name,
+                    revisionUid,
+                    modifiedTime,
+                } of await searchService.getDriveDocuments()) {
+                    let folderCheckpoints = checkpoints.get(folderId);
+                    if (!folderCheckpoints) {
+                        folderCheckpoints = new Map();
+                        checkpoints.set(folderId, folderCheckpoints);
+                    }
+                    folderCheckpoints.set(parentDocumentId ?? id, { name, revisionUid, modifiedTime });
+                }
                 setEventIndexingStatus({
                     isIndexing: true,
                     currentFile: 'Rehydrating index...',
@@ -176,10 +202,16 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                     totalCount: indexedFolders.length,
                 });
 
-                // Rehydrate each folder
                 for (const folder of indexedFolders) {
                     if (folder.isActive === false) continue;
-                    if (!indexedFoldersRef.current.some((indexedFolder) => indexedFolder.nodeUid === folder.nodeUid)) {
+
+                    const cancelled = () =>
+                        isFolderIndexingCancelled(folder.nodeUid) ||
+                        !indexedFoldersRef.current.some(
+                            (entry) => entry.nodeUid === folder.nodeUid && entry.isActive !== false
+                        );
+                    if (cancelled()) {
+                        recoveryComplete = false;
                         continue;
                     }
 
@@ -190,16 +222,70 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                             currentFile: `Rehydrating: ${folder.name}`,
                         }));
 
-                        const { files: allFiles } = await collectDriveFolderFiles(folder.nodeUid, browseFolderChildren);
+                        const { files: allFiles, complete } = await collectDriveFolderFiles(
+                            folder.nodeUid,
+                            browseFolderChildren
+                        );
+                        recoveryComplete = recoveryComplete && complete;
 
                         const supportedFiles = allFiles.filter((file) =>
                             isDriveFileSupported(file.name, file.mediaType)
                         );
+                        if (cancelled()) {
+                            recoveryComplete = false;
+                            continue;
+                        }
+                        if (complete) {
+                            const removed = await searchService.removeDocumentsMissingFromFolder(
+                                folder.nodeUid,
+                                new Set(supportedFiles.map((file) => file.nodeUid))
+                            );
+                            scannedFolders.set(folder.nodeUid, new Set());
+                            if (removed > 0) {
+                                bumpDriveIndexRevision();
+                            }
+                        }
 
+                        const indexed = checkpoints.get(folder.nodeUid);
                         let rehydratedCount = 0;
+                        const batch: DriveDocument[] = [];
+                        let chars = 0;
+                        const flush = async (): Promise<boolean> => {
+                            if (!batch.length) return true;
+                            if (cancelled()) {
+                                return false;
+                            }
+                            const result = await searchService.indexDocuments(batch);
+                            if (result.success) {
+                                rehydratedCount += batch.length;
+                                bumpDriveIndexRevision();
+                            }
+                            batch.length = 0;
+                            chars = 0;
+                            return result.success;
+                        };
                         for (const file of supportedFiles) {
+                            if (cancelled()) {
+                                recoveryComplete = false;
+                                break;
+                            }
+                            const sourceModifiedTime = file.modifiedTime?.getTime();
+                            const indexedDocument = indexed?.get(file.nodeUid);
+                            if (
+                                indexedDocument &&
+                                indexedDocument.name === file.name &&
+                                indexedDocument.revisionUid === file.revisionUid &&
+                                sourceModifiedTime !== undefined &&
+                                indexedDocument.modifiedTime === sourceModifiedTime
+                            ) {
+                                continue;
+                            }
                             try {
                                 const fileContent = await downloadFile(file.nodeUid);
+                                if (cancelled()) {
+                                    recoveryComplete = false;
+                                    break;
+                                }
                                 const fileData = new Uint8Array(fileContent);
                                 const inferredMime = getMimeTypeFromExtension(file.name) || 'application/octet-stream';
                                 const fileObj = new File([fileData], file.name, { type: inferredMime });
@@ -212,31 +298,37 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                                         content: result.content,
                                         mimeType: inferredMime,
                                         size: fileData.byteLength,
-                                        modifiedTime: Date.now(),
+                                        modifiedTime: sourceModifiedTime ?? Date.now(),
+                                        revisionUid: file.revisionUid,
                                         folderId: folder.nodeUid,
                                         folderPath: folder.path,
                                         spaceId: folder.spaceId,
                                     };
-                                    const indexResult = await searchService.indexDocuments([document]);
-                                    if (indexResult.success) {
-                                        rehydratedCount += 1;
-                                        bumpDriveIndexRevision();
-                                    }
+                                    batch.push(document);
+                                    chars += result.content.length;
                                 } else if (result.type === 'error') {
+                                    recoveryComplete = false;
                                     console.warn(
                                         '[DriveIndexingProvider] File processing failed during rehydration:',
                                         file.name,
                                         result.message
                                     );
+                                } else {
+                                    await searchService.removeDocument(file.nodeUid);
                                 }
                             } catch (error) {
+                                recoveryComplete = false;
                                 console.warn(
                                     '[DriveIndexingProvider] Failed to process file during rehydration:',
                                     file.name,
                                     error
                                 );
                             }
+                            if (batch.length >= REHYDRATION_BATCH_SIZE || chars >= REHYDRATION_MAX_CHARS) {
+                                recoveryComplete = (await flush()) && recoveryComplete;
+                            }
                         }
+                        recoveryComplete = (await flush()) && recoveryComplete;
 
                         if (rehydratedCount > 0) {
                             console.log(
@@ -247,29 +339,77 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                             );
                         }
                     } catch (error) {
+                        recoveryComplete = false;
                         console.error('[DriveIndexingProvider] Failed to rehydrate folder:', folder.name, error);
                     }
                 }
 
+                if (scannedFolders.size > 0) {
+                    for (const { id, parentDocumentId, folderId } of await searchService.getDriveDocuments()) {
+                        scannedFolders.get(folderId)?.add(parentDocumentId ?? id);
+                    }
+                    let countsChanged = false;
+                    const updatedFolders = indexedFoldersRef.current.map((folder) => {
+                        const documentCount = scannedFolders.get(folder.nodeUid)?.size;
+                        if (
+                            documentCount === undefined ||
+                            documentCount === folder.documentCount ||
+                            folder.isActive === false ||
+                            isFolderIndexingCancelled(folder.nodeUid)
+                        ) {
+                            return folder;
+                        }
+                        countsChanged = true;
+                        return { ...folder, documentCount };
+                    });
+                    if (countsChanged) {
+                        indexedFoldersRef.current = updatedFolders;
+                        updateSettings({ indexedDriveFolders: updatedFolders, _autoSave: true });
+                    }
+                }
+                ownsRehydration = false;
+                await searchService.finishRehydration(recoveryComplete);
                 setEventIndexingStatus({
                     isIndexing: false,
                     processedCount: 0,
                     totalCount: 0,
                 });
                 console.log('[DriveIndexingProvider] Auto-rehydration complete');
+            } else if (searchService.rehydrationActive) {
+                await searchService.waitForRehydration();
             }
         };
 
-        void checkAndRehydrate();
+        void searchService
+            .withDriveRecoveryLock(() =>
+                checkAndRehydrate().catch(async (error) => {
+                    if (ownsRehydration) {
+                        await searchService.finishRehydration(false);
+                    }
+                    throw error;
+                })
+            )
+            .catch((error) => {
+                setEventIndexingStatus({ isIndexing: false, processedCount: 0, totalCount: 0 });
+                console.warn('[DriveIndexingProvider] Failed to rehydrate index', error);
+            })
+            .finally(() => {
+                rehydrationRunRef.current = false;
+                hasFinishedRehydrationCheckRef.current = true;
+                setHasFinishedRehydrationCheck(true);
+            });
     }, [
         isDriveInitialized,
         spacesPullSettled,
+        hasMasterKeys,
+        hasFinishedRehydrationCheck,
         indexedFolders,
         userId,
         browseFolderChildren,
         downloadFile,
         bumpDriveIndexRevision,
         fileProcessingService,
+        updateSettings,
     ]);
 
     const findFoldersByScope = useCallback((treeEventScopeId: string): IndexedDriveFolder[] => {
@@ -466,19 +606,24 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
 
     // Remove a file from the index
     const removeFileFromIndex = useCallback(
-        async (folder: IndexedDriveFolder, fileNodeUid: string) => {
-            console.log('[DriveIndexingProvider] Removing file from index:', fileNodeUid);
-
+        async (folders: IndexedDriveFolder[], fileNodeUid: string) => {
             try {
                 const searchService = SearchService.get(userId);
-                searchService.removeDocument(fileNodeUid);
+                const folderId = await searchService.removeDriveFileFromFolders(
+                    fileNodeUid,
+                    new Set(folders.map((folder) => folder.nodeUid))
+                );
+                if (folderId === undefined) {
+                    return;
+                }
 
                 // Update document count
                 const updatedFolders = indexedFoldersRef.current.map((f) =>
-                    f.nodeUid === folder.nodeUid
+                    f.nodeUid === folderId
                         ? { ...f, documentCount: Math.max(0, (f.documentCount || 0) - 1), indexedAt: Date.now() }
                         : f
                 );
+                indexedFoldersRef.current = updatedFolders;
                 updateSettings({
                     indexedDriveFolders: updatedFolders,
                     _autoSave: true,
@@ -512,10 +657,14 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
 
     // Process pending events (debounced)
     const processPendingEvents = useCallback(async () => {
-        const events = Array.from(pendingEventsRef.current.values());
-        pendingEventsRef.current.clear();
+        if (!hasFinishedRehydrationCheckRef.current) {
+            return;
+        }
 
-        if (events.length === 0) return;
+        const pendingEvents = pendingEventsByUser.get(userId);
+        if (!pendingEvents?.size) return;
+        const events = Array.from(pendingEvents.values());
+        pendingEventsByUser.delete(userId);
 
         console.log('[DriveIndexingProvider] Processing', events.length, 'pending events');
 
@@ -595,11 +744,7 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                             nodeUid,
                             isTrashed ? '(trashed)' : '(deleted)'
                         );
-                        // For deletions, try to remove from all matching folders
-                        // (the document will only exist in one, so extra calls are harmless)
-                        for (const folder of matchingFolders) {
-                            await removeFileFromIndex(folder, nodeUid);
-                        }
+                        await removeFileFromIndex(matchingFolders, nodeUid);
                     } else {
                         console.log('[DriveIndexingProvider] Delete/trash event missing nodeUid');
                     }
@@ -637,7 +782,7 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                             resolved.mediaType === undefined
                                 ? await getNode(nodeUid).catch(() => undefined)
                                 : undefined;
-                        const finalFileName = fileName || resolved.fileName || node?.name;
+                        const finalFileName = fileName || node?.name || resolved.fileName;
                         const mediaType = resolved.mediaType ?? node?.mediaType;
                         if (finalFileName) {
                             const isUpdate = eventType === DriveEventType.NodeUpdated;
@@ -674,25 +819,31 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         resyncIndexedFolder,
     ]);
 
+    useEffect(() => {
+        if (hasFinishedRehydrationCheck && debounceTimerRef.current === null) {
+            void processPendingEvents();
+        }
+    }, [hasFinishedRehydrationCheck, processPendingEvents]);
+
     // Handle incoming tree event
     const handleTreeEvent = useCallback(
         async (event: DriveEvent) => {
             console.log('[DriveIndexingProvider] Received tree event:', event);
 
-            // Add to pending events (keyed by nodeUid to deduplicate)
             const key = event.nodeUid || `${event.treeEventScopeId}-${event.name}-${Date.now()}`;
-            pendingEventsRef.current.set(key, event);
+            getPendingEvents(userId).set(key, event);
 
-            // Debounce processing
-            if (debounceTimerRef.current) {
-                clearTimeout(debounceTimerRef.current);
+            if (!hasFinishedRehydrationCheckRef.current) {
+                return;
             }
 
+            clearEventTimer();
             debounceTimerRef.current = setTimeout(() => {
+                debounceTimerRef.current = null;
                 void processPendingEvents();
             }, EVENT_DEBOUNCE_MS);
         },
-        [processPendingEvents]
+        [clearEventTimer, processPendingEvents, userId]
     );
 
     // Set up event subscriptions for each indexed folder
@@ -706,7 +857,6 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         if (activeFolders.length === 0) {
             console.log('[DriveIndexingProvider] No indexed folders with treeEventScopeId, tearing down subscriptions');
             disposeAllSubscriptions();
-            clearPendingTreeEvents();
             return;
         }
 
@@ -735,6 +885,7 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         }
 
         // Create new subscriptions
+        let disposed = false;
         const subscribeToNewScopes = async () => {
             const newScopes: string[] = [];
 
@@ -747,6 +898,10 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
                 try {
                     console.log('[DriveIndexingProvider] Subscribing to tree events for scope:', scopeId);
                     const subscription = await subscribeToTreeEvents(scopeId, handleTreeEvent);
+                    if (disposed) {
+                        subscription.dispose();
+                        return;
+                    }
                     subscriptionsRef.current.set(scopeId, subscription);
                     newScopes.push(scopeId);
                     console.log('[DriveIndexingProvider] Successfully subscribed to scope:', scopeId);
@@ -762,17 +917,10 @@ const DriveIndexingProviderInner = ({ children, userId }: { children: ReactNode;
         void subscribeToNewScopes();
 
         return () => {
+            disposed = true;
             disposeAllSubscriptions();
-            clearPendingTreeEvents();
         };
-    }, [
-        isDriveInitialized,
-        indexedFolders,
-        subscribeToTreeEvents,
-        handleTreeEvent,
-        disposeAllSubscriptions,
-        clearPendingTreeEvents,
-    ]);
+    }, [isDriveInitialized, indexedFolders, subscribeToTreeEvents, handleTreeEvent, disposeAllSubscriptions]);
 
     // Allow external components to signal indexing status (e.g., immediate indexing after upload)
     const setIndexingFile = useCallback((fileName: string | null) => {
@@ -841,8 +989,11 @@ const DriveIndexingProviderAuthenticated = ({ children }: DriveIndexingProviderP
         return <DriveIndexingContext.Provider value={DEFAULT_CONTEXT_VALUE}>{children}</DriveIndexingContext.Provider>;
     }
 
-    // User is authenticated, render the full inner provider
-    return <DriveIndexingProviderInner userId={user.ID}>{children}</DriveIndexingProviderInner>;
+    return (
+        <DriveIndexingProviderInner key={user.ID} userId={user.ID}>
+            {children}
+        </DriveIndexingProviderInner>
+    );
 };
 
 /**

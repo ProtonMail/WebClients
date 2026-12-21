@@ -20,6 +20,7 @@ export interface DriveNode {
     size?: number;
     mediaType?: string;
     modifiedTime?: Date;
+    revisionUid?: string;
     parentUid?: string;
     treeEventScopeId?: string;
     isSharedWithMe?: boolean;
@@ -218,6 +219,7 @@ export function useDriveSDK(): DriveSDKState & DriveSDKMethods & { isInitialized
                         size: node.activeRevision?.storageSize || node.totalStorageSize,
                         mediaType: node.mediaType,
                         modifiedTime: node.activeRevision?.claimedModificationTime || node.creationTime,
+                        revisionUid: node.activeRevision?.uid,
                         parentUid: node.parentUid,
                         treeEventScopeId: node.treeEventScopeId,
                     });

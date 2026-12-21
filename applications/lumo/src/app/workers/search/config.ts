@@ -18,4 +18,9 @@ export const SEARCH_BLOB_VERSION_KEY = 'search_blob_version';
  * engine, so they outlive a format reset. `bm25_index` and `drive_manifest` back project
  * file search and would otherwise force a full re-index of every document.
  */
-export const NON_ENGINE_SEARCH_BLOB_KEYS = ['search_index_key', 'bm25_index', 'drive_manifest'];
+export const NON_ENGINE_SEARCH_BLOB_KEYS = [
+    'search_index_key',
+    'bm25_index',
+    'drive_manifest',
+    'drive_manifest_generation',
+];

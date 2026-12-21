@@ -1,9 +1,29 @@
 import type { SerializedSkill } from '../features/skills/types';
 import { Role, type SerializedAttachment, type SerializedMessage } from '../types';
+import { LumoDatabaseAdapter } from '../workers/search/adapters/DatabaseAdapter';
 import { DbApi } from './db';
 
 let counter = 0;
 const newDb = () => new DbApi(`db-test-${++counter}`);
+
+it('keeps the Drive manifest and its generation when clearing the search engine blobs', async () => {
+    const db = newDb();
+    await db.saveSearchBlob('drive_manifest', 'manifest ciphertext', undefined, {
+        name: 'drive_manifest_generation',
+        data: 'generation-1',
+    });
+    await db.saveSearchBlob('bm25_index', 'BM25 ciphertext');
+    await db.saveSearchBlob('search_index_key', 'wrapped key');
+    await db.saveSearchBlob('conversation_manifest', 'engine ciphertext');
+
+    await new LumoDatabaseAdapter(db).clearEngineBlobs();
+
+    expect(await db.loadSearchBlob('drive_manifest')).toBe('manifest ciphertext');
+    expect(await db.loadSearchBlob('drive_manifest_generation')).toBe('generation-1');
+    expect(await db.loadSearchBlob('bm25_index')).toBe('BM25 ciphertext');
+    expect(await db.loadSearchBlob('search_index_key')).toBe('wrapped key');
+    expect(await db.loadSearchBlob('conversation_manifest')).toBeNull();
+});
 
 const attachment = (id: string): SerializedAttachment => ({
     id,
