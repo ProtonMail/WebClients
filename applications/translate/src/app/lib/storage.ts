@@ -8,9 +8,9 @@ import { computeSHA256 } from '@protontech/crypto/subtle/hash.ts';
  *   or nobody, opens Translate in that browser, they are removed before anything reads them;
  * - signed out, they are kept in `sessionStorage` only, and go when the tab closes.
  *
- * Three flags say nothing about who used Translate, only how its screens were left, and stay in `localStorage` for
+ * Four flags say nothing about who used Translate, only how its screens were left, and stay in `localStorage` for
  * everyone, across accounts: the welcome screen's and the feedback notice's "seen" flags (`onboarding.ts`,
- * `feedback.ts`) and how PDF pages are arranged (`pdfArrangement.ts`).
+ * `feedback.ts`), how PDF pages are arranged (`pdfArrangement.ts`) and the theme (`themePreference.ts`).
  *
  * Another tab can make another account the owner at any time: the owner is checked again before every read and write,
  * so that a tab of the first account neither reads the second's data nor writes its own into it.

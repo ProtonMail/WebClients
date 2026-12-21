@@ -15,7 +15,8 @@ body,
 // The colours of the Translate design. Light: the design's own. Dark: for each role, whichever of the design's dark
 // colour and Lumo's has the stronger contrast, which gives Lumo's darker frame and surface with its text, and the
 // design's raised surface, quieter texts and violet. The lines are the exception: Lumo's fainter ones, as quiet on the
-// surface as the light theme's are. The app follows the system setting.
+// surface as the light theme's are. Light or dark as chosen in the header, by default as the system is: the theme
+// sets the root's `data-translate-theme` (`providers/theme.ts`).
 :root {
 	// Proton's styles set text in InterVariable, one file with every weight; Lumo's set it in the same typeface as
 	// Inter, three more files of one weight each. Both are the same letters: Lumo's text uses InterVariable too, and a
@@ -43,7 +44,7 @@ body,
 	// Behind the control in use or under the pointer, on the frame as on the surface.
 	--translate-plate: color-mix(in srgb, var(--translate-text-muted) 10%, transparent);
 
-	@media (prefers-color-scheme: dark) {
+	&[data-translate-theme='dark'] {
 		--translate-frame: var(--neutral-975);
 		--translate-surface: var(--neutral-900);
 		--translate-surface-raised: #2b292f;

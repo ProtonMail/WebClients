@@ -1,3 +1,12 @@
+import type { ThemePreference } from '../lib/themePreference';
+import {
+    THEME_STORAGE_KEY,
+    isDarkTheme,
+    loadThemePreference,
+    parseThemePreference,
+    saveThemePreference,
+} from '../lib/themePreference';
+
 // @ts-ignore: raw CSS strings, loaded by proton-pack's css loader
 import lumoDarkTheme from '@proton/colors/themes/dist/lumo-dark.theme.css';
 // @ts-ignore
@@ -9,7 +18,10 @@ import lumoLightTokens from '@proton/lumo-ui/styles/themes/lumo-light.raw.scss';
 
 const STYLE_ATTRIBUTE = 'data-translate-theme-style';
 
-/** The `<style>` sits at the end of `<body>` so it wins over the default Proton theme. */
+/**
+ * The `<style>` sits at the end of `<body>` so it wins over the default Proton theme. The root's attribute picks
+ * Translate's own colours (`index.scss`).
+ */
 const applyTheme = (isDark: boolean) => {
     let element = document.querySelector<HTMLStyleElement>(`style[${STYLE_ATTRIBUTE}]`);
     if (!element) {
@@ -21,10 +33,48 @@ const applyTheme = (isDark: boolean) => {
         ? `${lumoDarkTheme.toString()}\n${lumoDarkTokens.toString()}`
         : `${lumoLightTheme.toString()}\n${lumoLightTokens.toString()}`;
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.dataset.translateTheme = isDark ? 'dark' : 'light';
 };
 
+let preference: ThemePreference = 'system';
+let systemQuery: MediaQueryList | undefined;
+const listeners = new Set<() => void>();
+
+const update = () => {
+    applyTheme(isDarkTheme(preference, systemQuery?.matches ?? false));
+    listeners.forEach((listener) => listener());
+};
+
+export const getThemePreference = () => preference;
+
+export const setThemePreference = (next: ThemePreference) => {
+    preference = next;
+    saveThemePreference(next);
+    update();
+};
+
+export const subscribeToThemePreference = (listener: () => void) => {
+    listeners.add(listener);
+    return () => {
+        listeners.delete(listener);
+    };
+};
+
+/** Light or dark as chosen in the header, by default as the system is, and following it then. */
 export const initTheme = () => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    applyTheme(query.matches);
-    query.addEventListener('change', (event) => applyTheme(event.matches));
+    preference = loadThemePreference();
+    systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    update();
+    systemQuery.addEventListener('change', () => {
+        if (preference === 'system') {
+            update();
+        }
+    });
+    // A choice made in another tab
+    window.addEventListener('storage', (event) => {
+        if (event.key === THEME_STORAGE_KEY) {
+            preference = parseThemePreference(event.newValue);
+            update();
+        }
+    });
 };

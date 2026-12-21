@@ -31,6 +31,7 @@ import { bootstrapAccount } from './bootstrapAccount';
 import { LoadingScreen } from './components/LoadingScreen';
 import config from './config';
 import { TranslateDriveProvider } from './drive/TranslateDriveProvider';
+import { useThemePreference } from './hooks/useThemePreference';
 import { startLoadingCrypto } from './lib/cryptoReady';
 import { initStorage } from './lib/storage';
 import locales from './locales';
@@ -109,15 +110,19 @@ const SignedInRoot = lazy(() => import(/* webpackChunkName: "account" */ './Sign
 
 const loading = <LoadingScreen />;
 
-const TranslateThemeProvider = ({ appName, children }: { appName: APP_NAMES; children: ReactNode }) => (
-    <ThemeProvider
-        appName={appName}
-        constrainedLightTheme={ThemeTypes.LumoLight}
-        constrainedDarkTheme={ThemeTypes.LumoDark}
-    >
-        {children}
-    </ThemeProvider>
-);
+/** Lumo's themes, light or dark as chosen in the header: so does the browser's bar, from the theme's colour. */
+const TranslateThemeProvider = ({ appName, children }: { appName: APP_NAMES; children: ReactNode }) => {
+    const preference = useThemePreference();
+    return (
+        <ThemeProvider
+            appName={appName}
+            constrainedLightTheme={preference === 'dark' ? ThemeTypes.LumoDark : ThemeTypes.LumoLight}
+            constrainedDarkTheme={preference === 'light' ? ThemeTypes.LumoLight : ThemeTypes.LumoDark}
+        >
+            {children}
+        </ThemeProvider>
+    );
+};
 
 const App = () => {
     const [state, setState] = useState<{ result?: BootResult; error?: string }>({});
