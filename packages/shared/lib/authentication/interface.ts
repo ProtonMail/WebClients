@@ -126,4 +126,14 @@ export interface ExtraSessionForkData {
     pathname?: string;
     reloadDocument?: boolean;
     unauthenticatedReturnUrl?: string;
+    /**
+     * The path Account brings the fork to instead of /login, so that the document served there consumes it. It goes to
+     * Account as a query parameter, so it must not hold secrets.
+     */
+    forkEntryPath?: string;
+    /**
+     * Travels through the login inside `state`, and comes back in memory with the session of the page that consumes
+     * the fork, see `forkEntryPath`.
+     */
+    roundTripSecret?: string;
 }
