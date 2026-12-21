@@ -25,6 +25,7 @@ export interface DriveDocument {
     mimeType: string;
     size: number;
     modifiedTime: number;
+    revisionUid?: string;
     folderId: string;
     folderPath: string;
     spaceId?: string;

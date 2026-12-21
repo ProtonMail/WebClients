@@ -1574,7 +1574,8 @@ export class DbApi {
     public saveSearchBlob = async (
         blobName: string,
         blobData: Uint8Array<ArrayBuffer> | string,
-        tx?: IDBTransaction
+        tx?: IDBTransaction,
+        companion?: { name: string; data: string }
     ): Promise<void> => {
         tx ??= (await this.db).transaction([FOUNDATION_SEARCH_STORE], 'readwrite');
         const store = tx.objectStore(FOUNDATION_SEARCH_STORE);
@@ -1585,7 +1586,19 @@ export class DbApi {
             lastUpdated: Date.now(),
         };
 
-        await requestToPromise(store.put(blobEntry));
+        const requests = [requestToPromise(store.put(blobEntry))];
+        if (companion) {
+            requests.push(
+                requestToPromise(
+                    store.put({
+                        blobName: companion.name,
+                        blobData: companion.data,
+                        lastUpdated: blobEntry.lastUpdated,
+                    })
+                )
+            );
+        }
+        await Promise.all(requests);
     };
 
     public loadSearchBlob = async (

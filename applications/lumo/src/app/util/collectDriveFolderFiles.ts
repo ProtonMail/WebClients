@@ -9,11 +9,11 @@ export interface DriveFileWithPath extends DriveNode {
 export interface CollectDriveFolderFilesResult {
     files: DriveFileWithPath[];
     treeEventScopeId?: string;
+    complete: boolean;
 }
 
 export type BrowseFolderChildren = (folderUid?: string, forceRefresh?: boolean) => Promise<DriveNode[]>;
 
-/** Recursively collect all files from a folder and its subfolders in one walk. */
 export async function collectDriveFolderFiles(
     folderUid: string,
     browseFolderChildren: BrowseFolderChildren,
@@ -22,6 +22,7 @@ export async function collectDriveFolderFiles(
 ): Promise<CollectDriveFolderFilesResult> {
     const allFiles: DriveFileWithPath[] = [];
     let scopeId = treeEventScopeId;
+    let complete = true;
 
     try {
         const children = await browseFolderChildren(folderUid);
@@ -45,6 +46,7 @@ export async function collectDriveFolderFiles(
                     scopeId
                 );
                 allFiles.push(...subfolderResult.files);
+                complete = complete && subfolderResult.complete;
                 if (!scopeId && subfolderResult.treeEventScopeId) {
                     scopeId = subfolderResult.treeEventScopeId;
                 }
@@ -52,7 +54,8 @@ export async function collectDriveFolderFiles(
         }
     } catch (error) {
         console.error(`[DriveIndexing] Failed to collect files from folder ${folderUid}:`, error);
+        complete = false;
     }
 
-    return { files: allFiles, treeEventScopeId: scopeId };
+    return { files: allFiles, treeEventScopeId: scopeId, complete };
 }
