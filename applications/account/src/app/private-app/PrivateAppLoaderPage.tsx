@@ -7,16 +7,26 @@ import PrivateMainAreaLoading from '@proton/components/containers/layout/Private
 import SidebarNavSkeleton from '@proton/settings/SidebarNavSkeleton';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { APPS } from '@proton/shared/lib/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 // Mirrors the layout of MainContainer, which can't render before the store is ready
 const PrivateAppLoaderPage = () => {
     const appName = getAppName(APPS.PROTONACCOUNT);
-    const isProminent = useTheme().information.prominentHeader;
+    const isNgc = useIsNgc();
+    // The uplift has no prominent header (PrivateHeader)
+    const isProminent = useTheme().information.prominentHeader && !isNgc;
 
+    // The uplift's classes, as Sidebar sets them
     const sidebar = (
-        <aside className="sidebar flex flex-nowrap flex-column no-print" data-expanded={false}>
+        <aside
+            className={clsx(
+                'sidebar flex flex-nowrap flex-column no-print',
+                isNgc && 'ui-prominent canvas-border canvas-radius'
+            )}
+            data-expanded={false}
+        >
             <div className="logo-container hidden md:flex shrink-0 justify-space-between items-center flex-nowrap gap-0.5">
                 <SkeletonLoader width="8rem" height="2rem" />
                 <SkeletonLoader width="2.25rem" height="2.25rem" />

@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-import { APPS } from '@proton/shared/lib/constants';
-import NgcThemeProvider from '@proton/theme/NgcThemeProvider';
+import { NgcContext } from '@proton/theme/NgcThemeProvider';
 
 import AppLoaderPage from './AppLoaderPage';
 
@@ -38,12 +37,11 @@ const style = [
  * of the page), and the skeletons drop their test id: e2e tests find this loader by its "Loading" text.
  */
 const renderLoaderPage = () => {
-    document.cookie = `NgcUplift=${APPS.PROTONMAIL}`;
     const ids = new Map<string, string>();
     return renderToStaticMarkup(
-        <NgcThemeProvider appName={APPS.PROTONMAIL}>
+        <NgcContext.Provider value>
             <AppLoaderPage />
-        </NgcThemeProvider>
+        </NgcContext.Provider>
     )
         .replaceAll(' data-testid="skeleton-loader"', '')
         .replace(/<path ([^>]*)><\/path>/g, (path, attributes) => {
