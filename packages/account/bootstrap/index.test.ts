@@ -5,7 +5,9 @@ import type { ApiWithListener } from '@proton/shared/lib/api/createApi';
 import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
 import createAuthenticationStore from '@proton/shared/lib/authentication/createAuthenticationStore';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
+import { consumeFork } from '@proton/shared/lib/authentication/fork/consume';
 import { resumeSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
+import type { User } from '@proton/shared/lib/interfaces/User';
 
 import { InvalidSessionError, loadSession } from './index';
 import { removeLastUsedLocalID, setLastUsedLocalID } from './lastUsedLocalID';
@@ -15,7 +17,13 @@ vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', async () => 
     resumeSession: vi.fn(),
 }));
 
+vi.mock('@proton/shared/lib/authentication/fork/consume', async () => ({
+    ...(await vi.importActual('@proton/shared/lib/authentication/fork/consume')),
+    consumeFork: vi.fn(),
+}));
+
 const mockedResumeSession = vi.mocked(resumeSession);
+const mockedConsumeFork = vi.mocked(consumeFork);
 
 const setAccountLocalIDs = (localIDs: number[]) => {
     const value = utf8StringToUint8Array(JSON.stringify(localIDs)).toBase64({
@@ -58,13 +66,14 @@ const setup = (url: string) => {
         },
     });
     const api = {} as ApiWithListener;
-    const run = (localID?: number) =>
+    const run = (localID?: number, forkEntryPath?: string) =>
         loadSession({
             authentication,
             api,
             pathname: window.location.pathname,
             searchParams: new URLSearchParams(window.location.search),
             localID,
+            forkEntryPath,
         });
     return { authentication, api, run };
 };
@@ -73,6 +82,7 @@ beforeEach(() => {
     document.cookie = 'iaas=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     removeLastUsedLocalID();
     mockedResumeSession.mockReset();
+    mockedConsumeFork.mockReset();
 });
 
 describe('loadSession', () => {
@@ -158,5 +168,48 @@ describe('loadSession', () => {
 
         await expect(setup('/u/2/inbox').run()).rejects.toBe(offlineError);
         expect(getResumedLocalIDs()).toEqual([2]);
+    });
+});
+
+describe('loadSession with a fork', () => {
+    const forkHash = '#selector=selector&sk=AAAA&state=state.secret';
+
+    beforeEach(() => {
+        mockedConsumeFork.mockResolvedValue({
+            session: {
+                User: { ID: 'user-3' } as User,
+                UID: 'uid-3',
+                localID: 3,
+                keyPassword: '',
+                clientKey: '',
+                offlineKey: undefined,
+                persistedSession: { localID: 3, persistent: true, trusted: false } as PersistedSession,
+            },
+            forkState: { url: '/bookings#booking', roundTripSecret: 'secret' },
+        });
+    });
+
+    it('consumes the fork on /login', async () => {
+        await expect(setup(`/login${forkHash}`).run()).resolves.toMatchObject({ basename: '/u/3' });
+        expect(mockedConsumeFork).toHaveBeenCalledTimes(1);
+    });
+
+    it('consumes the fork on the entry path the app asked account for', async () => {
+        await expect(setup(`/bookings${forkHash}`).run(undefined, '/bookings')).resolves.toMatchObject({
+            basename: '/u/3',
+            url: '/bookings#booking',
+            roundTripSecret: 'secret',
+        });
+        expect(mockedConsumeFork).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not consume a fork outside of the entry path', async () => {
+        mockResumeSession({ resumable: [] });
+
+        await setup(`/bookings${forkHash}`)
+            .run()
+            .catch(() => {});
+
+        expect(mockedConsumeFork).not.toHaveBeenCalled();
     });
 });

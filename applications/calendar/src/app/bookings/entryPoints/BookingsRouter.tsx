@@ -10,9 +10,10 @@ import { BookingExternalProvider } from './BookingsExternalProvider';
 
 interface Props {
     isGuest: boolean;
+    draftKey?: string;
 }
 
-export const BookingsRouter = ({ isGuest }: Props) => {
+export const BookingsRouter = ({ isGuest, draftKey }: Props) => {
     const initialized = useRef(false);
     const { loadPublicBooking } = useExternalBookingLoader();
 
@@ -24,7 +25,7 @@ export const BookingsRouter = ({ isGuest }: Props) => {
     }, [loadPublicBooking]);
 
     return (
-        <BookingExternalProvider isGuest={isGuest}>
+        <BookingExternalProvider isGuest={isGuest} draftKey={draftKey}>
             <BookingPageLayout>
                 <Switch>
                     {/* TODO how could we have a shared basename instead of the array */}

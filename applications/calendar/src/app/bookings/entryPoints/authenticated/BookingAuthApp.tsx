@@ -65,7 +65,7 @@ export const BookingAuthApp = () => {
         );
     }
 
-    const { store } = bootstrapRef.current!;
+    const { store, draftKey } = bootstrapRef.current!;
 
     return (
         <ProtonApp config={config} ThemeProvider={BookingThemeProvider}>
@@ -77,7 +77,7 @@ export const BookingAuthApp = () => {
                                 <NotificationsChildren />
                                 <ModalsChildren />
                                 <Router history={extraThunkArguments.history}>
-                                    <BookingsRouter isGuest={false} />
+                                    <BookingsRouter isGuest={false} draftKey={draftKey} />
                                 </Router>
                             </ErrorBoundary>
                         </ApiProvider>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { format, isToday } from 'date-fns';
 import { c } from 'ttag';
@@ -15,10 +15,12 @@ import { getDaysRange, getDaysSlotRange, getGridCount } from '../bookingViewHelp
 import { BookSlotModal } from './BookSlotModal';
 import { BookingEmptyRangeCard } from './BookingEmptyRangeCard';
 import { BookingHeader } from './BookingHeader';
+import { useRestoreBookingAfterLogin } from './useRestoreBookingAfterLogin';
 
 export const BookingTimeSlotGrid = () => {
     const [range, setRange] = useState<Date[]>([]);
     const [timeslot, setTimeslot] = useState<BookingTimeslot>();
+    const [initialValues, setInitialValues] = useState<{ name: string; email: string }>();
     const [slotsArray, setSlotsArray] = useState<BookingTimeslot[][] | undefined[][]>([]);
 
     const isLoading = useBookingStore((state) => state.isLoading);
@@ -34,6 +36,17 @@ export const BookingTimeSlotGrid = () => {
     const canShowSlots = slotsArray.length > 0 && !isLoading;
 
     const [bookSlotModalProps, setBookSlotModalOpen, renderBookModal] = useModalState();
+
+    const openBookingModal = useCallback(
+        (slot: BookingTimeslot, values?: { name: string; email: string }) => {
+            setTimeslot(slot);
+            setInitialValues(values);
+            setBookSlotModalOpen(true);
+        },
+        [setBookSlotModalOpen]
+    );
+
+    useRestoreBookingAfterLogin(openBookingModal);
 
     useEffect(() => {
         if (!bookingDetails || isLoading) {
@@ -93,10 +106,7 @@ export const BookingTimeSlotGrid = () => {
                                                         shape="outline"
                                                         color="weak"
                                                         className="w-full booking-button-slot-outline"
-                                                        onClick={() => {
-                                                            setTimeslot(slot);
-                                                            setBookSlotModalOpen(true);
-                                                        }}
+                                                        onClick={() => openBookingModal(slot)}
                                                         title={
                                                             // if we don't want this title, we can use aria-label instead, it will be more explicit for blind users
                                                             // translator: Full sentence would be: "Select <Tuesday, 12th November 2025> at <10:00>"
@@ -156,7 +166,9 @@ export const BookingTimeSlotGrid = () => {
                     )}
                 </>
             )}
-            {renderBookModal && timeslot && <BookSlotModal timeslot={timeslot} {...bookSlotModalProps} />}
+            {renderBookModal && timeslot && (
+                <BookSlotModal timeslot={timeslot} initialValues={initialValues} {...bookSlotModalProps} />
+            )}
         </main>
     );
 };
