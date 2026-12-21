@@ -22,30 +22,37 @@ const STYLE_ATTRIBUTE = 'data-translate-theme-style';
  * The `<style>` sits at the end of `<body>` so it wins over the default Proton theme. The root's attribute picks
  * Translate's own colours (`index.scss`).
  */
-const applyTheme = (isDark: boolean) => {
+type ShownTheme = 'light' | 'dark';
+
+const applyTheme = (theme: ShownTheme) => {
     let element = document.querySelector<HTMLStyleElement>(`style[${STYLE_ATTRIBUTE}]`);
     if (!element) {
         element = document.createElement('style');
         element.setAttribute(STYLE_ATTRIBUTE, '');
         document.body.appendChild(element);
     }
-    element.textContent = isDark
-        ? `${lumoDarkTheme.toString()}\n${lumoDarkTokens.toString()}`
-        : `${lumoLightTheme.toString()}\n${lumoLightTokens.toString()}`;
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    document.documentElement.dataset.translateTheme = isDark ? 'dark' : 'light';
+    element.textContent =
+        theme === 'dark'
+            ? `${lumoDarkTheme.toString()}\n${lumoDarkTokens.toString()}`
+            : `${lumoLightTheme.toString()}\n${lumoLightTokens.toString()}`;
+    document.documentElement.style.colorScheme = theme;
+    document.documentElement.dataset.translateTheme = theme;
 };
 
 let preference: ThemePreference = 'system';
+let shown: ShownTheme = 'light';
 let systemQuery: MediaQueryList | undefined;
 const listeners = new Set<() => void>();
 
 const update = () => {
-    applyTheme(isDarkTheme(preference, systemQuery?.matches ?? false));
+    shown = isDarkTheme(preference, systemQuery?.matches ?? false) ? 'dark' : 'light';
+    applyTheme(shown);
     listeners.forEach((listener) => listener());
 };
 
 export const getThemePreference = () => preference;
+
+export const getShownTheme = () => shown;
 
 export const setThemePreference = (next: ThemePreference) => {
     preference = next;

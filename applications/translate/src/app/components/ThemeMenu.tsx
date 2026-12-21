@@ -6,10 +6,11 @@ import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 
+import { useShownTheme } from '../hooks/useShownTheme';
 import { useThemePreference } from '../hooks/useThemePreference';
 import type { ThemePreference } from '../lib/themePreference';
 import { setThemePreference } from '../providers/theme';
-import { IconAppearance, IconCheck } from './icons';
+import { IconCheck, IconMoon, IconSun } from './icons';
 
 const getChoices = (): { value: ThemePreference; label: string }[] => [
     { value: 'system', label: c('Option').t`System` },
@@ -45,6 +46,7 @@ export const ThemeChoices = ({ onChoose }: { onChoose?: () => void }) => {
 export const ThemeMenu = () => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
     const label = c('Label').t`Appearance`;
+    const theme = useShownTheme();
 
     return (
         <>
@@ -59,7 +61,7 @@ export const ThemeMenu = () => {
                 title={label}
                 aria-expanded={isOpen}
             >
-                <IconAppearance size={5} />
+                {theme === 'dark' ? <IconMoon size={5} /> : <IconSun size={5} />}
             </Button>
             <Dropdown isOpen={isOpen} anchorRef={anchorRef} onClose={close} originalPlacement="bottom-end">
                 <ThemeChoices onChoose={close} />
