@@ -3,7 +3,6 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -20,6 +19,7 @@ import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
 import { IcBrandMac } from '@proton/icons/icons/IcBrandMac';
 import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
 import { IcTv } from '@proton/icons/icons/IcTv';
+import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { APPS, VPN_APP_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
@@ -64,8 +64,7 @@ export const VPNClientsSection = () => {
     const location = useLocation();
     const { createNotification } = useNotifications();
     const [user] = useUser();
-    const [subscriptions] = useAllSubscriptions();
-    const subscription = subscriptions?.[0];
+    const [subscription] = useSubscriptionForApp(APPS.PROTONVPN_SETTINGS);
 
     const handleDownloadClick = (destination: string) => {
         void sendTelemetryReport({
