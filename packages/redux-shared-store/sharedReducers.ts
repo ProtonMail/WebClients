@@ -2,7 +2,6 @@ import { accountSessionsSlice } from '@proton/account/accountSessions/slice';
 import { addressKeysReducer } from '@proton/account/addressKeys';
 import { addressesReducer } from '@proton/account/addresses';
 import { apiStatusReducer } from '@proton/account/apiStatus';
-import type { AvailableAppsState } from '@proton/account/availableApps';
 import { availableAppsReducer } from '@proton/account/availableApps';
 import { contactEmailsReducer } from '@proton/account/contactEmails';
 import { delegatedAccessReducer } from '@proton/account/delegatedAccess';
@@ -119,6 +118,6 @@ export const sharedPersistReducer: Partial<{ [key in keyof typeof sharedReducers
     domains: selectPersistModel,
     previousSubscription: selectPersistModel,
     referralInfo: selectPersistModel,
-    availableApps: (state: AvailableAppsState['availableApps']) => state,
+    userAvailableApps: selectPersistModel,
     features: (state: any) => state,
 };

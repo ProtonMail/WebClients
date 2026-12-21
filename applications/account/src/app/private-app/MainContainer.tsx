@@ -9,7 +9,7 @@ import AuthDevicesTopBanner from '@proton/account-security/sso/AuthDevicesTopBan
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useAvailableApps } from '@proton/account/availableApps/hooks';
+import { useAvailableApps, useHasFetchedAvailableApps } from '@proton/account/availableApps/hooks';
 import {
     getIsIncomingDelegatedAccessAvailable,
     getIsOutgoingDelegatedAccessAvailable,
@@ -108,6 +108,7 @@ const MainContainerContent = () => {
     const [{ permissions, isOrganizationOwner }] = useUserPermissions();
     const [adminRolesUIState] = useAdminRolesUI();
     const availableApps = useAvailableApps();
+    const hasFetchedAvailableApps = useHasFetchedAvailableApps();
     const location = useLocation();
     const history = useHistory();
     const authentication = useAuthentication();
@@ -356,6 +357,8 @@ const MainContainerContent = () => {
     if (
         // The list is empty while it's loading, before the API first answers
         availableApps.length &&
+        // and can come from the cache of an earlier visit, from before the user got the app
+        hasFetchedAvailableApps &&
         !availableApps.includes(app) &&
         appFromPathname /* wait for app in pathname to ensure replacement works */
     ) {
