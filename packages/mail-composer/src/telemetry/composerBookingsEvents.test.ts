@@ -12,7 +12,9 @@ import {
 } from './composerBookingsEvents';
 
 vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{}] }));
-vi.mock('@proton/account/subscription/hooks', () => ({ useSubscription: () => [{}] }));
+vi.mock('@proton/payments-hooks/ui/hooks/useSubscriptionForApp', () => ({
+    useTelemetrySubscriptions: () => ({ appSubscription: undefined, allSubscriptions: [] }),
+}));
 vi.mock('@proton/account/userSettings/hooks', () => ({ useUserSettings: () => [{}] }));
 vi.mock('@proton/shared/lib/helpers/metrics', () => ({
     getBaseTelemetryDimensions: () => ({
@@ -22,6 +24,7 @@ vi.mock('@proton/shared/lib/helpers/metrics', () => ({
         audience: 'b2c',
         isFree: 'false',
         cycle: '12',
+        plans: 'lumo2024,mail2022',
     }),
 }));
 
@@ -32,6 +35,7 @@ const baseDimensions = {
     subscription: 'mail2022',
     audience: 'b2c',
     cycle: '12',
+    plans: 'lumo2024,mail2022',
     editorVersion: 'roosterjs-8',
 };
 

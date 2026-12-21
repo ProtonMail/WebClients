@@ -1,9 +1,9 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { isCustomFolder } from '@proton/mail/helpers/location';
 import { useFolders } from '@proton/mail/store/labels/hooks';
+import { useTelemetrySubscriptions } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import {
     type TelemetryEvents,
     TelemetryMailNewsletterSubscriptions,
@@ -25,7 +25,7 @@ import {
 export const useNewsletterSubscriptionTelemetry = () => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const telemetrySubscriptions = useTelemetrySubscriptions();
     const [userSettings] = useUserSettings();
 
     const [folders = []] = useFolders();
@@ -36,7 +36,7 @@ export const useNewsletterSubscriptionTelemetry = () => {
         void sendTelemetryReportWithBaseDimensions({
             api,
             user,
-            subscription,
+            ...telemetrySubscriptions,
             userSettings,
             measurementGroup: TelemetryMeasurementGroups.mailNewsletterSubscriptions,
             event,

@@ -1,5 +1,7 @@
-import { selectSubscription } from '@proton/account/subscription';
+import { selectAllSubscriptions } from '@proton/account/allSubscriptions';
+import { selectEntitlementCatalog } from '@proton/account/entitlementCatalog';
 import { selectUser } from '@proton/account/user';
+import { getSubscriptionForApp } from '@proton/payments/core/subscription/subscription-for-app';
 import {
     TelemetryMeasurementGroups,
     TelemetryMeetActionsEvents,
@@ -7,6 +9,7 @@ import {
     TelemetryMeetDashboardEvents,
     TelemetryMeetPerformanceEvents,
 } from '@proton/shared/lib/api/telemetry';
+import { APPS } from '@proton/shared/lib/constants';
 import { getDevice, isIpad } from '@proton/shared/lib/helpers/browser';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { getBaseTelemetryDimensions, sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
@@ -124,22 +127,32 @@ const getRole = (state: MeetState): Role => {
 
 const getUserType = (state: MeetState): UserType => (selectIsGuest(state) ? 'guest' : 'auth');
 
-const getSubscriptionDimensions = (state: MeetState): { subscription: string; isFree: string } => {
+const getSubscriptionDimensions = (state: MeetState): { subscription: string; isFree: string; plans: string } => {
     const user = selectUser(state)?.value;
 
     if (selectIsGuest(state) || !user) {
-        return { subscription: 'n/a', isFree: 'n/a' };
+        return { subscription: 'n/a', isFree: 'n/a', plans: 'n/a' };
     }
 
-    const subscription = selectSubscription(state)?.value;
+    const allSubscriptions = selectAllSubscriptions(state).value;
 
-    if (!subscription) {
-        return { subscription: user.isFree ? 'free' : 'unknown', isFree: String(user.isFree) };
+    if (!allSubscriptions) {
+        const subscription = user.isFree ? 'free' : 'unknown';
+        return { subscription, isFree: String(user.isFree), plans: subscription };
     }
 
-    const { subscription: subscriptionName, isFree } = getBaseTelemetryDimensions({ user, subscription });
+    const subscriptionForApp = getSubscriptionForApp(
+        allSubscriptions,
+        selectEntitlementCatalog(state).value,
+        APPS.PROTONMEET
+    );
+    const { subscription, isFree, plans } = getBaseTelemetryDimensions({
+        user,
+        appSubscription: subscriptionForApp,
+        allSubscriptions,
+    });
 
-    return { subscription: subscriptionName, isFree };
+    return { subscription, isFree, plans };
 };
 
 const serializeDimensions = (dimensions: SimpleMap<string | boolean> | undefined) =>

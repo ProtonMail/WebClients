@@ -1,8 +1,8 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
+import { useTelemetrySubscriptions } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import type { PLANS } from '@proton/payments/core/constants';
 import { type TelemetryAlwaysOnUpsellEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { normalizeProduct } from '@proton/shared/lib/apps/product';
@@ -14,7 +14,7 @@ type TelemetryDimensions<T extends TelemetryAlwaysOnUpsellEvents> =
 export const useAlwaysOnUpsellTelemetry = () => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const telemetrySubscriptions = useTelemetrySubscriptions();
     const [userSettings] = useUserSettings();
     const { APP_NAME } = useConfig();
 
@@ -22,7 +22,7 @@ export const useAlwaysOnUpsellTelemetry = () => {
         sendTelemetryReportWithBaseDimensions({
             api,
             user,
-            subscription,
+            ...telemetrySubscriptions,
             userSettings,
             measurementGroup: TelemetryMeasurementGroups.alwaysOnUpsell,
             event,

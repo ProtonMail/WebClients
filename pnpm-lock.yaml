@@ -3719,6 +3719,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../../packages/payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../../packages/payments-hooks
       '@proton/payments-ui':
         specifier: workspace:^
         version: link:../../packages/payments-ui
@@ -4011,6 +4014,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../../packages/payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../../packages/payments-hooks
       '@proton/polyfill':
         specifier: workspace:^
         version: link:../../packages/polyfill
@@ -7021,6 +7027,9 @@ importers:
       '@proton/meet':
         specifier: workspace:^
         version: link:../meet
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/redux-shared-store':
         specifier: workspace:^
         version: link:../redux-shared-store
@@ -9656,6 +9665,9 @@ importers:
       '@proton/mail-settings':
         specifier: workspace:^
         version: link:../mail-settings
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store

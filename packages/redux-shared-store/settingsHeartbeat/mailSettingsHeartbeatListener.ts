@@ -1,15 +1,15 @@
 import type { TypedStartListening } from '@reduxjs/toolkit';
 
 import { addressesThunk } from '@proton/account/addresses';
+import { subscriptionForAppThunk } from '@proton/account/allSubscriptions/subscriptionForApp';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
-import { subscriptionThunk } from '@proton/account/subscription';
 import { userThunk } from '@proton/account/user';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import { categoriesThunk } from '@proton/mail/store/labels';
 import { mailSettingsThunk } from '@proton/mail/store/mailSettings';
 import type { ProtonDispatch, ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { TelemetryHeartbeatEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
-import { LABEL_TYPE } from '@proton/shared/lib/constants';
+import { APPS, LABEL_TYPE } from '@proton/shared/lib/constants';
 import { sendTelemetryReportWithBaseDimensions } from '@proton/shared/lib/helpers/metrics';
 import {
     AUTO_DELETE_SPAM_AND_TRASH_DAYS,
@@ -58,14 +58,15 @@ export const mailSettingsHeartbeatListener = (startListening: AppStartListening)
                 return;
             }
 
-            const [mailSettings, addresses, categories, user, userSettings, subscription] = await Promise.all([
-                listenerApi.dispatch(mailSettingsThunk()),
-                listenerApi.dispatch(addressesThunk()),
-                listenerApi.dispatch(categoriesThunk()),
-                listenerApi.dispatch(userThunk()),
-                listenerApi.dispatch(userSettingsThunk()),
-                listenerApi.dispatch(subscriptionThunk()),
-            ]);
+            const [mailSettings, addresses, categories, user, userSettings, { subscriptionForApp, allSubscriptions }] =
+                await Promise.all([
+                    listenerApi.dispatch(mailSettingsThunk()),
+                    listenerApi.dispatch(addressesThunk()),
+                    listenerApi.dispatch(categoriesThunk()),
+                    listenerApi.dispatch(userThunk()),
+                    listenerApi.dispatch(userSettingsThunk()),
+                    listenerApi.dispatch(subscriptionForAppThunk(APPS.PROTONMAIL)),
+                ]);
 
             const folders = categories.filter((category) => category.Type === LABEL_TYPE.MESSAGE_FOLDER);
             const labels = categories.filter((category) => category.Type === LABEL_TYPE.MESSAGE_LABEL);
@@ -75,7 +76,8 @@ export const mailSettingsHeartbeatListener = (startListening: AppStartListening)
 
             void sendTelemetryReportWithBaseDimensions({
                 user,
-                subscription,
+                appSubscription: subscriptionForApp,
+                allSubscriptions,
                 userSettings,
                 api: listenerApi.extra.api,
                 measurementGroup: TelemetryMeasurementGroups.settingsHeartBeat,
