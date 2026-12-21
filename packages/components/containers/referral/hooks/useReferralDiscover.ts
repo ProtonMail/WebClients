@@ -3,13 +3,12 @@ import { useLocation } from 'react-router-dom';
 
 import { fromUnixTime } from 'date-fns';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { addDays } from '@proton/shared/lib/date-fns-utc';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
@@ -17,12 +16,13 @@ import { NEWSLETTER_SUBSCRIPTIONS_BITS } from '@proton/shared/lib/helpers/newsle
 import { useFlag } from '@proton/unleash/useFlag';
 
 import useSpotlightOnFeature from '../../../hooks/useSpotlightOnFeature';
+import { hasSubscriptionStartedDaysAgo } from '../helpers/hasSubscriptionStartedDaysAgo';
 import { getIsReferralUserEligible } from './useReferralUserEligible';
 
 export const useReferralDiscover = () => {
     const location = useLocation();
     const [userSettings] = useUserSettings();
-    const [subscription] = useSubscription();
+    const [subscriptions = []] = useAllSubscriptions();
     const [user] = useUser();
     const { isFree } = user;
     const { APP_NAME } = useConfig();
@@ -39,8 +39,7 @@ export const useReferralDiscover = () => {
     const isFeatureActive = useFlag('ReferralExpansionDiscover');
     const isFreeUsersDiscoverFeatureActive = useFlag('ReferralFreeUsersDiscover');
 
-    const subscriptionStartedThirtyDaysAgo =
-        isPaidSubscription(subscription) && new Date() > addDays(fromUnixTime(subscription.PeriodStart), 30);
+    const subscriptionStartedThirtyDaysAgo = hasSubscriptionStartedDaysAgo(subscriptions, 30);
 
     const userIsFreeAndCreatedThirtyDaysAgo =
         isFree && !!user.CreateTime && new Date() > addDays(fromUnixTime(user.CreateTime), 30);

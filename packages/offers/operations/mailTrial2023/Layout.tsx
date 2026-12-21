@@ -1,7 +1,7 @@
 import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
@@ -13,10 +13,11 @@ import OfferTitle from '../../components/shared/OfferTitle';
 import Deals from '../../components/shared/deal/Deals';
 import hasOffer from '../../helpers/hasOffer';
 import type { OfferLayoutProps } from '../../interface';
+import { getMailTrialSubscription } from './eligibility';
 
 const Layout = (props: OfferLayoutProps) => {
-    const [subscription] = useSubscription();
-    const { PeriodEnd = 0 } = subscription || {};
+    const { subscriptions } = useMultiSubscriptionContext();
+    const { PeriodEnd = 0 } = getMailTrialSubscription(subscriptions) ?? {};
     const textDate = format(fromUnixTime(PeriodEnd), 'PPP', { locale: dateLocale });
     const planName = PLAN_NAMES[PLANS.MAIL];
 

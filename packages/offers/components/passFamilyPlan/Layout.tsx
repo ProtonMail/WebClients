@@ -2,20 +2,20 @@ import { type FC, useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import type { Props as PriceProps } from '@proton/components/components/price/Price';
 import Price from '@proton/components/components/price/Price';
+import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { COUPON_CODES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { hasPassLaunchOffer } from '@proton/payments/core/subscription/helpers';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 import hasOffer from '../../helpers/hasOffer';
 import type { OfferLayoutProps } from '../../interface';
 import OfferDisableButton from '../shared/OfferDisableButton';
 import OfferLoader from '../shared/OfferLoader';
+import { getPassFamilyCouponCode } from './getPassFamilyCouponCode';
 import img from './upsell_pass-family-plan.png';
 
 import './Layout.scss';
@@ -29,7 +29,7 @@ const getPriceJSX = (price: number, props: Omit<PriceProps, 'children'>, key: st
 const Layout: FC<OfferLayoutProps> = (props) => {
     const { offer, currency, onSelectDeal } = props;
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const { subscriptions } = useMultiSubscriptionContext();
     const { getPlansMap, plansMapLoading } = usePreferredPlansMap();
 
     const data = useMemo(() => {
@@ -37,8 +37,7 @@ const Layout: FC<OfferLayoutProps> = (props) => {
          * - Cohort 1 : `pass2023` with `passlaunch` offer => PASSEARLYSUPPORTER (299)
          * - Cohort 2 : `pass2023` => PASSFAMILYLAUNCH (399)
          * - Cohort 3 : `free` => PASSFAMILYLAUNCH (399) */
-        const isPassLaunch = hasPassLaunchOffer(subscription);
-        const coupon = !user.isFree && isPassLaunch ? COUPON_CODES.PASSEARLYSUPPORTER : COUPON_CODES.PASSFAMILYLAUNCH;
+        const coupon = getPassFamilyCouponCode(user, subscriptions);
         const userDeal = offer?.deals.find((deal) => deal.couponCode === coupon);
         const baseDeal = offer?.deals.find((deal) => deal.couponCode === COUPON_CODES.PASSFAMILYLAUNCH);
 
@@ -81,7 +80,7 @@ const Layout: FC<OfferLayoutProps> = (props) => {
                 };
             }
         }
-    }, [subscription, user, offer, plansMapLoading]);
+    }, [subscriptions, user, offer, plansMapLoading]);
 
     if (!(hasOffer(props) && offer && data)) {
         return <OfferLoader />;

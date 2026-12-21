@@ -1,6 +1,5 @@
-import { CYCLE } from '@proton/payments/core/constants';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
-import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -14,6 +13,7 @@ import { isEligibleCurrency } from '../../helpers/isEligibleCurrency';
 import { isSubscriptionCheckAllowed } from '../../helpers/isSubscriptionCheckAllowed';
 import OfferSubscription from '../../helpers/offerSubscription';
 import type { OfferConfig } from '../../interface';
+import { findSubscriptionWithPlan } from '../../topnavbar/TopNavbarPostSignupPromo/common/helpers/eligibilityChecks';
 import { getDaysSincePeriodStart, isInOfferWindow } from './offerWindow';
 
 const ELIGIBLE_CYCLES: CYCLE[] = [CYCLE.YEARLY, CYCLE.TWO_YEARS];
@@ -38,7 +38,6 @@ const isEligibleApp = (protonConfig: ProtonConfig, pathname: string): boolean =>
  */
 export function getIsEligible({
     user,
-    subscription,
     multiSubscriptionContext,
     protonConfig,
     offerConfig,
@@ -46,13 +45,14 @@ export function getIsEligible({
     pathname,
 }: {
     user: UserModel;
-    subscription?: Subscription;
     multiSubscriptionContext: MultiSubscriptionContext;
     protonConfig: ProtonConfig;
     offerConfig: OfferConfig;
     preferredCurrency: Currency;
     pathname: string;
 }) {
+    const subscription = findSubscriptionWithPlan([PLANS.BUNDLE], multiSubscriptionContext.subscriptions);
+
     if (user.isDelinquent || !user.canPay || !subscription || hasPassLifetime(user)) {
         return false;
     }

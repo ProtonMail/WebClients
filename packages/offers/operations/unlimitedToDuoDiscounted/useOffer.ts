@@ -1,12 +1,11 @@
 import { useMemo } from 'react';
 import { useLocation } from 'react-router';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
+import { PLANS } from '@proton/payments/core/constants';
 import { CommonFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -14,6 +13,7 @@ import OfferSubscription from '../../helpers/offerSubscription';
 import { withResolvedRefs } from '../../helpers/withResolvedRefs';
 import useOfferFlags from '../../hooks/useOfferFlags';
 import type { Operation } from '../../interface';
+import { findSubscriptionWithPlan } from '../../topnavbar/TopNavbarPostSignupPromo/common/helpers/eligibilityChecks';
 import { configuration } from './configuration';
 import { getIsEligible } from './eligibility';
 import { useTryDuo2026Discount } from './useTryDuo2026Discount';
@@ -21,9 +21,8 @@ import { useUnlimitedToDuoDiscountedTelemetry } from './useUnlimitedToDuoDiscoun
 
 export const useOffer = (): Operation => {
     const [user, loadingUser] = useUser();
-    const [subscription, loadingSubscription] = useSubscription();
-    const paidSubscription = isPaidSubscription(subscription) ? subscription : undefined;
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
+    const unlimitedSubscription = findSubscriptionWithPlan([PLANS.BUNDLE], multiSubscriptionContext.subscriptions);
     const protonConfig = useConfig();
     const { APP_NAME } = protonConfig;
     const { pathname } = useLocation();
@@ -40,7 +39,6 @@ export const useOffer = (): Operation => {
 
     const isEligible = getIsEligible({
         user,
-        subscription: paidSubscription,
         multiSubscriptionContext,
         protonConfig,
         offerConfig: configuration,
@@ -55,7 +53,7 @@ export const useOffer = (): Operation => {
     const isValid = isCandidate && !!discount;
 
     const config = useMemo(() => {
-        const offerSubscription = paidSubscription ? new OfferSubscription(paidSubscription) : undefined;
+        const offerSubscription = unlimitedSubscription ? new OfferSubscription(unlimitedSubscription) : undefined;
 
         return {
             // Fills in the app the user is actually in, so the tracking ref distinguishes Mail from
@@ -74,7 +72,7 @@ export const useOffer = (): Operation => {
         discount,
         APP_NAME,
         pathname,
-        paidSubscription,
+        unlimitedSubscription,
         sendReportClickTopNavbar,
         sendReportCloseOffer,
         sendReportClickUpsellButton,
@@ -85,7 +83,7 @@ export const useOffer = (): Operation => {
     return {
         isValid,
         config,
-        isLoading: flagsLoading || loadingUser || loadingSubscription || loadingCurrency || loadingDiscount,
+        isLoading: flagsLoading || loadingUser || loadingMultiSubscriptionContext || loadingCurrency || loadingDiscount,
         isEligible,
     };
 };

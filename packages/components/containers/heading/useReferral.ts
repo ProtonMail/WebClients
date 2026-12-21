@@ -1,32 +1,26 @@
 import { useEffect, useState } from 'react';
 import type { useLocation } from 'react-router-dom';
 
-import { fromUnixTime } from 'date-fns';
-
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { APPS, SECOND } from '@proton/shared/lib/constants';
-import { addDays } from '@proton/shared/lib/date-fns-utc';
 
 import useSpotlightShow from '../../components/spotlight/useSpotlightShow';
 import useSpotlightOnFeature from '../../hooks/useSpotlightOnFeature';
+import { hasSubscriptionStartedDaysAgo } from '../referral/helpers/hasSubscriptionStartedDaysAgo';
 
 export const useReferral = (location: ReturnType<typeof useLocation>) => {
     const { APP_NAME } = useConfig();
     const [userSettings] = useUserSettings();
-    const [subscription] = useSubscription();
+    const [subscriptions = []] = useAllSubscriptions();
     const [redDotReferral, setRedDotReferral] = useState(false);
 
     const { feature: referralProgramFeature } = useFeature(FeatureCode.ReferralProgram);
 
-    const subscriptionStartedThirtyDaysAgo =
-        isPaidSubscription(subscription) &&
-        !!subscription.PeriodStart &&
-        new Date() > addDays(fromUnixTime(subscription.PeriodStart), 30);
+    const subscriptionStartedThirtyDaysAgo = hasSubscriptionStartedDaysAgo(subscriptions, 30);
     const {
         show: showSpotlight,
         onDisplayed: onDisplayedSpotlight,
