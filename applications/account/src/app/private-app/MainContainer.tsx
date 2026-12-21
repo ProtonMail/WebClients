@@ -68,6 +68,7 @@ import SSODomainUnverifiedBanner from '@proton/organization/sso/SSODomainUnverif
 import SubscriptionModalProvider from '@proton/payments-ui/containers/payments/subscription/SubscriptionModalProvider';
 import AccountSidebar from '@proton/settings/AccountSidebar';
 import { SettingsRoutes, SettingsSearchArea } from '@proton/settings/SettingsRoutes';
+import { getIsNonPrivateVisionaryAdmin } from '@proton/settings/containers/keys/PostQuantumKeysOptInSection/usePostQuantumOptInAvailability';
 import UnprivatizationRequestTopBanner from '@proton/settings/containers/members/Unprivatization/UnprivatizationRequestTopBanner';
 import PendingInvitationTopBanner from '@proton/settings/containers/pendingInvitations/PendingInvitationTopBanner';
 import type {
@@ -120,7 +121,9 @@ const MainContainerContent = () => {
     const isProtonMeetIntegrationEnabled = useFlag('NewScheduleOption');
     const isAlwaysOnVpnEnabled = useFlag('B2BAlwaysOnEnabled');
     const isCryptoPostQuantumOptInEnabled =
-        (useFlag('CryptoPostQuantumOptIn') && user.isPrivate) || !!userSettings.Flags.SupportPgpV6Keys;
+        (useFlag('CryptoPostQuantumOptIn') &&
+            (user.isPrivate || getIsNonPrivateVisionaryAdmin(user, allSubscriptions))) ||
+        !!userSettings.Flags.SupportPgpV6Keys;
     const isSsoForPbsEnabled = useFlag('SsoForPbs');
     const isMemberResetEnabled = useFlag('MemberResetLink');
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');

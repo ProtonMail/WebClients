@@ -183,6 +183,15 @@ const SessionsSection = () => {
                                             {c('Badge for user sessions table').t`Current session`}
                                         </Badge>
                                     );
+                                    const postQuantumBadge = session.PgpV6Capable === false && (
+                                        <Badge
+                                            type="success"
+                                            className="m-0 text-nowrap"
+                                            url={getKnowledgeBaseUrl('/mail-post-quantum-protection')}
+                                        >
+                                            {c('Badge for user sessions table').t`Update app to enable PQC support`}
+                                        </Badge>
+                                    );
                                     const startedAt = <Time format="PPp">{session.CreateTime}</Time>;
 
                                     return (
@@ -204,6 +213,7 @@ const SessionsSection = () => {
                                                             <div className="flex flex-column items-start gap-1 text-sm color-weak">
                                                                 {startedAt}
                                                                 {currentBadge}
+                                                                {postQuantumBadge}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -212,8 +222,9 @@ const SessionsSection = () => {
                                             <TableCell className="hide-when-stacked text-sm color-weak">
                                                 {startedAt}
                                             </TableCell>
-                                            <TableCell className="hide-when-stacked text-center">
+                                            <TableCell className="hide-when-stacked">
                                                 {currentBadge}
+                                                {postQuantumBadge}
                                             </TableCell>
                                             <TableCell className="shrink-0 text-nowrap">
                                                 <div
