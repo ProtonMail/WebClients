@@ -37,6 +37,11 @@
 			block-size: 256px;
 		}
 
+		// The translation side shows the image already
+		.translate-image__source.translate-image__source--repeated {
+			display: none;
+		}
+
 		.translate-image__output {
 			flex: none;
 			min-block-size: 128px;
