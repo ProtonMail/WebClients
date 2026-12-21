@@ -17,7 +17,7 @@ export type GooglePayModalHandles = {
     onFailure: (error: any) => void;
     onCancel: () => void;
     on3DSChallenge: () => void;
-    onInitialize: () => void;
+    onInitialize?: () => void;
 };
 
 export interface Props {

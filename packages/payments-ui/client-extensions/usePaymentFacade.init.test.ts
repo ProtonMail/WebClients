@@ -1,5 +1,8 @@
+import type { ReactElement } from 'react';
+
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import type * as Notifications from '@proton/app-context/useNotifications';
 import { componentWrapper } from '@proton/components/testing/hocs/helpers';
 import { withApi } from '@proton/components/testing/with-api';
 import { withAuthentication } from '@proton/components/testing/with-authentication';
@@ -17,14 +20,18 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { usePaymentFacade } from './usePaymentFacade';
 import type * as Validators from './validators/validators';
 
-type Reporters = {
-    onPaymentFailure: () => void;
-    onVerificationCancelled: () => void;
-    onVerificationSuccess: () => void;
-    onPendingModalClosed?: () => void;
+type ModalHandles = {
+    onClick: () => void;
+    onAuthorize: () => void;
+    onFailure: (error?: any) => void;
+    onCancel: () => void;
+    on3DSChallenge?: () => void;
+    onInitialize?: () => void;
 };
 
-const { processors, reporters } = vi.hoisted(() => {
+type PendingModal = ReactElement<{ type: PAYMENT_METHOD_TYPES; onClose: () => void }>;
+
+const { processors, modalHandles, modals, createNotification } = vi.hoisted(() => {
     const makeProcessor = (type: string) => ({
         meta: { type },
         reset: vi.fn(),
@@ -37,48 +44,60 @@ const { processors, reporters } = vi.hoisted(() => {
             'apple-pay': makeProcessor('apple-pay'),
             'google-pay': makeProcessor('google-pay'),
         },
-        reporters: {} as Record<string, Reporters>,
+        modalHandles: {} as Record<string, ModalHandles>,
+        modals: {
+            createModal: vi.fn((_modal?: ReactElement) => 'modal-id'),
+            removeModal: vi.fn(),
+            hideModal: vi.fn(),
+            getModal: vi.fn(),
+            modals: [],
+        },
+        createNotification: vi.fn(),
     };
 });
 
 vi.mock('@proton/unleash/useFlag');
 vi.mock('@proton/payments/telemetry/telemetry', () => ({ checkoutTelemetry: { reportPayment: vi.fn() } }));
+vi.mock('@proton/app-context/useNotifications', async (importOriginal) => {
+    const original = await importOriginal<typeof Notifications>();
+    return { useNotifications: () => ({ ...original.useNotifications(), createNotification }) };
+});
 vi.mock('@proton/payments-hooks/payment-processors/useChargebeePaypal', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    useChargebeePaypal: () => processors['chargebee-paypal'],
+    useChargebeePaypal: (_props: unknown, deps: { chargebeePaypalModalHandles: ModalHandles }) => {
+        modalHandles[PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL] = deps.chargebeePaypalModalHandles;
+        return processors['chargebee-paypal'];
+    },
 }));
 vi.mock('@proton/payments-hooks/react-extensions/useChargebeeIdeal', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    useChargebeeIdeal: () => processors.ideal,
+    useChargebeeIdeal: (_props: unknown, deps: { chargebeeIdealModalHandles: ModalHandles }) => {
+        modalHandles[PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL] = deps.chargebeeIdealModalHandles;
+        return processors.ideal;
+    },
 }));
 vi.mock('@proton/payments-hooks/payment-processors/useApplePay', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    useApplePay: () => processors['apple-pay'],
+    useApplePay: (_props: unknown, deps: { applePayModalHandles: ModalHandles }) => {
+        modalHandles[PAYMENT_METHOD_TYPES.APPLE_PAY] = deps.applePayModalHandles;
+        return processors['apple-pay'];
+    },
 }));
 vi.mock('@proton/payments-hooks/payment-processors/useGooglePay', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    useGooglePay: () => processors['google-pay'],
+    useGooglePay: (_props: unknown, deps: { googlePayModalHandles: ModalHandles }) => {
+        modalHandles[PAYMENT_METHOD_TYPES.GOOGLE_PAY] = deps.googlePayModalHandles;
+        return processors['google-pay'];
+    },
 }));
 vi.mock('./validators/validators', async (importOriginal) => {
     const original = await importOriginal<typeof Validators>();
     return {
         ...original,
-        useChargebeePaypalHandles: (callbacks: Reporters) => {
-            reporters[PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL] = callbacks;
-            return original.useChargebeePaypalHandles(callbacks);
-        },
-        useChargebeeIdealHandles: (callbacks: Reporters) => {
-            reporters[PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL] = callbacks;
-            return original.useChargebeeIdealHandles(callbacks);
-        },
-        useApplePayDependencies: (...args: Parameters<typeof original.useApplePayDependencies>) => {
-            reporters[PAYMENT_METHOD_TYPES.APPLE_PAY] = args[1];
-            return { ...original.useApplePayDependencies(...args), canUseApplePay: true };
-        },
-        useGooglePayDependencies: (...args: Parameters<typeof original.useGooglePayDependencies>) => {
-            reporters[PAYMENT_METHOD_TYPES.GOOGLE_PAY] = args[1];
-            return original.useGooglePayDependencies(...args);
-        },
+        useApplePayDependencies: (...args: Parameters<typeof original.useApplePayDependencies>) => ({
+            ...original.useApplePayDependencies(...args),
+            canUseApplePay: true,
+        }),
     };
 });
 
@@ -117,7 +136,7 @@ const renderFacade = async (saved: SavedPaymentMethod[] = []) => {
                 withReduxStore(),
                 withNotifications(),
                 withApi(),
-                withDeprecatedModals(),
+                withDeprecatedModals(modals),
                 withAuthentication()
             ),
         }
@@ -153,9 +172,13 @@ const initializedMethods = [
     [PAYMENT_METHOD_TYPES.GOOGLE_PAY, 'google-pay'],
 ] as const;
 
+const declined = { error: { code: 'card_declined' } };
+
+const lastModal = () => modals.createModal.mock.lastCall![0] as PendingModal;
+
 beforeEach(() => {
     vi.clearAllMocks();
-    Object.keys(reporters).forEach((method) => delete reporters[method]);
+    Object.keys(modalHandles).forEach((method) => delete modalHandles[method]);
 });
 
 it('offers every method whose initialization is under test', async () => {
@@ -215,11 +238,13 @@ describe.each(initializedMethods)('new %s', (method, processorKey) => {
 
     it('reports telemetry with its own method type', async () => {
         await renderFacade();
-        const { onPaymentFailure, onVerificationCancelled, onVerificationSuccess } = reporters[method];
+        const { onFailure, onCancel, onAuthorize } = modalHandles[method];
 
-        onPaymentFailure();
-        onVerificationCancelled();
-        onVerificationSuccess();
+        act(() => {
+            onFailure();
+            onCancel();
+            onAuthorize();
+        });
 
         expect(
             vi
@@ -231,6 +256,42 @@ describe.each(initializedMethods)('new %s', (method, processorKey) => {
             ['verification_success', method],
         ]);
     });
+
+    it('opens a pending modal of its own type on click', async () => {
+        await renderFacade();
+
+        act(() => modalHandles[method].onClick());
+
+        expect(modals.createModal).toHaveBeenCalledTimes(1);
+        expect(lastModal().props.type).toBe(method);
+    });
+});
+
+it.each([
+    [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, false],
+    [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL, false],
+    [PAYMENT_METHOD_TYPES.APPLE_PAY, true],
+    [PAYMENT_METHOD_TYPES.GOOGLE_PAY, true],
+] as const)('%s shows a failure before any click: %s', async (method, showsError) => {
+    await renderFacade();
+
+    act(() => modalHandles[method].onFailure(declined));
+
+    expect(createNotification).toHaveBeenCalledTimes(showsError ? 1 : 0);
+});
+
+it('hides the Google Pay pending modal on a 3DS challenge and keeps the attempt armed', async () => {
+    await renderFacade();
+    const googlePay = modalHandles[PAYMENT_METHOD_TYPES.GOOGLE_PAY];
+
+    act(() => googlePay.onClick());
+    act(() => googlePay.on3DSChallenge!());
+
+    expect(modals.removeModal).toHaveBeenCalledWith('modal-id');
+
+    act(() => googlePay.onFailure(declined));
+
+    expect(createNotification).toHaveBeenCalledTimes(1);
 });
 
 const methodsOfferedInUsd = initializedMethods.filter(([method]) => method !== PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL);
@@ -301,7 +362,8 @@ it('re-initializes Apple Pay when its pending modal closes', async () => {
     const { select } = await renderFacade();
     select(PAYMENT_METHOD_TYPES.APPLE_PAY);
 
-    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onPendingModalClosed!());
+    act(() => modalHandles[PAYMENT_METHOD_TYPES.APPLE_PAY].onClick());
+    act(() => lastModal().props.onClose());
 
     expect(initializeCalls()).toEqual({ 'apple-pay': 2 });
 });
@@ -310,7 +372,8 @@ it('does not re-initialize PayPal when the Apple Pay pending modal closes', asyn
     const { select } = await renderFacade();
     select(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
 
-    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onPendingModalClosed!());
+    act(() => modalHandles[PAYMENT_METHOD_TYPES.APPLE_PAY].onClick());
+    act(() => lastModal().props.onClose());
 
     expect(initializeCalls()).toEqual({ 'chargebee-paypal': 1 });
 });
