@@ -1,4 +1,4 @@
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { getApiError, getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 
 import { isRecord } from './guards';
@@ -22,6 +22,10 @@ export const isUsageLimitError = (error: unknown): boolean => {
     }
     return code === API_CUSTOM_ERROR_CODES.BANNED;
 };
+
+/** Errors from a worker or a stream don't always say the connection failed, so the browser's own state counts too. */
+export const isConnectionError = (error: unknown): boolean =>
+    getIsConnectionIssue(error) || (typeof navigator !== 'undefined' && navigator.onLine === false);
 
 /** The model answers nothing for a text it can't translate, as its prompt tells it to. */
 export class UntranslatedError extends Error {

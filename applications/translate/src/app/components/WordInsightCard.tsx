@@ -5,12 +5,15 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 
-import { isUsageLimitError } from '../lib/errors';
+import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language } from '../lib/languages';
 import type { WordInsight } from '../lib/wordInsight';
 import { lookUpWord } from '../lib/wordInsight';
 
-type LookupState = { status: 'loading' } | { status: 'done'; insight: WordInsight } | { status: 'error' };
+type LookupState =
+    | { status: 'loading' }
+    | { status: 'done'; insight: WordInsight }
+    | { status: 'error'; isOffline?: boolean };
 
 const InsightContent = ({ word, insight }: { word: string; insight: WordInsight }) => {
     const tags = [insight.partOfSpeech, ...insight.grammar].filter((tag): tag is string => Boolean(tag));
@@ -110,7 +113,8 @@ export const WordInsightCard = ({ word, text, offset, language, explainIn, trans
                     onLimit();
                     return;
                 }
-                setLookup({ status: 'error' });
+
+                setLookup({ status: 'error', isOffline: isConnectionError(error) });
             });
         return () => controller.abort();
         // oxlint-disable-next-line react-hooks/exhaustive-deps -- see above
@@ -127,7 +131,9 @@ export const WordInsightCard = ({ word, text, offset, language, explainIn, trans
     if (lookup.status === 'error') {
         return (
             <p className="m-0 pr-8 lumo-body-medium lumo-color-signal-danger">
-                {c('Error').t`This word couldn't be looked up. Try again.`}
+                {lookup.isOffline
+                    ? c('Error').t`This word couldn't be looked up. Check your connection and try again.`
+                    : c('Error').t`This word couldn't be looked up. Try again.`}
             </p>
         );
     }

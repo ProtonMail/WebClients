@@ -273,7 +273,13 @@ const getBoxes = (map: TextMap, imageWidth: number, imageHeight: number): Quad[]
     return quads;
 };
 
-export const findText = async (image: OffscreenCanvas): Promise<Quad[]> => {
+export interface FoundText {
+    across: Quad[];
+    /** Lines that run up or down, as in an image lying on its side */
+    upright: Quad[];
+}
+
+export const findText = async (image: OffscreenCanvas): Promise<FoundText> => {
     const fit = Math.min(1, MAX_SIDE / Math.max(image.width, image.height));
     let quads = getBoxes(await getTextMap(image, fit), image.width, image.height);
 
@@ -284,6 +290,9 @@ export const findText = async (image: OffscreenCanvas): Promise<Quad[]> => {
             quads = getBoxes(await getTextMap(image, scale), image.width, image.height);
         }
     }
-    // Upright boxes hold text that runs up or down the page, which is left as it is.
-    return quads.filter((quad) => getHeight(quad) < 1.6 * getWidth(quad) && getHeight(quad) >= 5);
+
+    return {
+        across: quads.filter((quad) => getHeight(quad) < 1.6 * getWidth(quad) && getHeight(quad) >= 5),
+        upright: quads.filter((quad) => getHeight(quad) >= 1.6 * getWidth(quad) && getWidth(quad) >= 5),
+    };
 };

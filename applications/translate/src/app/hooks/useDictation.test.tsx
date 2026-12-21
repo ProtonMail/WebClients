@@ -95,6 +95,70 @@ describe('useDictation', () => {
         expect(state.dictationError).toBe(true);
     });
 
+    const refuseMicrophone = (name: string) =>
+        Object.defineProperty(navigator, 'mediaDevices', {
+            configurable: true,
+            value: {
+                getUserMedia: async () => {
+                    throw new DOMException('Refused', name);
+                },
+            },
+        });
+
+    it('says the microphone is blocked when access to it is refused', async () => {
+        refuseMicrophone('NotAllowedError');
+        await act(async () => state.toggleDictation());
+        expect(FakeSocket.sockets).toHaveLength(0);
+        expect(state.isDictating).toBe(false);
+        expect(state.dictationError).toBe(true);
+        expect(state.microphoneProblem).toBe('blocked');
+    });
+
+    it('says there is no microphone when none is found', async () => {
+        refuseMicrophone('NotFoundError');
+        await act(async () => state.toggleDictation());
+        expect(state.microphoneProblem).toBe('missing');
+    });
+
+    it('says the microphone is busy when another app has it', async () => {
+        refuseMicrophone('NotReadableError');
+        await act(async () => state.toggleDictation());
+        expect(state.microphoneProblem).toBe('busy');
+    });
+
+    it('forgets the microphone problem when dictation starts again', async () => {
+        refuseMicrophone('NotAllowedError');
+        await act(async () => state.toggleDictation());
+        Object.defineProperty(navigator, 'mediaDevices', {
+            configurable: true,
+            value: { getUserMedia: async () => ({ getTracks: () => [{ stop: stopTrack }] }) },
+        });
+        await act(async () => state.toggleDictation());
+        expect(state.dictationError).toBe(false);
+        expect(state.microphoneProblem).toBeUndefined();
+    });
+
+    it('stops listening when the page goes to the background', async () => {
+        await act(async () => state.toggleDictation());
+        expect(state.isDictating).toBe(true);
+        const socket = FakeSocket.sockets[0];
+
+        const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+        await act(async () => document.dispatchEvent(new Event('visibilitychange')));
+        visibility.mockRestore();
+
+        expect(state.isDictating).toBe(false);
+        expect(state.dictationError).toBe(false);
+        expect(stopTrack).toHaveBeenCalled();
+        expect(socket.close).toHaveBeenCalled();
+    });
+
+    it('keeps listening while the page is shown', async () => {
+        await act(async () => state.toggleDictation());
+        await act(async () => document.dispatchEvent(new Event('visibilitychange')));
+        expect(state.isDictating).toBe(true);
+    });
+
     it('sends nothing without encryption', async () => {
         vi.mocked(whenCryptoReady).mockResolvedValue(undefined);
         vi.mocked(RequestEncryptionParams.create).mockResolvedValue(undefined as never);

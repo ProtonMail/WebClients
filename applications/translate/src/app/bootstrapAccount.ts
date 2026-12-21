@@ -2,7 +2,13 @@ import * as bootstrap from '@proton/account/bootstrap';
 import type { ApiWithListener } from '@proton/shared/lib/api/createApi';
 import { getIs401Error } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
+import { handleInvalidSession } from '@proton/shared/lib/authentication/logout';
+import {
+    getLocalIDFromPathname,
+    getParsedPathWithoutLocalIDBasename,
+} from '@proton/shared/lib/authentication/pathnameHelper';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
+import noop from '@proton/utils/noop';
 
 import { initStorage } from './lib/storage';
 
@@ -27,10 +33,28 @@ export const bootstrapAccount = async ({
 
     let sessionResult: Awaited<ReturnType<typeof bootstrap.loadSession>>;
     try {
-        sessionResult = await bootstrap.loadSession({ authentication, api, pathname, searchParams });
+        sessionResult = await bootstrap.loadSession({
+            authentication,
+            api,
+            pathname,
+            searchParams,
+            // Without `/u/N`, which would ask for the account again
+            unauthenticatedReturnUrl: `/${getParsedPathWithoutLocalIDBasename(window.location.href)}`,
+        });
     } catch (error) {
-        // No session, or one that expired: run signed out.
         if (error instanceof bootstrap.InvalidSessionError || getIs401Error(error)) {
+            // Like `bootstrap.wrap`: account signs the expired account in again
+            if (getLocalIDFromPathname(pathname) !== undefined) {
+                handleInvalidSession({
+                    appName: config.APP_NAME,
+                    authentication,
+                    extra: error instanceof bootstrap.InvalidSessionError ? error.extra : undefined,
+                });
+
+                // Never settles: the page is leaving for account
+                return new Promise<never>(noop);
+            }
+
             return undefined;
         }
         throw error;

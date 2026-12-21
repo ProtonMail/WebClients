@@ -7,6 +7,7 @@ import {
     isFinished,
     isKeptForChanges,
     isStarted,
+    isUnsavedTranslation,
     updateDocument,
 } from './documentQueue';
 import { DEFAULT_STYLE } from './translationStyle';
@@ -104,6 +105,13 @@ describe('documentQueue', () => {
         expect(hasUnsavedWork([queued(1, done, true), queued(2, { state: 'failed', message: '' })])).toBe(false);
         expect(hasUnsavedWork([queued(1, done)])).toBe(true);
         expect(hasUnsavedWork([queued(1, { state: 'waiting' })])).toBe(true);
+    });
+
+    it('knows when removing a document would lose its translation', () => {
+        expect(isUnsavedTranslation(queued(1, done))).toBe(true);
+        expect(isUnsavedTranslation(queued(1, done, true))).toBe(false);
+        expect(isUnsavedTranslation(queued(1, { state: 'waiting' }))).toBe(false);
+        expect(isUnsavedTranslation(queued(1, { state: 'failed', message: '' }))).toBe(false);
     });
 
     it('changes one document only', () => {

@@ -2,6 +2,7 @@ import { Suspense, lazy, startTransition, useCallback, useEffect, useState } fro
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import PublicTopBanners from '@proton/components/containers/topBanners/PublicTopBanners';
 import useAppTitle from '@proton/components/hooks/useAppTitle';
 
 import type { DroppedFile } from './components/FileDrop';
@@ -150,6 +151,7 @@ export const TranslateApp = () => {
 
     return (
         <div className="translate-app flex flex-column flex-nowrap h-full lumo-bg-page">
+            <PublicTopBanners />
             <Header
                 mode={mode}
                 documentsActivity={isDocumentsShown ? undefined : documentsActivity}

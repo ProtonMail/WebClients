@@ -20,7 +20,7 @@ import { renderWordPages } from '../layout/word/pages';
 import { browserXml, readWord, translateWord } from '../layout/word/translateWord';
 import type { DocumentProgress } from '../lib/documentQueue';
 import { download, getTranslatedFileName } from '../lib/download';
-import { isUsageLimitError } from '../lib/errors';
+import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { OfficeKind } from '../lib/fileKinds';
 import { REST, chooseFollowedPage } from '../lib/following';
 import type { Language, LanguageCode, SourceLanguage } from '../lib/languages';
@@ -36,6 +36,7 @@ import { FileName } from './FileName';
 import { OptionGroup } from './OptionGroup';
 import { PartEditor, PartPopover, usePartEditor } from './PartEditor';
 import { PageTurner } from './PdfBook';
+import { RemoveDocumentButton } from './RemoveDocumentButton';
 import type { UpsellReason } from './UpsellPrompt';
 import type { WordLayout } from './WordPages';
 import { WordPages } from './WordPages';
@@ -73,6 +74,7 @@ interface Props {
     onChooseFile: () => void;
     onDetected: (language: LanguageCode | undefined) => void;
     onClose: () => void;
+    canRemove: boolean;
     onUpsell: (reason: UpsellReason) => void;
     /** Whether it is the document on screen. Another one is translated all the same, and shows nothing. */
     isShown: boolean;
@@ -91,6 +93,7 @@ export const WordTranslation = ({
     onChooseFile,
     onDetected,
     onClose,
+    canRemove,
     onUpsell,
     isShown,
     onStatus,
@@ -259,7 +262,16 @@ export const WordTranslation = ({
                 slides: c('Error')
                     .t`This file is protected with a password, or is an old PowerPoint file. Save it as .pptx without a password and try again.`,
             };
-            fail(isLocked ? lockedMessages[kind] : c('Error').t`The document couldn't be translated. Try again.`);
+
+            if (isLocked) {
+                fail(lockedMessages[kind]);
+            } else {
+                fail(
+                    isConnectionError(error)
+                        ? c('Error').t`The document couldn't be translated. Check your connection and try again.`
+                        : c('Error').t`The document couldn't be translated. Try again.`
+                );
+            }
         });
         return () => {
             controller.abort();
@@ -584,6 +596,7 @@ export const WordTranslation = ({
                                 {c('Action').t`Cancel`}
                             </Button>
                         )}
+                        {result && canRemove && !isEditing && <RemoveDocumentButton size="small" onClick={onClose} />}
                     </>
                 }
             />

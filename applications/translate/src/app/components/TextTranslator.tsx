@@ -12,6 +12,7 @@ import { LUMO_APP_NAME } from '@proton/shared/lib/constants';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 
 import { useCare } from '../hooks/useCare';
+import type { MicrophoneProblem } from '../hooks/useDictation';
 import { useDictation } from '../hooks/useDictation';
 import type { LanguageSelection } from '../hooks/useLanguageSelection';
 import { useTranslation } from '../hooks/useTranslation';
@@ -64,6 +65,22 @@ const getTextSizeClass = (length: number) => {
     return 'translate-text__body--smallest';
 };
 
+const getDictationProblemMessage = (problem: MicrophoneProblem | undefined) => {
+    if (problem === 'blocked') {
+        return c('Error').t`Microphone blocked. Allow it in your browser settings.`;
+    }
+
+    if (problem === 'missing') {
+        return c('Error').t`No microphone detected. Connect a microphone or check your system settings.`;
+    }
+
+    if (problem === 'busy') {
+        return c('Error').t`Your microphone is busy. Close other apps or tabs using it, then try again.`;
+    }
+
+    return c('Error').t`Dictation couldn't start. Try again.`;
+};
+
 export const TextTranslator = ({
     languages,
     style,
@@ -91,10 +108,11 @@ export const TextTranslator = ({
         setText(trimmed === '' ? base : `${base}${needsSpace ? ' ' : ''}${trimmed}`);
     }, []);
 
-    const { isDictating, isConnected, dictationError, toggleDictation, getAudioLevel } = useDictation({
-        onTranscriptUpdate: handleTranscriptUpdate,
-        language: getDictationLanguage(source),
-    });
+    const { isDictating, isConnected, dictationError, microphoneProblem, toggleDictation, getAudioLevel } =
+        useDictation({
+            onTranscriptUpdate: handleTranscriptUpdate,
+            language: getDictationLanguage(source),
+        });
 
     const handleMicrophoneClick = () => {
         if (!limits.canUseVoice) {
@@ -312,6 +330,12 @@ export const TextTranslator = ({
                     </Button>
                 </Tooltip>
             </DictationControl>
+            {/* While dictating, the control shows the error itself */}
+            {dictationError && !isDictating && (
+                <span className="lumo-color-signal-danger" role="alert">
+                    {getDictationProblemMessage(microphoneProblem)}
+                </span>
+            )}
             {hidden.removed > 0 && !isOverLimit && (
                 <span className="lumo-color-glyph-mid">
                     {c('Info').ngettext(

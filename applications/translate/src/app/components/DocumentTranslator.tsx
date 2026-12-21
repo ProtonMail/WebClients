@@ -6,8 +6,11 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import Prompt from '@proton/components/components/prompt/Prompt';
+import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
+import { useTranslateDrive } from '../drive/TranslateDriveProvider';
 import { useCare } from '../hooks/useCare';
 import { useHasRoomForList } from '../hooks/useIsWide';
 import type { LanguageSelection } from '../hooks/useLanguageSelection';
@@ -23,6 +26,7 @@ import {
     isFinished,
     isKeptForChanges,
     isStarted,
+    isUnsavedTranslation,
     updateDocument,
 } from '../lib/documentQueue';
 import { download } from '../lib/download';
@@ -107,6 +111,8 @@ export const DocumentTranslator = ({
     const lastIdRef = useRef(0);
     const [documents, setDocuments] = useState<QueuedDocument[]>([]);
     const [selectedId, setSelectedId] = useState<number>();
+    const [discardedId, setDiscardedId] = useState<number>();
+    const drive = useTranslateDrive();
     const isModeShownRef = useRef(isModeShown);
     isModeShownRef.current = isModeShown;
     const [news, setNews] = useState<ReadonlySet<number>>(new Set());
@@ -231,13 +237,33 @@ export const DocumentTranslator = ({
         );
     }, []);
 
-    const handleRemove = (id: number) => {
+    const removeDocument = (id: number) => {
         const index = documents.findIndex((document) => document.id === id);
         const rest = documents.filter((document) => document.id !== id);
         setDocuments(rest);
         if (id === selectedId) {
             setSelectedId((rest[index] ?? rest[index - 1])?.id);
         }
+    };
+
+    const handleRemove = (id: number) => {
+        const document = documents.find((queued) => queued.id === id);
+
+        if (document && isUnsavedTranslation(document)) {
+            setDiscardedId(id);
+        } else {
+            removeDocument(id);
+        }
+    };
+
+    const closeDiscard = () => setDiscardedId(undefined);
+
+    const handleDiscard = () => {
+        if (discardedId !== undefined) {
+            removeDocument(discardedId);
+        }
+
+        closeDiscard();
     };
     const handleRestart = (id: number) => {
         const restartedId = ++lastIdRef.current;
@@ -366,6 +392,7 @@ export const DocumentTranslator = ({
             onEdited: () => handleEdited(id),
             onChooseFile: handleChoose,
             onClose: () => handleRemove(id),
+            canRemove: documents.length === 1,
             onUpsell,
         };
         const fallback = isShown ? (
@@ -623,6 +650,21 @@ export const DocumentTranslator = ({
                     </>
                 )}
             </div>
+            <Prompt
+                open={discardedId !== undefined}
+                onClose={closeDiscard}
+                title={c('Title').t`Discard this translation?`}
+                buttons={[
+                    <Button color="danger" onClick={handleDiscard}>
+                        {c('Action').t`Discard`}
+                    </Button>,
+                    <Button onClick={closeDiscard}>{c('Action').t`Cancel`}</Button>,
+                ]}
+            >
+                {drive
+                    ? c('Info').t`It wasn't downloaded or saved to ${DRIVE_SHORT_APP_NAME}, and will be lost.`
+                    : c('Info').t`It wasn't downloaded, and will be lost.`}
+            </Prompt>
         </TranslateWorkspace>
     );
 };
