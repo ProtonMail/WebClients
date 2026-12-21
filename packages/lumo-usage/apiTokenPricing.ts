@@ -23,6 +23,13 @@ export const API_TOKEN_CREDITS_PER_MILLION = {
     },
 } satisfies Record<ApiTokenPricingModelId, ApiTokenCreditsPerMillion>;
 
+/**
+ * The Translate API is billed in tokens, like the rest of the Lumo API, but its price is shown per character, as
+ * translation APIs usually are. Characters are estimated low (see `ESTIMATED_CHARACTERS_PER_TOKEN`), so the price
+ * per character shown is never below what's actually charged. Input only: no separate output or cached input price.
+ */
+export const TRANSLATE_API_CREDITS_PER_MILLION_CHARACTERS = 5;
+
 export const API_TOKEN_PRICING_MODEL_IDS = Object.keys(API_TOKEN_CREDITS_PER_MILLION) as ApiTokenPricingModelId[];
 
 export const getApiModelPricing = (modelId: string): ApiTokenCreditsPerMillion | undefined =>

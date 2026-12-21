@@ -9,6 +9,7 @@ import { useMember } from '@proton/account/member/hook';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
+import { canSeeBalance } from '@proton/lumo-usage/apiKeysHelpers';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
@@ -27,7 +28,6 @@ import {
 } from '../../services/apiUsageDebugStore';
 import ApiKeysPanel from '../api-keys/ApiKeysPanel';
 import { ApiUsagePanel } from '../api-keys/ApiUsagePanel';
-import { canSeeBalance } from '../api-keys/apiKeysHelpers';
 import { ApiUpgradeCard } from '../plan/components/ApiUpgradeCard';
 import { ApiDocsCodeBlock } from './ApiDocsCodeBlock';
 import { ApiDocsNotice, ApiDocsParamTable, ApiDocsSectionHeader, MethodBadge } from './ApiDocsElements';

@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { type ApiBalanceSettings, ApiBalanceSettingsModal, getImmediateTopUpWarning } from './ApiBalanceSettingsModal';
+import { type ApiBalanceSettings, getImmediateTopUpWarning } from '@proton/lumo-usage/balanceSettings';
+
+import { ApiBalanceSettingsModal } from './ApiBalanceSettingsModal';
 
 const settings: ApiBalanceSettings = {
     autoTopUp: { enabled: true, amount: 50, threshold: 20 },

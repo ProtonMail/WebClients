@@ -14,7 +14,9 @@ import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
 import { ApiTokenUsageLegend, LUMO_CHART_TOOLTIP_CLASS_NAME } from './ApiTokenUsageLegend';
 import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { GHOST_DATA } from './apiKeysHelpers';
+
+/** Placeholder sparkline shown when a key has no usage yet */
+const GHOST_DATA = [3, 5, 7, 4, 8, 6, 3, 5, 9, 4, 7, 6, 3, 8, 5, 4, 7, 3, 6, 9, 4, 5, 8, 3, 7, 6, 4, 8, 5, 7];
 
 export const UsageSparklineCompact = ({ usage }: { usage: TokenUsageState }) => {
     const { days, totalTokenCount, totalApiCalls, isLoading, error } = usage;

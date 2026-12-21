@@ -9393,15 +9393,30 @@ importers:
 
   packages/lumo-usage:
     dependencies:
+      '@proton/account':
+        specifier: workspace:^
+        version: link:../account
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
       '@proton/charts':
         specifier: workspace:^
         version: link:../charts
+      '@proton/payments':
+        specifier: workspace:^
+        version: link:../payments
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/utils':
+        specifier: workspace:^
+        version: link:../utils
+      '@protontech/crypto':
+        specifier: 'catalog:'
+        version: 2.2.0(@types/node@26.6.12)(@typescript/typescript6@6.0.2)
+      date-fns:
+        specifier: 'catalog:'
+        version: 4.4.0
       ttag:
         specifier: 'catalog:'
         version: 1.8.12

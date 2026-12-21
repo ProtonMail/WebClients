@@ -1,3 +1,5 @@
+import { isLumoNativeMobileApp } from '@proton/lumo-usage/nativeMobileApp';
+
 export const canShowWebComposer = (nativeComposerEnabled: boolean): boolean => {
     // Flag OFF: always show the web composer, even if the native composer is available
     if (!nativeComposerEnabled) {
@@ -180,9 +182,7 @@ const getNativeAppVersion = (): string | null => {
  * Checks if the app is running in a native mobile web view
  * by checking for ProtonLumo in the User-Agent
  */
-export const isNativeMobileApp = (): boolean => {
-    return navigator.userAgent.includes('ProtonLumo/');
-};
+export const isNativeMobileApp = (): boolean => isLumoNativeMobileApp();
 
 /**
  * Gets the full native app info including platform

@@ -31,6 +31,7 @@ import { IcPassGroup } from '@proton/icons/icons/IcPassGroup';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSquaresInSquare } from '@proton/icons/icons/IcSquaresInSquare';
 import { IcUser } from '@proton/icons/icons/IcUser';
+import { getIsLumoOrganizationAdmin } from '@proton/lumo-plans/lumoPlanState';
 import { PLANS } from '@proton/payments/core/constants';
 import { isCancelSubscriptionSectionAvailable } from '@proton/payments/core/subscription/cancellable-subscriptions';
 import {
@@ -664,6 +665,9 @@ export const getAccountAppRoutes = ({
     // Lumo and Translate each have a page for their API's usage. The Translate API is part of the Lumo API, so both
     // come with the Lumo API entitlement
     const showApiUsage = getIsLumoProductApp(app) && entitlements.hasLumoApi;
+    const isLumoOrganizationAdmin = getIsLumoOrganizationAdmin(user, organization);
+    // The balance is the subscription's: an organization's members who don't administer it have none of their own
+    const showApiBalance = showApiUsage && !(isMember && !isLumoOrganizationAdmin);
 
     const showStorageSection = !(
         hasConsumerPassPlan ||
@@ -848,6 +852,27 @@ export const getAccountAppRoutes = ({
                             c('account_search_index').t`API credits`,
                             c('account_search_index').t`Tokens`,
                         ],
+                    },
+                    {
+                        text: c('Title').t`Balance`,
+                        id: 'api-balance',
+                        available: showApiBalance,
+                        keywords: [
+                            c('account_search_index').t`API credits`,
+                            c('account_search_index').t`Top up`,
+                            c('account_search_index').t`Automatic top-up`,
+                        ],
+                    },
+                    {
+                        text: c('Title').t`API keys`,
+                        id: 'api-keys',
+                        keywords: [c('account_search_index').t`API keys`, c('account_search_index').t`Access tokens`],
+                    },
+                    {
+                        text: c('Title').t`Members`,
+                        id: 'api-members',
+                        available: isLumoOrganizationAdmin,
+                        keywords: [c('account_search_index').t`API access`, c('account_search_index').t`Members`],
                     },
                 ],
             },

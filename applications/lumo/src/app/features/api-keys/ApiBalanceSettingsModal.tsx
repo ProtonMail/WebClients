@@ -10,82 +10,11 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import Toggle from '@proton/components/components/toggle/Toggle';
-import { formatCredits } from '@proton/lumo-usage/apiTokenPricing';
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-
-import { getSpendingLimitSummary, parseApiAmount } from './apiKeysHelpers';
-
-const MIN_AUTO_TOP_UP_AMOUNT = 25;
-const MAX_AUTO_TOP_UP_AMOUNT = 100;
-const MIN_AUTO_TOP_UP_THRESHOLD = 1;
-const NOT_PRIMARY_ADMIN_CODE = 2011;
-const MISSING_SCOPE_CODE = 9100;
-const ACTIVE_OPERATION_CODE = 2502;
-
-const getAmountRangeMessage = () => {
-    const formattedMinAmount = formatCredits(MIN_AUTO_TOP_UP_AMOUNT);
-    const formattedMaxAmount = formatCredits(MAX_AUTO_TOP_UP_AMOUNT);
-    return c('collider_2025: Error')
-        .t`Top-up amount must be a whole amount between ${formattedMinAmount} and ${formattedMaxAmount}`;
-};
-
-const getThresholdRangeMessage = (amount: number) => {
-    const formattedMinThreshold = formatCredits(MIN_AUTO_TOP_UP_THRESHOLD);
-    const formattedMaxThreshold = formatCredits(amount - 1);
-    return c('collider_2025: Error')
-        .t`Threshold must be a whole amount between ${formattedMinThreshold} and ${formattedMaxThreshold}`;
-};
-
-const isSectionChanged = <Section extends { enabled: boolean }>(
-    opened: Section,
-    edited: Section,
-    valueKeys: (keyof Section)[]
-) => opened.enabled !== edited.enabled || (edited.enabled && valueKeys.some((key) => opened[key] !== edited[key]));
-
-interface ApiAutoTopUpSettings {
-    enabled: boolean;
-    amount: number;
-    threshold: number;
-}
-
-interface ApiSpendingLimitSettings {
-    enabled: boolean;
-    limit: number;
-}
-
-export interface ApiBalanceSettings {
-    autoTopUp: ApiAutoTopUpSettings;
-    spendingLimit: ApiSpendingLimitSettings;
-}
-
-export const getAutoTopUpSummary = ({ amount, threshold }: Pick<ApiAutoTopUpSettings, 'amount' | 'threshold'>) => {
-    const formattedAmount = formatCredits(amount);
-    const formattedThreshold = formatCredits(threshold);
-    return c('collider_2025: Info').t`Adding ${formattedAmount} when your balance reaches ${formattedThreshold}`;
-};
-
-/** Mirrors the backend: it tops up at or below the threshold unless the monthly spending limit would be exceeded. */
-export const getImmediateTopUpWarning = ({
-    balance,
-    amount,
-    threshold,
-    spent,
-    spendingLimit,
-}: {
-    balance: number;
-    amount: number;
-    threshold: number;
-    spent: number;
-    spendingLimit: number | undefined;
-}) => {
-    if (balance > threshold || (spendingLimit !== undefined && spent + amount > spendingLimit)) {
-        return;
-    }
-    const formattedBalance = formatCredits(balance);
-    const formattedAmount = formatCredits(amount);
-    return c('collider_2025: Warning')
-        .t`Your balance of ${formattedBalance} has reached the threshold, so saving will top up ${formattedAmount} right away.`;
-};
+import {
+    type ApiBalanceSettings,
+    getBalanceSettingsSaveErrorMessage,
+    useBalanceSettingsForm,
+} from '@proton/lumo-usage/balanceSettings';
 
 const SettingSection = ({
     id,
@@ -147,17 +76,6 @@ const AmountField = ({
     </div>
 );
 
-const getSaveErrorMessage = (error: unknown) => {
-    const { status, code } = getApiError(error);
-    if (code === NOT_PRIMARY_ADMIN_CODE || (status === 403 && code === MISSING_SCOPE_CODE)) {
-        return c('collider_2025: Error').t`Only the organization's primary admin can change these settings.`;
-    }
-    if (code === ACTIVE_OPERATION_CODE) {
-        return c('collider_2025: Error').t`A top-up is already in progress. Try again in a minute.`;
-    }
-    return c('collider_2025: Error').t`Automatic top-up could not be saved. Please try again.`;
-};
-
 interface Props extends ModalStateProps {
     settings: ApiBalanceSettings;
     balance?: number;
@@ -174,79 +92,23 @@ export const ApiBalanceSettingsModal = ({
     onSave,
     ...modalProps
 }: Props) => {
-    const [openedSettings] = useState(settings);
-    const [autoTopUpEnabled, setAutoTopUpEnabled] = useState(openedSettings.autoTopUp.enabled);
-    const [amount, setAmount] = useState(String(openedSettings.autoTopUp.amount));
-    const [threshold, setThreshold] = useState(String(openedSettings.autoTopUp.threshold));
-    const [limitEnabled, setLimitEnabled] = useState(openedSettings.spendingLimit.enabled);
-    const [limit, setLimit] = useState(String(openedSettings.spendingLimit.limit));
+    const form = useBalanceSettingsForm({ settings, balance, spent, canChargeAutoTopUp });
+    const { fields } = form;
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState<unknown>();
 
-    const parsedAmount = parseApiAmount(amount);
-    const parsedThreshold = parseApiAmount(threshold);
-    const parsedLimit = parseApiAmount(limit);
-    const isAmountValid =
-        parsedAmount !== null &&
-        Number.isInteger(parsedAmount) &&
-        parsedAmount >= MIN_AUTO_TOP_UP_AMOUNT &&
-        parsedAmount <= MAX_AUTO_TOP_UP_AMOUNT;
-    const savedAmount = isAmountValid ? parsedAmount : openedSettings.autoTopUp.amount;
-    const isThresholdValid =
-        parsedThreshold !== null &&
-        Number.isInteger(parsedThreshold) &&
-        parsedThreshold >= MIN_AUTO_TOP_UP_THRESHOLD &&
-        parsedThreshold < savedAmount;
-    const savedThreshold = isThresholdValid ? parsedThreshold : openedSettings.autoTopUp.threshold;
-    const isLimitValid = parsedLimit !== null && Number.isInteger(parsedLimit) && parsedLimit >= savedAmount;
-    const isAutoTopUpValid =
-        !autoTopUpEnabled || (isAmountValid && isThresholdValid && (!limitEnabled || isLimitValid));
-
-    const formattedSpent = formatCredits(spent);
-    const formattedLimit = isLimitValid ? formatCredits(parsedLimit) : '';
-    const formattedSavedAmount = formatCredits(savedAmount);
-    const edited = autoTopUpEnabled
-        ? {
-              autoTopUp: { enabled: true, amount: savedAmount, threshold: savedThreshold },
-              spendingLimit: {
-                  enabled: limitEnabled,
-                  limit: isLimitValid ? parsedLimit : openedSettings.spendingLimit.limit,
-              },
-          }
-        : { ...openedSettings, autoTopUp: { ...openedSettings.autoTopUp, enabled: false } };
-    const hasChanges =
-        isSectionChanged(openedSettings.autoTopUp, edited.autoTopUp, ['amount', 'threshold']) ||
-        isSectionChanged(openedSettings.spendingLimit, edited.spendingLimit, ['limit']);
-    const immediateTopUpWarning =
-        autoTopUpEnabled && isAutoTopUpValid && canChargeAutoTopUp && hasChanges && balance !== undefined
-            ? getImmediateTopUpWarning({
-                  balance,
-                  amount: savedAmount,
-                  threshold: savedThreshold,
-                  spent,
-                  spendingLimit: limitEnabled && parsedLimit !== null ? parsedLimit : undefined,
-              })
-            : undefined;
-    const spendingLimitSummary = isLimitValid
-        ? getSpendingLimitSummary(
-              spent,
-              { enabled: autoTopUpEnabled, amount: savedAmount },
-              { enabled: limitEnabled, limit: parsedLimit }
-          )
-        : undefined;
-
     const handleSave = async () => {
-        if (!isAutoTopUpValid) {
+        if (!form.isValid) {
             return;
         }
-        if (!hasChanges) {
+        if (!form.hasChanges) {
             modalProps.onClose?.();
             return;
         }
         setSaving(true);
         setSaveError(undefined);
         try {
-            await onSave(edited);
+            await onSave(form.edited);
             modalProps.onClose?.();
         } catch (error) {
             setSaveError(error);
@@ -261,8 +123,8 @@ export const ApiBalanceSettingsModal = ({
             <ModalTwoContent>
                 <SettingSection
                     id="api-auto-top-up-enabled"
-                    checked={autoTopUpEnabled}
-                    onChange={setAutoTopUpEnabled}
+                    checked={fields.autoTopUpEnabled}
+                    onChange={fields.setAutoTopUpEnabled}
                     title={c('collider_2025: Label').t`Automatic top-up`}
                     description={c('collider_2025: Info')
                         .t`Top up from your default payment method when your balance runs low.`}
@@ -270,29 +132,27 @@ export const ApiBalanceSettingsModal = ({
                     <AmountField
                         id="api-auto-top-up-threshold"
                         label={c('collider_2025: Label').t`When balance reaches`}
-                        value={threshold}
-                        onValue={setThreshold}
-                        invalid={isAmountValid && !isThresholdValid}
+                        value={fields.threshold}
+                        onValue={fields.setThreshold}
+                        invalid={form.thresholdError !== undefined}
                     />
-                    {isAmountValid && !isThresholdValid && (
-                        <p className="m-0 lumo-body-small lumo-color-signal-danger">
-                            {getThresholdRangeMessage(parsedAmount)}
-                        </p>
+                    {form.thresholdError && (
+                        <p className="m-0 lumo-body-small lumo-color-signal-danger">{form.thresholdError}</p>
                     )}
                     <AmountField
                         id="api-auto-top-up-amount"
                         label={c('collider_2025: Label').t`Top up by`}
-                        value={amount}
-                        onValue={setAmount}
-                        invalid={!isAmountValid}
+                        value={fields.amount}
+                        onValue={fields.setAmount}
+                        invalid={!form.isAmountValid}
                     />
-                    {isAmountValid && isThresholdValid && (
+                    {form.autoTopUpSummary && (
                         <p className="api-usage-settings-summary py-2.5 m-0 radius-8 lumo-body-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                            {getAutoTopUpSummary({ amount: parsedAmount, threshold: parsedThreshold })}
+                            {form.autoTopUpSummary}
                         </p>
                     )}
-                    {!isAmountValid && (
-                        <p className="m-0 lumo-body-small lumo-color-signal-danger">{getAmountRangeMessage()}</p>
+                    {form.amountError && (
+                        <p className="m-0 lumo-body-small lumo-color-signal-danger">{form.amountError}</p>
                     )}
                     {!canChargeAutoTopUp && (
                         <p className="m-0 lumo-body-small lumo-color-signal-warning">
@@ -303,8 +163,8 @@ export const ApiBalanceSettingsModal = ({
 
                     <SettingSection
                         id="api-spending-limit-enabled"
-                        checked={limitEnabled}
-                        onChange={setLimitEnabled}
+                        checked={fields.limitEnabled}
+                        onChange={fields.setLimitEnabled}
                         title={c('collider_2025: Label').t`Monthly spending limit`}
                         description={c('collider_2025: Info')
                             .t`Pause automatic top-ups until next month once they reach this amount.`}
@@ -312,32 +172,30 @@ export const ApiBalanceSettingsModal = ({
                         <AmountField
                             id="api-spending-limit-amount"
                             label={c('collider_2025: Label').t`Limit`}
-                            value={limit}
-                            onValue={setLimit}
-                            invalid={!isLimitValid}
+                            value={fields.limit}
+                            onValue={fields.setLimit}
+                            invalid={!form.isLimitValid}
                         />
-                        {isLimitValid ? (
+                        {form.limitSummary ? (
                             <p className="api-usage-settings-summary py-2.5 m-0 radius-8 lumo-body-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                {c('collider_2025: Info')
-                                    .t`${formattedSpent} of ${formattedLimit} bought automatically this month`}
+                                {form.limitSummary}
                             </p>
                         ) : (
-                            <p className="m-0 lumo-body-small lumo-color-signal-danger">
-                                {c('collider_2025: Error')
-                                    .t`Limit must be a whole amount of at least ${formattedSavedAmount}`}
-                            </p>
+                            <p className="m-0 lumo-body-small lumo-color-signal-danger">{form.limitError}</p>
                         )}
-                        {spendingLimitSummary?.isLimitReached && (
-                            <p className="m-0 lumo-body-small lumo-color-signal-warning">{spendingLimitSummary.text}</p>
+                        {form.spendingLimitSummary?.isLimitReached && (
+                            <p className="m-0 lumo-body-small lumo-color-signal-warning">
+                                {form.spendingLimitSummary.text}
+                            </p>
                         )}
                     </SettingSection>
                 </SettingSection>
-                {immediateTopUpWarning && (
-                    <p className="m-0 mt-4 lumo-body-small lumo-color-signal-warning">{immediateTopUpWarning}</p>
+                {form.immediateTopUpWarning && (
+                    <p className="m-0 mt-4 lumo-body-small lumo-color-signal-warning">{form.immediateTopUpWarning}</p>
                 )}
                 {saveError !== undefined && (
                     <p className="m-0 mt-4 lumo-body-small lumo-color-signal-danger">
-                        {getSaveErrorMessage(saveError)}
+                        {getBalanceSettingsSaveErrorMessage(saveError)}
                     </p>
                 )}
             </ModalTwoContent>
@@ -345,7 +203,7 @@ export const ApiBalanceSettingsModal = ({
                 <Button color="weak" onClick={modalProps.onClose}>
                     {c('collider_2025: Action').t`Cancel`}
                 </Button>
-                <Button color="norm" disabled={!isAutoTopUpValid} loading={saving} onClick={handleSave}>
+                <Button color="norm" disabled={!form.isValid} loading={saving} onClick={handleSave}>
                     {c('collider_2025: Action').t`Save settings`}
                 </Button>
             </ModalTwoFooter>

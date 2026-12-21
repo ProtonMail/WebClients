@@ -11,7 +11,7 @@ import type { CoreEventV6Response } from '@proton/shared/lib/api/events';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
-import type { ApiBalanceSettings } from './ApiBalanceSettingsModal';
+import type { ApiBalanceSettings } from './balanceSettings';
 
 const DEFAULT_AUTO_TOP_UP_AMOUNT = 50;
 const DEFAULT_AUTO_TOP_UP_THRESHOLD = 20;

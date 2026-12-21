@@ -10,7 +10,7 @@ import {
     getMembersLumoApiRequest,
     updateAllMembersLumoApiRequest,
     updateMemberLumoApiRequest,
-} from '../../remote/memberLumoApi';
+} from './memberLumoApi';
 
 type MembersLumoApiState = {
     enabledByMemberId: Record<string, boolean>;

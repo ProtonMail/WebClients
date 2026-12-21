@@ -1,19 +1,28 @@
 {
     "name": "@proton/lumo-usage",
-    "description": "Lumo usage: the usage API, its figures and the token usage chart, shared by Lumo's API settings and Translate's account settings",
+    "description": "Lumo API usage and access: the usage API and its figures, API keys, members' API access and the credit balance, shared by Lumo's API pages and the API usage pages of account settings",
     "license": "GPL-3.0",
     "author": "",
     "sideEffects": false,
     "type": "module",
     "exports": {
         "./ApiTokenUsageChart": "./ApiTokenUsageChart.tsx",
+        "./apiKeysHelpers": "./apiKeysHelpers.ts",
         "./apiTokenPricing": "./apiTokenPricing.ts",
         "./apiUsage": "./apiUsage.ts",
+        "./balanceSettings": "./balanceSettings.ts",
+        "./nativeMobileApp": "./nativeMobileApp.ts",
+        "./personalAccessToken": "./personalAccessToken.ts",
         "./tokenSeries": "./tokenSeries.ts",
         "./productUsage": "./productUsage.ts",
         "./usage": "./usage.ts",
         "./usageFormat": "./usageFormat.ts",
-        "./useApiUsageSummary": "./useApiUsageSummary.ts"
+        "./useApiMemberAccess": "./useApiMemberAccess.ts",
+        "./useApiUsageMembers": "./useApiUsageMembers.ts",
+        "./useApiUsageSummary": "./useApiUsageSummary.ts",
+        "./useLumoCredits": "./useLumoCredits.ts",
+        "./useMembersLumoApi": "./useMembersLumoApi.ts",
+        "./usePersonalAccessTokens": "./usePersonalAccessTokens.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
@@ -25,9 +34,14 @@
         "test:watch": "pnpm run test --watch"
     },
     "dependencies": {
+        "@proton/account": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/charts": "workspace:^",
+        "@proton/payments": "workspace:^",
         "@proton/shared": "workspace:^",
+        "@proton/utils": "workspace:^",
+        "@protontech/crypto": "catalog:",
+        "date-fns": "catalog:",
         "ttag": "catalog:"
     },
     "devDependencies": {
