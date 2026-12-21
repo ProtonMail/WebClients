@@ -1081,6 +1081,15 @@
       ],
       "Yes, it was me": [
         "Так, гэта быў я."
+      ],
+      "Connect your domain": [
+        "Падключыць свой дамен"
+      ],
+      "Create subdomain": [
+        "Стварыць паддамены"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -1654,6 +1663,9 @@
       ],
       "Website access problem": [
         "Праблема з доступам да вэб-сайта"
+      ],
+      "Admin Console problem": [
+        "Праблема з кансоллю адміністратара"
       ]
     },
     "Button": {
@@ -2017,7 +2029,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -6790,7 +6802,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "Падобна, што ваш часавы пояс змяніўся на ${ timezone }. Вы сапраўды хочаце абнавіць налады вашага часавага пояса?"
@@ -6839,6 +6851,21 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ]
     },
     "info": {
@@ -7943,6 +7970,12 @@
         "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ]
     },
     "lumo_2026: Info": {
@@ -9920,6 +9953,12 @@
       ],
       "You'll lose access to:": [
         "Вы страціце доступ да:"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ]
     },
     "pass_signup_2024: Title": {
@@ -10171,6 +10210,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Ваша падпіска мае бягучую скідку. Пераход на гэту новую акцыю азначае, што ранейшая скідка больш не будзе ўжывацца."
+      ],
+      "Expiry": [
+        "Тэрмін дзеяння"
       ]
     },
     "Payments.Error": {
@@ -10181,7 +10223,7 @@
         "Памылковы нумар карткі"
       ],
       "Invalid expiration date": [
-        "Памылковая дата заканчэння тэрміну дзеяння карткі"
+        "Памылковы тэрмін дзеяння"
       ],
       "Invalid security code": [
         "Памылковы код бяспекі"
@@ -10493,6 +10535,9 @@
       ],
       "yourdomain.com": [
         "vashdamen.eu"
+      ],
+      "your-organization": [
+        "ваша арганізацыя"
       ]
     },
     "Placeholder for contact group name": {
@@ -12220,7 +12265,7 @@
         "Дадаць загаловак падзеі"
       ],
       "Add more information related to this event": [
-        "Дадаць больш інфармацыі, якая звязана з гэтай падзеяй"
+        "Дадайце больш інфармацыі, якая звязана з гэтай падзеяй"
       ],
       "Add participants": [
         "Дадаць удзельнікаў"
@@ -12959,6 +13004,21 @@
       ],
       "Sign-in blocked": [
         "Уваход заблакіраваны"
+      ],
+      "Confirm your subdomain": [
+        "Пацвярджэнне вашага паддамена"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
+      ],
+      "Set up your email domain": [
+        "Наладжванне дамена электроннай пошты"
+      ],
+      "Your subdomain is ready": [
+        "Ваш паддамен гатовы да выкарыстання"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13792,6 +13852,11 @@
       ],
       "Passcode:": [
         "Код доступу:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     }
   }

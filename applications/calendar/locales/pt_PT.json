@@ -1064,6 +1064,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "A sua avaliação gratuita da aplicação para desktop termina em ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
+      "Create subdomain": [
+        "Criar subdomínio"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Utilize um subdomínio do ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -3293,6 +3302,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Em breve, irá receber uma mensagem segura com os detalhes."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -4149,6 +4164,15 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Precisa de um endereço da ${ BRAND_NAME } para importar o seu ''e-mail'', calendários e contactos."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Esse subdomínio já está ocupado. Escolha um diferente."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ]
     },
     "error": {
@@ -6657,6 +6681,33 @@
       ],
       "Writing assistant seats are no longer sold.": [
         "As licenças do assistente de escrita já não são vendidas."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
+      "This name can't be changed later.": [
+        "Este nome não pode ser alterado mais tarde."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ]
     },
     "info": {
@@ -7421,6 +7472,9 @@
       ],
       "Domain name": [
         "Nome do domínio"
+      ],
+      "Subdomain name": [
+        "Nome do subdomínio"
       ]
     },
     "label": {
@@ -8679,6 +8733,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidade ilimitada e mais armazenamento para até 2 pessoas."
+      ],
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } que termina com ${ Last4 }"
       ]
     },
     "new_plans: label": {
@@ -9245,6 +9302,9 @@
       ],
       "Your subscription renews soon": [
         "A sua subscrição renova em breve."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ]
     },
     "Offer fearue": {
@@ -9389,6 +9449,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ]
     },
     "Option": {
@@ -9798,6 +9861,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "A sua subscrição beneficia atualmente de um desconto. Ao aderir a esta nova promoção, o desconto atual deixará de ser aplicado."
+      ],
+      "Expiry": [
+        "Expira"
       ]
     },
     "Payments.Error": {
@@ -10125,6 +10191,9 @@
       ],
       "yourdomain.com": [
         "oseudomínio.com"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ]
     },
     "Placeholder for contact group name": {
@@ -12492,6 +12561,21 @@
       ],
       "Captcha": [
         "Captcha"
+      ],
+      "Confirm your subdomain": [
+        "Confirmar o seu subdomínio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Já possui um domínio?"
+      ],
+      "Set up your email domain": [
+        "Configure o seu domínio de correio eletrónico"
+      ],
+      "Your subdomain is ready": [
+        "O seu subdomínio está pronto"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13254,6 +13338,11 @@
       ],
       "For everyday chats": [
         "Para conversações diárias"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Cópia de ${ translatedName }"
       ]
     }
   }

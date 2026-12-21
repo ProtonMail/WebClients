@@ -3045,6 +3045,9 @@
       ],
       "/user per month": [
         "/gebruiker per maand"
+      ],
+      "for the first month": [
+        "voor de eerste maand"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3311,7 +3314,7 @@
         "Koppel een domein dat u bezit, of claim een ${ BRAND_NAME }-subdomein om uw organisatie direct te activeren."
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
-        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld you@yourdomain.com."
+        "De e-mailadressen van uw team zullen hier gebruik van maken, bijvoorbeeld uzelf@uwdomein.com."
       ]
     },
     "description": {
@@ -6735,7 +6738,7 @@
         "U moet de DNS-instellingen van dit domein beheren om het eigendom te verifiëren."
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
-        "Uw e-mailadressen eindigen op @yoursubdomain.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
+        "Uw e-mailadressen eindigen op @uwsubdomein.${ apex }. Voer hieronder een unieke naam voor uw organisatie in."
       ],
       "Your team's email addresses will end in:": [
         "De e-mailadressen van uw team eindigen op:"
@@ -7512,6 +7515,9 @@
       ],
       "Subdomain name": [
         "Subdomeinnaam"
+      ],
+      "Scrollable content": [
+        "Scrolbare inhoud"
       ]
     },
     "label": {
@@ -9895,6 +9901,9 @@
       ],
       "By switching, you agree to our ${ termsLink }.": [
         "Door over te stappen gaat u akkoord met onze ${ termsLink }."
+      ],
+      "Expiry": [
+        "Vervaldatum"
       ]
     },
     "Payments.Error": {
@@ -10216,7 +10225,7 @@
         "Postcode"
       ],
       "your-organization": [
-        "uw organisatie"
+        "uw-organisatie"
       ],
       "yourdomain.com": [
         "uwdomein.com"
@@ -12601,7 +12610,7 @@
         "Hebt u al een domeinnaam?"
       ],
       "Set up your email domain": [
-        "Stel je e-maildomein in"
+        "Stel uw e-maildomein in"
       ],
       "Your subdomain is ready": [
         "Uw subdomein is klaar"

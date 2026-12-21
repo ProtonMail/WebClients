@@ -3314,6 +3314,9 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Você receberá um e-mail seguro com os detalhes em breve."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
       ]
     },
     "description": {
@@ -4176,6 +4179,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Use letras minúsculas, números e hifens."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Este subdomínio já está em uso. Escolha um outro diferente."
       ]
     },
     "error": {
@@ -6717,6 +6723,12 @@
       ],
       "Use letters, numbers, and hyphens only.": [
         "Use apenas letras, números e hífens."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de e-mail sa sua equipe terminará com:"
       ]
     },
     "info": {
@@ -9905,6 +9917,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Sua assinatura atualmente tem um desconto existente. Mudar para esta nova promoção significa que o desconto atual não será mais aplicado."
+      ],
+      "Expiry": [
+        "Expiração"
       ]
     },
     "Payments.Error": {

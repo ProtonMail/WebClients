@@ -1057,6 +1057,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "デスクトップアプリの無料トライアルは ${ formattedEndDate } で終了します。${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
       ]
     },
     "action": {
@@ -3250,6 +3259,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "まもなく、詳細が記載された安全なメールをお客様にお届けします。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -4091,6 +4106,18 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Zoomの接続が期限切れになりました。続けるには再接続してください。"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
       ]
     },
     "error": {
@@ -6571,6 +6598,30 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "お問い合わせ内容に応じて、AIアシスタントが追加情報の確認や解決策の提案を行ってから、担当者におつなぎすることがあります。${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ]
     },
     "info": {
@@ -7338,6 +7389,9 @@
       ],
       "Domain name": [
         "ドメイン名"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ]
     },
     "label": {
@@ -9591,6 +9645,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "あなたのサブスクリプションは現在、割引が適用されています。この新しいプロモーションに移行すると、既存の割引は適用されなくなります。"
+      ],
+      "Expiry": [
+        "有効期限"
       ]
     },
     "Payments.Error": {
@@ -9918,6 +9975,9 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ]
     },
     "Placeholder for contact group name": {
@@ -12234,6 +12294,18 @@
       ],
       "Set up your email domain": [
         "メールドメインの設定"
+      ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12898,6 +12970,11 @@
       ],
       "API access, with ${ credits } credit a month per user": [
         "API アクセス、1ユーザーあたり月${ credits }クレジット"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
       ]
     }
   }
