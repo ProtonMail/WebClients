@@ -126,6 +126,8 @@ export const ImageTranslator = ({
         maxPdfPages: 0,
     });
 
+    const imageOutputRef = useRef(imageOutput);
+    imageOutputRef.current = imageOutput;
     const { status } = outputMode === 'image' ? imageOutput : textOutput;
     const result = imageOutput.image;
     const translation = outputMode === 'image' ? (result?.texts.join('\n') ?? '') : textOutput.translation;
@@ -153,6 +155,7 @@ export const ImageTranslator = ({
             createPartRequests({
                 api,
                 signal: edits.signal,
+                getUsage: () => imageOutputRef.current.getUsage(),
                 // The languages and style the image was translated with are the ones chosen: it is translated again
                 // otherwise.
                 getSettings: () => settingsRef.current,
@@ -403,6 +406,7 @@ export const ImageTranslator = ({
                     language={target}
                     explainIn={getUiLanguage()}
                     translateInto={detectedLanguage ?? 'en'}
+                    getUsage={outputMode === 'image' ? imageOutput.getUsage : textOutput.getUsage}
                     onLimit={() => onUpsell('limit')}
                 >
                     {/* The direction of the translation only: the notices around it keep the interface's. */}

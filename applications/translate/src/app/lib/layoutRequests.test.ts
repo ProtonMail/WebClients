@@ -307,26 +307,40 @@ describe('answers of the wrong shape', () => {
 });
 
 describe('createAskLumo', () => {
+    const usage = { kind: 'document', id: '0b9f6b8e-4f43-4d5e-9b3a-2f1c7a1d2e3f' } as const;
+
+    it('sends the usage and the characters of each request', async () => {
+        vi.mocked(complete).mockReset().mockResolvedValue('{"texts":[]}');
+        const askLumo = createAskLumo({} as Api, new AbortController().signal, usage);
+        await askLumo({ prompt: '', schema: { type: 'object' }, characters: 12 });
+        expect(complete).toHaveBeenCalledWith(
+            {},
+            expect.anything(),
+            expect.objectContaining({ usage, characters: 12 })
+        );
+    });
+
     it('does not ask again when reading the answer fails: the same answer would fail the same way', async () => {
-        vi.mocked(complete).mockImplementation(async (_api, _turn, { onProgress } = {}) => {
+        vi.mocked(complete).mockImplementation(async (_api, _turn, { onProgress }) => {
             onProgress?.('{"texts":[');
             return '';
         });
-        const askLumo = createAskLumo({} as Api, new AbortController().signal);
+        const askLumo = createAskLumo({} as Api, new AbortController().signal, usage);
         const onProgress = vi.fn(() => {
             throw new TypeError('Cannot read properties of undefined');
         });
-        await expect(askLumo({ prompt: '', schema: { type: 'object' }, onProgress })).rejects.toBeInstanceOf(
-            AnswerError
-        );
+
+        await expect(
+            askLumo({ prompt: '', schema: { type: 'object' }, onProgress, characters: 0 })
+        ).rejects.toBeInstanceOf(AnswerError);
         expect(complete).toHaveBeenCalledTimes(1);
     });
 
     it('lets the model reason first only when the request is careful', async () => {
         vi.mocked(complete).mockReset().mockResolvedValue('{"texts":[]}');
-        const askLumo = createAskLumo({} as Api, new AbortController().signal);
-        await askLumo({ prompt: '', schema: { type: 'object' } });
-        await askLumo({ prompt: '', schema: { type: 'object' }, isCareful: true });
+        const askLumo = createAskLumo({} as Api, new AbortController().signal, usage);
+        await askLumo({ prompt: '', schema: { type: 'object' }, characters: 0 });
+        await askLumo({ prompt: '', schema: { type: 'object' }, isCareful: true, characters: 0 });
         expect(vi.mocked(complete).mock.calls.map(([, , options]) => options?.isCareful)).toEqual([false, true]);
     });
 });

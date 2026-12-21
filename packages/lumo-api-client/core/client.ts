@@ -135,6 +135,7 @@ export class LumoApiClient {
             clientToolExecutor,
             featureFlags,
             clientType,
+            translate,
             recovery: requestedRecovery,
             resume,
         } = options;
@@ -353,6 +354,7 @@ export class LumoApiClient {
                         serverTools,
                         featureFlags,
                         clientType,
+                        translate,
                     })
                 );
 
@@ -384,6 +386,7 @@ export class LumoApiClient {
                               serverTools,
                               featureFlags,
                               clientType,
+                              translate,
                               recoveryState,
                               resumeStream: Boolean(resume?.phase === 'streaming' && rounds === (resume.round ?? 0)),
                           }
@@ -504,6 +507,7 @@ export class LumoApiClient {
             serverTools?: ToolName[];
             featureFlags?: AssistantCallOptions['featureFlags'];
             clientType?: LumoClientType;
+            translate?: AssistantCallOptions['translate'];
             recoveryState?: GenerationRecoveryState;
             resumeStream?: boolean;
         } = {}
@@ -530,6 +534,7 @@ export class LumoApiClient {
             serverTools: options.serverTools,
             featureFlags: options.featureFlags,
             clientType: options.clientType,
+            translate: options.translate,
         });
 
         let terminalSeen = false;
@@ -643,6 +648,7 @@ export class LumoApiClient {
             serverTools?: ToolName[];
             featureFlags?: AssistantCallOptions['featureFlags'];
             clientType?: LumoClientType;
+            translate?: AssistantCallOptions['translate'];
         }
     ) {
         return toChatCompletionsBody(request, {
@@ -655,6 +661,7 @@ export class LumoApiClient {
             serverTools: options.serverTools,
             featureFlags: options.featureFlags,
             clientType: options.clientType,
+            translate: options.translate,
         });
     }
 

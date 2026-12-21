@@ -11,6 +11,7 @@ import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language } from '../lib/languages';
 import type { RewriteRequest } from '../lib/rewrite';
 import { MAX_INSTRUCTION_LENGTH, cleanInstruction, getRewriteSuggestions, rewriteSelection } from '../lib/rewrite';
+import type { Usage } from '../lib/usage';
 import { IconArrowUp, IconSparkle } from './icons';
 
 import './TranslationVariations.scss';
@@ -22,12 +23,21 @@ interface Props {
     knownSuggestions?: string[];
     onSuggestions: (suggestions: string[]) => void;
     onDone: (translation: string) => void;
+    getUsage: () => Usage;
     onLimit: () => void;
 }
 
 type Status = 'idle' | 'working' | 'unchanged' | 'error' | 'offline';
 
-export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestions, onDone, onLimit }: Props) => {
+export const RewriteCard = ({
+    request,
+    explainIn,
+    knownSuggestions,
+    onSuggestions,
+    onDone,
+    getUsage,
+    onLimit,
+}: Props) => {
     const api = useApi();
     const { translation } = request;
     const [instruction, setInstruction] = useState('');
@@ -43,7 +53,7 @@ export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestion
             return;
         }
         const controller = new AbortController();
-        getRewriteSuggestions(api, request, explainIn, controller.signal)
+        getRewriteSuggestions(api, request, explainIn, getUsage(), controller.signal)
             .then((found) => {
                 if (!controller.signal.aborted) {
                     setSuggestions(found);
@@ -69,7 +79,7 @@ export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestion
         controllerRef.current = controller;
         setStatus('working');
         try {
-            const result = await rewriteSelection(api, request, cleaned, controller.signal);
+            const result = await rewriteSelection(api, request, cleaned, getUsage(), controller.signal);
             if (controller.signal.aborted) {
                 return;
             }

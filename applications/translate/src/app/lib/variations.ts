@@ -10,6 +10,7 @@ import type { Language } from './languages';
 import { getCustomLanguageRule, getLanguagePromptName } from './languages';
 import { complete } from './lumo';
 import type { TranslationStyle } from './translationStyle';
+import type { Usage } from './usage';
 
 /** Longest translation variations are offered for: a longer text has more phrases than can usefully be offered. */
 export const MAX_VARIATIONS_LENGTH = 1_500;
@@ -226,9 +227,11 @@ export const parseVariations = (raw: string, translation: string): Variations | 
     return alternatives.length || phrases.length ? { alternatives, phrases } : undefined;
 };
 
-export const getVariations = async (api: Api, request: VariationsRequest, signal?: AbortSignal) => {
+export const getVariations = async (api: Api, request: VariationsRequest, usage: Usage, signal?: AbortSignal) => {
     const turn: Turn = { role: Role.User, content: buildVariationsPrompt(request) };
-    return parseVariations(await complete(api, turn, { signal }), request.translation);
+    const raw = await complete(api, turn, { usage, characters: request.sourceText.length, signal });
+
+    return parseVariations(raw, request.translation);
 };
 
 export type TranslationSegment = string | { phraseIndex: number };

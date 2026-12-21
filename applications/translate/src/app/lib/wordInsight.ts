@@ -8,6 +8,7 @@ import { isRecord } from './guards';
 import type { Language } from './languages';
 import { getCustomLanguageRule, getLanguagePromptName } from './languages';
 import { complete } from './lumo';
+import type { Usage } from './usage';
 
 /** Selections longer than this are phrases or sentences, not words: no lookup is offered. */
 const MAX_LOOKUP_WORDS = 4;
@@ -136,7 +137,8 @@ export const parseWordInsight = (raw: string): WordInsight | undefined => {
     return hasContent ? insight : undefined;
 };
 
-export const lookUpWord = async (api: Api, request: LookupRequest, signal?: AbortSignal) => {
+export const lookUpWord = async (api: Api, request: LookupRequest, usage: Usage, signal?: AbortSignal) => {
     const turn: Turn = { role: Role.User, content: buildWordInsightPrompt(request) };
-    return parseWordInsight(await complete(api, turn, { signal }));
+
+    return parseWordInsight(await complete(api, turn, { usage, characters: request.word.length, signal }));
 };

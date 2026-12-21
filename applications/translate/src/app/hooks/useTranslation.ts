@@ -8,6 +8,8 @@ import { AUTO_DETECT, isSameLanguage } from '../lib/languages';
 import { translate } from '../lib/translate';
 import { getTranslationPause } from '../lib/translationPause';
 import type { TranslationStyle } from '../lib/translationStyle';
+import type { Usage } from '../lib/usage';
+import { createUsage } from '../lib/usage';
 
 /** `limit`: the API refused the request because the plan's usage limit is reached (HTTP 429). */
 type TranslationStatus = 'idle' | 'translating' | 'done' | 'error' | 'limit';
@@ -104,6 +106,16 @@ export const useTranslation = ({
     }, [text]);
 
     const content = text.trim();
+    // One usage per text, kept while it is edited: a new one once the field is emptied, or for another image.
+    const usageRef = useRef<{ usage: Usage; image?: string }>(undefined);
+
+    const getUsage = () => {
+        if (!usageRef.current || usageRef.current.image !== image) {
+            usageRef.current = { usage: createUsage(image === undefined ? 'text' : 'image'), image };
+        }
+
+        return usageRef.current.usage;
+    };
     // A careful translation is another translation of the same text, as another style is
     const styleKey = JSON.stringify([style, isCareful]);
 
@@ -128,6 +140,9 @@ export const useTranslation = ({
         const isOptionChanged =
             isSourceChanged || previousOptions.target !== target || previousOptions.styleKey !== styleKey;
 
+        if (!content && image === undefined) {
+            usageRef.current = undefined;
+        }
         if (!enabled || (!content && image === undefined)) {
             adoptedRef.current = null;
             controllerRef.current?.abort();
@@ -217,6 +232,7 @@ export const useTranslation = ({
                     style,
                     image,
                     isCareful,
+                    usage: getUsage(),
                     signal: controller.signal,
                     onProgress: (partial) => {
                         // The detected language comes before the translation, so nothing of it is shown.
@@ -314,5 +330,5 @@ export const useTranslation = ({
         setAttempt((count) => count + 1);
     };
 
-    return { ...state, setKnownTranslation, replaceTranslation, retry };
+    return { ...state, setKnownTranslation, replaceTranslation, retry, getUsage };
 };

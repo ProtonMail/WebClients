@@ -11,6 +11,8 @@ import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language, SourceLanguage } from '../lib/languages';
 import { createAskLumo, createLayoutRequests } from '../lib/layoutRequests';
 import type { TranslationStyle } from '../lib/translationStyle';
+import type { Usage } from '../lib/usage';
+import { createUsage } from '../lib/usage';
 import { useFreedPictures } from './useFreedPictures';
 
 export interface PageState {
@@ -60,6 +62,7 @@ export const useLayoutTranslation = ({ file, source, target, style, isCareful = 
     const api = useApi();
     const [state, setState] = useState<LayoutState>({ status: 'idle' });
     const clientRef = useRef<LayoutClient | undefined>(undefined);
+    const usageRef = useRef<Usage>(undefined);
     useFreedPictures([state.preview, ...(state.pages ?? []).map(({ picture }) => picture)]);
 
     useEffect(() => {
@@ -74,7 +77,11 @@ export const useLayoutTranslation = ({ file, source, target, style, isCareful = 
                 setState(change);
             }
         };
-        const requests = createLayoutRequests(createAskLumo(api, controller.signal), {
+
+        const usage = createUsage(file.type === 'application/pdf' ? 'document' : 'image');
+        usageRef.current = usage;
+
+        const requests = createLayoutRequests(createAskLumo(api, controller.signal, usage), {
             source,
             target,
             style,
@@ -171,5 +178,11 @@ export const useLayoutTranslation = ({ file, source, target, style, isCareful = 
         }
     };
 
-    return { ...state, clientRef, edit };
+    const getUsage = () => {
+        usageRef.current ??= createUsage(file?.type === 'application/pdf' ? 'document' : 'image');
+
+        return usageRef.current;
+    };
+
+    return { ...state, clientRef, edit, getUsage };
 };

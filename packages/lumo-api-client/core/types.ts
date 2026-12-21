@@ -14,6 +14,7 @@ import {
     type ChatCompletionsFeatureFlags,
     type ChatCompletionsFunctionTool,
     type ChatCompletionsRequest,
+    type ChatCompletionsTranslateLabel,
     type ChatEndpointGenerationRequest,
     type Decrypted,
     type DecryptedImageDataMessage,
@@ -253,6 +254,8 @@ export interface AssistantCallOptions {
     featureFlags?: ChatCompletionsFeatureFlags;
     /** Sent as `lumo.client_type` on every generation of the call. Defaults to `LumoDesktop` inside the desktop shell, otherwise `Frontend`. */
     clientType?: LumoClientType;
+    /** Sent as `lumo.translate` on the main message only. */
+    translate?: ChatCompletionsTranslateLabel;
 }
 
 export interface AssistantCallResult {

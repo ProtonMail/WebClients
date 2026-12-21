@@ -86,6 +86,25 @@ describe('useTranslation', () => {
         expect(state).toMatchObject({ status: 'done', translation: 'Hello' });
     });
 
+    it('keeps the usage while the text is edited, and starts a new one once the field is emptied', async () => {
+        render({ text: 'Bonjour' });
+        await wait();
+        render({ text: 'Bonjour à tous' });
+        await wait();
+        render({ text: 'Bonjour à tous', target: 'de' });
+        await wait();
+        render({ text: '' });
+        render({ text: 'Merci' });
+        await wait();
+
+        const [first, edited, otherLanguage, next] = sent.map(({ request }) => request.usage);
+        expect(first).toEqual({ kind: 'text', id: expect.stringMatching(/^[\da-f-]{36}$/) });
+        expect(edited).toBe(first);
+        expect(otherLanguage).toBe(first);
+        expect(next.id).not.toBe(first.id);
+        expect(state.getUsage()).toBe(next);
+    });
+
     it('translates the same text again when asked to, at once, with the translation it had outdated', async () => {
         render({ text: 'Bonjour' });
         await wait();

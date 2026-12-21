@@ -6,6 +6,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import { whenCryptoReady } from './cryptoReady';
 import { removeInvisibleCharacters } from './invisibleCharacters';
+import type { Usage } from './usage';
 
 /**
  * Every request uses Lumo Preview, which also reads images natively, but the APIs name it differently.
@@ -29,6 +30,8 @@ const client = new LumoApiClient({
 });
 
 interface CompleteOptions {
+    usage: Usage;
+    characters: number;
     signal?: AbortSignal;
     /** Called with the whole output received so far, on every streamed chunk. */
     onProgress?: (raw: string) => void;
@@ -99,7 +102,7 @@ const FAILURES = new Set(['error', 'timeout', 'rejected', 'harmful', 'tool-error
 export const complete = async (
     api: Api,
     turn: Turn,
-    { signal, onProgress, onModel, responseFormat, isCareful = false }: CompleteOptions = {}
+    { usage, characters, signal, onProgress, onModel, responseFormat, isCareful = false }: CompleteOptions
 ) => {
     const content = turn.content === undefined ? undefined : removeInvisibleCharacters(turn.content);
     const maxOutputLength = getMaxOutputLength(content?.length ?? 0);
@@ -123,6 +126,7 @@ export const complete = async (
             enableReasoning: isCareful,
             modelTier: MODEL_TIER,
             responseFormat,
+            translate: { kind: usage.kind, id: usage.id, characters },
             signal: controller.signal,
             chunkCallback: async (message) => {
                 if (tooLong || failure) {

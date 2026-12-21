@@ -93,7 +93,8 @@ export const PdfTranslation = ({
     const bookRef = useRef<PdfBookHandle>(null);
     const [view, setView] = useState<PdfVersion>('translated');
     const [arrangement, setArrangement] = useState<Arrangement>(loadArrangement);
-    const { clientRef, edit, ...state } = useLayoutTranslation({
+
+    const { clientRef, edit, getUsage, ...state } = useLayoutTranslation({
         file,
         source,
         target,
@@ -196,6 +197,7 @@ export const PdfTranslation = ({
             createPartRequests({
                 api,
                 signal: edits.signal,
+                getUsage,
                 getSettings: () => ({ source, target, style }),
                 getOriginal: (index) => partsRef.current?.[index]?.source ?? '',
                 getOriginals: () => (partsRef.current ?? []).map(({ source: text }) => toPlain(text)),

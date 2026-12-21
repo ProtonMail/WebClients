@@ -3,6 +3,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { PartRequests } from '../components/PartEditor';
 import { createAskLumo, createRevisionRequests } from './layoutRequests';
 import { applyDocumentComments } from './revisions';
+import type { Usage } from './usage';
 
 /** How much of the parts around one is sent with it as context, at most. */
 const CONTEXT_LENGTH = 300;
@@ -11,6 +12,7 @@ interface Options {
     api: Api;
     /** Aborts the requests, when the editor goes away */
     signal: AbortSignal;
+    getUsage: () => Usage;
     /** The languages and style the document was translated with, read at each request */
     getSettings: () => Parameters<typeof createRevisionRequests>[1];
     /** The original of a part, as it is written: with the format's tags */
@@ -25,12 +27,13 @@ interface Options {
 export const createPartRequests = ({
     api,
     signal,
+    getUsage,
     getSettings,
     getOriginal,
     getOriginals,
     contextParts = 3,
 }: Options): PartRequests => {
-    const getRevisions = () => createRevisionRequests(createAskLumo(api, signal), getSettings());
+    const getRevisions = () => createRevisionRequests(createAskLumo(api, signal, getUsage()), getSettings());
     const getContext = (index: number) => {
         const originals = getOriginals();
         return {

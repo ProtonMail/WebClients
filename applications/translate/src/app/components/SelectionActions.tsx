@@ -9,6 +9,7 @@ import { usePopper } from '@proton/atoms/Popper/usePopper';
 
 import type { Language } from '../lib/languages';
 import { isRewriteCandidate } from '../lib/rewrite';
+import type { Usage } from '../lib/usage';
 import { isLookupCandidate } from '../lib/wordInsight';
 import { RewriteCard } from './RewriteCard';
 import { WordInsightCard } from './WordInsightCard';
@@ -23,6 +24,7 @@ interface Props {
     explainIn: Language;
     translateInto: Language;
     rewrite?: { sourceText: string; source?: Language; target: Language; onDone: (translation: string) => void };
+    getUsage: () => Usage;
     onLimit: () => void;
     className?: string;
     children: ReactNode;
@@ -99,6 +101,7 @@ export const SelectionActions = ({
     explainIn,
     translateInto,
     rewrite,
+    getUsage,
     onLimit,
     className,
     children,
@@ -337,6 +340,7 @@ export const SelectionActions = ({
                         language={language}
                         explainIn={explainIn}
                         translateInto={translateInto}
+                        getUsage={getUsage}
                         onLimit={() => {
                             close();
                             onLimit();
@@ -359,6 +363,7 @@ export const SelectionActions = ({
                             close();
                             rewrite.onDone(translation);
                         }}
+                        getUsage={getUsage}
                         onLimit={() => {
                             close();
                             onLimit();

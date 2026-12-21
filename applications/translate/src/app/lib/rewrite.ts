@@ -7,6 +7,7 @@ import { createFence } from './fence';
 import type { Language } from './languages';
 import { getCustomLanguageRule, getLanguagePromptName, isCustomLanguage } from './languages';
 import { complete } from './lumo';
+import type { Usage } from './usage';
 
 export const MAX_INSTRUCTION_LENGTH = 200;
 /**
@@ -33,6 +34,8 @@ export interface RewriteRequest {
     source?: Language;
     target: Language;
 }
+
+const getSelectionLength = ({ selection }: RewriteRequest) => selection.end - selection.start;
 
 export const isRewriteCandidate = (selection: string) => selection.trim().length > 0;
 
@@ -233,11 +236,12 @@ export const rewriteSelection = async (
     api: Api,
     request: RewriteRequest,
     instruction: string,
+    usage: Usage,
     signal?: AbortSignal
 ) => {
     const { content, window, markers } = buildRewritePrompt(request, instruction);
     const turn: Turn = { role: Role.User, content };
-    const raw = await complete(api, turn, { signal });
+    const raw = await complete(api, turn, { usage, characters: getSelectionLength(request), signal });
     return applyRewrite(request.translation, window, request.selection, raw, markers);
 };
 
@@ -281,8 +285,10 @@ export const getRewriteSuggestions = async (
     api: Api,
     request: RewriteRequest,
     explainIn: Language,
+    usage: Usage,
     signal?: AbortSignal
 ) => {
     const turn: Turn = { role: Role.User, content: buildSuggestionsPrompt(request, explainIn) };
-    return parseSuggestions(await complete(api, turn, { signal }));
+
+    return parseSuggestions(await complete(api, turn, { usage, characters: getSelectionLength(request), signal }));
 };
