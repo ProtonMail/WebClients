@@ -28,7 +28,7 @@ describe('FolderPickerModal', () => {
         const picker = new FolderPickerModal(driver, { submit: 'Save here' });
         const { drive } = createDrive(config);
         const onPick = vi.fn();
-        renderWithDrive(<SaveHost onPick={onPick} />, { drive });
+        renderWithDrive(<SaveHost drive={drive} onPick={onPick} />, { drive });
         await driver.root.getByText('Open').click();
         await driver.expect.visible(picker.row('Documents'));
         await picker.openFolder('Documents');

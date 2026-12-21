@@ -7,7 +7,7 @@ import { UploadDriveClientRegistry } from './UploadDriveClientRegistry';
 import { UploadOrchestrator } from './orchestration/UploadOrchestrator';
 import { useUploadControllerStore } from './store/uploadController.store';
 import { type UploadItemInput, useUploadQueueStore } from './store/uploadQueue.store';
-import type { FileUploadItem, UploadConflictType, UploadEventSubscriberCallback } from './types';
+import type { FileUploadClient, FileUploadItem, UploadConflictType, UploadEventSubscriberCallback } from './types';
 import { EmptyFileDecision, type UploadConflictStrategy, UploadStatus } from './types';
 import { type FolderNode, buildFolderStructure } from './utils/buildFolderStructure';
 import { FileUnreadableError, findUnreadableFiles } from './utils/findUnreadableFiles';
@@ -137,8 +137,12 @@ export class UploadManager {
      *   await uploadManager.upload(e.dataTransfer,parentNodeUid );
      * };
      */
-    async upload(filesOrDataTransfer: File[] | FileList | DataTransfer, parentUid: string): Promise<void> {
-        await this.processUpload(filesOrDataTransfer, parentUid, false);
+    async upload(
+        filesOrDataTransfer: File[] | FileList | DataTransfer,
+        parentUid: string,
+        drive?: FileUploadClient
+    ): Promise<void> {
+        await this.processUpload(filesOrDataTransfer, parentUid, false, drive);
     }
 
     /**
@@ -168,7 +172,8 @@ export class UploadManager {
     private async processUpload(
         filesOrDataTransfer: File[] | FileList | DataTransfer,
         parentUid: string | undefined,
-        isForPhotos: boolean
+        isForPhotos: boolean,
+        drive?: FileUploadClient
     ): Promise<string[]> {
         const batchId = generateUID();
         const isDragAndDrop = isDataTransferList(filesOrDataTransfer);
@@ -247,6 +252,7 @@ export class UploadManager {
 
             const makeFileItem = (file: File, uploadId: string): UploadItemInput => ({
                 type: NodeType.File,
+                drive,
                 uploadId,
                 file,
                 parentUid,
@@ -271,7 +277,7 @@ export class UploadManager {
                         ignoredFiles[reason] = (ignoredFiles[reason] ?? 0) + count;
                     }
                     rootFolderSummaries.push(
-                        this.addFolderStructureToQueue(structure.root, parentUid, batchId, getFileItemState)
+                        this.addFolderStructureToQueue(structure.root, parentUid, batchId, getFileItemState, drive)
                     );
                 }
             }
@@ -426,7 +432,8 @@ export class UploadManager {
         structure: FolderNode,
         parentUid: string,
         batchId: string,
-        getFileItemState: (file: File) => FileItemState
+        getFileItemState: (file: File) => FileItemState,
+        drive?: FileUploadClient
     ): RootFolderSummary {
         const folderMap = new Map<string, string>();
         const items: UploadItemInput[] = [];
@@ -456,6 +463,9 @@ export class UploadManager {
             getFileItemState
         );
 
+        for (const item of items) {
+            item.drive = drive;
+        }
         this.commitFileQueue(items, fileQueue, false);
 
         let maxDepth = 0;

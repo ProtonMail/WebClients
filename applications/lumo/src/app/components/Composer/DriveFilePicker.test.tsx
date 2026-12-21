@@ -15,6 +15,7 @@ const showDrivePickerModal = vi.fn();
 const captureMessage = vi.fn();
 const hideComposer = vi.fn();
 let attachmentCount = 0;
+const drive = {};
 let isDriveStarted = true;
 let pickerElement: ReactNode = null;
 let isGuest = false;
@@ -24,7 +25,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () =>
 vi.mock('@proton/drive/public/drivePickerModal', () => ({
     useDrivePickerModal: () => ({ drivePickerModal: pickerElement, showDrivePickerModal }),
 }));
-vi.mock('@proton/drive/sdk', () => ({ getDrive: () => (isDriveStarted ? {} : undefined) }));
+vi.mock('@proton/drive/sdk', () => ({ getDrive: () => (isDriveStarted ? drive : undefined) }));
 vi.mock('@proton/shared/lib/helpers/sentry', () => ({
     captureMessage: (...args: unknown[]) => captureMessage(...args),
 }));
@@ -102,6 +103,7 @@ describe('DriveFilePicker', () => {
     it('lets the user pick only as many files as the composer has room for', () => {
         attachmentCount = MAX_PROVISIONAL_ATTACHMENTS - 2;
         open();
+        expect(showDrivePickerModal.mock.calls[0][0].drive).toBe(drive);
         expect(showDrivePickerModal).toHaveBeenCalledWith(expect.objectContaining({ mode: 'file', maxItems: 2 }));
     });
 

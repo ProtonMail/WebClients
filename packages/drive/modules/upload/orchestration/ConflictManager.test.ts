@@ -277,6 +277,19 @@ describe('ConflictManager', () => {
     });
 
     describe('chooseConflictStrategy', () => {
+        it('renames using the same client that encountered the conflict', async () => {
+            const getAvailableName = vi.fn().mockResolvedValue('renamed.txt');
+            mockGetItem.mockReturnValue({
+                ...createFileItem('test.txt', UploadStatus.ConflictFound),
+                error: createConflictError('node123'),
+                drive: { getAvailableName },
+            });
+            mockGetQueue.mockReturnValue([]);
+            await conflictManager.chooseConflictStrategy('task1', UploadConflictStrategy.Rename);
+            expect(getAvailableName).toHaveBeenCalledOnce();
+            expect(mockGetAvailableName).not.toHaveBeenCalled();
+        });
+
         it('should resolve file conflict with rename strategy', async () => {
             const fileItem = {
                 ...createFileItem('test.txt', UploadStatus.ConflictFound),

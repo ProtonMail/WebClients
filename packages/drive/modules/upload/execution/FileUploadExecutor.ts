@@ -77,7 +77,7 @@ export class FileUploadExecutor extends TaskExecutor<FileUploadTask> {
             }
 
             uploadLogDebug('getUploader start', { uploadId: task.uploadId });
-            const drive = UploadDriveClientRegistry.getDriveClient();
+            const drive = task.drive ?? UploadDriveClientRegistry.getDriveClient();
             const uploader = await this.getUploader(drive, task, metadata, abortController.signal);
             uploadLogDebug('getUploader done', { uploadId: task.uploadId });
 
@@ -197,7 +197,7 @@ export class FileUploadExecutor extends TaskExecutor<FileUploadTask> {
     }
 
     private async getUploader(
-        drive: ProtonDriveClient | ProtonDrivePublicLinkClient,
+        drive: Pick<ProtonDriveClient | ProtonDrivePublicLinkClient, 'getFileUploader' | 'getFileRevisionUploader'>,
         task: FileUploadTask,
         metadata: {
             mediaType: string;

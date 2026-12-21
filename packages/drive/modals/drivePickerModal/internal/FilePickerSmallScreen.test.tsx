@@ -25,7 +25,7 @@ const files = (...names: string[]) => Object.fromEntries(names.map((name) => [na
 
 const open = async (config: Parameters<typeof createDrive>[0], options: Partial<FilePickerModalOptions> = {}) => {
     const { drive } = createDrive(config);
-    renderWithDrive(<FilePickerModalHost {...options} />, { drive });
+    renderWithDrive(<FilePickerModalHost drive={drive} {...options} />, { drive });
     await driver.root.getByText('Open').click();
     await picker.waitForOpened();
     await driver.expect.visible(picker.row(Object.values(config)[0].name));
@@ -148,7 +148,7 @@ describe('FilePickerModal on a small screen', () => {
                 yield { ...node, membership: { role: 'viewer', inviteTime: new Date() } } as typeof node;
             }
         };
-        renderWithDrive(<FilePickerModalHost />, { drive });
+        renderWithDrive(<FilePickerModalHost drive={drive} />, { drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
         await driver.expect.visible(picker.row('report.pdf'));
@@ -162,7 +162,7 @@ describe('FilePickerModal on a small screen', () => {
 
     it('lists the computers, and the title still opens the location menu from there', async () => {
         const { drive } = createDrive(files('report'), { devices: ['MacBook Pro'] });
-        renderWithDrive(<FilePickerModalHost />, { drive });
+        renderWithDrive(<FilePickerModalHost drive={drive} />, { drive });
         await driver.root.getByText('Open').click();
         await picker.waitForOpened();
         await driver.expect.visible(picker.row('report.pdf'));

@@ -13,7 +13,7 @@ import { getEllipsedName } from '../../../modules/intl';
 import { getNotificationsManager } from '../../../modules/notifications';
 import { loadThumbnail } from '../../../modules/thumbnails';
 import { validateNodeName } from '../../../modules/validation';
-import { NodeType, getDrive } from '../../../sdk';
+import { NodeType } from '../../../sdk';
 import { FolderBlockedReason, getFolderBlockedReason, getFolderPath } from './folderPickerRules';
 import { isFileAccepted } from './isFileAccepted';
 import { iteratePickerItems } from './iteratePickerItems';
@@ -100,7 +100,7 @@ const addPickedUpToLimit = (next: Map<string, SelectedFile>, items: FilePickerIt
     return next;
 };
 
-export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: UseFilePickerModalStateProps) => {
+export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...options }: UseFilePickerModalStateProps) => {
     const folderOptions = options.mode === 'folder' ? options : undefined;
     const fileOptions = options.mode === 'folder' ? undefined : options;
     const maxItems = fileOptions?.maxItems;
@@ -126,7 +126,6 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
         }
         const controller = new AbortController();
         const start = async () => {
-            const drive = getDrive();
             const root = await drive.getMyFilesRootFolder();
             const initial = initialFolderUid
                 ? await getFolderPath(drive, initialFolderUid, root.uid, controller.signal)
@@ -149,7 +148,7 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
             }
         });
         return () => controller.abort();
-    }, [initialFolderUid, getDisabledReason, onClose]);
+    }, [drive, initialFolderUid, getDisabledReason, onClose]);
 
     const [items, setItems] = useState<Items>({ status: 'loading', items: [] });
     const [reloadCount, setReloadCount] = useState(0);
@@ -187,7 +186,7 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
         setItems({ status: 'loading', items: [] });
         void (async () => {
             try {
-                for await (const item of iteratePickerItems(getDrive(), path, controller.signal)) {
+                for await (const item of iteratePickerItems(drive, path, controller.signal)) {
                     if (controller.signal.aborted) {
                         return;
                     }
@@ -223,7 +222,7 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
             controller.abort();
             clearTimeout(timer);
         };
-    }, [path, reloadCount, isStarted]);
+    }, [drive, path, reloadCount, isStarted]);
 
     const navigate = useCallback((next: FilePickerPath) => {
         setHistory(({ entries, index }) => ({
@@ -398,6 +397,7 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
         upload,
         cancelUploads,
     } = useFilePickerUpload({
+        drive,
         path,
         onUploaded: addUploaded,
     });
@@ -434,7 +434,6 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
         const createdIn = path;
         setCreatingFolder(true);
         try {
-            const drive = getDrive();
             const parentUid = createdIn.crumbs.at(-1)?.uid ?? (await drive.getMyFilesRootFolder()).uid;
             const folder = await drive.createFolder(parentUid, name);
             // Like the create folder modal: the Drive app lists it at once.
@@ -467,11 +466,14 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
     };
 
     /** Loads a file's thumbnail through the shared thumbnails module, read back with `useThumbnail(revisionUid)`. */
-    const loadRowThumbnail = useCallback((row: FilePickerRow) => {
-        if (row.type === NodeType.File && row.revisionUid) {
-            loadThumbnail(getDrive(), { nodeUid: row.uid, revisionUid: row.revisionUid });
-        }
-    }, []);
+    const loadRowThumbnail = useCallback(
+        (row: FilePickerRow) => {
+            if (row.type === NodeType.File && row.revisionUid) {
+                loadThumbnail(drive, { nodeUid: row.uid, revisionUid: row.revisionUid });
+            }
+        },
+        [drive]
+    );
 
     /** Adds every selectable file of the open folder, up to the limit. Clearing is `clearFolderSelection`. */
     const selectAllInFolder = () => {
@@ -536,7 +538,7 @@ export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: U
     const pick = async (signal: AbortSignal) => {
         if (folderOptions) {
             const folder = currentFolder ?? {
-                uid: (await getDrive().getMyFilesRootFolder()).uid,
+                uid: (await drive.getMyFilesRootFolder()).uid,
                 name: getLocationLabel(FilePickerLocation.MyFiles),
             };
             if (!signal.aborted) {

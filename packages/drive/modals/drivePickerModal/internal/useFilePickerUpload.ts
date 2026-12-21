@@ -7,8 +7,14 @@ import { useShallow } from 'zustand/react/shallow';
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
 import { getNodeEffectiveRole } from '../../../modules/nodes';
 import { getNotificationsManager } from '../../../modules/notifications';
-import { UploadStatus, isTerminalStatus, uploadManager, useUploadQueueStore } from '../../../modules/upload';
-import { MemberRole, getDrive } from '../../../sdk';
+import {
+    type FileUploadClient,
+    UploadStatus,
+    isTerminalStatus,
+    uploadManager,
+    useUploadQueueStore,
+} from '../../../modules/upload';
+import { MemberRole, type ProtonDriveClient } from '../../../sdk';
 import { toPickerItem } from './iteratePickerItems';
 import type { FilePickerItem, FilePickerPath } from './types';
 import { FilePickerLocation, UploadBlockedReason } from './types';
@@ -25,6 +31,7 @@ const notifyError = (text: string) =>
     getNotificationsManager().createNotification({ type: 'error', text, preWrap: true });
 
 type Props = {
+    drive: FileUploadClient & Pick<ProtonDriveClient, 'getMyFilesRootFolder'>;
     path: FilePickerPath;
     /** Called with each uploaded file once Drive has it, and the picker path it was uploaded from. */
     onUploaded: (item: FilePickerItem, uploadedFrom: FilePickerPath) => void;
@@ -34,7 +41,7 @@ type Props = {
  * Uploads files into the open folder through Drive's upload module, like the Drive app: thumbnails, name conflicts
  * (renamed) and, in the Drive app, its transfer manager. The picker follows only its own files in the upload queue.
  */
-export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
+export const useFilePickerUpload = ({ drive, path, onUploaded }: Props) => {
     // The files of the uploads in progress, and the path each was uploaded from. Emptied once they all end, so the
     // progress of the next upload starts from zero.
     const [batch, setBatch] = useState<ReadonlyMap<File, FilePickerPath>>(() => new Map());
@@ -110,7 +117,6 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
             return;
         }
         let isCurrent = true;
-        const drive = getDrive();
         drive
             .getNode(roleCheckUid)
             .then((node) => getNodeEffectiveRole(node, drive))
@@ -128,7 +134,7 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
         return () => {
             isCurrent = false;
         };
-    }, [roleCheckUid]);
+    }, [drive, roleCheckUid]);
     let blockedReason: UploadBlockedReason | undefined;
     if (isDeviceRoot) {
         blockedReason = UploadBlockedReason.DeviceRoot;
@@ -158,7 +164,7 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
                 startedReads += 1;
                 setReadingCount((count) => count + 1);
                 // Read back from Drive: a name conflict may have renamed the file.
-                getDrive()
+                drive
                     .getNode(entry.nodeUid)
                     .then((node) => {
                         const item = toPickerItem(node);
@@ -204,7 +210,7 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
             }
         }
         cancelRunningUploads();
-    }, [entries, batch, startingCount, readingCount, onUploaded, updateBatch, cancelRunningUploads]);
+    }, [drive, entries, batch, startingCount, readingCount, onUploaded, updateBatch, cancelRunningUploads]);
 
     const upload = (fileList: FileList | File[] | null) => {
         const picked = fileList ? [...fileList] : [];
@@ -217,8 +223,8 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
         setStartingCount((count) => count + 1);
         void (async () => {
             try {
-                const parentUid = path.crumbs.at(-1)?.uid ?? (await getDrive().getMyFilesRootFolder()).uid;
-                await uploadManager.upload(picked, parentUid);
+                const parentUid = path.crumbs.at(-1)?.uid ?? (await drive.getMyFilesRootFolder()).uid;
+                await uploadManager.upload(picked, parentUid, drive);
                 // The picker may have been closed meanwhile, and its effects with it: the files that just reached the
                 // queue still have to be cancelled, if `cancelUploads` was called for them.
                 cancelRunningUploads();

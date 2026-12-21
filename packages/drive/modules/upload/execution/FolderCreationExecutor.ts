@@ -10,7 +10,7 @@ import { TaskExecutor } from './TaskExecutor';
  */
 export class FolderCreationExecutor extends TaskExecutor<FolderCreationTask> {
     async execute(task: FolderCreationTask): Promise<void> {
-        const drive = UploadDriveClientRegistry.getDriveClient();
+        const drive = task.drive ?? UploadDriveClientRegistry.getDriveClient();
 
         try {
             const folder = await drive.createFolder(task.parentUid, task.name, task.modificationTime);

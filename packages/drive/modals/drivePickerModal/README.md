@@ -12,6 +12,7 @@ import { useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
 
 showDrivePickerModal({
+    drive,
     mode: 'file',
     maxItems: 5,
     accept: ['.pdf', 'image/*'],
@@ -34,7 +35,7 @@ return <>{drivePickerModal}</>;
 | `accept` | all | Like the `accept` attribute of a file input: `.pdf`, `application/pdf`, `image/*`. Other files stay listed, dimmed, with "Not supported". |
 | `onPick` | required | Gets the picked files when the user confirms. It may return a promise: Add shows a loader until it settles, and a second click doesn't call it again. The picker closes once it resolves. The second argument is `{ signal }`: it is aborted if the user closes the picker (Cancel, close, Escape) while the promise runs, so stop your work then. After an abort the picker ignores what your promise returns or throws, and never closes a picker opened later. If it throws or rejects, the picker stays open with the picks and shows a generic error. The picker doesn't report your error to Sentry, as its message may hold file names: report it yourself, without names. Names come as the picker shows them, with right-to-left override characters replaced like in the Drive explorer. Read their content, thumbnail or revisions through `@proton/drive/sdk` with each `uid`. |
 
-The picker returns the file UID and metadata regardless of size. The app decides whether to download the file or offer a public link. For link sharing, use `getDrive().shareNode` from `@proton/drive/sdk` with `urlAccess` after the user chooses to share.
+The picker returns the file UID and metadata regardless of size. The app decides whether to download the file or offer a public link. For link sharing, use `drive.shareNode` with `urlAccess` after the user chooses to share.
 
 `size`, `mediaType` and `modificationTime` of a picked file are what the uploader claimed: Drive's server doesn't check them. Never use `size` as a limit (a file may be larger than it says): apply limits to the bytes you download.
 
@@ -60,10 +61,13 @@ Proton Docs and Sheets documents have no file content to read, so they are alway
 
 ## Folder mode
 
+Pass the app’s initialized `drive` client each time you open the picker.
+
 `useDrivePickerModal` returns a single modal for both modes. Call `showDrivePickerModal` with `mode: 'file'` to select files or `mode: 'folder'` to return one writable destination.
 
 ```tsx
 showDrivePickerModal({
+    drive,
     mode: 'folder',
     onPick: async ({ uid, name }, { signal }) => {
         await saveAttachment(uid, signal);

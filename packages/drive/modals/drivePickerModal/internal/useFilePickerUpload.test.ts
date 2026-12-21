@@ -2,9 +2,9 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
 import { setNotificationsManager } from '../../../modules/notifications';
-import { createMockNodeEntity } from '../../../modules/testing';
+import { FakeDriveClient, createMockNodeEntity } from '../../../modules/testing';
 import { UploadStatus, uploadManager, useUploadQueueStore } from '../../../modules/upload';
-import { MemberRole, NodeType, getDrive } from '../../../sdk';
+import { MemberRole, NodeType } from '../../../sdk';
 import { FilePickerLocation, UploadBlockedReason } from './types';
 import type { FilePickerPath } from './types';
 import { useFilePickerUpload } from './useFilePickerUpload';
@@ -14,17 +14,12 @@ vi.mock('../../../modules/upload', async () => ({
     ...(await vi.importActual('../../../modules/upload')),
     uploadManager: { upload: vi.fn(), cancel: vi.fn() },
 }));
-vi.mock('../../../sdk', async () => ({
-    ...(await vi.importActual('../../../sdk')),
-    getDrive: vi.fn(),
-}));
-
 const createNotification = vi.fn();
 
 const myFilesRoot: FilePickerPath = { location: FilePickerLocation.MyFiles, crumbs: [] };
 const docs: FilePickerPath = { location: FilePickerLocation.SharedWithMe, crumbs: [{ uid: 'docs', name: 'Docs' }] };
 
-const drive = {
+const drive = Object.assign(new FakeDriveClient(), {
     getMyFilesRootFolder: vi.fn(async () => createMockNodeEntity({ uid: 'root', type: NodeType.Folder })),
     getNode: vi.fn(async (uid: string) => {
         if (uid === 'docs' || uid === 'read-only') {
@@ -36,7 +31,7 @@ const drive = {
         }
         return createMockNodeEntity({ uid, type: NodeType.File, name: { ok: true, value: 'report (1).pdf' } });
     }),
-};
+});
 
 /** Puts one of the picker's files in the upload queue, as the upload module does once it starts. */
 const setQueued = (
@@ -62,7 +57,7 @@ const setQueued = (
 
 const render = (path: FilePickerPath) => {
     const onUploaded = vi.fn();
-    const hook = renderHook(({ path }) => useFilePickerUpload({ path, onUploaded }), {
+    const hook = renderHook(({ path }) => useFilePickerUpload({ drive, path, onUploaded }), {
         initialProps: { path },
     });
     return { ...hook, onUploaded };
@@ -72,7 +67,6 @@ describe('useFilePickerUpload', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         setNotificationsManager({ createNotification } as never);
-        vi.mocked(getDrive).mockReturnValue(drive as never);
         useUploadQueueStore.setState({ queue: new Map() });
         // Like the upload module, queue the files before resolving.
         vi.mocked(uploadManager.upload).mockImplementation(async (files) => {
@@ -103,7 +97,7 @@ describe('useFilePickerUpload', () => {
         await waitFor(() => expect(result.current.canUpload).toBe(true));
 
         act(() => result.current.upload([file]));
-        await waitFor(() => expect(uploadManager.upload).toHaveBeenCalledWith([file], 'root'));
+        await waitFor(() => expect(uploadManager.upload).toHaveBeenCalledWith([file], 'root', drive));
 
         setQueued(file, UploadStatus.InProgress);
         expect(result.current.uploadingCount).toBe(1);
@@ -148,7 +142,7 @@ describe('useFilePickerUpload', () => {
         await waitFor(() => expect(result.current.canUpload).toBe(true));
 
         act(() => result.current.upload([file]));
-        await waitFor(() => expect(uploadManager.upload).toHaveBeenCalledWith([file], 'docs'));
+        await waitFor(() => expect(uploadManager.upload).toHaveBeenCalledWith([file], 'docs', drive));
 
         setQueued(new File(['y'], 'other.txt'), UploadStatus.Finished, { nodeUid: 'other' });
         // Only a.txt, still pending, counts.

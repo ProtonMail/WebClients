@@ -5,6 +5,8 @@ import type { ProtonDrivePublicLinkClient } from '@protontech/drive-sdk/dist/pro
 import { useUploadQueueStore } from '../store/uploadQueue.store';
 import { UploadStatus, isTerminalStatus } from '../types';
 
+type TransferClient = Pick<ProtonDriveClient | ProtonDrivePhotosClient | ProtonDrivePublicLinkClient, 'onMessage'>;
+
 /**
  * Tracks SDK upload transfer activity (paused/resumed state)
  *
@@ -12,50 +14,34 @@ import { UploadStatus, isTerminalStatus } from '../types';
  * for downloads as well. Consider making it generic to handle both upload and download transfers.
  */
 export class SDKTransferActivity {
-    private sdkEventsDisposer: (() => void) | null = null;
-    private isAutomaticallyPaused = false;
+    // Unscoped transfers use the registry. Picker sessions can overlap in the same queue.
+    private disposers = new Map<TransferClient | undefined, () => void>();
+    private paused = new Set<TransferClient | undefined>();
 
-    /**
-     * Subscribe to SDK TransfersPaused and TransfersResumed events
-     */
-    subscribe(drive: ProtonDriveClient | ProtonDrivePhotosClient | ProtonDrivePublicLinkClient): void {
-        if (this.sdkEventsDisposer) {
+    subscribe(drive: TransferClient, scope?: TransferClient): void {
+        if (this.disposers.has(scope)) {
             return;
         }
-
-        const unsubscribePaused = drive.onMessage(SDKEvent.TransfersPaused, () => this.handleTransfersPaused());
-        const unsubscribeResumed = drive.onMessage(SDKEvent.TransfersResumed, () => this.handleTransfersResumed());
-
-        this.sdkEventsDisposer = () => {
+        const unsubscribePaused = drive.onMessage(SDKEvent.TransfersPaused, () => this.handleTransfersPaused(scope));
+        const unsubscribeResumed = drive.onMessage(SDKEvent.TransfersResumed, () => this.handleTransfersResumed(scope));
+        this.disposers.set(scope, () => {
             unsubscribePaused();
             unsubscribeResumed();
-        };
+        });
     }
 
-    /**
-     * Unsubscribe from SDK events
-     */
     unsubscribe(): void {
-        if (!this.sdkEventsDisposer) {
-            return;
-        }
-
-        this.sdkEventsDisposer();
-        this.sdkEventsDisposer = null;
+        this.disposers.forEach((dispose) => dispose());
+        this.disposers.clear();
+        this.paused.clear();
     }
 
-    /**
-     * Check if currently subscribed to SDK events
-     */
-    isSubscribed(): boolean {
-        return this.sdkEventsDisposer !== null;
+    isSubscribed(scope?: TransferClient): boolean {
+        return this.disposers.has(scope);
     }
 
-    /**
-     * Check if transfers are automatically paused by SDK
-     */
-    isPaused(): boolean {
-        return this.isAutomaticallyPaused;
+    isPaused(scope?: TransferClient): boolean {
+        return this.paused.has(scope);
     }
 
     /**
@@ -65,7 +51,7 @@ export class SDKTransferActivity {
         const uploadQueueStore = useUploadQueueStore.getState();
         const hasActiveUploads = uploadQueueStore.getQueue().some((item) => !isTerminalStatus(item.status));
 
-        if (!hasActiveUploads && this.sdkEventsDisposer) {
+        if (!hasActiveUploads && this.disposers.size) {
             this.unsubscribe();
         }
     }
@@ -73,13 +59,13 @@ export class SDKTransferActivity {
     /**
      * Handle SDK TransfersPaused event - mark all in-progress uploads as paused
      */
-    private handleTransfersPaused(): void {
+    private handleTransfersPaused(scope?: TransferClient): void {
         const uploadQueueStore = useUploadQueueStore.getState();
-        this.isAutomaticallyPaused = true;
+        this.paused.add(scope);
 
         const allItems = uploadQueueStore.getQueue();
         const inProgressIds = allItems
-            .filter((item) => item.status === UploadStatus.InProgress)
+            .filter((item) => item.drive === scope && item.status === UploadStatus.InProgress)
             .map((item) => item.uploadId);
         if (inProgressIds.length > 0) {
             uploadQueueStore.updateQueueItems(inProgressIds, { status: UploadStatus.PausedServer });
@@ -89,13 +75,13 @@ export class SDKTransferActivity {
     /**
      * Handle SDK TransfersResumed event - resume all paused uploads
      */
-    private handleTransfersResumed(): void {
+    private handleTransfersResumed(scope?: TransferClient): void {
         const uploadQueueStore = useUploadQueueStore.getState();
-        this.isAutomaticallyPaused = false;
+        this.paused.delete(scope);
 
         const allItems = uploadQueueStore.getQueue();
         const pausedIds = allItems
-            .filter((item) => item.status === UploadStatus.PausedServer)
+            .filter((item) => item.drive === scope && item.status === UploadStatus.PausedServer)
             .map((item) => item.uploadId);
         if (pausedIds.length > 0) {
             uploadQueueStore.updateQueueItems(pausedIds, { status: UploadStatus.InProgress });

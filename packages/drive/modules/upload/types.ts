@@ -7,6 +7,19 @@ import type {
 import type { ProtonDrivePhotosClient } from '@protontech/drive-sdk/dist/protonDrivePhotosClient';
 import type { ProtonDrivePublicLinkClient } from '@protontech/drive-sdk/dist/protonDrivePublicLinkClient';
 
+// Kept with the queue entry so retries and concurrent batches use the originating session.
+export type FileUploadClient = Pick<
+    ProtonDriveClient,
+    | 'getNode'
+    | 'getNodeHierarchy'
+    | 'getSharingInfo' // Required by BusDriver when emitting upload events.
+    | 'getFileUploader'
+    | 'getFileRevisionUploader'
+    | 'createFolder'
+    | 'getAvailableName'
+    | 'onMessage'
+>;
+
 export type FileUploadEvent =
     | { type: 'file:queued'; uploadId: string; isForPhotos: boolean }
     | { type: 'file:preparing'; uploadId: string; isForPhotos: boolean }
@@ -62,6 +75,7 @@ type BaseFileUploadTask = {
 };
 
 export type FileUploadTask = BaseFileUploadTask & {
+    drive?: FileUploadClient;
     type: NodeType.File;
     parentUid: string;
     isForPhotos?: false;
@@ -73,6 +87,7 @@ export type PhotosUploadTask = BaseFileUploadTask & {
 };
 
 export type FolderCreationTask = {
+    drive?: FileUploadClient;
     uploadId: string;
     type: NodeType.Folder;
     name: string;
@@ -136,6 +151,7 @@ export enum UploadStatus {
 }
 
 type BaseUploadItem = {
+    drive?: FileUploadClient;
     uploadId: string;
     name: string;
     status: UploadStatus;
@@ -203,7 +219,7 @@ export function isTerminalStatus(status: UploadStatus | undefined): boolean {
     return status !== undefined && TERMINAL_UPLOAD_STATUSES.has(status);
 }
 
-type DriveUploadClient = ProtonDriveClient | ProtonDrivePublicLinkClient | ProtonDrivePhotosClient;
+type DriveUploadClient = FileUploadClient | ProtonDrivePublicLinkClient | ProtonDrivePhotosClient;
 
 export type EventCallback = (event: UploadEvent) => Promise<void>;
 

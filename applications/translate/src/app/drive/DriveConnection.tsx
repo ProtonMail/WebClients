@@ -64,6 +64,7 @@ const DriveConnection = ({ onReady }: Props) => {
     const chooseFile = ({ accept, getMaxBytes, onFile, onTooLarge }: DriveFileRequest) => {
         const drive = getStartedDrive();
         showDrivePickerModal({
+            drive,
             mode: 'file',
             title: c('Title').t`Choose a file from ${DRIVE_APP_NAME}`,
             multiple: false,
