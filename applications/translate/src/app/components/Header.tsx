@@ -158,9 +158,9 @@ export const Header = ({ mode, documentsActivity, onModeChange, onHome, onPrivac
             </nav>
 
             <div className="flex flex-nowrap items-center justify-end gap-2 text-nowrap">
+                {headerItems.map(renderItem)}
                 {/* On a phone, the menu has it */}
                 {isWide && <ThemeMenu />}
-                {headerItems.map(renderItem)}
                 {isSignedIn ? (
                     <>
                         <Suspense fallback={null}>
