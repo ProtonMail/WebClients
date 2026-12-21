@@ -46,6 +46,13 @@
       ],
       "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
         "Su autorretrato. Use las teclas de flecha o tóquelo para moverlo a otra esquina."
+      ],
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participante más",
+        "${ hiddenCount } participantes más"
+      ],
+      "hand raised": [
+        "mano levantada"
       ]
     },
     "Accessibility announcement": {
@@ -211,6 +218,18 @@
       ],
       "Your own background applied": [
         "Su fondo propio aplicado"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Las salas de reuniones se cierran en menos de 10 segundos"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Las salas de reuniones se cierran en menos de un minuto"
+      ],
+      "You’re back in the main room": [
+        "Ha regresado a la sala principal"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Usted está en ${ roomLabel }"
       ]
     },
     "Action": {
@@ -998,6 +1017,36 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Allow whiteboard": [
+        "Permitir pizarra"
+      ],
+      "Breakout rooms": [
+        "Salas de reuniones"
+      ],
+      "Close breakout rooms": [
+        "Cerrar salas de reuniones"
+      ],
+      "Dismiss message from the host": [
+        "Descartar mensajes del anfitrión"
+      ],
+      "Join ${ roomLabel }": [
+        "Unirse a ${ roomLabel }"
+      ],
+      "Move ${ participantName }": [
+        "Mover ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Abrir salas de reuniones"
+      ],
+      "Open picture-in-picture": [
+        "Abrir imagen en imagen"
+      ],
+      "Return to main room": [
+        "Regresar a la sala principal"
+      ],
+      "Send to all rooms": [
+        "Enviar a todas las salas"
       ]
     },
     "Action for camera": {
@@ -1116,6 +1165,9 @@
       ],
       "Waiting room": [
         "Sala de espera"
+      ],
+      "Allow whiteboard": [
+        "Permitir pizarra"
       ]
     },
     "Apps dropdown": {
@@ -2811,6 +2863,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "Está enviando archivos muy rápido. Espere un momento e intente de nuevo."
+      ],
+      "Breakout rooms are already open": [
+        "Las salas de reuniones ya están abiertas"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "No se pudieron cerrar las salas de reuniones. Intente de nuevo."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "No se pudieron abrir las salas de reuniones. Intente de nuevo."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Ingrese un número del 1 al ${ maxRooms }"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Ingrese un número entero de minutos, o déjelo vacío"
+      ],
+      "The message could not be sent. Try again.": [
+        "No se pudo enviar el mensaje. Intente de nuevo."
+      ],
+      "The participant could not be moved. Try again.": [
+        "No se pudieron mover los participantes. Intente de nuevo."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Este mensaje es demasiado largo. Acórtelo e intente de nuevo."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Demasiados intentos. Espere un momento e intente de nuevo."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Demasiados mensajes. Espere un momento e intente de nuevo."
       ]
     },
     "Error message": {
@@ -4149,6 +4231,51 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Usted es la última persona con la pizarra. Cuando salga, la pizarra se eliminará."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } se movió a ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Las salas de reuniones se están cerrando"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Las salas de reuniones cierran en ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Salas de reuniones abiertas"
+      ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Todos en la reunión pueden usar la pizarra."
+      ],
+      "In a breakout room": [
+        "En una sala de reunión"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "En una sala de reunión · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Mensaje enviado a todas las salas"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Moviéndose a ${ roomLabel }…"
+      ],
+      "No one can use the whiteboard": [
+        "Nadie puede usar la pizarra"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Los participantes se distribuyen uniformemente en todas las salas."
+      ],
+      "Returning to the main room…": [
+        "Regresando a la sala principal…"
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "El anfitrión desactivó la pizarra para esta reunión."
+      ],
+      "You’re here": [
+        "Usted está aquí"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Usted está en ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4589,6 +4716,39 @@
       ],
       "Your password (trusted contact)": [
         "Su contraseña (contacto de confianza)"
+      ],
+      "Allow participants to return to the main room": [
+        "Permitir que los participantes regresen a la sala principal"
+      ],
+      "Assignment": [
+        "Asignación"
+      ],
+      "Automatic": [
+        "Automático"
+      ],
+      "Breakout room": [
+        "Sala de reunión"
+      ],
+      "Main room": [
+        "Sala principal"
+      ],
+      "Manual": [
+        "Manual"
+      ],
+      "Message to all rooms": [
+        "Mensaje a todas las salas"
+      ],
+      "Number of rooms": [
+        "Número de salas"
+      ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nombre de la sala ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Temporizador en minutos"
       ]
     },
     "Link": {
@@ -5510,6 +5670,12 @@
       ],
       "You’re offline": [
         "No tiene conexión"
+      ],
+      "Breakout rooms": [
+        "Salas de reuniones"
+      ],
+      "Message from the host": [
+        "Mensaje del anfitrión"
       ]
     },
     "Today icon tooltip in mini calendar": {

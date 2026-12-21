@@ -211,6 +211,18 @@
       ],
       "Your own background applied": [
         "Uw eigen achtergrond toegepast"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Groepsruimten sluiten over minder dan 10 seconden"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Groepsruimten sluiten over minder dan een minuut"
+      ],
+      "You’re back in the main room": [
+        "U bent terug in de hoofdruimte"
+      ],
+      "You’re in ${ roomLabel }": [
+        "U bent in ${ roomLabel }"
       ]
     },
     "Action": {
@@ -1001,6 +1013,30 @@
       ],
       "Zoom out": [
         "Zoom uit"
+      ],
+      "Breakout rooms": [
+        "Groepsruimten"
+      ],
+      "Close breakout rooms": [
+        "Groepsruimten sluiten"
+      ],
+      "Dismiss message from the host": [
+        "Bericht van de host sluiten"
+      ],
+      "Join ${ roomLabel }": [
+        "Deelnemen aan ${ roomLabel }"
+      ],
+      "Move ${ participantName }": [
+        "${ participantName } verplaatsen"
+      ],
+      "Open breakout rooms": [
+        "Groepsruimten openen"
+      ],
+      "Return to main room": [
+        "Terugkeren naar de hoofdruimte"
+      ],
+      "Send to all rooms": [
+        "Naar alle ruimtes verzenden"
       ]
     },
     "Action for camera": {
@@ -2817,6 +2853,36 @@
       ],
       "You’re sending files too fast. Wait a moment and try again.": [
         "U verstuurt bestanden te snel. Wacht even en probeer het opnieuw."
+      ],
+      "Breakout rooms are already open": [
+        "Groepsruimten zijn al geopend"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Groepsruimten konden niet worden gesloten. Probeer het opnieuw."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Groepsruimten konden niet worden geopend. Probeer het opnieuw."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Voer een getal van 1 tot ${ maxRooms } in"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Voer een geheel aantal minuten in of laat het leeg"
+      ],
+      "The message could not be sent. Try again.": [
+        "Het bericht kon niet worden verzonden. Probeer het opnieuw."
+      ],
+      "The participant could not be moved. Try again.": [
+        "De deelnemer kon niet worden verplaatst. Probeer het opnieuw."
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Dit bericht is te lang. Kort het in en probeer het opnieuw."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Te veel pogingen. Wacht even en probeer het opnieuw."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Te veel berichten. Wacht even en probeer het opnieuw."
       ]
     },
     "Error message": {
@@ -4164,6 +4230,42 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "U bent de laatste met het whiteboard. Wanneer u vertrekt, wordt het verwijderd."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } is verplaatst naar ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "Groepsruimten worden gesloten"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Groepsruimten sluiten over ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Groepsruimten geopend"
+      ],
+      "In a breakout room": [
+        "In een groepsruimte"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "In een groepsruimte · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Bericht naar alle ruimtes verzonden"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Verplaatsen naar ${ roomLabel }…"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Deelnemers worden gelijkmatig over de groepsruimten verdeeld."
+      ],
+      "Returning to the main room…": [
+        "Terugkeren naar de hoofdruimte…"
+      ],
+      "You’re here": [
+        "U bent hier"
+      ],
+      "You’re in ${ roomLabel }": [
+        "U bent in ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4604,6 +4706,39 @@
       ],
       "Your password (trusted contact)": [
         "Uw wachtwoord (vertrouwd contact)"
+      ],
+      "Allow participants to return to the main room": [
+        "Deelnemers toestaan terug te keren naar de hoofdruimte"
+      ],
+      "Assignment": [
+        "Toewijzing"
+      ],
+      "Automatic": [
+        "Automatisch"
+      ],
+      "Breakout room": [
+        "Groepsruimte"
+      ],
+      "Main room": [
+        "Hoofdruimte"
+      ],
+      "Manual": [
+        "Handmatig"
+      ],
+      "Message to all rooms": [
+        "Bericht aan alle ruimtes"
+      ],
+      "Number of rooms": [
+        "Aantal groepsruimten"
+      ],
+      "Room ${ roomNumber }": [
+        "Ruimte ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Naam van ruimte ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Timer in minuten"
       ]
     },
     "Link": {
@@ -5525,6 +5660,12 @@
       ],
       "You’re offline": [
         "U bent offline"
+      ],
+      "Breakout rooms": [
+        "Groepsruimten"
+      ],
+      "Message from the host": [
+        "Bericht van de host"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -43,6 +43,15 @@
       ],
       "speaking": [
         "прамоўца"
+      ],
+      "${ hiddenCount } more participant": [
+        "Яшчэ ${ hiddenCount } удзельнік",
+        "Яшчэ ${ hiddenCount } удзельнікі",
+        "Яшчэ ${ hiddenCount } удзельнікаў",
+        "Яшчэ ${ hiddenCount } удзельнікаў"
+      ],
+      "hand raised": [
+        "рука паднятая"
       ]
     },
     "Accessibility announcement": {
@@ -213,6 +222,12 @@
       ],
       "You’re in ${ roomLabel }": [
         "Вы ў ${ roomLabel }"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Пакоі для групавых сустрэч закрыюцца менш чым праз адну хвіліну"
+      ],
+      "You’re back in the main room": [
+        "Вы вярнуліся ў асноўны пакой"
       ]
     },
     "Action": {
@@ -1013,6 +1028,33 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
+      "Close breakout rooms": [
+        "Закрыць пакоі для групавых сустрэч"
+      ],
+      "Dismiss message from the host": [
+        "Адхіліць паведамленне ад арганізатара"
+      ],
+      "Join ${ roomLabel }": [
+        "Далучыцца да ${ roomLabel }"
+      ],
+      "Open breakout rooms": [
+        "Адкрыць пакоі для групавых сустрэч"
+      ],
+      "Open picture-in-picture": [
+        "Адкрыць відарыс у відарысе"
+      ],
+      "Return to main room": [
+        "Вярнуцца ў галоўны пакой"
+      ],
+      "Send to all rooms": [
+        "Адправіць ва ўсе пакоі"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Паглядзець прэзентацыю ${ presenterName }"
       ]
     },
     "Action for camera": {
@@ -2557,7 +2599,7 @@
         "Выберыце відарыс JPEG, PNG або WebP"
       ],
       "Picture-in-picture failed. Try again.": [
-        "Збой функцыі «Малюнак у малюнку». Паўтарыце спробу."
+        "Збой функцыі відарыс у відарысе. Паўтарыце спробу."
       ],
       "Reaction not sent. Try again.": [
         "Рэакцыя не адпраўлена. Паўтарыце спробу."
@@ -2744,6 +2786,30 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Здаецца, што гадзіннік вашай прылады не сінхранізаваны. Праверце сістэмны час і паўтарыце спробу."
+      ],
+      "Breakout rooms are already open": [
+        "Пакой для групавых сустрэч ужо адкрыты"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Увядзіце лічбу ад 1 да ${ maxRooms }"
+      ],
+      "Send or remove the attached file first": [
+        "Спачатку адправіць або выдаліць далучаны файл"
+      ],
+      "The message could not be sent. Try again.": [
+        "Немагчыма адправіць паведамленне. Паўтарыце спробу."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Гэты эмодзі нельга выкарыстоўваць у якасці рэакцыі. Выберыце іншы."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Занадта вялікі файл. Максімальны памер файла: ${ maxSize }"
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Занадта доўгае паведамленне. Скараціце яго і паўтарыце спробу."
+      ],
+      "Wait for the attached file to be sent": [
+        "Пачакайце, пакуль будзе адпраўлены далучаны файл"
       ]
     },
     "Error message": {
@@ -3953,6 +4019,42 @@
       ],
       "You’re in ${ roomLabel }": [
         "Вы ў ${ roomLabel }"
+      ],
+      "A participant started the whiteboard": [
+        "Удзельнік запусціў дошку"
+      ],
+      "Breakout rooms are closing": [
+        "Пакоі для групавых сустрэч закрыты"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Пакоі для групавых сустрэч закрываюцца праз ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Пакоі для групавых сустрэч адкрыты"
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Падключыце мікрафон або праверце свае сістэмныя налады."
+      ],
+      "In a breakout room": [
+        "У пакоі для групавых сустрэч"
+      ],
+      "No one can use the whiteboard": [
+        "Ніхто не можа выкарыстоўваць дошку"
+      ],
+      "Returning to the main room…": [
+        "Вяртанне ў галоўны пакой…"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Увайдзіце ў сістэму і паўторна далучыцеся да выкліку, каб абагуліць файлы"
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Арганізатар адключыў дошку для гэтай сустрэчы"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Вы зможаце завяршыць сустрэчу для кожнага ўдзельніка, як толькі зноў падключыцеся да яе."
+      ],
+      "You’re here": [
+        "Вы знаходзіцеся тут"
       ]
     },
     "Keyboard key": {
@@ -4384,6 +4486,42 @@
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (давераны кантакт)"
+      ],
+      "Assignment": [
+        "Прызначэнне"
+      ],
+      "Automatic": [
+        "Аўтаматычна"
+      ],
+      "Automatic picture-in-picture": [
+        "Аўтаматычна відарыс у відарысе"
+      ],
+      "Breakout room": [
+        "Пакой для групавых сустрэч"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Спампоўванне ${ attachment.name }"
+      ],
+      "Main room": [
+        "Галоўны пакой"
+      ],
+      "Manual": [
+        "Уручную"
+      ],
+      "Message to all rooms": [
+        "Паведамленне ўсім пакоям"
+      ],
+      "Number of rooms": [
+        "Колькасць пакояў"
+      ],
+      "Room ${ roomNumber }": [
+        "Пакой ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Назва пакоя ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Таймер у хвілінах"
       ]
     },
     "Link": {
@@ -4600,6 +4738,9 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Заўтра · ${ monthDay }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } у ${ endTimeLabel }"
       ]
     },
     "Meeting schedule, several weekdays": {
@@ -5307,6 +5448,15 @@
       ],
       "You’re offline": [
         "Вы па-за сеткай"
+      ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Выйсці і выдаліць дошку?"
+      ],
+      "Use your microphone?": [
+        "Выкарыстоўваць ваш мікрафон?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5384,6 +5534,11 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "На жаль, у дадзены момант наша каманда падтрымкі знаходзіцца па-за сеткай. Запоўніце форму ніжэй з апісаннем вашай праблемы і мы абавязкова разгледзім яе пасля таго, як станем зноў даступнымі."
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     }
   }

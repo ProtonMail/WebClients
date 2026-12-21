@@ -211,6 +211,18 @@
       ],
       "Your own background applied": [
         "Seu plano de fundo próprio foi aplicado"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "As salas de discussão enceram em 10 segundos."
+      ],
+      "Breakout rooms close in less than a minute": [
+        "As salas de discussão de grupo se enceram em menos de um minuto."
+      ],
+      "You’re back in the main room": [
+        "Você está de volta à sala principal"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Você está em ${ roomLabel }"
       ]
     },
     "Action": {
@@ -562,7 +574,7 @@
         "Depuração da reunião"
       ],
       "Meeting info": [
-        "Informação da reunião:"
+        "Informação da reunião"
       ],
       "Meeting timer": [
         "Temporizador de reunião"
@@ -1001,6 +1013,30 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Breakout rooms": [
+        "Salas de discussão de grupo"
+      ],
+      "Close breakout rooms": [
+        "Fechar salas de discussão de grupo"
+      ],
+      "Dismiss message from the host": [
+        "Ignorar mensagem do anfitrião"
+      ],
+      "Join ${ roomLabel }": [
+        "Junte-se à ${ roomLabel }"
+      ],
+      "Move ${ participantName }": [
+        "Mover ${ participantName }"
+      ],
+      "Open breakout rooms": [
+        "Abrir salas de discussão de grupo"
+      ],
+      "Return to main room": [
+        "Retornar para a sala principal"
+      ],
+      "Send to all rooms": [
+        "Enviar para todas as salas"
       ]
     },
     "Action for camera": {
@@ -2811,6 +2847,33 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Seu microfone está ocupado. Feche outros aplicativos ou abas que estejam usando o microfone e tente novamente."
+      ],
+      "Breakout rooms are already open": [
+        "As salas de discussão de grupo já estão abertas"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "As salas de discussão de grupo não puderam ser encerradas. Tente novamente."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "As salas de discussão de grupo não puderam ser abertas. Tente novamente."
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Insira um número de 1 até ${ maxRooms }"
+      ],
+      "The message could not be sent. Try again.": [
+        "Não foi possível enviar a mensagem. Tente novamente."
+      ],
+      "The participant could not be moved. Try again.": [
+        "O participante não pode ser movido. Tente novamente."
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Este arquivo é muito grande. Os arquivos podem ter até ${ maxSize }."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Muitas tentativas. Aguarde um momento e tente novamente."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Você está enviando arquivos muito rápidos. Aguarde um momento e tente novamente."
       ]
     },
     "Error message": {
@@ -4143,6 +4206,39 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Você é a última pessoa com o quadro branco. Quando você sair, este será excluído."
+      ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } movido para ${ roomLabel }"
+      ],
+      "Breakout rooms are closing": [
+        "As salas de discussão de grupo estão encerrando"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "As salas de discussão de grupo encerram em ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Salas de discussão de grupo abertas"
+      ],
+      "In a breakout room": [
+        "Em uma sala de discussão de grupo"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Em uma sala de discussão de grupo · ${ roomLabel }"
+      ],
+      "Message sent to all rooms": [
+        "Mensagem enviada a todas as salas"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Movendo para ${ roomLabel }…"
+      ],
+      "Returning to the main room…": [
+        "Retornando para a sala principal..."
+      ],
+      "You’re here": [
+        "Você está aqui"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Você está em ${ roomLabel }"
       ]
     },
     "Keyboard key": {
@@ -4580,6 +4676,39 @@
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
+      ],
+      "Allow participants to return to the main room": [
+        "Permitir que os participantes retornem para a sala principal"
+      ],
+      "Assignment": [
+        "Atribuição"
+      ],
+      "Automatic": [
+        "Automático"
+      ],
+      "Breakout room": [
+        "Salas de discussão de grupo"
+      ],
+      "Main room": [
+        "Sala principal"
+      ],
+      "Manual": [
+        "Manual"
+      ],
+      "Message to all rooms": [
+        "Mensagem em todas as salas"
+      ],
+      "Number of rooms": [
+        "Número de salas"
+      ],
+      "Room ${ roomNumber }": [
+        "Sala ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Nome de sala ${ roomNumber }"
+      ],
+      "Timer in minutes": [
+        "Temporizador em minutos"
       ]
     },
     "Link": {
@@ -4872,6 +5001,9 @@
       ],
       "When I share my screen": [
         "Quando compartilho minha tela"
+      ],
+      "When I switch tabs": [
+        "Quando eu mudo de guias"
       ]
     },
     "passwordless": {
@@ -5498,6 +5630,12 @@
       ],
       "You’re offline": [
         "Você está off-line"
+      ],
+      "Breakout rooms": [
+        "Salas de discussão de grupo"
+      ],
+      "Message from the host": [
+        "Mensagem do anfitrião"
       ]
     },
     "Today icon tooltip in mini calendar": {
