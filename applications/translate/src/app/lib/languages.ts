@@ -88,7 +88,10 @@ export const getLanguageDisplayName = (language: Language, uiLocale: string): st
                 languageDisplay: 'standard',
                 // The short name of a region where it has one: "English (UK)".
                 style: 'short',
-            }).of(language) ?? language
+                // Nothing, rather than the code, for a language the browser has no name for, as Chrome on Android has
+                // none for Belarusian and Bosnian: the English name then, not "be".
+                fallback: 'none',
+            }).of(language) ?? getEnglishLanguageName(language)
         );
     } catch {
         return getEnglishLanguageName(language);
