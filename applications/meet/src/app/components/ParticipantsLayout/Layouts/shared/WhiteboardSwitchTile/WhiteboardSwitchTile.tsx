@@ -1,13 +1,16 @@
 import { c } from 'ttag';
 
+import { IcMeetScreenShare } from '@proton/icons/icons/IcMeetScreenShare';
 import { IcMeetWhiteboard } from '@proton/icons/icons/IcMeetWhiteboard';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import type { SwitchTileSource } from '@proton/meet/store/slices/layoutSlice';
 import { SpotlightSources, setSpotlightSource } from '@proton/meet/store/slices/layoutSlice';
 import {
     selectIsLocalScreenShare,
+    selectIsLocalScreenSharePreviewHidden,
     selectScreenSharingParticipantName,
 } from '@proton/meet/store/slices/screenShareStatusSlice';
+import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { useScreenShareLabel } from '../../../../../hooks/screenShare/useScreenShareLabel';
@@ -18,12 +21,19 @@ import './WhiteboardSwitchTile.scss';
 
 const PresentationPreview = () => {
     const videoRef = useScreenShareVideo();
+    const infiniteMirrorFix = useFlag('MeetInfiniteMirrorFix');
+    const isLocalPreviewHidden = useMeetSelector(selectIsLocalScreenSharePreviewHidden);
+    const isPreviewHidden = infiniteMirrorFix && isLocalPreviewHidden;
 
     return (
         <>
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-            <video ref={videoRef} className="w-full h-full block object-contain" playsInline />
-            <span className="gradient-overlay absolute inset-0" />
+            <video
+                ref={videoRef}
+                className={clsx('w-full h-full object-contain', isPreviewHidden ? 'hidden' : 'block')}
+                playsInline
+            />
+            {isPreviewHidden ? <IcMeetScreenShare size={5} /> : <span className="gradient-overlay absolute inset-0" />}
         </>
     );
 };
