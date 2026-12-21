@@ -21,7 +21,7 @@ export const FreeTrialGmailConnected = ({ mailboxSizeBytes }: Props) => {
                 />
                 <span className="text-semibold">{c('Info').t`Gmail connected`}</span>
             </div>
-            <span className="color-weak text-sm">{c('Info').t`Importing in the background.`}</span>
+            <span className="color-weak">{c('Info').t`Importing in the background.`}</span>
             {mailboxSize && (
                 <span className="color-weak text-sm" data-testid="FreeTrialGmailConnected:size">
                     {c('Info').t`Your Gmail mailbox: ${mailboxSize}`}

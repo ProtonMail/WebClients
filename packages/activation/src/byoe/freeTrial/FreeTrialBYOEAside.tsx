@@ -16,27 +16,24 @@ const FreeTrialBYOEAside = () => {
 
     return (
         <>
-            <div
-                className="free-trial-byoe-illustration flex flex-nowrap items-center justify-center relative z-up"
-                aria-hidden="true"
-            >
+            <div className="flex flex-nowrap items-center justify-center relative z-up pt-3 pb-6" aria-hidden="true">
                 <div
-                    className="free-trial-byoe-tile free-trial-byoe-gmail w-custom h-custom flex items-center justify-center"
+                    className="free-trial-byoe-gmail bg-norm shadow-raised shadow-color-primary rounded-xxl w-custom h-custom flex items-center justify-center"
                     style={getSize('4.8125rem')}
                 >
                     <img src={gmailLogo} alt="" width={46} height={35} />
                 </div>
-                <div className="free-trial-byoe-dots flex flex-nowrap items-center">
+                <div className="flex flex-nowrap items-center gap-1 mx-2 opacity-50">
                     {[0, 1, 2].map((index) => (
                         <span
                             key={index}
-                            className="free-trial-byoe-dot w-custom h-custom rounded-full"
+                            className="free-trial-byoe-dot bg-primary w-custom h-custom rounded-full"
                             style={{ ...getSize('0.3125rem'), '--index': index }}
                         />
                     ))}
                 </div>
                 <div
-                    className="free-trial-byoe-tile free-trial-byoe-mail w-custom h-custom flex items-center justify-center relative"
+                    className="free-trial-byoe-mail bg-norm shadow-raised shadow-color-primary w-custom h-custom flex items-center justify-center relative"
                     style={getSize('6rem')}
                 >
                     <MailLogo
@@ -46,18 +43,18 @@ const FreeTrialBYOEAside = () => {
                         style={getSize('3.75rem')}
                     />
                     <span
-                        className="free-trial-byoe-badge w-custom absolute rounded-full text-bold text-center"
+                        className="free-trial-byoe-badge bg-danger w-custom absolute rounded-full text-bold text-center py-0.5"
                         style={{ '--w-custom': '1.6875rem' }}
                     >
                         3
                     </span>
                 </div>
             </div>
-            <ul className="unstyled m-0 flex flex-column gap-3 w-fit-content relative">
+            <ul className="unstyled m-0 md:mb-12 flex flex-column items-start gap-3 w-fit-content relative">
                 {benefits.map((benefit, index) => (
                     <li
                         key={benefit}
-                        className="free-trial-byoe-benefit flex flex-nowrap items-center gap-2 rounded-xl"
+                        className="free-trial-byoe-benefit flex flex-nowrap items-center gap-2 rounded-xl py-2 pl-3 pr-4"
                         style={{ '--index': index }}
                     >
                         <IcCheckmark className="shrink-0" alt="" />

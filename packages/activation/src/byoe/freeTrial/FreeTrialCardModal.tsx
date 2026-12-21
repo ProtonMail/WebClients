@@ -3,11 +3,10 @@ import { useState } from 'react';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
-import { FreeTrialCardNote } from './FreeTrialCardNote';
+import { FreeTrialBenefitsNote } from './FreeTrialBenefitsNote';
 import { FreeTrialCardStep } from './FreeTrialCardStep';
 import { FreeTrialModalLayout } from './FreeTrialModalLayout';
 import type { ActivateFreeTrial, FreeTrialActivation } from './types';
-import { useFreeTrialPlan } from './useFreeTrialPlan';
 
 interface Props extends Omit<ModalProps, 'onSubmit'> {
     app: ProductParam;
@@ -23,7 +22,6 @@ interface Props extends Omit<ModalProps, 'onSubmit'> {
  * through the URL parameter). The trial flow renders the same step content in place, in its own modal.
  */
 export const FreeTrialCardModal = ({ app, onActivate, onNotNow, mailboxSizeBytes, ...rest }: Props) => {
-    const plan = useFreeTrialPlan();
     const [busy, setBusy] = useState(false);
 
     return (
@@ -35,7 +33,7 @@ export const FreeTrialCardModal = ({ app, onActivate, onNotNow, mailboxSizeBytes
             disableCloseOnEscape={busy}
             data-testid="EasySwitch:FreeTrialCardModal"
             left={<FreeTrialCardStep app={app} onActivate={onActivate} onNotNow={onNotNow} onBusyChange={setBusy} />}
-            right={<FreeTrialCardNote mailboxSizeBytes={mailboxSizeBytes} {...plan} />}
+            right={<FreeTrialBenefitsNote mailboxSizeBytes={mailboxSizeBytes} />}
         />
     );
 };

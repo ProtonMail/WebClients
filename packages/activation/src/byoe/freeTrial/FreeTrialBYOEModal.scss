@@ -1,19 +1,22 @@
+@use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/lib/rem' as *;
+@use '~@proton/styles/scss/lib/include-media' as im;
+im.$breakpoints: $breakpoints-product;
+im.$media-expressions: $media-expressions;
 
 // Timeline of the design: the percentages are the ones of the Figma motion (8s). It plays once and keeps its final
 // state, the fade out at the end of the Figma loop is dropped.
 $duration: 8s;
 
-// Gradient from the design, with a dark version of it: no token exists for it
-@mixin panel-gradient {
-	background:
+@mixin trial-gradient {
+	--free-trial-gradient:
 		radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
 		radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
 		radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
 		linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
 
 	[data-theme-mode='dark'] & {
-		background:
+		--free-trial-gradient:
 			radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
 			radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
 			radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
@@ -22,33 +25,28 @@ $duration: 8s;
 }
 
 .free-trial-byoe-modal.byoe-modal-layout {
-	// Same element as the layout: the double class wins over its defaults whatever the stylesheet order
-	// Gradient from the design, with a dark version of it: no token exists for it
-	--byoe-modal-gradient-opacity: 1;
-	--byoe-modal-gradient:
-		radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
-		radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
-		radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
-		linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
+	@include trial-gradient;
 
-	[data-theme-mode='dark'] & {
-		--byoe-modal-gradient:
-			radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
-			radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
-			radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
-			linear-gradient(180deg, #1d1a3a 0%, #17152b 40%, #1d1428 100%);
-	}
+	--byoe-modal-gradient-opacity: 1;
+	--byoe-modal-gradient: var(--free-trial-gradient);
+	--md-min-h-custom: #{rem(600)};
 }
 
-.free-trial-byoe-pill {
-	background-color: var(--focus-ring);
+.free-trial-byoe-main {
+	max-inline-size: rem(386);
+}
 
-	// --primary alone is too close to the pill background, so it is darkened (light) or lightened (dark) to keep the contrast
-	color: color-mix(in srgb, var(--primary) 85%, black);
+.free-trial-byoe-modal.byoe-modal-layout,
+.free-trial-success-modal {
+	@include im.media('>xsmall') {
+		border-radius: var(--border-radius-xxl);
+	}
 
-	[data-theme-mode='dark'] & {
-		background-color: color-mix(in srgb, var(--primary) 30%, var(--background-norm));
-		color: color-mix(in srgb, var(--primary) 40%, white);
+	.modal-two-header {
+		position: absolute;
+		z-index: 1;
+		inset-block-start: 0;
+		inset-inline-end: 0;
 	}
 }
 
@@ -63,21 +61,34 @@ $duration: 8s;
 	}
 }
 
-.free-trial-byoe-option--selected {
-	background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+.free-trial-byoe-option {
+	grid-template-columns: auto minmax(0, 1fr);
+
+	.radio-fakeradio {
+		margin-block-start: var(--space-1-5);
+		margin-inline-end: 0;
+	}
+
+	&--selected {
+		background-color: var(--primary-minor-2);
+	}
+
+	&--with-badge {
+		.radio-fakeradio,
+		.free-trial-byoe-option-copy {
+			grid-row: 2;
+		}
+	}
 }
 
-.free-trial-byoe-illustration {
-	padding: rem(23);
-}
-
-.free-trial-byoe-tile {
-	background-color: var(--background-norm);
-	box-shadow: 0 rem(6) rem(16) color-mix(in srgb, var(--primary) 10%, transparent);
-}
-
-.free-trial-byoe-gmail {
-	border-radius: rem(24);
+.free-trial-byoe-option-badge {
+	grid-row: 1;
+	grid-column: 1 / -1;
+	justify-self: start;
+	margin-block: -1px var(--space-3);
+	margin-inline-start: calc(-1px - var(--space-4));
+	border-start-start-radius: var(--border-radius-xl);
+	border-end-end-radius: var(--border-radius-xl);
 }
 
 .free-trial-byoe-mail {
@@ -87,26 +98,8 @@ $duration: 8s;
 .free-trial-byoe-badge {
 	inset-block-start: rem(-6);
 	inset-inline-start: rem(75);
-	padding-block: rem(2);
-	background-color: var(--signal-danger);
-	color: var(--signal-danger-contrast);
 	font-size: rem(15);
 	line-height: rem(23);
-}
-
-.free-trial-byoe-dots {
-	gap: rem(5);
-	margin-inline: rem(10);
-	opacity: 0.5;
-}
-
-.free-trial-byoe-dot {
-	background-color: var(--primary);
-}
-
-.free-trial-byoe-benefit {
-	padding-block: rem(8);
-	padding-inline: rem(10) rem(16);
 }
 
 // Translucent cards of the gradient panel, with their dark version
@@ -127,57 +120,27 @@ $duration: 8s;
 	transform: rotate(2deg);
 }
 
-// The free plan bar is neutral: no background token is as visible on the panel
-.free-trial-byoe-note-free {
-	background-color: var(--text-hint);
-}
-
 .free-trial-success-modal {
-	overflow: hidden;
-
-	.modal-two-header {
-		position: relative;
-		z-index: 1;
-	}
+	--margin: var(--space-6);
 }
 
-// The hero goes under the header, so the close button sits on the gradient
 .free-trial-success-hero {
-	position: relative;
-	margin-block-start: rem(-66);
-	padding-block: rem(56) rem(32);
+	@include trial-gradient;
 
-	@include panel-gradient;
-}
-
-// The confetti image and the card are drawn in the 320 x 196 box of the design, the card sits a little off its center
-.free-trial-success-pass {
-	inline-size: rem(320);
-	block-size: rem(196);
+	background: linear-gradient(transparent 55%, var(--modal-background-color)), var(--free-trial-gradient);
 }
 
 .free-trial-success-card {
-	position: absolute;
-	inset-block-start: rem(9);
-	inset-inline-start: rem(28);
-	inline-size: rem(264);
-	block-size: rem(160);
 	color: white;
-	border-radius: rem(16);
 	background-size: cover;
-	box-shadow:
-		0 0 rem(40) rgb(109 74 255 / 0.2),
-		0 rem(12) rem(28) rem(-4) rgb(74 47 214 / 0.28);
 	transform: rotate(-4deg);
 }
 
-.free-trial-success-card-until {
-	font-size: rem(13);
-	line-height: rem(20);
-	color: rgb(255 255 255 / 0.8);
-}
-
 @media (prefers-reduced-motion: no-preference) {
+	.free-trial-success-card {
+		animation: free-trial-success-float 2.8s ease-in-out 1;
+	}
+
 	.free-trial-byoe-gmail,
 	.free-trial-byoe-mail,
 	.free-trial-byoe-badge,
@@ -212,6 +175,12 @@ $duration: 8s;
 		animation-duration: 0.8s;
 		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 		animation-delay: calc(1.35s + var(--index) * 0.54s);
+	}
+}
+
+@keyframes free-trial-success-float {
+	50% {
+		translate: 0 #{rem(-3)};
 	}
 }
 

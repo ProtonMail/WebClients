@@ -17,13 +17,7 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-// The aside bleeds to the edges of the modal, past the paddings of the content
 .byoe-modal-layout-aside {
-	inline-size: 55%; // 440px on large screens
-	margin-inline-end: calc(var(--margin) * -1);
-	margin-block: #{rem(-66)} #{rem(-32)};
-	padding-block: #{rem(66)} #{rem(32)};
-
 	&::before {
 		content: '';
 		position: absolute;
@@ -33,6 +27,14 @@ im.$media-expressions: $media-expressions;
 		opacity: var(--byoe-modal-gradient-opacity);
 		background: var(--byoe-modal-gradient);
 	}
+}
+
+// The inset aside bleeds past the padding of the content.
+.byoe-modal-layout-aside--inset {
+	inline-size: 55%;
+	margin-inline-end: calc(var(--margin) * -1);
+	margin-block: #{rem(-66)} #{rem(-32)};
+	padding-block: #{rem(66)} #{rem(32)};
 
 	@include im.media('<=small') {
 		margin-block: 0;

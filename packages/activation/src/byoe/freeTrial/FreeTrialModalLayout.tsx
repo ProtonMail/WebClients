@@ -19,8 +19,9 @@ interface Props extends Omit<ModalProps, 'children'> {
 export const FreeTrialModalLayout = (props: Props) => (
     <BYOEModalLayout
         {...props}
+        layout="split"
         className="free-trial-byoe-modal"
-        leftClassName="items-center"
-        rightClassName="flex flex-column items-center justify-center self-stretch gap-8"
+        leftClassName="free-trial-byoe-main w-full mx-auto items-center justify-center px-6 md:px-8 lg:px-10 pt-16 md:pt-8 pb-8"
+        rightClassName="flex flex-column items-center justify-center gap-3 px-6 md:px-8 py-8 md:py-12"
     />
 );

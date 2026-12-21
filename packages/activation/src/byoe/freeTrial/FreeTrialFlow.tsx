@@ -15,11 +15,10 @@ import { useEasySwitchSelector } from '../../logic/store';
 import { selectCreateSyncState } from '../../logic/sync/sync.selectors';
 import type { ConnectBYOEAddressResult } from '../connectBYOEAddress.interface';
 import FreeTrialBYOEAside from './FreeTrialBYOEAside';
-import { FreeTrialCardNote } from './FreeTrialCardNote';
+import { FreeTrialBenefitsNote } from './FreeTrialBenefitsNote';
 import { FreeTrialCardStep } from './FreeTrialCardStep';
 import { FreeTrialImportStep } from './FreeTrialImportStep';
 import { FreeTrialModalLayout } from './FreeTrialModalLayout';
-import { FreeTrialNoCardNote } from './FreeTrialNoCardNote';
 import { FreeTrialNoCardStep } from './FreeTrialNoCardStep';
 import { FreeTrialSuccessModal } from './FreeTrialSuccessModal';
 import type { ActivateFreeTrial, FreeTrialHandlers } from './types';
@@ -67,6 +66,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
 
     const [phase, setPhase] = useState<FreeTrialFlowPhase>('import');
     const [trialEndDate, setTrialEndDate] = useState<Date>();
+    const [noCard, setNoCard] = useState(false);
     const [connectedAddress, setConnectedAddress] = useState<string>();
 
     const reportsMap = useEasySwitchSelector((state): ReportsMap => state.reports.reports);
@@ -131,6 +131,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
         // sends the user to pages that read the plan. A failed refresh must not hide that the trial started.
         await call().catch(noop);
         setTrialEndDate(activation.trialEndDate);
+        setNoCard(!payment.paymentToken);
         setPhase('success');
         return activation;
     };
@@ -177,11 +178,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
             return <FreeTrialBYOEAside />;
         }
 
-        if (version === 'cardless') {
-            return <FreeTrialNoCardNote />;
-        }
-
-        return <FreeTrialCardNote mailboxSizeBytes={mailboxSizeBytes} {...plan} />;
+        return <FreeTrialBenefitsNote mailboxSizeBytes={version === 'cardless' ? undefined : mailboxSizeBytes} />;
     };
 
     // The design shows the success as its own small, single column modal: it takes the place of the two column one
@@ -191,6 +188,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
                 {...modalProps}
                 onClose={close}
                 trialEndDate={trialEndDate}
+                noCard={noCard}
                 onCreateAddress={() => {
                     close();
                     goToSettings('/identity-addresses', APPS.PROTONMAIL);

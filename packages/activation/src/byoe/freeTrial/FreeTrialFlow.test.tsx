@@ -24,6 +24,16 @@ vi.mock('../../components/Modals/GmailSyncModal/useBYOEGoogleSignIn', () => ({
     }),
 }));
 
+const activateTrial = vi.hoisted(() => vi.fn());
+
+vi.mock('./useActivateFreeTrial', () => ({
+    useActivateFreeTrial: () => activateTrial,
+}));
+
+vi.mock('./useFreeTrialPlan', () => ({
+    useFreeTrialPlan: () => ({ currency: 'EUR', todayPrice: '€0', monthlyPrice: '€4.99' }),
+}));
+
 const connected = {
     status: 'success',
     address: { Email: 'me@gmail.com' },
@@ -140,7 +150,14 @@ describe('FreeTrialFlow', () => {
             return onClose;
         };
 
+        beforeEach(() => {
+            vi.useFakeTimers({ toFake: ['Date'] });
+            vi.setSystemTime(new Date(2026, 11, 10));
+            activateTrial.mockReset();
+        });
+
         afterEach(() => {
+            vi.useRealTimers();
             mockVersion.current = 'card';
         });
 
@@ -152,8 +169,39 @@ describe('FreeTrialFlow', () => {
             });
 
             screen.getByTestId('FreeTrialNoCardModal:activate');
+            screen.getByText('30 days of Mail Plus, free. €0 today.');
+            screen.getByText('Jan 2, 2027');
+            screen.getByText('Jan 9, 2027');
             screen.getByText('Nothing to cancel. Upgrade anytime.');
             expect(screen.queryByTestId('FreeTrialCardModal:activate')).toBeNull();
+        });
+
+        it('shows success without a renewal price when the cardless trial starts', async () => {
+            activateTrial.mockResolvedValue({ trialEndDate: new Date(2027, 0, 9) });
+            renderCardless();
+
+            await act(async () => {
+                await onConnectedRef.current?.onConnected(connected);
+            });
+            fireEvent.click(screen.getByTestId('FreeTrialNoCardModal:activate'));
+
+            await screen.findByTestId('EasySwitch:FreeTrialSuccessModal');
+            expect(activateTrial).toHaveBeenCalledExactlyOnceWith({ currency: 'EUR' });
+            screen.getByText('Free until Jan 9, 2027');
+            expect(screen.queryByText(/Cancel anytime/)).toBeNull();
+        });
+
+        it('keeps the cardless step open when activation fails', async () => {
+            activateTrial.mockRejectedValue(new Error('nope'));
+            renderCardless();
+
+            await act(async () => {
+                await onConnectedRef.current?.onConnected(connected);
+            });
+            fireEvent.click(screen.getByTestId('FreeTrialNoCardModal:activate'));
+
+            await screen.findByText("We couldn't start your free trial. Please try again.");
+            expect(screen.queryByTestId('EasySwitch:FreeTrialSuccessModal')).toBeNull();
         });
 
         it('should keep the address connected and leave when the user says not now', async () => {
@@ -164,6 +212,7 @@ describe('FreeTrialFlow', () => {
             });
             fireEvent.click(screen.getByTestId('FreeTrialNoCardModal:notNow'));
 
+            expect(activateTrial).not.toHaveBeenCalled();
             expect(onClose).toHaveBeenCalledWith(true);
         });
     });

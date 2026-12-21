@@ -57,7 +57,7 @@ describe('FreeTrialCardFlow', () => {
         await screen.findByTestId('EasySwitch:FreeTrialSuccessModal');
 
         fireEvent.click(screen.getByTestId('FreeTrialSuccessModal:createAddress'));
-        fireEvent.click(screen.getByTestId('FreeTrialSuccessModal:goToInbox'));
+        fireEvent.click(screen.getByText('Go to inbox'));
 
         await waitFor(() => {
             expect(onCreateAddress).toHaveBeenCalled();

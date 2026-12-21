@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { format } from 'date-fns';
-import { c, msgid } from 'ttag';
+import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import useLoading from '@proton/hooks/useLoading';
@@ -10,8 +10,8 @@ import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelpe
 import { dateLocale } from '@proton/shared/lib/i18n';
 import clsx from '@proton/utils/clsx';
 
+import { FreeTrialActivationHeading } from './FreeTrialActivationHeading';
 import { FreeTrialPill } from './FreeTrialPill';
-import { BYOE_FREE_TRIAL_DAYS } from './constants';
 import { getFreeTrialDates } from './getFreeTrialDates';
 import { useFreeTrialPlan } from './useFreeTrialPlan';
 
@@ -75,18 +75,7 @@ export const FreeTrialNoCardStep = ({ onActivate, onNotNow, onBusyChange }: Prop
         <>
             <FreeTrialPill>{c('Label').t`Limited-time offer`}</FreeTrialPill>
             <div className="flex flex-column items-center gap-6 w-full">
-                <div className="flex flex-column items-center gap-2 text-center">
-                    <h1 className="text-break text-4xl text-wrap-balance">
-                        <strong>{c('Title').t`Start your free trial`}</strong>
-                    </h1>
-                    <p className="m-0 color-weak text-wrap-balance">
-                        {c('Description').ngettext(
-                            msgid`${BYOE_FREE_TRIAL_DAYS} day of ${mailPlusName}, free. ${plan.todayPrice} today.`,
-                            `${BYOE_FREE_TRIAL_DAYS} days of ${mailPlusName}, free. ${plan.todayPrice} today.`,
-                            BYOE_FREE_TRIAL_DAYS
-                        )}
-                    </p>
-                </div>
+                <FreeTrialActivationHeading todayPrice={plan.todayPrice} />
                 <ol className="unstyled m-0 flex flex-column gap-4 w-full">
                     <Step
                         active
