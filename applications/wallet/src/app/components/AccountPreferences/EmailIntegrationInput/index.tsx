@@ -3,11 +3,11 @@ import { useCallback } from 'react';
 import { c } from 'ttag';
 
 import type { WasmApiEmailAddress, WasmApiWalletAccount } from '@proton/andromeda';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { IWasmApiWalletData } from '@proton/wallet/types/wasm';
 
@@ -70,6 +70,7 @@ export const EmailIntegrationInput = ({
             onClick={() => {
                 open({ kind: WalletSetupModalKind.WalletAccountCreation, apiWalletData: wallet });
             }}
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
             role="button"
         >{c('Wallet preferences').t`creating a new BTC account`}</span>
     );
@@ -83,6 +84,7 @@ export const EmailIntegrationInput = ({
             onClick={() => {
                 setBveWarningPrompt(true);
             }}
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
             role="button"
         >{c('Wallet preferences').t`Learn more`}</span>
     );

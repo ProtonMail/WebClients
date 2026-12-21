@@ -2,7 +2,7 @@ import type { ModalStateProps } from '@proton/components/components/modalTwo/use
 import ModalTwo from '@proton/components/components/modalTwo/Modal'
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent'
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter'
-import Toggle from '@proton/components/components/toggle/Toggle'
+import { Toggle } from '@proton/atoms/Toggle/Toggle'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'
 import { c } from 'ttag'
 

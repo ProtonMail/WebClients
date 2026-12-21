@@ -2,9 +2,8 @@ import type { FC } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import { Slider } from '@proton/atoms/Slider/Slider';
-import { SliderSizeEnum } from '@proton/atoms/Slider/Slider';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Slider, SliderSizeEnum } from '@proton/atoms/Slider/Slider';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 
 import type { PasswordGeneratorResult } from '../../hooks/usePasswordGenerator';
 import { OrganizationPolicyTooltip } from '../Organization/OrganizationPolicyTooltip';

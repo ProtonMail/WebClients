@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { EnforcedByOrganization } from '@proton/components/containers/organization/EnforcedByOrganization';
 import useSearchParamsEffect from '@proton/components/hooks/useSearchParamsEffect';

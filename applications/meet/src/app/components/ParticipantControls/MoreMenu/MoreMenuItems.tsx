@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode, type Ref } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import type { IconComponentProps } from '@proton/icons/component';
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';

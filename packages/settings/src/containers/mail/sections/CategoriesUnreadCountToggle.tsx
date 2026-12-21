@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';

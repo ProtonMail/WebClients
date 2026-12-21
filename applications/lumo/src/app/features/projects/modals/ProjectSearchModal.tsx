@@ -3,12 +3,12 @@ import { type ReactNode, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { ChatSearchSelect, FileSearchSelect } from '../../../components/ChatSearchSelect/ChatSearchSelect';

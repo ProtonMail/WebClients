@@ -6,8 +6,8 @@ import { useMembers } from '@proton/account/members/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Input } from '@proton/atoms/Input/Input';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import useLoading from '@proton/hooks/useLoading';
 import {
     type ApiMemberUsage,

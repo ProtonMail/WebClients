@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 interface Props {

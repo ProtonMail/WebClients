@@ -1,4 +1,4 @@
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import clsx from '@proton/utils/clsx';
 
 import { useRestoreFocusAfterLoading } from '../../hooks/useRestoreFocusAfterLoading';

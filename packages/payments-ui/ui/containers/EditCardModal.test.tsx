@@ -16,7 +16,7 @@
 // import EditCardModal from './EditCardModal';
 
 // vi.mock('@proton/atoms/Portal/Portal');
-// vi.mock('@proton/components/components/toggle/Toggle');
+// vi.mock('@proton/atoms/Toggle/Toggle');
 
 // const defaultCard: CardModel = {
 //     number: '',

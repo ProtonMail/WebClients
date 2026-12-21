@@ -22,6 +22,7 @@ import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissi
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
@@ -29,7 +30,6 @@ import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import AssistantUpdateSubscriptionButton from '@proton/components/containers/payments/subscription/assistant/AssistantUpdateSubscriptionButton';

@@ -2,7 +2,7 @@ import type { FC, KeyboardEventHandler } from 'react';
 
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 
 import type { MaybeNull } from '../../../../types/utils';
 import { InlineFieldBox } from '../Layout/InlineFieldBox';

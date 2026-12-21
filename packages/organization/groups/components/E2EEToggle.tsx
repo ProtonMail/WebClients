@@ -5,7 +5,7 @@ import {
     enableGroupAddressEncryption,
 } from '@proton/account/groups/setGroupAddressFlags';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';

@@ -2,7 +2,7 @@ import { type ReactNode, useId } from 'react';
 
 import { c } from 'ttag';
 
-import Toggle from '@proton/components/components/toggle/Toggle';
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 
 import { SkillActionsMenu } from './SkillActionsMenu';
 

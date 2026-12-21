@@ -3,9 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
+import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
-import Toggle from '@proton/components/components/toggle/Toggle';
 import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
