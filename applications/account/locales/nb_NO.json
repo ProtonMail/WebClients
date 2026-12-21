@@ -1509,7 +1509,7 @@
         "Lær hvordan dette fungerer"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Leave": [
         "Forlat"
@@ -2490,7 +2490,7 @@
         "Se intervjuet"
       ],
       "Weak key: learn more": [
-        "Svak nøkkel: lær mer"
+        "Svak nøkkel: Les mer"
       ],
       "Welcome": [
         "Velkommen"
@@ -2518,6 +2518,12 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
       ]
     },
     "action": {
@@ -4117,6 +4123,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private videosamtaler for samtalene som betyr noe."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kreditt",
+        "${ formattedCredits } kreditter"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "mindre enn ${ formattedMinimum } kreditter"
+      ],
+      "No longer active in the organization": [
+        "Ikke lenger aktiv i organisasjonen"
+      ],
+      "Not priced yet": [
+        "Ikke priset ennå"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Ventende invitasjon. Kan ikke bruke API-et til ${ LUMO_APP_NAME } før invitasjonen er godtatt."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME }-API er slått av for organisasjonen din."
       ]
     },
     "collider_2025: Navigation": {
@@ -5352,7 +5377,7 @@
     },
     "cta": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "customer_support.feature.all": {
@@ -5715,7 +5740,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more about common problems": [
-        "Lær mer om vanlige problemer"
+        "Les mer om vanlige problemer"
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Lar deg umiddelbart legge til møtekoblinger i hendelsesinvitasjonene dine."
@@ -6844,7 +6869,7 @@
     },
     "email_forwarding_2023: Link": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "email_forwarding_2023: Outgoing forwarding tab name": {
@@ -8549,6 +8574,12 @@
       ],
       "Zero keys reactivated": [
         "Null nøkler aktivert på nytt"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ]
     },
     "error": {
@@ -9669,7 +9700,7 @@
         "Jeg forstår at jeg ikke lenger vil kunne logge på fra eldre versjoner av appene til ${ BRAND_NAME }."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "Free trial dekstop": {
@@ -12612,19 +12643,19 @@
         "Lær hvordan å logge inn på ${ VPN_APP_NAME } med tredjeparts VPN-applikasjoner."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about Gateways": [
-        "Lær mer om gateway-servere"
+        "Les mer om gateway-servere"
       ],
       "Learn more about groups": [
-        "Lær mer om grupper"
+        "Les mer om grupper"
       ],
       "learn more about Sieve programming language": [
-        "lær mer om Sieve-programmeringsspråk"
+        "Les mer om Sieve-programmeringsspråk"
       ],
       "Learn more about single sign-on": [
-        "Lær mer om enkel pålogging"
+        "Les mer om enkel pålogging"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -15054,6 +15085,18 @@
       ],
       "Zoom meeting": [
         "Zoom-møte"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ]
     },
     "info": {
@@ -15617,7 +15660,7 @@
         "Slik gjør du"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "Label": {
@@ -17874,7 +17917,7 @@
         "Lær hvordan"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Manage addresses": [
         "Administrer adresser"
@@ -18006,7 +18049,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -24008,7 +24051,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -26052,7 +26095,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -29201,6 +29244,9 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31022,6 +31068,51 @@
       ],
       "Yearly, ${ untilString }": [
         "Årlig, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "API-tilgang kunne ikke lastes."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrator"
+      ],
+      "All sources": [
+        "Alle kilder"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Saldo brukt"
+      ],
+      "Cached input": [
+        "Bufret inndata"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Former and disabled members": [
+        "Tidligere og deaktiverte medlemmer"
+      ],
+      "Member": [
+        "Medlem"
+      ],
+      "Output": [
+        "Utdata"
+      ],
+      "Uncached input": [
+        "Ikke bufret inndata"
+      ],
+      "Unknown member": [
+        "Ukjent medlem"
       ]
     }
   }

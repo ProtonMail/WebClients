@@ -2551,6 +2551,9 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Create gateway": [
+        "Crear puerta de enlace"
       ]
     },
     "action": {
@@ -4149,6 +4152,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } crédito",
+        "${ formattedCredits } créditos"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "menos de ${ formattedMinimum } créditos"
+      ],
+      "No longer active in the organization": [
+        "Ya no está activo en la organización"
+      ],
+      "Not priced yet": [
+        "Aún sin precio"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitación pendiente. No puede usar la ${ LUMO_APP_NAME } API hasta que lo acepten."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "La API ${ LUMO_APP_NAME } está desactivada para su organización."
       ]
     },
     "collider_2025: Navigation": {
@@ -15259,6 +15281,27 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Ingrese un nombre de puerta de entrada válido para continuar"
+      ],
+      "Make a change to continue": [
+        "Haga un cambio para continuar"
+      ],
+      "No servers selected": [
+        "Ningún servidor seleccionado"
+      ],
+      "Pick at least one dedicated server to continue": [
+        "Seleccione al menos un servidor dedicado para continuar"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Elimine algunos servidores de los países que están sobre su límite"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Elimine algunos servidores para permanecer dentro de los servidores que tiene disponible"
+      ],
+      "Select at least one user or group to continue": [
+        "Selecciona al menos un usuario o grupo antes de continuar"
       ]
     },
     "info": {
@@ -17741,6 +17784,12 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Apply to": [
+        "Aplicar a"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados (${ serverCount })"
       ]
     },
     "label": {
@@ -22105,6 +22154,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Tu suscripción tiene un descuento existente. Al cambiarte a esta nueva promoción, el descuento existente ya no se aplicará."
+      ],
+      "Expiry": [
+        "Expiración"
       ]
     },
     "Payments.Error": {
@@ -29595,6 +29647,12 @@
       ],
       "Your subscriptions": [
         "Tus suscripciones"
+      ],
+      "Review changes": [
+        "Revise los cambios"
+      ],
+      "Review new gateway": [
+        "Revise la nueva puerta de entrada"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31425,6 +31483,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Cada año hasta ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "El acceso a la API no se pudo cargar."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrador"
+      ],
+      "All sources": [
+        "Todas las fuentes"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Saldo utilizado"
+      ],
+      "Cached input": [
+        "Entrada en caché"
+      ],
+      "Chat": [
+        "Conversación"
+      ],
+      "Former and disabled members": [
+        "Antiguos miembros y miembros desactivados"
+      ],
+      "Member": [
+        "Miembro"
+      ],
+      "Output": [
+        "Salida"
+      ],
+      "Uncached input": [
+        "Entrada sin caché"
+      ],
+      "Unknown member": [
+        "Miembro desconocido"
       ]
     }
   }

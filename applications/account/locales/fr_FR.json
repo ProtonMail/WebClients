@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Liens de réunion Zoom"
+      ],
+      "API credits": [
+        "Crédits API"
+      ],
+      "API usage": [
+        "Utilisation de l'API"
+      ],
+      "Tokens": [
+        "Jetons"
       ]
     },
     "Accounts": {
@@ -4173,6 +4182,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Appels vidéo privés pour les conversations qui comptent."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } crédit",
+        "${ formattedCredits } crédits"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "Moins de ${ formattedMinimum } crédits"
+      ],
+      "No longer active in the organization": [
+        "N'est plus actif dans l'organisation"
+      ],
+      "Not priced yet": [
+        "Prix non encore défini"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitation en attente. Impossible d'utiliser l'API ${ LUMO_APP_NAME } tant qu'elle n'a pas été acceptée."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "L'API ${ LUMO_APP_NAME } est désactivée pour votre organisation."
       ]
     },
     "collider_2025: Navigation": {
@@ -8687,6 +8715,9 @@
       ],
       "Zero keys reactivated": [
         "Aucune clé n'est réactivée."
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "L'utilisation n'a pas pu être chargée. Veuillez réessayer plus tard."
       ]
     },
     "error": {
@@ -15405,6 +15436,24 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Appels à l'API ${ LUMO_APP_NAME } effectués par votre organisation."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Appels à l'API ${ TRANSLATE_APP_NAME } effectués par votre organisation. Ils sont payés avec les mêmes crédits que ceux de l'API ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Loading usage…": [
+        "Chargement de l'utilisation en cours…"
+      ],
+      "No API calls in this period.": [
+        "Aucun appel d'API au cours de cette période."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Vos appels à l'API ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Vos appels à l'API ${ TRANSLATE_APP_NAME }. Ils sont payés avec les mêmes crédits que l'API ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "info": {
@@ -17899,6 +17948,15 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Input tokens": [
+        "Jetons d'entrée"
+      ],
+      "Output tokens": [
+        "Jetons de sortie"
+      ],
+      "Period": [
+        "Période"
       ]
     },
     "label": {
@@ -19379,6 +19437,9 @@
       ],
       "Spam": [
         "Indésirables/spam"
+      ],
+      "Back to ${ appName }": [
+        "Revenir à ${ appName }"
       ]
     },
     "New Label form": {
@@ -21202,6 +21263,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Les 30 derniers jours"
+      ],
+      "Last 7 days": [
+        "Les 7 derniers jours"
+      ],
+      "Last 90 days": [
+        "Les 90 derniers jours"
+      ],
+      "Previous 30 days": [
+        "30 derniers jours"
       ]
     },
     "option": {
@@ -29815,6 +29888,9 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "API usage": [
+        "Utilisation de l'API"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31648,6 +31724,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "L'accès API n'a pas pu être chargé."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrateur"
+      ],
+      "All sources": [
+        "Toutes les sources"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Solde utilisé"
+      ],
+      "Cached input": [
+        "Entrée mise en cache"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Former and disabled members": [
+        "Anciens membres et membres désactivés"
+      ],
+      "Member": [
+        "Membre"
+      ],
+      "Output": [
+        "Résultat"
+      ],
+      "Uncached input": [
+        "Entrée hors cache"
+      ],
+      "Unknown member": [
+        "Membre inconnu"
       ]
     }
   }

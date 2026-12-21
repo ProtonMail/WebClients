@@ -4173,6 +4173,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videochamadas privadas para as conversas importantes."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } crédito",
+        "${ formattedCredits } créditos"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "menos de ${ formattedMinimum } créditos"
+      ],
+      "No longer active in the organization": [
+        "Não faz mais parte da organização"
+      ],
+      "Not priced yet": [
+        "Preço ainda não definido"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Convite pendente. Não é possível usar a API do ${ LUMO_APP_NAME } até que o convite seja aceito."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "A API de ${ LUMO_APP_NAME } está desativada na sua organização."
       ]
     },
     "collider_2025: Navigation": {
@@ -6008,6 +6027,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
       ]
     },
     "description": {
@@ -15295,6 +15317,48 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para começar a rastejar as localizações, o provedor da Internet, e a atividade suspeita."
+      ],
+      "Assigned directly": [
+        "Atribuída diretamente"
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conecte um domínio personalizado ou use um subdomínio da ${ BRAND_NAME } para adicionar usuários"
+      ],
+      "Enter a time-based one-time password from an app": [
+        "Insira uma senha de uso único com validade limitada, gerada por um aplicativo"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Insira um nome de gateway válido para continuar"
+      ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Se sua conta é gerenciada pela sua organização, entre em contato com seu administrador para redefinir sua senha."
+      ],
+      "Make a change to continue": [
+        "Faça uma alteração para continuar"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Remova alguns servidores dos países que estão acima do limite"
+      ],
+      "Select at least one user or group to continue": [
+        "Selecione pelo menos um usuário ou grupo para continuar"
+      ],
+      "Start monitoring the dark web": [
+        "Começar a monitorar a Dark Web"
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Para começar a rastrear a atividade detalhada da conta, ative o ${ PROTON_SENTINEL_NAME }."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "A aprovação do seu administrador expirou antes de definir uma nova senha. Começar de novo e peça ao seu administrador que aprove novamente a redefinição da sua senha."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Seu plano não inclui o ${ DARK_WEB_MONITORING_NAME }. Peça ao seu administrador para fazer upgrade."
       ]
     },
     "info": {
@@ -17779,7 +17843,7 @@
         "Seu e-mail de recuperação"
       ],
       "Your recovery phone number": [
-        "O seu número de telefone de recuperação"
+        "Seu número de telefone de recuperação"
       ],
       "Zero-access architecture": [
         "Arquitetura de acesso zero"
@@ -18384,6 +18448,9 @@
       ],
       "Tracks all authentication attempts": [
         "Rastreia todas as tentativas de autenticação"
+      ],
+      "Records the IP addresses for each event": [
+        "Registra os endereços de IP para cada evento"
       ]
     },
     "lumo_2026: feature": {
@@ -22392,6 +22459,12 @@
       ],
       "Vault ownership": [
         "Proprietário do cofre"
+      ],
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } políticas de permissões"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor de atividade - Gateways do ${ VPN_SHORT_APP_NAME }"
       ]
     },
     "Permission action": {
@@ -22415,6 +22488,9 @@
       ],
       "update": [
         "atualizar"
+      ],
+      "enable or disable accounts": [
+        "ativar ou desativar contas"
       ]
     },
     "Permission section": {
@@ -30190,6 +30266,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Endereço de IP de origem, localização aproximada e provedor de serviços da Internet (ISP)"
       ]
     },
     "tooltip": {
@@ -31524,6 +31603,51 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "Não foi possível carregar os acessos à API."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrador"
+      ],
+      "All sources": [
+        "Todas as fontes"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Saldo usado"
+      ],
+      "Cached input": [
+        "Entrada de cache"
+      ],
+      "Chat": [
+        "Bate-papo"
+      ],
+      "Former and disabled members": [
+        "Membros antigos e desativados"
+      ],
+      "Member": [
+        "Membro"
+      ],
+      "Output": [
+        "Saída"
+      ],
+      "Uncached input": [
+        "Entrada sem cache"
+      ],
+      "Unknown member": [
+        "Membro desconhecido"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Este subdomínio é fornecido pela ${ BRAND_NAME } e o registro de DNS é gerenciado por você."
       ]
     }
   }

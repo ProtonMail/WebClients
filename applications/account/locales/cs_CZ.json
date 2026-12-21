@@ -15833,10 +15833,10 @@
     },
     "member_password_reset": {
       "${ n } user is waiting for your approval.": [
-        "${ n } uživatel čeká na vaše potvrzení",
-        "${ n } uživatelé čekají na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení"
+        "${ n } uživatel čeká na vaše potvrzení.",
+        "${ n } uživatelé čekají na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení."
       ]
     },
     "Message": {
@@ -27091,6 +27091,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Ročně, ${ untilString }"
+      ]
+    },
+    "collider_2025: Label": {
+      "Output": [
+        "Výstup"
       ]
     }
   }

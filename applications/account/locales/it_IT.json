@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Link alle riunioni Zoom"
+      ],
+      "API credits": [
+        "Crediti API"
+      ],
+      "API usage": [
+        "Utilizzo dell'API"
+      ],
+      "Tokens": [
+        "Token"
       ]
     },
     "Accounts": {
@@ -4173,6 +4182,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videochiamate private per le conversazioni importanti."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } credito",
+        "${ formattedCredits } crediti"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "meno di ${ formattedMinimum } crediti"
+      ],
+      "No longer active in the organization": [
+        "Non più attivo nell'organizzazione"
+      ],
+      "Not priced yet": [
+        "Prezzo non ancora disponibile"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invito in sospeso. Impossibile utilizzare l'API ${ LUMO_APP_NAME } finché non viene accettato."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "L'API ${ LUMO_APP_NAME } è disattivata per la tua organizzazione."
       ]
     },
     "collider_2025: Navigation": {
@@ -8687,6 +8715,9 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Impossibile caricare i dati di utilizzo. Rirpova più tardi."
       ]
     },
     "error": {
@@ -15402,6 +15433,12 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "Loading usage…": [
+        "Caricamento dei dati di utilizzo in corso…"
+      ],
+      "No API calls in this period.": [
+        "Nessuna chiamata API effettuata in questo periodo."
       ]
     },
     "info": {
@@ -17896,6 +17933,15 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Input tokens": [
+        "Token di input"
+      ],
+      "Output tokens": [
+        "Token di output"
+      ],
+      "Period": [
+        "Periodo"
       ]
     },
     "label": {
@@ -19376,6 +19422,9 @@
       ],
       "Spam": [
         "Spam"
+      ],
+      "Back to ${ appName }": [
+        "Torna a ${ appName }"
       ]
     },
     "New Label form": {
@@ -21199,6 +21248,15 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Ultimi 30 giorni"
+      ],
+      "Last 7 days": [
+        "Ultimi 7 giorni"
+      ],
+      "Last 90 days": [
+        "Ultimi 90 giorni"
       ]
     },
     "option": {
@@ -29809,6 +29867,9 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "API usage": [
+        "Utilizzo dell'API"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31642,6 +31703,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Ogni anno, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "Impossibile caricare l'accesso all'API."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Amministratore"
+      ],
+      "All sources": [
+        "Tutte le fonti"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Saldo utilizzato"
+      ],
+      "Cached input": [
+        "Input in cache"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Former and disabled members": [
+        "Ex membri e membri disabilitati"
+      ],
+      "Member": [
+        "Membro"
+      ],
+      "Output": [
+        "Output"
+      ],
+      "Uncached input": [
+        "Input non memorizzato nella cache"
+      ],
+      "Unknown member": [
+        "Membro sconosciuto"
       ]
     }
   }

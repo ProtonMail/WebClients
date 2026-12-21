@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Zoom görüşmesi bağlantıları"
+      ],
+      "API credits": [
+        "API kredileri"
+      ],
+      "API usage": [
+        "API kullanımı"
+      ],
+      "Tokens": [
+        "Token'lar"
       ]
     },
     "Accounts": {
@@ -4173,6 +4182,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kredi",
+        "${ formattedCredits } kredi"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "${ formattedMinimum } krediden az"
+      ],
+      "No longer active in the organization": [
+        "Organizasyonda artık aktif değil"
+      ],
+      "Not priced yet": [
+        "Henüz fiyatı belirlenmemiş"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Davet bekliyor. Kabul edilene kadar ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME } API uygulamasını kuruluşunuz için kapatıldı."
       ]
     },
     "collider_2025: Navigation": {
@@ -8687,6 +8715,9 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Kullanım bilgisi yüklenemedi. Daha sonra tekrar deneyin."
       ]
     },
     "error": {
@@ -15402,6 +15433,24 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Kuruluşunuz tarafından ${ LUMO_APP_NAME } API’sine yapılan çağrılar."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Kuruluşunuz tarafından ${ TRANSLATE_APP_NAME } API’sine yapılan çağrılar. Bunlar ${ LUMO_SHORT_APP_NAME } API’si ile aynı kredilerden karşılanır."
+      ],
+      "Loading usage…": [
+        "Kullanım verileri yükleniyor…"
+      ],
+      "No API calls in this period.": [
+        "Bu dönemde herhangi bir API çağrısı yapılmamış."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "${ LUMO_APP_NAME } API’sine yaptığınız çağrılar."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "${ TRANSLATE_APP_NAME } API’sine yaptığınız çağrılar. Bunlar ${ LUMO_SHORT_APP_NAME } API’siyle aynı kredilerden karşılanır."
       ]
     },
     "info": {
@@ -17896,6 +17945,15 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Input tokens": [
+        "Giriş token'ları"
+      ],
+      "Output tokens": [
+        "Çıktı token'ları"
+      ],
+      "Period": [
+        "Dönem"
       ]
     },
     "label": {
@@ -19376,6 +19434,9 @@
       ],
       "Spam": [
         "İstenmeyen"
+      ],
+      "Back to ${ appName }": [
+        "${ appName } uygulamasına dön"
       ]
     },
     "New Label form": {
@@ -21199,6 +21260,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Son 30 gün"
+      ],
+      "Last 7 days": [
+        "Son 7 gün"
+      ],
+      "Last 90 days": [
+        "Son 90 gün"
+      ],
+      "Previous 30 days": [
+        "Önceki 30 gün"
       ]
     },
     "option": {
@@ -29809,6 +29882,9 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "API usage": [
+        "API kullanımı"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31642,6 +31718,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Yılda bir, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "API erişimi yüklenemedi."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Yönetici"
+      ],
+      "All sources": [
+        "Tüm kaynaklar"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Hesap tutarından kullanılan"
+      ],
+      "Cached input": [
+        "Ön belleğe alınmış giriş"
+      ],
+      "Chat": [
+        "Sohbet"
+      ],
+      "Former and disabled members": [
+        "Önceki ve devre dışı kullanıcılar"
+      ],
+      "Member": [
+        "Üye"
+      ],
+      "Output": [
+        "Çıktı"
+      ],
+      "Uncached input": [
+        "Önbelleğe alınmamış girdi"
+      ],
+      "Unknown member": [
+        "Üye bilinmiyor"
       ]
     }
   }

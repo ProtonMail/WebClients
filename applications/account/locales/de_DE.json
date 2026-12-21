@@ -372,6 +372,15 @@
       ],
       "Zoom meeting links": [
         "Zoom-Meeting-Links"
+      ],
+      "API credits": [
+        "API-Guthaben"
+      ],
+      "API usage": [
+        "API-Nutzung"
+      ],
+      "Tokens": [
+        "Token"
       ]
     },
     "Accounts": {
@@ -2491,6 +2500,12 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "Create subdomain": [
+        "Subdomain erstellen"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
       ]
     },
     "action": {
@@ -4090,6 +4105,19 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } Guthaben",
+        "${ formattedCredits } Guthaben"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "Weniger als ${ formattedMinimum } Credits"
+      ],
+      "No longer active in the organization": [
+        "Nicht mehr Mitglied der Organisation"
+      ],
+      "Not priced yet": [
+        "Noch kein Preis festgelegt"
       ]
     },
     "collider_2025: Navigation": {
@@ -8490,6 +8518,15 @@
       ],
       "Zero keys reactivated": [
         "Kein Schüssel wiederhergestellt"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Der Verbrauch konnte nicht geladen werden. Bitte versuche es später erneut."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
       ]
     },
     "error": {
@@ -14894,6 +14931,45 @@
       ],
       "Zoom meeting": [
         "Zoom-Meeting"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Aufrufe der ${ LUMO_APP_NAME }-API durch deine Organisation"
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Aufrufe der ${ TRANSLATE_APP_NAME }-API durch deine Organisation. Dafür wird dasselbe API-Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
+      ],
+      "Loading usage…": [
+        "Verbrauch wird geladen …"
+      ],
+      "No API calls in this period.": [
+        "Keine API-Aufrufe in diesem Zeitraum."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Deine Aufrufe der ${ LUMO_APP_NAME }-API"
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Deine Aufrufe der ${ TRANSLATE_APP_NAME }-API. Dafür wird dasselbe Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ]
     },
     "info": {
@@ -17358,6 +17434,18 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "Input tokens": [
+        "Eingabe-Token"
+      ],
+      "Output tokens": [
+        "Ausgabe-Token"
+      ],
+      "Period": [
+        "Zeitraum"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
       ]
     },
     "label": {
@@ -18812,6 +18900,9 @@
       ],
       "Spam": [
         "Spam"
+      ],
+      "Back to ${ appName }": [
+        "Zurück zu ${ appName }"
       ]
     },
     "New Label form": {
@@ -20632,6 +20723,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Letzte 30 Tage"
+      ],
+      "Last 7 days": [
+        "Letzte 7 Tage"
+      ],
+      "Last 90 days": [
+        "Letzte 90 Tage"
+      ],
+      "Previous 30 days": [
+        "Vorige 30 Tage"
       ]
     },
     "option": {
@@ -28951,6 +29054,18 @@
       ],
       "Your subscriptions": [
         "Deine Abonnements"
+      ],
+      "API usage": [
+        "API-Nutzung"
+      ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
+      ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30763,6 +30878,39 @@
       ],
       "Yearly, ${ untilString }": [
         "Jährlich, ${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "Der API-Zugriff konnte nicht geladen werden."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Admin"
+      ],
+      "Balance used": [
+        "Verwendetes Guthaben"
+      ],
+      "Cached input": [
+        "Zwischengespeicherte Eingabe"
+      ],
+      "Former and disabled members": [
+        "Ehemalige und deaktivierte Mitglieder"
+      ],
+      "Member": [
+        "Mitglied"
+      ],
+      "Output": [
+        "Ausgabe"
+      ],
+      "Unknown member": [
+        "Unbekanntes Mitglied"
       ]
     }
   }

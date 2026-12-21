@@ -372,6 +372,9 @@
       ],
       "Zoom meeting links": [
         "Zoom 会议链接"
+      ],
+      "API usage": [
+        "API 用量"
       ]
     },
     "Accounts": {
@@ -8524,6 +8527,9 @@
       ],
       "Zero keys reactivated": [
         "未重新激活任何密钥"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "无法获取使用量。请稍候重试。"
       ]
     },
     "error": {
@@ -14981,6 +14987,9 @@
       ],
       "Zoom meeting": [
         "Zoom 会议"
+      ],
+      "Loading usage…": [
+        "正在加载使用量…"
       ]
     },
     "info": {
@@ -18905,6 +18914,9 @@
       ],
       "Spam": [
         "垃圾邮件"
+      ],
+      "Back to ${ appName }": [
+        "返回 ${ appName }"
       ]
     },
     "New Label form": {
@@ -20694,6 +20706,15 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "最近 30 天"
+      ],
+      "Last 7 days": [
+        "最近 7 天"
+      ],
+      "Last 90 days": [
+        "最近 90 天"
       ]
     },
     "option": {
@@ -28985,6 +29006,9 @@
       ],
       "Your subscriptions": [
         "您的账户等级"
+      ],
+      "API usage": [
+        "API 用量"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30756,6 +30780,11 @@
       ],
       "Yearly, ${ untilString }": [
         "每一年，${ untilString }"
+      ]
+    },
+    "collider_2025: Label": {
+      "Output": [
+        "输出"
       ]
     }
   }

@@ -4060,6 +4060,19 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private videoopkald til de samtaler, der betyder noget."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kredit",
+        "${ formattedCredits } kreditter"
+      ],
+      "Not priced yet": [
+        "Ikke prissat endnu"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Afventede invitation. Du kan ikke bruge ${ LUMO_APP_NAME }-API'et indtil de accepterer."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME }-API'et er slået fra i din organisation."
       ]
     },
     "collider_2025: Navigation": {
@@ -30562,6 +30575,40 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligt, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "API-adgang kunne ikke indlæses."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Admin"
+      ],
+      "All sources": [
+        "Alle kilder"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Opbrugt saldo"
+      ],
+      "Cached input": [
+        "Cachelagret input"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Member": [
+        "Medlem"
+      ],
+      "Output": [
+        "Output"
+      ],
+      "Unknown member": [
+        "Ukendt medlem"
       ]
     }
   }

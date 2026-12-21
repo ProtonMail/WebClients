@@ -3288,6 +3288,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "用於重要交談的私密視訊。"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "小於 ${ formattedMinimum } 可用額度"
       ]
     },
     "collider_2025: Navigation": {
@@ -17737,6 +17740,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "過去 30 天"
+      ],
+      "Last 7 days": [
+        "過去 7 天"
+      ],
+      "Last 90 days": [
+        "過去 90 天"
+      ],
+      "Previous 30 days": [
+        "前 30 天"
       ]
     },
     "option": {
@@ -24882,6 +24897,9 @@
       ],
       "Your subscriptions": [
         "您的訂購授權"
+      ],
+      "API usage": [
+        "應用程式介面使用方法"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26383,6 +26401,16 @@
       ],
       "Yearly, ${ untilString }": [
         "每年，${ untilString }"
+      ]
+    },
+    "account_search_index": {
+      "API usage": [
+        "應用程式介面使用方法"
+      ]
+    },
+    "collider_2025: Label": {
+      "Output": [
+        "輸出"
       ]
     }
   }

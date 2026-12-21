@@ -1978,6 +1978,15 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
       ]
     },
     "action": {
@@ -3020,6 +3029,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "最新のメールから順にインポートされます。すでにインポート済みのメールが再度コピーされることはありません。"
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "以前のインポートの重複はスキップされます。Easy Switchの設定で元に戻すか、古いメールをインポートします。"
       ]
     },
     "BYOE reminder": {
@@ -3414,6 +3426,21 @@
       ],
       "Private video calls for the conversations that matter.": [
         "プライベートなビデオ通話で、大切な会話を。"
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits }クレジット"
+      ],
+      "No longer active in the organization": [
+        "この組織では活動していません"
+      ],
+      "Not priced yet": [
+        "価格は未設定です"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "招待が保留中です。承諾されるまで、${ LUMO_APP_NAME } API を利用できません。"
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "組織で ${ LUMO_APP_NAME } API が無効になっています。"
       ]
     },
     "collider_2025: Navigation": {
@@ -5116,6 +5143,27 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "あなたのプランでは、合計${ MAX_SYNC_PAID_USER }件のGmailアドレスをサポートしています。"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "古いメールを持ち込んで新しいものを受け取りましょう。${ mailPlusName }の${ BYOE_FREE_TRIAL_MONTHS }ヶ月分の無料体験がアンロックされます。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
+      "Google can't profile you here": [
+        "ここではGoogleはあなたをプロファイルできません"
+      ],
+      "No ads, no trackers": [
+        "広告もトラッカーもなし"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "${ MAIL_APP_NAME }で新しいGmailのメールを受け取る。古いメールはGmailに残ります。"
+      ],
+      "Your emails come with you": [
+        "あなたのメールはあなたとともに"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -7569,6 +7617,18 @@
       ],
       "Zero keys reactivated": [
         "ゼロキーが再有効化されました"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
       ]
     },
     "error": {
@@ -13174,6 +13234,30 @@
       ],
       "Zoom meeting": [
         "Zoom ミーティング"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ]
     },
     "info": {
@@ -15449,6 +15533,18 @@
       ],
       "ZIP code": [
         "郵便番号"
+      ],
+      "Connect and import": [
+        "接続とインポート"
+      ],
+      "Free trial": [
+        "無料トライアル"
+      ],
+      "Limited-time offer": [
+        "期間限定オファー"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ]
     },
     "label": {
@@ -19423,6 +19519,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "あなたのサブスクリプションは現在、割引が適用されています。この新しいプロモーションに移行すると、既存の割引は適用されなくなります。"
+      ],
+      "Expiry": [
+        "有効期限"
       ]
     },
     "Payments.Error": {
@@ -19785,6 +19884,9 @@
       ],
       "ZIP code": [
         "郵便番号"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ]
     },
     "placeholder": {
@@ -25918,6 +26020,18 @@
       ],
       "Your subscriptions": [
         "あなたのサブスクリプション"
+      ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27498,6 +27612,33 @@
       ],
       "Yearly, ${ untilString }": [
         "毎年、${ untilString }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "APIへのアクセスに失敗しました。"
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "管理者"
+      ],
+      "Former and disabled members": [
+        "以前のメンバーと無効なメンバー"
+      ],
+      "Member": [
+        "メンバー"
+      ],
+      "Output": [
+        "出力"
+      ],
+      "Unknown member": [
+        "不明なメンバー"
       ]
     }
   }

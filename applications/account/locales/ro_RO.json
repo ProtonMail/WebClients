@@ -4201,6 +4201,26 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } credit",
+        "${ formattedCredits } credite",
+        "${ formattedCredits } de credite"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "mai puțin de ${ formattedMinimum } credite"
+      ],
+      "No longer active in the organization": [
+        "Nu mai este activ în organizație."
+      ],
+      "Not priced yet": [
+        "Încă fără preț"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitație în așteptare. Nu puteți utiliza API-ul ${ LUMO_APP_NAME } până când invitația este acceptată."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "API-ul ${ LUMO_APP_NAME } este dezactivat pentru organizație."
       ]
     },
     "collider_2025: Navigation": {
@@ -15515,12 +15535,12 @@
         "Fraza de recuperare vă va permite să vă conectați și să vă recuperați datele dacă accesul la contul ${ BRAND_NAME } rămâne blocat. Este compusă din 12 cuvinte și acționează ca o parolă de rezervă."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your session stays active until you sign out or change your password.": [
         "Sesiunea va rămâne activă până când vă deconectații sau vă schimbați parola."
@@ -18688,7 +18708,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"
@@ -32057,6 +32077,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Anual, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "Accesul la API nu a putut fi încărcat."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrator"
+      ],
+      "All sources": [
+        "Toate sursele"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Sold utilizat"
+      ],
+      "Cached input": [
+        "Date de intrare stocate în buffer"
+      ],
+      "Chat": [
+        "Conversație"
+      ],
+      "Former and disabled members": [
+        "Membri foști și dezactivați"
+      ],
+      "Member": [
+        "Membru"
+      ],
+      "Output": [
+        "Ieșire"
+      ],
+      "Uncached input": [
+        "Date de intrare nestocate în buffer"
+      ],
+      "Unknown member": [
+        "Membru necunoscut"
       ]
     }
   }

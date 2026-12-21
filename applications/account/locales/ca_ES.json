@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Enllaços de reunió de Zoom"
+      ],
+      "API credits": [
+        "Crèdits de l'API"
+      ],
+      "API usage": [
+        "Ús de l'API"
+      ],
+      "Tokens": [
+        "Testimonis"
       ]
     },
     "Accounts": {
@@ -4173,6 +4182,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } crèdit",
+        "${ formattedCredits } crèdits"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "menys de ${ formattedMinimum } crèdits"
+      ],
+      "No longer active in the organization": [
+        "Ja no és actiu a l'organització"
+      ],
+      "Not priced yet": [
+        "Encara no té preu"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitació pendent. No es pot fer servir l'API de ${ LUMO_APP_NAME } fins que no l'acceptin."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "L'API de ${ LUMO_APP_NAME } està desactivada per a la vostra organització."
       ]
     },
     "collider_2025: Navigation": {
@@ -8687,6 +8715,9 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "No s'ha pogut carregar l'ús. Torneu-ho a provar més tard."
       ]
     },
     "error": {
@@ -15402,6 +15433,24 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Crides a l'API de ${ LUMO_APP_NAME } de la vostra organització."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Crides a l'API de ${ TRANSLATE_APP_NAME } de la vostra organització. Es paguen amb els mateixos crèdits que l'API de ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Loading usage…": [
+        "S'està carregant l'ús…"
+      ],
+      "No API calls in this period.": [
+        "No hi ha cap crida a l'API en aquest període."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Les vostres crides a l'API de ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Les vostres crides a l'API de ${ TRANSLATE_APP_NAME }. Es paguen amb els mateixos crèdits que l'API de ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "info": {
@@ -17896,6 +17945,15 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Input tokens": [
+        "Segments d'entrada"
+      ],
+      "Output tokens": [
+        "Segments de sortida"
+      ],
+      "Period": [
+        "Període"
       ]
     },
     "label": {
@@ -19376,6 +19434,9 @@
       ],
       "Spam": [
         "Correu brossa"
+      ],
+      "Back to ${ appName }": [
+        "Torneu a ${ appName }"
       ]
     },
     "New Label form": {
@@ -21199,6 +21260,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Últims 30 dies"
+      ],
+      "Last 7 days": [
+        "Últims 7 dies"
+      ],
+      "Last 90 days": [
+        "Últims 90 dies"
+      ],
+      "Previous 30 days": [
+        "Últims 30 dies"
       ]
     },
     "option": {
@@ -29812,6 +29885,9 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "API usage": [
+        "Ús de l'API"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31645,6 +31721,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Cada any, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "No s'ha pogut carregar l'accés a l'API."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrador/a"
+      ],
+      "All sources": [
+        "Totes les fonts"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Saldo utilitzat"
+      ],
+      "Cached input": [
+        "Entrada en memòria cau"
+      ],
+      "Chat": [
+        "Xat"
+      ],
+      "Former and disabled members": [
+        "Membres antics i inhabilitats"
+      ],
+      "Member": [
+        "Membre"
+      ],
+      "Output": [
+        "Sortida"
+      ],
+      "Uncached input": [
+        "Entrada no guardada en memòria cau"
+      ],
+      "Unknown member": [
+        "Membre desconegut"
       ]
     }
   }

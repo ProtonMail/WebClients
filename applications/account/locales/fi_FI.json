@@ -303,7 +303,7 @@
         "Huomiota vaaditaan"
       ],
       "Authenticate": [
-        "Todenna"
+        "Tunnistaudu"
       ],
       "Authenticating": [
         "Tunnistaudutaan"
@@ -330,13 +330,13 @@
         "Peruuta"
       ],
       "Cancel request": [
-        "Peruuta pyyntö"
+        "Peru pyyntö"
       ],
       "Cancel subscription": [
         "Peru tilaus"
       ],
       "Cancel trial and pay": [
-        "Peruuta kokeilujakso ja maksa"
+        "Päätä kokeilujakso ja maksa"
       ],
       "Change": [
         "Muuta"
@@ -759,7 +759,7 @@
         "Muokkaa laskutusosoitetta"
       ],
       "Edit billing cycle": [
-        "Muokkaa laskutuskautta"
+        "Muokkaa laskutusjaksoa"
       ],
       "Edit countries": [
         "Muokkaa maita"
@@ -2770,7 +2770,7 @@
         "Suojatkaa työnne"
       ],
       "See and manage all your email subscriptions": [
-        "Tarkastelkaa ja hallitkaa kaikkia sähköpostitilauksianne"
+        "Tarkastele ja hallinnoi kaikkia sähköpostitilauksiasi"
       ],
       "Send files via secure links or email, revoke access whenever needed.": [
         "Lähettäkää tiedostoja suojattujen linkkien tai sähköpostin välityksellä, mitätöikää pääsy aina tarvittaessa."
@@ -2815,7 +2815,7 @@
         "Kokeilkaa **Uutiskirjeet-näkymää** siistiäksenne saapuneet-kansioanne."
       ],
       "Understand passkeys, their benefits over passwords, and how ${ PASS_APP_NAME } keeps them safe.": [
-        "Ymmärtäkää pääsyavaimet, niiden edut salasanoihin nähden ja se, miten ${ PASS_APP_NAME } pitää ne turvassa."
+        "Pääsyavainten ymmärrys, niiden edut salasanoihin nähden ja miten ${ PASS_APP_NAME } pitää ne turvassa."
       ],
       "VPN Accelerator uses a combination of advanced VPN technologies to improve connection stability and increase your connection speed": [
         "VPN Accelerator käyttää edistyneiden VPN-tekniikoiden yhdistelmää parantaakseen yhteyden vakautta ja nopeuttaakseen yhteyttäsi."
@@ -3220,7 +3220,7 @@
         "${ planMaxSpace } sähköpostitallennustilaa"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
         "Kaikki premium-ominaisuudet palveluista ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ CALENDAR_SHORT_APP_NAME }"
@@ -4758,12 +4758,12 @@
         "Huomioithan, ettet voi osoitteen ${ address } poiston jälkeen enää lähettää tai vastaanottaa viestejä sitä käyttäen."
       ],
       "You can only delete 1 address per year.": [
-        "Voit poistaa vuoden sisällä vain yhden osoitteen."
+        "Voit poistaa vain yhden osoitteen vuodessa."
       ]
     },
     "Delete address tooltip": {
       "You can only delete 1 address per year": [
-        "Voit poistaa vuoden sisällä vain yhden osoitteen"
+        "Voit poistaa vain yhden osoitteen vuodessa"
       ],
       "You've reached the limit of address deletions for this user.": [
         "Olet saavuttanut tämän käyttäjän osoitteiden poistojen enimmäismäärän."
@@ -4982,7 +4982,7 @@
         "Tarvitsetteko edelleen apua? Tukitiimimme on täällä teitä varten."
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
-        "Tämä antaa teille pääsyn takaisin ${ BRAND_NAME }-tilillenne, mutta se ei palauta salattuja tietojanne."
+        "Tämän avulla pääset takaisin ${ BRAND_NAME }-tilillesi, mutta se ei palauta salattuja tietojasi."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Tämä voi johtua, jos käyttöoikeudet on poistettu tai salasanasi on vaihdettu."
@@ -5153,7 +5153,7 @@
     },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
-        "${ offerPrice } ensimmäisen kuukauden ajan. Uusiutuu hintaan ${ regularPrice }/kk, voit peruuttaa milloin tahansa."
+        "${ offerPrice } ensimmäisen kuukauden ajan. Jatkuu hintaan ${ regularPrice }/kk ja voit lopettaa milloin tahansa."
       ],
       "Get VPN Plus for only ${ offerPrice }": [
         "Hanki VPN Plus hintaan ${ offerPrice }"
@@ -5269,7 +5269,7 @@
         "Poista alennus"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "${ PLAN_NAMES[PLANS.PASS] }-tilauksesi on erityishintaan ${ price } vuodessa. Jos vaihdat maksuttomaan tilaukseen, menetät alennuksen ikuisesti, vaikka päivittäisit uudelleen tulevaisuudessa."
+        "Nykyinen ${ PLAN_NAMES[PLANS.PASS] }-tilauksellasi on erityinen vuosihinta ${ price } ja jos alennat sen maksuttomaan Free-tilaukseen, menetät edun pysyvästi vaikka palaisitkin joskus maksulliseen tilaukseen."
       ]
     },
     "Download": {
@@ -5446,7 +5446,7 @@
         "**Yksinkertainen ja käyttäjäystävällinen:** tuo tiedostosi ja määritä muutamassa minuutissa"
       ],
       "Advanced protection that goes beyond industry standards": [
-        "Kehittynyt ja alan standardit ylittävä suojaus"
+        "Kehittynyt alan standardit ylittävä suojaus"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Suojaa arkaluonteiset yritystiedot ja yhteiskäytä turvallisesti."
@@ -6192,10 +6192,10 @@
         "Pyytää apua"
       ],
       "Cancel request": [
-        "Peruuta pyyntö"
+        "Peru pyyntö"
       ],
       "Cancel request?": [
-        "Peruuta pyyntö?"
+        "Perutaanko pyyntö?"
       ],
       "Change access wait time": [
         "Muuta pääsyn odotusaikaa"
@@ -7253,6 +7253,9 @@
       ],
       "Zero keys reactivated": [
         "Yhtään avainta ei aktivoitu uudelleen"
+      ],
+      "Some items could not be loaded": [
+        "Kaikkia kohteita ei voitu ladata"
       ]
     },
     "error": {
@@ -7857,7 +7860,7 @@
         "${ MaxVPN } VPN-yhteyttä"
       ],
       "${ PROTON_SENTINEL_NAME } account protection": [
-        "${ PROTON_SENTINEL_NAME }-tilisuojaus"
+        "${ PROTON_SENTINEL_NAME } -tilisuojaus"
       ],
       "10+ premium features": [
         "Yli 10 premium-ominaisuutta"
@@ -8034,25 +8037,25 @@
         "Anna suojausavaimellesi tunnistettava nimi."
       ],
       "Allow platform keys": [
-        "Salli alustojen avaimet"
+        "Salli pääsyavaimet"
       ],
       "Are you sure you want to delete security key ${ name }?": [
         "Haluatko varmasti poistaa suojausavaimen ${ name }?"
       ],
       "Enter your PIN each time you use your security key with ${ BRAND_NAME }, when the key supports it. This only applies to keys that have a PIN set up.": [
-        "Anna PIN-koodisi aina, kun käytät suojausavainta ${ BRAND_NAME } -palvelun kanssa, jos avain tukee sitä. Tämä koskee vain avaimia, joille on määritetty PIN-koodi."
+        "Jos suojausavaimesi tukee sitä, syötä PIN-koodi aina käyttäessäsi avainta ${ BRAND_NAME }in kanssa. Tämä koskee vain avaimia, joille on määritetty PIN-koodi."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
         "Liitä ${ BRAND_NAME }-tiliisi liitetty suojausavain."
       ],
       "Insert your security key into your device.": [
-        "Aseta turva-avain laitteeseesi."
+        "Kytke suojausavaimesi laitteeseen."
       ],
       "PIN requirement for security keys disabled": [
-        "PIN-koodin vaatimus suojausavaimille poistettu käytössä"
+        "PIN-vaatimus suojausavaimille ei ole käytössä"
       ],
       "PIN requirement for security keys enabled": [
-        "PIN-koodin vaatimus suojausavaimille käytössä"
+        "PIN-vaatimus suojausavaimille on käytössä"
       ],
       "Require PIN for security key": [
         "Vaadi PIN-koodi suojausavaimelle"
@@ -9289,7 +9292,7 @@
         "Organisaatioille tarkoitettu ${ PROTON_SENTINEL_NAME } on edistynyt tilin suojausohjelma, jonka taustalla toimivat kehittyneet tekoälyjärjestelmät ja asiantuntijat, jotka työskentelevät ympäri vuorokauden suojatakseen organisaationne pahantahtoisilta toimijoilta ja tietoturvauhkilta."
       ],
       "${ PROTON_SENTINEL_NAME } is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect you from bad actors and security threats.": [
-        "${ PROTON_SENTINEL_NAME } on edistynyt moderneja tekoälyjärjestelmiä ja asiantuntijoita hyödyntävä tilin suojausohjelma, joka suojaa sinua vaarallisilta tahoilta ja tietoturvauhkilta ympäri vuorokauden."
+        "${ PROTON_SENTINEL_NAME } on edistynyt moderneja tekoälyjärjestelmiä ja asiantuntijoita hyödyntävä tilisuojausohjelma, joka suojaa sinua vaarallisilta tahoilta ja tietoturvauhkilta ympäri vuorokauden."
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } suojelee tiliäsi valvomalla epäilyttävää toimintaa."
@@ -9609,7 +9612,7 @@
         "QR-koodilla kirjautumisen salliminen antaa teidän kirjautua sisään skannaamalla QR-koodin, jos unohdatte salasananne. Teidän tarvitsee vain olla kirjautuneena sisään johonkin ${ BRAND_NAME }-palveluun toisella laitteella."
       ],
       "Allowing the password reset from the settings lets you to change your password if you’ve lost it, but are still signed in to ${ BRAND_NAME }.": [
-        "Salasanan nollauksen salliminen asetuksista antaa teille mahdollisuuden vaihtaa salasananne, jos olette kadottaneet sen mutta olette yhä kirjautuneena sisään ${ BRAND_NAME }-palveluun."
+        "Sallimalla salasanan nollauksen asetuksista mahdollistaa salasanan vaihtamisen, jos olet unohtanut sen, mut olet yhä kirjautuneena ${ BRAND_NAME }iin."
       ],
       "Already allocated": [
         "Jo varattu"
@@ -9819,10 +9822,10 @@
         "Beeta"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
-        "Laskutetaan hintaan ${ monthlyDiscountedPriceElement } ensimmäiset 6 kuukautta, uusiutuu hintaan ${ monthlyRenewalPriceElement }."
+        "Laskutetaan ensimmäiseltä 6 kuukaudelta ${ monthlyDiscountedPriceElement }, jonka jälkeen jatkuu ${ monthlyRenewalPriceElement } hinnalla."
       ],
       "Billed at ${ yearlyDiscountedPriceElement } for the first 12 months, renews at ${ yearlyRenewalPriceElement }.": [
-        "Laskutetaan hintaan ${ yearlyDiscountedPriceElement } ensimmäiset 12 kuukautta, uusiutuu hintaan ${ yearlyRenewalPriceElement }."
+        "Laskutetaan ensimmäiseltä 12 kuukaudelta ${ yearlyDiscountedPriceElement }, jonka jälkeen jatkuu ${ yearlyRenewalPriceElement } hinnalla."
       ],
       "Billing cycle: ${ text }": [
         "Laskutusjakso: ${ text }"
@@ -10503,7 +10506,7 @@
         "Antakaa tunnisteelle kuvaileva nimi, kuten palvelu, jonka kanssa aiotte sitä käyttää, ja valitkaa jokin aktiivisista omista verkkotunnusosoitteistanne. Vain tämä osoite voi lähettää sähköposteja tällä tunnisteella."
       ],
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
-        "Antakaa julkinen avaimesi ystävillenne tai julkaiskaa se verkossa, jotta kaikki voivat lähettää teille päästä päähän -salattua sähköpostia!"
+        "Anna julkinen avaimesi ystävillesi tai julkaise se verkossa, jotta kuka tahansa voi lähettää sinulle päästä päähän -salattuja viestejä!"
       ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Nouda ${ appName }:n SAML-metatiedot identiteetintarjoajastasi ja tuo ne tähän."
@@ -11165,7 +11168,7 @@
         "kuukaudessa, laskutetaan ${ price }"
       ],
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
-        "Pyytää sinua säännöllisesti vahvistamaan ${ BRAND_NAME }-salasanasi varmistaakseen, ettet unohda sitä. Kyselyitä esitetään ajan mittaan harvemmin."
+        "Pyytää sinua ajoittain syöttämään ${ BRAND_NAME }-salasanasi, jottet unohda sitä. Kyselyitä esitetään ajan mittaan harvemmin."
       ],
       "PGP clients are more likely to automatically detect your PGP keys if outgoing messages are signed.": [
         "PGP-asiakasohjelmat havaitsevat todennäköisemmin PGP-avaimenne automaattisesti, jos lähtevät viestit on allekirjoitettu."
@@ -11522,7 +11525,7 @@
         "Torkuta viestit myöhemmäksi, jotta ne ovat ensimmäisenä saapuneissasi silloin, kun haluat"
       ],
       "Some ${ BRAND_NAME } apps may not support security keys yet. If you turn off authenticator app 2FA, you may not be able to sign in to those apps.": [
-        "Jotkin ${ BRAND_NAME } -sovellukset eivät ehkä vielä tue turva-avaimia. Jos poistat todennusohjelman 2FA-toiminnon käytöstä, et ehkä voi kirjautua kyseisiin sovelluksiin."
+        "Jotkin ${ BRAND_NAME }-sovellukset eivät ehkä vielä tue suojausavaimia. Jos poistat kaksivaiheisen tunnistautumisen todennussovelluksella käytöstä, et ehkä voi kirjautua näihin sovelluksiin."
       ],
       "Some keys successfully reactivated": [
         "Joitakin avaimia aktivoitiin uudelleen"
@@ -11575,7 +11578,7 @@
         "Tilaus uusitaan automaattisesti ${ cycle } kuukauden välein."
       ],
       "Subscription auto-renews every month.": [
-        "Tilaus uudistuu automaattisesti joka kuukausi."
+        "Tilaus jatkuu automaattisesti joka kuukausi."
       ],
       "Subscription ending: Reactivate by ${ byDate } to keep your ${ planName } benefits. ${ reactivateLink }": [
         "Tilaus päättyy pian: uudelleenaktivoi ${ byDate } mennessä säilyttääksesi ${ planName }-etusi. ${ reactivateLink }"
@@ -11818,7 +11821,7 @@
         "Tämä estää pääsyn käyttäjältä **${ email }**. Haluatko varmasti jatkaa?"
       ],
       "This will disable two-factor authentication, including both the authenticator app and security key methods.": [
-        "Tämä poistaa käytöstä kaksivaiheisen todennuksen, mukaan lukien sekä todennussovelluksen että suojausavainmenetelmät."
+        "Tämä poistaa käytöstä kaksivaiheisen tunnistautumisen, sisältäen todennussovellukset ja suojausavaimet."
       ],
       "This will disable your current recovery phrase. You won't be able to use it to access your account or decrypt your data.": [
         "Tämä poistaa nykyisen salauslausekkeesi käytöstä, etkä voi enää käyttää sitä holvisi avaukseen tai tietojesi salauksen purkuun."
@@ -11905,10 +11908,10 @@
         "Vahvista olevasi ihminen roskapostin ja väärinkäytösten torjumiseksi."
       ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
-        "Auttaaksemme pitämään tilinne turvassa haluamme varmistaa, että te todella yritätte kirjautua sisään."
+        "Tilisi suojauksen tehostamiseksi haluamme varmistaa, että sisäänkirjautumista yrität oikeasti sinä."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
-        "Auttaaksemme teitä muistamaan salasananne, pyydämme teitä syöttämään sen säännöllisin väliajoin. Pyyntöjen määrä vähenee ajan myötä."
+        "Jotta muistat salasanasi, sinua pyydetään syöttämään se silloin tällöin. Pyyntöjä näytetään ajan mittaan harvemmin."
       ],
       "To import events, first create a calendar in ${ CALENDAR_APP_NAME }. This is where the events will appear after the import.": [
         "Tuodaksesi tapahtumia, luo ensin ${ CALENDAR_APP_NAME }iin kalenteri, johon tapahtumat lisätään."
@@ -12145,10 +12148,10 @@
         "Suosittelemme aina virallisten ${ VPN_APP_NAME } -sovellusten käyttöä, jos mahdollista."
       ],
       "We can use your recovery email to send you a verification code to reset your password, and to contact you if we notice suspicious activity.": [
-        "Voimme käyttää palautussähköpostianne lähettääksemme teille vahvistuskoodin salasanan nollaamiseksi ja ottaaksemme teihin yhteyttä, jos huomaamme epäilyttävää toimintaa."
+        "Voimme lähettää palautusosoitteeseesi vahvistuskoodin salasanasi nollaamiseksi ja ottaa yhteyttä, jos tililläsi havaitaan epäilyttävää toimintaa."
       ],
       "We can use your recovery phone to send you a verification code to reset your password, and to contact you if we notice suspicious activity.": [
-        "Voimme käyttää palautuspuhelintanne lähettääksemme teille vahvistuskoodin salasanan nollaamiseksi ja ottaaksemme teihin yhteyttä, jos huomaamme epäilyttävää toimintaa."
+        "Voimme lähettää palautusnumeroosi vahvistuskoodin salasanasi nollaamiseksi ja ottaa yhteyttä, jos tililläsi havaitaan epäilyttävää toimintaa."
       ],
       "We couldn’t process your payment.": [
         "Maksuasi ei voitu käsitellä."
@@ -12511,7 +12514,7 @@
         "Sinut ohjataan sisäänkirjautumisen jälkeen kohteeseen ${ destination }."
       ],
       "You will keep lifetime access to ${ PASS_APP_NAME } + SimpleLogin premium features if you cancel your subscription.": [
-        "Säilytät elinikäisen käyttöoikeuden ${ PASS_APP_NAME } + SimpleLoginin premium-ominaisuuksiin, jos perut tilauksesi."
+        "Säilytät elinikäisen käyttöoikeuden ${ PASS_APP_NAME } + SimpleLoginin maksullisiin ominaisuuksiin, jos perut tilauksesi."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Menetät pääsyn ${ planTitle } -ominaisuuksiin tänä päivänä."
@@ -12523,7 +12526,7 @@
         "Ette voi purkaa tällä avaimella salattujen viestien, tiedostojen tai muiden tietojen salausta. ${ BRAND_NAME } -sovellukset eivät enää vahvista mitään tällä avaimella allekirjoitettuja tietoja."
       ],
       "You will not be asked for a one-time code or a security key.": [
-        "Teiltä ei kysytä kertakäyttöistä koodia tai suojausavainta."
+        "Sinulta ei kysytä kertakoodia tai suojausavainta."
       ],
       "You will regain complete or partial access to your encrypted data.": [
         "Saat takaisin täyden tai osittaisen pääsyn salattuihin tietoihisi."
@@ -12621,7 +12624,7 @@
         "Ilmainen kokeilujaksosi sisältää 1 oman palvelimen."
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
-        "Ilmainen kokeilujaksosi muunnettiin onnistuneesti ${ cycle } kuukauden tilaukseksi. Uusimispäivämääräsi on ${ nextBillingDate }."
+        "Ilmainen kokeilujaksosi muunnettiin onnistuneesti ${ cycle } kuukauden tilaukseksi. Se uudistuu ${ nextBillingDate }."
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ilmainen kokeilunne muunnettiin onnistuneesti kuukausitilaukseksi. Uusiutumispäivänne on ${ nextBillingDate }."
@@ -12636,7 +12639,7 @@
         "Kirjautumistietojasi ei säilytetä tuonnin päätyttyä."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "Seuraava laskutuspäiväsi on ${ renewalTime }. Voit peruuttaa milloin tahansa."
+        "Seuraava laskutuspäivä on ${ renewalTime }. Voit lopettaa milloin tahansa."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "Seuraava laskutuspäiväsi on ${ renewalTime }. Voit perua tilauksen milloin tahansa. Jos sinun tarvitsee muuttaa tilaustasi viiveettä, ole yhteydessä asiakaspalveluun."
@@ -12672,8 +12675,8 @@
         "Palautuslauseenne avulla voitte kirjautua sisään ja palauttaa tietonne, jos teidät lukitaan ulos ${ BRAND_NAME }-tililtänne. Se koostuu 12 sanasta ja toimii kuin varasalasana."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti ${ cycle } kuukauden välein.",
-        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti ${ cycle } kuukauden välein."
+        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja jatkuu automaattisesti ${ cycle } kuukauden erissä.",
+        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja jatkuu automaattisesti ${ cycle } kuukauden erissä."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti kuukausittain."
@@ -12682,7 +12685,7 @@
         "Tallennustilasi"
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Tilauksesi uudistuu automaattisesti ${ renewalTime }."
+        "Tilauksesi jatkuu automaattisesti ${ renewalTime }."
       ],
       "Your support ticket has been closed. Thank you for contacting ${ BRAND_NAME } support.": [
         "Tukipyyntösi on suljettu. Kiitos, kun olit yhteydessä ${ BRAND_NAME }iin."
@@ -12899,7 +12902,7 @@
         "Hyvitys"
       ],
       "Renewal": [
-        "Uusiminen"
+        "Jatko"
       ],
       "Subscription": [
         "Tilaus"
@@ -13327,10 +13330,10 @@
         "${ pricePerMonthWithCurrency } / kuukausi"
       ],
       "${ PROTON_SENTINEL_NAME } account protection": [
-        "${ PROTON_SENTINEL_NAME }-tilisuojaus"
+        "${ PROTON_SENTINEL_NAME } -tilisuojaus"
       ],
       "${ PROTON_SENTINEL_NAME } protection": [
-        "${ PROTON_SENTINEL_NAME }-suojaus"
+        "${ PROTON_SENTINEL_NAME } -suojaus"
       ],
       "(Temporarily unavailable. Please check back later.)": [
         "(Tilapäisesti pois käytöstä. Yritä myöhemmin uudelleen.)"
@@ -14441,7 +14444,7 @@
         "Salasana"
       ],
       "Password check-ins": [
-        "Salasanalla kirjautumiset"
+        "Salasanatarkastukset"
       ],
       "Password strength": [
         "Salasanan vahvuus"
@@ -14561,7 +14564,7 @@
         "Poista kuvien metatiedot"
       ],
       "Renews at ${ renewalPrice }, cancel anytime.": [
-        "Uusitaan hintaan ${ renewalPrice }, peru milloin tahansa."
+        "Jatkuu hintaan ${ renewalPrice }. Lopeta milloin tahansa."
       ],
       "Repeat backup password": [
         "Toista varasalasana"
@@ -15491,16 +15494,16 @@
         "Salasanan nollaus"
       ],
       "Second factor disabled (authenticator app)": [
-        "Toinen tunnistautumistapa poistettiin käytöstä (todennussovellus)"
+        "Lisävahvistus poistettiin käytöstä (todennussovellus)"
       ],
       "Second factor disabled (security key)": [
-        "Toinen tunnistautumistapa poistettiin käytöstä (suojausavain)"
+        "Lisävahvistus poistettiin käytöstä (suojausavain)"
       ],
       "Second factor enabled (authenticator app)": [
-        "Toinen tunnistautumistapa otettiin käyttöön (todennussovellus)"
+        "Lisävahvistus otettiin käyttöön (todennussovellus)"
       ],
       "Second factor enabled (security key)": [
-        "Toinen vaihe otettu käyttöön (suojausavain)"
+        "Lisävahvistus otettiin käyttöön (suojausavain)"
       ],
       "Sign in blocked (due to abuse)": [
         "Kirjautuminen estettiin (väärinkäytöksen vuoksi)"
@@ -15962,7 +15965,7 @@
         "Löydä ${ BRAND_NAME }-tilisi käyttäjätunnus"
       ],
       "Forgot your ${ BRAND_NAME } Account password? Reset it here using a recovery code, email, or SMS and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
-        "Unohditko ${ BRAND_NAME }-tilinne salasanan? Nollatkaa se täällä käyttämällä palautuskoodia, sähköpostia tai tekstiviestiä ja saakaa jälleen pääsy ${ MAIL_APP_NAME }-, ${ DRIVE_SHORT_APP_NAME }- ja ${ CALENDAR_SHORT_APP_NAME }-palveluihinne sekä muihin."
+        "Unohditko ${ BRAND_NAME }-tilisi salasanan? Nollaa se tässä palautuskoodilla, sähköpostitse tai tekstiviestitse palauttaaksesi pääsyn mm. ${ MAIL_APP_NAME }iin, ${ DRIVE_SHORT_APP_NAME }en ja ${ CALENDAR_SHORT_APP_NAME }iin."
       ],
       "Forgot your ${ BRAND_NAME } Account username? Find it using your recovery email or phone number and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
         "Unohditko ${ BRAND_NAME }-tilisi käyttäjätunnuksen? Löydät sen palautussähköpostillasi tai puhelinnumerollasi, jotta voitte jälleen käyttää ${ MAIL_APP_NAME }-, ${ DRIVE_SHORT_APP_NAME }- ja ${ CALENDAR_SHORT_APP_NAME }-palveluitanne sekä muihin palveluita."
@@ -16468,7 +16471,7 @@
         "Hallintapaneeli"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "Advanced alias features (powered by SimpleLogin)": [
         "Edistyneet aliastoiminnot (SimpleLoginin tarjoama)"
@@ -17008,7 +17011,7 @@
         "Erityishinta ${ priceCoupon } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ priceLine } kuukausihintaan. Voit perua sen milloin tahansa."
       ],
       "Unlock all ${ BRAND_NAME } premium products and features for just ${ priceLine }. Cancel anytime.": [
-        "Avaa kaikki ${ BRAND_NAME } -premium-tuotteet ja -ominaisuudet hintaan ${ priceLine }. Peruuta milloin tahansa."
+        "Avaa kaikki ${ BRAND_NAME }in maksulliset tuotteet ja ominaisuudet hintaan ${ priceLine }. Lopeta milloin tahansa."
       ]
     },
     "new_plans: title": {
@@ -17177,7 +17180,7 @@
         "Suojaa todellinen sähköpostiosoitteesi paljastumiselta tai vuotamiselta aliaksilla (satunnaisesti luotu sähköpostiosoite, joka välittää sähköpostit pääpostilaatikkoosi)."
       ],
       "Provides the highest level of account security protection and specialist support": [
-        "Tarjoaa korkeimman tason tilin suojauksen ja asiantuntijatuen"
+        "Tarjoaa korkeimman tason tilisuojauksen ja asiantuntijatuen"
       ],
       "Quickly set up out-of-office messages": [
         "Määritä \"poissa toimistolta\" -viestit nopeasti"
@@ -17305,10 +17308,10 @@
         "${ allCategoryTitlesExceptTheLastOne } ja ${ lastCategoryTitle }"
       ],
       "${ app } and ${ additionalApp } product updates": [
-        "${ app }- ja ${ additionalApp }-tuotepäivitykset"
+        "${ app } ja ${ additionalApp } -tuotepäivitykset"
       ],
       "${ app } product updates": [
-        "${ app }-tuotepäivitykset"
+        "${ app } -tuotepäivitykset"
       ],
       "${ BRAND_NAME } for Business communications": [
         "${ BRAND_NAME } for Business -viestintä"
@@ -17359,7 +17362,7 @@
         "Päivittäiset sähköposti-ilmoitukset"
       ],
       "Disabling this means you won't get in-app notifications about promotions, new features, new ${ BRAND_NAME } services, and reminders.": [
-        "Jos poista tämän käytöstä, et enää saa sovelluksensisäisiä ilmoituksia kampanjoista, uusista ominaisuuksista ja ${ BRAND_NAME }-palveluista, etkä muistutuksista."
+        "Jos poistat tämän käytöstä, et enää saa sovelluksensisäisiä ilmoituksia kampanjoista, uusista ominaisuuksista ja ${ BRAND_NAME }-palveluista, etkä muistutuksista."
       ],
       "During your first month of using a ${ BRAND_NAME } product": [
         "Ensimmäisen ${ BRAND_NAME }-tuotteen käyttökuukautesi aikana"
@@ -18316,13 +18319,13 @@
         "/kuukausi /käyttäjä, laskutetaan joka toinen vuosi"
       ],
       "Advanced protection that goes beyond industry standards": [
-        "Kehittynyt ja alan standardit ylittävä suojaus"
+        "Kehittynyt alan standardit ylittävä suojaus"
       ],
       "Alerts for compromised emails and vulnerable passwords": [
         "Hälytykset vaarantuneista sähköposteista ja haavoittuvaisista salasanoista"
       ],
       "Aliases for email protection from breaches": [
-        "Aliakset suojaavat sähköpostia tietomurroilta"
+        "Aliakset suojaavat postilaatikkoa tietomurroilta"
       ],
       "But you can get ${ discountPercentString } off by upgrading to **${ upsellPlanTitle }** — it’s just ${ relativePrice } extra per month.": [
         "Mutta voitte saada ${ discountPercentString } alennusta päivittämällä tilaukseen **${ upsellPlanTitle }** — se on vain ${ relativePrice } lisää kuukaudessa."
@@ -18533,7 +18536,7 @@
         "Ylläpitopaneeli käyttäjien ja tilauksen hallintaan"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "Advanced alias features (powered by SimpleLogin)": [
         "Edistyneet aliastoiminnot (SimpleLoginin tarjoama)"
@@ -18573,7 +18576,7 @@
         "Muistatko ${ BRAND_NAME }-salasanasi?"
       ],
       "The best way to avoid losing access to your account and data is to remember your credentials.": [
-        "Paras tapa välttää tilisi ja tietojesi käytön menettäminen on muistaa kirjautumistiedot."
+        "Paras tapa välttää tilisi ja tietojesi menetys on muistaa kirjautumistietosi."
       ]
     },
     "password_reminder": {
@@ -18584,10 +18587,10 @@
         "Varmista, että painat salasanasi mieleesi tai säilytät sitä turvallisesti, sillä se on avain tietojesi salauksen purkamiseen."
       ],
       "Turn off check-ins": [
-        "Poista sisäänkirjautumiset käytöstä"
+        "Poista salasanatarkastukset käytöstä"
       ],
       "Turn off password check-ins?": [
-        "Poistetaanko salasanan syöttövaatimus käytöstä?"
+        "Poistetaanko salasanatarkastukset käytöstä?"
       ]
     },
     "passwordless": {
@@ -18710,7 +18713,7 @@
     },
     "Payments": {
       "${ formattedPrice } (excl. tax)": [
-        "${ formattedPrice } (poislukien VAT)"
+        "${ formattedPrice } (veroton)"
       ],
       "${ planTitle } + ${ LUMO_SHORT_APP_NAME }": [
         "${ planTitle } + ${ LUMO_SHORT_APP_NAME }"
@@ -18731,7 +18734,7 @@
         "Kortin numero"
       ],
       "Currently the automatic renewal of subscription is disabled. If you change the subscription now, then the automatic renewal will be re-enabled.": [
-        "Tilauksen automaattinen uusiminen on tällä hetkellä poistettu käytöstä. Jos muutat tilausta nyt, automaattinen uusiminen otetaan uudelleen käyttöön."
+        "Tilauksen automaattiuudistus on tällä hetkellä poistettu käytöstä. Jos vaihdat tilausta nyt, palautetaan automaattiuudistus käyttöön."
       ],
       "CVC": [
         "Turvakoodi"
@@ -18782,10 +18785,10 @@
         "Käsitellään maksua"
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
-        "Uusimishinnoittelu voi muuttua ehtojen ${ termsAndConditionsLink } mukaan."
+        "Uusintahinta voi muuttua ${ termsAndConditionsLink } kuvatulla tavalla."
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "Uusitaan hintaan ${ renewPriceStr }, peru milloin tahansa."
+        "Jatkuu hintaan ${ renewPriceStr }. Lopeta milloin tahansa."
       ],
       "Sorry, this offer is not available with your current plan.": [
         "Valitettavasti tämä tarjous ei ole saatavilla nykyisen tilauksenne kanssa."
@@ -18797,7 +18800,7 @@
         "Verot ${ rate }%"
       ],
       "terms and conditions": [
-        "käyttöehdot"
+        "käyttöehdoissa"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
         "Alennus on voimassa ${ renewalsWithCoupon } uudistuksen ajan.",
@@ -18823,23 +18826,23 @@
         "Erikoisalennettu hinta ${ priceWithDiscount } on voimassa ensimmäiset ${ subscriptionLength } kuukautta."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Erityishinta ${ priceWithDiscount } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ renewPriceStr } kuukausihintaan. Voit perua sen milloin tahansa."
+        "Erityishinta ${ priceWithDiscount } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ renewPriceStr } kuukausihintaan. Voit lopettaa sen milloin tahansa."
       ],
       "The transaction is successfully detected. The credits will be added to your account once the transaction is fully confirmed.": [
         "Siirto on havaittu. Krediitit lisätään tilillesi, kun siirto on täysin vahvistettu."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
-        "Tämän jälkeen tilaus uusitaan automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain.",
-        "Tämän jälkeen tilaus uusitaan automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain."
+        "Tämän jälkeen tilaus jatkuu automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain.",
+        "Tämän jälkeen tilaus jatkuu automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Tämä toiminto laajentaa olemassa olevaa tilausta. Sinua veloitetaan vain uusista lisäosista ja nykyisen laskutusjakson jäljellä olevasta ajasta. Tilauksesi uusimispäivä ei muutu."
+        "Tämä toiminto laajentaa olemassa olevaa tilausta. Sinua veloitetaan vain uusista lisäosista ja nykyisen laskutusjakson jäljellä olevasta ajasta. Tilauksesi uusintapäivä ei muutu."
       ],
       "This offer is not available with your current plan.": [
         "Tämä tarjous ei ole saatavilla nykyiselle tilauksellesi."
       ],
       "This payment method will become your new default for all future renewals.": [
-        "Tästä maksutavasta tulee uusi oletuksenne kaikissa tulevissa uusimisissa."
+        "Tästä maksutavasta tulee kaikkien tulevien uudistusten oletusarvoinen maksutapa."
       ],
       "Timeout exceeded": [
         "Aikakatkaisu ylitettiin"
@@ -18949,7 +18952,7 @@
         "Uusimishinta riippuu laskutusalueesta ja EIN-numerosta."
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
-        "Uusimishinta riippuu laskutusalueesta ja ALV-numerosta."
+        "Uusintahinta riippuu laskutusalueesta ja ALV-numerosta."
       ]
     },
     "Payments.Saved payment method details": {
@@ -19454,7 +19457,7 @@
         "Vahvista nyt"
       ],
       "Verify now this recovery email address: ${ emailData.value }": [
-        "Vahvistakaa tämä palautussähköpostiosoite nyt: ${ emailData.value }"
+        "Vahvista tämä palautussähköpostiosoite nyt: ${ emailData.value }"
       ],
       "Verify recovery email?": [
         "Vahvistetaanko palautusosoite?"
@@ -19523,7 +19526,7 @@
         "Varmista, ettet lukitse itseäsi ulos ${ BRAND_NAME }-tililtäsi"
       ],
       "How you increased your account protection": [
-        "Miten paransitte tilinne suojausta"
+        "Näin tehostit tilisi suojausta"
       ],
       "Inactive recovery options": [
         "Käyttämättömät palautusvaihtoehdot"
@@ -19713,7 +19716,7 @@
         "${ referrerRewardAmount } suosittelua kohden"
       ],
       "**If you cancel before this date,** you will be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends.": [
-        "**Jos peruutat ennen tätä päivämäärää,** tilauksesi **alennetaan** tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, kun kokeilu päättyy."
+        "**Jos perut ennen tätä päivää**, tilauksesi **alennetaan** kokeilujakson päättyessä tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "**If you don't subscribe,** you'll be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }.": [
         "**Jos et tilaa,** tilauksesi **alennetaan** tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
@@ -19740,7 +19743,7 @@
         "Olen käyttänyt palvelua ${ BRAND_NAME } ja ajattelin, että se voisi kiinnostaa sinua. Se tarjoaa suojatun sähköpostin, pilvitallennustilan, salasananhallinnan ja VPN-palvelun, joka suojaa yksityisyyttäsi. Rekisteröidy tästä linkistä ja saat ${ refereeRewardAmount } alennuksen seuraavasta tilauksestasi: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
-        "Jos peruutatte ennen sitä, tilauksenne alennetaan tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, kun kokeilu päättyy. Jos ette peruuta, täysi tilauksenne alkaa ja saatte **${ referrerRewardAmount }** krediitteinä."
+        "Jos perut ennen sitä, tilaukesi alennetaan kokeilujakson päättyessä tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }. Jos et peru, alkaa täysi tilauksesi ja saat **${ referrerRewardAmount }** krediitteinä."
       ],
       "If you cancel, you will lose your **${ referrerRewardAmount }** credit reward.": [
         "Jos peruutat, menetät **${ referrerRewardAmount }** krediittipalkkion."
@@ -20063,7 +20066,7 @@
         "Lähetä uusi koodi"
       ],
       "update it now": [
-        "päivitä se nyt"
+        "korjaa se nyt"
       ]
     },
     "safety_review": {
@@ -20197,7 +20200,7 @@
         "Selvä"
       ],
       "Here's how you increased your account protection:": [
-        "Näin paransitte tilinne suojausta:"
+        "Näin tehostit tilisi suojausta:"
       ],
       "If you forget your password, you can sign in using a QR code. All you need is to be signed in to a ${ BRAND_NAME } service on another device.": [
         "Jos unohdatte salasananne, voitte kirjautua sisään QR-koodilla. Teidän tarvitsee vain olla kirjautuneena sisään johonkin ${ BRAND_NAME }-palveluun toisella laitteella."
@@ -20206,10 +20209,10 @@
         "Jos menetät pääsyn ${ BRAND_NAME }-tiliisi, sen avulla voit kirjautua sisään ja palauttaa tietosi. Se on ainoa tapa palauttaa kaikki välittömästi, joten varmista, että säilytät sitä turvallisessa paikassa."
       ],
       "If your recovery email has changed, ${ updateEmailLink }.": [
-        "Jos palautussähköpostiosoitteesi on muuttunut, ${ updateEmailLink }."
+        "Jos palautusosoitteesi on muuttunut, ${ updateEmailLink }."
       ],
       "If your recovery phone has changed, ${ updatePhoneLink }.": [
-        "Jos palautuspuhelimesi on muuttunut, ${ updatePhoneLink }."
+        "Jos palautusnumerosi on muuttunut, ${ updatePhoneLink }."
       ],
       "Later": [
         "Myöhemmin"
@@ -20236,13 +20239,13 @@
         "Tämän avulla voitte käyttää ${ BRAND_NAME }-tiliänne nopeasti, jotta voitte vaihtaa salasananne."
       ],
       "This will let you reset your account password if you’ve lost it, but are still signed in to ${ BRAND_NAME }. It’s often the easiest way to recover your account if you’re signed in.": [
-        "Tämän avulla voitte nollata tilinne salasanan, jos olette kadottaneet sen mutta olette yhä kirjautuneena sisään ${ BRAND_NAME }-palveluun. Se on usein helpoin tapa palauttaa tilinne, jos olette kirjautuneena sisään."
+        "Tällä voit nollata tilisi salasanan, jos olet unohtanut sen, mutta olet yhä kirjautuneena ${ BRAND_NAME }iin. Kirjautuneena se on usein helpoin tilin plautustapa."
       ],
       "This will restore access to emails, contacts, files, passwords, and any other encrypted data on your account after a password reset.": [
         "Tämä palauttaa pääsyn sähköposteihin, yhteystietoihin, tiedostoihin, salasanoihin ja kaikkiin muihin salattuihin tietoihin tilillänne salasanan nollauksen jälkeen."
       ],
       "To help you remember your password, we’ll periodically ask you to enter it.": [
-        "Jotta muistat salasanasi, pyydämme sinua syöttämään sen säännöllisin väliajoin."
+        "Jotta muistat salasanasi, sinua pyydetään syöttämään se silloin tällöin."
       ],
       "To make sure the email address is yours, enter the verification code sent to ${ boldEmail }.": [
         "Varmistaaksenne, että sähköpostiosoite on teidän, syöttäkää osoitteeseen ${ boldEmail } lähetetty vahvistuskoodi."
@@ -20251,13 +20254,13 @@
         "Varmistaaksenne, että puhelinnumero on teidän, syöttäkää numeroon ${ boldPhoneNumber } lähetetty vahvistuskoodi."
       ],
       "To make sure this address is really yours, we’ll send an email with a verification code.": [
-        "Varmistaaksemme, että tämä osoite on todella Teidän, lähetämme sähköpostiviestin, jossa on vahvistuskoodi."
+        "Varmistaaksemme, että osoite on todella sinun, lähetämme siihen vahvistuskoodin sisältävän viestin."
       ],
       "To make sure this address is really yours, we’ll send an email with a verification link.": [
         "Varmistaaksemme, että tämä osoite on todella teidän, lähetämme sähköpostin, jossa on vahvistuslinkki."
       ],
       "To make sure this number is really yours, we’ll send an SMS with a verification code.": [
-        "Varmistaaksemme, että tämä numero on todella Teidän, lähetämme tekstiviestin, jossa on vahvistuskoodi."
+        "Varmistaaksemme, että numero on todella sinun, lähetämme siihen vahvistuskoodin sisältävän viestin."
       ],
       "Update": [
         "Päivitä"
@@ -20302,10 +20305,10 @@
         "Vahvista palautuspuhelimesi"
       ],
       "Verifying your email address increases your account security and allows additional options for recovery.": [
-        "Sähköpostiosoitteesi vahvistaminen parantaa tilisi turvallisuutta ja mahdollistaa lisävaihtoehtoja palautusta varten."
+        "Sähköpostiosoitteen vahvistaminen parantaa tilisi suojausta ja mahdollistaa lisää palautusvaihtoehtoja."
       ],
       "Verifying your phone number increases your account security and allows additional options for recovery.": [
-        "Puhelinnumerosi vahvistaminen parantaa tilisi turvallisuutta ja mahdollistaa lisävaihtoehtoja palautusta varten."
+        "Puhelinnumeron vahvistaminen parantaa tilisi suojausta ja mahdollistaa lisää palautusvaihtoehtoja."
       ],
       "You can save a data backup on this device. This will restore access to emails, contacts, files, passwords, and any other encrypted data on your account after a password reset, simply by signing in on this device.": [
         "Voitte tallentaa tietojen varmuuskopion tälle laitteelle. Tämä palauttaa pääsyn sähköposteihin, yhteystietoihin, tiedostoihin, salasanoihin ja muihin salattuihin tietoihin tilillänne salasanan nollauksen jälkeen yksinkertaisesti kirjautumalla sisään tällä laitteella."
@@ -20326,7 +20329,7 @@
         "Teidän ei tarvitse avata tai lukea tiedostoa – ladatkaa se vain ja tallentakaa se turvalliseen paikkaan."
       ],
       "Your recovery checklist": [
-        "Palautuksen tarkistuslistanne"
+        "Palautuksen tarkistuslistasi"
       ],
       "Your security setup": [
         "Turvallisuusasetuksenne"
@@ -20719,7 +20722,7 @@
     },
     "session_recovery:cancellation:action": {
       "Cancel password reset": [
-        "Peru salasanan uudelleenasetus"
+        "Peru salasanan nollaus"
       ]
     },
     "session_recovery:cancellation:info": {
@@ -20734,7 +20737,7 @@
     },
     "session_recovery:cancellation:title": {
       "Cancel password reset?": [
-        "Peruutaanko salasanan uudelleenasetus?"
+        "Perutaanko salasanan nollaus?"
       ]
     },
     "session_recovery:cancelled:info": {
@@ -20770,7 +20773,7 @@
         "Peru salasanan nollaus"
       ],
       "Cancel request": [
-        "Peruutuspyyntö"
+        "Peru pyyntö"
       ],
       "Got it": [
         "Selvä"
@@ -20895,7 +20898,7 @@
         "${ gracePeriodHoursRemaining } tuntia"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } on nyt käytössä."
+        "${ passwordReset } on nyt käytettävissä."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
         "Jos kirjaudut ulos ennen kuin olet asettanut uuden salasanan, voit menettää pääsyn tilillesi."
@@ -21135,7 +21138,7 @@
         "4,8+ arvosana"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "Amount due now": [
         "Maksettavaa nyt"
@@ -21922,7 +21925,7 @@
         "Myönnetäänkö käyttäjille käyttöoikeus?"
       ],
       "If you didn't make this request, cancel it now.": [
-        "Jos et tehnyt tätä pyyntöä, peruuta se nyt."
+        "Jos et tehnyt tätä pyyntöä, peru se nyt."
       ],
       "If you get locked out of your ${ BRAND_NAME } Account, your backup password will allow you to sign in and recover your data.": [
         "Jos sinut lukitaan ulos ${ BRAND_NAME } -tililtäsi, varasalasanasi sallii sinun kirjautua sisään ja palauttaa tietosi."
@@ -21967,7 +21970,7 @@
         "Poistetaanko kertakirjautuminen organisaatioltasi?"
       ],
       "Set a backup password to add an extra layer of protection. It will allow you to sign in if you get locked out, so make sure to keep it somewhere safe.": [
-        "Aseta varasalasana suojauksen parantamiseksi. Voit kirjautua sillä sisään, jos lukittaudut ulos. Varmista, että säilytät sen jossakin turvallisessa paikassa."
+        "Tehosta suojausta asettamalla varasalasana. Sen avulla voit kirjautua sillä sisään, jos joudut lukituksi ulos tililtäsi. Varmista, että säilytät sen jossakin turvallisessa paikassa."
       ],
       "Set identity": [
         "Aseta identiteetti"
@@ -22472,7 +22475,7 @@
         "Yhteensä ${ planMaxSpace } tallennustilaa"
       ],
       "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } antaa teille pääsyn kaikkiin premium-ominaisuuksiin palveluissa ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ CALENDAR_SHORT_APP_NAME }. Yksityisyys on sisäänrakennettu, joten voitte jatkaa toimintaanne tietäen, että tietonne ja henkilöllisyytenne ovat turvassa."
+        "${ planName } antaa kaikkien ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }in, ${ PASS_SHORT_APP_NAME }in, ${ VPN_SHORT_APP_NAME }:n, ${ DRIVE_SHORT_APP_NAME }n ja ${ CALENDAR_SHORT_APP_NAME }in maksullisten ominaisuuksien käyttöoikeuden. Yksityisyys on sisäänrakennettu, joten voit jatkaa päivääsi luottavaisin mielin, kun tiedät tietojesi ja identiteettisi olevan turvassa."
       ],
       "${ planName } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planName } antaa sinulle kaikki sovellukset ja ominaisuudet, varhaisen käyttöoikeuden uusiin julkaisuihin ja kaiken, mitä tarvitset tietojesi ja niiden turvallisuuden hallintaan."
@@ -22499,10 +22502,10 @@
         "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa tiedostoillesi ja kuvillesi. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille ja tiedostoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, files, and passwords. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille, tiedostoille ja salasanoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planNumberOfCalendars } calendar per user": [
         "${ planNumberOfCalendars } kalenteri/käyttäjä",
@@ -22718,7 +22721,7 @@
         "Katso haastattelu"
       ],
       "What you give up when you cancel ${ planName }": [
-        "Mitä menetä perumalla ${ planName }-tilauksen"
+        "Mitä menetät peruessasi ${ planName }-tilauksen"
       ],
       "When your ${ planName } subscription ends on ${ expiryDate }, you'll be downgraded to the ${ BRAND_NAME } Free plan.": [
         "Kun ${ planName }-tilauksesi päättyy ${ expiryDate }, sinut allennetaan ${ BRAND_NAME } Free -tilaukseen."
@@ -22782,10 +22785,10 @@
         "Oletko varma?"
       ],
       "Auto-pay is disabled": [
-        "Automaattinen maksu poistettu käytöstä."
+        "Automaattimaksu ei ole käytössä"
       ],
       "Auto-pay is enabled": [
-        "Automaattinen maksu on käytössä."
+        "Automaattimaksu on käytössä"
       ],
       "Disable": [
         "Poista käytöstä"
@@ -22794,7 +22797,7 @@
         "Käytä automaattisiin maksuihin"
       ],
       "Keep auto-pay": [
-        "PIdä automaattinen maksu"
+        "PIdä automaattimaksu"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
@@ -22827,13 +22830,13 @@
         "${ DRIVE_PLUS_NAME } tarjoaa 200 Gt tallennustilaa tiedostoillesi ja valokuvillesi. Olette myös oikeutettu vuosittaisiin tallennustilabonuksiin."
       ],
       "${ planTitle } gives you access to all apps and premium features. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planTitle } antaa teille pääsyn kaikkiin sovelluksiin ja premium-ominaisuuksiin. Yksityisyys on sisäänrakennettu, joten voitte jatkaa toimintaanne tietäen, että tietonne ja henkilöllisyytenne ovat turvassa."
+        "${ planTitle } antaa kaikkien sovellusten ja maksullisten ominaisuuksien käyttöoikeuden. Yksityisyys on sisäänrakennettu, joten voit jatkaa päivääsi luottavaisin mielin, kun tiedät tietojesi ja identiteettisi olevan turvassa."
       ],
       "${ planTitle } gives you all apps, all features, early access to new releases, and everything you need to be in control of your data and its security.": [
         "${ planTitle } antaa teille kaikki sovellukset, kaikki ominaisuudet, varhaisen pääsyn uusiin julkaisuihin ja kaiken, mitä tarvitsette hallitaksenne tietojanne ja niiden turvallisuutta."
       ],
       "${ planTitle } gives you unlimited privacy and more storage for up to 2 people.": [
-        "${ planTitle } tarjoaa teille rajattoman yksityisyyden ja enemmän tallennustilaa jopa 2 hengelle."
+        "${ planTitle } tarjoaa sinulle rajattoman yksityisyyden ja enemmän tallennustilaa 2 hengelle."
       ],
       "${ planTitle } gives your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ planTitle } tarjoaa tiimillenne kaikki yhteistyötyökalut, joita he tarvitsevat ollakseen tuottavia ja järjestelmällisiä työssään, samalla kun se suojaa yritystänne."
@@ -23018,10 +23021,10 @@
         "Organisaation nimi päivitettiin"
       ],
       "Password check-ins disabled": [
-        "Salasanalla tehdyt kirjautumiset poistettu käytöstä"
+        "Salasanatarkastukset eivät ole käytössä"
       ],
       "Password check-ins enabled": [
-        "Salasanalla kirjautuminen on käytössä"
+        "Salasanatarkastukset ovat käytössä"
       ],
       "Password copied to clipboard": [
         "Salasana kopioitiin leikepöydälle"
@@ -25500,10 +25503,10 @@
         "Ylläpitäjät voivat hallita käyttäjätilejä ja antaa ylläpito-oikeuksia muille käyttäjille. Vain ensisijainen ylläpitäjä voi muokata organisaation tilausta."
       ],
       "Allow recovering your account with a one-time code sent to your recovery email": [
-        "Salli tilinne palauttaminen kertakäyttöisellä koodilla, joka on lähetetty palautussähköpostiin"
+        "Salli tilisi palauttaminen palautusosoitteeseen lähetetyllä kertakoodilla"
       ],
       "Allow recovering your account with a one-time code sent to your recovery phone": [
-        "Sallikaa tilinne palauttaminen palautuspuhelimeenne lähetetyllä kertakäyttökoodilla"
+        "Salli tilisi palauttaminen palautusnumeroon lähetetyllä kertakoodilla"
       ],
       "Allow resetting your password from the account settings": [
         "Sallikaa salasanan nollaaminen tilin asetuksista"
@@ -25698,7 +25701,7 @@
         "Tämä sähköpostiosoite näytetään kaikille organisaation jäsenille tilinhallintatoimintoja suoritettaessa."
       ],
       "This feature delays sending your emails, giving you the opportunity to undo send during the selected time frame.": [
-        "Tämä toiminto viivästyttää sähköpostienne lähettämistä, mikä antaa teille mahdollisuuden kumota lähetyksen valitun ajan kuluessa."
+        "Tämä viivästyttää viestien lähetystä mahdollistaen lähetyksen perumisen valitun ajan kuluessa."
       ],
       "This feature is only available for paid users": [
         "Ominaisuus on vain maksavien käyttäjien käytettävissä"
@@ -25819,7 +25822,7 @@
     },
     "Tooltip automatically attach public key": {
       "This automatically adds your public key to each message you send. Recipients can use this to verify the authenticity of your messages and send encrypted messages to you.": [
-        "Tämä lisää julkisen avaimenne automaattisesti jokaiseen lähettämäänne viestiin. Vastaanottajat voivat käyttää tätä viestienne aitouden varmistamiseen ja salattujen viestien lähettämiseen teille."
+        "Tämä liittää julkisen avaimesi automaattisesti jokaiseen lähettämääsi viestiin. Vastaanottajat voivat käyttää avainta viestiesi aitouden vahvistukseen ja sinulle lähetettyjen viestien salaukseen."
       ]
     },
     "Tooltip default pgp scheme": {
@@ -25998,7 +26001,7 @@
         "Peru pyyntö"
       ],
       "Cancel request to access user data?": [
-        "Poistetaanko käyttäjän tietojen käsittelyoikeuspyyntö?"
+        "Perutaanko käyttäjän tietojen käsittelypyyntö?"
       ],
       "Confirm all": [
         "Vahvista kaikki"
@@ -26154,7 +26157,7 @@
         "Rajatonta yksityisyyttä jopa ${ FAMILY_MAX_USERS } henkilölle. Alkaen vain ${ priceString }/kk."
       ],
       "Unlimited privacy for you and a loved one. From only ${ priceString }/month.": [
-        "Rajatonta yksityisyyttä teille ja läheisellenne. Alkaen vain ${ priceString }/kuukausi."
+        "Rajatonta yksityisyyttä sivulle ja läheisillenne. Alkaen vain ${ priceString } kuukaudessa."
       ],
       "You can protect up to ${ DUO_MAX_USERS } people with ${ PLAN_NAMES[PLANS.DUO] }, and up to ${ FAMILY_MAX_USERS } with ${ PLAN_NAMES[PLANS.FAMILY] }. From only ${ priceString }/month per account.": [
         "Voitte suojata jopa ${ DUO_MAX_USERS } henkilöä ${ PLAN_NAMES[PLANS.DUO] } -tilauksella ja jopa ${ FAMILY_MAX_USERS } henkilöä ${ PLAN_NAMES[PLANS.FAMILY] } -tilauksella. Alkaen vain ${ priceString }/kk tiliä kohden."
@@ -26303,7 +26306,7 @@
         "Käyttäjä on ottanut käyttöön kaksivaiheisen tunnistautumisen suojausavaimella."
       ],
       "User has enabled two-factor authentication with an authenticator app and a security key.": [
-        "Käyttäjä on ottanut käyttöön kaksivaiheisen tunnistautumisen tunnistautumissovelluksella ja suojausavaimella."
+        "Käyttäjä on ottanut käyttöön kaksivaiheisen tunnistautumisen todennussovelluksella ja suojausavaimella."
       ],
       "User has enabled two-factor authentication with an authenticator app.": [
         "Käyttäjä on ottanut käyttöön kaksivaiheisen tunnistautumisen tunnistautumissovelluksella."
@@ -26527,7 +26530,7 @@
         "Turvallisempi tapa säilyttää Bitcoineja"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "Bitcoin via Email": [
         "Bitcoin sähköpostitse"
@@ -26621,7 +26624,7 @@
         "Jos poistat tämän sähköpostiosoitteen, et voi enää palauttaa tiliäsi."
       ],
       "By removing this phone number, you will no longer be able to recover your account.": [
-        "Jos poistatte tämän puhelinnumeron, ette voi enää palauttaa tiliänne."
+        "Jos poistat puhelinnumeron, et voi enää palauttaa tiliäsi."
       ],
       "If you cancel this import, you won't be able to resume it. ${ BRAND_NAME } saved all progress in your account. Cancel anyway?": [
         "Jos perut tuonnin, et voi jatkaa sitä. ${ BRAND_NAME } tallensi tilanteen tilillesi. Perutaanko tuonti silti?"
@@ -26952,6 +26955,23 @@
       ],
       "Yearly, ${ untilString }": [
         "Vuosittain, ${ untilString }"
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Ylläpitäjä"
+      ],
+      "API": [
+        "API"
+      ],
+      "Chat": [
+        "Keskustelu"
+      ],
+      "Member": [
+        "Jäsen"
+      ],
+      "Output": [
+        "Tuloste"
       ]
     }
   }

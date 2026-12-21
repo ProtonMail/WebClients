@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Σύνδεσμοι συσκέψεων Zoom"
+      ],
+      "API credits": [
+        "Πιστωτικές μονάδες API"
+      ],
+      "API usage": [
+        "Χρήση API"
+      ],
+      "Tokens": [
+        "Μονάδες"
       ]
     },
     "Accounts": {
@@ -4173,6 +4182,25 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } πίστωση",
+        "${ formattedCredits } πιστώσεις"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "λιγότερο από ${ formattedMinimum } μονάδες"
+      ],
+      "No longer active in the organization": [
+        "Δεν είναι πλέον ενεργό στον οργανισμό"
+      ],
+      "Not priced yet": [
+        "Δεν έχει οριστεί ακόμη τιμή"
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Εκκρεμεί πρόσκληση. Δεν είναι δυνατή η χρήση του API του ${ LUMO_APP_NAME } μέχρι να γίνει αποδοχή."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "Το API του ${ LUMO_APP_NAME } είναι απενεργοποιημένο για τον οργανισμό σας."
       ]
     },
     "collider_2025: Navigation": {
@@ -8687,6 +8715,9 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Δεν ήταν δυνατή η φόρτωση της χρήσης. Δοκιμάστε ξανά αργότερα."
       ]
     },
     "error": {
@@ -15402,6 +15433,24 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Κλήσεις προς το API του ${ LUMO_APP_NAME } από τον οργανισμό σας."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Κλήσεις προς το API του ${ TRANSLATE_APP_NAME } από τον οργανισμό σας. Χρεώνονται από τις ίδιες πιστωτικές μονάδες με το API του ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Loading usage…": [
+        "Φόρτωση χρήσης…"
+      ],
+      "No API calls in this period.": [
+        "Καμία κλήση API σε αυτή την περίοδο."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Οι κλήσεις σας προς το API του ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Οι κλήσεις σας προς το API του ${ TRANSLATE_APP_NAME }. Χρεώνονται από τις ίδιες πιστωτικές μονάδες με το API του ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "info": {
@@ -17896,6 +17945,15 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Input tokens": [
+        "Εισερχόμενα tokens"
+      ],
+      "Output tokens": [
+        "Εξερχόμενα tokens"
+      ],
+      "Period": [
+        "Περίοδος"
       ]
     },
     "label": {
@@ -19376,6 +19434,9 @@
       ],
       "Spam": [
         "Ανεπιθύμητα"
+      ],
+      "Back to ${ appName }": [
+        "Πίσω στη ${ appName }"
       ]
     },
     "New Label form": {
@@ -21199,6 +21260,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Τελευταίες 30 μέρες"
+      ],
+      "Last 7 days": [
+        "Τελευταίες 7 ημέρες"
+      ],
+      "Last 90 days": [
+        "Τελευταίες 90 ημέρες"
+      ],
+      "Previous 30 days": [
+        "Προηγούμενες 30 ημέρες"
       ]
     },
     "option": {
@@ -29809,6 +29882,9 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "API usage": [
+        "Χρήση API"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31642,6 +31718,46 @@
       ],
       "Yearly, ${ untilString }": [
         "Ετησίως, ${ untilString }"
+      ]
+    },
+    "collider_2025: Error": {
+      "API access could not be loaded.": [
+        "Δεν ήταν δυνατή η φόρτωση της πρόσβασης στο API."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Διαχειριστής"
+      ],
+      "All sources": [
+        "Όλες οι πηγές"
+      ],
+      "API": [
+        "API"
+      ],
+      "Balance used": [
+        "Χρησιμοποιηθέν υπόλοιπο"
+      ],
+      "Cached input": [
+        "Προσωρινή αποθήκευση"
+      ],
+      "Chat": [
+        "Συνομιλία"
+      ],
+      "Former and disabled members": [
+        "Πρώην μέλη και μέλη με αναπηρία"
+      ],
+      "Member": [
+        "Μέλος"
+      ],
+      "Output": [
+        "Αποτέλεσμα"
+      ],
+      "Uncached input": [
+        "Μη αποθηκευμένη είσαγωγή"
+      ],
+      "Unknown member": [
+        "Άγνωστο μέλος"
       ]
     }
   }
