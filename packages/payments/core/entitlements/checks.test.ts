@@ -581,3 +581,64 @@ describe('hasSmtpSubmission', () => {
         ).toBe(true);
     });
 });
+
+describe('Lumo API and Lumo credits', () => {
+    const lumoEntitlements = [EntitlementName.FlagsLumo, EntitlementName.MaxLumoSeats];
+    const lumoApiEntitlements = [...lumoEntitlements, EntitlementName.LumoApi, EntitlementName.LumoCredits];
+
+    const lumoCatalog = buildEntitlementCatalog(
+        {
+            [PLANS.MAIL_BUSINESS]: [EntitlementName.FlagsInbox, EntitlementName.Business, EntitlementName.MultiUser],
+            [PLANS.MAIL]: [EntitlementName.FlagsInbox],
+            [PLANS.LUMO_BASIC]: lumoEntitlements,
+            [PLANS.LUMO]: lumoEntitlements,
+            [PLANS.LUMO_ULTRA]: lumoApiEntitlements,
+        },
+        {
+            [ADDON_NAMES.LUMO_MAIL_BUSINESS]: [...lumoApiEntitlements, EntitlementName.Business],
+            [ADDON_NAMES.LUMO_MAIL]: lumoEntitlements,
+        }
+    );
+
+    const resolveFor = (planIDs: PlanIDs) => createEntitlementResolverForSelection(lumoCatalog, planIDs);
+
+    it('grants the Lumo API and credits with the Lumo add-on on a business plan', () => {
+        const resolver = resolveFor({ [PLANS.MAIL_BUSINESS]: 1, [ADDON_NAMES.LUMO_MAIL_BUSINESS]: 2 });
+
+        expect(resolver.hasLumoApi).toBe(true);
+        expect(resolver.isMultiUserWithLumoApi).toBe(true);
+        expect(resolver.isLumoApiB2B).toBe(true);
+        expect(resolver.hasLumoCredits).toBe(true);
+    });
+
+    it('grants neither without the Lumo add-on on a business plan', () => {
+        const resolver = resolveFor({ [PLANS.MAIL_BUSINESS]: 1 });
+
+        expect(resolver.hasLumoApi).toBe(false);
+        expect(resolver.hasLumoCredits).toBe(false);
+    });
+
+    it('grants neither with the Lumo add-on on a consumer plan', () => {
+        const resolver = resolveFor({ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 });
+
+        expect(resolver.hasLumo).toBe(true);
+        expect(resolver.hasLumoApi).toBe(false);
+        expect(resolver.hasLumoCredits).toBe(false);
+    });
+
+    it.each([PLANS.LUMO_BASIC, PLANS.LUMO])('grants neither on %s', (plan) => {
+        const resolver = resolveFor({ [plan]: 1 });
+
+        expect(resolver.hasLumoApi).toBe(false);
+        expect(resolver.hasLumoCredits).toBe(false);
+    });
+
+    it('grants both on Lumo Ultra', () => {
+        const resolver = resolveFor({ [PLANS.LUMO_ULTRA]: 1 });
+
+        expect(resolver.hasLumoApi).toBe(true);
+        expect(resolver.isMultiUserWithLumoApi).toBe(false);
+        expect(resolver.isLumoApiB2B).toBe(false);
+        expect(resolver.hasLumoCredits).toBe(true);
+    });
+});
