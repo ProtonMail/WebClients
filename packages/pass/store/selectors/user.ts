@@ -79,6 +79,7 @@ export const selectB2BUpsell = createSelector([selectUser, selectUserPlan], (use
  * `trial` -> Plan: Plus | Trial: unix timestamp end | Limits
  * `free` -> Plan: Free | Trial: null | Limits */
 export const selectPassPlan = ({ user: { plan } }: State): UserPassPlan => getPassPlan(plan);
+export const selectIsPassEssentials = ({ user: { plan } }: State) => plan?.InternalName === PLANS.PASS_PRO;
 
 export const selectPlanDisplayName = createSelector([selectUserPlan, selectPassPlan], (userPlan, passPlan) => {
     switch (passPlan) {

@@ -3,10 +3,9 @@ import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
 import type { SshAgentService } from '@proton/pass/lib/ssh-agent/service';
 import { stateDestroy } from '@proton/pass/store/actions/creators/client';
 import { sharesDedupeUpdate } from '@proton/pass/store/actions/creators/share';
-import { getUserAccessSuccess, getUserFeaturesSuccess } from '@proton/pass/store/actions/creators/user';
-import { selectFeatureFlag, selectPassPlan } from '@proton/pass/store/selectors/user';
+import { getUserAccessSuccess, setUserAccess } from '@proton/pass/store/actions/creators/user';
+import { selectIsPassEssentials, selectPassPlan } from '@proton/pass/store/selectors/user';
 import type { State } from '@proton/pass/store/types';
-import { PassFeature } from '@proton/pass/types/api/features';
 import { UserPassPlan } from '@proton/pass/types/api/plan';
 
 const sshAgentListener = createListenerMiddleware<State>();
@@ -34,15 +33,14 @@ export const registerSshAgentListeners = (sshAgent: SshAgentService) => {
         },
     });
 
-    /** Stop agent on plan downgrade or flag disabled */
+    /** Stop agent on downgrade to a plan without SSH agent */
     sshAgentListener.startListening({
-        matcher: isAnyOf(getUserAccessSuccess, getUserFeaturesSuccess),
+        matcher: isAnyOf(getUserAccessSuccess, setUserAccess),
         effect: (_, { getState }) => {
             if (!sshAgent.enabled) return;
             const state = getState();
-            const plan = selectPassPlan(state);
-            const featureEnabled = selectFeatureFlag(PassFeature.PassDesktopSSHAgent)(state);
-            if (plan === UserPassPlan.FREE || !featureEnabled) void sshAgent.destroy();
+            const isFreePlan = selectPassPlan(state) === UserPassPlan.FREE;
+            if (isFreePlan || selectIsPassEssentials(state)) void sshAgent.destroy();
         },
     });
 };
