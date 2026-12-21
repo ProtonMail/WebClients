@@ -14,6 +14,7 @@ import type { State } from '../types';
 import type * as ItemsSelectorsModule from './items';
 import {
     selectCanCheckReusedPasswords,
+    selectCompromisedPasswords,
     selectCompromisedPasswordsReportCount,
     selectDuplicatePasswords,
     selectExcludedItems,
@@ -98,6 +99,37 @@ describe('`selectCompromisedPasswordsReportCount`', () => {
     test('resolves to `0` when enabled and synced but nothing is compromised', () => {
         const items = [createMockItem('AAA')];
         const state = mockCompromisedState({ enabled: true, lastSyncedChange: 123, items, cache: {} });
+        expect(selectCompromisedPasswordsReportCount()(state)).toEqual(0);
+    });
+});
+
+describe('`selectCompromisedPasswords`', () => {
+    const flaggedAsCompromised = (item: ItemRevision<'login'>) => ({
+        [getItemKey(item)]: { compromised: true, etag: '', revision: item.revision },
+    });
+
+    const editPassword = (item: ItemRevision<'login'>, password: string): ItemRevision<'login'> => ({
+        ...item,
+        data: itemBuilder('login').set('content', (content) => content.set('password', password)).data,
+        revision: item.revision + 1,
+    });
+
+    test('lists a login flagged as compromised', () => {
+        const login = createMockItem('leaked-password');
+        const cache = flaggedAsCompromised(login);
+        const state = mockCompromisedState({ enabled: true, lastSyncedChange: 123, items: [login], cache });
+
+        expect(selectCompromisedPasswords()(state)).toEqual([{ shareId: login.shareId, itemId: login.itemId }]);
+        expect(selectCompromisedPasswordsReportCount()(state)).toEqual(1);
+    });
+
+    test('stops listing a login once its password changed, before the new password is checked', () => {
+        const login = createMockItem('leaked-password');
+        const cache = flaggedAsCompromised(login);
+        const editedLogin = editPassword(login, 'new-password');
+        const state = mockCompromisedState({ enabled: true, lastSyncedChange: 123, items: [editedLogin], cache });
+
+        expect(selectCompromisedPasswords()(state)).toEqual([]);
         expect(selectCompromisedPasswordsReportCount()(state)).toEqual(0);
     });
 });

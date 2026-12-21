@@ -77,7 +77,7 @@ function* onItemEditIntent({ payload: editIntent, meta }: ItemEditIntentAction):
 
     const cache: ReturnType<typeof selectCompromisedPasswordsCache> = yield select(selectCompromisedPasswordsCache);
     const prior = cache[getItemKey(item)];
-    if (prior) {
+    if (prior && prior.revision === meta.previousItem?.revision) {
         yield put(
             compromisedPasswordUpdate({
                 item: { shareId: item.shareId, itemId: item.itemId },
