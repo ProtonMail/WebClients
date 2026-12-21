@@ -153,6 +153,7 @@ export const TextTranslator = ({
         setKnownTranslation,
         replaceTranslation,
         retry,
+        getUsage,
     } = useTranslation({
         text,
         source,
@@ -175,6 +176,7 @@ export const TextTranslator = ({
         target,
         explainIn: getUiLanguage(),
         style,
+        getUsage,
         onLimit: () => onUpsell('limit'),
     });
     const shownTranslation = variations.displayedText;
@@ -442,6 +444,7 @@ export const TextTranslator = ({
                                 ? { sourceText: text, source: effectiveSource, target, onDone: handleRewritten }
                                 : undefined
                         }
+                        getUsage={getUsage}
                         onLimit={() => onUpsell('limit')}
                     >
                         {/* The direction of the translation only: the buttons and notices around it keep the interface's. */}
@@ -518,6 +521,7 @@ export const TextTranslator = ({
                             language={effectiveSource}
                             explainIn={getUiLanguage()}
                             translateInto={target}
+                            getUsage={getUsage}
                             onLimit={() => onUpsell('limit')}
                         >
                             <div

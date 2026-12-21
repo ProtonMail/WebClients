@@ -292,6 +292,12 @@ describe('toChatCompletionsBody', () => {
             },
         });
     });
+
+    it('maps the Translate label into the lumo extension', () => {
+        const translate = { kind: 'text', id: '0b9f6b8e-4f43-4d5e-9b3a-2f1c7a1d2e3f', characters: 42 } as const;
+        expect(toChatCompletionsBody(baseRequest, { translate }).lumo).toEqual({ client_type: 'frontend', translate });
+        expect(toChatCompletionsBody(baseRequest).lumo).not.toHaveProperty('translate');
+    });
 });
 
 describe('formatRequestedModel', () => {

@@ -7,6 +7,7 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 
 import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language } from '../lib/languages';
+import type { Usage } from '../lib/usage';
 import type { WordInsight } from '../lib/wordInsight';
 import { lookUpWord } from '../lib/wordInsight';
 
@@ -89,17 +90,32 @@ interface Props {
     language?: Language;
     explainIn: Language;
     translateInto: Language;
+    getUsage: () => Usage;
     onLimit: () => void;
 }
 
-export const WordInsightCard = ({ word, text, offset, language, explainIn, translateInto, onLimit }: Props) => {
+export const WordInsightCard = ({
+    word,
+    text,
+    offset,
+    language,
+    explainIn,
+    translateInto,
+    getUsage,
+    onLimit,
+}: Props) => {
     const api = useApi();
     const [lookup, setLookup] = useState<LookupState>({ status: 'loading' });
 
     // One lookup for the card's lifetime: a new selection makes a new card.
     useEffect(() => {
         const controller = new AbortController();
-        lookUpWord(api, { word, text, offset, wordLanguage: language, explainIn, translateInto }, controller.signal)
+        lookUpWord(
+            api,
+            { word, text, offset, wordLanguage: language, explainIn, translateInto },
+            getUsage(),
+            controller.signal
+        )
             .then((insight) => {
                 if (!controller.signal.aborted) {
                     setLookup(insight ? { status: 'done', insight } : { status: 'error' });

@@ -188,6 +188,13 @@ export enum LumoClientType {
     LumoMail = 'lumo_mail',
 }
 
+/** What a Translate web app request translates: the API counts it against the plan's Translate limits. */
+export type ChatCompletionsTranslateLabel = {
+    kind: 'text' | 'image' | 'document';
+    id: string;
+    characters: number;
+};
+
 export type ChatCompletionsLumoExtension = {
     job_id?: string;
     resumable?: boolean;
@@ -198,6 +205,7 @@ export type ChatCompletionsLumoExtension = {
     image_aspect_ratio?: ImageAspectRatio;
     feature_flags?: ChatCompletionsFeatureFlags;
     answer_now?: boolean;
+    translate?: ChatCompletionsTranslateLabel;
 };
 
 export type ChatCompletionsStreamOptions = {

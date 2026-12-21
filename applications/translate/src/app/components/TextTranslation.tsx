@@ -18,6 +18,7 @@ import type { TextParts } from '../lib/textParts';
 import { joinParts, pairParts } from '../lib/textParts';
 import { translate } from '../lib/translate';
 import type { TranslationStyle } from '../lib/translationStyle';
+import { createUsage } from '../lib/usage';
 import { useTier } from '../providers/TierProvider';
 import { DocumentPanes } from './DocumentPanes';
 import { SaveToDriveButton } from './DriveButtons';
@@ -64,6 +65,7 @@ export const TextTranslation = ({
 }: Props) => {
     const api = useApi();
     const { limits } = useTier();
+    const [usage] = useState(() => createUsage('document'));
     const [text, setText] = useState('');
     const [translated, setTranslated] = useState<string[]>([]);
     const [total, setTotal] = useState(0);
@@ -106,6 +108,7 @@ export const TextTranslation = ({
                         target,
                         style,
                         isCareful,
+                        usage,
                         signal: controller.signal,
                     });
                     // A document is never translated into the language it is in. Unlike typed text, the target
@@ -174,6 +177,7 @@ export const TextTranslation = ({
             createPartRequests({
                 api: startRef.current.api,
                 signal: editSignal,
+                getUsage: () => usage,
                 getSettings: () => {
                     const { source, target, style } = startRef.current;
                     return { source, target, style };

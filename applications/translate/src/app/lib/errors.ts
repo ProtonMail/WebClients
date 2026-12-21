@@ -6,19 +6,24 @@ import { isRecord } from './guards';
 /** The code of the 429 that says no Lumo server is free: not a limit, the request may go through a moment later. */
 const LUMO_UNAVAILABLE_CODE = 2900;
 
+const PAYLOAD_TOO_LARGE = 413;
+
 /**
  * True when the API refused the request because the plan's usage limit is reached: HTTP 429
  * (Too Many Requests), or the "banned" code the backend uses for exhausted limits. Same rule as
  * Lumo's error analyzer (applications/lumo/src/app/services/errors/errorAnalyzer.ts), except for
- * the 429 that says Lumo is unavailable.
+ * the 429 that says Lumo is unavailable. A request with more characters than the plan allows counts too.
  */
 export const isUsageLimitError = (error: unknown): boolean => {
     if (!isRecord(error)) {
         return false;
     }
-    const { code } = getApiError(error);
+    const { code, details } = getApiError(error);
     if (error.status === HTTP_ERROR_CODES.TOO_MANY_REQUESTS) {
         return code !== LUMO_UNAVAILABLE_CODE;
+    }
+    if (error.status === PAYLOAD_TOO_LARGE) {
+        return isRecord(details) && details.limit === 'characters';
     }
     return code === API_CUSTOM_ERROR_CODES.BANNED;
 };

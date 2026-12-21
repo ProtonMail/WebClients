@@ -5219,6 +5219,9 @@ importers:
       ttag:
         specifier: 'catalog:'
         version: 1.8.12
+      uuid:
+        specifier: 'catalog:'
+        version: 14.0.3
     devDependencies:
       '@proton/i18n':
         specifier: workspace:^

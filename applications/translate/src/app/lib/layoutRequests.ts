@@ -33,6 +33,8 @@ import { pickTerms } from './terms';
 import { isInOtherLanguage } from './textLanguage';
 import spec from './translationSpec.json';
 import type { TranslationStyle } from './translationStyle';
+import type { Usage } from './usage';
+import { countCharacters } from './usage';
 
 /*
  * Prompts for translations that keep the layout of an image or a PDF. They differ from the ones in
@@ -63,6 +65,7 @@ interface Ask {
     /** Called with the whole answer so far, while it arrives. */
     onProgress?: (answer: string) => void;
     isCareful?: boolean;
+    characters: number;
 }
 
 export type AskModel = (ask: Ask) => Promise<string>;
@@ -480,7 +483,12 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
 
     return {
         readSheet: async (sheet, ids) => {
-            const answer = await ask({ prompt: buildSheetPrompt(ids), image: sheet, schema: SHEET_SCHEMA });
+            const answer = await ask({
+                prompt: buildSheetPrompt(ids),
+                image: sheet,
+                schema: SHEET_SCHEMA,
+                characters: 0,
+            });
             return toList(answer.lines).flatMap(toSheetLine);
         },
         translateLines: async (image, lines, onBlocks) => {
@@ -495,6 +503,7 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
                     prompt: buildLinesPrompt(lines, options),
                     image,
                     schema: LINES_SCHEMA,
+                    characters: countCharacters(lines.map(({ text }) => text)),
                     onProgress: (raw) => {
                         const finished = getFinished(raw, 'blocks', toGroup);
                         if (finished.length > count) {
@@ -547,6 +556,7 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
                     {
                         prompt: buildTextsPrompt(missing, kind, options, context, isInsisting),
                         schema: TEXTS_SCHEMA,
+                        characters: countCharacters(Object.values(missing)),
                         onProgress: (raw) => {
                             const finished = getFinished(raw, 'texts', toTranslatedText).filter(({ id }) =>
                                 Object.hasOwn(missing, id)
@@ -608,6 +618,7 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
             const answer = await ask({
                 prompt: buildTermsPrompt(phrases, excerpt, options),
                 schema: GLOSSARY_SCHEMA,
+                characters: countCharacters(phrases),
             });
             const terms = toList(answer.terms)
                 .flatMap(toTerm)
@@ -623,7 +634,11 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
             return { language: toLanguage(answer.language), terms: Object.fromEntries(terms) };
         },
         shortenTexts: async (texts) => {
-            const answer = await ask({ prompt: buildShortenPrompt(texts, options), schema: SHORT_TEXTS_SCHEMA });
+            const answer = await ask({
+                prompt: buildShortenPrompt(texts, options),
+                schema: SHORT_TEXTS_SCHEMA,
+                characters: countCharacters(Object.values(texts).map(({ translation }) => translation)),
+            });
             return Object.fromEntries(
                 toList(answer.texts)
                     .flatMap(toTranslatedText)
@@ -635,8 +650,8 @@ export const createLayoutRequests = (askModel: AskModel, options: Options): Layo
 };
 
 export const createAskLumo =
-    (api: Api, signal: AbortSignal): AskModel =>
-    async ({ prompt, image, schema, onProgress, isCareful = false }) => {
+    (api: Api, signal: AbortSignal, usage: Usage): AskModel =>
+    async ({ prompt, image, schema, onProgress, isCareful = false, characters }) => {
         const turn: Turn = {
             role: Role.User,
             content: prompt,
@@ -658,16 +673,16 @@ export const createAskLumo =
                 }
             });
         return retryRequest(
-            () => complete(api, turn, { signal, onProgress: onAnswer, responseFormat, isCareful }),
+            () => complete(api, turn, { usage, characters, signal, onProgress: onAnswer, responseFormat, isCareful }),
             signal
         );
     };
 
 /** Quick, as the translations of a document that isn't careful are: the reader waits for them. */
 export const createRevisionRequests = (askModel: AskModel, options: Options) => {
-    const ask = async (prompt: string, schema: JsonSchema): Promise<Fields> => {
+    const ask = async (prompt: string, schema: JsonSchema, characters: number): Promise<Fields> => {
         for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
-            const answer = parse(await askModel({ prompt, schema }));
+            const answer = parse(await askModel({ prompt, schema, characters }));
             if (answer) {
                 return answer;
             }
@@ -676,7 +691,11 @@ export const createRevisionRequests = (askModel: AskModel, options: Options) => 
     };
     return {
         findAlternatives: async (revision: Revision): Promise<string[]> => {
-            const answer = await ask(buildAlternativesPrompt(revision, options), REVISIONS_SCHEMA);
+            const answer = await ask(
+                buildAlternativesPrompt(revision, options),
+                REVISIONS_SCHEMA,
+                revision.original.length
+            );
             return toList(answer.translations)
                 .map(toText)
                 .filter((text) => text.trim())
@@ -689,7 +708,11 @@ export const createRevisionRequests = (askModel: AskModel, options: Options) => 
             comments: string[],
             context?: TextContext
         ): Promise<Record<string, string>> => {
-            const answer = await ask(buildCommentsPrompt(texts, comments, options, context), SHORT_TEXTS_SCHEMA);
+            const answer = await ask(
+                buildCommentsPrompt(texts, comments, options, context),
+                SHORT_TEXTS_SCHEMA,
+                countCharacters(texts.map(({ original }) => original))
+            );
             const byId = new Map(texts.map((text) => [text.id, text]));
             return Object.fromEntries(
                 toList(answer.texts)

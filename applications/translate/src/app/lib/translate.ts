@@ -10,6 +10,7 @@ import { complete } from './lumo';
 import type { ParsedTranslation } from './parseTranslationOutput';
 import { parseTranslationOutput } from './parseTranslationOutput';
 import type { TranslationStyle } from './translationStyle';
+import type { Usage } from './usage';
 
 export interface TranslateRequest {
     /** Text to translate. Leave empty to translate the text found in `image`. */
@@ -23,6 +24,7 @@ export interface TranslateRequest {
     style: TranslationStyle;
     /** The model reasons first: for documents whose careful translation is asked for */
     isCareful?: boolean;
+    usage: Usage;
     signal?: AbortSignal;
     onProgress?: (partial: ParsedTranslation) => void;
 }
@@ -32,7 +34,7 @@ export interface TranslateResult extends ParsedTranslation {
 }
 
 export const translate = async (api: Api, request: TranslateRequest): Promise<TranslateResult> => {
-    const { text, image, source, target, fallbackTarget, style, isCareful, signal, onProgress } = request;
+    const { text, image, source, target, fallbackTarget, style, isCareful, usage, signal, onProgress } = request;
     const expectsDetectedLanguage = source === AUTO_DETECT;
 
     const turn: Turn = {
@@ -50,6 +52,8 @@ export const translate = async (api: Api, request: TranslateRequest): Promise<Tr
 
     let modelID: string | undefined;
     const raw = await complete(api, turn, {
+        usage,
+        characters: text.length,
         signal,
         isCareful,
         onProgress: (partial) => onProgress?.(parseTranslationOutput(partial, expectsDetectedLanguage)),

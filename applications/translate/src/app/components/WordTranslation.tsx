@@ -28,6 +28,7 @@ import { AUTO_DETECT, isSameLanguage, normalizeDetectedLanguage } from '../lib/l
 import { createAskLumo, createLayoutRequests } from '../lib/layoutRequests';
 import { createPartRequests } from '../lib/partRequests';
 import type { TranslationStyle } from '../lib/translationStyle';
+import { createUsage } from '../lib/usage';
 import { useTier } from '../providers/TierProvider';
 import { DocumentPanes } from './DocumentPanes';
 import { SaveToDriveButton } from './DriveButtons';
@@ -102,6 +103,7 @@ export const WordTranslation = ({
 }: Props) => {
     const api = useApi();
     const { limits } = useTier();
+    const [usage] = useState(() => createUsage('document'));
     const [original, setOriginal] = useState<Uint8Array<ArrayBuffer>>();
     const [draft, setDraft] = useState<Uint8Array<ArrayBuffer>>();
     const [originals, setOriginals] = useState<string[]>([]);
@@ -189,7 +191,8 @@ export const WordTranslation = ({
             };
             /** It is in the target language already: not translated, and told as such, not as a failure */
             let isInTarget = false;
-            const requests = createLayoutRequests(createAskLumo(api, controller.signal), {
+
+            const requests = createLayoutRequests(createAskLumo(api, controller.signal, usage), {
                 source,
                 target,
                 style,
@@ -290,6 +293,7 @@ export const WordTranslation = ({
             createPartRequests({
                 api: startRef.current.api,
                 signal: editSignal,
+                getUsage: () => usage,
                 getSettings: () => {
                     const { source, target, style } = startRef.current;
                     return { source, target, style };

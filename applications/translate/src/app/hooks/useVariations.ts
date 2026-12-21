@@ -5,6 +5,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { isUsageLimitError } from '../lib/errors';
 import type { Language } from '../lib/languages';
 import type { TranslationStyle } from '../lib/translationStyle';
+import type { Usage } from '../lib/usage';
 import type { Variations } from '../lib/variations';
 import { MAX_VARIATIONS_LENGTH, applyPhraseChoices, getVariations } from '../lib/variations';
 
@@ -31,6 +32,7 @@ interface Options {
     target: Language;
     explainIn: Language;
     style: TranslationStyle;
+    getUsage: () => Usage;
     onLimit: () => void;
 }
 
@@ -42,6 +44,7 @@ export const useVariations = ({
     target,
     explainIn,
     style,
+    getUsage,
     onLimit,
 }: Options) => {
     const api = useApi();
@@ -76,6 +79,7 @@ export const useVariations = ({
             const result = await getVariations(
                 api,
                 { sourceText, translation, source, target, explainIn, style },
+                getUsage(),
                 controller.signal
             );
             if (!controller.signal.aborted) {

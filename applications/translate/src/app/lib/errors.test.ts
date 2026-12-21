@@ -19,6 +19,16 @@ describe('isUsageLimitError', () => {
         ).toBe(true);
     });
 
+    it("recognises a request with more characters than the plan's", () => {
+        const tooLarge = (Details: object) => ({
+            status: 413,
+            data: { Code: 2031, Error: 'A translation can have up to 10000 characters', Details },
+        });
+        expect(isUsageLimitError(tooLarge({ limit: 'characters', tier: 'paid', max_characters: 10_000 }))).toBe(true);
+        expect(isUsageLimitError(tooLarge({}))).toBe(false);
+        expect(isUsageLimitError({ status: 413 })).toBe(false);
+    });
+
     it('ignores other failures', () => {
         expect(isUsageLimitError({ status: 500 })).toBe(false);
         expect(isUsageLimitError(new Error('offline'))).toBe(false);

@@ -7,6 +7,7 @@ import type {
     ChatCompletionsMessage,
     ChatCompletionsRequest,
     ChatCompletionsTool,
+    ChatCompletionsTranslateLabel,
     LumoApiGenerationRequest,
     LumoCompletionTarget,
     ResponseFormat,
@@ -48,6 +49,8 @@ export type ToChatCompletionsOptions = {
     featureFlags?: ChatCompletionsFeatureFlags;
     /** Sent as `lumo.client_type`. Defaults to `LumoDesktop` inside the desktop shell, otherwise `Frontend`. */
     clientType?: LumoClientType;
+    /** Sent as `lumo.translate`. */
+    translate?: ChatCompletionsTranslateLabel;
 };
 
 export function resolveChatModel(modelTier: LumoApiModelTier = 'auto', model?: string): string {
@@ -248,6 +251,10 @@ function buildLumoExtension(
     if (options.enableAnswerNow && (!options.target || options.target === 'message')) {
         lumo.feature_flags = { ...lumo.feature_flags, LumoAnswerNow: 'true' };
         lumo.answer_now = true;
+    }
+
+    if (options.translate) {
+        lumo.translate = { ...options.translate };
     }
 
     return lumo;
