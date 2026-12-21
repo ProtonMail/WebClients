@@ -36,6 +36,7 @@ import type { PdfBookHandle } from './PdfBook';
 import { PageTurner, PdfBook, canBeBook } from './PdfBook';
 import { PdfLayout } from './PdfLayout';
 import type { PageEditing, PagePart } from './PdfPage';
+import { RemoveDocumentButton } from './RemoveDocumentButton';
 import type { UpsellReason } from './UpsellPrompt';
 import { IconDownload, IconPen } from './icons';
 
@@ -58,6 +59,7 @@ interface Props {
     onChooseFile: () => void;
     onDetected: (language: LanguageCode | undefined) => void;
     onClose: () => void;
+    canRemove: boolean;
     onUpsell: (reason: UpsellReason) => void;
     /** Whether it is the document on screen. Another one is translated all the same, and shows nothing. */
     isShown: boolean;
@@ -75,6 +77,7 @@ export const PdfTranslation = ({
     onChooseFile,
     onDetected,
     onClose,
+    canRemove,
     onUpsell,
     isShown,
     onStatus,
@@ -118,7 +121,9 @@ export const PdfTranslation = ({
             case 'notResponding':
                 return c('Error').t`This PDF took too long to translate and was stopped.`;
             default:
-                return c('Error').t`The document couldn't be translated. Try again.`;
+                return state.isOffline
+                    ? c('Error').t`The document couldn't be translated. Check your connection and try again.`
+                    : c('Error').t`The document couldn't be translated. Try again.`;
         }
     };
 
@@ -264,9 +269,16 @@ export const PdfTranslation = ({
     if (status === 'limit' || status === 'error') {
         const paidPages = TIER_LIMITS.paid.maxPdfPages;
         const another = (
-            <Button size="small" onClick={onChooseFile}>
-                {c('Action').t`Another file`}
-            </Button>
+            <>
+                {canRemove && (
+                    <Button shape="ghost" size="small" onClick={onClose}>
+                        {c('Action').t`Remove`}
+                    </Button>
+                )}
+                <Button size="small" onClick={onChooseFile}>
+                    {c('Action').t`Another file`}
+                </Button>
+            </>
         );
         return (
             <div
@@ -276,7 +288,7 @@ export const PdfTranslation = ({
                 {status === 'limit' && (
                     <>
                         <LimitNotice onUpsell={onUpsell} kind="documents" />
-                        {another}
+                        <div className="flex flex-wrap gap-2">{another}</div>
                     </>
                 )}
                 {status === 'error' &&
@@ -376,6 +388,7 @@ export const PdfTranslation = ({
                     {c('Action').t`Cancel`}
                 </Button>
             )}
+            {pdf && canRemove && !isEditing && <RemoveDocumentButton size={size} onClick={onClose} />}
         </>
     );
 

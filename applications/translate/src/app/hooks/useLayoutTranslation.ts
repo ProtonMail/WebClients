@@ -7,7 +7,7 @@ import { LayoutClient } from '../layout/LayoutClient';
 import type { LayoutErrorReason } from '../layout/errors';
 import { LayoutError } from '../layout/errors';
 import type { Rect } from '../layout/pdf/geometry';
-import { isUsageLimitError } from '../lib/errors';
+import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language, SourceLanguage } from '../lib/languages';
 import { createAskLumo, createLayoutRequests } from '../lib/layoutRequests';
 import type { TranslationStyle } from '../lib/translationStyle';
@@ -29,6 +29,7 @@ export interface LayoutState {
     /** `limit`: the API refused a request because the plan's usage limit is reached. */
     status: 'idle' | 'translating' | 'done' | 'error' | 'limit';
     reason?: LayoutErrorReason;
+    isOffline?: boolean;
     progress?: LayoutProgress;
     lines?: FoundLines;
     preview?: ImageBitmap;
@@ -140,7 +141,11 @@ export const useLayoutTranslation = ({ file, source, target, style, isCareful = 
                 controller.abort();
                 client.close();
                 const reason = error instanceof LayoutError ? error.reason : undefined;
-                setState({ status: isUsageLimitError(error) ? 'limit' : 'error', reason });
+                setState({
+                    status: isUsageLimitError(error) ? 'limit' : 'error',
+                    reason,
+                    isOffline: reason === undefined && isConnectionError(error),
+                });
             }
         };
         void translate();

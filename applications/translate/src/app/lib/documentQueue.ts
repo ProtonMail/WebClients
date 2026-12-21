@@ -107,10 +107,15 @@ export const getSettingsKey = ({ source, target, style, isCareful }: DocumentSet
 export const isKeptForChanges = ({ settings, isEdited, progress }: QueuedDocument, chosen: DocumentSettings) =>
     !!isEdited && progress.state === 'done' && !!settings && getSettingsKey(settings) !== getSettingsKey(chosen);
 
+/** A finished translation that was neither downloaded nor saved to Drive: nothing else keeps it. */
+export const isUnsavedTranslation = ({ progress, isSaved }: QueuedDocument) => progress.state === 'done' && !isSaved;
+
 export const hasUnsavedWork = (documents: QueuedDocument[]) =>
     documents.some(
-        ({ progress, isSaved }) =>
-            progress.state === 'waiting' || progress.state === 'working' || (progress.state === 'done' && !isSaved)
+        (document) =>
+            document.progress.state === 'waiting' ||
+            document.progress.state === 'working' ||
+            isUnsavedTranslation(document)
     );
 
 export const updateDocument = (

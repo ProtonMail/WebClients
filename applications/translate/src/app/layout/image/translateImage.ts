@@ -8,6 +8,8 @@ import { findText } from './detector';
 import { chooseSizes, drawBlock } from './draw';
 import { getFace, isRightToLeft } from './face';
 import { MAX_IMAGE_LINES, MAX_LINES, MAX_SIDE, SHEET_SIZES, TRANSLATE_ROUNDS } from './limits';
+import type { Turn } from './orientation';
+import { chooseTurn, getOtherTurn, isSideways, turnCanvas, turnQuadBack, turnRectBack } from './orientation';
 import type { Rgb } from './pixels';
 import { erase, getMedianColor, parseColor } from './pixels';
 import type { Line, Quad } from './quads';
@@ -518,18 +520,15 @@ const redraw = (image: OffscreenCanvas, all: Block[], language: string, target: 
     return { canvas, hasChanged: true };
 };
 
-/**
- * A small text detector finds where the lines are; the model reads, groups and translates them. The model can't do the
- * detector's job: the positions it gives are off by up to several lines, differently each time.
- */
-export const translateImage = async (
-    source: CanvasImageSource & { width: number; height: number },
+const translateUpright = async (
+    upright: OffscreenCanvas,
+    found: Quad[],
     target: string,
     requests: LayoutRequests,
-    { onLines, onProgress, onPreview }: Partial<ImageProgress> = {}
+    { onLines, onProgress, onPreview }: Partial<ImageProgress>
 ): Promise<TranslatedImage> => {
-    let image = copy(source, Math.min(1, MAX_SIDE / Math.max(source.width, source.height)));
-    let quads = await findText(image);
+    let image = upright;
+    let quads = found;
     let enlarged = 1;
     if (quads.length && median(quads.map(getHeight)) < 16 && image.width * image.height < 5e6) {
         // Small print: the result is drawn at twice the size, to be readable.
@@ -621,4 +620,79 @@ export const translateImage = async (
           }
         : undefined;
     return { ...redraw(image, all, language, target, enlarged), language, texts: getTexts(), editing };
+};
+
+const turnProgressBack = (progress: Partial<ImageProgress>, turn: Turn): Partial<ImageProgress> => ({
+    onProgress: progress.onProgress,
+    onLines:
+        progress.onLines &&
+        ((quads, size) =>
+            progress.onLines?.(
+                quads.map((quad) => turnQuadBack(quad, turn, size)),
+                { width: size.height, height: size.width }
+            )),
+    onPreview:
+        progress.onPreview &&
+        ((canvas, openLines) =>
+            progress.onPreview?.(
+                turnCanvas(canvas, getOtherTurn(turn)),
+                openLines.map((quad) => turnQuadBack(quad, turn, canvas))
+            )),
+});
+
+const turnBack = (translated: TranslatedImage, turn: Turn): TranslatedImage => {
+    const back = getOtherTurn(turn);
+    const { editing } = translated;
+
+    return {
+        ...translated,
+        canvas: turnCanvas(translated.canvas, back),
+        editing: editing && {
+            parts: () => editing.parts().map((part) => ({ ...part, rect: turnRectBack(part.rect, turn) })),
+            rebuild: (changes) => {
+                const rebuilt = editing.rebuild(changes);
+
+                return { ...rebuilt, canvas: turnCanvas(rebuilt.canvas, back) };
+            },
+        },
+    };
+};
+
+/**
+ * A small text detector finds where the lines are; the model reads, groups and translates them. The model can't do the
+ * detector's job: the positions it gives are off by up to several lines, differently each time.
+ *
+ * Neither reads lines that run up or down, so an image lying on its side is translated turned upright, then turned back.
+ */
+export const translateImage = async (
+    source: CanvasImageSource & { width: number; height: number },
+    target: string,
+    requests: LayoutRequests,
+    progress: Partial<ImageProgress> = {}
+): Promise<TranslatedImage> => {
+    const image = copy(source, Math.min(1, MAX_SIDE / Math.max(source.width, source.height)));
+    const { across, upright } = await findText(image);
+
+    if (!isSideways(across, upright)) {
+        return translateUpright(image, across, target, requests, progress);
+    }
+
+    const ctx = image.getContext('2d', { willReadFrequently: true });
+    const pixels = ctx?.getImageData(0, 0, image.width, image.height);
+
+    const translateTurned = async (turn: Turn) => {
+        const turned = turnCanvas(image, turn);
+        const found = await findText(turned);
+
+        return turnBack(
+            await translateUpright(turned, found.across, target, requests, turnProgressBack(progress, turn)),
+            turn
+        );
+    };
+
+    const first: Turn = pixels ? chooseTurn(pixels, upright) : 1;
+    const translated = await translateTurned(first);
+
+    // Nothing read: perhaps the image lies the other way
+    return translated.texts.length ? translated : translateTurned(getOtherTurn(first));
 };

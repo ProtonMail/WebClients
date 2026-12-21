@@ -9,7 +9,7 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { useUnmountSignal } from '../hooks/useBatchedPartEdits';
 import type { DocumentProgress } from '../lib/documentQueue';
 import { download, getTranslatedFileName } from '../lib/download';
-import { isUsageLimitError } from '../lib/errors';
+import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language, LanguageCode, SourceLanguage } from '../lib/languages';
 import { AUTO_DETECT, isSameLanguage } from '../lib/languages';
 import { createPartRequests } from '../lib/partRequests';
@@ -23,6 +23,7 @@ import { DocumentPanes } from './DocumentPanes';
 import { SaveToDriveButton } from './DriveButtons';
 import { FileName } from './FileName';
 import { PartEditor, usePartEditor } from './PartEditor';
+import { RemoveDocumentButton } from './RemoveDocumentButton';
 import type { UpsellReason } from './UpsellPrompt';
 import { IconDownload, IconPen } from './icons';
 
@@ -41,6 +42,7 @@ interface Props {
     onEdited: () => void;
     onChooseFile: () => void;
     onClose: () => void;
+    canRemove: boolean;
     onUpsell: (reason: UpsellReason) => void;
 }
 
@@ -57,6 +59,7 @@ export const TextTranslation = ({
     onEdited,
     onChooseFile,
     onClose,
+    canRemove,
     onUpsell,
 }: Props) => {
     const api = useApi();
@@ -141,7 +144,13 @@ export const TextTranslation = ({
                 startRef.current.onUpsell('limit');
                 return;
             }
-            fail({ state: 'failed', message: c('Error').t`The document couldn't be translated. Try again.` });
+
+            fail({
+                state: 'failed',
+                message: isConnectionError(error)
+                    ? c('Error').t`The document couldn't be translated. Check your connection and try again.`
+                    : c('Error').t`The document couldn't be translated. Try again.`,
+            });
         });
         return () => controller.abort();
     }, [file]);
@@ -270,6 +279,7 @@ export const TextTranslation = ({
                             {c('Action').t`Cancel`}
                         </Button>
                     )}
+                    {blob && canRemove && !isEditing && <RemoveDocumentButton size="small" onClick={onClose} />}
                 </>
             }
         />

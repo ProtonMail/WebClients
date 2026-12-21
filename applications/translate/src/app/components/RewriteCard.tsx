@@ -7,7 +7,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 
-import { isUsageLimitError } from '../lib/errors';
+import { isConnectionError, isUsageLimitError } from '../lib/errors';
 import type { Language } from '../lib/languages';
 import type { RewriteRequest } from '../lib/rewrite';
 import { MAX_INSTRUCTION_LENGTH, cleanInstruction, getRewriteSuggestions, rewriteSelection } from '../lib/rewrite';
@@ -25,7 +25,7 @@ interface Props {
     onLimit: () => void;
 }
 
-type Status = 'idle' | 'working' | 'unchanged' | 'error';
+type Status = 'idle' | 'working' | 'unchanged' | 'error' | 'offline';
 
 export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestions, onDone, onLimit }: Props) => {
     const api = useApi();
@@ -88,7 +88,8 @@ export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestion
                 onLimit();
                 return;
             }
-            setStatus('error');
+
+            setStatus(isConnectionError(error) ? 'offline' : 'error');
         }
     };
 
@@ -174,9 +175,11 @@ export const RewriteCard = ({ request, explainIn, knownSuggestions, onSuggestion
                     {c('Info').t`Nothing changed. Try describing it another way.`}
                 </output>
             )}
-            {status === 'error' && (
+            {(status === 'error' || status === 'offline') && (
                 <p className="m-0 lumo-body-small lumo-color-signal-danger" role="alert">
-                    {c('Error').t`The text couldn't be rewritten. Try again.`}
+                    {status === 'offline'
+                        ? c('Error').t`The text couldn't be rewritten. Check your connection and try again.`
+                        : c('Error').t`The text couldn't be rewritten. Try again.`}
                 </p>
             )}
         </form>

@@ -36,6 +36,28 @@ interface SessionUpdate {
     lumo?: { request_key: string; request_id: string; encrypted: boolean };
 }
 
+/** The same cases as Meet's microphone test */
+export type MicrophoneProblem = 'blocked' | 'missing' | 'busy';
+
+const getMicrophoneProblem = (error: unknown): MicrophoneProblem | undefined => {
+    const name = error instanceof Error ? error.name : undefined;
+
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+        return 'blocked';
+    }
+
+    if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+        return 'missing';
+    }
+
+    // Firefox raises these when the microphone is already open elsewhere.
+    if (name === 'NotReadableError' || name === 'AbortError') {
+        return 'busy';
+    }
+
+    return undefined;
+};
+
 interface UseDictationOptions {
     /**
      * Called with the full current dictation transcript whenever it changes. Segments are
@@ -53,6 +75,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
     const [isDictating, setIsDictating] = useState(false);
     const [isConnected, setIsConnected] = useState(false);
     const [dictationError, setDictationError] = useState(false);
+    const [microphoneProblem, setMicrophoneProblem] = useState<MicrophoneProblem>();
     const streamRef = useRef<MediaStream | null>(null);
     const audioContextRef = useRef<AudioContext | null>(null);
     const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
@@ -145,6 +168,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
         setIsDictating(false);
         setIsConnected(false);
         setDictationError(false);
+        setMicrophoneProblem(undefined);
     }, [cleanupAudioGraph]);
 
     useEffect(
@@ -155,6 +179,19 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
         },
         [stopDictation]
     );
+
+    // Don't leave the microphone on in a hidden page. The transcript stays.
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'hidden' && (dictationActiveRef.current || isStartingRef.current)) {
+                stopDictation();
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }, [stopDictation]);
 
     const startDictation = useCallback(async () => {
         if (isStartingRef.current || dictationActiveRef.current) {
@@ -169,6 +206,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
         intentionalCloseRef.current = false;
         setIsConnected(false);
         setDictationError(false);
+        setMicrophoneProblem(undefined);
         // Not in Safari 14. Show the error state rather than failing after the socket opens.
         if (typeof window.AudioContext === 'undefined') {
             isStartingRef.current = false;
@@ -405,7 +443,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
 
             isStartingRef.current = false;
             setIsDictating(true);
-        } catch {
+        } catch (error) {
             if (startNumber !== startCountRef.current) {
                 // A stop or a newer start already took over.
                 return;
@@ -420,6 +458,7 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
             setIsDictating(false);
             setIsConnected(false);
             setDictationError(true);
+            setMicrophoneProblem(getMicrophoneProblem(error));
         }
     }, [cleanupAudioGraph, onTranscriptUpdate, stopDictation]);
 
@@ -432,5 +471,5 @@ export const useDictation = ({ onTranscriptUpdate, language }: UseDictationOptio
         }
     }, [isDictating, startDictation, stopDictation]);
 
-    return { isDictating, isConnected, dictationError, toggleDictation, getAudioLevel };
+    return { isDictating, isConnected, dictationError, microphoneProblem, toggleDictation, getAudioLevel };
 };

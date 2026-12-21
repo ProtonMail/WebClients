@@ -1,9 +1,11 @@
 import { LayoutError } from '../errors';
 import type { LayoutRequests } from '../requests';
 import type { Block } from './blocks';
+import { createCanvas } from './canvas';
 import { findText } from './detector';
 import { MAX_IMAGE_LINES } from './limits';
-import type { Quad } from './quads';
+import type { Point, Quad } from './quads';
+import { mapQuad } from './quads';
 import { changeBlocks, getImageParts, translateImage } from './translateImage';
 
 vi.mock('./detector', () => ({ findText: vi.fn() }));
@@ -26,14 +28,33 @@ const createQuads = (count: number) =>
     });
 
 describe('translateImage', () => {
+    const requests: LayoutRequests = {
+        readSheet: vi.fn(),
+        translateLines: vi.fn(),
+        translateTexts: vi.fn(),
+        findTerms: vi.fn(),
+        shortenTexts: vi.fn(),
+    };
+
     it('refuses an image with more lines than one image may have, before any request', async () => {
-        vi.mocked(findText).mockResolvedValue(createQuads(MAX_IMAGE_LINES + 1));
-        const requests = { readSheet: vi.fn(), translateLines: vi.fn(), translateTexts: vi.fn() };
-        const image = { width: 200, height: 200 } as unknown as ImageBitmap;
-        await expect(translateImage(image, 'de', requests as unknown as LayoutRequests)).rejects.toEqual(
+        vi.mocked(findText).mockResolvedValue({ across: createQuads(MAX_IMAGE_LINES + 1), upright: [] });
+
+        await expect(translateImage(createCanvas(200, 200).canvas, 'de', requests)).rejects.toEqual(
             new LayoutError('tooMuchText')
         );
         expect(requests.readSheet).not.toHaveBeenCalled();
+    });
+
+    it('turns an image lying on its side upright before it finds the lines to read', async () => {
+        const swap = ([x, y]: Point): Point => [y, x];
+        vi.mocked(findText)
+            .mockResolvedValueOnce({ across: [], upright: createQuads(3).map((quad) => mapQuad(quad, swap)) })
+            .mockResolvedValueOnce({ across: createQuads(MAX_IMAGE_LINES + 1), upright: [] });
+
+        await expect(translateImage(createCanvas(200, 100).canvas, 'de', requests)).rejects.toEqual(
+            new LayoutError('tooMuchText')
+        );
+        expect(findText).toHaveBeenLastCalledWith(expect.objectContaining({ width: 100, height: 200 }));
     });
 
     describe('editing', () => {
