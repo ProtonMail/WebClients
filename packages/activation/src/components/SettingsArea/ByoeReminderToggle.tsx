@@ -1,46 +1,51 @@
 import { c } from 'ttag';
 
-import { Toggle } from '@proton/atoms/Toggle/Toggle';
-import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
-import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
-import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
+import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { useUpdateMailSetting } from '@proton/mail/hooks/useUpdateMailSetting';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
 const TOGGLE_ID = 'byoe-new-message-reminder-toggle';
+const DESCRIPTION_ID = 'byoe-new-message-reminder-description';
 
 const ByoeReminderToggle = () => {
     const [mailSettings, mailSettingsLoading] = useMailSettings();
     const { update, loading } = useUpdateMailSetting();
 
     return (
-        <>
-            <SettingsLayout>
-                <SettingsLayoutLeft>
-                    <label className="text-semibold" htmlFor={TOGGLE_ID}>
-                        <span className="mr-2">{c('BYOE reminder').t`Private email reminders in Gmail`}</span>
-                    </label>
-                </SettingsLayoutLeft>
-                <SettingsLayoutRight isToggleContainer>
-                    <Toggle
-                        id={TOGGLE_ID}
+        <div className="flex flex-column flex-nowrap gap-2">
+            <SettingsToggleRow
+                id={TOGGLE_ID}
+                label={
+                    <SettingsToggleRow.Label>{c('BYOE reminder')
+                        .t`Private email reminders in Gmail`}</SettingsToggleRow.Label>
+                }
+                toggle={
+                    <SettingsToggleRow.Toggle
+                        aria-describedby={DESCRIPTION_ID}
                         checked={!!mailSettings?.ByoeNewMessageReminder}
                         loading={loading || mailSettingsLoading}
                         onChange={({ target }) => {
                             update('ByoeNewMessageReminder', target.checked);
                         }}
                     />
-                </SettingsLayoutRight>
-            </SettingsLayout>
-            <div className="color-weak">
-                <p className="m-0">
+                }
+            />
+            {/* Under the title and toggle, at full width, so the toggle lines up with the title */}
+            <div
+                id={DESCRIPTION_ID}
+                className="flex flex-column gap-1 max-w-custom"
+                style={{ '--max-w-custom': '43em' }}
+            >
+                <SettingsToggleRow.Description>
                     {c('BYOE reminder')
                         .t`Don’t miss private emails while you still check Gmail. Emails from other ${MAIL_APP_NAME} users stay in ${MAIL_APP_NAME}, so we’ll remind you in Gmail with the subject and a link.`}
-                </p>
-                <p className="mt-4 mb-0">{c('BYOE reminder').t`Applies to all your connected Gmail addresses.`}</p>
+                </SettingsToggleRow.Description>
+                <SettingsToggleRow.Description>
+                    {c('BYOE reminder').t`Applies to all your connected Gmail addresses.`}
+                </SettingsToggleRow.Description>
             </div>
-        </>
+        </div>
     );
 };
 

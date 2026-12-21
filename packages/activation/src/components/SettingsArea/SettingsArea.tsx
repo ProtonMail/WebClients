@@ -63,8 +63,10 @@ const SettingsArea = ({ config, app }: Props) => {
     }, []);
 
     const byoeReminder = showByoeReminder ? (
-        <div className="border border-weak rounded-xl p-4" data-testid="SettingsArea:byoeReminderSection">
-            <ByoeReminderToggle />
+        <div data-testid="SettingsArea:byoeReminderSection">
+            <SettingsCardBody>
+                <ByoeReminderToggle />
+            </SettingsCardBody>
         </div>
     ) : null;
 
