@@ -10,18 +10,24 @@ interface Props extends ModalProps {
     trialEndDate?: Date;
     onCreateAddress: () => void;
     onGoToInbox: () => void;
+    noCard?: boolean;
 }
 
 /** Last step of the free trial as a modal: the trial is active, the user is invited to use the first Plus feature. */
-export const FreeTrialSuccessModal = ({ trialEndDate, onCreateAddress, onGoToInbox, ...rest }: Props) => (
+export const FreeTrialSuccessModal = ({ trialEndDate, onCreateAddress, onGoToInbox, noCard, ...rest }: Props) => (
     <ModalTwo
         size="medium"
         fullscreenOnMobile
         {...rest}
-        className="free-trial-success-modal"
+        className="free-trial-success-modal overflow-auto"
         data-testid="EasySwitch:FreeTrialSuccessModal"
     >
         <ModalTwoHeader />
-        <FreeTrialSuccessStep trialEndDate={trialEndDate} onCreateAddress={onCreateAddress} onGoToInbox={onGoToInbox} />
+        <FreeTrialSuccessStep
+            trialEndDate={trialEndDate}
+            onCreateAddress={onCreateAddress}
+            onGoToInbox={onGoToInbox}
+            noCard={noCard}
+        />
     </ModalTwo>
 );

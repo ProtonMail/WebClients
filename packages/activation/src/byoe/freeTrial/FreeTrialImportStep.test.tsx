@@ -12,7 +12,7 @@ describe('FreeTrialImportStep', () => {
 
         screen.getByText(`Bring your Gmail into ${MAIL_APP_NAME}`);
         screen.getByText('Limited-time offer');
-        screen.getByText('Free trial');
+        screen.getByText('Unlocks free trial');
         expect((screen.getByLabelText(/Connect and import/) as HTMLInputElement).checked).toBe(true);
         expect((screen.getByLabelText(/Connect only/) as HTMLInputElement).checked).toBe(false);
     });

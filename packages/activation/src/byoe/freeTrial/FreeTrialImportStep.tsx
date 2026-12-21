@@ -1,9 +1,10 @@
-import { useId, useState } from 'react';
+import { useContext, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import Radio from '@proton/components/components/input/Radio';
+import { ModalContext } from '@proton/components/components/modalTwo/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import googleLogo from '@proton/styles/assets/img/import/providers/google-white.svg';
@@ -35,16 +36,15 @@ const Option = ({ id, checked, onSelect, title, description, badge, 'data-testid
         checked={checked}
         onChange={onSelect}
         className={clsx(
-            'free-trial-byoe-option border flex flex-nowrap items-start gap-3 p-4 rounded-xl cursor-pointer',
+            'free-trial-byoe-option grid gap-x-3 border rounded-xl items-start cursor-pointer px-4 pb-4',
+            badge ? 'free-trial-byoe-option--with-badge' : 'pt-4',
             checked && 'border-primary free-trial-byoe-option--selected'
         )}
         data-testid={dataTestId}
     >
-        <span className="flex flex-column gap-1">
-            <span className="flex flex-nowrap items-center gap-2">
-                <span className="text-lg text-semibold">{title}</span>
-                {badge && <FreeTrialPill>{badge}</FreeTrialPill>}
-            </span>
+        {badge && <span className="free-trial-byoe-option-badge bg-primary px-4 py-1 text-sm text-bold">{badge}</span>}
+        <span className="free-trial-byoe-option-copy flex flex-column gap-1 min-w-0">
+            <span className="text-lg text-semibold">{title}</span>
             <span className="color-weak text-sm">{description}</span>
         </span>
     </Radio>
@@ -53,24 +53,23 @@ const Option = ({ id, checked, onSelect, title, description, badge, 'data-testid
 /** Content of the import step: the user picks between importing their emails (trial) and connecting only. */
 export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Props) => {
     const [importEmails, setImportEmails] = useState(true);
-    const titleId = useId();
+    const { id: titleId } = useContext(ModalContext);
     const mailPlusName = PLAN_NAMES[PLANS.MAIL];
 
     return (
         <>
             <FreeTrialPill>{c('Label').t`Limited-time offer`}</FreeTrialPill>
-            <h1 id={titleId} className="text-break text-4xl text-wrap-balance text-center">
-                <strong>{c('Title').t`Bring your Gmail into ${MAIL_APP_NAME}`}</strong>
-            </h1>
-
             <div className="flex flex-column gap-6 w-full">
+                <h1 id={titleId} className="text-break text-4xl lh130 text-bold text-center">
+                    {c('Title').t`Bring your Gmail into ${MAIL_APP_NAME}`}
+                </h1>
                 <div className="flex flex-column gap-2 w-full" role="radiogroup" aria-labelledby={titleId}>
                     <Option
                         id="free-trial-byoe-import"
                         checked={importEmails}
                         onSelect={() => setImportEmails(true)}
                         title={c('Label').t`Connect and import`}
-                        badge={c('Label').t`Free trial`}
+                        badge={c('Label').t`Unlocks free trial`}
                         description={c('Description').ngettext(
                             msgid`Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_DAYS} day of ${mailPlusName}, free.`,
                             `Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_DAYS} days of ${mailPlusName}, free.`,
@@ -102,7 +101,7 @@ export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Pro
                         <img src={googleLogo} alt="" width={14} height={14} />
                         <span className="text-semibold">{c('Action').t`Continue with Google`}</span>
                     </Button>
-                    <div className="color-weak text-sm text-wrap-balance text-center">
+                    <div id={`${titleId}-description`} className="color-weak text-sm text-wrap-balance text-center">
                         {c('BYOE')
                             .t`Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.`}
                     </div>

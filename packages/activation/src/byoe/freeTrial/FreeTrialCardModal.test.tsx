@@ -25,9 +25,6 @@ vi.mock('./useFreeTrialPlan', () => ({
         currency: 'EUR',
         todayPrice: '€0',
         monthlyPrice: '€4.99',
-        plusStorageBytes: 16106127360,
-        plusAddresses: 10,
-        freeStorageBytes: 1073741824,
     }),
 }));
 
@@ -68,7 +65,8 @@ describe('FreeTrialCardModal', () => {
         screen.getByText('30 days of Mail Plus, free. €0 today.');
         screen.getByText('Then €4.99/month. Cancel anytime.');
         screen.getByText('Importing in the background.');
-        screen.getByText('+ 10 addresses and your own domain');
+        screen.getByText('More storage for your import');
+        expect(screen.getByTestId('FreeTrialCardModal:activate')).toHaveTextContent('Start free trial');
         expect(mockUsePaymentFacade).toHaveBeenCalledWith(
             expect.objectContaining({ amount: 0, currency: 'EUR', flow: 'add-card' })
         );

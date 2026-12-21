@@ -13,6 +13,7 @@ interface Props extends Omit<ModalProps, 'children'> {
     right: ReactNode;
     leftClassName?: string;
     rightClassName?: string;
+    layout?: 'inset' | 'split';
     /** Disables the close button while keeping it visible, so the modal keeps its size */
     closeDisabled?: boolean;
 }
@@ -26,6 +27,7 @@ const BYOEModalLayout = ({
     right,
     leftClassName,
     rightClassName,
+    layout = 'inset',
     closeDisabled = false,
     className,
     ...rest
@@ -33,11 +35,31 @@ const BYOEModalLayout = ({
     return (
         <ModalTwo size="large" fullscreenOnMobile {...rest} className={clsx('byoe-modal-layout', className)}>
             <ModalTwoHeader closeButtonProps={{ disabled: closeDisabled }} />
-            <div className="m-8 mt-0 flex flex-column *:min-size-auto md:flex-row items-center flex-nowrap gap-7">
-                <div className={clsx('flex flex-column flex-nowrap w-full lg:w-auto flex-1 gap-4', leftClassName)}>
+            <div
+                className={
+                    layout === 'split'
+                        ? 'grid md:grid-cols-2 md:min-h-custom'
+                        : 'm-8 mt-0 flex flex-column *:min-size-auto md:flex-row items-center flex-nowrap gap-7'
+                }
+            >
+                <div
+                    className={clsx(
+                        'flex flex-column gap-4',
+                        layout === 'inset' && 'flex-nowrap w-full lg:w-auto flex-1',
+                        leftClassName
+                    )}
+                >
                     {left}
                 </div>
-                <div className={clsx('byoe-modal-layout-aside px-8 md:px-10 relative', rightClassName)}>{right}</div>
+                <div
+                    className={clsx(
+                        'byoe-modal-layout-aside relative',
+                        layout === 'inset' && 'byoe-modal-layout-aside--inset px-8 md:px-10',
+                        rightClassName
+                    )}
+                >
+                    {right}
+                </div>
             </div>
         </ModalTwo>
     );
