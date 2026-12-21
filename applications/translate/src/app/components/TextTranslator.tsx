@@ -76,7 +76,7 @@ export const TextTranslator = ({
     const { createNotification } = useNotifications();
     const { tier, limits } = useTier();
     const { isCareful, care } = useCare(isCarefulPreferred, onCarefulChange, onUpsell);
-    const { isSignedIn, signUp, openPlans } = useAccount();
+    const { isSignedIn, openPlans } = useAccount();
     // The text stays in memory only: it is never saved, so closing the tab clears it.
     const [text, setText] = useState('');
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -197,8 +197,9 @@ export const TextTranslator = ({
     };
 
     const handleLongerTexts = () => {
+        // A visitor gets the choice of a free account or a plan.
         if (tier === 'free') {
-            signUp();
+            onUpsell('length');
         } else if (openPlans) {
             openPlans(tier === 'paid' ? 'api' : 'paid');
         } else {
@@ -328,11 +329,13 @@ export const TextTranslator = ({
                     </button>
                 </span>
             )}
-            <span
-                className={clsx('shrink-0 ml-auto', isOverLimit ? 'lumo-color-signal-danger' : 'lumo-color-glyph-mid')}
-            >
-                {characterCount}
-            </span>
+            {/* Only past the plan's limit: a count from the start would read as a limit before there is one. The notice
+                below the box says it in words. */}
+            {isOverLimit && (
+                <span className="shrink-0 ml-auto lumo-color-signal-danger">
+                    {characterCount} / {characterLimit}
+                </span>
+            )}
         </div>
     );
 

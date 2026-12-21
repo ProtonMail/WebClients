@@ -52,6 +52,7 @@ export enum ForkSearchParameters {
     PromptType = 'promptType',
     PromptBypass = 'promptBypass',
     Plan = 'plan',
+    Cycle = 'cycle',
     PartnerId = 'partnerId',
     UnauthenticatedReturnUrl = 'uru',
     Token = 'token',

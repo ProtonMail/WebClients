@@ -167,6 +167,8 @@ export interface ProduceForkParameters {
     state: string;
     app: APP_NAMES;
     plan?: string;
+    /** The billing cycle in months the sign-up page selects with `plan`. The sign-up page validates it. */
+    cycle?: number;
     independent: boolean;
     forkType?: ForkType;
     forkVersion: number;
@@ -209,6 +211,7 @@ export const getProduceForkParameters = (
     const forkType = searchParams.get(ForkSearchParameters.ForkType) || '';
     const prompt = searchParams.get(ForkSearchParameters.Prompt) || '';
     const plan = searchParams.get(ForkSearchParameters.Plan) || '';
+    const cycle = Number(searchParams.get(ForkSearchParameters.Cycle)) || undefined;
     const partnerId = searchParams.get(ForkSearchParameters.PartnerId) || '';
     const forkVersion = Number(searchParams.get(ForkSearchParameters.Version) || '1');
     const forkChallenge = searchParams.get(ForkSearchParameters.ForkChallenge) || undefined;
@@ -265,6 +268,7 @@ export const getProduceForkParameters = (
         promptType,
         promptBypass,
         plan,
+        cycle,
         independent: independent === '1' || independent === 'true',
         payloadType,
         payloadVersion,

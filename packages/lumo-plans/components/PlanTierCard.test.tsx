@@ -37,3 +37,27 @@ it('keeps the crossed-out price on yearly upgrade cards', () => {
     expect(screen.queryByText('Starting from')).not.toBeInTheDocument();
     expect(screen.getByText('$49.99').tagName).toBe('S');
 });
+
+it('shows a plan that is not a Lumo tier with its own description, features and billing', () => {
+    render(
+        <PlanTierCard
+            title="Proton Unlimited"
+            description="All premium Proton apps"
+            features={[{ id: 'mail', text: 'Premium Mail & Calendar' }]}
+            variant="default"
+            price={{ amount: 11988, cycle: CYCLE.YEARLY, currency: 'USD' }}
+        />
+    );
+
+    expect(screen.getByText('All premium Proton apps')).toBeVisible();
+    expect(screen.getByText('Premium Mail & Calendar')).toBeVisible();
+    expect(screen.getByText('$119.88 billed yearly')).toBeVisible();
+    expect(screen.queryByText('No payment needed')).not.toBeInTheDocument();
+    expect(screen.queryByText('Try Lumo')).not.toBeInTheDocument();
+});
+
+it('says no payment is needed on the Free plan', () => {
+    render(<PlanTierCard variant="default" price={{ amount: 0, cycle: CYCLE.YEARLY, currency: 'USD' }} />);
+
+    expect(screen.getByText('No payment needed')).toBeVisible();
+});

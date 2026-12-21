@@ -34,6 +34,10 @@ export interface PlanTierCardProps {
     tier?: LumoTierPlan;
     /** Overrides the localized plan title with a title supplied by the caller. */
     title?: string;
+    /** Overrides the plan's description, such as for a plan that isn't a Lumo tier. */
+    description?: string;
+    /** Overrides the plan's features, such as for a plan that isn't a Lumo tier. */
+    features?: readonly { id: string; text: ReactNode }[];
     /** Price and billing details for the displayed cycle. */
     price: TierCardPrice;
     /** Highlights the recommended plan or marks the current desktop plan. */
@@ -87,6 +91,8 @@ const getCompactMonthlyPriceLabel = (price: ReactElement | string) => c('collide
 export const PlanTierCard = ({
     tier,
     title: titleOverride,
+    description: descriptionOverride,
+    features: featuresOverride,
     variant,
     price: cardPrice,
     note,
@@ -97,7 +103,10 @@ export const PlanTierCard = ({
     onSelect,
 }: PlanTierCardProps) => {
     const radioId = useId();
-    const { title, description, features } = getLumoPlanDetails(tier, titleOverride);
+    const details = getLumoPlanDetails(tier, titleOverride);
+    const { title } = details;
+    const description = descriptionOverride ?? details.description;
+    const features = featuresOverride ?? details.features;
     const { amount, cycle, currency, savings } = cardPrice;
     const monthlyPrice = amount === undefined ? undefined : formatLumoPrice(currency, amount / cycle);
     const previousPrice = savings ? formatLumoPrice(currency, savings.monthlyAmount) : undefined;
@@ -172,7 +181,8 @@ export const PlanTierCard = ({
     const currentPlanLabel = c('collider_2025:Label').t`Current plan`;
 
     let priceDetails = note;
-    if (!priceDetails && !tier) {
+    // Without a tier or a price, the card is the Free plan's. A plan that isn't a Lumo tier has a price.
+    if (!priceDetails && !tier && amount === 0) {
         priceDetails = c('collider_2025:Label').t`No payment needed`;
     } else if (!priceDetails && cycle === CYCLE.YEARLY && amount !== undefined) {
         const billedAmount = formatLumoPrice(currency, amount);

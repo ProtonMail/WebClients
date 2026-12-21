@@ -13,8 +13,8 @@ import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { isPaid } from '@proton/shared/lib/user/helpers';
 
-import type { PlanPair } from '../components/PlanPairModal';
 import { PlanPairModal } from '../components/PlanPairModal';
+import type { PlanPair } from '../lib/planPairs';
 import type { TranslateTier } from '../lib/tiers';
 import type { AccountContextValue } from './AccountProvider';
 import { AccountContext, SHOW_PLANS_AFTER_SIGN_IN_KEY, signIn, signUp } from './AccountProvider';

@@ -1,0 +1,18 @@
+@use '~@proton/lumo-plans/components/plan-tier-card-grid' as *;
+
+// Lumo's plan cards, in a row while they fit and one under the other after, with their rows lined up across cards.
+.translate-plan-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: var(--lumo-space-16);
+
+	.lumo-plan-tier-card__pricing {
+		min-block-size: 5.75rem;
+	}
+
+	@include plan-tier-card-rows;
+
+	> .lumo-plan-tier-card {
+		align-items: start;
+	}
+}

@@ -275,7 +275,7 @@ export const PdfTranslation = ({
             >
                 {status === 'limit' && (
                     <>
-                        <LimitNotice onUpsell={onUpsell} />
+                        <LimitNotice onUpsell={onUpsell} kind="documents" />
                         {another}
                     </>
                 )}

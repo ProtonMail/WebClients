@@ -41,8 +41,9 @@ import { DropPanel } from './DropPanel';
 import type { DroppedFile } from './FileDrop';
 import { useDroppedFile } from './FileDrop';
 import { FileQueue } from './FileQueue';
-import { getLimitAction, getLimitMessage, useLimitUpsell } from './LimitNotice';
+import { getKindLimitMessage, getLimitAction, getLimitMessage, useLimitUpsell } from './LimitNotice';
 import { Notice } from './Notice';
+import { SignUpPanel } from './SignUpPanel';
 import { TextTranslation } from './TextTranslation';
 import { TranslateWorkspace } from './TranslateWorkspace';
 import type { UpsellReason } from './UpsellPrompt';
@@ -60,7 +61,7 @@ const WordTranslation = lazy(() =>
 );
 
 const LimitUpsell = ({ onUpsell }: { onUpsell: (reason: UpsellReason) => void }) => {
-    useLimitUpsell(onUpsell);
+    useLimitUpsell(onUpsell, 'documents');
     return null;
 };
 
@@ -82,7 +83,7 @@ export const DocumentTranslator = ({
     languages,
     style,
     onStyleChange,
-    onUpsell,
+    onUpsell: onAppUpsell,
     droppedFile,
     isShown: isModeShown,
     isCareful: isCarefulPreferred,
@@ -91,6 +92,12 @@ export const DocumentTranslator = ({
 }: Props) => {
     const { source, target } = languages;
     const { tier, limits } = useTier();
+    // A limit reached here is the monthly allowance of documents.
+    const onUpsell = useCallback(
+        (reason: UpsellReason) => onAppUpsell(reason === 'limit' ? 'documentLimit' : reason),
+        [onAppUpsell]
+    );
+    const documentLimitMessage = getKindLimitMessage(tier, 'documents');
     // Stable, so the memoised language bar isn't drawn again with every step of a translation.
     const { isCareful, care } = useCare(isCarefulPreferred, onCarefulChange, onUpsell);
     const { createNotification } = useNotifications();
@@ -444,13 +451,13 @@ export const DocumentTranslator = ({
                     icon={<IconLock size={12} />}
                     caption={file.name}
                     title={c('Title').t`Translation limit reached`}
-                    description={getLimitMessage(tier)}
+                    description={documentLimitMessage ?? getLimitMessage(tier)}
                     isAlert
                 >
                     <LimitUpsell onUpsell={onUpsell} />
                     <div className="flex flex-wrap justify-center gap-2">
-                        <Button color="norm" onClick={() => onUpsell('limit')}>
-                            {getLimitAction(tier)}
+                        <Button color="norm" onClick={() => onUpsell('documentLimit')}>
+                            {documentLimitMessage ? c('Action').t`Upgrade` : getLimitAction(tier)}
                         </Button>
                         <Button onClick={() => handleRestart(id)}>{c('Action').t`Try again`}</Button>
                         {remove}
@@ -562,55 +569,57 @@ export const DocumentTranslator = ({
                             originalTools={null}
                             translationTools={null}
                         />
-                        <DropPanel
-                            icon={
-                                limits.canTranslateDocuments ? <IconDocumentUpload size={12} /> : <IconLock size={12} />
-                            }
-                            title={c('Title').t`Translate a document`}
-                            description={
-                                limits.canTranslateDocuments
-                                    ? c('Info')
-                                          .t`Drop documents here, or choose them from your files. PDF, DOCX, PPTX, TXT, Markdown, subtitles or CSV.`
-                                    : c('Info').t`Document translation is included with a free account.`
-                            }
-                        >
-                            <div className="flex flex-wrap justify-center gap-2">
-                                <Button color="norm" size="large" onClick={handleChoose}>
-                                    {limits.canTranslateDocuments
-                                        ? c('Action').t`Browse your files`
-                                        : c('Action').t`Unlock documents`}
-                                </Button>
-                                {limits.canTranslateDocuments && (
+                        {limits.canTranslateDocuments ? (
+                            <DropPanel
+                                icon={<IconDocumentUpload size={12} />}
+                                title={c('Title').t`Translate a document`}
+                                description={c('Info')
+                                    .t`Drop documents here, or choose them from your files. PDF, DOCX, PPTX, TXT, Markdown, subtitles or CSV.`}
+                            >
+                                <div className="flex flex-wrap justify-center gap-2">
+                                    <Button color="norm" size="large" onClick={handleChoose}>
+                                        {c('Action').t`Browse your files`}
+                                    </Button>
                                     <ChooseFromDriveButton
                                         accept={DOCUMENT_EXTENSIONS}
                                         getMaxBytes={(name) => getMaxBytes(getDocumentKind(name))}
                                         onFile={(file) => addFiles([file])}
                                         onTooLarge={(maxBytes) => setNotice(getTooLarge(maxBytes))}
                                     />
-                                )}
-                            </div>
-                            {notice && (
-                                <div className="text-left">
-                                    <Notice
-                                        tone={notice.isUpgradable ? 'upsell' : 'problem'}
-                                        title={
-                                            notice.isUpgradable
-                                                ? c('Title').t`Translate larger files`
-                                                : c('Title').t`This file can't be translated`
-                                        }
-                                        actions={
-                                            notice.isUpgradable && (
-                                                <Button color="norm" size="small" onClick={() => upgrade('documents')}>
-                                                    {c('Action').t`Upgrade`}
-                                                </Button>
-                                            )
-                                        }
-                                    >
-                                        {notice.message}
-                                    </Notice>
                                 </div>
-                            )}
-                        </DropPanel>
+                                {notice && (
+                                    <div className="text-left">
+                                        <Notice
+                                            tone={notice.isUpgradable ? 'upsell' : 'problem'}
+                                            title={
+                                                notice.isUpgradable
+                                                    ? c('Title').t`Translate larger files`
+                                                    : c('Title').t`This file can't be translated`
+                                            }
+                                            actions={
+                                                notice.isUpgradable && (
+                                                    <Button
+                                                        color="norm"
+                                                        size="small"
+                                                        onClick={() => upgrade('documents')}
+                                                    >
+                                                        {c('Action').t`Upgrade`}
+                                                    </Button>
+                                                )
+                                            }
+                                        >
+                                            {notice.message}
+                                        </Notice>
+                                    </div>
+                                )}
+                            </DropPanel>
+                        ) : (
+                            <SignUpPanel
+                                feature="documents"
+                                title={c('Title').t`Translate a document`}
+                                icon={<IconLock size={12} />}
+                            />
+                        )}
                     </>
                 )}
             </div>
