@@ -1,17 +1,25 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext } from 'react';
 
+import type { PLANS } from '@proton/payments/core/constants';
 import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import { requestFork } from '@proton/shared/lib/authentication/fork/consume';
 import { APPS } from '@proton/shared/lib/constants';
+import type { Cycle } from '@proton/shared/lib/payments/interface';
 
-import type { PlanPair } from '../components/PlanPairModal';
+import type { PlanPair } from '../lib/planPairs';
 import { TierProvider } from './TierProvider';
+
+export type SignUpPlan = PLANS | 'free';
 
 export interface AccountContextValue {
     isSignedIn: boolean;
     signIn: (options?: { thenShowPlans?: boolean }) => void;
-    signUp: () => void;
+    /**
+     * `free` (the default) creates a free account; a plan opens the sign-up page with it selected, billed every `cycle`
+     * months, which the page can't change once a plan is given.
+     */
+    signUp: (plan?: SignUpPlan, cycle?: Cycle) => void;
     /**
      * Offers two plans: paid plans to a free account, or plans with the Lumo API to a paid one. Undefined when it isn't
      * available: signed out, or while Lumo's plan cards are off. The upgrade buttons then link to the account checkout.
@@ -39,7 +47,12 @@ export const signIn = ({ thenShowPlans = false }: { thenShowPlans?: boolean } = 
     }
     requestFork({ fromApp: APPS.PROTONTRANSLATE });
 };
-export const signUp = () => requestFork({ fromApp: APPS.PROTONTRANSLATE, forkType: ForkType.SIGNUP });
+/**
+ * The account app opens Lumo's sign-up page with this plan selected and without its plan picker. Without a plan it
+ * would select Lumo Plus, which a free account isn't.
+ */
+export const signUp = (plan: SignUpPlan = 'free', cycle?: Cycle) =>
+    requestFork({ fromApp: APPS.PROTONTRANSLATE, forkType: ForkType.SIGNUP, extra: { plan, cycle } });
 
 export const AccountContext = createContext<AccountContextValue>({
     isSignedIn: false,

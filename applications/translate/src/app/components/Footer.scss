@@ -12,11 +12,13 @@
 
 	&__link {
 		color: inherit;
+		text-underline-offset: 3px;
 		transition: color var(--lumo-duration-150) var(--lumo-easing-standard);
 
 		&:hover,
-		&:focus-visible {
-			color: var(--translate-text);
+		&:focus-visible,
+		&:active {
+			color: var(--lumo-glyph-brand-text);
 		}
 
 		// The links have no padding: the ring keeps off their text.
@@ -45,6 +47,16 @@
 		mask-size: contain;
 		mask-repeat: no-repeat;
 		mask-position: center;
+	}
+
+	// The text links are underlined as they're pointed at, so they read as links. Lumo's logo only changes colour.
+	&__privacy,
+	&__about {
+		&:hover,
+		&:focus-visible,
+		&:active {
+			text-decoration: underline;
+		}
 	}
 
 	&__privacy {

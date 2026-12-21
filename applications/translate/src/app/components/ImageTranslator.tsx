@@ -44,6 +44,7 @@ import { Notice } from './Notice';
 import { PartPopover, usePartEditor } from './PartEditor';
 import type { PartPicking } from './PartMarks';
 import { SelectionActions } from './SelectionActions';
+import { SignUpPanel } from './SignUpPanel';
 import { TranslateWorkspace } from './TranslateWorkspace';
 import type { UpsellReason } from './UpsellPrompt';
 import { IconCopy, IconDownload, IconGallery, IconLock, IconX } from './icons';
@@ -81,7 +82,7 @@ export const ImageTranslator = ({
     languages,
     style,
     onStyleChange,
-    onUpsell,
+    onUpsell: onAppUpsell,
     droppedFile,
     isCareful: isCarefulPreferred,
     onCarefulChange,
@@ -89,6 +90,11 @@ export const ImageTranslator = ({
     const { source, target } = languages;
     const { createNotification } = useNotifications();
     const { limits } = useTier();
+    // A limit reached here is the monthly allowance of images.
+    const onUpsell = useCallback(
+        (reason: UpsellReason) => onAppUpsell(reason === 'limit' ? 'imageLimit' : reason),
+        [onAppUpsell]
+    );
     const { isCareful, care } = useCare(isCarefulPreferred, onCarefulChange, onUpsell);
     const inputRef = useRef<HTMLInputElement>(null);
     // Kept in memory only, like typed text.
@@ -295,69 +301,61 @@ export const ImageTranslator = ({
             >
                 <div className="translate-image__pane flex-1" />
                 <div className="translate-image__pane flex-1 lumo-bg-panel" />
-                <DropPanel
-                    icon={
-                        !isPreparing && (limits.canTranslateImages ? <IconGallery size={12} /> : <IconLock size={12} />)
-                    }
-                    title={c('Title').t`Translate the text in an image`}
-                    description={
-                        limits.canTranslateImages
-                            ? c('Info')
-                                  .t`Drop or paste an image here, or choose one from your files. JPEG, PNG, WebP, GIF or HEIC.`
-                            : c('Info').t`Image translation is included with a free account.`
-                    }
-                >
-                    {isPreparing ? (
-                        <CircleLoader size="medium" className="lumo-color-glyph-mid" />
-                    ) : (
-                        <div className="flex flex-wrap justify-center gap-2">
-                            <Button
-                                color="norm"
-                                size="large"
-                                onClick={() =>
-                                    limits.canTranslateImages ? inputRef.current?.click() : onUpsell('images')
-                                }
-                            >
-                                {limits.canTranslateImages
-                                    ? c('Action').t`Browse your files`
-                                    : c('Action').t`Unlock images`}
-                            </Button>
-                            {limits.canTranslateImages && (
+                {limits.canTranslateImages ? (
+                    <DropPanel
+                        icon={!isPreparing && <IconGallery size={12} />}
+                        title={c('Title').t`Translate the text in an image`}
+                        description={c('Info')
+                            .t`Drop or paste an image here, or choose one from your files. JPEG, PNG, WebP, GIF or HEIC.`}
+                    >
+                        {isPreparing ? (
+                            <CircleLoader size="medium" className="lumo-color-glyph-mid" />
+                        ) : (
+                            <div className="flex flex-wrap justify-center gap-2">
+                                <Button color="norm" size="large" onClick={() => inputRef.current?.click()}>
+                                    {c('Action').t`Browse your files`}
+                                </Button>
                                 <ChooseFromDriveButton
                                     accept={DRIVE_IMAGE_ACCEPT}
                                     getMaxBytes={() => MAX_IMAGE_FILE_BYTES}
                                     onFile={selectImage}
                                     onTooLarge={showTooLarge}
                                 />
-                            )}
-                        </div>
-                    )}
-                    {error && (
-                        <p className="m-0 lumo-body-small lumo-color-signal-danger" role="alert">
-                            {error}
-                        </p>
-                    )}
-                    <input
-                        ref={inputRef}
-                        type="file"
-                        accept={FILE_IMAGE_ACCEPT}
-                        className="sr-only"
-                        onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            event.target.value = '';
-                            if (file) {
-                                void selectImage(file);
-                            }
-                        }}
+                            </div>
+                        )}
+                        {error && (
+                            <p className="m-0 lumo-body-small lumo-color-signal-danger" role="alert">
+                                {error}
+                            </p>
+                        )}
+                        <input
+                            ref={inputRef}
+                            type="file"
+                            accept={FILE_IMAGE_ACCEPT}
+                            className="sr-only"
+                            onChange={(event) => {
+                                const file = event.target.files?.[0];
+                                event.target.value = '';
+                                if (file) {
+                                    void selectImage(file);
+                                }
+                            }}
+                        />
+                    </DropPanel>
+                ) : (
+                    <SignUpPanel
+                        feature="images"
+                        title={c('Title').t`Translate the text in an image`}
+                        icon={<IconLock size={12} />}
                     />
-                </DropPanel>
+                )}
             </TranslateWorkspace>
         );
     }
 
     const renderOutput = () => {
         if (status === 'limit') {
-            return <LimitNotice onUpsell={onUpsell} />;
+            return <LimitNotice onUpsell={onUpsell} kind="images" />;
         }
         if (status === 'error') {
             const reason = outputMode === 'image' ? imageOutput.reason : undefined;

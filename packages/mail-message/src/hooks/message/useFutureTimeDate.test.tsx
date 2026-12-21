@@ -7,6 +7,10 @@ import { getMinScheduleTime } from '../../helpers/schedule';
 import useFutureTimeDate from './useFutureTimeDate';
 
 describe('useFutureTimeDate', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     it('should return no errors and the new date if date is changed to tomorrow', () => {
         const tomorrow = startOfTomorrow();
         const { result } = renderHook(() => useFutureTimeDate({ defaultDate: new Date() }));
@@ -53,6 +57,8 @@ describe('useFutureTimeDate', () => {
     });
 
     it('should return next available slot when changing date to today with time before now', () => {
+        // At midday: near midnight, two hours before now is yesterday, or the next slot is tomorrow
+        vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date(2024, 5, 12, 12, 10));
         const today = new Date();
         const before = set(today, { hours: today.getHours() - 2 });
         // Set the time to the start of the hour to avoid issue if we're more than 30 minutes into the hour

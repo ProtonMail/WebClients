@@ -126,6 +126,10 @@ export interface ExtraSessionForkData {
     pathname?: string;
     reloadDocument?: boolean;
     unauthenticatedReturnUrl?: string;
+    /** For a sign-up fork: the plan the sign-up page selects, or `free` for a free account without the plan picker. */
+    plan?: string;
+    /** For a sign-up fork with a plan: its billing cycle in months. */
+    cycle?: number;
     /**
      * The path Account brings the fork to instead of /login, so that the document served there consumes it. It goes to
      * Account as a query parameter, so it must not hold secrets.

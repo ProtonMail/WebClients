@@ -102,6 +102,12 @@ export const requestFork = ({
     if (extra?.email) {
         searchParams.append(ExtraSessionForkSearchParameters.Email, `${extra.email}`);
     }
+    if (extra?.plan) {
+        searchParams.append(ForkSearchParameters.Plan, extra.plan);
+        if (extra.cycle) {
+            searchParams.append(ForkSearchParameters.Cycle, `${extra.cycle}`);
+        }
+    }
 
     if (extra?.forkEntryPath) {
         appendReturnUrlParams(searchParams, { url: extra.forkEntryPath });

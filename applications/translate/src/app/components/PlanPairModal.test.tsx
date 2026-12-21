@@ -45,17 +45,17 @@ afterEach(() => {
 const render = (pair: 'paid' | 'api') => {
     const onClose = vi.fn();
     act(() => root.render(<PlanPairModal modalProps={{ open: true, onClose, onExit: vi.fn() }} pair={pair} />));
-    const buttons = [...document.body.querySelectorAll('button')].filter((b) => b.textContent?.startsWith('Choose '));
+    const buttons = [...document.body.querySelectorAll('button')].filter((b) => b.textContent?.startsWith('Get '));
     return { onClose, names: buttons.map((b) => b.textContent), buttons };
 };
 
 describe('PlanPairModal', () => {
     it('offers Lumo Basic and Proton Unlimited to a free account', () => {
-        expect(render('paid').names).toEqual(['Choose Lumo Basic', 'Choose Proton Unlimited']);
+        expect(render('paid').names).toEqual(['Get Lumo Basic', 'Get Proton Unlimited']);
     });
 
     it('offers Lumo Ultra and Lumo Professional to a paid account', () => {
-        expect(render('api').names).toEqual(['Choose Lumo Ultra', 'Choose Lumo Professional']);
+        expect(render('api').names).toEqual(['Get Lumo Ultra', 'Get Lumo Professional']);
     });
 
     it('opens the checkout for the plan chosen, and closes', () => {
@@ -63,12 +63,12 @@ describe('PlanPairModal', () => {
         act(() => buttons[1].click());
         expect(onClose).toHaveBeenCalled();
         expect(openSubscriptionModal).toHaveBeenCalledWith(
-            expect.objectContaining({ plan: PLANS.BUNDLE, disablePlanSelection: true })
+            expect.objectContaining({ plan: PLANS.BUNDLE, cycle: CYCLE.YEARLY, disablePlanSelection: true })
         );
     });
 
     it('leaves out a plan that is not on sale', () => {
         delete plansMap[PLANS.LUMO_BUSINESS];
-        expect(render('api').names).toEqual(['Choose Lumo Ultra']);
+        expect(render('api').names).toEqual(['Get Lumo Ultra']);
     });
 });

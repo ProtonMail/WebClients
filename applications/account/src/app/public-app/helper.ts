@@ -95,7 +95,8 @@ const getSignupUrl = (
         }
 
         if (forkState?.type === SSOType.Proton) {
-            params = forkState.payload.forkParameters.plan ? { plan: forkState.payload.forkParameters.plan } : {};
+            const { plan, cycle } = forkState.payload.forkParameters;
+            params = plan ? { plan, ...(cycle ? { cycle: `${cycle}` } : {}) } : {};
         }
 
         if (getIsMailApp(app)) {
