@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 
-import { EASY_SWITCH_SOURCES } from '../../interface';
+import { EASY_SWITCH_SOURCES, TIME_PERIOD } from '../../interface';
 import { easySwitchRender } from '../../tests/render';
 import { FreeTrialFlow } from './FreeTrialFlow';
 import type { FreeTrialHandlers } from './types';
@@ -19,8 +19,8 @@ vi.mock('./useBYOEFreeTrial', () => ({
 vi.mock('../../components/Modals/GmailSyncModal/useBYOEGoogleSignIn', () => ({
     __esModule: true,
     useBYOEGoogleSignIn: ({ onToken }: any) => ({
-        signInWithGoogle: (importEmails: boolean) =>
-            onToken({ hasError: false, importEmails, importPeriod: undefined, token: undefined }),
+        signInWithGoogle: (importEmails: boolean, importPeriod?: TIME_PERIOD) =>
+            onToken({ hasError: false, importEmails, importPeriod, token: undefined }),
     }),
 }));
 
@@ -63,7 +63,10 @@ describe('FreeTrialFlow', () => {
         screen.getByText('Continue with Google');
     });
 
-    it('should submit the connection without an import period', async () => {
+    it.each([
+        { mode: 'Connect and import', expectedPeriod: TIME_PERIOD.LAST_3_MONTHS },
+        { mode: 'Connect only', expectedPeriod: undefined },
+    ])('should forward the import period for $mode', async ({ mode, expectedPeriod }) => {
         const onToken = vi.fn().mockResolvedValue(undefined);
 
         easySwitchRender(
@@ -76,14 +79,16 @@ describe('FreeTrialFlow', () => {
             />
         );
 
-        fireEvent.click(screen.getByLabelText(/Connect only/));
+        fireEvent.click(screen.getByLabelText('Import interval'));
+        fireEvent.click(screen.getByText('Last 3 months only'));
+        fireEvent.click(screen.getByLabelText(new RegExp(mode)));
         fireEvent.click(screen.getByText('Continue with Google'));
 
         await waitFor(() => {
             expect(onToken).toHaveBeenCalledWith({
                 hasError: false,
-                importEmails: false,
-                importPeriod: undefined,
+                importEmails: mode === 'Connect and import',
+                importPeriod: expectedPeriod,
                 token: undefined,
             });
         });

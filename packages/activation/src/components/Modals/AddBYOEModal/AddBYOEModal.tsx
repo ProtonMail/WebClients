@@ -4,15 +4,13 @@ import { c } from 'ttag';
 
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import Option from '@proton/components/components/option/Option';
-import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import byoeConnectGmail from '@proton/styles/assets/img/illustrations/byoe-connect-gmail.svg';
 import byoeForwarding from '@proton/styles/assets/img/illustrations/byoe-forwarding.svg';
 import byoeProfiling from '@proton/styles/assets/img/illustrations/byoe-profiling.svg';
 import stopHandSign from '@proton/styles/assets/img/illustrations/stop-hand-sign.svg';
 
-import { getTimeUnitLabels } from '../../../constants';
+import { BYOEImportPeriodSelect } from '../../../byoe/BYOEImportPeriodSelect';
 import { TIME_PERIOD } from '../../../interface';
 import BYOEModalLayout from '../BYOEModalLayout/BYOEModalLayout';
 import SignInWithGoogle from '../GmailSyncModal/SignInWithGoogle';
@@ -34,7 +32,6 @@ const AddBYOEModal = ({ onSubmit, submitDisabled, isLoading, expectedEmailAddres
     // active forwarding to a BYOE address using that same Gmail address.
     const [importEmails, setImportEmails] = useState(!expectedEmailAddress);
     const [importPeriod, setImportPeriod] = useState(TIME_PERIOD.BIG_BANG);
-    const timeUnitLabels = getTimeUnitLabels();
 
     return (
         <BYOEModalLayout
@@ -69,20 +66,13 @@ const AddBYOEModal = ({ onSubmit, submitDisabled, isLoading, expectedEmailAddres
                         >
                             <span>{c('Label').t`Import your emails`}</span>
                         </Checkbox>
-                        <SelectTwo<TIME_PERIOD>
+                        <BYOEImportPeriodSelect
                             value={importPeriod}
-                            onChange={({ value }) => setImportPeriod(value)}
+                            onChange={setImportPeriod}
                             disabled={!importEmails}
                             className="mt-2"
-                            aria-label={c('Label').t`Import interval`}
                             data-testid="AddBYOEModal:importPeriod"
-                        >
-                            {Object.values(TIME_PERIOD).map((period) => (
-                                <Option key={period} value={period} title={timeUnitLabels[period]}>
-                                    {timeUnitLabels[period]}
-                                </Option>
-                            ))}
-                        </SelectTwo>
+                        />
                         <div className="color-weak text-sm text-wrap-balance mt-4">
                             {c('BYOE')
                                 .t`Your newest emails will be imported first. Emails you've already imported won't be copied again.`}
