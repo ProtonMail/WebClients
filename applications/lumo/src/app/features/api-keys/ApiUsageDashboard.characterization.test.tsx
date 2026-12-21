@@ -8,14 +8,14 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { fillColorVariable } from '@proton/charts/palette';
+import { useApiUsageMembers } from '@proton/lumo-usage/useApiUsageMembers';
 import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
+import { useMembersLumoApi } from '@proton/lumo-usage/useMembersLumoApi';
 import { MOCK_LUMO_CREDIT_RESPONSE } from '@proton/payments/testing/lumo-credit';
 import { MEMBER_ROLE } from '@proton/shared/lib/constants';
 import { MEMBER_STATE } from '@proton/shared/lib/interfaces/Member';
 
 import { ApiUsageDashboard } from './ApiUsageDashboard';
-import { useApiUsageMembers } from './useApiUsageMembers';
-import { useMembersLumoApi } from './useMembersLumoApi';
 
 vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
@@ -44,8 +44,8 @@ vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
 }));
 
 vi.mock('@proton/lumo-usage/useApiUsageSummary');
-vi.mock('./useApiUsageMembers');
-vi.mock('./useMembersLumoApi');
+vi.mock('@proton/lumo-usage/useApiUsageMembers');
+vi.mock('@proton/lumo-usage/useMembersLumoApi');
 vi.mock('@proton/account/members/hooks');
 vi.mock('@proton/account/organization/hooks');
 

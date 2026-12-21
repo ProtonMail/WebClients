@@ -1,4 +1,10 @@
-import { TRANSLATE_API_CLIENT_TYPE, isLumoApiUsage, isTranslateUsage } from './productUsage';
+import {
+    TRANSLATE_API_CLIENT_TYPE,
+    estimateCharacters,
+    isLumoApiUsage,
+    isTranslateUsage,
+    toEstimatedCharacterDay,
+} from './productUsage';
 
 describe('isTranslateUsage', () => {
     it('counts calls recorded with the Translate API client type, whatever the model', () => {
@@ -25,5 +31,20 @@ describe('isLumoApiUsage', () => {
         expect(isLumoApiUsage({ ClientType: TRANSLATE_API_CLIENT_TYPE, Model: 'lumo-lite' })).toBe(false);
         expect(isLumoApiUsage({ ClientType: 'api', Model: 'translate' })).toBe(false);
         expect(isLumoApiUsage({ ClientType: 'frontend', Model: 'lumo-lite' })).toBe(false);
+    });
+});
+
+describe('estimateCharacters', () => {
+    it('counts 3 characters a token', () => {
+        expect(estimateCharacters(0)).toBe(0);
+        expect(estimateCharacters(1_000)).toBe(3_000);
+    });
+});
+
+describe('toEstimatedCharacterDay', () => {
+    it('turns the token counts of a chart day into characters, and keeps its date and cost', () => {
+        expect(
+            toEstimatedCharacterDay({ date: '2026-12-01', apiUncachedInputTokens: 100, apiOutputTokens: 40, cost: 2 })
+        ).toEqual({ date: '2026-12-01', apiUncachedInputTokens: 300, apiOutputTokens: 120, cost: 2 });
     });
 });

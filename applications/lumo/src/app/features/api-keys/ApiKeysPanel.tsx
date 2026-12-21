@@ -1,46 +1,30 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useApi } from '@proton/app-context/useApi';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import { HTTP_STATUS_CODE, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { getCreationDisabledNotice, getNoSeatNotice } from '@proton/lumo-usage/apiKeysHelpers';
+import type { PersonalAccessToken } from '@proton/lumo-usage/personalAccessToken';
+import { usePersonalAccessTokens } from '@proton/lumo-usage/usePersonalAccessTokens';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { getLoadingUsageState, useAllPersonalAccessTokensUsage } from '../../hooks/usePersonalAccessTokenUsage';
-import {
-    type ListPersonalAccessTokensResponse,
-    type PersonalAccessToken,
-    deletePersonalAccessTokenRequest,
-    listPersonalAccessTokensRequest,
-} from '../../remote/personalAccessToken';
 import { ApiKeyCard } from './ApiKeyCard';
 import { CreateKeyForm } from './CreateKeyForm';
 import { TokenRevealModal } from './TokenRevealModal';
-import { getCreationDisabledNotice, getNoSeatNotice, sortNewestFirst } from './apiKeysHelpers';
 
 import './ApiKeysPanel.scss';
 
 const ApiKeysPanel = () => {
-    const api = useApi();
-    const { createNotification } = useNotifications();
     const { hasLumoPlus, isOrgAdmin } = useLumoPlan();
     const [organization, organizationLoading] = useOrganization();
     const isCreationDisabled = !!organization?.Settings?.PersonalAccessTokenCreationDisabled;
+    const { tokens, isLoading, deletingIds, deleteToken, reload } = usePersonalAccessTokens();
 
-    const apiRef = useRef(api);
-    apiRef.current = api;
-    const createNotificationRef = useRef(createNotification);
-    createNotificationRef.current = createNotification;
-
-    const [tokens, setTokens] = useState<PersonalAccessToken[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set());
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [revealedToken, setRevealedToken] = useState<string | null>(null);
     const [tokenToDelete, setTokenToDelete] = useState<PersonalAccessToken | null>(null);
@@ -48,82 +32,10 @@ const ApiKeysPanel = () => {
     const tokenIds = useMemo(() => tokens.map((t) => t.PersonalAccessTokenID), [tokens]);
     const { byId } = useAllPersonalAccessTokensUsage(tokenIds);
 
-    const loadTokens = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            const response = await apiRef.current<ListPersonalAccessTokensResponse>(listPersonalAccessTokensRequest());
-            setTokens(response.PersonalAccessTokens.PersonalAccessTokens ?? []);
-        } catch {
-            createNotificationRef.current({
-                type: 'error',
-                text: c('collider_2025: Error').t`Failed to load API keys`,
-            });
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        let ignore = false;
-
-        void (async () => {
-            setIsLoading(true);
-            try {
-                const response = await apiRef.current<ListPersonalAccessTokensResponse>(
-                    listPersonalAccessTokensRequest()
-                );
-                if (!ignore) {
-                    setTokens(response.PersonalAccessTokens.PersonalAccessTokens ?? []);
-                }
-            } catch {
-                if (!ignore) {
-                    createNotificationRef.current({
-                        type: 'error',
-                        text: c('collider_2025: Error').t`Failed to load API keys`,
-                    });
-                }
-            } finally {
-                if (!ignore) {
-                    setIsLoading(false);
-                }
-            }
-        })();
-
-        return () => {
-            ignore = true;
-        };
-    }, []);
-
-    const handleDelete = async (id: string) => {
-        setDeletingIds((prev) => new Set(prev).add(id));
-        try {
-            await api({ ...deletePersonalAccessTokenRequest(id), silence: [HTTP_STATUS_CODE.NOT_FOUND] }).catch(
-                (error) => {
-                    if (getApiError(error).status !== HTTP_STATUS_CODE.NOT_FOUND) {
-                        throw error;
-                    }
-                }
-            );
-            setTokens((prev) => prev.filter((t) => t.PersonalAccessTokenID !== id));
-            createNotification({ text: c('collider_2025: Notification').t`API key deleted` });
-        } catch {
-            createNotification({
-                type: 'error',
-                text: c('collider_2025: Error').t`Failed to delete API key`,
-            });
-        } finally {
-            setDeletingIds((prev) => {
-                const next = new Set(prev);
-                next.delete(id);
-                return next;
-            });
-        }
-    };
-
     const handleCreated = (token: string) => {
         setShowCreateForm(false);
         setRevealedToken(token);
-        void loadTokens();
+        void reload();
     };
 
     const showNewKeyButton = hasLumoPlus && !showCreateForm && !organizationLoading && !isCreationDisabled;
@@ -142,7 +54,7 @@ const ApiKeysPanel = () => {
                             color="danger"
                             key="delete"
                             onClick={() => {
-                                void handleDelete(tokenToDelete.PersonalAccessTokenID);
+                                void deleteToken(tokenToDelete.PersonalAccessTokenID);
                                 setTokenToDelete(null);
                             }}
                         >
@@ -225,7 +137,7 @@ const ApiKeysPanel = () => {
                 </div>
             ) : (
                 <div className="flex flex-column gap-2">
-                    {sortNewestFirst(tokens).map((token) => (
+                    {tokens.map((token) => (
                         <ApiKeyCard
                             key={token.PersonalAccessTokenID}
                             token={token}

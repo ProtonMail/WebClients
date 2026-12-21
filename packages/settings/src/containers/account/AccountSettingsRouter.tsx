@@ -51,7 +51,7 @@ import FamilyPlanSection from './FamilyPlanSection';
 import { SettingsLinkRedirect, type SettingsLinkRedirectRule } from './SettingsLinkRedirect';
 import UpgradePage from './UpgradePage';
 import UsernameSection from './UsernameSection';
-import ApiUsageSection from './apiUsage/ApiUsageSection';
+import ApiUsageSettings from './apiUsage/ApiUsageSettings';
 import AccountDashboard from './dashboard/dashboard';
 import DigitalLegacyBanner from './dataPrivacy/DigitalLegacyBanner';
 import EmailSubscriptionSettings from './notifications/EmailSubscriptionSettings';
@@ -171,9 +171,7 @@ const AccountSettingsRouter = ({
             )}
             {getIsSectionAvailable(apiUsage) && (app === APPS.PROTONLUMO || app === APPS.PROTONTRANSLATE) && (
                 <Route path={getSectionPath(path, apiUsage)}>
-                    <PrivateMainSettingsArea config={apiUsage}>
-                        <ApiUsageSection app={app} />
-                    </PrivateMainSettingsArea>
+                    <ApiUsageSettings app={app} config={apiUsage} />
                 </Route>
             )}
             {getIsSectionAvailable(subscription) && (

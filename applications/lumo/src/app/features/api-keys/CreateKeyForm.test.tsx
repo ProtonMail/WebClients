@@ -11,7 +11,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () =>
 vi.mock('@proton/account/userKeys/hooks', () => ({
     useGetUserKeys: () => () => Promise.resolve([{ publicKey: {} }]),
 }));
-vi.mock('./apiKeysHelpers', async (importOriginal) => ({
+vi.mock('@proton/lumo-usage/apiKeysHelpers', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     buildPersonalAccessTokenKey: () => Promise.resolve('encrypted-key'),
 }));

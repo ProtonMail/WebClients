@@ -3,20 +3,15 @@ import type { ChangeEvent } from 'react';
 
 import { c } from 'ttag';
 
-import { useGetUserKeys } from '@proton/account/userKeys/hooks';
-import { useApi } from '@proton/app-context/useApi';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import Select from '@proton/components/components/select/Select';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
-
+import { EXPIRATION_OPTIONS } from '@proton/lumo-usage/apiKeysHelpers';
 import {
-    type CreatePersonalAccessTokenResponse,
-    createPersonalAccessTokenRequest,
-} from '../../remote/personalAccessToken';
-import { EXPIRATION_OPTIONS, buildPersonalAccessTokenKey, getExpirationTimestamp } from './apiKeysHelpers';
+    MAX_API_KEY_NAME_LENGTH,
+    getApiKeyNameError,
+    useCreatePersonalAccessToken,
+} from '@proton/lumo-usage/usePersonalAccessTokens';
 
 export const CreateKeyForm = ({
     onCancel,
@@ -25,9 +20,7 @@ export const CreateKeyForm = ({
     onCancel: () => void;
     onCreated: (token: string) => void;
 }) => {
-    const api = useApi();
-    const getUserKeys = useGetUserKeys();
-    const { createNotification } = useNotifications();
+    const createToken = useCreatePersonalAccessToken();
 
     const [name, setName] = useState('');
     const [expirationDays, setExpirationDays] = useState('90');
@@ -35,49 +28,22 @@ export const CreateKeyForm = ({
     const [nameError, setNameError] = useState('');
 
     const handleCreate = async () => {
-        if (!name.trim()) {
-            setNameError(c('collider_2025: Error').t`Name is required`);
+        if (isSubmitting) {
             return;
         }
-        if (name.length > 191) {
-            setNameError(c('collider_2025: Error').t`Name must be 191 characters or fewer`);
+        const error = getApiKeyNameError(name);
+        if (error) {
+            setNameError(error);
             return;
         }
 
         setIsSubmitting(true);
         setNameError('');
-
         try {
-            const userKeys = await getUserKeys();
-            const primaryKey = getPrimaryKey(userKeys);
-
-            if (!primaryKey?.publicKey) {
-                createNotification({
-                    type: 'error',
-                    text: c('collider_2025: Error').t`Could not retrieve your encryption key`,
-                });
-                return;
+            const token = await createToken(name, Number(expirationDays));
+            if (token) {
+                onCreated(token);
             }
-
-            const personalAccessTokenKey = await buildPersonalAccessTokenKey(primaryKey.publicKey);
-            const response = await api<CreatePersonalAccessTokenResponse>({
-                ...createPersonalAccessTokenRequest({
-                    Name: name.trim(),
-                    Products: ['lumo'],
-                    PersonalAccessTokenKey: personalAccessTokenKey,
-                    ExpireTime: getExpirationTimestamp(Number(expirationDays)),
-                }),
-                silence: true,
-            });
-
-            if (response.PersonalAccessToken.Token) {
-                onCreated(response.PersonalAccessToken.Token);
-            }
-        } catch (error) {
-            createNotification({
-                type: 'error',
-                text: getApiErrorMessage(error) || c('collider_2025: Error').t`Failed to create API key`,
-            });
         } finally {
             setIsSubmitting(false);
         }
@@ -106,7 +72,7 @@ export const CreateKeyForm = ({
                     }}
                     error={nameError}
                     assistContainerClassName={nameError ? undefined : 'hidden'}
-                    maxLength={191}
+                    maxLength={MAX_API_KEY_NAME_LENGTH}
                     autoFocus
                 />
                 <div className="api-keys-form-expiry">

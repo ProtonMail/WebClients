@@ -9,6 +9,7 @@ import useModalState from '@proton/components/components/modalTwo/useModalState'
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { ApiTokenUsageChart } from '@proton/lumo-usage/ApiTokenUsageChart';
+import { getBalanceEstimate, getSpendingLimitSummary } from '@proton/lumo-usage/apiKeysHelpers';
 import { type ApiTokenPricingModelId, formatCredits } from '@proton/lumo-usage/apiTokenPricing';
 import {
     type UsagePeriod,
@@ -26,22 +27,29 @@ import {
     shouldShowChatUsage,
     sumUsage,
 } from '@proton/lumo-usage/apiUsage';
+import {
+    getAutoTopUpReasonMessage,
+    getAutoTopUpStatusMessage,
+    getAutoTopUpSummary,
+    getAutoTopUpTitle,
+    getBalanceStatus,
+    getBalanceStatusMessage,
+} from '@proton/lumo-usage/balanceSettings';
 import { USAGE_TOKEN_SERIES } from '@proton/lumo-usage/tokenSeries';
 import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
 import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
+import { useLumoCredits } from '@proton/lumo-usage/useLumoCredits';
 import { LumoCreditsModal } from '@proton/payments-ui/ui/containers/LumoCreditsModal';
 import type { LumoCreditAutoTopUpStatus } from '@proton/payments/core/api/lumoCredit';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { useDebugApiCreditBalance, useDebugApiEmptyUsage } from '../../services/apiUsageDebugStore';
-import { ApiBalanceSettingsModal, getAutoTopUpSummary } from './ApiBalanceSettingsModal';
+import { ApiBalanceSettingsModal } from './ApiBalanceSettingsModal';
 import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
 import { ApiTokenUsageLegend, LUMO_CHART_TOOLTIP_CLASS_NAME } from './ApiTokenUsageLegend';
 import { ApiUsageMembers } from './ApiUsageMembers';
 import { ApiInputTokensMetricCard, ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
-import { useLumoCredits } from './useLumoCredits';
 
 const downloadUsageCsv = (csv: string, lastDate: string | undefined) => {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -215,24 +223,6 @@ const ApiUsageHeader = ({ showBalance }: { showBalance: boolean }) => (
     </header>
 );
 
-const getBalanceStatus = (balance: number) => {
-    if (balance <= 0) {
-        return 'empty';
-    }
-    return balance < 5 ? 'low' : 'available';
-};
-
-const getBalanceStatusMessage = (status: 'empty' | 'low', canTopUp: boolean) => {
-    if (status === 'empty') {
-        return canTopUp
-            ? c('collider_2025: Status').t`API requests are paused. Top up your balance to resume requests.`
-            : c('collider_2025: Status').t`API requests are paused.`;
-    }
-    return canTopUp
-        ? c('collider_2025: Status').t`Your API balance is running low. Top up your balance to avoid interruptions.`
-        : c('collider_2025: Status').t`Your API balance is running low.`;
-};
-
 const ApiBalanceStatusMessage = ({ balance, canTopUp }: { balance: number; canTopUp: boolean }) => {
     const status = getBalanceStatus(balance);
     if (status === 'available') {
@@ -249,40 +239,6 @@ const ApiBalanceStatusMessage = ({ balance, canTopUp }: { balance: number; canTo
             {message}
         </output>
     );
-};
-
-const getAutoTopUpReasonMessage = (reason: string | undefined) => {
-    if (reason === 'PaymentFailed') {
-        return c('collider_2025: Status').t`The last payment did not go through.`;
-    }
-    if (reason === 'NoAutopay') {
-        return c('collider_2025: Status').t`Automatic payments are off for your payment method.`;
-    }
-    return undefined;
-};
-
-const getAutoTopUpTitle = (enabled: boolean, status: LumoCreditAutoTopUpStatus | undefined) => {
-    if (status === 'Failed') {
-        return c('collider_2025: Title').t`Automatic top-up failed`;
-    }
-    if (status === 'Paused') {
-        return c('collider_2025: Title').t`Automatic top-up paused`;
-    }
-    return enabled
-        ? c('collider_2025: Title').t`Automatic top-up enabled`
-        : c('collider_2025: Title').t`Automatic top-up off`;
-};
-
-const getAutoTopUpStatusMessage = (status: LumoCreditAutoTopUpStatus, canManageBalance: boolean) => {
-    if (status === 'Failed') {
-        return canManageBalance
-            ? c('collider_2025: Status')
-                  .t`Automatic top-up failed. Update your payment method to resume automatic top-ups.`
-            : c('collider_2025: Status').t`Automatic top-up failed.`;
-    }
-    return canManageBalance
-        ? c('collider_2025: Status').t`Automatic top-up paused. Update your payment method to resume automatic top-ups.`
-        : c('collider_2025: Status').t`Automatic top-up paused.`;
 };
 
 const ApiAutoTopUpStatusMessage = ({

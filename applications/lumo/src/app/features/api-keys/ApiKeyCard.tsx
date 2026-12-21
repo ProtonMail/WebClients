@@ -5,12 +5,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { type TokenStatus, getExpiryLabel, getTokenStatus } from '@proton/lumo-usage/apiKeysHelpers';
+import type { PersonalAccessToken } from '@proton/lumo-usage/personalAccessToken';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
-import type { PersonalAccessToken } from '../../remote/personalAccessToken';
 import { ApiKeyUsageExpanded, UsageSparklineCompact } from './ApiKeyUsageCharts';
-import { type TokenStatus, getExpiryLabel, getTokenStatus } from './apiKeysHelpers';
 
 const StatusBadge = ({ status }: { status: TokenStatus }) => {
     const labels: Record<TokenStatus, string> = {

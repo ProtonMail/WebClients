@@ -3,9 +3,9 @@ import type { Mock } from 'vitest';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { type PersonalAccessToken, deletePersonalAccessTokenRequest } from '@proton/lumo-usage/personalAccessToken';
 
 import { useLumoPlan } from '../../hooks/useLumoPlan';
-import { type PersonalAccessToken, deletePersonalAccessTokenRequest } from '../../remote/personalAccessToken';
 import ApiKeysPanel from './ApiKeysPanel';
 
 const createNotification = vi.fn();

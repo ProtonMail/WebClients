@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useMembers } from '@proton/account/members/hooks';
-import { useOrganization } from '@proton/account/organization/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Input } from '@proton/atoms/Input/Input';
@@ -13,19 +12,17 @@ import useLoading from '@proton/hooks/useLoading';
 import {
     type ApiMemberUsage,
     filterMembersBySearch,
-    getApiAccessHint,
     getApiMemberUsage,
-    getMemberApiAccess,
     isApiAccessOnForEveryone,
     getCostLabel,
 } from '@proton/lumo-usage/apiUsage';
 import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
+import { useApiMemberAccess } from '@proton/lumo-usage/useApiMemberAccess';
+import { useApiUsageMembers } from '@proton/lumo-usage/useApiUsageMembers';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { ApiUsageModelStatsGrid } from './ApiUsageModelStats';
-import { useApiUsageMembers } from './useApiUsageMembers';
-import { useMembersLumoApi } from './useMembersLumoApi';
 
 interface MemberApiAccess {
     enabledByMemberId: Record<string, boolean>;
@@ -201,19 +198,14 @@ export const ApiUsageMembers = ({
     isUsageSummaryError: boolean;
 }) => {
     const [organizationMembers = [], isLoadingMembers] = useMembers();
-    const [organization, isLoadingOrganization] = useOrganization();
     const usage = useApiUsageMembers(from, to);
-    const membersLumoApi = useMembersLumoApi();
+    const memberAccess = useApiMemberAccess();
     const [search, setSearch] = useState('');
     const members = getApiMemberUsage(usage.rows, organizationMembers, billedClientTypes);
-    const isOrganizationApiEnabled = !!organization?.Settings.LumoApiEnabled;
     const apiAccess = {
-        enabledByMemberId: getMemberApiAccess(membersLumoApi.enabledByMemberId, isOrganizationApiEnabled),
-        hint: getApiAccessHint({
-            isOrganizationApiEnabled,
-            error: membersLumoApi.error,
-        }),
-        onChange: membersLumoApi.setApiAccess,
+        enabledByMemberId: memberAccess.enabledByMemberId,
+        hint: memberAccess.hint,
+        onChange: memberAccess.setApiAccess,
     };
 
     return (
@@ -231,7 +223,7 @@ export const ApiUsageMembers = ({
                         members={members}
                         enabledByMemberId={apiAccess.enabledByMemberId}
                         hint={apiAccess.hint}
-                        onChange={membersLumoApi.setApiAccessForEveryone}
+                        onChange={memberAccess.setApiAccessForEveryone}
                     />
                     <ButtonLike as={SettingsLink} path="/users-addresses" color="weak" size="small">
                         {c('collider_2025: Action').t`Add user`}
@@ -250,7 +242,9 @@ export const ApiUsageMembers = ({
             <MemberUsageList
                 members={members}
                 search={search}
-                isLoading={isUsageSummaryLoading || usage.isLoading || isLoadingMembers || isLoadingOrganization}
+                isLoading={
+                    isUsageSummaryLoading || usage.isLoading || isLoadingMembers || memberAccess.isLoadingOrganization
+                }
                 error={usage.error || isUsageSummaryError}
                 apiAccess={apiAccess}
             />

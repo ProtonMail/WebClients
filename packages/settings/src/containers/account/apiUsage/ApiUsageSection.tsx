@@ -2,12 +2,9 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useOrganization } from '@proton/account/organization/hooks';
-import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
-import { getIsLumoOrganizationAdmin } from '@proton/lumo-plans/lumoPlanState';
 import { ApiTokenUsageChart } from '@proton/lumo-usage/ApiTokenUsageChart';
 import {
     type UsagePeriod,
@@ -16,11 +13,20 @@ import {
     getSourceUsageDays,
     sumUsage,
 } from '@proton/lumo-usage/apiUsage';
-import { isLumoApiUsage, isTranslateUsage } from '@proton/lumo-usage/productUsage';
+import {
+    ESTIMATED_CHARACTERS_PER_TOKEN,
+    estimateCharacters,
+    isLumoApiUsage,
+    isTranslateUsage,
+    toEstimatedCharacterDay,
+} from '@proton/lumo-usage/productUsage';
 import { USAGE_TOKEN_SERIES } from '@proton/lumo-usage/tokenSeries';
 import { formatTokenCount } from '@proton/lumo-usage/usageFormat';
-import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
+import type { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
 import { APPS, LUMO_APP_NAME, LUMO_SHORT_APP_NAME, TRANSLATE_APP_NAME } from '@proton/shared/lib/constants';
+
+import TranslatePricingCard from './TranslatePricingCard';
+import { type ApiUsageApp, getShowsCharacters } from './apiUsageApp';
 
 const PERIODS: UsagePeriod[] = ['last-7-days', 'last-30-days', 'last-90-days'];
 
@@ -42,8 +48,6 @@ const Metric = ({ label, value }: { label: string; value: string }) => (
     </div>
 );
 
-type ApiUsageApp = typeof APPS.PROTONLUMO | typeof APPS.PROTONTRANSLATE;
-
 const getIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
     if (app === APPS.PROTONTRANSLATE) {
         return isOrganizationAdmin
@@ -61,12 +65,17 @@ const getIntro = (app: ApiUsageApp, isOrganizationAdmin: boolean) => {
  * Usage of one product's API: Lumo's or Translate's, which are recorded and billed together and picked apart here.
  * An organization's admins see the whole organization's usage, everyone else their own.
  */
-const ApiUsageSection = ({ app }: { app: ApiUsageApp }) => {
-    const [user] = useUser();
-    const [organization] = useOrganization();
-    // The same check as Lumo's own usage page, so both ask for the same scope
-    const isOrganizationAdmin = getIsLumoOrganizationAdmin(user, organization);
-    const { dates, rows, isLoading, error } = useApiUsageSummary(isOrganizationAdmin ? 'organization' : 'self');
+const ApiUsageSection = ({
+    app,
+    summary,
+    isOrganizationAdmin,
+}: {
+    app: ApiUsageApp;
+    summary: ReturnType<typeof useApiUsageSummary>;
+    isOrganizationAdmin: boolean;
+}) => {
+    const { dates, rows, isLoading, error } = summary;
+    const showsCharacters = getShowsCharacters(app);
     const [period, setPeriod] = useState<UsagePeriod>('last-30-days');
 
     const periodDates = getPeriodDates(dates, period);
@@ -91,15 +100,40 @@ const ApiUsageSection = ({ app }: { app: ApiUsageApp }) => {
         if (!periodRows.length) {
             return <p className="m-0 color-weak">{c('Info').t`No API calls in this period.`}</p>;
         }
+        const days = getSourceUsageDays(periodRows, periodDates);
         return (
             <>
                 <div className="flex flex-wrap gap-4 mb-6">
                     <Metric label={c('Label').t`Credits used`} value={getCostLabel(totals.cost)} />
-                    <Metric label={c('Label').t`Input tokens`} value={formatTokenCount(totals.inputTokens)} />
-                    <Metric label={c('Label').t`Output tokens`} value={formatTokenCount(totals.outputTokens)} />
+                    {showsCharacters ? (
+                        <>
+                            <Metric
+                                label={c('Label').t`Characters in`}
+                                value={formatTokenCount(estimateCharacters(totals.inputTokens))}
+                            />
+                            <Metric
+                                label={c('Label').t`Characters out`}
+                                value={formatTokenCount(estimateCharacters(totals.outputTokens))}
+                            />
+                        </>
+                    ) : (
+                        <>
+                            <Metric label={c('Label').t`Input tokens`} value={formatTokenCount(totals.inputTokens)} />
+                            <Metric label={c('Label').t`Output tokens`} value={formatTokenCount(totals.outputTokens)} />
+                        </>
+                    )}
                 </div>
+                {showsCharacters && (
+                    <p className="m-0 mb-4 text-sm color-weak">
+                        {
+                            // translator: ${ESTIMATED_CHARACTERS_PER_TOKEN} is a small number, 3
+                            c('Info')
+                                .t`Characters are estimated from the tokens billed, at ${ESTIMATED_CHARACTERS_PER_TOKEN} characters a token. The credits used are exact.`
+                        }
+                    </p>
+                )}
                 <ApiTokenUsageChart
-                    days={getSourceUsageDays(periodRows, periodDates)}
+                    days={showsCharacters ? days.map(toEstimatedCharacterDay) : days}
                     series={USAGE_TOKEN_SERIES.api}
                     formatBalance={getCostLabel}
                 />
@@ -110,6 +144,7 @@ const ApiUsageSection = ({ app }: { app: ApiUsageApp }) => {
     return (
         <SettingsSectionWide>
             <SettingsParagraph>{getIntro(app, isOrganizationAdmin)}</SettingsParagraph>
+            {app === APPS.PROTONTRANSLATE && <TranslatePricingCard />}
             <fieldset className="m-0 p-0 border-none flex flex-wrap gap-2 mb-6">
                 <legend className="sr-only">{c('Label').t`Period`}</legend>
                 {PERIODS.map((option) => (
