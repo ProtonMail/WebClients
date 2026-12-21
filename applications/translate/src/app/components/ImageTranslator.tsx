@@ -347,6 +347,7 @@ export const ImageTranslator = ({
                         feature="images"
                         title={c('Title').t`Translate the text in an image`}
                         icon={<IconLock size={12} />}
+                        onShowPlans={() => onUpsell('images')}
                     />
                 )}
             </TranslateWorkspace>

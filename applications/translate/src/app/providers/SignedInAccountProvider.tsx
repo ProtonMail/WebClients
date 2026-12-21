@@ -1,6 +1,6 @@
 /** Loaded only for a signed-in session, with what it needs: the shared checkout and Lumo's plans. */
 import type { ReactNode } from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -17,18 +17,8 @@ import { PlanPairModal } from '../components/PlanPairModal';
 import type { PlanPair } from '../lib/planPairs';
 import type { TranslateTier } from '../lib/tiers';
 import type { AccountContextValue } from './AccountProvider';
-import { AccountContext, SHOW_PLANS_AFTER_SIGN_IN_KEY, signIn, signUp } from './AccountProvider';
+import { AccountContext, signIn, signUp } from './AccountProvider';
 import { TierProvider, getDevelopmentTierOverride } from './TierProvider';
-
-const takeShowPlansAfterSignIn = () => {
-    try {
-        const value = sessionStorage.getItem(SHOW_PLANS_AFTER_SIGN_IN_KEY);
-        sessionStorage.removeItem(SHOW_PLANS_AFTER_SIGN_IN_KEY);
-        return value === '1';
-    } catch {
-        return false;
-    }
-};
 
 /**
  * Lumo API access, as Lumo's API page reads it, makes API, whose translations draw on the API credits. Any other paid
@@ -60,7 +50,7 @@ const TranslatePlansProvider = ({ children }: { children: ReactNode }) => {
 
 const SignedInAccount = ({ children }: { children: ReactNode }) => {
     const [user] = useUser();
-    const { showPlanCards, isLoading: isPlanOptionsLoading } = useLumoPlanOptions();
+    const { showPlanCards } = useLumoPlanOptions();
     const [plansModalProps, setPlansModalOpen, renderPlansModal] = useModalState();
     const [entitlements] = useEntitlementChecksForOrgAndUser();
     const tier = getTier(user, entitlements.hasLumoApi);
@@ -73,13 +63,6 @@ const SignedInAccount = ({ children }: { children: ReactNode }) => {
         },
         [setPlansModalOpen]
     );
-
-    // Back from signing in to upgrade: the paid plans, unless the account already has one.
-    useEffect(() => {
-        if (!isPlanOptionsLoading && takeShowPlansAfterSignIn() && showPlanCards && tier === 'registered') {
-            openPlans();
-        }
-    }, [isPlanOptionsLoading, showPlanCards, tier, openPlans]);
 
     const value = useMemo(
         (): AccountContextValue => ({

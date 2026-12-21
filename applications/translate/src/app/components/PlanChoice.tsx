@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { PlanTierTabs } from '@proton/lumo-plans/components/PlanTierTabs';
@@ -22,8 +21,6 @@ export interface PlanChoiceProps {
     onChoose: (name: PLANS, cycle: BillingCycle) => void;
     onChooseFree?: () => void;
     disabled?: boolean;
-    /** Below the plans, such as a way in for those who already have an account. */
-    footer?: ReactNode;
 }
 
 /**
@@ -38,7 +35,6 @@ export const PlanChoice = ({
     onChoose,
     onChooseFree,
     disabled,
-    footer,
 }: PlanChoiceProps) => {
     const [cycle, setCycle] = useState<BillingCycle>(CYCLE.YEARLY);
     const highlighted = offers.find(({ name }) => name === recommended)?.plan;
@@ -66,7 +62,6 @@ export const PlanChoice = ({
                     />
                 </PlanTierTabs>
             )}
-            {footer && <div className="mt-6 text-center lumo-body-medium">{footer}</div>}
         </div>
     );
 };

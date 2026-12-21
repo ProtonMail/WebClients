@@ -1,27 +1,38 @@
 import type { ReactNode } from 'react';
 
+import { c } from 'ttag';
+
+import { Button } from '@proton/atoms/Button/Button';
+import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
+
 import type { SignUpFeature } from '../hooks/useGuestPlanChoice';
-import { getSignUpMessage, useGuestPlanChoice } from '../hooks/useGuestPlanChoice';
-import { getPlanPairNote } from '../lib/planPairs';
+import { getSignUpMessage } from '../hooks/useGuestPlanChoice';
+import { useAccount } from '../providers/AccountProvider';
 import { DropPanel } from './DropPanel';
-import { PlanChoice } from './PlanChoice';
 
 interface Props {
     feature: SignUpFeature;
     title: string;
     icon: ReactNode;
+    /** Opens the plans, the free account among them, in a dialog. */
+    onShowPlans: () => void;
 }
 
 /**
- * In place of a mode a visitor can't use yet: the plans, recommended first, and the free account, right there rather
- * than behind a button that opens them in a dialog.
+ * In place of a mode a visitor can't use yet: what it needs, and a button for the plans. The plans open in a dialog,
+ * so the page keeps to its message.
  */
-export const SignUpPanel = ({ feature, title, icon }: Props) => {
-    const choice = useGuestPlanChoice({ canUseFreeAccount: true });
+export const SignUpPanel = ({ feature, title, icon, onShowPlans }: Props) => {
+    const { signIn } = useAccount();
     return (
-        <DropPanel icon={icon} title={title} description={getSignUpMessage(feature)} isWide>
-            <p className="m-0 lumo-body-small lumo-color-glyph-mid">{getPlanPairNote('paid')}</p>
-            <PlanChoice {...choice} />
+        <DropPanel icon={icon} title={title} description={getSignUpMessage(feature)}>
+            <Button color="norm" onClick={onShowPlans}>
+                {c('Action').t`Get a free account`}
+            </Button>
+            <p className="m-0 lumo-body-small lumo-color-glyph-mid">
+                {c('Info').t`Already have an account?`}{' '}
+                <InlineLinkButton onClick={() => signIn()}>{c('Action').t`Sign in`}</InlineLinkButton>
+            </p>
         </DropPanel>
     );
 };

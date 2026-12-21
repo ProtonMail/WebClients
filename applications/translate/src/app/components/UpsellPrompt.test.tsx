@@ -82,9 +82,15 @@ describe('UpsellPrompt for a visitor', () => {
         expect(cards[0]).toContain('Lumo Basic');
         expect(cards[0]).toContain('119.88 billed yearly');
         expect(cards[1]).toContain('Proton Unlimited');
-        expect(cards[1]).toContain('All paid Proton Translate features');
+        // What each plan may translate, without its limits.
+        for (const card of cards.slice(0, 2)) {
+            expect(card).toContain('Longer texts and more translations');
+            expect(card).toContain('Careful translations');
+            expect(card).not.toMatch(/\d+ (translations|images|documents) a month/);
+        }
+        expect(cards[2]).toContain('Translate text, images and documents');
+        expect(cards[2]).not.toMatch(/characters|a month/);
         expect(cards[2]).toContain('No payment needed');
-        expect(cards[2]).toContain('3 images a month');
     });
 
     it('signs up for a free account, or with the plan chosen and its billing cycle', async () => {
@@ -108,12 +114,16 @@ describe('UpsellPrompt for a visitor', () => {
         expect(account.signUp).toHaveBeenLastCalledWith(PLANS.LUMO_BASIC, CYCLE.MONTHLY);
     });
 
-    it('leaves out the free account where only a paid plan helps, and shows the plans once signed in', async () => {
+    it('leaves out the free account where only a paid plan helps', async () => {
         answerPlans();
-        const { cards, getButton } = await render('careful');
+        const { cards } = await render('careful');
         expect(cards).toHaveLength(2);
-        act(() => getButton('Sign in')?.click());
-        expect(account.signIn).toHaveBeenCalledWith({ thenShowPlans: true });
+    });
+
+    it('has no sign-in link', async () => {
+        answerPlans();
+        const { getButton } = await render('images');
+        expect(getButton('Sign in')).toBeUndefined();
     });
 
     it('still offers the plans, without prices, when they cannot be loaded', async () => {
