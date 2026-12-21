@@ -20,6 +20,16 @@ interface Props {
 
 type ListedPageProps = Props & { number: number };
 
+const getScroller = (element: HTMLElement) => {
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        const { overflowY } = getComputedStyle(parent);
+        if (overflowY === 'auto' || overflowY === 'scroll') {
+            return parent;
+        }
+    }
+    return null;
+};
+
 /**
  * The state changes with every paragraph translated: only the page it is on is drawn again. Once the PDF is finished,
  * a page is drawn again when it is made again with the reader's changes, and when what they can pick on it changes.
@@ -48,7 +58,7 @@ const ListedPage = memo(({ number, state, version, clientRef, bare, editing }: L
                 setIsNear(entry.isIntersecting);
                 setWidth(entry.boundingClientRect.width);
             },
-            { rootMargin: '50%' }
+            { root: getScroller(ref.current), rootMargin: '50%' }
         );
         observer.observe(ref.current);
         return () => observer.disconnect();
