@@ -4,6 +4,7 @@ import { vi } from 'vitest';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 
+import { TIME_PERIOD } from '../../interface';
 import { FreeTrialImportStep } from './FreeTrialImportStep';
 
 describe('FreeTrialImportStep', () => {
@@ -22,16 +23,20 @@ describe('FreeTrialImportStep', () => {
         render(<FreeTrialImportStep onSubmit={onSubmit} isLoading={false} />);
 
         fireEvent.click(screen.getByText('Continue with Google'));
-        expect(onSubmit).toHaveBeenCalledWith(true);
+        expect(onSubmit).toHaveBeenCalledWith(true, TIME_PERIOD.BIG_BANG);
     });
 
     it('should submit without the emails import when "Connect only" is selected', () => {
         const onSubmit = vi.fn();
         render(<FreeTrialImportStep onSubmit={onSubmit} isLoading={false} />);
 
+        fireEvent.click(screen.getByLabelText('Import interval'));
+        fireEvent.click(screen.getByText('Last 3 months only'));
         fireEvent.click(screen.getByLabelText(/Connect only/));
+
+        expect(screen.queryByLabelText('Import interval')).not.toBeInTheDocument();
         fireEvent.click(screen.getByText('Continue with Google'));
-        expect(onSubmit).toHaveBeenCalledWith(false);
+        expect(onSubmit).toHaveBeenCalledWith(false, undefined);
     });
 
     it('should unlock the trial copy in days', () => {

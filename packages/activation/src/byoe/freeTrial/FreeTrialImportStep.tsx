@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useContext, useState } from 'react';
 
 import { c, msgid } from 'ttag';
@@ -10,11 +11,13 @@ import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import googleLogo from '@proton/styles/assets/img/import/providers/google-white.svg';
 import clsx from '@proton/utils/clsx';
 
+import { TIME_PERIOD } from '../../interface';
+import { BYOEImportPeriodSelect } from '../BYOEImportPeriodSelect';
 import { FreeTrialPill } from './FreeTrialPill';
 import { BYOE_FREE_TRIAL_DAYS } from './constants';
 
 interface Props {
-    onSubmit: (importEmails: boolean) => void;
+    onSubmit: (importEmails: boolean, importPeriod?: TIME_PERIOD) => void;
     submitDisabled?: boolean;
     isLoading: boolean;
 }
@@ -26,33 +29,49 @@ interface OptionProps {
     title: string;
     description: string;
     badge?: string;
+    footer?: ReactNode;
     'data-testid': string;
 }
 
-const Option = ({ id, checked, onSelect, title, description, badge, 'data-testid': dataTestId }: OptionProps) => (
-    <Radio
-        id={id}
-        name="free-trial-byoe-mode"
-        checked={checked}
-        onChange={onSelect}
-        className={clsx(
-            'free-trial-byoe-option grid gap-x-3 border rounded-xl items-start cursor-pointer px-4 pb-4',
-            badge ? 'free-trial-byoe-option--with-badge' : 'pt-4',
-            checked && 'border-primary free-trial-byoe-option--selected'
-        )}
-        data-testid={dataTestId}
-    >
-        {badge && <span className="free-trial-byoe-option-badge bg-primary px-4 py-1 text-sm text-bold">{badge}</span>}
-        <span className="free-trial-byoe-option-copy flex flex-column gap-1 min-w-0">
-            <span className="text-lg text-semibold">{title}</span>
-            <span className="color-weak text-sm">{description}</span>
-        </span>
-    </Radio>
+const Option = ({
+    id,
+    checked,
+    onSelect,
+    title,
+    description,
+    badge,
+    footer,
+    'data-testid': dataTestId,
+}: OptionProps) => (
+    <div className={clsx('border rounded-xl', checked && 'border-primary free-trial-byoe-option--selected')}>
+        <Radio
+            id={id}
+            name="free-trial-byoe-mode"
+            checked={checked}
+            onChange={onSelect}
+            className={clsx(
+                'free-trial-byoe-option grid gap-x-3 items-start cursor-pointer px-4',
+                badge ? 'free-trial-byoe-option--with-badge' : 'pt-4',
+                footer ? 'pb-3' : 'pb-4'
+            )}
+            data-testid={dataTestId}
+        >
+            {badge && (
+                <span className="free-trial-byoe-option-badge bg-primary px-4 py-1 text-sm text-bold">{badge}</span>
+            )}
+            <span className="free-trial-byoe-option-copy flex flex-column gap-1 min-w-0">
+                <span className="text-lg text-semibold">{title}</span>
+                <span className="color-weak text-sm">{description}</span>
+            </span>
+        </Radio>
+        {footer}
+    </div>
 );
 
 /** Content of the import step: the user picks between importing their emails (trial) and connecting only. */
 export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Props) => {
     const [importEmails, setImportEmails] = useState(true);
+    const [importPeriod, setImportPeriod] = useState(TIME_PERIOD.BIG_BANG);
     const { id: titleId } = useContext(ModalContext);
     const mailPlusName = PLAN_NAMES[PLANS.MAIL];
 
@@ -75,6 +94,21 @@ export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Pro
                             `Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_DAYS} days of ${mailPlusName}, free.`,
                             BYOE_FREE_TRIAL_DAYS
                         )}
+                        footer={
+                            importEmails && (
+                                <div className="mx-4 border-top flex flex-wrap items-center justify-space-between gap-x-2 py-1">
+                                    <span className="text-sm color-weak">{c('Label').t`Import interval`}</span>
+                                    <BYOEImportPeriodSelect
+                                        value={importPeriod}
+                                        onChange={setImportPeriod}
+                                        disabled={isLoading}
+                                        compact
+                                        className="interactive-pseudo-inset rounded text-sm text-semibold px-2 py-2"
+                                        data-testid="FreeTrialBYOEModal:importPeriod"
+                                    />
+                                </div>
+                            )
+                        }
                         data-testid="FreeTrialBYOEModal:import"
                     />
                     <Option
@@ -95,7 +129,7 @@ export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Pro
                         className="flex items-center justify-center gap-2"
                         loading={isLoading}
                         disabled={isLoading || submitDisabled}
-                        onClick={() => onSubmit(importEmails)}
+                        onClick={() => onSubmit(importEmails, importEmails ? importPeriod : undefined)}
                         data-testid="FreeTrialBYOEModal:continue"
                     >
                         <img src={googleLogo} alt="" width={14} height={14} />

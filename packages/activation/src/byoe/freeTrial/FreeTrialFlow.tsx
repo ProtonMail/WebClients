@@ -9,7 +9,7 @@ import { APPS } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 
 import { useBYOEGoogleSignIn } from '../../components/Modals/GmailSyncModal/useBYOEGoogleSignIn';
-import type { EASY_SWITCH_SOURCES, ImportToken } from '../../interface';
+import type { EASY_SWITCH_SOURCES, ImportToken, TIME_PERIOD } from '../../interface';
 import type { ReportsMap } from '../../logic/reports/reports.interface';
 import { useEasySwitchSelector } from '../../logic/store';
 import { selectCreateSyncState } from '../../logic/sync/sync.selectors';
@@ -35,7 +35,7 @@ interface Props extends Pick<ModalProps, 'open' | 'onExit'> {
     onToken: (params: {
         hasError: boolean;
         importEmails: boolean;
-        importPeriod: undefined;
+        importPeriod: TIME_PERIOD | undefined;
         token?: ImportToken;
     }) => Promise<void>;
     /** Where the flow registers the handler the connect session calls once the address is connected. */
@@ -84,9 +84,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
 
     const { signInWithGoogle } = useBYOEGoogleSignIn({
         source,
-        // The free trial always imports everything: no import period
-        onToken: ({ hasError, importEmails, token }) =>
-            onToken({ hasError, importEmails, importPeriod: undefined, token }),
+        onToken,
     });
 
     /** The address is connected and the import runs in the background: the card step takes over in place. */
@@ -139,12 +137,7 @@ export const FreeTrialFlow = ({ source, onToken, onConnectedRef, onClose, ...mod
     const renderLeft = () => {
         switch (phase) {
             case 'import':
-                return (
-                    <FreeTrialImportStep
-                        onSubmit={(importEmails) => signInWithGoogle(importEmails)}
-                        isLoading={connecting}
-                    />
-                );
+                return <FreeTrialImportStep onSubmit={signInWithGoogle} isLoading={connecting} />;
             case 'card':
                 if (version === 'cardless') {
                     return (
