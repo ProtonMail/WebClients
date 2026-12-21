@@ -46,16 +46,16 @@ export const getKindLimitMessage = (tier: TranslateTier, kind: LimitedKind | und
         if (kind === 'documents') {
             const count = TIER_LIMITS.registered.monthlyDocuments ?? 0;
             return c('Info').ngettext(
-                msgid`Free accounts can translate ${count} document per month. Upgrade to unlock more private translations.`,
-                `Free accounts can translate ${count} documents per month. Upgrade to unlock more private translations.`,
+                msgid`Free accounts can translate ${count} document per month, upgrade to unlock more private translations.`,
+                `Free accounts can translate ${count} documents per month, upgrade to unlock more private translations.`,
                 count
             );
         }
         if (kind === 'images') {
             const count = TIER_LIMITS.registered.monthlyImages ?? 0;
             return c('Info').ngettext(
-                msgid`Free accounts can translate ${count} image per month. Upgrade to unlock more private translations.`,
-                `Free accounts can translate ${count} images per month. Upgrade to unlock more private translations.`,
+                msgid`Free accounts can translate ${count} image per month, upgrade to unlock more private translations.`,
+                `Free accounts can translate ${count} images per month, upgrade to unlock more private translations.`,
                 count
             );
         }
@@ -64,12 +64,12 @@ export const getKindLimitMessage = (tier: TranslateTier, kind: LimitedKind | und
         if (kind === 'documents') {
             // translator: ${LUMO_APP_NAME} is "Lumo"
             return c('Info')
-                .t`You have hit the monthly document translation limit. Upgrade to a plan with ${LUMO_APP_NAME} translation API to translate even more documents.`;
+                .t`You have hit the monthly document translation limit, upgrade to a plan with ${LUMO_APP_NAME} translation API to translate even more documents.`;
         }
         if (kind === 'images') {
             // translator: ${LUMO_APP_NAME} is "Lumo"
             return c('Info')
-                .t`You have hit the monthly image translation limit. Upgrade to a plan with ${LUMO_APP_NAME} translation API to translate even more images.`;
+                .t`You have hit the monthly image translation limit, upgrade to a plan with ${LUMO_APP_NAME} translation API to translate even more images.`;
         }
     }
     return undefined;

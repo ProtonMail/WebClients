@@ -645,6 +645,7 @@ export const DocumentTranslator = ({
                                 feature="documents"
                                 title={c('Title').t`Translate a document`}
                                 icon={<IconLock size={12} />}
+                                onShowPlans={() => onUpsell('documents')}
                             />
                         )}
                     </>

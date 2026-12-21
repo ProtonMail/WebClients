@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { c, msgid } from 'ttag';
+import { c } from 'ttag';
 
 import { PlanTierCard } from '@proton/lumo-plans/components/PlanTierCard';
 import type { BillingCycle, TierCardPrice } from '@proton/lumo-plans/lumoPricing';
@@ -13,8 +13,8 @@ import {
     BRAND_NAME,
     CALENDAR_SHORT_APP_NAME,
     DRIVE_SHORT_APP_NAME,
+    LUMO_APP_NAME,
     MAIL_SHORT_APP_NAME,
-    TRANSLATE_APP_NAME,
     VPN_SHORT_APP_NAME,
 } from '@proton/shared/lib/constants';
 import { getPremiumPasswordManagerText } from '@proton/shared/lib/helpers/checkout';
@@ -23,7 +23,8 @@ import { getPremium } from '@proton/shared/lib/helpers/premium';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import { TIER_LIMITS } from '../lib/tiers';
+import { PLAN_PAIRS } from '../lib/planPairs';
+import type { TranslateTier } from '../lib/tiers';
 
 import './PlanCards.scss';
 
@@ -50,54 +51,34 @@ interface Props {
     disabled?: boolean;
 }
 
-const getTranslateFeature = (): Feature => ({
-    id: 'translate-paid',
-    // translator: ${TRANSLATE_APP_NAME} is "Proton Translate"
-    text: c('Info').t`All paid ${TRANSLATE_APP_NAME} features`,
-});
+/** The tier a plan gives: a plan with the Lumo API, any other paid plan. */
+const getPlanTier = (name: PLANS): TranslateTier => (PLAN_PAIRS.api.includes(name) ? 'api' : 'paid');
 
-/** What a free account may translate, from the limits the interface applies. */
-const getFreeFeatures = (): Feature[] => {
-    const { maxTextLength, monthlyTranslations, monthlyImages, monthlyDocuments } = TIER_LIMITS.registered;
-    const characters = maxTextLength.toLocaleString();
-    const features: Feature[] = [
-        // translator: ${characters} is a number, such as 5,000
-        { id: 'length', text: c('Info').t`Up to ${characters} characters per translation` },
+/**
+ * What a tier may translate, said generally rather than with its limits, in the same order on every card so they
+ * compare. A plan with the Lumo API has no monthly allowance: its credits pay.
+ */
+const getTranslateFeatures = (tier: TranslateTier): Feature[] => {
+    const voice = { id: 'voice', text: c('Info').t`Voice input` };
+    if (tier === 'registered') {
+        return [{ id: 'translate', text: c('Info').t`Translate text, images and documents` }, voice];
+    }
+    const careful = { id: 'careful', text: c('Info').t`Careful translations` };
+    if (tier === 'api') {
+        return [
+            { id: 'length', text: c('Info').t`The longest texts` },
+            // translator: ${LUMO_APP_NAME} is "Lumo"
+            { id: 'usage', text: c('Info').t`Translations paid with ${LUMO_APP_NAME} API credits` },
+            voice,
+            careful,
+        ];
+    }
+    return [
+        { id: 'length', text: c('Info').t`Longer texts and more translations` },
+        { id: 'usage', text: c('Info').t`More images and documents` },
+        voice,
+        careful,
     ];
-    if (monthlyTranslations) {
-        features.push({
-            id: 'translations',
-            text: c('Info').ngettext(
-                msgid`${monthlyTranslations} translation a month`,
-                `${monthlyTranslations} translations a month`,
-                monthlyTranslations
-            ),
-        });
-    }
-    if (monthlyImages) {
-        features.push({
-            id: 'images',
-            text: c('Info').ngettext(
-                msgid`${monthlyImages} image a month`,
-                `${monthlyImages} images a month`,
-                monthlyImages
-            ),
-        });
-    }
-    if (monthlyDocuments) {
-        features.push({
-            id: 'documents',
-            text: c('Info').ngettext(
-                msgid`${monthlyDocuments} document a month`,
-                `${monthlyDocuments} documents a month`,
-                monthlyDocuments
-            ),
-        });
-    }
-    if (TIER_LIMITS.registered.canUseVoice) {
-        features.push({ id: 'voice', text: c('Info').t`Voice input` });
-    }
-    return features;
 };
 
 const getStorageFeature = (bytes: number): Feature => {
@@ -111,7 +92,7 @@ const getBundleDetails = (plan: Plan | undefined) => ({
     // translator: ${BRAND_NAME} is "Proton"
     description: c('Info').t`All premium ${BRAND_NAME} apps`,
     features: [
-        getTranslateFeature(),
+        ...getTranslateFeatures('paid'),
         ...(plan?.MaxSpace ? [getStorageFeature(plan.MaxSpace)] : []),
         { id: 'mail', text: getPremium(MAIL_SHORT_APP_NAME, CALENDAR_SHORT_APP_NAME) },
         { id: 'drive', text: getPremium(DRIVE_SHORT_APP_NAME) },
@@ -134,8 +115,8 @@ const getPlanPrice = (plan: Plan | undefined, cycle: BillingCycle, currency: Cur
 
 /**
  * Plans side by side, on Lumo's plan cards: the paid plans, the recommended one highlighted, then the free account when
- * offered, plainly, so the paid plans lead. Each paid plan says first that it unlocks Translate's paid features, then
- * lists its own.
+ * offered, plainly, so the paid plans lead. Each card lists what it may translate first, the same rows
+ * on each so they compare, then the plan's own features.
  */
 export const PlanCards = ({
     offers,
@@ -162,7 +143,7 @@ export const PlanCards = ({
                         key={name}
                         tier={name}
                         title={title}
-                        features={[getTranslateFeature(), ...getLumoTierAllFeatures(name)]}
+                        features={[...getTranslateFeatures(getPlanTier(name)), ...getLumoTierAllFeatures(name)]}
                         variant={variant}
                         price={price}
                         action={action}
@@ -171,7 +152,7 @@ export const PlanCards = ({
             }
             const details =
                 name === PLANS.LUMO_BUSINESS
-                    ? { features: [getTranslateFeature(), ...getLumoProfessional2026Features()] }
+                    ? { features: [...getTranslateFeatures('api'), ...getLumoProfessional2026Features()] }
                     : getBundleDetails(plan);
             return (
                 <PlanTierCard key={name} title={title} {...details} variant={variant} price={price} action={action} />
@@ -181,7 +162,7 @@ export const PlanCards = ({
             <PlanTierCard
                 // translator: Short description of a free Proton account, on its plan card
                 description={c('Info').t`Get started for free`}
-                features={getFreeFeatures()}
+                features={getTranslateFeatures('registered')}
                 variant="default"
                 price={{ amount: 0, cycle, currency }}
                 action={{ label: c('Action').t`Start for free`, onClick: onChooseFree, disabled }}

@@ -1,8 +1,5 @@
 import { c } from 'ttag';
 
-import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import { BRAND_NAME } from '@proton/shared/lib/constants';
-
 import type { PlanChoiceProps } from '../components/PlanChoice';
 import { PLAN_PAIRS } from '../lib/planPairs';
 import { useAccount } from '../providers/AccountProvider';
@@ -19,18 +16,12 @@ export const isSignUpFeature = (value: string): value is SignUpFeature =>
 /** Why a visitor is offered the plans: what needs an account, and that a plan gives more of it. */
 export const getSignUpMessage = (feature: SignUpFeature) => {
     if (feature === 'images') {
-        // translator: ${BRAND_NAME} is "Proton"
-        return c('Info')
-            .t`Image translation requires a ${BRAND_NAME} account. Start for free, or choose a plan to translate more.`;
+        return c('Info').t`Image translation requires registering with a free account`;
     }
     if (feature === 'documents') {
-        // translator: ${BRAND_NAME} is "Proton"
-        return c('Info')
-            .t`Document translation requires a ${BRAND_NAME} account. Start for free, or choose a plan to translate more.`;
+        return c('Info').t`Document translation requires registering with a free account`;
     }
-    // translator: ${BRAND_NAME} is "Proton"
-    return c('Info')
-        .t`Audio transcription and translation requires a ${BRAND_NAME} account. Start for free, or choose a plan to translate more.`;
+    return c('Info').t`Audio transcription and translation requires registering with a free account`;
 };
 
 interface Options {
@@ -42,11 +33,10 @@ interface Options {
 
 /**
  * The plans a visitor can choose from, recommended first: each opens the sign-up page with it selected and the billing
- * cycle chosen. The free account, when it is enough, opens the sign-up page without a plan. One with an account signs
- * in instead, and is offered the plans once back when the free account isn't enough.
+ * cycle chosen. The free account, when it is enough, opens the sign-up page without a plan.
  */
 export const useGuestPlanChoice = ({ canUseFreeAccount, onLeave }: Options): PlanChoiceProps => {
-    const { signIn, signUp } = useAccount();
+    const { signUp } = useAccount();
     const { isLoading, offers, currency } = useGuestPlanOffers('paid');
     return {
         offers,
@@ -63,13 +53,5 @@ export const useGuestPlanChoice = ({ canUseFreeAccount, onLeave }: Options): Pla
                   signUp();
               }
             : undefined,
-        footer: (
-            <>
-                {c('Info').t`Already have an account?`}{' '}
-                <InlineLinkButton onClick={() => signIn({ thenShowPlans: !canUseFreeAccount })}>
-                    {c('Action').t`Sign in`}
-                </InlineLinkButton>
-            </>
-        ),
     };
 };
