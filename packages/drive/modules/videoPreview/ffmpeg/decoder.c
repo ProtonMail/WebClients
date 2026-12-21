@@ -25,9 +25,9 @@ void decoder_destroy(Decoder *decoder)
     }
 }
 
-Decoder *decoder_create(void)
+Decoder *decoder_create(int dts)
 {
-    const AVCodec *codec = avcodec_find_decoder(AV_CODEC_ID_EAC3);
+    const AVCodec *codec = avcodec_find_decoder(dts ? AV_CODEC_ID_DTS : AV_CODEC_ID_EAC3);
     if (!codec)
         return NULL;
 
@@ -39,7 +39,8 @@ Decoder *decoder_create(void)
     decoder->codec = avcodec_alloc_context3(codec);
     decoder->frame = av_frame_alloc();
     if (!decoder->codec || !decoder->frame ||
-        av_opt_set_double(decoder->codec->priv_data, "drc_scale", 0, 0) < 0 ||
+        (dts ? av_opt_set_int(decoder->codec->priv_data, "core_only", 1, 0)
+             : av_opt_set_double(decoder->codec->priv_data, "drc_scale", 0, 0)) < 0 ||
         avcodec_open2(decoder->codec, codec, NULL) < 0) {
         decoder_destroy(decoder);
         return NULL;

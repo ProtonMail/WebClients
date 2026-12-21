@@ -1,15 +1,16 @@
 import { AudioSample, AudioSampleSource, type EncodedPacket, QUALITY_HIGH } from 'mediabunny';
 
-import type { DolbyAudioAdapter } from './dolbyOutput';
+import type { AudioTranscoder } from './dolbyOutput';
 import { dolbyChannel, dolbyChannelOrder } from './ffmpeg/channelLayout';
-import { type DolbyDecoder, MAX_DOLBY_PACKET_SIZE, createDolbyDecoderFactory } from './ffmpeg/decoder';
+import { type FfmpegDecoder, MAX_AUDIO_PACKET_SIZE, createFfmpegDecoderFactory } from './ffmpeg/decoder';
 
-export function createDolbyAudio(loadWasm: () => Promise<ArrayBuffer>): DolbyAudioAdapter {
-    const createDecoder = createDolbyDecoderFactory(loadWasm);
-    return (output, codec, sampleRate, duration, signal) => {
+export function createAudioTranscoder(loadWasm: () => Promise<ArrayBuffer>): AudioTranscoder {
+    const createDecoder = createFfmpegDecoderFactory(loadWasm);
+    return (output, input, codec, sampleRate, duration, signal) => {
         const source = new AudioSampleSource({ codec, bitrate: QUALITY_HIGH });
         output.addAudioTrack(source);
-        return (packets) => transcodeDolbyPackets(packets, source, sampleRate, duration, signal, createDecoder);
+        return (packets) =>
+            transcodeAudioPackets(packets, source, sampleRate, duration, signal, () => createDecoder(input));
     };
 }
 
@@ -47,13 +48,13 @@ export function downmixToStereo(channels: Float32Array[], channelMask: number) {
     return stereo;
 }
 
-export async function transcodeDolbyPackets(
+export async function transcodeAudioPackets(
     packets: AsyncIterable<EncodedPacket>,
     source: AudioSampleSource,
     sampleRate: number,
     duration: number,
     signal: AbortSignal,
-    createDecoder: () => Promise<DolbyDecoder>
+    createDecoder: () => Promise<FfmpegDecoder>
 ) {
     signal.throwIfAborted();
     const audioDecoder = await createDecoder();
@@ -64,20 +65,20 @@ export async function transcodeDolbyPackets(
         signal.throwIfAborted();
         for await (const packet of packets) {
             signal.throwIfAborted();
-            if (!packet.data.byteLength || packet.data.byteLength > MAX_DOLBY_PACKET_SIZE) {
-                throw new Error('Invalid Dolby audio packet length');
+            if (!packet.data.byteLength || packet.data.byteLength > MAX_AUDIO_PACKET_SIZE) {
+                throw new Error('Invalid audio packet length');
             }
             const decoded = audioDecoder.decode(packet.data);
             if (!decoded) {
                 if (++packetsWithoutSamples >= 8) {
-                    throw new Error('Dolby audio contained no decodable samples');
+                    throw new Error('Audio contained no decodable samples');
                 }
                 continue;
             }
             const { channelData, channelMask, sampleRate: decodedRate } = decoded;
             packetsWithoutSamples = 0;
             if (decodedRate !== sampleRate || ![1, 2, 6, 8].includes(channelData.length)) {
-                throw new Error('Unsupported Dolby audio layout');
+                throw new Error('Unsupported audio layout');
             }
             const numberOfFrames = channelData[0].length;
             const gap = nextTimestamp !== undefined ? packet.timestamp - nextTimestamp : 0;
@@ -93,7 +94,7 @@ export async function transcodeDolbyPackets(
                 gap < -roundingTolerance ||
                 gap > 1
             ) {
-                throw new Error('Invalid Dolby audio timeline');
+                throw new Error('Invalid audio timeline');
             }
             const timestamp = nextTimestamp !== undefined && gap < roundingTolerance ? nextTimestamp : packet.timestamp;
             nextTimestamp = timestamp + numberOfFrames / sampleRate;
@@ -114,7 +115,7 @@ export async function transcodeDolbyPackets(
         }
         signal.throwIfAborted();
         if (!hasSamples) {
-            throw new Error('Dolby audio contained no decodable samples');
+            throw new Error('Audio contained no decodable samples');
         }
         source.close();
     } finally {

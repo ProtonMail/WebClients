@@ -85,6 +85,7 @@ function player() {
     const track = { mode: 'disabled', cues: null, addCue: vi.fn(), removeCue: vi.fn() };
     const video = Object.assign(new EventTarget(), {
         paused: true,
+        seeking: false,
         currentTime: 0,
         textTracks: new EventTarget(),
         addTextTrack: () => track,
@@ -168,6 +169,30 @@ describe('Matroska subtitles', () => {
         video.textTracks.dispatchEvent(new Event('change'));
         await settle();
         expect(source.read).not.toHaveBeenCalled();
+    });
+
+    it('clears stale cues and scans only the final paused seek target', async () => {
+        const { video, track, attach } = player();
+        const source = movie(cluster(0, 1, 'First'), cluster(10000, 1, 'Final'), cluster(20000, 1, 'Skipped'));
+        await attach(source);
+        track.mode = 'showing';
+        video.textTracks.dispatchEvent(new Event('change'));
+        await settle();
+        expect(track.addCue).toHaveBeenCalledOnce();
+        source.read.mockClear();
+        video.seeking = true;
+        video.currentTime = 21;
+        video.dispatchEvent(new Event('seeking'));
+        expect(track.removeCue).toHaveBeenCalledWith(track.addCue.mock.calls[0][0]);
+        video.dispatchEvent(new Event('timeupdate'));
+        await settle();
+        expect(source.read).not.toHaveBeenCalled();
+        video.currentTime = 11;
+        video.seeking = false;
+        video.dispatchEvent(new Event('seeked'));
+        await settle();
+        expect(track.addCue).toHaveBeenCalledTimes(2);
+        expect(track.addCue).toHaveBeenLastCalledWith(expect.objectContaining({ text: 'Final' }));
     });
 
     it('loads the selected caption while paused and stops at the playback horizon', async () => {
@@ -299,6 +324,7 @@ describe('Matroska subtitles', () => {
         video.currentTime = 40;
         video.paused = false;
         video.dispatchEvent(new Event('seeking'));
+        video.dispatchEvent(new Event('seeked'));
         await settle();
         expect(track.addCue).not.toHaveBeenCalled();
         expect(source.read.mock.calls.every(([offset]) => offset >= source.size - cues.length)).toBe(true);

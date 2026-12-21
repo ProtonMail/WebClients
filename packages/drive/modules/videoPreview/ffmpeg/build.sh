@@ -33,7 +33,7 @@ emconfigure "$work/source/configure" \
     --disable-all --disable-autodetect --disable-asm --disable-simd128 --disable-network \
     --disable-doc --disable-debug --disable-runtime-cpudetect \
     --disable-pthreads --disable-w32threads --disable-os2threads \
-    --enable-small --enable-avcodec --enable-avutil --enable-decoder=eac3 \
+    --enable-small --enable-avcodec --enable-avutil --enable-decoder=eac3,dca \
     --extra-cflags="-Oz -ffile-prefix-map=$work=."
 emmake make -j"${FFMPEG_BUILD_JOBS:-8}" libavcodec/libavcodec.a libavutil/libavutil.a
 

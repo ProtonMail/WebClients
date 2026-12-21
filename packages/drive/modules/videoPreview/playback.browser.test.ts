@@ -1,7 +1,9 @@
+import { InputAudioTrack } from 'mediabunny';
 import { expect, it, vi } from 'vitest';
 
 import { VideoPlayer } from '../testing/pageObjects';
-import { createVitestBrowserPageDriver } from '../testing/vitestBrowserPageDriver';
+import { createVitestBrowserPageDriver, saveScreenshot } from '../testing/vitestBrowserPageDriver';
+import { mountTestVideo } from './VideoPlayer.setup';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback } from './mountPlayback';
 import { serveFileRanges } from './ranges';
@@ -202,5 +204,71 @@ it('skips autoplay when the tab becomes hidden while loading', async () => {
         hidden.mockRestore();
         play.mockRestore();
         container.remove();
+    }
+});
+
+function disableNativeDts() {
+    const source = window.MediaSource ?? window.ManagedMediaSource;
+    if (!source) {
+        throw new Error('The test requires MediaSource');
+    }
+    const supports = source.isTypeSupported.bind(source);
+    return vi.spyOn(source, 'isTypeSupported').mockImplementation((mime) => !mime.includes('dts') && supports(mime));
+}
+
+it('keeps a playable audio track when another MKV track uses unsupported DTS', async () => {
+    const native = disableNativeDts();
+    const codec = vi.spyOn(InputAudioTrack.prototype, 'getCodec').mockResolvedValueOnce('dts');
+    const config = vi.spyOn(InputAudioTrack.prototype, 'getDecoderConfig').mockResolvedValueOnce({
+        codec: 'dtse',
+        numberOfChannels: 6,
+        sampleRate: 48000,
+    });
+    const media = await mountTestVideo();
+    try {
+        await new VideoPlayer(createVitestBrowserPageDriver()).waitForPaused();
+        expect(media.video.parentElement?.querySelectorAll('select[aria-label="Audio track"] option')).toHaveLength(1);
+        expect(media.video.parentElement?.textContent).not.toContain(getVideoLabels().dtsUnavailable);
+        expect(media.video.parentElement?.querySelector('input[aria-label="Volume"]')).not.toBeNull();
+        expect(media.failures).toEqual([]);
+    } finally {
+        media.close();
+        config.mockRestore();
+        codec.mockRestore();
+        native.mockRestore();
+    }
+});
+
+it.each(['dtse', 'dtsc'])('keeps video and subtitles for unsupported or corrupt %s tracks', async (variant) => {
+    // The fixture contains AAC packets. Tagging them as Core also exercises a real decoder failure.
+    const native = disableNativeDts();
+    const codec = vi.spyOn(InputAudioTrack.prototype, 'getCodec').mockResolvedValue('dts');
+    const config = vi.spyOn(InputAudioTrack.prototype, 'getDecoderConfig').mockResolvedValue({
+        codec: variant,
+        numberOfChannels: 6,
+        sampleRate: 48000,
+    });
+    const player = new VideoPlayer(createVitestBrowserPageDriver());
+    const media = await mountTestVideo({ subtitles: true });
+    try {
+        await player.waitForPaused();
+        const surface = media.video.parentElement;
+        expect(media.video.controls).toBe(false);
+        expect(surface?.textContent).toContain(getVideoLabels().dtsUnavailable);
+        expect(surface?.querySelector('input[aria-label="Volume"]')).toBeNull();
+        await saveScreenshot('proton-stream-dts-video');
+        await player.showSubtitleTrack('0');
+        await player.seekTo(66);
+        await expect.poll(() => media.video.textTracks[0].activeCues?.length).toBe(1);
+        await player.resume.click();
+        await player.waitForPlaying();
+        await expect.poll(() => media.video.currentTime).toBeGreaterThan(66);
+        expect(surface?.textContent?.split(getVideoLabels().dtsUnavailable)).toHaveLength(2);
+        expect(media.failures).toEqual([]);
+    } finally {
+        media.close();
+        config.mockRestore();
+        codec.mockRestore();
+        native.mockRestore();
     }
 });

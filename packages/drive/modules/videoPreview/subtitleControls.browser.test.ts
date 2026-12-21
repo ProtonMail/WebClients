@@ -63,3 +63,39 @@ it('keeps playing when subtitle discovery fails', async () => {
         media.close();
     }
 });
+
+it('clears the old caption at seek time while the next source is still loading', async () => {
+    const driver = createVitestBrowserPageDriver();
+    const player = new VideoPlayer(driver);
+    const media = await mountTestVideo({ subtitles: true, fixture: 'two-tracks.mkv' });
+    try {
+        await player.waitForPaused();
+        await player.seekTo(2);
+        await player.showSubtitleTrack('0');
+        const track = media.video.textTracks[0];
+        const captions = () => Array.from(track.activeCues ?? [], (cue) => (cue as VTTCue).text);
+        await expect.poll(captions).toEqual(['First caption']);
+        media.delayReads();
+        // Dispatch synchronously to check the gap before the browser delivers "seeking".
+        const position = media.video.parentElement?.querySelector<HTMLInputElement>(
+            'input[aria-label="Playback position"]'
+        );
+        if (!position) {
+            throw new Error('Missing timeline');
+        }
+        position.value = '66';
+        position.dispatchEvent(new Event('change'));
+        expect(track.cues?.length).toBe(0);
+        await driver.expect.visible(player.loading);
+        expect(captions()).toEqual([]);
+        expect(track.mode).toBe('showing');
+        media.releaseReads();
+        await expect.poll(captions).toEqual(['Later caption']);
+        await player.seekTo(20);
+        await expect.poll(() => media.video.currentTime).toBeCloseTo(20);
+        await expect.poll(captions).toEqual([]);
+        expect(media.failures).toEqual([]);
+    } finally {
+        media.close();
+    }
+});

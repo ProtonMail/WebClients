@@ -1,6 +1,6 @@
 import { type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
 
-import { EnrichedError, errorToString, sendErrorReport } from '@proton/drive/legacy/errorHandling';
+import { sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import { logging } from '@proton/drive/modules/logging';
 import { canHtmlVideoPlay } from '@proton/drive/modules/thumbnails';
 import type { VideoPreviewFailure } from '@proton/drive/modules/videoPreview';
@@ -18,7 +18,8 @@ import { isFragmentedMp4, startMseStream } from './mseStreaming';
 const logger = logging.getLogger('preview-streaming');
 
 type UseVideoStreamingProps = {
-    drive: Pick<ProtonDriveClient, 'getFileDownloader'>;
+    drive: Pick<ProtonDriveClient, 'getFileDownloader'> &
+        Partial<Pick<ProtonDriveClient, 'getFileRevisionDownloader' | 'getNode'>>;
     nodeUid: string;
     mimeType?: string;
     mediaDuration?: number;
@@ -56,7 +57,8 @@ function reportStreamFallback(
     const ebmlFormat = sanitizeMimeType(mimeType) === 'video/webm' ? 'webm' : 'mkv';
     const format = container === 'ebml' ? ebmlFormat : container;
     traceError(new Error('Proton Stream fell back to native playback'), {
-        level: 'debug',
+        level: code.startsWith('unsupported_') || code === 'delayed_start' ? 'debug' : 'warning',
+        fingerprint: ['proton-stream', phase, code],
         tags: { component: 'drive-proton-stream', errorType: code, phase, format },
     });
 }
@@ -89,6 +91,12 @@ export function useVideoStreaming({
     enableStreamPlayer = false,
 }: UseVideoStreamingProps) {
     const container = enableStreamPlayer ? getStreamContainer(mimeType) : undefined;
+    const getActiveRevision = useHandler(async (uid: string) =>
+        drive.getFileRevisionDownloader ? (await drive.getNode?.(uid))?.activeRevision?.uid : undefined
+    );
+    const getRevisionDownloader = useHandler((uid: string, signal: AbortSignal) =>
+        drive.getFileRevisionDownloader?.(uid, signal)
+    );
     const canStream = !!container || !!navigator.serviceWorker;
     const getFileDownloader = useHandler((uid: string, signal: AbortSignal) => drive.getFileDownloader(uid, signal));
     // Per-node id used to route SW stream requests and build the <video> src below. It must
@@ -139,11 +147,6 @@ export function useVideoStreaming({
         failedPlayback?.nodeUid === nodeUid && failedPlayback.enableStreamPlayer === enableStreamPlayer;
     const isStreamableVideo = canStream && !playbackFailed && !!mimeType && isVideo(mimeType);
 
-    const streamPromiseRef = useRef<Promise<{ stream: SeekableReadableStream; claimedTotalSize?: number }> | undefined>(
-        undefined
-    );
-    const messageQueueRef = useRef<Promise<void>>(Promise.resolve());
-
     const clearSerwiceWorkerTimeout = () => {
         if (swTimeoutRef.current) {
             clearTimeout(swTimeoutRef.current);
@@ -159,7 +162,7 @@ export function useVideoStreaming({
             // full download (see resolvePreviewOutput). This is the MSE → SW →
             // full-load cascade.
             if (streamingModeRef.current === 'mse' && swFallbackRef.current) {
-                logger.warn(`MSE streaming failed, falling back to Service Worker: ${errorToString(error)}`);
+                logger.warn(`MSE streaming failed, falling back to Service Worker`);
                 mseHandleRef.current?.dispose();
                 mseHandleRef.current = undefined;
                 setMseUrl(undefined);
@@ -167,37 +170,31 @@ export function useVideoStreaming({
                 return;
             }
 
-            let videoError;
-            let mediaErrorCode;
-            if (error instanceof Error) {
-                videoError = error;
-            } else {
-                const eventDetails = serializaEventPayload(error);
-                mediaErrorCode = eventDetails?.mediaErrorCode;
-                const logMessage = eventDetails ? JSON.stringify(eventDetails) : errorToString(error);
-
-                logger.warn(`Video streaming failed because of error: ${logMessage}`);
-
-                videoError = new EnrichedError('Failed to load the video for streaming preview', {
-                    extra: {
-                        error,
-                        eventDetails,
-                        mimeType,
-                    },
-                });
-            }
-
+            const target =
+                error && typeof error === 'object' && 'target' in error
+                    ? (error.target as HTMLVideoElement | null)
+                    : null;
+            const mediaErrorCode = target?.error?.code;
+            const mode = streamingModeRef.current;
+            const format = getStreamContainer(mimeType) ?? 'other';
+            const state = (value: number | undefined, max: number) =>
+                typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max ? value : undefined;
             if (error instanceof ServiceWorkerTimeoutError) {
                 metrics.drive_warnings_total.increment({ warning: 'cannot_init_sw' });
             } else if (!canHtmlVideoPlay(mimeType)) {
                 // The browser can't decode this container (real AVI/MKV/WMV), so degrading to Buffer
                 // mode is expected and not reported to Sentry.
-                logger.debug(`Video streaming unavailable for undecodable mimeType ${mimeType}`);
+                logger.debug(`Video streaming unavailable for undecodable format ${format}`);
             } else {
-                sendErrorReport(videoError, {
+                sendErrorReport(new Error('Video streaming preview failed'), {
                     tags: {
-                        ...(mimeType && { mimeType }),
-                        ...(typeof mediaErrorCode === 'number' && { mediaErrorCode }),
+                        component: 'drive-video-preview',
+                        mode,
+                        format,
+                        errorType: error instanceof Error ? 'stream' : 'media',
+                        mediaErrorCode: state(mediaErrorCode, 4),
+                        readyState: state(target?.readyState, 4),
+                        networkState: state(target?.networkState, 3),
                     },
                 });
             }
@@ -251,36 +248,56 @@ export function useVideoStreaming({
             return { stream, claimedTotalSize };
         };
 
-        const handleMessage = async (abortController: AbortController, event: MessageEvent) => {
+        // Keep SDK reads and their queue scoped to this preview. A slow read from the
+        // previous file must never delay the next file or clear its reader on EOF.
+        let streamPromise: ReturnType<typeof initStreamPromise> | undefined;
+        let queue = Promise.resolve();
+        const handleMessage = async (event: MessageEvent) => {
+            if (signal.aborted) {
+                return;
+            }
             const eventData = event.data as {
                 type?: string;
                 streamId?: string;
                 range: [number, number];
             };
-            if (eventData.type !== 'get_stream_chunk' || eventData.streamId !== streamId || !event.ports?.[0]) {
+            if (eventData?.type !== 'get_stream_chunk' || eventData.streamId !== streamId || !event.ports?.[0]) {
                 return;
             }
 
             const port = event.ports[0];
 
-            const [start, end] = eventData.range;
+            const [start, end] = Array.isArray(eventData.range) ? eventData.range : [NaN, NaN];
+            if (
+                !Number.isSafeInteger(start) ||
+                !Number.isSafeInteger(end) ||
+                start < 0 ||
+                end < start ||
+                end - start >= 4 * 1024 * 1024
+            ) {
+                // The worker translates an empty chunk into HTTP 416.
+                port.postMessage({ data: new Uint8Array() });
+                return;
+            }
             const numberOfBytes = end - start + 1;
 
             try {
-                if (!streamPromiseRef.current) {
-                    streamPromiseRef.current = initStreamPromise(abortController.signal);
+                if (!streamPromise) {
+                    streamPromise = initStreamPromise(abortController.signal);
                 }
 
-                const { stream, claimedTotalSize } = await streamPromiseRef.current;
+                const { stream, claimedTotalSize } = await streamPromise;
+                signal.throwIfAborted();
                 await stream.seek(start);
                 const result = await stream.read(numberOfBytes);
+                signal.throwIfAborted();
 
                 // When the stream reach the end, the stream is closed.
                 // The playback might check the end of the stream anytime
                 // but we want to continue to read the stream. Thus we need
                 // to re-create it manually.
                 if (result.done) {
-                    streamPromiseRef.current = undefined;
+                    streamPromise = undefined;
                 }
 
                 port.postMessage({
@@ -290,7 +307,7 @@ export function useVideoStreaming({
                     mimeType: sanitizeMimeType(mimeType),
                 });
             } catch (error: unknown) {
-                if (error instanceof Error && error.name === 'AbortError') {
+                if (signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
                     return;
                 }
                 handleBrokenVideo(error);
@@ -300,7 +317,7 @@ export function useVideoStreaming({
         const messageHandler = (event: MessageEvent) => {
             // Chain message handling to ensure sequential processing.
             // We cannot seek to different place while read is in progress.
-            messageQueueRef.current = messageQueueRef.current.then(() => handleMessage(abortController, event));
+            queue = queue.then(() => handleMessage(event));
         };
 
         const startServiceWorkerStreaming = () => {
@@ -311,7 +328,6 @@ export function useVideoStreaming({
             setIsServiceWorkerReady(false);
             setMode('sw');
             initServiceWorker();
-            streamPromiseRef.current = initStreamPromise(signal);
             navigator.serviceWorker.addEventListener('message', messageHandler);
         };
         // Exposed so a mid-stream MSE failure can degrade to this path.
@@ -325,8 +341,14 @@ export function useVideoStreaming({
             let createStream: (() => SeekableReadableStream) | undefined;
             let headerStream: SeekableReadableStream | undefined;
             let claimedTotalSize: number | undefined;
+            let revision: string | undefined;
             try {
-                const downloader = await getFileDownloader(nodeUid, signal);
+                // Resolve at playback start and pin all concurrent reads to this snapshot.
+                const uid = container ? await getActiveRevision(nodeUid) : undefined;
+                signal.throwIfAborted();
+                const pinned = uid && (await getRevisionDownloader(uid, signal));
+                revision = pinned ? uid : undefined;
+                const downloader = pinned || (await getFileDownloader(nodeUid, signal));
                 createStream = () => downloader.getSeekableStream();
                 claimedTotalSize = downloader.getClaimedSizeInBytes();
                 const detectStream = createStream();
@@ -339,7 +361,7 @@ export function useVideoStreaming({
                     headerStream = detectStream;
                 }
             } catch (error) {
-                if (error instanceof Error && error.name === 'AbortError') {
+                if (signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
                     return;
                 }
                 logger.warn('Could not read the preview header');
@@ -372,8 +394,8 @@ export function useVideoStreaming({
                         setMseUrl(handle.url);
                         setMode('mse');
                         return;
-                    } catch (error) {
-                        logger.warn(`MSE setup failed, falling back to Service Worker: ${errorToString(error)}`);
+                    } catch {
+                        logger.warn(`MSE setup failed, falling back to Service Worker`);
                     }
                 }
 
@@ -413,7 +435,12 @@ export function useVideoStreaming({
                             setMountPlayer(
                                 playOriginal
                                     ? () => (mount: HTMLElement) =>
-                                          mountNativeVideoPlayer(mount, `/sw/stream/${streamId}`, handleBrokenVideo)
+                                          mountNativeVideoPlayer(
+                                              mount,
+                                              `/sw/stream/${streamId}`,
+                                              handleBrokenVideo,
+                                              mediaDuration
+                                          )
                                     : undefined
                             );
                             // TODO(telemetry): Record each fallback reason and its final outcome
@@ -424,7 +451,26 @@ export function useVideoStreaming({
                     };
                     setMountPlayer(() => (mount: HTMLElement) => {
                         try {
-                            return mountVideoPlayer(mount, size, openStream, onFailure, mediaDuration, initialBytes);
+                            const uid = revision;
+                            return mountVideoPlayer(mount, size, openStream, onFailure, {
+                                duration: mediaDuration,
+                                initialBytes,
+                                openReader: uid
+                                    ? async (readerSignal) => {
+                                          const reader = await getRevisionDownloader(uid, readerSignal);
+                                          if (!reader) {
+                                              throw new Error('Video revision unavailable');
+                                          }
+                                          const stream = reader.getSeekableStream();
+                                          // The SDK only installs its abort listener when creating the stream.
+                                          if (readerSignal.aborted || reader.getClaimedSizeInBytes() !== size) {
+                                              await stream.cancel();
+                                              throw new Error('Video revision unavailable');
+                                          }
+                                          return stream;
+                                      }
+                                    : undefined,
+                            });
                         } catch {
                             onFailure({ code: 'sandbox', phase: 'startup' });
                             return () => {};
@@ -460,6 +506,8 @@ export function useVideoStreaming({
         nodeUid,
         isStreamableVideo,
         getFileDownloader,
+        getRevisionDownloader,
+        getActiveRevision,
         handleBrokenVideo,
         markPlaybackFailed,
         mediaDuration,
@@ -501,35 +549,4 @@ export function useVideoStreaming({
         onVideoPlaybackError: handleBrokenVideo,
         isLoading: true,
     };
-}
-
-/**
- * Extracts serializable data from a React SyntheticEvent (or event-like object)
- * so Sentry receives useful context instead of "[SyntheticEvent]".
- */
-function serializaEventPayload(
-    error: SyntheticEvent<HTMLVideoElement, Event> | unknown
-): Record<string, unknown> | undefined {
-    if (!error || typeof error !== 'object') {
-        return undefined;
-    }
-    const e = error as Record<string, unknown>;
-    const hasEventShape = 'target' in e && ('type' in e || 'nativeEvent' in e);
-    if (!hasEventShape) {
-        return undefined;
-    }
-    const payload: Record<string, unknown> = {
-        eventType: typeof e.type === 'string' ? e.type : undefined,
-    };
-    const target = e.target as HTMLVideoElement | undefined;
-    if (target?.error) {
-        const mediaError = target.error;
-        payload.mediaErrorCode = mediaError.code;
-        payload.mediaErrorMessage = mediaError.message || undefined;
-    }
-    if (target && 'networkState' in target) {
-        payload.networkState = target.networkState;
-        payload.readyState = target.readyState;
-    }
-    return payload;
 }

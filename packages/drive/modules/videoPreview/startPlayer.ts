@@ -45,7 +45,8 @@ export function createPlayerApi(
                             read.subtitles(offset, length, scanSignal, videoNeedsData);
                         return openSubtitles(subtitleRead, size);
                     }),
-                (subtitleFailure) => port.postMessage({ subtitleFailure })
+                (subtitleFailure) => port.postMessage({ subtitleFailure }),
+                (event) => port.postMessage({ event })
             );
             window.addEventListener(
                 'pagehide',

@@ -15,16 +15,16 @@ flowchart TD
     subgraph Host["Drive preview"]
         Open["Open a video"] --> Eligible{"Flag enabled and file eligible?"}
         Standard["Load the standard player"]
-        Dolby["Replace the frame and load the Dolby player once"]
+        Dolby["Replace the frame and load the audio conversion player once"]
         Ranges["Serve bounded file ranges from Drive"]
         Report["Validate the failure code and report it to Sentry"]
         Fallback["Use the usual preview or offer a download"]
     end
     subgraph Frame["Isolated player iframe"]
         Probe["MediaBunny reads the container and tracks"]
-        NeedsDolby{"Does a selectable track need Dolby conversion?"}
+        NeedsDolby{"Does a selectable track need audio conversion?"}
         Remux["Package video and audio for the browser"]
-        Convert["Decode Dolby audio and encode stereo AAC or Opus"]
+        Convert["Decode Dolby or DTS Core audio and encode stereo AAC or Opus"]
         Video["Browser decodes video and audio and shows the first picture"]
         Captions["Find embedded subtitles with the MKV/WebM or MP4/MOV reader"]
         Cues["Read text as needed and display cues for the selected track"]
@@ -39,7 +39,7 @@ flowchart TD
     NeedsDolby -->|No| Remux
     NeedsDolby -->|Yes, standard player is active| Dolby
     Dolby -->|Probe again before playback| Probe
-    NeedsDolby -->|Yes, a Dolby track is selected| Convert
+    NeedsDolby -->|Yes, a convertible track is selected| Convert
     NeedsDolby -->|Yes, a compatible track is selected| Remux
     Convert --> Remux
     Convert -->|Conversion failure| Failure
@@ -52,10 +52,10 @@ flowchart TD
     Failure --> Report --> Fallback
 ```
 
-The decision to load Dolby considers all selectable audio tracks, so the menu can offer convertible tracks even when playback starts with a compatible one. A subtitle error leaves the video playing.
+The decision to load FFmpeg considers all selectable audio tracks, so the menu can offer convertible tracks even when playback starts with a compatible one. A subtitle error leaves the video playing.
 
 1. Drive checks the flag, stored video MIME type and file header. MKV and WebM share an EBML signature. MP4 and MOV usually start with `ftyp`. Older MOV files may start with `moov`, `mdat` or `wide`. MediaBunny identifies the actual format inside the frame. The app loads the player on demand. Uploads and file classification stay unchanged.
-2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. Drive serves the header it already inspected and passes the open SDK stream to the first player for the remaining bytes. On a cache miss, the host reads a 4 MiB page or the remaining bytes up to the end of the file. It keeps the four most recently used pages in memory so that interleaved reads of nearby or distant metadata and tracks can reuse the bytes. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. If the fallback uses the Service Worker, Drive waits for it to control the tab before handing the media URL to the browser. Closing the preview aborts the SDK downloader. Disposing the player closes both ports, clears its cache and destroys the frame.
+2. The host gives the frame a port for one file. The frame can request one range at a time, up to 256 KiB, within the claimed size. Drive serves the header it already inspected and passes the open SDK stream to the first player for the remaining bytes. On a cache miss, the host reads a 4 MiB page or the remaining bytes up to the end of the file. When the first media page is needed or reads become sequential, Drive can download and decrypt two upcoming pages concurrently. If both are still pending halfway through a page, Drive can open a third background reader. Pause, seek, and five seconds of inactivity release background download slots. Each background reader uses a separate SDK downloader for the same revision. Demand reads reuse in-flight pages and have a dedicated reader for cache misses. Clients without revision access prefetch one page on their existing stream. It keeps the four most recently used pages in memory so that interleaved reads of nearby or distant metadata and tracks can reuse the bytes. Invalid requests, incomplete reads and playback failures lead back to Drive's existing preview paths. If the fallback uses the Service Worker, Drive waits for it to control the tab before handing the media URL to the browser. Closing the preview aborts the SDK downloader. Disposing the player closes both ports, clears its cache and destroys the frame.
 3. The driver probes up to 16 MiB of metadata, including any duration lookup for fragmented MP4. MKV uses the first compatible audio track. The other formats keep the primary soundtrack and fall back to native playback if it is unsupported. WebM stays in WebM. Other inputs use fragmented MP4. MP4 and MOV with an initial video gap over 250 ms go back to native playback to avoid a stall at time zero. The player owns the video element. An unbuffered seek cancels the current playback request and starts another at the preceding keyframe. Buffered seeks stay in the browser. Each unbuffered seek gets a fresh parser and reuses the frame’s block cache. After probing, the driver allows up to 32 MiB of reads and 32 MiB of encoded packets between MP4 fragments or WebM clusters. Exceeding either limit triggers fallback, as does losing the current frame when freeing buffer space.
 4. A driver can offer compatible audio tracks by ID. Track names stay inside the sandbox. Changing tracks restarts playback at the same position and can briefly buffer. Later seeks reuse the selected ID. The controls remember play or pause while the new source loads.
 
@@ -63,9 +63,11 @@ Partial reads cannot establish whole-file integrity or verify the file signature
 
 MP4 and MOV with a selected AAC-LC track that describes its channels in a Program Config Element hand off to a native video element with Proton Stream controls. Drive serves the original file through the download Service Worker. Browser Media Source support checks can accept AAC-LC and then fail on this layout when the player appends the remuxed stream. The fallback uses `unsupported_aac_layout` and requires the existing Proton Stream flag. This native path shows subtitle tracks exposed by the browser. It does not offer the sandbox's audio track picker or embedded subtitle reader.
 
-## Dolby Digital and Dolby Digital Plus
+## Dolby Digital, Dolby Digital Plus and DTS Core
 
-Proton Stream starts with the standard player sandbox. It copies AC-3 and E-AC-3 as-is when the browser can play the original track through Media Source. If a selectable Dolby track needs conversion, the initial metadata probe asks the host to open the Dolby player once, before playback starts. The two builds use the same iframe title and network policy. The host also gives the Dolby player the [FFmpeg WebAssembly decoder](ffmpeg/README.md) through the sandbox asset channel. The Dolby player repeats the metadata probe. For conversion, FFmpeg decodes the audio, then the player mixes it down to stereo and MediaBunny encodes it as AAC or Opus, depending on browser support. The conversion keeps the picture and timestamps, bounds packet sizes and limits silence padding. Conversion supports 1, 2, 6 or 8 channels and audio gaps of up to one second. Dolby Atmos metadata is not preserved by stereo conversion. MKV still prefers an audio track that can be copied when opening a preview. MP4 and MOV still start with their primary soundtrack.
+Proton Stream starts with the standard player sandbox. It copies AC-3, E-AC-3 and DTS as-is when the browser can play the original track through Media Source. If a selectable audio track needs conversion, the initial metadata probe asks the host to open the audio conversion player once, before playback starts. The two builds use the same iframe title and network policy. The host also gives the audio conversion player the [FFmpeg WebAssembly decoder](ffmpeg/README.md) through the sandbox asset channel. The audio conversion player repeats the metadata probe. For conversion, FFmpeg decodes the audio, then the player mixes it down to stereo and MediaBunny encodes it as AAC or Opus, depending on browser support. The conversion keeps the picture and timestamps, bounds packet sizes and limits silence padding. Conversion supports 1, 2, 6 or 8 channels and audio gaps of up to one second. Dolby Atmos metadata is not preserved by stereo conversion. MKV still prefers an audio track that can be copied when opening a preview. MP4 and MOV still start with their primary soundtrack.
+
+MKV tracks identified as DTS Core (`dtsc`) can use the same sandbox and stereo encoder. The player interleaves video and audio reads by timestamp to prevent the video reader from exhausting the fragment budget while the decoder processes audio. If DTS conversion fails, playback retries once at the current position with software DTS disabled.
 
 ## Embedded subtitles
 
@@ -79,7 +81,7 @@ For non-fragmented MP4 and MOV, the sandbox scans up to 4 MiB of movie metadata.
 
 A driver returns a `Result`. The sandbox converts exceptions into the codes in `playbackError.ts`. Drive validates the startup result and later failure messages before closing the frame and trying its usual player. Closing a preview or replacing a pending seek does not count as a failure.
 
-Search Sentry for `component:drive-proton-stream` at debug level. Add `phase:startup`, `phase:range`, `phase:playback` or `phase:seek` to narrow the search. For example, `format:mp4 errorType:delayed_start` finds MP4 previews that fell back because the first picture was late. The format comes from the declared file type and is limited to `mkv`, `webm`, `mp4` and `quicktime`. Never include the original error, track metadata, file details or raw MIME parameters.
+Search Sentry for `component:drive-proton-stream`. Unsupported formats and delayed starts use debug level. Other fallback reports use warning level and are grouped by phase and code. Search for `component:drive-video-preview` for terminal native errors, including the playback mode and bounded media states. Add `phase:startup`, `phase:range`, `phase:playback` or `phase:seek` to narrow the search. For example, `format:mp4 errorType:delayed_start` finds MP4 previews that fell back because the first picture was late. The format comes from the declared file type and is limited to `mkv`, `webm`, `mp4` and `quicktime`. Never include the original error, track metadata, file details or raw MIME parameters.
 
 TODO(telemetry) — Measure eligible, skipped and attempted previews, time to first frame, completed and cancelled seeks, and the final outcome after fallback. Track each failure code alongside successes to calculate rates. A fallback event only records the handoff to the usual player. It cannot tell us whether the user ultimately watched the video.
 
@@ -90,11 +92,11 @@ Optional subtitle failures are reported at debug level with `component:drive-pro
 ## Known issues
 
 - AAC-LC with an explicit program configuration depends on native playback support. In a local trial with the reported six-channel track, WebCodecs advertised AAC support in Chromium, Firefox and WebKit, but only Chromium decoded the source packets successfully. The trial also produced AAC output in Chromium.
-- DTS has no software decoder in Proton Stream. Playback depends on the native capabilities of the browser, and a file with a single DTS soundtrack may be unavailable in the preview.
+- Software DTS conversion is limited to MKV DTS Core. DTS-HD and DTS Express still depend on browser support. For MKV files, Proton Stream prefers a playable track. If all audio tracks are DTS and the browser cannot play them, the video continues with subtitles and a notice explaining how to listen in a compatible player.
 
 ## Adding support in follow-up MRs
 
-The Dolby adapter uses the targeted [FFmpeg/WebAssembly build](ffmpeg/README.md) as a last resort when the browser cannot play AC-3 or E-AC-3 directly. If another codec needs software decoding, evaluate extending this build. Enable only the decoders needed for supported tracks. Keep the FFmpeg revision, toolchain and build commands pinned so others can reproduce the binary. Measure compressed size and startup time before sharing a build across adapters. Verify that only previews that need conversion download the decoder and that decoding stays inside the isolated player.
+The audio adapter uses the targeted [FFmpeg/WebAssembly build](ffmpeg/README.md) as a last resort when the browser cannot play AC-3, E-AC-3 or DTS Core directly. If another codec needs software decoding, evaluate extending this build. Enable only the decoders needed for supported tracks. Keep the FFmpeg revision, toolchain and build commands pinned so others can reproduce the binary. Measure compressed size and startup time before sharing a build across adapters. Verify that only previews that need conversion download the decoder and that decoding stays inside the isolated player.
 
 | Change | Where it belongs | Regression to cover |
 | --- | --- | --- |
@@ -147,9 +149,14 @@ ffmpeg -i with-subtitles.mov -i chapters.ffmeta -map 0 -map_chapters 1 -c copy w
 ffmpeg -i two-tracks.mp4 -i chapters.ffmeta -map 0 -map_chapters 1 -c copy chapters-only.mp4
 ```
 
-The Dolby test fixtures use short synthetic clips. Remux the first E-AC-3 track to exercise the MP4 input path.
+The audio conversion test fixtures use short synthetic clips. Remux the first E-AC-3 track to exercise the MP4 input path.
 
 ```sh
+ffmpeg -i eac3-5.1.mkv -map 0:v -map 0:a:0 -t 2.5 -c:v copy -c:a dca -strict -2 -b:a 768k dts-5.1.mkv
 ffmpeg -i eac3-5.1.mkv -map 0:v -map 0:a:0 -c copy -movflags +faststart eac3-5.1.mp4
 ffmpeg -f lavfi -i 'aevalsrc=0.15*sin(2*PI*440*t)|0.6*sin(2*PI*80*t):s=48000:c=FC+LFE' -frames:a 1 -c:a ac3 -b:a 96k ac3-mono-lfe.ac3
 ```
+
+## AAC timing
+
+For Matroska tracks with an indexed AAC-LC core, use the core sample rate and frame length in AudioSpecificConfig. Implicit HE-AAC doubles both the sample count and output rate. Correct millisecond rounding within 4 ms (at most a fifth of a frame) and anchor again at larger gaps or after a seek. Other formats keep their timestamps.

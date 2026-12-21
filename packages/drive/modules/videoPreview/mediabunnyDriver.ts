@@ -15,7 +15,8 @@ import {
     Mp4OutputFormat,
 } from 'mediabunny';
 
-import { type DolbyAudioAdapter, getDolbyOutput } from './dolbyOutput';
+import { createMatroskaAacTimeline } from './aacTimeline';
+import { type AudioTranscoder, getTranscodeOutput } from './dolbyOutput';
 import { createMediaOutput, openMediaSource } from './mediaOutput';
 import type { VideoPlaybackDriver } from './mountPlayback';
 import { createPlaybackBudget } from './playbackBudget';
@@ -31,12 +32,13 @@ export function createMediabunnyDriver(
     read: (offset: number, length: number, signal: AbortSignal) => Promise<Uint8Array<ArrayBuffer>>,
     size: number,
     declaredDuration?: number,
-    addDolbyAudio?: DolbyAudioAdapter
+    addConvertedAudio?: AudioTranscoder
 ): VideoPlaybackDriver {
     const MediaSourceClass = window.MediaSource ?? window.ManagedMediaSource;
     if (!MediaSourceClass) {
         throw new PlaybackError('unsupported_browser');
     }
+    let allowDtsConversion = true;
     let activeInput: Input | undefined;
     return {
         play: withPlaybackResult(async (request) => {
@@ -110,7 +112,14 @@ export function createMediabunnyDriver(
                 }
                 const candidates =
                     request.audioId === undefined ? tracks : tracks.filter(({ id }) => id === request.audioId);
-                const choices = await playableAudio(candidates, track, MediaSourceClass, outputFormat, signal);
+                const { choices, onlyDts } = await playableAudio(
+                    candidates,
+                    track,
+                    MediaSourceClass,
+                    outputFormat,
+                    format === MATROSKA && allowDtsConversion,
+                    signal
+                );
                 const id =
                     request.audioId ??
                     (format === MATROSKA
@@ -118,13 +127,17 @@ export function createMediabunnyDriver(
                         : tracks[0]?.id);
                 const audio = choices.find(({ track }) => track.id === id);
                 if (tracks.length && !audio) {
-                    throw new PlaybackError('unsupported_audio');
+                    if (format !== MATROSKA || request.audioId !== undefined || !onlyDts) {
+                        throw new PlaybackError('unsupported_audio');
+                    }
+                    signal.throwIfAborted();
+                    request.onUnsupportedDts();
                 }
                 if (isIso && audio?.mode === 'copy' && audio.codec === 'aac' && usesAacProgramConfig(audio.config)) {
                     throw new PlaybackError('unsupported_aac_layout');
                 }
                 // Request the full player before exposing tracks or attaching a media source.
-                if (audio && !addDolbyAudio && choices.some(({ mode }) => mode === 'dolby')) {
+                if (audio && !addConvertedAudio && choices.some(({ mode }) => mode === 'convert')) {
                     throw new PlaybackError('needs_dolby');
                 }
                 if (audio && request.audioId === undefined) {
@@ -142,7 +155,31 @@ export function createMediabunnyDriver(
                     request.onAudioTracks(options, audio.track.id);
                 }
                 budget.startFragment();
-                await playFrom(request, MediaSourceClass, track, audio, duration, budget, outputFormat, addDolbyAudio);
+                try {
+                    await playFrom(
+                        request,
+                        MediaSourceClass,
+                        track,
+                        audio,
+                        duration,
+                        budget,
+                        outputFormat,
+                        format === MATROSKA,
+                        addConvertedAudio
+                    );
+                } catch (error) {
+                    signal.throwIfAborted();
+                    if (
+                        audio?.mode !== 'convert' ||
+                        audio.input !== 'dts' ||
+                        classifyPlaybackError(error, 'driver') !== 'audio_conversion'
+                    ) {
+                        throw error;
+                    }
+                    // Retry once, even if several tracks require the same unavailable decoder.
+                    allowDtsConversion = false;
+                    request.retryAudio();
+                }
             } finally {
                 signal.removeEventListener('abort', dispose);
                 input.dispose();
@@ -157,7 +194,7 @@ export function createMediabunnyDriver(
 
 type PlaybackAudioTrack = { track: InputAudioTrack; codecString: string } & (
     | { mode: 'copy'; codec: AudioCodec; config: AudioDecoderConfig }
-    | { mode: 'dolby'; codec: 'aac' | 'opus'; sampleRate: number }
+    | { mode: 'convert'; input: 'dolby' | 'dts'; codec: 'aac' | 'opus'; sampleRate: number }
 );
 
 type PlaybackFormat = Mp4OutputFormat | WebMOutputFormat;
@@ -191,9 +228,11 @@ async function playableAudio(
     videoTrack: InputVideoTrack,
     MediaSourceClass: typeof MediaSource,
     format: PlaybackFormat,
+    allowDtsConversion: boolean,
     signal: AbortSignal
-): Promise<PlaybackAudioTrack[]> {
+) {
     const choices: PlaybackAudioTrack[] = [];
+    let dtsTracks = 0;
     const videoConfig = await videoTrack.getDecoderConfig();
     if (!videoConfig) {
         throw new PlaybackError('unsupported_video');
@@ -202,22 +241,20 @@ async function playableAudio(
 
     const supportsAudio = (codec: string) =>
         MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, codec));
-    const dolbyOutputs = new Map<number, ReturnType<typeof getDolbyOutput>>();
+    const audioOutputs = new Map<number, ReturnType<typeof getTranscodeOutput>>();
     for (const track of tracks) {
         signal.throwIfAborted();
         try {
             const codec = await track.getCodec();
-            if (!codec || (!supportedCodecs.includes(codec) && codec !== 'ac3' && codec !== 'eac3')) {
-                continue;
+            if (codec === 'dts') {
+                dtsTracks++;
+                if (!allowDtsConversion && !['dtsc', 'dtsh', 'dtsl', 'dtse'].some(supportsAudio)) {
+                    continue;
+                }
             }
-            // Mediabunny may scan for the first packet to distinguish DTS variants.
-            // Skip that scan on browsers that cannot play any DTS variant with this video.
-            if (
-                codec === 'dts' &&
-                !['dtsc', 'dtsh', 'dtsl', 'dtse'].some((variant) =>
-                    MediaSourceClass.isTypeSupported(getPlaybackMimeType(format, videoConfig.codec, variant))
-                )
-            ) {
+            const dolby = codec === 'ac3' || codec === 'eac3';
+            const dts = allowDtsConversion && codec === 'dts';
+            if (!codec || (!supportedCodecs.includes(codec) && !dolby && !dts)) {
                 continue;
             }
             const config = await track.getDecoderConfig();
@@ -226,25 +263,31 @@ async function playableAudio(
             }
             if (supportedCodecs.includes(codec) && supportsAudio(config.codec)) {
                 choices.push({ track, mode: 'copy', codec, config, codecString: config.codec });
-            } else if ((codec === 'ac3' || codec === 'eac3') && [1, 2, 6, 8].includes(config.numberOfChannels)) {
-                let output = dolbyOutputs.get(config.sampleRate);
+            } else if ((dolby || (dts && config.codec === 'dtsc')) && [1, 2, 6, 8].includes(config.numberOfChannels)) {
+                let output = audioOutputs.get(config.sampleRate);
                 if (!output) {
-                    output = getDolbyOutput(
+                    output = getTranscodeOutput(
                         config.sampleRate,
                         (codec, codecString) => supportedCodecs.includes(codec) && supportsAudio(codecString)
                     );
-                    dolbyOutputs.set(config.sampleRate, output);
+                    audioOutputs.set(config.sampleRate, output);
                 }
                 const target = await output;
                 if (target) {
-                    choices.push({ track, mode: 'dolby', sampleRate: config.sampleRate, ...target });
+                    choices.push({
+                        track,
+                        mode: 'convert',
+                        input: dts ? 'dts' : 'dolby',
+                        sampleRate: config.sampleRate,
+                        ...target,
+                    });
                 }
             }
         } catch {
             // A malformed audio track should not prevent use of the other tracks.
         }
     }
-    return choices;
+    return { choices, onlyDts: dtsTracks > 0 && dtsTracks === tracks.length };
 }
 
 /** Remux from the preceding keyframe, preserving the source timestamps across seeks. */
@@ -256,7 +299,8 @@ async function playFrom(
     duration: number,
     budget: ReturnType<typeof createPlaybackBudget>,
     format: PlaybackFormat,
-    addDolbyAudio?: DolbyAudioAdapter
+    matroska: boolean,
+    addConvertedAudio?: AudioTranscoder
 ) {
     const videoCodec = await videoTrack.getCodec();
     const videoConfig = await videoTrack.getDecoderConfig();
@@ -276,8 +320,8 @@ async function playFrom(
         });
         const encoded = audio?.mode === 'copy' ? new EncodedAudioPacketSource(audio.codec) : undefined;
         const convert =
-            audio?.mode === 'dolby'
-                ? addDolbyAudio?.(output, audio.codec, audio.sampleRate, duration, signal)
+            audio?.mode === 'convert'
+                ? addConvertedAudio?.(output, audio.input, audio.codec, audio.sampleRate, duration, signal)
                 : undefined;
         if (encoded && audio?.mode === 'copy') {
             output.addAudioTrack(encoded, { decoderConfig: audio.config });
@@ -287,43 +331,58 @@ async function playFrom(
         const videoPackets = new EncodedPacketSink(videoTrack);
         const keyframe = start ? await videoPackets.getKeyPacket(start) : null;
         signal.throwIfAborted();
-        const copyVideo = async () => {
-            for await (const packet of videoPackets.packets(keyframe ?? undefined)) {
+        async function* budgetedPackets(
+            sink: EncodedPacketSink,
+            first: typeof keyframe,
+            source?: EncodedVideoPacketSource | EncodedAudioPacketSource
+        ) {
+            for await (const packet of sink.packets(first ?? undefined)) {
                 signal.throwIfAborted();
                 budget.addPacket(packet.byteLength);
-                await videoSource.add(packet, { decoderConfig: videoConfig });
+                yield packet;
             }
-            videoSource.close();
-        };
-        const copyAudio = async () => {
-            if (!audio) {
-                return;
-            }
-            const packets = new EncodedPacketSink(audio.track);
-            const first = keyframe ? await packets.getPacket(keyframe.timestamp) : null;
-            signal.throwIfAborted();
-            async function* budgetedPackets() {
-                for await (const packet of packets.packets(first ?? undefined)) {
-                    signal.throwIfAborted();
-                    budget.addPacket(packet.byteLength);
+            source?.close();
+        }
+        const picture = budgetedPackets(videoPackets, keyframe, videoSource);
+        const soundtrack = audio && new EncodedPacketSink(audio.track);
+        const first = soundtrack && keyframe ? await soundtrack.getPacket(keyframe.timestamp) : null;
+        const sound = soundtrack && budgetedPackets(soundtrack, first, encoded);
+        // Keep video reads close to audio even when the software decoder is slower.
+        // Independent producers can evict unread pages and exhaust the fragment read budget.
+        const videoMetadata = { decoderConfig: videoConfig };
+        async function* interleave(packets: NonNullable<typeof sound>) {
+            try {
+                let frame = await picture.next();
+                for await (const packet of packets) {
+                    while (!frame.done && frame.value.timestamp <= packet.timestamp) {
+                        await videoSource.add(frame.value, videoMetadata);
+                        frame = await picture.next();
+                    }
                     yield packet;
                 }
-            }
-            if (convert) {
-                try {
-                    await convert(budgetedPackets());
-                } catch (error) {
-                    signal.throwIfAborted();
-                    throw new PlaybackError(classifyPlaybackError(error, 'audio_conversion'));
+                if (!frame.done) {
+                    await videoSource.add(frame.value, videoMetadata);
                 }
-            } else if (audio.mode === 'copy' && encoded) {
-                for await (const packet of budgetedPackets()) {
-                    await encoded.add(packet, { decoderConfig: audio.config });
-                }
-                encoded.close();
+            } catch (error) {
+                // A demux or video failure must not trigger the DTS audio retry.
+                throw new PlaybackError(classifyPlaybackError(error, 'driver'));
             }
-        };
-        await Promise.all([copyVideo(), copyAudio()]);
+        }
+        if (sound && audio?.mode === 'copy' && encoded) {
+            const normalize =
+                matroska && audio.codec === 'aac' ? createMatroskaAacTimeline(audio.config.description) : undefined;
+            for await (const packet of interleave(sound)) {
+                await encoded.add(normalize ? normalize(packet) : packet, { decoderConfig: audio.config });
+            }
+        } else if (sound && convert) {
+            await convert(interleave(sound)).catch((error) => {
+                signal.throwIfAborted();
+                throw new PlaybackError(classifyPlaybackError(error, 'audio_conversion'));
+            });
+        }
+        for await (const packet of picture) {
+            await videoSource.add(packet, videoMetadata);
+        }
         signal.throwIfAborted();
         await writer.finish();
         if (ms.readyState === 'open') {

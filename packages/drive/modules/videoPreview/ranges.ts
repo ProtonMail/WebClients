@@ -4,6 +4,7 @@ import { playbackErrorCodes, type PlaybackErrorCode } from './playbackError';
 import { BLOCK_SIZE } from './rangeSize';
 import { subtitleFailureCodes, type SubtitleFailureCode } from './subtitleSource';
 
+const playbackEvent = z.strictObject({ event: z.enum(['playing', 'pause', 'seeking', 'ended']) });
 const playbackFailure = z.strictObject({ error: z.enum(playbackErrorCodes), phase: z.enum(['playback', 'seek']) });
 const subtitleDiagnostic = z.strictObject({ subtitleFailure: z.enum(subtitleFailureCodes) });
 const readRequest = z.strictObject({
@@ -17,7 +18,8 @@ export function serveFileRanges(
     size: number,
     read: (start: number, length: number) => Promise<Blob>,
     onFailure: (code: PlaybackErrorCode | 'protocol', phase: 'playback' | 'seek' | 'range') => void,
-    onSubtitleFailure?: (code: SubtitleFailureCode) => void
+    onSubtitleFailure?: (code: SubtitleFailureCode) => void,
+    onPlaybackEvent?: (data: z.infer<typeof playbackEvent>) => void
 ) {
     let closed = false;
     let busy = false;
@@ -39,6 +41,11 @@ export function serveFileRanges(
         }
         const request = readRequest.safeParse(data);
         if (!request.success) {
+            const event = playbackEvent.safeParse(data);
+            if (event.success) {
+                onPlaybackEvent?.(event.data);
+                return;
+            }
             const diagnostic = subtitleDiagnostic.safeParse(data);
             if (diagnostic.success) {
                 const { subtitleFailure } = diagnostic.data;

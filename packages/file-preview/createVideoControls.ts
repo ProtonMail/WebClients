@@ -13,6 +13,7 @@ export interface VideoControlLabels {
     seek: string;
     speed: string;
     audio: string;
+    dtsUnavailable: string;
     subtitles: string;
     off: string;
     tracks: string;
@@ -50,6 +51,7 @@ export function createVideoControls(
         toggle: () => void;
         seek: (seconds: number) => void;
         selectAudio: (id: number) => void;
+        durationHint?: number;
     }
 ) {
     const surface = document.createElement('div');
@@ -154,7 +156,9 @@ export function createVideoControls(
     const position = () => pendingPosition ?? video.currentTime;
     const updateTime = () => {
         if (pendingPosition === undefined || !knownDuration) {
-            knownDuration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+            const hint = actions.durationHint ?? 0;
+            const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : hint;
+            knownDuration = Number.isFinite(duration) && duration > 0 ? duration : 0;
         }
         seek.disabled = !knownDuration;
         seek.max = String(knownDuration);
@@ -162,7 +166,7 @@ export function createVideoControls(
             seek.value = String(position());
         }
         const currentTime = formatTime(dragging ? seek.valueAsNumber : position());
-        time.textContent = `${currentTime} / ${formatTime(knownDuration)}`;
+        time.textContent = knownDuration ? `${currentTime} / ${formatTime(knownDuration)}` : currentTime;
         timeline.paint();
         timeline.paintBuffer(video.buffered);
         seek.setAttribute('aria-valuetext', currentTime);
@@ -430,6 +434,26 @@ export function createVideoControls(
 
     return {
         player: surface,
+        showAudioUnavailable(message: string) {
+            if (!mute.parentElement) {
+                return;
+            }
+            mute.remove();
+            sound.element.remove();
+            const notice = document.createElement('div');
+            notice.setAttribute('aria-live', 'polite');
+            Object.assign(notice.style, {
+                justifySelf: 'center',
+                marginBottom: '6px',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                backgroundColor: 'rgba(6, 5, 14, 0.85)',
+                fontSize: '13px',
+                textAlign: 'center',
+            });
+            playback.prepend(notice);
+            notice.textContent = message;
+        },
         setAudioTracks(choices: AudioChoice[], selected: number) {
             tracks.setOptions(choices, selected);
             updateLayout();

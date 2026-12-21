@@ -1,12 +1,12 @@
 import { dolbyChannelOrder, supportedDolbyChannelMask } from './channelLayout';
 
 // Keep this in sync with MAX_PACKET_SIZE in decoder.c.
-export const MAX_DOLBY_PACKET_SIZE = 64 * 1024;
-const maxSamplesPerFrame = 1536;
+export const MAX_AUDIO_PACKET_SIZE = 64 * 1024;
+const maxSamplesPerFrame = 2048; // DTS Core can carry up to 2048 samples.
 
 type DecodedAudio = { channelData: Float32Array[]; channelMask: number; sampleRate: number };
 
-export type DolbyDecoder = {
+export type FfmpegDecoder = {
     decode(data: ArrayLike<number>): DecodedAudio | undefined;
     free(): void;
 };
@@ -14,7 +14,7 @@ export type DolbyDecoder = {
 interface DecoderExports extends WebAssembly.Exports {
     memory: WebAssembly.Memory;
     _initialize(): void;
-    decoder_create(): number;
+    decoder_create(dts: number): number;
     decoder_destroy(decoder: number): void;
     decoder_input(decoder: number): number;
     decoder_submit(decoder: number, length: number): number;
@@ -25,14 +25,14 @@ interface DecoderExports extends WebAssembly.Exports {
     decoder_plane(decoder: number, channel: number): number;
 }
 
-export function createDolbyDecoderFactory(loadWasm: () => Promise<ArrayBuffer>) {
+export function createFfmpegDecoderFactory(loadWasm: () => Promise<ArrayBuffer>) {
     let runtime: Promise<DecoderExports> | undefined;
-    return async (): Promise<DolbyDecoder> => {
+    return async (input: 'dolby' | 'dts' = 'dolby'): Promise<FfmpegDecoder> => {
         runtime ??= loadWasm().then(instantiateDecoder);
         const wasm = await runtime;
-        const decoder = wasm.decoder_create();
+        const decoder = wasm.decoder_create(input === 'dts' ? 1 : 0);
         if (!decoder) {
-            throw new Error('Dolby decoder allocation failed');
+            throw new Error('FFmpeg decoder allocation failed');
         }
         return {
             decode: (data) => decodePacket(wasm, decoder, data),
@@ -74,8 +74,8 @@ async function instantiateDecoder(bytes: ArrayBuffer): Promise<DecoderExports> {
 }
 
 function decodePacket(wasm: DecoderExports, decoder: number, data: ArrayLike<number>): DecodedAudio | undefined {
-    if (!data.length || data.length > MAX_DOLBY_PACKET_SIZE) {
-        throw new Error('Invalid Dolby audio packet length');
+    if (!data.length || data.length > MAX_AUDIO_PACKET_SIZE) {
+        throw new Error('Invalid audio packet length');
     }
     new Uint8Array(wasm.memory.buffer, wasm.decoder_input(decoder), data.length).set(data);
     if (wasm.decoder_submit(decoder, data.length) < 0) {
@@ -104,7 +104,7 @@ function decodePacket(wasm: DecoderExports, decoder: number, data: ArrayLike<num
             totalSamples + samples > rate ||
             (totalSamples && (rate !== sampleRate || mask !== channelMask))
         ) {
-            throw new Error('Unsupported Dolby audio layout');
+            throw new Error('Unsupported audio layout');
         }
         sampleRate = rate;
         channels = count;
@@ -114,7 +114,7 @@ function decodePacket(wasm: DecoderExports, decoder: number, data: ArrayLike<num
             Array.from({ length: channels }, (_, channel) => {
                 const offset = wasm.decoder_plane(decoder, channel);
                 if (!offset) {
-                    throw new Error('Missing Dolby audio plane');
+                    throw new Error('Missing audio plane');
                 }
                 return new Float32Array(wasm.memory.buffer, offset, samples).slice();
             })

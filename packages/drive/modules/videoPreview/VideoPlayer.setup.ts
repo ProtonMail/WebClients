@@ -1,4 +1,4 @@
-import { createDolbyAudio } from './dolbyAudio';
+import { createAudioTranscoder } from './dolbyAudio';
 import { createMediabunnyDriver } from './mediabunnyDriver';
 import { mountPlayback, type VideoPlaybackDriver } from './mountPlayback';
 import { openEmbeddedSubtitles } from './openSubtitles';
@@ -13,7 +13,7 @@ export async function loadTestFfmpeg() {
     return response.arrayBuffer();
 }
 
-const addDolbyAudio = createDolbyAudio(loadTestFfmpeg);
+const addConvertedAudio = createAudioTranscoder(loadTestFfmpeg);
 
 export async function mountTestVideo({
     subtitles = false,
@@ -35,7 +35,7 @@ export async function mountTestVideo({
         },
         file.size,
         undefined,
-        dolby ? addDolbyAudio : undefined
+        dolby ? addConvertedAudio : undefined
     );
     let latest: Parameters<VideoPlaybackDriver['play']>[0];
     const failures: string[] = [];
