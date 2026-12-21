@@ -336,7 +336,7 @@ export const LanguagePicker = ({
                 {sections}
                 {examples.length > 0 && (
                     <Section
-                        title={c('Title').t`Can't find it? Type any language, dialect or style, or try one of these:`}
+                        title={c('Title').t`Can't find it? Type any language, dialect, or style, or try one of these:`}
                     >
                         <ul className="unstyled m-0 flex flex-wrap gap-2">
                             {examples.map((language) => (

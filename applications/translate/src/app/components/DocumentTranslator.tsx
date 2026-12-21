@@ -574,7 +574,7 @@ export const DocumentTranslator = ({
                                 icon={<IconDocumentUpload size={12} />}
                                 title={c('Title').t`Translate a document`}
                                 description={c('Info')
-                                    .t`Drop documents here, or choose them from your files. PDF, DOCX, PPTX, TXT, Markdown, subtitles or CSV.`}
+                                    .t`Drop documents here, or choose them from your files. PDF, DOCX, PPTX, TXT, Markdown, subtitles, or CSV.`}
                             >
                                 <div className="flex flex-wrap justify-center gap-2">
                                     <Button color="norm" size="large" onClick={handleChoose}>

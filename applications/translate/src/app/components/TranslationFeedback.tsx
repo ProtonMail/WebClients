@@ -217,7 +217,7 @@ export const TranslationFeedback = ({ subject }: Props) => {
                         {includeText
                             ? // translator: shown at the bottom of the form that reports an issue with a translation, when the user chose to include their text
                               c('Info')
-                                  .t`Your text, its translation and the style settings will be sent to ${BRAND_NAME} for analysis and improvement.`
+                                  .t`Your text, its translation, and the style settings will be sent to ${BRAND_NAME} for analysis and improvement.`
                             : // translator: shown at the bottom of the form that reports an issue with a translation, when the user chose not to include their text
                               c('Info')
                                   .t`Your answers and the style settings will be sent to ${BRAND_NAME} for analysis and improvement. Your text and its translation won't be.`}

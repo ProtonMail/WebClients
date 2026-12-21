@@ -24,7 +24,7 @@ const getPoints = (): Point[] => [
         icon: <IconListX size={4} />,
         title: c('Privacy').t`No logs or data retention`,
         description: c('Privacy')
-            .t`We don't log your activity or keep your text, files and images after they're translated.`,
+            .t`We don't log your activity or keep your text, files, and images after they're translated.`,
     },
     {
         key: 'training',
@@ -78,7 +78,7 @@ export const PrivacyModal = ({ open, onClose }: Props) => {
                     </h2>
                     <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
                         {c('Privacy')
-                            .t`${TRANSLATE_APP_NAME} is the world's first translation service that's private by design.`}
+                            .t`${TRANSLATE_APP_NAME} delivers high-quality translations with privacy built in.`}
                     </p>
                 </div>
                 <ul className="unstyled m-0 flex flex-column flex-nowrap gap-3">
