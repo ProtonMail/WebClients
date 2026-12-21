@@ -23,7 +23,7 @@ import { LumoLayoutWithDrawer } from '../../layouts/LumoLayout';
 import { ConversationExpirationLegend } from '../../layouts/sidepanel/ConversationExpirationLegend';
 import { applyRetentionPolicy } from '../../layouts/sidepanel/helpers';
 import { ArtifactCreationProvider } from '../../providers/ArtifactCreationProvider';
-import { ModelTierProvider } from '../../providers/ModelTierProvider';
+import { ModelTierProvider, useModelTier } from '../../providers/ModelTierProvider';
 import { WebSearchProvider } from '../../providers/WebSearchProvider';
 import { useLumoDispatch, useLumoSelector, useLumoStore } from '../../redux/hooks';
 import {
@@ -34,6 +34,7 @@ import {
 } from '../../redux/selectors';
 import { clearProvisionalAttachments, upsertAttachment } from '../../redux/slices/core/attachments';
 import { addSpace, pullSpaceRequest, pushSpaceRequest } from '../../redux/slices/core/spaces';
+import { generationRegistry } from '../../services/generation/generationRegistry';
 import { ComposerMode, SpaceType, getProjectInfo } from '../../types';
 import type { AllChatsFilterValue, AllChatsSortValue } from '../allChats/filterAllChatsConversations';
 import { filterAllChatsConversations, getAllChatsEmptyVariant } from '../allChats/filterAllChatsConversations';
@@ -77,6 +78,7 @@ const ProjectDetailViewInner = () => {
     const { isSmallScreen: isMobileViewport } = useIsLumoSmallScreen();
 
     const { personalization } = usePersonalization();
+    const { isThinkingEnabled, modelTier } = useModelTier();
     const {
         smoothRendering: ffSmoothRendering,
         externalTools: ffExternalTools,
@@ -141,20 +143,16 @@ const ProjectDetailViewInner = () => {
 
     const handleSendInProject = useCallback<HandleSendMessage>(
         async (content, webSearchEnabled, imageOptions) => {
+            if (!content.trim() && provisionalAttachments.length === 0) {
+                return;
+            }
+            const conversationId = createConversationInProject(projectId);
+            if (!conversationId) {
+                return;
+            }
+            const controller = await generationRegistry.startExclusive(conversationId);
+
             try {
-                if (!content.trim() && provisionalAttachments.length === 0) {
-                    console.log('Empty content, skipping send');
-                    return;
-                }
-
-                console.log('Creating conversation in project:', projectId);
-                // Create a new conversation in this project
-                const conversationId = createConversationInProject(projectId);
-                if (!conversationId) {
-                    return;
-                }
-                console.log('Created conversation:', conversationId);
-
                 // Navigate to the conversation first
                 history.push(`/c/${conversationId}`);
 
@@ -171,7 +169,7 @@ const ProjectDetailViewInner = () => {
                     sendMessage({
                         applicationContext: {
                             api,
-                            signal: new AbortController().signal,
+                            signal: controller.signal,
                         },
                         newMessageData: {
                             content,
@@ -195,6 +193,8 @@ const ProjectDetailViewInner = () => {
                             enableExternalTools: webSearchEnabled && ffExternalTools,
                             enableImageTools: ffImageTools,
                             enableSmoothing: ffSmoothRendering,
+                            enableReasoning: isThinkingEnabled,
+                            modelTier,
                             imageAspectRatio: imageOptions?.aspectRatio,
                             canvasModeActive: false,
                             enableRetrievalTools: ffRetrievalTools,
@@ -215,8 +215,13 @@ const ProjectDetailViewInner = () => {
                 dispatch(clearProvisionalAttachments({ preserveIds: sentAttachmentIds }));
                 console.log('Message sent successfully');
             } catch (error) {
+                if (controller.signal.aborted) {
+                    return;
+                }
                 console.error('Error in handleSendInProject:', error);
                 throw error; // Re-throw to see it in error boundary
+            } finally {
+                generationRegistry.finish(conversationId, controller);
             }
         },
         [
@@ -235,6 +240,8 @@ const ProjectDetailViewInner = () => {
             ffVisualizationInstructions,
             personalization,
             hasLumoPlus,
+            isThinkingEnabled,
+            modelTier,
         ]
     );
 
