@@ -1926,7 +1926,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -6717,7 +6717,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "Падобна, што ваш часавы пояс змяніўся на ${ timezone }. Вы сапраўды хочаце абнавіць налады вашага часавага пояса?"
@@ -6748,6 +6748,21 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ]
     },
     "info": {
@@ -7852,6 +7867,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ]
     },
     "lumo_2026: Info": {
@@ -9829,6 +9850,12 @@
       ],
       "You'll lose access to:": [
         "Вы страціце доступ да:"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ]
     },
     "pass_signup_2024: Title": {
@@ -12135,7 +12162,7 @@
         "Дадаць загаловак падзеі"
       ],
       "Add more information related to this event": [
-        "Дадаць больш інфармацыі, якая звязана з гэтай падзеяй"
+        "Дадайце больш інфармацыі, якая звязана з гэтай падзеяй"
       ],
       "Add participants": [
         "Дадаць удзельнікаў"
@@ -12880,6 +12907,12 @@
       ],
       "Your subdomain is ready": [
         "Ваш паддамен гатовы да выкарыстання"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13713,6 +13746,11 @@
       ],
       "Passcode:": [
         "Код доступу:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     }
   }

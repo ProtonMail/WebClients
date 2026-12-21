@@ -956,6 +956,12 @@
       ],
       "Yes, it was me": [
         "Igen, én voltam"
+      ],
+      "Disable auto-add ${ MEET_APP_NAME } links feature": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolása"
+      ],
+      "Turn off auto-add": [
+        "Automatikus hozzáadás kikapcsolása"
       ]
     },
     "action": {
@@ -5922,6 +5928,9 @@
       ],
       "View request": [
         "Kérelem megtekintése"
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Új foglalási oldal hozzáadásához távolítson el egy meglévőt a ${ CALENDAR_APP_NAME } Foglalási oldalak oldalsávjából."
       ]
     },
     "info": {
@@ -6609,6 +6618,9 @@
       ],
       "Extremely Satisfied": [
         "Kiemelkedően Elégedett"
+      ],
+      "Securely share parts of your schedule through a booking page you can send to anyone.": [
+        "Napirendje részleteinek biztonságos megosztása egy foglalási oldalon, amit bárkinek elküldhet."
       ]
     },
     "Label for contact group color": {
@@ -10270,6 +10282,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Sikeresen lemondta az előfizetését."
+      ],
+      "Auto-add ${ MEET_APP_NAME } links disabled": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolva"
       ]
     },
     "Suffix": {
@@ -10439,7 +10454,7 @@
         "A(z) ${ feature } mostantól aktív"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "Account recovery": [
         "Fiók helyreállítás"

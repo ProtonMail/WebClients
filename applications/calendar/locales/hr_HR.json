@@ -113,7 +113,7 @@
         "Dopušteno je najviše ${ maxContacts } kontakata po grupi kontakata"
       ],
       "Attach screenshot(s)": [
-        "Priložite snimku(e) zaslona"
+        "Priloži jednu ili više snimaka zaslona"
       ],
       "Attention required": [
         "Potrebna je pažnja"
@@ -131,7 +131,7 @@
         "Otkaži pretplatu"
       ],
       "Cancel trial and pay": [
-        "Poništi probnu verziju i plati"
+        "Prekini probno razdoblje i plati"
       ],
       "Change password": [
         "Promjena lozinke"
@@ -203,7 +203,7 @@
         "Potvrdite otvaranje hiperveze ${ linkToShow }"
       ],
       "Connect apps and devices": [
-        "Poveži apl. i uređaje"
+        "Poveži aplikacije i uređaje"
       ],
       "Connect to video conferencing": [
         "Poveži se s videokonferencijom"
@@ -477,7 +477,7 @@
         "Sakrij pogođene kalendare"
       ],
       "Hide busy times": [
-        "Sakrij zauzeta vremena"
+        "Sakrij zauzete termine"
       ],
       "Hide more benefits": [
         "Sakrij više pogodnosti"
@@ -522,7 +522,7 @@
         "Povećaj"
       ],
       "Join calendar": [
-        "Pridružite se kalendaru"
+        "Pridruži se kalendaru"
       ],
       "Join with ${ MEET_APP_NAME }": [
         "Pridruži se uz ${ MEET_APP_NAME }"
@@ -549,10 +549,10 @@
         "Učitavanje konfiguracije Zooma"
       ],
       "Make this participant optional": [
-        "Postavi ovog sudionika kao neobaveznim"
+        "Označi ovog sudionika kao neobaveznog"
       ],
       "Make this participant required": [
-        "Postavi ovog sudionika kao obaveznim"
+        "Označi sudjelovanje ovog sudionika kao obvezno"
       ],
       "Manage addresses": [
         "Upravljanje adresama"
@@ -681,7 +681,7 @@
         "Prethodna godina"
       ],
       "Quit": [
-        "Prestati"
+        "Odustani"
       ],
       "Re-sign": [
         "Ponovna prijava"
@@ -834,7 +834,7 @@
         "Prikaži pogođene kalendare"
       ],
       "Show busy times": [
-        "Prikaži zauzeta vremena"
+        "Prikaži zauzete termine"
       ],
       "Show less": [
         "Prikaži manje"
@@ -996,7 +996,7 @@
         "Prikaži sva izvješća"
       ],
       "View contact details": [
-        "Vidi pojedinosti o kontaktu"
+        "Prikaži pojedinosti o kontaktu"
       ],
       "View invoice": [
         "Prikaži fakturu"
@@ -1049,7 +1049,7 @@
         "Zatvori obavijest"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
-        "prijeđite na niži paket ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+        "prijeđite na niži plan ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Go to today": [
         "Idi na današnji dan"
@@ -1092,7 +1092,7 @@
     },
     "Action subline": {
       "Anyone with the link can view your calendar": [
-        "Bilo tko s poveznicom može vidjeti Vaš kalendar"
+        "Svatko tko ima poveznicu može vidjeti Vaš kalendar"
       ],
       "They can view or edit your calendar": [
         "Mogu vidjeti ili uređivati Vaš kalendar"
@@ -1279,7 +1279,7 @@
         "Ako sada odete, neki događaji možda neće biti uvezeni"
       ],
       "By leaving now, you will lose your event.": [
-        "Izlaskom će te izgubiti vaš događaj."
+        "Ako sada izađete, izgubit ćete događaj."
       ],
       "Please do not close this tab. Some requests are still being processed in the background.": [
         "Nemojte zatvarati ovu karticu. Neki se zahtjevi još uvijek obrađuju u pozadini."
@@ -1332,10 +1332,10 @@
     },
     "b2b_trials_2025_Info": {
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews every ${ renewCycle } months. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Nakon što probni period završi dana ${ formattedDate1 }, pretvorit će se u plaćenu pretplatu koja se automatski obnavlja svakih ${ renewCycle } mjeseci. Nećete biti terećeni ako otkažete prije ${ formattedDate2 }."
+        "Po isteku probnog razdoblja (${ formattedDate1 }) počinje plaćena pretplata koja se automatski obnavlja u razmacima od ${ renewCycle } mj. Ako pretplatu otkažete prije ${ formattedDate2 }, ništa Vam nećemo naplatiti."
       ],
       "After the trial ends on ${ formattedDate1 }, it will become a paid subscription that auto-renews monthly. You won’t be charged if you cancel before ${ formattedDate2 }.": [
-        "Nakon što probni period završi dana ${ formattedDate1 }, pretvorit će se u plaćenu pretplatu koja se automatski obnavlja mjesečno. Nećete biti terećeni ako otkažete prije ${ formattedDate2 }."
+        "Po isteku probnog razdoblja (${ formattedDate1 }) počinje plaćena pretplata koja se automatski obnavlja svaki mjesec. Ako pretplatu otkažete prije ${ formattedDate2 }, ništa Vam nećemo naplatiti."
       ],
       "You can have up to ${ TRIAL_MAX_DEDICATED_IPS } dedicated server during the trial period.": [
         "Tijekom probnog razdoblja možete imati do ${ TRIAL_MAX_DEDICATED_IPS } namjenski poslužitelj."
@@ -1481,7 +1481,7 @@
         "Problem s prilagođenim domenama"
       ],
       "Docs problem": [
-        "Problem s Docs"
+        "Problem s aplikacijom Docs"
       ],
       "Drive problem": [
         "Problem s Driveom"
@@ -1790,7 +1790,7 @@
         "Sve premium značajke od ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ CALENDAR_SHORT_APP_NAME }"
       ],
       "Cancel and downgrade": [
-        "Poništi i unazadi"
+        "Otkaži pretplatu i prijeđi na niži plan"
       ],
       "Cloud storage and sharing for large files": [
         "Pohrana u oblaku i dijeljenje velikih datoteka"
@@ -1857,7 +1857,7 @@
     },
     "Collapsible tooltip": {
       "Collapse": [
-        "Minimiziraj"
+        "Sažmi"
       ],
       "Expand": [
         "Proširi"
@@ -2011,7 +2011,7 @@
         "Prethodno razdoblje"
       ],
       "Search events": [
-        "Traži događaje"
+        "Pretraži događaje"
       ],
       "Today": [
         "Danas"
@@ -2095,7 +2095,7 @@
     },
     "Contact image": {
       "Contact image": [
-        "Kontakt slika"
+        "Slika kontakta"
       ]
     },
     "Country name": {
@@ -2247,7 +2247,7 @@
         "Kina"
       ],
       "Christmas Island": [
-        "Božični otoci"
+        "Božićni otok"
       ],
       "Cocos (Keeling) Islands": [
         "Kokosovi (Keelingovi) otoci"
@@ -2325,7 +2325,7 @@
         "Estonija"
       ],
       "Eswatini": [
-        "Svazi"
+        "Esvatini"
       ],
       "Ethiopia": [
         "Etiopija"
@@ -2583,7 +2583,7 @@
         "Crna Gora"
       ],
       "Montserrat": [
-        "Montserat"
+        "Montserrat"
       ],
       "Morocco": [
         "Maroko"
@@ -2784,7 +2784,7 @@
         "Surinam"
       ],
       "Svalbard and Jan Mayen": [
-        "Svalbard i Jan Mayen otoci"
+        "Svalbard i Jan Mayen"
       ],
       "Swaziland": [
         "Svaziland"
@@ -2808,7 +2808,7 @@
         "Tadžikistan"
       ],
       "Tanzania": [
-        "Tanzania"
+        "Tanzanija"
       ],
       "Tanzania, United Republic of": [
         "Tanzanija, Ujedinjena Republika"
@@ -2909,7 +2909,7 @@
     },
     "Country select label": {
       "Based on your time zone": [
-        "Temeljeno na Vašoj vremenskoj zoni"
+        "Na temelju Vaše vremenske zone"
       ]
     },
     "Custom frequency option": {
@@ -3084,7 +3084,7 @@
         "Označite događaje bojama kako biste lakše organizirali svoj dan, pratili svoje vrijeme i odredili prioritete zadataka."
       ],
       "Configure this first to activate your organization and customize your email address.": [
-        "Konfigurirajte ovo prvo kako biste aktivirali svoju organizaciju i prilagodili e-poštu."
+        "Najprije ovo postavite kako biste aktivirali svoju organizaciju i prilagodili svoju adresu e-pošte."
       ],
       "Connect your CRM, website, printers, and more.": [
         "Poveži svoj CRM, web stranicu, pisače i još mnogo toga."
@@ -3159,7 +3159,7 @@
         "Postavite korisničke račune za sve korisnike i pozovite ih da se pridruže ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
-        "Pojednostavi sinkronizaciju i zakazivanje pomoću zajedničkih kalendara."
+        "Pojednostavite sinkronizaciju i zakazivanje s pomoću dijeljenih kalendara."
       ],
       "This can take a few minutes. Meanwhile, you can continue using ${ CALENDAR_APP_NAME } as usual.": [
         "To može potrajati nekoliko minuta. U međuvremenu možete nastaviti koristiti ${ CALENDAR_APP_NAME } kao i obično."
@@ -3281,13 +3281,13 @@
         "Ne želim podijeliti"
       ],
       "I found a cheaper VPN": [
-        "Pronašao sam jeftiniji VPN"
+        "Dostupan mi je jeftiniji VPN"
       ],
       "I found a VPN with better features": [
-        "Pronašao sam VPN s boljim značajkama"
+        "Drugi VPN nudi bolje značajke"
       ],
       "I have not managed to connect": [
-        "Nisam se uspio povezati"
+        "Povezivanje mi nije uspjelo"
       ],
       "I only needed a VPN short-term": [
         "VPN mi je bio potreban samo kratkoročno"
@@ -3311,7 +3311,7 @@
         "Prebacivanje na drugog pružatelja usluge"
       ],
       "Temporary need, may come back in the future": [
-        "Privremena potreba, može se vratiti u budućnosti"
+        "Usluga mi je trebala samo privremeno. Možda ću se vratiti."
       ],
       "The VPN is too slow": [
         "VPN je prespor"
@@ -3335,10 +3335,10 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Učitaj za Linux"
+        "Preuzmi za Linux"
       ],
       "Download for macOS": [
-        "Učitaj za macOS"
+        "Preuzmi za macOS"
       ],
       "Download for Windows": [
         "Preuzmi za Windows"
@@ -3392,7 +3392,7 @@
     },
     "Duplicate event button tooltip": {
       "Duplicate event": [
-        "Dvaput dupliciraj događaj"
+        "Dupliciraj događaj"
       ]
     },
     "Duration": {
@@ -3655,7 +3655,7 @@
         "Datum završetka ne može biti prazan"
       ],
       "Ends on date must be after start time": [
-        "Datum završetka mora biti nakon datuma početka"
+        "Datum završetka mora biti nakon vremena početka"
       ],
       "Enter 6 digits": [
         "Unesite 6 znamenki"
@@ -3688,7 +3688,7 @@
         "Dešifriranje ključa sesije nije uspjelo"
       ],
       "Failed to get event": [
-        "Neuspješno dohvaćanje događaja"
+        "Događaj nije moguće dohvatiti"
       ],
       "Failed to get original occurrence in series": [
         "Neuspješno dohvaćanje originalnog pojavljivanja u seriji"
@@ -3745,7 +3745,7 @@
         "Nevažeći IBAN"
       ],
       "Invalid link to the event": [
-        "Nevažeća pozivnica na događaj"
+        "Nevažeća poveznica na događaj"
       ],
       "Invalid name": [
         "Nevažeći naziv"
@@ -3871,7 +3871,7 @@
         "Molimo unesite poštanski kôd"
       ],
       "Please enter ZIP code": [
-        "Molimo unesite ZIP kôd"
+        "Unesite poštanski broj (ZIP)"
       ],
       "Please fix the highlighted conflict to proceed.": [
         "Riješite istaknuti sukob da biste nastavili.",
@@ -3885,7 +3885,7 @@
         "Molimo odaberite državu"
       ],
       "Please select a state": [
-        "Molimo odaberite državu"
+        "Odaberite saveznu državu, pokrajinu ili teritorij"
       ],
       "Please select billing country": [
         "Molimo odaberite državu naplate"
@@ -3897,10 +3897,10 @@
         "Port je obavezan"
       ],
       "Primary address key is not decrypted": [
-        "Ključ primarne privatne adrese nije dešifriran"
+        "Ključ primarne adrese nije dešifriran"
       ],
       "Primary address key is not decrypted.": [
-        "Ključ primarne privatne adrese nije dešifriran."
+        "Ključ primarne adrese nije dešifriran."
       ],
       "Primary key is not valid for sending": [
         "Primarni ključ nije valjan za slanje"
@@ -3974,10 +3974,10 @@
         "Adresa bi mogla biti pogrešno napisana"
       ],
       "The amount due has changed. Please try again.": [
-        "Iznos za plaćanje se promijenio. Molimo pokušajte ponovno."
+        "Iznos za plaćanje promijenio se. Pokušajte ponovno."
       ],
       "The email addresses do not match": [
-        "Adrese e-pošte se ne podudaraju"
+        "Adrese e-pošte ne podudaraju se"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Naziv mape je nevažeći. Odaberite drugi naziv."
@@ -4105,7 +4105,7 @@
         "Nije bilo moguće dodijeliti pristup ključu organizacije"
       ],
       "Meeting not created. Try again.": [
-        "Sastanak nije izrađen. Pokušaj ponovno."
+        "Sastanak nije stvoren. Pokušajte ponovno."
       ],
       "That subdomain is taken. Choose a different one.": [
         "Ta je poddomena zauzeta. Odaberite drugu."
@@ -4241,7 +4241,7 @@
         "Nedostaje početno vrijeme"
       ],
       "No UID, title or start time": [
-        "Nema UID, naslov ili početno vrijeme"
+        "Nedostaje UID, naslov ili vrijeme početka"
       ],
       "Notification out of bounds": [
         "Obavijest je izvan granica"
@@ -4317,7 +4317,7 @@
     },
     "Event canceled status badge": {
       "canceled": [
-        "poništeno"
+        "otkazano"
       ]
     },
     "Event form": {
@@ -4438,7 +4438,7 @@
         "Pozivatelj: ${ inviteEmail }"
       ],
       "Lifetime accounts cannot join a family plan.": [
-        "Korisnički računi s Lifetime planom ne mogu se pridružiti obiteljskom planu."
+        "Računi s planom Lifetime ne mogu se pridružiti obiteljskom planu."
       ],
       "Manage addresses": [
         "Upravljanje adresama"
@@ -4447,7 +4447,7 @@
         "Vlasnici plana s članovima ne mogu se pridružiti drugom obiteljskom planu."
       ],
       "Sorry, you can't switch plans at this time.": [
-        "Nažalost, trenutno ne možete promijeniti plan."
+        "Trenutačno ne možete promijeniti plan."
       ],
       "Storage assigned to you: ${ assignedStorage }": [
         "Dodijeljena pohrana: ${ assignedStorage }"
@@ -4532,7 +4532,7 @@
         "Nešto je pošlo po zlu prilikom provjere autentičnosti Vašeg sigurnosnog ključa. Pokušajte ponovno."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "Zahtjev za sigurnosni ključ je otkazan ili je isteklo vrijeme čekanja. Pokušaj ponovno."
+        "Zahtjev za sigurnosni ključ otkazan je ili je isteklo vrijeme čekanja. Pokušajte ponovno."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Ovaj preglednik ne podržava sigurnosne ključeve. Pokušajte s drugim preglednikom."
@@ -4549,7 +4549,7 @@
         "Sigurnosni ključ"
       ],
       "Still waiting?": [
-        "Još čekaš?"
+        "Još čekate?"
       ],
       "Touch your security key to continue.": [
         "Dodirni sigurnosni ključ za nastavak."
@@ -4613,7 +4613,7 @@
     },
     "Font face option": {
       "System default": [
-        "Zadani sustav"
+        "Zadani font sustava"
       ],
       "Theme font": [
         "Font teme"
@@ -4624,7 +4624,7 @@
         "Veliko"
       ],
       "Medium (recommended)": [
-        "Srednjo (preporučeno)"
+        "Srednje (preporučeno)"
       ],
       "Small": [
         "Malo"
@@ -4751,19 +4751,19 @@
         "Uređeni događaj nije podržan"
       ],
       "End time out of bounds": [
-        "Krajnje vrijeme je van granica"
+        "Vrijeme završetka izvan je dopuštenog raspona"
       ],
       "Event validation failed": [
         "Neuspjela provjera valjanosti događaja"
       ],
       "Floating times not supported": [
-        "Floating vremena nisu podržana"
+        "Lokalno vrijeme bez zadane vremenske zone nije podržano"
       ],
       "Malformed all-day event": [
         "Nevažeći cjelodnevni događaj"
       ],
       "Malformed end time": [
-        "Nevažeće krajnje vrijeme"
+        "Neispravan format vremena završetka"
       ],
       "Malformed recurring event": [
         "Neispravan ponavljajući događaj"
@@ -4778,7 +4778,7 @@
         "Ponavljajući događaj nema ponavljanja"
       ],
       "Recurring rule not supported": [
-        "Ponavljajuće pravilo nije podržano"
+        "Pravilo ponavljanja nije podržano"
       ],
       "Start time out of bounds": [
         "Početno vrijeme je van granica"
@@ -4811,10 +4811,10 @@
         "Šifriranje i dodavanje događaja u vaš kalendar: ${ totalImported }/${ totalToImport }"
       ],
       "Event successfully imported. The imported event will now appear in your calendar.": [
-        "Događaj je uspješno uvezen. Uvezeni događaj će se sada pojaviti u vašem kalendaru."
+        "Događaj je uspješno uvezen. Sada će se prikazati u kalendaru."
       ],
       "Events successfully imported. The imported events will now appear in your calendar.": [
-        "Događaji su uspješno uvezeni. Uvezeni događaji će se sada pojaviti u vašem kalendaru."
+        "Događaji su uspješno uvezeni. Sada će se prikazati u kalendaru."
       ],
       "Please don't close the tab before the importing process is finished.": [
         "Nemojte zatvarati karticu prije nego što postupak uvoza završi."
@@ -4862,10 +4862,10 @@
         "Došlo je do pogreške prilikom šifriranja i dodavanja vaših kontakta. Nije moguće uvesti nijedan kontakt."
       ],
       "Contact successfully imported. The imported contact will now appear in your contact list.": [
-        "Kontakt je uspješno uvezen. Uvezeni kontakt će se sada pojaviti u vašoj listi kontakata."
+        "Kontakt je uspješno uvezen. Sada će se prikazati na popisu kontakata."
       ],
       "Contacts successfully imported. The imported contacts will now appear in your contact list.": [
-        "Kontakti su uspješno uvezeni. Uvezeni kontakti će se sada pojaviti u vašoj listi kontakata."
+        "Kontakti su uspješno uvezeni. Sada će se prikazati na popisu kontakata."
       ]
     },
     "Import contact error": {
@@ -5126,10 +5126,10 @@
         "${ MEET_APP_NAME } videopoziv"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "${ PASS_SHORT_APP_NAME } doživotna ponuda nema cijenu obnove, to je jednokratno plaćanje za doživotni pristup ${ PASS_SHORT_APP_NAME }."
+        "Za doživotni pristup usluzi ${ PASS_SHORT_APP_NAME } plaćate samo jednom. Za tu ponudu usluge ${ PASS_SHORT_APP_NAME } nema naknade za obnovu."
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }. Your ${ planTitle } subscription renewal price and date remain unchanged.": [
-        "Doživotna ponuda za ${ PASS_SHORT_APP_NAME } nema cijenu obnove, to je jednokratno plaćanje za doživotni pristup za ${ PASS_SHORT_APP_NAME }. Cijena i datum obnove vaše ${ planTitle } pretplata ostaju nepromijenjeni."
+        "Za doživotni pristup usluzi ${ PASS_SHORT_APP_NAME } plaćate samo jednom. Za tu ponudu usluge ${ PASS_SHORT_APP_NAME } nema naknade za obnovu. Cijena i datum obnove pretplate na plan ${ planTitle } ostaju nepromijenjeni."
       ],
       "${ plan.Title } requires at least 1 dedicated server ${ serverPricePerMonth }": [
         "${ plan.Title } zahtijeva barem 1 namjenski poslužitelj ${ serverPricePerMonth }"
@@ -5213,7 +5213,7 @@
         "**Dobivate ${ referrerRewardAmount }** u kreditima za svakog prijatelja koji se pretplati."
       ],
       "A cancellation email will be sent to removed participants.": [
-        "E-poruka o otkazivanju biti će poslana svim uklonjenim sudionicima."
+        "Uklonjenim sudionicima poslat će se poruka e-pošte o otkazivanju."
       ],
       "A cancellation email will be sent to the event participants. Would you like to delete all events in this series?": [
         "E-pošta o otkazivanju bit će poslana sudionicima događaja. Želite li izbrisati sve događaje u ovom nizu?"
@@ -5342,7 +5342,7 @@
         "Stanje od vaše prethodne pretplate"
       ],
       "Based on your time zone": [
-        "Temeljeno na Vašoj vremenskoj zoni"
+        "Na temelju Vaše vremenske zone"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Prije zahtjeva za novi kôd za potvrdu, provjerite svoju mapu s neželjenom poštom i provjerite je li ${ strong } ispravna adresa."
@@ -5423,7 +5423,7 @@
         "Nastavi"
       ],
       "Copy the link to clipboard": [
-        "Kopiraj poveznica u međuspremnik"
+        "Kopiraj poveznicu u međuspremnik"
       ],
       "Copy your referral link": [
         "Kopiraj svoju poveznicu preporuke"
@@ -5466,7 +5466,7 @@
         "Prilagođeno dnevno"
       ],
       "Custom email domains": [
-        "Prilagođene domene"
+        "Prilagođene domene e-pošte"
       ],
       "Custom monthly": [
         "Prilagođeno mjesečno"
@@ -5516,7 +5516,7 @@
         "Snizi status"
       ],
       "Download current logs": [
-        "Učitaj trenutne zapisnike"
+        "Preuzmi trenutačne zapisnike"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "Preuzmite svoju omiljenu aplikaciju danas i ponesite privatnost sa sobom gdje god idete."
@@ -5620,7 +5620,7 @@
         "Zaboravili ste lozinku?"
       ],
       "Frequency modifications will be lost.": [
-        "Izmjene frekvencije bit će izgubljene."
+        "Izgubit će se izmjene učestalosti ponavljanja."
       ],
       "Geoblocking": [
         "Geoblokiranje"
@@ -5862,7 +5862,7 @@
         "Brojke"
       ],
       "Occurrences previously updated by the organizer will be kept, but some of your answers will be lost.": [
-        "Ponavljanja koja je organizator prethodno ažurirao zadržati će se, ali neki od vaših odgovora će se ukloniti."
+        "Zadržat će se ponavljanja koja je organizator prethodno ažurirao, ali izgubit ćete neke svoje odgovore."
       ],
       "Occurrences previously updated by the organizer will be kept.": [
         "Ponavljanja koja je organizator prethodno ažurirao bit će zadržana."
@@ -5874,7 +5874,7 @@
         "Vlasnik je jedan ili više vaših pouzdanih ključeva označio kao „ugrožene”. Preporučujemo da uklonite povjerenje za ove ključeve."
       ],
       "Open shortcut cheat sheet": [
-        "Otvori šalabahter s prečacima"
+        "Otvori pregled tipkovnih prečaca"
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otvorite vodič za preporučene radnje i korisne poveznice."
@@ -5984,7 +5984,7 @@
         "Zadana privatnost"
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
-        "Privatno pregledavanje (ili \"anonimni\" način rada) korisno je samo za skrivanje vaše aktivnosti na vašem uređaju. Оно sprječava vaš preglednik da sprema povijest i kolačiće, ali vas ne čini nevidljivima. Vaš ISP, mrežni administrator i web stranice koje posjećujete i dalje mogu vidjeti što radite na mreži."
+        "Privatno pregledavanje (ili „anonimni način rada”) skriva Vašu aktivnost samo na uređaju kojim se služite. Preglednik tada ne sprema povijest pregledavanja ni kolačiće, ali time ne postajete nevidljivi. Vaš davatelj internetskih usluga (ISP), mrežni administrator i mrežne stranice koje posjećujete i dalje mogu vidjeti što radite na mreži."
       ],
       "Range already exists.": [
         "Raspon već postoji."
@@ -6002,7 +6002,7 @@
         "Podaci za oporavak ostat će na ovom uređaju, osim ako ne odaberete njihovo brisanje."
       ],
       "Referral link copied to your clipboard": [
-        "Referalna poveznica je kopirana u Vaš međuspremnik"
+        "Poveznica za preporuku kopirana je u međuspremnik"
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Osvježavanje stranice ili ${ link } će automatski riješiti većinu problema."
@@ -6037,7 +6037,7 @@
         "Sesija je istekla"
       ],
       "Set up your organization": [
-        "Postavite vašu organizaciju"
+        "Postavite svoju organizaciju"
       ],
       "Setting up ${ feature }…": [
         "Postavljanje ${ feature }…"
@@ -6055,7 +6055,7 @@
         "Neke vlade blokiraju ili ograničavaju pristup određenim web stranicama. VPN pomaže zaobići cenzuru, čuvajući vašu aktivnost i identitet privatnima."
       ],
       "Some of your answers to occurrences previously updated by the organizer will be lost.": [
-        "Ukloniti će se neki vaši odgovori na događaje koje je organizator prethodno ažurirao."
+        "Izgubit ćete neke odgovore na ponavljanja koja je organizator prethodno ažurirao."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Neke web stranice i usluge streamanja blokiraju sadržaj po regijama. VPN vam omogućuje da zaobiđete ta ograničenja i slobodno pristupite internetu."
@@ -6099,7 +6099,7 @@
         "Preuzmite kontrolu nad svojim digitalnim životom"
       ],
       "Temporarily unavailable due to high demand. Please try again later.": [
-        "Privremeno nedostupno zbog visoke potražnje. Molimo pokušajte ponovno kasnije."
+        "Privremeno nedostupno zbog velike potražnje. Pokušajte ponovno kasnije."
       ],
       "Thank you for choosing ${ BRAND_NAME } to secure your organization.": [
         "Hvala vam što ste odabrali ${ BRAND_NAME } za zaštitu svoje organizacije."
@@ -6165,7 +6165,7 @@
         "Događaj je ažuriran. Organizator neće biti obaviješten da odbijate pozivnicu jer ne možete poslati e-poštu s pozvane adrese. Želite li ipak izbrisati ovaj događaj?"
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
-        "Ovo je naziv ili nadimak vaše organizacija koji će vaši korisnik vidjeti. Možete ga promijeniti bilo kada."
+        "Ovo je naziv ili nadimak organizacije koji će vidjeti Vaši korisnici. Možete ga promijeniti u bilo kojem trenutku."
       ],
       "This is now your ${ defaultEmailAddress } for sending new messages.": [
         "Ovo je sada vaša ${ defaultEmailAddress } za slanje novih poruka."
@@ -6291,7 +6291,7 @@
         "Poslat ćemo vam e-poštu čim uvoz završi."
       ],
       "We'll get back to you shortly.": [
-        "Javit ćemo vam se uskoro."
+        "Uskoro ćemo Vam se javiti."
       ],
       "We'll notify you when the import is done.": [
         "Obavijestit ćemo vas kada uvoz bude dovršen."
@@ -6430,10 +6430,10 @@
         "Poništili ste lozinku te događaji povezani sa sljedećim kalendarima se sada mogu dešifrirati."
       ],
       "You may be redirected to your bank’s website.": [
-        "Možda ćete biti preusmjereni na web stranicu svoje banke."
+        "Možda ćete biti preusmjereni na mrežnu stranicu svoje banke."
       ],
       "You previously rejected this invitation. Ask the owner for a re-invite": [
-        "Prethodno ste odbili ovu pozivnicu. Pitajte vlasnika da Vas ponovno pozove"
+        "Prethodno ste odbili ovu pozivnicu. Zamolite vlasnika da Vas ponovno pozove"
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Izgubit ćete pristup značajkama ${ planTitle } na ovaj datum."
@@ -6483,7 +6483,7 @@
         "Vaš ${ BRAND_NAME } korisnički račun je trenutno suspendiran. Nakon 28 dana, e-pošta se više neće isporučivati u vašu pristiglu poštu, poveznice za dijeljenje na vašem disku bit će blokirane, a nećete moći učitati nove datoteke. Kako biste nastavili koristiti uobičajenu uslugu, molimo vas da platite sve neplaćene fakture."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
-        "Vaša ${ plan } pretplata bit će zamijenjena s ${ PASS_SHORT_APP_NAME } Lifetime. Preostali iznos Vaše pretplate bit će dodan na Vaš korisnički račun. Doživotna ponuda za ${ PASS_SHORT_APP_NAME } nema cijenu obnove, to je jednokratno plaćanje za doživotni pristup usluzi ${ PASS_SHORT_APP_NAME }."
+        "Pretplatu na plan ${ plan } zamijenit će ${ PASS_SHORT_APP_NAME } Lifetime. Preostali iznos pretplate pripisat ćemo Vašem korisničkom računu. Za doživotni pristup usluzi ${ PASS_SHORT_APP_NAME } plaćate samo jednom. Za tu ponudu usluge ${ PASS_SHORT_APP_NAME } nema naknade za obnovu."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Vaš račun ima najmanje jednu neplaćenu fakturu. Vaš će pristup uskoro biti ograničen. ${ payInvoiceLink }"
@@ -6560,7 +6560,7 @@
         "Vaš ugovoreni plan započinje ${ renewalTime } i automatski će se obnavljati svakih ${ cycle } mjeseci."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Vaš zakazani plan počinje ${ renewalTime } i automatski će se obnavljati svakog mjeseca."
+        "Novi plan počinje vrijediti ${ renewalTime }. Pretplata će se automatski obnavljati svaki mjesec."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Vaša će se pretplata automatski obnoviti ${ renewalTime }."
@@ -6618,7 +6618,7 @@
         "1 trezor po korisniku"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Jamstvo povrata novca u roku od 30 dana: otkažite u roku od 30 dana od kupnje i obratite se službi ${ customerSupportLink } radi povrata novca."
+        "Jamstvo povrata novca vrijedi 30 dana. Za povrat novca otkažite pretplatu u roku od 30 dana od kupnje i obratite nam se putem poveznice „${ customerSupportLink }”."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "Potrebno je odobriti novu prijavu na vaš korisnički račun za ${ BRAND_NAME }."
@@ -6630,7 +6630,7 @@
         "Nakon ažuriranja Mac može zatražiti lozinku. Unesite lozinku kojom otključavate Mac pa kliknite Uvijek dopusti kako biste ostali prijavljeni. ${ learnMore }"
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
-        "Zatražite od administratora da nadogradi paket ili ukloni stranicu s bočne trake „Stranice za zakazivanje” u aplikaciji ${ CALENDAR_APP_NAME }."
+        "Zatražite od administratora da nadogradi plan ili ukloni stranicu s bočne trake „Stranice za zakazivanje” u aplikaciji ${ CALENDAR_APP_NAME }."
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Ovisno o upitu, pomoćnik s umjetnom inteligencijom može zatražiti više informacija ili predložiti rješenje prije nego što te poveže sa savjetnikom. ${ learnMoreLink }"
@@ -6645,7 +6645,7 @@
         "Ako ste izgubili pristup aplikaciji autentifikatora, možete upotrijebiti 1 od 16 kodova za oporavak koje ste dobili pri postavljanju dvofaktorske autentifikacije. ${ learnMoreLink }"
       ],
       "Importing your data from ${ fromEmail }.": [
-        "Uvozimo vaše podatke iz računa ${ fromEmail }."
+        "Uvozimo podatke s računa ${ fromEmail }."
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Zapisnici nam pomažu razumjeti što se dogodilo prije problema. Sadrže radnje u aplikaciji i poruke o pogreškama, bez sadržaja poruka."
@@ -6876,13 +6876,13 @@
         "Otvori izbornik brzih radnji"
       ],
       "Open this modal": [
-        "Otvori ovaj modal"
+        "Otvori ovaj dijaloški okvir"
       ],
       "Previous period": [
         "Prethodno razdoblje"
       ],
       "Search events": [
-        "Traži događaje"
+        "Pretraži događaje"
       ],
       "Today": [
         "Danas"
@@ -6963,7 +6963,7 @@
         "Cijeli dan"
       ],
       "All-day event notifications": [
-        "Obavijesti cjelodnevnog događaja"
+        "Obavijesti o cjelodnevnim događajima"
       ],
       "Amount": [
         "Iznos"
@@ -6978,7 +6978,7 @@
         "Lozinka aplikacije"
       ],
       "Attach screenshot(s)": [
-        "Priložite snimku(e) zaslona"
+        "Priložite jednu ili više snimaka zaslona"
       ],
       "Authenticator app": [
         "Aplikacija autentifikatora"
@@ -7029,7 +7029,7 @@
         "Grad"
       ],
       "Code is 6 digits without spaces": [
-        "Kod se sastoji od 6 znamenki bez razmaka."
+        "Kôd se sastoji od 6 znamenki bez razmaka"
       ],
       "Color": [
         "Boja"
@@ -7062,13 +7062,13 @@
         "Kopirajte poveznicu ili upravljajte svojom stranicom odavde u bilo kojem trenutku."
       ],
       "Could you please let us know which provider?": [
-        "Možete li molim vas navesti o kojem se pružatelju usluge radi?"
+        "Možete li navesti o kojem je pružatelju usluge riječ?"
       ],
       "Could you please specify which streaming service?": [
         "Možete li molim vas navesti o kojoj se usluzi za streamanje radi?"
       ],
       "Could you please specify?": [
-        "Možete li, molimo, precizirati?"
+        "Možete li pojasniti?"
       ],
       "Country": [
         "Država"
@@ -7137,7 +7137,7 @@
         "Trajanje događaja"
       ],
       "Event notifications": [
-        "Obavijesti događaja"
+        "Obavijesti o događaju"
       ],
       "Event title": [
         "Naziv događaja"
@@ -7203,7 +7203,7 @@
         "Tipkovni prečaci"
       ],
       "Label messages as": [
-        "Označi poruku kao"
+        "Označi poruke kao"
       ],
       "Language": [
         "Jezik"
@@ -7266,10 +7266,10 @@
         "Obavijesti"
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
-        "Obavijesti su onemogućene, kako biste ih omogućili promijenite postavke preglednika."
+        "Obavijesti su onemogućene. Da biste ih omogućili, promijenite postavke preglednika."
       ],
       "On": [
-        "Uključeno"
+        "Dani ponavljanja"
       ],
       "Operating system": [
         "Operativni sustav"
@@ -7328,7 +7328,7 @@
         "Glavno"
       ],
       "Proration": [
-        "Proration"
+        "Razmjerni obračun"
       ],
       "Public keys": [
         "Javni ključevi"
@@ -7340,7 +7340,7 @@
         "Ukloni ${ MEET_APP_NAME } videokonferenciju"
       ],
       "Remove Zoom video conference": [
-        "Ukloni Zoom video sastanak"
+        "Ukloni videokonferenciju na Zoomu"
       ],
       "Repeat weekly": [
         "Ponovi tjedno"
@@ -7391,7 +7391,7 @@
         "Mogućnosti pretplate"
       ],
       "Sync with system": [
-        "Sinkroniziraj s operativnim sistemom"
+        "Sinkroniziraj sa sustavom"
       ],
       "System information": [
         "Informacije o sustavu"
@@ -7454,7 +7454,7 @@
         "Što se dogodilo?"
       ],
       "Why would you like to cancel?": [
-        "Zašto želite poništiti pretplatu?"
+        "Zašto želite otkazati pretplatu?"
       ],
       "Your calendar URL": [
         "URL vašeg kalendara"
@@ -7627,13 +7627,13 @@
         "Kako postaviti prilagođenu domenu"
       ],
       "How to set up SMTP": [
-        "Kako postavi SMTP"
+        "Kako postaviti SMTP"
       ],
       "How to share a calendar": [
         "Kako podijeliti kalendar"
       ],
       "How to share via email": [
-        "Kako podijeliti putem e-pošte"
+        "Kako dijeliti e-poštom"
       ],
       "How to use ${ DARK_WEB_MONITORING_NAME }": [
         "Kako koristiti ${ DARK_WEB_MONITORING_NAME }"
@@ -7959,7 +7959,7 @@
         "Uredi kalendar"
       ],
       "Get a country's official public holidays calendar.": [
-        "Dodajte službene državne kalendare javnih praznika."
+        "Dodajte službeni kalendar praznika odabrane države."
       ],
       "How to import calendars from another service": [
         "Kako uvesti kalendare iz druge usluge"
@@ -8353,7 +8353,7 @@
         "Surađujte i podijelite velike datoteke"
       ],
       "Contact groups": [
-        "Grupa kontakata"
+        "Grupe kontakata"
       ],
       "Contact groups management": [
         "Upravljanje grupama kontakata"
@@ -8362,7 +8362,7 @@
         "Prilagođena i sigurna poslovna e-pošta"
       ],
       "Custom email domains": [
-        "Prilagođene domene"
+        "Prilagođene domene e-pošte"
       ],
       "Custom fields": [
         "Prilagođena polja"
@@ -8392,7 +8392,7 @@
         "Pomoćnik za uvoz Easy Switch"
       ],
       "Email client support (via IMAP/SMTP)": [
-        "Podrška email klijenta (putem IMAP/SMTP)"
+        "Podrška za klijente e-pošte (putem protokola IMAP i SMTP)"
       ],
       "Email groups": [
         "Grupe e-pošte"
@@ -8422,10 +8422,10 @@
         "Zajamčen povrat novca unutar 30 dana"
       ],
       "GDPR data processing agreement": [
-        "Ugovor o obradi podataka GDPR"
+        "Ugovor o obradi podataka u skladu s GDPR-om"
       ],
       "Generate emails with a prompt": [
-        "Generirajte e-poštu uz upit"
+        "Sastavljajte poruke e-pošte na temelju upita"
       ],
       "Group management (coming soon)": [
         "Upravljanje grupom (uskoro)"
@@ -8503,7 +8503,7 @@
         "Zahtijevajte 2FA za organizaciju"
       ],
       "Router support": [
-        "Podrška za router"
+        "Podrška za usmjerivače"
       ],
       "Save time emailing": [
         "Uštedite vrijeme pri slanju e-pošte"
@@ -8545,7 +8545,7 @@
         "SSO integracija"
       ],
       "Strict no-logs policy": [
-        "Stroga politika ne spremanja zapisa"
+        "Stroga pravila o nebilježenju aktivnosti"
       ],
       "Support for up to 2 users": [
         "Podrška za do 2 korisnika"
@@ -8933,7 +8933,7 @@
         "Ponovno pokreni korisničke lozinke i ponovno pokreni dvofaktorsku autentikaciju za korisnike"
       ],
       "Route your internet traffic through the Tor network with a single click": [
-        "Usmjerite svoj internetski promet kroz Tor mreža jednim klikom"
+        "Jednim klikom usmjerite internetski promet kroz mrežu Tor"
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "Osigurajte svoje datoteke sa šifriranom pohranom u oblaku. Uključuje automatsku sinkronizaciju, šifrirano dijeljenje datoteka i još puno toga."
@@ -8963,7 +8963,7 @@
         "Posebno dizajniran NetShield štiti Vaš uređaj i ubrzava Vaše pregledavanje blokiranjem oglasa, pratitelja i zlonamjernih programa"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME }, and ${ PASS_APP_NAME }": [
-        "Prostor za pohranu dijeli se između ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } o ${ PASS_APP_NAME }"
+        "Prostor za pohranu zajednički je aplikacijama ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, ${ DRIVE_APP_NAME } i ${ PASS_APP_NAME }"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME }, and ${ DRIVE_APP_NAME }. Administrators can allocate different storage amounts to users in their organization": [
         "Prostor za pohranu dijeli se između ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } i ${ DRIVE_APP_NAME }. Administratori mogu dodijeliti različite količine prostora za pohranu korisnicima u svojoj organizaciji"
@@ -9434,7 +9434,7 @@
         "kontaktirajte naš tim za podršku"
       ],
       "Continue": [
-        "Nastavite"
+        "Nastavi"
       ],
       "Enjoy free business security features until ${ trialEndsOnFormatted }.": [
         "Uživajte u besplatnim poslovnim sigurnosnim značajkama do ${ trialEndsOnFormatted }."
@@ -9446,10 +9446,10 @@
         "Ako trebate pomoć,"
       ],
       "Once your full subscription starts...": [
-        "Kada vaša puna pretplata započne..."
+        "Kad započne redovna pretplata…"
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
-        "Još uvijek možete poništiti unutar 30 dana i dobiti povrat sredstava proporcionalno vremenu korištenja."
+        "I dalje možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "You can use ${ planTitle } until the trial ends, and you won’t be charged.": [
         "Možete koristiti ${ planTitle } dok probna verzija ne završi i nećete biti terećeni."
@@ -9467,10 +9467,10 @@
         "**Do tada možete otkazati pretplatu u bilo kojem trenutku.** Paket ${ planTitle } možete besplatno koristiti do kraja probnog razdoblja."
       ],
       "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
-        "**Predomislili ste se nakon probnog razdoblja?** Otkažite pretplatu u roku od 30 dana od prve uplate i vratit ćemo vam iznos za neiskorišteno razdoblje."
+        "**Predomislili ste se nakon probnog razdoblja?** Otkažite pretplatu u roku od 30 dana od prve uplate i vratit ćemo Vam iznos za neiskorišteno razdoblje."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
-        "**Nakon što započne redovna pretplata...** I dalje je možete otkazati u roku od 30 dana i ostvariti razmjerni povrat."
+        "**Kad započne redovna pretplata…** I dalje možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "Add a payment method": [
         "Dodajte način plaćanja"
@@ -9482,7 +9482,7 @@
         "kako biste i nakon isteka probnog razdoblja mogli koristiti sve značajke."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
-        "možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat."
+        "možete otkazati pretplatu u roku od 30 dana i ostvariti razmjerni povrat novca."
       ]
     },
     "Option": {
@@ -9586,7 +9586,7 @@
         "Sigurno dijeljenje trezora"
       ],
       "Secure vault, item and link sharing": [
-        "Siguran trezor, dijeljenje stavki i poveznica"
+        "Sigurno dijeljenje trezora, stavki i poveznica"
       ]
     },
     "pass_signup_2023: Title": {
@@ -9740,7 +9740,7 @@
         "${ rate } % poreza: ${ taxAmountElement }"
       ],
       "Amount due after trial on ${ formattedDate }": [
-        "Iznos za plaćanje nakon završetka probe dana ${ formattedDate }"
+        "Iznos za plaćanje nakon isteka probnog razdoblja (${ formattedDate })"
       ],
       "Billing Country": [
         "Država naplate"
@@ -9791,10 +9791,10 @@
         "Najprije ponovno aktivirajte svoju pretplatu kako biste smanjili broj dodataka."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
-        "Cijena obnove podložna je promjenama u skladu s ${ termsAndConditionsLink }."
+        "Cijena obnove može se promijeniti kako predviđaju ${ termsAndConditionsLink }."
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "Obnavlja se po cijeni od ${ renewPriceStr }, poništi bilo kada."
+        "Cijena obnove iznosi ${ renewPriceStr }. Pretplatu možete otkazati u bilo kojem trenutku."
       ],
       "Tax ${ rate }%": [
         "Porez ${ rate } %"
@@ -9821,7 +9821,7 @@
         "Posebno snižena cijena vrijedi za prvih ${ subscriptionLength } mjeseci."
       ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Posebno snižena cijena vrijedi za prvi mjesec. Nakon toga automatski će se obnavljati po cijeni od ${ renewPriceStr } svakog mjeseca. Možete otkazati u bilo kojem trenutku."
+        "Posebno snižena cijena vrijedi za prvi mjesec. Nakon toga pretplata se automatski obnavlja svaki mjesec po cijeni od ${ renewPriceStr }. Pretplatu možete otkazati u bilo kojem trenutku."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Posebno snižena cijena od ${ priceWithDiscount } vrijedi ${ couponRedemptions } mjesec. Zatim će se automatski obnoviti po cijeni od ${ renewPriceStr } na 1 mjesec. Možete je poništiti u bilo kojem trenutku.",
@@ -9834,7 +9834,7 @@
         "Posebno snižena cijena od ${ priceWithDiscount } vrijedi za prvih ${ subscriptionLength } mjeseci."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Posebno snižena cijena od ${ priceWithDiscount } vrijedi za prvi mjesec. Zatim će se automatski obnavljati po ${ renewPriceStr } svakog mjeseca. Možete poništiti bilo kada."
+        "Posebno snižena cijena od ${ priceWithDiscount } vrijedi za prvi mjesec. Nakon toga pretplata se automatski obnavlja svaki mjesec po cijeni od ${ renewPriceStr }. Pretplatu možete otkazati u bilo kojem trenutku."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
         "Zatim će se automatski obnoviti po cijeni od ${ renewPriceStr } na ${ renewalLength } mjesec. Možete poništiti u bilo kojem trenutku.",
@@ -9878,7 +9878,7 @@
         "Vaša pretplata trenutačno ima postojeći popust. Prelazak na ovu novu promociju znači da se postojeći popust više neće primjenjivati."
       ],
       "By switching, you agree to our ${ termsLink }.": [
-        "Prelaskom na drugi paket prihvaćate naše ${ termsLink }."
+        "Promjenom plana prihvaćate da se na Vas primjenjuju naši ${ termsLink }."
       ],
       "Expiry": [
         "Datum isteka"
@@ -9973,7 +9973,7 @@
     },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
-        "Potvrdom ovog plaćanja, ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja usluga plaćanja, da nalože vašoj banci da sukladno tome tereti vaš korisnički račun. Povrat novca možete dobiti unutar 8 tjedana od datuma terećenja, pod uvjetima vašeg ugovora s vašom bankom."
+        "Potvrdom ovog plaćanja ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja platnih usluga, da Vašoj banci nalože terećenje Vašeg bankovnog računa za iznos plaćanja. Povrat novca možete dobiti u roku od 8 tjedana od datuma terećenja pod uvjetima iz ugovora s bankom."
       ],
       "Street address, postal code, and city": [
         "Adresa, poštanski kôd i grad"
@@ -10157,7 +10157,7 @@
         "San Francisco"
       ],
       "Search events": [
-        "Traži događaje"
+        "Pretraga događaja"
       ],
       "Search for group name": [
         "Pretraga po nazivu grupe"
@@ -10181,7 +10181,7 @@
         "Odaberi državu"
       ],
       "Select state": [
-        "Odaberi državu"
+        "Odaberite saveznu državu, pokrajinu ili teritorij"
       ],
       "Start typing an email address": [
         "Započnite pisati adresu e-pošte"
@@ -10375,7 +10375,7 @@
         "Više opcija dijeljenja"
       ],
       "Once your full subscription starts, you can still cancel within 30 days and get a prorated refund.": [
-        "Nakon što započne vaša puna pretplata, još uvijek je možete otkazati unutar 30 dana i dobiti razmjerni povrat novca."
+        "Kad započne redovna pretplata, i dalje je možete otkazati u roku od 30 dana i ostvariti razmjerni povrat novca."
       ],
       "Refer friends": [
         "Preporuči prijatelje"
@@ -10477,7 +10477,7 @@
     },
     "session_recovery:available:action": {
       "Cancel reset": [
-        "Poništi ponovno pokretanje"
+        "Otkaži ponovno postavljanje lozinke"
       ],
       "Reset password": [
         "Ponovno postavljanje lozinke"
@@ -10708,7 +10708,7 @@
     },
     "Sidebar calendar edit tooltip": {
       "Manage calendar": [
-        "Upravljanje kalendarima"
+        "Upravljaj kalendarom"
       ]
     },
     "Signature verification error when joining calendar": {
@@ -10780,10 +10780,10 @@
     },
     "specialoffer: Deal details": {
       "All paid Mail and Calendar features": [
-        "Sve plaćene značajke za Mail i kalendar"
+        "Sve značajke aplikacija Mail i Calendar koje se plaćaju"
       ],
       "High speed VPN": [
-        "Visoka brzina VPN"
+        "Brzi VPN"
       ],
       "Highest VPN speed": [
         "Najviša VPN brzina"
@@ -10941,7 +10941,7 @@
         "Zakažite i pridružite se ${ MEET_APP_NAME } pozivima izravno iz svog kalendara."
       ],
       "Seamlessly create and add video meeting links to your events.": [
-        "Jednostavno izradite i dodajte poveznice za video sastanke u svoje događaje."
+        "Jednostavno izradite poveznice za videosastanke i dodajte ih događajima."
       ],
       "Video conferencing is here!": [
         "Videokonferencije su stigle!"
@@ -10998,7 +10998,7 @@
         "${ storage } popunjen ${ percentage } %"
       ],
       "By downgrading you will lose the following benefits. Are you sure you want to proceed?": [
-        "Unazađivanjem ćete izgubiti sljedeće pogodnosti. Jeste li sigurni da želite nastaviti?"
+        "Prelaskom na niži plan izgubit ćete sljedeće pogodnosti. Jeste li sigurni da želite nastaviti?"
       ],
       "contact your administrator": [
         "kontaktirajte svog administratora"
@@ -11513,7 +11513,7 @@
         "Pojedinosti o naplati ažurirane"
       ],
       "Booking page created": [
-        "Stranica za zakazivanje je izrađena"
+        "Izrađena je stranica za zakazivanje"
       ],
       "Booking page created and link copied to clipboard": [
         "Stranica za zakazivanje je izrađena, a poveznica kopirana u međuspremnik"
@@ -11531,7 +11531,7 @@
         "Kalendar je ažuriran"
       ],
       "Canceling import": [
-        "Poništavanje uvoza"
+        "Prekidanje uvoza"
       ],
       "Cancellation sent and all events deleted": [
         "Otkazivanje je poslano i svi događaj su izbrisani"
@@ -11540,10 +11540,10 @@
         "Otkazivanje je poslano i događaj je izbrisan"
       ],
       "Cancellation sent and participants removed": [
-        "Otkazivanje je poslano i sudionici su izbrisani"
+        "Poslana je obavijest o otkazivanju i sudionici su uklonjeni"
       ],
       "Cancellation sent and participants removed from all events": [
-        "Otkazivanje je poslano i sudionici su uklonjeni s svih događaja"
+        "Obavijest o otkazivanju je poslana, a sudionici su uklonjeni sa svih događaja"
       ],
       "Code sent to ${ methodTo }": [
         "Kôd je poslan na ${ methodTo }"
@@ -11837,7 +11837,7 @@
     },
     "Timezone search placeholder": {
       "Search time zones": [
-        "Pretražite vremensku zonu"
+        "Pretraga vremenskih zona"
       ]
     },
     "Title": {
@@ -11862,7 +11862,7 @@
         "Oporavak računa"
       ],
       "Account restricted": [
-        "Račun ograničen"
+        "Račun je ograničen"
       ],
       "Account security": [
         "Sigurnost računa"
@@ -11874,7 +11874,7 @@
         "Dodajte prilagođeni logotip"
       ],
       "Add another notification to remind you of this event": [
-        "Dodajte još obavijesti da vas podsjete na ovaj događaj"
+        "Dodajte još jednu obavijest koja će Vas podsjetiti na ovaj događaj"
       ],
       "Add contact group name": [
         "Dodaj naziv grupi kontakata"
@@ -11969,7 +11969,7 @@
         "Odaberite koliko puta će se ovaj događaj ponoviti"
       ],
       "Choose how often this event repeats": [
-        "Koliko često se ovaj događaj ponavlja"
+        "Odaberite koliko se često ovaj događaj ponavlja"
       ],
       "Claim your ${ MAIL_APP_NAME } address": [
         "Zatražite svoju adresu za ${ MAIL_APP_NAME }"
@@ -11984,7 +11984,7 @@
         "Poveži apl. i uređaje"
       ],
       "Connect to video conferencing": [
-        "Poveži se na video konferenciju"
+        "Poveži se s videokonferencijom"
       ],
       "Connect your custom domain": [
         "Poveži prilagođenu domenu"
@@ -12135,7 +12135,7 @@
         "Događaj se odvija cijeli dan"
       ],
       "Event is happening on defined time slot": [
-        "Događaj se događa u definiranom vremenskom terminu"
+        "Događaj se održava u zadanom terminu"
       ],
       "Every day": [
         "Svaki dan"
@@ -12311,7 +12311,7 @@
         "Prethodno"
       ],
       "Private browsing vs VPN": [
-        "Privatno pretraživanje protiv VPN-a"
+        "Usporedba privatnog pregledavanja i VPN-a"
       ],
       "Processing...": [
         "Obrada..."
@@ -12434,7 +12434,7 @@
         "Postavi prosljeđivanje e-pošte"
       ],
       "Set up your organization": [
-        "Postavite vašu organizaciju"
+        "Postavite svoju organizaciju"
       ],
       "Settings": [
         "Postavke"
@@ -12443,7 +12443,7 @@
         "Podijeli svoj kalendar sa svojim timom"
       ],
       "Share your link": [
-        "Podijeli svoju poveznicu"
+        "Dijeljenje poveznice"
       ],
       "Show time zones for event start and end times": [
         "Prikaži vremenske zone za vrijeme početka i završetka događaja"
@@ -12654,7 +12654,7 @@
         "Ističe"
       ],
       "Fingerprint": [
-        "Otisak prsta"
+        "Otisak ključa"
       ],
       "Status": [
         "Status"
@@ -12995,7 +12995,7 @@
         "Šifrirana i sigurna e-pošta ${ MAIL_APP_NAME }. Bitcoin možete jednostavno poslati bilo kome koristeći samo njihovo ${ BRAND_NAME } ime."
       ],
       "Securely exchange Bitcoin via email instead of complex, 26-character Bitcoin addresses that are prone to error": [
-        "Sigurno razmjenjujte Bitcoin putem e-pošte umjesto složenih 26-znamenkastih Bitcoin adresa koje su podložne pogreškama"
+        "Sigurno razmjenjujte bitcoin e-poštom umjesto da se služite složenim adresama od 26 znakova pri čijem unosu lako možete pogriješiti"
       ]
     },
     "wallet_signup_2024:app-switcher": {
@@ -13069,7 +13069,7 @@
         "Nismo uspjeli provjeriti poslužitelj e-pošte. Ako mu vjerujete, možete preskočiti ovu provjeru."
       ],
       "You will lose any customization you made so far.": [
-        "Izgubiti će te sve prilagodbe koje ste do sada napravili."
+        "Izgubit ćete sve dosadašnje prilagodbe."
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Vaš besplatni probni period završava ${ textDate }. ${ action }"
@@ -13384,7 +13384,7 @@
     },
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Jamstvo povrata novca u roku od 30 dana: otkažite pretplatu u roku od 30 dana od kupnje i obratite se našoj službi ${ customerSupportLink } radi povrata."
+        "Jamstvo povrata novca vrijedi 30 dana. Za povrat novca otkažite pretplatu u roku od 30 dana od kupnje i obratite nam se putem poveznice „${ customerSupportLink }”."
       ]
     },
     "Browser": {
@@ -13418,13 +13418,13 @@
         "Pristup API-ju uz ${ credits } kredita mjesečno po korisniku"
       ],
       "Everything in Basic, and:": [
-        "Sve iz paketa Basic, uz:"
+        "Sve iz plana Basic i još:"
       ],
       "Everything in Free, and:": [
-        "Sve iz paketa Free, uz:"
+        "Sve iz plana Free i još:"
       ],
       "Everything in Plus, and:": [
-        "Sve iz paketa Plus, uz:"
+        "Sve iz plana Plus i još:"
       ],
       "Extended image generation": [
         "Povećano ograničenje generiranja slika"
@@ -13480,7 +13480,7 @@
     },
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
-        "Potvrdi prelazak na niži paket"
+        "Potvrdi prelazak na niži plan"
       ],
       "Keep ${ passBusinessPlanTitle }": [
         "Zadrži ${ passBusinessPlanTitle }"
@@ -13488,7 +13488,7 @@
     },
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
-        "Prijeđi na niži paket ${ passBasicPlanTitle }"
+        "Prijeđi na niži plan ${ passBasicPlanTitle }"
       ]
     },
     "Payment Method": {
@@ -13498,7 +13498,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Potvrdom ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja usluga plaćanja, da buduća plaćanja vaše pretplate naplaćuju s ovog bankovnog računa putem SEPA izravnog terećenja. Svoju banku ovlašćujete da tereti račun za te iznose. Prvo plaćanje izvršavate sada putem usluge ${ IDEAL_WERO_BRAND_NAME }. Pretplata se automatski obnavlja dok je ne otkažete. Obavijestit ćemo vas prije svake naplate. Za plaćanja izravnim terećenjem možete zatražiti povrat od svoje banke u roku od 8 tjedana od datuma terećenja, u skladu s uvjetima ugovora s bankom. To se ne odnosi na plaćanje koje sada izvršavate putem usluge ${ IDEAL_WERO_BRAND_NAME }."
+        "Potvrdom ovlašćujete ${ BRAND_NAME } i Stripe, našeg pružatelja platnih usluga, da buduće iznose pretplate naplaćuju s ovog bankovnog računa SEPA izravnim terećenjem. Svoju banku ovlašćujete da za te iznose tereti račun. Prvu uplatu obavljate sada putem usluge ${ IDEAL_WERO_BRAND_NAME }. Pretplata se automatski obnavlja dok je ne otkažete. Obavijestit ćemo Vas prije svake naplate. Za plaćanja izravnim terećenjem možete od svoje banke zatražiti povrat novca u roku od 8 tjedana od datuma terećenja pod uvjetima iz ugovora s bankom. To se ne odnosi na uplatu koju sada obavljate putem usluge ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.InfoBanner": {
