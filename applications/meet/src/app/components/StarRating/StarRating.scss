@@ -42,12 +42,8 @@
 			}
 		}
 
-		/* Nested so it outranks CircleLoader's own single-class sizing. Matches
-		   IcStarFilled's box so swapping in the spinner does not resize the row. */
 		.star-rating-loader {
-			inline-size: rem(32);
-			block-size: rem(32);
-			color: #f6b828;
+			font-size: rem(32);
 		}
 	}
 }

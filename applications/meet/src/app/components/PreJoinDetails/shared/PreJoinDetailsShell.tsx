@@ -27,11 +27,7 @@ export const PreJoinDetailsShell = ({
         >
             {loading ? (
                 <div className="flex flex-column items-center justify-center gap-2 pt-10 lg:pt-0">
-                    <CircleLoader
-                        aria-hidden="true"
-                        className="color-primary w-custom h-custom"
-                        style={{ '--w-custom': '5.3rem', '--h-custom': '5.3rem', '--stroke-width': 1.3 }}
-                    />
+                    <CircleLoader aria-hidden="true" className="color-primary" style={{ fontSize: '2.5rem' }} />
                     <span className="text-rg color-weak">{c('Info').t`Loading meeting details...`}</span>
                 </div>
             ) : (

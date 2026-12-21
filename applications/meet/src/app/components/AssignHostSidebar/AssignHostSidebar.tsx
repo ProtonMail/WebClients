@@ -143,10 +143,7 @@ export const AssignHostSidebar = () => {
                                                     participantDecryptedNameMap[participant.identity]
                                                 )
                                             ) : (
-                                                <CircleLoader
-                                                    className="color-primary w-custom h-custom"
-                                                    style={{ '--w-custom': '1rem', '--h-custom': '1rem' }}
-                                                />
+                                                <CircleLoader className="color-primary" style={{ fontSize: '1rem' }} />
                                             )}
                                         </div>
                                     </div>

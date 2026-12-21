@@ -8,13 +8,7 @@ import { getAgentDisplayInfo } from '../../../utils/getAgentDisplayInfo';
 
 import './ParticipantNameWithInitials.scss';
 
-const nameLoader = (
-    <CircleLoader
-        aria-hidden="true"
-        className="color-primary w-custom h-custom"
-        style={{ '--w-custom': '1rem', '--h-custom': '1rem' }}
-    />
-);
+const nameLoader = <CircleLoader aria-hidden="true" className="color-primary" style={{ fontSize: '1rem' }} />;
 
 // An agent row takes its name and status from the identity, so it needs neither of them.
 type Props = {

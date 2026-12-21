@@ -143,7 +143,7 @@ export const ManageRecordingsContainer = () => {
         if (loading) {
             return (
                 <output className="flex justify-center py-7">
-                    <CircleLoader size="medium" aria-hidden="true" />
+                    <CircleLoader size="medium" className="color-primary" aria-hidden="true" />
                     <span className="sr-only">{c('Info').t`Loading recordings…`}</span>
                 </output>
             );

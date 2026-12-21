@@ -10,12 +10,7 @@ import { PreJoinDetailsShell } from '../shared/PreJoinDetailsShell';
 import { WaitingRoomAdmissionCounter } from './WaitingRoomAdmissionCountdown';
 import { WaitingRoomAdmissionHeader } from './WaitingRoomAdmissionHeader';
 
-const Spinner = () => (
-    <CircleLoader
-        className="color-primary w-custom h-custom"
-        style={{ '--w-custom': '5.3rem', '--h-custom': '5.3rem', '--stroke-width': 1.3 }}
-    />
-);
+const Spinner = () => <CircleLoader className="color-primary" style={{ fontSize: '2.5rem' }} />;
 
 export const WaitingRoomAdmission = () => {
     const status = useMeetSelector(selectAdmissionStatus);

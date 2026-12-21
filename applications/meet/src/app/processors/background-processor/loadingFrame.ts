@@ -1,7 +1,8 @@
-// Matches the `CircleLoader` atom: a 16-unit viewBox with an r=7 circle, a 2-unit stroke and a
-// dash covering 60% of the circumference that turns once per second.
+// Matches the `CircleLoader` atom: a 16-unit viewBox with an r=7 circle and a dash covering 60% of the
+// circumference that turns once per second. The frame is scaled to each tile, so the ring keeps the
+// proportion of Meet's 40px joining spinner and its 2px ring.
 const LOADER_RADIUS_RATIO = 7 / 16;
-const LOADER_STROKE_RATIO = 2 / 16;
+const LOADER_STROKE_RATIO = 2 / 40;
 const LOADER_ARC_RATIO = 0.6;
 const LOADER_TRACK_OPACITY = 0.2;
 const LOADER_REVOLUTION_MS = 1000;

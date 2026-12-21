@@ -33,12 +33,7 @@ const SwitchScreen = ({ message }: { message: string }) => {
             tabIndex={-1}
             className="fixed inset-0 z-up bg-norm flex flex-column flex-nowrap items-center justify-center gap-4 p-4 outline-none"
         >
-            <CircleLoader
-                srLabelHidden
-                aria-hidden="true"
-                className="color-primary w-custom h-custom"
-                style={{ '--w-custom': '2.5rem', '--h-custom': '2.5rem' }}
-            />
+            <CircleLoader srLabelHidden aria-hidden="true" className="color-primary" style={{ fontSize: '2.5rem' }} />
             <p className="m-0 text-lg text-semibold text-center">{message}</p>
         </div>
     );
