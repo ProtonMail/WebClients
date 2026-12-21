@@ -4,10 +4,10 @@ import { useHistory } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { Input } from '@proton/atoms/Input/Input';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import AutocompleteList from '@proton/components/components/autocomplete/AutocompleteList';
 import { useAutocomplete, useAutocompleteFilter } from '@proton/components/components/autocomplete/useAutocomplete';
 import Option from '@proton/components/components/option/Option';
-import Marks from '@proton/components/components/text/Marks';
 import {
     getIsSectionAvailable,
     getIsSubrouteAvailable,

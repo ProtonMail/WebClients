@@ -61,7 +61,7 @@ interface Props {
     chunks: MatchChunk[];
 }
 
-const Marks = ({ children: text, chunks }: Props) => {
+export const Marks = ({ children: text, chunks }: Props) => {
     if (!chunks.length) {
         return <>{text}</>;
     }
@@ -83,5 +83,3 @@ const Marks = ({ children: text, chunks }: Props) => {
         </>
     );
 };
-
-export default Marks;

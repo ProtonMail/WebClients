@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { useSelector } from 'react-redux';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import Marks from '@proton/components/components/text/Marks';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcPinAngledFilled } from '@proton/icons/icons/IcPinAngledFilled';

@@ -4,8 +4,8 @@ import { Menu, type MenuItemOptions } from '@tauri-apps/api/menu';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Marks } from '@proton/atoms/Marks/Marks';
 import { CountdownRing, type CountdownRingHandle, DEFAULT_COUNTDOWN_RING_COLORS } from '@proton/charts/CountdownRing';
-import Marks from '@proton/components/components/text/Marks';
 import { matchChunks } from '@proton/pass/lib/search/match-chunks';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import { safeCall } from '@proton/pass/utils/fp/safe-call';
