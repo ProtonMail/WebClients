@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useRouteMatch } from 'react-router-dom';
 
@@ -19,6 +19,9 @@ import { VirtualizationTab } from './VirtualizationTab';
 
 import './DebugView.scss';
 
+// Internal hosts only: its own chunk, as it bundles test plan data that production never needs.
+const PlansTab = lazy(() => import('./PlansTab').then((module) => ({ default: module.PlansTab })));
+
 interface ConversationRouteParams {
     conversationId: ConversationId;
 }
@@ -27,7 +30,15 @@ interface ProjectRouteParams {
     projectId: SpaceId;
 }
 
-type ActiveTab = 'performance' | 'virtualization' | 'rendering' | 'search' | 'notifications' | 'storage' | 'api-usage';
+type ActiveTab =
+    | 'performance'
+    | 'virtualization'
+    | 'rendering'
+    | 'search'
+    | 'notifications'
+    | 'storage'
+    | 'api-usage'
+    | 'plans';
 
 const DEBUG_FLAG_KEY = 'lumo_debug_perf';
 const MIN_PANEL_WIDTH = 256;
@@ -197,11 +208,15 @@ const DebugView = () => {
     // Derive the active tab so a hidden tab can't be shown even briefly.
     const isTabHidden =
         (!isLoggedIn &&
-            (activeTabState === 'search' || activeTabState === 'storage' || activeTabState === 'api-usage')) ||
+            (activeTabState === 'search' ||
+                activeTabState === 'storage' ||
+                activeTabState === 'api-usage' ||
+                activeTabState === 'plans')) ||
         (!isInternalHost &&
             (activeTabState === 'virtualization' ||
                 activeTabState === 'rendering' ||
-                activeTabState === 'notifications'));
+                activeTabState === 'notifications' ||
+                activeTabState === 'plans'));
     const activeTab: ActiveTab = isTabHidden ? 'performance' : activeTabState;
 
     if (!isVisible) return null;
@@ -218,6 +233,7 @@ const DebugView = () => {
         ...(isInternalHost ? [{ id: 'notifications' as const, label: c('lumo: Debug View').t`Notifications` }] : []),
         ...(isLoggedIn ? [{ id: 'api-usage' as const, label: c('lumo: Debug View').t`API usage` }] : []),
         ...(isLoggedIn ? [{ id: 'storage' as const, label: c('lumo: Debug View').t`Storage` }] : []),
+        ...(isLoggedIn && isInternalHost ? [{ id: 'plans' as const, label: c('lumo: Debug View').t`Plans` }] : []),
     ];
 
     const renderActiveTab = () => {
@@ -234,6 +250,12 @@ const DebugView = () => {
                 );
             case 'api-usage':
                 return <ApiUsageTab />;
+            case 'plans':
+                return (
+                    <Suspense fallback={null}>
+                        <PlansTab />
+                    </Suspense>
+                );
             case 'storage':
                 return <StorageTab currentConversationId={currentConversationId} showInternalTools={isInternalHost} />;
             case 'performance':

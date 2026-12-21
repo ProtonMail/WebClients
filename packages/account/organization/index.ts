@@ -247,6 +247,8 @@ export const organizationReducer = { [name]: slice.reducer };
 export const organizationActions = slice.actions;
 export const organizationThunk = modelThunk;
 export const organizationFulfilled = slice.actions.fulfilled;
+/** Whether an organization value is a placeholder (`dummy`, for users without one) or the fetched one. */
+export { ValueType as OrganizationValueType };
 
 export const MAX_CHARS_API = {
     ORG_NAME: 40,

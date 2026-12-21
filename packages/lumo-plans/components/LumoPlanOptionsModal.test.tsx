@@ -1,6 +1,7 @@
 import { act, render } from '@testing-library/react';
 
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { buildLumoSubscription } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
 import { useLumoPlanOptions } from '../useLumoPlanOptions';
@@ -67,4 +68,55 @@ it('uses the selected cycle for card availability, pricing and checkout', () => 
     });
     openCheckout.mock.lastCall?.[2]?.onSubscribed?.(tier);
     expect(onClose).toHaveBeenCalledOnce();
+});
+
+it('offers a monthly subscriber the switch to yearly on their own plan, from the yearly prices', () => {
+    const tier = PLANS.LUMO;
+    const plan = {
+        Title: 'Lumo Plus',
+        Currency: 'EUR',
+        Pricing: { [CYCLE.MONTHLY]: 1299, [CYCLE.YEARLY]: 11988 },
+    } as Plan;
+    const openCheckout = vi.fn<ReturnType<typeof useLumoPlanPurchase>['openCheckout']>();
+    vi.mocked(useLumoPlanOptions).mockReturnValue({
+        isEnabled: true,
+        isLoading: false,
+        upgradeAction: 'plan-cards',
+        isWebPurchaseEnabled: true,
+        showPlanCards: true,
+        currentPlan: tier,
+        planTable: [tier, PLANS.LUMO_ULTRA],
+        settingsCards: [PLANS.LUMO_ULTRA],
+        recommended: undefined,
+    });
+    vi.mocked(useLumoPlanPurchase).mockReturnValue({
+        current: { tier, subscription: buildLumoSubscription(tier, { Cycle: CYCLE.MONTHLY }) },
+        currency: 'EUR',
+        cycle: CYCLE.MONTHLY,
+        upgrades: [PLANS.LUMO_ULTRA],
+        isLoading: false,
+        hasError: false,
+        retry: vi.fn(),
+        checkoutLoading: false,
+        getPlan: () => plan,
+        canBuy: () => true,
+        getUpgradeCycle: () => CYCLE.YEARLY,
+        openCheckout,
+    });
+
+    render(
+        <LumoPlanOptionsModal
+            modalProps={{ open: true, onClose: vi.fn(), onExit: vi.fn() }}
+            onFirstPurchase={vi.fn()}
+        />
+    );
+    const getPicker = () => vi.mocked(PlanTiersModal).mock.lastCall![0];
+    expect(getPicker().cards[0]).toMatchObject({ variant: 'current', action: undefined });
+
+    act(() => getPicker().onCycleChange(CYCLE.YEARLY));
+    const currentCard = getPicker().cards[0];
+    expect(currentCard).toMatchObject({ variant: 'current', action: { label: 'Switch to yearly', primary: true } });
+
+    currentCard.action?.onClick?.();
+    expect(openCheckout).toHaveBeenCalledExactlyOnceWith(tier, CYCLE.YEARLY, expect.any(Object));
 });

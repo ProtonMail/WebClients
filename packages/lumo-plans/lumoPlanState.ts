@@ -76,7 +76,9 @@ export const getLumoPlanState = ({
     isNativeMobileApp,
 }: LumoPlanStateInput): LumoPlanState => {
     const hasLumoSeat = user.NumLumo > 0;
-    const isVisionary = hasVisionary(subscription);
+    const subscriptions = toSubscriptionList(subscription);
+    // Visionary can be any of the user's subscriptions.
+    const isVisionary = subscriptions.some(hasVisionary);
     const hasLumoPlus = hasLumoSeat || isVisionary; //could be redundant since only admins of visionary plans get subcription response
     const hasOrganization = getHasLumoOrganization(organization);
     // const userCanPay = canPay(user) && !isDelinquent(user) && !isManagedExternally(subscription);
@@ -103,7 +105,6 @@ export const getLumoPlanState = ({
         organization?.PlanName === PLANS.LUMO_BUSINESS || organization?.PlanName === PLANS.BUNDLE_BIZ_2025;
     const showForBusinessLink = !hasB2BPlanWithLumoSeatIncluded;
 
-    const subscriptions = toSubscriptionList(subscription);
     const lumoTier = getLumoTier({ isGuest: false, hasLumoSeat, hasLumoB2B, isVisionary, subscriptions });
     // While the catalog loads, what the user can buy isn't known yet. If it fails to load, the
     // single-subscription rules apply.

@@ -10,7 +10,7 @@ import { getTierCardPrice, getYearlySavings } from '../lumoPricing';
 import { useLumoPlanOptions } from '../useLumoPlanOptions';
 import { useLumoPlanPurchase } from '../useLumoPlanPurchase';
 import { PlanTiersModal } from './PlanTiersModal';
-import { getTierCardVariant, getTierPurchaseAction } from './utils';
+import { getTierCardVariant, getTierPurchaseAction, getYearlySwitchAction } from './utils';
 
 interface Props {
     modalProps: ModalStateProps;
@@ -47,7 +47,12 @@ const LumoPlanOptionsModal = ({ modalProps, feature, onFirstPurchase }: Props) =
             yearlySavings: onSale
                 ? getYearlySavings(plan?.Pricing[CYCLE.MONTHLY], plan?.Pricing[CYCLE.YEARLY])
                 : undefined,
-            action: onSale ? getTierPurchaseAction(purchase, onSale, cycle, purchaseOptions) : undefined,
+            action: onSale
+                ? getTierPurchaseAction(purchase, onSale, cycle, purchaseOptions)
+                : // A monthly subscriber can switch their own plan to yearly from the yearly prices.
+                  tier && cycle === CYCLE.YEARLY
+                  ? getYearlySwitchAction(purchase, purchaseOptions)
+                  : undefined,
         };
     });
 

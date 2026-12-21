@@ -9,6 +9,7 @@ import { startSharedListening } from '@proton/redux-shared-store/sharedListeners
 import { sharedPersistReducer } from '@proton/redux-shared-store/sharedReducers';
 import { selectPersistModel } from '@proton/redux-utilities/creator';
 
+import { startPlanPreviewListener, withRealAccountValues } from '../../features/dev/planPreview/planPreviewState';
 import { lumoEventLoopListener } from '../eventLoop/listener';
 import type { AppStartListening, LumoListener, LumoState } from '../store';
 import type { LumoThunkArguments } from '../thunk';
@@ -29,13 +30,15 @@ const persistReducer: Partial<{ [key in keyof LumoState]: any }> = {
 };
 
 const getLumoPersistedState = (state: LumoState) => {
-    return getPersistedState(state, persistReducer);
+    // A plan preview from the debug pane is never persisted: the real account values are.
+    return getPersistedState(withRealAccountValues(state), persistReducer);
 };
 
 export const start = (startListening: AppStartListening) => {
     startGenerationRecoveryListener(startListening);
     startSharedListening(startListening);
     startPersistListener(startListening, getLumoPersistedState);
+    startPlanPreviewListener(startListening);
     startAccountSessionsListener(startListening);
     lumoEventLoopListener(startListening);
     startPersonalizationListeners(startListening);

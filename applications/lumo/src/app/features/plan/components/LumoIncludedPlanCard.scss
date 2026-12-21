@@ -1,0 +1,18 @@
+.lumo-included-plan-card {
+	// Quiet on purpose: a light tint of the brand color, like the account avatar and plan pills next to it.
+	&__tier-icon {
+		inline-size: 2rem;
+		block-size: 2rem;
+		background-color: color-mix(in srgb, var(--lumo-control-brand-fill) 12%, transparent);
+		color: var(--lumo-glyph-brand);
+	}
+
+	// Two columns when they fit, one otherwise, below a divider.
+	&__features {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+		gap: var(--lumo-space-12) var(--lumo-space-16);
+		border-block-start: 1px solid var(--lumo-border-mid);
+		padding-block-start: var(--lumo-space-16);
+	}
+}

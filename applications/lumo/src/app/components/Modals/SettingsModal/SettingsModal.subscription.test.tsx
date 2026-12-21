@@ -13,9 +13,10 @@ import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { ModalPositionsProvider } from '@proton/components/components/modalTwo/modalPositions';
 import { ADDON_NAMES, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
+import { type EntitlementCatalog, EntitlementType } from '@proton/payments/core/entitlements/interface';
 import { createEntitlementResolverForOrgAndUser } from '@proton/payments/core/entitlements/resolver';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
+import { buildEntitlementCatalog, catalogEntry } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { makeEntitlements } from '@proton/payments/testing/makeEntitlements';
 import type { CataloguedPlan } from '@proton/payments/testing/prodCatalogGrantsForTesting';
@@ -36,10 +37,15 @@ import type * as UserAgent from '../../../util/userAgent';
 import { getNativeAppInfo, isNativeMobileApp } from '../../../util/userAgent';
 import SettingsModal from './SettingsModal';
 
+const mockedCatalog = vi.hoisted(() => ({ current: undefined as EntitlementCatalog | undefined }));
+
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: vi.fn() }));
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
     useEntitlementChecksForOrgAndUser: vi.fn(),
-    useEntitlementCatalogWhen: () => ({ entitlementCatalog: undefined, isLoading: false }),
+    useEntitlementCatalogWhen: (isNeeded: boolean) => ({
+        entitlementCatalog: isNeeded ? mockedCatalog.current : undefined,
+        isLoading: false,
+    }),
 }));
 vi.mock('@proton/account/member/hook', () => ({ useMember: () => [undefined, false] }));
 vi.mock('@proton/account/organization/hooks', () => ({ useOrganization: vi.fn() }));
@@ -74,14 +80,30 @@ vi.mock('../../../util/userAgent', async (importOriginal) => ({
 }));
 
 const lumoGrants = [EntitlementName.FlagsLumo, EntitlementName.MaxLumoSeats, EntitlementName.LumoApi];
+const lumoLimit = (name: EntitlementName, Quantity: number) =>
+    catalogEntry(name, { Type: EntitlementType.Value, Quantity });
+// Ultra's Lumo entitlements, which Visionary shares except API access (Slim-API lumo-2026-plans.md).
+const topLumoGrants = [
+    lumoLimit(EntitlementName.LumoMaxModelDailyMessages, 1000),
+    lumoLimit(EntitlementName.LumoWeeklyImages, 200),
+    lumoLimit(EntitlementName.LumoMaxSkills, 2147483647),
+    lumoLimit(EntitlementName.LumoMaxProjects, 2147483647),
+    lumoLimit(EntitlementName.LumoMaxSchedules, 50),
+    lumoLimit(EntitlementName.LumoMaxContextTokens, 512000),
+    EntitlementName.LumoCode,
+    EntitlementName.LumoCredits,
+];
 const catalog = buildEntitlementCatalog(
     {
         ...prodCatalogGrantsForTesting,
+        [PLANS.VISIONARY]: [...prodCatalogGrantsForTesting[PLANS.VISIONARY], ...topLumoGrants],
+        [PLANS.LUMO_ULTRA]: [...topLumoGrants, EntitlementName.LumoApi],
         [PLANS.BUNDLE_BIZ_2025]: [...prodCatalogGrantsForTesting[PLANS.BUNDLE_BIZ_2025], ...lumoGrants],
         [PLANS.LUMO_BUSINESS]: [...prodCatalogGrantsForTesting[PLANS.LUMO_BUSINESS], ...lumoGrants],
     },
     { [ADDON_NAMES.LUMO_DRIVE_BUSINESS]: lumoGrants }
 );
+mockedCatalog.current = catalog;
 
 interface Account {
     plan?: CataloguedPlan;
@@ -90,6 +112,8 @@ interface Account {
     driveLumoAddon?: boolean;
     external?: SubscriptionPlatform;
     nativePlatform?: 'ios' | 'android';
+    /** A second subscription held next to the main plan. */
+    extraPlan?: CataloguedPlan;
 }
 
 const mockBillingPermissions = (ready: boolean, canUpdate: boolean) => {
@@ -108,7 +132,7 @@ const mockBillingPermissions = (ready: boolean, canUpdate: boolean) => {
     ]);
 };
 
-const mockAccount = ({ plan, role, hasSeat, driveLumoAddon, external, nativePlatform }: Account) => {
+const mockAccount = ({ plan, role, hasSeat, driveLumoAddon, external, nativePlatform, extraPlan }: Account) => {
     const user = formatUser({
         DisplayName: 'Test account',
         Name: 'test-account',
@@ -134,6 +158,7 @@ const mockAccount = ({ plan, role, hasSeat, driveLumoAddon, external, nativePlat
                   buildSubscription(driveLumoAddon ? { [plan]: 1, [ADDON_NAMES.LUMO_DRIVE_BUSINESS]: 1 } : plan, {
                       External: external ?? SubscriptionPlatform.Default,
                   }),
+                  ...(extraPlan ? [buildSubscription(extraPlan, { External: SubscriptionPlatform.Default })] : []),
               ]
             : [];
 
@@ -187,6 +212,8 @@ const member = USER_ROLES.MEMBER_ROLE;
 interface Scenario extends Account {
     name: string;
     badges: string[];
+    /** Badges the profile must not show. */
+    hiddenBadges?: string[];
     card?: [title: string, summary: string, description?: string];
     actions?: string[];
 }
@@ -319,7 +346,7 @@ const scenarios: Scenario[] = [
         badges: ['Drive Professional'],
         card: ['Lumo Free', "Proton Drive Professional doesn't include Lumo"],
     },
-    { name: 'Visionary', plan: PLANS.VISIONARY, hasSeat: true, badges: ['Lumo Plus', 'Visionary'] },
+    { name: 'Visionary', plan: PLANS.VISIONARY, hasSeat: true, badges: ['Visionary'], hiddenBadges: ['Lumo Plus'] },
     { name: 'Family admin without Lumo', plan: PLANS.FAMILY, badges: [], actions: [upgrade] },
     {
         name: 'Family member without Lumo',
@@ -353,33 +380,39 @@ const scenarios: Scenario[] = [
     },
 ];
 
-it.each(scenarios)('shows the correct account settings for $name', ({ badges, card, actions = [], ...account }) => {
-    mockAccount(account);
-    render(settings());
+it.each(scenarios)(
+    'shows the correct account settings for $name',
+    ({ badges, hiddenBadges = [], card, actions = [], ...account }) => {
+        mockAccount(account);
+        render(settings());
 
-    for (const badge of badges) {
-        expect(profile().getByText(badge)).toBeVisible();
-    }
-    expect(profile().queryByText('Proton Business')).not.toBeInTheDocument();
-    if (card) {
-        const section = subscription();
-        for (const text of card) {
-            if (text) {
-                expect(section.getByText(text)).toBeVisible();
+        for (const badge of badges) {
+            expect(profile().getByText(badge)).toBeVisible();
+        }
+        for (const badge of hiddenBadges) {
+            expect(profile().queryByText(badge)).not.toBeInTheDocument();
+        }
+        expect(profile().queryByText('Proton Business')).not.toBeInTheDocument();
+        if (card) {
+            const section = subscription();
+            for (const text of card) {
+                if (text) {
+                    expect(section.getByText(text)).toBeVisible();
+                }
+            }
+        } else {
+            expect(screen.queryByRole('region', { name: 'Subscription' })).not.toBeInTheDocument();
+        }
+        for (const action of actionNames) {
+            const role = action === upgrade ? 'button' : 'link';
+            if (actions.includes(action)) {
+                expect(screen.getByRole(role, { name: action })).toBeVisible();
+            } else {
+                expect(screen.queryByRole(role, { name: action })).not.toBeInTheDocument();
             }
         }
-    } else {
-        expect(screen.queryByRole('region', { name: 'Subscription' })).not.toBeInTheDocument();
     }
-    for (const action of actionNames) {
-        const role = action === upgrade ? 'button' : 'link';
-        if (actions.includes(action)) {
-            expect(screen.getByRole(role, { name: action })).toBeVisible();
-        } else {
-            expect(screen.queryByRole(role, { name: action })).not.toBeInTheDocument();
-        }
-    }
-});
+);
 
 it.each([
     { platform: 'ios', external: SubscriptionPlatform.iOS, canManage: true },
@@ -417,4 +450,31 @@ it('shows placeholders until billing permissions resolve and skips the temporary
     expect(profile().getByText('Lumo Professional')).toBeVisible();
     expect(subscription().getByRole('link', { name: manage })).toBeVisible();
     expect(screen.queryByText('Loading subscription details')).not.toBeInTheDocument();
+});
+
+it('shows a separate Lumo subscription next to the Visionary badge', () => {
+    mockAccount({ plan: PLANS.VISIONARY, hasSeat: true, extraPlan: PLANS.LUMO });
+    render(settings());
+
+    expect(profile().getByText('Visionary')).toBeVisible();
+    expect(profile().getByText('Lumo Plus')).toBeVisible();
+});
+
+it('lists what the Visionary plan includes', () => {
+    mockAccount({ plan: PLANS.VISIONARY, hasSeat: true });
+    render(settings());
+
+    const plan = within(screen.getByRole('heading', { name: 'Your plan' }).closest('section')!);
+    expect(plan.getByRole('heading', { name: 'Visionary' })).toBeVisible();
+    expect(plan.getByText('The best of Lumo, at no extra cost')).toBeVisible();
+    for (const feature of [
+        'Maximum usage',
+        'Maximum image generation',
+        'Unlimited Skills and Projects',
+        'Maximum scheduled tasks',
+        'Maximum context window',
+        'Lumo Code',
+    ]) {
+        expect(screen.getByText(feature)).toBeVisible();
+    }
 });

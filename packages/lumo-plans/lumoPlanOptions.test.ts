@@ -9,14 +9,14 @@ const PLUS: LumoOffer = { kind: 'checkout', plan: PLANS.LUMO };
 const base = { isLumoPlans2026: true, isLoading: false, offer: PLUS };
 
 describe('getLumoPlanOptions', () => {
-    it('shows a free user the free plan and every Lumo plan in the table, and Basic and Plus in Settings', () => {
+    it('shows a free user the free plan and every Lumo plan in the table, and Plus and Ultra in Settings', () => {
         expect(getLumoPlanOptions({ ...base, tier: 'free', buyablePlans: ALL })).toEqual({
             isEnabled: true,
             isLoading: false,
             upgradeAction: 'plan-cards',
             currentPlan: 'free',
             planTable: ['free', PLANS.LUMO_BASIC, PLANS.LUMO, PLANS.LUMO_ULTRA],
-            settingsCards: [PLANS.LUMO_BASIC, PLANS.LUMO],
+            settingsCards: [PLANS.LUMO, PLANS.LUMO_ULTRA],
             recommended: PLANS.LUMO,
         });
     });

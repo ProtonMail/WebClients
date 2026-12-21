@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { getLumoFree2026Features, getLumoTierAllFeatures } from '@proton/payments-hooks/features/lumo';
-import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { getCurrencyFormattingConfig } from '@proton/payments/core/currencies';
 import type { Currency } from '@proton/payments/core/interface';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
@@ -10,6 +10,8 @@ import { localeCode } from '@proton/shared/lib/i18n';
 import { getIntlLocale } from '@proton/shared/lib/i18n/helper';
 
 import type { BillingCycle } from '../lumoPricing';
+import { getYearlySwitchSavings } from '../lumoPricing';
+import { canSwitchToYearly } from '../lumoSubscription';
 import type { LumoPlanPurchase, PurchaseOptions } from '../useLumoPlanPurchase';
 import type { PlanTierCardProps } from './PlanTierCard';
 
@@ -106,3 +108,24 @@ export const getTierPurchaseAction = (
     disabled: purchase.checkoutLoading || !purchase.canBuy(tier, cycle),
     onClick: () => purchase.openCheckout(tier, cycle, options),
 });
+
+/**
+ * "Switch to yearly", with what it saves, on a monthly subscriber's own plan (Figma: Change tier / A4, B1). None when
+ * the subscription can't switch, such as one bought in an app store.
+ */
+export const getYearlySwitchAction = (
+    purchase: LumoPlanPurchase,
+    options: PurchaseOptions
+): PlanTierCardProps['action'] => {
+    const { current } = purchase;
+    if (!current || !canSwitchToYearly(current) || !purchase.canBuy(current.tier, CYCLE.YEARLY)) {
+        return;
+    }
+    const savings = getYearlySwitchSavings(current, purchase.getPlan(current.tier));
+    return {
+        ...getTierPurchaseAction(purchase, current.tier, CYCLE.YEARLY, options),
+        label: c('collider_2025:Action').t`Switch to yearly`,
+        badge: savings ? getLumoSavingsLabel(savings) : undefined,
+        primary: true,
+    };
+};
