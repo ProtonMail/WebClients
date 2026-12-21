@@ -51,6 +51,10 @@ export const useActiveModal = () => {
     const closeModal = (type: ActiveModal['type']) =>
         setState((prev) => (prev?.modal.type === type ? { ...prev, open: false } : prev));
 
+    /** Removes the modal at once if it is of this type, for a flow that renders its own modal instead of it. */
+    const dismissModal = (type: ActiveModal['type']) =>
+        setState((prev) => (prev?.modal.type === type ? undefined : prev));
+
     const modal = state?.modal;
     const open = state?.open;
     // Memoized like `useModalState` does: modals use these callbacks in effects
@@ -66,5 +70,5 @@ export const useActiveModal = () => {
         };
     }, [modal, open]);
 
-    return { activeModal: modal, modalProps, showModal, closeModal };
+    return { activeModal: modal, modalProps, showModal, closeModal, dismissModal };
 };

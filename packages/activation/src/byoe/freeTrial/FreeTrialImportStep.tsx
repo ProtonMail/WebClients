@@ -10,7 +10,7 @@ import googleLogo from '@proton/styles/assets/img/import/providers/google-white.
 import clsx from '@proton/utils/clsx';
 
 import { FreeTrialPill } from './FreeTrialPill';
-import { BYOE_FREE_TRIAL_MONTHS } from './constants';
+import { BYOE_FREE_TRIAL_DAYS } from './constants';
 
 interface Props {
     onSubmit: (importEmails: boolean) => void;
@@ -72,9 +72,9 @@ export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Pro
                         title={c('Label').t`Connect and import`}
                         badge={c('Label').t`Free trial`}
                         description={c('Description').ngettext(
-                            msgid`Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_MONTHS} month of ${mailPlusName}, free.`,
-                            `Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_MONTHS} months of ${mailPlusName}, free.`,
-                            BYOE_FREE_TRIAL_MONTHS
+                            msgid`Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_DAYS} day of ${mailPlusName}, free.`,
+                            `Bring over your old emails and receive new ones. Unlocks ${BYOE_FREE_TRIAL_DAYS} days of ${mailPlusName}, free.`,
+                            BYOE_FREE_TRIAL_DAYS
                         )}
                         data-testid="FreeTrialBYOEModal:import"
                     />
@@ -97,6 +97,7 @@ export const FreeTrialImportStep = ({ onSubmit, submitDisabled, isLoading }: Pro
                         loading={isLoading}
                         disabled={isLoading || submitDisabled}
                         onClick={() => onSubmit(importEmails)}
+                        data-testid="FreeTrialBYOEModal:continue"
                     >
                         <img src={googleLogo} alt="" width={14} height={14} />
                         <span className="text-semibold">{c('Action').t`Continue with Google`}</span>

@@ -23,6 +23,7 @@ export const FLAGS_WITH_VARIANT = [
     'PostSignupSurveyExperiment',
     'BookmarkNudgeExperiment',
     'UpgradePageMailPlusMonthlyExperiment',
+    'BYOEFreeTrial',
 ] satisfies FeatureFlag[];
 
 /**
@@ -52,6 +53,7 @@ export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treat
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type BookmarkNudgeExperimentVariant = 'Control' | 'Treatment';
 export type UpgradePageMailPlusMonthlyExperimentVariant = 'Control' | 'MailPlusMonthlyFirst';
+export type BYOEFreeTrialVariant = 'Card' | 'Cardless';
 
 /**
  * @description Union type of the list of feature flags with a variant.
@@ -87,6 +89,7 @@ type FeatureFlagVariantMap = {
     PostSignupSurveyExperiment: VariantReturnType<PostSignupSurveyExperimentVariant>;
     BookmarkNudgeExperiment: VariantReturnType<BookmarkNudgeExperimentVariant>;
     UpgradePageMailPlusMonthlyExperiment: VariantReturnType<UpgradePageMailPlusMonthlyExperimentVariant>;
+    BYOEFreeTrial: VariantReturnType<BYOEFreeTrialVariant>;
 };
 
 /**

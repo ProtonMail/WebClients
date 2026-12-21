@@ -1,5 +1,6 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 
+import type { FreeTrialHandlers } from '../../byoe/freeTrial/types';
 import type { BYOEConnectRequest } from '../../byoe/useBYOEConnectFlow';
 import { useBYOEConnectSession } from '../../byoe/useBYOEConnectSession';
 import { OAUTH_PROVIDER, type EASY_SWITCH_SOURCES } from '../../interface';
@@ -22,6 +23,9 @@ const ClaimableAddressModal = lazy(() =>
     }))
 );
 const GmailSyncModal = lazy(() => import('../Modals/GmailSyncModal/GmailSyncModal'));
+const FreeTrialFlow = lazy(() =>
+    import('../../byoe/freeTrial/FreeTrialFlow').then((m) => ({ default: m.FreeTrialFlow }))
+);
 
 interface Props {
     source: EASY_SWITCH_SOURCES;
@@ -31,42 +35,89 @@ interface Props {
     onFinished: () => void;
 }
 
-/** The modals and the connection behind a click on `ConnectGmailButton`. Mounted only once the button was clicked. */
+/**
+ * The modals and the connection behind a click on `ConnectGmailButton`. Mounted only once the button was clicked.
+ * When the free trial is available, the trial flow owns the modal: the session's failure modals (claim, limit...)
+ * open on top of it, and the connection result is handed to the flow instead of the regular post-connection modals.
+ */
 export const ConnectGmailFlow = ({ source, hasAccessToBYOE, request, onComplete, onFinished }: Props) => {
-    const {
-        activeModal,
-        modalProps,
-        isFreeTrialAvailable,
-        handleOpenSyncModal,
-        handleCloseForwardingModal,
-        handleBYOEWithImportCallback,
-        handleClaimAddress,
-        openUpsellModal,
-        openRemoveForwardingModal,
-    } = useBYOEConnectSession({
+    // The free trial registers its connection handler when its flow mounts: the session is created before it
+    const trialHandlersRef = useRef<FreeTrialHandlers>(undefined);
+    // `closing` is the exit animation of the trial modal. Undefined: no trial modal.
+    const [trial, setTrial] = useState<'open' | 'closing'>();
+
+    const session = useBYOEConnectSession({
         source,
         provider: OAUTH_PROVIDER.GOOGLE,
         hasAccessToBYOE,
         request,
         onFinished,
+        // Without a handler (trial modal gone, or never mounted) the session completes as for a regular connection
+        freeTrial: trial
+            ? {
+                  onConnected: async (result) => (await trialHandlersRef.current?.onConnected(result)) ?? false,
+              }
+            : undefined,
     });
 
-    if (!activeModal || !modalProps) {
-        return null;
-    }
+    const { activeModal, modalProps } = session;
 
-    const renderModal = () => {
+    // Converting a forwarding address to a BYOE one (`conversion` request) keeps the regular modals
+    const isTrialRequest = request.type === 'connect' && hasAccessToBYOE && request.offerFreeTrial;
+
+    useEffect(() => {
+        if (isTrialRequest) {
+            setTrial('open');
+        }
+    }, [request]);
+
+    const closeTrial = (connected: boolean) => {
+        setTrial('closing');
+        // The trial modal replaces the sync one: it leaves the session at once and animates out on its own
+        session.dismissSyncModal();
+        if (connected) {
+            // Only once connected: leaving before is a cancellation. The regular post-connection modals complete
+            // the flow themselves when the trial was not offered.
+            void onComplete?.();
+        }
+    };
+
+    const renderTrial = () => {
+        if (!trial) {
+            return null;
+        }
+
+        return (
+            <FreeTrialFlow
+                open={trial === 'open'}
+                onExit={() => setTrial(undefined)}
+                source={source}
+                onToken={session.handleBYOEWithImportCallback}
+                onConnectedRef={trialHandlersRef}
+                onClose={closeTrial}
+            />
+        );
+    };
+
+    const renderSessionModal = () => {
+        if (!activeModal || !modalProps) {
+            return null;
+        }
+
         switch (activeModal.type) {
             case 'sync':
+                // The free trial replaces the regular BYOE modal with its own flow, one modal for all its steps
+                if (trial) {
+                    return null;
+                }
+
                 return (
                     <GmailSyncModal
                         noSkip
-                        onSyncCallback={handleCloseForwardingModal}
-                        onBYOECallback={handleBYOEWithImportCallback}
+                        onSyncCallback={session.handleCloseForwardingModal}
+                        onBYOECallback={session.handleBYOEWithImportCallback}
                         source={source}
                         hasAccessToBYOE={hasAccessToBYOE}
-                        // Converting a forwarding to a BYOE address is not part of the free trial
-                        isFreeTrial={isFreeTrialAvailable && !activeModal.expectedEmailAddress}
                         expectedEmailAddress={activeModal.expectedEmailAddress}
                         onComplete={onComplete}
                         {...modalProps}
@@ -75,9 +126,9 @@ export const ConnectGmailFlow = ({ source, hasAccessToBYOE, request, onComplete,
             case 'conversion':
                 return (
                     <BYOEConversionModal
-                        openSyncModal={handleOpenSyncModal}
-                        openUpsellModal={openUpsellModal}
-                        openRemoveForwardingModal={openRemoveForwardingModal}
+                        openSyncModal={session.handleOpenSyncModal}
+                        openUpsellModal={session.openUpsellModal}
+                        openRemoveForwardingModal={session.openRemoveForwardingModal}
                         {...modalProps}
                     />
                 );
@@ -100,7 +151,7 @@ export const ConnectGmailFlow = ({ source, hasAccessToBYOE, request, onComplete,
                 return (
                     <ClaimableAddressModal
                         emailAddress={email}
-                        onClaim={() => handleClaimAddress({ account: email, importEmails, importPeriod })}
+                        onClaim={() => session.handleClaimAddress({ account: email, importEmails, importPeriod })}
                         {...modalProps}
                     />
                 );
@@ -108,5 +159,10 @@ export const ConnectGmailFlow = ({ source, hasAccessToBYOE, request, onComplete,
         }
     };
 
-    return <Suspense fallback={null}>{renderModal()}</Suspense>;
+    return (
+        <Suspense fallback={null}>
+            {renderTrial()}
+            {renderSessionModal()}
+        </Suspense>
+    );
 };

@@ -17,6 +17,12 @@ import type {
     ApiImporterOrganizationState,
 } from './api.interface';
 
+/** Whether to offer the mail import trial before the user connects a mailbox (free user, no past trial...). */
+export const getMailImportTrialEligibility = () => ({
+    url: 'importer/v1/mail/trial/eligibility',
+    method: 'GET',
+});
+
 export const getTokens = () => ({
     url: 'oauth-token/v1/tokens',
     method: 'GET',

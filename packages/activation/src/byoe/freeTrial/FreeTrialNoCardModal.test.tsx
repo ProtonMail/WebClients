@@ -27,13 +27,13 @@ describe('FreeTrialNoCardModal', () => {
         return handlers;
     };
 
-    it('should show the reminder 7 days before the end of the trial, two months from today', () => {
+    it('should show the reminder 7 days before the end of the trial, thirty days from today', () => {
         renderModal();
 
-        screen.getByText('2 months of Mail Plus, free. €0 today.');
+        screen.getByText('30 days of Mail Plus, free. €0 today.');
         screen.getByText('Today');
-        screen.getByText('Feb 3, 2027');
-        screen.getByText('Feb 10, 2027');
+        screen.getByText('Jan 2, 2027');
+        screen.getByText('Jan 9, 2027');
         screen.getByText('Nothing to cancel. Upgrade anytime.');
     });
 

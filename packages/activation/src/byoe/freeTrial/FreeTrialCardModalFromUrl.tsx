@@ -1,7 +1,7 @@
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
 import { FreeTrialCardFlow } from './FreeTrialCardFlow';
-import { activateFreeTrial } from './activateFreeTrial';
+import { useActivateFreeTrial } from './useActivateFreeTrial';
 import { useBYOEFreeTrial } from './useBYOEFreeTrial';
 import { useFreeTrialCardModalFromUrl } from './useFreeTrialCardModalFromUrl';
 
@@ -15,6 +15,7 @@ interface Props {
 export const FreeTrialCardModalFromUrl = ({ app, onCreateAddress, onGoToInbox }: Props) => {
     const { isFreeTrialAvailable } = useBYOEFreeTrial();
     const { isRequested, clearRequest } = useFreeTrialCardModalFromUrl();
+    const activateTrial = useActivateFreeTrial(app);
 
     if (!isFreeTrialAvailable || !isRequested) {
         return null;
@@ -24,7 +25,7 @@ export const FreeTrialCardModalFromUrl = ({ app, onCreateAddress, onGoToInbox }:
         <FreeTrialCardFlow
             app={app}
             open
-            onActivate={activateFreeTrial}
+            onActivate={activateTrial}
             onClose={clearRequest}
             onCreateAddress={() => {
                 clearRequest();

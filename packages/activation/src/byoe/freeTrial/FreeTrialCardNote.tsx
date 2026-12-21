@@ -31,16 +31,19 @@ const Meter = ({ label, value, ratio, highlighted = false }: MeterProps) => (
     </div>
 );
 
-type Props = Pick<FreeTrialPlan, 'plusStorageBytes' | 'plusAddresses' | 'freeStorageBytes'>;
+type Props = Pick<FreeTrialPlan, 'plusStorageBytes' | 'plusAddresses' | 'freeStorageBytes'> & {
+    /** Size of the connected Gmail mailbox, when it is known. */
+    mailboxSizeBytes?: number;
+};
 
 /** Right side of the card step: the "Gmail connected" note with the storage the import needs. */
-export const FreeTrialCardNote = ({ plusStorageBytes, plusAddresses, freeStorageBytes }: Props) => (
+export const FreeTrialCardNote = ({ plusStorageBytes, plusAddresses, freeStorageBytes, mailboxSizeBytes }: Props) => (
     <div
         className="free-trial-byoe-note flex flex-column gap-4 w-full max-w-custom px-6 pt-4 pb-6 rounded-xl"
         style={{ '--max-w-custom': '18.5rem' }}
         aria-hidden="true"
     >
-        <FreeTrialGmailConnected />
+        <FreeTrialGmailConnected mailboxSizeBytes={mailboxSizeBytes} />
         <hr className="m-0 border-weak" />
         <span className="text-semibold">{c('Title').t`Storage for your import`}</span>
         {plusStorageBytes !== undefined && (

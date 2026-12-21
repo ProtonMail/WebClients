@@ -7,7 +7,6 @@ import ModalTwo, { type ModalProps } from '@proton/components/components/modalTw
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
-import FreeTrialBYOEModal from '../../../byoe/freeTrial/FreeTrialBYOEModal';
 import { getBYOEFailNotification, getSyncSuccessNotification } from '../../../constants';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
 import type { EASY_SWITCH_SOURCES, ImportToken, OAuthProps, TIME_PERIOD } from '../../../interface';
@@ -35,8 +34,6 @@ interface Props extends ModalProps {
     }) => void;
     noSkip?: boolean;
     hasAccessToBYOE?: boolean;
-    /** Shows the free trial step instead of the regular Add BYOE modal. Only used when the user has access to BYOE. */
-    isFreeTrial?: boolean;
     expectedEmailAddress?: string;
     onComplete?: () => Promise<void>;
 }
@@ -49,7 +46,6 @@ const GmailSyncModal = ({
     reduceHeight,
     noSkip,
     hasAccessToBYOE,
-    isFreeTrial,
     expectedEmailAddress,
     onComplete,
     ...rest
@@ -116,18 +112,6 @@ const GmailSyncModal = ({
         onSyncSkipCallback?.();
         rest?.onClose?.();
     };
-
-    if (hasAccessToBYOE && isFreeTrial) {
-        // The free trial always imports everything: no import period
-        return (
-            <FreeTrialBYOEModal
-                {...rest}
-                onClose={handleClose}
-                onSubmit={(importEmails) => signInWithGoogle(importEmails)}
-                isLoading={loading}
-            />
-        );
-    }
 
     if (hasAccessToBYOE) {
         return (

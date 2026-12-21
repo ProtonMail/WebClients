@@ -12,7 +12,7 @@ import confetti from '@proton/styles/assets/img/illustrations/free-trial-success
 import planIcon from '@proton/styles/assets/img/illustrations/free-trial-success-plan-icon.svg';
 
 import { FreeTrialPriceNote } from './FreeTrialPriceNote';
-import { BYOE_FREE_TRIAL_MONTHS } from './constants';
+import { BYOE_FREE_TRIAL_DAYS } from './constants';
 import { useFreeTrialPlan } from './useFreeTrialPlan';
 
 interface Props {
@@ -61,9 +61,9 @@ export const FreeTrialSuccessStep = ({ trialEndDate, onCreateAddress, onGoToInbo
                         <div className="flex flex-column">
                             <span className="text-2xl text-bold">
                                 {c('Info').ngettext(
-                                    msgid`${BYOE_FREE_TRIAL_MONTHS} month free`,
-                                    `${BYOE_FREE_TRIAL_MONTHS} months free`,
-                                    BYOE_FREE_TRIAL_MONTHS
+                                    msgid`${BYOE_FREE_TRIAL_DAYS} day free`,
+                                    `${BYOE_FREE_TRIAL_DAYS} days free`,
+                                    BYOE_FREE_TRIAL_DAYS
                                 )}
                             </span>
                             {trialEndLabel && (

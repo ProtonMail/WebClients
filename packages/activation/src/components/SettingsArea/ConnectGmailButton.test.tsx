@@ -9,6 +9,7 @@ import { PRODUCT_BIT } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { useBYOEConnectFlow } from '../../byoe/useBYOEConnectFlow';
 import { useBYOEConnectSession } from '../../byoe/useBYOEConnectSession';
 import { useConnectBYOEAddress } from '../../byoe/useConnectBYOEAddress';
 import useBYOEAddressesCounts from '../../hooks/useBYOEAddressesCounts';
@@ -65,6 +66,10 @@ vi.mock('../Modals/GmailSyncModal/GmailSyncModal', () => ({
     },
 }));
 
+vi.mock('../../byoe/freeTrial/FreeTrialFlow', () => ({
+    FreeTrialFlow: () => <div data-testid="FreeTrialFlow" />,
+}));
+
 vi.mock('@proton/components/components/upsell/UpsellModal/UpsellModal', () => ({
     __esModule: true,
     default: (props: any) => <div data-testid="UpsellModal" {...props} />,
@@ -81,6 +86,11 @@ vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: vi.fn(),
 }));
 
+const mockApi = vi.fn();
+vi.mock('@proton/app-context/useApi', () => ({
+    useApi: () => mockApi,
+}));
+
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({
         createNotification: mockCreateNotification,
@@ -92,6 +102,8 @@ const mockUseFlag = useFlag as MockedFunction<any>;
 describe('ConnectGmailButton', () => {
     beforeEach(() => {
         mockUseFlag.mockReturnValue(false);
+        mockApi.mockReset();
+        mockApi.mockResolvedValue({ Eligible: true });
         mockUseUser.mockReturnValue([{}, false]);
         mockUseAddresses.mockReturnValue([[], false]);
         vi.clearAllMocks();
@@ -157,18 +169,77 @@ describe('ConnectGmailButton', () => {
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
         expect(await screen.findByTestId('GmailSyncModal')).toBeInTheDocument();
+        expect(mockApi).not.toHaveBeenCalled();
     });
 
-    it('should open the sync modal as a free trial when the free trial flag is on', async () => {
+    it('should open the free trial flow instead of the sync modal when the user is eligible', async () => {
         mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
         render(
             <ModalsProvider>
                 <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
             </ModalsProvider>
         );
+        await waitFor(() => expect(screen.getByTestId('ProviderButton:googleCardForward')).toBeEnabled());
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+
+        expect(await screen.findByTestId('FreeTrialFlow')).toBeInTheDocument();
+        expect(screen.queryByTestId('GmailSyncModal')).toBeNull();
+    });
+
+    it('should block the button until the trial eligibility is known', async () => {
+        mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
+        let answer: (value: { Eligible: boolean }) => void = () => {};
+        mockApi.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+
+        const button = screen.getByTestId('ProviderButton:googleCardForward');
+        expect(button).toBeEnabled();
+        expect(mockApi).not.toHaveBeenCalled();
+        fireEvent.click(button);
+        expect(button).toBeDisabled();
+        expect(screen.queryByTestId('FreeTrialFlow')).not.toBeInTheDocument();
+
+        await act(async () => answer({ Eligible: true }));
+
+        expect(button).toBeEnabled();
+        expect(await screen.findByTestId('FreeTrialFlow')).toBeInTheDocument();
+    });
+
+    it('checks again for the next connection without remounting the button', async () => {
+        mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
+        mockApi.mockResolvedValueOnce({ Eligible: true }).mockResolvedValueOnce({ Eligible: false });
+        const { result } = renderHook(() => useBYOEConnectFlow({}));
+
+        await act(() => result.current.handleAddForwarding());
+        expect(result.current.request).toEqual({ type: 'connect', offerFreeTrial: true });
+
+        act(() => result.current.clearRequest());
+        await act(() => result.current.handleAddForwarding());
+
+        expect(result.current.request).toEqual({ type: 'connect', offerFreeTrial: false });
+        expect(mockApi).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+        { name: 'is not eligible', mock: () => mockApi.mockResolvedValue({ Eligible: false }) },
+        { name: 'cannot be checked', mock: () => mockApi.mockRejectedValue(new Error('network')) },
+    ])('should open the sync modal when the user $name for the free trial', async ({ mock }) => {
+        mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
+        mock();
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+        await waitFor(() => expect(screen.getByTestId('ProviderButton:googleCardForward')).toBeEnabled());
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+
         await screen.findByTestId('GmailSyncModal');
-        expect(syncModalProps.isFreeTrial).toBe(true);
+        expect(screen.queryByTestId('FreeTrialFlow')).toBeNull();
     });
 
     it('should open the sync modal without the free trial when the free trial flag is off', async () => {
@@ -179,7 +250,7 @@ describe('ConnectGmailButton', () => {
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
         await screen.findByTestId('GmailSyncModal');
-        expect(syncModalProps.isFreeTrial).toBe(false);
+        expect(screen.queryByTestId('FreeTrialFlow')).toBeNull();
     });
 
     it('should open upsell modal when user is free and has a byoe', async () => {

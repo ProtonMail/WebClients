@@ -6,18 +6,23 @@ import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { FreeTrialCardNote } from './FreeTrialCardNote';
 import { FreeTrialCardStep } from './FreeTrialCardStep';
 import { FreeTrialModalLayout } from './FreeTrialModalLayout';
-import type { FreeTrialPayment } from './types';
+import type { ActivateFreeTrial, FreeTrialActivation } from './types';
 import { useFreeTrialPlan } from './useFreeTrialPlan';
 
 interface Props extends Omit<ModalProps, 'onSubmit'> {
     app: ProductParam;
-    /** Called with the verified payment token. Rejects when the activation fails. */
-    onActivate: (payment: FreeTrialPayment) => Promise<void>;
-    onNotNow: () => void;
+    /** Starts the trial with the verified payment token. Rejects when the activation fails. */
+    onActivate: (payment: Parameters<ActivateFreeTrial>[0]) => Promise<FreeTrialActivation>;
+    onNotNow: () => Promise<void>;
+    /** Size of the connected Gmail mailbox, shown in the storage note. */
+    mailboxSizeBytes?: number;
 }
 
-/** Card step of the free trial as a modal: the user adds a card, nothing is charged today. */
-export const FreeTrialCardModal = ({ app, onActivate, onNotNow, ...rest }: Props) => {
+/**
+ * Card step of the free trial as a standalone modal, opened by the reminder entries (banner, popup, email link
+ * through the URL parameter). The trial flow renders the same step content in place, in its own modal.
+ */
+export const FreeTrialCardModal = ({ app, onActivate, onNotNow, mailboxSizeBytes, ...rest }: Props) => {
     const plan = useFreeTrialPlan();
     const [busy, setBusy] = useState(false);
 
@@ -30,7 +35,7 @@ export const FreeTrialCardModal = ({ app, onActivate, onNotNow, ...rest }: Props
             disableCloseOnEscape={busy}
             data-testid="EasySwitch:FreeTrialCardModal"
             left={<FreeTrialCardStep app={app} onActivate={onActivate} onNotNow={onNotNow} onBusyChange={setBusy} />}
-            right={<FreeTrialCardNote {...plan} />}
+            right={<FreeTrialCardNote mailboxSizeBytes={mailboxSizeBytes} {...plan} />}
         />
     );
 };

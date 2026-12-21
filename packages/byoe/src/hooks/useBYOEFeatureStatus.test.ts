@@ -62,4 +62,18 @@ describe('useBYOEFeatureStatus', () => {
 
         expect(result.current).toEqual([false, true]);
     });
+
+    it('keeps the last answer while the entitlements reload, so open BYOE flows are not unmounted', () => {
+        mockMemberOf([PLANS.MAIL]);
+        const { result, rerender } = renderHook(() => useBYOEFeatureStatus());
+        expect(result.current).toEqual([true, false]);
+
+        mockMemberOf([PLANS.MAIL], true);
+        rerender();
+        expect(result.current).toEqual([true, true]);
+
+        mockMemberOf([PLANS.MAIL]);
+        rerender();
+        expect(result.current).toEqual([true, false]);
+    });
 });

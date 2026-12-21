@@ -1,4 +1,4 @@
-import { type ComponentType, type ReactNode, useState } from 'react';
+import { type ComponentType, type ReactNode, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import type { Location } from 'history';
@@ -73,6 +73,12 @@ const ProviderCard = ({
     const [importModalProps, setImportModalOpen, renderImportModal] = useModalState();
 
     const olesFeatureStatus = useOLESFeatureStatus();
+    // The status reloads when the plan changes (for example when the free trial starts in the Google flow). Only the
+    // first load shows the placeholders: swapping the buttons for them would unmount the flow they started.
+    const hasLoadedOlesStatus = useRef(false);
+    if (!olesFeatureStatus.loading) {
+        hasLoadedOlesStatus.current = true;
+    }
     const [showFeatures, setShowFeatures] = useState(false);
     const goToSettings = useSettingsLink();
 
@@ -122,7 +128,7 @@ const ProviderCard = ({
 
         // Wait for the OLES status before committing to an order/branding, otherwise the row would
         // flash from the default layout to the Microsoft one once the org data resolves.
-        if (olesFeatureStatus.loading) {
+        if (olesFeatureStatus.loading && !hasLoadedOlesStatus.current) {
             // The hidden default buttons give each placeholder the size of a real button, including
             // when the logo and name wrap on narrow screens
             return (

@@ -4,11 +4,11 @@ import { vi } from 'vitest';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 
-import FreeTrialBYOEModal from './FreeTrialBYOEModal';
+import { FreeTrialImportStep } from './FreeTrialImportStep';
 
-describe('FreeTrialBYOEModal', () => {
+describe('FreeTrialImportStep', () => {
     it('should select "Connect and import" by default', () => {
-        render(<FreeTrialBYOEModal onSubmit={noop} isLoading={false} open />);
+        render(<FreeTrialImportStep onSubmit={noop} isLoading={false} />);
 
         screen.getByText(`Bring your Gmail into ${MAIL_APP_NAME}`);
         screen.getByText('Limited-time offer');
@@ -19,7 +19,7 @@ describe('FreeTrialBYOEModal', () => {
 
     it('should submit with the emails import when "Connect and import" is selected', () => {
         const onSubmit = vi.fn();
-        render(<FreeTrialBYOEModal onSubmit={onSubmit} isLoading={false} open />);
+        render(<FreeTrialImportStep onSubmit={onSubmit} isLoading={false} />);
 
         fireEvent.click(screen.getByText('Continue with Google'));
         expect(onSubmit).toHaveBeenCalledWith(true);
@@ -27,10 +27,16 @@ describe('FreeTrialBYOEModal', () => {
 
     it('should submit without the emails import when "Connect only" is selected', () => {
         const onSubmit = vi.fn();
-        render(<FreeTrialBYOEModal onSubmit={onSubmit} isLoading={false} open />);
+        render(<FreeTrialImportStep onSubmit={onSubmit} isLoading={false} />);
 
         fireEvent.click(screen.getByLabelText(/Connect only/));
         fireEvent.click(screen.getByText('Continue with Google'));
         expect(onSubmit).toHaveBeenCalledWith(false);
+    });
+
+    it('should unlock the trial copy in days', () => {
+        render(<FreeTrialImportStep onSubmit={noop} isLoading={false} />);
+
+        expect(screen.getByText(/Unlocks 30 days of/)).toBeTruthy();
     });
 });

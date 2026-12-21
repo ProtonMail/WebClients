@@ -14,10 +14,20 @@ interface Props {
     onClose: () => void;
     onCreateAddress: () => void;
     onGoToInbox: () => void;
+    /** Size of the connected Gmail mailbox, shown in the storage note. */
+    mailboxSizeBytes?: number;
 }
 
 /** The card step and, once the trial is active, the success modal. Both close through `onClose`. */
-export const FreeTrialCardFlow = ({ app, open, onActivate, onClose, onCreateAddress, onGoToInbox }: Props) => {
+export const FreeTrialCardFlow = ({
+    app,
+    open,
+    onActivate,
+    onClose,
+    onCreateAddress,
+    onGoToInbox,
+    mailboxSizeBytes,
+}: Props) => {
     const [activation, setActivation] = useState<FreeTrialActivation>();
 
     if (activation) {
@@ -37,9 +47,12 @@ export const FreeTrialCardFlow = ({ app, open, onActivate, onClose, onCreateAddr
             app={app}
             open={open}
             onClose={onClose}
-            onNotNow={onClose}
+            onNotNow={async () => onClose()}
+            mailboxSizeBytes={mailboxSizeBytes}
             onActivate={async (payment) => {
-                setActivation(await onActivate(payment));
+                const activation = await onActivate(payment);
+                setActivation(activation);
+                return activation;
             }}
         />
     );
