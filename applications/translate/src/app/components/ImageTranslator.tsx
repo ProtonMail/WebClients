@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { clsx } from 'clsx';
@@ -13,6 +14,7 @@ import humanSize from '@proton/shared/lib/helpers/humanSize';
 
 import { useBatchedPartEdits } from '../hooks/useBatchedPartEdits';
 import { useCare } from '../hooks/useCare';
+import { useIsWide } from '../hooks/useIsWide';
 import type { LanguageSelection } from '../hooks/useLanguageSelection';
 import { useLayoutTranslation } from '../hooks/useLayoutTranslation';
 import { useTranslation } from '../hooks/useTranslation';
@@ -97,6 +99,8 @@ export const ImageTranslator = ({
     );
     const { isCareful, care } = useCare(isCarefulPreferred, onCarefulChange, onUpsell);
     const inputRef = useRef<HTMLInputElement>(null);
+    const cameraRef = useRef<HTMLInputElement>(null);
+    const isWide = useIsWide();
     // Kept in memory only, like typed text.
     const [image, setImage] = useState<SelectedImage | null>(null);
     const [size, setSize] = useState<{ url: string; width: number; height: number }>();
@@ -293,6 +297,14 @@ export const ImageTranslator = ({
         (status === 'translating' || translation !== '');
 
     if (!image) {
+        const handleFileInput = (event: ChangeEvent<HTMLInputElement>) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (file) {
+                void selectImage(file);
+            }
+        };
+
         return (
             <TranslateWorkspace
                 languages={languages}
@@ -318,6 +330,11 @@ export const ImageTranslator = ({
                                 <Button color="norm" size="large" onClick={() => inputRef.current?.click()}>
                                     {c('Action').t`Browse your files`}
                                 </Button>
+                                {!isWide && (
+                                    <Button size="large" onClick={() => cameraRef.current?.click()}>
+                                        {c('Action').t`Take a photo`}
+                                    </Button>
+                                )}
                                 <ChooseFromDriveButton
                                     accept={DRIVE_IMAGE_ACCEPT}
                                     getMaxBytes={() => MAX_IMAGE_FILE_BYTES}
@@ -336,13 +353,15 @@ export const ImageTranslator = ({
                             type="file"
                             accept={FILE_IMAGE_ACCEPT}
                             className="sr-only"
-                            onChange={(event) => {
-                                const file = event.target.files?.[0];
-                                event.target.value = '';
-                                if (file) {
-                                    void selectImage(file);
-                                }
-                            }}
+                            onChange={handleFileInput}
+                        />
+                        <input
+                            ref={cameraRef}
+                            type="file"
+                            accept="image/*"
+                            capture="environment"
+                            className="sr-only"
+                            onChange={handleFileInput}
                         />
                     </DropPanel>
                 ) : (
@@ -439,7 +458,12 @@ export const ImageTranslator = ({
                 className="translate-image__pane flex-1 flex flex-column flex-nowrap min-h-0"
                 aria-label={c('Label').t`Source image`}
             >
-                <div className="translate-image__card translate-image__source flex-1 flex flex-column flex-nowrap items-center justify-center min-h-0 overflow-hidden">
+                <div
+                    className={clsx(
+                        'translate-image__card translate-image__source flex-1 flex flex-column flex-nowrap items-center justify-center min-h-0 overflow-hidden',
+                        isPicture && 'translate-image__source--repeated'
+                    )}
+                >
                     {isPreparing ? (
                         <CircleLoader size="medium" className="lumo-color-glyph-mid" />
                     ) : (
