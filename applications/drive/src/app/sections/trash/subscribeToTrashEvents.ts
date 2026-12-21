@@ -3,6 +3,7 @@ import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import type { BusDriverClient } from '@proton/drive/modules/busDriver';
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
 import { getFormattedNodeLocation } from '@proton/drive/modules/nodes';
+import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getRootNode } from '../../utils/sdk/mapNodeToLegacyItem';
@@ -23,6 +24,27 @@ const getNode = async (uid: string, client: BusDriverClient) => {
     return {};
 };
 
+// Trash lists only the user's own nodes, from My files and Photos. Other
+// scopes, such as folders shared with the user and expanded in the sidebar
+// tree, also send UPDATED_NODES when their owner trashes a node.
+// A root that fails to load is reported and matches nothing: the other one
+// still does.
+const isInOwnScope = async (treeEventScopeId: string) => {
+    const roots = await Promise.allSettled([
+        getDrive().getMyFilesRootFolder(),
+        getDriveForPhotos().getMyPhotosRootFolder(),
+    ]);
+    let isOwn = false;
+    for (const root of roots) {
+        if (root.status === 'rejected') {
+            handleSdkError(root.reason, { showNotification: false, fallbackMessage: 'Unhandled Error' });
+        } else if (root.value.treeEventScopeId === treeEventScopeId) {
+            isOwn = true;
+        }
+    }
+    return isOwn;
+};
+
 export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
     void eventManager.subscribeSdkEventsMyUpdates('trashFiles');
@@ -41,6 +63,24 @@ export const subscribeToTrashEvents = () => {
                     const { rawNode, node, location, rootNode, haveSignatureIssues } = await getNode(uid, client);
                     if (rawNode && node) {
                         store.setItem(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
+                    }
+                }
+                break;
+            // Trashed or restored elsewhere (other tab, device or client).
+            // Events emitted by this tab may not know the trash state.
+            case BusDriverEventName.UPDATED_NODES:
+                for (const item of event.items) {
+                    if (item.isTrashed === false) {
+                        store.removeItem(item.uid);
+                    } else if (item.isTrashed === true && !store.getItem(item.uid)) {
+                        const { rawNode, node, location, rootNode, haveSignatureIssues } = await getNode(
+                            item.uid,
+                            client
+                        );
+                        // Still trashed once loaded: it may have been restored meanwhile.
+                        if (rawNode && node && rawNode.trashTime && (await isInOwnScope(rawNode.treeEventScopeId))) {
+                            store.setItem(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
+                        }
                     }
                 }
                 break;
