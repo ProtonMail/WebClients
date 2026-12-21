@@ -3,6 +3,7 @@ import type { PropsWithChildren } from 'react';
 import { c, msgid } from 'ttag';
 
 import { useMember } from '@proton/account/member/hook';
+import { Meter } from '@proton/atoms/Meter/Meter';
 import { IcBrandProtonVpn } from '@proton/icons/icons/IcBrandProtonVpn';
 import { IcCalendarCheckmark } from '@proton/icons/icons/IcCalendarCheckmark';
 import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
@@ -17,7 +18,6 @@ import type { Calendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import isTruthy from '@proton/utils/isTruthy';
 import percentage from '@proton/utils/percentage';
 
-import Meter from '../../../../components/progress/Meter';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import Panel from './Panel';

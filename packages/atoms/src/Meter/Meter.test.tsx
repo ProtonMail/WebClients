@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import Meter from './Meter';
+import { Meter } from './Meter';
 
 describe('<Meter />', () => {
     it('is named by its label, with its value and range', () => {

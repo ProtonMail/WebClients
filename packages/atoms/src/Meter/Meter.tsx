@@ -3,6 +3,8 @@ import type { ComponentPropsWithoutRef } from 'react';
 import clsx from '@proton/utils/clsx';
 import isBetween from '@proton/utils/isBetween';
 
+import './Meter.scss';
+
 interface Props extends ComponentPropsWithoutRef<'div'> {
     /** whether or not the meter should be thin */
     thin?: boolean;
@@ -87,7 +89,7 @@ export const getMeterColor = (
     return 'danger';
 };
 
-const Meter = ({
+export const Meter = ({
     thin = false,
     squared = false,
     label,
@@ -116,5 +118,3 @@ const Meter = ({
         />
     </div>
 );
-
-export default Meter;

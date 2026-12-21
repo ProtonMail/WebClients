@@ -3,9 +3,9 @@ import { useId, useMemo } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Meter } from '@proton/atoms/Meter/Meter';
 import { ChartCard } from '@proton/charts/ChartCard';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import Meter from '@proton/components/components/progress/Meter';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 
 import { ServerFlagAndPlace } from './ServerFlagAndPlace';

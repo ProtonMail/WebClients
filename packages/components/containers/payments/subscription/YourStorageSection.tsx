@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Meter } from '@proton/atoms/Meter/Meter';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -35,7 +36,6 @@ import DriveLogo from '../../../components/logo/DriveLogo';
 import MailLogo from '../../../components/logo/MailLogo';
 import PassLogo from '../../../components/logo/PassLogo';
 import WalletLogo from '../../../components/logo/WalletLogo';
-import Meter from '../../../components/progress/Meter';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import SettingsSection from '../../account/SettingsSection';
 import { PromotionBanner } from '../../banner/PromotionBanner';

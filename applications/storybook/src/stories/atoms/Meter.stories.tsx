@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import Meter from '@proton/components/components/progress/Meter';
+import { Meter } from '@proton/atoms/Meter/Meter';
 
 const meta: Meta<typeof Meter> = {
-    title: 'Components/Meter',
+    title: 'Atoms/Meter',
     args: {
         min: 0,
         low: 50,
@@ -52,6 +52,21 @@ export const Squared: Story = {
     args: {
         squared: true,
         value: 60,
+    },
+};
+
+export const ThinAndSquared: Story = {
+    args: {
+        thin: true,
+        squared: true,
+    },
+};
+
+export const CustomRange: Story = {
+    args: {
+        min: 10,
+        max: 200,
+        value: 50,
     },
 };
 
