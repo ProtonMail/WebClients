@@ -384,6 +384,33 @@
       ],
       "Zoom meeting links": [
         "Enlaces de reuniones de Zoom"
+      ],
+      "Access tokens": [
+        "Tokens de acceso"
+      ],
+      "API access": [
+        "Acceso a la API"
+      ],
+      "API credits": [
+        "Créditos de la API"
+      ],
+      "API keys": [
+        "Claves API"
+      ],
+      "API usage": [
+        "Uso de la API"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
+      ],
+      "Members": [
+        "Miembros"
+      ],
+      "Tokens": [
+        "Tokens"
+      ],
+      "Top up": [
+        "Recargar"
       ]
     },
     "Accounts": {
@@ -2554,6 +2581,24 @@
       ],
       "Create gateway": [
         "Crear puerta de enlace"
+      ],
+      "Create API key": [
+        "Crear una clave API"
+      ],
+      "Create key": [
+        "Crear clave"
+      ],
+      "Create subdomain": [
+        "Crear un subdominio"
+      ],
+      "Delete ${ token.Name }": [
+        "Eliminar ${ token.Name }"
+      ],
+      "Delete key": [
+        "Eliminar clave"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un subdominio de ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4171,6 +4216,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "La API ${ LUMO_APP_NAME } está desactivada para su organización."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "«${ tokenToDelete.Name }» dejará de funcionar inmediatamente. Esta acción no se puede deshacer."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } de ${ formattedLimit } comprados automáticamente este mes"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Queda aproximadamente ${ estimatedDays } día con el uso actual",
+        "Quedan aproximadamente ${ estimatedDays } días con el uso actual"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Agregando ${ formattedAmount } cuando su balance alcance ${ formattedThreshold }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "La creación de claves de API está desactivada para tu organización."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Pide al administrador de tu organización que te asigne una licencia de ${ LUMO_SHORT_APP_NAME } para crear claves de API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Asigna una licencia de ${ LUMO_SHORT_APP_NAME } para crear una clave de API personal."
+      ],
+      "Balance unavailable": [
+        "Saldo no disponible"
+      ],
+      "Expired ${ date }": [
+        "Caducó el ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Caduca el ${ date }"
+      ],
+      "Expires today": [
+        "Caduca hoy"
+      ],
+      "Expires tomorrow": [
+        "Caduca mañana"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Mantén las peticiones a la API activas cuando el saldo sea bajo."
+      ],
+      "Less than one day left at current usage": [
+        "Menos de un día restante con el uso actual"
+      ],
+      "Loading balance…": [
+        "Cargando saldo…"
+      ],
+      "Loading usage…": [
+        "Cargando uso…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Se ha alcanzado el límite de gasto mensual. Las recargas automáticas se suspenderán hasta el mes que viene."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Límite de gasto mensual: ${ formattedSpent } de ${ formattedLimit } comprados automáticamente (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Queda más de un año con el uso actual"
+      ],
+      "No members match your search.": [
+        "Ningún miembro coincide con tu búsqueda."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "No hay límite mensual para las recargas automáticas"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Suspender las recargas automáticas hasta el mes que viene una vez que alcancen esta cantidad."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Recarga desde tu método de pago predeterminado cuando tu saldo sea bajo."
+      ],
+      "Usage estimate unavailable": [
+        "Estimación de uso no disponible"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Tu organización ha desactivado la creación de claves de API. Ponte en contacto con tu administrador."
       ]
     },
     "collider_2025: Navigation": {
@@ -6010,6 +6131,17 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tu plan admite un total de ${ MAX_SYNC_PAID_USER } dirección de Gmail.",
         "Tu plan admite un total de ${ MAX_SYNC_PAID_USER } direcciones de Gmail."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } día de ${ mailPlusName }, gratis. ${ plan.todayPrice } hoy.",
+        "${ BYOE_FREE_TRIAL_DAYS } días de ${ mailPlusName }, gratis. ${ plan.todayPrice } hoy."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Trae tus correos antiguos y recibe los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_DAYS } día de ${ mailPlusName } gratis.",
+        "Trae tus correos antiguos y recibe los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_DAYS } días de ${ mailPlusName } gratis."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Acceso completo a ${ mailPlusName }"
       ]
     },
     "description": {
@@ -8655,6 +8787,15 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles en este momento. Inténtalo de nuevo más tarde o conecta un dominio de tu propiedad."
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "No se pudo cargar el uso. Inténtalo de nuevo más tarde."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa letras minúsculas, números y guiones."
       ]
     },
     "error": {
@@ -15302,6 +15443,76 @@
       ],
       "Select at least one user or group to continue": [
         "Selecciona al menos un usuario o grupo antes de continuar"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } día gratis",
+        "${ BYOE_FREE_TRIAL_DAYS } días gratis"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es tuyo. Úsalo para crear direcciones de equipo. Puedes conectar tu propio dominio más adelante, cuando estés listo."
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Llamadas a la API de ${ LUMO_APP_NAME } realizadas por su organización."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Llamadas a la API de ${ TRANSLATE_APP_NAME } realizadas por su organización. Se pagan con los mismos créditos que la API de ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Los caracteres se estiman a partir de los tokens facturados, a razón de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caracteres por token. Los créditos utilizados son exactos."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Caracteres traducidos y créditos utilizados por cada miembro en los últimos 30 días, y quién puede usar la API. Los caracteres se estiman a partir de los tokens facturados."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Las claves dan a tus scripts y herramientas acceso a la API de ${ LUMO_APP_NAME }, incluida la API de ${ TRANSLATE_APP_NAME }. Cada clave se muestra solo una vez, cuando la creas."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Las claves dan a tus scripts y herramientas acceso a la API de ${ LUMO_APP_NAME }. Cada clave se muestra una sola vez, cuando la creas."
+      ],
+      "Loading API keys…": [
+        "Cargando claves API"
+      ],
+      "Loading balance…": [
+        "Cargando saldo…"
+      ],
+      "Loading usage…": [
+        "Cargando el uso..."
+      ],
+      "No API calls in this period.": [
+        "No hay llamadas a la API en este período."
+      ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Solo la persona que paga la suscripción puede ver el saldo de la API."
+      ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Paga solo por los caracteres que envíes para traducir. Precios en créditos por cada millón de caracteres."
+      ],
+      "Premium features from day one": [
+        "Funciones premium desde el primer día"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de crearlos."
+      ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokens y créditos utilizados por cada miembro en los últimos 30 días, y quién puede usar la API."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Recarga tu saldo de API de ${ LUMO_SHORT_APP_NAME }. El uso de la API se descuenta de este saldo."
+      ],
+      "Unlimited folders and labels": [
+        "Carpetas y etiquetas ilimitadas"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puedes añadir un dominio o subdominio más tarde en Ajustes."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Tus llamadas a la API de ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Tus llamadas a la API de ${ TRANSLATE_APP_NAME }. Se pagan con los mismos créditos que la API de ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Tus direcciones de correo electrónico terminarán en @tusubdominio.${ apex }. Introduce a continuación un nombre único para tu organización."
       ]
     },
     "info": {
@@ -17790,6 +18001,51 @@
       ],
       "Dedicated servers (${ serverCount })": [
         "Servidores dedicados (${ serverCount })"
+      ],
+      "API access": [
+        "Acceso API"
+      ],
+      "API key": [
+        "Clave API"
+      ],
+      "Characters": [
+        "Caracteres"
+      ],
+      "Characters in": [
+        "Caracteres en"
+      ],
+      "Characters out": [
+        "Caracteres de salida"
+      ],
+      "Created": [
+        "Creado"
+      ],
+      "Expires in": [
+        "Caduca en"
+      ],
+      "Input": [
+        "Entrada"
+      ],
+      "Input tokens": [
+        "Tokens de entrada"
+      ],
+      "Key name": [
+        "Nombre de la clave"
+      ],
+      "Member": [
+        "Miembro"
+      ],
+      "Output tokens": [
+        "Tokens de salida"
+      ],
+      "Period": [
+        "Período"
+      ],
+      "Status": [
+        "Estado"
+      ],
+      "Tokens": [
+        "Tokens"
       ]
     },
     "label": {
@@ -19253,6 +19509,9 @@
       ],
       "Spam": [
         "Spam"
+      ],
+      "Back to ${ appName }": [
+        "Volver a ${ appName }"
       ]
     },
     "New Label form": {
@@ -21076,6 +21335,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Últimos 30 días"
+      ],
+      "Last 7 days": [
+        "Últimos 7 días"
+      ],
+      "Last 90 days": [
+        "Últimos 90 días"
+      ],
+      "Previous 30 days": [
+        "Últimos 30 días"
       ]
     },
     "option": {
@@ -22643,6 +22914,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "e.g. My automation script": [
+        "por ejemplo, mi script de automatización"
       ]
     },
     "placeholder": {
@@ -26992,6 +27266,9 @@
       ],
       "Your address has been activated": [
         "Tu dirección se ha activado"
+      ],
+      "Funds added": [
+        "Fondos añadidos"
       ]
     },
     "Success message": {
@@ -29653,6 +29930,27 @@
       ],
       "Review new gateway": [
         "Revise la nueva puerta de entrada"
+      ],
+      "Add funds": [
+        "Añadir fondos"
+      ],
+      "API keys": [
+        "Claves API"
+      ],
+      "API usage": [
+        "Uso de la API"
+      ],
+      "Balance": [
+        "Saldo"
+      ],
+      "Members": [
+        "Miembros"
+      ],
+      "Pay as you go": [
+        "Pago por uso"
+      ],
+      "Set up your email domain": [
+        "Configura tu dominio de correo electrónico"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31488,6 +31786,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "El acceso a la API no se pudo cargar."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Ya hay una recarga en curso. Inténtalo de nuevo en un minuto."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "No se ha podido guardar la recarga automática. Inténtalo de nuevo."
+      ],
+      "Could not load usage.": [
+        "No fue posible cargar los datos de uso."
+      ],
+      "Could not retrieve your encryption key": [
+        "No se pudo recuperar tu clave de cifrado"
+      ],
+      "Failed to create API key": [
+        "Error al crear la clave de API"
+      ],
+      "Failed to delete API key": [
+        "Error al eliminar la clave de API"
+      ],
+      "Failed to load API keys": [
+        "Error al cargar las claves de API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "El límite debe ser una cantidad entera de al menos ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "El nombre es obligatorio"
+      ],
+      "Name must be 191 characters or fewer": [
+        "El nombre debe tener como máximo 191 caracteres"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Solo el administrador principal de la organización puede modificar estos ajustes."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "El monto total mínimo debe estar entre ${ formattedMinThreshold } y ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "El importe de la recarga debe ser una cantidad entera comprendida entre ${ formattedMinAmount } y ${ formattedMaxAmount }."
       ]
     },
     "collider_2025: Label": {
@@ -31523,6 +31860,162 @@
       ],
       "Unknown member": [
         "Miembro desconocido"
+      ],
+      "API access for everyone": [
+        "Acceso API para todos"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
+      ],
+      "Limit": [
+        "Límite"
+      ],
+      "Monthly spending limit": [
+        "Límite de gasto mensual"
+      ],
+      "Remaining balance": [
+        "Saldo restante"
+      ],
+      "Search members": [
+        "Buscar miembros"
+      ],
+      "Top up by": [
+        "Recargar en"
+      ],
+      "When balance reaches": [
+        "Cuando el balance alcance"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Añadir usuario"
+      ],
+      "Cancel": [
+        "Cancelar"
+      ],
+      "Manage": [
+        "Gestionar"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gestionar la recarga automática y el límite de gasto"
+      ],
+      "Save settings": [
+        "Guardar ajustes"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Activar o desactivar el acceso a la API de ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Acceso intercambiable de API para todos"
+      ],
+      "Top up balance": [
+        "Recargar saldo"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Clave API eliminada"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 año"
+      ],
+      "180 days": [
+        "180 días"
+      ],
+      "30 days": [
+        "30 días"
+      ],
+      "90 days": [
+        "90 días"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Buscar miembros"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Activo"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Las solicitudes de API están en pausa. Recarga tu saldo para reanudarlas."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Los pagos automáticos están desactivados para tu forma de pago."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Error en la recarga automática. Actualiza tu método de pago para reanudar las recargas automáticas."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "La recarga automática se ha suspendido. Actualiza tu método de pago para reanudar las recargas automáticas."
+      ],
+      "Expired": [
+        "Caducado"
+      ],
+      "Expiring soon": [
+        "Caduca pronto"
+      ],
+      "The last payment did not go through.": [
+        "El último pago no se ha procesado."
+      ],
+      "Your API balance is running low.": [
+        "Tu saldo de API se está agotando."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Tu saldo de API se está agotando. Recarga saldo para evitar interrupciones."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Recarga automática activada"
+      ],
+      "Automatic top-up failed": [
+        "La recarga automática ha fallado"
+      ],
+      "Automatic top-up off": [
+        "Recarga automática desactivada"
+      ],
+      "Automatic top-up paused": [
+        "Recarga automática en pausa"
+      ],
+      "Balance settings": [
+        "Ajustes de saldo"
+      ],
+      "Create new API key": [
+        "Crear nueva clave de API"
+      ],
+      "Delete API key?": [
+        "¿Eliminar la clave de API?"
+      ],
+      "No API keys yet": [
+        "Aún no hay claves de API"
+      ],
+      "Your new API key": [
+        "Tu nueva clave API"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "créditos"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Para la recarga automática es necesario tener una tarjeta o una cuenta de PayPal configurada como método de pago predeterminado y con la opción de pagos automáticos activada."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Solo verás esta clave una vez. Cópiala ahora."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Tu saldo de ${ formattedBalance } ha alcanzado el umbral, así que al guardar se recargarán ${ formattedAmount } de inmediato."
       ]
     }
   }

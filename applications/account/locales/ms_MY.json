@@ -2275,6 +2275,15 @@
       ],
       "Zoom out": [
         "Zum keluar"
+      ],
+      "Create key": [
+        "Cipta kunci"
+      ],
+      "Delete ${ token.Name }": [
+        "Padam ${ token.Name }"
+      ],
+      "Delete key": [
+        "Padam kunci"
       ]
     },
     "action": {
@@ -3754,6 +3763,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Panggilan video peribadi untuk perbualan yang penting."
+      ],
+      "Expires tomorrow": [
+        "Luput esok"
+      ],
+      "Loading usage…": [
+        "Sedang memuatkan penggunaan…"
       ]
     },
     "collider_2025: Navigation": {
@@ -15983,6 +15998,18 @@
       ],
       "ZIP code": [
         "Kod ZIP"
+      ],
+      "Created": [
+        "Dicipta"
+      ],
+      "Expires in": [
+        "Luput dalam"
+      ],
+      "Key name": [
+        "Nama kunci"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -20329,6 +20356,9 @@
       ],
       "ZIP code": [
         "Kod ZIP"
+      ],
+      "e.g. My automation script": [
+        "cth. Skrip automasi saya"
       ]
     },
     "placeholder": {
@@ -26618,6 +26648,9 @@
       ],
       "Your subscriptions": [
         "Langganan anda"
+      ],
+      "Members": [
+        "Ahli"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28222,6 +28255,77 @@
     "collider_2025: Label": {
       "Output": [
         "Output"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Batal"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Kunci penyulitan anda tidak dapat diperoleh"
+      ],
+      "Failed to create API key": [
+        "Kunci API tidak dapat dicipta"
+      ],
+      "Failed to delete API key": [
+        "Kunci API tidak dapat dipadam"
+      ],
+      "Failed to load API keys": [
+        "Kunci API tidak dapat dimuatkan"
+      ],
+      "Name is required": [
+        "Nama diperlukan"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Nama mestilah 191 aksara atau kurang"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Kunci API telah dipadam"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 tahun"
+      ],
+      "180 days": [
+        "180 hari"
+      ],
+      "30 days": [
+        "30 hari"
+      ],
+      "90 days": [
+        "90 hari"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktif"
+      ],
+      "Expired": [
+        "Telah luput"
+      ],
+      "Expiring soon": [
+        "Akan luput tidak lama lagi"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Cipta kunci API baharu"
+      ],
+      "No API keys yet": [
+        "Tiada kunci API lagi"
+      ],
+      "Your new API key": [
+        "Kunci API baharu anda"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ini satu-satunya kali anda akan melihat kunci ini. Salin sekarang."
       ]
     }
   }

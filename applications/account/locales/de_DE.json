@@ -2506,6 +2506,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Verwende eine ${ BRAND_NAME }-Subdomain"
+      ],
+      "Create key": [
+        "Schlüssel erstellen"
+      ],
+      "Delete ${ token.Name }": [
+        "„${ token.Name }“ löschen"
+      ],
+      "Delete key": [
+        "Schlüssel löschen"
       ]
     },
     "action": {
@@ -4118,6 +4127,79 @@
       ],
       "Not priced yet": [
         "Noch kein Preis festgelegt"
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "„${ tokenToDelete.Name }“ wird sofort ungültig. Das Löschen kann nicht widerrufen werden."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } von ${ formattedLimit } wurden diesen Monat automatisch ausgegeben"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Noch etwa ${ estimatedDays } Tag bei gleichbleibender Nutzung",
+        "Noch etwa ${ estimatedDays } Tage bei gleichbleibender Nutzung"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "${ formattedAmount } wird hinzugefügt, sobald dein Guthaben ${ formattedThreshold } erreicht"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Das Erstellen von API-Schlüsseln ist in deiner Organisation deaktiviert"
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Bitte den Administrator deiner Organisation, dir eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuzuweisen, damit du API-Schlüssel erstellen kannst."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuweisen, um einen persönlichen API-Schlüssel erstellen zu können."
+      ],
+      "Balance unavailable": [
+        "Kontostand nicht verfügbar."
+      ],
+      "Expired ${ date }": [
+        "Abgelaufen am ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Gültig bis ${ date }"
+      ],
+      "Expires today": [
+        "Nur noch heute gültig"
+      ],
+      "Expires tomorrow": [
+        "Läuft morgen ab"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Lasse API-Anfragen weiterlaufen, wenn dein Guthaben niedrig wird."
+      ],
+      "Less than one day left at current usage": [
+        "Weniger als ein Tag bei der aktuellen Nutzung übrig"
+      ],
+      "Loading balance…": [
+        "Guthaben wird geladen"
+      ],
+      "Loading usage…": [
+        "Nutzung wird geladen…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Das monatliche Ausgabenlimit wurde erreicht. Automatisches Aufladen wird bis zum nächsten Monat ausgesetzt."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Monatliches Ausgabenlimit: ${ formattedSpent } von ${ formattedLimit } wurden automatisch ausgegeben (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Bei derzeitiger Nutzung noch mehr als ein Jahr verbleibend"
+      ],
+      "No members match your search.": [
+        "Keine Mitglieder entsprechen deiner Suche.f"
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Keine monatliche Obergrenze für das automatische Aufladen"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Sobald dieser Betrag erreicht ist, wird das automatische Aufladen bis zum nächsten Monat ausgesetzt."
+      ],
+      "Usage estimate unavailable": [
+        "Geschätzte Verwendung nicht verfügbar"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Das Erstellen von API-Schlüsseln wurde von deiner Organisation deaktiviert. Wende dich bitte an deinen Administrator."
       ]
     },
     "collider_2025: Navigation": {
@@ -14970,6 +15052,9 @@
       ],
       "Your team's email addresses will end in:": [
         "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Lade dein ${ LUMO_SHORT_APP_NAME }-API-Guthaben auf. Die Kosten für die API-Nutzung werden von diesem Guthaben abgezogen."
       ]
     },
     "info": {
@@ -17446,6 +17531,18 @@
       ],
       "Subdomain name": [
         "Name der Subdomain"
+      ],
+      "Created": [
+        "Erstellt"
+      ],
+      "Expires in": [
+        "Läuft ab in"
+      ],
+      "Key name": [
+        "Schlüsselname"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -22172,6 +22269,9 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "e.g. My automation script": [
+        "z. B. Mein Automatisierungsskript"
       ]
     },
     "placeholder": {
@@ -26468,6 +26568,9 @@
       ],
       "Your address has been activated": [
         "Deine E-Mail-Adresse wurde aktiviert"
+      ],
+      "Funds added": [
+        "Guthaben aufgeladen"
       ]
     },
     "Success message": {
@@ -29066,6 +29169,12 @@
       ],
       "Your subdomain is ready": [
         "Deine Subdomain ist eingerichtet"
+      ],
+      "Add funds": [
+        "Guthaben aufladen"
+      ],
+      "Members": [
+        "Mitglieder"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30888,6 +30997,42 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Der API-Zugriff konnte nicht geladen werden."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Eine Aufladung wird bereits ausgeführt. Versuche es bitte in einer Minute erneut."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Das automatische Aufladen konnte nicht gespeichert werden. Bitte versuche es erneut."
+      ],
+      "Could not retrieve your encryption key": [
+        "Dein Verschlüsselungsschlüssel konnte nicht abgerufen werden."
+      ],
+      "Failed to create API key": [
+        "API-Schlüssel konnte nicht erstellt werden"
+      ],
+      "Failed to delete API key": [
+        "API-Schlüssel konnte nicht gelöscht werden"
+      ],
+      "Failed to load API keys": [
+        "API-Schlüssel konnten nicht geladen werden"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Der Höchstbetrag muss ein ganzzahliger Betrag von mindestens ${ formattedSavedAmount } sein."
+      ],
+      "Name is required": [
+        "Name ist erforderlich"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Name muss 191 Zeichen oder weniger umfassen"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Nur der Hauptadministrator der Organisation darf diese Einstellungen ändern."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Schwellenwert muss ein ganzzahliger Betrag zwischen ${ formattedMinThreshold } und ${ formattedMaxThreshold } sein"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Der Aufladebetrag muss ein ganzzahliger Betrag zwischen ${ formattedMinAmount } und ${ formattedMaxAmount } sein."
       ]
     },
     "collider_2025: Label": {
@@ -30911,6 +31056,145 @@
       ],
       "Unknown member": [
         "Unbekanntes Mitglied"
+      ],
+      "Automatic top-up": [
+        "Automatisches Hinzufügen"
+      ],
+      "Limit": [
+        "Limit"
+      ],
+      "Monthly spending limit": [
+        "Monatliche Ausgabenlimite"
+      ],
+      "Remaining balance": [
+        "Verbleibendes Guthaben"
+      ],
+      "Search members": [
+        "Mitglieder suchen"
+      ],
+      "Top up by": [
+        "Aufladen bis"
+      ],
+      "When balance reaches": [
+        "Wenn Ausgleich erreicht ist"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Benutzer hinzufügen"
+      ],
+      "Cancel": [
+        "Abbrechen"
+      ],
+      "Manage": [
+        "Verwalten"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Verwalte automatische Aufladungen und Ausgabenlimits"
+      ],
+      "Save settings": [
+        "Einstellungen speichern"
+      ],
+      "Top up balance": [
+        "Guthaben hinzufügen"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-Schlüssel gelöscht"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 Jahr"
+      ],
+      "180 days": [
+        "180 Tage"
+      ],
+      "30 days": [
+        "30 Tage"
+      ],
+      "90 days": [
+        "90 Tage"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Mitglieder suchen"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-Anfragen sind pausiert. Lade dein Guthaben auf, um mit Anfragen fortzufahren."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Für deine Zahlungsmethode ist das automatische Bezahlen deaktiviert."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Das automatische Aufladen ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um das automatische Aufladen fortsetzen zu können."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Das automatische Aufladen wurde unterbrochen. Aktualisiere deine Zahlungsmethode, um das automatische Aufladen fortsetzen zu können."
+      ],
+      "Expired": [
+        "Abgelaufen"
+      ],
+      "Expiring soon": [
+        "Läuft bald ab"
+      ],
+      "The last payment did not go through.": [
+        "Die letzte Zahlung konnte nicht durchgeführt werden."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Dein API-Guthaben geht zur Neige. Lade dein Guthaben auf, um Unterbrechungen zu vermeiden."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisches Hinzufügen aktiviert"
+      ],
+      "Automatic top-up failed": [
+        "Das automatische Aufladen ist fehlgeschlagen"
+      ],
+      "Automatic top-up off": [
+        "Automatisches Hinzufügen ausgeschaltet"
+      ],
+      "Automatic top-up paused": [
+        "Automatisches Aufladen unterbrochen"
+      ],
+      "Balance settings": [
+        "Guthaben-Einstellungen"
+      ],
+      "Create new API key": [
+        "Neue API-Schlüssel erstellen"
+      ],
+      "Delete API key?": [
+        "API-Schlüssel löschen?"
+      ],
+      "No API keys yet": [
+        "Noch keine API-Schlüssel"
+      ],
+      "Your new API key": [
+        "Dein neuer API-Schlüssel"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "Einheiten"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Für die automatische Aufladung muss eine Karte oder PayPal als Standardzahlungsmethode hinterlegt und die Option „Automatisches Bezahlen“ aktiviert sein."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dies ist das einzige Mal, dass du diesen Schlüssel siehst. Kopiere ihn jetzt."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Dein Guthaben in Höhe von ${ formattedBalance } hat den Schwellenwert erreicht. Daher wird durch das Sparen sofort ein Betrag von ${ formattedAmount } gutgeschrieben."
       ]
     }
   }

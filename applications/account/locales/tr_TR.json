@@ -2575,6 +2575,15 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Create key": [
+        "Anahtar oluştur"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } sil"
+      ],
+      "Delete key": [
+        "Anahtarı sil"
       ]
     },
     "action": {
@@ -4201,6 +4210,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "${ LUMO_APP_NAME } API uygulamasını kuruluşunuz için kapatıldı."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" çalışmayı hemen durduracak. Bu işlem geri alınamaz."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "Bu ay otomatik olarak ${ formattedSpent } / ${ formattedLimit } harcandı"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı",
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Hesap tutarınız ${ formattedThreshold } olduğunda ${ formattedAmount } eklenecek"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Kuruluşunuz için API anahtarı oluşturma özelliği kapatıldı."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "API anahtarları oluşturmak için kuruluş yöneticinizden size bir ${ LUMO_SHORT_APP_NAME } koltuğu tahsis etmesini isteyin."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Kişisel bir API anahtarı oluşturmak için bir ${ LUMO_SHORT_APP_NAME } koltuğu atayın."
+      ],
+      "Balance unavailable": [
+        "Hesap tutarı kullanılamıyor"
+      ],
+      "Expired ${ date }": [
+        "${ date } tarihinde sona erdi"
+      ],
+      "Expires ${ date }": [
+        "Süre sonu: ${ date }"
+      ],
+      "Expires today": [
+        "Bu gün sona eriyor"
+      ],
+      "Expires tomorrow": [
+        "Geçerlilik süresi yarın doluyor"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Hesabınızdaki tutar azaldığında API isteklerinin kesilmemesini sağlayın."
+      ],
+      "Less than one day left at current usage": [
+        "Geçerli kullanım düzeyiyle bir günden az süre kaldı"
+      ],
+      "Loading balance…": [
+        "Hesabınızdaki tutar yükleniyor…"
+      ],
+      "Loading usage…": [
+        "Kullanım yükleniyor…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Aylık harcama sınırı aşıldı. Hesaba otomatik eklemeler sonraki aya kadar duraklatıldı."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Aylık harcama sınırı: ${ formattedSpent } / ${ formattedLimit } tutar otomatik olarak harcandı (%${ limitSpentPercent })"
+      ],
+      "More than a year left at current usage": [
+        "Geçerli kullanım düzeyi ile bir yıldan fazla süre kaldı"
+      ],
+      "No members match your search.": [
+        "Aramanız ile eşleşen bir üye yok."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Hesaba otomatik eklemelerde aylık sınır yoktur"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Bu tutara ulaşıldığında sonraki aya kadar hesaba otomatik ekleme duraklatılır."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Belirteçleriniz azaldığında varsayılan ödeme yönteminiz ile hesap tutarına ekleme yapın."
+      ],
+      "Usage estimate unavailable": [
+        "Kullanım öngörüsü kullanılamıyor"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Kuruluşunuz API anahtarı oluşturmayı kapattı. Yöneticinizle iletişime geçin."
       ]
     },
     "collider_2025: Navigation": {
@@ -15451,6 +15536,9 @@
       ],
       "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
         "${ TRANSLATE_APP_NAME } API’sine yaptığınız çağrılar. Bunlar ${ LUMO_SHORT_APP_NAME } API’siyle aynı kredilerden karşılanır."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "${ LUMO_SHORT_APP_NAME } API hesabınızdaki tutara ek yapın. API kullanımı bu kalan tutardan düşülür."
       ]
     },
     "info": {
@@ -17954,6 +18042,18 @@
       ],
       "Period": [
         "Dönem"
+      ],
+      "Created": [
+        "Oluşturulma"
+      ],
+      "Expires in": [
+        "Geçerlilik sonu"
+      ],
+      "Key name": [
+        "Anahtar adı"
+      ],
+      "Status": [
+        "Durum"
       ]
     },
     "label": {
@@ -22842,6 +22942,9 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "e.g. My automation script": [
+        "Örnek: Otomasyon betiğim"
       ]
     },
     "placeholder": {
@@ -27197,6 +27300,9 @@
       ],
       "Your address has been activated": [
         "Adresiniz kullanıma alındı"
+      ],
+      "Funds added": [
+        "Hesaba ekleme yapıldı"
       ]
     },
     "Success message": {
@@ -29885,6 +29991,12 @@
       ],
       "API usage": [
         "API kullanımı"
+      ],
+      "Add funds": [
+        "Hesaba ekleme yap"
+      ],
+      "Members": [
+        "Üyeler"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31723,6 +31835,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "API erişimi yüklenemedi."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Sürmekte olan bir hesaba ekleme işlemi var. Bir dakika sonra yeniden deneyin."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Hesaba otomatik ekleme kaydedilemedi. Lütfen yeniden deneyin."
+      ],
+      "Could not load usage.": [
+        "Kullanım bilgileri yüklenemedi."
+      ],
+      "Could not retrieve your encryption key": [
+        "Şifreleme anahtarınız alınamadı"
+      ],
+      "Failed to create API key": [
+        "API anahtarı oluşturulamadı"
+      ],
+      "Failed to delete API key": [
+        "API anahtarı silinemedi"
+      ],
+      "Failed to load API keys": [
+        "API anahtarları yüklenemedi"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Sınır en az ${ formattedSavedAmount } tutarında bir tam sayı olmalıdır"
+      ],
+      "Name is required": [
+        "Adın yazılması zorunludur"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Ad en fazla 191 karakter uzunluğunda olabilir"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Bu ayarları yalnızca kuruluşun birincil yöneticisi değiştirebilir."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Eşik değeri ${ formattedMinThreshold } ile ${ formattedMaxThreshold } arasında bir tam sayı olmalıdır"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Hesaba eklenecek tutar ${ formattedMinAmount } ile ${ formattedMaxAmount } arasında bir tam sayı olmalıdır"
       ]
     },
     "collider_2025: Label": {
@@ -31758,6 +31909,166 @@
       ],
       "Unknown member": [
         "Üye bilinmiyor"
+      ],
+      "API access for everyone": [
+        "Herkes için API erişimi"
+      ],
+      "Automatic top-up": [
+        "Hesaba otomatik ekleme"
+      ],
+      "Limit": [
+        "Sınır"
+      ],
+      "Monthly spending limit": [
+        "Aylık harcama sınırı"
+      ],
+      "Remaining balance": [
+        "Hesaptaki tutar"
+      ],
+      "Search members": [
+        "Üye ara"
+      ],
+      "Top up by": [
+        "Hesabınıza şununla ekleme yapın"
+      ],
+      "When balance reaches": [
+        "Hesap tutarı şu olduğunda"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Kullanıcı ekle"
+      ],
+      "Cancel": [
+        "İptal"
+      ],
+      "Manage": [
+        "Yönetim"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Hesaba otomatik ekleme ve harcama sınırı yönetimi"
+      ],
+      "Save settings": [
+        "Ayarları kaydet"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "${ member.name } için API erişimini aç/kapat"
+      ],
+      "Toggle API access for everyone": [
+        "Herkes için API erişimini aç/kapat"
+      ],
+      "Top up balance": [
+        "Hesap tutarına ekleme yap"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API anahtarı silindi"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 yıl"
+      ],
+      "180 days": [
+        "180 gün"
+      ],
+      "30 days": [
+        "30 gün"
+      ],
+      "90 days": [
+        "90 gün"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Üye ara"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Kullanıma alınmış"
+      ],
+      "API requests are paused.": [
+        "API istekleri duraklatıldı."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API istekleri duraklatıldı. İstekleri sürdürmek için hesabınızdaki tutara ekleme yapın."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Ödeme yönteminiz için hesaba otomatik ekleme kapalı."
+      ],
+      "Automatic top-up failed.": [
+        "Otomatik bakiye yükleme başarısız oldu."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Hesaba otomatik ekleme yapılamadı. Otomatik eklemeyi sürdürmek için ödeme yönteminizi güncelleyin."
+      ],
+      "Automatic top-up paused.": [
+        "Otomatik bakiye yükleme duraklatıldı."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Hesaba otomatik ekleme duraklatıldı. Otomatik eklemeyi sürdürmek için ödeme yönteminizi güncelleyin."
+      ],
+      "Expired": [
+        "Geçerlilik süresi dolmuş"
+      ],
+      "Expiring soon": [
+        "Yakında süresi dolacak"
+      ],
+      "The last payment did not go through.": [
+        "Son ödeme yapılamadı."
+      ],
+      "Your API balance is running low.": [
+        "API bakiyeniz azalıyor."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "API hesabınızdaki tutar azalıyor. Kesinti olmaması için hesabınıza ekleme yapın."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Hesaba otomatik ekleme açık"
+      ],
+      "Automatic top-up failed": [
+        "Hesaba otomatik ekleme yapılamadı"
+      ],
+      "Automatic top-up off": [
+        "Hesaba otomatik ekleme kapalı"
+      ],
+      "Automatic top-up paused": [
+        "Hesaba otomatik ekleme duraklatıldı"
+      ],
+      "Balance settings": [
+        "Hesaptaki tutar ayarları"
+      ],
+      "Create new API key": [
+        "Yeni API anahtarı oluştur"
+      ],
+      "Delete API key?": [
+        "API anahtarı silinsin mi?"
+      ],
+      "No API keys yet": [
+        "Henüz API anahtarı yok"
+      ],
+      "Your new API key": [
+        "Yeni API anahtarınız"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kredi"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Hesaba otomatik ekleme için otomatik ödemeye açık ve varsayılan ödeme yöntemi olarak ayarlanmış bir kart veya PayPal hesabı gereklidir."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Bu anahtarı yalnızca bir kez göreceksiniz. Hemen kopyalayın."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Hesabınızdaki tutar ${ formattedBalance } ve eşik değerine ulaştı. Bu nedenle hesabınıza hemen ${ formattedAmount } eklenecek."
       ]
     }
   }

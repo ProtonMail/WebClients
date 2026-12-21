@@ -2566,6 +2566,15 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Create key": [
+        "Criar chave"
+      ],
+      "Delete ${ token.Name }": [
+        "Excluir ${ token.Name }"
+      ],
+      "Delete key": [
+        "Excluir chave"
       ]
     },
     "action": {
@@ -4192,6 +4201,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "A API de ${ LUMO_APP_NAME } está desativada na sua organização."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "O “${ tokenToDelete.Name }” deixará de funcionar imediatamente. Não pode ser revertida."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } de ${ formattedLimit } comprados automaticamente neste mês"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Cerca de ${ estimatedDays } dia restante com o uso atual",
+        "Cerca de ${ estimatedDays } dias restantes com o uso atual"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Adicionando ${ formattedAmount } quando seu saldo atingir ${ formattedThreshold }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "A criação de API está desativada na sua organização."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Peça ao administrador da sua organização para atribuir uma licença ${ LUMO_SHORT_APP_NAME } à sua conta para criar chaves de API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Atribua uma licença ${ LUMO_SHORT_APP_NAME } para criar uma chave de API pessoal."
+      ],
+      "Balance unavailable": [
+        "Saldo indisponível"
+      ],
+      "Expired ${ date }": [
+        "Expirado ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Expira ${ date }"
+      ],
+      "Expires today": [
+        "Expira hoje"
+      ],
+      "Expires tomorrow": [
+        "Expira amanhã"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Mantenha as solicitações à API funcionando quando seu saldo ficar baixo."
+      ],
+      "Less than one day left at current usage": [
+        "Menos de um dia restante com o uso atual"
+      ],
+      "Loading balance…": [
+        "Carregando saldo…"
+      ],
+      "Loading usage…": [
+        "Carregando uso…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Limite de gastos mensais atingido. As recargas automáticas estão pausadas até o próximo mês."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Limite de gastos mensais: ${ formattedSpent } de ${ formattedLimit } comprados automaticamente (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Mais de um ano de duração, com o consumo atual"
+      ],
+      "No members match your search.": [
+        "Nenhum membro corresponde à sua pesquisa."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Sem limite mensal para recargas automáticas"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Pause as recargas automáticas até o próximo mês quando atingirem este valor."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Faça uma recarga pela sua forma de pagamento padrão quando o saldo estiver baixo."
+      ],
+      "Usage estimate unavailable": [
+        "Estimativa de uso indisponível"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Sua organização desativou a criação de chave de API. Entre em contato com seu administrador."
       ]
     },
     "collider_2025: Navigation": {
@@ -15359,6 +15444,15 @@
       ],
       "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
         "Seu plano não inclui o ${ DARK_WEB_MONITORING_NAME }. Peça ao seu administrador para fazer upgrade."
+      ],
+      "Premium features from day one": [
+        "Recursos premium de primeiro dia"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Adicione créditos ao seu saldo da API de ${ LUMO_SHORT_APP_NAME }. O uso da API é descontado deste saldo."
+      ],
+      "Unlimited folders and labels": [
+        "Pastas e marcadores ilimitados"
       ]
     },
     "info": {
@@ -17850,6 +17944,18 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Created": [
+        "Criado"
+      ],
+      "Expires in": [
+        "Expira em"
+      ],
+      "Key name": [
+        "Nome da chave"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -22724,6 +22830,9 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "e.g. My automation script": [
+        "ex. Meu script de automação"
       ]
     },
     "placeholder": {
@@ -27079,6 +27188,9 @@
       ],
       "Your address has been activated": [
         "Seu endereço foi ativado"
+      ],
+      "Funds added": [
+        "Fundos adicionados"
       ]
     },
     "Success message": {
@@ -29773,6 +29885,12 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Add funds": [
+        "Adicionar fundos"
+      ],
+      "Members": [
+        "Membros"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31608,6 +31726,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Não foi possível carregar os acessos à API."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Uma recarga já está em andamento. Tente novamente em um minuto."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Não foi possível salvar a recarga automática. Tente novamente."
+      ],
+      "Could not load usage.": [
+        "Não foi possível carregar o uso."
+      ],
+      "Could not retrieve your encryption key": [
+        "Não foi possível recuperar sua chave de criptografia"
+      ],
+      "Failed to create API key": [
+        "Falha ao criar a chave de API"
+      ],
+      "Failed to delete API key": [
+        "Falha ao excluir a chave de API"
+      ],
+      "Failed to load API keys": [
+        "Falha ao carregar as chaves de API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "O limite deve ser um valor inteiro de pelo menos ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "O nome é obrigatório."
+      ],
+      "Name must be 191 characters or fewer": [
+        "O nome deve ter no máximo 191 caracteres"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Somente o administrador principal da organização pode alterar estas configurações."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Os limites devem ser valores inteiros entre ${ formattedMinThreshold } e ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "O valor da recarga deve ser inteiro e estar entre ${ formattedMinAmount } e ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -31643,11 +31800,171 @@
       ],
       "Unknown member": [
         "Membro desconhecido"
+      ],
+      "API access for everyone": [
+        "Acesso à API para todos"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
+      ],
+      "Limit": [
+        "Limite"
+      ],
+      "Monthly spending limit": [
+        "Limite de gasto mensal"
+      ],
+      "Remaining balance": [
+        "Saldo restante"
+      ],
+      "Search members": [
+        "Pesquisar membros"
+      ],
+      "Top up by": [
+        "Recarregar"
+      ],
+      "When balance reaches": [
+        "Quando o saldo atingir"
       ]
     },
     "Label for a Proton subdomain": {
       "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
         "Este subdomínio é fornecido pela ${ BRAND_NAME } e o registro de DNS é gerenciado por você."
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Adicionar usuário"
+      ],
+      "Cancel": [
+        "Cancelar"
+      ],
+      "Manage": [
+        "Gerenciar"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gerenciar recarga automática e limite de gastos"
+      ],
+      "Save settings": [
+        "Salvar configurações"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Ativar ou desativar o acesso à API de ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Alternar acesso da API para todos"
+      ],
+      "Top up balance": [
+        "Recarregar saldo"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Chave de API excluída"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ano"
+      ],
+      "180 days": [
+        "180 dias"
+      ],
+      "30 days": [
+        "30 dias"
+      ],
+      "90 days": [
+        "90 dias"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Pesquisar membros"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Ativo"
+      ],
+      "API requests are paused.": [
+        "As solicitações de API estão pausadas."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "As solicitações à API estão pausadas. Adicione créditos ao saldo para retomá-las."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Os pagamentos automáticos estão desativados para sua forma de pagamento."
+      ],
+      "Automatic top-up failed.": [
+        "A recarga automática falhou."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "A recarga automática falhou. Atualize sua forma de pagamento para retomar as recargas automáticas."
+      ],
+      "Automatic top-up paused.": [
+        "Recarga automática pausada."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Recarga automática pausada. Atualize sua forma de pagamento para retomar as recargas automáticas."
+      ],
+      "Expired": [
+        "Expirado"
+      ],
+      "Expiring soon": [
+        "Expirando em breve"
+      ],
+      "The last payment did not go through.": [
+        "O último pagamento não foi concluído."
+      ],
+      "Your API balance is running low.": [
+        "Seu saldo da API está executando baixo"
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Seu saldo da API está acabando. Adicione créditos para evitar interrupções."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Recarga automática ativada"
+      ],
+      "Automatic top-up failed": [
+        "A recarga automática falhou"
+      ],
+      "Automatic top-up off": [
+        "Recarga automática desativada"
+      ],
+      "Automatic top-up paused": [
+        "Recarga automática pausada"
+      ],
+      "Balance settings": [
+        "Configurações de saldo"
+      ],
+      "Create new API key": [
+        "Criar chave de API"
+      ],
+      "Delete API key?": [
+        "Excluir chave da API?"
+      ],
+      "No API keys yet": [
+        "Ainda não há chaves de API"
+      ],
+      "Your new API key": [
+        "Sua nova chave de API"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "créditos"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "A recarga automática exige um cartão ou PayPal como forma de pagamento padrão, com pagamentos automáticos ativados."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Esta é a única vez que você verá esta chave. Copie-a agora."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Seu saldo de ${ formattedBalance } atingiu o limite, então, ao salvar, será feita imediatamente uma recarga de ${ formattedAmount }."
       ]
     }
   }

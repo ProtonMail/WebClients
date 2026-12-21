@@ -1898,6 +1898,15 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Create key": [
+        "创建密钥"
+      ],
+      "Delete ${ token.Name }": [
+        "刪除 ${ token.Name }"
+      ],
+      "Delete key": [
+        "刪除金鑰"
       ]
     },
     "action": {
@@ -3291,6 +3300,21 @@
       ],
       "less than ${ formattedMinimum } credits": [
         "小於 ${ formattedMinimum } 可用額度"
+      ],
+      "Expired ${ date }": [
+        "已於 ${ date } 過期"
+      ],
+      "Expires ${ date }": [
+        "於 ${ date } 過期"
+      ],
+      "Expires today": [
+        "今天到期"
+      ],
+      "Expires tomorrow": [
+        "明天到期"
+      ],
+      "Loading usage…": [
+        "正在載入使用量…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14766,6 +14790,18 @@
       ],
       "ZIP code": [
         "郵遞區號"
+      ],
+      "Created": [
+        "已創建"
+      ],
+      "Expires in": [
+        "到期時間"
+      ],
+      "Key name": [
+        "金鑰名稱"
+      ],
+      "Status": [
+        "狀態"
       ]
     },
     "label": {
@@ -18916,6 +18952,9 @@
       ],
       "ZIP code": [
         "郵遞區號"
+      ],
+      "e.g. My automation script": [
+        "例如：我的自動化指令碼"
       ]
     },
     "placeholder": {
@@ -24900,6 +24939,9 @@
       ],
       "API usage": [
         "應用程式介面使用方法"
+      ],
+      "Members": [
+        "成員"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26411,6 +26453,80 @@
     "collider_2025: Label": {
       "Output": [
         "輸出"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "取消"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "無法取得您的加密金鑰"
+      ],
+      "Failed to create API key": [
+        "無法建立 API 金鑰"
+      ],
+      "Failed to delete API key": [
+        "刪除 API 金鑰失敗"
+      ],
+      "Failed to load API keys": [
+        "無法載入應用程式介面金鑰"
+      ],
+      "Name is required": [
+        "需要姓名。"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名稱長度必須在 191 個字元或以下"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API金鑰已刪除"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 年"
+      ],
+      "180 days": [
+        "180 天"
+      ],
+      "30 days": [
+        "30 天"
+      ],
+      "90 days": [
+        "90 天"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "生效"
+      ],
+      "Expired": [
+        "已過期"
+      ],
+      "Expiring soon": [
+        "即將過期"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "建立新的 API 金鑰"
+      ],
+      "Delete API key?": [
+        "刪除 API 金鑰？"
+      ],
+      "No API keys yet": [
+        "尚無應用程式介面金鑰"
+      ],
+      "Your new API key": [
+        "您的新應用程式介面金鑰"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "這是您唯一會看到此金鑰的時機。請立即複製。"
       ]
     }
   }

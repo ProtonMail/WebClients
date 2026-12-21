@@ -1987,6 +1987,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "${ BRAND_NAME }サブドメインを使用"
+      ],
+      "Create key": [
+        "キーを作成"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name }を削除"
+      ],
+      "Delete key": [
+        "キーを削除"
       ]
     },
     "action": {
@@ -3441,6 +3450,33 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "組織で ${ LUMO_APP_NAME } API が無効になっています。"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "残高が ${ formattedThreshold } に達したときに、${ formattedAmount } を追加します"
+      ],
+      "API key creation is turned off for your organization.": [
+        "組織ではAPIキーの作成がオフになっています。"
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "APIキーを作成するには組織の管理者に${ LUMO_SHORT_APP_NAME }のシートの割り当てを依頼してください。"
+      ],
+      "Expired ${ date }": [
+        "有効期限: ${ date }"
+      ],
+      "Expires ${ date }": [
+        "有効期限: ${ date }"
+      ],
+      "Expires today": [
+        "有効期限は本日です"
+      ],
+      "Expires tomorrow": [
+        "明日有効期限切れ"
+      ],
+      "Loading usage…": [
+        "使用状況を読み込み中…"
+      ],
+      "More than a year left at current usage": [
+        "現在の使用量で残り1年以上あります"
       ]
     },
     "collider_2025: Navigation": {
@@ -15545,6 +15581,18 @@
       ],
       "Subdomain name": [
         "サブドメイン名"
+      ],
+      "Created": [
+        "作成日時"
+      ],
+      "Expires in": [
+        "有効期限"
+      ],
+      "Key name": [
+        "キー名"
+      ],
+      "Status": [
+        "ステータス"
       ]
     },
     "label": {
@@ -19887,6 +19935,9 @@
       ],
       "your-organization": [
         "あなたの組織"
+      ],
+      "e.g. My automation script": [
+        "例：マイ自動化スクリプト"
       ]
     },
     "placeholder": {
@@ -26032,6 +26083,9 @@
       ],
       "Your subdomain is ready": [
         "サブドメインが利用可能になりました"
+      ],
+      "Members": [
+        "メンバー"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27622,6 +27676,30 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "APIへのアクセスに失敗しました。"
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "チャージがすでに進行中です。1分後に再試行してください。"
+      ],
+      "Could not retrieve your encryption key": [
+        "暗号鍵を取得できませんでした"
+      ],
+      "Failed to create API key": [
+        "APIキーの作成に失敗しました"
+      ],
+      "Failed to delete API key": [
+        "APIキーの削除に失敗しました"
+      ],
+      "Failed to load API keys": [
+        "APIキーの読み込みに失敗しました"
+      ],
+      "Name is required": [
+        "名前は必須です"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名前は191文字以内で入力してください。"
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "しきい値は${ formattedMinThreshold } から ${ formattedMaxThreshold } までの整数で入力してください。"
       ]
     },
     "collider_2025: Label": {
@@ -27639,6 +27717,86 @@
       ],
       "Unknown member": [
         "不明なメンバー"
+      ],
+      "API access for everyone": [
+        "誰でも利用できるAPIアクセス"
+      ],
+      "When balance reaches": [
+        "残高が達したとき"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "キャンセル"
+      ],
+      "Toggle API access for everyone": [
+        "全員のAPIアクセスを切り替える"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "APIキーが削除されました"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1年"
+      ],
+      "180 days": [
+        "180日間"
+      ],
+      "30 days": [
+        "30日"
+      ],
+      "90 days": [
+        "90日"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "有効"
+      ],
+      "API requests are paused.": [
+        "APIリクエストは一時停止されています。"
+      ],
+      "Automatic top-up failed.": [
+        "自動チャージに失敗しました。"
+      ],
+      "Automatic top-up paused.": [
+        "自動チャージは一時停止中です。"
+      ],
+      "Expired": [
+        "有効期限切れ"
+      ],
+      "Expiring soon": [
+        "まもなく期限切れ"
+      ],
+      "Your API balance is running low.": [
+        "APIの残高が少なくなっています。"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "新しいAPIキーを作成"
+      ],
+      "No API keys yet": [
+        "APIキーはまだありません"
+      ],
+      "Your new API key": [
+        "お客様の新しいAPIキー"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "クレジット"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "このキーが表示されるのは今回限りです。今すぐコピーしてください。"
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "残高 ${ formattedBalance } がしきい値に達したため、保存するとすぐに ${ formattedAmount } がチャージされます。"
       ]
     }
   }

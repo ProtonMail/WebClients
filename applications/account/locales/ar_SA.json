@@ -1999,6 +1999,15 @@
       ],
       "Zoom out": [
         "تصغير"
+      ],
+      "Create key": [
+        "إنشاء مفتاح"
+      ],
+      "Delete ${ token.Name }": [
+        "حذف ${ token.Name }"
+      ],
+      "Delete key": [
+        "حذف المفتاح"
       ]
     },
     "action": {
@@ -3563,6 +3572,33 @@
       ],
       "No longer active in the organization": [
         "لم يعد نشطًا في المؤسسة"
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "سيتوقف \"${ tokenToDelete.Name }\" عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء."
+      ],
+      "API key creation is turned off for your organization.": [
+        "تم إيقاف إنشاء مفاتيح واجهة برمجة التطبيقات (API keys) لمؤسستك."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "اطلب من مسؤول مؤسستك تخصيص مقعد لك في ${ LUMO_SHORT_APP_NAME } لتتمكن من إنشاء مفاتيح API."
+      ],
+      "Expired ${ date }": [
+        "انتهت الصلاحية في ${ date }"
+      ],
+      "Expires ${ date }": [
+        "تنتهي الصلاحية في ${ date }"
+      ],
+      "Expires today": [
+        "تنتهي صلاحيته اليوم"
+      ],
+      "Expires tomorrow": [
+        "تنتهي صلاحيتها غدا"
+      ],
+      "Loading usage…": [
+        "جاري تحميل بيانات الاستخدام..."
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "لقد قامت مؤسستك بإيقاف إنشاء مفاتيح واجهة برمجة التطبيقات (API keys). يرجى التواصل مع المسؤول."
       ]
     },
     "collider_2025: Navigation": {
@@ -13751,6 +13787,9 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "اشحن رصيد واجهة API الخاصة بـ ${ LUMO_SHORT_APP_NAME }. يُخصم استخدام واجهة API من هذا الرصيد."
       ]
     },
     "info": {
@@ -16095,6 +16134,18 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Created": [
+        "أنشأت"
+      ],
+      "Expires in": [
+        "تنتهي في"
+      ],
+      "Key name": [
+        "اسم المفتاح"
+      ],
+      "Status": [
+        "الحالة"
       ]
     },
     "label": {
@@ -20751,6 +20802,9 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "e.g. My automation script": [
+        "على سبيل المثال برنامج التشغيل الآلي الخاص بي"
       ]
     },
     "placeholder": {
@@ -25025,6 +25079,9 @@
       ],
       "Your address has been activated": [
         "تم تنشيط عنوانك"
+      ],
+      "Funds added": [
+        "الأموال المضافة"
       ]
     },
     "Success message": {
@@ -27438,6 +27495,12 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Add funds": [
+        "إضافة أموال"
+      ],
+      "Members": [
+        "الأعضاء"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29254,6 +29317,92 @@
       ],
       "Output": [
         "المخرجات"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "إلغاء"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "تعذر استرداد مفتاح التشفير الخاص بك"
+      ],
+      "Failed to create API key": [
+        "فشل في إنشاء مفتاح واجهة برمجة التطبيقات"
+      ],
+      "Failed to delete API key": [
+        "فشل في حذف مفتاح واجهة برمجة التطبيقات"
+      ],
+      "Failed to load API keys": [
+        "فشل تحميل واجهة برمجة التطبيقات (API)"
+      ],
+      "Name is required": [
+        "الاسم مطلوب"
+      ],
+      "Name must be 191 characters or fewer": [
+        "يجب ألا يتجاوز الاسم 191 حرفًا"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "تم حذف مفتاح API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "سنة واحدة"
+      ],
+      "180 days": [
+        "180 يوما"
+      ],
+      "30 days": [
+        "30 يوما"
+      ],
+      "90 days": [
+        "90 يوما"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "نشط"
+      ],
+      "API requests are paused.": [
+        "تم إيقاف طلبات واجهة برمجة التطبيقات مؤقتًا."
+      ],
+      "Automatic top-up failed.": [
+        "فشلت تعبئة الرصيد التلقائية."
+      ],
+      "Automatic top-up paused.": [
+        "تم إيقاف تعبئة الرصيد التلقائية مؤقتًا."
+      ],
+      "Expired": [
+        "منتهية الصلاحية"
+      ],
+      "Expiring soon": [
+        "تنتهي صلاحيتها قريبا"
+      ],
+      "Your API balance is running low.": [
+        "رصيد واجهة برمجة التطبيقات (API) الخاص بك منخفض."
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "قم بإنشاء مفتاح API جديد"
+      ],
+      "Delete API key?": [
+        "حذف مفتاح API؟"
+      ],
+      "No API keys yet": [
+        "لا توجد مفاتيح API حتى الآن"
+      ],
+      "Your new API key": [
+        "مفتاح API الجديد الخاص بك"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "هذه هي المرة الوحيدة التي سترى فيها هذا المفتاح. انسخها الآن."
       ]
     }
   }

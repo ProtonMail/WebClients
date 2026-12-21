@@ -1924,6 +1924,15 @@
       ],
       "Zoom out": [
         "Зменшити"
+      ],
+      "Create key": [
+        "Створити ключ"
+      ],
+      "Delete ${ token.Name }": [
+        "Видалити ${ token.Name }"
+      ],
+      "Delete key": [
+        "Видалити ключ"
       ]
     },
     "action": {
@@ -3404,6 +3413,12 @@
       ],
       "Not priced yet": [
         "Ціна ще не визначена"
+      ],
+      "Expires tomorrow": [
+        "Термін дії закінчується завтра"
+      ],
+      "Loading usage…": [
+        "Завантаження даних про використання…"
       ]
     },
     "collider_2025: Navigation": {
@@ -15344,6 +15359,18 @@
       ],
       "ZIP code": [
         "Поштовий індекс"
+      ],
+      "Created": [
+        "Створено"
+      ],
+      "Expires in": [
+        "Термін дії закінчується через"
+      ],
+      "Key name": [
+        "Назва ключа"
+      ],
+      "Status": [
+        "Статус"
       ]
     },
     "label": {
@@ -19742,6 +19769,9 @@
       ],
       "ZIP code": [
         "Поштовий індекс"
+      ],
+      "e.g. My automation script": [
+        "наприклад, Мій скрипт автоматизації"
       ]
     },
     "placeholder": {
@@ -26110,6 +26140,9 @@
       ],
       "Your subscriptions": [
         "Ваші передплати"
+      ],
+      "Members": [
+        "Учасники"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27766,6 +27799,83 @@
       ],
       "Unknown member": [
         "Невідомий учасник"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Скасувати"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not load usage.": [
+        "Не вдалося завантажити інформацію про використання."
+      ],
+      "Could not retrieve your encryption key": [
+        "Не вдалося отримати ваш ключ шифрування"
+      ],
+      "Failed to create API key": [
+        "Не вдалося створити API-ключ"
+      ],
+      "Failed to delete API key": [
+        "Не вдалося видалити API-ключ"
+      ],
+      "Failed to load API keys": [
+        "Не вдалося завантажити API-ключі"
+      ],
+      "Name is required": [
+        "Назва є обов’язковою"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Назва має містити не більше ніж 191 символ"
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Поріг повинен бути цілим числом у межах від ${ formattedMinThreshold } до ${ formattedMaxThreshold }"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-ключ видалено"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 рік"
+      ],
+      "180 days": [
+        "180 днів"
+      ],
+      "30 days": [
+        "30 днів"
+      ],
+      "90 days": [
+        "90 днів"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Активний"
+      ],
+      "Expired": [
+        "Протермінований"
+      ],
+      "Expiring soon": [
+        "Термін дії скоро закінчується"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Створити новий API-ключ"
+      ],
+      "No API keys yet": [
+        "Ще немає жодного API-ключа"
+      ],
+      "Your new API key": [
+        "Ваш новий API-ключ"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Цей ключ відображається лише один раз. Скопіюйте його зараз."
       ]
     }
   }

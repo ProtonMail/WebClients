@@ -2275,6 +2275,15 @@
       ],
       "Zoom out": [
         "زوم آؤٹ"
+      ],
+      "Create key": [
+        "کلید بنائیں"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } حذف کریں"
+      ],
+      "Delete key": [
+        "کلید حذف کریں"
       ]
     },
     "action": {
@@ -3777,6 +3786,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "اہم گفتگوؤں کے لیے نجی ویڈیو کالز۔"
+      ],
+      "Expires tomorrow": [
+        "میعاد کل ختم ہو گی"
+      ],
+      "Loading usage…": [
+        "استعمال لوڈ ہو رہا ہے…"
       ]
     },
     "collider_2025: Navigation": {
@@ -16117,6 +16132,18 @@
       ],
       "ZIP code": [
         "ZIP کوڈ"
+      ],
+      "Created": [
+        "بنائی گئی"
+      ],
+      "Expires in": [
+        "میعاد ختم ہونے میں"
+      ],
+      "Key name": [
+        "کلید کا نام"
+      ],
+      "Status": [
+        "حیثیت"
       ]
     },
     "label": {
@@ -20516,6 +20543,9 @@
       ],
       "ZIP code": [
         "ZIP کوڈ"
+      ],
+      "e.g. My automation script": [
+        "مثلاً میری آٹومیشن اسکرپٹ"
       ]
     },
     "placeholder": {
@@ -26896,6 +26926,9 @@
       ],
       "Your subscriptions": [
         "آپ کی سبسکرپشنز"
+      ],
+      "Members": [
+        "ارکان"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28548,6 +28581,77 @@
     "collider_2025: Label": {
       "Output": [
         "آؤٹ پٹ"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "منسوخ کریں"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "آپ کی انکرپشن کلید حاصل نہیں کی جا سکی۔"
+      ],
+      "Failed to create API key": [
+        "API کلید نہیں بنائی جا سکی۔"
+      ],
+      "Failed to delete API key": [
+        "API کلید حذف نہیں کی جا سکی۔"
+      ],
+      "Failed to load API keys": [
+        "API کلیدیں لوڈ نہیں ہو سکیں۔"
+      ],
+      "Name is required": [
+        "نام درکار ہے"
+      ],
+      "Name must be 191 characters or fewer": [
+        "نام 191 حروف یا اس سے کم ہونا چاہیے"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API کلید حذف ہو گئی۔"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 سال"
+      ],
+      "180 days": [
+        "180 دن"
+      ],
+      "30 days": [
+        "30 دن"
+      ],
+      "90 days": [
+        "90 دن"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "فعال"
+      ],
+      "Expired": [
+        "میعاد ختم ہوچکا"
+      ],
+      "Expiring soon": [
+        "جلد میعاد ختم ہو گی"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "نئی API کلید بنائیں"
+      ],
+      "No API keys yet": [
+        "ابھی کوئی API کلید نہیں"
+      ],
+      "Your new API key": [
+        "آپ کی نئی API کلید"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "آپ یہ کلید صرف ایک بار دیکھیں گے۔ اسے ابھی کاپی کریں۔"
       ]
     }
   }

@@ -2575,6 +2575,15 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Create key": [
+        "Crea una clau"
+      ],
+      "Delete ${ token.Name }": [
+        "Elimina ${ token.Name }"
+      ],
+      "Delete key": [
+        "Elimina la clau"
       ]
     },
     "action": {
@@ -4201,6 +4210,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "L'API de ${ LUMO_APP_NAME } està desactivada per a la vostra organització."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "«${ tokenToDelete.Name }» deixarà de funcionar immediatament. Això no es pot desfer."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "S'han comprat automàticament ${ formattedSpent } de ${ formattedLimit } aquest mes"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Amb l'ús actual, queda aproximadament ${ estimatedDays } dia",
+        "Amb l'ús actual, queden uns ${ estimatedDays } dies"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "S'afegiran ${ formattedAmount } quan el saldo arribi a ${ formattedThreshold }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "La creació de claus d'API està desactivada per a la vostra organització."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Demaneu a l'administrador de la vostra organització que us assigni una llicència de ${ LUMO_SHORT_APP_NAME } per a crear claus d'API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Assigna una llicència de ${ LUMO_SHORT_APP_NAME } per a crear una clau d'API personal."
+      ],
+      "Balance unavailable": [
+        "Saldo no disponible"
+      ],
+      "Expired ${ date }": [
+        "Va caducar el ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Caduca el ${ date }"
+      ],
+      "Expires today": [
+        "Caduca avui"
+      ],
+      "Expires tomorrow": [
+        "Caduca demà"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Mantingueu les sol·licituds de l'API en funcionament quan el saldo baixi."
+      ],
+      "Less than one day left at current usage": [
+        "Queda menys d'un dia amb l'ús actual"
+      ],
+      "Loading balance…": [
+        "S'està carregant el saldo…"
+      ],
+      "Loading usage…": [
+        "S'està carregant l'ús…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "S'ha arribat al límit de despesa mensual. Les recàrregues automàtiques s'han posat en pausa fins al mes vinent."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Límit de despesa mensual: s'han comprat automàticament ${ formattedSpent } de ${ formattedLimit } (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Us queda més d'un any al ritme d'ús actual"
+      ],
+      "No members match your search.": [
+        "Cap membre coincideix amb la cerca."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "No hi ha límit mensual en les recàrregues automàtiques"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Posa en pausa les recàrregues automàtiques fins al mes vinent un cop arribin a aquest import."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Recarregueu des del mètode de pagament per defecte quan el saldo sigui baix."
+      ],
+      "Usage estimate unavailable": [
+        "L'estimació d'ús no està disponible"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "La vostra organització ha desactivat la creació de claus de l'API. Poseu-vos en contacte amb l'administrador."
       ]
     },
     "collider_2025: Navigation": {
@@ -6058,6 +6143,26 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts. ${ plan.todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts. ${ plan.todayPrice } avui."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Torneu al pla gratuït, tret que milloreu el pla"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Accés complet a ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Res a cancel·lar. Milloreu el pla en qualsevol moment."
+      ],
+      "We’ll remind you before it ends": [
+        "Us ho recordarem abans que acabi"
       ]
     },
     "description": {
@@ -15451,6 +15556,25 @@
       ],
       "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
         "Les vostres crides a l'API de ${ TRANSLATE_APP_NAME }. Es paguen amb els mateixos crèdits que l'API de ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia gratuït",
+        "${ BYOE_FREE_TRIAL_DAYS } dies gratuïts"
+      ],
+      "Premium features from day one": [
+        "Característiques prèmium des del primer dia"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Recarregueu el saldo de l'API ${ LUMO_SHORT_APP_NAME }. L'ús de l'API es deduirà d'aquest saldo."
+      ],
+      "Unlimited folders and labels": [
+        "Nombre il·limitat de carpetes i etiquetes"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "La vostra bústia de Gmail: ${ mailboxSize }"
+      ],
+      "Your import won’t run out of space": [
+        "La importació no es quedarà sense espai"
       ]
     },
     "info": {
@@ -17947,13 +18071,25 @@
         "Codi postal"
       ],
       "Input tokens": [
-        "Segments d'entrada"
+        "Testimonis d'entrada"
       ],
       "Output tokens": [
-        "Segments de sortida"
+        "Testimonis de sortida"
       ],
       "Period": [
         "Període"
+      ],
+      "Created": [
+        "Creat"
+      ],
+      "Expires in": [
+        "Caduca en"
+      ],
+      "Key name": [
+        "Nom de la clau"
+      ],
+      "Status": [
+        "Estat"
       ]
     },
     "label": {
@@ -19436,7 +19572,7 @@
         "Correu brossa"
       ],
       "Back to ${ appName }": [
-        "Torneu a ${ appName }"
+        "Torna a ${ appName }"
       ]
     },
     "New Label form": {
@@ -21262,16 +21398,16 @@
         "Windows"
       ],
       "Last 30 days": [
-        "Últims 30 dies"
+        "Els darrers 30 dies"
       ],
       "Last 7 days": [
-        "Últims 7 dies"
+        "Els darrers 7 dies"
       ],
       "Last 90 days": [
-        "Últims 90 dies"
+        "Els darrers 90 dies"
       ],
       "Previous 30 days": [
-        "Últims 30 dies"
+        "Els darrers 30 dies"
       ]
     },
     "option": {
@@ -22842,6 +22978,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "e.g. My automation script": [
+        "p. ex. El meu script d'automatització"
       ]
     },
     "placeholder": {
@@ -27200,6 +27339,9 @@
       ],
       "Your address has been activated": [
         "S'ha activat la vostra adreça"
+      ],
+      "Funds added": [
+        "S'han afegit fons"
       ]
     },
     "Success message": {
@@ -29888,6 +30030,18 @@
       ],
       "API usage": [
         "Ús de l'API"
+      ],
+      "Add funds": [
+        "Afegeix fons"
+      ],
+      "Members": [
+        "Membres"
+      ],
+      "Today": [
+        "Avui"
+      ],
+      "With free trial": [
+        "Amb prova gratuïta"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31726,6 +31880,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "No s'ha pogut carregar l'accés a l'API."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Ja hi ha una recàrrega en curs. Torneu-ho a provar d'aquí a un minut."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "No s'ha pogut desar la recàrrega automàtica. Torneu-ho a provar."
+      ],
+      "Could not load usage.": [
+        "No s'ha pogut carregar l'ús."
+      ],
+      "Could not retrieve your encryption key": [
+        "No s'ha pogut recuperar la clau de xifratge"
+      ],
+      "Failed to create API key": [
+        "No s'ha pogut crear la clau d'API"
+      ],
+      "Failed to delete API key": [
+        "No s'ha pogut eliminar la clau dl'API"
+      ],
+      "Failed to load API keys": [
+        "No s'han pogut carregar les claus d'API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "El límit ha de ser un nombre enter d'almenys ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "El nom és obligatori"
+      ],
+      "Name must be 191 characters or fewer": [
+        "El nom ha de tenir com a màxim 191 caràcters"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Només l'administrador principal de l'organització pot canviar aquestes preferències."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "El llindar ha de ser una quantitat entera entre ${ formattedMinThreshold } i ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "L'import de la recàrrega ha de ser un nombre enter entre ${ formattedMinAmount } i ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -31761,6 +31954,166 @@
       ],
       "Unknown member": [
         "Membre desconegut"
+      ],
+      "API access for everyone": [
+        "Accés a l'API per a tothom"
+      ],
+      "Automatic top-up": [
+        "Recàrrega automàtica"
+      ],
+      "Limit": [
+        "Límit"
+      ],
+      "Monthly spending limit": [
+        "Límit de despesa mensual"
+      ],
+      "Remaining balance": [
+        "Saldo restant"
+      ],
+      "Search members": [
+        "Cerca de membres"
+      ],
+      "Top up by": [
+        "Recarrega"
+      ],
+      "When balance reaches": [
+        "Quan el saldo arribi a"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Afegeix un usuari"
+      ],
+      "Cancel": [
+        "Cancel·la"
+      ],
+      "Manage": [
+        "Gestiona"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gestiona la recàrrega automàtica i el límit de despesa"
+      ],
+      "Save settings": [
+        "Desa les preferències"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Commuta l'accés a l'API per a ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Commuteu l'accés a l'API per a tothom"
+      ],
+      "Top up balance": [
+        "Recarrega el saldo"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "S'ha eliminat la clau d'API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 any"
+      ],
+      "180 days": [
+        "180 dies"
+      ],
+      "30 days": [
+        "30 dies"
+      ],
+      "90 days": [
+        "90 dies"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Cerca de membres"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Actiu"
+      ],
+      "API requests are paused.": [
+        "Les sol·licituds de l'API estan en pausa."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Les sol·licituds d'API estan pausades. Recarregueu el saldo per a reprendre les sol·licituds."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Els pagaments automàtics estan desactivats per al vostre mètode de pagament."
+      ],
+      "Automatic top-up failed.": [
+        "Ha fallat la recàrrega automàtica."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Ha fallat la recàrrega automàtica. Actualitzeu el vostre mètode de pagament per a reprendre les recàrregues automàtiques."
+      ],
+      "Automatic top-up paused.": [
+        "S'ha posat en pausa la recàrrega automàtica."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "S'ha posat en pausa la recàrrega automàtica. Actualitzeu el vostre mètode de pagament per a reprendre les recàrregues automàtiques."
+      ],
+      "Expired": [
+        "Caducat"
+      ],
+      "Expiring soon": [
+        "Caducarà aviat"
+      ],
+      "The last payment did not go through.": [
+        "L'últim pagament no s'ha pogut completar."
+      ],
+      "Your API balance is running low.": [
+        "El vostre saldo de l'API s'està exhaurint."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "El saldo de l'API s'està esgotant. Recarregueu el saldo per a evitar interrupcions."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Recàrrega automàtica activada"
+      ],
+      "Automatic top-up failed": [
+        "Ha fallat la recàrrega automàtica"
+      ],
+      "Automatic top-up off": [
+        "Recàrrega automàtica desactivada"
+      ],
+      "Automatic top-up paused": [
+        "S'ha posat en pausa la recàrrega automàtica"
+      ],
+      "Balance settings": [
+        "Configuració del saldo"
+      ],
+      "Create new API key": [
+        "Crea una clau d'API nova"
+      ],
+      "Delete API key?": [
+        "Voleu eliminar la clau d'API?"
+      ],
+      "No API keys yet": [
+        "Encara no hi ha cap clau d'API"
+      ],
+      "Your new API key": [
+        "La vostra clau d'API nova"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "crèdits"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "La recàrrega automàtica requereix una targeta o PayPal establerts com a mètode de pagament per defecte amb els pagaments automàtics activats."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Aquesta és l'única vegada que veureu aquesta clau. Copieu-la ara."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "El vostre saldo de ${ formattedBalance } ha assolit el llindar; per tant, en desar es farà una recàrrega de ${ formattedAmount } de seguida."
       ]
     }
   }

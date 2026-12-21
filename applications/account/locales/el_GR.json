@@ -2575,6 +2575,15 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Create key": [
+        "Δημιουργία κλειδιού"
+      ],
+      "Delete ${ token.Name }": [
+        "Διαγραφή ${ token.Name }"
+      ],
+      "Delete key": [
+        "Διαγραφή κλειδιού"
       ]
     },
     "action": {
@@ -4201,6 +4210,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "Το API του ${ LUMO_APP_NAME } είναι απενεργοποιημένο για τον οργανισμό σας."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "Το \"${ tokenToDelete.Name }\" θα σταματήσει να λειτουργεί αμέσως. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } από ${ formattedLimit } αγοράστηκαν αυτόματα αυτόν τον μήνα"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Απομένουν περίπου ${ estimatedDays } ημέρα με την τρέχουσα χρήση",
+        "Απομένουν περίπου ${ estimatedDays } ημέρες με την τρέχουσα χρήση"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Προσθήκη ${ formattedAmount } όταν το υπόλοιπό σας φτάσει το ${ formattedThreshold }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Η δημιουργία κλειδιών API είναι απενεργοποιημένη για τον οργανισμό σας."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Ζητήστε από τον διαχειριστή του οργανισμού σας να σας εκχωρήσει μια θέση στο ${ LUMO_SHORT_APP_NAME }, ώστε να μπορέσετε να δημιουργήσετε κλειδιά API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Αντιστοιχίστε μια θέση στο ${ LUMO_SHORT_APP_NAME } για να δημιουργήσετε ένα προσωπικό κλειδί API."
+      ],
+      "Balance unavailable": [
+        "Το υπόλοιπο δεν είναι διαθέσιμο"
+      ],
+      "Expired ${ date }": [
+        "Έχει λήξει ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Λήγει στις ${ date }"
+      ],
+      "Expires today": [
+        "Λήγει σήμερα"
+      ],
+      "Expires tomorrow": [
+        "Λήγει αύριο"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Διατηρήστε τα αιτήματα API σε λειτουργία όταν το υπόλοιπό σας μειωθεί."
+      ],
+      "Less than one day left at current usage": [
+        "Απομένει λιγότερο από μία ημέρα με την τρέχουσα χρήση"
+      ],
+      "Loading balance…": [
+        "Φόρτωση υπολοίπου…"
+      ],
+      "Loading usage…": [
+        "Φόρτωση χρήσης…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Επιτεύχθηκε το μηνιαίο όριο δαπανών. Οι αυτόματες ανανεώσεις έχουν τεθεί σε παύση μέχρι τον επόμενο μήνα."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Μηνιαίο όριο δαπανών: ${ formattedSpent } από ${ formattedLimit } αγοράστηκαν αυτόματα (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Απομένει πάνω από ένας χρόνος με την τρέχουσα χρήση"
+      ],
+      "No members match your search.": [
+        "Δε βρέθηκαν μέλη που να πληρούν τα κριτήρια της αναζήτησής σας."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Κανένα μηνιαίο όριο στις αυτόματες ανανεώσεις υπολοίπου"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Διακόψτε τις αυτόματες ανανεώσεις υπολοίπου μέχρι τον επόμενο μήνα, μόλις φτάσουν σε αυτό το ποσό."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Πραγματοποιήστε αναπλήρωση υπολοίπου μέσω της προεπιλεγμένης μεθόδου πληρωμής σας, όταν το υπόλοιπό σας μειωθεί."
+      ],
+      "Usage estimate unavailable": [
+        "Η εκτίμηση χρήσης δεν είναι διαθέσιμη"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Ο οργανισμός σας έχει απενεργοποιήσει τη δημιουργία κλειδιών API. Επικοινωνήστε με τον διαχειριστή σας."
       ]
     },
     "collider_2025: Navigation": {
@@ -15451,6 +15536,9 @@
       ],
       "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
         "Οι κλήσεις σας προς το API του ${ TRANSLATE_APP_NAME }. Χρεώνονται από τις ίδιες πιστωτικές μονάδες με το API του ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Ανανεώστε το υπόλοιπο του API σας στο ${ LUMO_SHORT_APP_NAME }. Η χρήση του API αφαιρείται από αυτό το υπόλοιπο."
       ]
     },
     "info": {
@@ -17954,6 +18042,18 @@
       ],
       "Period": [
         "Περίοδος"
+      ],
+      "Created": [
+        "Δημιουργήθηκε"
+      ],
+      "Expires in": [
+        "Λήγει σε"
+      ],
+      "Key name": [
+        "Όνομα κλειδιού"
+      ],
+      "Status": [
+        "Κατάσταση"
       ]
     },
     "label": {
@@ -22842,6 +22942,9 @@
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
+      ],
+      "e.g. My automation script": [
+        "π.χ. Το σενάριο αυτοματοποίησής μου"
       ]
     },
     "placeholder": {
@@ -27197,6 +27300,9 @@
       ],
       "Your address has been activated": [
         "Η διεύθυνσή σας έχει ενεργοποιηθεί"
+      ],
+      "Funds added": [
+        "Προστέθηκαν κεφάλαια"
       ]
     },
     "Success message": {
@@ -29885,6 +29991,12 @@
       ],
       "API usage": [
         "Χρήση API"
+      ],
+      "Add funds": [
+        "Προσθήκη κεφαλαίων"
+      ],
+      "Members": [
+        "Μέλη"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31723,6 +31835,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Δεν ήταν δυνατή η φόρτωση της πρόσβασης στο API."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Μια αναπλήρωση βρίσκεται ήδη σε εξέλιξη. Δοκιμάστε ξανά σε ένα λεπτό."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Η αυτόματη αναπλήρωση δεν μπόρεσε να αποθηκευτεί. Παρακαλούμε προσπαθήστε ξανά."
+      ],
+      "Could not load usage.": [
+        "Δεν ήταν δυνατή η φόρτωση της χρήσης."
+      ],
+      "Could not retrieve your encryption key": [
+        "Δεν ήταν δυνατή η ανάκτηση του κλειδιού κρυπτογράφησής σας"
+      ],
+      "Failed to create API key": [
+        "Αποτυχία δημιουργίας API key"
+      ],
+      "Failed to delete API key": [
+        "Αποτυχία διαγραφής API key"
+      ],
+      "Failed to load API keys": [
+        "Αποτυχία φόρτωσης κλειδιών API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Το όριο πρέπει να είναι ακέραιο ποσό, τουλάχιστον ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Απαιτείται όνομα"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Το όνομα πρέπει να έχει 191 χαρακτήρες ή λιγότερους"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Μόνο ο κύριος διαχειριστής του οργανισμού μπορεί να αλλάξει αυτές τις ρυθμίσεις."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Το όριο πρέπει να είναι ακέραιος αριθμός μεταξύ ${ formattedMinThreshold } και ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Το ποσό αναπλήρωσης πρέπει να είναι ακέραιος αριθμός μεταξύ ${ formattedMinAmount } και ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -31758,6 +31909,166 @@
       ],
       "Unknown member": [
         "Άγνωστο μέλος"
+      ],
+      "API access for everyone": [
+        "Πρόσβαση σε API για όλους"
+      ],
+      "Automatic top-up": [
+        "Αυτόματη αναπλήρωση"
+      ],
+      "Limit": [
+        "Όριο"
+      ],
+      "Monthly spending limit": [
+        "Μηνιαίο όριο δαπανών"
+      ],
+      "Remaining balance": [
+        "Υπόλοιπο ποσό"
+      ],
+      "Search members": [
+        "Αναζήτηση μελών"
+      ],
+      "Top up by": [
+        "Αναπλήρωση μέσω"
+      ],
+      "When balance reaches": [
+        "Όταν το υπόλοιπο φτάσει"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Προσθήκη χρήστη"
+      ],
+      "Cancel": [
+        "Ακύρωση"
+      ],
+      "Manage": [
+        "Διαχείριση"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Διαχείριση αυτόματης αναπλήρωσης και ορίου δαπανών"
+      ],
+      "Save settings": [
+        "Αποθήκευση ρυθμίσεων"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Εναλλαγή πρόσβασης API για τον ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Ενεργοποίηση/απενεργοποίηση πρόσβασης στο API για όλους"
+      ],
+      "Top up balance": [
+        "Ανανέωση υπολοίπου"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Το κλειδί API διαγράφηκε"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 έτος"
+      ],
+      "180 days": [
+        "180 ημέρες"
+      ],
+      "30 days": [
+        "30 ημέρες"
+      ],
+      "90 days": [
+        "90 ημέρες"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Αναζήτηση μελών"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Ενεργή"
+      ],
+      "API requests are paused.": [
+        "Τα αιτήματα API έχουν τεθεί σε παύση."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Τα αιτήματα API έχουν τεθεί σε παύση. Συμπληρώστε το υπόλοιπό σας για να συνεχίσετε τα αιτήματα."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Οι αυτόματες πληρωμές είναι απενεργοποιημένες για τον τρόπο πληρωμής σας."
+      ],
+      "Automatic top-up failed.": [
+        "Η αυτόματη αναπλήρωση απέτυχε."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Η αυτόματη αναπλήρωση απέτυχε. Ενημερώστε τον τρόπο πληρωμής σας για να συνεχιστούν οι αυτόματες αναπληρώσεις."
+      ],
+      "Automatic top-up paused.": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση. Ενημερώστε τον τρόπο πληρωμής σας για να συνεχιστούν οι αυτόματες αναπληρώσεις."
+      ],
+      "Expired": [
+        "Έχει λήξει"
+      ],
+      "Expiring soon": [
+        "Λήγει σύντομα"
+      ],
+      "The last payment did not go through.": [
+        "Η τελευταία πληρωμή δεν ολοκληρώθηκε."
+      ],
+      "Your API balance is running low.": [
+        "Το υπόλοιπο του API σας εξαντλείται."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Το υπόλοιπο του API σας εξαντλείται. Συμπληρώστε το υπόλοιπό σας για να αποφύγετε διακοπές."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Η αυτόματη αναπλήρωση είναι ενεργοποιημένη"
+      ],
+      "Automatic top-up failed": [
+        "Η αυτόματη αναπλήρωση απέτυχε"
+      ],
+      "Automatic top-up off": [
+        "Αυτόματη αναπλήρωση"
+      ],
+      "Automatic top-up paused": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση"
+      ],
+      "Balance settings": [
+        "Ρυθμίσεις υπολοίπου"
+      ],
+      "Create new API key": [
+        "Δημιουργήστε νέο κλειδί API"
+      ],
+      "Delete API key?": [
+        "Διαγραφή κλειδιού API;"
+      ],
+      "No API keys yet": [
+        "Δεν υπάρχουν ακόμη κλειδιά API"
+      ],
+      "Your new API key": [
+        "Το νέο σας κλειδί API"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "πιστώσεις"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Για την αυτόματη αναπλήρωση, απαιτείται η ορισμός μιας κάρτας ή του PayPal ως προεπιλεγμένης μεθόδου πληρωμής, με ενεργοποιημένες τις αυτόματες πληρωμές."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Αυτή είναι η μόνη φορά που θα δείτε αυτό το κλειδί. Αντιγράψτε το τώρα."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Το υπόλοιπό σας ${ formattedBalance }, έφτασε στο όριο του, επομένως η λειτουργία αναπλήρωσης θα προσθέσει άμεσα το ποσό των ${ formattedAmount }."
       ]
     }
   }

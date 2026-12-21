@@ -2566,6 +2566,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Použiť subdoménu ${ BRAND_NAME }"
+      ],
+      "Create key": [
+        "Vytvoriť kľúč"
+      ],
+      "Delete ${ token.Name }": [
+        "Vymazať ${ token.Name }"
+      ],
+      "Delete key": [
+        "Vymazať kľúč"
       ]
     },
     "action": {
@@ -4245,6 +4254,84 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "API ${ LUMO_APP_NAME } je pre vašu organizáciu vypnuté."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "Kľúč „${ tokenToDelete.Name }“ okamžite prestane fungovať. Túto akciu nie je možné vrátiť späť."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "Tento mesiac sa automaticky minulo ${ formattedSpent } z limitu ${ formattedLimit }"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Pri súčasnom používaní zostáva približne ${ estimatedDays } deň",
+        "Pri súčasnom používaní zostávajú približne ${ estimatedDays } dni",
+        "Pri súčasnom používaní zostáva približne ${ estimatedDays } dňa",
+        "Pri súčasnom používaní zostáva približne ${ estimatedDays } dní"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Pri zostatku ${ formattedThreshold } sa pridá ${ formattedAmount }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Vytváranie kľúčov API je vo vašej organizácii vypnuté."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Ak chcete vytvárať kľúče API, požiadajte správcu organizácie o pridelenie licencie ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Ak chcete vytvoriť osobný kľúč API, prideľte licenciu ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Balance unavailable": [
+        "Zostatok nie je dostupný"
+      ],
+      "Expired ${ date }": [
+        "Platnosť vypršala ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Platnosť vyprší ${ date }"
+      ],
+      "Expires today": [
+        "Platnosť vyprší dnes"
+      ],
+      "Expires tomorrow": [
+        "Platnosť končí zajtra"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Spracúvanie API požiadaviek aj pri nízkom zostatku"
+      ],
+      "Less than one day left at current usage": [
+        "Pri súčasnej spotrebe zostáva menej ako jeden deň"
+      ],
+      "Loading balance…": [
+        "Načítavanie zostatku…"
+      ],
+      "Loading usage…": [
+        "Načítavanie používania…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Bol dosiahnutý mesačný limit výdavkov. Automatické dobíjanie je pozastavené až do budúceho mesiaca."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Mesačný limit výdavkov: ${ formattedSpent } z ${ formattedLimit } minutých na automatické nákupy (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Pri súčasnom využití vydrží viac ako rok"
+      ],
+      "No members match your search.": [
+        "Vyhľadávaniu nezodpovedajú žiadni členovia."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Bez mesačného limitu automatického dobíjania"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Po dosiahnutí tejto sumy pozastaviť automatické dobíjanie do ďalšieho mesiaca."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Pri nízkom zostatku dobiť z predvoleného spôsobu platby."
+      ],
+      "Usage estimate unavailable": [
+        "Odhad využitia nie je dostupný"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Vaša organizácia vypla vytváranie kľúčov API. Kontaktujte správcu."
       ]
     },
     "collider_2025: Navigation": {
@@ -15762,6 +15849,9 @@
       ],
       "Your team's email addresses will end in:": [
         "Emailové adresy vášho tímu budú končiť na:"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Navýšte si zostatok API ${ LUMO_SHORT_APP_NAME }. Využitie API sa odpočítava z tohto zostatku."
       ]
     },
     "info": {
@@ -18276,6 +18366,18 @@
       ],
       "Subdomain name": [
         "Názov subdomény"
+      ],
+      "Created": [
+        "Vytvorené"
+      ],
+      "Expires in": [
+        "Vyprší o"
+      ],
+      "Key name": [
+        "Názov kľúča"
+      ],
+      "Status": [
+        "Stav"
       ]
     },
     "label": {
@@ -23262,6 +23364,9 @@
       ],
       "your-organization": [
         "vasa-organizacia"
+      ],
+      "e.g. My automation script": [
+        "napr. Môj automatizačný skript"
       ]
     },
     "placeholder": {
@@ -27789,6 +27894,9 @@
       ],
       "Role deleted": [
         "Rola bola vymazaná"
+      ],
+      "Funds added": [
+        "Prostriedky boli pridané"
       ]
     },
     "Success message": {
@@ -30514,6 +30622,12 @@
       ],
       "Your subdomain is ready": [
         "Vaša subdoména je pripravená"
+      ],
+      "Add funds": [
+        "Dobiť kredit"
+      ],
+      "Members": [
+        "Členovia"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -32457,6 +32571,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Prístup k API sa nepodarilo načítať."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Dobíjanie už prebieha. Skúste to znova o minútu."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatické dobitie sa nepodarilo uložiť. Skúste to znova."
+      ],
+      "Could not load usage.": [
+        "Nepodarilo sa načítať využitie."
+      ],
+      "Could not retrieve your encryption key": [
+        "Nepodarilo sa načítať váš šifrovací kľúč"
+      ],
+      "Failed to create API key": [
+        "Vytvorenie API kľúča zlyhalo"
+      ],
+      "Failed to delete API key": [
+        "Nepodarilo sa vymazať API kľúč"
+      ],
+      "Failed to load API keys": [
+        "Chyba pri načítaní API kľúčov"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Limit musí byť celá suma, minimálne ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Názov je povinný"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Názov nesmie presiahnuť 191 znakov"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Tieto nastavenia môže meniť iba hlavný správca organizácie."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Prahová hodnota musí byť celá suma od ${ formattedMinThreshold } do ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Dobíjaná suma musí byť celé číslo v rozmedzí od ${ formattedMinAmount } do ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -32492,6 +32645,30 @@
       ],
       "Unknown member": [
         "Neznámy člen"
+      ],
+      "API access for everyone": [
+        "Prístup k API pre všetkých"
+      ],
+      "Automatic top-up": [
+        "Automatické navýšenie"
+      ],
+      "Limit": [
+        "Limit"
+      ],
+      "Monthly spending limit": [
+        "Mesačný limit výdavkov"
+      ],
+      "Remaining balance": [
+        "Zostatok na účte"
+      ],
+      "Search members": [
+        "Hľadať členov"
+      ],
+      "Top up by": [
+        "Doplniť prostredníctvom"
+      ],
+      "When balance reaches": [
+        "Keď zostatok klesne na"
       ]
     },
     "Label for a Proton subdomain": {
@@ -32543,6 +32720,142 @@
       ],
       "User management": [
         "Správa používateľov"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Pridať používateľa"
+      ],
+      "Cancel": [
+        "Zrušiť"
+      ],
+      "Manage": [
+        "Spravovať"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Spravovať automatické dobíjanie a limit výdavkov"
+      ],
+      "Save settings": [
+        "Uložiť nastavenia"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Prepnúť prístup k API pre ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Zapnúť alebo vypnúť prístup k API pre všetkých"
+      ],
+      "Top up balance": [
+        "Dobiť zostatok"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API kľúč vymazaný"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 rok"
+      ],
+      "180 days": [
+        "180 dní"
+      ],
+      "30 days": [
+        "30 dní"
+      ],
+      "90 days": [
+        "90 dní"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Hľadať členov"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktívne"
+      ],
+      "API requests are paused.": [
+        "Požiadavky API sú pozastavené."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Požiadavky na API sú pozastavené. Ak ich chcete obnoviť, dobite si zostatok."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatické platby sú pre váš spôsob platby vypnuté."
+      ],
+      "Automatic top-up failed.": [
+        "Automatické dobitie sa nepodarilo."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatické dobitie zlyhalo. Aktualizujte svoj spôsob platby, aby sa automatické dobíjanie obnovilo."
+      ],
+      "Automatic top-up paused.": [
+        "Automatické dobíjanie je pozastavené."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatické dobíjanie je pozastavené. Ak ho chcete obnoviť, aktualizujte spôsob platby."
+      ],
+      "Expired": [
+        "Exspirované"
+      ],
+      "Expiring soon": [
+        "Čoskoro vyprší"
+      ],
+      "The last payment did not go through.": [
+        "Posledná platba neprešla."
+      ],
+      "Your API balance is running low.": [
+        "Zostatok na API je nízky."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Váš kredit v API sa míňa. Dobite si kredit, aby nedošlo k prerušeniu služby."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatické dobíjanie je povolené"
+      ],
+      "Automatic top-up failed": [
+        "Automatické dobitie zlyhalo"
+      ],
+      "Automatic top-up off": [
+        "Automatické dobíjanie je vypnuté"
+      ],
+      "Automatic top-up paused": [
+        "Automatické navýšenie kreditu pozastavené"
+      ],
+      "Balance settings": [
+        "Nastavenia zostatku"
+      ],
+      "Create new API key": [
+        "Vytvoriť nový API kľúč"
+      ],
+      "Delete API key?": [
+        "Vymazať kľúč API?"
+      ],
+      "No API keys yet": [
+        "Zatiaľ žiadne API kľúče"
+      ],
+      "Your new API key": [
+        "Váš nový API kľúč"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kreditov"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Automatické dobíjanie vyžaduje kartu alebo PayPal nastavený ako predvolený spôsob platby so zapnutými automatickými platbami."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Toto je jediná situácia, kedy tento kľúč uvidíte. Skopírujte ho teraz."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Váš zostatok ${ formattedBalance } dosiahol prahovú hodnotu, preto sa po uložení hneď dobije ${ formattedAmount }."
       ]
     }
   }

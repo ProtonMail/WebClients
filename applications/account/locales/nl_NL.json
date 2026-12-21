@@ -2566,6 +2566,15 @@
       ],
       "Zoom out": [
         "Zoom uit"
+      ],
+      "Create key": [
+        "Maak sleutel"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } verwijderen"
+      ],
+      "Delete key": [
+        "Sleutel wissen"
       ]
     },
     "action": {
@@ -4192,6 +4201,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "De ${ LUMO_APP_NAME }-API is uitgeschakeld voor uw organisatie."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "“${ tokenToDelete.Name }” werkt onmiddellijk niet meer. Dit kan niet ongedaan worden gemaakt."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } van ${ formattedLimit } deze maand automatisch gekocht"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Nog ongeveer ${ estimatedDays } dag over bij huidig gebruik",
+        "Nog ongeveer ${ estimatedDays } dagen over bij huidig gebruik"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "${ formattedAmount } toevoegen wanneer uw saldo ${ formattedThreshold } bereikt"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Het aanmaken van API-sleutels is uitgeschakeld voor uw organisatie."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Vraag de beheerder van uw organisatie om u een ${ LUMO_SHORT_APP_NAME }-licentie toe te wijzen om API-sleutels aan te maken."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Wijs een ${ LUMO_SHORT_APP_NAME }-plek toe om een persoonlijke API-sleutel te maken."
+      ],
+      "Balance unavailable": [
+        "Saldo niet beschikbaar"
+      ],
+      "Expired ${ date }": [
+        "Verlopen op ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Verloopt op ${ date }"
+      ],
+      "Expires today": [
+        "Verloopt vandaag"
+      ],
+      "Expires tomorrow": [
+        "Verloopt morgen"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Houd API-verzoeken actief wanneer uw saldo laag wordt."
+      ],
+      "Less than one day left at current usage": [
+        "Minder dan een dag over bij het huidige gebruik"
+      ],
+      "Loading balance…": [
+        "Saldo laden…"
+      ],
+      "Loading usage…": [
+        "Gebruik wordt geladen…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Maandelijkse bestedingslimiet bereikt. Automatische aanvullingen zijn gepauzeerd tot volgende maand."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Maandelijkse bestedingslimiet: ${ formattedSpent } van ${ formattedLimit } automatisch gekocht (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Meer dan een jaar over bij het huidige gebruik"
+      ],
+      "No members match your search.": [
+        "Geen leden komen overeen met uw zoekopdracht."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Geen maandelijkse limiet voor automatische aanvullingen"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Onderbreek automatisch bijvullen tot volgende maand zodra dit bedrag is bereikt."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Vul aan vanaf uw standaardbetaalmethode wanneer uw saldo laag wordt."
+      ],
+      "Usage estimate unavailable": [
+        "Gebruiksschatting niet beschikbaar"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Uw organisatie heeft het aanmaken van API-sleutels uitgeschakeld. Neem contact op met uw beheerder."
       ]
     },
     "collider_2025: Navigation": {
@@ -15421,6 +15506,9 @@
       "With ${ groupUserCount } user assigned to the role via a group": [
         "Met ${ groupUserCount } gebruiker die via een groep aan de functie is toegewezen",
         "Met ${ groupUserCount } gebruikers die via een groep aan de functie zijn toegewezen"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Vul uw ${ LUMO_SHORT_APP_NAME }-API-saldo aan. API-gebruik wordt van dit saldo afgetrokken."
       ]
     },
     "info": {
@@ -17915,6 +18003,18 @@
       ],
       "ZIP code": [
         "Postcode"
+      ],
+      "Created": [
+        "Aangemaakt"
+      ],
+      "Expires in": [
+        "Verloopt over"
+      ],
+      "Key name": [
+        "Sleutelnaam"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -22788,6 +22888,9 @@
       ],
       "ZIP code": [
         "Postcode"
+      ],
+      "e.g. My automation script": [
+        "bijv. Mijn automatiseringsscript"
       ]
     },
     "placeholder": {
@@ -27143,6 +27246,9 @@
       ],
       "Role deleted": [
         "Functie verwijderd"
+      ],
+      "Funds added": [
+        "Saldo toegevoegd"
       ]
     },
     "Success message": {
@@ -29828,6 +29934,12 @@
       ],
       "Delete admin role?": [
         "Beheerdersfunctie verwijderen?"
+      ],
+      "Add funds": [
+        "Saldo toevoegen"
+      ],
+      "Members": [
+        "Leden"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31666,6 +31778,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "API-toegang kon niet worden geladen."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Er is al een aanvulling bezig. Probeer het over een minuut opnieuw."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatisch bijvullen kon niet worden opgeslagen. Probeer het opnieuw."
+      ],
+      "Could not load usage.": [
+        "Kan het gebruik niet laden."
+      ],
+      "Could not retrieve your encryption key": [
+        "Uw versleutelingssleutel kon niet worden opgehaald"
+      ],
+      "Failed to create API key": [
+        "Aanmaken van API-sleutel mislukt"
+      ],
+      "Failed to delete API key": [
+        "Verwijderen van de API-sleutel is mislukt"
+      ],
+      "Failed to load API keys": [
+        "Laden van API-sleutels mislukt"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "De limiet moet een geheel bedrag zijn van minstens ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Naam is vereist"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Naam mag maximaal 191 tekens bevatten"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Alleen de primaire beheerder van de organisatie kan deze instellingen wijzigen."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "De drempelwaarde moet een geheel bedrag zijn tussen ${ formattedMinThreshold } en ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Het bijvulbedrag moet een geheel bedrag zijn tussen ${ formattedMinAmount } en ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -31701,6 +31852,166 @@
       ],
       "Unknown member": [
         "Onbekend lid"
+      ],
+      "API access for everyone": [
+        "API-toegang voor iedereen"
+      ],
+      "Automatic top-up": [
+        "Automatisch bijvullen"
+      ],
+      "Limit": [
+        "Limiet"
+      ],
+      "Monthly spending limit": [
+        "Maandelijkse bestedingslimiet"
+      ],
+      "Remaining balance": [
+        "Resterend saldo"
+      ],
+      "Search members": [
+        "Leden zoeken"
+      ],
+      "Top up by": [
+        "Aanvullen met"
+      ],
+      "When balance reaches": [
+        "Wanneer het saldo bereikt"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Gebruiker toevoegen"
+      ],
+      "Cancel": [
+        "Annuleren"
+      ],
+      "Manage": [
+        "Beheren"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Automatisch bijvullen en bestedingslimiet beheren"
+      ],
+      "Save settings": [
+        "Instellingen opslaan"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "API-toegang voor ${ member.name } in- of uitschakelen"
+      ],
+      "Toggle API access for everyone": [
+        "API-toegang voor iedereen in- of uitschakelen"
+      ],
+      "Top up balance": [
+        "Saldo aanvullen"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-sleutel verwijderd"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 jaar"
+      ],
+      "180 days": [
+        "180 dagen"
+      ],
+      "30 days": [
+        "30 dagen"
+      ],
+      "90 days": [
+        "90 dagen"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Leden zoeken"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Actief"
+      ],
+      "API requests are paused.": [
+        "API-verzoeken zijn onderbroken."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-verzoeken zijn gepauzeerd. Vul uw saldo aan om verzoeken te hervatten."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatische betalingen staan uit voor uw betaalmethode."
+      ],
+      "Automatic top-up failed.": [
+        "Automatisch opwaarderen is mislukt."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatisch bijvullen mislukt. Werk uw betaalmethode bij om automatisch bijvullen te hervatten."
+      ],
+      "Automatic top-up paused.": [
+        "Automatisch opwaarderen is onderbroken."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatische aanvulling gepauzeerd. Werk uw betaalmethode bij om automatische aanvullingen te hervatten."
+      ],
+      "Expired": [
+        "Verlopen"
+      ],
+      "Expiring soon": [
+        "Verloopt binnenkort"
+      ],
+      "The last payment did not go through.": [
+        "De laatste betaling is niet gelukt."
+      ],
+      "Your API balance is running low.": [
+        "Uw API-tegoed raakt op."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Uw API-saldo raakt op. Vul uw saldo aan om onderbrekingen te voorkomen."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisch bijvullen ingeschakeld"
+      ],
+      "Automatic top-up failed": [
+        "Automatisch bijvullen mislukt"
+      ],
+      "Automatic top-up off": [
+        "Automatische aanvulling uit"
+      ],
+      "Automatic top-up paused": [
+        "Automatisch bijvullen gepauzeerd"
+      ],
+      "Balance settings": [
+        "Saldo-instellingen"
+      ],
+      "Create new API key": [
+        "Maak nieuwe API-sleutel"
+      ],
+      "Delete API key?": [
+        "API-sleutel verwijderen?"
+      ],
+      "No API keys yet": [
+        "Nog geen API-sleutels"
+      ],
+      "Your new API key": [
+        "Uw nieuwe API-sleutel"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "credits"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Voor automatisch bijvullen moet een kaart of PayPal als standaardbetaalmethode zijn ingesteld met automatische betalingen ingeschakeld."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dit is de enige keer dat u deze sleutel te zien krijgt. Kopieer het nu."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Uw saldo van ${ formattedBalance } heeft de drempel bereikt, dus bij opslaan wordt direct ${ formattedAmount } aangevuld."
       ]
     }
   }

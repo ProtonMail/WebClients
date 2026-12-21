@@ -1856,6 +1856,15 @@
       ],
       "Zoom out": [
         "დაპატარავება"
+      ],
+      "Create key": [
+        "გასაღების შექმნა"
+      ],
+      "Delete ${ token.Name }": [
+        "წაშალეთ ${ token.Name }"
+      ],
+      "Delete key": [
+        "გასაღების წაშლა"
       ]
     },
     "action": {
@@ -3252,6 +3261,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "პირადი ვიდეოზარები მნიშვნელოვანი საუბრებისთვის."
+      ],
+      "Expires tomorrow": [
+        "იწურება ხვალ"
+      ],
+      "Loading usage…": [
+        "გამოყენების ჩატვირთვა…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14615,6 +14630,18 @@
       ],
       "ZIP code": [
         "საფოსტო კოდი"
+      ],
+      "Created": [
+        "შექმნილია"
+      ],
+      "Expires in": [
+        "ვადა გასდის"
+      ],
+      "Key name": [
+        "გასაღების სახელი"
+      ],
+      "Status": [
+        "სტატუსი"
       ]
     },
     "label": {
@@ -18776,6 +18803,9 @@
       ],
       "ZIP code": [
         "საფოსტო კოდი"
+      ],
+      "e.g. My automation script": [
+        "მაგ. ჩემი ავტომატიზაციის სკრიპტი"
       ]
     },
     "placeholder": {
@@ -24816,6 +24846,9 @@
       ],
       "Your subscriptions": [
         "თქვენი გამოწერები"
+      ],
+      "Members": [
+        "წევრები"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26360,6 +26393,77 @@
     "collider_2025: Label": {
       "Output": [
         "გამოტანა"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "გაუქმება"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "თქვენი დაშიფვრის გასაღების მიღება ვერ მოხერხდა"
+      ],
+      "Failed to create API key": [
+        "API გასაღების შექმნა ვერ მოხერხდა"
+      ],
+      "Failed to delete API key": [
+        "API გასაღების წაშლა ვერ მოხერხდა"
+      ],
+      "Failed to load API keys": [
+        "API გასაღებების ჩატვირთვა ვერ მოხერხდა"
+      ],
+      "Name is required": [
+        "სახელი აუცილებელია"
+      ],
+      "Name must be 191 characters or fewer": [
+        "სახელი უნდა შედგებოდეს 191 ან ნაკლები სიმბოლოსგან"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API გასაღები წაიშალა"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 წელი"
+      ],
+      "180 days": [
+        "180 დღე"
+      ],
+      "30 days": [
+        "30 დღე"
+      ],
+      "90 days": [
+        "90 დღე"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "აქტიური"
+      ],
+      "Expired": [
+        "ვადაგასულია"
+      ],
+      "Expiring soon": [
+        "ვადა მალე იწურება"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "ახალი API-ის გასაღების შექმნა"
+      ],
+      "No API keys yet": [
+        "ჯერ API გასაღებები არ არის"
+      ],
+      "Your new API key": [
+        "თქვენი ახალი API გასაღები"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "ეს არის ერთადერთი შემთხვევა, როდესაც ამ გასაღებს ნახავთ. დააკოპირეთ ახლავე."
       ]
     }
   }

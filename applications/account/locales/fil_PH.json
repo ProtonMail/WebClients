@@ -1853,6 +1853,15 @@
       ],
       "Zoom out": [
         "Zoom out"
+      ],
+      "Create key": [
+        "Gumawa ng key"
+      ],
+      "Delete ${ token.Name }": [
+        "I-delete ang ${ token.Name }"
+      ],
+      "Delete key": [
+        "I-delete ang key"
       ]
     },
     "action": {
@@ -3249,6 +3258,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Mga pribadong video call para sa mga pag-uusap na mahalaga."
+      ],
+      "Expires tomorrow": [
+        "Mag-e-expire bukas"
+      ],
+      "Loading usage…": [
+        "Dina-load ang paggamit..."
       ]
     },
     "collider_2025: Navigation": {
@@ -14606,6 +14621,18 @@
       ],
       "ZIP code": [
         "ZIP code"
+      ],
+      "Created": [
+        "Ginawa"
+      ],
+      "Expires in": [
+        "Mag-e-expire sa"
+      ],
+      "Key name": [
+        "Pangalan ng key"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -18767,6 +18794,9 @@
       ],
       "ZIP code": [
         "ZIP code"
+      ],
+      "e.g. My automation script": [
+        "hal. Automation script"
       ]
     },
     "placeholder": {
@@ -24795,6 +24825,9 @@
       ],
       "Your subscriptions": [
         "Mga subscription"
+      ],
+      "Members": [
+        "Mga Miyembro"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26336,6 +26369,77 @@
     "collider_2025: Label": {
       "Output": [
         "Output"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Kanselahin"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Hindi makuha ang encryption key"
+      ],
+      "Failed to create API key": [
+        "Hindi magawa ang API key"
+      ],
+      "Failed to delete API key": [
+        "Bigo sa pag-delete ng API key"
+      ],
+      "Failed to load API keys": [
+        "Hindi ma-load ang mga API key"
+      ],
+      "Name is required": [
+        "Kinakailangan ang pangalan"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Dapat ay 191 character o mas kaunti ang pangalan"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Na-delete na ang API key"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 taon"
+      ],
+      "180 days": [
+        "180 araw"
+      ],
+      "30 days": [
+        "30 araw"
+      ],
+      "90 days": [
+        "90 araw"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktibo"
+      ],
+      "Expired": [
+        "Nag-expire"
+      ],
+      "Expiring soon": [
+        "Malapit nang mag-expire"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Gumawa ng bagong API key"
+      ],
+      "No API keys yet": [
+        "Wala pang mga API key"
+      ],
+      "Your new API key": [
+        "Bagong API key"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ito lang ang pagkakataon na makikita ang key na ito. Kopyahin ito ngayon."
       ]
     }
   }

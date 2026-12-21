@@ -2530,6 +2530,15 @@
       ],
       "Zoom out": [
         "缩小"
+      ],
+      "Create key": [
+        "创建密钥"
+      ],
+      "Delete ${ token.Name }": [
+        "删除 ${ token.Name }"
+      ],
+      "Delete key": [
+        "删除密钥"
       ]
     },
     "action": {
@@ -4106,6 +4115,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "私密视频通话，用于重要会话。"
+      ],
+      "Expires tomorrow": [
+        "明天过期"
+      ],
+      "Loading usage…": [
+        "正在加载使用量…"
       ]
     },
     "collider_2025: Navigation": {
@@ -17465,6 +17480,18 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "Created": [
+        "创建时间"
+      ],
+      "Expires in": [
+        "有效期至"
+      ],
+      "Key name": [
+        "密钥名称"
+      ],
+      "Status": [
+        "状态"
       ]
     },
     "label": {
@@ -22144,6 +22171,9 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "e.g. My automation script": [
+        "例如：我的自动化脚本"
       ]
     },
     "placeholder": {
@@ -29009,6 +29039,9 @@
       ],
       "API usage": [
         "API 用量"
+      ],
+      "Members": [
+        "成员"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30785,6 +30818,77 @@
     "collider_2025: Label": {
       "Output": [
         "输出"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "取消"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "无法获取您的加密密钥"
+      ],
+      "Failed to create API key": [
+        "创建 API 密钥失败"
+      ],
+      "Failed to delete API key": [
+        "删除 API 密钥失败"
+      ],
+      "Failed to load API keys": [
+        "加载 API 密钥失败"
+      ],
+      "Name is required": [
+        "昵称 (必填)"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名称不得超过 191 个字符"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API 密钥已删除"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 年"
+      ],
+      "180 days": [
+        "180 天"
+      ],
+      "30 days": [
+        "30 天"
+      ],
+      "90 days": [
+        "90 天"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "启用"
+      ],
+      "Expired": [
+        "已过期"
+      ],
+      "Expiring soon": [
+        "即将过期"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "创建新的 API 密钥"
+      ],
+      "No API keys yet": [
+        "暂无 API 密钥"
+      ],
+      "Your new API key": [
+        "您的新 API 密钥"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "这是您唯一一次看到此密钥的机会。请立即复制！"
       ]
     }
   }

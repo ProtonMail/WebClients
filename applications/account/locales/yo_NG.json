@@ -2275,6 +2275,15 @@
       ],
       "Zoom out": [
         "Dín kùrò"
+      ],
+      "Create key": [
+        "Ṣẹ̀dá kọ́kọ́rọ́"
+      ],
+      "Delete ${ token.Name }": [
+        "Pa ${ token.Name } rẹ́"
+      ],
+      "Delete key": [
+        "Pa kọ́kọ́rọ́ rẹ́"
       ]
     },
     "action": {
@@ -3754,6 +3763,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Àwọn ìpè fídíò ti àṣírí fún àwọn ìjíròrò tó ṣe pàtàkì."
+      ],
+      "Expires tomorrow": [
+        "Yóò wá sí òpin lọ́la"
+      ],
+      "Loading usage…": [
+        "Ó ń gbé ìlò jáde…"
       ]
     },
     "collider_2025: Navigation": {
@@ -16016,6 +16031,18 @@
       ],
       "ZIP code": [
         "Kóòdù ZIP"
+      ],
+      "Created": [
+        "Ìṣẹ̀dá"
+      ],
+      "Expires in": [
+        "Yóò wá sí òpin láàrín"
+      ],
+      "Key name": [
+        "Orúkọ kọ́kọ́rọ́"
+      ],
+      "Status": [
+        "Ipò"
       ]
     },
     "label": {
@@ -20362,6 +20389,9 @@
       ],
       "ZIP code": [
         "Kóòdù ZIP"
+      ],
+      "e.g. My automation script": [
+        "àpẹẹrẹ: àwọn ohun tí a kọ fún ìṣiṣẹ́ àdáṣe mi"
       ]
     },
     "placeholder": {
@@ -26657,6 +26687,9 @@
       ],
       "Your subscriptions": [
         "Àwọn ìforúkọsílẹ̀ yín"
+      ],
+      "Members": [
+        "Àwọn ọmọ ẹgbẹ́"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28264,6 +28297,77 @@
     "collider_2025: Label": {
       "Output": [
         "Èsì"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Fagi lé e"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "A kò lè gba kọ́kọ́rọ́ sísọ di àṣírí yín."
+      ],
+      "Failed to create API key": [
+        "A kò lè ṣẹ̀dá kọ́kọ́rọ́ API."
+      ],
+      "Failed to delete API key": [
+        "A kò lè pa kọ́kọ́rọ́ API rẹ́."
+      ],
+      "Failed to load API keys": [
+        "A kò lè gbé àwọn kọ́kọ́rọ́ API wá."
+      ],
+      "Name is required": [
+        "A nílò orúkọ."
+      ],
+      "Name must be 191 characters or fewer": [
+        "Orúkọ náà gbọdọ̀ jẹ́ àmì 191 tàbí kí ó kere ju bẹ́ẹ̀."
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "A ti pa kọ́kọ́rọ́ API rẹ́."
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ọdún"
+      ],
+      "180 days": [
+        "180 ọjọ́"
+      ],
+      "30 days": [
+        "30 ọjọ́"
+      ],
+      "90 days": [
+        "90 ọjọ́"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Tí ó ń ṣiṣẹ́"
+      ],
+      "Expired": [
+        "Tí ó ti wá sí òpin"
+      ],
+      "Expiring soon": [
+        "Tí ó máa parí láìpẹ́"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Ṣẹ̀dá kọ́kọ́rọ́ API tuntun"
+      ],
+      "No API keys yet": [
+        "Kò sí kọ́kọ́rọ́ API síbẹ̀"
+      ],
+      "Your new API key": [
+        "Kọ́kọ́rọ́ API tuntun yín"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ìgbà kan ṣoṣo ni ẹ máa rí kọ́kọ́rọ́ yìí. Ẹ ṣàdàkọ rẹ̀."
       ]
     }
   }

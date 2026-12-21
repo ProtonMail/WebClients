@@ -2760,6 +2760,21 @@
       ],
       "No longer active in the organization": [
         "Ni več aktiven v organizaciji"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Poskrbite, da bodo API zahtevki še naprej delovali, kljub nizkemu dobroimetju."
+      ],
+      "Less than one day left at current usage": [
+        "Pri trenutni porabi je dobroimetja še za manj kot en dan."
+      ],
+      "No members match your search.": [
+        "Noben član ne ustreza vašemu iskanju."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Ko zmanjkuje dobroimetja, ga samodejno dopolnite s privzetim plačilnim sredstvom."
+      ],
+      "Usage estimate unavailable": [
+        "Ocena porabe ni na voljo"
       ]
     },
     "collider_2025: Navigation": {
@@ -10367,6 +10382,9 @@
       ],
       "Zoom meeting": [
         "sestanek prek Zooma"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Napolnite dobroimetje ${ LUMO_SHORT_APP_NAME } API $. API poraba se odšteva od tega stanja."
       ]
     },
     "info": {
@@ -12059,6 +12077,12 @@
       ],
       "ZIP code": [
         "Poštna številka"
+      ],
+      "Created": [
+        "Ustvarjeno"
+      ],
+      "Status": [
+        "Stanje"
       ]
     },
     "label": {
@@ -18275,6 +18299,9 @@
       ],
       "Your address has been activated": [
         "Vaš naslov je bil aktiviran"
+      ],
+      "Funds added": [
+        "Sredstva so bila dodana"
       ]
     },
     "Success message": {
@@ -19980,6 +20007,12 @@
       ],
       "Your subscriptions": [
         "Vaše naročnine"
+      ],
+      "Add funds": [
+        "Dodaj sredstva"
+      ],
+      "Members": [
+        "Člani"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -21140,6 +21173,48 @@
       ],
       "Former and disabled members": [
         "Nekdanji in onemogočeni člani"
+      ],
+      "Automatic top-up": [
+        "Samodejno polnjenje"
+      ],
+      "Limit": [
+        "Omejitev"
+      ],
+      "Monthly spending limit": [
+        "Mesečna omejitev porabe"
+      ],
+      "Remaining balance": [
+        "Preostalo dobroimetje"
+      ],
+      "Search members": [
+        "Išči med člani"
+      ],
+      "Top up by": [
+        "Polnil"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Dodaj uporabnika"
+      ],
+      "Manage": [
+        "Upravljaj"
+      ]
+    },
+    "collider_2025: Status": {
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Vaše dobroimetje za API je nizko. Napolnite dobroimetje in se izognite morebitnim prekinitvam."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Samodejno nalaganje omogočeno"
+      ],
+      "Automatic top-up off": [
+        "Samodejno polnjenje onemogočeno"
+      ],
+      "Balance settings": [
+        "Nastavitve dobroimetja"
       ]
     }
   }

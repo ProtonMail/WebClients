@@ -1853,6 +1853,15 @@
       ],
       "Zoom out": [
         "ขยายออก"
+      ],
+      "Create key": [
+        "สร้างคีย์"
+      ],
+      "Delete ${ token.Name }": [
+        "ลบ ${ token.Name }"
+      ],
+      "Delete key": [
+        "ลบคีย์"
       ]
     },
     "action": {
@@ -3228,6 +3237,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "การโทรวิดีโอส่วนตัวสำหรับบทสนทนาที่สำคัญ"
+      ],
+      "Expires tomorrow": [
+        "หมดอายุพรุ่งนี้"
+      ],
+      "Loading usage…": [
+        "กำลังโหลดการใช้งาน…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14460,6 +14475,18 @@
       ],
       "ZIP code": [
         "รหัสไปรษณีย์"
+      ],
+      "Created": [
+        "ถูกสร้างแล้ว"
+      ],
+      "Expires in": [
+        "หมดอายุใน"
+      ],
+      "Key name": [
+        "ชื่อคีย์"
+      ],
+      "Status": [
+        "สถานะ"
       ]
     },
     "label": {
@@ -18558,6 +18585,9 @@
       ],
       "ZIP code": [
         "รหัสไปรษณีย์"
+      ],
+      "e.g. My automation script": [
+        "เช่น สคริปต์การทำงานอัตโนมัติ"
       ]
     },
     "placeholder": {
@@ -24489,6 +24519,9 @@
       ],
       "Your subscriptions": [
         "การสมัครสมาชิกของคุณ"
+      ],
+      "Members": [
+        "สมาชิก"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -25983,6 +26016,77 @@
     "collider_2025: Label": {
       "Output": [
         "ผลลัพธ์"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "ยกเลิก"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "ไม่สามารถดึงข้อมูลคีย์การเข้ารหัสลับได้"
+      ],
+      "Failed to create API key": [
+        "ไม่สามารถสร้างคีย์ API ได้"
+      ],
+      "Failed to delete API key": [
+        "ลบคีย์ API ล้มเหลว"
+      ],
+      "Failed to load API keys": [
+        "ไม่สามารถโหลดคีย์ API ได้"
+      ],
+      "Name is required": [
+        "จำเป็นต้องระบุชื่อ"
+      ],
+      "Name must be 191 characters or fewer": [
+        "ชื่อต้องมีความยาวไม่เกิน 191 ตัวอักษร"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "ลบคีย์ API แล้ว"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ปี"
+      ],
+      "180 days": [
+        "180 วัน"
+      ],
+      "30 days": [
+        "30 วัน"
+      ],
+      "90 days": [
+        "90 วัน"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "ใช้งานอยู่"
+      ],
+      "Expired": [
+        "หมดอายุแล้ว"
+      ],
+      "Expiring soon": [
+        "จะหมดอายุในไม่ช้า"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "สร้างคีย์ API ใหม่"
+      ],
+      "No API keys yet": [
+        "ยังไม่มีคีย์ API"
+      ],
+      "Your new API key": [
+        "คีย์ API ใหม่"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "นี่เป็นครั้งเดียวที่จะได้เห็นคีย์นี้ คัดลอกไว้ตอนนี้เลย"
       ]
     }
   }

@@ -1927,6 +1927,15 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Create key": [
+        "Создать ключ"
+      ],
+      "Delete ${ token.Name }": [
+        "Удалить ${ token.Name }"
+      ],
+      "Delete key": [
+        "Удалить ключ"
       ]
     },
     "action": {
@@ -3381,6 +3390,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Конфиденциальные видеозвонки для важных цепочек писем."
+      ],
+      "Expires tomorrow": [
+        "Истекает завтра"
+      ],
+      "Loading usage…": [
+        "Загрузка данных об использовании…"
       ]
     },
     "collider_2025: Navigation": {
@@ -15089,6 +15104,18 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "Created": [
+        "Создано"
+      ],
+      "Expires in": [
+        "Истекает через"
+      ],
+      "Key name": [
+        "Название ключа"
+      ],
+      "Status": [
+        "Состояние"
       ]
     },
     "label": {
@@ -19399,6 +19426,9 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "e.g. My automation script": [
+        "например, Мой скрипт автоматизации"
       ]
     },
     "placeholder": {
@@ -25680,6 +25710,9 @@
       ],
       "Your subscriptions": [
         "Ваши подписки"
+      ],
+      "Members": [
+        "Участники"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27339,6 +27372,80 @@
     "collider_2025: Label": {
       "Output": [
         "Вывод"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Добавить пользователя"
+      ],
+      "Cancel": [
+        "Отмена"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Не удалось получить ваш ключ шифрования"
+      ],
+      "Failed to create API key": [
+        "Не удалось создать API-ключ"
+      ],
+      "Failed to delete API key": [
+        "Не удалось удалить API-ключ"
+      ],
+      "Failed to load API keys": [
+        "Не удалось загрузить API-ключи"
+      ],
+      "Name is required": [
+        "Имя обязательно"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Имя должно содержать не более 191 символа"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-ключ удален"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 год"
+      ],
+      "180 days": [
+        "180 дней"
+      ],
+      "30 days": [
+        "30 дней"
+      ],
+      "90 days": [
+        "90 дней"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Активен"
+      ],
+      "Expired": [
+        "Срок действия истек"
+      ],
+      "Expiring soon": [
+        "Скоро истекает"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Создать новый API-ключ"
+      ],
+      "No API keys yet": [
+        "Пока нет API-ключей"
+      ],
+      "Your new API key": [
+        "Ваш новый API-ключ"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Вы видите этот ключ в первый и последний раз. Скопируйте его сейчас."
       ]
     }
   }

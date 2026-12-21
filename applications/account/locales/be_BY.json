@@ -2560,6 +2560,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Выкарыстоўваць паддамены ${ BRAND_NAME }"
+      ],
+      "Create key": [
+        "Стварыць ключ"
+      ],
+      "Delete ${ token.Name }": [
+        "Выдаліць ${ token.Name }"
+      ],
+      "Delete key": [
+        "Выдаліць ключ"
       ]
     },
     "action": {
@@ -4183,6 +4192,48 @@
       ],
       "Not priced yet": [
         "Цана пакуль не вызначана"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Стварэнне ключоў API для вашай арганізацыі адключана."
+      ],
+      "Balance unavailable": [
+        "Баланс недаступны"
+      ],
+      "Expired ${ date }": [
+        "Пратэрмінавана ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Дзейнічае да ${ date }"
+      ],
+      "Expires today": [
+        "Міне сёння"
+      ],
+      "Expires tomorrow": [
+        "Міне заўтра"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Працягвайце выконваць запыты API пры нізкім балансе."
+      ],
+      "Less than one day left at current usage": [
+        "Пры бягучым выкарыстанні засталося менш за адзін дзень"
+      ],
+      "Loading balance…": [
+        "Загрузка балансу…"
+      ],
+      "Loading usage…": [
+        "Загрузка выкарыстання…"
+      ],
+      "More than a year left at current usage": [
+        "Пры бягучым выкарыстанні засталося больш за адзін год"
+      ],
+      "No members match your search.": [
+        "Няма ўдзельнікаў, якія адпавядаюць вашаму пошуку."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Абмежаванні на аўтаматычнае штомесячнае папаўненне адсутнічаюць"
+      ],
+      "Usage estimate unavailable": [
+        "Ацэнкі выкарыстання недаступны"
       ]
     },
     "collider_2025: Navigation": {
@@ -17603,6 +17654,18 @@
       ],
       "Managed service provider (MSP)": [
         "Пастаўшчык кіраваных паслуг (MSP)"
+      ],
+      "Created": [
+        "Створана"
+      ],
+      "Expires in": [
+        "Тэрмін дзеяння міне"
+      ],
+      "Key name": [
+        "Назва ключа"
+      ],
+      "Status": [
+        "Статус"
       ]
     },
     "label": {
@@ -22564,6 +22627,9 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "e.g. My automation script": [
+        "напрыклад, мой сцэнарый аўтаматызацыі"
       ]
     },
     "placeholder": {
@@ -27010,6 +27076,9 @@
       ],
       "Your address has been activated": [
         "Ваш адрас быў актываваны"
+      ],
+      "Funds added": [
+        "Грашовыя сродкі дададзены"
       ]
     },
     "Success message": {
@@ -29723,6 +29792,12 @@
       ],
       "Your mailbox may stop receiving email": [
         "Ваша паштовая скрыня можа перастаць атрымліваць лісты"
+      ],
+      "Add funds": [
+        "Дадаць грашовыя сродкі"
+      ],
+      "Members": [
+        "Удзельнікі"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31597,6 +31672,33 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Не ўдалося загрузіць доступ да API."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "Папаўненне ўжо адбываецца. Паўтарыце спробу праз хвіліну."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Не ўдалося захаваць аўтаматычнае папаўненне. Паўтарыце спробу."
+      ],
+      "Could not load usage.": [
+        "Немагчыма загрузіць звесткі аб выкарыстанні."
+      ],
+      "Could not retrieve your encryption key": [
+        "Немагчыма атрымаць ваш ключ шыфравання"
+      ],
+      "Failed to create API key": [
+        "Не ўдалося стварыць ключ API"
+      ],
+      "Failed to delete API key": [
+        "Не атрымалася выдаліць ключ API"
+      ],
+      "Failed to load API keys": [
+        "Не ўдалося загрузіць ключы API"
+      ],
+      "Name is required": [
+        "Патрабуецца назва"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Назва павінна быць не больш за 191 сімвал"
       ]
     },
     "collider_2025: Label": {
@@ -31632,6 +31734,148 @@
       ],
       "Unknown member": [
         "Невядомы ўдзельнік"
+      ],
+      "API access for everyone": [
+        "Доступ да API для ўсіх"
+      ],
+      "Automatic top-up": [
+        "Аўтаматычнае папаўненне"
+      ],
+      "Limit": [
+        "Абмежаванне"
+      ],
+      "Monthly spending limit": [
+        "Штомесячнае абмежаванне выдаткаў"
+      ],
+      "Remaining balance": [
+        "Астача балансу"
+      ],
+      "Search members": [
+        "Пошук удзельнікаў"
+      ],
+      "Top up by": [
+        "Папоўнена"
+      ],
+      "When balance reaches": [
+        "Калі баланс змяншаецца да"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Дадаць карыстальніка"
+      ],
+      "Cancel": [
+        "Скасаваць"
+      ],
+      "Manage": [
+        "Кіраванне"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Кіраванне аўтаматычным папаўненнем і гранічнай сумай выдаткаў"
+      ],
+      "Save settings": [
+        "Захаваць налады"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Пераключыць доступ API для ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Пераключыць доступ да API для ўсіх"
+      ],
+      "Top up balance": [
+        "Папоўніць баланс"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Ключ API выдалены"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 год"
+      ],
+      "180 days": [
+        "180 дзён"
+      ],
+      "30 days": [
+        "30 дзён"
+      ],
+      "90 days": [
+        "90 дзён"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Пошук удзельнікаў"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Актыўны"
+      ],
+      "API requests are paused.": [
+        "Запыты да API прыпынены."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Аўтаматычныя плацяжы выключаны для вашага спосабу аплаты."
+      ],
+      "Automatic top-up failed.": [
+        "Збой аўтаматычнага папаўнення."
+      ],
+      "Automatic top-up paused.": [
+        "Аўтаматычнае папаўненне прыпынена."
+      ],
+      "Expired": [
+        "Пратэрмінавана"
+      ],
+      "Expiring soon": [
+        "Неўзабаве міне"
+      ],
+      "The last payment did not go through.": [
+        "Апошні плацеж не прайшоў."
+      ],
+      "Your API balance is running low.": [
+        "Ваш баланс API заканчваецца."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Аўтаматычнае папаўненне ўключана"
+      ],
+      "Automatic top-up failed": [
+        "Збой аўтаматычнага папаўнення"
+      ],
+      "Automatic top-up off": [
+        "Аўтаматычнае папаўненне выключана"
+      ],
+      "Automatic top-up paused": [
+        "Аўтаматычнае папаўненне прыпынена"
+      ],
+      "Balance settings": [
+        "Налады балансу"
+      ],
+      "Create new API key": [
+        "Стварыць новы ключ API"
+      ],
+      "Delete API key?": [
+        "Выдаліць ключ API?"
+      ],
+      "No API keys yet": [
+        "Пакуль яшчэ няма ключоў API"
+      ],
+      "Your new API key": [
+        "Ваш новы ключ API"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "крэдыты"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Гэты ключ больш не будзе паказаны. Скапіруйце яго."
       ]
     }
   }

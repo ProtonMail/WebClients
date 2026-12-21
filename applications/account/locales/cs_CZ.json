@@ -1853,6 +1853,15 @@
       ],
       "Zoom out": [
         "Oddálit"
+      ],
+      "Create key": [
+        "Vytvořit klíč"
+      ],
+      "Delete ${ token.Name }": [
+        "Smazat ${ token.Name }"
+      ],
+      "Delete key": [
+        "Smazat klíč"
       ]
     },
     "action": {
@@ -3296,6 +3305,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Soukromé videohovory pro důležité konverzace."
+      ],
+      "Expires tomorrow": [
+        "Vyprší zítra"
+      ],
+      "Loading usage…": [
+        "Načítání údajů o využití…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14915,6 +14930,18 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "Created": [
+        "Vytvořeno"
+      ],
+      "Expires in": [
+        "Vyprší za"
+      ],
+      "Key name": [
+        "Název klíče"
+      ],
+      "Status": [
+        "Stav"
       ]
     },
     "label": {
@@ -19231,6 +19258,9 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "e.g. My automation script": [
+        "např. můj automatizační skript"
       ]
     },
     "placeholder": {
@@ -25458,6 +25488,9 @@
       ],
       "Your subscriptions": [
         "Vaše předplatné"
+      ],
+      "Members": [
+        "Členové"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27096,6 +27129,77 @@
     "collider_2025: Label": {
       "Output": [
         "Výstup"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Zrušit"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Nepodařilo se načíst váš šifrovací klíč"
+      ],
+      "Failed to create API key": [
+        "Nepodařilo se vytvořit klíč API"
+      ],
+      "Failed to delete API key": [
+        "Nepodařilo se smazat API klíč"
+      ],
+      "Failed to load API keys": [
+        "Nepodařilo se načíst klíče API"
+      ],
+      "Name is required": [
+        "Název je povinný"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Název nesmí být delší než 191 znaků"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Klíč API smazán"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 rok"
+      ],
+      "180 days": [
+        "180 dní"
+      ],
+      "30 days": [
+        "30 dní"
+      ],
+      "90 days": [
+        "90 dní"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktivní"
+      ],
+      "Expired": [
+        "Platnost vypršela"
+      ],
+      "Expiring soon": [
+        "Brzy vyprší"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Vytvořit nový API klíč"
+      ],
+      "No API keys yet": [
+        "Zatím žádné klíče API"
+      ],
+      "Your new API key": [
+        "Váš nový klíč API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Tento kód uvidíte jen jednou. Zkopírujte si ho."
       ]
     }
   }

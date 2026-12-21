@@ -1987,6 +1987,15 @@
       ],
       "Zoom out": [
         "Loitonna"
+      ],
+      "Create key": [
+        "Luo avain"
+      ],
+      "Delete ${ token.Name }": [
+        "Poista ${ token.Name }"
+      ],
+      "Delete key": [
+        "Poista avain"
       ]
     },
     "action": {
@@ -3395,6 +3404,21 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Yksityiset videopuhelut tärkeisiin keskusteluihin."
+      ],
+      "Expired ${ date }": [
+        "Vanhentunut ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Vanhenee ${ date }"
+      ],
+      "Expires today": [
+        "Vanhenee tänään"
+      ],
+      "Expires tomorrow": [
+        "Erääntyy huomenna"
+      ],
+      "Loading usage…": [
+        "Ladataan käyttöä…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14989,6 +15013,18 @@
       ],
       "ZIP code": [
         "Postinumero"
+      ],
+      "Created": [
+        "Luotu"
+      ],
+      "Expires in": [
+        "Erääntyy"
+      ],
+      "Key name": [
+        "Avaimen nimi"
+      ],
+      "Status": [
+        "Tila"
       ]
     },
     "label": {
@@ -19213,6 +19249,9 @@
       ],
       "ZIP code": [
         "Postinumero"
+      ],
+      "e.g. My automation script": [
+        "esim. Oma automaatioskriptini"
       ]
     },
     "placeholder": {
@@ -25372,6 +25411,9 @@
       ],
       "Your subscriptions": [
         "Tilauksesi"
+      ],
+      "Members": [
+        "Jäsenet"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26972,6 +27014,83 @@
       ],
       "Output": [
         "Tuloste"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Lisää käyttäjä"
+      ],
+      "Cancel": [
+        "Peruuta"
+      ],
+      "Manage": [
+        "Hallinnoi"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Salausavaintanne ei voitu noutaa"
+      ],
+      "Failed to create API key": [
+        "API-avaimen luominen epäonnistui"
+      ],
+      "Failed to delete API key": [
+        "API-avaimen poistaminen epäonnistui"
+      ],
+      "Failed to load API keys": [
+        "API-avainten lataaminen epäonnistui"
+      ],
+      "Name is required": [
+        "Nimi vaaditaan"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Nimen on oltava enintään 191 merkkiä pitkä"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-avain poistettu"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 vuosi"
+      ],
+      "180 days": [
+        "180 päivää"
+      ],
+      "30 days": [
+        "30 päivää"
+      ],
+      "90 days": [
+        "90 päivää"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiivinen"
+      ],
+      "Expired": [
+        "Erääntynyt"
+      ],
+      "Expiring soon": [
+        "Erääntyy pian"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Luo uusi API-avain"
+      ],
+      "No API keys yet": [
+        "Ei vielä API-avaimia"
+      ],
+      "Your new API key": [
+        "Uusi API-avaimesi"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Tämä on ainoa kerta, kun näette tämän avaimen. Kopioikaa se nyt."
       ]
     }
   }

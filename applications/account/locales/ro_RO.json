@@ -384,6 +384,15 @@
       ],
       "Zoom meeting links": [
         "Legături web conferințe Zoom"
+      ],
+      "API credits": [
+        "Credite API"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
+      "Tokens": [
+        "Tokenuri"
       ]
     },
     "Accounts": {
@@ -2566,6 +2575,15 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Create key": [
+        "Creare cheie"
+      ],
+      "Delete ${ token.Name }": [
+        "Ștergere ${ token.Name }"
+      ],
+      "Delete key": [
+        "Ștergere cheie"
       ]
     },
     "action": {
@@ -4221,6 +4239,83 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "API-ul ${ LUMO_APP_NAME } este dezactivat pentru organizație."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "„${ tokenToDelete.Name }” va înceta să funcționeze imediat. Această acțiune nu poate fi anulată."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } din ${ formattedLimit } cumpărat automat luna aceasta"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }",
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }",
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Se adaugă ${ formattedAmount } atunci când soldul atinge ${ formattedThreshold }."
+      ],
+      "API key creation is turned off for your organization.": [
+        "Crearea cheilor API este dezactivată pentru organizație."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Solicitați administratorului organizației să vă aloce o licență ${ LUMO_SHORT_APP_NAME } pentru a crea chei API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Alocați o licență ${ LUMO_SHORT_APP_NAME } pentru a crea o cheie API personală."
+      ],
+      "Balance unavailable": [
+        "Sold indisponibil"
+      ],
+      "Expired ${ date }": [
+        "Expirat ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Expiră ${ date }"
+      ],
+      "Expires today": [
+        "Expiră astăzi"
+      ],
+      "Expires tomorrow": [
+        "Expiră mâine"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Menține solicitările API active atunci când soldul devine scăzut."
+      ],
+      "Less than one day left at current usage": [
+        "Mai puțin de o zi rămasă la nivelul actual de utilizare."
+      ],
+      "Loading balance…": [
+        "Se încarcă soldul…"
+      ],
+      "Loading usage…": [
+        "Se încarcă utilizarea…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Limita lunară de cheltuieli a fost atinsă. Alimentarea automată este suspendată până luna viitoare."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Limită lunară de cheltuieli: ${ formattedSpent } din ${ formattedLimit } cumpărat automat (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Mai mult de un an rămas la nivelul actual de utilizare."
+      ],
+      "No members match your search.": [
+        "Niciun membru nu corespunde căutării."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Fără limită lunară pentru alimentările automate"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Suspendare alimentări automate până luna viitoare după ce se atinge această sumă."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Alimentare cont folosind metoda de plată implicită atunci când soldul devine scăzut."
+      ],
+      "Usage estimate unavailable": [
+        "Estimare utilizare nedisponibilă"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Organizația a dezactivat crearea cheilor API. Contactați administratorul."
       ]
     },
     "collider_2025: Navigation": {
@@ -8765,6 +8860,9 @@
       ],
       "Zero keys reactivated": [
         "Zero taste reactivate."
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Nu s-a putut încărca utilizarea. Reîncercați."
       ]
     },
     "error": {
@@ -15589,6 +15687,27 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Apelurile către ${ LUMO_APP_NAME } API de către organizație."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Apelurile către ${ TRANSLATE_APP_NAME } API de către organizație. Sunt plătite din aceleași credite ca și ${ LUMO_SHORT_APP_NAME } API."
+      ],
+      "Loading usage…": [
+        "Se încarcă utilizarea…"
+      ],
+      "No API calls in this period.": [
+        "Nici o apelare API în această perioadă."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Alimentați-vă soldul API pentru ${ LUMO_SHORT_APP_NAME }. Utilizarea API-ului se deduce din acest sold."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Apelurile către ${ LUMO_APP_NAME } API."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Apelurile către ${ TRANSLATE_APP_NAME } API. Sunt plătite din aceleași credite ca și ${ LUMO_SHORT_APP_NAME } API."
       ]
     },
     "info": {
@@ -18093,6 +18212,27 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Created": [
+        "Creat la"
+      ],
+      "Expires in": [
+        "Expiră în"
+      ],
+      "Input tokens": [
+        "Tokenuri intrare"
+      ],
+      "Key name": [
+        "Nume cheie"
+      ],
+      "Output tokens": [
+        "Tokenuri ieșire"
+      ],
+      "Period": [
+        "Perioada"
+      ],
+      "Status": [
+        "Stare"
       ]
     },
     "label": {
@@ -19598,6 +19738,9 @@
       ],
       "Spam": [
         "Nedorite"
+      ],
+      "Back to ${ appName }": [
+        "Înapoi la ${ appName }"
       ]
     },
     "New Label form": {
@@ -21455,6 +21598,18 @@
       ],
       "Windows": [
         "Windows"
+      ],
+      "Last 30 days": [
+        "Ultimele 30 de zile"
+      ],
+      "Last 7 days": [
+        "Ultimele 7 zile"
+      ],
+      "Last 90 days": [
+        "Ultimele 90 de zile"
+      ],
+      "Previous 30 days": [
+        "Ultimele 30 de zile"
       ]
     },
     "option": {
@@ -23048,6 +23203,9 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "e.g. My automation script": [
+        "de ex. Scriptul meu de automatizare"
       ]
     },
     "placeholder": {
@@ -27489,6 +27647,9 @@
       ],
       "Your address has been activated": [
         "Adresa v-a fost activată."
+      ],
+      "Funds added": [
+        "Fonduri adăugate"
       ]
     },
     "Success message": {
@@ -30194,6 +30355,15 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Add funds": [
+        "Adăugare fonduri"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
+      "Members": [
+        "Membri"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -32082,6 +32252,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "Accesul la API nu a putut fi încărcat."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "O reîncărcare este deja în derulare. Reîncercați într-un minut."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Alimentarea automată nu a putut fi salvată. Reîncercați."
+      ],
+      "Could not load usage.": [
+        "Nu s-a putut încărca utilizarea."
+      ],
+      "Could not retrieve your encryption key": [
+        "Nu s-a putut prelua cheia de criptare"
+      ],
+      "Failed to create API key": [
+        "Nu s-a putut șterge cheia API."
+      ],
+      "Failed to delete API key": [
+        "Nu s-a putut șterge cheia API"
+      ],
+      "Failed to load API keys": [
+        "Eroare la încărcarea cheilor API."
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Limita trebuie să fie o sumă întreagă de cel puțin ${ formattedSavedAmount }."
+      ],
+      "Name is required": [
+        "Numele este obligatoriu"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Numele trebuie să aibă maxim 191 de caractere."
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Doar administratorul principal al organizației poate modifica aceste setări."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Pragul trebuie să fie o valoare întreagă cuprinsă între ${ formattedMinThreshold } și ${ formattedMaxThreshold }."
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Suma de alimentare trebuie să fie între ${ formattedMinAmount } și ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -32117,6 +32326,166 @@
       ],
       "Unknown member": [
         "Membru necunoscut"
+      ],
+      "API access for everyone": [
+        "Acces API pentru toată lumea"
+      ],
+      "Automatic top-up": [
+        "Alimentare automată"
+      ],
+      "Limit": [
+        "Limită"
+      ],
+      "Monthly spending limit": [
+        "Limită lunară de cheltuieli"
+      ],
+      "Remaining balance": [
+        "Sold rămas"
+      ],
+      "Search members": [
+        "Căutare membri"
+      ],
+      "Top up by": [
+        "Alimentare prin"
+      ],
+      "When balance reaches": [
+        "Când soldul ajunge la"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Adăugare utilizator"
+      ],
+      "Cancel": [
+        "Anulare"
+      ],
+      "Manage": [
+        "Gestionare"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gestionați alimentarea automată și limita de cheltuieli"
+      ],
+      "Save settings": [
+        "Salvare setări"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Comutare acces la API pentru ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Comutare acces la API pentru toată lumea"
+      ],
+      "Top up balance": [
+        "Alimentare sold"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Cheie API ștearsă"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 an"
+      ],
+      "180 days": [
+        "180 de zile"
+      ],
+      "30 days": [
+        "30 de zile"
+      ],
+      "90 days": [
+        "90 de zile"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Căutare membri"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Activa"
+      ],
+      "API requests are paused.": [
+        "Solicitările pentru API sunt suspendate."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Solicitările API sunt suspendate. Alimentați-vă soldul pentru a relua solicitările."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Plățile automate sunt dezactivate pentru metoda de plată."
+      ],
+      "Automatic top-up failed.": [
+        "Alimentare automată eșuată."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Alimentarea automată a eșuat. Actualizați metoda de plată pentru a relua reîncărcările automate."
+      ],
+      "Automatic top-up paused.": [
+        "Alimentare automată suspendată."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Alimentarea automată este suspendată. Actualizați metoda de plată pentru a relua reîncărcările automate."
+      ],
+      "Expired": [
+        "Expirată"
+      ],
+      "Expiring soon": [
+        "Expiră în curând"
+      ],
+      "The last payment did not go through.": [
+        "Ultima plată nu a fost efectuată."
+      ],
+      "Your API balance is running low.": [
+        "Soldul pentru API este pe sfârșite."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Soldul API-ului este scăzut. Alimentați-vă soldul pentru a evita întreruperile."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Alimentare automată activată"
+      ],
+      "Automatic top-up failed": [
+        "Alimentare automată eșuată"
+      ],
+      "Automatic top-up off": [
+        "Alimentare automată dezactivată"
+      ],
+      "Automatic top-up paused": [
+        "Alimentare automată suspendată"
+      ],
+      "Balance settings": [
+        "Setări sold"
+      ],
+      "Create new API key": [
+        "Creare cheie API nouă"
+      ],
+      "Delete API key?": [
+        "Ștergeți cheia API?"
+      ],
+      "No API keys yet": [
+        "Încă nu există chei API"
+      ],
+      "Your new API key": [
+        "Cheie API nouă"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "credite"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Alimentarea automată necesită un card sau PayPal setat ca metodă de plată implicită cu plățile automate activate."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Aceasta este singura dată când veți vedea această cheie. Copiați-o acum."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Soldul de ${ formattedBalance } a atins pragul, așa că funcția de economisire va adăuga imediat ${ formattedAmount }."
       ]
     }
   }

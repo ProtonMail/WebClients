@@ -1877,6 +1877,15 @@
       ],
       "Zoom out": [
         "Pomniejsz"
+      ],
+      "Create key": [
+        "Utwórz klucz"
+      ],
+      "Delete ${ token.Name }": [
+        "Usuń token ${ token.Name }"
+      ],
+      "Delete key": [
+        "Usuń klucz"
       ]
     },
     "action": {
@@ -3335,6 +3344,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Prywatne rozmowy wideo dla ważnych dla Ciebie wątków."
+      ],
+      "Expires tomorrow": [
+        "Wygasa jutro"
+      ],
+      "Loading usage…": [
+        "Ładowanie użycia…"
       ]
     },
     "collider_2025: Navigation": {
@@ -15074,6 +15089,18 @@
       ],
       "ZIP code": [
         "Kod pocztowy"
+      ],
+      "Created": [
+        "Utworzono"
+      ],
+      "Expires in": [
+        "Wygasa za"
+      ],
+      "Key name": [
+        "Nazwa klucza"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -19429,6 +19456,9 @@
       ],
       "ZIP code": [
         "Kod pocztowy"
+      ],
+      "e.g. My automation script": [
+        "np. Mój skrypt automatyzacji"
       ]
     },
     "placeholder": {
@@ -25669,6 +25699,9 @@
       ],
       "Your subscriptions": [
         "Twoja subskrypcja"
+      ],
+      "Members": [
+        "Użytkownicy"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27328,6 +27361,77 @@
     "collider_2025: Label": {
       "Output": [
         "Wyjście"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Anuluj"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Nie udało się pobrać Twojego klucza szyfrowania"
+      ],
+      "Failed to create API key": [
+        "Nie udało się utworzyć klucza interfejsu API"
+      ],
+      "Failed to delete API key": [
+        "Nie udało się usunąć klucza interfejsu API"
+      ],
+      "Failed to load API keys": [
+        "Nie udało się załadować kluczy interfejsu API"
+      ],
+      "Name is required": [
+        "Nazwa jest wymagana"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Nazwa musi mieć maksymalnie 191 znaków"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Usunięto klucz interfejsu API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 rok"
+      ],
+      "180 days": [
+        "180 dni"
+      ],
+      "30 days": [
+        "30 dni"
+      ],
+      "90 days": [
+        "90 dni"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktywny"
+      ],
+      "Expired": [
+        "Wygasł"
+      ],
+      "Expiring soon": [
+        "Wkrótce wygasa"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Utwórz nowy klucz interfejsu API"
+      ],
+      "No API keys yet": [
+        "Brak kluczy interfejsu API"
+      ],
+      "Your new API key": [
+        "Twój nowy klucz interfejsu API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "To jedyny moment, kiedy zobaczysz ten klucz. Skopiuj go teraz."
       ]
     }
   }

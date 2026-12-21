@@ -2275,6 +2275,15 @@
       ],
       "Zoom out": [
         "Punguza ukubwa"
+      ],
+      "Create key": [
+        "Tengeneza ufunguo"
+      ],
+      "Delete ${ token.Name }": [
+        "Futa ${ token.Name }"
+      ],
+      "Delete key": [
+        "Futa ufunguo"
       ]
     },
     "action": {
@@ -3781,6 +3790,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Simu za video za faragha kwa mazungumzo yenye umuhimu."
+      ],
+      "Expires tomorrow": [
+        "Inaisha kesho"
+      ],
+      "Loading usage…": [
+        "Inapakia matumizi…"
       ]
     },
     "collider_2025: Navigation": {
@@ -16133,6 +16148,18 @@
       ],
       "ZIP code": [
         "Msimbo wa ZIP"
+      ],
+      "Created": [
+        "Imeundwa"
+      ],
+      "Expires in": [
+        "Inaisha baada ya"
+      ],
+      "Key name": [
+        "Jina la ufunguo"
+      ],
+      "Status": [
+        "Hali"
       ]
     },
     "label": {
@@ -20526,6 +20553,9 @@
       ],
       "ZIP code": [
         "Msimbo wa ZIP"
+      ],
+      "e.g. My automation script": [
+        "mf. Hati yangu ya uendeshaji kiotomatiki"
       ]
     },
     "placeholder": {
@@ -26913,6 +26943,9 @@
       ],
       "Your subscriptions": [
         "Usajili wako"
+      ],
+      "Members": [
+        "Wanachama"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28561,6 +28594,77 @@
     "collider_2025: Label": {
       "Output": [
         "Matokeo"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Ghairi"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Ufunguo wako wa usimbaji fiche haukuweza kupatikana"
+      ],
+      "Failed to create API key": [
+        "Ufunguo wa API haukuweza kutengenezwa."
+      ],
+      "Failed to delete API key": [
+        "Ufunguo wa API haukuweza kufutwa."
+      ],
+      "Failed to load API keys": [
+        "Funguo za API hazikuweza kupakiwa."
+      ],
+      "Name is required": [
+        "Jina linahitajika."
+      ],
+      "Name must be 191 characters or fewer": [
+        "Jina lazima lisizidi herufi 191."
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Ufunguo wa API umefutwa."
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "Mwaka 1"
+      ],
+      "180 days": [
+        "Siku 180"
+      ],
+      "30 days": [
+        "Siku 30"
+      ],
+      "90 days": [
+        "Siku 90"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Hai"
+      ],
+      "Expired": [
+        "Iliyoisha muda"
+      ],
+      "Expiring soon": [
+        "Inaisha hivi karibuni"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Tengeneza ufunguo mpya wa API"
+      ],
+      "No API keys yet": [
+        "Bado hakuna funguo za API"
+      ],
+      "Your new API key": [
+        "Ufunguo wako mpya wa API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Hii ndiyo mara pekee ya kuona ufunguo huu. Nakili sasa."
       ]
     }
   }

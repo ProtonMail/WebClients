@@ -2524,6 +2524,15 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Bruk et ${ BRAND_NAME }-underdomene"
+      ],
+      "Create key": [
+        "Opprett nøkkel"
+      ],
+      "Delete ${ token.Name }": [
+        "Slett ${ token.Name }"
+      ],
+      "Delete key": [
+        "Slett nøkkel"
       ]
     },
     "action": {
@@ -4142,6 +4151,82 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "${ LUMO_APP_NAME }-API er slått av for organisasjonen din."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" vil slutte å virke umiddelbart. Denne handlingen kan ikke angres."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } av ${ formattedLimit } kjøpt automatisk denne måneden"
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Omtrent ${ estimatedDays } dag igjen ved nåværende forbruk",
+        "Omtrent ${ estimatedDays } dager igjen ved nåværende forbruk"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Legger til ${ formattedAmount } når saldoen din blir lavere enn ${ formattedThreshold }"
+      ],
+      "API key creation is turned off for your organization.": [
+        "Oppretting av API-nøkler er slått av for organisasjonen din."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Be organisasjonsadministratoren din om å tildele deg et ${ LUMO_SHORT_APP_NAME }-sete for å lage API-nøkler."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Tildel et ${ LUMO_SHORT_APP_NAME }-sete for å lage en personlig API-nøkkel."
+      ],
+      "Balance unavailable": [
+        "Saldo utilgjengelig"
+      ],
+      "Expired ${ date }": [
+        "Utløpte ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Utløper ${ date }"
+      ],
+      "Expires today": [
+        "Utløper i dag"
+      ],
+      "Expires tomorrow": [
+        "Utløper i morgen"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Hold API-forespørslene i gang når saldoen blir lav."
+      ],
+      "Less than one day left at current usage": [
+        "Mindre enn én dag igjen ved nåværende bruk"
+      ],
+      "Loading balance…": [
+        "Laster saldo…"
+      ],
+      "Loading usage…": [
+        "Laster inn forbruk…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Månedlig kostnadsgrense nådd. Automatiske påfyllinger settes på vent til neste måned."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Månedlig forbruksgrense: ${ formattedSpent } av ${ formattedLimit } kjøpt automatisk (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Mer enn ét år igjen ved nåværende bruk"
+      ],
+      "No members match your search.": [
+        "Ingen medlemmer samsvarer med søket ditt."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Ingen månedlig grense for automatisk påfylling"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Stans automatiske påfyll frem til neste måned når de har nådd dette beløpet."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Fyll på fra standard betalingsmåte når saldoen din er lav."
+      ],
+      "Usage estimate unavailable": [
+        "Bruksestimat utilgjengelig"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Organisasjonen din har slått av oppretting av API-nøkler. Kontakt administratoren din."
       ]
     },
     "collider_2025: Navigation": {
@@ -15097,6 +15182,9 @@
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
         "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Fyll på ${ LUMO_SHORT_APP_NAME }-API saldoen. API-bruk trekkes fra denne saldoen."
       ]
     },
     "info": {
@@ -17570,6 +17658,18 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Created": [
+        "Opprettet"
+      ],
+      "Expires in": [
+        "Utløper om"
+      ],
+      "Key name": [
+        "Nøkkelnavn"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -22299,6 +22399,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "e.g. My automation script": [
+        "f.eks. Mitt automatiseringsskript"
       ]
     },
     "placeholder": {
@@ -26625,6 +26728,9 @@
       ],
       "Your address has been activated": [
         "Adressen din har blitt aktivert"
+      ],
+      "Funds added": [
+        "Saldoen er fylt på"
       ]
     },
     "Success message": {
@@ -29247,6 +29353,12 @@
       ],
       "Set up your email domain": [
         "Konfigurer e-postdomenet ditt"
+      ],
+      "Add funds": [
+        "Legg til penger"
+      ],
+      "Members": [
+        "Medlemmer"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31078,6 +31190,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "API-tilgang kunne ikke lastes."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "En påfylling er allerede i gang. Prøv igjen om et minutt."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatisk påfylling kunne ikke lagres. Forsøk igjen."
+      ],
+      "Could not load usage.": [
+        "Kunne ikke laste inn bruk."
+      ],
+      "Could not retrieve your encryption key": [
+        "Kunne ikke hente krypteringsnøkkelen din"
+      ],
+      "Failed to create API key": [
+        "Kunne ikke opprette API-nøkkel"
+      ],
+      "Failed to delete API key": [
+        "Kunne ikke slette API-nøkkel"
+      ],
+      "Failed to load API keys": [
+        "Kunne ikke laste API-nøkler"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Grensen må være et helt beløp på minst ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Navn er obligatorisk"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Navnet må være 191 tegn eller færre"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Bare organisasjonens primære administrator kan endre disse innstillingene."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Terskelen må være et helt beløp mellom ${ formattedMinThreshold } og ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Påfyllingsbeløpet må være et helt beløp mellom ${ formattedMinAmount } og ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -31113,6 +31264,154 @@
       ],
       "Unknown member": [
         "Ukjent medlem"
+      ],
+      "API access for everyone": [
+        "API-tilgang for alle"
+      ],
+      "Automatic top-up": [
+        "Automatisk påfylling"
+      ],
+      "Limit": [
+        "Grense"
+      ],
+      "Monthly spending limit": [
+        "Månedlig utgiftsgrense"
+      ],
+      "Remaining balance": [
+        "Gjenstående saldo"
+      ],
+      "Search members": [
+        "Søk medlemmer"
+      ],
+      "Top up by": [
+        "Fyll opp med"
+      ],
+      "When balance reaches": [
+        "Når saldoen når"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Legg til bruker"
+      ],
+      "Cancel": [
+        "Avbryt"
+      ],
+      "Manage": [
+        "Administrer"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Administrer automatisk påfylling og kostnadsgrense"
+      ],
+      "Save settings": [
+        "Lagre innstillinger"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Slå API-tilgang av/på for ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Slå API-tilgang på/av for alle"
+      ],
+      "Top up balance": [
+        "Fyll på saldo"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-nøkkel slettet"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 år"
+      ],
+      "180 days": [
+        "180 dager"
+      ],
+      "30 days": [
+        "30 dager"
+      ],
+      "90 days": [
+        "90 dager"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Søk medlemmer"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-forespørsler er satt på vent. Fyll på saldoen for å gjenoppta forespørsler."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatiske betalinger er slått av for betalingsmåten din."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatisk påfylling mislyktes. Oppdater betalingsmåten din for å gjenoppta automatiske påfyllinger."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatisk påfylling satt på vent. Oppdater betalingsmåten for å gjenoppta automatiske påfyllinger."
+      ],
+      "Expired": [
+        "Utløpt"
+      ],
+      "Expiring soon": [
+        "Utløper snart"
+      ],
+      "The last payment did not go through.": [
+        "Den siste betalingen gikk ikke gjennom."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "API-saldoen din begynner å bli lav. Fyll på saldoen for å unngå avbrudd."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisk påfylling aktivert"
+      ],
+      "Automatic top-up failed": [
+        "Automatisk påfylling mislyktes"
+      ],
+      "Automatic top-up off": [
+        "Automatisk påfylling av"
+      ],
+      "Automatic top-up paused": [
+        "Automatisk påfylling satt på pause"
+      ],
+      "Balance settings": [
+        "Saldoinnstillinger"
+      ],
+      "Create new API key": [
+        "Opprett ny API-nøkkel"
+      ],
+      "Delete API key?": [
+        "Slette API-nøkkel?"
+      ],
+      "No API keys yet": [
+        "Ingen API-nøkler ennå"
+      ],
+      "Your new API key": [
+        "Din nye API-nøkkel"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kreditter"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Automatisk påfylling trenger et kort eller PayPal satt som standard betalingsmåte med automatiske betalinger på."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dette er den eneste gangen du vil se denne nøkkelen. Kopier den nå."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Saldoen din på ${ formattedBalance } har nådd terskelen, så lagring vil fylle opp ${ formattedAmount } med en gang."
       ]
     }
   }

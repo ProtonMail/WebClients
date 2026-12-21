@@ -2365,6 +2365,15 @@
       ],
       "Set up a domain": [
         "Configurar um subdomínio"
+      ],
+      "Create key": [
+        "Criar chave"
+      ],
+      "Delete ${ token.Name }": [
+        "Eliminar ${ token.Name }"
+      ],
+      "Delete key": [
+        "Eliminar chave"
       ]
     },
     "action": {
@@ -3911,6 +3920,37 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "A API de ${ LUMO_APP_NAME } está desativada para a sua organização."
+      ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" deixará de funcionar imediatamente. Esta ação não pode ser anulada."
+      ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Cerca de ${ estimatedDays } dia restante ao ritmo de utilização atual",
+        "Cerca de ${ estimatedDays } dias restantes ao ritmo de utilização atual"
+      ],
+      "API key creation is turned off for your organization.": [
+        "A criação da chave de API está desativada para a sua organização."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Peça ao administrador da sua organização para atribuir-lhe uma licença do ${ LUMO_SHORT_APP_NAME } para criar mais chaves de API."
+      ],
+      "Expired ${ date }": [
+        "Expirou em ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Expira em ${ date }"
+      ],
+      "Expires today": [
+        "Expira hoje"
+      ],
+      "Expires tomorrow": [
+        "Expira amanhã"
+      ],
+      "Loading usage…": [
+        "A carregar utilização…"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "A sua organização desativou a criação de chave de API. Contacte o seu administrador."
       ]
     },
     "collider_2025: Navigation": {
@@ -16575,6 +16615,18 @@
       ],
       "Dedicated servers (${ serverCount })": [
         "Servidores dedicados: (${ serverCount })"
+      ],
+      "Created": [
+        "Criada"
+      ],
+      "Expires in": [
+        "Expira em"
+      ],
+      "Key name": [
+        "Nome da chave"
+      ],
+      "Status": [
+        "Estado"
       ]
     },
     "label": {
@@ -21175,6 +21227,9 @@
       ],
       "your-organization": [
         "a-sua-organização"
+      ],
+      "e.g. My automation script": [
+        "p. ex., O meu script de automatização"
       ]
     },
     "placeholder": {
@@ -27895,6 +27950,9 @@
       ],
       "Review new gateway": [
         "Rever nova porta de entrada"
+      ],
+      "Members": [
+        "Membros"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29613,11 +29671,106 @@
       ],
       "Uncached input": [
         "Entrada não colocada em ''cache''"
+      ],
+      "API access for everyone": [
+        "Acesso API para todos"
       ]
     },
     "Label for a Proton subdomain": {
       "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
         "Este subdomínio é fornecido por ${ BRAND_NAME }, e os registos de DNS são geridos por si."
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Cancelar"
+      ],
+      "Manage": [
+        "Gerir"
+      ],
+      "Toggle API access for everyone": [
+        "Alternar acesso API para todos"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Não foi possível obter a sua chave de encriptação"
+      ],
+      "Failed to create API key": [
+        "Falha ao criar a chave de API"
+      ],
+      "Failed to delete API key": [
+        "Falha ao eliminar a chave de API"
+      ],
+      "Failed to load API keys": [
+        "Falha ao carregar as chaves de API"
+      ],
+      "Name is required": [
+        "O nome é obrigatório"
+      ],
+      "Name must be 191 characters or fewer": [
+        "O nome deve ter 191 caracteres ou menos"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Chave de API eliminada"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ano"
+      ],
+      "180 days": [
+        "180 dias"
+      ],
+      "30 days": [
+        "30 dias"
+      ],
+      "90 days": [
+        "90 dias"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Ativa"
+      ],
+      "API requests are paused.": [
+        "Os pedidos de API estão em pausa."
+      ],
+      "Automatic top-up failed.": [
+        "O carregamento automático falhou."
+      ],
+      "Automatic top-up paused.": [
+        "Carregamento automático em pausa."
+      ],
+      "Expired": [
+        "Expirado"
+      ],
+      "Expiring soon": [
+        "A expirar brevemente"
+      ],
+      "Your API balance is running low.": [
+        "O saldo da sua API está a ficar baixo."
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Criar nova chave de API"
+      ],
+      "Delete API key?": [
+        "Eliminar chave de API?"
+      ],
+      "No API keys yet": [
+        "Ainda sem chaves de API"
+      ],
+      "Your new API key": [
+        "A sua nova chave de API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Esta é la única vez que verá esta chave. Copie-a agora."
       ]
     }
   }

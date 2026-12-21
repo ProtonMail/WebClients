@@ -2404,6 +2404,18 @@
       ],
       "View keyboard shortcuts": [
         "키보드 단축키 보기"
+      ],
+      "Connect your domain": [
+        "나의 도메인 연결"
+      ],
+      "Create key": [
+        "키 생성"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } 삭제"
+      ],
+      "Delete key": [
+        "키 삭제"
       ]
     },
     "action": {
@@ -3932,6 +3944,27 @@
       ],
       "Private video calls for the conversations that matter.": [
         "중요한 대화를 위한 개인 영상 통화."
+      ],
+      "API key creation is turned off for your organization.": [
+        "이 조직은 API 키 생성이 꺼져 있습니다"
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "API 키를 만들려면 조직 관리자에게 ${ LUMO_SHORT_APP_NAME } 이용 권한을 할당해 달라고 요청하세요"
+      ],
+      "Expired ${ date }": [
+        "${ date }에 만료됨"
+      ],
+      "Expires ${ date }": [
+        "${ date }에 만료"
+      ],
+      "Expires today": [
+        "오늘 만료"
+      ],
+      "Expires tomorrow": [
+        "내일 만료됨"
+      ],
+      "Loading usage…": [
+        "사용량을 불러오는 중..."
       ]
     },
     "collider_2025: Navigation": {
@@ -5711,6 +5744,12 @@
       ],
       "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
         "비상 접근 기능을 설정하면 예기치 못한 상황에 대비해 내 데이터를 어떻게 처리할지 미리 정할 수 있습니다. 내가 직접 로그인할 수 없을 때 ${ BRAND_NAME } 계정에 안전하게 접근할 수 있는 신뢰할 수 있는 연락처를 지정해 보세요."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "회원님의 ${ BRAND_NAME } 계정을 다른 서비스와 연결해 보세요."
       ]
     },
     "description": {
@@ -14419,6 +14458,12 @@
       ],
       "Your team's email addresses will end in:": [
         "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
+      ],
+      "We couldn't connect your Gmail right now. Please try again in a few minutes.": [
+        "지금 Gmail과 연결할 수 없습니다. 몇 분 뒤 다시 시도해주세요."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "현재 나의 Gmail 메일함: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -16813,6 +16858,18 @@
       ],
       "Subdomain name": [
         "서브도메인 이름"
+      ],
+      "Created": [
+        "생성됨"
+      ],
+      "Expires in": [
+        "만료 시까지:"
+      ],
+      "Key name": [
+        "키 이름"
+      ],
+      "Status": [
+        "상태"
       ]
     },
     "label": {
@@ -21319,6 +21376,9 @@
       ],
       "ZIP code": [
         "우편 번호"
+      ],
+      "e.g. My automation script": [
+        "예: 나의 자동화된 스크립트"
       ]
     },
     "placeholder": {
@@ -27955,6 +28015,12 @@
       ],
       "Your subdomain is ready": [
         "서브도메인이 준비되었습니다"
+      ],
+      "Allow access to connect your Gmail": [
+        "Gmail에 연결하려면 접근을 허용하세요"
+      ],
+      "Members": [
+        "구성원"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29645,6 +29711,77 @@
     "dark_web_monitoring: Action": {
       "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME }을 활성화하려면 업그레이드"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "취소"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "암호화 키를 검색할 수 없습니다"
+      ],
+      "Failed to create API key": [
+        "API 키 생성 실패"
+      ],
+      "Failed to delete API key": [
+        "API 키 삭제 실패"
+      ],
+      "Failed to load API keys": [
+        "API 키 로드 실패"
+      ],
+      "Name is required": [
+        "이름은 필수입니다."
+      ],
+      "Name must be 191 characters or fewer": [
+        "이름은 191자 이하여야 합니다."
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API 키 삭제됨"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1년"
+      ],
+      "180 days": [
+        "180일"
+      ],
+      "30 days": [
+        "30일"
+      ],
+      "90 days": [
+        "90일"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "활성"
+      ],
+      "Expired": [
+        "만료일:"
+      ],
+      "Expiring soon": [
+        "곧 만료됨"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "새로운 API 키 생성"
+      ],
+      "No API keys yet": [
+        "API 키가 존재하지 않음"
+      ],
+      "Your new API key": [
+        "새로운 API 키"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "이 키는 이번만 유일하게 볼 수 있습니다. 지금 즉시 복사하세요."
       ]
     }
   }

@@ -2296,6 +2296,15 @@
       ],
       "Zoom out": [
         "ज़ूम कम करें"
+      ],
+      "Create key": [
+        "कुंजी बनाएं"
+      ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } मिटा दें"
+      ],
+      "Delete key": [
+        "की मिटा दें"
       ]
     },
     "action": {
@@ -3815,6 +3824,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "महत्वपूर्ण बातचीत के लिए प्राइवेट वीडियो कॉल।"
+      ],
+      "Expires tomorrow": [
+        "कल समाप्त होगा"
+      ],
+      "Loading usage…": [
+        "उपयोग लोड हो रहा है…"
       ]
     },
     "collider_2025: Navigation": {
@@ -16254,6 +16269,18 @@
       ],
       "ZIP code": [
         "ZIP कोड"
+      ],
+      "Created": [
+        "बनाएं गए"
+      ],
+      "Expires in": [
+        "समाप्त होने में"
+      ],
+      "Key name": [
+        "कुंजी का नाम"
+      ],
+      "Status": [
+        "स्थिति"
       ]
     },
     "label": {
@@ -20668,6 +20695,9 @@
       ],
       "ZIP code": [
         "ZIP कोड"
+      ],
+      "e.g. My automation script": [
+        "जैसे: मेरी ऑटोमेशन स्क्रिप्ट"
       ]
     },
     "placeholder": {
@@ -27083,6 +27113,9 @@
       ],
       "Your subscriptions": [
         "आपकी सदस्यता"
+      ],
+      "Members": [
+        "सदस्य"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28741,6 +28774,77 @@
     "collider_2025: Label": {
       "Output": [
         "आउटपुट"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "रद्द करें"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "आपकी एन्क्रिप्शन की प्राप्त नहीं की जा सकी"
+      ],
+      "Failed to create API key": [
+        "API कुंजी बनाने में विफल"
+      ],
+      "Failed to delete API key": [
+        "API की को मिटाने में विफल"
+      ],
+      "Failed to load API keys": [
+        "API कुंजियाँ लोड करने में विफल"
+      ],
+      "Name is required": [
+        "नाम आवश्यक है"
+      ],
+      "Name must be 191 characters or fewer": [
+        "नाम 191 वर्ण या उससे कम होना चाहिए"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API कुंजी मिटा दी गई"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 वर्ष"
+      ],
+      "180 days": [
+        "180 दिन"
+      ],
+      "30 days": [
+        "30 दिन"
+      ],
+      "90 days": [
+        "90 दिन"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "सक्रिय"
+      ],
+      "Expired": [
+        "एक्सपायर हो गया"
+      ],
+      "Expiring soon": [
+        "जल्द ही समाप्त होने वाला है"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "नई API की बनाएँ"
+      ],
+      "No API keys yet": [
+        "अभी तक कोई API कुंजी नहीं है"
+      ],
+      "Your new API key": [
+        "आपकी नई API कुंजी"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "आप इस की को केवल इसी समय देख पाएँगे। इसे अभी कॉपी करें।"
       ]
     }
   }

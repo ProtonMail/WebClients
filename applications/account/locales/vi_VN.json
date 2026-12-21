@@ -1871,6 +1871,15 @@
       ],
       "Zoom out": [
         "Thu nhỏ"
+      ],
+      "Create key": [
+        "Tạo khóa"
+      ],
+      "Delete ${ token.Name }": [
+        "Xóa ${ token.Name }"
+      ],
+      "Delete key": [
+        "Xóa khóa"
       ]
     },
     "action": {
@@ -3260,6 +3269,12 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Cuộc gọi video riêng tư cho các hội thoại quan trọng."
+      ],
+      "Expires tomorrow": [
+        "Hết hạn vào ngày mai"
+      ],
+      "Loading usage…": [
+        "Đang tải dữ liệu sử dụng…"
       ]
     },
     "collider_2025: Navigation": {
@@ -14528,6 +14543,18 @@
       ],
       "ZIP code": [
         "Mã bưu chính"
+      ],
+      "Created": [
+        "Đã tạo"
+      ],
+      "Expires in": [
+        "Hết hạn sau"
+      ],
+      "Key name": [
+        "Tên khóa"
+      ],
+      "Status": [
+        "Trạng thái"
       ]
     },
     "label": {
@@ -18664,6 +18691,9 @@
       ],
       "ZIP code": [
         "Mã bưu chính"
+      ],
+      "e.g. My automation script": [
+        "Ví dụ: Tập lệnh tự động hóa của tôi"
       ]
     },
     "placeholder": {
@@ -24598,6 +24628,9 @@
       ],
       "Your subscriptions": [
         "Gói đăng ký của bạn"
+      ],
+      "Members": [
+        "Thành viên"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -26151,6 +26184,77 @@
     "collider_2025: Label": {
       "Output": [
         "Đầu ra"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Hủy"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Không thể truy xuất khóa mã hóa"
+      ],
+      "Failed to create API key": [
+        "Không thể tạo khóa API"
+      ],
+      "Failed to delete API key": [
+        "Không thể xóa khóa API"
+      ],
+      "Failed to load API keys": [
+        "Không thể tải các khóa API"
+      ],
+      "Name is required": [
+        "Bắt buộc nhập tên"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Tên phải từ 191 ký tự trở xuống"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Đã xóa khóa API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 năm"
+      ],
+      "180 days": [
+        "180 ngày"
+      ],
+      "30 days": [
+        "30 ngày"
+      ],
+      "90 days": [
+        "90 ngày"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Hoạt động"
+      ],
+      "Expired": [
+        "Đã hết hạn"
+      ],
+      "Expiring soon": [
+        "Sắp hết hạn"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Tạo khóa API mới"
+      ],
+      "No API keys yet": [
+        "Chưa có khóa API nào"
+      ],
+      "Your new API key": [
+        "Khóa API mới"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Đây là lần duy nhất khóa này hiển thị. Hãy sao chép ngay."
       ]
     }
   }

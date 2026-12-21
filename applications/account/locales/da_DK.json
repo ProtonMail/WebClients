@@ -2467,6 +2467,15 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Create key": [
+        "Opret nøgle"
+      ],
+      "Delete ${ token.Name }": [
+        "Slet ${ token.Name }"
+      ],
+      "Delete key": [
+        "Slet nøgle"
       ]
     },
     "action": {
@@ -4073,6 +4082,57 @@
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
         "${ LUMO_APP_NAME }-API'et er slået fra i din organisation."
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } af ${ formattedLimit } købt automatisk denne måned"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Tilføjer ${ formattedAmount } når din saldo når ${ formattedThreshold }"
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Tildel en ${ LUMO_SHORT_APP_NAME }-plads for at oprette en personlig API-nøgle."
+      ],
+      "Balance unavailable": [
+        "Saldo utilgængelig"
+      ],
+      "Expires tomorrow": [
+        "Udløber i morgen"
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Hold API-kald kørende når din saldo er lav."
+      ],
+      "Less than one day left at current usage": [
+        "Mindre end én dag tilbage med det nuværende forbrug"
+      ],
+      "Loading balance…": [
+        "Indlæser saldo..."
+      ],
+      "Loading usage…": [
+        "Indlæser forbrugsdata..."
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Månedlig forbrugsgrænse nået. Automatisk optankning er sat på pause indtil næste måned."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Månedlig forbrugsgrænse: ${ formattedSpent } af ${ formattedLimit } købt automatisk (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Mere end et år tilbage med det nuværende forbrug"
+      ],
+      "No members match your search.": [
+        "Ingen medlemmer passer til din søgning."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Ingen månedlig grænse på automatisk optankning"
+      ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Sæt automatisk optankning på pause indtil næste måned, så snart de når denne grænse."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Tank op fra din standard betalingsmetode når din saldo er lav."
+      ],
+      "Usage estimate unavailable": [
+        "Forbrugsestimat er ikke tilgængeligt"
       ]
     },
     "collider_2025: Navigation": {
@@ -14810,6 +14870,9 @@
       ],
       "Zoom meeting": [
         "Zoom-møde"
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Tank din ${ LUMO_SHORT_APP_NAME } API-saldo op. API-forbrug fratrækkes denne saldo."
       ]
     },
     "info": {
@@ -17247,6 +17310,18 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Created": [
+        "Oprettet"
+      ],
+      "Expires in": [
+        "Udløber om"
+      ],
+      "Key name": [
+        "Nøglenavn"
+      ],
+      "Status": [
+        "Status"
       ]
     },
     "label": {
@@ -21947,6 +22022,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "e.g. My automation script": [
+        "f.eks. mit automatiseringsscript"
       ]
     },
     "placeholder": {
@@ -26189,6 +26267,9 @@
       ],
       "Your address has been activated": [
         "Din adresse er blevet aktiveret"
+      ],
+      "Funds added": [
+        "Beløb tilføjet"
       ]
     },
     "Success message": {
@@ -28766,6 +28847,12 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Add funds": [
+        "Tilføj beløb"
+      ],
+      "Members": [
+        "Medlemmer"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30580,6 +30667,45 @@
     "collider_2025: Error": {
       "API access could not be loaded.": [
         "API-adgang kunne ikke indlæses."
+      ],
+      "A top-up is already in progress. Try again in a minute.": [
+        "En optankning er allerede i gang. Prøv igen om et minut."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatiske optankning kunne ikke gemmes. Prøv igen."
+      ],
+      "Could not load usage.": [
+        "Kunne ikke indlæse forbrug."
+      ],
+      "Could not retrieve your encryption key": [
+        "Kunne ikke hente din krypteringsnøgle"
+      ],
+      "Failed to create API key": [
+        "Kunne ikke oprette API-nøgle"
+      ],
+      "Failed to delete API key": [
+        "Kunne ikke slette API-nøgle"
+      ],
+      "Failed to load API keys": [
+        "Kunne ikke indlæse API-nøgler"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Grænsen skal være et helt beløb på mindst ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Navn er påkrævet"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Navn skal være på 191 tegn eller færre"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Kun organisationens primære administrator kan ændre disse indstillinger."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Grænseværdien skal være et helt beløb mellem ${ formattedMinThreshold } og ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Optankningsbeløbet skal være et helt beløb mellem ${ formattedMinAmount } og ${ formattedMaxAmount }"
       ]
     },
     "collider_2025: Label": {
@@ -30609,6 +30735,151 @@
       ],
       "Unknown member": [
         "Ukendt medlem"
+      ],
+      "API access for everyone": [
+        "API-adgang til alle"
+      ],
+      "Automatic top-up": [
+        "Automatisk optankning"
+      ],
+      "Limit": [
+        "Grænse"
+      ],
+      "Monthly spending limit": [
+        "Månedlig forbrugsgrænse"
+      ],
+      "Remaining balance": [
+        "Resterende saldo"
+      ],
+      "Search members": [
+        "Søg i medlemmer"
+      ],
+      "Top up by": [
+        "Tank op indtil"
+      ],
+      "When balance reaches": [
+        "Når saldoen når"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Tilføj bruger"
+      ],
+      "Cancel": [
+        "Annuller"
+      ],
+      "Manage": [
+        "Administrer"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Administrer automatisk optankning og forbrugsgrænser"
+      ],
+      "Save settings": [
+        "Gem indstillinger"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Aktivér/deaktiver API-adgang for ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Aktivér/deaktiver API-adgang til alle"
+      ],
+      "Top up balance": [
+        "Tank saldo op"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-nøgle slettet"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 år"
+      ],
+      "180 days": [
+        "180 dage"
+      ],
+      "30 days": [
+        "30 dage"
+      ],
+      "90 days": [
+        "90 dage"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Søg i medlemmer"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-kald er sat på pause. Top din saldo op for at genoptage kald."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatiske betalinger er slået fra for din betalingsmetode."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatisk optankning mislykkedes. Opdater din betalingsmetode for at genoptage automatisk optankninger."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatisk optankning sat på pause. Opdater din betalingsmetode for at genoptage automatiske optankninger."
+      ],
+      "Expired": [
+        "Udløbet"
+      ],
+      "Expiring soon": [
+        "Udløber snart"
+      ],
+      "The last payment did not go through.": [
+        "Den sidste betaling gik ikke igennem."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Din API-saldo er ved at være tom. Tank din saldo op for at undgå afbrydelser."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisk optankning aktiveret"
+      ],
+      "Automatic top-up failed": [
+        "Automatisk optankning mislykkedes"
+      ],
+      "Automatic top-up off": [
+        "Automatisk optankning deaktiveret"
+      ],
+      "Automatic top-up paused": [
+        "Automatisk optankning sat på pause"
+      ],
+      "Balance settings": [
+        "Indstillinger for saldo"
+      ],
+      "Create new API key": [
+        "Opret ny API-nøgle"
+      ],
+      "No API keys yet": [
+        "Ingen API-nøgler endnu"
+      ],
+      "Your new API key": [
+        "Din nye API-nøgle"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kreditter"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Automatisk optankning kræver et kort eller PayPal angivet som standard betalingsmetode, og med automatiske betalinger slået til."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dette er den eneste gang, du vil se denne nøgle. Kopiér den nu."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Din saldo på ${ formattedBalance } har nået grænseværdien, så ved at gemme tankes ${ formattedAmount } op med det samme."
       ]
     }
   }
