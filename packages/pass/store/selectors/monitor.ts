@@ -56,11 +56,16 @@ export const selectCompromisedPasswordsCache = (state: State) => state.compromis
 export const selectLastSyncedChange = (state: State) => state.compromisedPasswords.lastSyncedChange;
 export const selectCompromisedPasswordsProgress = (state: State) => state.compromisedPasswords.progress;
 
+const isCompromisedInCache = (cache: ReturnType<typeof selectCompromisedPasswordsCache>, item: ItemRevision) => {
+    const entry = cache[getItemKey(item)];
+    return entry?.revision === item.revision && entry.compromised;
+};
+
 export const selectCompromisedPasswords = (scope?: MonitorScope) =>
     createSelector(
         [selectLoginsEligibleForMonitorCheck(MonitorCheckType.COMPROMISED, scope), selectCompromisedPasswordsCache],
         (items, cache) =>
-            items.filter((item) => item.data.content.password.v.length && cache[getItemKey(item)]?.compromised).map(intoSelectedItem)
+            items.filter((item) => item.data.content.password.v.length && isCompromisedInCache(cache, item)).map(intoSelectedItem)
     );
 
 /** Resolves to `null` until the compromised-passwords check is both
@@ -97,12 +102,7 @@ export const selectIsItemCompromisedCacheStale = (revision: ItemRevision) =>
 export const selectIsItemCompromisedFromCache = (revision: ItemRevision) =>
     createSelector(
         [selectCompromisedPasswordsCache, selectIsItemCompromisedEligible(revision), (_state: State) => revision],
-        (cache, eligible, item) => {
-            if (!eligible) return false;
-
-            const entry = cache[getItemKey(item)];
-            return entry?.revision === item.revision && entry.compromised === true;
-        }
+        (cache, eligible, item) => eligible && isCompromisedInCache(cache, item)
     );
 
 export const selectExcludedItems = (scope?: MonitorScope) =>
