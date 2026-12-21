@@ -678,6 +678,15 @@
       ],
       "Yes, it was me": [
         "Áno, som to ja"
+      ],
+      "Connect your domain": [
+        "Pripojiť vlastnú doménu"
+      ],
+      "Create subdomain": [
+        "Vytvoriť subdoménu"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Použiť subdoménu ${ BRAND_NAME }"
       ]
     },
     "Addon": {
@@ -2127,6 +2136,12 @@
       ],
       "Your account and data recovery methods are set.": [
         "Váš účet a metódy obnovy údajov sú nastavené."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Pripojte vlastnú doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME } a aktivujte organizáciu hneď."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
       ]
     },
     "Downgrade account reason": {
@@ -2836,6 +2851,15 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Táto subdoména je obsadená. Vyberte inú."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Použite malé písmená, číslice a spojovníky."
       ]
     },
     "Error message": {
@@ -4149,6 +4173,30 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Stále si budete môcť prezerať svoje vlastné údaje, ale všetky používateľské účty budú z vašej organizácie odstránené."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomény po vytvorení nie je možné zmeniť."
+      ],
+      "This name can't be changed later.": [
+        "Tento názov neskôr nebude možné zmeniť."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Použite len písmená, číslice a spojovníky."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Na overenie vlastníctva musíte mať prístup k nastaveniam DNS tejto domény."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
+      ],
+      "Your team's email addresses will end in:": [
+        "Emailové adresy vášho tímu budú končiť na:"
       ]
     },
     "Label": {
@@ -4460,6 +4508,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "Subdomain name": [
+        "Názov subdomény"
       ]
     },
     "Link": {
@@ -6301,6 +6352,9 @@
       ],
       "yourdomain.com": [
         "vasadomena.com"
+      ],
+      "your-organization": [
+        "vasa-organizacia"
       ]
     },
     "Plan description": {
@@ -7710,6 +7764,21 @@
       ],
       "Your exposed information": [
         "Vaše odhalené informácie"
+      ],
+      "Confirm your subdomain": [
+        "Potvrďte subdoménu"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Vytvorte si subdoménu ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Už vlastníte doménu?"
+      ],
+      "Set up your email domain": [
+        "Nastavte si emailovú doménu"
+      ],
+      "Your subdomain is ready": [
+        "Vaša subdoména je pripravená"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -8012,6 +8081,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Vaše skúšobné obdobie skončí dňa ${ textDate }. Ak ho zrušíte pred ${ textDate }, nebudú vám účtované žiadne poplatky. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
       ]
     }
   }

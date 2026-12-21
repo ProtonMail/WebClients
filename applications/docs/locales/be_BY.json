@@ -687,6 +687,9 @@
       ],
       "Yes, it was me": [
         "Так, гэта быў я."
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
       ]
     },
     "Addon": {
@@ -1109,7 +1112,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -2807,6 +2810,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Ваш рэдагаванне не было захавана: каментарый гутаркі быў выдалены."
       ]
     },
     "Error message": {
@@ -4017,7 +4023,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -4030,6 +4036,33 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы ўсё яшчэ зможаце праглядаць даныя свайго ўласнага ўліковага запісу, але ўсе ўліковыя запісы карыстальнікаў будуць выдалены з вашай арганізацыі."
+      ],
+      "Accepting invitation…": [
+        "Прыняцце запрашэння…"
+      ],
+      "Checking invitations…": [
+        "Праверка запрашэнняў..."
+      ],
+      "Converting document…": [
+        "Пераўтварэнне дакумента…"
+      ],
+      "Some of the document could not be read, so it can't be edited.": [
+        "Частку дакумента не ўдалося прачытаць, таму яго немагчыма рэдагаваць."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ]
     },
     "Label": {
@@ -4341,6 +4374,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Copy comments and suggestions": [
+        "Капіяваць каментарыі і прапановы"
       ]
     },
     "Link": {
@@ -4522,6 +4558,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ]
     },
     "lumo_2026: Info": {
@@ -5986,6 +6028,12 @@
       ],
       "You'll lose access to:": [
         "Вы страціце доступ да:"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ]
     },
     "pass_signup_2024: Title": {
@@ -7564,6 +7612,12 @@
       ],
       "Your subdomain is ready": [
         "Ваш паддамен гатовы да выкарыстання"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7851,6 +7905,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Ваш пробны перыяд завершыцца ${ textDate }. З вас не будзе спаганяцца плата, калі вы адмовіцеся да ${ textDate }. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     }
   }

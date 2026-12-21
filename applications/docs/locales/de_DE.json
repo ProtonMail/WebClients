@@ -676,6 +676,12 @@
       ],
       "Yes, it was me": [
         "Ja, das war ich"
+      ],
+      "Create subdomain": [
+        "Subdomain erstellen"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
       ]
     },
     "Addon": {
@@ -2744,6 +2750,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
       ]
     },
     "Error message": {
@@ -3946,6 +3958,27 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kannst weiterhin deine eigenen Kontodaten ansehen, aber alle Benutzerkonten werden aus deiner Organisation entfernt."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ]
     },
     "Label": {
@@ -4254,6 +4287,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
       ]
     },
     "Link": {
@@ -7328,6 +7364,15 @@
       ],
       "Your exposed information": [
         "Deine exponierten Informationen"
+      ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
+      ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7602,6 +7647,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deine Testversion endet am ${ textDate }. Dir werden keine Kosten berechnet, wenn du vor dem ${ textDate } kündigst. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
       ]
     }
   }

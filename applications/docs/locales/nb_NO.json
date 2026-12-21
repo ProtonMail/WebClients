@@ -296,7 +296,7 @@
         "Senere"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Make a copy": [
         "Lag en kopi"
@@ -676,6 +676,12 @@
       ],
       "Yes, it was me": [
         "Ja, det var meg"
+      ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
       ]
     },
     "Addon": {
@@ -2798,6 +2804,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ]
     },
     "Error message": {
@@ -3443,7 +3455,7 @@
         "Hold filene dine sikre med ende-til-ende-kryptering."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -4066,6 +4078,18 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil fortsatt kunne se dine egne kontodata, men alle brukerkontoer vil bli fjernet fra organisasjonen din."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ]
     },
     "Label": {
@@ -4435,7 +4459,7 @@
         "hvis dataene dine er lekket"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Pay invoice": [
         "Betal faktura"
@@ -4472,7 +4496,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -6432,7 +6456,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -7454,6 +7478,12 @@
       ],
       "Your exposed information": [
         "Din eksponerte informasjon"
+      ],
+      "Can't connect": [
+        "Kan ikke koble til"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7728,6 +7758,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Prøveperioden avsluttes ${ textDate }. Du blir ikke belastet hvis du avbryter før ${ textDate }. ${ action }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     }
   }
