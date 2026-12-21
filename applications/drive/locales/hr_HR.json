@@ -807,7 +807,7 @@
         "Koristi za slanje"
       ],
       "Use recovery code": [
-        "Koristi kȏd za oporavak"
+        "Upotrijebi kôd za oporavak"
       ],
       "Verify": [
         "Potvrdi"
@@ -5070,7 +5070,7 @@
         "${ BRAND_NAME } se ne može povezati s vašim Yahoo računom. Molimo osigurajte sljedeće:"
       ],
       "IMAP access is enabled in your external account.": [
-        "IMAP pristup je omogućen za vaš vanjski račun."
+        "Na Vašem je vanjskom računu omogućen pristup putem IMAP-a."
       ],
       "IMAP access is enabled in your Yahoo account.": [
         "IMAP pristup je omogućen za vaš Yahoo račun."
@@ -5231,7 +5231,7 @@
         "${ BRAND_NAME } Scribe pomoćnik za pisanje"
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
-        "${ BRAND_NAME }ova tehnologija šifriranja omogućuje da nitko ne može pristupiti Vašoj lozinki - čak ni mi."
+        "Zahvaljujući tehnologiji šifriranja tvrtke ${ BRAND_NAME } nitko ne može pristupiti Vašoj lozinki, čak ni mi."
       ],
       "${ canceledCount } canceled": [
         "${ canceledCount } otkazana",
@@ -5492,7 +5492,7 @@
         "Discover ProtectBuy logotip"
       ],
       "Downgrade": [
-        "Snizi status"
+        "Prijelaz na niži plan"
       ],
       "Downgrading will terminate any connections to paid ${ VPN_APP_NAME } servers.": [
         "Snižavanje statusa prekida sve veze s plaćenim ${ VPN_APP_NAME } poslužiteljima."
@@ -6159,7 +6159,7 @@
         "Ciklus naplate: ${ text }"
       ],
       "Credit for the unused portion of your previous plan subscription": [
-        "Kredit za neiskorišteni dio vaše prethodne pretplate na plan"
+        "Kredit za neiskorišteni dio pretplate na prethodni plan"
       ],
       "Dedicated servers": [
         "Namjenski poslužitelji"
@@ -6195,13 +6195,13 @@
         "Unesite kôd"
       ],
       "Enter the code from your authenticator app": [
-        "Unesi kôd iz svoje autentifikator apl."
+        "Unesite kôd iz aplikacije za autentifikaciju"
       ],
       "Enter verification code. Digit ${ digit }.": [
         "Unesite kôd za potvrdu. Znamenka ${ digit }."
       ],
       "Enter your own password (as organization admin).": [
-        "Unesi vlastitu lozinku (kao administrator organizacije)."
+        "Unesite vlastitu lozinku (kao administrator organizacije)."
       ],
       "Enter your own password (as trusted contact).": [
         "Unesite vlastitu lozinku (kao pouzdani kontakt)."
@@ -6287,7 +6287,7 @@
         "Ovo će vas odjaviti sa svih trenutno prijavljenih korisničkih računa."
       ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
-        "Kako biste dovršili plaćanje, pošalji ${ btcAmountBold } na donju adresu."
+        "Da biste dovršili plaćanje, pošaljite ${ btcAmountBold } na adresu u nastavku."
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Nadogradite sada kako biste dobili premium značajke, proizvode i pohranu po posebnoj cijeni"
@@ -6299,7 +6299,7 @@
         "Potvrda može potrajati nekoliko minuta."
       ],
       "We couldn’t process your payment.": [
-        "Nismo uspjeli obraditi vaše plaćanje."
+        "Nismo uspjeli obraditi Vaše plaćanje."
       ],
       "We need to authenticate your payment method with your bank.": [
         "Moramo potvrditi Vaš način plaćanja s Vašom bankom."
@@ -7452,7 +7452,7 @@
         "Vaša fizička lokacija je vidljiva i može se koristiti za ograničavanje vašeg pristupa internetu."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
-        "Vaš plan je ograničen na 10 verzija do najviše 7 dana"
+        "Vaš plan omogućuje čuvanje najviše 10 verzija do 7 dana"
       ],
       "Your previous password": [
         "Vaša prethodna lozinka"
@@ -7909,7 +7909,7 @@
         "Priložite jednu ili više snimaka zaslona"
       ],
       "Authenticator app": [
-        "Aplikacija autentifikatora"
+        "Aplikacija za autentifikaciju"
       ],
       "Beta Access": [
         "Beta pristup"
@@ -8900,7 +8900,7 @@
         "nadogradite za više pohrane"
       ],
       "Upgrade to restore full access": [
-        "Nadogradite za vraćanje punog pristupa"
+        "Nadogradite plan kako biste ponovno dobili puni pristup"
       ],
       "Your ${ driveStorage } is full. To upload or sync files, free up space or ${ cta }.": [
         "Vaš ${ driveStorage } je pun. Za učitavanje ili sinkronizaciju datoteka oslobodite prostor ili ${ cta }."
@@ -9298,7 +9298,7 @@
         "Napredne značajke pseudonima (uz podršku SimpleLogina)"
       ],
       "Auto-delete Spam and Trash": [
-        "Automatsko brisanje neželjene pošte i otpada"
+        "Automatsko brisanje sadržaja mapa Neželjena pošta i Otpad"
       ],
       "Auto-reply": [
         "Automatski odgovor"
@@ -9343,7 +9343,7 @@
         "Šifrirani podaci o kontaktu"
       ],
       "End-to-end encryption": [
-        "Krajnje šifriranje"
+        "End-to-end šifriranje"
       ],
       "Fast P2P/BitTorrent downloads": [
         "Brza P2P/BitTorrent preuzimanja"
@@ -9358,7 +9358,7 @@
         "HTML potpisi"
       ],
       "Kill switch/always-on VPN": [
-        "Prekidač za prekid veze/always-on VPN"
+        "Kill switch / uvijek uključen VPN"
       ],
       "Limited support": [
         "Ograničena podrška"
@@ -9367,7 +9367,7 @@
         "Online uređivač dokumenata"
       ],
       "Password-protected Emails": [
-        "Emailovi zaštićeni lozinkom"
+        "Poruke zaštićene lozinkom"
       ],
       "Priority email support": [
         "Prioritetna podrška putem e-pošte"
@@ -9403,7 +9403,7 @@
         "Dvofaktorska autentikacija"
       ],
       "Unlimited filters": [
-        "Neograničen broj filtera"
+        "Neograničen broj filtara"
       ],
       "Unlimited folders": [
         "Neograničen broj mapa"
@@ -9421,7 +9421,7 @@
         "Neograničeno dijeljenje trezora"
       ],
       "Unlimited vaults": [
-        "Neograničeni trezori"
+        "Neograničen broj trezora"
       ],
       "Unlimited volume/bandwidth": [
         "Neograničen kapacitet/promet"
@@ -9540,13 +9540,13 @@
         "Podijeljeno tuneliranje (Android i Windows)"
       ],
       "SSO integration": [
-        "SSO integracija"
+        "Integracija sa SSO-om"
       ],
       "Sync and backup all your files across devices": [
         "Sinkronizirajte i napravite sigurnosnu kopiju svih svojih datoteka na svim uređajima"
       ],
       "Unlimited devices": [
-        "Neograničeni uređaji"
+        "Neograničen broj uređaja"
       ],
       "Unlimited devices and aliases": [
         "Neograničen broj uređaja i pseudonima"
@@ -9849,7 +9849,7 @@
         "Omogućuje istovremeni pristup na više mreža, npr. streamanje filma iz druge zemlje dok i dalje dobivate lokalne rezultate pretrage."
       ],
       "Create multiple email addresses for your online identities, e.g., JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain } for news subscription": [
-        "Stvorite više računa e-pošte za Vaše online identitete, npr. IvanKupvoina@${ domain } za račune za kupovinu, IvanVijesti@${ domain } za pretplate na vijesti"
+        "Stvorite više adresa e-pošte za svoje mrežne identitete, primjerice IvanKupovina@${ domain } za kupnju i IvanVijesti@${ domain } za pretplatu na vijesti"
       ],
       "Create up to ${ n } email addresses/aliases that you can assign to family members. Use them for online identities, e.g., JohnShopper@${ domain } for shopping accounts.": [
         "Stvorite do ${ n } adresa e-pošte/pseudonima koje možete dodijeliti članovima obitelji. Koristite ih za mrežne identitete, npr. IvanKupovina@${ domain } za korisničke račune za kupnju."
@@ -9864,7 +9864,7 @@
         "Štiti od prijetnji privatnosti na VPN-u prosljeđivanjem Vašeg internetskog prometa kroz više poslužitelja."
       ],
       "Force sign-out of user sessions when user credentials are believed to be compromised": [
-        "Prisilno odjavljivanje korisničkih sesija kada se vjeruje da su korisničke vjerodajnice ugrožene"
+        "Prisilna odjava korisničkih sesija ako postoji sumnja da su korisničke vjerodajnice ugrožene"
       ],
       "Keeps you protected by blocking all network connections when you are unexpectedly disconnected from our VPN server.": [
         "Štiti Vas blokirajući sve mrežne veze kada se neočekivano odspojite s našeg VPN poslužitelja."
@@ -9879,7 +9879,7 @@
         "Jedna VPN veza omogućuje jednom uređaju povezivanje na ${ VPN_APP_NAME } u bilo kojem trenutku. Na primjer, za istovremeno povezivanje telefona i prijenosnog računala na ${ VPN_APP_NAME }, potrebne su Vam dvije VPN veze."
       ],
       "Option to view non-private user inboxes as the user would, including full message and contact details": [
-        "Mogućnost pregleda ne-privatnih korisničkih sandučića kao što bi korisnik mogao, uključujući punu poruku i kontakt podatke"
+        "Mogućnost pregleda pristigle pošte korisnika koji nisu privatni onako kako je vide sami korisnici, uključujući cjelovite poruke i sve podatke o kontaktima"
       ],
       "Password management and identity protection": [
         "Upravljanje lozinkama i zaštita identiteta"
@@ -9927,7 +9927,7 @@
         "Pri slanju drugim ${ MAIL_APP_NAME } korisnicima, šifriranje je automatsko. Slanje korisnicima koji nisu ${ MAIL_APP_NAME_TWO } zahtijeva postavljanje lozinke prije slanja."
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
-        "Možete imati više od jednog administratora. Svi administratori mogu dodavati i upravljati korisnicima, ali samo glavni administrator ima kontrolu nad naplatom."
+        "Možete imati više administratora. Svi administratori mogu dodavati korisnike i upravljati njima, ali samo glavni administrator upravlja naplatom."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Osigurajte svoje datoteke šifriranom pohranom u oblaku. Uključuje automatsku sinkronizaciju, šifrirano dijeljenje datoteka i još puno toga."
@@ -10017,7 +10017,7 @@
         "Za prijavu je potreban kôd poslan na mobilni telefon. Time se osigurava da korisnički račun ostane siguran čak i ako je lozinka ugrožena."
       ],
       "Reset user passwords and reset two-factor authentication on users": [
-        "Ponovno pokreni korisničke lozinke i ponovno pokreni dvofaktorsku autentikaciju za korisnike"
+        "Ponovno postavljanje korisničkih lozinki i dvofaktorske autentikacije korisnika"
       ],
       "Route your internet traffic through the Tor network with a single click": [
         "Jednim klikom usmjerite internetski promet kroz mrežu Tor"
@@ -10941,7 +10941,7 @@
     },
     "passwordless": {
       "Non-private users can be promoted to admin when they have setup keys": [
-        "Neprivatni korisnici mogu biti promovirani u administratora kada imaju postavljene ključeve"
+        "Korisnici koji nisu privatni mogu dobiti administratorske ovlasti nakon što postave ključeve"
       ],
       "Organization key must be activated to give admin privileges": [
         "Ključ organizacije mora biti aktiviran kako bi se dodijelile administratorske ovlasti"
@@ -11493,7 +11493,7 @@
     },
     "Referral": {
       "**If you subscribe before this date,** you'll get **${ referrerRewardAmount }** in credits.": [
-        "**Ako se pretplatite prije ovog datuma,** dobit žete **${ referrerRewardAmount }** u kreditima."
+        "**Ako se pretplatite prije ovog datuma,** dobit ćete **${ referrerRewardAmount }** u kreditima."
       ],
       "Friend joined": [
         "Prijatelj se pridružio",
@@ -11526,7 +11526,7 @@
         "**Ako se ne pretplatite,** bit ćete **unazađeni** na ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "**If you don’t cancel,** your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
-        "**Ako ne otkažete,** započet će Vaš puni plan i dobit ćete **${ referrerRewardAmount }** u kreditima."
+        "**Ako ne otkažete,** počet će pretplata na puni plan i dobit ćete **${ referrerRewardAmount }** u kreditima."
       ],
       "After that date, your account will be downgraded to **${ BRAND_NAME } Free**. If you change your mind, you can **reactivate your subscription** to keep access to premium features.": [
         "Nakon tog datuma, vaš će račun biti vraćen na **${ BRAND_NAME } Free**. Ako se predomislite, možete **ponovno aktivirati svoju pretplatu** kako biste zadržali pristup premium značajkama."
@@ -12039,7 +12039,7 @@
         "Pohrana je puna"
       ],
       "You’ll lose access to ${ gb } storage and priority support.": [
-        "Izgubit ćete pristup ${ gb } prostora za pohranu i prioritetnu podršku."
+        "Više Vam neće biti dostupni prostor za pohranu od ${ gb } i prioritetna podrška."
       ],
       "${ app } storage": [
         "${ app } pohrana"
@@ -12258,7 +12258,7 @@
         "Pogledajte intervju"
       ],
       "What you give up when you cancel ${ planName }": [
-        "Čega se odričete kada poništite ${ planName }"
+        "Što gubite otkazivanjem pretplate na plan ${ planName }"
       ],
       "When you cancel ${ planName }, you will be downgraded to ${ BRAND_NAME } Free, which only offers up to 1 GB of Mail storage and up to 5 GB of Drive storage. Your team will experience interruptions in their work since additional users are not supported on the free plan.": [
         "Kada otkažete ${ planName }, bit ćete unazađeni na ${ BRAND_NAME } Free, koji nudi samo do 1 GB pohrane za Mail i do 5 GB pohrane za Drive. Vaš će tim iskusiti prekide u radu budući da dodatni korisnici nisu podržani na besplatnoj pretplati."
@@ -12675,7 +12675,7 @@
         "/mjesec"
       ],
       "/user per month": [
-        "/korisnik mjesečno"
+        "po korisniku mjesečno"
       ]
     },
     "Suffix for price": {
@@ -13018,7 +13018,7 @@
         "Odbaci promjene?"
       ],
       "Downgrade account": [
-        "Smanjite pretplatu računa"
+        "Prelazak na niži plan"
       ],
       "Download ${ date }": [
         "Preuzmi ${ date }"
@@ -13063,7 +13063,7 @@
         "Postavke e-pošte"
       ],
       "Empty trash": [
-        "Isprazni otpad"
+        "Isprazni Otpad"
       ],
       "Enable 2FA": [
         "Omogući 2FA"
@@ -13461,7 +13461,7 @@
         "${ feature } je sada aktivan"
       ],
       "Account temporarily locked": [
-        "Korisnički račun privremeno zaključan"
+        "Račun je privremeno zaključan"
       ],
       "Auto-deletion is active": [
         "Automatsko brisanje je aktivno"
@@ -14320,7 +14320,7 @@
         "Korisnik mora imati adresu za traženje pristupa podacima"
       ],
       "Admins can't access the data of private users and can't reset their password.": [
-        "Administratori ne mogu pristupiti podacima privatnih korisnika i ne mogu poništiti njihovu lozinku."
+        "Administratori ne mogu pristupiti podacima privatnih korisnika niti im ponovno postaviti lozinku."
       ],
       "Member activation incomplete": [
         "Aktivacija člana nije dovršena"
@@ -14543,7 +14543,7 @@
     },
     "pass_signup_2023: Title": {
       "${ upsellPlanTitle } plan": [
-        "${ upsellPlanTitle } plan"
+        "Plan ${ upsellPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
