@@ -18,6 +18,7 @@ export const GuestUserPrompt = ({ activeTab }: GuestUserPromptProps) => {
         requestFork({
             fromApp: APPS.PROTONMEET,
             forkType: ForkType.LOGIN,
+            navigation: 'push',
             extra: {
                 returnUrl: window.location.pathname.replace('/guest', '') + window.location.hash,
             },

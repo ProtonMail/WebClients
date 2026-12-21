@@ -16,6 +16,7 @@ import type { APP_NAMES } from '../../constants';
 import { APPS, SSO_PATHS } from '../../constants';
 import { withAuthHeaders, withUIDHeaders } from '../../fetch/headers';
 import { replaceUrl } from '../../helpers/browser';
+import { assignUrl } from '../../helpers/location';
 import type { Api } from '../../interfaces/Api';
 import type { User } from '../../interfaces/User';
 import type { SessionSource } from '../SessionInterface';
@@ -50,6 +51,7 @@ export const requestFork = ({
     payloadType,
     payloadVersion = 3,
     extra,
+    navigation = 'replace',
 }: {
     fromApp: APP_NAMES;
     localID?: number;
@@ -58,6 +60,11 @@ export const requestFork = ({
     payloadType?: 'offline';
     payloadVersion?: ForkPayloadVersion;
     extra?: ExtraSessionForkData;
+    /**
+     * `push` when the user clicked to leave a page that doesn't send them to account by itself, so that Back returns
+     * to it. `replace` otherwise: Back to a page that redirects when it loads would only send the user here again.
+     */
+    navigation?: 'push' | 'replace';
 }) => {
     const searchParams = new URLSearchParams();
     searchParams.append(ForkSearchParameters.App, fromApp);
@@ -119,7 +126,8 @@ export const requestFork = ({
         reloadDocument: extra?.reloadDocument,
     });
 
-    return replaceUrl(getAppHref(`${SSO_PATHS.AUTHORIZE}?${searchParams.toString()}`, APPS.PROTONACCOUNT));
+    const url = getAppHref(`${SSO_PATHS.AUTHORIZE}?${searchParams.toString()}`, APPS.PROTONACCOUNT);
+    return navigation === 'push' ? assignUrl(url) : replaceUrl(url);
 };
 
 const maybeResumeForkedSession = async ({

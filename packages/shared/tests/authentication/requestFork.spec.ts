@@ -2,6 +2,7 @@ import { requestFork } from '../../lib/authentication/fork/consume';
 import { getReturnUrlParameter } from '../../lib/authentication/returnUrl';
 import { APPS } from '../../lib/constants';
 import { replaceUrl } from '../../lib/helpers/browser';
+import { assignUrl } from '../../lib/helpers/location';
 
 vi.mock('../../lib/helpers/browser', async (importOriginal) => {
     return {
@@ -10,6 +11,8 @@ vi.mock('../../lib/helpers/browser', async (importOriginal) => {
     };
 });
 
+vi.mock('../../lib/helpers/location', () => ({ assignUrl: vi.fn() }));
+
 const getAuthorizeParams = () => {
     return new URL(`${vi.mocked(replaceUrl).mock.calls[0][0]}`, window.location.origin).searchParams;
 };
@@ -17,6 +20,7 @@ const getAuthorizeParams = () => {
 describe('requestFork', () => {
     beforeEach(() => {
         vi.mocked(replaceUrl).mockReset();
+        vi.mocked(assignUrl).mockReset();
         sessionStorage.clear();
     });
 
@@ -42,5 +46,15 @@ describe('requestFork', () => {
         const [state, secret] = getAuthorizeParams().get('state')!.split('.');
         expect(secret).toBe('secret');
         expect(sessionStorage.getItem(`f${state}`)).not.toContain('secret');
+    });
+
+    it('replaces the page by default, and pushes a new entry when asked', () => {
+        requestFork({ fromApp: APPS.PROTONTRANSLATE });
+        expect(replaceUrl).toHaveBeenCalledTimes(1);
+        expect(assignUrl).not.toHaveBeenCalled();
+
+        requestFork({ fromApp: APPS.PROTONTRANSLATE, navigation: 'push' });
+        expect(replaceUrl).toHaveBeenCalledTimes(1);
+        expect(assignUrl).toHaveBeenCalledWith(expect.stringContaining('/authorize?'));
     });
 });

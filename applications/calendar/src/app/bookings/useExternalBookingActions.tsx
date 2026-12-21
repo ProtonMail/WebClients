@@ -162,6 +162,8 @@ export const useExternalBookingActions = () => {
         requestFork({
             fromApp: APPS.PROTONCALENDAR,
             forkType,
+            // Back from account returns to the booking page, which offers the form again (see BookSlotModal)
+            navigation: 'push',
             extra: {
                 // Come back to the logged in booking page, not to the guest one
                 returnUrl: `/bookings#${bookingSecretBase64Url}`,

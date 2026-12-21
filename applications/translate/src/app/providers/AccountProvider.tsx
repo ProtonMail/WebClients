@@ -45,14 +45,19 @@ export const signIn = ({ thenShowPlans = false }: { thenShowPlans?: boolean } = 
             // Without storage the user signs in and chooses Upgrade again.
         }
     }
-    requestFork({ fromApp: APPS.PROTONTRANSLATE });
+    requestFork({ fromApp: APPS.PROTONTRANSLATE, navigation: 'push' });
 };
 /**
  * The account app opens Lumo's sign-up page with this plan selected and without its plan picker. Without a plan it
  * would select Lumo Plus, which a free account isn't.
  */
 export const signUp = (plan: SignUpPlan = 'free', cycle?: Cycle) =>
-    requestFork({ fromApp: APPS.PROTONTRANSLATE, forkType: ForkType.SIGNUP, extra: { plan, cycle } });
+    requestFork({
+        fromApp: APPS.PROTONTRANSLATE,
+        forkType: ForkType.SIGNUP,
+        extra: { plan, cycle },
+        navigation: 'push',
+    });
 
 export const AccountContext = createContext<AccountContextValue>({
     isSignedIn: false,
