@@ -32,6 +32,7 @@ interface ParticipantTileProps {
 
 export const ParticipantTile = memo(({ participant, viewSize = 'large' }: ParticipantTileProps) => {
     const isExtraSmall = viewSize === 'xsmall';
+    const isSmallTile = viewSize === 'small' || isExtraSmall;
     const isLocalParticipant = participant.isLocal;
 
     const { register, unregister } = useCameraTrackSubscriptionManager();
@@ -278,7 +279,7 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                 aria-hidden="true"
                 className={clsx(
                     'color-norm absolute left-custom bottom-custom participant-tile-name max-w-custom flex flex-nowrap items-center',
-                    viewSize !== 'large' && 'text-sm'
+                    isExtraSmall ? 'text-xs' : viewSize !== 'large' && 'text-sm'
                 )}
                 style={{
                     '--left-custom': `${1.25 * POSITION_BY_SIZE[viewSize]}rem`,
@@ -286,11 +287,10 @@ export const ParticipantTile = memo(({ participant, viewSize = 'large' }: Partic
                     '--max-w-custom': '85%',
                 }}
             >
-                <SecurityShield
-                    title={c('Info').t`End-to-end encryption is active for audio and video.`}
-                    smallIcon={viewSize === 'xsmall' || viewSize === 'small'}
-                />
-                <span className={clsx('text-ellipsis', viewSize === 'xsmall' && 'text-sm')}>{participantName}</span>
+                {!isSmallTile && (
+                    <SecurityShield title={c('Info').t`End-to-end encryption is active for audio and video.`} />
+                )}
+                <span className="text-ellipsis">{participantName}</span>
             </div>
         </div>
     );
