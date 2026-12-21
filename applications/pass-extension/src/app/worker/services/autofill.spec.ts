@@ -36,7 +36,8 @@ describe('AutofillService', () => {
     const subFrameId = 7;
     const username = 'victim@proton.test';
     const password = uniqueId();
-    const artifact = (modelId: string): ModelArtifact => ({ modelId, arch: 'rf', weights: {} }) as ModelArtifact;
+    const artifact = (modelId: string): ModelArtifact =>
+        ({ modelId, arch: 'rf', weights: {}, dictionary: {} }) as ModelArtifact;
 
     let state: State;
     let authorized: boolean;
@@ -235,7 +236,7 @@ describe('AutofillService', () => {
         test('Dispatches the group-specific resolved model ID on `model-registry::resolved`', async () => {
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { control: '2026.10.1-lr', challenger: '2026.10.2-rf' },
+                data: { 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' },
             });
 
             expect(dispatch).toHaveBeenCalledWith(assignedModelIdUpdated('2026.10.1-lr'));
@@ -245,7 +246,7 @@ describe('AutofillService', () => {
         test('Falls back to the bundled model ID when the resolved registry has no entry for the group', async () => {
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { challenger: '2026.10.2-rf' },
+                data: { 'challenger@2': '2026.10.2-rf' },
             });
 
             expect(dispatch).toHaveBeenCalledWith(assignedModelIdUpdated(BUNDLED_MODEL_ID));
@@ -254,7 +255,7 @@ describe('AutofillService', () => {
 
         test('Dispatches the resolved model ID from the hydrated registry on `init`', async () => {
             getItems.mockResolvedValueOnce({
-                modelRegistry: JSON.stringify({ control: '2026.10.1-lr', challenger: '2026.10.2-rf' }),
+                modelRegistry: JSON.stringify({ 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' }),
             });
 
             await service.init();
@@ -270,7 +271,7 @@ describe('AutofillService', () => {
 
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { control: '2026.10.1-lr', challenger: '2026.10.2-rf' },
+                data: { 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' },
             });
 
             expect(dispatch).toHaveBeenCalledWith(assignedModelIdUpdated('2026.10.2-rf'));
@@ -291,7 +292,7 @@ describe('AutofillService', () => {
         test('Responds with `null` when the assigned model has not been fetched yet', async () => {
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { control: '2026.10.1-lr', challenger: '2026.10.2-rf' },
+                data: { 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' },
             });
 
             const result = await queryModelArtifact();
@@ -302,7 +303,7 @@ describe('AutofillService', () => {
         test('Responds with the cached artifact for the currently-assigned model', async () => {
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { control: '2026.10.1-lr', challenger: '2026.10.2-rf' },
+                data: { 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' },
             });
             await sagaEvents.publishAsync({ type: 'model-artifact::resolved', data: artifact('2026.10.1-lr') });
 
@@ -353,7 +354,7 @@ describe('AutofillService', () => {
             browser.tabs.sendMessage.mockRejectedValue(new Error('no receiving end'));
             await sagaEvents.publishAsync({
                 type: 'model-registry::resolved',
-                data: { control: '2026.10.1-lr', challenger: '2026.10.2-rf' },
+                data: { 'control@2': '2026.10.1-lr', 'challenger@2': '2026.10.2-rf' },
             });
 
             const result = await service.queryTabLoginForms(1);

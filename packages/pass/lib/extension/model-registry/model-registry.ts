@@ -32,4 +32,4 @@ export const resolveModelId = (
     registry: MaybeNull<ModelRegistry>,
     group: AutofillModelExperimentGroup,
     fallbackModelId: string
-): string => registry?.[group] ?? fallbackModelId;
+): string => registry?.[`${group}@2`] ?? fallbackModelId;

@@ -1,5 +1,9 @@
 import type * as Autofill from '@protontech/autofill';
+import { resetDictionary } from '@protontech/autofill';
+import bundledDictionary from '@protontech/autofill/dictionary/generated/dictionary.json';
+import { IdentityFieldType } from '@protontech/autofill/types';
 import type { ModelProvider } from '@protontech/autofill/types';
+import type { Dictionary } from '@protontech/autofill/types/dictionary';
 import type { Mock } from 'vitest';
 
 import { createModelProvider } from '@proton/pass/lib/extension/model-artifact/model-artifact';
@@ -28,8 +32,16 @@ vi.mock('@proton/pass/lib/extension/model-artifact/model-artifact', async () => 
 }));
 
 describe('DetectorService: runtime model resolution', () => {
-    const artifact = (modelId: string): ModelArtifact => ({ modelId, arch: 'rf', weights: {} }) as ModelArtifact;
+    const artifact = (modelId: string, dictionary = bundledDictionary as Dictionary): ModelArtifact =>
+        ({ modelId, arch: 'rf', weights: {}, dictionary }) as ModelArtifact;
     const provider = { email: {} } as unknown as ModelProvider;
+
+    /** The bundled dictionary with `word` as one more alternative of the `name` regex */
+    const withWord = (name: keyof typeof bundledDictionary.regexes, word: string): Dictionary => {
+        const { source, flags } = bundledDictionary.regexes[name];
+        const regexes = { ...bundledDictionary.regexes, [name]: { source: `${word}|${source}`, flags } };
+        return { ...bundledDictionary, regexes } as Dictionary;
+    };
 
     let workerResponse: { type: 'success'; artifact: MaybeNull<ModelArtifact> } | { type: 'error'; error: string };
 
@@ -39,6 +51,7 @@ describe('DetectorService: runtime model resolution', () => {
         const service: typeof DetectorService = await import('./detector.service');
         const autofill: typeof Autofill = await import('@protontech/autofill');
         return {
+            autofill,
             createDetectorService: service.createDetectorService,
             createRulesetRegistry: vi.mocked(autofill.createRulesetRegistry),
         };
@@ -46,6 +59,8 @@ describe('DetectorService: runtime model resolution', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        /** `vi.resetModules` keeps the mocked `@protontech/autofill`, so a loaded dictionary outlives its test */
+        resetDictionary();
         workerResponse = { type: 'error', error: 'not configured' };
         (sendMessage.on as Mock).mockImplementation((_message, onResponse) => onResponse(workerResponse));
         (sendMessage.onSuccess as Mock).mockResolvedValue(undefined);
@@ -140,5 +155,69 @@ describe('DetectorService: runtime model resolution', () => {
 
         expect(second.getModelId()).toBe('2026.8.2475-lr');
         expect(createRulesetRegistry).toHaveBeenCalledTimes(1);
+    });
+
+    describe('Model dictionary', () => {
+        const firstNameField = () => {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'qzxwvk';
+            return input;
+        };
+
+        test('Is loaded on init, and the matchers outside the detector use it', async () => {
+            const dictionary = withWord('IDENTITY_FIRSTNAME_ATTR_RE', 'qzxwvk');
+            workerResponse = { type: 'success', artifact: artifact('2026.10.1-rf', dictionary) };
+            vi.mocked(createModelProvider).mockReturnValue({ ok: true, provider });
+            const { autofill, createDetectorService } = await load();
+
+            expect(autofill.getIdentityFieldType(firstNameField())).toBeUndefined();
+            await createDetectorService({ root: document }).init();
+            expect(autofill.getIdentityFieldType(firstNameField())).toBe(IdentityFieldType.FIRSTNAME);
+        });
+
+        test('Falls back to the bundled model when the dictionary is rejected', async () => {
+            const dictionary = { ...withWord('IDENTITY_FIRSTNAME_ATTR_RE', 'qzxwvk'), unknown: true } as Dictionary;
+            workerResponse = { type: 'success', artifact: artifact('2026.10.1-rf', dictionary) };
+            vi.mocked(createModelProvider).mockReturnValue({ ok: true, provider });
+            const { autofill, createDetectorService, createRulesetRegistry } = await load();
+
+            const detector = createDetectorService({ root: document });
+            await detector.init();
+
+            expect(detector.getModelId()).toBe(BUNDLED_MODEL_ID);
+            expect(createRulesetRegistry).not.toHaveBeenCalled();
+            expect(autofill.getIdentityFieldType(firstNameField())).toBeUndefined();
+        });
+
+        test('Is not loaded when the weights are rejected', async () => {
+            const dictionary = withWord('IDENTITY_FIRSTNAME_ATTR_RE', 'qzxwvk');
+            workerResponse = { type: 'success', artifact: artifact('2026.10.1-rf', dictionary) };
+            vi.mocked(createModelProvider).mockReturnValue({ ok: false, error: 'unknown feature "foo"' });
+            const { autofill, createDetectorService } = await load();
+
+            await createDetectorService({ root: document }).init();
+            expect(autofill.getIdentityFieldType(firstNameField())).toBeUndefined();
+        });
+
+        test('Replaces the visibility results computed with the bundled model', async () => {
+            workerResponse = {
+                type: 'success',
+                artifact: artifact('2026.10.1-rf', withWord('HIDDEN_ATTR_RE', 'qzxhid')),
+            };
+            vi.mocked(createModelProvider).mockReturnValue({ ok: true, provider });
+            const { autofill, createDetectorService } = await load();
+
+            const element = document.createElement('div');
+            element.className = 'qzxhid';
+            element.getClientRects = () => [new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList;
+            Object.defineProperties(element, { offsetHeight: { value: 10 }, offsetWidth: { value: 10 } });
+            document.body.append(element);
+            onTestFinished(() => element.remove());
+
+            expect(autofill.isVisibleEl(element)).toBe(true);
+            await createDetectorService({ root: document }).init();
+            expect(autofill.isVisibleEl(element)).toBe(false);
+        });
     });
 });

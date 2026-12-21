@@ -4,6 +4,7 @@ import {
     flagOverride,
     flagSubtreeAsIgnored,
     getTypeScore,
+    loadDictionary,
     prepass,
     shadowPiercingContains,
     shouldRunClassifier,
@@ -63,6 +64,13 @@ const resolveModelProvider = async (): Promise<Maybe<{ modelId: string; provider
         return undefined;
     }
 
+    const loaded = loadDictionary(artifact.dictionary);
+    if (!loaded.ok) {
+        logger.warn(`[Detector] "dictionary.json" is invalid: ${loaded.error.join('; ')}`);
+        return undefined;
+    }
+
+    clearDetectionCache();
     return { modelId: artifact.modelId, provider: result.provider };
 };
 

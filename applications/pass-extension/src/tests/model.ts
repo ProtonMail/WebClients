@@ -15,11 +15,11 @@ export type ModelWorker = ReturnType<typeof createModelWorker>;
 /** Runs the worker of the calling spec on `model`, through the real selection path: experiment
  * group from the feature flags, registry and artifact from the storage. One model per spec file:
  * the content-script detector keeps the first model it resolves for the whole module. */
-export const createModelWorker = (model: TestModel) => {
-    let modelStorage: Maybe<Awaited<ReturnType<typeof readModelStorage>>>;
+export const createModelWorker = (model: TestModel, readStorage = readModelStorage) => {
+    let modelStorage: Maybe<Awaited<ReturnType<typeof readStorage>>>;
 
     beforeAll(async () => {
-        if (model !== 'bundled') modelStorage = await readModelStorage(model);
+        if (model !== 'bundled') modelStorage = await readStorage(model);
     });
 
     return {

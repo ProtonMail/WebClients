@@ -8,22 +8,31 @@ export type ModelArtifactCache = Record<string, ModelArtifact>;
 /** One entry per experiment group (`control`/`challenger`) */
 const MAX_CACHED_MODEL_ARTIFACTS = 2;
 
-const isModelArtifact = (data: unknown): data is ModelArtifact => {
+const isModelShape = (data: unknown): data is Record<string, unknown> => {
     if (!isObject(data)) return false;
     const { modelId, arch, weights } = data as Record<string, unknown>;
     return typeof modelId === 'string' && typeof arch === 'string' && isModelArch(arch) && isObject(weights);
 };
 
+const isModelArtifact = (data: unknown): data is ModelArtifact => isModelShape(data) && isObject(data.dictionary);
+
+/** Cached by releases before models carried `dictionary.json`: unusable, not corrupt */
+const isDictionaryLessModel = (data: unknown): boolean => isModelShape(data) && !('dictionary' in data);
+
 export const validateModelArtifactCache = (data: unknown): Result<{ cache: ModelArtifactCache }> => {
     if (!isObject(data)) return { ok: false, error: 'model artifact cache is not an object' };
 
+    const cache: ModelArtifactCache = {};
+
     for (const [modelId, artifact] of Object.entries(data)) {
+        if (isDictionaryLessModel(artifact)) continue;
         if (!isModelArtifact(artifact)) {
             return { ok: false, error: `model artifact cache entry "${modelId}" is malformed` };
         }
+        cache[modelId] = artifact;
     }
 
-    return { ok: true, cache: data as ModelArtifactCache };
+    return { ok: true, cache };
 };
 
 export const parseModelArtifactCache = (data: MaybeNull<string>): Result<{ cache: ModelArtifactCache }> => {

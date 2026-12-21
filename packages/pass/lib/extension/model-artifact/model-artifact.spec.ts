@@ -1,4 +1,6 @@
+import bundledDictionary from '@protontech/autofill/dictionary/generated/dictionary.json';
 import { detectionClasses } from '@protontech/autofill/types';
+import type { Dictionary } from '@protontech/autofill/types/dictionary';
 
 import {
     createModelProvider,
@@ -109,11 +111,13 @@ describe('`getModelArtifactURL`', () => {
 });
 
 describe('`createModelProvider`', () => {
+    const dictionary = bundledDictionary as Dictionary;
     test('constructs a provider from valid random forest weights', () => {
         const result = createModelProvider({
             modelId: '2026.10.2554-rf',
             arch: 'rf',
             weights: validRandomForestWeights() as any,
+            dictionary,
         });
         expect(result.ok).toBe(true);
         if (result.ok) expect(result.provider.email).toHaveProperty('model');
@@ -123,7 +127,12 @@ describe('`createModelProvider`', () => {
         const weights = validRandomForestWeights();
         delete (weights as any).email;
 
-        const result = createModelProvider({ modelId: '2026.10.2554-rf', arch: 'rf', weights: weights as any });
+        const result = createModelProvider({
+            modelId: '2026.10.2554-rf',
+            arch: 'rf',
+            weights: weights as any,
+            dictionary,
+        });
         expect(result.ok).toBe(false);
         if (!result.ok) expect(result.error).toContain('email');
     });
@@ -133,9 +142,40 @@ describe('`createModelProvider`', () => {
         delete (weights as any).email;
         delete (weights as any).otp;
 
-        const result = createModelProvider({ modelId: '2026.10.2554-rf', arch: 'rf', weights: weights as any });
+        const result = createModelProvider({
+            modelId: '2026.10.2554-rf',
+            arch: 'rf',
+            weights: weights as any,
+            dictionary,
+        });
         expect(result.ok).toBe(false);
         if (!result.ok) expect(result.error!.split('; ')).toHaveLength(2);
+    });
+
+    test('fails with the validator problems when the dictionary is rejected', () => {
+        const result = createModelProvider({
+            modelId: '2026.10.2554-rf',
+            arch: 'rf',
+            weights: validRandomForestWeights() as any,
+            dictionary: { ...dictionary, version: 2 } as unknown as Dictionary,
+        });
+        expect(result).toEqual({ ok: false, error: 'dictionary.json: version must be 1' });
+    });
+
+    test('reports the weight and dictionary problems together', () => {
+        const weights = validRandomForestWeights();
+        delete (weights as any).email;
+
+        const result = createModelProvider({
+            modelId: '2026.10.2554-rf',
+            arch: 'rf',
+            weights: weights as any,
+            dictionary: { ...dictionary, version: 2 } as unknown as Dictionary,
+        });
+        expect(result).toEqual({
+            ok: false,
+            error: expect.stringMatching(/email.*; dictionary\.json: version must be 1$/),
+        });
     });
 
     test('fails without throwing on an unrecognized architecture', () => {
@@ -157,7 +197,7 @@ describe('`fetchModelArtifact`', () => {
         const files = Object.fromEntries(
             detectionClasses.map((klass) => [`${klass}-model.json`, validRandomForestWeights()[klass]])
         );
-        const blob = await makeArtifactZip(files);
+        const blob = await makeArtifactZip({ ...files, 'dictionary.json': bundledDictionary });
         fetchMock.mockResolvedValue({ ok: true, blob: () => Promise.resolve(blob) } as Response);
 
         const result = await fetchModelArtifact('2026.10.2554-rf');
@@ -165,8 +205,40 @@ describe('`fetchModelArtifact`', () => {
         if (result.ok) {
             expect(result.artifact.modelId).toBe('2026.10.2554-rf');
             expect(result.artifact.arch).toBe('rf');
+            expect(result.artifact.dictionary).toEqual(bundledDictionary);
         }
         expect(fetchMock).toHaveBeenCalledWith(getModelArtifactURL('2026.10.2554-rf'));
+    });
+
+    describe('`dictionary.json`', () => {
+        const classFiles = () =>
+            Object.fromEntries(
+                detectionClasses.map((klass) => [`${klass}-model.json`, validRandomForestWeights()[klass]])
+            );
+
+        const fetchArtifactWith = async (files: Record<string, unknown>, rawFiles: Record<string, string> = {}) => {
+            const blob = await makeArtifactZip({ ...classFiles(), ...files }, rawFiles);
+            fetchMock.mockResolvedValue({ ok: true, blob: () => Promise.resolve(blob) } as Response);
+            return fetchModelArtifact('2026.10.2554-rf');
+        };
+
+        test('fails when the zip has no `dictionary.json`', async () => {
+            expect(await fetchArtifactWith({})).toEqual({
+                ok: false,
+                error: 'model artifact is missing "dictionary.json"',
+            });
+        });
+
+        test('fails with the JSON.parse error when `dictionary.json` is not JSON', async () => {
+            const result = await fetchArtifactWith({}, { 'dictionary.json': '{"version": 1,' });
+            expect(result.ok).toBe(false);
+            if (!result.ok) expect(result.error).toMatch(/^"dictionary\.json" is not valid JSON: \S/);
+        });
+
+        test('fails with the validator problems when the dictionary is rejected', async () => {
+            const result = await fetchArtifactWith({ 'dictionary.json': { ...bundledDictionary, version: 2 } });
+            expect(result).toEqual({ ok: false, error: 'dictionary.json: version must be 1' });
+        });
     });
 
     test('fails when a class file is missing from the zip', async () => {
@@ -214,7 +286,7 @@ describe('`fetchModelArtifact`', () => {
         const files = Object.fromEntries(
             detectionClasses.map((klass) => [`${klass}-model.json`, { bias: 'not-a-number', coeffs: [] }])
         );
-        const blob = await makeArtifactZip(files);
+        const blob = await makeArtifactZip({ ...files, 'dictionary.json': bundledDictionary });
         fetchMock.mockResolvedValue({ ok: true, blob: () => Promise.resolve(blob) } as Response);
 
         const result = await fetchModelArtifact('2026.10.2554-rf');

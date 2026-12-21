@@ -1,9 +1,14 @@
 import type { ModelArtifact } from './model-artifact';
 import { mergeModelArtifactCache, parseModelArtifactCache, validateModelArtifactCache } from './model-artifact-cache';
 
-// The cache layer only validates structure (string modelId, known arch, object weights) —
-// real weight validation happens in `createModelProvider` at load time.
-const artifactFixture = (modelId: string): ModelArtifact => ({ modelId, arch: 'rf', weights: {} as never });
+// The cache layer only validates structure (string modelId, known arch, object weights and dictionary) —
+// real validation happens in `createModelProvider` and `loadDictionary` at load time.
+const artifactFixture = (modelId: string): ModelArtifact => ({
+    modelId,
+    arch: 'rf',
+    weights: {} as never,
+    dictionary: {} as never,
+});
 
 describe('`validateModelArtifactCache`/`parseModelArtifactCache`', () => {
     const artifact: ModelArtifact = artifactFixture('2026.10.2554-rf');
@@ -49,12 +54,23 @@ describe('`validateModelArtifactCache`/`parseModelArtifactCache`', () => {
         if (!result.ok) expect(result.error).toContain('other-model');
     });
 
+    test('drops the entries cached by releases whose models had no dictionary', () => {
+        const dictionaryLess = { modelId: '2026.11.2702-rf', arch: 'rf', weights: {} };
+        const result = validateModelArtifactCache({
+            [dictionaryLess.modelId]: dictionaryLess,
+            [artifact.modelId]: artifact,
+        });
+        expect(result).toEqual({ ok: true, cache: { [artifact.modelId]: artifact } });
+    });
+
     test.each([
-        ['missing `modelId`', { arch: 'rf', weights: {} }],
-        ['missing `arch`', { modelId: 'x', weights: {} }],
-        ['an unrecognized `arch`', { modelId: 'x', arch: 'xgboost', weights: {} }],
-        ['a retired `arch`', { modelId: 'x', arch: 'lr', weights: {} }],
-        ['non-object `weights`', { modelId: 'x', arch: 'rf', weights: 'not-an-object' }],
+        ['missing `modelId`', { arch: 'rf', weights: {}, dictionary: {} }],
+        ['missing `arch`', { modelId: 'x', weights: {}, dictionary: {} }],
+        ['an unrecognized `arch`', { modelId: 'x', arch: 'xgboost', weights: {}, dictionary: {} }],
+        ['a retired `arch`', { modelId: 'x', arch: 'lr', weights: {}, dictionary: {} }],
+        ['non-object `weights`', { modelId: 'x', arch: 'rf', weights: 'not-an-object', dictionary: {} }],
+        ['non-object `dictionary`', { modelId: 'x', arch: 'rf', weights: {}, dictionary: 'not-an-object' }],
+        ['non-object `weights` and no `dictionary`', { modelId: 'x', arch: 'rf', weights: 'not-an-object' }],
     ])('fails when a cache entry has %s', (_label, entry) => {
         const result = validateModelArtifactCache({ x: entry });
         expect(result.ok).toBe(false);
@@ -62,7 +78,7 @@ describe('`validateModelArtifactCache`/`parseModelArtifactCache`', () => {
 });
 
 describe('`mergeModelArtifactCache`', () => {
-    const artifact = (modelId: string): ModelArtifact => ({ modelId, arch: 'rf', weights: {} as never });
+    const artifact = artifactFixture;
 
     test('adds a new entry', () => {
         const cache = mergeModelArtifactCache({}, artifact('control-model'));

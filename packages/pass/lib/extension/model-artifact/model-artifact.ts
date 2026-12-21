@@ -2,6 +2,8 @@ import { createRandomForestModelProvider } from '@protontech/autofill/models/ran
 import { formatValidationProblem } from '@protontech/autofill/models/validate_weights';
 import { detectionClasses } from '@protontech/autofill/types';
 import type { DetectionClass, ModelProvider } from '@protontech/autofill/types';
+import type { Dictionary } from '@protontech/autofill/types/dictionary';
+import { validateDictionary } from '@protontech/autofill/utils/dictionary';
 
 import { escapeRegex } from '@proton/shared/lib/helpers/regex';
 
@@ -28,7 +30,7 @@ export const getModelArtifactURL = (modelId: string): string =>
 
 type RandomForestWeights = Parameters<typeof createRandomForestModelProvider>[0];
 
-export type ModelArtifact = { modelId: string; arch: 'rf'; weights: RandomForestWeights };
+export type ModelArtifact = { modelId: string; arch: 'rf'; weights: RandomForestWeights; dictionary: Dictionary };
 
 export const createModelProvider = (artifact: ModelArtifact): Result<{ provider: ModelProvider }> => {
     if (!isModelArch(artifact.arch)) {
@@ -36,9 +38,14 @@ export const createModelProvider = (artifact: ModelArtifact): Result<{ provider:
     }
 
     const result = createRandomForestModelProvider(artifact.weights);
+    const dictionary = validateDictionary(artifact.dictionary);
+    const problems = [
+        ...(result.ok ? [] : result.error.map(formatValidationProblem)),
+        ...(dictionary.ok ? [] : dictionary.error.map((problem) => `dictionary.json: ${problem}`)),
+    ];
 
-    if (result.ok) return { ok: true, provider: result.value };
-    return { ok: false, error: result.error.map(formatValidationProblem).join('; ') };
+    if (result.ok && problems.length === 0) return { ok: true, provider: result.value };
+    return { ok: false, error: problems.join('; ') };
 };
 
 export const fetchModelArtifact = async (modelId: string): Promise<Result<{ artifact: ModelArtifact }>> => {
@@ -62,25 +69,30 @@ export const fetchModelArtifact = async (modelId: string): Promise<Result<{ arti
         return { ok: false, error: err instanceof Error ? err.message : 'model artifact is not a valid zip archive' };
     }
 
-    const weights = {} as Record<DetectionClass, unknown>;
+    const files = {} as Record<DetectionClass | 'dictionary', unknown>;
+    const filenames = [
+        ...detectionClasses.map((klass) => [klass, `${klass}-model.json`] as const),
+        ['dictionary', 'dictionary.json'] as const,
+    ];
 
     try {
-        for (const klass of detectionClasses) {
-            const entry = await reader.getFile(`${klass}-model.json`);
-            if (!entry) return { ok: false, error: `model artifact is missing "${klass}-model.json"` };
+        for (const [key, filename] of filenames) {
+            const entry = await reader.getFile(filename);
+            if (!entry) return { ok: false, error: `model artifact is missing "${filename}"` };
 
             try {
-                weights[klass] = JSON.parse(await entry.text());
+                files[key] = JSON.parse(await entry.text());
             } catch (err) {
                 const reason = err instanceof Error ? err.message : 'not valid JSON';
-                return { ok: false, error: `"${klass}-model.json" is not valid JSON: ${reason}` };
+                return { ok: false, error: `"${filename}" is not valid JSON: ${reason}` };
             }
         }
     } finally {
         reader.close();
     }
 
-    const artifact = { modelId, arch, weights } as ModelArtifact;
+    const { dictionary, ...weights } = files;
+    const artifact = { modelId, arch, weights, dictionary } as ModelArtifact;
     const validated = createModelProvider(artifact);
     if (!validated.ok) return { ok: false, error: validated.error };
 
