@@ -304,8 +304,8 @@ catalogs:
       specifier: ^6.0.0
       version: 6.0.0
     '@protontech/autofill':
-      specifier: 0.0.42001045
-      version: 0.0.42001045
+      specifier: 0.0.44559069
+      version: 0.0.44559069
     '@protontech/crypto':
       specifier: ^2.2.0
       version: 2.2.0
@@ -4713,10 +4713,10 @@ importers:
         version: link:../../packages/utils
       '@protontech/autofill':
         specifier: 'catalog:'
-        version: 0.0.42001045
+        version: 0.0.44559069
       '@protontech/fathom':
-        specifier: 0.0.42001045
-        version: 0.0.42001045
+        specifier: 0.0.44559069
+        version: 0.0.44559069
       '@redux-devtools/remote':
         specifier: ^0.9.5
         version: 0.9.5(react-redux@9.3.1(@types/react@18.3.33)(react@18.3.1)(redux@5.0.1))(react@18.3.1)(redux@5.0.1)
@@ -11081,7 +11081,7 @@ importers:
         version: link:../utils
       '@protontech/autofill':
         specifier: 'catalog:'
-        version: 0.0.42001045
+        version: 0.0.44559069
       '@protontech/crypto':
         specifier: 'catalog:'
         version: 2.2.0(@types/node@26.6.12)(@typescript/typescript6@6.0.2)
@@ -19238,8 +19238,8 @@ packages:
   '@protontech/authenticator-rust-core@0.28.8':
     resolution: {integrity: sha512-1pjTHiWq+ok5BOJdnckBC9kEyvIb7H5t7/XoqYVov0RhX1+b0PPatiMlXem3pZDLE3n8TKRP567vGnnKHStAjw==}
 
-  '@protontech/autofill@0.0.42001045':
-    resolution: {integrity: sha512-hFmtmiCdcwecwQcLzDgcCSny+lXVz8qiHFm6vmbd0BpbvGrNmDcQmGllbkwm0DeyCjU3L5FoNc74spHRpKIvXg==}
+  '@protontech/autofill@0.0.44559069':
+    resolution: {integrity: sha512-O/8jTB2UQjXx0rQzwVlsqi91+fHA36wbBJ6o2FlnkSa8oiD4D/VX0uBc4xuwvAWr4bnCQoWej83foB16DK9klw==}
 
   '@protontech/bip39@1.1.0':
     resolution: {integrity: sha512-hm2m+L2AESN+/F0erIBqt3/qce8eHE0VbLj4uUjKx8PUFqZ1lB6boHwd5ZK4g+3EKq1lr/n596YTJXX6f6ITEg==}
@@ -19252,8 +19252,8 @@ packages:
     peerDependencies:
       '@protontech/crypto': ^2.2.0
 
-  '@protontech/fathom@0.0.42001045':
-    resolution: {integrity: sha512-2Ple0Bh3f9Uqw8g/BWMnHxZCKoxelrkKrazlOZ+XDM3J6YjdVaWuhm9D1cXvfW7kdajGdmvDFBFl3WMaV9f09Q==}
+  '@protontech/fathom@0.0.44559069':
+    resolution: {integrity: sha512-IzJd1Rec+xyI4BJFiLC2dlUCI2Whfx6Cg8WaG2QWIxWRXv9yoB3U5jMB32zBfmwbqcQZRYq3K3XGo64YVrsCsw==}
 
   '@protontech/fetch@2.0.0':
     resolution: {integrity: sha256-1KbVjjDtqOj4jx354tG1UsqNjZAIReo7EZci7HK34fo=}
@@ -19273,8 +19273,8 @@ packages:
     resolution: {integrity: sha512-GboE1mfTF4TIyJ+qAP/MbiLWpf/UmEbLYON4PopTJH4G0Vkn7Wl86gRhDg5ZxXEJAgN2sTSvUnSeLbsStOa/sA==}
     engines: {node: '>=0.10.32'}
 
-  '@protontech/ml-inference@0.0.42001045':
-    resolution: {integrity: sha512-le/Ra1dM4BIMS4YSHH5vfrcCRLiWhX7qfBokZHxYmrKm8zK3AYYXSlOgqVGsAJqbCNs2O/S9r/oyyHmtIlcQag==}
+  '@protontech/ml-inference@0.0.44559069':
+    resolution: {integrity: sha512-KInYvST+NztGDUpYZbCLYFmTPcbyF6eyLAG16EWte/Omts4wAq3IzACDy6AyqbrSenzah7XH+uzn+PdpgmnA7w==}
 
   '@protontech/mutex-browser@1.0.5':
     resolution: {integrity: sha512-xtyH1+Y/1gNcwNmZRrEHDvKR3/iDnsVHmN8ir3SnlkZYo0vgvL2cl0huOD/cr/lryYERKwx9far7nXKbgYdW5Q==}
@@ -36866,10 +36866,10 @@ snapshots:
 
   '@protontech/authenticator-rust-core@0.28.8': {}
 
-  '@protontech/autofill@0.0.42001045':
+  '@protontech/autofill@0.0.44559069':
     dependencies:
-      '@protontech/fathom': 0.0.42001045
-      '@protontech/ml-inference': 0.0.42001045
+      '@protontech/fathom': 0.0.44559069
+      '@protontech/ml-inference': 0.0.44559069
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -36901,9 +36901,9 @@ snapshots:
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  '@protontech/fathom@0.0.42001045':
+  '@protontech/fathom@0.0.44559069':
     dependencies:
-      '@protontech/ml-inference': 0.0.42001045
+      '@protontech/ml-inference': 0.0.44559069
       jsdom: 11.12.0
     transitivePeerDependencies:
       - bufferutil
@@ -36929,7 +36929,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@protontech/ml-inference@0.0.42001045': {}
+  '@protontech/ml-inference@0.0.44559069': {}
 
   '@protontech/mutex-browser@1.0.5': {}
 
