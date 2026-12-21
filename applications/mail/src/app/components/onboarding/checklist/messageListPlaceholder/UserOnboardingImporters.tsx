@@ -72,6 +72,7 @@ export const UserOnboardingImporters = ({ goToNextStep }: Props) => {
                         onBYOEFlowStart={() => setByoeFlowInProgress(true)}
                         onProviderClick={(provider) => tracking.trackProviderSelected(provider)}
                         onComplete={async () => {
+                            setByoeFlowInProgress(false);
                             await markItemsAsDone(ChecklistKey.Import);
                             goToNextStep();
                         }}

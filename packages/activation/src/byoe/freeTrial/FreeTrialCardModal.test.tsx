@@ -14,9 +14,9 @@ vi.mock('@proton/payments-ui/client-extensions/usePaymentFacade');
 const mockUsePaymentFacade = usePaymentFacade as MockedFunction<any>;
 
 vi.mock('@proton/payments-ui/ui/components/ChargebeeWrapper', () => ({
-    ChargebeeCreditCardWrapper: ({ onInitialized }: { onInitialized: () => void }) => {
+    ChargebeeCreditCardWrapper: ({ onInitialized, layout }: { onInitialized: () => void; layout?: string }) => {
         useEffect(() => onInitialized(), []);
-        return <div data-testid="ChargebeeCard" />;
+        return <div data-testid="ChargebeeCard" data-layout={layout} />;
     },
 }));
 
@@ -65,7 +65,7 @@ describe('FreeTrialCardModal', () => {
         renderModal();
 
         screen.getByText('Start your free trial');
-        screen.getByText('2 months of Mail Plus, free. €0 today.');
+        screen.getByText('30 days of Mail Plus, free. €0 today.');
         screen.getByText('Then €4.99/month. Cancel anytime.');
         screen.getByText('Importing in the background.');
         screen.getByText('+ 10 addresses and your own domain');
@@ -74,13 +74,25 @@ describe('FreeTrialCardModal', () => {
         );
     });
 
+    it('uses the expanded Chargebee card layout', () => {
+        renderModal();
+
+        expect(screen.getByTestId('ChargebeeCard')).toHaveAttribute('data-layout', 'expanded');
+    });
+
     it('should hand the payment token over when activating', async () => {
         const onActivate = vi.fn().mockResolvedValue(undefined);
         renderModal({ onActivate });
 
         fireEvent.click(screen.getByTestId('FreeTrialCardModal:activate'));
 
-        await waitFor(() => expect(onActivate).toHaveBeenCalledWith({ paymentToken: 'token', currency: 'EUR' }));
+        await waitFor(() =>
+            expect(onActivate).toHaveBeenCalledWith({
+                paymentToken: 'token',
+                currency: 'EUR',
+                billingAddress: { CountryCode: undefined, State: null, ZipCode: null },
+            })
+        );
         expect(screen.queryByTestId('FreeTrialCardModal:error')).toBeNull();
     });
 

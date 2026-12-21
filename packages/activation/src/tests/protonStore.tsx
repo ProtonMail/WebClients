@@ -1,6 +1,7 @@
 import { combineReducers, configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
 
 import { addressesReducer } from '@proton/account/addresses';
+import { entitlementCatalogReducer } from '@proton/account/entitlementCatalog';
 import { userReducer } from '@proton/account/user';
 import { calendarsReducer } from '@proton/calendar/calendars';
 import { featuresReducer } from '@proton/features/reducer';
@@ -20,6 +21,7 @@ const rootReducer = combineReducers({
     ...categoriesReducer,
     ...importerConfigReducer,
     ...calendarsReducer,
+    ...entitlementCatalogReducer,
     features: featuresReducer.reducer,
 });
 type ActivationState = ReturnType<typeof rootReducer>;

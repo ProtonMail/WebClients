@@ -23,7 +23,6 @@ import {
     trackAccountImportBYOEError,
 } from '../telemetry/accountImportFlow';
 import type { ConnectBYOEAddressFailure, ConnectBYOEAddressResult } from './connectBYOEAddress.interface';
-import { useBYOEFreeTrial } from './freeTrial/useBYOEFreeTrial';
 import { getInitialModal, useActiveModal } from './useActiveModal';
 import type { BYOEConnectRequest } from './useBYOEConnectFlow';
 import { useConnectBYOEAddress } from './useConnectBYOEAddress';
@@ -36,6 +35,14 @@ interface Props {
     request: BYOEConnectRequest;
     /** Called once every modal is gone and nothing is still running: the session can be unmounted. */
     onFinished: () => void;
+    /**
+     * Free trial mode, set while the trial modal is on screen (the session is not finished before it is gone).
+     * Once the address is connected the caller is asked first. When it takes over (`true`), the trial goes on in
+     * its own modal and the regular post-connection modals do not open. Failures are handled as usual.
+     */
+    freeTrial?: {
+        onConnected: (result: Extract<ConnectBYOEAddressResult, { status: 'success' }>) => Promise<boolean>;
+    };
 }
 
 /**
@@ -51,15 +58,14 @@ export const useBYOEConnectSession = ({
     hasAccessToBYOE,
     request,
     onFinished,
+    freeTrial,
 }: Props) => {
     const { createNotification } = useNotifications();
     const easySwitchDispatch = useEasySwitchDispatch();
 
     const [user] = useUser();
 
-    const { isFreeTrialAvailable } = useBYOEFreeTrial();
-
-    const { activeModal, modalProps, showModal, closeModal } = useActiveModal();
+    const { activeModal, modalProps, showModal, closeModal, dismissModal } = useActiveModal();
 
     // Number of connections in progress
     const [pendingCount, setPendingCount] = useState(0);
@@ -133,6 +139,14 @@ export const useBYOEConnectSession = ({
 
         // Not awaited: the success screen must not wait for two feature writes
         void markInboxCleanupDue({ importEmails: result.importEmails });
+
+        if (freeTrial && (await freeTrial.onConnected(result))) {
+            // The trial continues in its modal: the loading state resets, but the regular post-connection
+            // modals (more storage, setup success) do not open
+            easySwitchDispatch(changeCreateLoadingState('idle'));
+            return;
+        }
+
         onConnectionComplete();
         easySwitchDispatch(
             setBYOEFlowResult({
@@ -209,6 +223,9 @@ export const useBYOEConnectSession = ({
         }
     };
 
+    /** Drops the sync modal at once, for the free trial flow that has its own modal and animates it out itself. */
+    const dismissSyncModal = () => dismissModal('sync');
+
     const handleOpenSyncModal = (expectedEmailAddress: string | undefined) =>
         showModal({ type: 'sync', expectedEmailAddress });
 
@@ -218,7 +235,7 @@ export const useBYOEConnectSession = ({
     }, [request]);
 
     // A connection can outlive the modal that started it (the user closes it while waiting): keep going until done
-    const isActive = activeModal !== undefined || pendingCount > 0;
+    const isActive = activeModal !== undefined || pendingCount > 0 || freeTrial !== undefined;
     const hasStartedRef = useRef(false);
     useEffect(() => {
         if (isActive) {
@@ -231,9 +248,9 @@ export const useBYOEConnectSession = ({
     return {
         activeModal,
         modalProps,
-        isFreeTrialAvailable,
         handleOpenSyncModal,
         handleCloseForwardingModal,
+        dismissSyncModal,
         handleBYOEWithImportCallback: (args: Parameters<typeof handleBYOEWithImportCallback>[0]) =>
             trackPending(() => handleBYOEWithImportCallback(args)),
         handleClaimAddress: (args: Parameters<typeof handleClaimAddress>[0]) =>

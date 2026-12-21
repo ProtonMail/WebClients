@@ -143,62 +143,6 @@ describe('GmailSyncModal', () => {
         screen.getByText('Automatically forward');
     });
 
-    it('should show the free trial modal instead of the add byoe modal when it is a free trial', () => {
-        easySwitchRender(
-            <GmailSyncModal
-                open
-                source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS}
-                onBYOECallback={() => {}}
-                hasAccessToBYOE
-                isFreeTrial
-            />
-        );
-
-        screen.getByTestId('EasySwitch:FreeTrialBYOEModal');
-        expect(screen.queryByTestId('EasySwitch:AddBYOEModal')).toBeNull();
-    });
-
-    it('should not show the free trial modal without access to BYOE', () => {
-        easySwitchRender(
-            <GmailSyncModal
-                open
-                source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS}
-                onBYOECallback={() => {}}
-                hasAccessToBYOE={false}
-                isFreeTrial
-            />
-        );
-
-        expect(screen.queryByTestId('EasySwitch:FreeTrialBYOEModal')).toBeNull();
-        screen.getByText('Automatically forward');
-    });
-
-    it('should call onBYOECallback without import period from the free trial modal', async () => {
-        const mockBYOECallback = vi.fn();
-
-        easySwitchRender(
-            <GmailSyncModal
-                open
-                source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS}
-                hasAccessToBYOE
-                isFreeTrial
-                onBYOECallback={mockBYOECallback}
-            />
-        );
-
-        fireEvent.click(screen.getByLabelText(/Connect only/));
-        fireEvent.click(screen.getByText('Continue with Google'));
-
-        await waitFor(() => {
-            expect(mockBYOECallback).toHaveBeenCalledWith({
-                hasError: false,
-                importEmails: false,
-                importPeriod: undefined,
-                token: undefined,
-            });
-        });
-    });
-
     it('should call onBYOECallback with importEmails true when the checkbox is ticked', async () => {
         const mockSyncCallback = vi.fn();
         const mockBYOEWithImportCallback = vi.fn();

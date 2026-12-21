@@ -7,6 +7,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import useLoading from '@proton/hooks/useLoading';
 import { usePaymentFacade } from '@proton/payments-ui/client-extensions/usePaymentFacade';
 import { ChargebeeCreditCardWrapper } from '@proton/payments-ui/ui/components/ChargebeeWrapper';
+import type { BillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import { PAYMENT_METHOD_TYPES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { isV5PaymentToken } from '@proton/payments/core/type-guards';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
@@ -17,16 +18,24 @@ import noop from '@proton/utils/noop';
 
 import { FreeTrialPill } from './FreeTrialPill';
 import { FreeTrialPriceNote } from './FreeTrialPriceNote';
-import { BYOE_FREE_TRIAL_MONTHS } from './constants';
+import { BYOE_FREE_TRIAL_DAYS } from './constants';
 import { isHandledPaymentError } from './isHandledPaymentError';
-import type { FreeTrialPayment } from './types';
+import type { ActivateFreeTrial, FreeTrialActivation } from './types';
 import { useFreeTrialPlan } from './useFreeTrialPlan';
+
+/** The billing address of the card: the country and postal code the card form collected. */
+const getBillingAddress = (countryCode: string, postalCode: string): BillingAddress => ({
+    CountryCode: countryCode,
+    State: null,
+    ZipCode: postalCode || null,
+});
 
 interface Props {
     app: ProductParam;
-    /** Called with the verified payment token. Rejects when the activation fails. */
-    onActivate: (payment: FreeTrialPayment) => Promise<void>;
-    onNotNow: () => void;
+    /** Starts the trial with the verified payment token. Rejects when the activation fails. */
+    onActivate: (payment: Parameters<ActivateFreeTrial>[0]) => Promise<FreeTrialActivation>;
+    /** What "Not now" does: the flow starts the trial without a card, the standalone modal closes. May reject. */
+    onNotNow: () => Promise<void>;
     /** Reports whether the close button must be locked: the card is processed or the trial is activating. */
     onBusyChange?: (busy: boolean) => void;
 }
@@ -64,6 +73,10 @@ export const FreeTrialCardStep = ({ app, onActivate, onNotNow, onBusyChange }: P
                     await onActivate({
                         paymentToken: chargeablePaymentParameters.PaymentToken,
                         currency: plan.currency,
+                        billingAddress: getBillingAddress(
+                            paymentFacade.chargebeeCard.countryCode,
+                            paymentFacade.chargebeeCard.postalCode
+                        ),
                     });
                 } catch (e) {
                     setError(
@@ -84,6 +97,16 @@ export const FreeTrialCardStep = ({ app, onActivate, onNotNow, onBusyChange }: P
             paymentFacade.methods.selectMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_CARD);
         }
     }, [loadingMethods]);
+
+    const handleNotNow = async () => {
+        setError(undefined);
+
+        try {
+            await withProcessing(() => onNotNow());
+        } catch (e) {
+            setError(getApiErrorMessage(e) || c('Error').t`We couldn't start your free trial. Please try again.`);
+        }
+    };
 
     const handleSubmit = async (event: FormEvent) => {
         event.preventDefault();
@@ -120,9 +143,9 @@ export const FreeTrialCardStep = ({ app, onActivate, onNotNow, onBusyChange }: P
                 </h1>
                 <p className="m-0 color-weak text-wrap-balance">
                     {c('Description').ngettext(
-                        msgid`${BYOE_FREE_TRIAL_MONTHS} month of ${mailPlusName}, free. ${plan.todayPrice} today.`,
-                        `${BYOE_FREE_TRIAL_MONTHS} months of ${mailPlusName}, free. ${plan.todayPrice} today.`,
-                        BYOE_FREE_TRIAL_MONTHS
+                        msgid`${BYOE_FREE_TRIAL_DAYS} day of ${mailPlusName}, free. ${plan.todayPrice} today.`,
+                        `${BYOE_FREE_TRIAL_DAYS} days of ${mailPlusName}, free. ${plan.todayPrice} today.`,
+                        BYOE_FREE_TRIAL_DAYS
                     )}
                 </p>
             </div>
@@ -133,6 +156,7 @@ export const FreeTrialCardStep = ({ app, onActivate, onNotNow, onBusyChange }: P
                 )}
             >
                 <ChargebeeCreditCardWrapper
+                    layout="expanded"
                     onInitialized={() => setChargebeeFormInitialized(true)}
                     iframeHandles={paymentFacade.iframeHandles}
                     chargebeeCard={paymentFacade.chargebeeCard}
@@ -162,7 +186,7 @@ export const FreeTrialCardStep = ({ app, onActivate, onNotNow, onBusyChange }: P
                     shape="ghost"
                     fullWidth
                     disabled={busy}
-                    onClick={onNotNow}
+                    onClick={() => handleNotNow().catch(noop)}
                     data-testid="FreeTrialCardModal:notNow"
                 >
                     {c('Action').t`Not now`}

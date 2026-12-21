@@ -277,6 +277,10 @@ type ProductStatus = {
     Error: string;
 };
 
+export interface ApiMailImportTrialEligibility {
+    Eligible: boolean;
+}
+
 interface ApiImporterOrganizationUserEligibility {
     IsEligible: boolean;
     Reasons: string[];

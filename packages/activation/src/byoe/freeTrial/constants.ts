@@ -1,5 +1,6 @@
 /**
- * Length of the free trial shown in the copy, as in the design.
- * The backend decides the real length (TrialType::Byoe), so keep both in sync until the API exposes it.
+ * Length of the free trial in days, as the backend computes it for `TrialType::MailImport`
+ * (`MAIL_IMPORT_TRIAL_PERIOD_IN_DAYS` in Slim-API). The activation returns the real end date,
+ * so this is only for the copy shown before the trial starts.
  */
-export const BYOE_FREE_TRIAL_MONTHS = 2;
+export const BYOE_FREE_TRIAL_DAYS = 30;

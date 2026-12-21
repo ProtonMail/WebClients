@@ -11,6 +11,10 @@ import { useBYOEFreeTrial } from './useBYOEFreeTrial';
 vi.mock('./useBYOEFreeTrial');
 const mockUseBYOEFreeTrial = useBYOEFreeTrial as MockedFunction<any>;
 
+vi.mock('./useActivateFreeTrial', () => ({
+    useActivateFreeTrial: vi.fn(() => vi.fn().mockResolvedValue({ trialEndDate: new Date() })),
+}));
+
 vi.mock('./FreeTrialCardFlow', () => ({
     FreeTrialCardFlow: ({ onClose }: any) => (
         <div data-testid="FreeTrialCardFlow">
