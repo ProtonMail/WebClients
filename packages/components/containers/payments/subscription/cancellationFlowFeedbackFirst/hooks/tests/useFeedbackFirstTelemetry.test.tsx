@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import type { Mock, MockedFunction } from 'vitest';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { PLANS } from '@proton/payments/core/constants';
@@ -22,9 +22,9 @@ vi.mock('@proton/account/user/hooks', () => ({
     useUser: () => [{}, false],
 }));
 
-vi.mock('@proton/account/subscription/hooks');
+vi.mock('@proton/account/allSubscriptions/hooks');
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementCatalog: () => [undefined] }));
-const mockUseSubscription = useSubscription as MockedFunction<any>;
+const mockUseAllSubscriptions = useAllSubscriptions as MockedFunction<any>;
 
 vi.mock('@proton/account/userSettings/hooks');
 const mockUseUserSettings = useUserSettings as MockedFunction<any>;
@@ -54,7 +54,7 @@ describe('useFeedbackFirstTelemetry', () => {
         vi.clearAllMocks();
         mockSilentApi = vi.fn();
         mockUseSilentApi.mockReturnValue(mockSilentApi);
-        mockUseSubscription.mockReturnValue([mailSubscription, false]);
+        mockUseAllSubscriptions.mockReturnValue([[mailSubscription, lumoSubscription], false]);
         mockUseUserSettings.mockReturnValue([{}, false]);
     });
 
@@ -141,7 +141,7 @@ describe('useFeedbackFirstTelemetry', () => {
         expect(mockSendMultipleTelemetryData).not.toHaveBeenCalled();
     });
 
-    it('should describe the given subscription, not the one from useSubscription', () => {
+    it('should describe the given subscription and list every subscription', () => {
         const { result } = renderHook(() => useFeedbackFirstTelemetry(lumoSubscription));
 
         result.current.startCancellation();
@@ -150,7 +150,10 @@ describe('useFeedbackFirstTelemetry', () => {
             expect.objectContaining({ Dimensions: expect.objectContaining({ couponCode: 'LUMOCOUPON' }) })
         );
         expect(getBaseTelemetryDimensions).toHaveBeenCalledWith(
-            expect.objectContaining({ subscription: lumoSubscription })
+            expect.objectContaining({
+                appSubscription: lumoSubscription,
+                allSubscriptions: [mailSubscription, lumoSubscription],
+            })
         );
     });
 });

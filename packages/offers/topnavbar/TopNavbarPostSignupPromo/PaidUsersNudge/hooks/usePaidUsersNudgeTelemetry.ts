@@ -1,7 +1,7 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { useTelemetrySubscriptions } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { TelemetryMeasurementGroups, type TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
 import { sendTelemetryReportWithBaseDimensions } from '@proton/shared/lib/helpers/metrics';
 
@@ -30,14 +30,14 @@ interface Props {
 export const usePaidUsersNudgeTelemetry = ({ plan }: Props) => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const telemetrySubscriptions = useTelemetrySubscriptions();
     const [userSettings] = useUserSettings();
 
     const sendPaidUserNudgeReport = (options: TelemetryOptions) => {
         void sendTelemetryReportWithBaseDimensions({
             api,
             user,
-            subscription,
+            ...telemetrySubscriptions,
             userSettings,
             measurementGroup: TelemetryMeasurementGroups.paidUsersNudge,
             event: options.event,

@@ -1,8 +1,8 @@
 import type { TypedStartListening } from '@reduxjs/toolkit';
 
+import { subscriptionForAppThunk } from '@proton/account/allSubscriptions/subscriptionForApp';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
 import { organizationThunk } from '@proton/account/organization';
-import { subscriptionThunk } from '@proton/account/subscription';
 import { userThunk } from '@proton/account/user';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import { getVisualCalendars, groupCalendarsByTaxonomy } from '@proton/calendar/calendar';
@@ -10,6 +10,7 @@ import { calendarSettingsThunk } from '@proton/calendar/calendarUserSettings';
 import { calendarsThunk } from '@proton/calendar/calendars';
 import type { ProtonDispatch, ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { TelemetryHeartbeatEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
+import { APPS } from '@proton/shared/lib/constants';
 import { sendTelemetryReportWithBaseDimensions } from '@proton/shared/lib/helpers/metrics';
 import type { ThemeSetting } from '@proton/theme/themes';
 import { PROTON_DEFAULT_THEME_SETTINGS, PROTON_THEMES_MAP } from '@proton/theme/themes';
@@ -34,12 +35,19 @@ export const calendarSettingsHeartbeatListener = (startListening: AppStartListen
                 return;
             }
 
-            const [calendars, calendarSettings, userSettings, user, subscription, organization] = await Promise.all([
+            const [
+                calendars,
+                calendarSettings,
+                userSettings,
+                user,
+                { subscriptionForApp, allSubscriptions },
+                organization,
+            ] = await Promise.all([
                 listenerApi.dispatch(calendarsThunk()),
                 listenerApi.dispatch(calendarSettingsThunk()),
                 listenerApi.dispatch(userSettingsThunk()),
                 listenerApi.dispatch(userThunk()),
-                listenerApi.dispatch(subscriptionThunk()),
+                listenerApi.dispatch(subscriptionForAppThunk(APPS.PROTONCALENDAR)),
                 listenerApi.dispatch(organizationThunk()),
             ]);
 
@@ -55,7 +63,8 @@ export const calendarSettingsHeartbeatListener = (startListening: AppStartListen
 
             void sendTelemetryReportWithBaseDimensions({
                 user,
-                subscription,
+                appSubscription: subscriptionForApp,
+                allSubscriptions,
                 userSettings,
                 api: listenerApi.extra.api,
                 measurementGroup: TelemetryMeasurementGroups.calendarSettingsHeartBeat,

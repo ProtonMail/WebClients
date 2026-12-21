@@ -9,7 +9,7 @@ import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitleme
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
 
-import { useSubscriptionForApp } from './useSubscriptionForApp';
+import { useSubscriptionForApp, useTelemetrySubscriptions } from './useSubscriptionForApp';
 
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({
     useAllSubscriptions: vi.fn(),
@@ -34,6 +34,17 @@ describe('useSubscriptionForApp', () => {
             entitlementCatalog: catalog,
             isLoading: false,
         });
+    });
+
+    it('returns the app subscription alongside the full list for telemetry', () => {
+        const vpn = buildSubscription(PLANS.VPN2024);
+        const mail = buildSubscription(PLANS.MAIL);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[vpn, mail], false]);
+        vi.mocked(useConfig).mockReturnValue({ APP_NAME: APPS.PROTONMAIL } as ReturnType<typeof useConfig>);
+
+        const { result } = renderHook(() => useTelemetrySubscriptions());
+
+        expect(result.current).toEqual({ appSubscription: mail, allSubscriptions: [vpn, mail] });
     });
 
     it('returns the subscription that covers the current app', () => {

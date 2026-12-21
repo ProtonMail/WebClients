@@ -41,6 +41,7 @@
         "./allowAddressDeletion/hooks": "./allowAddressDeletion/hooks.ts",
         "./allSubscriptions": "./allSubscriptions/index.ts",
         "./allSubscriptions/hooks": "./allSubscriptions/hooks.ts",
+        "./allSubscriptions/subscriptionForApp": "./allSubscriptions/subscriptionForApp.ts",
         "./apiStatus": "./apiStatus/index.ts",
         "./appName": "./appName/index.ts",
         "./authenticationService/authenticationListener": "./authenticationService/authenticationListener.ts",

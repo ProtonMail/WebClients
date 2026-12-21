@@ -1,4 +1,5 @@
 import type { AddressKeysState } from '@proton/account/addressKeys';
+import type { EntitlementCatalogState } from '@proton/account/entitlementCatalog';
 import type { OrganizationKeyState } from '@proton/account/organizationKey';
 import type { SubscriptionState } from '@proton/account/subscription';
 import type { UserInvitationsState } from '@proton/account/userInvitations';
@@ -16,4 +17,5 @@ export interface RequiredState
         UserInvitationsState,
         MailSettingState,
         CategoriesState,
-        SubscriptionState {}
+        SubscriptionState,
+        EntitlementCatalogState {}

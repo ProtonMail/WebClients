@@ -1,3 +1,5 @@
+import isTruthy from '@proton/utils/isTruthy';
+
 import { getSilentApi } from '../api/helpers/customConfig';
 import { metrics } from '../api/metrics';
 import type { TelemetryReport } from '../api/telemetry';
@@ -9,8 +11,7 @@ import type { UserModel } from '../interfaces/User';
 import type { UserSettings } from '../interfaces/UserSettings';
 import { getIsB2BAudienceFromSubscription } from '../payments/subscription/helpers/plan-audience';
 import { getPlanName } from '../payments/subscription/helpers/plan-info';
-import type { MaybeFreeSubscription } from '../payments/subscription/interface';
-import { isFreeSubscription } from '../payments/type-guards';
+import type { Subscription } from '../payments/subscription/interface';
 import { BatchQueue } from './batchQueue';
 import { getAccountAgeForDimension, getCycleForDimension } from './metrics.helpers';
 import { wait } from './promise';
@@ -109,10 +110,18 @@ export const sendTelemetryReport = async ({
     }
 };
 
+const getPlansDimension = (allSubscriptions: Subscription[]) =>
+    allSubscriptions
+        .map((subscription) => getPlanName(subscription))
+        .filter(isTruthy)
+        .sort()
+        .join(',') || 'free';
+
 interface SendTelemetryReportWithBaseDimensionArgs extends SendTelemetryReportArgs {
     api: Api;
     user: UserModel;
-    subscription: MaybeFreeSubscription;
+    appSubscription: Subscription | undefined;
+    allSubscriptions: Subscription[];
     userSettings?: UserSettings;
     silence?: boolean;
 }
@@ -125,20 +134,23 @@ interface SendTelemetryReportWithBaseDimensionArgs extends SendTelemetryReportAr
  *   - cycle
  *   - audience
  *   - is_free
+ *   - plans
  */
 export const getBaseTelemetryDimensions = ({
     user,
-    subscription,
+    appSubscription,
+    allSubscriptions,
     userSettings,
 }: {
     user: UserModel;
-    subscription: MaybeFreeSubscription;
+    appSubscription: Subscription | undefined;
+    allSubscriptions: Subscription[];
     userSettings?: UserSettings;
 }) => {
-    const subscriptionName = isFreeSubscription(subscription) ? 'free' : getPlanName(subscription);
+    const subscriptionName = appSubscription ? getPlanName(appSubscription) : 'free';
 
     let audience = 'free';
-    if (getIsB2BAudienceFromSubscription(subscription)) {
+    if (getIsB2BAudienceFromSubscription(appSubscription)) {
         audience = 'b2b';
     } else if (!user.isFree) {
         audience = 'b2c';
@@ -150,7 +162,8 @@ export const getBaseTelemetryDimensions = ({
         subscription: String(subscriptionName),
         audience,
         isFree: subscriptionName === 'free' ? 'true' : 'false',
-        cycle: getCycleForDimension(subscription?.Cycle),
+        cycle: getCycleForDimension(appSubscription?.Cycle),
+        plans: getPlansDimension(allSubscriptions),
     };
 };
 
@@ -162,11 +175,13 @@ export const getBaseTelemetryDimensions = ({
  *   - cycle
  *   - audience
  *   - is_free
+ *   - plans
  */
 export const sendTelemetryReportWithBaseDimensions = async ({
     api,
     user,
-    subscription,
+    appSubscription,
+    allSubscriptions,
     userSettings,
     measurementGroup,
     event,
@@ -183,7 +198,7 @@ export const sendTelemetryReportWithBaseDimensions = async ({
         silence,
         dimensions: {
             ...dimensions,
-            ...getBaseTelemetryDimensions({ user, subscription, userSettings }),
+            ...getBaseTelemetryDimensions({ user, appSubscription, allSubscriptions, userSettings }),
         },
         delay,
     });

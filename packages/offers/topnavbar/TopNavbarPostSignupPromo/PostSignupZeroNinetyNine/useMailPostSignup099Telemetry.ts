@@ -1,7 +1,7 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { useTelemetrySubscriptions } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import {
     type TelemetryEvents,
@@ -17,7 +17,7 @@ import { getZeroNinetyNineOfferAgeCategory } from './zeroNinetyNineOfferState';
 export const useMailPostSignup099Telemetry = () => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const telemetrySubscriptions = useTelemetrySubscriptions();
     const [userSettings] = useUserSettings();
 
     const sendReport = (event: TelemetryEvents, dimensions?: SimpleMap<string>) => {
@@ -33,7 +33,7 @@ export const useMailPostSignup099Telemetry = () => {
                 Event: event,
                 Dimensions: {
                     ...dimensions,
-                    ...getBaseTelemetryDimensions({ user, subscription, userSettings }),
+                    ...getBaseTelemetryDimensions({ user, ...telemetrySubscriptions, userSettings }),
                 },
             })
         );

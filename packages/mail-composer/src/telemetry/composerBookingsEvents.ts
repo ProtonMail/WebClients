@@ -1,6 +1,6 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { useTelemetrySubscriptions } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { TelemetryComposerBookingsEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getBaseTelemetryDimensions } from '@proton/shared/lib/helpers/metrics';
 import { defineEvent } from '@proton/telemetry-tracker/lib/defineEvent';
@@ -52,6 +52,7 @@ const baseDimensions = {
     subscription: topValues(),
     audience: topValues(),
     cycle: topValues(),
+    plans: topValues(),
     editorVersion: allowed(EDITOR_VERSIONS),
 };
 
@@ -121,12 +122,16 @@ const bookingLimitDisplayed = defineEvent({
 
 export const useComposerBookingsTracking = () => {
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const telemetrySubscriptions = useTelemetrySubscriptions();
     const [userSettings] = useUserSettings();
     const editorVersion = useEditorVersion();
 
     const getBaseDimensions = (): BaseDimensions => {
-        const { isFree, ...dimensions } = getBaseTelemetryDimensions({ user, subscription, userSettings });
+        const { isFree, ...dimensions } = getBaseTelemetryDimensions({
+            user,
+            ...telemetrySubscriptions,
+            userSettings,
+        });
         return { ...dimensions, editorVersion };
     };
 

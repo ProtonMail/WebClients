@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { useGetSubscription } from '@proton/account/subscription/hooks';
+import { useGetSubscriptionForApp } from '@proton/account/allSubscriptions/hooks';
 import { useGetUser } from '@proton/account/user/hooks';
 import { useGetUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
@@ -10,7 +10,7 @@ import {
     type TelemetryEvents,
     TelemetryMeasurementGroups,
 } from '@proton/shared/lib/api/telemetry';
-import type { CategoryLabelID } from '@proton/shared/lib/constants';
+import { APPS, type CategoryLabelID } from '@proton/shared/lib/constants';
 import { sendTelemetryReportWithBaseDimensions } from '@proton/shared/lib/helpers/metrics';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
@@ -26,7 +26,7 @@ type CategoriesClickSource = 'tab' | 'commander' | 'shortcuts';
 export const useCategoriesTelemetry = () => {
     const api = useApi();
     const getUser = useGetUser();
-    const getSubscription = useGetSubscription();
+    const getSubscriptionForApp = useGetSubscriptionForApp();
     const getUserSettings = useGetUserSettings();
     const getMailSettings = useGetMailSettings();
 
@@ -38,23 +38,24 @@ export const useCategoriesTelemetry = () => {
             dimensions?: Record<string, string>,
             values?: SimpleMap<number>
         ) => {
-            const [user, subscription, userSettings] = await Promise.all([
+            const [user, subscriptions, userSettings] = await Promise.all([
                 getUser(),
-                getSubscription(),
+                getSubscriptionForApp(APPS.PROTONMAIL),
                 getUserSettings(),
             ]).catch((e) => {
                 traceInitiativeError(SentryMailInitiatives.CATEGORIES_VIEW, e);
                 return [];
             });
 
-            if (!user || !subscription || !userSettings) {
+            if (!user || !subscriptions || !userSettings) {
                 return;
             }
 
             void sendTelemetryReportWithBaseDimensions({
                 api,
                 user,
-                subscription,
+                appSubscription: subscriptions.subscriptionForApp,
+                allSubscriptions: subscriptions.allSubscriptions,
                 userSettings,
                 measurementGroup: TelemetryMeasurementGroups.categoriesView,
                 event,

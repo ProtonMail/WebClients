@@ -1,3 +1,4 @@
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
@@ -36,6 +37,7 @@ export const useSendFeedbackFirstReport = () => {
     const silentApi = useSilentApi();
     const [user] = useUser();
     const [userSettings] = useUserSettings();
+    const [allSubscriptions = []] = useAllSubscriptions();
 
     return (subscription: Subscription, event: TelemetryEvents, dimensions?: Record<string, string>) => {
         void silentApi(
@@ -46,7 +48,12 @@ export const useSendFeedbackFirstReport = () => {
                     ...dimensions,
                     couponCode: subscription.CouponCode || undefined,
                     feedbackFirstCancellationEnabled: 'true',
-                    ...getBaseTelemetryDimensions({ user, subscription, userSettings }),
+                    ...getBaseTelemetryDimensions({
+                        user,
+                        appSubscription: subscription,
+                        allSubscriptions,
+                        userSettings,
+                    }),
                 },
             })
         );
