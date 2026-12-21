@@ -1,4 +1,4 @@
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import runInQueue from '@proton/shared/lib/helpers/runInQueue';
 import isTruthy from '@proton/utils/isTruthy';

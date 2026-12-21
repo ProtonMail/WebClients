@@ -100,8 +100,12 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
     const folderUid = path.crumbs.at(-1)?.uid;
     const isDeviceRoot = path.location === FilePickerLocation.Devices && path.crumbs.length === 1;
     const roleCheckUid = path.location === FilePickerLocation.MyFiles || isDeviceRoot ? undefined : folderUid;
-    const [writableFolder, setWritableFolder] = useState<{ uid: string; isWritable: boolean } | undefined>();
+    const [writableFolder, setWritableFolder] = useState<
+        { uid: string; isWritable: boolean | undefined } | undefined
+    >();
     useEffect(() => {
+        // Reopening a share requires a fresh check even if the previous visit allowed writes.
+        setWritableFolder(undefined);
         if (!roleCheckUid) {
             return;
         }
@@ -116,10 +120,9 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
                 }
             })
             .catch((error) => {
-                // Unknown role: Upload stays on, and Drive refuses the upload if it must.
                 sendErrorReport(error);
                 if (isCurrent) {
-                    setWritableFolder({ uid: roleCheckUid, isWritable: true });
+                    setWritableFolder({ uid: roleCheckUid, isWritable: undefined });
                 }
             });
         return () => {
@@ -134,6 +137,8 @@ export const useFilePickerUpload = ({ path, onUploaded }: Props) => {
     } else if (roleCheckUid) {
         if (writableFolder?.uid !== roleCheckUid) {
             blockedReason = UploadBlockedReason.Checking;
+        } else if (writableFolder.isWritable === undefined) {
+            blockedReason = UploadBlockedReason.Unavailable;
         } else if (!writableFolder.isWritable) {
             blockedReason = UploadBlockedReason.ReadOnly;
         }

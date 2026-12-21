@@ -1,4 +1,4 @@
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 import type { DownloadController, ProtonDriveClient } from '@proton/drive/sdk';
 import { ProtonDriveError } from '@proton/drive/sdk';
 

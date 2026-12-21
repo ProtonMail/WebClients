@@ -92,6 +92,7 @@ describe('iteratePickerItems', () => {
                 modificationTime: new Date('2026-11-02T00:00:00Z'),
                 revisionUid: file.activeRevision?.uid,
                 hasSignatureIssues: false,
+                isViewOnly: false,
             },
             expect.objectContaining({ uid: 'folder', name: 'Documents', type: NodeType.Folder, size: undefined }),
         ]);

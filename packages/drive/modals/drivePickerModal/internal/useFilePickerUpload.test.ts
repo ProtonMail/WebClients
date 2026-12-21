@@ -359,12 +359,23 @@ describe('useFilePickerUpload', () => {
         expect(uploadManager.upload).not.toHaveBeenCalled();
     });
 
-    it('keeps Upload on and reports the error when the folder role cannot be read', async () => {
+    it('checks permissions again before allowing writes to a revisited share', async () => {
+        const { result, rerender } = render(docs);
+        await waitFor(() => expect(result.current.canUpload).toBe(true));
+        rerender({ path: myFilesRoot });
+        drive.getNode.mockRejectedValueOnce(new Error('offline'));
+        rerender({ path: docs });
+        expect(result.current.blockedReason).toBe(UploadBlockedReason.Checking);
+        await waitFor(() => expect(result.current.blockedReason).toBe(UploadBlockedReason.Unavailable));
+    });
+
+    it('keeps Upload off and reports the error when the folder role cannot be read', async () => {
         const error = new Error('offline');
         drive.getNode.mockRejectedValueOnce(error);
         const { result } = render(docs);
 
-        await waitFor(() => expect(result.current.canUpload).toBe(true));
+        await waitFor(() => expect(result.current.blockedReason).toBe(UploadBlockedReason.Unavailable));
+        expect(result.current.canUpload).toBe(false);
         expect(sendErrorReport).toHaveBeenCalledWith(error);
     });
 

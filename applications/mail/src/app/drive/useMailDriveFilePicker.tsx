@@ -9,7 +9,7 @@ export const useMailDriveFilePicker: ComposerMessageHost['useDriveFilePicker'] =
 
     const openDriveFilePicker = useCallback(() => {
         // Picked files aren't attached yet: Add just closes the picker.
-        showDriveFilePicker?.({ onPick: async () => {} });
+        showDriveFilePicker?.({ mode: 'file', onPick: async () => {} });
     }, [showDriveFilePicker]);
 
     return { openDriveFilePicker: showDriveFilePicker ? openDriveFilePicker : undefined };

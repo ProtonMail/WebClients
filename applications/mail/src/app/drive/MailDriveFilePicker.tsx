@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { useFilePickerModal } from '@proton/drive/public/filePickerModal';
+import { useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 
 import type { ShowDriveFilePicker } from './MailDriveProvider';
 
@@ -10,16 +10,16 @@ interface MailDriveFilePickerProps {
 
 /** Imports Drive's picker, so like `DriveStarter` it's only ever loaded lazily. Hands its opener to `onReady`. */
 const MailDriveFilePicker = ({ onReady }: MailDriveFilePickerProps) => {
-    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
 
     useEffect(() => {
-        onReady(showFilePickerModal);
+        onReady(showDrivePickerModal);
         return () => {
             onReady(undefined);
         };
-    }, [onReady, showFilePickerModal]);
+    }, [onReady, showDrivePickerModal]);
 
-    return filePickerModal;
+    return drivePickerModal;
 };
 
 export default MailDriveFilePicker;

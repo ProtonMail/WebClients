@@ -2,15 +2,9 @@ import { c, msgid } from 'ttag';
 
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
+import { FolderBlockedReason } from './folderPickerRules';
 import type { FilePickerSortField } from './types';
 import { FilePickerLocation } from './types';
-
-// TODO: add a "Recent" location once the Drive SDK can list recently accessed nodes.
-export const FILE_PICKER_LOCATIONS = [
-    FilePickerLocation.MyFiles,
-    FilePickerLocation.SharedWithMe,
-    FilePickerLocation.Devices,
-];
 
 /** The columns the list can be sorted by, in the order the sort menu shows them. */
 export const FILE_PICKER_SORT_FIELDS: FilePickerSortField[] = ['name', 'modificationTime', 'size'];
@@ -58,3 +52,31 @@ export const getPhoneLimitLabel = (maxItems: number) =>
     c('Info').ngettext(msgid`Select up to ${maxItems} file`, `Select up to ${maxItems} files`, maxItems);
 
 export const getNotSupportedLabel = () => c('Info').t`Not supported`;
+
+/** Folder mode sorts by name or date: folders have no size. */
+export const FOLDER_PICKER_SORT_FIELDS: FilePickerSortField[] = ['name', 'modificationTime'];
+
+/** Shown next to the disabled submit button. Nothing while the folder is being checked. */
+export const getFolderBlockedLabel = (reason: FolderBlockedReason | undefined) => {
+    switch (reason) {
+        case FolderBlockedReason.Unavailable:
+            return c('Info').t`Could not check folder permissions`;
+        case FolderBlockedReason.NotAFolder:
+            return c('Info').t`Open a folder first`;
+        case FolderBlockedReason.ViewOnly:
+            return c('Info').t`This folder is view only`;
+        default:
+            return undefined;
+    }
+};
+
+export const getViewOnlyLabel = () => c('Info').t`View only`;
+
+/** "No other folders here" when the items going to the picked folder were the only ones. */
+export const getNoFoldersLabel = (hasHiddenItems: boolean) =>
+    hasHiddenItems ? c('Info').t`No other folders here` : c('Info').t`No folders here`;
+
+export const getFolderCountLabel = (count: number) =>
+    c('Drive picker').ngettext(msgid`${count} folder`, `${count} folders`, count);
+
+export const getDefaultNewFolderName = () => c('Placeholder').t`New folder`;

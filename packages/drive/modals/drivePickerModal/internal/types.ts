@@ -6,12 +6,20 @@ export enum FilePickerLocation {
     Devices = 'devices',
 }
 
+// TODO: add a "Recent" location once the Drive SDK can list recently accessed nodes.
+export const FILE_PICKER_LOCATIONS = [
+    FilePickerLocation.MyFiles,
+    FilePickerLocation.SharedWithMe,
+    FilePickerLocation.Devices,
+];
+
 /** Why files can't be uploaded into the open folder. */
 export enum UploadBlockedReason {
     /** A location root ("Shared with me", "Devices"): a list, not a folder. */
     NotAFolder = 'not-a-folder',
     /** A device's root folder: the Drive app doesn't allow uploads into it either. */
     DeviceRoot = 'device-root',
+    Unavailable = 'unavailable',
     /** A folder shared as viewer. */
     ReadOnly = 'read-only',
     /** The role of the folder is still being read. */
@@ -41,13 +49,15 @@ export type FilePickerItem = {
      * shows the same icon; a host may warn before using the file.
      */
     hasSignatureIssues: boolean;
+    /** Shared with the user as viewer: nothing can be added into it. Not returned to the caller. */
+    isViewOnly?: boolean;
 };
 
 /**
  * A file the user picked, as returned to the caller. Its `mediaType`, `size` and `modificationTime` are what the
  * uploader claimed, not checked by Drive's server: callers must not use `size` as a limit.
  */
-export type PickedFile = Omit<FilePickerItem, 'type' | 'revisionUid'>;
+export type PickedFile = Omit<FilePickerItem, 'type' | 'revisionUid' | 'isViewOnly'>;
 
 type FilePickerCrumb = {
     uid: string;
@@ -90,3 +100,29 @@ export type FilePickerModalOptions = {
      */
     onPick: (files: PickedFile[], options: { signal: AbortSignal }) => void | Promise<void>;
 };
+
+/** The picker in folder mode: browse folders only, and pick the one that is open. */
+export type PickedFolder = { uid: string; name: string };
+
+export type FolderPickerModalOptions = {
+    title?: string;
+    submitLabel?: string;
+    /** Defaults to true. */
+    allowCreateFolder?: boolean;
+    /** Defaults to the root of My files. */
+    initialFolderUid?: string;
+    /** Hide these nodes from the list. */
+    excludedUids?: readonly string[];
+    /** Return a localized explanation to prevent confirmation in the open folder. */
+    getDisabledReason?: (folder: PickedFolder) => string | undefined;
+    /**
+     * Called with the open folder when the user confirms, like `onPick` of the file picker: a loader while its promise
+     * runs, the picker closes once it resolves, stays open with a generic error if it rejects, and `signal` is aborted
+     * if the user closes the picker meanwhile.
+     */
+    onPick: (folder: PickedFolder, options: { signal: AbortSignal }) => void | Promise<void>;
+};
+
+export type DrivePickerModalOptions =
+    | (FilePickerModalOptions & { mode: 'file' })
+    | (FolderPickerModalOptions & { mode: 'folder' });

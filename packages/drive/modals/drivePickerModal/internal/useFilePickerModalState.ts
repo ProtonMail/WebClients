@@ -5,26 +5,32 @@ import { c } from 'ttag';
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
+import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 
 import { handleSdkError } from '../../../legacy/errorHandling';
+import { BusDriverEventName, getBusDriver } from '../../../modules/busDriver';
+import { getEllipsedName } from '../../../modules/intl';
 import { getNotificationsManager } from '../../../modules/notifications';
 import { loadThumbnail } from '../../../modules/thumbnails';
+import { validateNodeName } from '../../../modules/validation';
 import { NodeType, getDrive } from '../../../sdk';
+import { FolderBlockedReason, getFolderBlockedReason, getFolderPath } from './folderPickerRules';
 import { isFileAccepted } from './isFileAccepted';
 import { iteratePickerItems } from './iteratePickerItems';
+import { getFolderBlockedLabel, getLocationLabel } from './labels';
 import { sortPickerItems } from './sortPickerItems';
 import type {
     FilePickerItem,
-    FilePickerModalOptions,
     FilePickerPath,
     FilePickerSort,
     FilePickerSortField,
     PickedFile,
+    DrivePickerModalOptions,
 } from './types';
-import { FilePickerLocation } from './types';
+import { FILE_PICKER_LOCATIONS, FilePickerLocation } from './types';
 import { useFilePickerUpload } from './useFilePickerUpload';
 
-export type UseFilePickerModalStateProps = ModalStateProps & FilePickerModalOptions;
+export type UseFilePickerModalStateProps = ModalStateProps & DrivePickerModalOptions;
 
 export type FilePickerRow = FilePickerItem & {
     /** A file whose type the caller accepts. Folders are never selectable: they only open. */
@@ -94,20 +100,56 @@ const addPickedUpToLimit = (next: Map<string, SelectedFile>, items: FilePickerIt
     return next;
 };
 
-export const useFilePickerModalState = ({
-    title,
-    multiple = true,
-    maxItems,
-    accept,
-    onPick,
-    onClose,
-    ...modalProps
-}: UseFilePickerModalStateProps) => {
+export const useFilePickerModalState = ({ onClose, open, onExit, ...options }: UseFilePickerModalStateProps) => {
+    const folderOptions = options.mode === 'folder' ? options : undefined;
+    const fileOptions = options.mode === 'folder' ? undefined : options;
+    const maxItems = fileOptions?.maxItems;
+    const accept = fileOptions?.accept;
+    // Folder mode picks the open folder: no file is ever selected.
+    const multiple = fileOptions ? (fileOptions.multiple ?? true) : false;
+    const itemUids = folderOptions?.excludedUids;
+    const initialFolderUid = folderOptions?.initialFolderUid;
+    const getDisabledReason = folderOptions?.getDisabledReason;
+    const isFolderMode = Boolean(folderOptions);
+
     const [history, setHistory] = useState<History>({
         entries: [rootPath(FilePickerLocation.MyFiles)],
         index: 0,
     });
     const path = history.entries[history.index];
+
+    const [isStarted, setStarted] = useState(!initialFolderUid && !getDisabledReason);
+    const [myFilesRootUid, setMyFilesRootUid] = useState<string>();
+    useEffect(() => {
+        if (!initialFolderUid && !getDisabledReason) {
+            return;
+        }
+        const controller = new AbortController();
+        const start = async () => {
+            const drive = getDrive();
+            const root = await drive.getMyFilesRootFolder();
+            const initial = initialFolderUid
+                ? await getFolderPath(drive, initialFolderUid, root.uid, controller.signal)
+                : rootPath(FilePickerLocation.MyFiles);
+            if (controller.signal.aborted) {
+                return;
+            }
+            const entries = Array.from({ length: initial.crumbs.length + 1 }, (_, index) => ({
+                location: initial.location,
+                crumbs: initial.crumbs.slice(0, index),
+            }));
+            setMyFilesRootUid(root.uid);
+            setHistory({ entries, index: entries.length - 1 });
+            setStarted(true);
+        };
+        void start().catch((error) => {
+            if (!controller.signal.aborted) {
+                handleSdkError(error, { fallbackMessage: c('Error').t`Failed to open folder` });
+                onClose();
+            }
+        });
+        return () => controller.abort();
+    }, [initialFolderUid, getDisabledReason, onClose]);
 
     const [items, setItems] = useState<Items>({ status: 'loading', items: [] });
     const [reloadCount, setReloadCount] = useState(0);
@@ -121,6 +163,9 @@ export const useFilePickerModalState = ({
     }, [selection]);
 
     useEffect(() => {
+        if (!isStarted) {
+            return;
+        }
         const controller = new AbortController();
         let pending: FilePickerItem[] = [];
         let timer: ReturnType<typeof setTimeout> | undefined;
@@ -178,7 +223,7 @@ export const useFilePickerModalState = ({
             controller.abort();
             clearTimeout(timer);
         };
-    }, [path, reloadCount]);
+    }, [path, reloadCount, isStarted]);
 
     const navigate = useCallback((next: FilePickerPath) => {
         setHistory(({ entries, index }) => ({
@@ -224,12 +269,19 @@ export const useFilePickerModalState = ({
 
     const isLimitReached = multiple && maxItems !== undefined && selection.size >= maxItems;
 
-    const listing: FilePickerListing = useMemo(() => {
+    // Exclusions affect folder browsing only.
+    const hiddenUids = useMemo(() => new Set(itemUids), [itemUids]);
+    const hasHiddenItems = items.status !== 'error' && items.items.some(({ uid }) => hiddenUids.has(uid));
+
+    const baseListing: FilePickerListing = useMemo(() => {
         if (items.status === 'error') {
             return items;
         }
+        const listed = isFolderMode
+            ? items.items.filter((item) => item.type === NodeType.Folder && !hiddenUids.has(item.uid))
+            : items.items;
         // Like the Figma, files `accept` rejects stay listed: the views dim them with "Not supported".
-        const rows = sortPickerItems(items.items, sort).map((item) => {
+        const rows = sortPickerItems(listed, sort).map((item) => {
             const isSelectable = item.type === NodeType.File && isFileAccepted(item, accept);
             const isSelected = selection.has(item.uid);
             return {
@@ -240,9 +292,9 @@ export const useFilePickerModalState = ({
             };
         });
         return { status: items.status, rows, incomplete: items.incomplete };
-    }, [items, sort, selection, accept, isLimitReached]);
+    }, [items, sort, selection, accept, isLimitReached, isFolderMode, hiddenUids]);
 
-    const selectableRows = listing.status === 'error' ? [] : listing.rows.filter((row) => row.isSelectable);
+    const selectableRows = baseListing.status === 'error' ? [] : baseListing.rows.filter((row) => row.isSelectable);
 
     // Where a Shift range starts: the last file picked by a plain or Ctrl/Cmd click, like the Drive explorer.
     const rangeAnchorRef = useRef<string | undefined>(undefined);
@@ -350,6 +402,70 @@ export const useFilePickerModalState = ({
         onUploaded: addUploaded,
     });
 
+    const folderBlockedReason = folderOptions ? getFolderBlockedReason(uploadBlockedReason) : undefined;
+    const currentFolder =
+        path.crumbs.at(-1) ??
+        (myFilesRootUid && path.location === FilePickerLocation.MyFiles
+            ? { uid: myFilesRootUid, name: getLocationLabel(FilePickerLocation.MyFiles) }
+            : undefined);
+    const blockedLabel =
+        getFolderBlockedLabel(folderBlockedReason) ?? (currentFolder && getDisabledReason?.(currentFolder));
+    const allowCreateFolder = isFolderMode && folderOptions?.allowCreateFolder !== false;
+    const canCreateFolder = allowCreateFolder && isStarted && !folderBlockedReason;
+
+    // A folder inside a view-only folder is view only too: only a share root carries the user's role.
+    const isOpenFolderViewOnly = folderBlockedReason === FolderBlockedReason.ViewOnly;
+    const listing: FilePickerListing = useMemo(() => {
+        if (!isOpenFolderViewOnly || baseListing.status === 'error') {
+            return baseListing;
+        }
+        return { ...baseListing, rows: baseListing.rows.map((row) => ({ ...row, isViewOnly: true })) };
+    }, [baseListing, isOpenFolderViewOnly]);
+
+    // Open newly created folders so the user can confirm the destination.
+    const [isNamingFolder, setNamingFolder] = useState(false);
+    const [isCreatingFolder, setCreatingFolder] = useState(false);
+    useEffect(() => setNamingFolder(false), [path]);
+    const createFolder = async (typedName: string) => {
+        const name = typedName.trim();
+        if (validateNodeName(name) || isCreatingFolder || !canCreateFolder) {
+            return;
+        }
+        const createdIn = path;
+        setCreatingFolder(true);
+        try {
+            const drive = getDrive();
+            const parentUid = createdIn.crumbs.at(-1)?.uid ?? (await drive.getMyFilesRootFolder()).uid;
+            const folder = await drive.createFolder(parentUid, name);
+            // Like the create folder modal: the Drive app lists it at once.
+            await getBusDriver().emit(
+                {
+                    type: BusDriverEventName.CREATED_NODES,
+                    items: [
+                        { uid: folder.uid, parentUid: folder.parentUid, isShared: folder.isShared, isTrashed: false },
+                    ],
+                },
+                drive
+            );
+            const ellipsedName = getEllipsedName(name);
+            getNotificationsManager().createNotification({
+                type: 'success',
+                text: c('Notification').t`"${ellipsedName}" created successfully`,
+            });
+            setNamingFolder(false);
+            if (isSameFolder(createdIn, pathRef.current)) {
+                navigate({
+                    location: createdIn.location,
+                    crumbs: [...createdIn.crumbs, { uid: folder.uid, name: rtlSanitize(name) }],
+                });
+            }
+        } catch (error) {
+            handleSdkError(error, { fallbackMessage: c('Error').t`Failed to create folder` });
+        } finally {
+            setCreatingFolder(false);
+        }
+    };
+
     /** Loads a file's thumbnail through the shared thumbnails module, read back with `useThumbnail(revisionUid)`. */
     const loadRowThumbnail = useCallback((row: FilePickerRow) => {
         if (row.type === NodeType.File && row.revisionUid) {
@@ -412,8 +528,27 @@ export const useFilePickerModalState = ({
     const pickControllerRef = useRef<AbortController>(undefined);
     useEffect(() => () => pickControllerRef.current?.abort(), []);
 
+    // Do not confirm until the initial destination and permissions are known.
+    const canSubmit = folderOptions
+        ? isStarted && !folderBlockedReason && !blockedLabel && !isNamingFolder
+        : selection.size > 0;
+
+    const pick = async (signal: AbortSignal) => {
+        if (folderOptions) {
+            const folder = currentFolder ?? {
+                uid: (await getDrive().getMyFilesRootFolder()).uid,
+                name: getLocationLabel(FilePickerLocation.MyFiles),
+            };
+            if (!signal.aborted) {
+                await folderOptions.onPick({ uid: folder.uid, name: folder.name }, { signal });
+            }
+        } else if (fileOptions) {
+            await fileOptions.onPick([...selectionRef.current.values()].map(toPickedFile), { signal });
+        }
+    };
+
     const submit = () => {
-        if (!selection.size || isPickingRef.current) {
+        if (!canSubmit || isPickingRef.current) {
             return;
         }
         afterStoppingUploads(async () => {
@@ -422,7 +557,7 @@ export const useFilePickerModalState = ({
             isPickingRef.current = true;
             setPicking(true);
             try {
-                await onPick([...selectionRef.current.values()].map(toPickedFile), { signal: controller.signal });
+                await pick(controller.signal);
             } catch {
                 // Closed meanwhile: the user left, so there is nothing to tell. `onClose` is shared with a picker the
                 // user may have opened again since, so it must not run either.
@@ -433,7 +568,9 @@ export const useFilePickerModalState = ({
                 // The picker stays open with the picks, so that the user can try again.
                 getNotificationsManager().createNotification({
                     type: 'error',
-                    text: c('Error').t`Failed to add the files. Try again.`,
+                    text: folderOptions
+                        ? c('Error').t`Something went wrong, please try again later`
+                        : c('Error').t`Failed to add the files. Try again.`,
                 });
                 isPickingRef.current = false;
                 setPicking(false);
@@ -463,8 +600,24 @@ export const useFilePickerModalState = ({
             onClose();
         });
 
+    const defaultTitle = folderOptions ? c('Title').t`Save to folder` : c('Title').t`Add files from ${DRIVE_APP_NAME}`;
+
     return {
-        title: title ?? c('Title').t`Add files from ${DRIVE_APP_NAME}`,
+        title: options.title ?? defaultTitle,
+        mode: options.mode,
+        locations: FILE_PICKER_LOCATIONS,
+        folderSubmitLabel: folderOptions?.submitLabel ?? c('Action').t`Save here`,
+        blockedLabel,
+        allowCreateFolder,
+        canSubmit,
+        hasHiddenItems,
+        isNamingFolder,
+        isCreatingFolder,
+        canCreateFolder: canCreateFolder && !isNamingFolder,
+        startNewFolder: () => setNamingFolder(true),
+        cancelNewFolder: () => setNamingFolder(false),
+        createFolder,
+        getFolderNameError: (name: string) => validateNodeName(name.trim()),
         multiple,
         maxItems: multiple ? maxItems : undefined,
         path,
@@ -499,7 +652,8 @@ export const useFilePickerModalState = ({
         onClose: close,
         // Rendered by FilePickerModal, next to the views.
         confirmModal,
-        ...modalProps,
+        open,
+        onExit,
     };
 };
 

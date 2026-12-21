@@ -3,7 +3,11 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { type FilePickerModalOptions, type PickedFile, useFilePickerModal } from '@proton/drive/public/filePickerModal';
+import {
+    type FilePickerModalOptions,
+    type PickedFile,
+    useDrivePickerModal,
+} from '@proton/drive/public/drivePickerModal';
 import {
     type FakeVolumeConfig,
     FakeDrivePhotosClient,
@@ -132,7 +136,7 @@ setDriveClientsForTest({ drive, photos: new FakeDrivePhotosClient() });
 const DEFAULT_TITLE = 'Add files from Proton Drive';
 
 const FilePickerStory = (options: FilePickerModalOptions) => {
-    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
     const [picked, setPicked] = useState<PickedFile[]>([]);
 
     return (
@@ -140,8 +144,9 @@ const FilePickerStory = (options: FilePickerModalOptions) => {
             <Button
                 color="norm"
                 onClick={() =>
-                    showFilePickerModal({
+                    showDrivePickerModal({
                         ...options,
+                        mode: 'file',
                         onPick: (files, pickOptions) => {
                             setPicked(files);
                             return options.onPick(files, pickOptions);
@@ -158,7 +163,7 @@ const FilePickerStory = (options: FilePickerModalOptions) => {
                     ))}
                 </ul>
             )}
-            {filePickerModal}
+            {drivePickerModal}
         </>
     );
 };
@@ -166,6 +171,7 @@ const FilePickerStory = (options: FilePickerModalOptions) => {
 /** The code a host app writes for the current controls: the hook, not the story component. */
 const getHookSource = ({ title, multiple, maxItems, accept }: Partial<FilePickerModalOptions>) => {
     const options = [
+        "mode: 'file',",
         title && title !== DEFAULT_TITLE && `title: ${JSON.stringify(title)},`,
         multiple === false && 'multiple: false,',
         maxItems !== undefined && `maxItems: ${maxItems},`,
@@ -177,19 +183,19 @@ const getHookSource = ({ title, multiple, maxItems, accept }: Partial<FilePicker
         .filter(Boolean)
         .map((line) => `    ${line}`)
         .join('\n');
-    return `import { useFilePickerModal } from '@proton/drive/public/filePickerModal';
+    return `import { useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 
-const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
 
-showFilePickerModal({
+showDrivePickerModal({
 ${options}
 });
 
-return <>{filePickerModal}</>;`;
+return <>{drivePickerModal}</>;`;
 };
 
 const meta: Meta<typeof FilePickerStory> = {
-    title: 'Drive/FilePickerModal',
+    title: 'Drive/DrivePickerModal',
     component: FilePickerStory,
     argTypes: {
         title: {
@@ -229,7 +235,7 @@ const meta: Meta<typeof FilePickerStory> = {
         docs: {
             description: {
                 component:
-                    'The shared Drive file picker, `useFilePickerModal` from `@proton/drive/public/filePickerModal`, with fake Drive data: no server or account, the files and folders are defined in the story (`@proton/drive/public/testing/fakeDrive`). Click the button to open it, and change its options with the controls.',
+                    'The shared Drive file picker, `useDrivePickerModal` from `@proton/drive/public/drivePickerModal`, with fake Drive data: no server or account, the files and folders are defined in the story (`@proton/drive/public/testing/fakeDrive`). Click the button to open it, and change its options with the controls.',
             },
             source: {
                 language: 'tsx',
@@ -245,3 +251,33 @@ export default meta;
 type Story = StoryObj<typeof FilePickerStory>;
 
 export const Default: Story = {};
+
+const DestinationStory = () => {
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
+    const [destination, setDestination] = useState<string>();
+    return (
+        <>
+            <Button
+                color="norm"
+                onClick={() => showDrivePickerModal({ mode: 'folder', onPick: ({ name }) => setDestination(name) })}
+            >
+                Save to folder
+            </Button>
+            {destination && <p>Selected folder: {destination}</p>}
+            {drivePickerModal}
+        </>
+    );
+};
+
+export const Destination: Story = {
+    render: () => <DestinationStory />,
+    parameters: {
+        controls: { disable: true },
+        docs: {
+            source: {
+                transform: () =>
+                    "showDrivePickerModal({ mode: 'folder', onPick: ({ uid, name }) => save(uid, name) });",
+            },
+        },
+    },
+};

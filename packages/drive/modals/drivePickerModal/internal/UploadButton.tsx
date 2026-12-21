@@ -10,6 +10,8 @@ import { UploadBlockedReason } from './types';
 
 const getBlockedTitle = (reason: UploadBlockedReason) => {
     switch (reason) {
+        case UploadBlockedReason.Unavailable:
+            return c('Info').t`Could not check folder permissions`;
         case UploadBlockedReason.NotAFolder:
             return c('Info').t`Open a folder to upload into it`;
         case UploadBlockedReason.DeviceRoot:

@@ -17,6 +17,7 @@ import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcChevronUp } from '@proton/icons/icons/IcChevronUp';
+import { IcFolderPlus } from '@proton/icons/icons/IcFolderPlus';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 import clsx from '@proton/utils/clsx';
@@ -27,21 +28,23 @@ import { NodeType } from '../../../sdk';
 import { FilePickerItemIcon } from './FilePickerItemIcon';
 import { FilePickerListState } from './FilePickerListState';
 import type { FilePickerViewProps } from './FilePickerModalView';
+import { NewFolderRow } from './NewFolderRow';
 import { SelectedFilesList } from './SelectedFilesList';
 import { SignatureIssueIcon } from './SignatureIssueIcon';
 import { UploadButton } from './UploadButton';
 import { getExtensionLength } from './getExtensionLength';
 import {
-    FILE_PICKER_LOCATIONS,
     FILE_PICKER_SORT_FIELDS,
     formatSize,
     getAddButtonLabel,
     getLimitLabel,
     getShortLimitLabel,
     getLocationLabel,
+    getNoFoldersLabel,
     getNotSupportedLabel,
     getSelectedCountLabel,
     getSortLabel,
+    getViewOnlyLabel,
 } from './labels';
 import { SORT_CONFIGS, SORT_FIELDS } from './sortPickerItems';
 import type { FilePickerRow } from './useFilePickerModalState';
@@ -64,14 +67,26 @@ const LONG_DATE: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short',
 
 const isUnsupported = (row: FilePickerRow) => row.type !== NodeType.Folder && !row.isSelectable;
 
+/** Dimmed rows, with a label why: unsupported files, and in folder mode, view-only folders. They still open. */
+const getDimmedLabel = (row: FilePickerRow, isFolderMode: boolean) => {
+    if (isUnsupported(row)) {
+        return getNotSupportedLabel();
+    }
+    if (isFolderMode && row.isViewOnly) {
+        return getViewOnlyLabel();
+    }
+    return undefined;
+};
+
 // A folder that can't be selected  opens with a single click, with the hand cursor. One that can be selected would be selected
 // by a single click, and open with a double click like in the Drive explorer.
 const opensOnClick = (row: FilePickerRow | undefined) => row?.type === NodeType.Folder && !row.isSelectable;
 
-const NameCell = ({ row }: { row: FilePickerRow }) => {
+const NameCell = ({ row, isFolderMode }: { row: FilePickerRow; isFolderMode: boolean }) => {
     const isFolder = row.type === NodeType.Folder;
+    const dimmedLabel = getDimmedLabel(row, isFolderMode);
     // "Not supported": dimmed, no checkbox, the label stays readable.
-    const dimmed = clsx(isUnsupported(row) && 'opacity-50');
+    const dimmed = clsx(dimmedLabel && 'opacity-50');
     return (
         <>
             <FilePickerItemIcon
@@ -90,12 +105,16 @@ const NameCell = ({ row }: { row: FilePickerRow }) => {
                 className={dimmed}
             />
             {row.hasSignatureIssues && <SignatureIssueIcon type={row.type} className="shrink-0 color-danger" />}
-            {isUnsupported(row) && <span className="text-sm color-weak shrink-0">{getNotSupportedLabel()}</span>}
+            {dimmedLabel && <span className="text-sm color-weak shrink-0">{dimmedLabel}</span>}
         </>
     );
 };
 
-const getCells = (getRow: (uid: string) => FilePickerRow | undefined, openFolder: (row: FilePickerRow) => void) => {
+const getCells = (
+    getRow: (uid: string) => FilePickerRow | undefined,
+    openFolder: (row: FilePickerRow) => void,
+    isFolderMode: boolean
+) => {
     const renderRow = (render: (row: FilePickerRow) => ReactNode) => {
         const renderCell = (uid: string) => {
             const row = getRow(uid);
@@ -112,7 +131,7 @@ const getCells = (getRow: (uid: string) => FilePickerRow | undefined, openFolder
             sortConfig: SORT_CONFIGS.name,
             className: 'flex-1',
             cellProps: { className: 'flex-nowrap gap-2' },
-            render: renderRow((row) => <NameCell row={row} />),
+            render: renderRow((row) => <NameCell row={row} isFolderMode={isFolderMode} />),
         },
         {
             id: 'modificationTime',
@@ -122,12 +141,18 @@ const getCells = (getRow: (uid: string) => FilePickerRow | undefined, openFolder
             width: COLUMN_WIDTHS.modified,
             cellProps: { className: 'color-weak' },
             render: renderRow((row) => (
-                <TimeIntl className={clsx('text-ellipsis', isUnsupported(row) && 'opacity-50')} options={LONG_DATE}>
+                <TimeIntl
+                    className={clsx('text-ellipsis', getDimmedLabel(row, isFolderMode) && 'opacity-50')}
+                    options={LONG_DATE}
+                >
                     {row.modificationTime}
                 </TimeIntl>
             )),
         },
-        {
+    ];
+    if (!isFolderMode) {
+        // Folders have no size: folder mode lists only folders.
+        cells.push({
             id: 'size',
             headerText: getSortLabel('size'),
             sortField: SORT_FIELDS.size,
@@ -143,30 +168,30 @@ const getCells = (getRow: (uid: string) => FilePickerRow | undefined, openFolder
                     </span>
                 )
             ),
-        },
-        {
-            // The chevron opens a folder in one click, even one that can be picked. It sits above the row's button, like the checkbox.
-            id: 'open',
-            width: COLUMN_WIDTHS.chevron,
-            cellProps: { className: 'justify-center relative z-up' },
-            render: renderRow((row) =>
-                row.type === NodeType.Folder ? (
-                    <Button
-                        icon
-                        shape="ghost"
-                        size="small"
-                        tabIndex={-1}
-                        onClick={() => openFolder(row)}
-                        title={c('Action').t`Open ${row.name}`}
-                    >
-                        <IcChevronRight className="color-weak" alt={c('Action').t`Open ${row.name}`} />
-                    </Button>
-                ) : (
-                    <span />
-                )
-            ),
-        },
-    ];
+        });
+    }
+    cells.push({
+        // The chevron opens a folder in one click, even one that can be picked. It sits above the row's button, like the checkbox.
+        id: 'open',
+        width: COLUMN_WIDTHS.chevron,
+        cellProps: { className: 'justify-center relative z-up' },
+        render: renderRow((row) =>
+            row.type === NodeType.Folder ? (
+                <Button
+                    icon
+                    shape="ghost"
+                    size="small"
+                    tabIndex={-1}
+                    onClick={() => openFolder(row)}
+                    title={c('Action').t`Open ${row.name}`}
+                >
+                    <IcChevronRight className="color-weak" alt={c('Action').t`Open ${row.name}`} />
+                </Button>
+            ) : (
+                <span />
+            )
+        ),
+    });
     return cells;
 };
 
@@ -188,7 +213,10 @@ const FileList = (props: FilePickerViewProps) => {
         clearFolderSelection,
         loadRowThumbnail,
         retry,
+        mode,
+        hasHiddenItems,
     } = props;
+    const isFolderMode = mode === 'folder';
     const scrollRef = useRef<HTMLDivElement>(null);
     const rows = listing.status === 'error' ? NO_ROWS : listing.rows;
     // The loading row comes once there are rows: before that, the list shows a loader in its middle.
@@ -240,7 +268,10 @@ const FileList = (props: FilePickerViewProps) => {
     );
 
     const getRow = (uid: string) => rowsByUid.get(uid);
-    const cells = useMemo(() => getCells((uid) => rowsByUid.get(uid), handlers.openFolder), [rowsByUid, handlers]);
+    const cells = useMemo(
+        () => getCells((uid) => rowsByUid.get(uid), handlers.openFolder, isFolderMode),
+        [rowsByUid, handlers, isFolderMode]
+    );
     const selectedItems = useMemo(() => new Set(rows.filter((row) => row.isSelected).map((row) => row.uid)), [rows]);
     const selectableCount = rows.filter((row) => row.isSelectable).length;
     let selectionState = SelectionState.NONE;
@@ -326,7 +357,13 @@ const FileList = (props: FilePickerViewProps) => {
                 showCheckboxColumn={multiple}
                 showSelectedCountInHeader={false}
                 scrollContainerRef={scrollRef}
-                footer={<FilePickerListState listing={listing} retry={retry} />}
+                footer={
+                    <FilePickerListState
+                        listing={listing}
+                        retry={retry}
+                        emptyLabel={isFolderMode ? getNoFoldersLabel(hasHiddenItems) : undefined}
+                    />
+                }
             />
             {/* Like the header shadow of the Drive explorer, but at the bottom: more rows are below. */}
             {hasMoreBelow && (
@@ -336,7 +373,7 @@ const FileList = (props: FilePickerViewProps) => {
     );
 };
 
-const NavBar = ({ path, canGoBack, canGoForward, goBack, goForward, goToCrumb }: FilePickerViewProps) => (
+const NavBar = ({ path, locations, canGoBack, canGoForward, goBack, goForward, goToCrumb }: FilePickerViewProps) => (
     <div
         // Fixed height: the breadcrumb (44px) must not make the bar taller than without it.
         className="flex flex-nowrap items-center gap-0.5 h-custom pl-1"
@@ -363,7 +400,8 @@ const NavBar = ({ path, canGoBack, canGoForward, goBack, goForward, goToCrumb }:
         >
             <IcArrowRight alt={c('Action').t`Forward`} />
         </Button>
-        {path.crumbs.length > 0 && (
+        {/* At a location root, its tab names it; with no tabs (a single location), the breadcrumb does. */}
+        {(path.crumbs.length > 0 || locations.length <= 1) && (
             <nav aria-label={c('Label').t`Breadcrumb`} className="min-w-0 pl-2">
                 <CollapsingBreadcrumbs
                     breadcrumbs={[{ uid: path.location, name: getLocationLabel(path.location) }, ...path.crumbs].map(
@@ -379,6 +417,43 @@ const NavBar = ({ path, canGoBack, canGoForward, goBack, goForward, goToCrumb }:
         )}
     </div>
 );
+
+/** Folder mode: New folder and why the open folder can't be picked on the left, Cancel and "Move here" on the right. */
+const FolderFooter = ({
+    folderSubmitLabel,
+    blockedLabel,
+    allowCreateFolder,
+    canSubmit,
+    canCreateFolder,
+    startNewFolder,
+    isPicking,
+    submit,
+    onClose,
+}: FilePickerViewProps) => {
+    return (
+        <>
+            <div className="flex flex-nowrap items-center gap-2 min-w-0">
+                {allowCreateFolder && (
+                    <Button shape="solid" color="weak" disabled={!canCreateFolder} onClick={startNewFolder}>
+                        <span className="flex flex-nowrap items-center gap-2">
+                            <IcFolderPlus className="shrink-0" />
+                            {c('Action').t`New folder`}
+                        </span>
+                    </Button>
+                )}
+                {blockedLabel && <span className="color-danger px-2 text-ellipsis">{blockedLabel}</span>}
+            </div>
+            <div className="flex flex-nowrap items-center gap-2 shrink-0">
+                <Button shape="solid" color="weak" onClick={onClose}>
+                    {c('Action').t`Cancel`}
+                </Button>
+                <Button color="norm" disabled={!canSubmit} loading={isPicking} onClick={submit}>
+                    {folderSubmitLabel}
+                </Button>
+            </div>
+        </>
+    );
+};
 
 export const FilePickerDesktopView = (props: FilePickerViewProps) => {
     const {
@@ -404,7 +479,8 @@ export const FilePickerDesktopView = (props: FilePickerViewProps) => {
     const [isSelectedListOpen, setSelectedListOpen] = useState(false);
     const count = selectedFiles.length;
     const isListOpen = isSelectedListOpen && count > 0;
-    const locationIndex = FILE_PICKER_LOCATIONS.indexOf(path.location);
+    const { locations } = props;
+    const locationIndex = locations.indexOf(path.location);
 
     return (
         <ModalTwo open={open} onExit={onExit} onClose={onClose} size="xlarge">
@@ -417,60 +493,78 @@ export const FilePickerDesktopView = (props: FilePickerViewProps) => {
                 {/* The modal's own side margin, like its header and footer, so the tabs and list line up with
                     the title. */}
                 <div className="flex-1 flex flex-column flex-nowrap" style={{ paddingInline: 'var(--margin)' }}>
-                    <Tabs
-                        variant="underline"
-                        value={locationIndex}
-                        onChange={(index) => changeLocation(FILE_PICKER_LOCATIONS[index])}
-                        tabs={FILE_PICKER_LOCATIONS.map((location) => ({ title: getLocationLabel(location) }))}
-                    />
+                    {/* No tabs for a single location, like a move, which stays in the items' location. */}
+                    {locations.length > 1 && (
+                        <Tabs
+                            variant="underline"
+                            value={locationIndex}
+                            onChange={(index) => changeLocation(locations[index])}
+                            tabs={locations.map((location) => ({ title: getLocationLabel(location) }))}
+                        />
+                    )}
                     <NavBar {...props} />
+                    {/* Above the list, not in it: the explorer's rows are virtual and take only items. */}
+                    {props.isNamingFolder && (
+                        <NewFolderRow
+                            isCreating={props.isCreatingFolder}
+                            getNameError={props.getFolderNameError}
+                            onCreate={props.createFolder}
+                            onCancel={props.cancelNewFolder}
+                        />
+                    )}
                     <FileList {...props} />
                 </div>
                 <ModalTwoFooter className="border-top border-weak pt-4">
-                    <div className="flex flex-nowrap items-center gap-2">
-                        {/* Like the Figma: Upload comes first, in the same style as "N selected". */}
-                        <UploadButton
-                            accept={accept}
-                            multiple={props.multiple}
-                            blockedReason={uploadBlockedReason}
-                            uploadingCount={uploadingCount}
-                            progress={uploadProgress}
-                            isDone={isUploadDone}
-                            onUpload={upload}
-                        />
-                        {count > 0 && (
-                            <Button
-                                ref={toggleRef}
-                                color="weak"
-                                shape="solid"
-                                aria-expanded={isListOpen}
-                                onClick={() => setSelectedListOpen((value) => !value)}
-                            >
-                                {/* Gap and centring sit on this block `flex` span, the Button's own classes don't space its children. Not `inline-flex`: it would sit on the text baseline and make the button taller. */}
-                                <span className="flex flex-nowrap items-center gap-2">
-                                    {getSelectedCountLabel(count)}
-                                    {isListOpen ? (
-                                        <IcChevronDown className="shrink-0" />
-                                    ) : (
-                                        <IcChevronUp className="shrink-0" />
-                                    )}
-                                </span>
-                            </Button>
-                        )}
-                        {maxItems !== undefined && (
-                            <span className="color-weak px-2">
-                                {count > 0 ? getShortLimitLabel(maxItems) : getLimitLabel(maxItems)}
-                            </span>
-                        )}
-                    </div>
-                    <div className="flex flex-nowrap items-center gap-2">
-                        <Button shape="solid" color="weak" onClick={onClose}>
-                            {c('Action').t`Cancel`}
-                        </Button>
-                        <Button color="norm" disabled={count === 0} loading={props.isPicking} onClick={submit}>
-                            {getAddButtonLabel(count)}
-                        </Button>
-                    </div>
+                    {props.mode === 'folder' ? (
+                        <FolderFooter {...props} />
+                    ) : (
+                        <>
+                            <div className="flex flex-nowrap items-center gap-2">
+                                {/* Like the Figma: Upload comes first, in the same style as "N selected". */}
+                                <UploadButton
+                                    accept={accept}
+                                    multiple={props.multiple}
+                                    blockedReason={uploadBlockedReason}
+                                    uploadingCount={uploadingCount}
+                                    progress={uploadProgress}
+                                    isDone={isUploadDone}
+                                    onUpload={upload}
+                                />
+                                {count > 0 && (
+                                    <Button
+                                        ref={toggleRef}
+                                        color="weak"
+                                        shape="solid"
+                                        aria-expanded={isListOpen}
+                                        onClick={() => setSelectedListOpen((value) => !value)}
+                                    >
+                                        {/* Gap and centring sit on this block `flex` span, the Button's own classes don't space its children. Not `inline-flex`: it would sit on the text baseline and make the button taller. */}
+                                        <span className="flex flex-nowrap items-center gap-2">
+                                            {getSelectedCountLabel(count)}
+                                            {isListOpen ? (
+                                                <IcChevronDown className="shrink-0" />
+                                            ) : (
+                                                <IcChevronUp className="shrink-0" />
+                                            )}
+                                        </span>
+                                    </Button>
+                                )}
+                                {maxItems !== undefined && (
+                                    <span className="color-weak px-2">
+                                        {count > 0 ? getShortLimitLabel(maxItems) : getLimitLabel(maxItems)}
+                                    </span>
+                                )}
+                            </div>
+                            <div className="flex flex-nowrap items-center gap-2">
+                                <Button shape="solid" color="weak" onClick={onClose}>
+                                    {c('Action').t`Cancel`}
+                                </Button>
+                                <Button color="norm" disabled={count === 0} loading={props.isPicking} onClick={submit}>
+                                    {getAddButtonLabel(count)}
+                                </Button>
+                            </div>
+                        </>
+                    )}
                 </ModalTwoFooter>
             </div>
             <Dropdown

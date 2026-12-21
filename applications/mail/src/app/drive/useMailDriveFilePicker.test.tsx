@@ -40,16 +40,16 @@ vi.mock('./MailDriveFilePicker', async (importOriginal) => {
     return importOriginal();
 });
 
-const showFilePickerModal = vi.fn();
+const showDrivePickerModal = vi.fn();
 let mockPickerLoadError: Error | undefined;
 
 // Throwing here stands in for the picker's chunk failing to load, as the lazy component then throws while rendering.
-vi.mock('@proton/drive/public/filePickerModal', () => ({
-    useFilePickerModal: vi.fn(() => {
+vi.mock('@proton/drive/public/drivePickerModal', () => ({
+    useDrivePickerModal: vi.fn(() => {
         if (mockPickerLoadError) {
             throw mockPickerLoadError;
         }
-        return { filePickerModal: <div>Drive picker</div>, showFilePickerModal };
+        return { drivePickerModal: <div>Drive picker</div>, showDrivePickerModal };
     }),
 }));
 
@@ -115,7 +115,7 @@ describe('useMailDriveFilePicker', () => {
         expect(await findDriveButton()).toBeInTheDocument();
         expect(pickerModuleLoads.count).toBe(1);
         expect(screen.getByText('Drive picker')).toBeInTheDocument();
-        expect(showFilePickerModal).not.toHaveBeenCalled();
+        expect(showDrivePickerModal).not.toHaveBeenCalled();
     });
 
     it("opens Drive's picker with several files allowed", async () => {
@@ -123,8 +123,9 @@ describe('useMailDriveFilePicker', () => {
 
         fireEvent.click(await findDriveButton());
 
-        expect(showFilePickerModal).toHaveBeenCalledTimes(1);
-        expect(showFilePickerModal.mock.calls[0][0].multiple).not.toBe(false);
+        expect(showDrivePickerModal).toHaveBeenCalledTimes(1);
+        expect(showDrivePickerModal.mock.calls[0][0].mode).toBe('file');
+        expect(showDrivePickerModal.mock.calls[0][0].multiple).not.toBe(false);
     });
 
     it('opens the picker again on each click', async () => {
@@ -134,7 +135,7 @@ describe('useMailDriveFilePicker', () => {
         fireEvent.click(button);
         fireEvent.click(button);
 
-        expect(showFilePickerModal).toHaveBeenCalledTimes(2);
+        expect(showDrivePickerModal).toHaveBeenCalledTimes(2);
     });
 
     it('takes the button away once Drive leaves the app list', async () => {

@@ -3,7 +3,7 @@ import { forwardRef, useCallback, useImperativeHandle } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { type PickedFile, useFilePickerModal } from '@proton/drive/public/filePickerModal';
+import { type PickedFile, useDrivePickerModal } from '@proton/drive/public/drivePickerModal';
 import { getDrive } from '@proton/drive/sdk';
 import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
@@ -36,10 +36,10 @@ type Props = {
 const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ messageChain, spaceId }, ref) => {
     const { createNotification } = useNotifications();
     const { downloadFile } = useDriveSDK();
-    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    const { drivePickerModal, showDrivePickerModal } = useDrivePickerModal();
     // The native shells draw their composer above the web view: hide it while the picker is on screen. The element is
     // null once the picker is closed and has left.
-    useNativeComposerVisibilityApi({ hideComposer: filePickerModal !== null });
+    useNativeComposerVisibilityApi({ hideComposer: drivePickerModal !== null });
     const { requestSheetSelection, modal: excelSheetSelectionModal } = useExcelSheetSelection();
     const store = useLumoStore();
     const { handleLocalFileProcessing } = useFileHandling({
@@ -158,7 +158,8 @@ const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ mess
             notifyLimitReached();
             return;
         }
-        showFilePickerModal({
+        showDrivePickerModal({
+            mode: 'file',
             maxItems: remainingSlots,
             accept: getAcceptAttributeString().split(','),
             // The picker shows a loader on Add until the downloads end, then closes. It aborts `signal` if the user
@@ -181,13 +182,13 @@ const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ mess
                 setTimeout(() => attachInOrder(downloaded), 0);
             },
         });
-    }, [attachInOrder, createNotification, download, getRemainingSlots, notifyLimitReached, showFilePickerModal]);
+    }, [attachInOrder, createNotification, download, getRemainingSlots, notifyLimitReached, showDrivePickerModal]);
 
     useImperativeHandle(ref, () => ({ open }), [open]);
 
     return (
         <>
-            {filePickerModal}
+            {drivePickerModal}
             {excelSheetSelectionModal}
         </>
     );
@@ -195,7 +196,7 @@ const SignedInDriveFilePicker = forwardRef<DriveFilePickerHandle, Props>(({ mess
 SignedInDriveFilePicker.displayName = 'SignedInDriveFilePicker';
 
 /**
- * The shared Drive file picker (`@proton/drive/public/filePickerModal`) behind the composer's "Add from Drive": picked
+ * The shared Drive file picker (`@proton/drive/public/drivePickerModal`) behind the composer's "Add from Drive": picked
  * files are downloaded, then processed like local uploads. Open it with `ref.current.open()`.
  *
  * It renders only for signed-in users with the `DriveFilePicker` flag, as Drive isn't available to guests. Otherwise the

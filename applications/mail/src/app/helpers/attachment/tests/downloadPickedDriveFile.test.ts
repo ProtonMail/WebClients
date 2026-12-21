@@ -1,4 +1,4 @@
-import type { PickedFile } from '@proton/drive/public/filePickerModal';
+import type { PickedFile } from '@proton/drive/public/drivePickerModal';
 import { AbortError, ConnectionError } from '@proton/drive/sdk';
 
 import { getFailedDownloadResult } from '../downloadPickedDriveFile';
