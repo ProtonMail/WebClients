@@ -1427,6 +1427,12 @@
       ],
       "Pause": [
         "일시 중지"
+      ],
+      "Create subdomain": [
+        "서브도메인 생성"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 서브도메인 사용"
       ]
     },
     "Action: Docs": {
@@ -4579,6 +4585,9 @@
       ],
       "Not enough browser storage": [
         "브라우저 저장공간이 충분하지 않습니다"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
       ]
     },
     "error": {
@@ -8149,6 +8158,24 @@
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
         "사용자의 저장공간이 가득 찼습니다. 새 이메일을 위한 공간을 확보하기 위해 불러오기를 일시 중지했습니다. 설정에서 다시 시작할 수 있으며, 더 많은 저장공간을 받기 위해 업그레이드할 수도 있습니다."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "서브도메인은 생성 후에는 변경할 수 없습니다."
+      ],
+      "This name can't be changed later.": [
+        "이 이름은 나중에 변경할 수 있습니다."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "나중에 설정에서 도메인이나 서브도메인을 추가할 수 있습니다."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "회원님의 이메일 주소가 @yoursubdomain.${ apex }(으)로 끝납니다. 아래에 회원님의 조직에 딱 맞는 이름으로 입력하세요."
+      ],
+      "Your team's email addresses will end in:": [
+        "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
       ]
     },
     "info": {
@@ -9083,6 +9110,9 @@
       ],
       "Domain name": [
         "도메인 이름"
+      ],
+      "Subdomain name": [
+        "서브도메인 이름"
       ]
     },
     "Label for contact group color": {
@@ -14926,6 +14956,15 @@
       ],
       "Your import was interrupted": [
         "불러오기가 중단되었습니다"
+      ],
+      "Confirm your subdomain": [
+        "내 서브도메인 확인"
+      ],
+      "Do you already own a domain?": [
+        "이미 도메인을 소유하고 계신가요?"
+      ],
+      "Your subdomain is ready": [
+        "서브도메인이 준비되었습니다"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15899,6 +15938,11 @@
     "Visionary upsell": {
       "Password vaults": [
         "비밀번호 금고"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }의 복사본"
       ]
     }
   }

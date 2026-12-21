@@ -1397,6 +1397,33 @@
       ],
       "Pause": [
         "一時停止"
+      ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
+      ],
+      "Exit full screen": [
+        "フルスクリーンを終了"
+      ],
+      "Full screen": [
+        "フルスクリーン"
+      ],
+      "Mute": [
+        "ミュート"
+      ],
+      "Play": [
+        "再生"
+      ],
+      "Resume playback": [
+        "再生を再開"
+      ],
+      "Unmute": [
+        "ミュートを解除"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
       ]
     },
     "Action: Docs": {
@@ -3285,6 +3312,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "チームを ${ BRAND_NAME } へスムーズにオンボーディングさせるために、Google、Outlookなどのサービスからデータをインポートしてください。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -4537,6 +4570,18 @@
       ],
       "Something went wrong, please try again later": [
         "問題が発生しました。後ほど再度お試しください。"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
       ]
     },
     "error": {
@@ -5527,7 +5572,7 @@
         "${ groupCounts } 件のグループが見つかりました"
       ],
       "${ invitationsCount } pending invitation": [
-        "保留中の招待が${ invitationsCount }件"
+        "${ invitationsCount }件の保留中の招待"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } には ${ BRAND_NAME } Scribe 執筆アシスタントが搭載されています"
@@ -7940,6 +7985,33 @@
       ],
       "We'll email you when your import is complete.": [
         "インポートの完了はメールでお知らせします。"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
+      ],
+      "Loading video…": [
+        "ビデオを読み込み中…"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ]
     },
     "info": {
@@ -8871,6 +8943,27 @@
       ],
       "Domain name": [
         "ドメイン名"
+      ],
+      "Audio & subtitles": [
+        "音声と字幕"
+      ],
+      "Audio track": [
+        "音声トラック"
+      ],
+      "Playback position": [
+        "再生位置"
+      ],
+      "Playback speed": [
+        "再生速度"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
+      ],
+      "Subtitles": [
+        "字幕"
+      ],
+      "Volume": [
+        "音量"
       ]
     },
     "Label for contact group color": {
@@ -11601,6 +11694,9 @@
       ],
       "Your account is too old for the Born Private initiative.": [
         "お使いのアカウントは、Born Private プログラムの対象期間より前に作成されています。"
+      ],
+      "Expiry": [
+        "有効期限"
       ]
     },
     "Payments.Error": {
@@ -11921,6 +12017,9 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ]
     },
     "Placeholder for contact group name": {
@@ -14720,6 +14819,18 @@
       ],
       "Set up your email domain": [
         "メールドメインの設定"
+      ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15667,6 +15778,16 @@
       ],
       "API access, with ${ credits } credit a month per user": [
         "API アクセス、1ユーザーあたり月${ credits }クレジット"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "オフ"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
       ]
     }
   }

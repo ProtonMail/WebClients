@@ -115,7 +115,7 @@
         "Huomiota vaaditaan"
       ],
       "Authenticate": [
-        "Todenna"
+        "Tunnistaudu"
       ],
       "Back": [
         "Takaisin"
@@ -133,28 +133,28 @@
         "Peru kaikki lataukset"
       ],
       "Cancel all uploads": [
-        "Peru kaikki tallennukset"
+        "Peru kaikki lähetykset"
       ],
       "Cancel download": [
         "Peru lataus"
       ],
       "Cancel downloads": [
-        "Peruuta lataukset"
+        "Peru lataukset"
       ],
       "Cancel subscription": [
         "Peru tilaus"
       ],
       "Cancel transfers": [
-        "Peruuta siirrot"
+        "Peru siirrot"
       ],
       "Cancel trial and pay": [
-        "Peruuta kokeilujakso ja maksa"
+        "Päätä kokeilujakso ja maksa"
       ],
       "Cancel upload": [
         "Peru tallennus"
       ],
       "Cancel uploads": [
-        "Peruuta lähetykset"
+        "Peru lähetykset"
       ],
       "Change": [
         "Muuta"
@@ -945,7 +945,7 @@
         "Etsi maata"
       ],
       "Search drive": [
-        "Etsi Drivesta"
+        "Etsi tiedostoista"
       ],
       "See how": [
         "Katso miten"
@@ -1903,7 +1903,7 @@
         "${ planMaxSpace } sähköpostitallennustilaa"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "All premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }": [
         "Kaikki premium-ominaisuudet palveluista ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ CALENDAR_SHORT_APP_NAME }"
@@ -3221,7 +3221,7 @@
         "Pysäytämme tuonnit, kun tallennustilasta on käytössä 80 %, varataksemme tilaa uusille viesteille."
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
-        "Olemme aloittaneet sähköpostienne tuomisen Gmailista. Ilmoitamme teille, kun se on valmis."
+        "Viestiesi tuonti Gmailista on käynnistetty. Saat ilmoituksen, kun tuonti on valmis."
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "Maksuttomaan ${ MAIL_APP_NAME }-tiliinne kuuluu rajoitetusti tallennustilaa, joten tuomme vain ${ newUserStorageText } viimeisimmistä Gmail-viesteistänne"
@@ -3326,7 +3326,7 @@
         "Poista alennus"
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
-        "${ PLAN_NAMES[PLANS.PASS] }-tilauksesi on erityishintaan ${ price } vuodessa. Jos vaihdat maksuttomaan tilaukseen, menetät alennuksen ikuisesti, vaikka päivittäisit uudelleen tulevaisuudessa."
+        "Nykyinen ${ PLAN_NAMES[PLANS.PASS] }-tilauksellasi on erityinen vuosihinta ${ price } ja jos alennat sen maksuttomaan Free-tilaukseen, menetät edun pysyvästi vaikka palaisitkin joskus maksulliseen tilaukseen."
       ]
     },
     "Drawer tab, Action": {
@@ -4259,6 +4259,9 @@
       ],
       "Legacy public link cannot be updated. Please re-create a new public link.": [
         "Vanhanmallista julkista linkkiä ei voida päivittää. Luo uusi julkinen linkki."
+      ],
+      "Some items could not be loaded": [
+        "Kaikkia kohteita ei voitu ladata"
       ]
     },
     "error": {
@@ -5874,7 +5877,7 @@
         "Tiedostoa ei tallenneta"
       ],
       "Files and folders that others shared with you will appear here": [
-        "Muiden sinulle jakamat tiedostot ja kansiot näkyvät tässä"
+        "Muiden sinulle jakamat tiedostot ja kansiot näytetään tässä"
       ],
       "Finalizing": [
         "Viimeistellään"
@@ -5913,7 +5916,7 @@
         "Varmuuskopioi laitteesi kuvat tai lähetä niitä tänne hankkimalla sovellus."
       ],
       "Get the desktop app to sync files from your computer.": [
-        "Hanki työpöytäsovellus synkronoidaksesi tietokoneesi tiedostoja."
+        "Synkronoi tiedostoja tietokoneesta lataamalla työpöytäsovellus."
       ],
       "Get to know ${ DRIVE_APP_NAME } and earn your 3 GB storage bonus! Take action today.": [
         "Tutustu ${ DRIVE_APP_NAME }en ja ansaitse 3 Gt tallennustilakorotuksesi! Toimi tänään."
@@ -6565,7 +6568,7 @@
         "Tilaus uusitaan automaattisesti ${ cycle } kuukauden välein."
       ],
       "Subscription auto-renews every month.": [
-        "Tilaus uudistuu automaattisesti joka kuukausi."
+        "Tilaus jatkuu automaattisesti joka kuukausi."
       ],
       "Subscription ending: Reactivate by ${ byDate } to keep your ${ planName } benefits. ${ reactivateLink }": [
         "Tilaus päättyy pian: uudelleenaktivoi ${ byDate } mennessä säilyttääksesi ${ planName }-etusi. ${ reactivateLink }"
@@ -6674,10 +6677,10 @@
         "Verkkosivustot ja Internet-palveluntarjoajat voivat käyttää tällä yksilöllisellä koodilla yhdistää maantieteellisen sijainnin ja selaushistorian tähän laitteeseen"
       ],
       "This will cancel any remaining downloads.": [
-        "Tämä peruuttaa kaikki jäljellä olevat lataukset."
+        "Tämä peruu kaikki jäljellä olevat lataukset."
       ],
       "This will cancel any remaining uploads and downloads. Cancelled uploads won't be saved in ${ DRIVE_APP_NAME }.": [
-        "Tämä peruuttaa kaikki jäljellä olevat lataukset ja lähetykset. Peruutetut lataukset eivät tallennu ${ DRIVE_APP_NAME }en."
+        "Tämä peruu kaikki jäljellä olevat lataukset ja lähetykset. Perutut lataukset eivät tallennu ${ DRIVE_APP_NAME }en."
       ],
       "This will only delete the album. Your photos will remain in your timeline. This action cannot be undone.": [
         "Tämä poistaa vain albumin. Kuvasi säilyvät aikajanallasi. Tätä toimintoa ei voi kumota."
@@ -7124,7 +7127,7 @@
         "Tiedostosi salataan ja tallennetaan."
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
-        "Ilmainen kokeilujaksosi muunnettiin onnistuneesti ${ cycle } kuukauden tilaukseksi. Uusimispäivämääräsi on ${ nextBillingDate }."
+        "Ilmainen kokeilujaksosi muunnettiin onnistuneesti ${ cycle } kuukauden tilaukseksi. Se uudistuu ${ nextBillingDate }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Tietosi havaittiin ${ displayedDate }"
@@ -7163,14 +7166,14 @@
         "Edellinen palautuslauseesi"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti ${ cycle } kuukauden välein.",
-        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti ${ cycle } kuukauden välein."
+        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja jatkuu automaattisesti ${ cycle } kuukauden erissä.",
+        "Ajoitettu tilauksesi alkaa ${ renewalTime } ja jatkuu automaattisesti ${ cycle } kuukauden erissä."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Ajoitettu tilauksesi alkaa ${ renewalTime } ja uudistetaan automaattisesti kuukausittain."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Tilauksesi uudistuu automaattisesti ${ renewalTime }."
+        "Tilauksesi jatkuu automaattisesti ${ renewalTime }."
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Tilauksesi päättyy ajassa ${ timeRemaining }."
@@ -7248,7 +7251,7 @@
         "Sinulla ei ole lupaa kopioida tiedostoja tähän kansioon."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "Seuraava laskutuspäiväsi on ${ renewalTime }. Voit peruuttaa milloin tahansa."
+        "Seuraava laskutuspäivä on ${ renewalTime }. Voit lopettaa milloin tahansa."
       ],
       "No populator states found.": [
         "Populaattorimääritteitä ei löytynyt."
@@ -7371,7 +7374,7 @@
         "Vain ${ bundlePlanPriceInline }"
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
-        "Auttaaksemme teitä muistamaan salasananne, pyydämme teitä syöttämään sen säännöllisin väliajoin. Pyyntöjen määrä vähenee ajan myötä."
+        "Jotta muistat salasanasi, sinua pyydetään syöttämään se silloin tällöin. Pyyntöjä näytetään ajan mittaan harvemmin."
       ],
       "Trust the \"${ activeSignerText }\" key to verify new messages from this contact.": [
         "Luota \"${ activeSignerText }\" -avaimeen tämän yhteyshenkilön uusien viestien todentamiseksi."
@@ -7502,7 +7505,7 @@
         "Nämä tiedostot näyttävät olevan tyhjiä:"
       ],
       "This will cancel any remaining uploads. Cancelled files won't be saved in ${ DRIVE_APP_NAME }.": [
-        "Tämä peruuttaa kaikki jäljellä olevat lähetykset. Peruutettuja tiedostoja ei tallenneta palveluun ${ DRIVE_APP_NAME }."
+        "Tämä peruu kaikki jäljellä olevat lähetykset. Peruttuja tiedostoja ei tallenneta ${ DRIVE_APP_NAME }en."
       ],
       "Uploaded - file is empty": [
         "Ladattu - tiedosto on tyhjä"
@@ -7548,6 +7551,12 @@
       ],
       "Importing your data from ${ fromEmail }.": [
         "Tietojasi tuodaan tililtä ${ fromEmail }."
+      ],
+      "Loading folder": [
+        "Ladataan kansiota"
+      ],
+      "Loading video…": [
+        "Ladataan videota..."
       ]
     },
     "info": {
@@ -9230,7 +9239,7 @@
         "Hallintapaneeli"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "Advanced alias features (powered by SimpleLogin)": [
         "Edistyneet aliastoiminnot (SimpleLoginin tarjoama)"
@@ -9709,7 +9718,7 @@
         "Erityishinta ${ priceCoupon } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ priceLine } kuukausihintaan. Voit perua sen milloin tahansa."
       ],
       "Unlock all ${ BRAND_NAME } premium products and features for just ${ priceLine }. Cancel anytime.": [
-        "Avaa kaikki ${ BRAND_NAME } -premium-tuotteet ja -ominaisuudet hintaan ${ priceLine }. Peruuta milloin tahansa."
+        "Avaa kaikki ${ BRAND_NAME }in maksulliset tuotteet ja ominaisuudet hintaan ${ priceLine }. Lopeta milloin tahansa."
       ]
     },
     "new_plans: title": {
@@ -9870,7 +9879,7 @@
         "Suojaa todellinen sähköpostiosoitteesi paljastumiselta tai vuotamiselta aliaksilla (satunnaisesti luotu sähköpostiosoite, joka välittää sähköpostit pääpostilaatikkoosi)."
       ],
       "Provides the highest level of account security protection and specialist support": [
-        "Tarjoaa korkeimman tason tilin suojauksen ja asiantuntijatuen"
+        "Tarjoaa korkeimman tason tilisuojauksen ja asiantuntijatuen"
       ],
       "Quickly set up out-of-office messages": [
         "Määritä \"poissa toimistolta\" -viestit nopeasti"
@@ -10838,7 +10847,7 @@
         "Ylläpitopaneeli käyttäjien ja tilauksen hallintaan"
       ],
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "File attachments (up to 10GB)": [
         "Liitetiedostot (enintään 10 Gt)"
@@ -10938,7 +10947,7 @@
         "Kortin numero"
       ],
       "Currently the automatic renewal of subscription is disabled. If you change the subscription now, then the automatic renewal will be re-enabled.": [
-        "Tilauksen automaattinen uusiminen on tällä hetkellä poistettu käytöstä. Jos muutat tilausta nyt, automaattinen uusiminen otetaan uudelleen käyttöön."
+        "Tilauksen automaattiuudistus on tällä hetkellä poistettu käytöstä. Jos vaihdat tilausta nyt, palautetaan automaattiuudistus käyttöön."
       ],
       "CVC": [
         "Turvakoodi"
@@ -10974,10 +10983,10 @@
         "Aktivoi tilauksesi uudelleen, ennen kuin voit vähentää lisäosien määrää."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
-        "Uusimishinnoittelu voi muuttua ehtojen ${ termsAndConditionsLink } mukaan."
+        "Uusintahinta voi muuttua ${ termsAndConditionsLink } kuvatulla tavalla."
       ],
       "Renews at ${ renewPriceStr }, cancel anytime.": [
-        "Uusitaan hintaan ${ renewPriceStr }, peru milloin tahansa."
+        "Jatkuu hintaan ${ renewPriceStr }. Lopeta milloin tahansa."
       ],
       "Tax ${ rate }%": [
         "Vero ${ rate }%"
@@ -10986,7 +10995,7 @@
         "Verot ${ rate }%"
       ],
       "terms and conditions": [
-        "käyttöehdot"
+        "käyttöehdoissa"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
         "Alennus on voimassa ${ renewalsWithCoupon } uudistuksen ajan.",
@@ -11012,14 +11021,14 @@
         "Erikoisalennettu hinta ${ priceWithDiscount } on voimassa ensimmäiset ${ subscriptionLength } kuukautta."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
-        "Erityishinta ${ priceWithDiscount } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ renewPriceStr } kuukausihintaan. Voit perua sen milloin tahansa."
+        "Erityishinta ${ priceWithDiscount } on voimassa vain ensimmäisen kuukauden ajan, jonka jälkeen tilaus jatkuu automaattisesti ${ renewPriceStr } kuukausihintaan. Voit lopettaa sen milloin tahansa."
       ],
       "Then it will automatically be renewed at ${ renewPriceStr } for ${ renewalLength } month. You can cancel at any time.": [
-        "Tämän jälkeen tilaus uusitaan automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain.",
-        "Tämän jälkeen tilaus uusitaan automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain."
+        "Tämän jälkeen tilaus jatkuu automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain.",
+        "Tämän jälkeen tilaus jatkuu automaattisesti hintaan ${ renewPriceStr } ${ renewalLength } kuukaudeksi. Voit perua tilauksen milloin vain."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Tämä toiminto laajentaa olemassa olevaa tilausta. Sinua veloitetaan vain uusista lisäosista ja nykyisen laskutusjakson jäljellä olevasta ajasta. Tilauksesi uusimispäivä ei muutu."
+        "Tämä toiminto laajentaa olemassa olevaa tilausta. Sinua veloitetaan vain uusista lisäosista ja nykyisen laskutusjakson jäljellä olevasta ajasta. Tilauksesi uusintapäivä ei muutu."
       ],
       "This offer is not available with your current plan.": [
         "Tämä tarjous ei ole saatavilla nykyiselle tilauksellesi."
@@ -11055,13 +11064,13 @@
         "Muokkaa laskutusosoitetta"
       ],
       "${ formattedPrice } (excl. tax)": [
-        "${ formattedPrice } (poislukien VAT)"
+        "${ formattedPrice } (veroton)"
       ],
       "I'm purchasing as a business": [
         "Ostan yrityksenä"
       ],
       "This payment method will become your new default for all future renewals.": [
-        "Tästä maksutavasta tulee uusi oletuksenne kaikissa tulevissa uusimisissa."
+        "Tästä maksutavasta tulee kaikkien tulevien uudistusten oletusarvoinen maksutapa."
       ],
       "Your currency has been changed to euros (€) because SEPA bank transfers only support payments in euros.": [
         "Valuuttanne on vaihdettu euroiksi (€), koska SEPA-pankkisiirrot tukevat vain euroissa tehtäviä maksuja."
@@ -11136,7 +11145,7 @@
         "Uusimishinta riippuu laskutusalueesta ja EIN-numerosta."
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
-        "Uusimishinta riippuu laskutusalueesta ja ALV-numerosta."
+        "Uusintahinta riippuu laskutusalueesta ja ALV-numerosta."
       ]
     },
     "Payments.Saved payment method details": {
@@ -11620,7 +11629,7 @@
         "tilauksesi"
       ],
       "**If you cancel before this date,** you will be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends.": [
-        "**Jos peruutat ennen tätä päivämäärää,** tilauksesi **alennetaan** tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, kun kokeilu päättyy."
+        "**Jos perut ennen tätä päivää**, tilauksesi **alennetaan** kokeilujakson päättyessä tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
       ],
       "**If you don't subscribe,** you'll be **downgraded** to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }.": [
         "**Jos et tilaa,** tilauksesi **alennetaan** tasolle ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }."
@@ -11709,7 +11718,7 @@
         "Saat ilmoituksen, jos salasanasi tai muita tietojasi on vuotanut ulkopuolisesta palvelusta. ${ learnMoreLink }"
       ],
       "Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${ learnMoreLink }": [
-        "Huippumoderni tekoälypohjainen tietoturvaratkaisumme, joka on suunniteltu tileilleen tehostettua suojausta kaipaaville käyttäjille. ${ learnMoreLink }"
+        "Huippumoderni tekoälyä hyödyntävä tietoturvaratkaisumme, joka on suunniteltu tileilleen tehostettua suojausta kaipaaville käyttäjille. ${ learnMoreLink }"
       ],
       "Sentinel is **active** and safeguarding your account.": [
         "Sentinel on **käytössä** ja suojaa tiliäsi."
@@ -11810,7 +11819,7 @@
     },
     "session_recovery:cancellation:action": {
       "Cancel password reset": [
-        "Peru salasanan uudelleenasetus"
+        "Peru salasanan nollaus"
       ]
     },
     "session_recovery:cancellation:info": {
@@ -11825,7 +11834,7 @@
     },
     "session_recovery:cancellation:title": {
       "Cancel password reset?": [
-        "Peruutaanko salasanan uudelleenasetus?"
+        "Perutaanko salasanan nollaus?"
       ]
     },
     "session_recovery:cancelled:info": {
@@ -11840,7 +11849,7 @@
     },
     "session_recovery:in_progress:action": {
       "Cancel request": [
-        "Peruutuspyyntö"
+        "Peru pyyntö"
       ],
       "Got it": [
         "Selvä"
@@ -11892,7 +11901,7 @@
         "${ gracePeriodHoursRemaining } tuntia"
       ],
       "${ passwordReset } is now available.": [
-        "${ passwordReset } on nyt käytössä."
+        "${ passwordReset } on nyt käytettävissä."
       ],
       "If you sign out before you reset your password, you could lose access to your account.": [
         "Jos kirjaudut ulos ennen kuin olet asettanut uuden salasanan, voit menettää pääsyn tilillesi."
@@ -12429,10 +12438,10 @@
         "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa tiedostoillesi ja kuvillesi. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, and files. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille ja tiedostoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planName } offers ${ planMaxSpace } storage per user for emails, attachments, events, files, and passwords. You are also eligible for yearly storage bonuses.": [
-        "${ planName } tarjoaa ${ planMaxSpace } tallennustilaa sähköposteille, liitetiedostoille, tapahtumille, tiedostoille ja salasanoille, käyttäjäkohtaisesti. Olet myös oikeutettu vuosittaisiin tallennustilabonuksiin."
+        "${ planName } tarjoaa ${ planMaxSpace } käyttäjäkohtaista tallennustilaa viesteille, liitteille, tapahtumille, tiedostoille ja salasanoille. Olet myös oikeutettu vuotuisiin tallennustilakorotuksiin."
       ],
       "${ planNumberOfCalendars } calendar per user": [
         "${ planNumberOfCalendars } kalenteri/käyttäjä",
@@ -12617,7 +12626,7 @@
         "Katso haastattelu"
       ],
       "What you give up when you cancel ${ planName }": [
-        "Mitä menetä perumalla ${ planName }-tilauksen"
+        "Mitä menetät peruessasi ${ planName }-tilauksen"
       ],
       "When you cancel ${ planName }, you will be downgraded to ${ BRAND_NAME } Free, which only offers up to 1 GB of Mail storage and up to 5 GB of Drive storage. You will also lose any previously awarded storage bonuses.": [
         "Kun peruutat ${ planName } -tilauksesi, sinut alennetaan ${ BRAND_NAME } Free -tilaukseen, joka tarjoaa enintään vain 1 Gt Mail- ja 5 Gt Drive-tallennustilaa. Menetät myös kaikki aiemmin myönnetyt tallennustilabonukset."
@@ -12651,7 +12660,7 @@
         "Videokokoukset, enintään ${ PAID_PREMIUM_MAX_PARTICIPANTS } osallistujaa"
       ],
       "${ planName } gives you access to all premium features from ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ CALENDAR_SHORT_APP_NAME }. Privacy is built-in so you can get on with it, knowing your data and identity are safe.": [
-        "${ planName } antaa teille pääsyn kaikkiin premium-ominaisuuksiin palveluissa ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ CALENDAR_SHORT_APP_NAME }. Yksityisyys on sisäänrakennettu, joten voitte jatkaa toimintaanne tietäen, että tietonne ja henkilöllisyytenne ovat turvassa."
+        "${ planName } antaa kaikkien ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }in, ${ PASS_SHORT_APP_NAME }in, ${ VPN_SHORT_APP_NAME }:n, ${ DRIVE_SHORT_APP_NAME }n ja ${ CALENDAR_SHORT_APP_NAME }in maksullisten ominaisuuksien käyttöoikeuden. Yksityisyys on sisäänrakennettu, joten voit jatkaa päivääsi luottavaisin mielin, kun tiedät tietojesi ja identiteettisi olevan turvassa."
       ]
     },
     "subscription reminder": {
@@ -12700,10 +12709,10 @@
         "Oletko varma?"
       ],
       "Auto-pay is disabled": [
-        "Automaattinen maksu poistettu käytöstä."
+        "Automaattimaksu ei ole käytössä"
       ],
       "Auto-pay is enabled": [
-        "Automaattinen maksu on käytössä."
+        "Automaattimaksu on käytössä"
       ],
       "Disable": [
         "Poista käytöstä"
@@ -12712,7 +12721,7 @@
         "Käytä automaattisiin maksuihin"
       ],
       "Keep auto-pay": [
-        "PIdä automaattinen maksu"
+        "PIdä automaattimaksu"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
@@ -12749,7 +12758,7 @@
         "Panoraamakuvat näytetään täällä"
       ],
       "Your photo bursts will appear here": [
-        "Sarjakuvauksesi näkyvät tässä"
+        "Sarjakuvat näytetään tässä"
       ],
       "Your portraits photos will appear here": [
         "Muotokuvasi näkyvät tässä"
@@ -12767,7 +12776,7 @@
         "Tunnistein merkityt kuvasi näkyvät tässä."
       ],
       "Your videos will appear here": [
-        "Videosi näkyvät tässä"
+        "Videot näkyvät tässä"
       ]
     },
     "Success": {
@@ -12985,7 +12994,7 @@
     },
     "Tag": {
       "Bursts": [
-        "Sarjakuvaukset"
+        "Sarjakuvat"
       ],
       "Favorites": [
         "Suosikit"
@@ -13143,10 +13152,10 @@
         "Peru ${ MAIL_SHORT_APP_NAME }-tilaus"
       ],
       "Cancel all downloads?": [
-        "Peru kaikki lataukset?"
+        "Perutaanko kaikki lataukset?"
       ],
       "Cancel all transfers?": [
-        "Peruuta kaikki siirrot?"
+        "Perutaanko kaikki siirrot?"
       ],
       "Cancel all uploads?": [
         "Perutaanko kaikki lähetykset?"
@@ -14467,7 +14476,7 @@
         "Yhteystietoja ei voitu yhdistää"
       ],
       "If you don’t remember your password, it is impossible to re-activate your key. We can help you dismiss the alert banner but in the process you will permanently lose access to all the data encrypted with that key.": [
-        "Jos et muista salasanaasi, avaimesi uudelleenaktivointi on mahdotonta. Voimme auttaa hälytysilmoituksen kuittauksessa, mutta samalla menetät pääsyn kaikkeen kyseisellä avaimella salattuun tietoon."
+        "Jos et muista salasanaasi, avaimesi uudelleenaktivointi on mahdotonta. Voimme auttaa poistamaan hälytyksen, mutta samalla menetät pääsyn kaikkeen kyseisellä avaimella salattuun tietoon."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Raportit eivät ole päästä päähän -salattuja, joten älä sisällytä niihin arkaluonteisia tietoja."

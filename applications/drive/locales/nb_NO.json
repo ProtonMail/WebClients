@@ -618,10 +618,10 @@
         "Senere"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more.": [
-        "Lær mer."
+        "Les mer."
       ],
       "Leave": [
         "Forlat"
@@ -1464,6 +1464,12 @@
       ],
       "Pause": [
         "Pause"
+      ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
       ]
     },
     "Action: Docs": {
@@ -4673,6 +4679,12 @@
       ],
       "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
         "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ]
     },
     "error": {
@@ -6546,7 +6558,7 @@
         "Forrige uke"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -8372,6 +8384,18 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Ut fra henvendelsen din kan en KI-assistent be deg om mer informasjon eller gi deg en løsning før du blir satt over til en menneskelig rådgiver. ${ learnMoreLink }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ]
     },
     "info": {
@@ -9440,7 +9464,7 @@
         "hvis dataene dine er lekket"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Pay invoice": [
         "Betal faktura"
@@ -9525,7 +9549,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -12960,7 +12984,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -13668,7 +13692,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -15425,6 +15449,9 @@
       ],
       "Your import is paused to save space": [
         "Importen din er satt på vent for å spare plass"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16564,6 +16591,11 @@
       ],
       "VPN devices at once": [
         "VPN-enheter på en gang"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     }
   }

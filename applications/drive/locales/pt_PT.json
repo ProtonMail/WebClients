@@ -1427,7 +1427,25 @@
         "Pausar"
       ],
       "Connect your domain": [
-        "Ligue o seu domínio"
+        "Interligue o seu domínio"
+      ],
+      "Exit full screen": [
+        "Sair do ecrã completo"
+      ],
+      "Full screen": [
+        "Ecrã completo"
+      ],
+      "Mute": [
+        "Silenciar"
+      ],
+      "Play": [
+        "Reproduzir"
+      ],
+      "Resume playback": [
+        "Resumir reprodução"
+      ],
+      "Unmute": [
+        "Reativar som"
       ]
     },
     "Actions": {
@@ -3188,6 +3206,12 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Para uma integração perfeita da sua equipa no ${ BRAND_NAME }, importe os seus dados do Google, Outlook e outros."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -4313,6 +4337,15 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Utilize letras minúsculas, números, e hífenes."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "A desencriptação do código do marcador falhou: ${ message }"
+      ],
+      "Something went wrong, please try again later": [
+        "Ocorreu algo de errado, por favor, tente novamente mais tarde"
       ]
     },
     "Error importing calendar": {
@@ -5544,7 +5577,7 @@
         "Saldo da sua subscrição anterior"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
-        "Uma vez que ${ DRIVE_APP_NAME } está encriptado de ponta a ponta, não podemos aceder ou desencriptar os seus ficheiros por si. Para desbloquear a unidade após uma reposição da palavra-passe, tem de ter uma das seguintes opções:"
+        "Uma vez que ${ DRIVE_APP_NAME } está encriptado de ponta a ponta, nós não podemos aceder ou desencriptar os seus ficheiros para si. Para desbloquear a unidade depois de uma redefinição da palavra-passe, tem de ter uma das seguintes opções:"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de pedir um novo código de verificação, verifique a sua pasta de spam e verifique que ${ strong } é o endereço correto."
@@ -6168,7 +6201,7 @@
         "Nas redes WiFi públicas"
       ],
       "One of your encrypted drives is locked. This is most likely due to a recent password reset.": [
-        "Uma das suas unidades encriptadas está bloqueada. É muito provável que isto se deva a uma reposição recente da palavra-passe."
+        "Uma das suas unidades encriptadas está bloqueada. Provavelmente, isto deve-se a uma redefinição de palavra-passe recente."
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Uma ou mais chaves confiáveis foram marcadas como \"comprometidas\" pelo proprietário. Recomendamos que \"desconfie\" dessas chaves."
@@ -6340,7 +6373,7 @@
         "Informação de recuperação ficará neste aparelho a não ser que escolha apagá-lo."
       ],
       "Recovery process might take some time.": [
-        "O processo de recuperação pode levar algum tempo."
+        "O processo de recuperação pode demorar algum tempo."
       ],
       "Referral link copied to your clipboard": [
         "Ligação de referência copiada para a área de transferência"
@@ -7271,7 +7304,7 @@
         "Não é possível mover uma pasta para dentro de si própria"
       ],
       "Can't rename to same name": [
-        "Não é possível alterar o nome para o mesmo nome"
+        "Não pode renomear para o mesmo nome"
       ],
       "Can't write into folder": [
         "Não é possível escrever na pasta"
@@ -7414,7 +7447,7 @@
         "Pesquisa ativada. Pode agora fechar esta caixa de diálogo e pesquisar ficheiros e pastas."
       ],
       "Search encountered an internal error. Rebuild the index to recover.": [
-        "A pesquisa encontrou um erro interno. Reconstrua o índice para recuperar."
+        "A procura encontrou um erro interno. Recrie o índice para recuperar."
       ],
       "Search engine error": [
         "Erro do mecanismo de procura"
@@ -7426,7 +7459,7 @@
         "A pesquisa encontra-se num estado inválido"
       ],
       "Search is ready. Your files have been indexed.": [
-        "A pesquisa está pronta. Os seus ficheiros foram indexados."
+        "A procura está pronta. Os seus ficheiros foram indexados."
       ],
       "Search module is not available.": [
         "O módulo de procura não está disponível."
@@ -7525,7 +7558,7 @@
         "Não poderá partilhar \"${ fileName }\" depois de alterar o acesso para visualizador. Apenas o proprietário pode alterar o seu acesso novamente."
       ],
       "Your browser ran out of space while indexing files for search. Free up storage, then rebuild the index.": [
-        "O seu navegador ficou sem espaço ao indexar ficheiros para a pesquisa. Liberte armazenamento e depois reconstrua o índice."
+        "O seu navegador ficou sem espaço ao indexar os ficheiros para a procura. Liberte armazenamento, e recrie o índice."
       ],
       "Your files are being re-indexed. You can keep searching - results may be incomplete until it finishes. We'll let you know when it's done.": [
         "Os seus ficheiros estão a ser reindexados. Pode continuar a pesquisar - os resultados podem estar incompletos até terminar. Iremos avisá-lo quando terminar."
@@ -7702,6 +7735,36 @@
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } perdeu o acesso ao Google Drive. Religue para continuar a importação."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
+      "Data integrity check failed": [
+        "A verificação da integridade dos dados falhou"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
+      "Know when it's done": [
+        "Saiba quando estiver concluído"
+      ],
+      "Loading video…": [
+        "A carregar o vídeo…"
+      ],
+      "We'll copy them from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nós iremos copiá-los do Google Drive para ${ DRIVE_APP_NAME }"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ]
     },
     "info": {
@@ -8473,7 +8536,7 @@
         "Qualquer pessoa na Internet com a ligação"
       ],
       "Applications in a business setting": [
-        "Aplicações num ambiente empresarial"
+        "Aplicações num contexto empresarial"
       ],
       "Asset": [
         "Ativo"
@@ -8630,6 +8693,27 @@
       ],
       "Subdomain name": [
         "Nome do subdomínio"
+      ],
+      "Allow editors to change permissions and share.": [
+        "Permitir que os editores alterem as permissões e partilha."
+      ],
+      "Audio & subtitles": [
+        "Áudio e legendas"
+      ],
+      "Audio track": [
+        "Faixa de áudio"
+      ],
+      "Playback position": [
+        "Posição da reprodução"
+      ],
+      "Playback speed": [
+        "Velocidade de reprodução"
+      ],
+      "Subtitles": [
+        "Legendas"
+      ],
+      "Volume": [
+        "Volume"
       ]
     },
     "Label for contact group color": {
@@ -10316,7 +10400,7 @@
         "Erro ao rejeitar o convite de partilha"
       ],
       "Failed to remove device": [
-        "Erro ao remover o dispositivo."
+        "A remoção do dispositivo falhou"
       ],
       "Failed to remove the file": [
         "Não foi possível remover o ficheiro"
@@ -10393,7 +10477,7 @@
         "O item não foi adicionado à sua unidade"
       ],
       "The item was successfully added to your drive": [
-        "O item foi adicionado ao seu drive."
+        "O item foi adicionado com sucesso à sua unidade"
       ],
       "The link to your item was deleted": [
         "A ligação ao seu item foi eliminada."
@@ -10620,6 +10704,9 @@
       ],
       "Upgrade your storage for just ${ pricingTitle } with ${ planName }": [
         "Atualize o seu armazenamento por apenas ${ pricingTitle } com ${ planName }"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ]
     },
     "Offer fearue": {
@@ -10797,7 +10884,7 @@
         "Proteja os seus documentos financeiros, cartões de identidade, ficheiros de projeto, fotografias, e muito mais com a encriptação de ponta a ponta."
       ],
       "Scan the QR code to install the mobile app": [
-        "Escaneie o código QR para instalar a aplicação móvel"
+        "Digitalize o código QR para instalar a aplicação móvel"
       ],
       "Secure your files": [
         "Proteja os seus ficheiros"
@@ -10905,6 +10992,9 @@
       ],
       "to keep using all of the features after your trial ends.": [
         "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ]
     },
     "Option": {
@@ -12897,7 +12987,7 @@
         "As suas fotografias favoritas aparecerão aqui"
       ],
       "Your Live Photos will appear here": [
-        "As suas fotos ao vivo aparecerão aqui."
+        "As suas \"Fotografias em Direto\" irão aparecer aqui"
       ],
       "Your panorama photos will appear here": [
         "As suas fotos panorâmicas aparecerão aqui."
@@ -13139,7 +13229,7 @@
         "Favoritos"
       ],
       "Live Photos": [
-        "Fotos ao vivo"
+        "Fotografias em Direto"
       ],
       "Panoramas": [
         "Panoramas"
@@ -13691,7 +13781,7 @@
         "Sem capturas de ecrã"
       ],
       "No selfies": [
-        "Sem selfies"
+        "Sem autorretratos"
       ],
       "No shared albums": [
         "Sem álbuns partilhados"
@@ -14360,6 +14450,15 @@
       ],
       "Your subdomain is ready": [
         "O seu subdomínio está pronto"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
+      ],
+      "More storage needed to finish your import": [
+        "É necessário mais espaço para terminar a sua importação"
+      ],
+      "Your import is paused to save space": [
+        "A sua importação está pausada para poupar espaço"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15730,6 +15829,11 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Cópia de ${ translatedName }"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Desl."
       ]
     }
   }
