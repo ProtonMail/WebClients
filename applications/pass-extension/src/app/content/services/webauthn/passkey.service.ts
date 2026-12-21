@@ -170,7 +170,7 @@ export const createPasskeyService = () => {
                         await sendMessage.on(
                             contentScriptMessage({
                                 type: WorkerMessageType.PASSKEY_QUERY,
-                                payload: { domain, credentialIds },
+                                payload: { domain, rpId: publicKey.rpId ?? domain, credentialIds },
                             }),
                             (response) => {
                                 if (!matchesRequestToken(token)) return abort(token, false);

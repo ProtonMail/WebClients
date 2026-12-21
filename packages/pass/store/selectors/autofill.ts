@@ -78,12 +78,18 @@ export const selectPasskeys = (payload: PasskeyQueryPayload, tabUrl: string) =>
                   .flatMap((item) =>
                       (item.data.content.passkeys ?? [])
                           .filter((passkey) => {
-                              const passkeyDomain = parseUrl(passkey.domain).domain;
+                              const { domain: passkeyDomain, hostname: passkeyHostname } = parseUrl(passkey.domain);
+                              /** WebAuthn defaults the RP ID to the hostname the passkey was created on */
+                              const passkeyRpId = passkey.rpId || passkeyHostname;
                               const credentialId = passkey.credentialId;
 
+                              /** Deliberate heuristic, not the full WebAuthn rule: the page must share the
+                               * passkey's parent domain, so related origins (`/.well-known/webauthn`) are not
+                               * suggested. The Rust core does the full RP ID check at sign-in. */
                               return (
                                   passkeyDomain &&
                                   domain === passkeyDomain &&
+                                  passkeyRpId === payload.rpId &&
                                   (credentialIds.length === 0 || credentialIds.includes(credentialId))
                               );
                           })

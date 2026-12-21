@@ -195,18 +195,18 @@ describe('Autofill selectors', () => {
         const PASSKEY_DOMAIN = 'example.com';
         const LOGIN_URL = 'https://example.com/login';
 
-        const createPasskeyItem = (itemId: string, autofillUrls: AutofillUrl[]) => ({
+        const createPasskeyItem = (
+            itemId: string,
+            autofillUrls: AutofillUrl[],
+            passkey: Pick<SanitizedPasskey, 'domain' | 'rpId'> = { domain: PASSKEY_DOMAIN, rpId: PASSKEY_DOMAIN }
+        ) => ({
             itemId,
             state: ItemState.Active,
             shareId: 'share1',
             data: itemBuilder('login').set('content', (content) =>
-                content.set('autofillUrls', autofillUrls).set('passkeys', [
-                    {
-                        credentialId: `credential-${itemId}`,
-                        domain: PASSKEY_DOMAIN,
-                        userName: `user-${itemId}`,
-                    } as SanitizedPasskey,
-                ])
+                content
+                    .set('autofillUrls', autofillUrls)
+                    .set('passkeys', [{ ...passkey, credentialId: `credential-${itemId}`, userName: `user-${itemId}` } as SanitizedPasskey])
             ).data,
         });
 
@@ -223,9 +223,9 @@ describe('Autofill selectors', () => {
                 user: {},
             }) as unknown as State;
 
-        const query = (state: State, tabUrl: string) =>
+        const query = (state: State, tabUrl: string, rpId: string = new URL(tabUrl).hostname) =>
             selectPasskeys(
-                { domain: new URL(tabUrl).hostname, credentialIds: [] },
+                { domain: new URL(tabUrl).hostname, rpId, credentialIds: [] },
                 tabUrl
             )(state).map(({ itemId, credentialId, username }) => ({ itemId, credentialId, username }));
 
@@ -271,6 +271,47 @@ describe('Autofill selectors', () => {
                     username: 'user-blocked-elsewhere',
                 },
             ]);
+        });
+
+        describe('relying party', () => {
+            const createSiteLogin = (hostname: string, rpId: string = hostname) =>
+                createPasskeyItem(hostname, [], { domain: hostname, rpId });
+
+            const signInWithPasskey = (state: State, pageHostname: string, rpId: string = pageHostname) =>
+                query(state, `https://${pageHostname}/login`, rpId).map(({ itemId }) => itemId);
+
+            test('should only return passkeys of the requested relying party', () => {
+                const state = createState([createSiteLogin('app-a.example.workers.dev'), createSiteLogin('app-b.example.workers.dev')]);
+
+                expect(signInWithPasskey(state, 'app-b.example.workers.dev')).toEqual(['app-b.example.workers.dev']);
+            });
+
+            test('should return passkeys of a parent domain relying party', () => {
+                const state = createState([createSiteLogin('www.example.com', 'example.com'), createSiteLogin('login.example.com')]);
+
+                expect(signInWithPasskey(state, 'login.example.com', 'example.com')).toEqual(['www.example.com']);
+            });
+
+            test('should use the hostname of passkeys saved without a relying party', () => {
+                const state = createState([
+                    createSiteLogin('app-a.example.workers.dev', ''),
+                    createSiteLogin('app-b.example.workers.dev', ''),
+                ]);
+
+                expect(signInWithPasskey(state, 'app-b.example.workers.dev')).toEqual(['app-b.example.workers.dev']);
+            });
+
+            test('should return passkeys of a related origin relying party on the site they were created on', () => {
+                const state = createState([createSiteLogin('example.co.uk', 'example.com'), createSiteLogin('example.com')]);
+
+                expect(signInWithPasskey(state, 'example.co.uk', 'example.com')).toEqual(['example.co.uk']);
+            });
+
+            test('should not return passkeys of another site when the page requests its relying party', () => {
+                const state = createState([createSiteLogin('victim.com')]);
+
+                expect(signInWithPasskey(state, 'evil.com', 'victim.com')).toEqual([]);
+            });
         });
     });
 });

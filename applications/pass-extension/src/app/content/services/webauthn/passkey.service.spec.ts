@@ -170,7 +170,10 @@ describe('PasskeyService', () => {
             },
         });
 
-        const createPasskeyGetRequest = (token: string = uniqueId()): BridgeRequest<WorkerMessageType.PASSKEY_GET> => ({
+        const createPasskeyGetRequest = (
+            token: string = uniqueId(),
+            rpId?: string
+        ): BridgeRequest<WorkerMessageType.PASSKEY_GET> => ({
             type: BRIDGE_REQUEST,
             token,
             request: {
@@ -178,11 +181,17 @@ describe('PasskeyService', () => {
                 payload: {
                     request: JSON.stringify({
                         challenge: 'test-challenge',
+                        rpId,
                         allowCredentials: [{ id: 'test-cred-id' }],
                     }),
                 },
             },
         });
+
+        const getPasskeyQueryPayload = () =>
+            browser.runtime.sendMessage.mock.calls
+                .map(([, message]) => message)
+                .find((message) => message.type === WorkerMessageType.PASSKEY_QUERY)?.payload;
 
         const createPasskeyInterceptRequest = (
             token: string = uniqueId(),
@@ -296,6 +305,16 @@ describe('PasskeyService', () => {
                     request: req.request.payload.request,
                     token,
                 });
+            });
+
+            test('should query passkeys for the relying party of the request', async () => {
+                await service.handler(createPasskeyGetRequest(uniqueId(), 'example.com'));
+                expect(getPasskeyQueryPayload()).toMatchObject({ domain: 'localhost', rpId: 'example.com' });
+            });
+
+            test('should query passkeys for the page hostname when the request has no relying party', async () => {
+                await service.handler(createPasskeyGetRequest());
+                expect(getPasskeyQueryPayload()).toMatchObject({ domain: 'localhost', rpId: 'localhost' });
             });
 
             test('should abort when passkey retrieval is disabled', async () => {
