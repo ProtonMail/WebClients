@@ -6,7 +6,7 @@ struct HostStatusView: View {
     @State private var status: Status = .checking
     private let openHostApp = resolve(\UseCaseContainer.openHostApp)
     private let hostAppBridge = resolve(\ContextContainer.hostAppBridge)
-    let onUnlocked: (HostAppState) -> Void
+    let onUnlocked: @MainActor (HostAppState) async -> Void
     let onClose: () -> Void
 
     enum Status: Equatable {
@@ -128,7 +128,7 @@ private extension HostStatusView {
                 } else if !state.isUnlocked {
                     status = .locked
                 } else {
-                    onUnlocked(state)
+                    await onUnlocked(state)
                     return
                 }
             } catch {

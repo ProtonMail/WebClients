@@ -34,6 +34,9 @@ extern "C" {
             ),
         >,
     );
+    pub fn swift_register_telemetry_event_dispatch_fn(
+        fn_ptr: Option<unsafe extern "C" fn(request_id: *const c_char, event_json: *const c_char)>,
+    );
     pub fn swift_register_passkey_creation_dispatch_fn(
         fn_ptr: Option<
             unsafe extern "C" fn(

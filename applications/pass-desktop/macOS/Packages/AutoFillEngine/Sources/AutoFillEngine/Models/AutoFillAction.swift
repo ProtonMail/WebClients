@@ -21,9 +21,38 @@
 import AuthenticationServices
 import Core
 
+struct ListTelemetry {
+    let origin: NativeAutofillTelemetryEvent.Origin
+    let isSearchUsed: Bool
+}
+
 enum AutoFillAction {
     case cancel
-    case autofillPassword(LoginUiModel, associatedUrl: String?)
-    case authenticatePasskey(LoginUiModel, PasskeyUiModel, ASPasskeyCredentialRequestParameters)
+    case autofillPassword(LoginUiModel, associatedUrl: String?, ListTelemetry)
+    case authenticatePasskey(LoginUiModel, PasskeyUiModel, ASPasskeyCredentialRequestParameters, ListTelemetry)
     case registerPasskey(LoginUiModel, any ASCredentialRequest)
+
+    var credentialType: NativeAutofillTelemetryEvent.CredentialType? {
+        switch self {
+        case .autofillPassword:
+            .password
+
+        case .authenticatePasskey, .registerPasskey:
+            .passkey
+
+        case .cancel:
+            nil
+        }
+    }
+
+    var listTelemetry: ListTelemetry? {
+        switch self {
+        case let .authenticatePasskey(_, _, _, telemetry),
+             let .autofillPassword(_, _, telemetry):
+            telemetry
+
+        case .cancel, .registerPasskey:
+            nil
+        }
+    }
 }

@@ -63,8 +63,7 @@ struct LoginListView: View {
 
     private func loadLogins() async {
         do {
-            try await viewModel.loadLogins()
-            viewModel.filterLogins(searchTerm: searchTerm)
+            try await viewModel.loadLogins(searchTerm: searchTerm)
         } catch {
             onResult(.failure(error))
         }
@@ -120,7 +119,11 @@ struct LoginListView: View {
                                      onSelect: { passkey in
                                          self.sheet = nil
                                          selectedLoginId = nil
-                                         onResult(.success(.authenticatePasskey(login, passkey, params)))
+                                         let action = AutoFillAction.authenticatePasskey(login,
+                                                                                         passkey,
+                                                                                         params,
+                                                                                         viewModel.listTelemetry)
+                                         onResult(.success(action))
                                      },
                                      onCancel: {
                                          self.sheet = nil
@@ -134,18 +137,23 @@ struct LoginListView: View {
                    if let selectedLogin {
                        if selectedLogin.matched {
                            Button(action: {
-                                      onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil)))
+                                      onResult(.success(.autofillPassword(selectedLogin,
+                                                                          associatedUrl: nil,
+                                                                          viewModel.listTelemetry)))
                                   },
                                   label: { Text("Autofill", bundle: .module) })
                        } else {
                            Button(action: {
-                                      onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil)))
+                                      onResult(.success(.autofillPassword(selectedLogin,
+                                                                          associatedUrl: nil,
+                                                                          viewModel.listTelemetry)))
                                   },
                                   label: { Text("Just autofill", bundle: .module) })
 
                            Button(action: {
                                       onResult(.success(.autofillPassword(selectedLogin,
-                                                                          associatedUrl: viewModel.domain)))
+                                                                          associatedUrl: viewModel.domain,
+                                                                          viewModel.listTelemetry)))
                                   },
                                   label: { Text("Associate and autofill", bundle: .module) })
                        }
@@ -224,8 +232,13 @@ private extension LoginListView {
 
             Spacer()
 
-            Button("Done", action: { onResult(.success(.cancel)) })
-                .buttonStyle(.borderedProminent)
+            Button("Done", action: {
+                Task {
+                    await viewModel.recordDismissed()
+                    onResult(.success(.cancel))
+                }
+            })
+            .buttonStyle(.borderedProminent)
         }
         .padding()
     }
@@ -340,7 +353,7 @@ private extension LoginListView {
 
     func handlePasswordSelection(_ login: LoginUiModel) {
         if login.matched {
-            onResult(.success(.autofillPassword(login, associatedUrl: nil)))
+            onResult(.success(.autofillPassword(login, associatedUrl: nil, viewModel.listTelemetry)))
         } else {
             selectedLogin = login
         }
@@ -350,7 +363,7 @@ private extension LoginListView {
         guard let params = viewModel.passkeyCredentialRequestParams else { return }
         let passkeys = login.passkeys.filter { $0.rpId == params.relyingPartyIdentifier }
         if passkeys.count == 1, let passkey = passkeys.first {
-            onResult(.success(.authenticatePasskey(login, passkey, params)))
+            onResult(.success(.authenticatePasskey(login, passkey, params, viewModel.listTelemetry)))
         } else if !passkeys.isEmpty {
             sheet = .selectPasskey(login, params)
         } else {

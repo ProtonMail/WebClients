@@ -20,7 +20,7 @@
 
 import Foundation
 
-enum AsyncError: Error {
+public enum AsyncError: Error {
     case timedOut
 }
 

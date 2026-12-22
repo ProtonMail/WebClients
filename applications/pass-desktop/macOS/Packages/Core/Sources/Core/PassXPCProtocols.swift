@@ -83,6 +83,10 @@ public func passCodeSigningRequirement(identifier: String, applicationIdentifier
     /// Fire-and-forget — no reply is expected.
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?)
 
+    /// Extension calls to record a telemetry event, a full JSON telemetry event built by the extension.
+    /// Fire-and-forget — no reply is expected.
+    func recordTelemetryEvent(_ eventJson: String)
+
     /// Extension calls to notify the host that a new passkey was created.
     /// Returns whether the host successfully stored the passkey.
     // swiftlint:disable:next function_parameter_count
@@ -111,6 +115,7 @@ public func passCodeSigningRequirement(identifier: String, applicationIdentifier
     func onCredentialsRequested(requestId: String, shareId: String, itemId: String)
     func onItemIconRequested(requestId: String, shareId: String, itemId: String)
     func onItemAutofilled(requestId: String, shareId: String, itemId: String, url: String?)
+    func onTelemetryEvent(requestId: String, eventJson: String)
     // swiftlint:disable:next function_parameter_count
     func onPasskeyCreated(requestId: String,
                           shareId: String,

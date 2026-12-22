@@ -66,6 +66,7 @@ describe('createNativeAutofillService', () => {
         isLocked: Mock;
         onItemAutofilled: Mock;
         savePasskey: Mock;
+        onTelemetry: Mock;
     };
 
     const initTestService = async (options: {
@@ -77,6 +78,7 @@ describe('createNativeAutofillService', () => {
         onItemIconRequested: Parameters<MacOSBridge['onItemIconRequested']>[0];
         onItemAutofilled: Parameters<MacOSBridge['onItemAutofilled']>[0];
         onPasskeyCreated: Parameters<MacOSBridge['onPasskeyCreated']>[0];
+        onTelemetryEvent: Parameters<MacOSBridge['onTelemetryEvent']>[0];
     }> => {
         macos.isAutofillSupported.mockResolvedValue(options.supported);
         const service = createNativeAutofillService({ bridge, config, datasource });
@@ -89,6 +91,7 @@ describe('createNativeAutofillService', () => {
             onItemIconRequested: macos.onItemIconRequested.mock.calls[0]?.[0],
             onItemAutofilled: macos.onItemAutofilled.mock.calls[0]?.[0],
             onPasskeyCreated: macos.onPasskeyCreated.mock.calls[0]?.[0],
+            onTelemetryEvent: macos.onTelemetryEvent.mock.calls[0]?.[0],
         };
     };
 
@@ -103,6 +106,7 @@ describe('createNativeAutofillService', () => {
             onItemIconRequested: vi.fn(),
             onItemAutofilled: vi.fn(),
             onPasskeyCreated: vi.fn(),
+            onTelemetryEvent: vi.fn(),
             indexLogins: vi.fn(),
             isAutofillEnabled: vi.fn().mockResolvedValue(false),
         } as unknown as Mocked<MacOSBridge>;
@@ -117,6 +121,7 @@ describe('createNativeAutofillService', () => {
             isLocked: vi.fn(() => false),
             onItemAutofilled: vi.fn(),
             savePasskey: vi.fn(),
+            onTelemetry: vi.fn(),
         };
     });
 
@@ -342,7 +347,32 @@ describe('createNativeAutofillService', () => {
             datasource.getPolicy.mockReturnValue(DENY_ALL);
             const { onCredsRequested } = await initTestService({ supported: true });
 
-            expect(onCredsRequested(item.shareId, item.itemId)).toEqual({ password: 'pw', totpUri: '', passkeys: [] });
+            expect(onCredsRequested(item.shareId, item.itemId)).toEqual({
+                password: 'pw',
+                totpUri: '',
+                passkeys: [],
+                hasAdvancedUrlRule: false,
+            });
+        });
+
+        test('flags logins with a URL rule stricter than domain matching', async () => {
+            const withMode = (mode: AutofillMode) => {
+                const item = createLogin();
+                item.data.content.autofillUrls = [{ url: 'https://proton.me', mode }];
+                return item;
+            };
+            const { onCredsRequested } = await initTestService({ supported: true });
+
+            for (const [mode, expected] of [
+                [AutofillMode.Default, false],
+                [AutofillMode.Never, false],
+                [AutofillMode.Exact, true],
+                [AutofillMode.RegularExpression, true],
+            ] as const) {
+                const item = withMode(mode);
+                datasource.getItem.mockReturnValue(item);
+                expect(onCredsRequested(item.shareId, item.itemId)?.hasAdvancedUrlRule).toBe(expected);
+            }
         });
 
         test('returns `null` when not found', async () => {
@@ -522,6 +552,33 @@ describe('createNativeAutofillService', () => {
                 false
             );
             expect(datasource.savePasskey).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('`onTelemetryEvent`', () => {
+        test('forwards native AutoFill events unchanged', async () => {
+            const event = {
+                MeasurementGroup: 'pass.any.user_actions',
+                Event: 'native_autofill.list_display',
+                Values: {},
+                Dimensions: { nativeAutofillListMode: 'password' },
+            };
+            const { onTelemetryEvent } = await initTestService({ supported: true });
+            onTelemetryEvent(JSON.stringify(event));
+
+            expect(datasource.onTelemetry).toHaveBeenCalledWith(event);
+        });
+
+        test.each([
+            ['another feature', JSON.stringify({ Event: 'item.creation', Values: {}, Dimensions: {} })],
+            ['a missing event name', JSON.stringify({ Values: {} })],
+            ['invalid JSON', '{'],
+            ['`null`', 'null'],
+        ])('drops %s', async (_, eventJson) => {
+            const { onTelemetryEvent } = await initTestService({ supported: true });
+            onTelemetryEvent(eventJson);
+
+            expect(datasource.onTelemetry).not.toHaveBeenCalled();
         });
     });
 });

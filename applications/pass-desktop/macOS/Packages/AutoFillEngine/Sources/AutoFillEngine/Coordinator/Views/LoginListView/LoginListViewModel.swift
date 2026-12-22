@@ -65,6 +65,9 @@ final class LoginListViewModel {
     private(set) var collection = LoginCollection(matched: [], notMatched: [])
 
     @ObservationIgnored
+    private var isSearchUsed = false
+
+    @ObservationIgnored
     @LazyInjected(\ContextContainer.serviceIdentifiers)
     private var serviceIdentifiers
 
@@ -100,6 +103,10 @@ final class LoginListViewModel {
         passkeyRegistrationRequest != nil
     }
 
+    var listTelemetry: ListTelemetry {
+        .init(origin: origin, isSearchUsed: isSearchUsed)
+    }
+
     var domain: String? {
         if let passkeyCredentialRequestParams {
             return passkeyCredentialRequestParams.relyingPartyIdentifier
@@ -118,8 +125,9 @@ final class LoginListViewModel {
 }
 
 extension LoginListViewModel {
-    func loadLogins() async throws {
+    func loadLogins(searchTerm: String) async throws {
         if case .loaded = state {
+            filterLogins(searchTerm: searchTerm)
             return
         }
         do {
@@ -128,6 +136,10 @@ extension LoginListViewModel {
             }
             allLogins = try await getAllLogins()
             state = .loaded(isEmpty: allLogins.isEmpty)
+            filterLogins(searchTerm: searchTerm)
+            await hostAppBridge.recordTelemetry(.listDisplay(mode: listMode,
+                                                             origin: origin,
+                                                             hasMatchedItems: allLogins.contains(where: \.matched)))
         } catch AutoFillError.hostLocked {
             throw AutoFillError.hostLocked
         } catch {
@@ -136,6 +148,9 @@ extension LoginListViewModel {
     }
 
     func filterLogins(searchTerm: String) {
+        if !searchTerm.isEmpty {
+            isSearchUsed = true
+        }
         var matched = [LoginUiModel]()
         var notMatched = [LoginUiModel]()
 
@@ -159,7 +174,30 @@ extension LoginListViewModel {
     }
 }
 
+extension LoginListViewModel {
+    func recordDismissed() async {
+        await hostAppBridge.recordTelemetry(.listDismissed(mode: listMode,
+                                                           origin: origin,
+                                                           searchUsed: isSearchUsed))
+    }
+}
+
 private extension LoginListViewModel {
+    var listMode: NativeAutofillTelemetryEvent.ListMode {
+        if isPasskeyRegistrationMode {
+            return .passkeyRegistration
+        }
+        if isPasskeyAuthenticationMode {
+            return .passkeyAuthentication
+        }
+        return .password
+    }
+
+    /// macOS gives no service identifier type for passkeys
+    var origin: NativeAutofillTelemetryEvent.Origin {
+        isPasskeyAuthenticationMode || isPasskeyRegistrationMode ? .unknown : .init(serviceIdentifiers.first)
+    }
+
     func getAllLogins() async throws -> [LoginUiModel] {
         let bridgedLogins = try await hostAppBridge.requestLoginItems()
 

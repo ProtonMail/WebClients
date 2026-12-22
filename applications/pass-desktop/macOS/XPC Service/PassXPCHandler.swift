@@ -80,11 +80,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func requestItems(withReply reply: @escaping (String?) -> Void) {
-        guard allowed(.autofillExtension) else {
-            reply(nil)
-            return
-        }
-        guard let proxy = service.electronProxy() else {
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else {
             reply(nil)
             return
         }
@@ -101,11 +97,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     func requestCredentials(shareId: String,
                             itemId: String,
                             withReply reply: @escaping (String?) -> Void) {
-        guard allowed(.autofillExtension) else {
-            reply(nil)
-            return
-        }
-        guard let proxy = service.electronProxy() else {
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else {
             reply(nil)
             return
         }
@@ -120,11 +112,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func requestItemIcon(shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void) {
-        guard allowed(.autofillExtension) else {
-            reply(nil)
-            return
-        }
-        guard let proxy = service.electronProxy() else {
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else {
             reply(nil)
             return
         }
@@ -139,10 +127,14 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?) {
-        guard allowed(.autofillExtension) else { return }
-        guard let proxy = service.electronProxy() else { return }
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else { return }
         let requestId = UUID().uuidString
         proxy.onItemAutofilled(requestId: requestId, shareId: shareId, itemId: itemId, url: url)
+    }
+
+    func recordTelemetryEvent(_ eventJson: String) {
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else { return }
+        proxy.onTelemetryEvent(requestId: UUID().uuidString, eventJson: eventJson)
     }
 
     func notifyPasskeyCreated(shareId: String,
@@ -158,11 +150,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
                               credentialId: String,
                               userHandle: String,
                               withReply reply: @escaping (Bool) -> Void) {
-        guard allowed(.autofillExtension) else {
-            reply(false)
-            return
-        }
-        guard let proxy = service.electronProxy() else {
+        guard allowed(.autofillExtension), let proxy = service.electronProxy() else {
             reply(false)
             return
         }

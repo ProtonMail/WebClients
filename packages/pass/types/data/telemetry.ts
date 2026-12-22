@@ -23,6 +23,7 @@ export enum TelemetryEventName {
     ItemDeletion = 'item.deletion',
     ItemRead = 'item.read',
     ItemUpdate = 'item.update',
+    NativeAutofillDiscoveryCompleted = 'native_autofill.discovery_completed',
     PasskeyAuthSuccess = 'passkey.auth_done',
     PasskeyCreated = 'passkey.create_done',
     PasskeyCreateDisplay = 'passkey.create_prompt_display',
@@ -140,6 +141,8 @@ type AutosaveRelatedDimensions = { relatedMatch: AutosaveRelatedMatch } & Autosa
 type AutosaveRelatedDismissedDimensions = {
     dismissReason: 'close' | 'disable' | 'create_new';
 } & AutosaveRelatedDimensions;
+export type NativeAutofillDiscoveryAction = 'enabled' | 'prompt_declined' | 'not_now' | 'closed';
+type NativeAutofillDiscoveryDimensions = { nativeAutofillDiscoveryAction: NativeAutofillDiscoveryAction };
 type ErrorResumingSessionDimensions = { extensionBrowser: string; extensionReloadRequired: string };
 type TargetDimensions =
     | { type: TelemetryTargetType.item; itemType: TelemetryItemType }
@@ -165,6 +168,7 @@ type TelemetryEvents =
     | BaseTelemetryEvent<TelemetryEventName.ItemDeletion, {}, ItemDimensions>
     | BaseTelemetryEvent<TelemetryEventName.ItemRead, {}, ItemDimensions>
     | BaseTelemetryEvent<TelemetryEventName.ItemUpdate, {}, ItemDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.NativeAutofillDiscoveryCompleted, {}, NativeAutofillDiscoveryDimensions>
     | BaseTelemetryEvent<TelemetryEventName.PasskeyAuthSuccess>
     | BaseTelemetryEvent<TelemetryEventName.PasskeyCreated>
     | BaseTelemetryEvent<TelemetryEventName.PasskeyCreateDisplay>

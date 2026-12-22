@@ -49,6 +49,7 @@ export type NativeAutofillCredentials = {
     password: string;
     totpUri: string;
     passkeys: NativeAutofillCredentialsPasskey[];
+    hasAdvancedUrlRule: boolean;
 };
 
 /** Full passkey data produced during registration. Mirrors swift-side `Passkey`

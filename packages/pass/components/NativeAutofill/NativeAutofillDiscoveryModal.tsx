@@ -13,6 +13,7 @@ import noop from '@proton/utils/noop';
 
 import illustration from '../../assets/native-autofill/native-autofill-discovery.svg';
 import { useNativeAutofillStatus } from '../../hooks/useNativeAutofillStatus';
+import { type NativeAutofillDiscoveryAction, TelemetryEventName } from '../../types/data/telemetry';
 import { SpotlightMessage } from '../../types/worker/spotlight';
 import { usePassCore } from '../Core/PassCoreProvider';
 import { PassModal } from '../Layout/Modal/PassModal';
@@ -20,7 +21,7 @@ import { PassModal } from '../Layout/Modal/PassModal';
 /** Suggests turning on native macOS AutoFill once. Only on macOS 15+, where it can be
  * enabled from a system prompt, and never on top of another modal. */
 export const NativeAutofillDiscoveryModal: FC = () => {
-    const { spotlight, nativeAutofill } = usePassCore();
+    const { spotlight, nativeAutofill, onTelemetry } = usePassCore();
     const { createNotification } = useNotifications();
     const [status] = useNativeAutofillStatus();
     const [open, setOpen] = useState(false);
@@ -48,19 +49,27 @@ export const NativeAutofillDiscoveryModal: FC = () => {
         void spotlight.acknowledge(SpotlightMessage.NATIVE_AUTOFILL_DISCOVERY);
     };
 
+    const track = (nativeAutofillDiscoveryAction: NativeAutofillDiscoveryAction) =>
+        onTelemetry(TelemetryEventName.NativeAutofillDiscoveryCompleted, {}, { nativeAutofillDiscoveryAction });
+
+    const dismiss = (action: NativeAutofillDiscoveryAction) => {
+        close();
+        track(action);
+    };
+
     const onEnable = async () => {
         close();
         const macos = window.ctxBridge?.macos;
         await macos?.enableAutofill().catch(noop);
         nativeAutofill?.sync();
         /** The system prompt can be declined, so only confirm once it is actually on */
-        if (await macos?.isAutofillEnabled().catch(() => false)) {
-            createNotification({ text: c('Info').t`Native macOS autofill is enabled.` });
-        }
+        const enabled = await macos?.isAutofillEnabled().catch(() => false);
+        track(enabled ? 'enabled' : 'prompt_declined');
+        if (enabled) createNotification({ text: c('Info').t`Native macOS autofill is enabled.` });
     };
 
     return (
-        <PassModal className="overflow-auto" size="small" open onClose={close}>
+        <PassModal className="overflow-auto" size="small" open onClose={() => dismiss('closed')}>
             <ModalTwoHeader
                 title={c('Title').t`Autofill your apps with ${PASS_APP_NAME}`}
                 titleClassName="text-center"
@@ -83,7 +92,7 @@ export const NativeAutofillDiscoveryModal: FC = () => {
                 <Button color="norm" shape="solid" size="large" fullWidth onClick={onEnable} pill>
                     {c('Action').t`Enable native macOS autofill`}
                 </Button>
-                <Button color="weak" shape="solid" size="large" onClick={close} pill>
+                <Button color="weak" shape="solid" size="large" onClick={() => dismiss('not_now')} pill>
                     {c('Action').t`Not now`}
                 </Button>
             </ModalTwoFooter>

@@ -11,6 +11,7 @@ import {
     type ItemIconRequest,
     type ItemsRequest,
     type PasskeyCreationRequest,
+    type TelemetryEventRequest,
     native_macos as nativeMacOS,
 } from 'proton-pass-desktop-native';
 
@@ -26,6 +27,7 @@ export const XPC_RESPONSE = {
     'native-macos:requestItemIcon': 'native-macos:deliverItemIcon',
     'native-macos:itemAutofilled': undefined,
     'native-macos:passkeyCreated': 'native-macos:deliverPasskeyCreationResult',
+    'native-macos:telemetryEvent': undefined,
 } satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
 declare module './ipc' {
@@ -45,6 +47,7 @@ declare module './ipc' {
         'native-macos:requestItems': IPCChannel<[ItemsRequest], void>;
         'native-macos:itemAutofilled': IPCChannel<[ItemAutofilledRequest], void>;
         'native-macos:passkeyCreated': IPCChannel<[PasskeyCreationRequest], void>;
+        'native-macos:telemetryEvent': IPCChannel<[TelemetryEventRequest], void>;
 
         /** Response: renderer → main → XPC (null payload = empty/fallback) */
         'native-macos:deliverCredentials': IPCChannel<[string, MaybeNull<string>], void>;
@@ -151,6 +154,11 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
 
     bindXPC(nativeMacOS.onItemAutofilled, {
         request: 'native-macos:itemAutofilled',
+        deliver: noop /** fire-and-forget */,
+    });
+
+    bindXPC(nativeMacOS.onTelemetryEvent, {
+        request: 'native-macos:telemetryEvent',
         deliver: noop /** fire-and-forget */,
     });
 

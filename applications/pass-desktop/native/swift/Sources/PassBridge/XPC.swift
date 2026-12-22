@@ -25,6 +25,11 @@ private var gItemAutofilledDispatchFn: (@convention(c) (
     _ itemId: UnsafePointer<CChar>?,
     _ url: UnsafePointer<CChar>?
 ) -> Void)?
+/// C function pointer for telemetry events recorded by the extension; fire-and-forget (no reply expected).
+private var gTelemetryEventDispatchFn: (@convention(c) (
+    _ requestId: UnsafePointer<CChar>?,
+    _ eventJson: UnsafePointer<CChar>?
+) -> Void)?
 /// C function pointer for passkey creation notifications; Swift replies with a Bool via
 /// swift_deliver_passkey_creation_result after Electron has processed the passkey.
 private var gPasskeyCreationDispatchFn: (@convention(c) (
@@ -82,6 +87,13 @@ public func registerItemAutofilledDispatchFn(
     ) -> Void)?
 ) {
     gItemAutofilledDispatchFn = fn
+}
+
+@_cdecl("swift_register_telemetry_event_dispatch_fn")
+public func registerTelemetryEventDispatchFn(
+    _ fn: (@convention(c) (UnsafePointer<CChar>?, UnsafePointer<CChar>?) -> Void)?
+) {
+    gTelemetryEventDispatchFn = fn
 }
 
 @_cdecl("swift_register_passkey_creation_dispatch_fn")
@@ -146,6 +158,14 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
                         gItemAutofilledDispatchFn?(rid, sid, iid, nil)
                     }
                 }
+            }
+        }
+    }
+
+    func onTelemetryEvent(requestId: String, eventJson: String) {
+        requestId.withCString { rid in
+            eventJson.withCString { json in
+                gTelemetryEventDispatchFn?(rid, json)
             }
         }
     }
@@ -241,7 +261,9 @@ private final class HostConnectionManager {
             os_log("XPC connection invalidated", log: log, type: .error)
             guard let self else { return }
             let reconnect = lock.withLock {
-                if let current = self.connection, ObjectIdentifier(current) == connId { self.connection = nil }
+                if let current = self.connection, ObjectIdentifier(current) == connId {
+                    self.connection = nil
+                }
                 return self.shouldReconnect
             }
             guard reconnect else { return }

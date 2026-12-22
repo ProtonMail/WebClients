@@ -244,6 +244,14 @@ pub mod native_macos {
         run_if_macos(|| xpc::autofilled::register_autofilled_callback(callback))
     }
 
+    // Register a callback fired when the AutoFill extension records a telemetry event.
+    #[napi]
+    pub fn on_telemetry_event(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::telemetry::TelemetryEventRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::telemetry::register_telemetry_event_callback(callback))
+    }
+
     // Register a callback fired when the AutoFill extension creates a new passkey.
     // The callback receives a `PasskeyCreationRequest` with the full passkey data.
     // Reply with `deliver_passkey_creation_result` to unblock the Swift caller.

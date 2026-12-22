@@ -204,6 +204,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                           store.dispatch(itemAutofilled(item));
                       },
                       savePasskey: async (update) => (await store.asyncDispatch(itemEdit, update)).type === 'success',
+                      onTelemetry: telemetry.push,
                   },
               })
             : null,

@@ -40,8 +40,14 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
         case .cancel:
             context.cancel(reason: .userCanceled)
 
-        case let .autofillPassword(login, associatedUrl):
-            try await withCredentials(context: context, login: login) { credentials in
+        case let .autofillPassword(login, associatedUrl, telemetry):
+            let association: NativeAutofillTelemetryEvent.AssociationChoice =
+                associatedUrl == nil ? .notAssociated : .associated
+            try await withCredentials(context: context,
+                                      login: login,
+                                      telemetry: telemetry,
+                                      credentialType: .password,
+                                      association: association) { credentials in
                 // Best-effort bookkeeping: a failure here must not abort the autofill
                 try? await withTimeout(seconds: 3) {
                     try await bridge.notifyItemAutofilled(shareId: login.shareId,
@@ -52,8 +58,12 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                             password: credentials.password)
             }
 
-        case let .authenticatePasskey(login, selectedKey, params):
-            try await withCredentials(context: context, login: login) { credentials in
+        case let .authenticatePasskey(login, selectedKey, params, telemetry):
+            try await withCredentials(context: context,
+                                      login: login,
+                                      telemetry: telemetry,
+                                      credentialType: .passkey,
+                                      association: .notApplicable) { credentials in
                 guard let passkey = credentials.passkeys.first(where: { $0.keyId == selectedKey.keyId }),
                       let keyData = Data(base64Encoded: passkey.content),
                       let credentialId = Data(base64Encoded: passkey.credentialId) else {
@@ -85,11 +95,14 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                                                            itemId: login.itemId,
                                                                            passkey: .init(response))
                 if createdPasskey {
+                    await bridge.recordTelemetry(.passkeyCreationSucceeded)
                     await context.completeRegistrationRequest(using: .init(response))
                 } else {
+                    await bridge.recordTelemetry(.passkeyCreationFailed(.saveFailed))
                     context.cancel(reason: .failed)
                 }
             } catch {
+                await bridge.recordTelemetry(.passkeyCreationFailed(.init(error)))
                 context.cancel(reason: .failed)
             }
         }
@@ -97,12 +110,23 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
 }
 
 private extension HandleAutoFillAction {
+    // swiftlint:disable:next function_parameter_count
     func withCredentials(context: ASCredentialProviderExtensionContext,
                          login: LoginUiModel,
+                         telemetry: ListTelemetry,
+                         credentialType: NativeAutofillTelemetryEvent.CredentialType,
+                         association: NativeAutofillTelemetryEvent.AssociationChoice,
                          perform: (BridgedCredentials) async throws
                              -> any ASAuthorizationCredential) async throws {
         let credentials = try await bridge.requestCredentials(combinedId: login.id)
         let authorizationCredential = try await perform(credentials)
+        await bridge.recordTelemetry(.fillSucceeded(method: .list,
+                                                    origin: telemetry.origin,
+                                                    credentialType: credentialType,
+                                                    matched: login.matched,
+                                                    association: login.matched ? .notApplicable : association,
+                                                    hasAdvancedUrlRule: credentials.hasAdvancedUrlRule,
+                                                    searchUsed: telemetry.isSearchUsed))
         await context.perform(request: .autoFill(authorizationCredential))
     }
 }

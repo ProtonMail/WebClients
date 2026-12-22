@@ -141,6 +141,9 @@ const contextBridgeApi: ContextBridgeApi = {
                           const handled = await resolve(shareId, itemId, passkey).catch(() => false);
                           return invoke('native-macos:deliverPasskeyCreationResult', requestId, handled);
                       }),
+
+                  onTelemetryEvent: (effect) =>
+                      handler('native-macos:telemetryEvent', ({ eventJson }) => effect(eventJson)),
               }
             : null,
 };
