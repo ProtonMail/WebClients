@@ -9,6 +9,7 @@ import type {
     FakeVolumeConfig,
 } from '@proton/drive/modules/testing';
 import {
+    AlbumsPage,
     CancelAllTransfersModal,
     CancelFailedTransfersModal,
     ComputersPage,
@@ -23,6 +24,7 @@ import {
     PhotosPage,
     PreviewPage,
     RemoveDeviceModal,
+    RenameAlbumModal,
     ShareLinkModal,
     ShareModal,
     ShareModalSettings,
@@ -95,11 +97,13 @@ type DriveFixtures = {
     featureFlags: string[];
     sharedWithMePage: SharedWithMePage;
     submitReportModal: SubmitReportModal;
-    /** Photos, as the photos of the e2e test accounts. */
+    /** Photos and albums, as the albums and photos of the e2e test accounts. */
     photosConfig: FakePhotosConfig | undefined;
     photos: FakeDrivePhotosClient;
     photosPage: PhotosPage;
+    albumsPage: AlbumsPage;
     previewPage: PreviewPage;
+    renameAlbumModal: RenameAlbumModal;
     /** How the fake downloads go: `downloads.behaviour = 'hang'`. */
     downloads: FakeDownloads;
     cancelAllTransfersModal: CancelAllTransfersModal;
@@ -168,7 +172,9 @@ export const driveTest = test.extend<DriveFixtures>({
     photosConfig: undefined,
     photos: async ({ app }, provide) => provide(app.photos),
     photosPage: async ({ notifications }, provide) => provide(new PhotosPage(driver, notifications)),
+    albumsPage: async ({ notifications }, provide) => provide(new AlbumsPage(driver, notifications)),
     previewPage: async ({ notifications }, provide) => provide(new PreviewPage(driver, notifications)),
+    renameAlbumModal: async ({}, provide) => provide(new RenameAlbumModal(driver)),
     downloads: async ({ app }, provide) => provide(app.downloads),
     cancelAllTransfersModal: async ({}, provide) => provide(new CancelAllTransfersModal(driver)),
     cancelFailedTransfersModal: async ({}, provide) => provide(new CancelFailedTransfersModal(driver)),
