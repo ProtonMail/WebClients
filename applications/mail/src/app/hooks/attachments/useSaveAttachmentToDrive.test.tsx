@@ -1100,7 +1100,7 @@ describe('useSaveAttachmentToDrive', () => {
             await screen.findByRole('button', { name: 'Cancel' });
             unmount();
 
-            expect(saveState(store)).toBeUndefined();
+            await vi.waitFor(() => expect(saveState(store)).toBeUndefined());
             expect(saveToDrive).not.toHaveBeenCalled();
         });
 
