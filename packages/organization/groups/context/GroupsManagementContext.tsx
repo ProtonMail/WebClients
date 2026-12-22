@@ -21,7 +21,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { isOrgKeyRequired, isOwnerRole } from '@proton/account/organizationRoles/helpers';
 import { useGetOrganizationRoles } from '@proton/account/organizationRoles/hooks';
 import { useUser } from '@proton/account/user/hooks';
-import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Loader } from '@proton/atoms/Loader/Loader';
@@ -67,7 +67,8 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
     const api = useApi();
     const dispatch = useDispatch();
     const getOrganizationRoles = useGetOrganizationRoles();
-    const [adminRolesUIState] = useAdminRolesUI();
+    const [adminRolesUIState, loadingAdminRolesUI] = useAdminRolesUI();
+    const [{ permissions }] = useUserPermissions();
     const { createNotification } = useNotifications();
     const [selectedGroupId, setSelectedGroupId] = useState<string | undefined>(undefined);
     const selectedGroup = groups?.find((group) => group.ID === selectedGroupId);
@@ -267,20 +268,32 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
         }
     };
 
+    const canAssignRoles = adminRolesUIState === AdminRolesUIState.Enabled;
+    const canEditRoles =
+        !loadingAdminRolesUI &&
+        !!permissions?.['account.user.update'] &&
+        adminRolesUIState !== AdminRolesUIState.Hidden &&
+        (uiState === GROUPS_STATE.NEW ? canAssignRoles : selectedGroup?.roleState === 'full');
+
+    const initialRoleIds = new Set(form.initialValues.adminRoles);
+    const selectedRoleIds = new Set(formValues.adminRoles);
+    const hasRoleChanges = !setsContainSameElements(initialRoleIds, selectedRoleIds);
+
     const syncGroupAdminRoles = async (group: Pick<Group, 'ID'>) => {
-        if (adminRolesUIState !== AdminRolesUIState.Enabled) {
+        if (!canEditRoles || !hasRoleChanges) {
             return;
         }
 
-        // Fetched lazily: group owners without `account.user.read` may open this page, and the API rejects
-        // GET permissions/v1/roles for them. Only this branch needs the roles, and it is admin-only.
-        // Falling back to an empty list keeps group creation/edition working instead of failing the whole save.
-        const organizationRoles = await getOrganizationRoles().catch(() => []);
-        const ownerRoleIds = new Set(organizationRoles.filter(isOwnerRole).map((role) => role.OrganizationRoleID));
-
         const currentRoles = await dispatch(getGroupRoles({ group }));
         const currentRoleIds = new Set(currentRoles.map(({ Role }) => Role.OrganizationRoleID));
-        const desiredRoleIds = new Set(formValues.adminRoles.filter((id) => !ownerRoleIds.has(id)));
+        // Only additions need the catalog. Group owners without account.user.read cannot fetch it.
+        const hasAdditions = canAssignRoles && formValues.adminRoles.some((id) => !currentRoleIds.has(id));
+        const organizationRoles = hasAdditions ? await getOrganizationRoles() : [];
+        const ownerRoleIds = new Set(organizationRoles.filter(isOwnerRole).map((role) => role.OrganizationRoleID));
+        // After a downgrade, only remove roles that were available to uncheck.
+        const desiredRoleIds = canAssignRoles
+            ? new Set(formValues.adminRoles.filter((id) => !ownerRoleIds.has(id)))
+            : new Set([...currentRoleIds].filter((id) => !initialRoleIds.has(id) || selectedRoleIds.has(id)));
         if (setsContainSameElements(currentRoleIds, desiredRoleIds)) {
             return;
         }
@@ -336,8 +349,15 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
             }
         }
 
+        // A role-only edit needs account.user.update, independently of permission to edit the group.
+        const { initialValues } = form;
+        const hasGroupChanges =
+            formValues.name !== initialValues.name ||
+            formValues.description !== initialValues.description ||
+            formValues.permissions !== initialValues.permissions;
+        const shouldSaveGroupDetails = isNewGroup || !selectedGroup || hasGroupChanges;
         const thunkAction = isNewGroup ? createGroup : editGroup;
-        const Group = await dispatch(thunkAction({ api: api, group: payload }));
+        const Group = shouldSaveGroupDetails ? await dispatch(thunkAction({ api, group: payload })) : selectedGroup;
 
         if (isNewGroup) {
             createNotification({ type: 'success', text: c('Info').t`Group created` });
@@ -357,6 +377,7 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
     };
 
     const handleEditGroup = (group: Group) => {
+        setSelectedGroupId(group.ID);
         setUiState(GROUPS_STATE.EDIT);
         resetForm({
             values: {
@@ -473,6 +494,8 @@ const useGroupsManagementLogic = (): GroupsManagementReturn | undefined => {
         groupMembers: transformedGroupMembers,
         addressToMemberMap,
         addressEmailToMemberMap,
+        canEditRoles,
+        hasRoleChanges,
         groupRolesMap,
         addUsersToGroupModal,
         loadingGroupMembers,
