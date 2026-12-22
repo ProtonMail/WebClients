@@ -88,7 +88,8 @@ describe('createPublicAppNavigation', () => {
             location: ACCOUNT_PATHS.AUTH_DESKTOP,
             payload: {
                 app: APPS.PROTONPASS,
-                desktopForkParameters: { redirectUrl: 'proton-pass://signed-in' },
+                childClientId: 'macos-pass',
+                openUrl: 'proton-pass://signed-in',
                 result: { type: 'success' },
             },
         } as LoginResult;

@@ -1,12 +1,15 @@
 import { getProduceForkParameters } from '../../lib/authentication/fork/produce';
 
-const getRedirectUrl = (value?: string, app = 'proton-mail') => {
+const getDestination = (value?: string, app = 'proton-mail') => {
     const searchParams = new URLSearchParams({ app });
     if (value !== undefined) {
         searchParams.set('redirectUrl', value);
     }
-    return getProduceForkParameters(searchParams).redirectUrl;
+    return getProduceForkParameters(searchParams).destination;
 };
+
+// The tests run on http://localhost:<port>, where the fork goes to http://mail.localhost:<port>/login
+const defaultDestination = getDestination()!;
 
 const getForkChallenge = (value?: string) => {
     const searchParams = new URLSearchParams();
@@ -16,8 +19,8 @@ const getForkChallenge = (value?: string) => {
     return getProduceForkParameters(searchParams).forkChallenge;
 };
 
-const getChildClientID = (value?: string) => {
-    const searchParams = new URLSearchParams();
+const getChildClientID = (value: string | undefined, app: string) => {
+    const searchParams = new URLSearchParams({ app });
     if (value !== undefined) {
         searchParams.set('clientId', value);
     }
@@ -25,43 +28,62 @@ const getChildClientID = (value?: string) => {
 };
 
 describe('getProduceForkParameters', () => {
-    describe('redirectUrl', () => {
+    describe('destination from the redirectUrl', () => {
         [
             {
-                name: 'should parse an https url on the app hostname',
-                value: `https://mail.${window.location.hostname}/callback`,
+                name: 'should go to the fork page on the app hostname',
+                value: `https://mail.${window.location.host}/`,
+                output: `https://mail.${window.location.host}/login`,
             },
             {
-                name: 'should parse an https url on the new- prefixed app hostname',
-                value: `https://new-mail.${window.location.hostname}/callback`,
+                name: 'should go to the fork page on the new- prefixed app hostname',
+                value: `https://new-mail.${window.location.host}/`,
+                output: `https://new-mail.${window.location.host}/login`,
             },
-            { name: 'should parse a localhost url with a port', value: 'http://localhost:8080/login' },
-            { name: 'should parse a proton protocol url', value: 'proton-mail://' },
-        ].forEach(({ name, value }) => {
+            { name: 'should go to a localhost url with its path', value: 'http://localhost:8080/callback' },
+            {
+                name: 'should go to the proton protocol of the app',
+                value: 'proton-mail://',
+                output: 'proton-mail://login',
+            },
+        ].forEach(({ name, value, output = value }) => {
             it(name, () => {
-                expect(getRedirectUrl(value)?.url.href).toBe(new URL(value).href);
+                expect(getDestination(value)?.url.href).toBe(output);
             });
         });
 
+        it('should ask to confirm only a destination off the app hostname', () => {
+            expect(getDestination(`https://mail.${window.location.host}/`)?.consent).toBe(undefined);
+            expect(getDestination('http://localhost:8080/')?.consent).toBe('redirect');
+            expect(getDestination('proton-mail://')?.consent).toBe('desktop');
+        });
+
         [
-            { name: 'should be null when absent', value: undefined },
-            { name: 'should be null when empty', value: '' },
-            { name: 'should be null for a non-parseable value', value: 'not a url' },
-            { name: 'should be null for a path-relative value', value: '/\\\\evil.com' },
-            { name: 'should be null for a protocol-relative value', value: '//evil.com' },
+            { name: 'should be the default when absent', value: undefined },
+            { name: 'should be the default when empty', value: '' },
+            { name: 'should be the default for a non-parseable value', value: 'not a url' },
+            { name: 'should be the default for a path-relative value', value: '/\\\\evil.com' },
+            { name: 'should be the default for a protocol-relative value', value: '//evil.com' },
             // The fork would not go there, so nothing should ask to confirm it
-            { name: 'should be null for an https url on another domain', value: 'https://calendar.example.com/' },
-            { name: 'should be null for a plain http url', value: 'http://example.com/' },
-            { name: 'should be null for a javascript url', value: 'javascript:alert(1)' },
+            {
+                name: 'should be the default for an https url on another domain',
+                value: 'https://calendar.example.com/',
+            },
+            { name: 'should be the default for a plain http url', value: 'http://example.com/' },
+            { name: 'should be the default for a javascript url', value: 'javascript:alert(1)' },
+            {
+                name: 'should be the default for a page that does not consume forks',
+                value: `https://mail.${window.location.host}/callback`,
+            },
         ].forEach(({ name, value }) => {
             it(name, () => {
-                expect(getRedirectUrl(value)).toBe(null);
+                expect(getDestination(value)).toEqual(defaultDestination);
             });
         });
     });
 
-    it('should drop the redirectUrl when the app is unknown', () => {
-        expect(getRedirectUrl('http://localhost:8080/login', 'not-an-app')).toBe(null);
+    it('should have no destination when the app is unknown', () => {
+        expect(getDestination('http://localhost:8080/login', 'not-an-app')).toBe(undefined);
     });
 
     describe('forkChallenge', () => {
@@ -94,20 +116,21 @@ describe('getProduceForkParameters', () => {
 
     describe('childClientID', () => {
         [
-            { name: 'should parse a web client id', value: 'web-mail' },
-            { name: 'should parse a multi part web client id', value: 'web-docs-editor' },
-            { name: 'should parse a windows client id', value: 'windows-pass' },
-            { name: 'should parse a macos client id', value: 'macos-mail' },
-            { name: 'should parse a linux client id', value: 'linux-lumo' },
-            { name: 'should parse an ios client id', value: 'ios-calendar' },
-            { name: 'should parse an android client id', value: 'android-mail' },
-            { name: 'should parse an apple tv client id', value: 'apple_tv-vpn' },
-            { name: 'should parse an android tv client id', value: 'android_tv-vpn' },
-            { name: 'should parse a vega tv client id', value: 'vega_tv-vpn' },
-            { name: 'should parse a browser extension client id', value: 'browser-pass' },
-        ].forEach(({ name, value }) => {
+            { name: 'should parse the web client id of the app', app: 'proton-mail', value: 'web-mail' },
+            { name: 'should parse a windows client id', app: 'proton-pass', value: 'windows-pass' },
+            { name: 'should parse a macos client id', app: 'proton-mail', value: 'macos-mail' },
+            { name: 'should parse a linux client id', app: 'proton-lumo', value: 'linux-lumo' },
+            { name: 'should parse an ios client id', app: 'proton-calendar', value: 'ios-calendar' },
+            { name: 'should parse an android client id', app: 'proton-calendar', value: 'android-calendar' },
+            { name: 'should parse a cli client id', app: 'proton-pass', value: 'cli-pass' },
+            {
+                name: "should parse a browser extension's client id for it",
+                app: 'proton-pass-extension',
+                value: 'browser-pass',
+            },
+        ].forEach(({ name, app, value }) => {
             it(name, () => {
-                expect(getChildClientID(value)).toBe(value);
+                expect(getChildClientID(value, app)).toBe(value);
             });
         });
 
@@ -119,10 +142,24 @@ describe('getProduceForkParameters', () => {
             { name: 'should be undefined without an app', value: 'ios-' },
             { name: 'should be undefined for a differently cased platform', value: 'iOS-mail' },
             { name: 'should be undefined for a platform prefixed value', value: 'not-ios-mail' },
-        ].forEach(({ name, value }) => {
+            { name: 'should be undefined for another app', value: 'web-calendar' },
+            { name: 'should be undefined for a longer product', value: 'web-mail-evil' },
+            { name: "should be undefined for a browser extension's client id", value: 'browser-pass' },
+            { name: 'should be undefined for a browser client id of the app', value: 'browser-mail' },
+            { name: 'should be undefined without a valid app', value: 'web-mail', app: '' },
+        ].forEach(({ name, value, app = 'proton-mail' }) => {
             it(name, () => {
-                expect(getChildClientID(value)).toBe(undefined);
+                expect(getChildClientID(value, app)).toBe(undefined);
             });
+        });
+
+        it("should be undefined for a product that only starts with the app's", () => {
+            expect(getChildClientID('web-docs-editor', 'proton-docs')).toBe(undefined);
+        });
+
+        it("should be undefined for the web app of a browser extension's product", () => {
+            expect(getChildClientID('browser-pass', 'proton-pass')).toBe(undefined);
+            expect(getChildClientID('web-pass', 'proton-pass-extension')).toBe(undefined);
         });
     });
 });

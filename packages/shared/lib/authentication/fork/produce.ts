@@ -8,11 +8,11 @@ import type { Api } from '../../interfaces/Api';
 import { SessionSource } from '../SessionInterface';
 import type { PushForkResponse } from '../interface';
 import type { ResumedSessionResult } from '../persistedSessionHelper';
-import { type ReturnUrlResult, getReturnUrl } from '../returnUrl';
+import { getReturnUrl } from '../returnUrl';
 import { getForkBlobData, getForkEncryptedBlob } from './blob';
 import type { ForkPayloadVersion, ForkType } from './constants';
 import { FORK_PATH, ForkSearchParameters } from './constants';
-import { type ValidatedRedirectUrl, getRedirectForkUrl, getValidatedRedirectUrl } from './getValidatedRedirectUrl';
+import { type ForkDestination, getForkDestination, getForkUrlAtDestination } from './forkDestination';
 import {
     getEmailSessionForkSearchParameter,
     getLocalIDForkSearchParameter,
@@ -143,25 +143,11 @@ export const getProduceForkUrl = (
     payload: ProduceForkPayload,
     produceForkParameters: ProduceForkParametersFull,
     searchParameters?: URLSearchParams
-) => {
-    const url = new URL(produceForkConsumption(payload, searchParameters));
-
-    const redirectUrl = produceForkParameters.redirectUrl;
-    if (redirectUrl) {
-        return getRedirectForkUrl({ url, redirectUrl, app: produceForkParameters.app });
-    }
-
-    const returnUrl = produceForkParameters.returnUrl;
-    if (returnUrl && returnUrl.target === 'app') {
-        url.pathname = returnUrl.location.pathname;
-        const returnUrlSearchParams = new URLSearchParams(returnUrl.location.search);
-        returnUrlSearchParams.forEach((value, key) => {
-            url.searchParams.append(key, value);
-        });
-    }
-
-    return url;
-};
+) =>
+    getForkUrlAtDestination(
+        produceForkParameters.destination,
+        new URL(produceForkConsumption(payload, searchParameters))
+    );
 
 export interface ProduceForkParameters {
     state: string;
@@ -179,8 +165,8 @@ export interface ProduceForkParameters {
     payloadType: 'offline' | 'default';
     payloadVersion: ForkPayloadVersion;
     unauthenticatedReturnUrl: string;
-    returnUrl: ReturnUrlResult | undefined;
-    redirectUrl: ValidatedRedirectUrl | null;
+    /** Where the fork lands, from the `redirectUrl` and `returnUrl` parameters */
+    destination: ForkDestination;
     email?: string;
     partnerId?: string;
     /**
@@ -193,18 +179,10 @@ export interface ProduceForkParametersFull extends ProduceForkParameters {
     localID: number | undefined;
 }
 
-/** The redirect url of a fork, from the url or saved fork state, validated before anything asks to confirm it. */
-export const getForkRedirectUrl = (value: string | null | undefined, app: APP_NAMES | undefined) => {
-    if (!app || !value || !URL.canParse(value)) {
-        return null;
-    }
-    const forkUrl = new URL(getAppHref(FORK_PATH, app));
-    return getValidatedRedirectUrl({ redirectUrl: new URL(value), url: forkUrl, app }) ?? null;
-};
-
 export const getProduceForkParameters = (
     searchParams: URLSearchParams
-): Omit<ProduceForkParametersFull, 'localID' | 'app'> & Partial<Pick<ProduceForkParametersFull, 'localID' | 'app'>> => {
+): Omit<ProduceForkParametersFull, 'localID' | 'app' | 'destination'> &
+    Partial<Pick<ProduceForkParametersFull, 'localID' | 'app' | 'destination'>> => {
     const app = searchParams.get(ForkSearchParameters.App) || '';
     const state = searchParams.get(ForkSearchParameters.State) || '';
     const localID = getLocalIDForkSearchParameter(searchParams);
@@ -228,9 +206,14 @@ export const getProduceForkParameters = (
         }
         return '';
     })();
-    const returnUrl = getReturnUrl(searchParams);
     const validatedApp = getValidatedApp(app);
-    const redirectUrl = getForkRedirectUrl(searchParams.get('redirectUrl'), validatedApp);
+    const destination =
+        validatedApp &&
+        getForkDestination({
+            app: validatedApp,
+            redirectUrl: searchParams.get('redirectUrl'),
+            returnUrl: getReturnUrl(searchParams),
+        });
     const payloadType = (() => {
         const value = searchParams.get(ForkSearchParameters.PayloadType) || '';
         if (value === 'offline') {
@@ -256,7 +239,8 @@ export const getProduceForkParameters = (
         return 'sso';
     })();
     const email = getEmailSessionForkSearchParameter(searchParams);
-    const childClientID = getValidatedClientID(searchParams.get(ForkSearchParameters.ChildClientID) || '');
+    const childClientID =
+        validatedApp && getValidatedClientID(searchParams.get(ForkSearchParameters.ChildClientID) || '', validatedApp);
 
     return {
         childClientID,
@@ -277,15 +261,14 @@ export const getProduceForkParameters = (
         forkChallenge,
         partnerId,
         unauthenticatedReturnUrl,
-        returnUrl,
-        redirectUrl,
+        destination,
     };
 };
 
 export const getRequiredForkParameters = (
     forkParameters: ReturnType<typeof getProduceForkParameters>
 ): forkParameters is ProduceForkParametersFull => {
-    return Boolean(forkParameters.app);
+    return Boolean(forkParameters.app && forkParameters.destination);
 };
 
 const BYPASS_SESSION_MIN_AGE = 30_000; // 30 seconds

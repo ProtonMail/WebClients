@@ -1,9 +1,7 @@
-import { getValidatedProtonProtocol } from '@proton/shared/lib/authentication/fork/getValidatedProtonProtocol';
-import { getForkRedirectUrl } from '@proton/shared/lib/authentication/fork/produce';
+import { getSavedForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
 import { HOUR, MINUTE } from '@proton/shared/lib/constants';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/sessionStorage';
 
-import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
 import { type ProduceForkData, SSOType } from '../actions/forkInterface';
 import type { AuthInterruption } from '../authSession';
 
@@ -66,15 +64,12 @@ export const clearForkState = () => {
     removeItem(FORK_STATE_KEY);
 };
 
-/** The saved redirect's href: JSON keeps a URL as its href, inside `url`. */
-const getSavedRedirectHref = (saved: unknown) => {
+/** The saved destination's href: JSON keeps a URL as its href, inside `url`. */
+const getSavedDestinationHref = (saved: unknown) => {
     if (typeof saved === 'object' && saved !== null && 'url' in saved && typeof saved.url === 'string') {
         return saved.url;
     }
 };
-
-const getSavedDesktopRedirectUrl = ({ app, redirectUrl }: ProduceDesktopForkParameters) =>
-    typeof redirectUrl === 'string' && getValidatedProtonProtocol(app, redirectUrl) ? redirectUrl : undefined;
 
 const getSavedForkState = (forkState: ProduceForkData | undefined): ProduceForkData | null => {
     if (typeof forkState !== 'object' || forkState === null || !('type' in forkState)) {
@@ -89,20 +84,14 @@ const getSavedForkState = (forkState: ProduceForkData | undefined): ProduceForkD
         }
         // A URL does not survive JSON, it serializes to its href. Parse it back, and validate it again since
         // session storage may hold one saved before validation or changed since.
-        const { redirectUrl } = forkParameters;
-        const { desktopForkParameters } = forkState.payload;
+        const { destination } = forkParameters;
         return {
             ...forkState,
             payload: {
                 ...forkState.payload,
                 forkParameters: {
                     ...forkParameters,
-                    redirectUrl: getForkRedirectUrl(getSavedRedirectHref(redirectUrl), forkParameters.app),
-                },
-                // The desktop result page opens it, so it's validated again too
-                desktopForkParameters: desktopForkParameters && {
-                    ...desktopForkParameters,
-                    redirectUrl: getSavedDesktopRedirectUrl(desktopForkParameters),
+                    destination: getSavedForkDestination(getSavedDestinationHref(destination), forkParameters.app),
                 },
             },
         };

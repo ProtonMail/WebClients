@@ -17,6 +17,7 @@ import { userSettingsThunk } from '@proton/account/userSettings';
 import { initMainHost } from '@proton/cross-storage/host';
 import { mailSettingsThunk } from '@proton/mail/store/mailSettings';
 import createApi from '@proton/shared/lib/api/createApi';
+import { BOOKING_FORK_ENTRY_PATH } from '@proton/shared/lib/authentication/fork/constants';
 import { requestFork } from '@proton/shared/lib/authentication/fork/consume';
 import { APPS } from '@proton/shared/lib/constants';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
@@ -26,7 +27,6 @@ import config from '../../../config';
 import locales from '../../../locales';
 import type { CalendarState } from '../../../store/store';
 import { extendStore, setupStore } from '../../../store/store';
-import { BOOKING_FORK_ENTRY_PATH } from '../../constants';
 import type { BookingBootstrapResult } from '../interface';
 
 export const bookingAuthBootstrap = async (): Promise<BookingBootstrapResult | 'redirect'> => {

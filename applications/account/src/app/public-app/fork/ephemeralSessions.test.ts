@@ -2,6 +2,7 @@
 import type { Mock } from 'vitest';
 
 import { type PersistedSession, SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
+import { getForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
 import {
     getPersistedSessionByUID,
     getPersistedSessions,
@@ -91,13 +92,11 @@ const getProtonForkData = ({
             forkChallenge: undefined,
             payloadVersion: 1,
             unauthenticatedReturnUrl: '',
-            returnUrl: undefined,
-            redirectUrl: null,
+            destination: getForkDestination({ app: APPS.PROTONPASS, redirectUrl: null, returnUrl: undefined }),
         },
         desktopForkParameters: isDesktopFork
             ? {
                   app: APPS.PROTONPASS,
-                  redirectUrl: undefined,
                   qrCodePayload: {
                       version: 0,
                       userCode: 'ABCDEFGH',

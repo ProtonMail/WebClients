@@ -1,9 +1,17 @@
-import { APPS } from '../../constants';
+import { APPS, type APP_NAMES } from '../../constants';
 
 export const ForkVersion = 2;
 
 /** The page of each app that consumes a fork. */
 export const FORK_PATH = '/login';
+
+/** Served by Calendar's booking app, so the login brings the fork straight back there rather than to /login */
+export const BOOKING_FORK_ENTRY_PATH = '/bookings';
+
+/** The other pages that consume a fork, per app, see `forkEntryPath`. A fork lands on no other page. */
+export const FORK_ENTRY_PATHS: Partial<Record<APP_NAMES, readonly string[]>> = {
+    [APPS.PROTONCALENDAR]: [BOOKING_FORK_ENTRY_PATH],
+};
 
 export enum ForkType {
     SWITCH = '1',
@@ -33,6 +41,9 @@ export const ForkableApps = new Set(
         APPS.PROTONTRANSLATE,
     ].filter(Boolean)
 );
+
+/** Apps without a page to consume a web fork, so they sign in only through a desktop fork (`/desktop/login`) */
+export const DesktopOnlyForkableApps = new Set<APP_NAMES>();
 
 export enum ForkSearchParameters {
     App = 'app',

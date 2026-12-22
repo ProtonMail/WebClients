@@ -18,8 +18,8 @@ const navigate = (to: () => void) => queueMicrotask(() => flushSync(to));
 /** Once its result shows, a sign-in for another app hands over to that app. */
 const handOver = (result: LoginResult) => {
     // Some browsers only open the desktop app from a click, so the result page also links to it
-    if (result.type === 'auth-desktop' && result.payload.desktopForkParameters.redirectUrl) {
-        replaceUrl(result.payload.desktopForkParameters.redirectUrl);
+    if (result.type === 'auth-desktop' && result.payload.openUrl) {
+        replaceUrl(result.payload.openUrl);
     }
     // The extension may show a page of its own instead
     if (result.type === 'auth-ext' && result.payload.type === 'success' && result.payload.app) {

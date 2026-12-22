@@ -9,28 +9,10 @@ import type { LoginLocationState } from './interface';
  * to avoid leaving the view on the password input, we reuse the
  * desktop auth result view which match exactly the need.
  */
-export const getDeepLinkLoginResult = (
-    app: APP_NAMES,
-    redirectUrl: string,
-    childClientId: string
-): LoginLocationState => {
+export const getDeepLinkLoginResult = (app: APP_NAMES, openUrl: string, childClientId: string): LoginLocationState => {
     return {
         type: 'auth-desktop',
-        payload: {
-            app,
-            result: { type: 'success' },
-            desktopForkParameters: {
-                redirectUrl,
-                app,
-                // There's no qrcode in this version, using dummy data to validate
-                qrCodePayload: {
-                    version: 0,
-                    userCode: 'fake',
-                    encodedBytes: undefined,
-                    childClientId,
-                },
-            },
-        },
+        payload: { app, childClientId, openUrl, result: { type: 'success' } },
         location: ACCOUNT_PATHS.AUTH_DESKTOP,
     };
 };
