@@ -4,12 +4,14 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { c, msgid } from 'ttag';
 
+import { isAdmin } from '@proton/shared/lib/user/helpers';
 import noop from '@proton/utils/noop';
 
 import { createUseContext } from '../../hooks/useContextFactory';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useRequest } from '../../hooks/useRequest';
 import type { Group, GroupId, GroupMembersResponse } from '../../lib/groups/groups.types';
+import { canListGroupMembers } from '../../lib/groups/groups.utils';
 import { isBusinessPlan } from '../../lib/organization/helpers';
 import { getGroupMembers, getGroups } from '../../store/actions/creators/groups';
 import { selectGroupByEmail, selectGroups } from '../../store/selectors/groups';
@@ -54,6 +56,8 @@ export const GroupsProvider: FC<Props> = ({ children }) => {
     const groupShareFeatureFlag = useFeatureFlag(PassFeature.PassGroupInvitesV1);
     const groups = useSelector(selectGroups);
     const organization = useSelector(selectOrganization);
+    const user = useSelector(selectUser);
+    const isOrgAdmin = Boolean(user && isAdmin(user));
 
     const [groupsMembers, setGroupsMembers] = useState<Record<GroupId, GroupMembersResponse>>({});
     const [modalOpen, setModalOpen] = useState<MaybeNull<GroupId>>(null);
@@ -78,8 +82,11 @@ export const GroupsProvider: FC<Props> = ({ children }) => {
     );
 
     const fetchGroupMembers = useCallback(
-        (groupId: GroupId) => groupMembersAction.dispatch(groupId),
-        [groupMembersAction]
+        (groupId: GroupId) => {
+            const group = groups[groupId];
+            if (group && canListGroupMembers(group, isOrgAdmin)) groupMembersAction.dispatch(groupId);
+        },
+        [groupMembersAction, groups, isOrgAdmin]
     );
 
     const organizationGroups = useMemo(() => {
