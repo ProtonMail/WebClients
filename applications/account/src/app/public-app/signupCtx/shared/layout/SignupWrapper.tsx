@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export const Wrapper = ({ children, minHeight }: { children: ReactNode; minHeight: string }) => {
+export const SignupWrapper = ({ children, minHeight }: { children: ReactNode; minHeight: string }) => {
     return (
         <div
             className="flex flex-column flex-nowrap min-h-custom justify-center"

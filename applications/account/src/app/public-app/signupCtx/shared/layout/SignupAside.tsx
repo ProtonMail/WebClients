@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export const Aside = ({ children }: { children: ReactNode }) => {
+export const SignupAside = ({ children }: { children: ReactNode }) => {
     return (
         <aside
             className="max-w-custom w-full flex flex-column gap-8 justify-center items-center"

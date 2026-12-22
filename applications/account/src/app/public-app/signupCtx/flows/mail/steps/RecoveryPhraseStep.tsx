@@ -1,11 +1,13 @@
+import { APPS } from '@proton/shared/lib/constants';
+
 import RecoveryStepContent from '../../../containers/recovery/RecoveryStepContent';
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import MailLayout from '../components/MailLayout';
 
 const RecoveryPhraseStep = ({ onContinue }: { onContinue: () => void }) => {
     return (
-        <Layout>
-            <Header />
+        <MailLayout>
+            <SignupHeader app={APPS.PROTONMAIL} />
             <div
                 className="flex flex-column flex-nowrap min-h-custom justify-center"
                 style={{ '--min-h-custom': 'calc(100vh - 9rem)' }}
@@ -18,7 +20,7 @@ const RecoveryPhraseStep = ({ onContinue }: { onContinue: () => void }) => {
                     </div>
                 </div>
             </div>
-        </Layout>
+        </MailLayout>
     );
 };
 

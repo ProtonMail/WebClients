@@ -7,10 +7,11 @@ import { InputField as InputFieldTwo } from '@proton/components/components/v2/fi
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
+import { APPS } from '@proton/shared/lib/constants';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import MailLayout from '../components/MailLayout';
 
 const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Promise<void> }) => {
     const [loading, withLoading] = useLoading();
@@ -21,8 +22,8 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
     const handleError = useErrorHandler();
 
     return (
-        <Layout>
-            <Header />
+        <MailLayout>
+            <SignupHeader app={APPS.PROTONMAIL} />
 
             <div
                 className="flex flex-column flex-nowrap min-h-custom justify-center"
@@ -80,7 +81,7 @@ const DisplayNameStep = ({ onSubmit }: { onSubmit: (displayName: string) => Prom
                     </div>
                 </div>
             </div>
-        </Layout>
+        </MailLayout>
     );
 };
 
