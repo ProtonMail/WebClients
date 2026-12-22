@@ -72,7 +72,7 @@ const mockTrashListing = (listUids: Mock, loadNodes: Mock, nodes: { uid: string 
 };
 
 describe('useTrashNodes', () => {
-    const setItem = vi.fn();
+    const setItems = vi.fn();
     const setLoading = vi.fn();
     const setSorting = vi.fn();
     const iterateTrashedNodeUids = vi.fn();
@@ -87,12 +87,12 @@ describe('useTrashNodes', () => {
         mockGetFormattedNodeLocation.mockResolvedValue('/location');
 
         mockUseTrashStore.mockImplementation((selector: (state: any) => any) =>
-            selector({ setItem, items: new Map(), isLoading: false })
+            selector({ setItems, items: new Map(), isLoading: false })
         );
         mockUseTrashStore.getState.mockReturnValue({
             setLoading,
             isLoading: false,
-            setItem,
+            setItems,
             setSorting,
             sortConfig: undefined,
             sortField: 'name',
@@ -142,23 +142,21 @@ describe('useTrashNodes', () => {
             expect(iterateTrashedNodeUids).toHaveBeenCalledWith(abortController.signal);
             expect(setLoading).toHaveBeenNthCalledWith(1, 'drive', true);
             expect(setLoading).toHaveBeenLastCalledWith('drive', false);
-            expect(setItem).toHaveBeenCalledTimes(2);
-            expect(setItem).toHaveBeenCalledWith(
+            expect(setItems).toHaveBeenCalledTimes(1);
+            expect(setItems).toHaveBeenCalledWith([
                 expect.objectContaining({
                     uid: 'drive-1',
                     name: 'Drive 1',
                     location: '/Trash/Drive 1',
                     rootUid: 'root',
-                })
-            );
-            expect(setItem).toHaveBeenCalledWith(
+                }),
                 expect.objectContaining({
                     uid: 'drive-2',
                     name: 'Drive 2',
                     location: '/Trash/Drive 2',
                     rootUid: 'root',
-                })
-            );
+                }),
+            ]);
             // One hierarchy load per node gives both the location and the root.
             expect(getNodeHierarchy).toHaveBeenCalledTimes(2);
             expect(mockGetFormattedNodeLocation).not.toHaveBeenCalled();
@@ -178,8 +176,8 @@ describe('useTrashNodes', () => {
                 await result.current.loadTrashNodes(new AbortController().signal);
             });
 
-            expect(setItem).toHaveBeenCalledTimes(1);
-            expect(setItem).toHaveBeenCalledWith(expect.objectContaining({ uid: 'drive-1' }));
+            expect(setItems).toHaveBeenCalledTimes(1);
+            expect(setItems).toHaveBeenCalledWith([expect.objectContaining({ uid: 'drive-1' })]);
             expect(handleSdkError).not.toHaveBeenCalled();
         });
     });
@@ -204,13 +202,11 @@ describe('useTrashNodes', () => {
             expect(iterateTrashedPhotoNodeUids).toHaveBeenCalledWith(abortController.signal);
             expect(setLoading).toHaveBeenNthCalledWith(1, 'photos', true);
             expect(setLoading).toHaveBeenLastCalledWith('photos', false);
-            expect(setItem).toHaveBeenCalledTimes(2);
-            expect(setItem).toHaveBeenCalledWith(
-                expect.objectContaining({ uid: 'photo-1', name: 'Photo 1', location: '/Trash/Photo 1' })
-            );
-            expect(setItem).toHaveBeenCalledWith(
-                expect.objectContaining({ uid: 'photo-2', name: 'Photo 2', location: '/Trash/Photo 2' })
-            );
+            expect(setItems).toHaveBeenCalledTimes(1);
+            expect(setItems).toHaveBeenCalledWith([
+                expect.objectContaining({ uid: 'photo-1', name: 'Photo 1', location: '/Trash/Photo 1' }),
+                expect.objectContaining({ uid: 'photo-2', name: 'Photo 2', location: '/Trash/Photo 2' }),
+            ]);
             expect(handleError).not.toHaveBeenCalled();
         });
     });

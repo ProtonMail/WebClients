@@ -57,16 +57,22 @@ const trashItem = (uid: string): TrashItem => ({
 
 const isInTrash = (uid: string) => useTrashStore.getState().items.has(uid);
 
-const emitUpdated = (items: { uid: string; isTrashed?: boolean }[]) =>
+const emitUpdatedWithoutFlush = (items: { uid: string; isTrashed?: boolean }[]) =>
     getBusDriver().emit(
         { type: BusDriverEventName.UPDATED_NODES, items: items.map((item) => ({ ...item, parentUid: 'parent' })) },
         client
     );
 
+const emitUpdated = async (items: { uid: string; isTrashed?: boolean }[]) => {
+    await emitUpdatedWithoutFlush(items);
+    vi.runAllTimers();
+};
+
 describe('subscribeToTrashEvents', () => {
     let unsubscribe: () => void;
 
     beforeEach(() => {
+        vi.useFakeTimers();
         vi.clearAllMocks();
         getMyFilesRootFolder.mockResolvedValue({ treeEventScopeId: 'my-files-scope' });
         getMyPhotosRootFolder.mockResolvedValue({ treeEventScopeId: 'my-photos-scope' });
@@ -77,6 +83,7 @@ describe('subscribeToTrashEvents', () => {
 
     afterEach(() => {
         unsubscribe();
+        vi.useRealTimers();
     });
 
     it('adds a node trashed elsewhere', async () => {
@@ -135,7 +142,7 @@ describe('subscribeToTrashEvents', () => {
     });
 
     it('does not load again a node already in the trash', async () => {
-        useTrashStore.getState().setItem(trashItem('node-1'));
+        useTrashStore.getState().setItems([trashItem('node-1')]);
 
         await emitUpdated([{ uid: 'node-1', isTrashed: true }]);
 
@@ -143,15 +150,37 @@ describe('subscribeToTrashEvents', () => {
     });
 
     it('removes a node restored elsewhere', async () => {
-        useTrashStore.getState().setItem(trashItem('node-1'));
+        useTrashStore.getState().setItems([trashItem('node-1')]);
 
         await emitUpdated([{ uid: 'node-1', isTrashed: false }]);
 
         expect(isInTrash('node-1')).toBe(false);
     });
 
+    it('writes nodes trashed one event at a time in one store update', async () => {
+        const onStoreUpdate = vi.fn();
+        const stopListening = useTrashStore.subscribe(onStoreUpdate);
+
+        for (let index = 0; index < 60; index++) {
+            await emitUpdatedWithoutFlush([{ uid: `many-${index}`, isTrashed: true }]);
+        }
+        vi.runAllTimers();
+        stopListening();
+
+        expect(onStoreUpdate).toHaveBeenCalledTimes(1);
+        expect(isInTrash('many-0')).toBe(true);
+        expect(isInTrash('many-59')).toBe(true);
+    });
+
+    it('does not bring back a node restored before its batch was written', async () => {
+        await emitUpdatedWithoutFlush([{ uid: 'node-1', isTrashed: true }]);
+        await emitUpdated([{ uid: 'node-1', isTrashed: false }]);
+
+        expect(isInTrash('node-1')).toBe(false);
+    });
+
     it('ignores updates without trash state', async () => {
-        useTrashStore.getState().setItem(trashItem('node-1'));
+        useTrashStore.getState().setItems([trashItem('node-1')]);
 
         await emitUpdated([{ uid: 'node-1' }, { uid: 'node-2' }]);
 
