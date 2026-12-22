@@ -88,7 +88,7 @@ import {
 } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
-import { isForbiddenModification } from '@proton/payments/core/subscription/purchase-eligibility';
+import { isPlanOffered } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getIsLumoProductApp } from '@proton/shared/lib/authentication/apps';
@@ -780,7 +780,6 @@ type ResolveUpsellsToDisplayProps = {
     isFree?: boolean;
     hasPaidMail?: boolean;
     openSubscriptionModal: OpenSubscriptionModalCallback;
-    canAccessDuoPlan?: boolean;
     user: UserModel;
     isReferralExpansionEnabled?: boolean;
     isMeetPlansEnabled?: boolean;
@@ -810,7 +809,6 @@ export const resolveUpsellsToDisplay = ({
     freePlan,
     canPay,
     isFree,
-    canAccessDuoPlan,
     user,
     isReferralExpansionEnabled,
     isMeetPlansEnabled,
@@ -885,33 +883,26 @@ export const resolveUpsellsToDisplay = ({
                     getBundleUpsell({ ...upsellsPayload }),
                 ];
             case hasDrive(subscription):
-                return [
-                    getBundleUpsell({ ...upsellsPayload, isRecommended: true }),
-                    canAccessDuoPlan ? getDuoUpsell(upsellsPayload) : getFamilyUpsell(upsellsPayload),
-                ];
+                return [getBundleUpsell({ ...upsellsPayload, isRecommended: true }), getDuoUpsell(upsellsPayload)];
             case hasDrive1TB(subscription):
-                return [
-                    canAccessDuoPlan ? getDuoUpsell(upsellsPayload) : getFamilyUpsell(upsellsPayload),
-                    getFamilyUpsell(upsellsPayload),
-                ];
+                return [getDuoUpsell(upsellsPayload), getFamilyUpsell(upsellsPayload)];
             case Boolean(isFree || hasOnePlusSubscription(subscription)):
                 return [
                     getBundleUpsell({
                         ...upsellsPayload,
-                        hasUsers: canAccessDuoPlan,
+                        hasUsers: true,
                         isRecommended: true,
                     }),
-                    canAccessDuoPlan ? getDuoUpsell(upsellsPayload) : getFamilyUpsell(upsellsPayload),
+                    getDuoUpsell(upsellsPayload),
                 ];
             case hasBundle(subscription):
                 return [
-                    canAccessDuoPlan &&
-                        getDuoUpsell({
-                            ...upsellsPayload,
-                            isRecommended: true,
-                        }),
+                    getDuoUpsell({
+                        ...upsellsPayload,
+                        isRecommended: true,
+                    }),
                     getFamilyUpsell(upsellsPayload),
-                ].filter(isTruthy);
+                ];
             case Boolean(hasDuo(subscription) || hasPassFamily(subscription)):
                 return [
                     getFamilyUpsell({
@@ -969,7 +960,7 @@ export const resolveUpsellsToDisplay = ({
     const upsells = resolve()
         .filter((maybeUpsell): maybeUpsell is Upsell => isTruthy(maybeUpsell))
 
-        .filter((upsell) => !isForbiddenModification(multiSubscriptionContext, upsell.plan))
+        .filter((upsell) => isPlanOffered(multiSubscriptionContext, { [upsell.plan]: 1 }, upsellBannerCycles))
         .filter((upsell) => isUpsellAllowedByLumoRules(upsell, multiSubscriptionContext));
 
     return upsells;

@@ -36,21 +36,3 @@ export function hasNoExternallyManagedLumoSubscription(subscription: Subscriptio
         (sub) => hasLumo(sub) && isManagedExternally(sub)
     );
 }
-
-export const hasLumoMobileSubscription = (subscription: Subscription | FreeSubscription | undefined) => {
-    if (!subscription || isFreeSubscription(subscription)) {
-        return false;
-    }
-
-    if (isManagedExternally(subscription) && hasLumo(subscription)) {
-        return true;
-    }
-
-    for (const secondarySubscription of subscription.SecondarySubscriptions ?? []) {
-        if (isManagedExternally(secondarySubscription) && hasLumo(secondarySubscription)) {
-            return true;
-        }
-    }
-
-    return false;
-};

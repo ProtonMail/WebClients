@@ -169,6 +169,7 @@ const vpnPlusYearly = subscriptionOf(PLANS.VPN2024);
 const vpnPlusTwoYears = subscriptionOf(PLANS.VPN2024, CYCLE.TWO_YEARS);
 const passFamilyYearly = subscriptionOf(PLANS.PASS_FAMILY);
 const unlimitedYearly = subscriptionOf(PLANS.BUNDLE);
+const duoYearly = subscriptionOf(PLANS.DUO);
 const lumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'lumo2024-12', Currency: 'EUR' });
 const mailProfessional = subscriptionOf(PLANS.MAIL_PRO);
 const fromStore = (subscription: Subscription, External: SubscriptionPlatform) => ({ ...subscription, External });
@@ -305,6 +306,17 @@ describe('YourPlanUpsellsSectionV2 with every subscription', () => {
                 ],
             },
             {
+                holder: 'Duo yearly',
+                app: APPS.PROTONMAIL,
+                user: paidAdmin,
+                subscriptions: [duoYearly],
+                variant: 'A',
+                banners: [
+                    { banner: 'MeetAddonBanner', subscription: 'none', upsells: '' },
+                    { banner: 'FamilyBanner', subscription: 'duo2024-12', upsells: '' },
+                ],
+            },
+            {
                 holder: 'a member on the Meet dashboard, who cannot read the subscriptions',
                 app: APPS.PROTONMEET,
                 user: member,
@@ -392,6 +404,21 @@ describe('YourPlanUpsellsSectionV2 with every subscription', () => {
 
             expect(renderedBanners()).toEqual(banners);
         });
+
+        it.each([true, false])(
+            'shows web Duo next to App Store Lumo Plus no Family banner, since checkout refuses Family, with LumoMultiSubscriptions %s',
+            async (lumoMultiSubscriptions) => {
+                mockUseFlag().mockImplementation((name) => lumoMultiSubscriptions && name === 'LumoMultiSubscriptions');
+
+                await renderSection({
+                    app: APPS.PROTONMAIL,
+                    user: paidAdmin,
+                    subscriptions: [duoYearly, fromStore(lumoPlus, SubscriptionPlatform.iOS)],
+                });
+
+                expect(renderedBanners()).toEqual([{ banner: 'MeetAddonBanner', subscription: 'none', upsells: '' }]);
+            }
+        );
     });
 
     describe('without a subscription granting the product of the dashboard', () => {

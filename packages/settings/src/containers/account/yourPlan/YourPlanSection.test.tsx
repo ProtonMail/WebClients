@@ -22,7 +22,7 @@ import {
     user,
 } from '@proton/components/testing/subscriptionData';
 import useFeature from '@proton/features/useFeature';
-import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { CYCLE, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { EntitlementType } from '@proton/payments/core/entitlements/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -189,7 +189,7 @@ describe('YourPlanSection', () => {
             mockUseOrganization.mockReturnValue([{}]);
 
             const { getByTestId } = renderWithProviders(<YourPlanSection app={APPS.PROTONMAIL} />, {
-                preloadedState: buildPreloadedState(),
+                preloadedState: buildPreloadedState({ subscription: FREE_SUBSCRIPTION as unknown as Subscription }),
             });
 
             let dashboardPanelsContainer: HTMLElement;
@@ -399,6 +399,20 @@ describe('YourPlanSection', () => {
             expect(mockOpenSubscriptionModal).toHaveBeenCalledWith(
                 expect.objectContaining({ step: SUBSCRIPTION_STEPS.CHECKOUT, planIDs: { [PLANS.MAIL]: 1 } })
             );
+        });
+
+        it('upsells Unlimited with its one-user line, and neither Duo nor Family, which checkout refuses next to Lumo Plus', async () => {
+            await renderDashboard(APPS.PROTONMAIL);
+
+            const dashboard = screen.getByTestId('dashboard-panels-container');
+
+            expect(screen.getAllByTestId('upsell-cta')).toHaveLength(1);
+            expect(within(dashboard).getByText('Proton Unlimited')).toBeInTheDocument();
+            const [, unlimitedUpsell] = dashboard.childNodes;
+            expect(within(unlimitedUpsell as HTMLElement).getByText('Proton Unlimited')).toBeInTheDocument();
+            expect(within(unlimitedUpsell as HTMLElement).getByText('1 user')).toBeInTheDocument();
+            expect(within(dashboard).queryByText('Proton Duo')).not.toBeInTheDocument();
+            expect(within(dashboard).queryByText('Proton Family')).not.toBeInTheDocument();
         });
 
         it('shows Mail Plus on the Mail dashboard', async () => {

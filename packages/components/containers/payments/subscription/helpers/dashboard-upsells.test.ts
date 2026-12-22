@@ -1,18 +1,19 @@
 import type { Mock } from 'vitest';
 
 import { IcUsers } from '@proton/icons/icons/IcUsers';
-import { ADDON_NAMES, CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
+import { ADDON_NAMES, CYCLE, FREE_SUBSCRIPTION, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import {
+    buildLumoSubscription,
     buildMultiSubscriptionContext,
     buildMultiSubscriptionContextFromSubscription,
 } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getTestPlans } from '@proton/payments/testing/data-plans';
-import { APPS } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
@@ -27,7 +28,7 @@ import {
     unlimitedUpsell,
     vpnBusinessUpsell,
 } from '../../../../testing/subscriptionData';
-import { resolveUpsellsToDisplay } from './dashboard-upsells';
+import { type Upsell, resolveUpsellsToDisplay } from './dashboard-upsells';
 
 const vpnPassProUpsell = {
     plan: PLANS.VPN_PASS_BUNDLE_BUSINESS,
@@ -144,48 +145,6 @@ describe('resolveUpsellsToDisplay', () => {
     });
 
     describe('Mail Plus', () => {
-        it('should return Unlimited (recommended) + Family upsells', () => {
-            const upsells = resolveUpsellsToDisplay({
-                ...base,
-                subscription: {
-                    Plans: [
-                        {
-                            Name: PLANS.MAIL,
-                            Type: PLAN_TYPES.PLAN,
-                        },
-                    ],
-                } as Subscription,
-                isFree: false,
-                hasPaidMail: true,
-            });
-
-            expect(upsells).toMatchObject([
-                {
-                    ...unlimitedUpsell,
-                    isRecommended: true,
-                },
-                familyUpsell,
-            ]);
-
-            upsells[0].onUpgrade();
-            expect(mockedOpenSubscriptionModal).toHaveBeenCalledTimes(1);
-            expect(mockedOpenSubscriptionModal).toHaveBeenCalledWith({
-                cycle: CYCLE.YEARLY,
-                disablePlanSelection: true,
-                plan: PLANS.BUNDLE,
-                step: SUBSCRIPTION_STEPS.CHECKOUT,
-            });
-
-            upsells[1].onUpgrade();
-            expect(mockedOpenSubscriptionModal).toHaveBeenCalledTimes(2);
-            expect(mockedOpenSubscriptionModal).toHaveBeenLastCalledWith({
-                cycle: CYCLE.YEARLY,
-                disablePlanSelection: true,
-                plan: PLANS.FAMILY,
-                step: SUBSCRIPTION_STEPS.CHECKOUT,
-            });
-        });
-
         it('should return Unlimited (recommended) + Duo + Family upsells', () => {
             const upsells = resolveUpsellsToDisplay({
                 ...base,
@@ -199,7 +158,6 @@ describe('resolveUpsellsToDisplay', () => {
                 } as Subscription,
                 isFree: false,
                 hasPaidMail: true,
-                canAccessDuoPlan: true,
             });
 
             const [firstUnlimitedUpsellFeature, ...restUnlimitedUpsellFeatures] = unlimitedUpsell.features;
@@ -241,34 +199,6 @@ describe('resolveUpsellsToDisplay', () => {
     });
 
     describe('Unlimited', () => {
-        it('should return Family upsell', () => {
-            const upsells = resolveUpsellsToDisplay({
-                ...base,
-                isFree: false,
-                hasPaidMail: true,
-                subscription: {
-                    Plans: [
-                        {
-                            Name: PLANS.BUNDLE,
-                            Type: PLAN_TYPES.PLAN,
-                        },
-                    ],
-                } as Subscription,
-            });
-
-            const upsell = upsells[0];
-            expect(upsell).toMatchObject(familyUpsell);
-
-            upsell.onUpgrade();
-            expect(mockedOpenSubscriptionModal).toHaveBeenCalledTimes(1);
-            expect(mockedOpenSubscriptionModal).toHaveBeenCalledWith({
-                cycle: CYCLE.YEARLY,
-                disablePlanSelection: true,
-                plan: PLANS.FAMILY,
-                step: SUBSCRIPTION_STEPS.CHECKOUT,
-            });
-        });
-
         it('should return Duo and Family upsell', () => {
             const upsells = resolveUpsellsToDisplay({
                 ...base,
@@ -282,7 +212,6 @@ describe('resolveUpsellsToDisplay', () => {
                         },
                     ],
                 } as Subscription,
-                canAccessDuoPlan: true,
             });
 
             expect(upsells).toMatchObject([{ ...duoUpsell, isRecommended: true }, familyUpsell]);
@@ -370,7 +299,6 @@ describe('resolveUpsellsToDisplay', () => {
                         },
                     ],
                 } as Subscription,
-                canAccessDuoPlan: true,
             });
 
             expect(upsells).toMatchObject([{ ...duoUpsell, isRecommended: true }, familyUpsell]);
@@ -613,7 +541,7 @@ describe('resolveUpsellsToDisplay', () => {
         it('offers Lumo Plus to a Mail Plus subscriber only with the flag on', () => {
             const subscription = buildSubscription(PLANS.MAIL);
 
-            expect(getUpsellPlans(subscription, false)).toEqual([PLANS.BUNDLE, PLANS.FAMILY]);
+            expect(getUpsellPlans(subscription, false)).toEqual([PLANS.BUNDLE, PLANS.DUO]);
             expect(getUpsellPlans(subscription, true)).toEqual([PLANS.LUMO]);
         });
 
@@ -635,11 +563,86 @@ describe('resolveUpsellsToDisplay', () => {
         it('offers no Lumo plan to a Mail Plus subscriber who has the Lumo addon, with the flag on', () => {
             const subscription = buildSubscription({ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 });
 
-            expect(getUpsellPlans(subscription, true)).toEqual([PLANS.BUNDLE, PLANS.FAMILY]);
+            expect(getUpsellPlans(subscription, true)).toEqual([PLANS.BUNDLE, PLANS.DUO]);
         });
 
         it('offers no Lumo plan to a Family subscriber with the flag on', () => {
             expect(getUpsellPlans(buildSubscription(PLANS.FAMILY), true)).toEqual([]);
+        });
+    });
+
+    describe('Duo and Family through the purchase rules', () => {
+        const subscriptionWithPlan = (planName: PLANS, External = SubscriptionPlatform.Default): Subscription => ({
+            ...buildLumoSubscription(planName, { External }),
+            ID: `${planName}-${External}`,
+        });
+        const getUpsells = (
+            app: APP_NAMES,
+            subscriptions: Subscription[],
+            lumoMultiSubscriptions: boolean,
+            isFree = false
+        ) =>
+            resolveUpsellsToDisplay({
+                ...base,
+                app,
+                isFree,
+                subscription: subscriptions[0] ?? FREE_SUBSCRIPTION,
+                multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions, lumoMultiSubscriptions),
+            });
+        const hasOneUserFeature = (upsell: Upsell) => upsell.features.some((feature) => feature.text === '1 user');
+
+        it.each([true, false])(
+            'upsells Unlimited with the one-user line and Duo, not Family, to a VPN + Pass subscriber, flag on: %s',
+            (lumoMultiSubscriptions) => {
+                const upsells = getUpsells(
+                    APPS.PROTONVPN_SETTINGS,
+                    [subscriptionWithPlan(PLANS.VPN_PASS_BUNDLE)],
+                    lumoMultiSubscriptions
+                );
+
+                expect(upsells.map((upsell) => upsell.plan)).toEqual([PLANS.BUNDLE, PLANS.DUO]);
+                expect(hasOneUserFeature(upsells[0])).toBe(true);
+            }
+        );
+
+        it.each([true, false])(
+            'upsells only Unlimited, without the one-user line, to web Drive Plus next to Google Play Lumo Plus, flag on: %s',
+            (lumoMultiSubscriptions) => {
+                const upsells = getUpsells(
+                    APPS.PROTONDRIVE,
+                    [subscriptionWithPlan(PLANS.DRIVE), subscriptionWithPlan(PLANS.LUMO, SubscriptionPlatform.Android)],
+                    lumoMultiSubscriptions
+                );
+
+                expect(upsells.map((upsell) => upsell.plan)).toEqual([PLANS.BUNDLE]);
+                expect(hasOneUserFeature(upsells[0])).toBe(false);
+            }
+        );
+
+        it.each([true, false])('upsells Unlimited and Duo to a free user, flag on: %s', (lumoMultiSubscriptions) => {
+            const upsells = getUpsells(APPS.PROTONACCOUNT, [], lumoMultiSubscriptions, true);
+
+            expect(upsells.map((upsell) => upsell.plan)).toEqual([PLANS.BUNDLE, PLANS.DUO]);
+            expect(hasOneUserFeature(upsells[0])).toBe(true);
+        });
+
+        it.each([true, false])('upsells Family to a Duo subscriber, flag on: %s', (lumoMultiSubscriptions) => {
+            expect(
+                getUpsells(APPS.PROTONMAIL, [subscriptionWithPlan(PLANS.DUO)], lumoMultiSubscriptions).map(
+                    (upsell) => upsell.plan
+                )
+            ).toEqual([PLANS.FAMILY]);
+        });
+
+        it('upsells only Unlimited, still with the one-user line, next to web Mail Plus and web Lumo Plus with the flag on', () => {
+            const upsells = getUpsells(
+                APPS.PROTONMAIL,
+                [subscriptionWithPlan(PLANS.MAIL), subscriptionWithPlan(PLANS.LUMO)],
+                true
+            );
+
+            expect(upsells.map((upsell) => upsell.plan)).toEqual([PLANS.BUNDLE]);
+            expect(hasOneUserFeature(upsells[0])).toBe(true);
         });
     });
 });
