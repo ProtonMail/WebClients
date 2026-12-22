@@ -3,6 +3,7 @@ import type { PassConfig } from '../../hooks/usePassConfig';
 import type { ItemId, ShareId } from '../../types/crypto/pass-types';
 import type { LoginItem, UniqueItem } from '../../types/data/items';
 import type { ItemEditIntent } from '../../types/data/items.dto';
+import type { TelemetryEvent } from '../../types/data/telemetry';
 import type { ContextBridgeApi } from '../../types/desktop';
 import type {
     NativeAutofillCredentials,
@@ -35,6 +36,7 @@ type NativeAutofillServiceOptions = {
         isLocked: () => boolean;
         onItemAutofilled: (item: UniqueItem, update?: ItemEditIntent<'login'>) => void;
         savePasskey: (update: ItemEditIntent<'login'>) => Promise<boolean>;
+        onTelemetry: (event: TelemetryEvent) => void;
     };
 };
 
@@ -144,6 +146,18 @@ export const createNativeAutofillService = ({
         return datasource.savePasskey(update);
     };
 
+    /** The extension builds the whole event (`user_tier` is added when pushed):
+     * only accept its own events so it can't write other features' telemetry. */
+    const onTelemetryEvent = (eventJson: string): void => {
+        try {
+            const event = JSON.parse(eventJson);
+            if (typeof event?.Event === 'string' && event.Event.startsWith('native_autofill.')) {
+                return datasource.onTelemetry(event as TelemetryEvent);
+            }
+        } catch {}
+        logger.warn('[NativeAutofill] dropped invalid telemetry event');
+    };
+
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
             if (!enabled && (await bridge.macos?.isAutofillSupported())) {
@@ -174,6 +188,7 @@ export const createNativeAutofillService = ({
                 bridge.macos?.onItemIconRequested(onItemIconRequested);
                 bridge.macos?.onItemAutofilled(onItemAutofilled);
                 bridge.macos?.onPasskeyCreated(onPasskeyCreated);
+                bridge.macos?.onTelemetryEvent(onTelemetryEvent);
             }
         }),
 

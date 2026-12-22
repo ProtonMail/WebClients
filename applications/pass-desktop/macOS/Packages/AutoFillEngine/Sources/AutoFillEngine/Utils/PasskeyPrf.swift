@@ -18,7 +18,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
-
 import AuthenticationServices
 import CryptoKit
 import Foundation
@@ -73,7 +72,8 @@ extension ASPasskeyAssertionCredential {
     func setPrfOutput(_ prf: AuthenticatePasskeyPrfIosValues?) {
         guard #available(macOS 15.0, *), let prf else { return }
         let output = ASAuthorizationPublicKeyCredentialPRFAssertionOutput(first: SymmetricKey(data: prf.first),
-                                                                          second: prf.second.map { .init(data: $0) })
+                                                                          second: prf.second
+                                                                              .map { .init(data: $0) })
         extensionOutput = .init(prf: output)
     }
 }

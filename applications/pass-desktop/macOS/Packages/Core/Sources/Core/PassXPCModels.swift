@@ -116,6 +116,7 @@ public struct BridgedCredentials: Decodable, Sendable, Hashable {
     public let password: String
     public let totpUri: String
     public let passkeys: [Passkey]
+    public let hasAdvancedUrlRule: Bool
 
     public struct Passkey: Decodable, Sendable, Hashable {
         public let keyId: String

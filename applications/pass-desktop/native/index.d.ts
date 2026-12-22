@@ -57,6 +57,11 @@ export interface SshKeyData {
     privateKey: string;
 }
 
+export interface TelemetryEventRequest {
+    requestId: string;
+    eventJson: string;
+}
+
 export declare namespace biometric {
     export function canCheckPresence(): Promise<boolean>;
     /**
@@ -120,6 +125,7 @@ export declare namespace native_macos {
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;
     export function onItemsRequested(callback: (err: Error | null, arg: ItemsRequest) => any): void;
     export function onPasskeyCreated(callback: (err: Error | null, arg: PasskeyCreationRequest) => any): void;
+    export function onTelemetryEvent(callback: (err: Error | null, arg: TelemetryEventRequest) => any): void;
 }
 
 export declare namespace ssh_agent_napi {

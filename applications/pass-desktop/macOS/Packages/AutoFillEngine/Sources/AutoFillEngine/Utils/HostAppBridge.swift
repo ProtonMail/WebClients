@@ -40,6 +40,10 @@ protocol HostAppBridgeProtocol: Sendable {
 
     @concurrent
     func notifyPasskeyCreated(shareId: String, itemId: String, passkey: Passkey) async throws -> Bool
+
+    /// Best effort, fire-and-forget: never throws, doesn't wait for the host
+    @concurrent
+    func recordTelemetry(_ event: NativeAutofillTelemetryEvent) async
 }
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")
@@ -59,7 +63,8 @@ final class HostAppBridge: HostAppBridgeProtocol {
 
                 case let .failure(error) where error.isXPCConnectionError:
                     // The host app's mach service isn't reachable, i.e. the host app isn't running
-                    continuation.resume(returning: .init(isRunning: false, isUnlocked: false, passkeysDisabled: false))
+                    continuation.resume(returning: .init(isRunning: false, isUnlocked: false,
+                                                         passkeysDisabled: false))
 
                 case let .failure(error):
                     continuation.resume(throwing: error)
@@ -141,6 +146,19 @@ final class HostAppBridge: HostAppBridgeProtocol {
                 complete { continuation.resume() }
             }, onError: { error in
                 continuation.resume(throwing: error)
+            })
+        }
+    }
+
+    @concurrent
+    func recordTelemetry(_ event: NativeAutofillTelemetryEvent) async {
+        guard let eventJson = event.json else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            withProxy(onSuccess: { proxy, complete in
+                proxy.recordTelemetryEvent(eventJson)
+                complete { continuation.resume() }
+            }, onError: { _ in
+                continuation.resume()
             })
         }
     }
@@ -316,7 +334,7 @@ private extension HostAppBridge {
     }
 }
 
-private extension Error {
+extension Error {
     var isXPCConnectionError: Bool {
         let error = self as NSError
         return error.domain == NSCocoaErrorDomain &&

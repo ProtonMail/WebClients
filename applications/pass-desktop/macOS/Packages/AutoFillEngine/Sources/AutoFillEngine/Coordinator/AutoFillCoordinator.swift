@@ -106,6 +106,7 @@ private extension AutoFillCoordinator {
         showHostStatusView { [weak self] state in
             guard let self else { return }
             if isPasskeyRegistration, state.passkeysDisabled {
+                await hostAppBridge.recordTelemetry(.passkeyCreationFailed(.policyBlocked))
                 return handle(AutoFillError.passkeysDisabled)
             }
             let view = LoginListView(onResult: { [weak self] result in
@@ -126,7 +127,7 @@ private extension AutoFillCoordinator {
     }
 
     /// Wait for the host app to be running and unlocked, then call `onUnlocked`
-    func showHostStatusView(onUnlocked: @escaping (HostAppState) -> Void) {
+    func showHostStatusView(onUnlocked: @escaping @MainActor (HostAppState) async -> Void) {
         let view = HostStatusView(onUnlocked: onUnlocked,
                                   onClose: { [weak self] in
                                       guard let self else { return }
@@ -176,21 +177,36 @@ private extension AutoFillCoordinator {
     }
 
     func handle(_ request: ASCredentialRequest) {
-        performRetryingWhenLocked { [weak self] in
+        performRetryingWhenLocked(block: { [weak self] in
             guard let self else { return }
             try await handleCredentialRequest(context: context, request: request)
-        }
+        }, onFailure: { [hostAppBridge] error in
+            await hostAppBridge.recordTelemetry(.fillFailed(method: .suggestion,
+                                                            origin: .unknown,
+                                                            credentialType: .init(request),
+                                                            error: .init(error),
+                                                            searchUsed: false))
+        })
     }
 
     func handle(_ action: AutoFillAction) {
-        performRetryingWhenLocked { [weak self] in
+        performRetryingWhenLocked(block: { [weak self] in
             guard let self else { return }
             try await handleAutoFillAction(context: context, action: action)
-        }
+        }, onFailure: { [hostAppBridge] error in
+            guard let credentialType = action.credentialType,
+                  let telemetry = action.listTelemetry else { return }
+            await hostAppBridge.recordTelemetry(.fillFailed(method: .list,
+                                                            origin: telemetry.origin,
+                                                            credentialType: credentialType,
+                                                            error: .init(error),
+                                                            searchUsed: telemetry.isSearchUsed))
+        })
     }
 
-    func performRetryingWhenLocked(block: @escaping () async throws -> Void) {
-        perform { [weak self] in
+    func performRetryingWhenLocked(block: @escaping () async throws -> Void,
+                                   onFailure: @escaping (any Error) async -> Void) {
+        perform(block: { [weak self] in
             guard let self else { return }
             do {
                 try await block()
@@ -200,13 +216,14 @@ private extension AutoFillCoordinator {
                 }
                 showHostStatusView { [weak self] _ in
                     guard let self else { return }
-                    performRetryingWhenLocked(block: block)
+                    performRetryingWhenLocked(block: block, onFailure: onFailure)
                 }
             }
-        }
+        }, onFailure: onFailure)
     }
 
-    func perform(block: @escaping () async throws -> Void) {
+    func perform(block: @escaping () async throws -> Void,
+                 onFailure: @escaping (any Error) async -> Void) {
         guard let delegate else {
             context.cancelRequest(withError: AutoFillError.delegateNotSet)
             return
@@ -218,6 +235,7 @@ private extension AutoFillCoordinator {
                 try await block()
                 delegate.hideLoadingSpinner()
             } catch {
+                await onFailure(error)
                 delegate.hideLoadingSpinner()
                 handle(error)
             }

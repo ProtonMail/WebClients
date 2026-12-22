@@ -39,6 +39,7 @@ export interface MacOSBridge {
     onPasskeyCreated: (
         resolve: (shareId: ShareId, itemId: ItemId, passkey: NativePasskeyCreation) => Promise<boolean>
     ) => () => void;
+    onTelemetryEvent: (effect: (eventJson: string) => void) => () => void;
 }
 
 export type ContextBridgeApi = {

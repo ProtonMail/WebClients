@@ -7,12 +7,15 @@ import type {
     NativeAutofillPasskey,
     NativePasskeyCreation,
 } from '../../types/desktop/native-autofill';
+import { AutofillMode } from '../../types/protobuf';
 import { deobfuscate } from '../../utils/obfuscate/xor';
 import { getEpoch } from '../../utils/time/epoch';
 import { isActive, isItemShared } from '../items/item.predicates';
 import { intoUserIdentifier } from '../items/item.utils';
 import type { SanitizedPasskey } from '../passkeys/types';
 import { intoPasskeyCreationData } from '../passkeys/utils';
+
+const BASIC_URL_MODES = [AutofillMode.Default, AutofillMode.Never];
 
 export type NativeAutofillPolicy = { totpDisabled: boolean; passkeyDisabled: boolean };
 
@@ -66,6 +69,7 @@ export const intoNativeAutofillCredentials = (
     password: deobfuscate(item.data.content.password),
     totpUri: policy.totpDisabled ? '' : deobfuscate(item.data.content.totpUri),
     passkeys: policy.passkeyDisabled ? [] : intoNativeAutofillCredentialsPasskeys(item),
+    hasAdvancedUrlRule: item.data.content.autofillUrls.some(({ mode }) => !BASIC_URL_MODES.includes(mode)),
 });
 
 export const intoSanitizedPasskey = (passkey: NativePasskeyCreation, config: PassConfig): SanitizedPasskey => ({

@@ -29,5 +29,5 @@ let package = Package(name: "AutoFillEngine",
                                   swiftSettings: [
                                       .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
                                       .enableUpcomingFeature("InferIsolatedConformances")
-                                  ]),
+                                  ])
                       ])
