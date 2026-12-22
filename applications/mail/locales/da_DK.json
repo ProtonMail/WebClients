@@ -1823,6 +1823,27 @@
       ],
       "Yes, it was me": [
         "Ja, det var mig"
+      ],
+      "Add filter": [
+        "Tilføj filter"
+      ],
+      "Create": [
+        "Opret"
+      ],
+      "More options": [
+        "Flere muligheder"
+      ],
+      "New folder": [
+        "Ny mappe"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Start free trial": [
+        "Start gratis prøveperiode"
+      ],
+      "Upload": [
+        "Upload"
       ]
     },
     "action": {
@@ -5776,6 +5797,33 @@
       ],
       "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
         "Nogle mailinglister kunne ikke afmeldes. Prøv igen for at færdiggøre afmeldingen."
+      ],
+      "Failed to create folder": [
+        "Kunne ikke oprette mappe"
+      ],
+      "No file to upload": [
+        "Ingen fil at uploade"
+      ],
+      "Something went wrong, please try again later": [
+        "Noget gik galt, prøv igen senere"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukendt konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ukendt placering"
+      ],
+      "Upload failed": [
+        "Upload mislykkedes"
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke indlæse nogle elementer"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Enhed, der ikke kan dekrypteres"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Navn, der ikke kan dekrypteres"
       ]
     },
     "error": {
@@ -10145,6 +10193,25 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgte"
+      ],
+      "All filters removed": [
+        "Alle filtre fjernet"
+      ],
+      "This folder is empty": [
+        "Denne mappe er tom"
+      ],
+      "Uploaded": [
+        "Uploadet"
+      ],
+      "View only": [
+        "Kun visning"
+      ],
+      "You cannot undo this action.": [
+        "Du kan ikke fortryde denne handling."
       ]
     },
     "info": {
@@ -11541,6 +11608,30 @@
       ],
       "Domain name": [
         "Domænenavn"
+      ],
+      "Custom date range": [
+        "Brugerdefineret datointerval"
+      ],
+      "Folders": [
+        "Mapper"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Ændret"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Search": [
+        "Søg"
+      ],
+      "Shared with me": [
+        "Delt med mig"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13359,6 +13450,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Din ${ BRAND_NAME }-adresse er klar til brug"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" oprettet"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17836,6 +17930,27 @@
       ],
       "Your inbox just got lighter": [
         "Din indbakke blev mere ryddelig"
+      ],
+      "Computers": [
+        "Computere"
+      ],
+      "Devices": [
+        "Enheder"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Search results": [
+        "Søgeresultater"
+      ],
+      "Shared with me": [
+        "Delt med mig"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Title header for keys table": {
@@ -18634,6 +18749,53 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Nedgrader til ${ passBasicPlanTitle }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Sidste 30 dage"
+      ],
+      "Last 7 days": [
+        "Sidste 7 dage"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre"
+      ],
+      "Category": [
+        "Kategori"
+      ],
+      "Category:": [
+        "Kategori:"
+      ],
+      "Custom range": [
+        "Brugerdefineret interval"
+      ],
+      "Custom range…": [
+        "Brugerdefineret interval..."
+      ],
+      "Date": [
+        "Dato"
+      ],
+      "Date:": [
+        "Dato:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Navnet må højst være på ${ MAX_NAME_LENGTH } tegn",
+        "Navnet må højst være på ${ MAX_NAME_LENGTH } tegn"
+      ],
+      "Name must not be empty": [
+        "Navn må ikke være tomt"
+      ],
+      "Name must not contain slashes (/)": [
+        "Navnet må ikke indeholde skråstreger (/)"
       ]
     }
   }

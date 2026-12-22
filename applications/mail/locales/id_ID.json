@@ -1706,6 +1706,24 @@
       ],
       "Zoom out": [
         "Perkecil"
+      ],
+      "Add filter": [
+        "Tambahkan filter"
+      ],
+      "Create": [
+        "Buat"
+      ],
+      "More options": [
+        "Opsi lainnya"
+      ],
+      "New folder": [
+        "Folder baru"
+      ],
+      "Start free trial": [
+        "Mulai uji coba gratis"
+      ],
+      "Upload": [
+        "Unggah"
       ]
     },
     "action": {
@@ -5257,6 +5275,30 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Pencarian Anda membuahkan terlalu banyak hasil. Silakan persempit kriteria pencarian Anda dan coba lagi."
+      ],
+      "Failed to create folder": [
+        "Folder gagal dibuat"
+      ],
+      "No file to upload": [
+        "Tidak ada file untuk diunggah"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Strategi konflik tidak dikenal: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Lokasi tidak diketahui"
+      ],
+      "Upload failed": [
+        "Unggahan gagal"
+      ],
+      "We were not able to load some items": [
+        "Kami tidak dapat memuat sebagian item"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️Perangkat yang tidak dapat didekripsi"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nama tidak dapat didekripsi"
       ]
     },
     "error": {
@@ -8864,6 +8906,21 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Anda hanya berjarak beberapa klik dari kotak masuk yang rapi"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } dipilih"
+      ],
+      "This folder is empty": [
+        "Folder ini kosong"
+      ],
+      "Uploaded": [
+        "Diunggah"
+      ],
+      "View only": [
+        "Hanya lihat"
+      ],
+      "You cannot undo this action.": [
+        "Anda tidak dapat mengurungkan tindakan ini."
       ]
     },
     "info": {
@@ -10129,6 +10186,27 @@
       ],
       "Domain name": [
         "Nama domain"
+      ],
+      "Folders": [
+        "Folder"
+      ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
+      "Modified": [
+        "Dimodifikasi"
+      ],
+      "My files": [
+        "File saya"
+      ],
+      "Search": [
+        "Cari"
+      ],
+      "Shared with me": [
+        "Dibagikan dengan saya"
+      ],
+      "Size": [
+        "Ukuran"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11779,6 +11857,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Alamat ${ BRAND_NAME } Anda siap digunakan"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" berhasil dibuat"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -15875,6 +15956,24 @@
       ],
       "Your shorter address is now ready": [
         "Alamat lebih pendek Anda sudah siap"
+      ],
+      "Computers": [
+        "Komputer"
+      ],
+      "Devices": [
+        "Perangkat"
+      ],
+      "My files": [
+        "File saya"
+      ],
+      "Photos": [
+        "Foto"
+      ],
+      "Shared with me": [
+        "Dibagikan dengan saya"
+      ],
+      "Sort files/folders": [
+        "Urutkan file/folder"
       ]
     },
     "Title header for keys table": {
@@ -16494,6 +16593,17 @@
       ],
       "Passcode:": [
         "Kode sandi:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nama tidak boleh melebihi ${ MAX_NAME_LENGTH } karakter"
+      ],
+      "Name must not be empty": [
+        "Nama tidak boleh kosong"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nama tidak boleh mengandung garis miring (\\/)"
       ]
     }
   }

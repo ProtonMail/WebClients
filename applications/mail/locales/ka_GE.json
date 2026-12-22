@@ -1705,6 +1705,24 @@
       ],
       "Zoom out": [
         "დაპატარავება"
+      ],
+      "Add filter": [
+        "ფილტრის დამატება"
+      ],
+      "Create": [
+        "შექმნა"
+      ],
+      "More options": [
+        "მეტი პარამეტრი"
+      ],
+      "New folder": [
+        "ახალი საქაღალდე"
+      ],
+      "Start free trial": [
+        "უფასო საცდელი ვერსიის ჩართვა"
+      ],
+      "Upload": [
+        "ატვირთვა"
       ]
     },
     "action": {
@@ -5293,6 +5311,30 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "თქვენმა ძებნამ მეტისმეტად ბევრი შედეგი მოიტანა. დაადეთ უფრო მეტი ლიმიტი და თავიდან სცადეთ."
+      ],
+      "Failed to create folder": [
+        "საქაღალდის შექმნა ჩავარდა"
+      ],
+      "No file to upload": [
+        "ასატვირთი ფაილის გარეშე"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "უცნობი კონფლიქტის სტრატეგია: ${ strategy }"
+      ],
+      "Unknown location": [
+        "უცნობი მდებარეობა"
+      ],
+      "Upload failed": [
+        "ატვირთვა ჩავარდა"
+      ],
+      "We were not able to load some items": [
+        "ჩვენ ვერ ჩავტვირთეთ ზოგიერთი ელემენტი"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ არაგაშიფვრადი მოწყობილობა"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ არგაშიფვრადი სახელი"
       ]
     },
     "error": {
@@ -8989,6 +9031,22 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "გაჭედვისგან თავისუფალი საფოსტო ყუთისგან რამდენიმე წკაპი გაშორებთ"
+      ],
+      "${ selectedCount } selected": [
+        "მონიშნულია ${ selectedCount }",
+        "მონიშნულია ${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "ეს საქაღალდე ცარიელია"
+      ],
+      "Uploaded": [
+        "ატვირთულია"
+      ],
+      "View only": [
+        "მხოლოდ დათვალიერებისთვის"
+      ],
+      "You cannot undo this action.": [
+        "თქვენ არ შეგიძლიათ ამ ქმედების დაბრუნება."
       ]
     },
     "info": {
@@ -10220,6 +10278,24 @@
       ],
       "Domain name": [
         "დომენის სახელი"
+      ],
+      "Item #${ position }": [
+        "ელემენტი #${ position }"
+      ],
+      "Modified": [
+        "შეცვლილია"
+      ],
+      "My files": [
+        "ჩემი ფაილები"
+      ],
+      "Search": [
+        "ძებნა"
+      ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
+      "Size": [
+        "ზომა"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11908,6 +11984,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "თქვენი ${ BRAND_NAME } მისამართი მზადაა გამოსაყენებლად"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ წარმატებით შეიქმნა"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -16083,6 +16162,24 @@
       ],
       "Your shorter address is now ready": [
         "თქვენი მოკლე მისამართი ახლა მზადაა"
+      ],
+      "Computers": [
+        "კომპიუტერები"
+      ],
+      "Devices": [
+        "მოწყობილობები"
+      ],
+      "My files": [
+        "ჩემი ფაილები"
+      ],
+      "Photos": [
+        "ფოტოები"
+      ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
+      "Sort files/folders": [
+        "ფაილების/საქაღალდეების დალაგება"
       ]
     },
     "Title header for keys table": {
@@ -16747,6 +16844,18 @@
       ],
       "Passcode:": [
         "საკვანძო კოდი:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "სახელში სიმბოლოების მაქსიმალური რაოდენობაა ${ MAX_NAME_LENGTH }",
+        "სახელში სიმბოლოების მაქსიმალური რაოდენობაა ${ MAX_NAME_LENGTH }"
+      ],
+      "Name must not be empty": [
+        "სახელი არ შეიძლება, იყოს ცარიელი"
+      ],
+      "Name must not contain slashes (/)": [
+        "სახელი არ უნდა შეიცავდეს დახრილ ხაზებს (/)"
       ]
     }
   }

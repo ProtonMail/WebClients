@@ -1773,6 +1773,27 @@
       ],
       "Zoom out": [
         "ज़ूम कम करें"
+      ],
+      "Add filter": [
+        "फिल्टर जोड़ें"
+      ],
+      "Create": [
+        "बनाएँ"
+      ],
+      "More options": [
+        "अधिक विकल्प"
+      ],
+      "New folder": [
+        "नया फ़ोल्डर"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } को हटाएं"
+      ],
+      "Start free trial": [
+        "मुफ्त ट्रायल शुरू करें"
+      ],
+      "Upload": [
+        "अपलोड करें"
       ]
     },
     "action": {
@@ -5658,6 +5679,33 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "आपकी खोज का मिलान बहुत अधिक परिणामों से हुआ. कृपया अपनी खोज सीमित करें और पुन: प्रयास करें।"
+      ],
+      "Failed to create folder": [
+        "फोल्डर बनाने में विफल"
+      ],
+      "No file to upload": [
+        "अपलोड करने के लिए कोई फाइल नहीं है"
+      ],
+      "Something went wrong, please try again later": [
+        "कुछ गलत हो गया है, कृपया बाद में दोबारा प्रयास करें।"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "अज्ञात संघर्ष रणनीति: ${ strategy }"
+      ],
+      "Unknown location": [
+        "अज्ञात स्थान"
+      ],
+      "Upload failed": [
+        "अपलोड विफल"
+      ],
+      "We were not able to load some items": [
+        "हम कुछ आइटम लोड नहीं कर पाए"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ डिक्रिप्ट न होने योग्य डिवाइस"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ डिक्रिप्ट न किया जा सकने वाला नाम"
       ]
     },
     "error": {
@@ -9871,6 +9919,22 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "आप एक व्यवस्थित और साफ इन्बॉक्स से बस कुछ ही क्लिक दूर हैं"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } चयनित",
+        "${ selectedCount } चयनित"
+      ],
+      "This folder is empty": [
+        "ये फोल्डर खाली है"
+      ],
+      "Uploaded": [
+        "अपलोड हो चुका है"
+      ],
+      "View only": [
+        "सिर्फ देखे"
+      ],
+      "You cannot undo this action.": [
+        "आप इस क्रिया को पूर्ववत नहीं कर सकते।"
       ]
     },
     "info": {
@@ -11249,6 +11313,27 @@
       ],
       "Domain name": [
         "डोमेन नाम"
+      ],
+      "Folders": [
+        "फोल्डर"
+      ],
+      "Item #${ position }": [
+        "आइटम #${ position }"
+      ],
+      "Modified": [
+        "बदलें गए"
+      ],
+      "My files": [
+        "मेरी फाइलें"
+      ],
+      "Search": [
+        "खोजें"
+      ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
+      "Size": [
+        "साइज़"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12937,6 +13022,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "आपका ${ BRAND_NAME } पता उपयोग करने के लिए तैयार है।"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" सफलतापूर्वक बनाया गया"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17226,6 +17314,27 @@
       ],
       "Your shorter address is now ready": [
         "आपका छोटा पता अब तैयार है"
+      ],
+      "Computers": [
+        "कंप्यूटर"
+      ],
+      "Devices": [
+        "डिवाइस"
+      ],
+      "My files": [
+        "मेरी फ़ाइलें"
+      ],
+      "Photos": [
+        "तस्वीरें"
+      ],
+      "Search results": [
+        "खोज परिणाम"
+      ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
+      "Sort files/folders": [
+        "फाइलें/फ़ोल्डर क्रमबद्ध करें"
       ]
     },
     "Title header for keys table": {
@@ -17892,6 +18001,18 @@
       ],
       "Passcode:": [
         "पासकोड:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "नाम ज़्यादा-से-ज़्यादा ${ MAX_NAME_LENGTH } वर्ण लंबा हो सकता है",
+        "नाम ज़्यादा-से-ज़्यादा ${ MAX_NAME_LENGTH } वर्ण लंबा हो सकता है"
+      ],
+      "Name must not be empty": [
+        "नाम खाली नहीं होना चाहिए"
+      ],
+      "Name must not contain slashes (/)": [
+        "नाम में स्लैश (/) नहीं होना चाहिए"
       ]
     }
   }

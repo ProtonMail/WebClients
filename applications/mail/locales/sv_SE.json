@@ -17,19 +17,19 @@
         "${ name } och ${ remainingCount } andra potentiella läckor har upptäckts. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } och 1 annan potentiell läcka upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "${ name } och 1 annan potentiell läcka upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "En potentiell läcka på ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Din information hittades i minst en dataläcka. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
+        "Din information hittades i minst en dataläcka. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärder. ${ link }"
       ]
     },
     "Action": {
@@ -502,28 +502,28 @@
         "Ladda ner"
       ],
       "Download ${ attachmentName }": [
-        "Ladda ned ${ attachmentName }"
+        "Ladda ner ${ attachmentName }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ned ${ DRIVE_APP_NAME } appen"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download all attachments": [
-        "Ladda ned alla bilagor"
+        "Ladda ner alla bilagor"
       ],
       "Download application logs": [
-        "Ladda ned applikationsloggar"
+        "Ladda ner applikationsloggar"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Download now": [
         "Ladda ner nu"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Downloading": [
-        "Laddar ned"
+        "Laddar ner"
       ],
       "Edit": [
         "Redigera"
@@ -622,7 +622,7 @@
         "Färre sökalternativ"
       ],
       "Filter on...": [
-        "Filtrera på..."
+        "Filtrera på …"
       ],
       "Fit to window": [
         "Passa till fönster"
@@ -839,7 +839,7 @@
         "Märk som"
       ],
       "Label as...": [
-        "Märk som…"
+        "Märk som …"
       ],
       "label emails as": [
         "märk e-post som"
@@ -899,7 +899,7 @@
         "Hantera etiketter"
       ],
       "Manage Snooze": [
-        "Hantera snooze"
+        "Hantera Snooze"
       ],
       "Manage users/addresses": [
         "Hantera användare/adresser"
@@ -1019,7 +1019,7 @@
         "Flytta till Arkiv"
       ],
       "Move to category...": [
-        "Flytta till kategori…"
+        "Flytta till kategori …"
       ],
       "Move to folder": [
         "Flytta till mapp"
@@ -1028,7 +1028,7 @@
         "Flytta till inkorg"
       ],
       "Move to inbox (not spam)": [
-        "Flytta till inkorg (inte skräppost)"
+        "Flytta till Inkorg (inte Skräppost)"
       ],
       "Move to spam": [
         "Flytta till skräppost"
@@ -1328,7 +1328,7 @@
         "Schemalägg meddelande"
       ],
       "Scroll to bottom": [
-        "Rulla till botten"
+        "Skrolla till botten"
       ],
       "Search": [
         "Sök"
@@ -1586,7 +1586,7 @@
         "Denna helg"
       ],
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
-        "För att söka i din e-post på ett säkert sätt måste vi ladda ned en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
+        "För att söka i din e-post på ett säkert sätt måste vi ladda ner en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Slå på/av ${ LUMO_SHORT_APP_NAME }"
@@ -1844,6 +1844,79 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Använd en underdomän för ${ BRAND_NAME }"
+      ],
+      "Activate free trial": [
+        "Aktivera gratis provperiod"
+      ],
+      "Add ${ count } file": [
+        "Lägg till ${ count } fil",
+        "Lägg till ${ count } filer"
+      ],
+      "Add filter": [
+        "Lägg till filter"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Bifoga från ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Rensa alla"
+      ],
+      "Create": [
+        "Skapa"
+      ],
+      "Create an email address": [
+        "Skapa en e-postadress"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Nuvarande sökning: ${ parts }. Ändra sökning"
+      ],
+      "Forward": [
+        "Vidarebefordra"
+      ],
+      "Go to inbox": [
+        "Gå till inkorg"
+      ],
+      "Hide selected files": [
+        "Dölj valda filer"
+      ],
+      "Keep uploading": [
+        "Fortsätt ladda upp"
+      ],
+      "More options": [
+        "Fler alternativ"
+      ],
+      "New folder": [
+        "Ny mapp"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Öppna ${ name } i ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Öppna ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Ta bort ${ file.name }"
+      ],
+      "Save here": [
+        "Spara här"
+      ],
+      "Search messages": [
+        "Sök meddelanden"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Söker i ${ folderName }. Byt mapp"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Sortera efter ${ sortLabel }"
+      ],
+      "Start free trial": [
+        "Starta gratis provperiod"
+      ],
+      "Stop uploading": [
+        "Sluta ladda upp"
+      ],
+      "Upload": [
+        "Ladda upp"
       ]
     },
     "action": {
@@ -1902,7 +1975,7 @@
     },
     "Add participant to calendar event": {
       "Failed to add participant": [
-        "Misslyckades att lägga till deltagare"
+        "Misslyckades med att lägga till deltagare"
       ],
       "Invitation sent and participant added": [
         "Inbjudan skickad och deltagare tillagd"
@@ -4580,6 +4653,50 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Ditt teams e-postadresser kommer att använda den, t.ex. you@yourdomain.com."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dag med ${ mailPlusName }, gratis. ${ todayPrice } i dag.",
+        "${ BYOE_FREE_TRIAL_DAYS } dagar med ${ mailPlusName }, gratis. ${ todayPrice } i dag."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Tillbaka till Free, om du inte uppgraderar"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_DAYS } dag med ${ mailPlusName }, gratis.",
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_DAYS } dagar med ${ mailPlusName }, gratis."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Full åtkomst till ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Inget att avbryta. Uppgradera när som helst."
+      ],
+      "request access from your admin": [
+        "begär åtkomst från din administratör"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Sedan ${ monthlyPrice }/ månad. Avbryt när som helst."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "För att fortsätta använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "För att fortsätta använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, lägg till den i din prenumeration."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "För att använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "För att använda skrivassistenten i ${ LUMO_SHORT_APP_NAME }, lägg till den i din prenumeration."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "För att använda skrivassistenten och mer, uppgradera till ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Prova din första Plus-funktion: skapa en extra e-postadress för shopping, nyhetsbrev eller vad du än behöver."
+      ],
+      "We’ll remind you before it ends": [
+        "Vi påminner dig innan den slutar"
       ]
     },
     "description": {
@@ -4671,13 +4788,13 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Ladda ned för Linux"
+        "Ladda ner för Linux"
       ],
       "Download for macOS": [
-        "Ladda ned för macOS"
+        "Ladda ner för macOS"
       ],
       "Download for Windows": [
-        "Ladda ned för Windows"
+        "Ladda ner för Windows"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4956,7 +5073,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ned en mapp"
+        "Kan inte ladda ner en mapp"
       ],
       "Cannot export this contact": [
         "Kan inte exportera denna kontakt"
@@ -5133,7 +5250,7 @@
         "Utgångsdatum kan inte vara i det förflutna"
       ],
       "Failed loading group members": [
-        "Misslyckades att ladda gruppmedlemmar"
+        "Misslyckades med att ladda gruppmedlemmar"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Misslyckades avkryptera innehållsnyckel: ${ message }"
@@ -5178,7 +5295,7 @@
         "Misslyckades att ladda STL-förhandsgranskningen"
       ],
       "Failed to open to contact": [
-        "Misslyckades att öppna kontakt"
+        "Misslyckades med att öppna kontakt"
       ],
       "Failed to verify invitation": [
         "Misslyckades med att verifiera inbjudan"
@@ -5413,7 +5530,7 @@
         "Kontrollera om ditt ABN är registrerat för moms vid gränsöverskridande handel"
       ],
       "Please complete the billing details": [
-        "Vänligen fyll i faktureringsdetaljer"
+        "Vänligen fyll i faktureringsuppgifterna"
       ],
       "Please enter a valid postal code": [
         "Ange ett giltigt postnummer"
@@ -5471,10 +5588,10 @@
         "Den primära nyckeln för ${ BRAND_NAME } användare är inte giltig för att skicka"
       ],
       "Problem downloading the writing assistant. If you're using private mode, try using normal browsing mode or run the writing assistant on servers.": [
-        "Problem att ladda ned skrivassistenten. Om du använder privat läge, prova använda normalt surfläge eller kör skrivassistenten på servrar."
+        "Problem att ladda ner skrivassistenten. Om du använder privat läge, prova använda normalt surfläge eller kör skrivassistenten på servrar."
       ],
       "Problem downloading the writing assistant. Please try again.": [
-        "Problem att ladda ned skrivassistenten. Försök igen."
+        "Problem att ladda ner skrivassistenten. Försök igen."
       ],
       "Problem loading the writing assistant to your device. Please try again.": [
         "Problem att ladda skrivassistenten till din enhet. Försök igen."
@@ -5486,7 +5603,7 @@
         "Process avbruten"
       ],
       "Public key could not be trusted": [
-        "Kunde inte lita på publik nyckel"
+        "Offentlig nyckel kunde inte betros"
       ],
       "re-activate the previous key": [
         "återaktivera föregående nyckel"
@@ -5656,7 +5773,7 @@
         "Det har uppstått ett problem med innehållssökning. Standardsökningen har använts istället."
       ],
       "There was a problem decrypting your message. If the issue persists, contact our customer support.": [
-        "Det var ett problem att dekryptera ditt meddelande. Om problemet kvarstår, kontakta vår kundsupport."
+        "Det var ett problem med att dekryptera ditt meddelande. Om problemet kvarstår, kontakta vår kundsupport."
       ],
       "There was an error when exporting the contacts vCards": [
         "Det uppstod ett fel vid export av vCards-kontakterna"
@@ -5680,7 +5797,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ned"
+        "Denna fil har ingen version tillgänglig att ladda ner"
       ],
       "This file version could not be uploaded": [
         "Denna filversion kunde inte laddas upp"
@@ -5851,6 +5968,72 @@
       ],
       "We hit a snag while encrypting your file.": [
         "Vi stötte på ett problem när vi krypterade din fil."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } är tomt och laddades inte upp"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } laddades upp, men kunde inte läggas till listan"
+      ],
+      "Couldn't load this folder.": [
+        "Kunde inte läsa in den här mappen."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunde inte läsa den här filen från din enhet. Den kan ha flyttats eller tagits bort, eller så har webbläsaren förlorat åtkomst till den. Dra den på nytt, eller ladda upp den med Uppladdningsknappen."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Kunde inte spara ”${ shownFileName }” till ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Misslyckades med att lägga till filerna. Försök igen."
+      ],
+      "Failed to create folder": [
+        "Misslyckades att skapa mapp"
+      ],
+      "Failed to load files": [
+        "Misslyckades med att ladda filer"
+      ],
+      "Failed to open folder": [
+        "Misslyckades med att öppna mapp"
+      ],
+      "Failed to upload ${ name }": [
+        "Misslyckades med att ladda upp ${ name }"
+      ],
+      "Failed to upload files": [
+        "Misslyckades med att ladda upp filer"
+      ],
+      "No file to upload": [
+        "Ingen fil att ladda upp"
+      ],
+      "Something went wrong, please try again later": [
+        "Något gick fel, försök igen senare"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Okänd konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Okänd plats"
+      ],
+      "Upload failed": [
+        "Uppladdning misslyckades"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Vi kunde inte starta din gratis provperiod. Försök igen."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Vi kunde inte verifiera ditt kort. Kontrollera detaljerna eller prova med ett annat kort."
+      ],
+      "We were not able to load some items": [
+        "Vi kunde inte ladda några objekt"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "”${ shownFileName }” kan inte sparas till ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Okrypterbar enhet"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Odekrypterbart namn"
       ]
     },
     "error": {
@@ -5875,7 +6058,7 @@
         "Utkast kan inte flyttas till skräppost"
       ],
       "Sent messages cannot be moved to Inbox": [
-        "Skickade meddelanden kan inte flyttas till inkorg"
+        "Skickade meddelanden kan inte flyttas till Inkorg"
       ],
       "Sent messages cannot be moved to Spam": [
         "Skickade meddelanden kan inte flyttas till Skräppost"
@@ -6340,7 +6523,7 @@
     },
     "Filter Actions": {
       "Archive": [
-        "Arkivera"
+        "Arkiv"
       ],
       "Do not move": [
         "Flytta inte"
@@ -6504,7 +6687,7 @@
         "Starta gratis provperiod"
       ],
       "Try the new desktop app": [
-        "Prova den nya appen för stationär dator"
+        "Prova den nya skrivbordsappen "
       ],
       "Upgrade now": [
         "Uppgradera nu"
@@ -6547,7 +6730,7 @@
         "Upptäck integritetsfunktioner"
       ],
       "Download apps": [
-        "Ladda ned appar"
+        "Ladda ner appar"
       ],
       "Encryption so strong, only you and intended recipients can view your emails.": [
         "Kryptering så stark att bara du och avsedda mottagare kan visa din e-post."
@@ -6693,7 +6876,7 @@
         "Säkerhetscenter"
       ],
       "Set up ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Konfigurera ${ LUMO_SHORT_APP_NAME } skrivassistent"
+        "Ställ in ${ LUMO_SHORT_APP_NAME } skrivassistent"
       ],
       "Set up the writing assistant": [
         "Ställ in skrivassistenten"
@@ -6957,7 +7140,7 @@
         "Kalenderhändelse skapad"
       ],
       "Creating calendar event failed": [
-        "Misslyckades skapa kalenderhändelse"
+        "Misslyckades med att skapa kalenderhändelse"
       ]
     },
     "Import instructions": {
@@ -6992,7 +7175,7 @@
         "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner den från Yahoo i tre enkla steg:"
       ],
       "To import contacts to ${ BRAND_NAME }, you need a ${ knowledgeBaseLink }. Download this before you start the import process.": [
-        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ned detta innan du startar importprocessen."
+        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner detta innan du startar importprocessen."
       ],
       "To import emails to ${ BRAND_NAME }, you need an ${ appPasswordLink } from Yahoo. Get it by following these steps:": [
         "För att importera e-post till ${ BRAND_NAME } behöver du en ${ appPasswordLink } från Yahoo. Skaffa den genom att följa dessa steg:"
@@ -7574,7 +7757,7 @@
         "Belopp under minimum (${ amount })."
       ],
       "An unsubscribe email will be sent on your behalf.": [
-        "Ett e-postmeddelande för att avsluta prenumerationen kommer att skickas för din räkning."
+        "Ett e-postmeddelande för att avsluta prenumerationen kommer att skickas åt dig."
       ],
       "and": [
         "och"
@@ -7670,7 +7853,7 @@
         "Författare är inte angiven på offentlig länk"
       ],
       "Automatically clear out emails moved to Trash and Spam more than 30 days ago.": [
-        "Rensa automatiskt bort e-post som flyttats till Papperskorgen och Skräppost för mer än 30 dagar sedan."
+        "Rensa automatiskt bort e-post som flyttats till Papperskorg och Skräppost för mer än 30 dagar sedan."
       ],
       "Automatically delete messages that have been in trash and spam for more than 30 days.": [
         "Ta bort meddelanden som har legat i papperskorg och skräppost i mer än 30 dagar automatiskt."
@@ -7954,8 +8137,8 @@
         "Kommer du ihåg ditt lösenord?"
       ],
       "Do you want to download this attachment anyway?": [
-        "Vill du ladda ned denna bilaga ändå?",
-        "Vill du ladda ned dessa bilagor ändå?"
+        "Vill du ladda ner denna bilaga ändå?",
+        "Vill du ladda ner dessa bilagor ändå?"
       ],
       "Do you want to re-sign the contact details and in the process trust the keys with the following fingerprints?": [
         "Vill du signera kontaktuppgifterna igen och samtidigt lita på nycklarna med följande fingeravtryck?"
@@ -7985,19 +8168,19 @@
         "Nedgradera"
       ],
       "Download application logs for troubleshooting": [
-        "Ladda ned applikationsloggar för felsökning"
+        "Ladda ner applikationsloggar för felsökning"
       ],
       "Download current logs": [
-        "Ladda ned nuvarande loggar"
+        "Ladda ner nuvarande loggar"
       ],
       "Download on the App Store": [
-        "Ladda ned på App Store"
+        "Ladda ner på App Store"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
       ],
       "Downloading assistant… ${ progressDisplay } GB": [
-        "Laddar ned assistent … ${ progressDisplay } GB"
+        "Laddar ner assistent … ${ progressDisplay } GB"
       ],
       "Downloading paused": [
         "Nedladdning pausad"
@@ -8039,10 +8222,10 @@
         "Släpp för att importera"
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date to ${ firstRecipients }.": [
-        "På grund av mottagarens konfiguration kan det här meddelandet inte skickas med ett utgångsdatum till ${ firstRecipients }."
+        "På grund av mottagarens konfiguration kan detta meddelande inte skickas med ett utgångsdatum till ${ firstRecipients }."
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date.": [
-        "På grund av mottagarens konfiguration kan det här meddelandet inte skickas med ett utgångsdatum."
+        "På grund av mottagarens konfiguration kan detta meddelande inte skickas med ett utgångsdatum."
       ],
       "Duplicate key updated": [
         "Duplicerad nyckel uppdaterad"
@@ -8364,7 +8547,7 @@
         "I nästa steg kommer du kunna skicka in en insättning med en Bitcoin-adress."
       ],
       "Include Spam/Trash.": [
-        "Inkludera skräppost/papperskorg."
+        "Inkludera Skräppost/Papperskorg."
       ],
       "Include your prompt and the response to help us improve accuracy.": [
         "Inkludera din prompt och svaret för att hjälpa oss förbättra noggrannhet."
@@ -8466,7 +8649,7 @@
         "Laddar ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+        "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading message": [
         "Laddar meddelande"
@@ -8863,10 +9046,10 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please update ${ MAIL_APP_NAME } to keep using the app. ${ downloadUpdate }": [
-        "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen ${ downloadUpdate }"
+        "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ned filen."
+        "Använd en annan webbläsare eller ladda ner filen."
       ],
       "Please wait for the action to be completed": [
         "Vänta tills åtgärden är slutförd"
@@ -9216,7 +9399,7 @@
         "Snooza e-post"
       ],
       "Snooze messages for later so they are top of your inbox when you want": [
-        "Snooza meddelanden för senare så att de är högst upp i din inkorg när du vill"
+        "Snooza meddelanden till senare så att de är högst upp i din inkorg när du vill"
       ],
       "Snoozed until ${ dateString } at ${ formattedTime }": [
         "Snoozad till ${ dateString } kl. ${ formattedTime }"
@@ -9368,8 +9551,8 @@
         "Avsändaren har begärt ett läskvitto."
       ],
       "The verification of ${ contactNames } has failed: the contact is not signed correctly.\nThis may be the result of a password reset.\nYou must re-sign the contact in order to send a message to ${ contactAddresses } or edit the contact.": [
-        "Verifieringen av ${ contactNames } misslyckades: kontakten är inte undertecknad korrekt.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakten igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakten.",
-        "Verifieringen av ${ contactNames } misslyckades: kontakterna är inte undertecknade korrekt.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakterna igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakterna."
+        "Verifieringen av ${ contactNames } har misslyckats: kontakten är inte korrekt signerad.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakten igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakten.",
+        "Verifieringen av ${ contactNames } har misslyckats: kontakterna är inte korrekt signerade.\nDetta kan vara resultatet av en lösenordsåterställning.\nDu måste signera kontakterna igen för att skicka ett meddelande till ${ contactAddresses } eller redigera kontakterna."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Verifieringsprocessen öppnar en ny webbläsarflik. Inaktivera alla aktiva popup-blockerare."
@@ -9593,7 +9776,7 @@
         "För att avsluta prenumeration från denna e-postlista kommer du att tas till följande URL där instruktioner kommer att ges av avsändaren av nyhetsbrevet:"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
-        "För att använda Adressverifiering måste du lita på en eller flera tillgängliga offentliga nycklar, inklusive den du vill använda för att skicka. Detta förhindrar krypteringsnycklarna att förfalskas."
+        "För att använda adressverifiering måste du lita på en eller flera tillgängliga offentliga nycklar, inklusive den du vill använda för att skicka. Detta förhindrar krypteringsnycklarna att förfalskas."
       ],
       "Today": [
         "Idag"
@@ -10133,7 +10316,7 @@
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
@@ -10301,6 +10484,115 @@
       ],
       "Your team's email addresses will end in:": [
         "Ditt teams e-postadresser kommer att sluta på:"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dag gratis",
+        "${ BYOE_FREE_TRIAL_DAYS } dagar gratis"
+      ],
+      "${ label } filter added": [
+        "Filtret ${ label } tillagt"
+      ],
+      "${ label } filter removed": [
+        "Filtret ${ label } borttaget"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vald",
+        "${ selectedCount } valda"
+      ],
+      "All filters removed": [
+        "Alla filter borttagna"
+      ],
+      "Checking if you can upload into this folder": [
+        "Kontrollera om du kan ladda upp till den här mappen"
+      ],
+      "Could not check folder permissions": [
+        "Kunde inte kontrollera mappbehörigheter"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Filer som fortfarande laddas upp kommer att avbrytas."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratis till ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail ansluten"
+      ],
+      "Importing in the background.": [
+        "Importeras i bakgrunden."
+      ],
+      "More storage for your import": [
+        "Mer lagringsutrymme för din import"
+      ],
+      "No folders here": [
+        "Inga mappar här"
+      ],
+      "No other folders here": [
+        "Inga andra mappar här"
+      ],
+      "Not supported": [
+        "Stöds inte"
+      ],
+      "Open a folder first": [
+        "Öppna en mapp först"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Öppna en mapp på den här enheten för att uppladda till den"
+      ],
+      "Open a folder to upload into it": [
+        "Öppna en mapp för att ladda upp i den."
+      ],
+      "Premium features from day one": [
+        "Premiumfunktioner från dag ett"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Skydda din e-post mot framtida kvantdatorer genom att slå på postkvantkryptering."
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Sparar ${ name } till ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Sparar till ${ DRIVE_APP_NAME } …"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Sparar till ${ DRIVE_APP_NAME } … ${ formattedPercentage }"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Välj upp till ${ maxItems } fil",
+        "Välj upp till ${ maxItems } filer"
+      ],
+      "This folder is empty": [
+        "Denna mapp är tom"
+      ],
+      "This folder is view only": [
+        "Denna mapp är skrivskyddad"
+      ],
+      "Unlimited folders and labels": [
+        "Obegränsade mappar och etiketter"
+      ],
+      "Up to ${ maxItems }": [
+        "Upp till ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Upp till ${ maxItems } fil",
+        "Upp till ${ maxItems } filer"
+      ],
+      "Uploaded": [
+        "Uppladdad"
+      ],
+      "Uploading ${ progress }%": [
+        "Uppladdar ${ progress }%"
+      ],
+      "View only": [
+        "Endast visa"
+      ],
+      "You can't upload into this folder": [
+        "Du kan inte ladda upp till den här mappen"
+      ],
+      "You cannot undo this action.": [
+        "Du kan inte ångra denna åtgärd."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Din Gmail-brevlåda: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -10377,10 +10669,10 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”lita på nyckel” kopplas den här publika nyckeln till denna avsändare och e-postmeddelanden från den här adressen kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” associeras denna offentliga nyckel med denna avsändare och e-postmeddelanden från denna adress verifieras automatiskt kryptografiskt."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
-        "Genom att klicka på ”Lita på nyckel” skapas en ny kontakt och denna publika nyckel kopplas till avsändaren. \nE-postmeddelanden från denna adress kommer automatiskt att verifieras kryptografiskt."
+        "Genom att klicka på ”Lita på nyckeln” skapas en ny kontakt och denna offentliga nyckel associeras med denna avsändare. E-postmeddelanden från denna adress verifieras automatiskt kryptografiskt."
       ],
       "Do you want to trust the primary public key with the following fingerprint?": [
         "Vill du lita på den primära offentliga nyckeln med följande fingeravtryck?",
@@ -10949,7 +11241,7 @@
         "Visa inte detta förslag"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Drive": [
         "Drive"
@@ -11703,6 +11995,42 @@
       ],
       "Subdomain name": [
         "Namn på underdomän"
+      ],
+      "Breadcrumb": [
+        "Synlig sökväg"
+      ],
+      "Custom date range": [
+        "Anpassat datumintervall"
+      ],
+      "Folder ${ row.name }": [
+        "Mapp ${ row.name }"
+      ],
+      "Folders": [
+        "Mappar"
+      ],
+      "Item #${ position }": [
+        "Objekt #${ position }"
+      ],
+      "Modified": [
+        "Ändrad"
+      ],
+      "My files": [
+        "Mina filer"
+      ],
+      "Search": [
+        "Sök"
+      ],
+      "Search 2.0": [
+        "Search 2.0"
+      ],
+      "Shared with me": [
+        "Delat med mig"
+      ],
+      "Size": [
+        "Storlek"
+      ],
+      "Unlocks free trial": [
+        "Låser upp gratis provperiod"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11788,7 +12116,7 @@
     },
     "Labels": {
       "Loading your newsletter subscriptions...": [
-        "Laddar dina nyhetsbrevsprenumerationer…"
+        "Laddar dina nyhetsbrevsprenumerationer …"
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
         "Nyhetsbrev eller e-postlistor som du avslutar prenumeration på kommer visas här."
@@ -12400,10 +12728,10 @@
         "Schemalagd sändning ångrad"
       ],
       "Scheduling canceled. Message has been moved to Drafts.": [
-        "Schemaläggning avbruten. Meddelande har flyttats till utkast."
+        "Schemaläggning avbruten. Meddelande har flyttats till Utkast."
       ],
       "Sending undone": [
-        "Skickar ångrad"
+        "Sändning ogjord"
       ],
       "Undoing send...": [
         "Ångrar skicka …"
@@ -13293,7 +13621,7 @@
         "Tvinga utloggning från användares sessioner när användaruppgifterna tros ha äventyrats"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-stöd är begränsat till användning av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
+        "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
       ],
       "Increase or reallocate storage for a user": [
         "Öka eller omfördela lagringsutrymme för en användare"
@@ -13546,6 +13874,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Din ${ BRAND_NAME }-adress är redo att användas"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "”${ ellipsedName }” skapades utan problem"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -13565,7 +13896,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ned dina kontakter, visa och ladda ned alla agendor du kommer åt från Google Kalender."
+        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ner dina kontakter, visa och ladda ner alla agendor du kommer åt från Google Kalender."
       ]
     },
     "Offer": {
@@ -13788,13 +14119,13 @@
         "Distraktionsfritt e-postande"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
-        "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ned vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
+        "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ner vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
       ],
       "Get notified if your password is compromised.": [
         "Bli aviserad om ditt lösenord är komprometterat."
@@ -14189,7 +14520,7 @@
         "Standardmappar"
       ],
       "Move to...": [
-        "Flytta till…"
+        "Flytta till …"
       ]
     },
     "Option group label": {
@@ -14453,7 +14784,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Skatter ${ rate }%"
+        "Skatter ${ rate } %"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -14526,6 +14857,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Din prenumeration har för närvarande en befintlig rabatt. Att flytta till denna nya kampanj innebär att den befintliga rabatten inte längre kommer att tillämpas."
+      ],
+      "Expiry": [
+        "Utgång"
       ]
     },
     "Payments.Error": {
@@ -14898,6 +15232,12 @@
       ],
       "yourdomain.com": [
         "dindomän.com"
+      ],
+      "New folder": [
+        "Ny mapp"
+      ],
+      "Search…": [
+        "Sök …"
       ]
     },
     "Placeholder for contact group name": {
@@ -15841,7 +16181,7 @@
     },
     "Spotlight": {
       "Check out what's included with your subscription and start enjoying the benefits.": [
-        "Kolla in vad som är inkluderat i din prenumeration och njut av förmånerna."
+        "Kolla in vad som är inkluderat i din prenumeration och börja njuta av förmånerna."
       ],
       "Discover your subscription benefits": [
         "Upptäck dina prenumerationsförmåner"
@@ -16493,8 +16833,8 @@
         "${ elementsCount } konversationer snoozade"
       ],
       "${ elementsCount } conversation unsnoozed": [
-        "${ elementsCount } konversation avstängd",
-        "${ elementsCount } konversationer avstängda"
+        "${ elementsCount } konversation avsnoozad",
+        "${ elementsCount } konversationer avsnoozade"
       ],
       "${ elementsCount } message added to ${ labelName }.": [
         "${ elementsCount } meddelande tillagd till ${ labelName }.",
@@ -16960,10 +17300,10 @@
         "Skapa ”${ suggestedFolderName }”-mapp"
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Ladda ned ${ VPN_APP_NAME }"
+        "Ladda ner ${ VPN_APP_NAME }"
       ],
       "Download the desktop app": [
-        "Ladda ned appen för stationär dator"
+        "Ladda ner skrivbordsappen"
       ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivera ${ DARK_WEB_MONITORING_NAME }"
@@ -17304,10 +17644,10 @@
         "Nedgradera konto"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
-        "Ladda ned ${ DRIVE_APP_NAME } appar"
+        "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download the app": [
-        "Ladda ned appen"
+        "Ladda ner appen"
       ],
       "Edit billing address": [
         "Redigera faktureringsadress"
@@ -17376,7 +17716,7 @@
         "Filter på"
       ],
       "Filter on...": [
-        "Filtrera på..."
+        "Filtrera på …"
       ],
       "Folder options": [
         "Mappalternativ"
@@ -17958,10 +18298,10 @@
         "Till"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ned det."
+        "För att förhandsgranska detta kalkylblad, ladda ner det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
       ],
       "Trash all messages?": [
         "Kasta alla meddelanden?"
@@ -18138,6 +18478,57 @@
       ],
       "Your subdomain is ready": [
         "Din underdomän är klar"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Lägg till filer från ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Datorer"
+      ],
+      "Devices": [
+        "Enheter"
+      ],
+      "Encryption built for tomorrow": [
+        "Kryptering byggd för morgondagen"
+      ],
+      "My files": [
+        "Mina filer"
+      ],
+      "Photos": [
+        "Foton"
+      ],
+      "Save to folder": [
+        "Spara till mapp"
+      ],
+      "Search results": [
+        "Sökresultat"
+      ],
+      "Shared with me": [
+        "Delat med mig"
+      ],
+      "Sort files/folders": [
+        "Sortera filer/mappar"
+      ],
+      "Start your free trial": [
+        "Starta din gratis provperiod"
+      ],
+      "Stop uploading?": [
+        "Sluta ladda upp?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Denna fil har en saknad eller ogiltig signatur."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Denna mapp har en saknad eller ogiltig signatur."
+      ],
+      "Today": [
+        "Idag"
+      ],
+      "With free trial": [
+        "Med gratis provperiod"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Din ${ mailPlusName } provperiod är påbörjad!"
       ]
     },
     "Title header for keys table": {
@@ -18275,10 +18666,13 @@
         "OpenPGP-nyckel version 6"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Öppna i ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18590,8 +18984,8 @@
         "Några av kontakterna som ska slås samman visar fel. Granska dem individuellt"
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
-        "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande ladda ner den här bilagan, men den kan ha manipulerats.",
-        "Några av de bifogade filernas signaturer kunde inte verifieras.\nDu kan fortfarande ladda ner de här bilagorna, men de kan ha manipulerats."
+        "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande ladda ner denna bilaga, men den kan ha manipulerats.",
+        "Några av de bifogade filernas signaturer kunde inte verifieras.\nDu kan fortfarande ladda ner dessa bilagor, men de kan ha manipulerats."
       ],
       "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
         "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande spara den till ${ DRIVE_APP_NAME }, men den kan ha manipulerats."
@@ -18911,6 +19305,94 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Kopia av ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Ta bort ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Öppna ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } mapp",
+        "${ count } mappar"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } objekt",
+        "${ itemCount } objekt"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Senaste 30 dagarna"
+      ],
+      "Last 7 days": [
+        "Senaste 7 dagarna"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filter"
+      ],
+      "Category": [
+        "Kategori"
+      ],
+      "Category:": [
+        "Kategori:"
+      ],
+      "Custom range": [
+        "Anpassat intervall"
+      ],
+      "Custom range…": [
+        "Anpassat intervall …"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date:": [
+        "Datum:"
+      ],
+      "Has attachment": [
+        "Har bilaga"
+      ],
+      "Has attachments": [
+        "Har bilagor"
+      ],
+      "Label": [
+        "Etikett"
+      ],
+      "Label:": [
+        "Etikett:"
+      ],
+      "Remove ${ label }": [
+        "Ta bort ${ label }"
+      ],
+      "Starred": [
+        "Stjärnmärkt"
+      ],
+      "Unread": [
+        "Oläst"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Namn måste vara ${ MAX_NAME_LENGTH } tecken lång som mest",
+        "Namn måste vara ${ MAX_NAME_LENGTH } tecken långa som mest"
+      ],
+      "Name must not be empty": [
+        "Namn kan inte vara tomt"
+      ],
+      "Name must not contain slashes (/)": [
+        "Namn får inte innehålla snedstreck (/)"
       ]
     }
   }

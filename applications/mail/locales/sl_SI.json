@@ -1697,6 +1697,24 @@
       ],
       "Let's go": [
         "Gremo!"
+      ],
+      "Add filter": [
+        "Dodaj filter"
+      ],
+      "Create": [
+        "Ustvari"
+      ],
+      "More options": [
+        "Več možnosti"
+      ],
+      "New folder": [
+        "Nova mapa"
+      ],
+      "Start free trial": [
+        "Začnite brezplačni preizkus"
+      ],
+      "Upload": [
+        "Naloži"
       ]
     },
     "action": {
@@ -5426,6 +5444,27 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Vašemu iskanju ustreza preveč rezultatov. Omejite iskanje in poskusite znova."
+      ],
+      "No file to upload": [
+        "Ni datoteke za nalaganje"
+      ],
+      "Something went wrong, please try again later": [
+        "Nekaj ​​je šlo narobe. Poskusite kasneje."
+      ],
+      "Unknown location": [
+        "Neznana lokacija"
+      ],
+      "Upload failed": [
+        "Nalaganje ni uspelo"
+      ],
+      "We were not able to load some items": [
+        "Nekatere predmete ni bilo mogoče naložiti"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Naprava, katere ni možno dešifrirati"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Ime, ki ga ni mogoče dešifrirati"
       ]
     },
     "error": {
@@ -9381,6 +9420,24 @@
         "Nato boste vsaka ${ renewCycle } meseca prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
         "Nato boste vsake ${ renewCycle } mesece prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
         "Nato boste vsakih ${ renewCycle } mesecev prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } izbrano",
+        "${ selectedCount } izbrani",
+        "${ selectedCount } izbrane",
+        "${ selectedCount } izbranih"
+      ],
+      "This folder is empty": [
+        "Ta mapa je prazna"
+      ],
+      "Uploaded": [
+        "Naloženo"
+      ],
+      "View only": [
+        "Samo za branje"
+      ],
+      "You cannot undo this action.": [
+        "Tega dejanja ne morete razveljaviti."
       ]
     },
     "info": {
@@ -10598,6 +10655,21 @@
       ],
       "Domain name": [
         "Ime domene"
+      ],
+      "Modified": [
+        "Spremenjeno"
+      ],
+      "My files": [
+        "Moje datoteke"
+      ],
+      "Search": [
+        "Išči"
+      ],
+      "Shared with me": [
+        "Deljeno z mano"
+      ],
+      "Size": [
+        "Velikost"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -16554,6 +16626,27 @@
         "Vstavi sliki",
         "Vstavi slike",
         "Vstavi slike"
+      ],
+      "Computers": [
+        "Računalniki"
+      ],
+      "Devices": [
+        "Naprave"
+      ],
+      "My files": [
+        "Moje datoteke"
+      ],
+      "Photos": [
+        "Fotografije"
+      ],
+      "Search results": [
+        "Rezultati iskanja"
+      ],
+      "Shared with me": [
+        "Deljeno z mano"
+      ],
+      "Sort files/folders": [
+        "Razporedi datoteke/mape"
       ]
     },
     "Title header for keys table": {
@@ -17282,6 +17375,20 @@
         "Zaupaj ključema",
         "Zaupaj ključem",
         "Zaupaj ključem"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znak",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znaka",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znake",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znakov"
+      ],
+      "Name must not be empty": [
+        "Ime ne sme biti prazno"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ime ne sme vsebovati poševnic (/)"
       ]
     }
   }

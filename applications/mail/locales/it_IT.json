@@ -1844,6 +1844,79 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Usa un sottodominio ${ BRAND_NAME }"
+      ],
+      "Activate free trial": [
+        "Attiva la prova gratuita"
+      ],
+      "Add ${ count } file": [
+        "Aggiungi ${ count } file",
+        "Aggiungi ${ count } file"
+      ],
+      "Add filter": [
+        "Aggiungi filtro"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Allega da ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Cancella tutto"
+      ],
+      "Create": [
+        "Crea"
+      ],
+      "Create an email address": [
+        "Crea un indirizzo email"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Ricerca corrente: ${ parts }. Cambia ricerca"
+      ],
+      "Forward": [
+        "Inoltra"
+      ],
+      "Go to inbox": [
+        "Vai alla posta in arrivo"
+      ],
+      "Hide selected files": [
+        "Nascondi i file selezionati."
+      ],
+      "Keep uploading": [
+        "Continua a caricare"
+      ],
+      "More options": [
+        "Più opzioni"
+      ],
+      "New folder": [
+        "Nuova cartella"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Apri ${ name } in ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Apri ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Rimuovi ${ file.name }"
+      ],
+      "Save here": [
+        "Salva qui"
+      ],
+      "Search messages": [
+        "Cerca messaggi"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Ricerca in ${ folderName }. Cambia cartella"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordina per ${ sortLabel }"
+      ],
+      "Start free trial": [
+        "Inizia la prova gratuita"
+      ],
+      "Stop uploading": [
+        "Interrompi il caricamento."
+      ],
+      "Upload": [
+        "Carica"
       ]
     },
     "action": {
@@ -4586,6 +4659,50 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Gli indirizzi email del tuo team lo useranno, come tu@iltuodominio.com."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } giorno di ${ mailPlusName } gratuito. ${ todayPrice } oggi.",
+        "${ BYOE_FREE_TRIAL_DAYS } giorni di ${ mailPlusName } gratuito. ${ todayPrice } oggi."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Si torna al piano gratuito, a meno che non si effettui un upgrade"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_DAYS } giorno di ${ mailPlusName } gratis.",
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_DAYS } giorni di ${ mailPlusName } gratis."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Accesso completo a ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Niente da disdire. Puoi effettuare l'upgrade in qualsiasi momento."
+      ],
+      "request access from your admin": [
+        "richiedi l'accesso al tuo amministratore"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Poi a ${ monthlyPrice } al mese. Annulla in qualsiasi momento."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per continuare a utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per continuare a utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, aggiungilo al tuo abbonamento."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per utilizzare l'assistente alla scrittura ${ LUMO_SHORT_APP_NAME }, aggiungilo al tuo abbonamento."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Per usare l'assistente di scrittura e altro ancora effettua l'upgrade a ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Prova la tua prima funzionalità Plus: crea un indirizzo email extra per shopping, newsletter o qualsiasi cosa ti serva."
+      ],
+      "We’ll remind you before it ends": [
+        "Ti avviseremo prima che finisca"
       ]
     },
     "description": {
@@ -5857,6 +5974,72 @@
       ],
       "We hit a snag while encrypting your file.": [
         "Si è verificato un problema durante la crittografia del file."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } è vuoto e non è stato caricato."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } è stato caricato, ma non è stato possibile aggiungerlo all'elenco."
+      ],
+      "Couldn't load this folder.": [
+        "Impossibile caricare questa cartella."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Impossibile leggere questo file dal tuo dispositivo. Potrebbe essere stato spostato o eliminato, oppure il browser potrebbe aver perso l'accesso a esso. Trascinalo di nuovo o caricalo utilizzando sul pulsante Carica."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Impossibile salvare “${ shownFileName }” in ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Impossibile aggiungere i file. Riprova."
+      ],
+      "Failed to create folder": [
+        "Impossibile creare la cartella"
+      ],
+      "Failed to load files": [
+        "Caricamento dei file non riuscito"
+      ],
+      "Failed to open folder": [
+        "Impossibile aprire la cartella"
+      ],
+      "Failed to upload ${ name }": [
+        "Impossibile caricare ${ name }"
+      ],
+      "Failed to upload files": [
+        "Caricamento dei file non riuscito"
+      ],
+      "No file to upload": [
+        "Nessun file da caricare"
+      ],
+      "Something went wrong, please try again later": [
+        "Si è verificato un errore, si prega di riprovare più tardi."
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Strategia di conflitto sconosciuta: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Posizione sconosciuta"
+      ],
+      "Upload failed": [
+        "Caricamento non riuscito"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Impossibile iniziare la tua prova gratuita. Riprova."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Impossibile verificare la tua carta. Controlla i dettagli o prova con un'altra carta."
+      ],
+      "We were not able to load some items": [
+        "Impossibile caricare alcuni elementi."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Impossibile salvare “${ shownFileName }” in ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indecifrabile"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nome indecifrabile"
       ]
     },
     "error": {
@@ -10307,6 +10490,115 @@
       ],
       "Your team's email addresses will end in:": [
         "Gli indirizzi email del tuo team termineranno con:"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } giorno gratuito",
+        "${ BYOE_FREE_TRIAL_DAYS } giorni gratuiti"
+      ],
+      "${ label } filter added": [
+        "${ label } filtro aggiunto"
+      ],
+      "${ label } filter removed": [
+        "${ label } filtro rimosso"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selezionato",
+        "${ selectedCount } selezionati"
+      ],
+      "All filters removed": [
+        "Tutti i filtri rimossi"
+      ],
+      "Checking if you can upload into this folder": [
+        "Verifica se puoi caricare file in questa cartella."
+      ],
+      "Could not check folder permissions": [
+        "Impossibile verificare le autorizzazioni della cartella"
+      ],
+      "Files still uploading will be cancelled.": [
+        "I file ancora in fase di caricamento verranno annullati."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuito fino al ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail connesso"
+      ],
+      "Importing in the background.": [
+        "Importazione in background."
+      ],
+      "More storage for your import": [
+        "Più spazio di archiviazione per le tue importazioni"
+      ],
+      "No folders here": [
+        "Qui non ci sono cartelle"
+      ],
+      "No other folders here": [
+        "Non ci sono altre cartelle qui"
+      ],
+      "Not supported": [
+        "Non supportato"
+      ],
+      "Open a folder first": [
+        "Apri prima una cartella"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Apri una cartella di questo dispositivo per caricarvi i file."
+      ],
+      "Open a folder to upload into it": [
+        "Apri una cartella per caricarvi i file."
+      ],
+      "Premium features from day one": [
+        "Funzionalità premium fin dal primo giorno"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Proteggi le tue email dai futuri computer quantistici attivando la crittografia post-quantistica."
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Salvataggio di ${ name } in ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Salvataggio in ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Salvataggio in ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Seleziona fino a ${ maxItems } file",
+        "Seleziona fino a ${ maxItems } file"
+      ],
+      "This folder is empty": [
+        "Questa cartella è vuota"
+      ],
+      "This folder is view only": [
+        "Questa cartella è di sola lettura"
+      ],
+      "Unlimited folders and labels": [
+        "Cartelle ed etichette illimitate"
+      ],
+      "Up to ${ maxItems }": [
+        "Fino a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fino a ${ maxItems } file",
+        "Fino a ${ maxItems } file"
+      ],
+      "Uploaded": [
+        "Caricato"
+      ],
+      "Uploading ${ progress }%": [
+        "Caricamento in corso:${ progress }%"
+      ],
+      "View only": [
+        "Solo visualizzazione"
+      ],
+      "You can't upload into this folder": [
+        "Non puoi caricare file in questa cartella."
+      ],
+      "You cannot undo this action.": [
+        "Non puoi annullare questa azione."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "La tua casella di posta Gmail: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11709,6 +12001,42 @@
       ],
       "Subdomain name": [
         "Nome del sottodominio"
+      ],
+      "Breadcrumb": [
+        "Nome del prodotto"
+      ],
+      "Custom date range": [
+        "Intervallo di date personalizzato"
+      ],
+      "Folder ${ row.name }": [
+        "Cartella ${ row.name }"
+      ],
+      "Folders": [
+        "Cartelle"
+      ],
+      "Item #${ position }": [
+        "Elemento n. ${ position }"
+      ],
+      "Modified": [
+        "Modificato"
+      ],
+      "My files": [
+        "I miei file"
+      ],
+      "Search": [
+        "Cerca"
+      ],
+      "Search 2.0": [
+        "Ricerca 2.0"
+      ],
+      "Shared with me": [
+        "Condivisi con me"
+      ],
+      "Size": [
+        "Dimensione"
+      ],
+      "Unlocks free trial": [
+        "Sblocca la prova gratuita"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13552,6 +13880,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Il tuo indirizzo ${ BRAND_NAME } è pronto per l'uso"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "Creato con successo \"${ ellipsedName }\""
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14526,6 +14857,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Il tuo abbonamento ha attualmente uno sconto esistente. Passare a questa nuova promozione significa che lo sconto esistente non sarà più applicato."
+      ],
+      "Expiry": [
+        "Scadenza"
       ]
     },
     "Payments.Error": {
@@ -14895,6 +15229,15 @@
       ],
       "yourdomain.com": [
         "tuodominio.com"
+      ],
+      "New folder": [
+        "Nuova cartella"
+      ],
+      "Search…": [
+        "Ricerca in corso..."
+      ],
+      "your-organization": [
+        "la-tua-organizzazione"
       ]
     },
     "Placeholder for contact group name": {
@@ -18135,6 +18478,57 @@
       ],
       "Your subdomain is ready": [
         "Il tuo sottodominio è pronto"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Aggiungi file da ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Computer"
+      ],
+      "Devices": [
+        "Dispositivi"
+      ],
+      "Encryption built for tomorrow": [
+        "Crittografia pensata per il domani"
+      ],
+      "My files": [
+        "I miei file"
+      ],
+      "Photos": [
+        "Foto"
+      ],
+      "Save to folder": [
+        "Salva nella cartella"
+      ],
+      "Search results": [
+        "Ricerca risultati"
+      ],
+      "Shared with me": [
+        "Condiviso con me"
+      ],
+      "Sort files/folders": [
+        "Ordina file/cartelle"
+      ],
+      "Start your free trial": [
+        "Inizia la tua prova gratuita"
+      ],
+      "Stop uploading?": [
+        "Interrompere il caricamento?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Questo file ha una firma mancante o non valida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Questa cartella ha una firma mancante o non valida"
+      ],
+      "Today": [
+        "Oggi"
+      ],
+      "With free trial": [
+        "Con la prova gratuita"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Il tuo periodo di prova ${ mailPlusName } è attivo!"
       ]
     },
     "Title header for keys table": {
@@ -18276,6 +18670,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Apri in ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18902,6 +19299,94 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Copia di ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Rimuovi ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Apri ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } cartella",
+        "${ count } cartelle"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementi"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Ultimi 30 giorni"
+      ],
+      "Last 7 days": [
+        "Ultimi 7 giorni"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtro",
+        "${ count } filtri"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Custom range": [
+        "Intervallo personalizzato"
+      ],
+      "Custom range…": [
+        "Intervallo personalizzato…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Contiene un allegato"
+      ],
+      "Has attachments": [
+        "Contiene degli allegati"
+      ],
+      "Label": [
+        "Etichetta"
+      ],
+      "Label:": [
+        "Etichetta:"
+      ],
+      "Remove ${ label }": [
+        "Rimuovi ${ label }"
+      ],
+      "Starred": [
+        "Preferiti"
+      ],
+      "Unread": [
+        "Non letto"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Il nome deve essere lungo al massimo ${ MAX_NAME_LENGTH } carattere",
+        "Il nome deve essere lungo al massimo ${ MAX_NAME_LENGTH } caratteri"
+      ],
+      "Name must not be empty": [
+        "Il nome non può essere vuoto"
+      ],
+      "Name must not contain slashes (/)": [
+        "Il nome non deve contenere barre (/)"
       ]
     }
   }

@@ -854,7 +854,7 @@
         "Lær hvordan dette fungerer"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Least read": [
         "Minst lest"
@@ -1835,6 +1835,42 @@
       ],
       "Let's go": [
         "La os komme i gang"
+      ],
+      "Add filter": [
+        "Legg til filter"
+      ],
+      "Create": [
+        "Opprett"
+      ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Nåværende søk: ${ parts }. Endre søk"
+      ],
+      "More options": [
+        "Flere valg"
+      ],
+      "New folder": [
+        "Ny mappe"
+      ],
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
+      ],
+      "Search messages": [
+        "Søk i meldinger"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Søker etter ${ folderName }. Endre mappe"
+      ],
+      "Start free trial": [
+        "Start gratis prøveperiode"
+      ],
+      "Upload": [
+        "Last opp"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
       ]
     },
     "action": {
@@ -4571,6 +4607,9 @@
       ],
       "Your emails come with you": [
         "E-postene dine blir med deg"
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Oppgrader til ${ LUMO_SHORT_APP_NAME } for å bruke skriveassistenten og mer."
       ]
     },
     "description": {
@@ -5818,6 +5857,45 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
+      "Failed to create folder": [
+        "Kunne ikke opprette mappe"
+      ],
+      "No file to upload": [
+        "Ingen fil å laste opp"
+      ],
+      "Something went wrong, please try again later": [
+        "Noe gikk galt. Prøv igjen senere"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Dette vedlegget kan ikke lagres i ${ DRIVE_APP_NAME }."
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukjent konfliktstrategi: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ukjent plassering"
+      ],
+      "Upload failed": [
+        "Opplasting mislyktes"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke laste inn enkelte elementer"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Enhet som ikke kan dekrypteres"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Navn som ikke kan dekrypteres"
       ]
     },
     "error": {
@@ -6535,7 +6613,7 @@
         "Fortsett å bruke ${ MAIL_APP_NAME } for å oppdage flere måter ${ BRAND_NAME } beskytter personvernet ditt på og forenkler e-post."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Protection from trackers": [
         "Beskyttelse mot sporere"
@@ -8409,10 +8487,10 @@
         "Store importer kan ta flere dager."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about the writing assistant": [
-        "Lær mer om skriveassistenten"
+        "Les mer om skriveassistenten"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -10244,6 +10322,37 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Ut fra henvendelsen din kan en KI-assistent be deg om mer informasjon eller gi deg en løsning før du blir satt over til en menneskelig rådgiver. ${ learnMoreLink }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgt"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
+      "All filters removed": [
+        "Alle filtre er fjernet"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
+      "This folder is empty": [
+        "Denne mappen er tom"
+      ],
+      "Uploaded": [
+        "Lastet opp"
+      ],
+      "View only": [
+        "Vis bare"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
+      "You cannot undo this action.": [
+        "Du kan ikke angre denne handlingen."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ]
     },
     "info": {
@@ -11643,6 +11752,30 @@
       ],
       "Domain name": [
         "Domenenavn"
+      ],
+      "Custom date range": [
+        "Tilpasset datoperiode"
+      ],
+      "Folders": [
+        "Mapper"
+      ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
+      "Modified": [
+        "Endret"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Search": [
+        "Søk"
+      ],
+      "Shared with me": [
+        "Delt med meg"
+      ],
+      "Size": [
+        "Størrelse"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11886,10 +12019,10 @@
         "Etiketter"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more.": [
-        "Lær mer."
+        "Les mer."
       ],
       "Less": [
         "Mindre"
@@ -12054,7 +12187,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -13486,6 +13619,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Din ${ BRAND_NAME }-adresse er klar til bruk"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" opprettet"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14829,6 +14965,9 @@
       ],
       "yourdomain.com": [
         "dittdomene.no"
+      ],
+      "Search…": [
+        "Søk …"
       ]
     },
     "Placeholder for contact group name": {
@@ -15424,7 +15563,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -16197,7 +16336,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -18048,6 +18187,30 @@
       ],
       "Your shorter address is now ready": [
         "Den kortere adressen din er nå klar"
+      ],
+      "Computers": [
+        "Datamaskiner"
+      ],
+      "Devices": [
+        "Enheter"
+      ],
+      "My files": [
+        "Mine filer"
+      ],
+      "Photos": [
+        "Bilder"
+      ],
+      "Search results": [
+        "Søketreff"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
+      ],
+      "Shared with me": [
+        "Delt med meg"
+      ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
       ]
     },
     "Title header for keys table": {
@@ -18810,6 +18973,55 @@
       ],
       "Passcode:": [
         "Adgangskode:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Siste 30 dager"
+      ],
+      "Last 7 days": [
+        "Siste 7 dager"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre"
+      ],
+      "Date:": [
+        "Dato:"
+      ],
+      "Has attachments": [
+        "Har vedlegg"
+      ],
+      "Label:": [
+        "Etikett:"
+      ],
+      "Remove ${ label }": [
+        "Fjern ${ label }"
+      ],
+      "Starred": [
+        "Stjernemerket"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Navnet må maksimalt bestå av ${ MAX_NAME_LENGTH } tegn",
+        "Navnet må maksimalt bestå av ${ MAX_NAME_LENGTH } tegn"
+      ],
+      "Name must not be empty": [
+        "Navnet kan ikke være tomt"
+      ],
+      "Name must not contain slashes (/)": [
+        "Navn må ikke inneholde skråstreker (/)"
       ]
     }
   }

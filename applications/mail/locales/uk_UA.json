@@ -1772,6 +1772,24 @@
       ],
       "Zoom out": [
         "Зменшити"
+      ],
+      "Add filter": [
+        "Додати фільтр"
+      ],
+      "Create": [
+        "Створити"
+      ],
+      "More options": [
+        "Додаткові параметри"
+      ],
+      "New folder": [
+        "Нова тека"
+      ],
+      "Start free trial": [
+        "Почати безплатний пробний період"
+      ],
+      "Upload": [
+        "Вивантажити"
       ]
     },
     "action": {
@@ -5696,6 +5714,33 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "За вашим пошуковим запитом знайдено надто багато результатів. Обмежте пошуковий запит і спробуйте знову."
+      ],
+      "Failed to create folder": [
+        "Не вдалося створити папку"
+      ],
+      "No file to upload": [
+        "Немає файлу для вивантаження"
+      ],
+      "Something went wrong, please try again later": [
+        "Сталася помилка. Будь ласка, спробуйте ще раз пізніше"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невідома стратегія вирішення конфліктів: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Невідоме розташування"
+      ],
+      "Upload failed": [
+        "Не вдалося вивантажити"
+      ],
+      "We were not able to load some items": [
+        "Нам не вдалося завантажити деякі елементи"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерозшифровний пристрій"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Нерозшифровна назва"
       ]
     },
     "error": {
@@ -9873,6 +9918,24 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Лише кілька кліків відділяють вас від вхідних без безладу"
+      ],
+      "${ selectedCount } selected": [
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "Ця тека порожня"
+      ],
+      "Uploaded": [
+        "Вивантажено"
+      ],
+      "View only": [
+        "Лише перегляд"
+      ],
+      "You cannot undo this action.": [
+        "Цю дію не можна скасувати."
       ]
     },
     "info": {
@@ -11162,6 +11225,24 @@
       ],
       "Domain name": [
         "Ім'я домену"
+      ],
+      "Item #${ position }": [
+        "Елемент №${ position }"
+      ],
+      "Modified": [
+        "Змінено"
+      ],
+      "My files": [
+        "Мої файли"
+      ],
+      "Search": [
+        "Пошук"
+      ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
+      "Size": [
+        "Розмір"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13017,6 +13098,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Ваша адреса ${ BRAND_NAME } готова до використання"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "«${ ellipsedName }» успішно створено"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17520,6 +17604,24 @@
       ],
       "Your shorter address is now ready": [
         "Ваша коротша адреса готова"
+      ],
+      "Computers": [
+        "Комп'ютери"
+      ],
+      "Devices": [
+        "Пристроїв"
+      ],
+      "My files": [
+        "Мої файли"
+      ],
+      "Photos": [
+        "Фото"
+      ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
+      "Sort files/folders": [
+        "Сортувати файли/теки"
       ]
     },
     "Title header for keys table": {
@@ -18283,6 +18385,20 @@
       ],
       "Passcode:": [
         "Код доступу"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символу",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів"
+      ],
+      "Name must not be empty": [
+        "Назва не може бути порожня"
+      ],
+      "Name must not contain slashes (/)": [
+        "Назва не повинна містити скісних рисок (/)"
       ]
     }
   }

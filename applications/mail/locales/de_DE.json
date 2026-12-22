@@ -1835,6 +1835,54 @@
       ],
       "review your active sessions": [
         "Überprüfe deine laufenden Sitzungen"
+      ],
+      "Activate free trial": [
+        "Kostenlosen Testzeitraum aktivieren"
+      ],
+      "Add filter": [
+        "Filter hinzufügen"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Aus ${ DRIVE_APP_NAME } anhängen"
+      ],
+      "Create": [
+        "Erstellen"
+      ],
+      "Create subdomain": [
+        "Subdomain erstellen"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Aktuelle Suche: ${ parts }. Suche ändern"
+      ],
+      "More options": [
+        "Weitere Optionen"
+      ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "${ name } in ${ DRIVE_APP_NAME } öffnen"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
+      ],
+      "Save here": [
+        "Hier speichern"
+      ],
+      "Search messages": [
+        "Nachrichten durchsuchen"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "In ${ folderName } wird gesucht. Ordner wechseln"
+      ],
+      "Start free trial": [
+        "Kostenlose Testversion starten"
+      ],
+      "Upload": [
+        "Hochladen"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
       ]
     },
     "action": {
@@ -4571,6 +4619,41 @@
       ],
       "Your emails come with you": [
         "Deine E-Mails werden übernommen"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag(e) lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }.",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Zurück zum kostenlosen Abonnement, sofern du dein Abonnement nicht erweiterst"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tag lang kostenlos nutzen.",
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tage lang kostenlos nutzen."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Voller Zugriff auf ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Es muss nichts gekündigt werden. Du kannst dein Abonnement jederzeit erweitern."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Danach ${ monthlyPrice } pro Monat. Jederzeit kündbar."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Um den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } weiterhin nutzen zu können, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Füge den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } zu deinem Abonnement hinzu, um ihn weiterhin nutzen zu können."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Um den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } nutzen zu können, ${ requestAccessFromAdmin }."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Erweitere dein Abonnement auf ${ LUMO_SHORT_APP_NAME }, um den Schreibassistenten und weitere Funktionen nutzen zu können."
+      ],
+      "We’ll remind you before it ends": [
+        "Du wirst daran erinnert, bevor der kostenlose Zeitraum endet."
       ]
     },
     "description": {
@@ -5818,6 +5901,72 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
         "Nicht genügend Speicherplatz in ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Gib Speicherplatz in ${ DRIVE_SHORT_APP_NAME } frei und versuche es erneut."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Speichern in ${ DRIVE_APP_NAME } fehlgeschlagen"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "„${ shownFileName }“ konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden"
+      ],
+      "Failed to create folder": [
+        "Ordner konnte nicht erstellt werden."
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
+      ],
+      "No file to upload": [
+        "Keine Datei zum Hochladen"
+      ],
+      "Something went wrong, please try again later": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Etwas ist schiefgelaufen. Bitte lade die Seite neu und versuche es erneut."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Dieser Anhang konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden."
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Unbekannte Konfliktstrategie: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Unbekannter Ort"
+      ],
+      "Upload failed": [
+        "Hochladen fehlgeschlagen"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Der Anhang konnte nicht aus ${ MAIL_APP_NAME } abgerufen werden."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Dein kostenloser Testzeitraum konnte nicht gestartet werden. Bitte versuche es erneut."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Deine Zahlungskarte konnte nicht verifiziert werden. Überprüfe die Angaben oder versuche es mit einer anderen Karte."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Beim Verschlüsseln deiner Datei ist ein Problem aufgetreten."
+      ],
+      "We were not able to load some items": [
+        "Wir konnten einige Einträge nicht laden."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "„${ shownFileName }“ konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nicht entschlüsselbares Gerät"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nicht entschlüsselbarer Name"
       ]
     },
     "error": {
@@ -10241,6 +10390,98 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Du kannst erst dann E-Mails an Adressen mit der Domain ${ domainName } empfangen, wenn ${ MAIL_APP_NAME } aktiviert ist. Die Aktivierung ist jederzeit unter „Einstellungen“ ➜ „Domainnamen“ möglich."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag kostenlos",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage kostenlos"
+      ],
+      "${ label } filter added": [
+        "Filter „${ label }“ hinzugefügt"
+      ],
+      "${ label } filter removed": [
+        "Filter „${ label }“ entfernt"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } ausgewählt",
+        "${ selectedCount } ausgewählt"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
+      ],
+      "All filters removed": [
+        "Alle Filter entfernt"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
+      ],
+      "Gmail connected": [
+        "Mit Gmail verbunden"
+      ],
+      "Importing in the background.": [
+        "Wird im Hintergrund importiert."
+      ],
+      "More storage for your import": [
+        "Mehr Speicherplatz für deinen Import"
+      ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
+      ],
+      "Premium features from day one": [
+        "Premium-Funktionen von Anfang an"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ name } in ${ DRIVE_APP_NAME } speichern"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Wird in ${ DRIVE_APP_NAME } gespeichert …"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Wird in ${ DRIVE_APP_NAME } gespeichert … ${ formattedPercentage }"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
+      "This folder is empty": [
+        "Dieser Ordner ist leer."
+      ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
+      ],
+      "Unlimited folders and labels": [
+        "Unbegrenzte Anzahl an Ordnern und Kategorien"
+      ],
+      "Uploaded": [
+        "Hochgeladen"
+      ],
+      "View only": [
+        "Nur anzeigen"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
+      "You cannot undo this action.": [
+        "Diese Aktion kann nicht widerrufen werden."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Größe deines Gmail-Postfachs: ${ mailboxSize }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ]
     },
     "info": {
@@ -11640,6 +11881,39 @@
       ],
       "Domain name": [
         "Domainname"
+      ],
+      "Custom date range": [
+        "Benutzerdefinierter Datumsbereich"
+      ],
+      "Folders": [
+        "Ordner"
+      ],
+      "Item #${ position }": [
+        "Eintragsnummer ${ position }"
+      ],
+      "Modified": [
+        "Geändert"
+      ],
+      "My files": [
+        "Meine Dateien"
+      ],
+      "Search": [
+        "Suche"
+      ],
+      "Search 2.0": [
+        "Suche 2.0"
+      ],
+      "Shared with me": [
+        "Mit mir geteilt"
+      ],
+      "Size": [
+        "Größe"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
+      ],
+      "Unlocks free trial": [
+        "Ermöglicht eine kostenlose Testphase"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13483,6 +13757,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Deine ${ BRAND_NAME }-E-Mail-Adresse ist einsatzbereit"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ erfolgreich erstellt"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14823,6 +15100,12 @@
       ],
       "yourdomain.com": [
         "ihredomain.com"
+      ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
+      "Search…": [
+        "Suchen …"
       ]
     },
     "Placeholder for contact group name": {
@@ -18048,6 +18331,48 @@
       ],
       "Meet Mailing lists": [
         "Entdecke Mailinglisten"
+      ],
+      "Computers": [
+        "Computer"
+      ],
+      "Devices": [
+        "Geräte"
+      ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
+      ],
+      "My files": [
+        "Meine Dateien"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Save to folder": [
+        "In Ordner speichern"
+      ],
+      "Search results": [
+        "Suchergebnisse"
+      ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
+      ],
+      "Shared with me": [
+        "Mit mir geteilt"
+      ],
+      "Sort files/folders": [
+        "Dateien/Ordner sortieren"
+      ],
+      "Start your free trial": [
+        "Kostenlosen Testzeitraum starten"
+      ],
+      "Today": [
+        "Heute"
+      ],
+      "With free trial": [
+        "Mit kostenloser Testphase"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ]
     },
     "Title header for keys table": {
@@ -18189,6 +18514,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ihre Wiederherstellungsphrase ist veraltet. Es wird eine neue benötigt, damit deine Daten weiterhin wiederhergestellt werden können."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "In ${ DRIVE_APP_NAME } öffnen"
       ]
     },
     "tooltip": {
@@ -18810,6 +19138,99 @@
       ],
       "Passcode:": [
         "Passcode:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName } entfernen"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } öffnen"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Letzte 30 Tage"
+      ],
+      "Last 7 days": [
+        "Letzte 7 Tage"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } Filter",
+        "${ count } Filter"
+      ],
+      "Category": [
+        "Kategorie"
+      ],
+      "Category:": [
+        "Kategorie:"
+      ],
+      "Custom range": [
+        "Benutzerdefinierten Bereich"
+      ],
+      "Custom range…": [
+        "Benutzerdefinierten Bereich …"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date:": [
+        "Datum:"
+      ],
+      "Has attachment": [
+        "Enthält Anhang"
+      ],
+      "Has attachments": [
+        "Enthält Anhänge"
+      ],
+      "Label": [
+        "Kategorie"
+      ],
+      "Label:": [
+        "Kategorie:"
+      ],
+      "Remove ${ label }": [
+        "${ label } entfernen"
+      ],
+      "Starred": [
+        "Gekennzeichnet"
+      ],
+      "Unread": [
+        "Ungelesen"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein",
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein"
+      ],
+      "Name must not be empty": [
+        "Name darf nicht leer sein"
+      ],
+      "Name must not contain slashes (/)": [
+        "Name darf keine Schrägstriche (/) enthalten."
       ]
     }
   }

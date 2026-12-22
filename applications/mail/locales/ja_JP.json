@@ -1814,6 +1814,51 @@
       ],
       "Go to my mailing lists": [
         "メーリングリストに移動"
+      ],
+      "Add filter": [
+        "フィルタを追加"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }から追加"
+      ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
+      "Create": [
+        "作成"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "現在の検索: ${ parts } 検索を変更"
+      ],
+      "Let's go": [
+        "はじめよう"
+      ],
+      "More options": [
+        "詳細設定を表示"
+      ],
+      "New folder": [
+        "新規フォルダー"
+      ],
+      "Remove ${ file.name }": [
+        "${ file.name } を削除"
+      ],
+      "Search messages": [
+        "メッセージを検索"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "${ folderName }内を検索しています。フォルダを変更"
+      ],
+      "Start free trial": [
+        "無料トライアルを開始"
+      ],
+      "Upload": [
+        "アップロード"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
       ]
     },
     "action": {
@@ -2455,6 +2500,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "最新のメールから順にインポートされます。すでにインポート済みのメールが再度コピーされることはありません。"
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "以前のインポートの重複はスキップされます。Easy Switchの設定で元に戻すか、古いメールをインポートします。"
       ]
     },
     "Calendar attachment tooltip": {
@@ -4483,6 +4531,42 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "すでに 10 個のエリアスを作成しました。${ BRAND_NAME }Unlimitedで無制限のエイリアスと 500 GBのストレージを獲得しましょう。"
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
+      "Google can't profile you here": [
+        "ここではGoogleはあなたをプロファイルできません"
+      ],
+      "No ads, no trackers": [
+        "広告もトラッカーもなし"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "${ MAIL_APP_NAME }で新しいGmailのメールを受け取る。古いメールはGmailに残ります。"
+      ],
+      "request access from your admin": [
+        "Lumo執筆アシスタントを使用するには、管理者にアクセスをリクエストしてください。"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを引き続き使用するには、${ requestAccessFromAdmin }。"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを引き続き使用するには、サブスクリプションを追加してください。"
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを使用するには、${ requestAccessFromAdmin }。"
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを使用するには、サブスクリプションを追加してください。"
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "執筆アシスタントなどをさらに利用するには、${ LUMO_SHORT_APP_NAME } にアップグレードしましょう。"
+      ],
+      "Your emails come with you": [
+        "あなたのメールはあなたとともに"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -5713,6 +5797,66 @@
       ],
       "Something went wrong. Reload the page and try again.": [
         "問題が発生しました。ページを再読み込みして、もう一度お試しください。"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
+      "Cannot send an empty message. Message is not sent.": [
+        "空メッセージを送ることはできません。メッセージは送信されていません。"
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }に保存できませんでした"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "「${ shownFileName }」は${ DRIVE_APP_NAME }に保存できませんでした"
+      ],
+      "Failed to create folder": [
+        "フォルダーの作成に失敗しました"
+      ],
+      "No file to upload": [
+        "アップロードするファイルがありません"
+      ],
+      "Something went wrong, please try again later": [
+        "問題が発生しました。後ほど再度お試しください。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "この添付ファイルは${ DRIVE_APP_NAME }に保存できません。"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "不明な競合解決戦略: ${ strategy }"
+      ],
+      "Unknown location": [
+        "不明な場所"
+      ],
+      "Upload failed": [
+        "アップロードに失敗しました"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "添付ファイルを${ MAIL_APP_NAME }から取得できませんでした。"
+      ],
+      "We hit a snag while encrypting your file.": [
+        "ファイルの暗号化中に問題が発生しました。"
+      ],
+      "We were not able to load some items": [
+        "一部のアイテムを読み込めませんでした"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "「${ shownFileName }」は${ DRIVE_APP_NAME }に保存できません。"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 復号不可のデバイス"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 復号できない名前"
       ]
     },
     "error": {
@@ -9974,6 +10118,81 @@
       ],
       "Quick survey": [
         "簡単なアンケート"
+      ],
+      "${ contactGroupName } (${ numberOfContacts } member)": [
+        "${ contactGroupName } (${ numberOfContacts }人)"
+      ],
+      "${ label } filter added": [
+        "${ label }フィルタが追加されました"
+      ],
+      "${ label } filter removed": [
+        "${ label }フィルタは削除されました"
+      ],
+      "${ n } unread message": [
+        "${ n } 件の未読メッセージ"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }個が選択済み"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "${ count }ドメインでメールを受信できるよう、${ MAIL_APP_NAME }を有効化しましょう。"
+      ],
+      "All filters removed": [
+        "すべてのフィルターを解除しました"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "気が変わりましたか？${ unsubscribedLink }で見つけることができます。"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "将来の量子コンピュータに対抗するため、ポスト量子暗号化を有効にしてメールを保護してください。"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "月に約 ${ emailCount } 通のメールが減り、過去のメールはここに残ります。"
+      ],
+      "This folder is empty": [
+        "このフォルダーは空です"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
+      ],
+      "Uploaded": [
+        "アップロード完了"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
+      "View only": [
+        "閲覧のみ"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
+      "You cannot undo this action.": [
+        "この操作は取り消すことができません。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "${ MAIL_APP_NAME }を有効化するまで、${ count }ドメインにメールは届きません。設定→ドメイン名からいつでも有効化できます。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount }件のメーリングリストの購読を解除しました。過去のメールはそのまま残ります。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount }件のメーリングリストの購読を解除しました。"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ]
     },
     "info": {
@@ -11353,6 +11572,36 @@
       ],
       "Domain name": [
         "ドメイン名"
+      ],
+      "Connect and import": [
+        "接続とインポート"
+      ],
+      "Custom date range": [
+        "カスタム期間"
+      ],
+      "Item #${ position }": [
+        "アイテム #${ position }"
+      ],
+      "Limited-time offer": [
+        "期間限定オファー"
+      ],
+      "Modified": [
+        "更新日時"
+      ],
+      "My files": [
+        "マイファイル"
+      ],
+      "Search": [
+        "検索"
+      ],
+      "Shared with me": [
+        "自分と共有"
+      ],
+      "Size": [
+        "サイズ"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13079,6 +13328,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "${ BRAND_NAME }アドレスの準備が整いました"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "「${ ellipsedName }」を作成しました"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -13484,6 +13736,9 @@
       ],
       "YouTube, a podcast or a creator": [
         "YouTube、ポッドキャスト、クリエイター"
+      ],
+      "Just exploring for now": [
+        "今はただ探索中です"
       ]
     },
     "Onboarding Proton": {
@@ -14035,6 +14290,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "あなたのサブスクリプションは現在、割引が適用されています。この新しいプロモーションに移行すると、既存の割引は適用されなくなります。"
+      ],
+      "Expiry": [
+        "有効期限"
       ]
     },
     "Payments.Error": {
@@ -14404,6 +14662,12 @@
       ],
       "yourdomain.com": [
         "yourdomain.com"
+      ],
+      "Search…": [
+        "検索…"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ]
     },
     "Placeholder for contact group name": {
@@ -17535,6 +17799,39 @@
       ],
       "Set up your email domain": [
         "メールドメインの設定"
+      ],
+      "Computers": [
+        "コンピューター"
+      ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
+      ],
+      "Devices": [
+        "デバイス"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
+      ],
+      "Encryption built for tomorrow": [
+        "明日を見据えた暗号化"
+      ],
+      "My files": [
+        "マイファイル"
+      ],
+      "Photos": [
+        "写真"
+      ],
+      "Shared with me": [
+        "私と共有中"
+      ],
+      "Sort files/folders": [
+        "ファイル・フォルダーの並べ替え"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ]
     },
     "Title header for keys table": {
@@ -18205,6 +18502,87 @@
       ],
       "API access, with ${ credits } credit a month per user": [
         "API アクセス、1ユーザーあたり月${ credits }クレジット"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName }を削除"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME }を開く"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "過去30日間"
+      ],
+      "Last 7 days": [
+        "過去7日間"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count }件のフィルター"
+      ],
+      "Category": [
+        "カテゴリー"
+      ],
+      "Category:": [
+        "カテゴリー："
+      ],
+      "Custom range": [
+        "カスタム期間"
+      ],
+      "Custom range…": [
+        "カスタム期間…"
+      ],
+      "Date": [
+        "日付"
+      ],
+      "Date:": [
+        "日付:"
+      ],
+      "Has attachment": [
+        "添付ファイルあり"
+      ],
+      "Has attachments": [
+        "添付ファイルあり"
+      ],
+      "Label": [
+        "ラベル"
+      ],
+      "Label:": [
+        "ラベル:"
+      ],
+      "Remove ${ label }": [
+        "${ label }を削除"
+      ],
+      "Starred": [
+        "スター付き"
+      ],
+      "Unread": [
+        "未読"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "名前は${ MAX_NAME_LENGTH }文字以内で入力してください"
+      ],
+      "Name must not be empty": [
+        "名前を入力してください"
+      ],
+      "Name must not contain slashes (/)": [
+        "名前にスラッシュ (/) を含めることはできません。"
       ]
     }
   }

@@ -1844,6 +1844,79 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Feu servir un subdomini de ${ BRAND_NAME }"
+      ],
+      "Activate free trial": [
+        "Activa la prova gratuïta"
+      ],
+      "Add ${ count } file": [
+        "Afegeix ${ count } fitxer",
+        "Afegeix ${ count } fitxers"
+      ],
+      "Add filter": [
+        "Afegeix un filtre"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Adjuntar des de ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Neteja-ho tot"
+      ],
+      "Create": [
+        "Crear"
+      ],
+      "Create an email address": [
+        "Crea una adreça de correu electrònic"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Cerca actual: ${ parts }. Canviar la cerca"
+      ],
+      "Forward": [
+        "Reenvia"
+      ],
+      "Go to inbox": [
+        "Aneu a la safata d'entrada"
+      ],
+      "Hide selected files": [
+        "Amaga els fitxers seleccionats"
+      ],
+      "Keep uploading": [
+        "Continua carregant"
+      ],
+      "More options": [
+        "Més opcions"
+      ],
+      "New folder": [
+        "Crea una carpeta"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Obre ${ name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Obre ${ row.name }"
+      ],
+      "Remove ${ file.name }": [
+        "Esborra ${ file.name }"
+      ],
+      "Save here": [
+        "Desar-ho aquí"
+      ],
+      "Search messages": [
+        "Cerca missatges"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "S'està cercant a ${ folderName }. Canviar de carpeta"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordena per ${ sortLabel }"
+      ],
+      "Start free trial": [
+        "Inicia el període de prova gratuït"
+      ],
+      "Stop uploading": [
+        "Atura la càrrega"
+      ],
+      "Upload": [
+        "Carrega"
       ]
     },
     "action": {
@@ -4586,6 +4659,50 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Les adreces de correu electrònic del vostre equip el faran servir, com ara vos@elvostredomini.com."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts. ${ todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts. ${ todayPrice } avui."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Torneu al pla gratuït, tret que milloreu el pla"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Accés complet a ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Res a cancel·lar. Milloreu el pla en qualsevol moment."
+      ],
+      "request access from your admin": [
+        "sol·liciteu l'accés al vostre administrador/a"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Després ${ monthlyPrice }/mes. Cancel·leu en qualsevol moment."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per continuar fent servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per continuar fent servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, afegiu-lo a la vostra subscripció."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Per fer servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Per fer servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, afegiu-lo a la vostra subscripció."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Per fer servir l'assistent d'escriptura i més coses, milloreu a ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Proveu la vostra primera característica Plus: creeu una adreça de correu electrònic addicional per a compres, butlletins o allò que necessiteu."
+      ],
+      "We’ll remind you before it ends": [
+        "Us ho recordarem abans que acabi"
       ]
     },
     "description": {
@@ -5857,6 +5974,72 @@
       ],
       "We hit a snag while encrypting your file.": [
         "Hi ha hagut un problema en xifrar el fitxer."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } és buit i no s'ha carregat"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "S'ha carregat ${ name }, però no s'ha pogut afegir a la llista"
+      ],
+      "Couldn't load this folder.": [
+        "No s'ha pogut carregar aquesta carpeta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "No s'ha pogut desar “${ shownFileName }” a ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "No s'han pogut afegir els fitxers. Torneu-ho a provar."
+      ],
+      "Failed to create folder": [
+        "No s'ha pogut crear la carpeta"
+      ],
+      "Failed to load files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "Failed to open folder": [
+        "No s'ha pogut obrir la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "No s'ha pogut carregar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No s'han pogut carregar els fitxers"
+      ],
+      "No file to upload": [
+        "No hi ha cap fitxer per carregar"
+      ],
+      "Something went wrong, please try again later": [
+        "Alguna cosa ha anat malament. Torneu-ho a provar més tard"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "L'estratègia de conflicte és desconeguda: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Ubicació desconeguda"
+      ],
+      "Upload failed": [
+        "No s'ha pogut carregar"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "No hem pogut iniciar la vostra prova gratuïta. Torneu-ho a provar."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "No hem pogut verificar la vostra targeta. Reviseu les dades o proveu amb una altra targeta."
+      ],
+      "We were not able to load some items": [
+        "No s'han pogut carregar alguns elements"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "No es pot desar “$${ shownFileName }” a ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ No es pot desxifrar el dispositiu"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ No es pot desxifrar aquest nom"
       ]
     },
     "error": {
@@ -10307,6 +10490,115 @@
       ],
       "Your team's email addresses will end in:": [
         "Les adreces de correu electrònic del vostre equip acabaran en:"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia gratuït",
+        "${ BYOE_FREE_TRIAL_DAYS } dies gratuïts"
+      ],
+      "${ label } filter added": [
+        "S'ha afegit el filtre ${ label }"
+      ],
+      "${ label } filter removed": [
+        "S'ha eliminat el filtre ${ label }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seleccionat",
+        "${ selectedCount } seleccionats"
+      ],
+      "All filters removed": [
+        "S’han eliminat tots els filtres"
+      ],
+      "Checking if you can upload into this folder": [
+        "S'està comprovant si podeu carregar fitxers en aquesta carpeta"
+      ],
+      "Could not check folder permissions": [
+        "No s'han pogut comprovar els permisos de la carpeta"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Els fitxers que encara s'estan carregant es cancel·laran."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuït fins al ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "S'ha connectat Gmail"
+      ],
+      "Importing in the background.": [
+        "S'està important en segon pla."
+      ],
+      "More storage for your import": [
+        "Més espai d'emmagatzematge per a la importació"
+      ],
+      "No folders here": [
+        "Aquí no hi ha cap carpeta"
+      ],
+      "No other folders here": [
+        "Aquí no hi ha cap altra carpeta"
+      ],
+      "Not supported": [
+        "No compatible"
+      ],
+      "Open a folder first": [
+        "Obriu primer una carpeta"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Obriu una carpeta d'aquest dispositiu per a carregar-hi fitxers"
+      ],
+      "Open a folder to upload into it": [
+        "Obre una carpeta per carregar-hi fitxers"
+      ],
+      "Premium features from day one": [
+        "Característiques prèmium des del primer dia"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Protegiu els vostres correus electrònics contra els futurs ordinadors quàntics activant el xifratge postquàntic."
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "S'està desant ${ name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "S'està desant a ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "S'està desant a ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selecciona fins a ${ maxItems } fitxer",
+        "Selecciona fins a ${ maxItems } fitxers"
+      ],
+      "This folder is empty": [
+        "Aquesta carpeta és buida."
+      ],
+      "This folder is view only": [
+        "Aquesta carpeta és només de lectura"
+      ],
+      "Unlimited folders and labels": [
+        "Nombre il·limitat de carpetes i etiquetes"
+      ],
+      "Up to ${ maxItems }": [
+        "Fins a ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Fins a ${ maxItems } fitxer",
+        "Fins a ${ maxItems } fitxers"
+      ],
+      "Uploaded": [
+        "Carregat"
+      ],
+      "Uploading ${ progress }%": [
+        "S'està carregant ${ progress }%"
+      ],
+      "View only": [
+        "Només lectura"
+      ],
+      "You can't upload into this folder": [
+        "No podeu carregar fitxers en aquesta carpeta"
+      ],
+      "You cannot undo this action.": [
+        "No pots desfer aquesta acció."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "La vostra bústia de Gmail: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11709,6 +12001,42 @@
       ],
       "Subdomain name": [
         "Nom del subdomini"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegació"
+      ],
+      "Custom date range": [
+        "Interval de dates personalitzat"
+      ],
+      "Folder ${ row.name }": [
+        "Carpeta ${ row.name }"
+      ],
+      "Folders": [
+        "Carpetes"
+      ],
+      "Item #${ position }": [
+        "Element núm. ${ position }"
+      ],
+      "Modified": [
+        "Modificació"
+      ],
+      "My files": [
+        "Els meus fitxers"
+      ],
+      "Search": [
+        "Cerca"
+      ],
+      "Search 2.0": [
+        "Cerca 2.0"
+      ],
+      "Shared with me": [
+        "Compartit amb mi"
+      ],
+      "Size": [
+        "Mida"
+      ],
+      "Unlocks free trial": [
+        "Desbloqueja la prova gratuïta"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13552,6 +13880,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "La vostra adreça de ${ BRAND_NAME } ja està a punt per fer-se servir"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "S'ha creat \"${ ellipsedName }\""
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14526,6 +14857,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "La vostra subscripció ja té un descompte aplicat. Canviar a aquesta nova promoció implica que el descompte actual ja no s'aplicarà."
+      ],
+      "Expiry": [
+        "Caducitat"
       ]
     },
     "Payments.Error": {
@@ -14898,6 +15232,12 @@
       ],
       "yourdomain.com": [
         "elteudomini.com"
+      ],
+      "New folder": [
+        "Nova carpeta"
+      ],
+      "Search…": [
+        "Cerca…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18138,6 +18478,57 @@
       ],
       "Your subdomain is ready": [
         "El subdomini ja està llest"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Afegeix fitxers des de ${ DRIVE_APP_NAME }"
+      ],
+      "Computers": [
+        "Ordinadors"
+      ],
+      "Devices": [
+        "Dispositius"
+      ],
+      "Encryption built for tomorrow": [
+        "Xifratge creat per al demà"
+      ],
+      "My files": [
+        "Els meus fitxers"
+      ],
+      "Photos": [
+        "Fotos"
+      ],
+      "Save to folder": [
+        "Desa a la carpeta"
+      ],
+      "Search results": [
+        "Resultats de la cerca"
+      ],
+      "Shared with me": [
+        "Compartit amb mi"
+      ],
+      "Sort files/folders": [
+        "Ordenar fitxers/carpetes"
+      ],
+      "Start your free trial": [
+        "Comenceu la prova gratuïta"
+      ],
+      "Stop uploading?": [
+        "Voleu aturar la càrrega?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Aquest fitxer no té signatura o la signatura no és vàlida"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Aquesta carpeta no té signatura o la signatura no és vàlida"
+      ],
+      "Today": [
+        "Avui"
+      ],
+      "With free trial": [
+        "Amb prova gratuïta"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "La prova de ${ mailPlusName } és activa!"
       ]
     },
     "Title header for keys table": {
@@ -18279,6 +18670,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Obrir-ho a ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18905,6 +19299,94 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Còpia de ${ translatedName }"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Esborrar ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Obrir ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetes"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Els darrers 30 dies"
+      ],
+      "Last 7 days": [
+        "Últims 7 dies"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtre",
+        "${ count } filtres"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Custom range": [
+        "Interval personalitzat"
+      ],
+      "Custom range…": [
+        "Interval personalitzat…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Té adjunt"
+      ],
+      "Has attachments": [
+        "Té adjunts"
+      ],
+      "Label": [
+        "Etiqueta"
+      ],
+      "Label:": [
+        "Etiqueta:"
+      ],
+      "Remove ${ label }": [
+        "Elimina ${ label }"
+      ],
+      "Starred": [
+        "Destacats"
+      ],
+      "Unread": [
+        "No llegits"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "El nom ha de tenir com a màxim ${ MAX_NAME_LENGTH } caràcter",
+        "El nom ha de tenir com a màxim ${ MAX_NAME_LENGTH } caràcters"
+      ],
+      "Name must not be empty": [
+        "El nom no pot estar buit"
+      ],
+      "Name must not contain slashes (/)": [
+        "El nom no pot contenir barres (/)"
       ]
     }
   }

@@ -1260,6 +1260,24 @@
       ],
       "Zoom out": [
         "Semẓi"
+      ],
+      "Add filter": [
+        "Rnu astay"
+      ],
+      "Create": [
+        "Asnulfu"
+      ],
+      "More options": [
+        "Ugar n textiriyin"
+      ],
+      "New folder": [
+        "Akaram amaynut"
+      ],
+      "Start free trial": [
+        "Bdu aneɛruḍ baṭel"
+      ],
+      "Upload": [
+        "Sali"
       ]
     },
     "action": {
@@ -6018,6 +6036,22 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Uṭṭun-ik n tiliɣṛi ad yettwaseqdec kan tikkelt deg usenqed-agi."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } yettwafernen",
+        "${ selectedCount } yettwafernen"
+      ],
+      "This folder is empty": [
+        "Akaram-agi d ilem"
+      ],
+      "Uploaded": [
+        "Yuli"
+      ],
+      "View only": [
+        "Sken kan"
+      ],
+      "You cannot undo this action.": [
+        "Ur tezmireḍ ara ad tesfesxeḍ tigawt-a."
       ]
     },
     "info": {
@@ -6918,6 +6952,21 @@
       ],
       "Domain name": [
         "Isem n Taɣult"
+      ],
+      "Modified": [
+        "Yettwabeddel"
+      ],
+      "My files": [
+        "Ifuyla-inu"
+      ],
+      "Search": [
+        "Nadi"
+      ],
+      "Shared with me": [
+        "Yebḍa yid-i"
+      ],
+      "Size": [
+        "Tiddi"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -9908,6 +9957,24 @@
       ],
       "Your plan": [
         "Aɣawas-ik·im"
+      ],
+      "Computers": [
+        "Iselkimen"
+      ],
+      "Devices": [
+        "Ibenkan"
+      ],
+      "My files": [
+        "Ifuyla-inu"
+      ],
+      "Photos": [
+        "Tiwlafin"
+      ],
+      "Shared with me": [
+        "Yebḍa yid-i"
+      ],
+      "Sort files/folders": [
+        "Smizzwer ifuyla/ikaramen"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -10416,6 +10483,15 @@
       ],
       "Yearly, ${ untilString }": [
         "S useggas, ${ untilString }"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n usekkil deg teɣzi ma aṭas",
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n yisekkilen deg teɣzi ma aṭas"
+      ],
+      "Name must not be empty": [
+        "Isem ur ilaq ara ad yili d ilem"
       ]
     }
   }

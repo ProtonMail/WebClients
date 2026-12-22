@@ -1784,6 +1784,24 @@
       ],
       "review your active sessions": [
         "sprawdź swoje aktywne sesje"
+      ],
+      "Add filter": [
+        "Dodaj filtr"
+      ],
+      "Create": [
+        "Utwórz"
+      ],
+      "More options": [
+        "Więcej opcji"
+      ],
+      "New folder": [
+        "Nowy folder"
+      ],
+      "Start free trial": [
+        "Rozpocznij darmową wersję próbną"
+      ],
+      "Upload": [
+        "Prześlij"
       ]
     },
     "action": {
@@ -5539,6 +5557,33 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
+      ],
+      "Failed to create folder": [
+        "Nie udało się utworzyć folderu"
+      ],
+      "No file to upload": [
+        "Brak plików do przesłania"
+      ],
+      "Something went wrong, please try again later": [
+        "Coś poszło nie tak. Spróbuj ponownie później"
+      ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Nieznana strategia rozwiązywania konfliktów: ${ strategy }"
+      ],
+      "Unknown location": [
+        "Nieznana lokalizacja"
+      ],
+      "Upload failed": [
+        "Przesyłanie nie powiodło się"
+      ],
+      "We were not able to load some items": [
+        "Nie udało się załadować niektórych elementów"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nieodszyfrowywalne urządzenie"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Zaszyfrowana nazwa"
       ]
     },
     "error": {
@@ -9881,6 +9926,24 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Twoje konto Gmail łączy się z adresem ${ MAIL_APP_NAME }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }"
+      ],
+      "This folder is empty": [
+        "Folder jest pusty"
+      ],
+      "Uploaded": [
+        "Przesłano"
+      ],
+      "View only": [
+        "Tylko do odczytu"
+      ],
+      "You cannot undo this action.": [
+        "Tej akcji nie można cofnąć."
       ]
     },
     "info": {
@@ -11203,6 +11266,24 @@
       ],
       "Domain name": [
         "Nazwa domeny"
+      ],
+      "Item #${ position }": [
+        "Element nr ${ position }"
+      ],
+      "Modified": [
+        "Zmodyfikowano"
+      ],
+      "My files": [
+        "Moje pliki"
+      ],
+      "Search": [
+        "Szukaj"
+      ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
+      "Size": [
+        "Rozmiar"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13007,6 +13088,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Twój adres ${ BRAND_NAME } jest gotowy do użycia"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "Pomyślnie utworzono „${ ellipsedName }”"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17562,6 +17646,24 @@
       ],
       "Make Categories work better for you": [
         "Wykorzystaj w pełni możliwości kategorii"
+      ],
+      "Computers": [
+        "Urządzenia"
+      ],
+      "Devices": [
+        "Urządzenia"
+      ],
+      "My files": [
+        "Moje pliki"
+      ],
+      "Photos": [
+        "Zdjęcia"
+      ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
+      "Sort files/folders": [
+        "Sortuj pliki / foldery"
       ]
     },
     "Title header for keys table": {
@@ -18350,6 +18452,20 @@
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znak",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaki",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków"
+      ],
+      "Name must not be empty": [
+        "Nazwa nie może być pusta"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nazwa nie może zawierać ukośników (/)"
       ]
     }
   }
