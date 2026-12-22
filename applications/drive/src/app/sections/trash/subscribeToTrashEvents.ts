@@ -5,10 +5,11 @@ import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDrive
 import { getFormattedNodeLocation } from '@proton/drive/modules/nodes';
 import { getDrive, getDriveForPhotos } from '@proton/drive/sdk';
 
+import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { getRootNode } from '../../utils/sdk/mapNodeToLegacyItem';
 import { trashLogDebug } from './trashLogger';
-import { createTrashItem, useTrashStore } from './useTrash.store';
+import { type TrashItem, createTrashItem, useTrashStore } from './useTrash.store';
 
 const getNode = async (uid: string, client: BusDriverClient) => {
     try {
@@ -47,6 +48,14 @@ const isInOwnScope = async (treeEventScopeId: string) => {
 
 export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
+    // Events come one node at a time: writing each node on its own makes React
+    // throw "Maximum update depth exceeded" when many arrive together.
+    const addedItems = createIntervalBuffer<TrashItem>((items) => useTrashStore.getState().setItems(items), 30);
+    const removeItem = (uid: string) => {
+        // A waiting item must not come back after its removal.
+        addedItems.drain();
+        useTrashStore.getState().removeItem(uid);
+    };
     void eventManager.subscribePhotosEventsMyUpdates('trashPhotos');
     const unsubscribeFromEvents = eventManager.subscribe(BusDriverEventName.ALL, async (event, client) => {
         const store = useTrashStore.getState();
@@ -54,14 +63,14 @@ export const subscribeToTrashEvents = () => {
         switch (event.type) {
             case BusDriverEventName.RESTORED_NODES:
                 for (const item of event.items) {
-                    store.removeItem(item.uid);
+                    removeItem(item.uid);
                 }
                 break;
             case BusDriverEventName.TRASHED_NODES:
                 for (const uid of event.uids) {
                     const { rawNode, node, location, rootNode, haveSignatureIssues } = await getNode(uid, client);
                     if (rawNode && node) {
-                        store.setItem(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
+                        addedItems.push(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
                     }
                 }
                 break;
@@ -70,7 +79,7 @@ export const subscribeToTrashEvents = () => {
             case BusDriverEventName.UPDATED_NODES:
                 for (const item of event.items) {
                     if (item.isTrashed === false) {
-                        store.removeItem(item.uid);
+                        removeItem(item.uid);
                     } else if (item.isTrashed === true && !store.getItem(item.uid)) {
                         const { rawNode, node, location, rootNode, haveSignatureIssues } = await getNode(
                             item.uid,
@@ -78,14 +87,14 @@ export const subscribeToTrashEvents = () => {
                         );
                         // Still trashed once loaded: it may have been restored meanwhile.
                         if (rawNode && node && rawNode.trashTime && (await isInOwnScope(rawNode.treeEventScopeId))) {
-                            store.setItem(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
+                            addedItems.push(createTrashItem(rawNode, node, location, rootNode, haveSignatureIssues));
                         }
                     }
                 }
                 break;
             case BusDriverEventName.DELETED_NODES:
                 for (const uid of event.uids) {
-                    store.removeItem(uid);
+                    removeItem(uid);
                 }
                 break;
         }
@@ -93,6 +102,7 @@ export const subscribeToTrashEvents = () => {
 
     return () => {
         unsubscribeFromEvents();
+        addedItems.drain();
         void getBusDriver().unsubscribePhotosEventsMyUpdates('trashPhotos');
     };
 };

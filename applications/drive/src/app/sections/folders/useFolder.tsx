@@ -11,6 +11,7 @@ import { MemberRole, useDrive } from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { createIntervalBuffer } from '../../utils/createIntervalBuffer';
 import { useDevicesStore } from '../devices/useDevices.store';
 import { mapNodeToFolderViewItem } from './mapNodeToFolderViewItem';
 import { type FolderViewItem, useFolderStore } from './useFolder.store';
@@ -111,21 +112,16 @@ export function useFolder() {
                  * it will loop fast and update the store fast as well.
                  * This will cause React to re-render a lot in a short amount of time causing freeze of the app
                  * We solve that by adding a batching + flush system
-                 * Every 30ms we update the store no matter the number of loaded items
+                 * We update the store at most every 30ms no matter the number of loaded items
                  * This doesn't not prevent the iteration to continue
                  * We need to find a better way to handle those cases in the future with new DriveExplorer
                  */
-                const itemsBatch: FolderViewItem[] = [];
-
-                const flushBatch = () => {
-                    if (itemsBatch.length > 0 && !isStale()) {
-                        setItems([...itemsBatch]);
-                        onItemsLoadedToState(itemsBatch.length);
-                        itemsBatch.length = 0;
+                const itemsBatch = createIntervalBuffer<FolderViewItem>((items) => {
+                    if (!isStale()) {
+                        setItems(items);
+                        onItemsLoadedToState(items.length);
                     }
-                };
-
-                const intervalId = setInterval(flushBatch, 30);
+                }, 30);
 
                 try {
                     const childUidsIterator = drive.iterateFolderChildrenNodeUids(folderNodeUid, undefined, ac.signal);
@@ -134,7 +130,6 @@ export function useFolder() {
                     })) {
                         try {
                             if (isStale()) {
-                                clearInterval(intervalId);
                                 return;
                             }
 
@@ -148,8 +143,7 @@ export function useFolder() {
                         }
                     }
                 } finally {
-                    clearInterval(intervalId);
-                    flushBatch();
+                    itemsBatch.drain();
                 }
                 if (isStale()) {
                     return;

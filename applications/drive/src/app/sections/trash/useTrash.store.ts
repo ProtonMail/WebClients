@@ -58,7 +58,7 @@ interface TrashStore {
     isLoading: boolean;
     hasEverLoaded: boolean;
 
-    setItem: (item: TrashItem) => void;
+    setItems: (items: TrashItem[]) => void;
     updateItem: (uid: string, updates: Partial<TrashItem>) => void;
     removeItem: (uid: string) => void;
     clearAll: () => void;
@@ -86,10 +86,12 @@ export const useTrashStore = create<TrashStore>((set, get) => {
 
         getItem: (uid: string) => get().items.get(uid),
 
-        setItem: (item: TrashItem) =>
+        setItems: (newItems: TrashItem[]) =>
             set((state) => {
                 const items = new Map(state.items);
-                items.set(item.uid, item);
+                for (const item of newItems) {
+                    items.set(item.uid, item);
+                }
                 const sortedUids = sortItems(
                     Array.from(items.values()),
                     state.sortConfig,
