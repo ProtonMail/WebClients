@@ -2,13 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { usePlans } from '@proton/account/plans/hooks';
-import { useUser } from '@proton/account/user/hooks';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcLightbulb } from '@proton/icons/icons/IcLightbulb';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { getPlanByName } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { calculateRotationUpdate } from '../../common/helpers/tipRotationLogic';
@@ -32,8 +30,6 @@ const getTips = (): UnlimitedToDuoTipProps[] => [
 ];
 
 export const useUnlimitedToDuoConfig = (): UnlimitedToDuoOfferConfig => {
-    const [user] = useUser();
-    const [plansResults] = usePlans();
     const {
         feature: unlimitedToDuoRotationState,
         update,
@@ -42,8 +38,9 @@ export const useUnlimitedToDuoConfig = (): UnlimitedToDuoOfferConfig => {
 
     const [selectedTipIndex, setSelectedTipIndex] = useState(0);
 
-    const currency = user.Currency;
-    const duoPlan = getPlanByName(plansResults?.plans ?? [], PLANS.DUO, currency);
+    const { getPlansMap, plansMapLoading } = usePreferredPlansMap(false);
+    const { plansMap, preferredCurrency: currency } = getPlansMap({ paramPlanName: PLANS.DUO });
+    const duoPlan = plansMap[PLANS.DUO];
     const price = (duoPlan?.Pricing?.[CYCLE.YEARLY] || 0) / CYCLE.YEARLY;
 
     const tips = useMemo(() => getTips(), []);
@@ -88,6 +85,6 @@ export const useUnlimitedToDuoConfig = (): UnlimitedToDuoOfferConfig => {
             gradient: false,
             icon: IcLightbulb,
         },
-        loading: loadingRotationState ?? true,
+        loading: (loadingRotationState ?? true) || plansMapLoading,
     };
 };

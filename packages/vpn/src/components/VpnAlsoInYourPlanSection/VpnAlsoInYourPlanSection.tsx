@@ -39,6 +39,7 @@ import {
     getVaultSharing,
 } from '@proton/payments-hooks/features/pass';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { CYCLE, FREE_SUBSCRIPTION, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
@@ -51,7 +52,7 @@ import {
     isManagedExternally,
 } from '@proton/payments/core/subscription/helpers';
 import { getPlanNamesOfSubscriptions } from '@proton/payments/core/subscription/plan-names';
-import { getPlanByName, getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getExploreText } from '@proton/shared/lib/apps/i18n';
@@ -186,6 +187,7 @@ export const VpnAlsoInYourPlanSection = ({ app }: { app: APP_NAMES }) => {
     const [allSubscriptions = []] = useAllSubscriptions();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const plan = PLANS.BUNDLE;
+    const { getPlansMap: getPreferredPlansMap, plansMapLoading } = usePreferredPlansMap(false);
 
     useLoad();
 
@@ -196,16 +198,14 @@ export const VpnAlsoInYourPlanSection = ({ app }: { app: APP_NAMES }) => {
     const space = getSpace(user);
 
     const { planTitle, planName } = getSubscriptionPlanTitle(user, subscription ?? FREE_SUBSCRIPTION);
-    const loading = loadingSubscription || loadingPlans;
+    const loading = loadingSubscription || loadingPlans || plansMapLoading;
 
     if (!plans || loading || !planName) {
         return <Loader />;
     }
 
-    const currency = subscription?.Currency || user.Currency || 'USD';
-
-    const plansMap = getPlansMap(plans, currency, false);
-    const bundle = getPlanByName(plansResult?.plans ?? [], plan, currency);
+    const { plansMap, preferredCurrency: currency } = getPreferredPlansMap({ paramPlanName: plan });
+    const bundle = plansMap[plan];
     const planPricePerCycle = getPricePerCycle(bundle, CYCLE.YEARLY) ?? 0;
 
     const priceString = bundle ? getSimplePriceString(currency, planPricePerCycle / CYCLE.YEARLY) : undefined;

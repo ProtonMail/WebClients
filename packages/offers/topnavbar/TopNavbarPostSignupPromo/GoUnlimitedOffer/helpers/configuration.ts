@@ -2,13 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { usePlans } from '@proton/account/plans/hooks';
-import { useUser } from '@proton/account/user/hooks';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcLightLightbulb } from '@proton/icons/icons/IcLightLightbulb';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { getPlanByName } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { calculateRotationUpdate } from '../../common/helpers/tipRotationLogic';
@@ -74,11 +72,9 @@ const getTips = (): UnlimitedOfferTipProps[] => [
 ];
 
 export const useGoUnlimited2025Config = (): UnlimitedOfferConfig => {
-    const [user] = useUser();
-    const [plansResult] = usePlans();
-
-    const currency = user.Currency;
-    const unlimitedPlan = getPlanByName(plansResult?.plans ?? [], PLANS.BUNDLE, currency);
+    const { getPlansMap, plansMapLoading } = usePreferredPlansMap(false);
+    const { plansMap, preferredCurrency: currency } = getPlansMap({ paramPlanName: PLANS.BUNDLE });
+    const unlimitedPlan = plansMap[PLANS.BUNDLE];
     const price = (unlimitedPlan?.Pricing?.[CYCLE.YEARLY] || 0) / CYCLE.YEARLY;
 
     const {
@@ -133,6 +129,6 @@ export const useGoUnlimited2025Config = (): UnlimitedOfferConfig => {
             gradient: false,
             icon: IcLightLightbulb,
         },
-        loading: loadingRotationState ?? true,
+        loading: (loadingRotationState ?? true) || plansMapLoading,
     };
 };

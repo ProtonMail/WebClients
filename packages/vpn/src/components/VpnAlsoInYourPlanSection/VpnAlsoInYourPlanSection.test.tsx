@@ -3,11 +3,13 @@ import { screen } from '@testing-library/react';
 import { getModelState } from '@proton/account/testing/getModelState';
 import { buildPreloadedState } from '@proton/components/testing/buildPreloadedState';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
-import { FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
+import { DEFAULT_PAYMENT_VENDOR_STATES, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { getTestPlans } from '@proton/payments/testing/data-plans';
 import { prodCatalogGrantsForTesting } from '@proton/payments/testing/prodCatalogGrantsForTesting';
+import { getPaymentStatusState } from '@proton/payments/testing/redux-state';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
@@ -42,11 +44,22 @@ const passCard = 'Set secure passwords without the hassle.';
 const unlimitedAddresses = '15 email addresses/aliases';
 const unlimitedBanner = 'Did you know?';
 
-const renderSection = (subscription: Subscription, user?: Partial<UserModel>) =>
+const plansWithEuroFirst = [
+    ...getTestPlans('EUR'),
+    ...getTestPlans('USD'),
+    ...getTestPlans('CHF'),
+    ...getTestPlans('BRL'),
+];
+
+const renderSection = (subscription: Subscription, user?: Partial<UserModel>, countryCode = 'CH') =>
     renderWithProviders(<VpnAlsoInYourPlanSection app={APPS.PROTONVPN_SETTINGS} />, {
         preloadedState: {
-            ...buildPreloadedState({ user, subscription }),
+            ...buildPreloadedState({ user, subscription, plans: plansWithEuroFirst }),
             entitlementCatalog: getModelState(buildEntitlementCatalog(prodCatalogGrantsForTesting)),
+            paymentStatus: getPaymentStatusState({
+                CountryCode: countryCode,
+                VendorStates: DEFAULT_PAYMENT_VENDOR_STATES,
+            }),
         },
     });
 
@@ -61,6 +74,15 @@ describe('VpnAlsoInYourPlanSection', () => {
         expect(screen.getByText(driveCard)).toBeInTheDocument();
         expect(screen.getByText(passCard)).toBeInTheDocument();
         expect(screen.getByText(unlimitedBanner)).toBeInTheDocument();
+    });
+
+    it.each([
+        { country: 'Brazil', countryCode: 'BR', price: 'BRL 19.98/month' },
+        { country: 'Switzerland', countryCode: 'CH', price: '9.99 €/month' },
+    ] as const)('prices the Unlimited banner for a free user in $country at $price', ({ countryCode, price }) => {
+        renderSection(freeSubscription, { ...freeUser, Currency: 'EUR', Credit: 0 }, countryCode);
+
+        expect(screen.getByText(price, { exact: false })).toBeInTheDocument();
     });
 
     it('renders nothing for a Pass lifetime user without subscriptions', () => {
