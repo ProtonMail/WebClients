@@ -19,6 +19,7 @@ import { CategoriesOnboardingProvider } from '../components/categoryView/categor
 import { CategoriesOnboardingSpotlight } from '../components/categoryView/categoriesOnboarding/CategoriesOnboardingSpotlights';
 import { OnboardingStep } from '../components/categoryView/categoriesOnboarding/onboardingInterface';
 import MailHeader from '../components/header/MailHeader';
+import MailPostQuantumSpotlight from '../components/postQuantumSpotlight/MailPostQuantumSpotlight';
 import { NewsletterSubscriptionView } from '../components/view/NewsletterSubscription/NewsletterSubscriptionView';
 import { ROUTE_LABEL } from '../constants';
 import { MailboxContainerContextProvider } from '../containers/mailbox/MailboxContainerProvider';
@@ -122,6 +123,7 @@ export const RouterMailboxContainer = () => {
                     labelID={labelID}
                     settingsButton={settingsButton}
                 />
+                <MailPostQuantumSpotlight />
                 <PrivateMainArea
                     className={clsx([
                         'flex',

@@ -492,6 +492,7 @@
         "./containers/keys/AddressKeysSection": "./containers/keys/AddressKeysSection.tsx",
         "./containers/keys/KeyVersionBadge": "./containers/keys/KeyVersionBadge.tsx",
         "./containers/keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection": "./containers/keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection.tsx",
+        "./containers/keys/PostQuantumKeysOptInSection/usePostQuantumOptInAvailability": "./containers/keys/PostQuantumKeysOptInSection/usePostQuantumOptInAvailability.ts",
         "./containers/keys/reactivateKeys/ReactivateKeysModal": "./containers/keys/reactivateKeys/ReactivateKeysModal.tsx",
         "./containers/keys/shared/SelectKeyFiles": "./containers/keys/shared/SelectKeyFiles.tsx",
         "./containers/keys/UserKeysSection": "./containers/keys/UserKeysSection.tsx",

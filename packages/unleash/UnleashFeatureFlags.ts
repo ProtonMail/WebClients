@@ -20,6 +20,8 @@ enum AccountB2BFeatureFlag {
 
 enum AccountCryptoFeatureFlag {
     CryptoPostQuantumOptIn = 'CryptoPostQuantumOptIn',
+    // Spotlight leading users to turn on post-quantum protection (child of 'CryptoPostQuantumOptIn')
+    CryptoPostQuantumOptInSpotlight = 'CryptoPostQuantumOptInSpotlight',
     SocialRecoverySklDisabled = 'SocialRecoverySklDisabled',
 }
 
