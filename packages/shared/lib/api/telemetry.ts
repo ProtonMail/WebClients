@@ -110,6 +110,7 @@ export enum TelemetryMailTrial2024UpsellModal {
 }
 
 export enum TelemetryMailOnboardingEvents {
+    flowShown = 'flow_shown',
     stepLoad = 'step_load',
     stepCompleted = 'step_completed',
     stepInteracted = 'step_interacted',

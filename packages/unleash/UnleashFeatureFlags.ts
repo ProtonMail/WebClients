@@ -318,6 +318,7 @@ export enum MailFeatureFlag {
     BookmarkNudgeExperiment = 'BookmarkNudgeExperiment',
     MailDomainMxTopBanner = 'MailDomainMxTopBanner',
     MailMetrics = 'MailMetrics',
+    MailOnboardingTelemetryWithoutSignupMarker = 'MailOnboardingTelemetryWithoutSignupMarker',
     NgcUpliftMail = 'NgcUpliftMail',
     OnboardingStepsExperiment = 'OnboardingStepsExperiment',
     PasswordNudge = 'PasswordNudge',

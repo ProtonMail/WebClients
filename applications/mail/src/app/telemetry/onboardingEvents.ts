@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { ONBOARDING_THEMES } from '@proton/components/containers/onboarding/constants';
@@ -8,6 +8,8 @@ import { defineEvent } from '@proton/telemetry-tracker/lib/defineEvent';
 import { allowed, duration, number } from '@proton/telemetry-tracker/lib/dimensions';
 import { defineTimer } from '@proton/telemetry-tracker/lib/timers';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
+import { MailFeatureFlag } from '@proton/unleash/Flags';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { mailContext } from './context';
 import { isFromWebSignup } from './signupOrigin';
@@ -68,6 +70,18 @@ const baseEvent = {
     group: TelemetryMeasurementGroups.mailOnboarding,
     values: baseValues,
 } as const;
+
+const flowShown = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailOnboardingEvents.flowShown,
+    dimensions: {
+        flow: baseDimensions.flow,
+        signupOrigin: allowed(['mail_web_signup', 'unknown']),
+    },
+    values: { timestampMs: number() },
+    // Like the foreground ping, keep this signal even if the user closes the tab immediately.
+    delay: false,
+});
 
 const stepLoad = defineEvent({
     ...baseEvent,
@@ -200,11 +214,37 @@ const trackFlowFinished = () => {
     tracker.emit(flowFinished, { dimensions: { flow: 'onboarding' }, ...withTiming() }, { ...timing, stopTimer: true });
 };
 
-/** Replays of the onboarding and accounts that did not come from the web signup are not tracked */
+/** The open modal and the signup marker are separate signals. A missing marker doesn't tell us the signup origin. */
+export const useTrackOnboardingShown = (open: boolean, isReplay: boolean) => {
+    const [isReplayOnMount] = useState(isReplay);
+    const reported = useRef(false);
+
+    useEffect(() => {
+        if (!open || isReplayOnMount || reported.current) {
+            return;
+        }
+
+        reported.current = true;
+        tracker.emit(
+            flowShown,
+            {
+                dimensions: { flow: 'onboarding', signupOrigin: isFromWebSignup() ? 'mail_web_signup' : 'unknown' },
+                values: { timestampMs: Date.now() },
+            },
+            { flushImmediately: true }
+        );
+    }, [open, isReplayOnMount]);
+};
+
+/** Detailed onboarding events require the Mail web signup marker unless the rollout flag is enabled. */
 export const useOnboardingTracking = () => {
     const { welcomeFlags } = useWelcomeFlags();
-    // Read once: only the Mail web signup is tracked, not replays, other accounts or a generic signup then app switcher
-    const [isTracked] = useState(!welcomeFlags.isReplay && isFromWebSignup());
+    const allowWithoutSignupMarker = useFlag(MailFeatureFlag.MailOnboardingTelemetryWithoutSignupMarker);
+    const [{ isReplay, hasSignupMarker }] = useState(() => ({
+        isReplay: welcomeFlags.isReplay,
+        hasSignupMarker: isFromWebSignup(),
+    }));
+    const isTracked = !isReplay && (hasSignupMarker || allowWithoutSignupMarker);
 
     return {
         trackStepLoaded: (step: ONBOARDING_STEPS) => {
