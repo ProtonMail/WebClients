@@ -284,7 +284,10 @@ export class AlbumsPage extends PhotosPage {
         await expect.enabled(this.emptyAlbumButton, true, { message: 'Empty album button should be enabled' });
 
         await expect.visible(this.emptyAlbumImage, { message: 'Empty album image should be visible' });
-        await expect.attribute(this.emptyAlbumImage, 'src', new RegExp('empty-image-album.4ebafc5c5cc7454182e4.webp'), {
+        const imageSrc = this.driver.vitestBrowserOrigin
+            ? /empty-image-album\.webp/
+            : /empty-image-album\.4ebafc5c5cc7454182e4\.webp/;
+        await expect.attribute(this.emptyAlbumImage, 'src', imageSrc, {
             message: 'Empty album image should have correct src element',
         });
 
