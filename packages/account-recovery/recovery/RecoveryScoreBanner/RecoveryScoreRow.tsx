@@ -22,7 +22,7 @@ const RecoveryScoreRow = ({ variant }: Props) => {
 
     return (
         <SettingsNavGroup variant={variant}>
-            <div className="bg-elevated">
+            <div className="recovery-score-row-card bg-elevated">
                 {detailsModal}
                 <div className="recovery-score-row grid items-center gap-2 md:gap-4 p-4">
                     {/* Mouse shortcut to the details: keyboard and screen reader users get the score badge below */}

@@ -3,8 +3,12 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import clsx from '@proton/utils/clsx';
 
 import recoverDataBannerLockSvg from './recover-data-banner-lock.svg';
+
+import './RecoverDataBanner.scss';
 
 interface Props {
     onDismiss: () => void;
@@ -14,6 +18,7 @@ interface Props {
 const kbHref = getKnowledgeBaseUrl('/recover-encrypted-messages-files');
 
 const RecoverDataBanner = ({ onDismiss, onReactivate }: Props) => {
+    const isNgc = useIsNgc();
     const recoveryMethodLink = (
         <Href key="recovery-method" href={kbHref}>
             {c('Link').t`use a data recovery method`}
@@ -21,7 +26,12 @@ const RecoverDataBanner = ({ onDismiss, onReactivate }: Props) => {
     );
 
     return (
-        <section className="rounded-xl bg-elevated p-4 shadow-norm flex flex-column gap-2 lg:flex-row lg:items-center lg:gap-4 text-center lg:text-left justify-center lg:justify-start">
+        <section
+            className={clsx(
+                'recover-data-banner rounded-xl bg-elevated p-4 flex flex-column gap-2 lg:flex-row lg:items-center lg:gap-4 text-center lg:text-left justify-center lg:justify-start',
+                !isNgc && 'shadow-norm'
+            )}
+        >
             <div className="shrink-0 mx-auto lg:mx-0">
                 <img src={recoverDataBannerLockSvg} width={64} height={64} alt="" className="block shrink-0" />
             </div>
