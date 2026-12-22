@@ -1,6 +1,7 @@
 import { test } from 'vitest';
 
 import type {
+    FakeDownloads,
     FakeDriveClient,
     FakeDrivePhotosClient,
     FakePhotosConfig,
@@ -8,6 +9,8 @@ import type {
     FakeVolumeConfig,
 } from '@proton/drive/modules/testing';
 import {
+    CancelAllTransfersModal,
+    CancelFailedTransfersModal,
     ComputersPage,
     ContextMenu,
     CreateFolderModal,
@@ -33,6 +36,7 @@ import {
 } from '@proton/drive/modules/testing/pageObjects';
 import { createVitestBrowserPageDriver } from '@proton/drive/modules/testing/vitestBrowserPageDriver';
 
+import { downloadManager } from '../../modules/download/DownloadManager';
 import { currentAppPath, renderDriveApp } from './renderDriveApp';
 
 const driver = createVitestBrowserPageDriver({ path: currentAppPath });
@@ -96,6 +100,10 @@ type DriveFixtures = {
     photos: FakeDrivePhotosClient;
     photosPage: PhotosPage;
     previewPage: PreviewPage;
+    /** How the fake downloads go: `downloads.behaviour = 'hang'`. */
+    downloads: FakeDownloads;
+    cancelAllTransfersModal: CancelAllTransfersModal;
+    cancelFailedTransfersModal: CancelFailedTransfersModal;
 };
 
 /**
@@ -108,9 +116,20 @@ export const driveTest = test.extend<DriveFixtures>({
     app: [
         // Needs `notifications` to record the notifications from the first render.
         async ({ volumeConfig, url, photosConfig, sharedWithMe, featureFlags, notifications: _ }, provide) => {
-            await provide(
-                await renderDriveApp({ volume: volumeConfig, url, photos: photosConfig, sharedWithMe, featureFlags })
-            );
+            try {
+                await provide(
+                    await renderDriveApp({
+                        volume: volumeConfig,
+                        url,
+                        photos: photosConfig,
+                        sharedWithMe,
+                        featureFlags,
+                    })
+                );
+            } finally {
+                // The download manager is shared across tests.
+                await downloadManager.clear();
+            }
         },
         { auto: true },
     ],
@@ -150,4 +169,7 @@ export const driveTest = test.extend<DriveFixtures>({
     photos: async ({ app }, provide) => provide(app.photos),
     photosPage: async ({ notifications }, provide) => provide(new PhotosPage(driver, notifications)),
     previewPage: async ({ notifications }, provide) => provide(new PreviewPage(driver, notifications)),
+    downloads: async ({ app }, provide) => provide(app.downloads),
+    cancelAllTransfersModal: async ({}, provide) => provide(new CancelAllTransfersModal(driver)),
+    cancelFailedTransfersModal: async ({}, provide) => provide(new CancelFailedTransfersModal(driver)),
 });

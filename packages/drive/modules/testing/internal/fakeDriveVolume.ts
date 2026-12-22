@@ -10,6 +10,7 @@ import {
     ValidationError,
 } from '../../../sdk';
 import { NotificationsText } from '../pageObjects';
+import { createFakeDownloads } from './fakeDownloads';
 import { FakeDriveClient, FakeDrivePhotosClient } from './fakeDriveClients';
 import { createFakeSharing } from './fakeSharing';
 import { serveTrash } from './fakeTrash';
@@ -83,6 +84,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
  * public links are served as the SDK does, uploads as `serveUploads` says.
  * `photos` serves an empty Photos root, which the app loads on start.
+ * Downloads serve zero-filled files of the configured size.
  * Anything else throws: stub it on `drive` or `photos` in the test.
  */
 export const createFakeDriveVolume = (
@@ -331,6 +333,8 @@ export const createFakeDriveVolume = (
     drive.unshareNode = async (node, settings) => sharing.unshareNode((await getNode(node)).uid, settings);
     drive.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
     drive.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
+    const { downloads, createDownloader } = createFakeDownloads();
+    drive.getFileDownloader = async (node, signal) => createDownloader(await getNode(node), signal);
     // No invitation yet: the sidebar loads them on start.
     drive.iterateInvitations = async function* () {
         yield* [];
@@ -378,5 +382,5 @@ export const createFakeDriveVolume = (
         createFileNode,
     });
 
-    return { drive, photos, root };
+    return { drive, photos, root, downloads };
 };
