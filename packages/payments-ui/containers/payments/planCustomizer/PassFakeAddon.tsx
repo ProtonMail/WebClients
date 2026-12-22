@@ -6,7 +6,9 @@ import { Badge } from '@proton/atoms/Badge/Badge';
 import { Button } from '@proton/atoms/Button/Button';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import Price from '@proton/components/components/price/Price';
+import { CondensedAddonRow } from '@proton/components/containers/payments/planCustomizer/CondensedAddonRow';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
+import { IcBrandProtonPass } from '@proton/icons/icons/IcBrandProtonPass';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
 import { getPrice } from '@proton/payments/core/price-helpers';
@@ -85,12 +87,14 @@ interface PassFakeAddonProps {
     onAddPass: (planIDs: PlanIDs) => void;
     onRemovePass: () => void;
     vpnPassBundleSelected: boolean;
+    condensed?: boolean;
 }
 
 export const PassFakeAddon = ({
     onAddPass,
     onRemovePass,
     vpnPassBundleSelected,
+    condensed = false,
     currency,
     cycle,
     plansMap,
@@ -107,6 +111,21 @@ export const PassFakeAddon = ({
             {bundlePlanPrice}
         </Price>
     );
+
+    if (condensed && !vpnPassBundleSelected) {
+        return (
+            <CondensedAddonRow
+                icon={<IcBrandProtonPass size={5} />}
+                name={`${BRAND_NAME} ${PASS_SHORT_APP_NAME}`}
+                subtitle={c('Info').t`Hide-my-email aliases and dark-web alerts`}
+                price={bundlePlanPriceInline}
+                description={c('Info')
+                    .t`${VPN_SHORT_APP_NAME} hides your traffic. ${PASS_SHORT_APP_NAME} hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.`}
+                onAdd={() => onAddPass({ [vpnPassBundlePlanName]: 1 })}
+                testId="pass-addon-row"
+            />
+        );
+    }
 
     return (
         <div>

@@ -21,6 +21,7 @@ import { GUARD_ERROR_CODES } from '@proton/payments/core/subscription/guard';
 import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
+import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import {
     buildLumoSubscription,
@@ -35,6 +36,7 @@ import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { Renew, SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
 import * as useFlagModule from '@proton/unleash/useFlag';
+import { useVariant } from '@proton/unleash/useVariant';
 
 import {
     ContextSubscriptionContainer,
@@ -80,6 +82,7 @@ describe('SubscriptionContainer', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.mocked(useVariant).mockReturnValue({ name: 'disabled' });
 
         props = {
             app: 'proton-mail',
@@ -146,6 +149,76 @@ describe('SubscriptionContainer', () => {
                     }),
                 })
             );
+        });
+    });
+
+    it('shows the optional add-ons above the billing cycles', async () => {
+        props.app = 'proton-account';
+        props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+        props.planIDs = { [PLANS.BUNDLE]: 1 };
+
+        renderWithProviders(<ContextSubscriptionContainer {...props} />);
+        await waitUntilChecked();
+
+        const heading = screen.getByRole('heading', { name: 'Subscription options' });
+        const meetBanner = screen.getByTestId('meet-addon-banner');
+        const cycle = screen.getByTestId('cycle-12');
+        expect(heading.compareDocumentPosition(meetBanner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(meetBanner.compareDocumentPosition(cycle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('shows the optional add-ons under the billing cycles in the optional placement', async () => {
+        vi.mocked(useVariant).mockReturnValue({ name: 'optional' });
+        props.app = 'proton-account';
+        props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+        props.planIDs = { [PLANS.BUNDLE]: 1 };
+
+        renderWithProviders(<ContextSubscriptionContainer {...props} />);
+        await waitUntilChecked();
+
+        expect(screen.getByRole('heading', { name: 'Subscription options' })).toBeInTheDocument();
+        const cycle = screen.getByTestId('cycle-12');
+        const optionalAddons = screen.getByTestId('optional-addons');
+        expect(cycle.compareDocumentPosition(optionalAddons) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(optionalAddons).toContainElement(screen.getByTestId('meet-addon-row'));
+        expect(screen.queryByTestId('meet-addon-banner')).not.toBeInTheDocument();
+    });
+
+    describe('CheckoutAddonsPlacement exposure', () => {
+        const renderUnlimitedCheckout = async () => {
+            props.app = 'proton-account';
+            props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+            props.planIDs = { [PLANS.BUNDLE]: 1 };
+
+            renderWithProviders(<ContextSubscriptionContainer {...props} />);
+            await waitUntilChecked();
+        };
+
+        it.each(['default', 'optional', 'no-addons'] as const)(
+            'reports the %s arm once per modal, also after going back to plan selection',
+            async (variant) => {
+                const reportSpy = vi
+                    .spyOn(checkoutTelemetry.subscriptionContainer, 'reportCheckoutAddonsPlacementSeen')
+                    .mockImplementation(() => {});
+                vi.mocked(useVariant).mockReturnValue({ name: variant });
+                await renderUnlimitedCheckout();
+
+                fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
+                fireEvent.click(await screen.findByTestId(`select-${PLANS.BUNDLE}`));
+                await waitUntilChecked();
+
+                expect(reportSpy).toHaveBeenCalledTimes(1);
+                expect(reportSpy).toHaveBeenCalledWith({ variant });
+            }
+        );
+
+        it('does not report when the flag is disabled', async () => {
+            const reportSpy = vi
+                .spyOn(checkoutTelemetry.subscriptionContainer, 'reportCheckoutAddonsPlacementSeen')
+                .mockImplementation(() => {});
+            await renderUnlimitedCheckout();
+
+            expect(reportSpy).not.toHaveBeenCalled();
         });
     });
 

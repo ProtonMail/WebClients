@@ -1,4 +1,3 @@
-import { APPS } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import { buildMultiSubscriptionContext } from '../../testing/buildMultiSubscriptionContext';
@@ -9,7 +8,6 @@ import type { AddonCustomizerContext } from './interfaces';
 import {
     domainVpnBusinessGate,
     notExternallyManagedLumo,
-    notInMailOrCalendarContext,
     notOfferedOnDrivePlus,
     notSoldOnSingleUserB2CPlan,
     passesCouponGate,
@@ -69,51 +67,10 @@ describe('passesCouponGate', () => {
     });
 });
 
-describe('notInMailOrCalendarContext', () => {
-    it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])('fails in %s when the addon is not selected', (app) => {
-        expect(notInMailOrCalendarContext(ADDON_PREFIXES.LUMO)(ctx({ planIDs: { [PLANS.MAIL]: 1 }, app }))).toBe(false);
-        expect(notInMailOrCalendarContext(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [PLANS.MAIL]: 1 }, app }))).toBe(false);
-    });
-
-    it('passes in Mail when the addon is already selected', () => {
-        expect(
-            notInMailOrCalendarContext(ADDON_PREFIXES.LUMO)(
-                ctx({ planIDs: { [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 }, app: APPS.PROTONMAIL })
-            )
-        ).toBe(true);
-        expect(
-            notInMailOrCalendarContext(ADDON_PREFIXES.MEET)(
-                ctx({ planIDs: { [PLANS.MAIL]: 1, [ADDON_NAMES.MEET_MAIL]: 1 }, app: APPS.PROTONMAIL })
-            )
-        ).toBe(true);
-    });
-
-    it.each([PLANS.MAIL_PRO, PLANS.MAIL_BUSINESS, PLANS.BUNDLE_PRO_2024])(
-        'passes in Mail and Calendar when the selected plan is the business plan %s',
-        (plan) => {
-            for (const app of [APPS.PROTONMAIL, APPS.PROTONCALENDAR]) {
-                expect(notInMailOrCalendarContext(ADDON_PREFIXES.LUMO)(ctx({ planIDs: { [plan]: 1 }, app }))).toBe(
-                    true
-                );
-                expect(notInMailOrCalendarContext(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [plan]: 1 }, app }))).toBe(
-                    true
-                );
-            }
-        }
-    );
-
-    it.each([APPS.PROTONDRIVE, APPS.PROTONACCOUNT, undefined])('passes in %s', (app) => {
-        expect(notInMailOrCalendarContext(ADDON_PREFIXES.LUMO)(ctx({ planIDs: { [PLANS.MAIL]: 1 }, app }))).toBe(true);
-    });
-});
-
 describe('notOfferedOnDrivePlus', () => {
-    it.each([APPS.PROTONDRIVE, APPS.PROTONMAIL, APPS.PROTONACCOUNT, undefined])(
-        'fails on Drive Plus when the addon is not selected, opened from %s',
-        (app) => {
-            expect(notOfferedOnDrivePlus(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [PLANS.DRIVE]: 1 }, app }))).toBe(false);
-        }
-    );
+    it('fails on Drive Plus when the addon is not selected', () => {
+        expect(notOfferedOnDrivePlus(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [PLANS.DRIVE]: 1 } }))).toBe(false);
+    });
 
     it('passes on Drive Plus when the addon is already selected', () => {
         expect(
@@ -135,9 +92,7 @@ describe('notOfferedOnDrivePlus', () => {
     });
 
     it.each([PLANS.DRIVE_1TB, PLANS.BUNDLE, PLANS.DRIVE_BUSINESS])('passes on %s in the Drive app', (plan) => {
-        expect(notOfferedOnDrivePlus(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [plan]: 1 }, app: APPS.PROTONDRIVE }))).toBe(
-            true
-        );
+        expect(notOfferedOnDrivePlus(ADDON_PREFIXES.MEET)(ctx({ planIDs: { [plan]: 1 } }))).toBe(true);
     });
 });
 

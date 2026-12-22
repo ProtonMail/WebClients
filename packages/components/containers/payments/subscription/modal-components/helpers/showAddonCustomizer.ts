@@ -4,7 +4,6 @@ import type { CouponConfigMetadata } from '@proton/payments/core/coupon-config/i
 import type { FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
-import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
 
 /**
@@ -19,14 +18,12 @@ export function showAddonCustomizer(
         couponConfig,
         planIDs,
         isSignup = false,
-        app,
         multiSubscriptionContext,
     }: {
         subscription: Subscription | FreeSubscription;
         couponConfig: CouponConfigMetadata | undefined;
         planIDs: PlanIDs;
         isSignup?: boolean;
-        app?: ProductParam;
         multiSubscriptionContext: MultiSubscriptionContext;
     }
 ): boolean {
@@ -44,7 +41,6 @@ export function showAddonCustomizer(
         bannerHiddenByCoupon,
         featureFlagEnabled,
         isSignup,
-        app,
         multiSubscriptionContext,
     };
 

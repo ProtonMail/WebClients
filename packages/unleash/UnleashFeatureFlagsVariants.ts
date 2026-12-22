@@ -11,11 +11,11 @@ export const FLAGS_WITH_VARIANT = [
     'WebApiRateLimiter',
     'MaxContactsImport',
     'ShowLiteAppCheckoutV2',
+    'CheckoutAddonsPlacement',
     'MeetSpotlightType',
     'OrganizationLevelEasySwitch',
     'B2BAlwaysOnWindowsRelease',
     'MeetScreenShareAudioSupportedElectronVersion',
-    'CheckoutCondensedAddons',
     'InboxBringYourOwnEmailCleanupExperiment',
     'PingOMaticEventLoopInterval',
     'OnboardingStepsExperiment',
@@ -41,7 +41,7 @@ export type OrganizationLevelEasySwitchVariant = 'Config';
 export type B2BAlwaysOnWindowsReleaseVariant = 'version';
 export type MeetScreenShareAudioSupportedElectronVersionVariant = 'version';
 export type PingOMaticEventLoopIntervalVariant = 'Config';
-export type CheckoutCondensedAddonsVariant = 'control' | 'condensed';
+export type CheckoutAddonsPlacementVariant = 'default' | 'optional' | 'no-addons';
 export type InboxBringYourOwnEmailCleanupExperimentVariant = 'Control' | 'Treatment';
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
@@ -75,11 +75,11 @@ type FeatureFlagVariantMap = {
     MeetSpotlightType: VariantReturnType<MeetSpotlightTypeVariant>;
     B2BAlwaysOnWindowsRelease: VariantReturnType<B2BAlwaysOnWindowsReleaseVariant>;
     MeetScreenShareAudioSupportedElectronVersion: VariantReturnType<MeetScreenShareAudioSupportedElectronVersionVariant>;
-    CheckoutCondensedAddons: VariantReturnType<CheckoutCondensedAddonsVariant>;
     InboxBringYourOwnEmailCleanupExperiment: VariantReturnType<InboxBringYourOwnEmailCleanupExperimentVariant>;
     PingOMaticEventLoopInterval: VariantReturnType<PingOMaticEventLoopIntervalVariant>;
     OnboardingStepsExperiment: VariantReturnType<OnboardingStepsExperimentVariant>;
     PostSignupSurveyExperiment: VariantReturnType<PostSignupSurveyExperimentVariant>;
+    CheckoutAddonsPlacement: VariantReturnType<CheckoutAddonsPlacementVariant>;
     BookmarkNudgeExperiment: VariantReturnType<BookmarkNudgeExperimentVariant>;
     UpgradePageMailPlusMonthlyExperiment: VariantReturnType<UpgradePageMailPlusMonthlyExperimentVariant>;
     BYOEFreeTrial: VariantReturnType<BYOEFreeTrialVariant>;

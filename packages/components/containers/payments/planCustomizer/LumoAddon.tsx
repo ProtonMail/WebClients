@@ -3,6 +3,7 @@ import { type ReactElement, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { IcBrandLumo } from '@proton/icons/icons/IcBrandLumo';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import useSubscriptionModalTelemetry from '@proton/payments-hooks/telemetry/useSubscriptionModalTelemetry';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
@@ -43,7 +44,6 @@ interface LumoAddonProps extends Omit<NumberCustomiserProps, 'label' | 'tooltip'
     addon: Plan;
     onAddLumo: () => void;
     telemetryContext: PaymentTelemetryContext;
-    /** Checkout experiment CheckoutCondensedAddons: render a row of the condensed addons card instead of the banner. */
     condensed?: boolean;
 }
 
@@ -64,7 +64,9 @@ const LumoAddon = ({ price, onAddLumo, value, telemetryContext, condensed = fals
         if (condensed) {
             return (
                 <CondensedAddonRow
+                    icon={<IcBrandLumo size={5} />}
                     name={LUMO_APP_NAME}
+                    subtitle={c('collider_2025: Info').t`Privacy-first AI assistant`}
                     price={price}
                     description={getLumoAddonDescription()}
                     onAdd={handleAdd}

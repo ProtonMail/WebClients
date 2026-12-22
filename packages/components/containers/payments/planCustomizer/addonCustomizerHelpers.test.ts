@@ -119,6 +119,57 @@ describe('computeAddonCustomizerItems', () => {
         expect(items.map((i) => i.addonName)).toContain(ADDON_NAMES.MEET_MAIL_PRO);
     });
 
+    describe('Meet visibility rules', () => {
+        const ruleArgs = { ...baseArgs, addonFlags: {}, isSignup: false };
+
+        it('shows Meet on Proton Unlimited', () => {
+            const items = computeAddonCustomizerItems({
+                ...ruleArgs,
+                normalizedSelectedPlan: buildNormalizedPlan({ [PLANS.BUNDLE]: 1 }),
+            });
+
+            expect(items.map((i) => i.addonName)).toContain(ADDON_NAMES.MEET_BUNDLE);
+        });
+
+        it('hides Meet when the coupon hides its banner', () => {
+            const items = computeAddonCustomizerItems({
+                ...ruleArgs,
+                normalizedSelectedPlan: buildNormalizedPlan({ [PLANS.BUNDLE]: 1 }),
+                couponConfig: { coupons: 'TEST', hideMeetAddonBanner: true },
+            });
+
+            expect(items.map((i) => i.addonName)).not.toContain(ADDON_NAMES.MEET_BUNDLE);
+        });
+
+        it('keeps Meet when the coupon hides its banner but Meet is already selected', () => {
+            const items = computeAddonCustomizerItems({
+                ...ruleArgs,
+                normalizedSelectedPlan: buildNormalizedPlan({ [PLANS.BUNDLE]: 1, [ADDON_NAMES.MEET_BUNDLE]: 1 }),
+                couponConfig: { coupons: 'TEST', hideMeetAddonBanner: true },
+            });
+
+            expect(items.map((i) => i.addonName)).toContain(ADDON_NAMES.MEET_BUNDLE);
+        });
+
+        it('hides Meet on Drive Plus', () => {
+            const items = computeAddonCustomizerItems({
+                ...ruleArgs,
+                normalizedSelectedPlan: buildNormalizedPlan({ [PLANS.DRIVE]: 1 }),
+            });
+
+            expect(items.map((i) => i.addonName)).not.toContain(ADDON_NAMES.MEET_DRIVE);
+        });
+
+        it('keeps Meet on Drive Plus when Meet is already selected', () => {
+            const items = computeAddonCustomizerItems({
+                ...ruleArgs,
+                normalizedSelectedPlan: buildNormalizedPlan({ [PLANS.DRIVE]: 1, [ADDON_NAMES.MEET_DRIVE]: 1 }),
+            });
+
+            expect(items.map((i) => i.addonName)).toContain(ADDON_NAMES.MEET_DRIVE);
+        });
+    });
+
     it('each item has required fields', () => {
         const items = computeAddonCustomizerItems({
             ...baseArgs,

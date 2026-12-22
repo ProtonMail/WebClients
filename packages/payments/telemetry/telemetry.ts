@@ -34,9 +34,9 @@ import {
 import {
     reportAudienceChange,
     reportChangeStep,
-    reportCheckoutCondensedAddonsExperimentSeen,
     reportClosedByUser,
     reportPlanDescriptionInteraction,
+    reportCheckoutAddonsPlacementSeen,
 } from './subscription-container';
 
 /**
@@ -81,7 +81,7 @@ export const checkoutTelemetry = {
         reportClosedByUser,
         /** Report step navigation (plan_selection ↔ checkout) */
         reportChangeStep,
-        /** Report first exposure to the condensed add-ons checkout experiment variant (eligible users only) */
-        reportCheckoutCondensedAddonsExperimentSeen,
+        /** Report exposure to the CheckoutAddonsPlacement experiment (eligible checkouts only) */
+        reportCheckoutAddonsPlacementSeen,
     },
 };

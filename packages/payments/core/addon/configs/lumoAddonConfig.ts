@@ -7,7 +7,6 @@ import { ADDON_PREFIXES, MAX_LUMO_ADDON, MAX_MEMBER_LUMO_ADDON, PLANS, TRIAL_MAX
 import type { AddonConfig } from '../interfaces';
 import {
     notExternallyManagedLumo,
-    notInMailOrCalendarContext,
     notSoldOnSingleUserB2CPlan,
     passesCouponGate,
     planSupportsAddon,
@@ -41,7 +40,6 @@ export const LUMO_ADDON_CONFIG: AddonConfig = {
             planSupportsAddon(ADDON_PREFIXES.LUMO),
             notExternallyManagedLumo,
             passesCouponGate(ADDON_PREFIXES.LUMO),
-            notInMailOrCalendarContext(ADDON_PREFIXES.LUMO),
             notSoldOnSingleUserB2CPlan,
         ],
     },

@@ -1,9 +1,4 @@
-import { APPS } from '@proton/shared/lib/constants';
-import {
-    getAddonNameByPlan,
-    getIsB2BAudienceFromPlanIDs,
-    getPlanNameFromIDs,
-} from '@proton/shared/lib/payments/plan/helpers';
+import { getAddonNameByPlan, getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 
 import { ADDON_PREFIXES, PLANS } from '../constants';
 import { hasAddonFromPlanIDs } from '../plan/addons';
@@ -25,16 +20,6 @@ export const passesCouponGate =
     (addonType: ADDON_PREFIXES): AddonVisibilityRule =>
     ({ planIDs, bannerHiddenByCoupon }) =>
         !bannerHiddenByCoupon || hasAddonFromPlanIDs(addonType, planIDs);
-
-/** Hidden when checkout is opened from Mail or Calendar (web app or their account dashboard), unless the
- *  selected plan is a business plan or the addon is already selected. */
-export const notInMailOrCalendarContext =
-    (addonType: ADDON_PREFIXES): AddonVisibilityRule =>
-    ({ planIDs, app, subscription }) =>
-        (app !== APPS.PROTONMAIL && app !== APPS.PROTONCALENDAR) ||
-        getIsB2BAudienceFromPlanIDs(planIDs) ||
-        hasAddonFromPlanIDs(addonType, planIDs) ||
-        hasAddonFromPlanIDs(addonType, getPlanIDs(subscription));
 
 export const notOfferedOnDrivePlus =
     (addonType: ADDON_PREFIXES): AddonVisibilityRule =>

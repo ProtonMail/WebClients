@@ -7,16 +7,25 @@ import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import generateUID from '@proton/utils/generateUID';
 
-// Checkout experiment CheckoutCondensedAddons: one addon row inside CondensedAddonsCard (name, price, info toggle, Add).
 interface CondensedAddonRowProps {
+    icon: ReactElement;
     name: string;
+    subtitle: string;
     price: ReactElement;
     description: string;
     onAdd: () => void;
     testId: string;
 }
 
-export const CondensedAddonRow = ({ name, price, description, onAdd, testId }: CondensedAddonRowProps) => {
+export const CondensedAddonRow = ({
+    icon,
+    name,
+    subtitle,
+    price,
+    description,
+    onAdd,
+    testId,
+}: CondensedAddonRowProps) => {
     const [open, setOpen] = useState(false);
     const [uid] = useState(() => generateUID('condensed-addon'));
 
@@ -25,9 +34,16 @@ export const CondensedAddonRow = ({ name, price, description, onAdd, testId }: C
 
     return (
         <div data-testid={testId}>
-            <div className="flex flex-nowrap items-center gap-2">
+            <div className="flex flex-nowrap items-center gap-3">
+                <span className="shrink-0 flex items-center justify-center rounded-lg bg-primary color-invert p-2">
+                    {icon}
+                </span>
                 <span className="flex-1">
-                    <strong>{name}</strong> <span className="color-weak">{price}</span>
+                    <strong className="block">{name}</strong>
+                    <span className="text-sm color-weak">{subtitle}</span>
+                </span>
+                <span className="shrink-0 text-right w-custom" style={{ '--w-custom': '6em' }}>
+                    {price}
                 </span>
                 <Button
                     shape="ghost"

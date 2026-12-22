@@ -77,11 +77,11 @@ exports[`event payloads sent to Proton Analytics > change_step 1`] = `
 }
 `;
 
-exports[`event payloads sent to Proton Analytics > checkout_condensed_addons_experiment_seen 1`] = `
+exports[`event payloads sent to Proton Analytics > checkout_addons_placement_seen 1`] = `
 {
-  "event": "subscription_modification_checkout_condensed_addons_experiment_seen",
+  "event": "subscription_modification_checkout_addons_placement_seen",
   "payload": {
-    "variant": "condensed",
+    "variant": "optional",
   },
 }
 `;
