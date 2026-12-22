@@ -607,6 +607,9 @@
       "Create recovery phrase": [
         "Opprett gjenopprettingsfrase"
       ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
       "Create users": [
         "Opprett brukere"
       ],
@@ -1019,7 +1022,7 @@
         "Lær om gjenopprettingsalternativer"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Load more": [
         "Last inn mer"
@@ -1642,6 +1645,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
+      ],
       "Use a different card": [
         "Bruk et annet kort"
       ],
@@ -1992,6 +1998,11 @@
     "Admin": {
       "admin": [
         "administrator"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     },
     "Admin roles onboarding": {
@@ -3758,7 +3769,7 @@
     },
     "cta": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "customer_support.feature.all": {
@@ -5022,6 +5033,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan ikke koble til den eksterne kontoen"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kan også sjekke vår ${ statusPageLink }"
       ],
@@ -5598,6 +5612,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "Bruk en e-post på et domene som er konfigurert for SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
@@ -7352,6 +7369,9 @@
       "${ storage } storage": [
         "${ storage } lagringsplass"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } igjen av prøveperioden. ${ addPaymentMethodLink } for å unngå å miste tilgang. ${ learnMoreLink }"
       ],
@@ -8568,16 +8588,16 @@
         "Lær hvordan å logge inn på ${ VPN_APP_NAME } med tredjeparts VPN-applikasjoner."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about Gateways": [
-        "Lær mer om gateway-servere"
+        "Les mer om gateway-servere"
       ],
       "Learn more about groups": [
-        "Lær mer om grupper"
+        "Les mer om grupper"
       ],
       "Learn more about single sign-on": [
-        "Lær mer om enkel pålogging"
+        "Les mer om enkel pålogging"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -9207,6 +9227,9 @@
       ],
       "Storage used by this user": [
         "Lagringsplass anvendt av denne brukeren"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
       ],
       "Submit": [
         "Send inn"
@@ -9922,6 +9945,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Du kan også slå sammen importerte kalendere med eksisterende ${ BRAND_NAME }-kalendere."
       ],
@@ -10138,6 +10164,9 @@
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Dataene dine er klare til import fra ${ importedEmailAddressStrong } til din ${ BRAND_NAME }-konto."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -11748,7 +11777,7 @@
         "Lær hvordan"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Manage addresses": [
         "Administrer adresser"
@@ -11845,7 +11874,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -16484,7 +16513,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -17712,7 +17741,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -19228,6 +19257,9 @@
       "Make your business stand out": [
         "Få bedriften din til å skille seg ut"
       ],
+      "Members": [
+        "Medlemmer"
+      ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migrer organisasjonen din til ${ BRAND_NAME }"
       ],
@@ -19527,6 +19559,9 @@
       ],
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ],
       "Set up your organization": [
         "Konfigurer organisasjonen din"

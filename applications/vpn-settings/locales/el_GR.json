@@ -36,6 +36,9 @@
       "12-word phrase": [
         "φράση 12 λέξεων"
       ],
+      "Access tokens": [
+        "Διακριτικά πρόσβασης"
+      ],
       "Account events": [
         "Συμβάντα λογαριασμού"
       ],
@@ -54,6 +57,18 @@
       "Allow list": [
         "Λίστα επιτρεπόμενων"
       ],
+      "API access": [
+        "Πρόσβαση API"
+      ],
+      "API credits": [
+        "Πιστωτικές μονάδες API"
+      ],
+      "API keys": [
+        "Κλειδία API"
+      ],
+      "API usage": [
+        "Χρήση API"
+      ],
       "Audit log": [
         "Αρχείο ελέγχου"
       ],
@@ -62,6 +77,9 @@
       ],
       "Automatic renewal": [
         "Αυτόματη ανανέωση"
+      ],
+      "Automatic top-up": [
+        "Αυτόματη αναπλήρωση"
       ],
       "Automatically delete data": [
         "Αυτόματη διαγραφή δεδομένων"
@@ -174,6 +192,9 @@
       "Light mode": [
         "Φωτεινή λειτουργία"
       ],
+      "Members": [
+        "Μέλη"
+      ],
       "Mnemonic": [
         "Μνημονικό"
       ],
@@ -272,6 +293,12 @@
       ],
       "Telemetry": [
         "Τηλεμετρία"
+      ],
+      "Tokens": [
+        "Μονάδες"
+      ],
+      "Top up": [
+        "Αναπλήρωση"
       ],
       "Trusted contact": [
         "Αξιόπιστη επαφή"
@@ -2220,6 +2247,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Τρέχουσα συνεδρία"
+      ],
+      "Update app to enable PQC support": [
+        "Ενημερώστε την εφαρμογή για να ενεργοποιήσετε την υποστήριξη PQC"
       ]
     },
     "bf2023: Action": {
@@ -15213,6 +15243,9 @@
       "Data retention": [
         "Διατήρηση δεδομένων"
       ],
+      "Devices": [
+        "Συσκευές"
+      ],
       "Domain names": [
         "Ονόματα τομέων"
       ],
@@ -15301,6 +15334,20 @@
       ],
       "update": [
         "ενημέρωση"
+      ]
+    },
+    "Permission description": {
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Διαχειριστείτε τους κοινόχρηστους διακομιστές ${ VPN_SHORT_APP_NAME } και το ποιος μπορεί να τους χρησιμοποιήσει"
+      ],
+      "Manage users of your organization": [
+        "Διαχειριστείτε τους χρήστες του οργανισμού σας"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Δείτε την κατάσταση των κωδικών πρόσβασης και τη χρήση του ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Συγχρονίστε αυτόματα τους χρήστες από τον πάροχο ταυτότητάς σας"
       ]
     },
     "Permission section": {
@@ -19100,6 +19147,12 @@
       "Amount due": [
         "Οφειλόμενο ποσό"
       ],
+      "API keys": [
+        "Κλειδία API"
+      ],
+      "API usage": [
+        "Χρήση API"
+      ],
       "App": [
         "Εφαρμογή"
       ],
@@ -19144,6 +19197,9 @@
       ],
       "Auto-deletion is active": [
         "Η αυτόματη διαγραφή είναι ενεργή"
+      ],
+      "Balance": [
+        "Υπόλοιπο"
       ],
       "Billing cycle": [
         "Κύκλος χρέωσης"
@@ -19754,6 +19810,9 @@
       ],
       "Make your business stand out": [
         "Κάντε την επιχείρησή σας να ξεχωρίζει"
+      ],
+      "Members": [
+        "Μέλη"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Μετεγκαταστήσετε τον οργανισμό σας στο ${ BRAND_NAME }"

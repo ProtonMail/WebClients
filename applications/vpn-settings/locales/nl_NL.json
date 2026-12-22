@@ -115,7 +115,7 @@
         "Desktop- en mobiele apps"
       ],
       "Digital legacy": [
-        "Digitaal achterhaald"
+        "Digitale nalatenschap"
       ],
       "Downgrade to Free": [
         "Downgraden naar Free"
@@ -4095,7 +4095,7 @@
         "Stel accounts in voor alle gebruikers en nodig hen uit om lid te worden van ${ BRAND_NAME }."
       ],
       "Share error logs with ${ BRAND_NAME }": [
-        "Deel foutenlogs met ${ BRAND_NAME }"
+        "Foutenlogboeken delen met ${ BRAND_NAME }"
       ],
       "Share performance data and usage statistics with ${ BRAND_NAME }": [
         "Prestatiegegevens en gebruiksstatistieken delen met ${ BRAND_NAME }"
@@ -7811,6 +7811,9 @@
       "Are you sure you want to cancel editing the group?": [
         "Weet u zeker dat u het bewerken van de groep wilt annuleren?"
       ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Weet u zeker dat u de functie ${ roleName } wilt verwijderen?"
+      ],
       "Are you sure you want to discard your changes?": [
         "Weet u zeker dat u uw wijzigingen ongedaan wilt maken?"
       ],
@@ -7837,6 +7840,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Vraag de beheerder van uw organisatie om Gateways in te stellen."
+      ],
+      "Assigned directly": [
+        "Rechtstreeks toegewezen"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Voer minstens ${ BETTER_PASSWORD_LENGTH } tekens in"
@@ -9152,6 +9158,9 @@
       "Podcast": [
         "Podcast"
       ],
+      "Predefined roles can't be deleted": [
+        "Vooraf gedefinieerde functies kunnen niet worden verwijderd"
+      ],
       "Preference saved": [
         "Voorkeur opgeslagen"
       ],
@@ -9636,7 +9645,7 @@
         "Dit wachtwoord wordt gebruikt om in te loggen op uw ${ BRAND_NAME }-account."
       ],
       "This role can't be edited": [
-        "Deze rol kan niet worden bewerkt"
+        "Deze functie kan niet worden bewerkt"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Deze service is niet beschikbaar voor gebruikers die inloggen met Single Sign-On."
@@ -10118,6 +10127,10 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Met ${ AUTHENTICATOR_APP_NAME } kunt u:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Met ${ groupUserCount } gebruiker die via een groep aan de functie is toegewezen",
+        "Met ${ groupUserCount } gebruikers die via een groep aan de functie zijn toegewezen"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Met een ${ boldProfessionalPlan } plan, kan u ${ boldDedicatedServers } kopen voor uw organisatie en ${ boldGateways } opzetten om te beheren welke gebruikers er toegang tot hebben."
       ],
@@ -10409,7 +10422,7 @@
         "Uw account werd succesvol bijgewerkt met deze promotie."
       ],
       "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
-        "De goedkeuring van uw beheerder is verlopen voordat u een nieuw wachtwoord heeft ingesteld. Begin opnieuw en vraag uw beheerder om het opnieuw instellen van uw wachtwoord opnieuw goed te keuren."
+        "De goedkeuring van uw beheerder is verlopen voordat u een nieuw wachtwoord heeft ingesteld. Begin opnieuw en vraag uw beheerder om het opnieuw instellen van uw wachtwoord goed te keuren."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Uw Always-on VPN-apparaatprofiel is klaar voor implementatie."
@@ -18576,6 +18589,12 @@
       "Problem reported": [
         "Probleem gerapporteerd"
       ],
+      "Role created": [
+        "Functie aangemaakt"
+      ],
+      "Role deleted": [
+        "Functie verwijderd"
+      ],
       "Service account deleted": [
         "Serviceaccount verwijderd"
       ],
@@ -18949,7 +18968,7 @@
         "Account en wachtwoord"
       ],
       "Account monitor and security logs": [
-        "Account monitor en beveiligingslogs"
+        "Accountmonitor en beveiligingslogboeken"
       ],
       "Account recovery": [
         "Accountherstel"
@@ -19376,6 +19395,9 @@
       "Delete account": [
         "Account verwijderen"
       ],
+      "Delete admin role?": [
+        "Beheerdersfunctie verwijderen?"
+      ],
       "Delete from list?": [
         "Uit lijst verwijderen?"
       ],
@@ -19732,6 +19754,9 @@
       ],
       "Make your business stand out": [
         "Laat uw bedrijf opvallen"
+      ],
+      "Members": [
+        "Leden"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migreer uw organisatie naar ${ BRAND_NAME }"

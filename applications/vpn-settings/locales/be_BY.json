@@ -36,6 +36,9 @@
       "12-word phrase": [
         "Фраза з 12 слоў"
       ],
+      "Access tokens": [
+        "Токены доступу"
+      ],
       "Account events": [
         "Падзеі ўліковага запісу"
       ],
@@ -53,6 +56,18 @@
       ],
       "Allow list": [
         "Спіс дазволеных"
+      ],
+      "API access": [
+        "Доступ да API"
+      ],
+      "API credits": [
+        "Крэдыты API"
+      ],
+      "API keys": [
+        "Ключы API"
+      ],
+      "API usage": [
+        "Выкарыстанне API"
       ],
       "Audit log": [
         "Журнал аўдыту"
@@ -174,6 +189,9 @@
       "Light mode": [
         "Светлы рэжым"
       ],
+      "Members": [
+        "Удзельнікі"
+      ],
       "Mnemonic": [
         "Мнемоніка"
       ],
@@ -273,6 +291,12 @@
       "Telemetry": [
         "Тэлеметрыя"
       ],
+      "Tokens": [
+        "Токены"
+      ],
+      "Top up": [
+        "Папоўніць"
+      ],
       "Trusted contact": [
         "Давераны кантакт"
       ],
@@ -327,6 +351,9 @@
       ],
       "Activate": [
         "Актываваць"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Актываваць ${ PROTON_SENTINEL_NAME }"
       ],
       "Activate organization key": [
         "Актываваць ключ арганізацыі"
@@ -1483,6 +1510,9 @@
       "Show all": [
         "Паказаць усе"
       ],
+      "Show load history for ${ ip }": [
+        "Паказаць гісторыю загрузак для ${ ip }"
+      ],
       "Show more": [
         "Паказаць больш"
       ],
@@ -1668,6 +1698,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Скарыстацца ${ VPN_SHORT_APP_NAME } для захавання прыватнасці даных"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Скарыстацца іншай карткай"
@@ -1972,10 +2005,10 @@
         "Уключыць E2EE пошты"
       ],
       "Generate missing keys": [
-        "Згенерыраваць ключы, якія адсутнічаюць"
+        "Згенерыраваць адсутныя ключы"
       ],
       "Generate missing keys for address “${ emailAddress }”": [
-        "Згенерыраваць прапушчаныя ключы для адраса “${ emailAddress }”"
+        "Згенерыраваць адсутныя ключы для адраса “${ emailAddress }”"
       ],
       "Grant permission": [
         "Даць дазвол"
@@ -2037,6 +2070,11 @@
     "Admin": {
       "admin": [
         "адміністратар"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     },
     "Admin roles onboarding": {
@@ -2214,6 +2252,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Бягучы сеанс"
+      ],
+      "Update app to enable PQC support": [
+        "Абнавіце праграму, каб уключыць падтрымку PQC"
       ]
     },
     "bf2023: Action": {
@@ -2734,7 +2775,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -3955,6 +3996,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Спачатку сканфігурыруйце гэтыя функцыі для актывацыі сваёй арганізацыі, а потым наладзьце адрас сваёй электроннай пошты."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Падключыце свой уліковы запіс ${ BRAND_NAME } да іншага сэрвісу."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Падключыце сваю CRM, вэб-сайт, прынтары і іншае."
       ],
@@ -4050,6 +4094,9 @@
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Наладзьце ўліковыя запісы для ўсіх карыстальнікаў і запрасіце іх далучыцца да ${ BRAND_NAME }."
+      ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Абагульванне журналаў з дапамогай ${ BRAND_NAME }"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Спрасціце сінхранізацыю і планаванне з дапамогай абагуленых календароў."
@@ -4167,6 +4214,9 @@
       ]
     },
     "Disable domain mail": {
+      "Converting addresses": [
+        "Пераўтварэнне адрасоў"
+      ],
       "Use domain for SSO only?": [
         "Выкарыстоўваць дамен толькі для SSO?"
       ],
@@ -4197,6 +4247,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS кіруецца ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Спраўджана"
       ]
@@ -5062,6 +5115,9 @@
       "A group with this name already exists": [
         "Група з такой назвай ужо існуе"
       ],
+      "Add and verify a custom domain to create service accounts.": [
+        "Дадайце і спраўдзіце карыстальніцкі дамен, каб стварыць сэрвісны ўліковы запіс."
+      ],
       "Address cannot be yours": [
         "Адрас не можа быць вашым"
       ],
@@ -5079,6 +5135,9 @@
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "Сума ніжэй за мінімум (${ minimumAmount })."
+      ],
+      "An administrator denied the password reset": [
+        "Адміністратар забараніў скіданне пароля"
       ],
       "Authentication canceled.": [
         "Аўтэнтыфікацыя скасавана."
@@ -5146,6 +5205,9 @@
       "Enter 6 digits": [
         "Увядзіце 6 лічбаў"
       ],
+      "Enter a whole number": [
+        "Увядзіце цэлы лік"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Увядзіце сваё імя карыстальніка без дамена (@example.com)"
       ],
@@ -5178,6 +5240,9 @@
       ],
       "Failed to update detailed monitoring.": [
         "Не ўдалося абнавіць падрабязнае назіранне."
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Занадта вялікі файл. Ваш лагатып павінен быць 10 МБ або менш."
       ],
       "Folder name cannot be empty.": [
         "Назва папкі не можа быць пустой."
@@ -5283,6 +5348,9 @@
       ],
       "No emails found to import - the account does not have an inbox": [
         "Не знойдзена лістоў для імпартавання - уліковы запіс не мае ўваходных"
+      ],
+      "No free address was found for this name. Try another name.": [
+        "Для гэтай назвы не знойдзена свабоднага адраса. Паспрабуйце іншую назву."
       ],
       "No image selected": [
         "Відарыс не выбраны"
@@ -5556,6 +5624,9 @@
       ],
       "This label name is not available. Please choose a different name.": [
         "Гэта назва для меткі недаступна. Выберыце іншую назву."
+      ],
+      "This name does not make a valid address. Try another name.": [
+        "З гэтым імем немагчыма стварыць сапраўдны адрас. Паспрабуйце іншую назву."
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Гэта фраза не зможа аднавіць ваш уліковы запіс. Вы зможаце згенерыраваць новую фразу для ўпэўненасці ў тым, што ваш уліковы запіс можна будзе аднавіць у будучыні."
@@ -6378,6 +6449,9 @@
       ],
       "Touch your security key to continue.": [
         "Дакраніцеся да свайго ключа бяспекі, каб працягнуць."
+      ],
+      "Use a physical U2F or FIDO2 key": [
+        "Выкарыстанне фізічнага ключа U2F або FIDO2"
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Выкарыстоўваць адбітак пальца, распазнаванне твару, PIN-код або блакіроўку экрана гэтай прылады"
@@ -7209,6 +7283,12 @@
         "${ changes } дазволаў",
         "${ changes } дазволаў"
       ],
+      "${ changes }/${ total } permission": [
+        "Дазволаў: ${ changes }/${ total }",
+        "Дазволаў: ${ changes }/${ total }",
+        "Дазволаў: ${ changes }/${ total }",
+        "Дазволаў: ${ changes }/${ total }"
+      ],
       "${ count } group": [
         "${ count } група",
         "${ count } групы",
@@ -7259,6 +7339,18 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: папярэдні прагляд у нізкай раздзяляльнасці"
+      ],
+      "${ groupCount } group selected": [
+        "Выбрана ${ groupCount } група",
+        "Выбрана ${ groupCount } групы",
+        "Выбрана ${ groupCount } груп",
+        "Выбрана ${ groupCount } груп"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "Выбрана: ${ groupPart } і ${ userPart }",
+        "Выбрана: ${ groupPart } і ${ userPart }",
+        "Выбрана: ${ groupPart } і ${ userPart }",
+        "Выбрана: ${ groupPart } і ${ userPart }"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength } удзельнік вашай сям'і з ${ canHaveTwoFAMembersLength } выкарыстоўвае двухфактарную аўтэнтыфікацыю.",
@@ -7466,6 +7558,12 @@
         "Знойдзена ${ total } карыстальнікі",
         "Знойдзена ${ total } карыстальнікаў",
         "Знойдзена ${ total } карыстальнікаў"
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } карыстальнік выбраны",
+        "${ userCount } карыстальнікі выбраны",
+        "${ userCount } карыстальнікаў выбраны",
+        "${ userCount } карыстальнікаў выбраны"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } хавае ваш трафік. ${ PASS_SHORT_APP_NAME } хавае вашу ідэнтычнасць\nз дапамогай неабмежаванай колькасці псеўданімаў **hide-my-email** і **абвестак цёмнай сеткі**, калі раптам адбудзецца ўцечка вашых даных."
@@ -7725,6 +7823,9 @@
       "Already allocated": [
         "Ужо вылучана"
       ],
+      "Already approved this sign-in?": [
+        "Ужо ўхвалялі гэты ўваход?"
+      ],
       "Already used": [
         "Ужо выкарыстоўваўся"
       ],
@@ -7751,6 +7852,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Вы сапраўды хочаце скасаваць рэдагаванне групы?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Вы сапраўды хочаце выдаліць ролю ${ roleName }?"
       ],
       "Are you sure you want to discard your changes?": [
         "Вы сапраўды хочаце адхіліць змены?"
@@ -7931,6 +8035,12 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Канфігурацыя аўтэнтыфікацыі SAML для вашай арганізацыі пры дапамозе пастаўшчыка пасведчанняў (такіх, як Microsoft Azure або Google Identity Platform). Гэта ўключыць SAML для ўсёй арганізацыі."
+      ],
+      "Connect a custom domain to add users": [
+        "Падключыце карыстальніцкі дамен, каб дадаць карыстальнікаў"
+      ],
+      "Connect a domain to add users.": [
+        "Падключэнне дамена, каб дадаць карыстальнікаў."
       ],
       "Connection data will be available in around 1 hour.": [
         "Даныя аб падключэнні будуць даступны прыблізна праз 1 гадзіну."
@@ -8276,6 +8386,9 @@
       ],
       "Ensure your organization is always protected": [
         "Пераканайцеся, што ваша арганізацыя заўсёды абаронена"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Увядзіце сапраўдную назву шлюза, каб працягнуць"
       ],
       "Enter code": [
         "Увядзіце код"
@@ -8661,11 +8774,17 @@
       "Let's get started by pressing the New group button above": [
         "Пачніце са стварэння новай групы націснуўшы адпаведную кнопку вышэй"
       ],
+      "Letters, digits, and dashes only": [
+        "Толькі літары, лічбы і працяжнікі"
+      ],
       "Link copied to clipboard": [
         "Спасылка скапіявана ў буфер абмену"
       ],
       "Live chat": [
         "інтэрактыўны чат"
+      ],
+      "Load history is still being collected.": [
+        "Гісторыя загрузкі ўсё яшчэ збіраецца."
       ],
       "Loading": [
         "Загрузка"
@@ -8787,6 +8906,9 @@
       "No countries enabled": [
         "Няма ўключаных краін"
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Пакуль няма падзей. Уключыце назіранне за ўліковым запісаць, каб пачаць загрузку падзей."
+      ],
       "No gateways": [
         "Без шлюзоў"
       ],
@@ -8805,6 +8927,9 @@
       "No results found": [
         "Нічога не знойдзена"
       ],
+      "No servers selected": [
+        "Серверы не выбраны"
+      ],
       "No service accounts match your search.": [
         "Няма сэрвісных уліковых запісаў, якія адпавядаюць вашаму пошуку."
       ],
@@ -8813,6 +8938,9 @@
       ],
       "No spaces": [
         "Без прабелаў"
+      ],
+      "No users or groups selected": [
+        "Карыстальнікі або групы не выбраны"
       ],
       "None selected": [
         "Нічога не выбрана"
@@ -8849,6 +8977,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Толькі вялікія літары і знакі пунктуацыі (інтэрвалы, злучкі і падкрэсліванні) могуць быць зменены ў гэтым адрасе. Дадайце новы адрас, каб скарыстацца ім."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Адкрыйце адзін са сваіх актыўных сеансаў на іншай прыладзе:"
       ],
       "Open source": [
         "Адкрыты зыходны код"
@@ -9002,6 +9133,9 @@
       ],
       "Podcast": [
         "Падкаст"
+      ],
+      "Predefined roles can't be deleted": [
+        "Загадзя вызначаныя ролі не могуць быць выдалены"
       ],
       "Preference saved": [
         "Параметр захаваны"
@@ -9255,8 +9389,14 @@
       "SPF clarifies who is allowed to send email for your domain. Make sure you add the following TXT record in your DNS console (located on the platform where you purchased the custom domain).": [
         "SPF удакладняе, каму дазволена адпраўляць электронную пошту для вашага дамена. Пераканайцеся, што вы дадалі наступны запіс TXT у кансоль DNS (якая размешчана на той платформе, дзе вы набылі карыстальніцкі дамен)."
       ],
+      "Start monitoring the dark web": [
+        "Пачаць назіранне за Dark Web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Пачніце абагульваць яго са сваімі кантактамі і выкарыстоўваць для сэрвісаў у інтэрнэце."
+      ],
+      "Starts with a letter": [
+        "Пачынаецца з літары"
       ],
       "Storage allocated to other users in this organisation": [
         "Сховішча, вылучанае для іншых карыстальнікаў у гэтай арганізацыі"
@@ -9269,6 +9409,9 @@
       ],
       "Storage used by this user": [
         "Сховішча, выкарыстанае гэтым карыстальнікам"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
       ],
       "Submit": [
         "Адправіць"
@@ -9453,6 +9596,9 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Гэта паведамленне не трапіць у службу падтрымкі, калі ў вас праблемы з нашым сэрвісам або неабходны нейкія дзеянні з нашага боку ${ supportLink }"
       ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
       "This page will continue to the next step.": [
         "Працяг гэтай старонкі будзе на наступным кроку."
       ],
@@ -9494,6 +9640,9 @@
       ],
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Гэта незваротна выдаліць даныя і ўсе адрасы электроннай пошты, якія звязаны з гэтым карыстальнікам."
+      ],
+      "This will permanently delete your account and all of its data.": [
+        "Гэта дзеянне прывядзе да незваротнага выдалення вашага ўліковага запісу і ўсіх яго даных."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Гэта прывядзе да адхілення прылады з назвай **${ name }**, якая **${ date }** спрабавала ўвайсці ў ваш уліковы запіс ${ BRAND_NAME }"
@@ -9549,6 +9698,9 @@
       "To create your first user group, go to": [
         "Для стварэння першай карыстальніцкай групы, перайдзіце ў"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Перайдзіце па спасылцы ${ groupsLink }, каб стварыць першую групу карыстальнікаў."
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Выберыце спосаб аднаўлення для расшыфроўкі і прагляду вашых заблакіраваных даных пасля скідання пароля."
       ],
@@ -9575,6 +9727,9 @@
       ],
       "To proceed, we must verify the request.": [
         "Для працягу, неабходна спраўдзіць запыт."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Неабходна пераканацца, што гэта сапраўды вы. Гэта дзеянне неабходна для абароны вашага ўліковага запісу."
       ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Увядзіце фразу аднаўлення з 12 слоў, якая звязана з вашым уліковым запісам. Гэта дзеянне дазволіць аднавіць доступ да вашага ўліковага запісу і яго даных."
@@ -9689,6 +9844,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Выкарыстоўвайце існуючую электронную пошту або стварыце бясплатны адрас з даменам ${ protonDomain }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Выкарыстоўваць лепшы сервер у адпаведнасці з бягучай нагрузкай і размяшчэннем: ${ formattedBestServerName }"
@@ -9956,6 +10114,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Вы выкарыстоўваеце больш сховішча, чым гэта прадугледжана тарыфным планам ${ downgradedPlanName }. Выдаліце або перамясціце даныя, калі вы ўсё яшчэ хочаце панізіць свой тарыфны план."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Вы таксама можаце аб'яднаць імпартаваныя календары з існуючымі календарамі ${ BRAND_NAME }."
@@ -10252,7 +10413,10 @@
         "Ваша сховішча"
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -10798,6 +10962,9 @@
       ],
       "Dedicated servers": [
         "Вылучаныя серверы"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Колькасць вылучаных сервераў: ${ serverCount }"
       ],
       "Default language": [
         "Прадвызначаная мова"
@@ -11675,6 +11842,9 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "Налады DNS пастаўшчыка ${ providerName }"
+      ],
       "Account monitor": [
         "Назіранне за ўліковым запісам"
       ],
@@ -12020,6 +12190,12 @@
       ],
       "Enable detailed events": [
         "Уключыць падрабязныя падзеі"
+      ],
+      "Records the IP addresses for each event": [
+        "Запісвае IP-адрасы для кожнай падзеі"
+      ],
+      "Tracks all authentication attempts": [
+        "Адсочвае ўсе спробы аўтэнтыфікацыі"
       ]
     },
     "lumo_2026: feature": {
@@ -12037,6 +12213,12 @@
         "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -14432,6 +14614,12 @@
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
       ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
+      ],
       "${ PASS_BASIC_VAULTS } vault": [
         "${ PASS_BASIC_VAULTS } сховішча",
         "${ PASS_BASIC_VAULTS } сховішчы",
@@ -14978,6 +15166,15 @@
       "Access control": [
         "Кантроль доступу"
       ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Манітор актыўнасці - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Манітор актыўнасці - Шлюзы ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Манітор актыўнасці - Уліковы запіс"
+      ],
       "Admin roles": [
         "Ролі адміністратара"
       ],
@@ -14986,6 +15183,9 @@
       ],
       "Data retention": [
         "Захоўванне даных"
+      ],
+      "Devices": [
+        "Прылады"
       ],
       "Domain names": [
         "Даменныя імёны"
@@ -15052,11 +15252,17 @@
       "assign": [
         "прызначыць"
       ],
+      "can approve password reset": [
+        "можа ўхваляць скіданне пароля"
+      ],
       "create": [
         "стварыць"
       ],
       "delete": [
         "выдаліць"
+      ],
+      "enable or disable accounts": [
+        "уключыць або адключыць уліковыя запісы"
       ],
       "export": [
         "экспартаваць"
@@ -15069,6 +15275,14 @@
       ],
       "update": [
         "абнавіць"
+      ]
+    },
+    "Permission description": {
+      "Manage groups of your organization": [
+        "Кіраванне групамі вашай арганізацыі"
+      ],
+      "Manage users of your organization": [
+        "Кіраванне карыстальнікамі вашай арганізацыі"
       ]
     },
     "Permission section": {
@@ -15495,11 +15709,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Рэйтынг: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Надзейная канфігурацыя для аднаўлення"
+      ],
       "Strong": [
         "Надзейны"
       ],
       "Take precautions to avoid losing access": [
         "Прыміце меры перасцярогі, каб пазбегнуць страты доступу"
+      ],
+      "Unsafe recovery setup": [
+        "Небяспечная канфігурацыя для аднаўлення"
       ],
       "Weak": [
         "Ненадзейны"
@@ -18526,6 +18746,9 @@
       "Domain deleted": [
         "Дамен выдалены"
       ],
+      "Domain is now used for SSO only": [
+        "Дамен цяпер выкарыстоўваецца толькі для SSO"
+      ],
       "Invitation resent": [
         "Запрашэнне адпраўлена паўторна"
       ],
@@ -18854,6 +19077,9 @@
       "Account and password": [
         "Уліковы запіс і пароль"
       ],
+      "Account monitor and security logs": [
+        "Назіранне за ўліковым запісам і журналы бяспекі"
+      ],
       "Account recovery": [
         "Аднаўленне ўліковага запісу"
       ],
@@ -18986,6 +19212,12 @@
       "Amount due": [
         "Да аплаты"
       ],
+      "API keys": [
+        "Ключы API"
+      ],
+      "API usage": [
+        "Выкарыстанне API"
+      ],
       "App": [
         "Праграма"
       ],
@@ -19022,11 +19254,17 @@
       "Are you trying to sign in?": [
         "Вы спрабуеце ўвайсці?"
       ],
+      "Ask your administrator to approve": [
+        "Спытайце ў свайго адміністратара, каб ухваліць"
+      ],
       "Ask your emergency contacts for help": [
         "Папрасіце сваіх экстранных кантактаў дапамагчы вам"
       ],
       "Auto-deletion is active": [
         "Аўтавыдаленне ў актыўным стане"
+      ],
+      "Balance": [
+        "Баланс"
       ],
       "Billing cycle": [
         "Перыяд аплаты"
@@ -19190,6 +19428,9 @@
       "Create your ${ BRAND_NAME } address": [
         "Стварэнне свайго адрасу ${ BRAND_NAME }"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
       "Created": [
         "Створана"
       ],
@@ -19352,6 +19593,9 @@
       "Disconnected from Gmail": [
         "Адключана ад Gmail"
       ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
+      ],
       "Domain names": [
         "Даменныя імёны"
       ],
@@ -19500,7 +19744,7 @@
         "Шлюзы"
       ],
       "Generate missing keys": [
-        "Згенерыраваць ключы, якія адсутнічаюць"
+        "Згенерыраваць адсутныя ключы"
       ],
       "Get ${ vpnPlus } to access all servers": [
         "Атрымаць ${ vpnPlus } для доступу да ўсіх сервераў"
@@ -19634,11 +19878,17 @@
       "Make your business stand out": [
         "Вылучыце свой бізнес"
       ],
+      "Members": [
+        "Удзельнікі"
+      ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Перанесці вашу арганізацыю ў ${ BRAND_NAME }"
       ],
       "Minicalendar": [
         "Мінікаляндар"
+      ],
+      "Moving from ${ displayName }?": [
+        "Пераходзіце ад ${ displayName }?"
       ],
       "Multi-user support": [
         "Падтрымка шматкарыстальніцкага рэжыму"
@@ -20454,6 +20704,9 @@
       "Edit label names": [
         "Рэдагаваць назвы метак"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Уключыце ${ PROTON_SENTINEL_NAME }, каб бачыць гэту інфармацыю"
+      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL-адрас канцавога пункта ад пастаўшчыка пасведчанняў (напрыклад, https://idp.example.com/sso/saml)"
       ],
@@ -20501,6 +20754,9 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Зыходны IP-адрас і пастаўшчык паслуг інтэрнэту (ISP)"
+      ],
+      "People who trust you to request access to their account": [
+        "Людзі, якія давяраюць вам запытваць доступ да свайго ўліковага запісу"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Захавайце фразу даўжынёй з 12 слоў у надзейным месцы. Яна дазволіць імгненна разблакіраваць ваш уліковы запіс і зашыфраваныя даныя, калі вы забудзеце свой пароль."

@@ -36,6 +36,9 @@
       "12-word phrase": [
         "Frase de 12 paraules"
       ],
+      "Access tokens": [
+        "Testimonis d'accés"
+      ],
       "Account events": [
         "Esdeveniments del compte"
       ],
@@ -54,6 +57,18 @@
       "Allow list": [
         "Llista de permesos"
       ],
+      "API access": [
+        "Accés a l'API"
+      ],
+      "API credits": [
+        "Crèdits de l'API"
+      ],
+      "API keys": [
+        "Claus d'API"
+      ],
+      "API usage": [
+        "Ús de l'API"
+      ],
       "Audit log": [
         "Registre d'auditoria"
       ],
@@ -62,6 +77,9 @@
       ],
       "Automatic renewal": [
         "Renovació automàtica"
+      ],
+      "Automatic top-up": [
+        "Recàrrega automàtica"
       ],
       "Automatically delete data": [
         "Elimina automàticament les dades"
@@ -174,6 +192,9 @@
       "Light mode": [
         "Mode clar"
       ],
+      "Members": [
+        "Membres"
+      ],
       "Mnemonic": [
         "Mnemotècnic"
       ],
@@ -272,6 +293,12 @@
       ],
       "Telemetry": [
         "Telemetria"
+      ],
+      "Tokens": [
+        "Testimonis"
+      ],
+      "Top up": [
+        "Recarrega"
       ],
       "Trusted contact": [
         "Contacte de confiança"
@@ -2220,6 +2247,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Sessió actual"
+      ],
+      "Update app to enable PQC support": [
+        "Actualitzeu l'aplicació per activar la compatibilitat amb PQC"
       ]
     },
     "bf2023: Action": {
@@ -15213,6 +15243,9 @@
       "Data retention": [
         "Conservació de dades"
       ],
+      "Devices": [
+        "Dispositius"
+      ],
       "Domain names": [
         "Noms de domini"
       ],
@@ -15224,6 +15257,9 @@
       ],
       "No permission": [
         "Sense permís"
+      ],
+      "Organization filters": [
+        "Filtres de l'organització"
       ],
       "Organization key": [
         "Clau de l'organització"
@@ -15301,6 +15337,83 @@
       ],
       "update": [
         "actualitza"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Afegiu i verifiqueu dominis, i configureu una adreça per capturar-ho tot"
+      ],
+      "Choose which apps and features can be used": [
+        "Trieu quines aplicacions i funcions es poden utilitzar"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Controleu quant de temps es conserven els correus electrònics de la vostra organització"
+      ],
+      "Create, edit and assign admin roles": [
+        "Creeu, editeu i assigneu rols d'administrador"
+      ],
+      "Manage groups of your organization": [
+        "Gestioneu els grups de la vostra organització"
+      ],
+      "Manage service accounts and their access": [
+        "Gestioneu els comptes de servei i el seu accés"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gestioneu els servidors compartits de ${ VPN_SHORT_APP_NAME } i qui els pot utilitzar"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gestioneu els llocs on l'autocompletat de ${ PASS_SHORT_APP_NAME } està en pausa"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gestioneu les llistes de correu brossa, bloqueig i autoritzats per a tots els membres"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gestioneu la clau que protegeix les dades de la vostra organització"
+      ],
+      "Manage users of your organization": [
+        "Gestioneu els usuaris de la vostra organització"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gestioneu qui és el propietari de les cambres cuirassades de la vostra organització"
+      ],
+      "See and remove the devices users sign in with": [
+        "Consulteu i suprimiu els dispositius amb què inicien la sessió els usuaris"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Consulteu les connexions i els canvis a les passarel·les de ${ VPN_SHORT_APP_NAME }"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Vegeu com utilitza ${ PASS_SHORT_APP_NAME } el vostre equip"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Consulteu l'estat de les contrasenyes i l'ús de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Vegeu qui ha iniciat la sessió als vostres comptes i quan"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Configureu les regles de contrasenya i els requisits d'autenticació en dos factors"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Establiu regles per crear, bloquejar i compartir cambres cuirassades"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Establiu les regles per a les contrasenyes generades pels membres"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configureu les passarel·les de ${ VPN_SHORT_APP_NAME }, afegiu servidors i assigneu usuaris"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configureu l'inici de sessió únic amb el vostre proveïdor d'identitat"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Configureu el nom, el logotip i la identitat visual de la vostra organització"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Sincronitzeu els usuaris del proveïdor d'identitat automàticament"
+      ],
+      "Update the encryption keys of users": [
+        "Actualitzeu les claus de xifratge dels usuaris"
       ]
     },
     "Permission section": {
@@ -19105,6 +19218,12 @@
       "Amount due": [
         "Import a deure"
       ],
+      "API keys": [
+        "Claus d'API"
+      ],
+      "API usage": [
+        "Ús de l'API"
+      ],
       "App": [
         "Applicació"
       ],
@@ -19149,6 +19268,9 @@
       ],
       "Auto-deletion is active": [
         "La supressió automàtica està activada."
+      ],
+      "Balance": [
+        "Saldo"
       ],
       "Billing cycle": [
         "Cicle de facturació"
@@ -19759,6 +19881,9 @@
       ],
       "Make your business stand out": [
         "Feu destacar el vostre negoci"
+      ],
+      "Members": [
+        "Membres"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migreu la vostra organització a ${ BRAND_NAME }"

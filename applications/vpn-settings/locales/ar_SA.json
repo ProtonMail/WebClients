@@ -1453,8 +1453,8 @@
       ],
       "${ ips } dedicated VPN servers": [
         "لا يوجد خادم VPN مخصص ${ ips }",
-        "خادم VPN مخصص واحد ${ ips }",
-        "خادمان VPN مخصصان ${ ips }",
+        " ${ ips } خادم VPN مخصص",
+        "${ ips } خادما VPN مخصصان",
         "${ ips } خوادم VPN مخصصة",
         "${ ips } خادم VPN مخصص",
         "${ ips } خادم VPN مخصص"
@@ -1517,7 +1517,7 @@
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيصان لـ ${ MEET_APP_NAME }",
         "${ seats } تراخيص لـ ${ MEET_APP_NAME }",
-        "${ seats } ترخيصاً لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيصًا لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }"
       ],
       "${ seats } writing assistant seats": [
@@ -1917,7 +1917,7 @@
         "${ n } شهر",
         "${ n } شهران",
         "${ n } أشهر",
-        "${ n } شهراً",
+        "${ n } شهرًا",
         "${ n } شهر"
       ],
       "${ n } years": [
@@ -2204,7 +2204,7 @@
         "VPN خاص وفائق السرعة"
       ],
       "Up to ${ numberOfUsers } users": [
-        "ما يصل إلى ${ numberOfUsers } مستخدمًا",
+        "ما يصل إلى ${ numberOfUsers } مستخدمًا ",
         "${ numberOfUsers } مستخدم",
         "ما يصل إلى ${ numberOfUsers } مستخدمين",
         "ما يصل إلى ${ numberOfUsers } مستخدم",
@@ -2238,7 +2238,7 @@
         "المجموع الفرعي لـ ${ cycle } شهر",
         "المجموع الفرعي لـ ${ cycle } شهور",
         "المجموع الفرعي لـ ${ cycle } أشهر",
-        "المجموع الفرعي لـ ${ cycle } شهراً",
+        "المجموع الفرعي لـ ${ cycle } شهرًا",
         "المجموع الفرعي لـ ${ cycle } شهر"
       ],
       "Summary": [
@@ -3734,7 +3734,7 @@
         "لقد قمت باتصال ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة.",
         "لقد قمت بربط ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة.",
         "لقد قمت بربط ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة.",
-        "لقد قمت بربط ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة.",
+        "لقد قمت بربط ${ MAX_SYNC_PAID_USER } من عنوان Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة.",
         "لقد قمت بربط ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة."
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
@@ -4627,10 +4627,10 @@
       ],
       "You reached the maximum of ${ limit } emergency contacts.": [
         "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
-        "تم الوصول إلى الحد الأقصى وهو جهة اتصال واحدة للطوارئ (${ limit }).",
-        "تم الوصول إلى الحد الأقصى وهو جهتا اتصال للطوارئ (${ limit }).",
-        "تم الوصول إلى الحد الأقصى وهو ${ limit } جهات اتصال للطوارئ.",
-        "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهتا اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهات اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
         "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ."
       ],
       "You will be notified when someone requests emergency access.": [
@@ -5596,10 +5596,10 @@
         "معلق"
       ],
       "Pending invitations": [
-        "لا توجد دعوات معلقة",
-        "دعوة واحدة معلقة",
-        "دعوتان معلقتان",
-        "دعوات معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
         "دعوة معلقة",
         "دعوة معلقة"
       ],
@@ -6011,6 +6011,16 @@
       ],
       "Security keys": [
         "مفاتيح الأمان"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security keys, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها."
       ]
     },
     "file size format": {
@@ -6757,6 +6767,14 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } يحتاج إلى إذنك ل ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "تمنح خطط ${ BRAND_NAME } للأعمال الفريق جميع أدوات التعاون التي يحتاجها لزيادة الإنتاجية والتنظيم في العمل، مع حماية الأعمال."
       ],
@@ -6797,6 +6815,46 @@
         "${ calendarsToBeMergedCount } تقويمًا مدمجًا",
         "${ calendarsToBeMergedCount } تقويمات مدمجة"
       ],
+      "${ changes } permissions": [
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات"
+      ],
+      "${ changes }/${ total } permissions": [
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات"
+      ],
+      "${ count } groups": [
+        "${ count } من المجموعات",
+        "${ count } مجموعة",
+        "مجموعتان (${ count })",
+        "${ count } مجموعات",
+        "${ count } مجموعةً",
+        "${ count } مجموعة"
+      ],
+      "${ count } users": [
+        "${ count } من المستخدمين",
+        "${ count } مستخدم",
+        "مستخدمان (${ count })",
+        "${ count } مستخدمين",
+        "${ count } مستخدمًا",
+        "${ count } مستخدم"
+      ],
+      "${ count } users connected": [
+        "${ count } من المستخدمين المتصلين",
+        "${ count } مستخدم متصل",
+        "مستخدمان متصلان (${ count })",
+        "${ count } مستخدمين متصلين",
+        "${ count } مستخدمًا متصلًا",
+        "${ count } مستخدم متصل"
+      ],
       "${ countriesCount } countries enabled": [
         "${ countriesCount } من البلدان المفعلة",
         "تم تفعيل بلد واحد (${ countriesCount })",
@@ -6806,7 +6864,7 @@
         "${ countriesCount } بلدًا مفعلًا"
       ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
-        "${ DataLockedText }، ولكن يمكن استعادتها باستخدام ${ RecoveryContactsLink }:"
+        "${ DataLockedText }، ولكن يمكن استعادتها باستخدام ${ RecoveryContactsLink }:\n"
       ],
       "${ discountPercent }% discount": [
         "خصم ${ discountPercent }%"
@@ -6827,6 +6885,22 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: معاينة منخفضة الدقة"
+      ],
+      "${ groupCount } groups selected": [
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } من أفراد عائلتك يستخدمون المصادقة الثنائية.",
@@ -7005,6 +7079,14 @@
         "${ remainingAddresses.length } عنوانًا إضافيًا",
         "${ remainingAddresses.length } عنوانًا إضافيًا"
       ],
+      "${ requestCount } new sign-ins to your ${ BRAND_NAME } account need your approval.": [
+        "${ requestCount } من عمليات تسجيل الدخول الجديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عمليتا تسجيل دخول جديدتان إلى حسابك في ${ BRAND_NAME } تحتاجان إلى موافقتك.",
+        "${ requestCount } عمليات تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك."
+      ],
       "${ resultsCount } results found": [
         "عُثر على ${ resultsCount } من النتائج",
         "تم العثور على نتيجة واحدة (${ resultsCount })",
@@ -7061,9 +7143,17 @@
         "لم يتم العثور على أي مستخدم ${ total }",
         "تم العثور على مستخدم واحد (${ total })",
         "تم العثور على مستخدمين اثنين (${ total })",
-        "تم العثور على ${ total } مستخدمين",
-        "تم العثور على ${ total } مستخدمًا",
+        "تم العثور على ${ total } مستخدمين.",
+        "تم العثور على ${ total } مستخدمًا.",
         "تم العثور على ${ total } مستخدم."
+      ],
+      "${ userCount } users selected": [
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "يُخفي ${ VPN_SHORT_APP_NAME } حركة المرور الخاصة بك. ويُخفي ${ PASS_SHORT_APP_NAME } هويتك\n— مع عناوين **hide-my-email** غير محدودة و**تنبيهات الويب المظلم** إذا تم تسريب بياناتك في أي وقت."
@@ -7609,11 +7699,11 @@
         "جارٍ إنشاء خوادم البوابة: ${ serverNumber }/${ total }"
       ],
       "Creating gateway with ${ total } servers": [
-        "لا يتم إنشاء أي بوابة لعدم وجود خوادم (${ total })",
-        "جارٍ إنشاء بوابة باستخدام خادم واحد (${ total })",
-        "جارٍ إنشاء بوابة باستخدام خادمين (${ total })",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادمين",
         "جارٍ إنشاء بوابة باستخدام ${ total } خوادم",
-        "جارٍ إنشاء بوابة باستخدام ${ total } خادمًا",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
         "جارٍ إنشاء بوابة باستخدام ${ total } خوادم"
       ],
       "Creating your account": [
@@ -9480,6 +9570,14 @@
       ],
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "باستخدام ${ AUTHENTICATOR_APP_NAME }، يمكنك:"
+      ],
+      "With ${ groupUserCount } users assigned to the role via a group": [
+        "مع عدم تعيين أي مستخدم (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدم واحد (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدمَين (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمين لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمًا لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدم لهذا الدور عبر مجموعة"
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "مع خطة ${ boldProfessionalPlan }، يمكن شراء ${ boldDedicatedServers } للمؤسسة، وإعداد ${ boldGateways } للتحكم في المستخدمين الذين يمكنهم الوصول إليها."
@@ -11582,6 +11680,24 @@
         "يتتبع جميع محاولات المصادقة"
       ]
     },
+    "lumo_2026: feature": {
+      "API access, with ${ credits } credits a month": [
+        "الوصول إلى API، مع ${ credits } من الأرصدة شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا",
+        "الوصول إلى API، مع رصيدين (${ credits }) شهريًا",
+        "الوصول إلى API، مع ${ credits } أرصدة شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيدًا شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا"
+      ],
+      "API access, with ${ credits } credits a month per user": [
+        "الوصول إلى API، مع ${ credits } من الأرصدة شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا لكل مستخدم",
+        "الوصول إلى API، مع رصيدين (${ credits }) شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } أرصدة شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيدًا شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا لكل مستخدم"
+      ]
+    },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
         "يمكنك حماية أعمالك بالكامل. احصل على الإصدار الاحترافي من ${ LUMO_SHORT_APP_NAME } مع جميع تطبيقات ${ BRAND_NAME } للأعمال والميزات المميزة."
@@ -11675,7 +11791,7 @@
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقاعد في ${ MEET_APP_NAME }",
-        "${ seats } مقعداً في ${ MEET_APP_NAME }",
+        "${ seats } مقعدًا في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }"
       ]
     },
@@ -11776,8 +11892,8 @@
         "اجتماعات فيديو، لا يوجد مشاركين (${ n })",
         "اجتماعات فيديو، مشارك واحد (${ n })",
         "اجتماعات فيديو، مشاركان (${ n })",
-        "اجتماعات فيديو، ${ n } مشاركون",
-        "اجتماعات فيديو، ${ n } مشاركاً",
+        "اجتماعات فيديو، ${ n } مشاركين",
+        "اجتماعات فيديو، ${ n } مشاركًا",
         "اجتماعات فيديو، ${ n } مشارك"
       ],
       "VPN with ad-blocker and malware protection": [
@@ -16866,6 +16982,22 @@
       ]
     },
     "Status": {
+      "${ count } active sessions": [
+        "${ count } من الجلسات النشطة",
+        "${ count } جلسة نشطة",
+        "جلستان نشطتان (${ count })",
+        "${ count } جلسات نشطة",
+        "${ count } جلسة نشطة",
+        "${ count } جلسة نشطة"
+      ],
+      "${ count } data breaches": [
+        "${ count } من خروقات البيانات",
+        "${ count } خرق للبيانات",
+        "خرقان للبيانات (${ count })",
+        "${ count } خروقات للبيانات",
+        "${ count } خرقًا للبيانات",
+        "${ count } خرق للبيانات"
+      ],
       "${ count } people": [
         "أشخاص (${ count })",
         "شخص واحد (${ count })",
@@ -18918,6 +19050,9 @@
       ],
       "Make your business stand out": [
         "جعل الأعمال تتميز"
+      ],
+      "Members": [
+        "الأعضاء"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "ترحيل مؤسستك إلى ${ BRAND_NAME }"
