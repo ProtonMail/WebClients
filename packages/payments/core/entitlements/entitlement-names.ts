@@ -71,6 +71,7 @@ export enum EntitlementName {
     LumoMaxSchedules = 'lumo-max-schedules',
     /** Maximum number of skills */
     LumoMaxSkills = 'lumo-max-skills',
+    LumoTranslateInputTokens = 'Lumo-Translate-Input-Tokens',
     /** Images generated or edited per week */
     LumoWeeklyImages = 'lumo-weekly-images',
     /** Indicates whether this plan supports managed members. */
