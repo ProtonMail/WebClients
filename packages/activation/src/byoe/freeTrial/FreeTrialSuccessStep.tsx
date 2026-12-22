@@ -7,9 +7,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ModalContext } from '@proton/components/components/modalTwo/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
-import cardBackground from '@proton/styles/assets/img/illustrations/free-trial-success-card.svg';
-import planIcon from '@proton/styles/assets/img/illustrations/free-trial-success-plan-icon.svg';
 
+import { FreeTrialPlanCard } from './FreeTrialPlanCard';
 import { FreeTrialPriceNote } from './FreeTrialPriceNote';
 import { BYOE_FREE_TRIAL_DAYS } from './constants';
 import { useFreeTrialPlan } from './useFreeTrialPlan';
@@ -47,34 +46,17 @@ export const FreeTrialSuccessStep = ({ trialEndDate, onCreateAddress, onGoToInbo
 
     return (
         <>
-            <div className="free-trial-success-hero flex flex-column items-center gap-4 px-8 pt-12 text-center">
-                <div className="flex justify-center w-full pt-3 pb-8">
-                    <div
-                        className="free-trial-success-card flex flex-column justify-space-between gap-6 w-full max-w-custom min-h-custom rounded-xl shadow-lifted shadow-color-primary p-5 text-left"
-                        style={{
-                            '--max-w-custom': '16.5rem',
-                            '--min-h-custom': '10rem',
-                            backgroundImage: `url("${cardBackground}")`,
-                        }}
-                    >
-                        <div className="flex flex-nowrap items-center gap-2">
-                            <img src={planIcon} alt="" width={28} height={28} />
-                            <span className="text-semibold">{mailPlusName}</span>
-                        </div>
-                        <div className="flex flex-column">
-                            <span className="text-4xl text-bold">
-                                {c('Info').ngettext(
-                                    msgid`${BYOE_FREE_TRIAL_DAYS} day free`,
-                                    `${BYOE_FREE_TRIAL_DAYS} days free`,
-                                    BYOE_FREE_TRIAL_DAYS
-                                )}
-                            </span>
-                            {trialEndLabel && (
-                                <span className="text-sm opacity-80">{c('Info').t`Free until ${trialEndLabel}`}</span>
-                            )}
-                        </div>
-                    </div>
-                </div>
+            <div className="free-trial-hero flex flex-column items-center gap-4 px-8 pt-12 text-center">
+                <FreeTrialPlanCard
+                    planName={mailPlusName}
+                    headline={c('Info').ngettext(
+                        msgid`${BYOE_FREE_TRIAL_DAYS} day free`,
+                        `${BYOE_FREE_TRIAL_DAYS} days free`,
+                        BYOE_FREE_TRIAL_DAYS
+                    )}
+                    caption={trialEndLabel ? c('Info').t`Free until ${trialEndLabel}` : undefined}
+                    animated
+                />
                 <SuccessHeading mailPlusName={mailPlusName} />
             </div>
             <div className="flex flex-column items-center gap-2 px-8 pt-6 pb-8 text-center">

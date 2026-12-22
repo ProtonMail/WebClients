@@ -124,20 +124,21 @@ $duration: 8s;
 	--margin: var(--space-6);
 }
 
-.free-trial-success-hero {
+.free-trial-hero {
 	@include trial-gradient;
 
 	background: linear-gradient(transparent 55%, var(--modal-background-color)), var(--free-trial-gradient);
 }
 
-.free-trial-success-card {
+.free-trial-plan-card {
 	color: white;
+	background-image: url(~@proton/styles/assets/img/illustrations/free-trial-success-card.svg);
 	background-size: cover;
 	transform: rotate(-4deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.free-trial-success-card {
+	.free-trial-plan-card--animated {
 		animation: free-trial-success-float 2.8s ease-in-out 1;
 	}
 
