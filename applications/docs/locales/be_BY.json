@@ -649,6 +649,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Скарыстацца ${ VPN_SHORT_APP_NAME } для захавання прыватнасці даных"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
+      ],
       "Use authentication code": [
         "Выкарыстаць код аўтэнтыфікацыі"
       ],
@@ -803,6 +806,11 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -1109,7 +1117,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -2796,6 +2804,9 @@
       "Your edit to a comment wasn't saved.": [
         "Ваша рэдагаванне каментарыя не захавана."
       ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Ваш рэдагаванне не было захавана: каментарый гутаркі быў выдалены."
+      ],
       "Your reply wasn't saved.": [
         "Ваш адказ не быў захаваны."
       ],
@@ -3137,6 +3148,9 @@
       "Accept/decline": [
         "Прыняць/адхіліць"
       ],
+      "Accepting invitation…": [
+        "Прыняцце запрашэння…"
+      ],
       "Ad targeting": [
         "Мэтавая рэклама"
       ],
@@ -3200,6 +3214,9 @@
       "characters without spaces": [
         "сімвалаў без прабелаў"
       ],
+      "Checking invitations…": [
+        "Праверка запрашэнняў..."
+      ],
       "Choose a plan that works best for you.": [
         "Выберыце тарыфны план, які найлепш вам пасуе."
       ],
@@ -3214,6 +3231,9 @@
       ],
       "Converting document...": [
         "Пераўтварэнне дакумента..."
+      ],
+      "Converting document…": [
+        "Пераўтварэнне дакумента…"
       ],
       "Copied to clipboard": [
         "Скапіявана ў буфер абмену"
@@ -3659,6 +3679,9 @@
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Некаторыя ўрады блакіруюць або абмяжоўваюць доступ да пэўных вэб-сайтаў. VPN дапамагае абысці цэнзуру, захоўваючы вашу актыўнасць і асобу ў таямніцы."
       ],
+      "Some of the document could not be read, so it can't be edited.": [
+        "Частку дакумента не ўдалося прачытаць, таму яго немагчыма рэдагаваць."
+      ],
       "Some of the document's content could not be read.": [
         "Не ўдалося прачытаць частку змесціва ў дакуменце."
       ],
@@ -3673,6 +3696,9 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Уключыце наступныя налады VPN, каб заставацца падключанымі без асаблівых намаганняў:"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
       ],
       "Subscription auto-renews every ${ cycle } month.": [
         "Падпіска аўтаматычна падаўжаецца кожны ${ cycle } месяц.",
@@ -3770,6 +3796,9 @@
       "This message will be presented again later": [
         "Паведамленне будзе паўторна прадэманстравана пазней"
       ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
       "This sign-in request is no longer pending": [
         "Гэты запыт на ўваход больш не чакае разгляду"
       ],
@@ -3814,6 +3843,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Маленькія і вялікія літары"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
       ],
       "Users": [
         "Карыстальнікі"
@@ -3904,6 +3936,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Вы выкарыстоўваеце больш сховішча, чым гэта прадугледжана тарыфным планам ${ downgradedPlanName }. Выдаліце або перамясціце даныя, калі вы ўсё яшчэ хочаце панізіць свой тарыфны план."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
       ],
       "You can now return to the application to continue": [
         "Цяпер вы можаце вярнуцца да праграмы, каб працягнуць"
@@ -4017,7 +4052,10 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -4110,6 +4148,9 @@
       ],
       "Continue cancelling": [
         "Працягнуць скасаванне"
+      ],
+      "Copy comments and suggestions": [
+        "Капіяваць каментарыі і прапановы"
       ],
       "Could you please let us know which provider?": [
         "Не маглі б вы ўдакладніць, які пастаўшчык паслуг?"
@@ -4483,6 +4524,12 @@
         "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -5945,6 +5992,12 @@
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
       ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
+      ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
         "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
@@ -7241,6 +7294,9 @@
       "Create a new folder": [
         "Стварэнне новай папкі"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
       "Currency": [
         "Валюта"
       ],
@@ -7273,6 +7329,9 @@
       ],
       "Discard changes?": [
         "Адхіліць змены?"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
       ],
       "Document Size Limit Exceeded": [
         "Перавышана абмежаванне па памеры дакумента"
