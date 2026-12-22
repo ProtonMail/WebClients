@@ -1075,6 +1075,14 @@ export class Document extends Viewer {
                 context.delete(ref);
             }
         }
-        return this.file.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
+        // Object streams make the file smaller, but PDF/A-1 forbids them: pdf-lib refuses them, before it writes anything,
+        // for a file that says it is PDF/A-1, which is then saved without them.
+        const save = (useObjectStreams: boolean) =>
+            this.file.save({ useObjectStreams, addDefaultPage: false, updateFieldAppearances: false });
+        try {
+            return await save(true);
+        } catch {
+            return save(false);
+        }
     }
 }
