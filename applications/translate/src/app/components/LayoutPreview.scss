@@ -31,10 +31,14 @@
 			display: none;
 		}
 
-		.translate-image__source,
-		.translate-image__picture {
-			flex: none;
-			block-size: 256px;
+		// Only the pane showing the image takes the space left by the tools and any text output.
+		.translate-image__pane:has(> .translate-image__card:not(.translate-image__source--repeated)) {
+			flex: 1 0 auto;
+			min-block-size: auto;
+		}
+
+		.translate-image__card {
+			min-block-size: 128px;
 		}
 
 		// The translation side shows the image already
@@ -42,7 +46,7 @@
 			display: none;
 		}
 
-		.translate-image__output {
+		.translate-image__output:not(.translate-image__picture) {
 			flex: none;
 			min-block-size: 128px;
 			overflow: visible;
