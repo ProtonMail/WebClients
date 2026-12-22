@@ -1,6 +1,7 @@
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import { useCopyItemsModal } from '@proton/drive/modals/copyItemsModal';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
+import { getDrive } from '@proton/drive/sdk';
 
 import type { ContextMenuProps } from '../../legacy/components/FileBrowser';
 import { ItemContextMenu } from '../../legacy/components/sections/ContextMenu/ItemContextMenu';
@@ -30,7 +31,10 @@ export function SharedWithMeContextMenu({
     const { reportAbuseModal, showReportAbuseModal } = useReportAbuseModal();
 
     function convertDataShowModal(items: DirectShareItem[]) {
-        showCopyItemsModal(items.map((item) => ({ uid: item.nodeUid, name: item.name, type: item.type })));
+        showCopyItemsModal({
+            drive: getDrive(),
+            itemsToCopy: items.map((item) => ({ uid: item.nodeUid, name: item.name, type: item.type })),
+        });
     }
 
     return (

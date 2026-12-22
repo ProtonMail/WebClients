@@ -14,7 +14,7 @@ const FilePickerModalWithConfirm = (props: FilePickerViewProps) => (
     </>
 );
 
-const FilePickerModal = withHoc<UseFilePickerModalStateProps, FilePickerViewProps>(
+export const FilePickerModal = withHoc<UseFilePickerModalStateProps, FilePickerViewProps>(
     useFilePickerModalState,
     FilePickerModalWithConfirm
 );

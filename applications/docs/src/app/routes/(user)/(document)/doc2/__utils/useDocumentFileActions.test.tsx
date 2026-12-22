@@ -687,7 +687,7 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.moveToFolder())
 
-      expect(mockShowMoveItemsModal).toHaveBeenCalledWith({ nodeUids: ['VOLUME~LINK'] })
+      expect(mockShowMoveItemsModal).toHaveBeenCalledWith({ drive, nodeUids: ['VOLUME~LINK'] })
     })
 
     test('a Viewer moves nothing, since Drive never lets a viewer move', () => {

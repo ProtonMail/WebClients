@@ -35,6 +35,16 @@ describe('serveSharedWithMe', () => {
         ]);
     });
 
+    it('lists them after the folders the volume shares with the user', async () => {
+        const clients = createFakeDriveVolume({ team: { name: 'Team', sharedWithMe: 'read', children: {} } });
+        serveSharedWithMe(clients, { shared: { name: 'shared.txt' } }, { invitee: 'me@example.com' });
+
+        expect(await Array.fromAsync(clients.drive.iterateSharedWithMeNodeUids())).toEqual([
+            'volume~team',
+            'other~shared',
+        ]);
+    });
+
     it('lists the invitations, which the user accepts or rejects', async () => {
         const { drive } = createClients();
 

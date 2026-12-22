@@ -72,7 +72,7 @@ export const getFolderBlockedLabel = (reason: FolderBlockedReason | undefined) =
 
 export const getViewOnlyLabel = () => c('Info').t`View only`;
 
-/** "No other folders here" when the items going to the picked folder were the only ones. */
+/** "No other folders here" when the excluded folders were the only ones. */
 export const getNoFoldersLabel = (hasHiddenItems: boolean) =>
     hasHiddenItems ? c('Info').t`No other folders here` : c('Info').t`No folders here`;
 

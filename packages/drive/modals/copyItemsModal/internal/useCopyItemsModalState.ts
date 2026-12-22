@@ -6,8 +6,10 @@ import { c } from 'ttag';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 
 import type { DirectoryTreeItem } from '../../../components/DirectoryTree/DirectoryTree';
+import type { DrivePickerClient } from '../../../internal/DrivePickerClient';
 import { handleSdkError } from '../../../legacy/errorHandling';
 import { directoryTreeFactory, getNodeUidFromTreeItemId } from '../../../modules/directoryTree';
+import type { ProtonDriveClient } from '../../../sdk';
 import { useCreateFolderModal } from '../../createFolderModal';
 import { useCopyItems } from './useCopyItems';
 
@@ -17,27 +19,28 @@ import { useCopyItems } from './useCopyItems';
  */
 const useCopyModalDirectoryTree = directoryTreeFactory();
 
-export type CopyModalItem = {
+type CopyModalItem = {
     uid: string;
     parentUid?: string;
     name: string;
     type: NodeType;
 };
 
-type CopyItemsModalInnerProps = {
+export type CopyItemsModalInnerProps = {
+    drive: DrivePickerClient & Pick<ProtonDriveClient, 'copyNodes' | 'getAvailableName' | 'trashNodes'>;
     itemsToCopy: CopyModalItem[];
 };
 
 export type UseCopyItemsModalStateProps = ModalStateProps & CopyItemsModalInnerProps;
 
-export const useCopyItemsModalState = ({ itemsToCopy, onClose, ...modalProps }: UseCopyItemsModalStateProps) => {
+export const useCopyItemsModalState = ({ drive, itemsToCopy, onClose, ...modalProps }: UseCopyItemsModalStateProps) => {
     const { initializeTree, get, toggleExpand, treeRoots, addNode } = useCopyModalDirectoryTree('copyItemsModal', {
         onlyFolders: true,
         loadPermissions: true,
     });
     const [isLoading, setIsLoading] = useState(true);
     const [isCopying, setIsCopying] = useState(false);
-    const copyItems = useCopyItems();
+    const copyItems = useCopyItems(drive);
     const { createFolderModal, showCreateFolderModal } = useCreateFolderModal();
 
     useEffect(() => {

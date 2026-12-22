@@ -240,6 +240,7 @@ enum DriveFeatureFlag {
     DriveSharingDisabled = 'DriveSharingDisabled',
     DriveSharingEditingDisabled = 'DriveSharingEditingDisabled',
     // Rollouts
+    DriveWebMoveCopyModal = 'DriveWebMoveCopyModal',
     DriveWebRecentlyAccessed = 'DriveWebRecentlyAccessed',
     DriveWebSearchFoundation = 'DriveWebSearchFoundation',
     DriveWebVideoStreaming = 'DriveWebVideoStreaming',

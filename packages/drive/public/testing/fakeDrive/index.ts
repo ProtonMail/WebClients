@@ -4,6 +4,7 @@ export {
     type FakeVolumeConfig,
     type FakeVolumeItem,
     FakeDrivePhotosClient,
+    MoveCopyPickerProvider,
     createFakeDriveVolume,
     setDriveClientsForTest,
 } from '../../../modules/testing';

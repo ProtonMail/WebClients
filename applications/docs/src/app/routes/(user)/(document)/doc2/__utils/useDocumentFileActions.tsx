@@ -13,6 +13,7 @@ import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { type CommentThread, SeedError } from '@proton-docs/realtime-sdk'
 import { c, msgid } from 'ttag'
 
+import { getDrive } from '~/drive-sdk/drive'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
@@ -297,7 +298,7 @@ export function useDocumentFileActions({
 
   const moveToFolder = () => {
     if (node && canOrganize) {
-      showMoveItemsModal({ nodeUids: [node.uid] })
+      showMoveItemsModal({ drive: getDrive(), nodeUids: [node.uid] })
     }
   }
 

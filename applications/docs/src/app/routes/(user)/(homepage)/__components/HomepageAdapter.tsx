@@ -95,7 +95,7 @@ export function HomepageAdapter({ children }: HomepageAdapterProps) {
             messages,
             navigation,
             openShareModal: showSharingModal,
-            openMoveItemsModal: showMoveItemsModal,
+            openMoveItemsModal: (options) => showMoveItemsModal({ ...options, drive: getDrive() }),
           }}
         >
           {children}

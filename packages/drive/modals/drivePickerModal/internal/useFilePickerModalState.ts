@@ -30,7 +30,25 @@ import type {
 import { FILE_PICKER_LOCATIONS, FilePickerLocation } from './types';
 import { useFilePickerUpload } from './useFilePickerUpload';
 
-export type UseFilePickerModalStateProps = ModalStateProps & DrivePickerModalOptions;
+/** Where folder mode opens and what it allows, when the host has to read it from Drive first. */
+export type FolderScope = {
+    /** Defaults to the root of My files. */
+    initial?: FilePickerPath;
+    /** Defaults to every location. */
+    locations?: FilePickerLocation[];
+    /** Return a localized explanation to prevent confirmation in the open folder. */
+    getDisabledReason?: (path: FilePickerPath) => string | undefined;
+};
+
+/** For `onPick` to reject with when it has already told the user why: the picker stays open, with no error of its own. */
+export class ReportedPickError extends Error {}
+
+export type UseFilePickerModalStateProps = ModalStateProps &
+    DrivePickerModalOptions & {
+        resolveScope?: (rootUid: string, signal: AbortSignal) => Promise<FolderScope>;
+        /** Let the user pick a computer's root folder, which can't receive uploads. */
+        allowDeviceRoot?: boolean;
+    };
 
 export type FilePickerRow = FilePickerItem & {
     /** A file whose type the caller accepts. Folders are never selectable: they only open. */
@@ -100,14 +118,22 @@ const addPickedUpToLimit = (next: Map<string, SelectedFile>, items: FilePickerIt
     return next;
 };
 
-export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...options }: UseFilePickerModalStateProps) => {
+export const useFilePickerModalState = ({
+    onClose,
+    open,
+    onExit,
+    drive,
+    resolveScope,
+    allowDeviceRoot,
+    ...options
+}: UseFilePickerModalStateProps) => {
     const folderOptions = options.mode === 'folder' ? options : undefined;
     const fileOptions = options.mode === 'folder' ? undefined : options;
     const maxItems = fileOptions?.maxItems;
     const accept = fileOptions?.accept;
     // Folder mode picks the open folder: no file is ever selected.
     const multiple = fileOptions ? (fileOptions.multiple ?? true) : false;
-    const itemUids = folderOptions?.excludedUids;
+    const excludedUids = folderOptions?.excludedUids;
     const initialFolderUid = folderOptions?.initialFolderUid;
     const getDisabledReason = folderOptions?.getDisabledReason;
     const isFolderMode = Boolean(folderOptions);
@@ -118,18 +144,22 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
     });
     const path = history.entries[history.index];
 
-    const [isStarted, setStarted] = useState(!initialFolderUid && !getDisabledReason);
+    const [scope, setScope] = useState<FolderScope>();
+    const [isStarted, setStarted] = useState(!resolveScope && !initialFolderUid && !getDisabledReason);
     const [myFilesRootUid, setMyFilesRootUid] = useState<string>();
     useEffect(() => {
-        if (!initialFolderUid && !getDisabledReason) {
+        if (!resolveScope && !initialFolderUid && !getDisabledReason) {
             return;
         }
         const controller = new AbortController();
         const start = async () => {
             const root = await drive.getMyFilesRootFolder();
-            const initial = initialFolderUid
-                ? await getFolderPath(drive, initialFolderUid, root.uid, controller.signal)
-                : rootPath(FilePickerLocation.MyFiles);
+            const resolved = await resolveScope?.(root.uid, controller.signal);
+            const initial =
+                resolved?.initial ??
+                (initialFolderUid
+                    ? await getFolderPath(drive, initialFolderUid, root.uid, controller.signal)
+                    : rootPath(FilePickerLocation.MyFiles));
             if (controller.signal.aborted) {
                 return;
             }
@@ -137,6 +167,7 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
                 location: initial.location,
                 crumbs: initial.crumbs.slice(0, index),
             }));
+            setScope(resolved);
             setMyFilesRootUid(root.uid);
             setHistory({ entries, index: entries.length - 1 });
             setStarted(true);
@@ -148,7 +179,7 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
             }
         });
         return () => controller.abort();
-    }, [drive, initialFolderUid, getDisabledReason, onClose]);
+    }, [drive, initialFolderUid, getDisabledReason, onClose, resolveScope]);
 
     const [items, setItems] = useState<Items>({ status: 'loading', items: [] });
     const [reloadCount, setReloadCount] = useState(0);
@@ -269,7 +300,7 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
     const isLimitReached = multiple && maxItems !== undefined && selection.size >= maxItems;
 
     // Exclusions affect folder browsing only.
-    const hiddenUids = useMemo(() => new Set(itemUids), [itemUids]);
+    const hiddenUids = useMemo(() => new Set(excludedUids), [excludedUids]);
     const hasHiddenItems = items.status !== 'error' && items.items.some(({ uid }) => hiddenUids.has(uid));
 
     const baseListing: FilePickerListing = useMemo(() => {
@@ -402,14 +433,18 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
         onUploaded: addUploaded,
     });
 
-    const folderBlockedReason = folderOptions ? getFolderBlockedReason(uploadBlockedReason) : undefined;
+    const folderBlockedReason = folderOptions
+        ? getFolderBlockedReason(uploadBlockedReason, allowDeviceRoot)
+        : undefined;
     const currentFolder =
         path.crumbs.at(-1) ??
         (myFilesRootUid && path.location === FilePickerLocation.MyFiles
             ? { uid: myFilesRootUid, name: getLocationLabel(FilePickerLocation.MyFiles) }
             : undefined);
     const blockedLabel =
-        getFolderBlockedLabel(folderBlockedReason) ?? (currentFolder && getDisabledReason?.(currentFolder));
+        getFolderBlockedLabel(folderBlockedReason) ??
+        scope?.getDisabledReason?.(path) ??
+        (currentFolder && getDisabledReason?.(currentFolder));
     const allowCreateFolder = isFolderMode && folderOptions?.allowCreateFolder !== false;
     const canCreateFolder = allowCreateFolder && isStarted && !folderBlockedReason;
 
@@ -560,7 +595,7 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
             setPicking(true);
             try {
                 await pick(controller.signal);
-            } catch {
+            } catch (error) {
                 // Closed meanwhile: the user left, so there is nothing to tell. `onClose` is shared with a picker the
                 // user may have opened again since, so it must not run either.
                 if (controller.signal.aborted) {
@@ -568,12 +603,14 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
                 }
                 // The host's own error is not reported: its message may hold file names (S4), and the host owns it.
                 // The picker stays open with the picks, so that the user can try again.
-                getNotificationsManager().createNotification({
-                    type: 'error',
-                    text: folderOptions
-                        ? c('Error').t`Something went wrong, please try again later`
-                        : c('Error').t`Failed to add the files. Try again.`,
-                });
+                if (!(error instanceof ReportedPickError)) {
+                    getNotificationsManager().createNotification({
+                        type: 'error',
+                        text: folderOptions
+                            ? c('Error').t`Something went wrong, please try again later`
+                            : c('Error').t`Failed to add the files. Try again.`,
+                    });
+                }
                 isPickingRef.current = false;
                 setPicking(false);
                 return;
@@ -607,7 +644,7 @@ export const useFilePickerModalState = ({ onClose, open, drive, onExit, ...optio
     return {
         title: options.title ?? defaultTitle,
         mode: options.mode,
-        locations: FILE_PICKER_LOCATIONS,
+        locations: resolveScope && !scope ? [] : (scope?.locations ?? FILE_PICKER_LOCATIONS),
         folderSubmitLabel: folderOptions?.submitLabel ?? c('Action').t`Save here`,
         blockedLabel,
         allowCreateFolder,

@@ -3,7 +3,7 @@ import type { Mock, MockedFunction } from 'vitest';
 
 import { sendErrorReport } from '../../../legacy/errorHandling';
 import { directoryTreeFactory, makeTreeItemId } from '../../../modules/directoryTree';
-import { createMockNodeEntity } from '../../../modules/testing';
+import { FakeDriveClient, createMockNodeEntity } from '../../../modules/testing';
 import { generateNodeUid } from '../../../sdk';
 import { type UseMoveItemsModalStateProps, useMoveItemsModalState } from './useMoveItemsModalState';
 
@@ -54,19 +54,6 @@ vi.mock('../../createFolderModal', () => ({
     })),
 }));
 
-vi.mock('../../../sdk', async () => {
-    let driveInstance: { iterateNodes: Mock; getNodeHierarchy: Mock };
-    return {
-        ...(await vi.importActual('../../../sdk')),
-        getDrive: vi.fn(() => {
-            if (!driveInstance) {
-                driveInstance = { iterateNodes: mockIterateNodes, getNodeHierarchy: mockGetNodeHierarchy };
-            }
-            return driveInstance;
-        }),
-    };
-});
-
 const mockSendErrorReport = sendErrorReport as MockedFunction<typeof sendErrorReport>;
 
 const ROOT_UID = generateNodeUid('vol1', 'root');
@@ -89,6 +76,10 @@ const createMockHierarchy = (rootUid: string, ...leafUids: string[]) => [
 ];
 
 const defaultProps: UseMoveItemsModalStateProps = {
+    drive: Object.assign(new FakeDriveClient(), {
+        iterateNodes: mockIterateNodes,
+        getNodeHierarchy: mockGetNodeHierarchy,
+    }),
     nodeUids: [NODE1_UID],
     onClose: mockOnClose,
     onExit: mockOnExit,

@@ -48,7 +48,7 @@ const deviceName = config.myDevice1.name;
 const { syncFolder, syncFolder3 } = config.myDevice1.folders;
 
 describe('Moving inside devices', () => {
-    test.scoped({ url: '/devices', volumeConfig: config });
+    test.scoped({ url: '/devices', volumeConfig: config, featureFlags: ['DriveWebMoveCopyModal'] });
 
     // Same check as e2e move-computers.test.ts "Move a file via toolbar".
     test('moves a file via the toolbar', async ({ moveToFolderModal, notifications, fileBrowser }) => {

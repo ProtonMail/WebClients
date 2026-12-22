@@ -110,9 +110,9 @@ export const useFolderActions = ({ allSortedItems, selectedItems, shareId, linkI
         void createDocument({ type: 'sheet', parentUid: uid });
     };
 
-    const moveAction = () => showMoveItemsModal({ nodeUids: toNodeUidsHelper(selectedItems) });
+    const moveAction = () => showMoveItemsModal({ drive: getDrive(), nodeUids: toNodeUidsHelper(selectedItems) });
 
-    const copyAction = () => showCopyItemsModal(selectedItems);
+    const copyAction = () => showCopyItemsModal({ drive: getDrive(), itemsToCopy: selectedItems });
 
     const renameAction = () => {
         const item = selectedItems[0];

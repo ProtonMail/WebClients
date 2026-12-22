@@ -2,6 +2,7 @@ import { MemberRole, NodeType } from '@protontech/drive-sdk';
 import { act, renderHook } from '@testing-library/react';
 
 import { handleSdkError } from '../../../legacy/errorHandling';
+import { FakeDriveClient } from '../../../modules/testing';
 import { useCreateFolderModal } from '../../createFolderModal';
 import { useCopyItems } from './useCopyItems';
 import { useCopyItemsModalState } from './useCopyItemsModalState';
@@ -35,6 +36,7 @@ const FOLDER_TREE_ID = 'null___folder-uid';
 const FOLDER_UID = 'folder-uid';
 
 const defaultProps = {
+    drive: new FakeDriveClient(),
     itemsToCopy: [{ uid: 'item-1', name: 'File 1', type: NodeType.File }],
     onClose: vi.fn(),
     onExit: vi.fn(),

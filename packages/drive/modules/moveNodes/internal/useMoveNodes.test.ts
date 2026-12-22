@@ -9,11 +9,7 @@ const mockDriveMoveNodes = vi.fn();
 const mockEmit = vi.fn();
 const mockCreateMovedItemsNotifications = vi.fn();
 
-vi.mock('../../../sdk', async () => ({
-    ...(await vi.importActual('../../../sdk')),
-    useDrive: vi.fn(() => ({ drive: { moveNodes: mockDriveMoveNodes } })),
-    getDrive: vi.fn(() => ({})),
-}));
+const drive = { moveNodes: mockDriveMoveNodes, getNode: vi.fn(), getSharingInfo: vi.fn() };
 
 vi.mock('../../../modules/busDriver', async () => ({
     ...(await vi.importActual('../../../modules/busDriver')),
@@ -60,7 +56,7 @@ describe('useMoveNodes', () => {
                 { uid: NODE2_UID, ok: false, error },
             ])
         );
-        const { result } = renderHook(() => useMoveNodes());
+        const { result } = renderHook(() => useMoveNodes(drive));
 
         let moveResult;
         await act(async () => {
@@ -82,7 +78,7 @@ describe('useMoveNodes', () => {
                 { uid: NODE2_UID, ok: false, error },
             ])
         );
-        const { result } = renderHook(() => useMoveNodes());
+        const { result } = renderHook(() => useMoveNodes(drive));
 
         await act(async () => {
             await result.current.moveNodes(itemMap, TARGET_UID);
@@ -95,7 +91,7 @@ describe('useMoveNodes', () => {
         );
         expect(mockEmit).toHaveBeenCalledWith(
             { type: BusDriverEventName.MOVED_NODES, items: [{ uid: NODE1_UID, parentUid: TARGET_UID }] },
-            expect.anything()
+            drive
         );
 
         const undo = mockCreateMovedItemsNotifications.mock.calls[0][2];
@@ -105,6 +101,44 @@ describe('useMoveNodes', () => {
         });
 
         expect(mockDriveMoveNodes).toHaveBeenLastCalledWith([NODE1_UID], PARENT_UID);
+        expect(mockEmit).toHaveBeenLastCalledWith(
+            { type: BusDriverEventName.MOVED_NODES, items: [{ uid: NODE1_UID, parentUid: PARENT_UID }] },
+            drive
+        );
+    });
+
+    it('stops after the item in flight when aborted, and keeps the event, notification and undo of moved items', async () => {
+        const controller = new AbortController();
+        const processed: string[] = [];
+        mockDriveMoveNodes.mockImplementation(async function* (uids: string[]) {
+            for (const uid of uids) {
+                processed.push(uid);
+                controller.abort();
+                yield { uid, ok: true };
+            }
+        });
+        const { result } = renderHook(() => useMoveNodes(drive));
+
+        await act(async () => {
+            await result.current.moveNodes(itemMap, TARGET_UID, controller.signal);
+        });
+
+        expect(processed).toEqual([NODE1_UID]);
+        expect(mockCreateMovedItemsNotifications).toHaveBeenCalledWith(
+            [{ uid: NODE1_UID, name: 'a.txt' }],
+            [],
+            expect.any(Function)
+        );
+        expect(mockEmit).toHaveBeenCalledWith(
+            { type: BusDriverEventName.MOVED_NODES, items: [{ uid: NODE1_UID, parentUid: TARGET_UID }] },
+            drive
+        );
+
+        const undo = mockCreateMovedItemsNotifications.mock.calls[0][2];
+        await act(async () => {
+            await undo();
+        });
+        expect(mockDriveMoveNodes).toHaveBeenLastCalledWith([NODE1_UID], PARENT_UID);
     });
 
     it('reports and rethrows when the SDK move fails', async () => {
@@ -113,7 +147,7 @@ describe('useMoveNodes', () => {
             yield { uid: NODE1_UID, ok: true };
             throw error;
         });
-        const { result } = renderHook(() => useMoveNodes());
+        const { result } = renderHook(() => useMoveNodes(drive));
 
         await act(async () => {
             await expect(result.current.moveNodes(itemMap, TARGET_UID)).rejects.toThrow(error);

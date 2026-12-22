@@ -1,20 +1,23 @@
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useCopyItemsModal } from '@proton/drive/public/copyItemsModal';
 import {
     type FilePickerModalOptions,
     type PickedFile,
     useDrivePickerModal,
 } from '@proton/drive/public/drivePickerModal';
+import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal';
 import {
     type FakeVolumeConfig,
     FakeDrivePhotosClient,
+    MoveCopyPickerProvider,
     createFakeDriveVolume,
     setDriveClientsForTest,
 } from '@proton/drive/public/testing/fakeDrive';
-import { type Device, DeviceType, MemberRole } from '@proton/drive/sdk';
+import { type Device, DeviceType, MemberRole, NodeType } from '@proton/drive/sdk';
 
 const image = (name: string) => ({ name, mime: 'image/jpeg', content: { type: 'size' as const, size: '2MB' } });
 const pdf = (name: string) => ({ name, mime: 'application/pdf', content: { type: 'size' as const, size: '120KB' } });
@@ -107,8 +110,8 @@ drive.iterateThumbnails = async function* (uids: string[]) {
 drive.iterateDevices = async function* () {
     yield* [createDevice('MacBook Pro', 'documents'), createDevice('Office PC', 'photos')];
 };
-// The fake volume has no other users: what they shared lives in a folder of My files, which My files hides and
-// Shared with me lists, as nodes the user is a viewer of.
+// Predates the volume's `sharedWithMe`, which a new story should use: here what others shared lives in a folder of
+// My files, which My files hides and Shared with me lists, as nodes the user is a viewer of.
 const iterateFolderChildrenNodeUids = drive.iterateFolderChildrenNodeUids.bind(drive);
 drive.iterateFolderChildrenNodeUids = async function* (...args) {
     for await (const uid of iterateFolderChildrenNodeUids(...args)) {
@@ -285,3 +288,55 @@ export const Destination: Story = {
         },
     },
 };
+
+/** Folder mode, as Move uses it: `useMoveItemsModal` from `@proton/drive/public/moveItemsModal`. */
+const MoveStory = ({ nodeUids }: { nodeUids: string[] }) => {
+    const { moveItemsModal, showMoveItemsModal } = useMoveItemsModal();
+    return (
+        <>
+            <Button color="norm" onClick={() => showMoveItemsModal({ drive, nodeUids })}>
+                Move to folder
+            </Button>
+            {moveItemsModal}
+        </>
+    );
+};
+
+/** Folder mode, as Copy uses it: `useCopyItemsModal` from `@proton/drive/public/copyItemsModal`. */
+const CopyStory = ({ items }: { items: { uid: string; name: string; type: NodeType }[] }) => {
+    const { copyModal, showCopyItemsModal } = useCopyItemsModal();
+    return (
+        <>
+            <Button color="norm" onClick={() => showCopyItemsModal({ drive, itemsToCopy: items })}>
+                Copy to folder
+            </Button>
+            {copyModal}
+        </>
+    );
+};
+
+const folderModeStory = (button: string, render: () => ReactElement, description: string): Story => ({
+    render: () => <MoveCopyPickerProvider>{render()}</MoveCopyPickerProvider>,
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('button', { name: button }));
+    },
+    parameters: { controls: { disable: true }, docs: { description: { story: description } } },
+});
+
+export const FolderModeMove = folderModeStory(
+    'Move to folder',
+    () => <MoveStory nodeUids={['volume~documents.contract']} />,
+    'Moves Contract.pdf: opens in Documents, its folder, which "Move here" refuses ("Already in this folder"). A move stays in the items\' location, so there are no location tabs. New folder creates a folder and opens it. The move really happens in the fake Drive until the page reloads.'
+);
+
+export const FolderModeMoveFromSeveralFolders = folderModeStory(
+    'Move to folder',
+    () => <MoveStory nodeUids={['volume~report', 'volume~documents.invoices']} />,
+    "Moves items from two folders, as from search results: opens at the root of My files. Documents no longer lists Invoices: a folder can't go into itself."
+);
+
+export const FolderModeCopy = folderModeStory(
+    'Copy to folder',
+    () => <CopyStory items={[{ uid: 'volume~documents.contract', name: 'Contract.pdf', type: NodeType.File }]} />,
+    'Copies Contract.pdf: opens in Documents, where "Copy here" makes "Contract (1).pdf". A copy can go to any folder the user can write to, so every location is offered; in Shared with me, Team folder is view only, and "Copy here" refuses it. The copy really happens in the fake Drive until the page reloads.'
+);

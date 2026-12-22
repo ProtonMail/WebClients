@@ -418,7 +418,7 @@ const NavBar = ({ path, locations, canGoBack, canGoForward, goBack, goForward, g
     </div>
 );
 
-/** Folder mode: New folder and why the open folder can't be picked on the left, Cancel and "Move here" on the right. */
+/** Folder mode: New folder and why the open folder can't be picked on the left, Cancel and the submit button on the right. */
 const FolderFooter = ({
     folderSubmitLabel,
     blockedLabel,
@@ -493,7 +493,7 @@ export const FilePickerDesktopView = (props: FilePickerViewProps) => {
                 {/* The modal's own side margin, like its header and footer, so the tabs and list line up with
                     the title. */}
                 <div className="flex-1 flex flex-column flex-nowrap" style={{ paddingInline: 'var(--margin)' }}>
-                    {/* No tabs for a single location, like a move, which stays in the items' location. */}
+                    {/* No tabs for a single location. */}
                     {locations.length > 1 && (
                         <Tabs
                             variant="underline"

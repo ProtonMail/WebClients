@@ -8,5 +8,6 @@ export {
 export type { FakeDownloadBehaviour, FakeDownloads } from './internal/fakeDownloads';
 export { createMockNodeEntity } from './internal/nodeEntity';
 export { setDriveClientsForTest } from './internal/setDriveClientsForTest';
+export { MoveCopyPickerProvider } from './internal/MoveCopyPickerProvider';
 export { type FakePhoto, type FakePhotosConfig, createFakePhotosVolume } from './internal/fakePhotosVolume';
 export { type FakeSharedWithMeItem, serveSharedWithMe } from './internal/fakeSharedWithMe';
