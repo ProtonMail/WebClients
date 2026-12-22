@@ -142,6 +142,7 @@ export interface PageActions {
  * happy-dom (happy-dom tests, `createHappyDomPageDriver`).
  */
 export interface PageDriver {
+    readonly vitestBrowserOrigin?: string;
     root: PageRoot;
     expect: PageAssertions;
     actions: PageActions;

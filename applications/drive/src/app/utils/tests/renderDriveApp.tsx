@@ -6,9 +6,11 @@ import StandardPrivateApp from '@proton/components/containers/app/StandardPrivat
 import { DrawerProvider } from '@proton/components/hooks/drawer/useDrawer';
 import { featureFlagStore } from '@proton/drive/modules/flags';
 import {
+    type FakePhotosConfig,
     type FakeSharedWithMeItem,
     type FakeVolumeConfig,
     createFakeDriveVolume,
+    createFakePhotosVolume,
     serveSharedWithMe,
 } from '@proton/drive/modules/testing';
 import { renderWithDrive } from '@proton/drive/modules/testing/renderWithDrive';
@@ -18,6 +20,7 @@ import { DENSITY } from '@proton/shared/lib/constants';
 import { DEFAULT_USER_SETTINGS } from '@proton/shared/lib/drive/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
+import { PhotoTag } from '@proton/shared/lib/interfaces/drive/file';
 import { LinkType } from '@proton/shared/lib/interfaces/drive/link';
 import { buildUser } from '@proton/shared/testing/buildUser';
 import { UnleashClient } from '@proton/unleash/UnleashClient';
@@ -87,33 +90,49 @@ export const currentAppPath = () => appPath;
 
 /**
  * Renders the Drive web app (`MainContainer`, below login and account bootstrap) at `url`, with My files served from
- * `volume` (same shape as the e2e `volumeConfig`). Feature flags are off by default. Returns the fake Drive client,
+ * `volume` (same shape as the e2e `volumeConfig`). Photos default to an empty root. Feature flags are off by default. Returns the fake Drive client,
  * to stub calls or check them, and the user, author of every node.
  * `sharedWithMe`: what other users share with the user. `featureFlags`: the feature flags turned on.
  */
 export const renderDriveApp = async ({
     url = '/',
     volume = {},
+    photos: photosConfig,
     sharedWithMe = {},
     featureFlags = [],
 }: {
     url?: string;
     volume?: FakeVolumeConfig;
+    photos?: FakePhotosConfig;
     sharedWithMe?: Record<string, FakeSharedWithMeItem>;
     featureFlags?: string[];
 } = {}) => {
     useContextMenuStore.setState(useContextMenuStore.getInitialState());
 
     const user = buildUser();
-    const { drive, photos, root } = createFakeDriveVolume(volume, { author: user.Email });
+    const fakeVolume = createFakeDriveVolume(volume, { author: user.Email });
+    const { drive, root } = fakeVolume;
+    const photos = photosConfig ? createFakePhotosVolume(photosConfig, { author: user.Email }) : fakeVolume.photos;
     serveSharedWithMe({ drive, photos }, sharedWithMe, { invitee: user.Email });
 
     // App.tsx does this once the user and the Drive settings are loaded.
+    // The Photos filters: the user has not picked any, so the backend's default, every tag.
     useUserSettingsStore.getState().initialize(user, {
-        UserSettings: DEFAULT_USER_SETTINGS,
+        UserSettings: { ...DEFAULT_USER_SETTINGS, PhotoTags: null },
         Defaults: {
             RevisionRetentionDays: DEFAULT_USER_SETTINGS.RevisionRetentionDays,
-            PhotoTags: DEFAULT_USER_SETTINGS.PhotoTags,
+            PhotoTags: [
+                PhotoTag.Favorites,
+                PhotoTag.Screenshots,
+                PhotoTag.Videos,
+                PhotoTag.LivePhotos,
+                PhotoTag.MotionPhotos,
+                PhotoTag.Selfies,
+                PhotoTag.Portraits,
+                PhotoTag.Bursts,
+                PhotoTag.Panoramas,
+                PhotoTag.Raw,
+            ],
         },
     });
     seedLegacyDefaultShare(root, user.Email);
@@ -172,5 +191,5 @@ export const renderDriveApp = async ({
             },
         }
     );
-    return { ...view, drive, root, user };
+    return { ...view, drive, photos, root, user };
 };

@@ -67,6 +67,7 @@ const isElementVisible = (match: Element) => {
 export const createVitestBrowserPageDriver = ({
     path = () => window.location.pathname,
 }: { path?: () => string } = {}): PageDriver => ({
+    vitestBrowserOrigin: window.location.origin,
     root: page,
     expect: {
         visible: async (locator, options) => {

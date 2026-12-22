@@ -1,6 +1,12 @@
 import { test } from 'vitest';
 
-import type { FakeDriveClient, FakeSharedWithMeItem, FakeVolumeConfig } from '@proton/drive/modules/testing';
+import type {
+    FakeDriveClient,
+    FakeDrivePhotosClient,
+    FakePhotosConfig,
+    FakeSharedWithMeItem,
+    FakeVolumeConfig,
+} from '@proton/drive/modules/testing';
 import {
     ComputersPage,
     ContextMenu,
@@ -11,6 +17,8 @@ import {
     MoveToFolderModal,
     MyFilesPage,
     Notifications,
+    PhotosPage,
+    PreviewPage,
     RemoveDeviceModal,
     ShareLinkModal,
     ShareModal,
@@ -83,6 +91,11 @@ type DriveFixtures = {
     featureFlags: string[];
     sharedWithMePage: SharedWithMePage;
     submitReportModal: SubmitReportModal;
+    /** Photos, as the photos of the e2e test accounts. */
+    photosConfig: FakePhotosConfig | undefined;
+    photos: FakeDrivePhotosClient;
+    photosPage: PhotosPage;
+    previewPage: PreviewPage;
 };
 
 /**
@@ -94,8 +107,10 @@ export const driveTest = test.extend<DriveFixtures>({
     url: '/',
     app: [
         // Needs `notifications` to record the notifications from the first render.
-        async ({ volumeConfig, url, sharedWithMe, featureFlags, notifications: _ }, provide) => {
-            await provide(await renderDriveApp({ volume: volumeConfig, url, sharedWithMe, featureFlags }));
+        async ({ volumeConfig, url, photosConfig, sharedWithMe, featureFlags, notifications: _ }, provide) => {
+            await provide(
+                await renderDriveApp({ volume: volumeConfig, url, photos: photosConfig, sharedWithMe, featureFlags })
+            );
         },
         { auto: true },
     ],
@@ -131,4 +146,8 @@ export const driveTest = test.extend<DriveFixtures>({
     featureFlags: [],
     sharedWithMePage: async ({ notifications }, provide) => provide(new SharedWithMePage(driver, notifications)),
     submitReportModal: async ({}, provide) => provide(new SubmitReportModal(driver)),
+    photosConfig: undefined,
+    photos: async ({ app }, provide) => provide(app.photos),
+    photosPage: async ({ notifications }, provide) => provide(new PhotosPage(driver, notifications)),
+    previewPage: async ({ notifications }, provide) => provide(new PreviewPage(driver, notifications)),
 });
