@@ -121,6 +121,10 @@ export class DocLoader implements DocLoaderInterface<DocumentState> {
     )
     this.editorController = editorController
 
+    if (isProtonDocsSpreadsheet(mimeType)) {
+      this.sheetsStorageService?.scheduleEviction({ document: documentState.nodeMeta })
+    }
+
     const controller = new AuthenticatedDocController(
       documentState,
       this.squashDoc,

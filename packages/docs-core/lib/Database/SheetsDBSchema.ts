@@ -4,9 +4,10 @@ import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 const SheetsDBVersions = {
   InitialVersion: 1,
   AddedActionsStore: 2,
+  AddedNodesStore: 3,
 } as const
 
-export const CURRENT_SHEETS_DB_VERSION = SheetsDBVersions.AddedActionsStore
+export const CURRENT_SHEETS_DB_VERSION = SheetsDBVersions.AddedNodesStore
 export const SHEETS_DATABASE_NAME = 'proton-sheets'
 
 /**
@@ -67,21 +68,45 @@ export interface SheetsAction {
   keyId?: string
 }
 
+/**
+ * What one document stores, kept up to date in the same transaction as every write so
+ * eviction can decide without reading the (large, encrypted) records themselves.
+ * Sizes are the encrypted payload sizes in bytes.
+ */
+export interface SheetsNode {
+  nodeKey: string
+  /** Timestamp of the stored Base patch, absent when the document has no Base patch. */
+  baseAt?: number
+  baseBytes: number
+  /** Bytes of the Delta and Drifted patches. */
+  deltaBytes: number
+  actionBytes: number
+  lastWriteAt: number
+}
+
 export interface SheetsDatabaseSchema {
   patches: SheetsPatches
   actions: SheetsAction
+  nodes: SheetsNode
 }
 
 export const sheetsDBMigrations: ((db: IDBDatabase, oldVersion: number, newVersion: number) => void)[] = [
-  (db, oldVersion, newVersion) => {
-    const isFirstTimeSetup = oldVersion === 0
-    if (isFirstTimeSetup) {
-      const store = db.createObjectStore('patches', { keyPath: 'id', autoIncrement: true })
-      store.createIndex('nodeKey', 'nodeKey')
-    }
-    if (oldVersion < SheetsDBVersions.AddedActionsStore) {
-      const store = db.createObjectStore('actions', { keyPath: 'id', autoIncrement: true })
-      store.createIndex('nodeKey', 'nodeKey')
+  (db, oldVersion) => {
+    if (oldVersion < SheetsDBVersions.AddedNodesStore) {
+      // Records written before the nodes store have no size metadata, so they could never be
+      // evicted. They are only debug data, so drop them and start over.
+      for (const storeName of Array.from(db.objectStoreNames)) {
+        db.deleteObjectStore(storeName)
+      }
+
+      const patches = db.createObjectStore('patches', { keyPath: 'id', autoIncrement: true })
+      patches.createIndex('nodeKey', 'nodeKey')
+
+      const actions = db.createObjectStore('actions', { keyPath: 'id', autoIncrement: true })
+      actions.createIndex('nodeKey', 'nodeKey')
+      actions.createIndex('timestamp', 'timestamp')
+
+      db.createObjectStore('nodes', { keyPath: 'nodeKey' })
     }
   },
 ]

@@ -29,6 +29,7 @@ import { getCookie } from '@proton/shared/lib/helpers/cookies'
 import { appMode } from '@proton/shared/lib/webpack.constants'
 import type { DocsState } from '~/redux-store/rootReducer'
 import { extendStore, setupStore } from '~/redux-store/store'
+import { startSheetsStorageCleanupOnLogout } from '~/utils/delete-session-sheets-storage'
 import { locales } from '~/utils/locales'
 
 const REFRESH_MESSAGE = 'Please refresh the page.'
@@ -103,6 +104,7 @@ export async function bootstrapApp({ config }: { config: ProtonConfig }) {
   setupGuestCrossStorage({ appMode, appName })
 
   startLogoutListener()
+  startSheetsStorageCleanupOnLogout()
 
   void OpenTracer.trace('boot_bootstrap_start')
   void OpenTracer.trace('boot_bootstrap_cookie_shell_start', {

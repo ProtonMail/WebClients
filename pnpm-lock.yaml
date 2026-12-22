@@ -2457,6 +2457,9 @@ importers:
       cross-env:
         specifier: 'catalog:'
         version: 10.1.0
+      fake-indexeddb:
+        specifier: 'catalog:'
+        version: 6.2.9
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4

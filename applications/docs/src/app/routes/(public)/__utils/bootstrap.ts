@@ -3,6 +3,7 @@ import createApi from '@proton/shared/lib/api/createApi'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
 import { locales } from '~/utils/locales'
+import { startSheetsStorageCleanupOnLogout } from '~/utils/delete-session-sheets-storage'
 import { extendStore, setupStore } from '~/redux-store/store'
 import { createBrowserHistory } from 'history'
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig'
@@ -38,6 +39,7 @@ function getLocalID(token: string | null) {
 export async function bootstrapPublicApp({ config }: { config: ProtonConfig }) {
   const authentication = bootstrap.createAuthentication()
   bootstrap.init({ config, locales, authentication })
+  startSheetsStorageCleanupOnLogout()
 
   const store = setupStore()
   const api = createApi({ config })
