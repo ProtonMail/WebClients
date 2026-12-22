@@ -1,6 +1,7 @@
 import type { UnknownAction } from '@reduxjs/toolkit';
 import { runSaga, stdChannel } from 'redux-saga';
 
+import { MAX_ASSETS_PER_SPACE } from '../../constants/limits';
 import { attachmentDataCache } from '../../services/attachmentDataCache';
 import type { Attachment, Conversation, Message, Space } from '../../types';
 import { ConversationStatus, Role, SpaceType } from '../../types';
@@ -176,10 +177,16 @@ const run = async (
     state: LumoState,
     {
         failConversationPush = false,
+        confirmedMissingAttachmentIds,
         lumoApi = {} as any,
         // Runs while the copy is syncing, to simulate something else changing the original meanwhile.
         duringSync,
-    }: { failConversationPush?: boolean; lumoApi?: any; duringSync?: () => void } = {}
+    }: {
+        failConversationPush?: boolean;
+        lumoApi?: any;
+        duringSync?: () => void;
+        confirmedMissingAttachmentIds?: string[];
+    } = {}
 ) => {
     mockDevice.state = state;
     const channel = stdChannel<UnknownAction>();
@@ -214,7 +221,12 @@ const run = async (
             getState: () => state,
         },
         moveConversationToSpace,
-        moveConversationToSpaceRequest({ conversationId: 'conv-1', targetSpaceId: TARGET, attemptId: ATTEMPT })
+        moveConversationToSpaceRequest({
+            conversationId: 'conv-1',
+            targetSpaceId: TARGET,
+            attemptId: ATTEMPT,
+            confirmedMissingAttachmentIds,
+        })
     );
     await task.toPromise();
 
@@ -408,7 +420,7 @@ describe('moveConversationToSpace saga', () => {
             });
         };
 
-        it('rewrites generated image URLs in the content and the text blocks to the copied file', async () => {
+        it('rewrites copied image URLs and removes confirmed missing image markup', async () => {
             const dispatched = await run(stateWithGeneratedImage());
 
             const copiedFile = dispatched.find(addAttachment.match)!.payload;
@@ -420,6 +432,18 @@ describe('moveConversationToSpace saga', () => {
             expect(copiedMessage.content).toBe(`\n\n![Generated image](attachment:${copiedFile.id})\n\n`);
             expect(copiedMessage.blocks).toEqual([{ type: 'text', content: copiedMessage.content }]);
             expect(copiedMessage.content).not.toContain('img-1');
+
+            const missingImageState = stateWithGeneratedImage();
+            attachmentDataCache.delete('img-1');
+            mockDevice.attachmentIdb.set('img-1', { id: 'img-1', deleted: true });
+            const withoutImage = await run(missingImageState, { confirmedMissingAttachmentIds: ['img-1'] });
+            const copiedWithoutImage = withoutImage
+                .filter(addMessage.match)
+                .map(({ payload }) => payload as Message)
+                .find(({ role }) => role === Role.Assistant);
+            expect(copiedWithoutImage?.content).toBe('\n\n\n\n');
+            expect(copiedWithoutImage?.blocks).toEqual([{ type: 'text', content: '\n\n\n\n' }]);
+            expect(copiedWithoutImage?.attachments).toEqual([]);
         });
 
         it('points copied generated files at the new chat, so the Library opens the copy', async () => {
@@ -433,7 +457,7 @@ describe('moveConversationToSpace saga', () => {
         describe('when the file only exists on the server', () => {
             const remoteFileMessages = () => [
                 message('m1', '2026-01-01T00:00:01.000Z', {
-                    attachments: [{ id: 'remote-file', spaceId: SOURCE } as any],
+                    attachments: [{ id: 'remote-file', spaceId: SOURCE, filename: 'notes.txt' } as any],
                 }),
             ];
             const remoteFileState = () =>
@@ -476,12 +500,23 @@ describe('moveConversationToSpace saga', () => {
                 });
             });
 
-            it('leaves out a file that was deleted on the server', async () => {
+            it('leaves out a deleted file after confirmation', async () => {
                 const lumoApi = { getAttachment: vi.fn().mockResolvedValue({ id: 'remote-file', deleted: true }) };
 
-                const dispatched = await run(remoteFileState(), { lumoApi });
+                const unconfirmed = await run(remoteFileState(), { lumoApi });
+                expect(unconfirmed.some(addConversation.match)).toBe(false);
+                expect(unconfirmed.at(-1)).toMatchObject({
+                    type: moveConversationToSpaceFailure.type,
+                    payload: { missingAttachments: [{ id: 'remote-file', filename: 'notes.txt' }] },
+                });
 
+                const dispatched = await run(remoteFileState(), {
+                    lumoApi,
+                    confirmedMissingAttachmentIds: ['remote-file'],
+                });
                 expect(dispatched.some(addAttachment.match)).toBe(false);
+                const copiedMessage = dispatched.find(addMessage.match)?.payload as Message | undefined;
+                expect(copiedMessage?.attachments).toEqual([]);
                 expect(dispatched.at(-1)).toMatchObject({ type: moveConversationToSpaceSuccess.type });
             });
         });
@@ -604,6 +639,7 @@ describe('moveConversationToSpace saga', () => {
                 getMessage: vi.fn(),
                 // The file was created on another device: only the space (not the conversation) lists it.
                 getSpace: vi.fn().mockResolvedValue({
+                    space: { id: SOURCE },
                     assets: [{ id: 'fresh-file', remoteId: 'remote-fresh', spaceId: SOURCE }],
                     deletedAssets: [],
                 }),
@@ -624,7 +660,7 @@ describe('moveConversationToSpace saga', () => {
             expect(copy.artifactAssets?.a1.attachmentId).toBe(copiedFile.id);
         });
 
-        it('aborts instead of dropping a referenced file that cannot be located anywhere', async () => {
+        it('requires confirmation for the exact missing artifact before moving', async () => {
             const state = createState({ messages: [] }) as any;
             state.idmap = {
                 local2remote: { conversation: { 'conv-1': 'remote-conv-1' }, space: { [SOURCE]: 'remote-space' } },
@@ -638,22 +674,36 @@ describe('moveConversationToSpace saga', () => {
                     messages: [],
                 }),
                 getMessage: vi.fn(),
-                getSpace: vi.fn().mockResolvedValue({ assets: [], deletedAssets: [] }),
+                getSpace: vi.fn().mockResolvedValue({ space: { id: SOURCE }, assets: [], deletedAssets: [] }),
                 getAttachment: vi.fn(),
             };
 
-            const dispatched = await run(state, { lumoApi });
+            const dispatched = await run(state, { lumoApi, confirmedMissingAttachmentIds: ['different-file'] });
 
             expect(lumoApi.getAttachment).not.toHaveBeenCalled();
             expect(dispatched.some(addConversation.match)).toBe(false);
             expect(dispatched.some(locallyDeleteSpaceFromLocalRequest.match)).toBe(false);
             expect(dispatched.at(-1)).toMatchObject({
                 type: moveConversationToSpaceFailure.type,
-                payload: { reason: 'unavailable' },
+                payload: { reason: 'unavailable', missingAttachments: [{ id: 'ghost', filename: undefined }] },
             });
+
+            lumoApi.getSpace.mockResolvedValue({
+                space: { id: SOURCE },
+                assets: Array.from({ length: MAX_ASSETS_PER_SPACE }, (_, i) => ({
+                    id: `other-${i}`,
+                    remoteId: `remote-other-${i}`,
+                })),
+                deletedAssets: [],
+            });
+            const capped = await run(state, { lumoApi, confirmedMissingAttachmentIds: ['ghost'] });
+            expect(capped.some(addConversation.match)).toBe(false);
+            const failure = capped.find(moveConversationToSpaceFailure.match);
+            expect(failure?.payload.reason).toBe('unavailable');
+            expect(failure?.payload.missingAttachments).toBeUndefined();
         });
 
-        it('leaves out a referenced file the server lists as deleted', async () => {
+        it('removes a confirmed deleted artifact pointer from the copy', async () => {
             const state = createState({ messages: [] }) as any;
             state.idmap = {
                 local2remote: { conversation: { 'conv-1': 'remote-conv-1' }, space: { [SOURCE]: 'remote-space' } },
@@ -667,13 +717,18 @@ describe('moveConversationToSpace saga', () => {
                     messages: [],
                 }),
                 getMessage: vi.fn(),
-                getSpace: vi.fn().mockResolvedValue({ assets: [], deletedAssets: [{ id: 'old-file' }] }),
+                getSpace: vi.fn().mockResolvedValue({
+                    space: { id: SOURCE },
+                    assets: [],
+                    deletedAssets: [{ id: 'old-file' }],
+                }),
                 getAttachment: vi.fn(),
             };
 
-            const dispatched = await run(state, { lumoApi });
+            const dispatched = await run(state, { lumoApi, confirmedMissingAttachmentIds: ['old-file'] });
 
             expect(dispatched.some(addAttachment.match)).toBe(false);
+            expect(dispatched.find(addConversation.match)?.payload.artifactAssets).toEqual({});
             expect(dispatched.at(-1)).toMatchObject({ type: moveConversationToSpaceSuccess.type });
         });
 

@@ -17,12 +17,18 @@ import {
 import type { ConversationId, SpaceId } from '../types';
 import { sendConversationMoveToProjectEvent } from '../util/telemetry';
 import { useLumoNavigate } from './useLumoNavigate';
-import { getMoveFailureText, movingConversations } from './useMoveConversationToProject';
+import {
+    getMissingFilesRecoveryText,
+    getMoveFailureText,
+    movingConversations,
+    setConversationMoveState,
+} from './useMoveConversationToProject';
 
 // Same as the single move: a batch that finishes quickly shouldn't flash a progress message.
 const PROGRESS_DELAY_MS = 1500;
 
-type MoveResult = { ok: true } | { ok: false; reason: MoveConversationToSpaceFailure['reason'] };
+type MoveFailure = { ok: false; reason: MoveConversationToSpaceFailure['reason']; hasMissingFiles: boolean };
+type MoveResult = { ok: true } | MoveFailure;
 
 /**
  * Moves several chats into a project, for the All chats selection bar. Each chat goes through the
@@ -68,7 +74,11 @@ export const useMoveConversationsToProject = () => {
                                     reason: action.payload.reason ?? 'other',
                                     durationMs,
                                 });
-                                resolve({ ok: false, reason: action.payload.reason });
+                                resolve({
+                                    ok: false,
+                                    reason: action.payload.reason,
+                                    hasMissingFiles: Boolean(action.payload.missingAttachments?.length),
+                                });
                             }
                         },
                     })
@@ -90,7 +100,7 @@ export const useMoveConversationsToProject = () => {
                 return;
             }
             ids.forEach((id) => {
-                movingConversations.add(id);
+                setConversationMoveState(id, true);
             });
 
             const total = ids.length;
@@ -115,10 +125,10 @@ export const useMoveConversationsToProject = () => {
             };
             const progressTimer = setTimeout(showProgress, PROGRESS_DELAY_MS);
 
-            const failures: MoveResult[] = [];
+            const failures: MoveFailure[] = [];
             for (const id of ids) {
                 const result = await moveOne(id, targetSpaceId);
-                movingConversations.delete(id);
+                setConversationMoveState(id);
                 done += 1;
                 if (!result.ok) {
                     failures.push(result);
@@ -165,13 +175,10 @@ export const useMoveConversationsToProject = () => {
                 return;
             }
 
-            // One reason for every failure gets its specific advice; mixed reasons get the general one.
-            const reasons = new Set(
-                failures.map((failure) => {
-                    return failure.ok ? undefined : failure.reason;
-                })
-            );
-            const reasonText = getMoveFailureText(reasons.size === 1 ? [...reasons][0] : undefined, projectName);
+            const reasons = new Set(failures.map(({ reason }) => reason));
+            const reasonText = failures.some(({ hasMissingFiles }) => hasMissingFiles)
+                ? getMissingFilesRecoveryText()
+                : getMoveFailureText(reasons.size === 1 ? [...reasons][0] : undefined, projectName);
 
             if (moved === 0) {
                 createNotification({ text: reasonText, type: 'error' });
