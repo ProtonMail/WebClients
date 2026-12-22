@@ -80,7 +80,6 @@ type FolderActions = {
     setPermissions: (perms: FolderPermissions) => void;
     setError: (error: EnrichedError | null) => void;
     setRole: (role: MemberRole) => void;
-    setItem: (item: FolderViewItem) => void;
     setItems: (items: FolderViewItem[]) => void;
     updateItem: (uid: string, item: Partial<FolderViewItem>) => void;
     removeItem: (uid: string) => void;
@@ -131,16 +130,6 @@ export const useFolderStore = create<FolderStore>()((set, get) => ({
         set({ isLoading });
         get().checkAndSetHasEverLoaded();
     },
-    setItem: (item: FolderViewItem) =>
-        set((state) => {
-            const updatedItems = new Map(state.items);
-            updatedItems.set(item.uid, item);
-            const newState = { ...state, items: updatedItems };
-            return {
-                items: updatedItems,
-                sortedItemUids: resort(newState),
-            };
-        }),
     setItems: (items: FolderViewItem[]) =>
         set((state) => {
             const updatedItems = new Map(state.items);
