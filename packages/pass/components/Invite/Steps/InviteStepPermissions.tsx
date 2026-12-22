@@ -3,11 +3,11 @@ import type { List } from 'react-virtualized';
 
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
 import { useFeatureFlag } from '../../../hooks/useFeatureFlag';

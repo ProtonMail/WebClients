@@ -2,8 +2,8 @@ import type { CSSProperties, FC } from 'react';
 
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import Checkbox from '@proton/components/components/input/Checkbox';
 
 type Props = {
     style: CSSProperties;

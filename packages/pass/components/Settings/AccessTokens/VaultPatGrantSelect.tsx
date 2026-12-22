@@ -2,8 +2,8 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import clsx from '@proton/utils/clsx';

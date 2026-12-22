@@ -1,6 +1,6 @@
 import { useConfig } from '@proton/app-context/useConfig'
 import { Button } from '@proton/atoms/Button/Button'
-import Checkbox from '@proton/components/components/input/Checkbox'
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox'
 import BasicModal from '@proton/components/components/modalTwo/BasicModal'
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'

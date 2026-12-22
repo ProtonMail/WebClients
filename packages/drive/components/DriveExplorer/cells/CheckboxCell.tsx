@@ -1,6 +1,6 @@
 import { type MouseEvent, useCallback } from 'react';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import clsx from '@proton/utils/clsx';
 
 import { type SelectionMethods, SelectionState } from '../types';

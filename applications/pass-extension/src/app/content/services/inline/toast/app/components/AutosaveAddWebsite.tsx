@@ -3,7 +3,7 @@ import { type FC, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { getItemKey } from '@proton/pass/lib/items/item.utils';
 import type { RelatedLoginPreview } from '@proton/pass/types/worker/autosave';

@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import type { CountriesWithCustomVatName } from '@proton/payments/core/billing-address/vat-helpers';
 import { getVatNumberName } from '@proton/payments/core/billing-address/vat-helpers';

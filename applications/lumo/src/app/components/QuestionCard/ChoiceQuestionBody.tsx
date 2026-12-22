@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Radio from '@proton/components/components/input/Radio';
 import { InputField } from '@proton/components/components/v2/field/InputField';
 

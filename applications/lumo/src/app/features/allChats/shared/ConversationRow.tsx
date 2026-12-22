@@ -3,8 +3,8 @@ import { memo, useState } from 'react';
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Input } from '@proton/atoms/Input/Input';
-import Checkbox from '@proton/components/components/input/Checkbox';
 
 import { LumoLink } from '../../../components/Links/LumoLink';
 import { LumoIcon } from '../../../components/LumoIcon/LumoIcon';

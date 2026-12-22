@@ -4,8 +4,8 @@ import { clsx } from 'clsx';
 import { c, msgid } from 'ttag';
 
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import ConfirmCard from '@proton/llm/lib/lumoAgent/ui/cardRenderers';
 import type { CardRenderer } from '@proton/llm/lib/lumoAgent/ui/types';

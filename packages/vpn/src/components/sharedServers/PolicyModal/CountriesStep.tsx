@@ -2,10 +2,10 @@ import React, { useCallback, useMemo, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Input } from '@proton/atoms/Input/Input';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';
