@@ -18,6 +18,7 @@ import { APPS } from '@proton/shared/lib/constants'
 import { getCanWrite } from '@proton/shared/lib/drive/permissions'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
+import { withPageTitle } from '@proton/docs-shared/withPageTitle'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 
 import { EditorFrame } from '~/components/document/EditorFrame'
@@ -247,7 +248,13 @@ export function PublicDocumentViewer({
   // Only once revealed does the editor hold the edits RTS replayed and its Lexical editor, which exports need
   const exportInvoker = revealed ? editorInvoker : undefined
   const print = () => {
-    exportInvoker?.printAsPDF().catch((error) => logger.warn('Failed to print the document', error))
+    if (!exportInvoker) {
+      return
+    }
+    const name = documentName.current
+    withPageTitle(document, name, () => exportInvoker.printAsPDF(name)).catch((error) =>
+      logger.warn('Failed to print the document', error),
+    )
   }
   const showComments = () => {
     exportInvoker?.showCommentsPanel().catch((error) => logger.warn('Failed to show the comments panel', error))
@@ -367,7 +374,7 @@ export function PublicDocumentViewer({
       isMakingACopy={false}
       onFileMenuAction={onFileMenuAction}
       isPublic
-      publicRename={{
+      rename={{
         isAllowed: () =>
           canRenamePublicDocument({
             node,
@@ -375,7 +382,7 @@ export function PublicDocumentViewer({
             isEditor: linkRole === 'Editor',
             addresses,
           }),
-        rename: (name) =>
+        to: (name) =>
           renamePublicDocument(handoff.publicDrive, node, name).then((newName) => {
             setRenamedName(newName)
             return newName

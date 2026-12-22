@@ -252,22 +252,39 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
     }
   }, [])
 
-  const printDocument = useCallback(() => {
-    applyBeforePrintFixesForChrome()
-    if (IS_CHROME) {
-      // Because of the chrome print bug, we need to wait for the
-      // removal of the selection to actually get committed before
-      // we call `window.print`. The timeout is not required when
-      // the print dialog is opened directly.
-      setTimeout(() => {
-        window.print()
-      })
-    } else {
+  /** Settles once the print dialog closes */
+  const printDocument = useCallback(
+    async (documentName?: string) => {
+      // Firefox and Safari name the PDF after this frame's title. Nothing shows it, so it keeps the name.
+      if (documentName) {
+        document.title = documentName
+      }
+      applyBeforePrintFixesForChrome()
+      if (IS_CHROME) {
+        // Because of the chrome print bug, we need to wait for the
+        // removal of the selection to actually get committed before
+        // we call `window.print`. The timeout is not required when
+        // the print dialog is opened directly.
+        await new Promise((resolve) => setTimeout(resolve))
+      }
       window.print()
-    }
-  }, [applyBeforePrintFixesForChrome])
+    },
+    [applyBeforePrintFixesForChrome],
+  )
 
-  useEffect(() => listenForPrintShortcut(window, printDocument), [printDocument])
+  // The client prints the live document, naming the PDF after it. A revision or public view prints here, unnamed.
+  const printFromShortcut = useCallback(() => {
+    if (systemMode !== EditorSystemMode.Edit) {
+      void printDocument()
+      return
+    }
+    bridge
+      .getClientInvoker()
+      .handleFileMenuAction({ type: 'print' })
+      .catch((error) => application.logger.warn('Could not ask the client to print', error))
+  }, [application, bridge, printDocument, systemMode])
+
+  useEffect(() => listenForPrintShortcut(window, printFromShortcut), [printFromShortcut])
 
   const onEditorLoadError = useCallback(
     (message: string) => {
@@ -487,8 +504,8 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
         return comments.map(({ content, type, ...original }) => addCopiedCommentHeader(content, type, original))
       },
 
-      async printAsPDF(): Promise<void> {
-        printDocument()
+      async printAsPDF(documentName?: string): Promise<void> {
+        return printDocument(documentName)
       },
 
       async getCurrentEditorState(): Promise<SerializedEditorState | undefined> {

@@ -52,6 +52,7 @@ const mockRealtimeClient = {
 }
 vi.mock('../__utils/useRealtimeClient', () => ({ useRealtimeClient: () => mockRealtimeClient }))
 vi.mock('../__utils/reloadPage', () => ({ reloadPage: vi.fn() }))
+vi.mock('../__utils/renameDocument', () => ({ renameDocument: async (_node: unknown, name: string) => name }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -177,6 +178,7 @@ vi.mock('./DocumentHeaderV2', () => ({
     exportInvoker,
     status,
     onFileMenuAction,
+    rename,
     wordCount,
   }: {
     node: { uid: string }
@@ -185,6 +187,7 @@ vi.mock('./DocumentHeaderV2', () => ({
     exportInvoker?: object
     status?: ReactNode
     onFileMenuAction: (action: FileMenuAction) => void
+    rename: { to: (name: string) => Promise<string> }
     wordCount: { setIsShown: (update: (shown: boolean) => boolean) => void }
   }) => (
     <div>
@@ -194,6 +197,8 @@ vi.mock('./DocumentHeaderV2', () => ({
       <button onClick={() => onFileMenuAction({ type: 'see-version-history' })}>See version history</button>
       {/* The title menu's word count toggle, as its own tests show it */}
       <button onClick={() => wordCount.setIsShown((shown) => !shown)}>Display word count</button>
+      {/* The title menu's rename, as its own tests show it */}
+      <button onClick={() => rename.to('Roadmap')}>Rename to Roadmap</button>
       {status}
     </div>
   ),
@@ -1521,12 +1526,21 @@ describe('DocumentViewerV2', () => {
       expect(mockExportAndDownload).not.toHaveBeenCalled()
     })
 
-    test('the print action has the editor print', async () => {
+    test('the print action has the editor print, under the document name', async () => {
       await renderShown(createSession())
 
       await act(() => mockClientHandler.handleFileMenuAction({ type: 'print' }))
 
-      expect(mockPrintAsPDF).toHaveBeenCalledTimes(1)
+      expect(mockPrintAsPDF).toHaveBeenCalledExactlyOnceWith('Plans')
+    })
+
+    test('the print action uses a rename at once, before Drive reports it', async () => {
+      await renderShown(createSession())
+      await userEvent.click(screen.getByRole('button', { name: 'Rename to Roadmap' }))
+
+      await act(() => mockClientHandler.handleFileMenuAction({ type: 'print' }))
+
+      expect(mockPrintAsPDF).toHaveBeenCalledExactlyOnceWith('Roadmap')
     })
 
     test('the download action saves the export as the document name, in its format', async () => {

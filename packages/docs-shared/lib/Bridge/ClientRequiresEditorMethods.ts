@@ -98,7 +98,11 @@ export interface ClientRequiresEditorMethods {
    */
   addCopiedCommentHeaders(comments: CopiedCommentInput[]): Promise<string[]>
   getCurrentSelection(format: DataTypesThatDocumentCanBeExportedAs): Promise<string | null>
-  printAsPDF(): Promise<void>
+  /**
+   * Prints, answering once the print dialog closes. Firefox and Safari name the PDF after the editor's title, which
+   * `documentName` sets. Older editors ignore it and answer at once
+   */
+  printAsPDF(documentName?: string): Promise<void>
   loadUserSettings(settings: UserSettings): Promise<void>
   toggleDebugTreeView(): Promise<void>
   importDataIntoSheet(data: SheetImportData): Promise<void>

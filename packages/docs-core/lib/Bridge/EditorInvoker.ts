@@ -122,8 +122,8 @@ export class EditorInvoker implements ClientRequiresEditorMethods {
     return this.invokeEditorMethod('getCurrentSelection', [format])
   }
 
-  async printAsPDF(): Promise<void> {
-    return this.invokeEditorMethod('printAsPDF', [])
+  async printAsPDF(documentName?: string): Promise<void> {
+    return this.invokeEditorMethod('printAsPDF', [documentName])
   }
 
   async getCurrentEditorState(): Promise<SerializedEditorState | undefined> {

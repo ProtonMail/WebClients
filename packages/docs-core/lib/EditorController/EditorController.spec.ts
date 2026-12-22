@@ -608,10 +608,25 @@ describe('EditorController', () => {
       await expect(controller.printAsPDF()).rejects.toThrow('Editor invoker not initialized')
     })
 
-    it('should call editor printAsPDF when initialized', async () => {
+    it('should call editor printAsPDF with the document name, titling the tab with it until printed', async () => {
+      sharedState.setProperty('documentName', 'Plans')
+      // These tests run in Node, without a page
+      const page = { title: 'Plans - Proton Docs' }
+      vi.stubGlobal('document', page)
+      onTestFinished(() => {
+        vi.unstubAllGlobals()
+      })
+      let titleWhilePrinting = ''
+      editorInvoker.printAsPDF = vi.fn(async () => {
+        titleWhilePrinting = page.title
+      })
       controller.receiveEditor(editorInvoker)
+
       await controller.printAsPDF()
-      expect(editorInvoker.printAsPDF).toHaveBeenCalled()
+
+      expect(editorInvoker.printAsPDF).toHaveBeenCalledWith('Plans')
+      expect(titleWhilePrinting).toBe('Plans')
+      expect(page.title).toBe('Plans - Proton Docs')
     })
   })
 

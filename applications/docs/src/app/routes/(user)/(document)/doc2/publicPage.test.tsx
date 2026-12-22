@@ -222,7 +222,7 @@ describe('PublicDocumentPageV2', () => {
       start({ isSharedUrlAFolder: true, user: VISITOR })
 
       await screen.findByText('Document header for a Editor')
-      await waitFor(() => expect(mockHeaderProps?.publicRename?.isAllowed()).toBe(true))
+      await waitFor(() => expect(mockHeaderProps?.rename?.isAllowed?.()).toBe(true))
       expect(mockHeaderProps?.publicOptions).toBeTruthy()
     })
 
@@ -232,14 +232,14 @@ describe('PublicDocumentPageV2', () => {
 
       await screen.findByText('Document header for a Viewer')
       await waitFor(() => expect(mockGetAddresses).toHaveBeenCalled())
-      expect(mockHeaderProps?.publicRename?.isAllowed()).toBe(false)
+      expect(mockHeaderProps?.rename?.isAllowed?.()).toBe(false)
     })
 
     test('is not on a link to the document itself', async () => {
       start({ user: VISITOR })
       await screen.findByText('Document header for a Editor')
       await waitFor(() => expect(mockGetAddresses).toHaveBeenCalled())
-      expect(mockHeaderProps?.publicRename?.isAllowed()).toBe(false)
+      expect(mockHeaderProps?.rename?.isAllowed?.()).toBe(false)
     })
 
     test('is not for an anonymous visitor, whose addresses are never read', async () => {
@@ -247,7 +247,7 @@ describe('PublicDocumentPageV2', () => {
 
       await screen.findByText('Document header for a Editor')
       expect(mockGetAddresses).not.toHaveBeenCalled()
-      expect(mockHeaderProps?.publicRename?.isAllowed()).toBe(false)
+      expect(mockHeaderProps?.rename?.isAllowed?.()).toBe(false)
     })
   })
 
