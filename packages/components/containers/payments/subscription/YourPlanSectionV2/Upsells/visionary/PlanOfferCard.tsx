@@ -7,11 +7,10 @@ import { PLANS } from '@proton/payments/core/constants';
 import clsx from '@proton/utils/clsx';
 
 import Info from '../../../../../../components/link/Info';
-import { PlanIcon } from '../../PlanIcon';
+import { LogoIconShape, PlanIcon } from '../../PlanIcon';
 import visionaryLogo from '../../logo/plan-visionary-gold.svg';
 
 import './ExclusivePlanBorder.scss';
-import './PlanOfferCard.scss';
 
 export interface PlanOfferFeature {
     id: string;
@@ -23,7 +22,11 @@ export type PlanOfferPlanName = PLANS.VISIONARY | PLANS.BUNDLE | PLANS.DUO | PLA
 
 export const PlanOfferLogo = ({ planName }: { planName: PlanOfferPlanName }) => {
     if (planName === PLANS.VISIONARY) {
-        return <img src={visionaryLogo} width={44} height={44} alt="" className="PlanOfferCard-logo shrink-0" />;
+        return (
+            <LogoIconShape border={false} size={44}>
+                <img src={visionaryLogo} width={44} alt="" className="w-full" />
+            </LogoIconShape>
+        );
     }
     return <PlanIcon planName={planName} size={44} />;
 };
