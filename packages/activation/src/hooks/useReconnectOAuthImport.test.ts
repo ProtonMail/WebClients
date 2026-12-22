@@ -9,6 +9,7 @@ import {
     ImportProvider,
     ImportType,
     OAUTH_PROVIDER,
+    OAUTH_TOKEN_ERROR,
     type OAuthProps,
 } from '../interface';
 import type { Importer } from '../logic/importers/importers.interface';
@@ -72,13 +73,14 @@ describe('useReconnectOAuthImport', () => {
 
         await reconnect(EASY_SWITCH_SOURCES.ACCOUNT_WEB_RECONNECT_IMPORT, ImportType.DRIVE);
 
-        expect(mockApi).toHaveBeenCalledWith(
-            getTokensByFeature({
+        expect(mockApi).toHaveBeenCalledWith({
+            ...getTokensByFeature({
                 Account: 'jane@gmail.com',
                 Features: [EASY_SWITCH_FEATURES.IMPORT_MAIL, EASY_SWITCH_FEATURES.IMPORT_DRIVE],
                 Provider: OAUTH_PROVIDER.GOOGLE,
-            })
-        );
+            }),
+            silence: [OAUTH_TOKEN_ERROR.INSUFFICIENT_SCOPES],
+        });
         expect(mockApi).toHaveBeenCalledWith(updateImport('importer-id', { TokenID: existingToken.ID }));
         expect(mockApi).toHaveBeenCalledWith(
             resumeImport({ ImporterID: 'importer-id', Features: [EASY_SWITCH_FEATURES.IMPORT_DRIVE] })

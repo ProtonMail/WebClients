@@ -139,6 +139,11 @@ export enum IMPORT_ERROR {
     USER_QUOTA_EXCEEDED = 12403,
 }
 
+export enum OAUTH_TOKEN_ERROR {
+    /** The user already has a token for this account, but it doesn't cover the requested features (missing scopes). */
+    INSUFFICIENT_SCOPES = 2034,
+}
+
 export enum BYOE_ADDRESS_ERROR {
     ADDRESS_ALREADY_EXISTS = 2011,
 }

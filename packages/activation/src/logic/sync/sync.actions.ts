@@ -139,7 +139,11 @@ export const createSyncItem = createAsyncThunk<
             Source,
         };
 
-        if (Features.includes(EASY_SWITCH_FEATURES.IMPORT_MAIL)) {
+        // A token just created for BYOE only echoes the `byoe` feature, but a BYOE address syncs its mail too
+        const hasMail =
+            Features.includes(EASY_SWITCH_FEATURES.IMPORT_MAIL) || Features.includes(EASY_SWITCH_FEATURES.BYOE);
+
+        if (hasMail) {
             createImportPayload[ImportType.MAIL] = {
                 Account,
                 Sasl: AuthenticationMethod.OAUTH,
