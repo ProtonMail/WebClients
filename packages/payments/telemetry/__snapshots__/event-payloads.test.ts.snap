@@ -316,12 +316,3 @@ exports[`event payloads sent to Proton Analytics > plan_description 1`] = `
   },
 }
 `;
-
-exports[`event payloads sent to Proton Analytics > vpn2024_addons_experiment_seen 1`] = `
-{
-  "event": "subscription_modification_vpn2024_addons_experiment_seen",
-  "payload": {
-    "variant": "pass-addon-only",
-  },
-}
-`;

@@ -37,7 +37,6 @@ import {
     reportCheckoutCondensedAddonsExperimentSeen,
     reportClosedByUser,
     reportPlanDescriptionInteraction,
-    reportVpn2024AddonsExperimentSeen,
 } from './subscription-container';
 
 /**
@@ -82,8 +81,6 @@ export const checkoutTelemetry = {
         reportClosedByUser,
         /** Report step navigation (plan_selection ↔ checkout) */
         reportChangeStep,
-        /** Report first exposure to the VPN 2024 addons experiment variant */
-        reportVpn2024AddonsExperimentSeen,
         /** Report first exposure to the condensed add-ons checkout experiment variant (eligible users only) */
         reportCheckoutCondensedAddonsExperimentSeen,
     },

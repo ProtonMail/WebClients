@@ -73,6 +73,7 @@ import type {
 import { computeOptimisticSubscriptionMode } from '@proton/payments/core/optimisticSubscriptionMode';
 import { InvalidChargebeeCardDataError } from '@proton/payments/core/payment-processors/chargebeeCardPayment';
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
+import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
 import { hasPlanIDs, switchPlan } from '@proton/payments/core/planIDs';
 import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
 import {
@@ -134,7 +135,6 @@ import { SubscriptionConfirmButton } from './confirm-button/SubscriptionConfirmB
 import SubscriptionCycleSelector from './cycle-selector/SubscriptionCycleSelector';
 import { getInitialCheckoutStep } from './helpers/initialCheckoutStep';
 import { getCommonTelemetryPayload, reportChangeTelemetry, telemetryContext } from './helpers/subscriptionTelemetry';
-import { useVpn2024AddonsExperiment } from './helpers/useVpn2024AddonsExperiment';
 import SubscriptionCheckout from './modal-components/SubscriptionCheckout';
 import { PostSubscriptionModalLoadingContent } from './postSubscription/modals/PostSubscriptionModalsComponents';
 import { getCouponCarriedFrom, useSubscriptionContainerInnerCheck } from './useSubscriptionContainerInnerCheck';
@@ -1210,7 +1210,6 @@ const SubscriptionContainerInner = ({
     ) : null;
 
     const [optimisticPlanIDs, setOptimisticPlanIDs] = useState<PlanIDs | null>(null);
-    const vpn2024AddonsExperiment = useVpn2024AddonsExperiment(optimisticPlanIDs ?? model.planIDs);
     const condensedAddons = useCheckoutCondensedAddons({
         selectedPlanIDs: optimisticPlanIDs ?? model.planIDs,
         latestSubscription: changedSubscriptionTerm,
@@ -1295,14 +1294,10 @@ const SubscriptionContainerInner = ({
 
                                 const selectedPlanIDs = optimisticPlanIDs ?? model.planIDs;
 
-                                const {
-                                    displayLumo,
-                                    displayMeet,
-                                    displayPassAsFakeAddon,
-                                    isVPNPass2023,
-                                    overrideAddonsBehaviour,
-                                    canDisplayAddonCustomizer,
-                                } = vpn2024AddonsExperiment;
+                                const isVPNPass2023 = !!selectedPlanIDs[PLANS.VPN_PASS_BUNDLE];
+                                const displayPassAsFakeAddon = !!selectedPlanIDs[PLANS.VPN2024] || isVPNPass2023;
+                                const hasLumoAddon = hasAddonFromPlanIDs(ADDON_PREFIXES.LUMO, selectedPlanIDs);
+                                const hasMeetAddon = hasAddonFromPlanIDs(ADDON_PREFIXES.MEET, selectedPlanIDs);
 
                                 return (
                                     <>
@@ -1311,33 +1306,32 @@ const SubscriptionContainerInner = ({
                                                 ? couponConfig?.checkoutSubtitle()
                                                 : c('Label').t`Subscription options`}
                                         </h2>
-                                        {canDisplayAddonCustomizer && getHasPlanCustomizer(model.planIDs) && (
-                                            <ProtonPlanCustomizer
-                                                addonFlags={{
-                                                    [ADDON_PREFIXES.SCRIBE]: scribeEnabled.paymentsEnabled,
-                                                    ...(overrideAddonsBehaviour
-                                                        ? {
-                                                              [ADDON_PREFIXES.LUMO]: displayLumo,
-                                                              [ADDON_PREFIXES.MEET]: displayMeet,
-                                                          }
-                                                        : {}),
-                                                }}
-                                                couponConfig={couponConfig}
-                                                multiSubscriptionContext={multiSubscriptionContext}
-                                                loading={blockAccountSizeSelector}
-                                                currency={model.currency}
-                                                cycle={model.cycle}
-                                                plansMap={plansMapRef.current}
-                                                selectedPlanIDs={selectedPlanIDs}
-                                                onChangePlanIDs={handleOptimisticPlanIDs}
-                                                latestSubscription={changedSubscriptionTerm}
-                                                allowedAddonTypes={allowedAddonTypes}
-                                                className="subscription-container-plan-customizer"
-                                                telemetryContext={telemetryContext}
-                                                app={app}
-                                                condensedAddons={condensedAddons}
-                                            />
-                                        )}
+                                        {getHasPlanCustomizer(model.planIDs) &&
+                                            (!displayPassAsFakeAddon || hasLumoAddon || hasMeetAddon) && (
+                                                <ProtonPlanCustomizer
+                                                    addonFlags={{
+                                                        [ADDON_PREFIXES.SCRIBE]: scribeEnabled.paymentsEnabled,
+                                                        ...(displayPassAsFakeAddon && {
+                                                            [ADDON_PREFIXES.LUMO]: hasLumoAddon,
+                                                            [ADDON_PREFIXES.MEET]: hasMeetAddon,
+                                                        }),
+                                                    }}
+                                                    couponConfig={couponConfig}
+                                                    multiSubscriptionContext={multiSubscriptionContext}
+                                                    loading={blockAccountSizeSelector}
+                                                    currency={model.currency}
+                                                    cycle={model.cycle}
+                                                    plansMap={plansMapRef.current}
+                                                    selectedPlanIDs={selectedPlanIDs}
+                                                    onChangePlanIDs={handleOptimisticPlanIDs}
+                                                    latestSubscription={changedSubscriptionTerm}
+                                                    allowedAddonTypes={allowedAddonTypes}
+                                                    className="subscription-container-plan-customizer"
+                                                    telemetryContext={telemetryContext}
+                                                    app={app}
+                                                    condensedAddons={condensedAddons}
+                                                />
+                                            )}
                                         {displayPassAsFakeAddon && (
                                             <div className="subscription-container-plan-customizer">
                                                 <PassFakeAddon
