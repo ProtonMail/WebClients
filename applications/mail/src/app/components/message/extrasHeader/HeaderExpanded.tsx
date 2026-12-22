@@ -345,6 +345,7 @@ const HeaderExpanded = ({
                             labelID={labelID}
                             message={message}
                             messageLoaded={messageLoaded}
+                            bodyLoaded={bodyLoaded}
                             sourceMode={sourceMode}
                             onBack={onBack}
                             onToggle={onToggle}

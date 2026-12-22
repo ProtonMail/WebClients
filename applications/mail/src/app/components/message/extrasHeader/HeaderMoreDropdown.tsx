@@ -22,6 +22,7 @@ import useFeature from '@proton/features/useFeature';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArchiveBox } from '@proton/icons/icons/IcArchiveBox';
 import { IcArrowUpFromSquare } from '@proton/icons/icons/IcArrowUpFromSquare';
+import { IcBrandLumo } from '@proton/icons/icons/IcBrandLumo';
 import { IcCode } from '@proton/icons/icons/IcCode';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { IcEnvelopeDot } from '@proton/icons/icons/IcEnvelopeDot';
@@ -63,7 +64,8 @@ import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 import type { Message } from '@proton/shared/lib/interfaces/mail/Message';
 import { CUSTOM_VIEWS, CUSTOM_VIEWS_LABELS, MARK_AS_STATUS } from '@proton/shared/lib/mail/constants';
-import { isExpiringByRetentionRule } from '@proton/shared/lib/mail/messages';
+import { isExpiringByRetentionRule, isSent } from '@proton/shared/lib/mail/messages';
+import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { isStarred as IsMessageStarred, getDate } from '../../../helpers/elements';
@@ -86,6 +88,8 @@ import MessageHeadersModal from '../modals/MessageHeadersModal';
 import MessagePermanentDeleteModal from '../modals/MessagePermanentDeleteModal';
 import MessagePhishingModal from '../modals/MessagePhishingModal';
 import MessagePrintModal from '../modals/MessagePrintModal';
+import ScamCheckModal from '../scamCheck/ScamCheckModal';
+import { getScamCheckTitle } from '../scamCheck/scamCheckSigns';
 import type { DropdownRender } from './HeaderDropdown';
 import HeaderDropdown from './HeaderDropdown';
 import { MESSAGE_FILTER_DROPDOWN_ID, MESSAGE_FOLDER_DROPDOWN_ID, MESSAGE_LABEL_DROPDOWN_ID } from './constants';
@@ -94,6 +98,7 @@ interface Props {
     labelID: string;
     message: MessageState;
     messageLoaded: boolean;
+    bodyLoaded: boolean;
     sourceMode: boolean;
     onBack: () => void;
     onToggle: () => void;
@@ -112,6 +117,7 @@ const HeaderMoreDropdown = ({
     labelID,
     message,
     messageLoaded,
+    bodyLoaded,
     sourceMode,
     onBack,
     onToggle,
@@ -142,6 +148,7 @@ const HeaderMoreDropdown = ({
     const [{ Shortcuts }] = useMailSettings();
     const [CustomExpirationModalProps, openCustomExpirationModal, renderCustomExpirationModal] = useModalState();
     const dataRetentionPolicyEnabled = useFlag('DataRetentionPolicy');
+    const isLumoSafetyCheckEnabled = useFlag(MailFeatureFlag.LumoSafetyCheck);
 
     const [messageDetailsModalProps, setMessageDetailsModalOpen, renderMessageDetailsModal] = useModalState();
     const [messageHeaderModalProps, setMessageHeaderModalOpen, renderMessageHeaderModal] = useModalState();
@@ -149,6 +156,7 @@ const HeaderMoreDropdown = ({
     const [messagePhishingModalProps, setMessagePhishingModalOpen, renderMessagePhishingModal] = useModalState();
     const [messagePermanentDeleteModalProps, setMessagePermanentDeleteModalOpen, renderMessagePermanentDeleteModal] =
         useModalState();
+    const [scamCheckModalProps, setScamCheckModalOpen, renderScamCheckModal] = useModalState();
     const canExpire = canSetExpiration(feature?.Value, user, message);
     const isStarred = IsMessageStarred(message.data || ({} as Element));
     const messageID = message.data?.ID || '';
@@ -366,6 +374,12 @@ const HeaderMoreDropdown = ({
     ) : (
         c('Title').t`Filter on...`
     );
+    const scamCheckTitle = getScamCheckTitle();
+
+    const handleScamCheckReportPhishing = () => {
+        setScamCheckModalOpen(false);
+        setMessagePhishingModalOpen(true);
+    };
 
     return (
         <>
@@ -684,6 +698,17 @@ const HeaderMoreDropdown = ({
 
                                     <hr className="my-2" />
 
+                                    {isLumoSafetyCheckEnabled && !isSent(message.data) && (
+                                        <DropdownMenuButton
+                                            className="text-left flex flex-nowrap items-center"
+                                            disabled={!messageLoaded || !bodyLoaded}
+                                            onClick={() => setScamCheckModalOpen(true)}
+                                            data-testid="scam-check:button"
+                                        >
+                                            <IcBrandLumo className="mr-2" />
+                                            <span className="flex-1 my-auto">{scamCheckTitle}</span>
+                                        </DropdownMenuButton>
+                                    )}
                                     <DropdownMenuButton
                                         className="text-left flex flex-nowrap items-center color-danger"
                                         onClick={() => setMessagePhishingModalOpen(true)}
@@ -721,6 +746,13 @@ const HeaderMoreDropdown = ({
             )}
             {renderMessagePhishingModal && (
                 <MessagePhishingModal message={message} onBack={onBack} {...messagePhishingModalProps} />
+            )}
+            {renderScamCheckModal && (
+                <ScamCheckModal
+                    message={message}
+                    onReportPhishing={handleScamCheckReportPhishing}
+                    {...scamCheckModalProps}
+                />
             )}
             {renderMessagePermanentDeleteModal && (
                 <MessagePermanentDeleteModal

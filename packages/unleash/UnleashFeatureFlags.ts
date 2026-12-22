@@ -334,6 +334,7 @@ export enum MailFeatureFlag {
     //ML R&D
     LumoInMail = 'LumoInMail',
     LumoInMailStandalonePrompt = 'LumoInMailStandalonePrompt',
+    LumoSafetyCheck = 'LumoSafetyCheck',
     OneTimePasscode = 'OneTimePasscode',
     ScribeToLumo = 'ScribeToLumo',
     // reworked local search using foundation search
