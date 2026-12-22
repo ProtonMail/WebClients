@@ -1,16 +1,16 @@
-import { getProduceForkParameters } from '../../lib/authentication/fork/produce';
-import { APPS } from '../../lib/constants';
+import { getProduceForkDestination, getProduceForkParameters } from '../../lib/authentication/fork/produce';
+import { APPS, type APP_NAMES } from '../../lib/constants';
 
-const getDestination = (value?: string, app = 'proton-mail') => {
-    const searchParams = new URLSearchParams({ app });
+const getDestination = (value?: string, app: APP_NAMES = APPS.PROTONMAIL) => {
+    const searchParams = new URLSearchParams();
     if (value !== undefined) {
         searchParams.set('redirectUrl', value);
     }
-    return getProduceForkParameters(searchParams).destination;
+    return getProduceForkDestination(searchParams, app);
 };
 
 // The tests run on http://localhost:<port>, where the fork goes to http://mail.localhost:<port>/login
-const defaultDestination = getDestination()!;
+const defaultDestination = getDestination();
 
 const getForkChallenge = (value?: string) => {
     const searchParams = new URLSearchParams();
@@ -49,14 +49,14 @@ describe('getProduceForkParameters', () => {
             },
         ].forEach(({ name, value, output = value }) => {
             it(name, () => {
-                expect(getDestination(value)?.url.href).toBe(output);
+                expect(getDestination(value).url.href).toBe(output);
             });
         });
 
         it('should ask to confirm only a destination off the app hostname', () => {
-            expect(getDestination(`https://mail.${window.location.host}/`)?.consent).toBe(undefined);
-            expect(getDestination('http://localhost:8080/')?.consent).toBe('redirect');
-            expect(getDestination('proton-mail://')?.consent).toBe('desktop');
+            expect(getDestination(`https://mail.${window.location.host}/`).consent).toBe(undefined);
+            expect(getDestination('http://localhost:8080/').consent).toBe('redirect');
+            expect(getDestination('proton-mail://').consent).toBe('desktop');
         });
 
         [
@@ -81,14 +81,6 @@ describe('getProduceForkParameters', () => {
                 expect(getDestination(value)).toEqual(defaultDestination);
             });
         });
-    });
-
-    it('should have no destination when the app is unknown', () => {
-        expect(getDestination('http://localhost:8080/login', 'not-an-app')).toBe(undefined);
-    });
-
-    it('should not fork to a desktop-only app on the web', () => {
-        expect(getProduceForkParameters(new URLSearchParams({ app: APPS.PROTONBRIDGE })).app).toBeUndefined();
     });
 
     describe('forkChallenge', () => {

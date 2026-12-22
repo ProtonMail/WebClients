@@ -23,7 +23,7 @@ const getPushForkRequestData = async (search: string) => {
     await produceFork({
         api,
         session,
-        forkParameters: { ...forkParameters, app: forkParameters.app!, destination: forkParameters.destination! },
+        forkParameters: { ...forkParameters, app: forkParameters.app! },
     });
 
     expect(api).toHaveBeenCalledTimes(1);

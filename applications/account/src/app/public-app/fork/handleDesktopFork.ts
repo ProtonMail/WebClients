@@ -1,11 +1,12 @@
 import { deserializeQrCodePayload } from '@proton/account/signInWithAnotherDevice/qrCodePayload';
 import { isExtension } from '@proton/shared/lib/apps/helper';
-import { getForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
+import { getValidatedClientID } from '@proton/shared/lib/authentication/fork/clientID';
+import { getDeepLinkHref } from '@proton/shared/lib/authentication/fork/forkDestination';
 import {
     type ProduceForkParametersFull,
     getProduceForkParameters,
 } from '@proton/shared/lib/authentication/fork/produce';
-import { getValidatedClientID, getValidatedDesktopApp } from '@proton/shared/lib/authentication/fork/validation';
+import { getValidatedDesktopApp } from '@proton/shared/lib/authentication/fork/validation';
 import {
     GetActiveSessionType,
     type GetActiveSessionsResult,
@@ -14,7 +15,6 @@ import {
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
-import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
 import { type ProtonForkData, SSOType } from '../actions/forkInterface';
 
 type DesktopForkResult = {
@@ -22,10 +22,8 @@ type DesktopForkResult = {
     payload: { fork: ProtonForkData; activeSessionsResult: GetActiveSessionsResult };
 };
 
-const getProduceDesktopForkParameters = (
-    searchParams: URLSearchParams,
-    hashParams: URLSearchParams
-): ProduceDesktopForkParameters => {
+/** The app the desktop fork signs in to, and the device's QR code payload */
+const getDesktopForkRequest = (searchParams: URLSearchParams, hashParams: URLSearchParams) => {
     let queryParamApp = (searchParams.get('app') || '').toLowerCase();
     // Add 'proton-' prefix if it's not present allow to pass 'mail' instead of 'proton-mail' for example.
     if (!queryParamApp.startsWith('proton-')) {
@@ -45,24 +43,22 @@ const getProduceDesktopForkParameters = (
         throw new Error('ClientID and app mismatch');
     }
 
-    return {
-        app,
-        qrCodePayload,
-    };
+    return { app, qrCodePayload };
 };
 
 export const handleDesktopFork = async ({ api }: { api: Api }): Promise<DesktopForkResult> => {
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
 
-    const desktopForkParameters = getProduceDesktopForkParameters(searchParams, hashParams);
+    const { app, qrCodePayload } = getDesktopForkRequest(searchParams, hashParams);
     const forkParameters = getProduceForkParameters(searchParams);
-    // The fork is pushed to the device, the destination is only the deep link the result page opens
+    // The fork is pushed to the device, so it has no destination page, the redirect url is only the deep link the
+    // result page opens
     const redirectUrl = searchParams.get('redirectUrl');
-    const destination = getForkDestination({ app: desktopForkParameters.app, redirectUrl, returnUrl: undefined });
+    const openUrl = getDeepLinkHref(app, redirectUrl);
     // Elsewhere an invalid destination is ignored, but a desktop app only ever sends its own deep link, so tell its
     // developers instead of signing in without opening the app
-    if (redirectUrl && destination.consent !== 'desktop') {
+    if (redirectUrl && !openUrl) {
         throw new Error('Invalid redirectUrl specified');
     }
 
@@ -74,12 +70,11 @@ export const handleDesktopFork = async ({ api }: { api: Api }): Promise<DesktopF
     };
 
     // Create synthetic fork parameters so that we can reuse most of the logic for standard web forks.
-    const isPass = desktopForkParameters.app === APPS.PROTONPASS;
+    const isPass = app === APPS.PROTONPASS;
     const syntheticForkParameters: ProduceForkParametersFull = {
         ...forkParameters,
         localID: undefined,
-        app: desktopForkParameters.app,
-        destination,
+        app,
         // Force reauth for all Pass clients, with the offline key so that sessions without one (e.g. QR sign-in) get it
         prompt: isPass ? 'login' : forkParameters.prompt,
         promptType: isPass ? 'offline' : forkParameters.promptType,
@@ -88,7 +83,13 @@ export const handleDesktopFork = async ({ api }: { api: Api }): Promise<DesktopF
     return {
         type: 'switch',
         payload: {
-            fork: { type: SSOType.Proton, payload: { forkParameters: syntheticForkParameters, desktopForkParameters } },
+            fork: {
+                type: SSOType.Proton,
+                payload: {
+                    forkParameters: syntheticForkParameters,
+                    delivery: { type: 'device', qrCodePayload, openUrl },
+                },
+            },
             activeSessionsResult: activeSessionsResultWithSwitch,
         },
     } as const;

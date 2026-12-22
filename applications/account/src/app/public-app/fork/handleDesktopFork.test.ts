@@ -1,7 +1,5 @@
 import type { MockedFunction } from 'vitest';
 
-import { DesktopOnlyForkableApps } from '@proton/shared/lib/authentication/fork/constants';
-import { getProduceForkParameters } from '@proton/shared/lib/authentication/fork/produce';
 import { getActiveSessions } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -22,6 +20,11 @@ const setup = (search: string, childClientId: string) => {
 const getForkParameters = async (search: string, childClientId: string) => {
     const result = await setup(search, childClientId);
     return result.payload.fork.payload.forkParameters;
+};
+
+const getDelivery = async (search: string, childClientId: string) => {
+    const result = await setup(search, childClientId);
+    return result.payload.fork.payload.delivery;
 };
 
 const getPrompt = async (search: string, childClientId: string) =>
@@ -56,21 +59,19 @@ describe('handleDesktopFork', () => {
         expect(await getPrompt('app=mail&prompt=login', 'macos-mail')).toBe('login');
     });
 
-    describe('an app that only signs in through a desktop fork', () => {
-        beforeEach(() => {
-            DesktopOnlyForkableApps.add(APPS.PROTONACCOUNT);
-        });
-        afterEach(() => {
-            DesktopOnlyForkableApps.delete(APPS.PROTONACCOUNT);
+    describe('Bridge, an app without a web app', () => {
+        it.each(['linux-bridge', 'macos-bridge', 'windows-bridge'])('signs %s in', async (childClientId) => {
+            expect((await getForkParameters('app=bridge', childClientId)).app).toBe(APPS.PROTONBRIDGE);
         });
 
-        it('signs in through the desktop fork', async () => {
-            expect((await getForkParameters('app=account', 'macos-account')).app).toBe(APPS.PROTONACCOUNT);
+        it('opens its deep link once signed in', async () => {
+            const delivery = await getDelivery('app=bridge&redirectUrl=protonmail://login', 'macos-bridge');
+            expect(delivery).toMatchObject({ type: 'device', openUrl: 'protonmail://login' });
         });
+    });
 
-        it('is not forked to on the web', () => {
-            expect(getProduceForkParameters(new URLSearchParams({ app: APPS.PROTONACCOUNT })).app).toBeUndefined();
-        });
+    it('signs an external Drive client in', async () => {
+        expect((await getForkParameters('app=drive', 'external-drive')).app).toBe(APPS.PROTONDRIVE);
     });
 
     it('rejects an app that is not forkable', async () => {
@@ -86,10 +87,6 @@ describe('handleDesktopFork', () => {
         await expect(setup(search, childClientId)).rejects.toThrow('Invalid app specified');
     });
 
-    it.each(['linux-bridge', 'macos-bridge', 'windows-bridge'])('signs %s in to Bridge', async (childClientId) => {
-        expect((await getForkParameters('app=bridge', childClientId)).app).toBe(APPS.PROTONBRIDGE);
-    });
-
     it.each([
         ['app=mail', 'cli-pass'],
         ['app=mail', 'macos-pass'],
@@ -98,6 +95,7 @@ describe('handleDesktopFork', () => {
         ['app=pass', 'web-pass-windows'],
         ['app=pass', 'ios-passport'],
         ['app=pass', 'evilpass'],
+        ['app=pass', 'external-drive'],
     ])('rejects %s with %s', async (search, childClientId) => {
         await expect(setup(search, childClientId)).rejects.toThrow('ClientID and app mismatch');
     });
@@ -105,13 +103,13 @@ describe('handleDesktopFork', () => {
     it.each(['protonpass://login', 'proton-pass://login'])(
         'opens the deep link %s once signed in',
         async (redirectUrl) => {
-            const { destination } = await getForkParameters(`app=pass&redirectUrl=${redirectUrl}`, 'macos-pass');
-            expect(destination).toMatchObject({ consent: 'desktop', url: new URL(redirectUrl) });
+            const delivery = await getDelivery(`app=pass&redirectUrl=${redirectUrl}`, 'macos-pass');
+            expect(delivery).toMatchObject({ type: 'device', openUrl: new URL(redirectUrl).href });
         }
     );
 
     it('opens no deep link without a redirectUrl', async () => {
-        expect((await getForkParameters('app=pass', 'macos-pass')).destination.consent).toBeUndefined();
+        expect(await getDelivery('app=pass', 'macos-pass')).toMatchObject({ type: 'device', openUrl: undefined });
     });
 
     it.each(['https://evil.com/', 'http://localhost:8080/', 'javascript:alert(1)', 'not a url'])(

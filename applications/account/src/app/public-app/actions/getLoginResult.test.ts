@@ -1,6 +1,9 @@
 import { Product } from '@proton/shared/lib/ProductEnum';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
-import type { ProduceForkParametersFull } from '@proton/shared/lib/authentication/fork/produce';
+import {
+    type ProduceForkParametersFull,
+    getProduceForkDestination,
+} from '@proton/shared/lib/authentication/fork/produce';
 import { APPS } from '@proton/shared/lib/constants';
 import { UserType } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
@@ -147,6 +150,10 @@ describe('getLoginResult address setup', () => {
                         state: 'state',
                         prompt: 'login',
                     } as ProduceForkParametersFull,
+                    delivery: {
+                        type: 'page',
+                        destination: getProduceForkDestination(new URLSearchParams(), APPS.PROTONMAIL),
+                    },
                 },
             },
             // Has keys, so only the fork's prompt asks for a reauth

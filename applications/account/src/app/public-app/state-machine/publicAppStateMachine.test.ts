@@ -660,7 +660,7 @@ describe('publicAppStateMachine', () => {
     ])('asks the API for an ephemeral session for a fork that asks for $name', ({ independent, ephemeral }) => {
         const forkState = {
             type: SSOType.Proton,
-            payload: { forkParameters: { app: APPS.PROTONMAIL, independent } },
+            payload: { forkParameters: { app: APPS.PROTONMAIL, independent }, delivery: { type: 'page' } },
         } as unknown as ProduceForkData;
         const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, forkState });
         expect(selectIsSignInForAnotherApp(actor.getSnapshot())).toBe(ephemeral);

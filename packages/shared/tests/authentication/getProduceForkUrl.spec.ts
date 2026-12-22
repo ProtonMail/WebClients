@@ -1,7 +1,7 @@
 import { SessionSource } from '../../lib/authentication/SessionInterface';
 import {
-    type ProduceForkParametersFull,
     type ProduceForkPayload,
+    getProduceForkDestination,
     getProduceForkParameters,
     getProduceForkUrl,
 } from '../../lib/authentication/fork/produce';
@@ -21,12 +21,9 @@ const payload: ProduceForkPayload = {
 
 /** Where the fork goes for the given `/authorize` search parameters, without its hash */
 const getForkUrl = (search: string) => {
-    const parameters = getProduceForkParameters(new URLSearchParams(search));
-    const url = getProduceForkUrl({ ...payload, app: parameters.app! }, {
-        ...parameters,
-        app: parameters.app!,
-        localID: undefined,
-    } as ProduceForkParametersFull);
+    const searchParams = new URLSearchParams(search);
+    const app = getProduceForkParameters(searchParams).app!;
+    const url = getProduceForkUrl({ ...payload, app }, getProduceForkDestination(searchParams, app));
     expect(url.hash).toContain('selector=selector');
     return `${url.protocol}//${url.host}${url.pathname}${url.search}`;
 };

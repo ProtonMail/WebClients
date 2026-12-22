@@ -2,6 +2,7 @@ import type { MockedFunction } from 'vitest';
 
 import { queryAvailableAppsWithTiers } from '@proton/account/availableApps/apps';
 import { signInWithAnotherDevicePush } from '@proton/account/signInWithAnotherDevice/signInWithAnotherDevicePush';
+import { isExtension } from '@proton/shared/lib/apps/helper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { getForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
 import {
@@ -65,13 +66,30 @@ const getSession = (source: SessionSource, user: Partial<UserModel>): AuthSessio
         },
     }) as unknown as AuthSession;
 
-/** Where a fork lands when it asks for nothing else */
-const getDefaultDestination = (app: APP_NAMES) => getForkDestination({ app, redirectUrl: null, returnUrl: undefined });
-
-const getForkData = (app: APP_NAMES): ProduceForkData => ({
+/** A fork from the fork url with the given parameters and redirect url, delivered as the fork url decides */
+const getForkData = (
+    { app, ...forkParameters }: Partial<ProduceForkParametersFull> & { app: APP_NAMES },
+    redirectUrl: string | null = null
+): ProduceForkData => ({
     type: SSOType.Proton,
     payload: {
-        forkParameters: { app, state: 'state', destination: getDefaultDestination(app) } as ProduceForkParametersFull,
+        forkParameters: { app, state: 'state', ...forkParameters } as ProduceForkParametersFull,
+        delivery: isExtension(app)
+            ? { type: 'extension', app }
+            : { type: 'page', destination: getForkDestination({ app, redirectUrl, returnUrl: undefined }) },
+    },
+});
+
+/** A desktop fork for Pass from macos-pass */
+const getDesktopForkData = (openUrl?: string): ProduceForkData => ({
+    type: SSOType.Proton,
+    payload: {
+        forkParameters: { app: APPS.PROTONPASS, state: 'state' } as ProduceForkParametersFull,
+        delivery: {
+            type: 'device',
+            qrCodePayload: { version: 0, userCode: 'ABCD2345', encodedBytes: undefined, childClientId: 'macos-pass' },
+            openUrl,
+        },
     },
 });
 
@@ -119,7 +137,7 @@ const setup = ({
     getProduceForkLoginResult({
         // Answers the extension's push fork
         api: vi.fn(async () => ({ Selector: 'selector' })) as unknown as Api,
-        data: getForkData(app),
+        data: getForkData({ app }),
         session: getSession(source, user),
         paths,
         completedInterruptions: [],
@@ -223,7 +241,7 @@ describe('getProduceForkLoginResult', () => {
 
         const result = await getProduceForkLoginResult({
             api: vi.fn() as unknown as Api,
-            data: getForkData(APPS.PROTONMAIL),
+            data: getForkData({ app: APPS.PROTONMAIL }),
             session,
             paths,
             completedInterruptions: [],
@@ -242,7 +260,7 @@ describe('getProduceForkLoginResult', () => {
     it('asks a picked external account without keys for its password before its address', async () => {
         const api = vi.fn() as unknown as Api;
         const session = { ...getSession(SessionSource.Proton, { ...externalUser, Keys: [] }), flow: 'switch' as const };
-        const data = getForkData(APPS.PROTONMAIL);
+        const data = getForkData({ app: APPS.PROTONMAIL });
 
         expect(
             await getProduceForkLoginResult({ api, data, session, paths, completedInterruptions: [] })
@@ -290,20 +308,7 @@ describe('getProduceForkLoginResult', () => {
     );
 
     it('asks for the desktop consent, without a location, before forking to a proton:// redirect', async () => {
-        const data: ProduceForkData = {
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app: APPS.PROTONMAIL,
-                    state: 'state',
-                    destination: getForkDestination({
-                        app: APPS.PROTONMAIL,
-                        redirectUrl: 'proton-mail://login',
-                        returnUrl: undefined,
-                    }),
-                } as ProduceForkParametersFull,
-            },
-        };
+        const data = getForkData({ app: APPS.PROTONMAIL }, 'proton-mail://login');
         const api = vi.fn() as unknown as Api;
         const session = getSession(SessionSource.Proton, {});
 
@@ -327,16 +332,7 @@ describe('getProduceForkLoginResult', () => {
         ['a localhost redirect', 'http://localhost:32167', true],
         ['an https redirect on the Proton domain', 'https://new-calendar.proton.me', false],
     ])('asks for consent for %s: %s', async (_, redirectUrl, asks) => {
-        const data: ProduceForkData = {
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app: APPS.PROTONCALENDAR,
-                    state: 'state',
-                    destination: getForkDestination({ app: APPS.PROTONCALENDAR, redirectUrl, returnUrl: undefined }),
-                } as ProduceForkParametersFull,
-            },
-        };
+        const data = getForkData({ app: APPS.PROTONCALENDAR }, redirectUrl);
 
         const result = await getProduceForkLoginResult({
             api: vi.fn() as unknown as Api,
@@ -352,20 +348,7 @@ describe('getProduceForkLoginResult', () => {
 
     describe('the code desktop flow', () => {
         const userCode = 'ABCD2345';
-        const data: ProduceForkData = {
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app: APPS.PROTONPASS,
-                    state: 'state',
-                    destination: getDefaultDestination(APPS.PROTONPASS),
-                } as ProduceForkParametersFull,
-                desktopForkParameters: {
-                    app: APPS.PROTONPASS,
-                    qrCodePayload: { version: 0, userCode, encodedBytes: undefined, childClientId: 'macos-pass' },
-                },
-            },
-        };
+        const data = getDesktopForkData();
 
         it('shows where the device with the code is on the desktop consent', async () => {
             const api = vi.fn(async () => ({ Code: 1000, IP: '1.2.3.4', CountryCode: 'CH' }));
@@ -459,17 +442,7 @@ describe('getProduceForkLoginResult', () => {
     });
 
     describe('a fork with prompt=login', () => {
-        const data: ProduceForkData = {
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app: APPS.PROTONPASS,
-                    state: 'state',
-                    prompt: 'login',
-                    destination: getDefaultDestination(APPS.PROTONPASS),
-                } as ProduceForkParametersFull,
-            },
-        };
+        const data = getForkData({ app: APPS.PROTONPASS, prompt: 'login' });
         const run = (flow: AuthSession['flow'], completedInterruptions: AuthInterruption[] = []) =>
             getProduceForkLoginResult({
                 api: vi.fn() as unknown as Api,
@@ -504,17 +477,7 @@ describe('getProduceForkLoginResult', () => {
             app: APP_NAMES;
             independent?: boolean;
             redirectUrl?: string;
-        }): ProduceForkData => ({
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app,
-                    state: 'state',
-                    independent,
-                    destination: getForkDestination({ app, redirectUrl, returnUrl: undefined }),
-                } as ProduceForkParametersFull,
-            },
-        });
+        }): ProduceForkData => getForkData({ app, independent }, redirectUrl);
         /** A session whose sign-in asked the API for an ephemeral session */
         const getEphemeralSession = (flow: AuthSession['flow'] = 'login'): AuthSession => {
             const session = getSession(SessionSource.Proton, {});
@@ -545,25 +508,7 @@ describe('getProduceForkLoginResult', () => {
             expect(result.type).toBe('auth-ext');
         });
 
-        const desktopForkData: ProduceForkData = {
-            type: SSOType.Proton,
-            payload: {
-                forkParameters: {
-                    app: APPS.PROTONPASS,
-                    state: 'state',
-                    destination: getDefaultDestination(APPS.PROTONPASS),
-                } as ProduceForkParametersFull,
-                desktopForkParameters: {
-                    app: APPS.PROTONPASS,
-                    qrCodePayload: {
-                        version: 0,
-                        userCode: 'ABCD2345',
-                        encodedBytes: undefined,
-                        childClientId: 'macos-pass',
-                    },
-                },
-            },
-        };
+        const desktopForkData = getDesktopForkData();
 
         it('is signed out after the push to a desktop app, not before its consent', async () => {
             const session = getEphemeralSession();
@@ -580,21 +525,8 @@ describe('getProduceForkLoginResult', () => {
             });
         });
 
-        it("opens the desktop app's deep link from the destination once pushed", async () => {
-            const data: ProduceForkData = {
-                ...desktopForkData,
-                payload: {
-                    ...desktopForkData.payload,
-                    forkParameters: {
-                        ...desktopForkData.payload.forkParameters,
-                        destination: getForkDestination({
-                            app: APPS.PROTONPASS,
-                            redirectUrl: 'protonpass://login',
-                            returnUrl: undefined,
-                        }),
-                    },
-                },
-            };
+        it("opens the desktop app's deep link once pushed", async () => {
+            const data = getDesktopForkData('protonpass://login');
 
             const result = await run(data, getEphemeralSession(), ['desktop-fork-consent']);
             expect(result).toMatchObject({ type: 'auth-desktop', payload: { openUrl: 'protonpass://login' } });
