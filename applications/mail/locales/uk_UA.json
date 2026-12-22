@@ -90,6 +90,9 @@
       "Add email": [
         "Додати е-пошту"
       ],
+      "Add filter": [
+        "Додати фільтр"
+      ],
       "Add group": [
         "Додати групу"
       ],
@@ -356,6 +359,9 @@
       ],
       "Copy version number to clipboard": [
         "Копіювати номер версії в буфер обміну"
+      ],
+      "Create": [
+        "Створити"
       ],
       "Create a booking page": [
         "Створити сторінку бронювання"
@@ -948,6 +954,9 @@
       "More info: ${ safeTitle }": [
         "Докладніше: ${ safeTitle }"
       ],
+      "More options": [
+        "Додаткові параметри"
+      ],
       "More options for accounts": [
         "Більше варіантів для облікових записів"
       ],
@@ -1023,6 +1032,9 @@
       "New chat": [
         "Новий чат"
       ],
+      "New folder": [
+        "Нова тека"
+      ],
       "New message": [
         "Нове повідомлення"
       ],
@@ -1064,9 +1076,6 @@
       ],
       "Open": [
         "Відкрити"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Відкрити ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Відкрити налаштування ${ CALENDAR_APP_NAME }"
@@ -1178,9 +1187,6 @@
       ],
       "Remove": [
         "Вилучити"
-      ],
-      "Remove ${ attachmentName }": [
-        "Вилучити ${ attachmentName }"
       ],
       "Remove button": [
         "Вилучити кнопку"
@@ -1473,6 +1479,9 @@
       "Star": [
         "Позначити зірочкою"
       ],
+      "Start free trial": [
+        "Почати безплатний пробний період"
+      ],
       "Start import": [
         "Розпочати імпорт"
       ],
@@ -1640,6 +1649,9 @@
       ],
       "Upgrade now": [
         "Покращити"
+      ],
+      "Upload": [
+        "Вивантажити"
       ],
       "Upload and share files": [
         "Вивантажуйте та діліться файлами"
@@ -4243,12 +4255,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Щоб і надалі отримувати й надсилати повідомлення Gmail у ${ BRAND_NAME }, повторно підключіть свої облікові записи."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Щоб продовжувати використовувати ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }, додайте її до своєї передплати."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Щоб продовжувати використовувати ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }, надішліть запит на доступ до свого адміністратора."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Щоб продовжувати користуватися помічником з написання, додайте його до своєї передплати."
       ],
@@ -4266,12 +4272,6 @@
       ],
       "To start, give your organization a name.": [
         "Для початку вкажіть назву вашої організації."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Для користування ${ LUMO_SHORT_APP_NAME } в ${ MAIL_APP_NAME } додайте цей застосунок до вашої підписки."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Для користування ${ LUMO_SHORT_APP_NAME } в ${ MAIL_APP_NAME } запитайте доступ у вашого адміністратора."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Увімкніть захист від стеження для електронної пошти, щоб рекламодавці та сторонні служби не відстежували ваше розташування й активність в інтернеті."
@@ -4928,6 +4928,9 @@
       "Failed loading group members": [
         "Не вдалося завантажити учасників групи"
       ],
+      "Failed to create folder": [
+        "Не вдалося створити папку"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Не вдалося розшифрувати ключ закладки: ${ message }"
       ],
@@ -5116,6 +5119,9 @@
       ],
       "No file data was received. Please try again.": [
         "Дані файлу не отримано. Будь ласка, спробуйте ще раз."
+      ],
+      "No file to upload": [
+        "Немає файлу для вивантаження"
       ],
       "No valid address found": [
         "Не знайдено дійсної адреси"
@@ -5342,6 +5348,9 @@
       "Something went wrong while fetching available domains": [
         "Під час отримання доступних доменів сталася помилка"
       ],
+      "Something went wrong, please try again later": [
+        "Сталася помилка. Будь ласка, спробуйте ще раз пізніше"
+      ],
       "Something went wrong. Please try again.": [
         "Сталася помилка. Повторіть спробу пізніше."
       ],
@@ -5489,14 +5498,23 @@
       "Unexpected error, we can't import the files": [
         "Неочікувана помилка, не вдалося імпортувати файли"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невідома стратегія вирішення конфліктів: ${ strategy }"
+      ],
       "Unknown error": [
         "Невідома помилка"
       ],
       "Unknown error.": [
         "Невідома помилка."
       ],
+      "Unknown location": [
+        "Невідоме розташування"
+      ],
       "Unknown payment token status": [
         "Невідомий стан платіжного токена"
+      ],
+      "Upload failed": [
+        "Не вдалося вивантажити"
       ],
       "Username must begin with a letter or digit": [
         "Ім'я користувача повинно починатися з літери або цифри"
@@ -5515,6 +5533,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Не вдалося надіслати код підтвердження за допомогою цього способу."
+      ],
+      "We were not able to load some items": [
+        "Нам не вдалося завантажити деякі елементи"
       ],
       "Wrong billing address": [
         "Неправильна платіжна адреса"
@@ -5584,6 +5605,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "За вашим пошуковим запитом знайдено надто багато результатів. Обмежте пошуковий запит і спробуйте знову."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерозшифровний пристрій"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Нерозшифровна назва"
       ]
     },
     "error": {
@@ -7100,6 +7127,12 @@
         "Вибрано ${ selectedContactsLength } контакти з ${ contactsLength }",
         "Вибрано ${ selectedContactsLength } контактів з ${ contactsLength }",
         "Вибрано ${ selectedContactsLength } контактів з ${ contactsLength }"
+      ],
+      "${ selectedCount } selected": [
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }",
+        "вибрано ${ selectedCount }"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "Вибрано ${ selectedFoldersCountLocalized } теку",
@@ -8943,6 +8976,9 @@
       "This file is too large to preview": [
         "Цей файл завеликий для перегляду"
       ],
+      "This folder is empty": [
+        "Ця тека порожня"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "Це запрошення збережено у вимкненому календарі."
       ],
@@ -9234,6 +9270,9 @@
       "Upload picture": [
         "Завантажити зображення"
       ],
+      "Uploaded": [
+        "Вивантажено"
+      ],
       "Uppercase and lowercase letters": [
         "Великі та малі літери"
       ],
@@ -9263,6 +9302,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Номер версії успішно скопійовано до буфера обміну"
+      ],
+      "View only": [
+        "Лише перегляд"
       ],
       "Visa Secure logo": [
         "Логотип Visa Secure"
@@ -9447,6 +9489,9 @@
       "You cannot reply from the invited address.": [
         "Ви не можете відповісти із запрошеної адреси."
       ],
+      "You cannot undo this action.": [
+        "Цю дію не можна скасувати."
+      ],
       "You do not have any messages here": [
         "Тут порожньо"
       ],
@@ -9506,9 +9551,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Ви не вказали тему для свого листа. Хочете все одно надіслати лист без теми?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Ви досягли 100% обсягу свого сховища. Спробуйте звільнити трохи місця, або придбайте додатковий простір, щоб продовжувати створювати нові повідомлення."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Ви досягли обмеження у 5 відповідей."
@@ -10547,6 +10589,9 @@
       "Integrated 2FA authenticator": [
         "Інтегрований автентифікатор 2FA"
       ],
+      "Item #${ position }": [
+        "Елемент №${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Комбінація клавіш: ${ shortcut }"
       ],
@@ -10619,6 +10664,9 @@
       "Model": [
         "Модель"
       ],
+      "Modified": [
+        "Змінено"
+      ],
       "Move ${ sidebarElementName }": [
         "Перемістити ${ sidebarElementName }"
       ],
@@ -10648,6 +10696,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Має містити принаймні ${ MIN_PASSWORD_LENGTH } символів"
+      ],
+      "My files": [
+        "Мої файли"
       ],
       "Name": [
         "Назва"
@@ -10820,6 +10871,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
       ],
+      "Search": [
+        "Пошук"
+      ],
       "Search in": [
         "Шукати в"
       ],
@@ -10835,6 +10889,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Поділіться своїм розкладом роботи за допомогою сторінок бронювання в ${ CALENDAR_APP_NAME } та проводьте безпечні зустрічі в ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
       "Sign emails": [
         "Підписувати листи"
       ],
@@ -10843,6 +10900,9 @@
       ],
       "Single messages": [
         "Окремі повідомлення"
+      ],
+      "Size": [
+        "Розмір"
       ],
       "Size:": [
         "Розмір:"
@@ -12823,6 +12883,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "«${ ellipsedName }» успішно створено"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } створено"
       ],
@@ -16417,6 +16480,9 @@
       "Collaborate on documents": [
         "Сумісна робота на документах"
       ],
+      "Computers": [
+        "Комп'ютери"
+      ],
       "Confirm recipient address?": [
         "Підтвердити адресу отримувача?"
       ],
@@ -16557,6 +16623,9 @@
       ],
       "Desktop": [
         "Настільний"
+      ],
+      "Devices": [
+        "Пристроїв"
       ],
       "Disconnected from Gmail": [
         "Від'єднано від Gmail"
@@ -16882,6 +16951,9 @@
       "Multiple accounts, 1 private inbox": [
         "Кілька облікових записів, 1 приватні вхідні"
       ],
+      "My files": [
+        "Мої файли"
+      ],
       "Need more aliases?": [
         "Потрібно більше псевдонімів?"
       ],
@@ -16983,6 +17055,9 @@
       ],
       "Phone numbers": [
         "Номери телефонів"
+      ],
+      "Photos": [
+        "Фото"
       ],
       "Preview": [
         "Попередній перегляд"
@@ -17155,6 +17230,9 @@
       "Share your link": [
         "Поділіться своїм посиланням"
       ],
+      "Shared with me": [
+        "Поширено для мене"
+      ],
       "Sign in and grant access": [
         "Увійдіть і надайте доступ"
       ],
@@ -17176,6 +17254,9 @@
       "Snooze:": [
         "Відкласти:"
       ],
+      "Sort files/folders": [
+        "Сортувати файли/теки"
+      ],
       "Special offer": [
         "Спеціальна пропозиція"
       ],
@@ -17184,9 +17265,6 @@
       ],
       "Start import process": [
         "Початок процесу імпортування"
-      ],
-      "Storage capacity warning": [
-        "Попередження про обсяг сховища"
       ],
       "Subject missing": [
         "Немає теми"
@@ -17591,6 +17669,20 @@
         "Спробуйте коротше ім'я користувача (до ${ n } символів)",
         "Спробуйте коротше ім'я користувача (до ${ n } символів)",
         "Спробуйте коротше ім'я користувача (до ${ n } символів)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символу",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів"
+      ],
+      "Name must not be empty": [
+        "Назва не може бути порожня"
+      ],
+      "Name must not contain slashes (/)": [
+        "Назва не повинна містити скісних рисок (/)"
       ]
     },
     "Video control": {

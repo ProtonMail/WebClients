@@ -45,6 +45,9 @@
       "Activate": [
         "Kullanıma al"
       ],
+      "Activate free trial": [
+        "Ücretsiz denemeyi etkinleştir"
+      ],
       "Activate recovery": [
         "Kurtarma özelliğini aç"
       ],
@@ -56,6 +59,10 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "${ BRAND_NAME } ${ PASS_SHORT_APP_NAME } ekle"
+      ],
+      "Add ${ count } file": [
+        "${ count } dosya ekle",
+        "${ count } dosya ekle"
       ],
       "Add ${ name }": [
         "${ name } ekle"
@@ -92,6 +99,9 @@
       ],
       "Add email": [
         "E-posta ekle"
+      ],
+      "Add filter": [
+        "Süzgeç ekle"
       ],
       "Add group": [
         "Grup ekle"
@@ -159,6 +169,9 @@
       "At most ${ maxContacts } contact is allowed per contact group": [
         "Bir kişi grubunda en fazla ${ maxContacts } kişi bulunabilir",
         "Bir kişi grubunda en fazla ${ maxContacts } kişi bulunabilir"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden ekle"
       ],
       "Attach screenshot(s)": [
         "Ekran görüntüsü ekle"
@@ -240,6 +253,9 @@
       ],
       "Clear": [
         "Temizle"
+      ],
+      "Clear all": [
+        "Tümünü temizle"
       ],
       "Clear all formatting": [
         "Tüm biçimlendirmeyi temizle"
@@ -370,6 +386,9 @@
       "Copy version number to clipboard": [
         "Sürüm numarasını panoya kopyala"
       ],
+      "Create": [
+        "Ekle"
+      ],
       "Create a booking page": [
         "Bir rezervasyon sayfası oluştur"
       ],
@@ -387,6 +406,9 @@
       ],
       "Create an alias": [
         "Bir takma ad oluşturun"
+      ],
+      "Create an email address": [
+        "E-posta adresi oluşturun"
       ],
       "Create and copy alias": [
         "Takma ad ekle ve kopyala"
@@ -411,6 +433,9 @@
       ],
       "Create subdomain": [
         "Alt etki alanı oluştur"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Şu anki arama: ${ parts }. Aramayı değiştir"
       ],
       "Custom": [
         "Özel"
@@ -642,6 +667,9 @@
       "Formalize": [
         "Resmileştir"
       ],
+      "Forward": [
+        "İlet"
+      ],
       "Forward as attachment": [
         "Ek dosya olarak ilet"
       ],
@@ -686,6 +714,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "${ planOrAppName } uygulamasına git"
+      ],
+      "Go to inbox": [
+        "Gelen kutusuna git"
       ],
       "Go to label": [
         "Etikete git"
@@ -749,6 +780,9 @@
       ],
       "Hide more benefits": [
         "Diğer faydaları gizle"
+      ],
+      "Hide selected files": [
+        "Seçili dosyaları gizle"
       ],
       "Hide toolbar": [
         "Araç çubuğunu gizle"
@@ -837,6 +871,9 @@
       ],
       "Keep my subscription": [
         "Aboneliğimi sürdür"
+      ],
+      "Keep uploading": [
+        "Yüklemeye devam et"
       ],
       "Label as": [
         "Şöyle etiketle"
@@ -982,6 +1019,9 @@
       "More info: ${ safeTitle }": [
         "Ayrıntılı bilgi: ${ safeTitle }"
       ],
+      "More options": [
+        "Diğer seçenekler"
+      ],
       "More options for accounts": [
         "Hesaplar için diğer seçenekler"
       ],
@@ -1060,6 +1100,9 @@
       "New chat": [
         "Yeni sohbet"
       ],
+      "New folder": [
+        "Yeni klasör"
+      ],
       "New message": [
         "Yeni ileti"
       ],
@@ -1105,11 +1148,14 @@
       "Open": [
         "Aç"
       ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } uygulamasını aç"
-      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } ayarlarını aç"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "${ name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } aç"
       ],
       "Open debug menu": [
         "Hata ayıklama menüsünü aç"
@@ -1225,8 +1271,8 @@
       "Remove": [
         "Kaldır"
       ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName } dosyasını kaldır"
+      "Remove ${ file.name }": [
+        "${ file.name } dosyasını sil"
       ],
       "Remove button": [
         "Düğmeyi kaldır"
@@ -1324,6 +1370,9 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "${ name } dosyasını ${ DRIVE_APP_NAME } üzerine kaydet"
       ],
+      "Save here": [
+        "Buraya kaydet"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME } konumuna kaydet"
       ],
@@ -1347,6 +1396,12 @@
       ],
       "Search message content": [
         "İleti içeriğinde arama"
+      ],
+      "Search messages": [
+        "İletileri ara"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "${ folderName } içinde aranıyor. Klasör değiştir"
       ],
       "See business plans": [
         "Kurumsal tarifelere bakın"
@@ -1528,11 +1583,17 @@
       "Snooze": [
         "Ertele"
       ],
+      "Sort by ${ sortLabel }": [
+        "${ sortLabel } göre sırala"
+      ],
       "Special Offer": [
         "Özel teklif"
       ],
       "Star": [
         "Yıldız ekle"
+      ],
+      "Start free trial": [
+        "Ücretsiz deneme süresini başlat"
       ],
       "Start import": [
         "İçe aktarmayı başlat"
@@ -1560,6 +1621,9 @@
       ],
       "Stop moving to Trash": [
         "Çöpe atmayı durdur"
+      ],
+      "Stop uploading": [
+        "Yüklemeyi durdur"
       ],
       "Strikethrough": [
         "Üstü çizili"
@@ -1706,6 +1770,9 @@
       "Upgrade now": [
         "Şimdi yükselt"
       ],
+      "Upload": [
+        "Yükle"
+      ],
       "Upload and share files": [
         "Dosyaları yükleyin ve paylaşın"
       ],
@@ -1849,6 +1916,16 @@
       "Trust key": [
         "Anahtara güven",
         "Anahtarlara güven"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName } dosyasını kaldır"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } uygulamasını aç"
       ]
     },
     "Action: rename folder": {
@@ -4151,6 +4228,10 @@
       ]
     },
     "Description": {
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }.",
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME }, ${ DRIVE_APP_NAME } ile diğer kişilerle güvenli, şifrelenmiş bir ortamda birlikte çalışın."
       ],
@@ -4190,12 +4271,15 @@
       "Available storage: ${ storageText }": [
         "Kullanılabilecek depolama alanı: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Yükseltmediğiniz sürece Free sürüme geri dönersiniz"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Google tarafından profilinizin çıkarılmasını engelleyin. Gmail ${ MAIL_APP_NAME } üzerinde yaptıklarınızı göremez"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
-        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Kuruluşunuzu açmak ve e-posta adresinizi özelleştirmek için önce bunu yapılandırın."
@@ -4254,6 +4338,9 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Yazma yardımcısına ve diğer hizmetlere sınırsız erişim için ${ BRAND_NAME } Duo tarifesine yükseltin."
       ],
+      "Full ${ mailPlusName } access": [
+        "${ mailPlusName } tarifesine tam erişim"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Parolanız veya diğer verileriniz üçüncü taraf bir hizmet tarafından açığa çıkarsa bildirim alın."
       ],
@@ -4303,11 +4390,17 @@
       "No labels": [
         "Henüz bir etiket yok"
       ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "İptal edilecek bir şey yok. İstediğiniz zaman yükseltebilirsiniz."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } üzerinden Gmail e-postalarını okuyun, yanıtlayın ve güncel kalın"
       ],
       "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
         "Yeni Gmail iletilerini ${ MAIL_APP_NAME } uygulamasında alın. Eski e-postalarınız Gmail’de kalır."
+      ],
+      "request access from your admin": [
+        "yöneticinizden erişim izni isteyin"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Bir e-postaya sağ tıklayın ve “Şuraya taşı” seçeneğini seçin ya da e-postayı sürükleyip başka bir kategoriye bırakın. Bundan sonra benzer e-postalar otomatik olarak oraya taşınır."
@@ -4330,6 +4423,9 @@
       "Simplify syncing and scheduling with shared calendars.": [
         "Paylaşılan takvimler ile zamanlamayı eşitlemeyi ve planlamayı kolaylaştırın."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Ardından ${ monthlyPrice }/ay. İstediğiniz zaman iptal edebilirsiniz."
+      ],
       "This may happen if permissions were removed or your password changed.": [
         "Bu durum izinler kaldırılmışsa veya parolanız değiştirilmişse ortaya çıkabilir."
       ],
@@ -4346,11 +4442,11 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "${ BRAND_NAME } üzerinden Gmail iletilerini almayı ve göndermeyi sürdürmek için lütfen hesaplarınızı yeniden bağlayın."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME } içinde ${ LUMO_SHORT_APP_NAME } kullanmayı sürdürmek için aboneliğinize ekleyin."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } yazma yardımcısını kullanmaya devam edebilmek için ${ requestAccessFromAdmin }."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME } içinde ${ LUMO_SHORT_APP_NAME } kullanmayı sürdürmek için yöneticinizden erişme izni vermesini isteyin."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME } yazma yardımcısını kullanmaya devam etmek için aboneliğinize ekleyin."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Yazma yardımcısını kullanmayı sürdürmek için aboneliğinize ekleyin."
@@ -4370,14 +4466,17 @@
       "To start, give your organization a name.": [
         "Başlamak için, kuruluşunuzun adını yazın."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME } içinde ${ LUMO_SHORT_APP_NAME } kullanmak için aboneliğinize ekleyin."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } yazma yardımcısını kullanabilmek için, ${ requestAccessFromAdmin }."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME } içinde ${ LUMO_SHORT_APP_NAME } kullanmak için yöneticinizden erişme izni vermesini isteyin."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME } yazma yardımcısını kullanmak için aboneliğinize ekleyin."
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Yazma yardımcısını ve diğer özellikleri kullanmak için ${ LUMO_SHORT_APP_NAME } tarifesine yükseltin."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "İlk Plus özelliğinizi deneyin: Alışveriş, bültenler ya da ihtiyacınız olan her şey için ek bir e-posta adresi oluşturun."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Reklam verenlerin ve diğer kişilerin konumunuzu ve çevrim içi etkinliğinizi izlemesini önlemek için e-posta izleyici korumasını açın."
@@ -4414,6 +4513,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmail üzerindeki e-postalarınızı içe aktarmaya başladık. Tamamlandığında sizi bilgilendireceğiz."
+      ],
+      "We’ll remind you before it ends": [
+        "Süre dolmadan size hatırlatacağız"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Aramızdan ayrıldığınız için üzgünüz. Vakit ayırıp iptal etme nedeninizi paylaşırsanız çok seviniriz. Geri bildiriminiz ${ BRAND_NAME } hizmetlerini herkes için daha iyi yapmamıza yardımcı olur."
@@ -4583,6 +4685,16 @@
       ],
       "Download for Windows": [
         "Windows için indirin"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4788,6 +4900,12 @@
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. ${ statusPageLink } üzerinden de kontrol edebilirsiniz."
       ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } boş ve yüklenmemiş"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } dosyası yüklendi ancak listeye eklenemedi"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Kullanıcı adınız: ${ user.Name }. ${ emailAddress } oluşturmak için lütfen Ayarlar > Kimlik ve adresler > Kısa etki alanı (pm.me) bölümüne gidin."
       ],
@@ -4960,8 +5078,17 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't load this folder.": [
+        "Bu klasör yüklenemedi."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Bu dosya aygıtınızdan okunamadı. Dosya taşınmış veya silinmiş olabilir ya da tarayıcı dosyanın erişimini kaybetmiş olabilir. Dosyayı tekrar sürükleyip bırakın ya da Yükle düğmesini kullanarak yükleyin."
+      ],
       "Couldn't save to ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME } konumuna kaydedilemedi"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "“${ shownFileName }” dosyası ${ DRIVE_APP_NAME } konumuna kaydedilemedi."
       ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
@@ -5043,6 +5170,12 @@
       "Failed loading group members": [
         "Grup üyeleri yüklenemedi"
       ],
+      "Failed to add the files. Try again.": [
+        "Dosyalar eklenemedi. Lütfen tekrar deneyin."
+      ],
+      "Failed to create folder": [
+        "Klasör oluşturulamadı."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Yer imi anahtarının şifresi çözülemedi: ${ message }"
       ],
@@ -5073,6 +5206,9 @@
       "Failed to get inviter keys": [
         "Davet edilenin anahtarları alınamadı"
       ],
+      "Failed to load files": [
+        "Dosyalar yüklenemedi"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Abonelik verileri yüklenemedi. Lütfen bir süre sonra yeniden deneyin."
       ],
@@ -5085,8 +5221,17 @@
       "Failed to load the STL preview": [
         "STL ön izlemesi yüklenemedi"
       ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
+      ],
       "Failed to open to contact": [
         "Kişiye açılamadı"
+      ],
+      "Failed to upload ${ name }": [
+        "${ name } yüklenemedi"
+      ],
+      "Failed to upload files": [
+        "Dosyalar yüklenemedi"
       ],
       "Failed to verify invitation": [
         "Davet doğrulanamadı"
@@ -5254,6 +5399,9 @@
       ],
       "No file data was received. Please try again.": [
         "Herhangi bir dosya verisi alınmadı. Lütfen yeniden deneyin."
+      ],
+      "No file to upload": [
+        "Yüklenecek bir dosya yok"
       ],
       "No valid address found": [
         "Geçerli bir adres bulunamadı"
@@ -5493,6 +5641,9 @@
       "Something went wrong while fetching available domains": [
         "Kullanılabilecek etki alanları alınırken bir sorun çıktı"
       ],
+      "Something went wrong, please try again later": [
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin"
+      ],
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
       ],
@@ -5647,14 +5798,23 @@
       "Unexpected error, we can't import the files": [
         "Beklenmeyen bir sorun çıktı. Dosyalar içe aktarılamadı"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Çakışma yöntemi bilinmiyor: ${ strategy }"
+      ],
       "Unknown error": [
         "Bilinmeyen sorun"
       ],
       "Unknown error.": [
         "Bilinmeyen bir sorun çıktı."
       ],
+      "Unknown location": [
+        "Konum bilinmiyor"
+      ],
       "Unknown payment token status": [
         "Ödeme kodu durumu bilinmiyor"
+      ],
+      "Upload failed": [
+        "Yüklenemedi"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Küçük harf, rakam ve tire kullanın."
@@ -5677,11 +5837,20 @@
       "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
         "${ MAIL_APP_NAME } üzerinden ek dosyayı alamadık."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "Ücretsiz denemenizi başlatamadık. Lütfen tekrar deneyin."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Kartınızı doğrulayamadık. Bilgileri kontrol edin veya başka bir kart deneyin."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Doğrulama kodu bu yöntemle gönderilemedi."
       ],
       "We hit a snag while encrypting your file.": [
         "Dosyanızı şifrelerken bir sorunla karşılaştık."
+      ],
+      "We were not able to load some items": [
+        "Bazı ögeler yüklenemedi"
       ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
@@ -5753,6 +5922,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Aramanız çok fazla sonuç döndürdü. Lütfen aramanızı sınırlandırıp yeniden deneyin."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "“${ shownFileName }” dosyası ${ DRIVE_APP_NAME } konumuna kaydedilemiyor."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Şifresi çözülemeyen aygıt"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Şifresi çözülemeyen ad"
       ]
     },
     "error": {
@@ -6997,6 +7175,10 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "${ BRAND_NAME } parola yöneticisi, parolaları oluşturmanızı, kaydetmenizi ve otomatik olarak doldurmanızı sağlar. Böylece parolalarınızı asla sıfırlamak zorunda kalmazsınız."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz",
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } etkinlikleri güvenli olarak eşitlemek ve şifrelemek için bir ${ BRAND_NAME } adresine gerek duyar. ${ claimAddressButton }."
       ],
@@ -7118,6 +7300,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markası"
       ],
+      "${ label } filter added": [
+        "${ label } filtresi eklendi"
+      ],
+      "${ label } filter removed": [
+        "${ label } filtresi kaldırıldı"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } içinde ${ BRAND_NAME } Scribe yazma yardımcısı bulunur"
       ],
@@ -7227,6 +7415,10 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength }/${ contactsLength } kişi seçildi",
         "${ selectedContactsLength }/${ contactsLength } kişi seçildi"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } seçilmiş",
+        "${ selectedCount } seçilmiş"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } klasör seçildi",
@@ -7434,6 +7626,9 @@
       "All (${ totalFoldersCount } label)": [
         "Tümü (${ totalFoldersCount } etiket)",
         "Tümü (${ totalFoldersCount } etiket)"
+      ],
+      "All filters removed": [
+        "Tüm filtreler kaldırıldı"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Bu e-posta listesinden gelen tüm iletiler okunmuş olarak işaretlenecek."
@@ -7661,6 +7856,9 @@
       "Checking contact ${ progress } of ${ max }...": [
         "Kişi denetleniyor ${ progress }/${ max }..."
       ],
+      "Checking if you can upload into this folder": [
+        "Bu klasöre dosya yükleyip yükleyemeyeceğiniz kontrol ediliyor"
+      ],
       "Choose a plan that works best for you.": [
         "Size en uygun tarifeyi seçin."
       ],
@@ -7723,6 +7921,9 @@
       ],
       "Copy your referral link": [
         "Öneri bağlantınızı kopyalayın"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
       ],
       "Couldn't save": [
         "Kaydedilemedi"
@@ -7998,9 +8199,6 @@
       "Encrypt message": [
         "İletiyi şifrele"
       ],
-      "Encrypted": [
-        "Şifrelenmiş"
-      ],
       "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
         "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek.",
         "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek."
@@ -8084,6 +8282,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Yalnızca dosyalar (fotoğraf dışında, ${ DOCS_APP_NAME } veya ${ SHEETS_APP_NAME }) – toplamda en fazla 100 GB, 100.000 dosya ve dosya başına 50 GB"
       ],
+      "Files still uploading will be cancelled.": [
+        "Yükleme işlemi devam eden dosyalar iptal edilecek."
+      ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Süzgeçler, alınan ve gönderilen tüm e-postalara uygulanır. Her süzgeçte en az bir ad, bir koşul ve bir işlem bulunmalıdır."
       ],
@@ -8122,6 +8323,9 @@
         "${ ASSISTANT_TRIAL_TIME_DAYS } gün süreyle ücretsiz deneyin",
         "${ ASSISTANT_TRIAL_TIME_DAYS } gün süreyle ücretsiz deneyin"
       ],
+      "Free until ${ trialEndLabel }": [
+        "${ trialEndLabel } tarihine kadar ücretsiz"
+      ],
       "From": [
         "Kimden"
       ],
@@ -8139,6 +8343,9 @@
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "Gelen faturaları “${ suggestedLabelName }“ gibi bir ad ve renk ile kodlayarak etiketleyin. Ödeme yapıldıktan sonra etiketi “${ suggestedPaidLabelName }“ ile değiştirin."
+      ],
+      "Gmail connected": [
+        "Gmail bağlandı"
       ],
       "Google Pay mark": [
         "Google Pay işareti"
@@ -8237,6 +8444,9 @@
       ],
       "Important note": [
         "Önemli not"
+      ],
+      "Importing in the background.": [
+        "İçe aktarma arka planda devam ediyor."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ fromEmail } verileriniz ${ toEmail } içine aktarılıyor."
@@ -8475,6 +8685,9 @@
       "More refine actions": [
         "Diğer düzeltme işlemleri"
       ],
+      "More storage for your import": [
+        "İçe aktarmanız için daha fazla depolama alanı"
+      ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Çoğu herkese açık Wi-Fi ağı güvenlidir. Ancak bazılarında güvenlik açıkları vardır ve sizi siber tehditlerle karşı karşıya bırakır. Bir VPN, trafiğinizi şifreleyerek sizi korur."
       ],
@@ -8547,6 +8760,9 @@
       "No folder selected": [
         "Herhangi bir klasör seçilmemiş"
       ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
       "No group found": [
         "Grup bulunamadı"
       ],
@@ -8567,6 +8783,9 @@
       ],
       "No more results found": [
         "Başka bir sonuç bulunamadı"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
       ],
       "No payment is required at this time.": [
         "Şu anda herhangi bir ödeme gerekmiyor."
@@ -8598,6 +8817,9 @@
       "Not found in the foundation-search index.": [
         "Temel arama dizininde bulunamadı."
       ],
+      "Not supported": [
+        "Desteklenmiyor"
+      ],
       "Not supported by this browser": [
         "Bu tarayıcı tarafından desteklenmiyor"
       ],
@@ -8621,6 +8843,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Güvenilen anahtarlarınızın bir ya da birkaçı sahipleri tarafından \"ele geçirilmiş\" olarak işaretlenmiş. Bu anahtarla \"güvenmemeniz\" önerilir."
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
+      ],
+      "Open a folder to upload into it": [
+        "İçine dosya yüklemek için bir klasör açın"
       ],
       "open draft": [
         "taslağı aç"
@@ -8764,6 +8995,9 @@
       "Preferences updated": [
         "Ayarlar güncellendi"
       ],
+      "Premium features from day one": [
+        "İlk günden itibaren ücretli özellikler"
+      ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "${ MAIL_APP_NAME } uygulamasına tek tık ile erişmek için ${ shortcut } üzerine basın."
       ],
@@ -8802,6 +9036,9 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "${ hideMyEmailAliasesLink } ile e-posta adresinizin e-posta listelerine veya istenmeyen posta gönderenlere sızdırılmasını önleyin."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Kuantum sonrası şifrelemeyi etkinleştirerek e-postalarınızı gelecekteki kuantum bilgisayarlara karşı koruyun."
       ],
       "Public sharing of documents is not yet supported.": [
         "Henüz belgeleri herkese açık olarak paylaşma özelliği yok."
@@ -8966,8 +9203,17 @@
       "Saved: ${ dateString }": [
         "Kaydedilme: ${ dateString }"
       ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ name } dosyası ${ DRIVE_APP_NAME } üzerine kaydediliyor"
+      ],
       "Saving draft": [
         "Taslak kaydediliyor"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "${ DRIVE_APP_NAME } üzerine kaydediliyor…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "${ DRIVE_APP_NAME } üzerine kaydediliyor… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "Mobil aygıtınızla kare kodu tarayın"
@@ -9017,6 +9263,10 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Bu adrese, bir e-posta gönderilirken varsayılan olarak kullanılmasını istediğiniz e-posta biçimini seçin."
+      ],
+      "Select up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya seçin",
+        "En fazla ${ maxItems } dosya seçin"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Hangi takvimlerin içe aktarılacağını seçin. İçe aktarılan her takvim için tarifenizde bulunan takvim sayısına göre yeni bir takvim oluşturulur."
@@ -9310,6 +9560,12 @@
       "This file is too large to preview": [
         "Bu dosya ön izleme için çok büyük"
       ],
+      "This folder is empty": [
+        "Bu klasör boş"
+      ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Bu Gmail adresi başka bir ${ BRAND_NAME } hesabında kayıtlı (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI ve diğerleri). Bu bağlantıyı birleştirmeye çalışıyoruz, ancak şimdilik birkaç adım atmanız gerekecek."
       ],
@@ -9539,6 +9795,9 @@
       "Unknown app": [
         "Bilinmeyen uygulama"
       ],
+      "Unlimited folders and labels": [
+        "Sınırsız sayıda klasör ve etiket"
+      ],
       "Unlock message": [
         "İletinin kilidini aç"
       ],
@@ -9559,6 +9818,13 @@
       ],
       "Unsupported file": [
         "Dosya desteklenmiyor"
+      ],
+      "Up to ${ maxItems }": [
+        "En fazla ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "En fazla ${ maxItems } dosya",
+        "En fazla ${ maxItems } dosya"
       ],
       "Update filter": [
         "Süzgeci güncelle"
@@ -9629,8 +9895,14 @@
       "Upload picture": [
         "Görsel yükle"
       ],
+      "Uploaded": [
+        "Yüklendi"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } dosyası ${ DRIVE_SHORT_APP_NAME } uygulamasına yükleniyor"
+      ],
+      "Uploading ${ progress }%": [
+        "Yükleniyor %${ progress }"
       ],
       "Uppercase and lowercase letters": [
         "Büyük ve küçük harfler"
@@ -9664,6 +9936,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Sürüm numarası kopyalandı"
+      ],
+      "View only": [
+        "Yalnızca görüntüleme"
       ],
       "View request": [
         "İsteği görüntüle"
@@ -9860,8 +10135,14 @@
       "You can use ${ VPN_APP_NAME } for free, today.": [
         "${ VPN_APP_NAME } uygulamasını hemen ücretsiz olarak kullanmaya başlayın."
       ],
+      "You can't upload into this folder": [
+        "Bu klasöre dosya yükleyemezsiniz"
+      ],
       "You cannot reply from the invited address.": [
         "Davet edilen adresten yanıtlayamazsınız."
+      ],
+      "You cannot undo this action.": [
+        "Bu işlemi geri alamazsınız."
       ],
       "You do not have any messages here": [
         "Burada herhangi bir ileti yok"
@@ -9916,9 +10197,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "E-postanızın konusunu yazmamışsınız. Yine de iletiyi göndermek istiyor musunuz?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Depolama alanınız %100 oranında kullanılıyor. Bazı e-postaları kalıcı olarak silmediğiniz ya da daha fazla depolama alanı satın almadığınız sürece e-posta gönderemez veya alamazsınız."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Olabilecek en fazla 5 yanıt sayısına ulaştınız."
@@ -10075,6 +10353,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail hesabınız bu ${ MAIL_APP_NAME } adresine bağlanır"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Gmail e-posta kutunuz: ${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Gmail üzerindeki duyurularınız artık kişisel e-postalarınızdan ayrı olarak göndercilere göre gruplanıyor. Bunları tek bir yerde okuyabilir, saklayabilir veya aboneliğinden ayrılabilirsiniz."
@@ -10619,6 +10900,9 @@
       "Bookings, billings, and orders": [
         "Rezervasyonlar, faturalar ve siparişler"
       ],
+      "Breadcrumb": [
+        "Gezinti menüsü"
+      ],
       "Browser": [
         "Tarayıcı"
       ],
@@ -10766,6 +11050,9 @@
       "Current context": [
         "Geçerli bağlam"
       ],
+      "Custom date range": [
+        "Özel tarih aralığı"
+      ],
       "Date": [
         "Tarih"
       ],
@@ -10910,11 +11197,17 @@
       "First name": [
         "Ad"
       ],
+      "Folder ${ row.name }": [
+        "${ row.name } klasörü"
+      ],
       "Folder location": [
         "Klasör konumu"
       ],
       "Folder name": [
         "Klasör adı"
+      ],
+      "Folders": [
+        "Klasörler"
       ],
       "Font family": [
         "Yazı tipi ailesi"
@@ -10924,9 +11217,6 @@
       ],
       "Forwards to": [
         "Şuraya iletiyor"
-      ],
-      "Free trial": [
-        "Ücretsiz deneme"
       ],
       "Frequency": [
         "Yinelenme"
@@ -11018,6 +11308,9 @@
       "Integrated 2FA authenticator": [
         "Bütünleşik iki adımlı kimlik doğrulayıcı"
       ],
+      "Item #${ position }": [
+        "Öge no ${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Klavye kısayolu: ${ shortcut }"
       ],
@@ -11105,6 +11398,9 @@
       "Model": [
         "Model"
       ],
+      "Modified": [
+        "Değiştirilme"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } ögesini taşı"
       ],
@@ -11134,6 +11430,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "En az ${ MIN_PASSWORD_LENGTH } karakterden oluşmalıdır"
+      ],
+      "My files": [
+        "Dosyalarım"
       ],
       "Name": [
         "Ad"
@@ -11321,6 +11620,12 @@
       "Scrollable content": [
         "Kaydırılabilir içerik"
       ],
+      "Search": [
+        "Ara"
+      ],
+      "Search 2.0": [
+        "Arama 2.0"
+      ],
       "Search in": [
         "Şurada ara"
       ],
@@ -11336,6 +11641,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "${ CALENDAR_APP_NAME } randevu sayfalarıyla uygunluk durumunuzu paylaşın ve ${ MEET_APP_NAME } ile güvenli görüşmeler yapın."
       ],
+      "Shared with me": [
+        "Benimle paylaşılanlar"
+      ],
       "Sieve script": [
         "Sieve betiği"
       ],
@@ -11347,6 +11655,9 @@
       ],
       "Single messages": [
         "Tekil iletiler"
+      ],
+      "Size": [
+        "Boyut"
       ],
       "Size:": [
         "Boyut:"
@@ -11452,6 +11763,9 @@
       ],
       "Undisclosed Recipients": [
         "Gizli alıcılar"
+      ],
+      "Unlocks free trial": [
+        "Ücretsiz denemenin kilidini açar"
       ],
       "Unsafe or problematic": [
         "Güvenli değil ya da sorunlu"
@@ -13339,6 +13653,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" eklendi"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } eklendi"
       ],
@@ -14610,6 +14927,9 @@
       "Name or email address": [
         "Ad ya da e-posta adresi"
       ],
+      "New folder": [
+        "Yeni klasör"
+      ],
       "Optional feedback": [
         "İsteğe bağlı geri bildirim"
       ],
@@ -14657,6 +14977,9 @@
       ],
       "Search parent folder": [
         "Üst klasörü ara"
+      ],
+      "Search…": [
+        "Ara…"
       ],
       "Select": [
         "Seçin"
@@ -15032,6 +15355,62 @@
       ],
       "No unread messages found": [
         "Okunmamış bir ileti bulunamadı"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Son 30 gün"
+      ],
+      "Last 7 days": [
+        "Son 7 gün"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtre",
+        "${ count } filtre"
+      ],
+      "Category": [
+        "Kategori"
+      ],
+      "Category:": [
+        "Kategori:"
+      ],
+      "Custom range": [
+        "Özel aralık"
+      ],
+      "Custom range…": [
+        "Özel aralık..."
+      ],
+      "Date": [
+        "Tarih"
+      ],
+      "Date:": [
+        "Tarih:"
+      ],
+      "Has attachment": [
+        "Ek dosyası var"
+      ],
+      "Has attachments": [
+        "Ek dosyaları var"
+      ],
+      "Label": [
+        "Etiket"
+      ],
+      "Label:": [
+        "Etiket:"
+      ],
+      "Remove ${ label }": [
+        "${ label } kaldır"
+      ],
+      "Starred": [
+        "Yıldızlı"
+      ],
+      "Unread": [
+        "Okunmamış"
       ]
     },
     "Section": {
@@ -16864,6 +17243,9 @@
       "Add credit/debit card": [
         "Kredi ya da banka kartı ekle"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } üzerinden dosya ekle"
+      ],
       "Add filter": [
         "Süzgeç ekle"
       ],
@@ -16978,6 +17360,9 @@
       ],
       "Collaborate on documents": [
         "Belgeler üzerinde işbirliği yapın"
+      ],
+      "Computers": [
+        "Bilgisayarlar"
       ],
       "Confirm recipient address?": [
         "Alıcı adresi onaylansın mı?"
@@ -17116,6 +17501,9 @@
       "Desktop": [
         "Bilgisayar"
       ],
+      "Devices": [
+        "Aygıtlar"
+      ],
       "Disconnected from Gmail": [
         "Gmail bağlantısı kesildi"
       ],
@@ -17181,6 +17569,9 @@
       ],
       "Enable message content search": [
         "İleti içeriğini arama özelliğini aç"
+      ],
+      "Encryption built for tomorrow": [
+        "Gelecek için tasarlanmış şifreleme"
       ],
       "Enhance security with 2FA": [
         "İki adımlı doğrulama ile güvenliği artırın"
@@ -17455,6 +17846,9 @@
       "Multiple accounts, 1 private inbox": [
         "Birden çok hesap, 1 güvenli gelen kutusu"
       ],
+      "My files": [
+        "Dosyalarım"
+      ],
       "Need more aliases?": [
         "Daha fazla takma ad mı gerekiyor?"
       ],
@@ -17557,6 +17951,9 @@
       "Phone numbers": [
         "Telefon numaraları"
       ],
+      "Photos": [
+        "Fotoğraflar"
+      ],
       "Preview": [
         "Ön izleme"
       ],
@@ -17641,6 +18038,9 @@
       "Same inbox, shorter email address": [
         "Aynı gelen kutusu, daha kısa e-posta adresi"
       ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
       "Schedule now, send later": [
         "Şimdi zamanlayın sonra gönderin"
       ],
@@ -17649,6 +18049,9 @@
       ],
       "Schedule send:": [
         "Gönderimi zamanla:"
+      ],
+      "Search results": [
+        "Arama sonuçları"
       ],
       "Security center": [
         "Güvenlik merkezi"
@@ -17734,6 +18137,9 @@
       "Share your link": [
         "Bağlantınızı paylaşın."
       ],
+      "Shared with me": [
+        "Benimle paylaşılan"
+      ],
       "Sign in and grant access": [
         "Oturum açın ve erişme izni verin"
       ],
@@ -17758,6 +18164,9 @@
       "Snooze:": [
         "Ertele:"
       ],
+      "Sort files/folders": [
+        "Dosyaları/klasörleri sırala"
+      ],
       "Special offer": [
         "Özel teklif"
       ],
@@ -17767,8 +18176,11 @@
       "Start import process": [
         "İçe aktarma işlemini başlatın"
       ],
-      "Storage capacity warning": [
-        "Depolama alanı uyarısı"
+      "Start your free trial": [
+        "Ücretsiz denemenizi başlatın"
+      ],
+      "Stop uploading?": [
+        "Yükleme durdurulsun mu?"
       ],
       "Subject missing": [
         "Konu eksik"
@@ -17788,6 +18200,12 @@
       "This field cannot contain only spaces": [
         "Bu alanda yalnızca boşluk bulunamaz"
       ],
+      "This file has a missing or invalid signature": [
+        "Bu dosyada imza eksik veya geçersiz"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Bu klasörde imza eksik veya geçersiz"
+      ],
       "To": [
         "Kime"
       ],
@@ -17796,6 +18214,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Bu elektronik tabloyu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
+      ],
+      "Today": [
+        "Bugün"
       ],
       "Trash all messages?": [
         "Tüm iletiler çöpe atılsın mı?"
@@ -17904,6 +18325,9 @@
       "When is it most important to use a VPN?": [
         "VPN kullanmak en çok ne zaman önemlidir?"
       ],
+      "With free trial": [
+        "Ücretsiz deneme ile"
+      ],
       "You are all set": [
         "Artık hazırsınız"
       ],
@@ -17918,6 +18342,9 @@
       ],
       "You're in control": [
         "Kontrol sizde"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "${ mailPlusName } denemeniz başladı!"
       ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "${ planName } ücretsiz deneme süreniz ${ textDate } tarihinde sonra erecek"
@@ -18050,6 +18477,9 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Burada listelenen tüm bilgiler tüm kullanıcılara görüntülenmez."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } uygulamasında aç"
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Bir kullanıcı için imzalama veya şifreleme sırasında kullanılacak PGP şemasını seçin. PGP/Inline için iletilerin düz metin biçiminde olması gerektiğini unutmayın"
@@ -18204,6 +18634,18 @@
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir",
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir"
+      ],
+      "Name must not be empty": [
+        "Ad boş olamaz"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ad içinde bölü karakteri bulunmamalıdır (/)"
       ]
     },
     "Video control": {

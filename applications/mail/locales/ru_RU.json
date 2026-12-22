@@ -84,6 +84,9 @@
       "Add email": [
         "Добавить электронну почту"
       ],
+      "Add filter": [
+        "Добавить фильтр"
+      ],
       "Add group": [
         "Добавить группу"
       ],
@@ -350,6 +353,9 @@
       ],
       "Copy version number to clipboard": [
         "Скопировать номер версии в буфер обмена"
+      ],
+      "Create": [
+        "Создать"
       ],
       "Create a booking page": [
         "Создать страницу бронирования"
@@ -930,6 +936,9 @@
       "More info: ${ safeTitle }": [
         "Больше информации: ${ safeTitle }"
       ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
       "More options for accounts": [
         "Больше настроек для аккаунтов"
       ],
@@ -999,6 +1008,9 @@
       "Never show": [
         "Никогда не показывать"
       ],
+      "New folder": [
+        "Новая папка"
+      ],
       "New message": [
         "Новое сообщение"
       ],
@@ -1037,9 +1049,6 @@
       ],
       "Open": [
         "Открыть"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Открыть ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Открыть настройки ${ CALENDAR_APP_NAME }"
@@ -1142,9 +1151,6 @@
       ],
       "Remove": [
         "Удалить"
-      ],
-      "Remove ${ attachmentName }": [
-        "Удалить ${ attachmentName }"
       ],
       "Remove button": [
         "Удалить кнопку"
@@ -1437,6 +1443,9 @@
       "Star": [
         "Отметить звездочкой"
       ],
+      "Start free trial": [
+        "Начать бесплатный пробный период"
+      ],
       "Start import": [
         "Начать импорт"
       ],
@@ -1592,6 +1601,9 @@
       ],
       "Upgrade now": [
         "Улучшить сейчас"
+      ],
+      "Upload": [
+        "Загрузить"
       ],
       "Upload and share files": [
         "Загружайте и делитесь файлами"
@@ -4175,12 +4187,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Чтобы продолжить получать и отправлять сообщения Gmail в ${ BRAND_NAME }, пожалуйста, переподключите свои аккаунты."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Чтобы продолжить использовать ${ LUMO_SHORT_APP_NAME } в ${ MAIL_APP_NAME }, добавьте его в свою подписку."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Чтобы продолжить использовать ${ LUMO_SHORT_APP_NAME } в ${ MAIL_APP_NAME }, запросите доступ у вашего администратора."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Чтобы продолжить пользоваться помощником по написанию, добавьте его к своей подписке."
       ],
@@ -4790,6 +4796,9 @@
       "Failed loading group members": [
         "Ошибка при загрузке членов группы"
       ],
+      "Failed to create folder": [
+        "Не удалось создать папку"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "Не удалось зашифровать вложение. Попробуйте еще раз."
       ],
@@ -4921,6 +4930,9 @@
       ],
       "No external key retrieved for user is valid for sending": [
         "Ни один внешний ключ, полученный для пользователя, не подходит для отправки"
+      ],
+      "No file to upload": [
+        "Нет файлов для загрузки"
       ],
       "No valid address found": [
         "Не найдено действительных адресов"
@@ -5231,14 +5243,23 @@
       "Unexpected error, we can't import the files": [
         "Непредвиденная ошибка, мы не можем импортировать файлы"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Неизвестная стратегия разрешения конфликтов: ${ strategy }"
+      ],
       "Unknown error": [
         "Неизвестная ошибка"
       ],
       "Unknown error.": [
         "Неизвестная ошибка."
       ],
+      "Unknown location": [
+        "Неизвестное местоположение"
+      ],
       "Unknown payment token status": [
         "Неизвестный статус платежного токена"
+      ],
+      "Upload failed": [
+        "Не удалось загрузить"
       ],
       "Username must begin with a letter or digit": [
         "Имя пользователя должно начинаться с буквы или цифры"
@@ -5251,6 +5272,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Нам не удалось отправить код подтверждения этим способом."
+      ],
+      "We were not able to load some items": [
+        "Нам не удалось загрузить некоторые элементы"
       ],
       "Wrong billing address": [
         "Неверный адрес для выставления счетов"
@@ -5302,6 +5326,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Ваш поиск дал слишком много результатов. Пожалуйста, ограничьте поиск и повторите попытку."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерасшифровываемое устройство"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Нерасшифруемое имя"
       ]
     },
     "error": {
@@ -6815,6 +6845,12 @@
         "Выбраны контакты: ${ selectedContactsLength } из ${ contactsLength }",
         "Выбрано ${ selectedContactsLength } контактов из ${ contactsLength }",
         "Выбраны контакты: ${ selectedContactsLength } из ${ contactsLength }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "Выбрана ${ selectedFoldersCountLocalized } папка",
@@ -8550,6 +8586,9 @@
       "This file is too large to preview": [
         "Этот файл слишком большой для предпросмотра"
       ],
+      "This folder is empty": [
+        "Эта папка пуста"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "Это приглашение сохранено в неактивном календаре."
       ],
@@ -8823,6 +8862,9 @@
       "Upload picture": [
         "Загрузить изображение"
       ],
+      "Uploaded": [
+        "Загружено"
+      ],
       "Uppercase and lowercase letters": [
         "Заглавные и строчные буквы"
       ],
@@ -8852,6 +8894,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Номер версии скопирован в буфер обмена"
+      ],
+      "View only": [
+        "Режим просмотра"
       ],
       "View request": [
         "Посмотреть запрос"
@@ -9030,6 +9075,9 @@
       "You cannot reply from the invited address.": [
         "Вы не можете ответить с приглашённого адреса."
       ],
+      "You cannot undo this action.": [
+        "Это действие нельзя отменить."
+      ],
       "You do not have any messages here": [
         "Здесь нет сообщений"
       ],
@@ -9089,9 +9137,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Вы не указали тему сообщения. Всё равно отправить сообщение?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Вы достигли 100% ёмкости своего хранилища. Подумайте насчёт освобождения некоторого объёма или улучшения своей учётной записи дополнительным объёмом для создания новых сообщений."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Вы достигли максимального количества в 5 ответов."
@@ -10007,6 +10052,9 @@
       "Folder name": [
         "Имя папки"
       ],
+      "Folders": [
+        "Папки"
+      ],
       "Font family": [
         "Семейство шрифта"
       ],
@@ -10091,6 +10139,9 @@
       "Integrated 2FA authenticator": [
         "Интегрированная двухфакторная аутентификация"
       ],
+      "Item #${ position }": [
+        "Элемент №${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Комбинация клавиш: ${ shortcut }"
       ],
@@ -10163,6 +10214,9 @@
       "Message:": [
         "Сообщение:"
       ],
+      "Modified": [
+        "Изменено"
+      ],
       "Move ${ sidebarElementName }": [
         "Переместить ${ sidebarElementName }"
       ],
@@ -10189,6 +10243,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Должно содержать не менее ${ MIN_PASSWORD_LENGTH } символов"
+      ],
+      "My files": [
+        "Мои файлы"
       ],
       "Name": [
         "Имя"
@@ -10352,6 +10409,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
       ],
+      "Search": [
+        "Поиск"
+      ],
       "Search in": [
         "Искать в"
       ],
@@ -10367,11 +10427,17 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Поделитесь своей доступностью со страницами бронирования в ${ CALENDAR_APP_NAME } и проводите безопасные встречи с ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "В общем доступе со мной"
+      ],
       "Sign emails": [
         "Подписать письма"
       ],
       "Signature": [
         "Подпись"
+      ],
+      "Size": [
+        "Размер"
       ],
       "Size:": [
         "Размер:"
@@ -12274,6 +12340,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" успешно создано"
+      ],
       "${ Filter.Name } created": [
         "Фильтр ${ Filter.Name } создан"
       ],
@@ -15802,6 +15871,9 @@
       "Collaborate on documents": [
         "Совместно работайте над документами"
       ],
+      "Computers": [
+        "Компьютеры"
+      ],
       "Confirm recipient address?": [
         "Подтвердить адрес получателя?"
       ],
@@ -15942,6 +16014,9 @@
       ],
       "Desktop": [
         "Для компьютера"
+      ],
+      "Devices": [
+        "Устройств"
       ],
       "Disconnected from Gmail": [
         "Соединение с Gmail разорвано"
@@ -16261,6 +16336,9 @@
       "Multiple accounts, 1 private inbox": [
         "Несколько аккаунтов, 1 конфиденциальный почтовый ящик"
       ],
+      "My files": [
+        "Мои файлы"
+      ],
       "Need more aliases?": [
         "Нужно больше псевдонимов?"
       ],
@@ -16359,6 +16437,9 @@
       ],
       "Phone numbers": [
         "Hомера телефонов"
+      ],
+      "Photos": [
+        "Фото"
       ],
       "Preview": [
         "Предварительный просмотр"
@@ -16531,6 +16612,9 @@
       "Share your link": [
         "Поделиться ссылкой"
       ],
+      "Shared with me": [
+        "Поделись со мной"
+      ],
       "Sign in and grant access": [
         "Войдите и предоставьте доступ"
       ],
@@ -16555,14 +16639,14 @@
       "Snooze:": [
         "Приглушение:"
       ],
+      "Sort files/folders": [
+        "Сортировка файлов/папок"
+      ],
       "Start a new import": [
         "Начать новый импорт"
       ],
       "Start import process": [
         "Начать процесс импорта"
-      ],
-      "Storage capacity warning": [
-        "Предупреждение об объёме хранилища"
       ],
       "Subject missing": [
         "Тема отсутствует"
@@ -16961,6 +17045,20 @@
         "Попробуйте более короткое имя пользователя (максимум ${ n } знака)",
         "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)",
         "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символа",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов"
+      ],
+      "Name must not be empty": [
+        "Имя не может быть пустым"
+      ],
+      "Name must not contain slashes (/)": [
+        "Имя не должно содержать косую черту (/)"
       ]
     },
     "Video control": {

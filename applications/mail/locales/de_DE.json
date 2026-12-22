@@ -45,6 +45,9 @@
       "Activate": [
         "Aktivieren"
       ],
+      "Activate free trial": [
+        "Kostenlosen Testzeitraum aktivieren"
+      ],
       "Activate recovery": [
         "Wiederherstellung aktivieren"
       ],
@@ -92,6 +95,9 @@
       ],
       "Add email": [
         "E-Mail-Adresse hinzufügen"
+      ],
+      "Add filter": [
+        "Filter hinzufügen"
       ],
       "Add group": [
         "Gruppe hinzufügen"
@@ -159,6 +165,9 @@
       "At most ${ maxContacts } contact is allowed per contact group": [
         "Pro Kontaktgruppe ist maximal ${ maxContacts } Kontakt erlaubt.",
         "Pro Kontaktgruppe sind maximal ${ maxContacts } Kontakte erlaubt."
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Aus ${ DRIVE_APP_NAME } anhängen"
       ],
       "Attach screenshot(s)": [
         "Screenshot(s) anhängen"
@@ -367,6 +376,9 @@
       "Copy version number to clipboard": [
         "Versionsnummer in die Zwischenablage kopieren"
       ],
+      "Create": [
+        "Erstellen"
+      ],
       "Create a booking page": [
         "Buchungsseite erstellen"
       ],
@@ -405,6 +417,12 @@
       ],
       "Create new password": [
         "Neues Passwort erstellen"
+      ],
+      "Create subdomain": [
+        "Subdomain erstellen"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Aktuelle Suche: ${ parts }. Suche ändern"
       ],
       "Custom": [
         "Benutzerdefiniert"
@@ -976,6 +994,9 @@
       "More info: ${ safeTitle }": [
         "Weitere Informationen: ${ safeTitle }"
       ],
+      "More options": [
+        "Weitere Optionen"
+      ],
       "More options for accounts": [
         "Mehr Optionen für Konten"
       ],
@@ -1054,6 +1075,9 @@
       "New chat": [
         "Neuer Chat"
       ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
       "New message": [
         "Neue Nachricht"
       ],
@@ -1099,11 +1123,11 @@
       "Open": [
         "Öffnen"
       ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } öffnen"
-      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME }-Einstellungen öffnen"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "${ name } in ${ DRIVE_APP_NAME } öffnen"
       ],
       "Open debug menu": [
         "Fehlerbehebung-Menü öffnen"
@@ -1219,8 +1243,8 @@
       "Remove": [
         "Entfernen"
       ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName } entfernen"
+      "Remove ${ file.name }": [
+        "${ file.name } entfernen"
       ],
       "Remove button": [
         "Schaltfläche entfernen"
@@ -1318,6 +1342,9 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "${ name } speichern in ${ DRIVE_APP_NAME }"
       ],
+      "Save here": [
+        "Hier speichern"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "Speichern in ${ DRIVE_APP_NAME }"
       ],
@@ -1341,6 +1368,12 @@
       ],
       "Search message content": [
         "Nachrichteninhalt durchsuchen"
+      ],
+      "Search messages": [
+        "Nachrichten durchsuchen"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "In ${ folderName } wird gesucht. Ordner wechseln"
       ],
       "See business plans": [
         "Siehe Business Abonnements"
@@ -1528,6 +1561,9 @@
       "Star": [
         "Favorisieren"
       ],
+      "Start free trial": [
+        "Kostenlose Testversion starten"
+      ],
       "Start import": [
         "Importvorgang starten"
       ],
@@ -1700,6 +1736,9 @@
       "Upgrade now": [
         "Jetzt upgraden"
       ],
+      "Upload": [
+        "Hochladen"
+      ],
       "Upload and share files": [
         "Dateien hochladen und teilen"
       ],
@@ -1717,6 +1756,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Verwende ${ VPN_SHORT_APP_NAME } für Daten-Privatsphäre"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
       ],
       "Use a different card": [
         "Eine andere Karte verwenden"
@@ -1840,6 +1882,16 @@
       "Trust key": [
         "Schlüssel vertrauen",
         "Schlüssel vertrauen"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName } entfernen"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } öffnen"
       ]
     },
     "Action: rename folder": {
@@ -2003,6 +2055,11 @@
       ],
       "Writing assistant seats": [
         "Benutzerlizenzen für Schreibassistenten"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
       ]
     },
     "Alert": {
@@ -4137,6 +4194,10 @@
       ]
     },
     "Description": {
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag(e) lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }.",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } ermöglicht es dir, mit anderen in einer sicheren, verschlüsselten Umgebung zusammenzuarbeiten."
       ],
@@ -4176,12 +4237,15 @@
       "Available storage: ${ storageText }": [
         "Verfügbarer Speicherplatz: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Zurück zum kostenlosen Abonnement, sofern du dein Abonnement nicht erweiterst"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Verhindere, dass Google ein Profil von dir erstellt. Gmail kann nicht sehen, was du in ${ MAIL_APP_NAME } machst"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monat lang ${ mailPlusName } kostenlos.",
-        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monate lang ${ mailPlusName } kostenlos."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tag lang kostenlos nutzen.",
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tage lang kostenlos nutzen."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfiguriere dies zuerst, um deine Organisation zu aktivieren und deine E-Mail-Adresse anzupassen."
@@ -4237,6 +4301,9 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Für unbegrenzten Zugang zum Schreibassistenten und mehr, upgrade auf ${ BRAND_NAME } Duo."
       ],
+      "Full ${ mailPlusName } access": [
+        "Voller Zugriff auf ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Lass dich benachrichtigen, wenn dein Passwort oder andere Daten von einem Service eines Drittanbieters preisgegeben wurden."
       ],
@@ -4286,6 +4353,9 @@
       "No labels": [
         "Keine Kategorien"
       ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Es muss nichts gekündigt werden. Du kannst dein Abonnement jederzeit erweitern."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Lies, antworte und behalte den Überblick über Gmail innerhalb von ${ MAIL_APP_NAME }"
       ],
@@ -4313,6 +4383,9 @@
       "Simplify syncing and scheduling with shared calendars.": [
         "Vereinfache die Synchronisierung und Planung mit geteilten Kalendern."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Danach ${ monthlyPrice } pro Monat. Jederzeit kündbar."
+      ],
       "This may happen if permissions were removed or your password changed.": [
         "Dies kann passieren, wenn Berechtigungen entfernt wurden oder dein Passwort geändert wurde."
       ],
@@ -4329,11 +4402,11 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Um weiterhin Gmail-Nachrichten in ${ BRAND_NAME } zu empfangen und zu senden, Konten erneut verbinden."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Um ${ LUMO_SHORT_APP_NAME } weiterhin in ${ MAIL_APP_NAME } nutzen zu können, füge es deinem Abonnement hinzu."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Um den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } weiterhin nutzen zu können, ${ requestAccessFromAdmin }."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Um ${ LUMO_SHORT_APP_NAME } weiterhin in ${ MAIL_APP_NAME } nutzen zu können, beantrage bitte die Zugriffsberechtigung bei deinem Administrator."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Füge den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } zu deinem Abonnement hinzu, um ihn weiterhin nutzen zu können."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Wenn du den Schreibassistenten weiterhin nutzen möchtest, füge ihn zu deinem Abonnement hinzu."
@@ -4353,11 +4426,11 @@
       "To start, give your organization a name.": [
         "Gib deiner Organisation zunächst einen Namen."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Um ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME } verwenden zu können, füge es zu deinem Abonnement hinzu."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Um den Schreibassistenten von ${ LUMO_SHORT_APP_NAME } nutzen zu können, ${ requestAccessFromAdmin }."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Um ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME } verwenden zu können, bitte deinen Administrator um Zugriffsrechte."
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Erweitere dein Abonnement auf ${ LUMO_SHORT_APP_NAME }, um den Schreibassistenten und weitere Funktionen nutzen zu können."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Aktiviere den E-Mail-Tracker-Schutz, um zu verhindern, dass Werbetreibende und andere Personen deinen Standort und deine Online-Aktivitäten verfolgen."
@@ -4394,6 +4467,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Wir haben mit dem Import deiner E-Mails von Gmail begonnen. Wir benachrichtigen dich, wenn der Vorgang abgeschlossen ist."
+      ],
+      "We’ll remind you before it ends": [
+        "Du wirst daran erinnert, bevor der kostenlose Zeitraum endet."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Wir bedauern, dass du gehst. Wenn du einen Moment Zeit hast, würden wir uns sehr freuen zu erfahren, warum du kündigen möchtest. Dein Feedback hilft uns, ${ BRAND_NAME } für alle besser zu machen."
@@ -4560,6 +4636,16 @@
       ],
       "Download for Windows": [
         "Für Windows herunterladen"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4756,6 +4842,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kann sich nicht mit deinem externen Account verbinden"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } für <${ email }>. Du kannst einen anderen Schlüssel hinzufügen oder die Verschlüsselung für diesen Kontakt deaktivieren, um das Problem zu beheben."
       ],
@@ -4934,6 +5023,15 @@
       "Could not unlock this item": [
         "Dieser Eintrag konnte nicht entsperrt werden"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Speichern in ${ DRIVE_APP_NAME } fehlgeschlagen"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "„${ shownFileName }“ konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden"
+      ],
       "Creating documents in non-folders is not allowed": [
         "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
       ],
@@ -5014,6 +5112,9 @@
       "Failed loading group members": [
         "Gruppenmitglieder konnten nicht geladen werden"
       ],
+      "Failed to create folder": [
+        "Ordner konnte nicht erstellt werden."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Lesezeichenschlüssel konnte nicht entschlüsselt werden: ${ message }"
       ],
@@ -5055,6 +5156,9 @@
       ],
       "Failed to load the STL preview": [
         "Das Laden der STL-Vorschau ist fehlgeschlagen"
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
       ],
       "Failed to open to contact": [
         "Fehler beim Öffnen des Kontakts"
@@ -5225,6 +5329,9 @@
       ],
       "No file data was received. Please try again.": [
         "Es wurden keine Dateidaten empfangen. Bitte versuche es erneut."
+      ],
+      "No file to upload": [
+        "Keine Datei zum Hochladen"
       ],
       "No valid address found": [
         "Keine gültige E-Mail-Adresse gefunden"
@@ -5464,8 +5571,14 @@
       "Something went wrong while fetching available domains": [
         "Etwas ist schiefgegangen beim Abrufen der verfügbaren Domains"
       ],
+      "Something went wrong, please try again later": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+      ],
       "Something went wrong. Please try again.": [
         "Etwas ist schief gelaufen. Bitte versuche es später erneut."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Etwas ist schiefgelaufen. Bitte lade die Seite neu und versuche es erneut."
       ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "Entschuldigung, ${ BRAND_NAME } kann deine Nachricht nicht entschlüsseln. Bitte prüfe, dass alle deine Schlüssel aktiv sind."
@@ -5543,6 +5656,9 @@
       "This action cannot be performed": [
         "Diese Aktion kann nicht ausgeführt werden."
       ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Dieser Anhang konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Das Feld überschreitet die maximale Länge von ${ maximumLength } Zeichen."
       ],
@@ -5609,14 +5725,26 @@
       "Unexpected error, we can't import the files": [
         "Unerwarteter Fehler, wir können die Dateien nicht importieren"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Unbekannte Konfliktstrategie: ${ strategy }"
+      ],
       "Unknown error": [
         "Unbekannter Fehler"
       ],
       "Unknown error.": [
         "Unbekannter Fehler."
       ],
+      "Unknown location": [
+        "Unbekannter Ort"
+      ],
       "Unknown payment token status": [
         "Unbekannter Status des Zahlungstoken"
+      ],
+      "Upload failed": [
+        "Hochladen fehlgeschlagen"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -5633,8 +5761,23 @@
       "Verification keys for ${ signatureType } are not available": [
         "Verifizierungsschlüssel für ${ signatureType } sind nicht verfügbar"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Der Anhang konnte nicht aus ${ MAIL_APP_NAME } abgerufen werden."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Dein kostenloser Testzeitraum konnte nicht gestartet werden. Bitte versuche es erneut."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Deine Zahlungskarte konnte nicht verifiziert werden. Überprüfe die Angaben oder versuche es mit einer anderen Karte."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Wir konnten mit dieser Methode keinen Bestätigungscode senden."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Beim Verschlüsseln deiner Datei ist ein Problem aufgetreten."
+      ],
+      "We were not able to load some items": [
+        "Wir konnten einige Einträge nicht laden."
       ],
       "Wrong billing address": [
         "Ungültige Rechnungsadresse"
@@ -5706,6 +5849,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Deine Suche ergab zu viele Treffer. Schränke deine Suche ein und versuche es erneut."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "„${ shownFileName }“ konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nicht entschlüsselbares Gerät"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nicht entschlüsselbarer Name"
       ]
     },
     "error": {
@@ -6950,6 +7102,10 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "Mit dem Passwort-Manager von ${ BRAND_NAME } kannst du Passwörter erstellen, speichern und automatisch ausfüllen, sodass du sie nie zurücksetzen musst."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag kostenlos",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage kostenlos"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } braucht eine ${ BRAND_NAME }-Adresse für sichere Termin-Synchronisierung und Verschlüsselung. ${ claimAddressButton }."
       ],
@@ -7071,6 +7227,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markieren"
       ],
+      "${ label } filter added": [
+        "Filter „${ label }“ hinzugefügt"
+      ],
+      "${ label } filter removed": [
+        "Filter „${ label }“ entfernt"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } beinhaltet ${ BRAND_NAME } Scribe Schreibassistent"
       ],
@@ -7181,6 +7343,10 @@
         "${ selectedContactsLength }/${ contactsLength } Kontakt ausgewählt",
         "${ selectedContactsLength }/${ contactsLength } Kontakte ausgewählt"
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } ausgewählt",
+        "${ selectedCount } ausgewählt"
+      ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } Ordner ausgewählt",
         "${ selectedFoldersCountLocalized } Ordner ausgewählt"
@@ -7191,6 +7357,9 @@
       ],
       "${ storage } storage": [
         "${ storage } Speicherplatz"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } ungelesen",
@@ -7384,6 +7553,9 @@
       "All (${ totalFoldersCount } label)": [
         "Alle (${ totalFoldersCount } Kategorie)",
         "Alle (${ totalFoldersCount } Kategorien)"
+      ],
+      "All filters removed": [
+        "Alle Filter entfernt"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Alle Nachrichten von dieser Verteilerliste werden als gelesen markiert."
@@ -7673,6 +7845,9 @@
       ],
       "Copy your referral link": [
         "Einladungslink kopieren"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
       ],
       "Couldn't save": [
         "Speichern fehlgeschlagen"
@@ -8087,6 +8262,9 @@
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "Gib eingehenden Rechnungen eine farblich gekennzeichnete Kategorie, z. B. „${ suggestedLabelName }“. Sobald sie bezahlt sind, ändere die Kategorie zu „${ suggestedPaidLabelName }“."
       ],
+      "Gmail connected": [
+        "Mit Gmail verbunden"
+      ],
       "Google Pay mark": [
         "Google Pay markieren"
       ],
@@ -8184,6 +8362,9 @@
       ],
       "Important note": [
         "Wichtiger Hinweis"
+      ],
+      "Importing in the background.": [
+        "Wird im Hintergrund importiert."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Deine Daten werden von ${ fromEmail } nach ${ toEmail } importiert."
@@ -8422,6 +8603,9 @@
       "More refine actions": [
         "Weitere Verbesserungsaktionen"
       ],
+      "More storage for your import": [
+        "Mehr Speicherplatz für deinen Import"
+      ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Die meisten öffentlichen WLAN-Netzwerke sind sicher, aber einige sind nicht sicher genug, sodass du Cyber-Bedrohungen ausgesetzt bist. Ein VPN verschlüsselt deinen Datenverkehr, damit du geschützt bist."
       ],
@@ -8494,6 +8678,9 @@
       "No folder selected": [
         "Kein Ordner ausgewählt"
       ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
       "No group found": [
         "Keine Gruppe gefunden"
       ],
@@ -8514,6 +8701,9 @@
       ],
       "No more results found": [
         "Keine weiteren Ergebnisse gefunden"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
       ],
       "No payment is required at this time.": [
         "Zu diesem Zeitpunkt ist keine Zahlung erforderlich."
@@ -8568,6 +8758,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Einer oder mehrere deiner vertrauenswürdigen Schlüssel wurden durch dessen Besitzer als „kompromittiert“ gemeldet. Wir empfehlen dir, die betroffenen Schlüssel als „nicht vertrauenswürdig“ zu markieren."
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
       ],
       "open draft": [
         "Entwurf öffnen"
@@ -8710,6 +8903,9 @@
       ],
       "Preferences updated": [
         "Einstellungen aktualisiert"
+      ],
+      "Premium features from day one": [
+        "Premium-Funktionen von Anfang an"
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Drücke das Tastaturkürzel ${ shortcut }, damit ${ MAIL_APP_NAME } immer nur einen Klick entfernt ist."
@@ -8913,8 +9109,17 @@
       "Saved: ${ dateString }": [
         "Gespeichert: ${ dateString }"
       ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ name } in ${ DRIVE_APP_NAME } speichern"
+      ],
       "Saving draft": [
         "Entwurf wird gespeichert"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Wird in ${ DRIVE_APP_NAME } gespeichert …"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Wird in ${ DRIVE_APP_NAME } gespeichert … ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "Scanne den QR-Code mit deinem Mobilgerät."
@@ -9091,6 +9296,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Speichermöglichkeiten werden von deinem Browser nicht unterstützt. Wir brauchen diese Unterstützung um die Suche nach Nachrichteninhalten zu aktivieren."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
       "Subject": [
         "Betreff"
       ],
@@ -9254,6 +9462,12 @@
       "This file is too large to preview": [
         "Die Datei ist zu groß, um in der Vorschau angezeigt zu werden."
       ],
+      "This folder is empty": [
+        "Dieser Ordner ist leer."
+      ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Diese Gmail-Adresse ist mit einem anderen ${ BRAND_NAME }-Konto verknüpft (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } KI und andere). Wir arbeiten daran, diese Verknüpfung nahtlos zu gestalten, aber vorerst musst du noch einige Schritte durchführen."
       ],
@@ -9347,6 +9561,9 @@
       ],
       "This message will expire tomorrow at ${ value }": [
         "Diese Nachricht verfällt morgen um ${ value }."
+      ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
       ],
       "This only needs to be done once.": [
         "Dies muss nur einmal erledigt werden."
@@ -9480,6 +9697,9 @@
       "Unknown app": [
         "Unbekannte App"
       ],
+      "Unlimited folders and labels": [
+        "Unbegrenzte Anzahl an Ordnern und Kategorien"
+      ],
       "Unlock message": [
         "Nachricht entsperren"
       ],
@@ -9570,6 +9790,9 @@
       "Upload picture": [
         "Bild hochladen"
       ],
+      "Uploaded": [
+        "Hochgeladen"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } wird zu ${ DRIVE_SHORT_APP_NAME } hochgeladen"
       ],
@@ -9602,6 +9825,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer erfolgreich in die Zwischenablage kopiert"
+      ],
+      "View only": [
+        "Nur anzeigen"
       ],
       "View request": [
         "Anfrage ansehen"
@@ -9754,6 +9980,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du verwendest mehr Speicherplatz, als in einem ${ downgradedPlanName }-Abonnement enthalten sind. Bitte lösche einige Daten, um zu downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Du kannst es als Anhang hinzufügen oder eingebettet in den Text deiner Nachricht anzeigen."
       ],
@@ -9797,6 +10026,9 @@
       ],
       "You cannot reply from the invited address.": [
         "Du kannst nicht von der eingeladenen Adresse aus antworten."
+      ],
+      "You cannot undo this action.": [
+        "Diese Aktion kann nicht widerrufen werden."
       ],
       "You do not have any messages here": [
         "Noch keine Nachrichten vorhanden"
@@ -9852,14 +10084,14 @@
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Du hast in deiner E-Mail keinen Betreff angegeben. Möchtest du die Nachricht trotzdem versenden?"
       ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Du hast deinen Speicherplatz zu 100 % aufgebraucht. Gib Speicherplatz frei oder füge deinem Konto zusätzlichen Speicherplatz hinzu, um neue Nachrichten verfassen zu können."
-      ],
       "You have reached the maximum number of 5 replies.": [
         "Du hast die maximale Anzahl von 5 Antworten erreicht."
       ],
       "You may be redirected to your bank’s website.": [
         "Du wirst möglicherweise zur Website deiner Bank weitergeleitet."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "Du hast **${ checked } Unterhaltung** in deiner Kategorie ${ categoryLabel } ausgewählt",
@@ -9984,6 +10216,9 @@
       "Your email address was exposed:": [
         "Ihre E-Mail-Adresse wurde offengelegt:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Deine E-Mail-Adresse wird nur für diese einmalige Überprüfung verwendet."
       ],
@@ -10004,6 +10239,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Dein Gmail-Konto ist mit dieser ${ MAIL_APP_NAME }-Adresse verknüpft"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Größe deines Gmail-Postfachs: ${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Deine Gmail Newsletter wurden jetzt nach Absender gruppiert und sind von deinen persönlichen Mails getrennt. Lese, behalte oder stoppe sie an einem Ort."
@@ -10066,6 +10304,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Dein Abonnement wird am ${ renewalTime } automatisch verlängert."
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Deine Testversion endet in ${ timeRemaining }."
@@ -10692,6 +10933,9 @@
       "Current context": [
         "Aktueller Kontext"
       ],
+      "Custom date range": [
+        "Benutzerdefinierter Datumsbereich"
+      ],
       "Date": [
         "Datum"
       ],
@@ -10842,6 +11086,9 @@
       "Folder name": [
         "Ordnername"
       ],
+      "Folders": [
+        "Ordner"
+      ],
       "Font family": [
         "Schriftart"
       ],
@@ -10850,9 +11097,6 @@
       ],
       "Forwards to": [
         "Leitet weiter an"
-      ],
-      "Free trial": [
-        "Kostenlose Testversion"
       ],
       "Frequency": [
         "Häufigkeit"
@@ -10944,6 +11188,9 @@
       "Integrated 2FA authenticator": [
         "Integrierter 2FA-Authentifikator"
       ],
+      "Item #${ position }": [
+        "Eintragsnummer ${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Tastaturkürzel: ${ shortcut }"
       ],
@@ -11031,6 +11278,9 @@
       "Model": [
         "Modell"
       ],
+      "Modified": [
+        "Geändert"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } verschieben"
       ],
@@ -11060,6 +11310,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Muss mindestens ${ MIN_PASSWORD_LENGTH } Zeichen enthalten"
+      ],
+      "My files": [
+        "Meine Dateien"
       ],
       "Name": [
         "Name"
@@ -11247,6 +11500,12 @@
       "Scrollable content": [
         "Scrollbarer Inhalt"
       ],
+      "Search": [
+        "Suche"
+      ],
+      "Search 2.0": [
+        "Suche 2.0"
+      ],
       "Search in": [
         "Suchen in"
       ],
@@ -11262,6 +11521,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Teile deine Verfügbarkeit mit Buchungsseiten in ${ CALENDAR_APP_NAME } und veranstalte sichere Meetings mit ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Mit mir geteilt"
+      ],
       "Sieve script": [
         "Sieve Script"
       ],
@@ -11273,6 +11535,9 @@
       ],
       "Single messages": [
         "Einzelnachrichten"
+      ],
+      "Size": [
+        "Größe"
       ],
       "Size:": [
         "Größe:"
@@ -11318,6 +11583,9 @@
       ],
       "Strong password": [
         "Starkes Passwort"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
       ],
       "Subject:": [
         "Betreff:"
@@ -11375,6 +11643,9 @@
       ],
       "Undisclosed Recipients": [
         "Verborgene Empfänger"
+      ],
+      "Unlocks free trial": [
+        "Ermöglicht eine kostenlose Testphase"
       ],
       "Unsafe or problematic": [
         "Unsicher oder problematisch"
@@ -13262,6 +13533,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ erfolgreich erstellt"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } erstellt"
       ],
@@ -14530,6 +14804,9 @@
       "Name or email address": [
         "Name und E-Mail-Adresse"
       ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
       "Optional feedback": [
         "Optionales Feedback"
       ],
@@ -14577,6 +14854,9 @@
       ],
       "Search parent folder": [
         "Übergeordneten Ordner durchsuchen"
+      ],
+      "Search…": [
+        "Suchen …"
       ],
       "Select": [
         "Auswählen"
@@ -14949,6 +15229,62 @@
       ],
       "No unread messages found": [
         "Keine ungelesenen Nachrichten gefunden"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Letzte 30 Tage"
+      ],
+      "Last 7 days": [
+        "Letzte 7 Tage"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } Filter",
+        "${ count } Filter"
+      ],
+      "Category": [
+        "Kategorie"
+      ],
+      "Category:": [
+        "Kategorie:"
+      ],
+      "Custom range": [
+        "Benutzerdefinierten Bereich"
+      ],
+      "Custom range…": [
+        "Benutzerdefinierten Bereich …"
+      ],
+      "Date": [
+        "Datum"
+      ],
+      "Date:": [
+        "Datum:"
+      ],
+      "Has attachment": [
+        "Enthält Anhang"
+      ],
+      "Has attachments": [
+        "Enthält Anhänge"
+      ],
+      "Label": [
+        "Kategorie"
+      ],
+      "Label:": [
+        "Kategorie:"
+      ],
+      "Remove ${ label }": [
+        "${ label } entfernen"
+      ],
+      "Starred": [
+        "Gekennzeichnet"
+      ],
+      "Unread": [
+        "Ungelesen"
       ]
     },
     "Section": {
@@ -16896,6 +17232,9 @@
       "Collaborate on documents": [
         "Gemeinsam an Dokumenten arbeiten"
       ],
+      "Computers": [
+        "Computer"
+      ],
       "Confirm recipient address?": [
         "Empfängeradresse bestätigen?"
       ],
@@ -17027,6 +17366,9 @@
       "Desktop": [
         "Desktop"
       ],
+      "Devices": [
+        "Geräte"
+      ],
       "Disconnected from Gmail": [
         "Von Gmail getrennt"
       ],
@@ -17035,6 +17377,9 @@
       ],
       "Distraction-free emailing": [
         "Ablenkungsfreier E-Mail-Verkehr"
+      ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
       ],
       "Don't give spam a chance": [
         "Gib Spam keine Chance"
@@ -17363,6 +17708,9 @@
       "Multiple accounts, 1 private inbox": [
         "Mehrere Konten, ein privater Posteingang"
       ],
+      "My files": [
+        "Meine Dateien"
+      ],
       "Need more aliases?": [
         "Brauchst du mehr Aliasse?"
       ],
@@ -17465,6 +17813,9 @@
       "Phone numbers": [
         "Telefonnummern"
       ],
+      "Photos": [
+        "Fotos"
+      ],
       "Preview": [
         "Vorschau"
       ],
@@ -17549,6 +17900,9 @@
       "Same inbox, shorter email address": [
         "Gleicher Posteingang, kürzere E-Mail-Adresse"
       ],
+      "Save to folder": [
+        "In Ordner speichern"
+      ],
       "Schedule now, send later": [
         "Jetzt planen, später senden"
       ],
@@ -17557,6 +17911,9 @@
       ],
       "Schedule send:": [
         "Senden planen:"
+      ],
+      "Search results": [
+        "Suchergebnisse"
       ],
       "Security center": [
         "Sicherheitszentrum"
@@ -17621,6 +17978,9 @@
       "Set up email forwarding": [
         "E-Mail-Weiterleitung einrichten"
       ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
+      ],
       "Set up your family account": [
         "Richte dein Family-Konto ein"
       ],
@@ -17638,6 +17998,9 @@
       ],
       "Share your link": [
         "Deinen Link teilen"
+      ],
+      "Shared with me": [
+        "Mit mir geteilt"
       ],
       "Sign in and grant access": [
         "Anmelden und Zugang gewähren"
@@ -17663,6 +18026,9 @@
       "Snooze:": [
         "Aufgeschoben:"
       ],
+      "Sort files/folders": [
+        "Dateien/Ordner sortieren"
+      ],
       "Special offer": [
         "Sonderangebot"
       ],
@@ -17672,8 +18038,8 @@
       "Start import process": [
         "Importvorgang starten"
       ],
-      "Storage capacity warning": [
-        "Speicherkapazitätswarnung"
+      "Start your free trial": [
+        "Kostenlosen Testzeitraum starten"
       ],
       "Subject missing": [
         "Betreff fehlt"
@@ -17701,6 +18067,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Um diese Tabelle in der Vorschau anzuzeigen, öffne sie in ${ SHEETS_APP_NAME } oder lade sie herunter."
+      ],
+      "Today": [
+        "Heute"
       ],
       "Trash all messages?": [
         "Alle Nachrichten löschen?"
@@ -17809,6 +18178,9 @@
       "When is it most important to use a VPN?": [
         "Wann ist es am wichtigsten, ein VPN zu verwenden?"
       ],
+      "With free trial": [
+        "Mit kostenloser Testphase"
+      ],
       "You are all set": [
         "Du bist startklar"
       ],
@@ -17862,6 +18234,9 @@
       ],
       "Your shorter address is now ready": [
         "Deine kürzere E-Mail-Adresse ist jetzt fertig"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ]
     },
     "Title header for keys table": {
@@ -17952,6 +18327,9 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Nicht alle hier aufgeführten Informationen wurden für alle Benutzer offengelegt."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "In ${ DRIVE_APP_NAME } öffnen"
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Wähle das PGP-Schema, das beim Signieren oder Verschlüsseln an einen Benutzer genutzt werden soll. Beachte dabei, dass PGP/Inline das Senden als reine Textnachrichten erzwingt."
@@ -18106,6 +18484,18 @@
       "Try a shorter username (${ n } character max)": [
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)",
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein",
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein"
+      ],
+      "Name must not be empty": [
+        "Name darf nicht leer sein"
+      ],
+      "Name must not contain slashes (/)": [
+        "Name darf keine Schrägstriche (/) enthalten."
       ]
     },
     "Video control": {

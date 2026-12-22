@@ -93,6 +93,9 @@
       "Add email": [
         "添加邮箱"
       ],
+      "Add filter": [
+        "创建筛选规则"
+      ],
       "Add group": [
         "添加群组"
       ],
@@ -368,6 +371,9 @@
       ],
       "Copy version number to clipboard": [
         "复制版本号"
+      ],
+      "Create": [
+        "创建"
       ],
       "Create a booking page": [
         "创建预约页面"
@@ -972,6 +978,9 @@
       "More info: ${ safeTitle }": [
         "更多信息：${ safeTitle }"
       ],
+      "More options": [
+        "更多选项"
+      ],
       "More options for accounts": [
         "更多账户选项"
       ],
@@ -1050,6 +1059,9 @@
       "New chat": [
         "新建聊天"
       ],
+      "New folder": [
+        "新建文件夹"
+      ],
       "New message": [
         "撰写邮件"
       ],
@@ -1094,9 +1106,6 @@
       ],
       "Open": [
         "检查"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "打开 ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "打开 ${ CALENDAR_APP_NAME } 设置"
@@ -1215,8 +1224,8 @@
       "Remove": [
         "移除"
       ],
-      "Remove ${ attachmentName }": [
-        "移除 ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
       ],
       "Remove button": [
         "移除按钮"
@@ -1524,6 +1533,9 @@
       "Star": [
         "星标"
       ],
+      "Start free trial": [
+        "开始免费试用"
+      ],
       "Start import": [
         "开始导入"
       ],
@@ -1694,6 +1706,9 @@
       ],
       "Upgrade now": [
         "立即升级账户"
+      ],
+      "Upload": [
+        "已上传"
       ],
       "Upload and share files": [
         "上传并分享文件"
@@ -4157,9 +4172,6 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "阻止 Google 对您进行用户画像，Gmail 无法查看您在 ${ MAIL_APP_NAME } 中的操作。"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
-      ],
       "Configure this first to activate your organization and customize your email address.": [
         "首先进行配置，以激活您的组织并自定义您的邮箱地址。"
       ],
@@ -4307,12 +4319,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "若要继续在 ${ BRAND_NAME } 中接收和发送 Gmail 邮件，请重新连接您的账户。"
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "要继续在 ${ MAIL_APP_NAME } 中使用 ${ LUMO_SHORT_APP_NAME }，请将其添加到您的订阅中。"
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "要继续在 ${ MAIL_APP_NAME } 中使用 ${ LUMO_SHORT_APP_NAME }，请向管理员申请访问权限。"
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "若要继续使用写作助手，请将其添加到您的订阅中。"
       ],
@@ -4330,12 +4336,6 @@
       ],
       "To start, give your organization a name.": [
         "首先，请为您的组织命名。"
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "要在 ${ MAIL_APP_NAME } 中使用 ${ LUMO_SHORT_APP_NAME }，请将其添加到您的订阅中。"
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "要在 ${ MAIL_APP_NAME } 中使用 ${ LUMO_SHORT_APP_NAME }，请向您的管理员申请访问权限。"
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "开启邮件跟踪保护，避免广告商等第三方监视您的地理位置和网络轨迹。"
@@ -4991,6 +4991,9 @@
       "Failed loading group members": [
         "加载群组成员失败"
       ],
+      "Failed to create folder": [
+        "创建文件夹失败"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "解密书签密钥失败：${ message }"
       ],
@@ -5188,6 +5191,9 @@
       ],
       "No file data was received. Please try again.": [
         "未收到任何文件数据，请重试！"
+      ],
+      "No file to upload": [
+        "没有要上传的文件"
       ],
       "No valid address found": [
         "未找到有效地址"
@@ -5420,6 +5426,9 @@
       "Something went wrong while fetching available domains": [
         "获取可用域名时出错"
       ],
+      "Something went wrong, please try again later": [
+        "发生错误，请稍后重试"
+      ],
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
       ],
@@ -5573,14 +5582,23 @@
       "Unexpected error, we can't import the files": [
         "出现意外错误，无法导入文件"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "未知冲突策略：${ strategy }"
+      ],
       "Unknown error": [
         "未知错误"
       ],
       "Unknown error.": [
         "未知错误"
       ],
+      "Unknown location": [
+        "未知位置"
+      ],
       "Unknown payment token status": [
         "支付状态不明"
+      ],
+      "Upload failed": [
+        "上传失败"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "请使用小写字母、数字和连字符。"
@@ -5608,6 +5626,9 @@
       ],
       "We hit a snag while encrypting your file.": [
         "加密您的文件时遇到问题。"
+      ],
+      "We were not able to load some items": [
+        "我们无法加载部分项目"
       ],
       "Wrong billing address": [
         "错误的账单地址"
@@ -5677,6 +5698,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "搜索结果过多，请缩小搜索范围后再试。"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 无法解密的设备"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 无法解密的名称"
       ]
     },
     "error": {
@@ -7085,6 +7112,9 @@
       ],
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "已选择 ${ selectedContactsLength }/${ contactsLength } 位联系人"
+      ],
+      "${ selectedCount } selected": [
+        "已选择 ${ selectedCount }"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "已选择 ${ selectedFoldersCountLocalized } 个文件夹"
@@ -9117,6 +9147,9 @@
       "This file is too large to preview": [
         "此文件太大，无法预览"
       ],
+      "This folder is empty": [
+        "此文件夹为空"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "该 Gmail 地址已注册到另一个 ${ BRAND_NAME } 账户（${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ WALLET_SHORT_APP_NAME }、${ LUMO_SHORT_APP_NAME } AI 等）。我们正在努力实现无缝连接，但目前您需要执行几个步骤。"
       ],
@@ -9435,6 +9468,9 @@
       "Upload picture": [
         "上传图片"
       ],
+      "Uploaded": [
+        "已上传"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "正在将 ${ announced.name } 上传到 ${ DRIVE_SHORT_APP_NAME }"
       ],
@@ -9470,6 +9506,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "版本号已成功复制"
+      ],
+      "View only": [
+        "仅查看"
       ],
       "View request": [
         "查看请求"
@@ -9666,6 +9705,9 @@
       "You cannot reply from the invited address.": [
         "您无法通过受邀地址进行回复"
       ],
+      "You cannot undo this action.": [
+        "您无法撤销此操作。"
+      ],
       "You do not have any messages here": [
         "暂无邮件"
       ],
@@ -9713,9 +9755,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "您尚未填写邮件主题，是否仍要发送此邮件？"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "您的存储空间已用尽！请考虑清理邮件，或为账户进行扩容升级，以便撰写新邮件。"
       ],
       "You have reached the maximum number of 5 replies.": [
         "您已达到最多 5 次回复的上限"
@@ -10688,6 +10727,9 @@
       "Folder name": [
         "文件夹名称"
       ],
+      "Folders": [
+        "文件夹"
+      ],
       "Font family": [
         "字体"
       ],
@@ -10696,9 +10738,6 @@
       ],
       "Forwards to": [
         "转发至"
-      ],
-      "Free trial": [
-        "免费试用"
       ],
       "Frequency": [
         "重复频率"
@@ -10790,6 +10829,9 @@
       "Integrated 2FA authenticator": [
         "内置 2FA 验证器"
       ],
+      "Item #${ position }": [
+        "项目 #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "快捷键：${ shortcut }"
       ],
@@ -10877,6 +10919,9 @@
       "Model": [
         "模型"
       ],
+      "Modified": [
+        "修改时间"
+      ],
       "Move ${ sidebarElementName }": [
         "移动 ${ sidebarElementName }"
       ],
@@ -10906,6 +10951,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "必须至少有 ${ MIN_PASSWORD_LENGTH } 个字符"
+      ],
+      "My files": [
+        "我的文件"
       ],
       "Name": [
         "名称"
@@ -11090,6 +11138,9 @@
       "Row": [
         "分行"
       ],
+      "Search": [
+        "搜索"
+      ],
       "Search in": [
         "搜索范围"
       ],
@@ -11105,6 +11156,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "通过 ${ CALENDAR_APP_NAME } 中的预约页面分享您的空闲时间，并使用 ${ MEET_APP_NAME } 主持安全会议。"
       ],
+      "Shared with me": [
+        "与我共享"
+      ],
       "Sieve script": [
         "Sieve 脚本"
       ],
@@ -11116,6 +11170,9 @@
       ],
       "Single messages": [
         "单封邮件"
+      ],
+      "Size": [
+        "大小"
       ],
       "Size:": [
         "大小："
@@ -13058,6 +13115,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "“${ ellipsedName }”创建成功"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } 已创建"
       ],
@@ -16601,6 +16661,9 @@
       "Collaborate on documents": [
         "协作处理文件"
       ],
+      "Computers": [
+        "电脑"
+      ],
       "Confirm recipient address?": [
         "确认收件人地址？"
       ],
@@ -16732,6 +16795,9 @@
       ],
       "Desktop": [
         "桌面版"
+      ],
+      "Devices": [
+        "设备"
       ],
       "Disconnected from Gmail": [
         "取消关联 Gmail"
@@ -17069,6 +17135,9 @@
       "Multiple accounts, 1 private inbox": [
         "多个账户，1 个私密收件箱"
       ],
+      "My files": [
+        "我的文件"
+      ],
       "Need more aliases?": [
         "需要更多别名？"
       ],
@@ -17171,6 +17240,9 @@
       "Phone numbers": [
         "电话号码"
       ],
+      "Photos": [
+        "照片"
+      ],
       "Preview": [
         "预览"
       ],
@@ -17264,6 +17336,9 @@
       "Schedule send:": [
         "定时发送："
       ],
+      "Search results": [
+        "搜索结果"
+      ],
       "Security center": [
         "安全中心"
       ],
@@ -17348,6 +17423,9 @@
       "Share your link": [
         "分享您的链接"
       ],
+      "Shared with me": [
+        "与我共享"
+      ],
       "Sign in and grant access": [
         "登录并授予权限"
       ],
@@ -17372,6 +17450,9 @@
       "Snooze:": [
         "延迟通知："
       ],
+      "Sort files/folders": [
+        "文件/文件夹排序"
+      ],
       "Special offer": [
         "特别优惠"
       ],
@@ -17380,9 +17461,6 @@
       ],
       "Start import process": [
         "开始导入过程"
-      ],
-      "Storage capacity warning": [
-        "存储容量警告"
       ],
       "Subject missing": [
         "主题缺失"
@@ -17814,6 +17892,17 @@
       ],
       "Try a shorter username (${ n } character max)": [
         "请缩短用户名（最长 ${ n } 个字符）"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "名称不能超过 ${ MAX_NAME_LENGTH } 个字符"
+      ],
+      "Name must not be empty": [
+        "名称不能为空"
+      ],
+      "Name must not contain slashes (/)": [
+        "名称不能包含斜杠 (/)"
       ]
     },
     "Video control": {

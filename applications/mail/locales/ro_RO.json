@@ -45,6 +45,9 @@
       "Activate": [
         "Activare"
       ],
+      "Activate free trial": [
+        "Activare perioadă de probare"
+      ],
       "Activate recovery": [
         "Activare recuperare"
       ],
@@ -56,6 +59,11 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Adăugați ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Add ${ count } file": [
+        "Adăugare ${ count } fișier",
+        "Adăugare ${ count } fișiere",
+        "Adăugare ${ count } de fișiere"
       ],
       "Add ${ name }": [
         "Adăugare ${ name }"
@@ -92,6 +100,9 @@
       ],
       "Add email": [
         "Adăugare e-mail"
+      ],
+      "Add filter": [
+        "Adăugare filtru"
       ],
       "Add group": [
         "Adăugare grup"
@@ -160,6 +171,9 @@
         "Contacte permise per grup de contacte: ${ maxContacts }",
         "Contacte permise per grup de contacte: ${ maxContacts }",
         "Contacte permise per grup de contacte: ${ maxContacts }"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Atașare din ${ DRIVE_APP_NAME }"
       ],
       "Attach screenshot(s)": [
         "Atașare capturi de ecran"
@@ -241,6 +255,9 @@
       ],
       "Clear": [
         "Eliminare"
+      ],
+      "Clear all": [
+        "Golire toate"
       ],
       "Clear all formatting": [
         "Eliminare formatări"
@@ -371,6 +388,9 @@
       "Copy version number to clipboard": [
         "Copiere număr versiune în memorie"
       ],
+      "Create": [
+        "Creare"
+      ],
       "Create a booking page": [
         "Creare pagină de rezervări"
       ],
@@ -388,6 +408,9 @@
       ],
       "Create an alias": [
         "Creați un alias"
+      ],
+      "Create an email address": [
+        "Creați o adresă de e-mail"
       ],
       "Create and copy alias": [
         "Creare și copiere alias"
@@ -412,6 +435,9 @@
       ],
       "Create subdomain": [
         "Creare subdomeniu"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Căutare curentă: ${ parts }. Modificare căutare."
       ],
       "Custom": [
         "Personal"
@@ -645,6 +671,9 @@
       "Formalize": [
         "Formalizare"
       ],
+      "Forward": [
+        "Transferare"
+      ],
       "Forward as attachment": [
         "Transferare ca atașament"
       ],
@@ -689,6 +718,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "Accesare ${ planOrAppName }"
+      ],
+      "Go to inbox": [
+        "Accesare primite"
       ],
       "Go to label": [
         "Accesare etichetă"
@@ -752,6 +784,9 @@
       ],
       "Hide more benefits": [
         "Ascundere mai multe beneficii"
+      ],
+      "Hide selected files": [
+        "Ascundere fișiere selectate"
       ],
       "Hide toolbar": [
         "Ascundere bară de unelte"
@@ -841,6 +876,9 @@
       ],
       "Keep my subscription": [
         "Îmi păstrez abonamentul"
+      ],
+      "Keep uploading": [
+        "Continuare încărcare"
       ],
       "Label as": [
         "Etichetare cu"
@@ -986,6 +1024,9 @@
       "More info: ${ safeTitle }": [
         "Mai multe informații: ${ safeTitle }"
       ],
+      "More options": [
+        "Mai multe opțiuni"
+      ],
       "More options for accounts": [
         "Mai multe opțiuni pentru conturi"
       ],
@@ -1064,6 +1105,9 @@
       "New chat": [
         "Conversație nouă"
       ],
+      "New folder": [
+        "Folder nou"
+      ],
       "New message": [
         "Mesaj nou"
       ],
@@ -1109,11 +1153,14 @@
       "Open": [
         "Deschidere"
       ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Deschidere ${ CALENDAR_APP_NAME }"
-      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Deschidere setări ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Deschidere ${ name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Deschidere ${ row.name }"
       ],
       "Open debug menu": [
         "Deschidere meniu de depanare"
@@ -1229,8 +1276,8 @@
       "Remove": [
         "Eliminare"
       ],
-      "Remove ${ attachmentName }": [
-        "Eliminare ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "Eliminare ${ file.name }"
       ],
       "Remove button": [
         "Buton eliminare"
@@ -1328,6 +1375,9 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Salvare ${ name } în ${ DRIVE_APP_NAME }"
       ],
+      "Save here": [
+        "Salvare aici"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "Salvare în ${ DRIVE_APP_NAME }"
       ],
@@ -1351,6 +1401,12 @@
       ],
       "Search message content": [
         "Căutare în conținut mesaj"
+      ],
+      "Search messages": [
+        "Căutare mesaje"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Se caută în ${ folderName }. Modificare folder."
       ],
       "See business plans": [
         "Vedeți planurile business"
@@ -1532,11 +1588,17 @@
       "Snooze": [
         "Amânare"
       ],
+      "Sort by ${ sortLabel }": [
+        "Sortare după ${ sortLabel }"
+      ],
       "Special Offer": [
         "Ofertă specială"
       ],
       "Star": [
         "Marcare cu stea"
+      ],
+      "Start free trial": [
+        "Începeți evaluarea gratuită"
       ],
       "Start import": [
         "Pornire importare"
@@ -1564,6 +1626,9 @@
       ],
       "Stop moving to Trash": [
         "Oprire mutare în „Gunoi”"
+      ],
+      "Stop uploading": [
+        "Oprire încărcare"
       ],
       "Strikethrough": [
         "Tăiat cu o linie"
@@ -1711,6 +1776,9 @@
       "Upgrade now": [
         "Modificare"
       ],
+      "Upload": [
+        "Încărcare"
+      ],
       "Upload and share files": [
         "Încărcați și partajați fișiere"
       ],
@@ -1856,6 +1924,16 @@
         "Cheie de încredere",
         "Chei de încredere",
         "Chei de încredere"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Eliminare ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Deschidere ${ CALENDAR_APP_NAME }"
       ]
     },
     "Action: rename folder": {
@@ -4181,6 +4259,11 @@
       ]
     },
     "Description": {
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } în ${ DRIVE_APP_NAME } vă permite să lucrați împreună cu alte persoane într-un mediu sigur și criptat."
       ],
@@ -4220,13 +4303,16 @@
       "Available storage: ${ storageText }": [
         "Spațiu disponibil: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Înapoi la Free, doar dacă nu modificați."
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blocați capacitatea Google de a vă analiza profilul. Gmail nu poate vedea ce faceți în ${ MAIL_APP_NAME }."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit.",
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit.",
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configurați mai întâi aceasta pentru a vă activa organizația și a vă personaliza adresa de e-mail."
@@ -4285,6 +4371,9 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Pentru acces nelimitat la asistentul de scriere și nu numai, achiziționați ${ BRAND_NAME } Duo."
       ],
+      "Full ${ mailPlusName } access": [
+        "Acces complet la ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Primiți notificări dacă parola sau alte date v-au fost divulgate de la un serviciu terță parte."
       ],
@@ -4335,11 +4424,17 @@
       "No labels": [
         "Nu sunt etichete."
       ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Nimic de anulat. Puteți modifica oricând."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Citiți, răspundeți și rămâneți deasupra lui Gmail direct din ${ MAIL_APP_NAME }"
       ],
       "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
         "Primiți mesaje noi din Gmail în ${ MAIL_APP_NAME }. Vechile e-mailuri vă rămân în Gmail."
+      ],
+      "request access from your admin": [
+        "solicitați accesul de la administrator"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Faceți clic dreapta pe un e-mail și selectați „Mutare în” sau glisați și plasați-l într-o altă categorie. Mesajele similare vor fi mutate automat acolo în viitor."
@@ -4362,6 +4457,9 @@
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplificați sincronizarea și planificarea cu calendare partajate."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Apoi ${ monthlyPrice }/lună. Anulați oricând."
+      ],
       "This may happen if permissions were removed or your password changed.": [
         "Acest lucru se poate întâmpla dacă permisiunile au fost eliminate sau parola a fost modificată."
       ],
@@ -4379,11 +4477,11 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Pentru a continua să primiți și să trimiteți mesaje Gmail în ${ BRAND_NAME }, reconectați-vă conturile."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Pentru a continua să utilizați ${ LUMO_SHORT_APP_NAME } în ${ MAIL_APP_NAME }, adăugați-l la abonamentul actual."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pentru a continua să folosiți asistentul de scriere ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Pentru a continua să utilizați ${ LUMO_SHORT_APP_NAME } în ${ MAIL_APP_NAME }, solicitați acces de la administratorul organizației."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pentru a continua să folosiți asistentul de scriere ${ LUMO_SHORT_APP_NAME }, adăugați-l la abonament."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Pentru a continua să utilizați asistentul de scriere, adăugați-l la abonament."
@@ -4403,14 +4501,17 @@
       "To start, give your organization a name.": [
         "Pentru a începe, dați un nume organizației."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Pentru a utiliza ${ LUMO_SHORT_APP_NAME } în ${ MAIL_APP_NAME }, adăugați-l la abonamentul actual."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pentru a folosi asistentul de scriere ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Pentru a utiliza ${ LUMO_SHORT_APP_NAME } în ${ MAIL_APP_NAME }, solicitați acces de la administratorul organizației."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pentru a folosi asistentul de scriere ${ LUMO_SHORT_APP_NAME }, adăugați-l la abonament."
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Pentru a utiliza asistentul de scriere și multe altele, treceți la ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Încercați prima funcționalitate din Plus: creați o adresă de e-mail suplimentară pentru cumpărături, buletine informative sau orice altceva aveți nevoie."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Activați protecția împotriva monitorizării prin e-mail pentru a împiedica agenții de publicitate și alții să vă urmărească unde vă aflați și activitatea online."
@@ -4447,6 +4548,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "S-a început importarea mesajelor de pe Gmail. Vă vom anunța când va fi gata."
+      ],
+      "We’ll remind you before it ends": [
+        "Vă vom notifica înainte de încheiere."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ne pare rău să vă vedem plecând. Dacă aveți un moment, am aprecia foarte mult să aflăm de ce doriți să anulați. Feedback-ul dvs. ne ajută să facem ${ BRAND_NAME } mai bun pentru toată lumea."
@@ -4622,6 +4726,18 @@
       ],
       "Download for Windows": [
         "Descărcare pentru Windows"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } folder",
+        "${ count } foldere",
+        "${ count } de foldere"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } articol",
+        "${ itemCount } articole",
+        "${ itemCount } de articole"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4828,6 +4944,12 @@
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage } Puteți verifica situația și pe ${ statusPageLink }."
       ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } este gol și nu a fost încărcat."
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } a fost încărcat, dar nu a putut fi adăugat în listă."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Numele de utilizator este ${ user.Name }. Pentru a crea adresa ${ emailAddress }, accesați Setări > Identitate și adrese > Domeniu scurt (pm.me)"
       ],
@@ -5001,8 +5123,17 @@
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
       ],
+      "Couldn't load this folder.": [
+        "Acest folder nu s-a putut încărca."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Nu s-a putut citi acest fișier de pe dispozitiv. Este posibil să fi fost mutat sau șters, ori navigatorul web a pierdut accesul la el. Trageți-l din nou în zonă sau încărcați-l folosind butonul de încărcare."
+      ],
       "Couldn't save to ${ DRIVE_APP_NAME }": [
         "Nu s-a putut salva în ${ DRIVE_APP_NAME }."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Nu s-a putut salva „${ shownFileName }” în ${ DRIVE_APP_NAME }."
       ],
       "Creating documents in non-folders is not allowed": [
         "Crearea de documente în non-foldere nu este permisă."
@@ -5086,6 +5217,12 @@
       "Failed loading group members": [
         "Eroare la încărcarea membrilor grupului."
       ],
+      "Failed to add the files. Try again.": [
+        "Adăugarea fișierelor a eșuat. Reîncercați."
+      ],
+      "Failed to create folder": [
+        "Crearea folderului a eșuat."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Nu s-a putut decripta cheia semnului de carte: ${ message }"
       ],
@@ -5116,6 +5253,9 @@
       "Failed to get inviter keys": [
         "Eșuare obținere cheie a celui care a invitat."
       ],
+      "Failed to load files": [
+        "Încărcarea fișierelor a eșuat"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Eșuare la încărcarea datelor abonamentului. Reîncercați mai târziu."
       ],
@@ -5128,8 +5268,17 @@
       "Failed to load the STL preview": [
         "Nu s-a putut încărca examinarea STL."
       ],
+      "Failed to open folder": [
+        "Deschiderea folderului a eșuat."
+      ],
       "Failed to open to contact": [
         "Nu s-a putut deschide contactul."
+      ],
+      "Failed to upload ${ name }": [
+        "Încărcarea lui ${ name } a eșuat."
+      ],
+      "Failed to upload files": [
+        "Nu s-a reușit încărcarea fișierelor."
       ],
       "Failed to verify invitation": [
         "Verificarea invitației a eșuat."
@@ -5299,6 +5448,9 @@
       ],
       "No file data was received. Please try again.": [
         "Nu s-au primit date despre fișier. Reîncercați."
+      ],
+      "No file to upload": [
+        "Niciun fișier de încărcat"
       ],
       "No valid address found": [
         "Nu s-a găsit o adresă de e-mail validă."
@@ -5542,6 +5694,9 @@
       "Something went wrong while fetching available domains": [
         "Ceva nu a funcționat corect la preluarea domeniilor disponibile."
       ],
+      "Something went wrong, please try again later": [
+        "Ceva nu a funcționat bine. Reîncercați mai târziu."
+      ],
       "Something went wrong. Please try again.": [
         "Ceva nu a funcționat bine. Mai încercați."
       ],
@@ -5697,14 +5852,23 @@
       "Unexpected error, we can't import the files": [
         "Eroare neașteptată. Fișierele nu se pot importa."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Conflict necunoscut strategie: ${ strategy }"
+      ],
       "Unknown error": [
         "Eroare necunoscută"
       ],
       "Unknown error.": [
         "Eroare necunoscută."
       ],
+      "Unknown location": [
+        "Loc necunoscut"
+      ],
       "Unknown payment token status": [
         "Stare necunoscută cod plată generat."
+      ],
+      "Upload failed": [
+        "Încărcare eșuată."
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Folosiți litere mici, cifre și cratime."
@@ -5727,11 +5891,20 @@
       "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
         "Nu s-a putut prelua fișierul din ${ MAIL_APP_NAME }."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "Perioada de probare nu a putut fi pornită. Reîncercați."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Cardul nu vi s-a putut verifica. Verificați detaliile și reîncercați cu alt card."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Nu s-a putut trimite un cod de verificare folosind această metodă."
       ],
       "We hit a snag while encrypting your file.": [
         "A apărut o problemă la criptarea fișierului."
+      ],
+      "We were not able to load some items": [
+        "Nu s-au putut încărca unele articole."
       ],
       "Wrong billing address": [
         "Adresă de facturare incorectă."
@@ -5805,6 +5978,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Căutarea a găsit prea multe rezultate. Vă rugăm să limitați căutarea și să reîncercați."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "„${ shownFileName }” nu poate fi salvat în ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispozitiv nedecriptabil"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nume nedecriptabil."
       ]
     },
     "error": {
@@ -7070,6 +7252,11 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "Managerul de parole ${ BRAND_NAME } vă permite să creați, să stocați și să autocompletați parolele, astfel încât nu va mai trebui să le resetați."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi gratuită",
+        "${ BYOE_FREE_TRIAL_DAYS } zile gratuite",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile gratuite"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } necesită o adresă ${ BRAND_NAME } pentru sincronizarea și criptarea securizată a evenimentelor. ${ claimAddressButton }."
       ],
@@ -7216,6 +7403,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca ${ IDEAL_WERO_BRAND_NAME }"
       ],
+      "${ label } filter added": [
+        "Filtru adăugat: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Filtru eliminat: ${ label }"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } include asistentul de scriere ${ BRAND_NAME } Scribe"
       ],
@@ -7339,6 +7532,11 @@
         "Contacte selectate: ${ selectedContactsLength }/${ contactsLength }",
         "Contacte selectate: ${ selectedContactsLength }/${ contactsLength }",
         "Contacte selectate: ${ selectedContactsLength }/${ contactsLength }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selectat",
+        "${ selectedCount } selectate",
+        "${ selectedCount } selectate"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "Foldere selectate: ${ selectedFoldersCountLocalized }",
@@ -7561,6 +7759,9 @@
         "Toate (${ totalFoldersCount } etichetă)",
         "Toate (${ totalFoldersCount } etichete)",
         "Toate (${ totalFoldersCount } de etichete)"
+      ],
+      "All filters removed": [
+        "Toate filtrele s-au eliminat"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Toate mesajele din această listă de adrese vor fi marcate ca fiind citite."
@@ -7792,6 +7993,9 @@
       "Checking contact ${ progress } of ${ max }...": [
         "Se verifică contactul ${ progress } din ${ max }..."
       ],
+      "Checking if you can upload into this folder": [
+        "Se verifică dacă puteți încărca în acest folder."
+      ],
       "Choose a plan that works best for you.": [
         "Alegeți un plan care vi se potrivește cel mai bine."
       ],
@@ -7854,6 +8058,9 @@
       ],
       "Copy your referral link": [
         "Copiere legătură web de recomandare"
+      ],
+      "Could not check folder permissions": [
+        "Nu s-au putut verifica permisiunile folderului"
       ],
       "Couldn't save": [
         "Nu s-a putut salva"
@@ -8133,9 +8340,6 @@
       "Encrypt message": [
         "Criptare mesaj"
       ],
-      "Encrypted": [
-        "Criptat"
-      ],
       "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
         "Se criptează și se salvează ${ count } fișier în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail.",
         "Se criptează și se salvează ${ count } fișiere în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail.",
@@ -8224,6 +8428,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Doar fișiere (fără fotografii, ${ DOCS_APP_NAME } sau ${ SHEETS_APP_NAME }) - până la 100 GiB total, 100.000 de fișiere și 50 GiB per fișier."
       ],
+      "Files still uploading will be cancelled.": [
+        "Fișierele care sunt încă în curs de încărcare vor fi anulate."
+      ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Filtrele funcționează asupra tuturor mesajelor, incluzându-le atât pe cele primite cât și pe cele trimise. Fiecare filtru trebuie să conțină cel puțin un nume, o condiție și o acțiune."
       ],
@@ -8264,6 +8471,9 @@
         "Evaluare gratuită pentru ${ ASSISTANT_TRIAL_TIME_DAYS } zile",
         "Evaluare gratuită pentru ${ ASSISTANT_TRIAL_TIME_DAYS } de zile"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuit până la ${ trialEndLabel }"
+      ],
       "From": [
         "De la"
       ],
@@ -8281,6 +8491,9 @@
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "Asociați facturilor primite o etichetă cu coduri de culoare, cum ar fi „${ suggestedLabelName }“ sau „De plătit”. După ce sunt plătite, schimbați eticheta cu „${ suggestedPaidLabelName }“ sau „Plătită”."
+      ],
+      "Gmail connected": [
+        "Gmail conectat"
       ],
       "Google Pay mark": [
         "Marcare Google Pay"
@@ -8381,6 +8594,9 @@
       ],
       "Important note": [
         "Notă importantă"
+      ],
+      "Importing in the background.": [
+        "Se importă în fundal."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Se importă datele de la ${ fromEmail } la ${ toEmail }."
@@ -8619,6 +8835,9 @@
       "More refine actions": [
         "Mai multe acțiuni de cizelare"
       ],
+      "More storage for your import": [
+        "Mai mult spațiu de stocare pentru importare"
+      ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Majoritatea rețelelor Wi-Fi publice sunt sigure, dar unele nu au securitate, expunându-vă la amenințări cibernetice. Un VPN vă criptează traficul, păstrându-vă protecția."
       ],
@@ -8691,6 +8910,9 @@
       "No folder selected": [
         "Niciun folder selectat"
       ],
+      "No folders here": [
+        "Aici nu există foldere."
+      ],
       "No group found": [
         "Nu există grupuri"
       ],
@@ -8711,6 +8933,9 @@
       ],
       "No more results found": [
         "Nu s-au mai găsit rezultate"
+      ],
+      "No other folders here": [
+        "Aici nu există alte foldere."
       ],
       "No payment is required at this time.": [
         "Momentan nu este necesară nicio plată."
@@ -8742,6 +8967,9 @@
       "Not found in the foundation-search index.": [
         "Nu a fost găsit în indexul de căutare al fundației."
       ],
+      "Not supported": [
+        "Nu este suportat"
+      ],
       "Not supported by this browser": [
         "Nesuportat de acest navigator web"
       ],
@@ -8765,6 +8993,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Una sau mai multe chei de încredere au fost marcate ca fiind „compromise” de către proprietar. Vă recomandăm să „nu aprobați” aceste chei."
+      ],
+      "Open a folder first": [
+        "Deschideți mai întâi un folder"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Deschide un folder din acest dispozitiv pentru a încărca în el."
+      ],
+      "Open a folder to upload into it": [
+        "Deschideți un folder pentru a încărca în el."
       ],
       "open draft": [
         "deschidere ciornă"
@@ -8909,6 +9146,9 @@
       "Preferences updated": [
         "Preferințe actualizate"
       ],
+      "Premium features from day one": [
+        "Funții premium din prima zi"
+      ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Apăsați ${ shortcut } pentru a menține ${ MAIL_APP_NAME } la un singur clic distanță."
       ],
@@ -8947,6 +9187,9 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "Împiedicați divulgarea adresei de e-mail către listele de mesagerie sau indivizii răuvoitori cu ${ hideMyEmailAliasesLink }."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Protejați-vă e-mailurile împotriva viitoarelor calculatoare cuantice activând criptarea post-cuantică."
       ],
       "Public sharing of documents is not yet supported.": [
         "Partajarea publică a documentelor nu este încă implementată."
@@ -9118,8 +9361,17 @@
       "Saved: ${ dateString }": [
         "Salvat: ${ dateString }"
       ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Se salvează ${ name } în ${ DRIVE_APP_NAME }"
+      ],
       "Saving draft": [
         "Se salvează ciorna"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Se salvează în ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Se salvează în ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "Scanați codul QR cu dispozitivul mobil"
@@ -9170,6 +9422,11 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Selectați formatul de e-mail care doriți să fie folosit implicit când trimiteți mesaje la această adresă."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Selectare maxim ${ maxItems } fișier",
+        "Selectare maxim ${ maxItems } fișiere",
+        "Selectare maxim ${ maxItems } de fișiere"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Selectați calendarul de importat. Va fi creat un calendar pentru fiecare calendar importat în limita calendarelor disponibile în plan."
@@ -9467,6 +9724,12 @@
       "This file is too large to preview": [
         "Acest fișier este prea mare pentru a fi examinat."
       ],
+      "This folder is empty": [
+        "Acest folder este gol."
+      ],
+      "This folder is view only": [
+        "Acest folder poate doar fi vizualizat"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Această adresă de Gmail este înregistrată cu un alt cont ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI și altele). Lucrăm pentru a face această conexiune perfectă, dar deocamdată va trebui să parcurgeți câțiva pași."
       ],
@@ -9697,6 +9960,9 @@
       "Unknown app": [
         "Aplicație necunoscută"
       ],
+      "Unlimited folders and labels": [
+        "Foldere și etichete nelimitate"
+      ],
       "Unlock message": [
         "Deblocare mesaj"
       ],
@@ -9717,6 +9983,14 @@
       ],
       "Unsupported file": [
         "Fişier nesuportat"
+      ],
+      "Up to ${ maxItems }": [
+        "Până la ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Maxim ${ maxItems } fișier",
+        "Maxim ${ maxItems } fișiere",
+        "Maxim ${ maxItems } de fișiere"
       ],
       "Update filter": [
         "Actualizare filtru"
@@ -9787,8 +10061,14 @@
       "Upload picture": [
         "Încărcare imagine"
       ],
+      "Uploaded": [
+        "Încărcat"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Se încarcă „${ announced.name }” în ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ progress }%": [
+        "Se încarcă ${ progress } %"
       ],
       "Uppercase and lowercase letters": [
         "Litere mari și mici"
@@ -9822,6 +10102,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numărul versiunii a fost copiat în memorie."
+      ],
+      "View only": [
+        "Doar vizualizare"
       ],
       "View request": [
         "Vizualizare solicitare"
@@ -10021,8 +10304,14 @@
       "You can use ${ VPN_APP_NAME } for free, today.": [
         "Puteți utiliza ${ VPN_APP_NAME } gratuit, astăzi."
       ],
+      "You can't upload into this folder": [
+        "Nu puteți încărca în acest folder."
+      ],
       "You cannot reply from the invited address.": [
         "Nu puteți răspunde de la adresa invitată."
+      ],
+      "You cannot undo this action.": [
+        "Nu puteți anula această acțiune."
       ],
       "You do not have any messages here": [
         "Nu aveți mesaje aici"
@@ -10083,9 +10372,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Nu ați introdus subiectul mesajului. Doriți să trimiteți mesajul așa?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Ați atins capacitatea maximă de stocare. Pentru a mai putea scrie mesaje trebuie să eliberați spațiu sau să adăugați spațiu de stocare în cont."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Ați atins numărul maxim de 5 răspunsuri."
@@ -10258,6 +10544,9 @@
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Contul Gmail vi se conectează la această adresă ${ MAIL_APP_NAME }."
       ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Contul de Gmail: ${ mailboxSize }"
+      ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Buletinele informative din Gmail sunt acum grupate în funcție de expeditor, separat de corespondența personală. Citiți-le, păstrați-le sau renunțați la ele – totul într-un singur loc."
       ],
@@ -10312,12 +10601,12 @@
         "Asistentul personal privat de scriere"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
@@ -10811,6 +11100,9 @@
       "Bookings, billings, and orders": [
         "Rezervări, facturări și comenzi"
       ],
+      "Breadcrumb": [
+        "Navigare ierarhică"
+      ],
       "Browser": [
         "Navigator"
       ],
@@ -10958,6 +11250,9 @@
       "Current context": [
         "Context actual"
       ],
+      "Custom date range": [
+        "Interval de date personalizat"
+      ],
       "Date": [
         "Data"
       ],
@@ -11102,11 +11397,17 @@
       "First name": [
         "Prenume"
       ],
+      "Folder ${ row.name }": [
+        "Folder ${ row.name }"
+      ],
       "Folder location": [
         "Amplasare folder"
       ],
       "Folder name": [
         "Nume folder"
+      ],
+      "Folders": [
+        "Foldere"
       ],
       "Font family": [
         "Familie font"
@@ -11116,9 +11417,6 @@
       ],
       "Forwards to": [
         "Transferare către"
-      ],
-      "Free trial": [
-        "Probare gratuită"
       ],
       "Frequency": [
         "Frecvența"
@@ -11210,6 +11508,9 @@
       "Integrated 2FA authenticator": [
         "Autentificator A2F integrat"
       ],
+      "Item #${ position }": [
+        "Articol #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Combinații taste: ${ shortcut }"
       ],
@@ -11297,6 +11598,9 @@
       "Model": [
         "Model"
       ],
+      "Modified": [
+        "Modificat"
+      ],
       "Move ${ sidebarElementName }": [
         "Mutare ${ sidebarElementName }"
       ],
@@ -11326,6 +11630,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Trebuie să aibă cel puțin ${ MIN_PASSWORD_LENGTH } caractere"
+      ],
+      "My files": [
+        "Fișierele mele"
       ],
       "Name": [
         "Nume"
@@ -11513,6 +11820,12 @@
       "Scrollable content": [
         "Conținut derulabil"
       ],
+      "Search": [
+        "Căutare"
+      ],
+      "Search 2.0": [
+        "Căutare 2.0"
+      ],
       "Search in": [
         "Căutare în"
       ],
@@ -11528,6 +11841,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Partajați-vă disponibilitatea prin paginile de rezervare în ${ CALENDAR_APP_NAME } și găzduiți conferințe securizate cu ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Partajate cu mine"
+      ],
       "Sieve script": [
         "Script Sieve"
       ],
@@ -11539,6 +11855,9 @@
       ],
       "Single messages": [
         "Mesaje separate"
+      ],
+      "Size": [
+        "Mărime"
       ],
       "Size:": [
         "Mărime:"
@@ -11644,6 +11963,9 @@
       ],
       "Undisclosed Recipients": [
         "Destinatari nedivulgați"
+      ],
+      "Unlocks free trial": [
+        "Deblocați probarea gratuită"
       ],
       "Unsafe or problematic": [
         "Nesigur sau problematic"
@@ -12190,7 +12512,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"
@@ -13581,6 +13903,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }” a fost creat."
+      ],
       "${ Filter.Name } created": [
         "S-a creat filtrul ${ Filter.Name }."
       ],
@@ -14862,6 +15187,9 @@
       "Name or email address": [
         "Nume de utilizator/adresa de e-mail"
       ],
+      "New folder": [
+        "Folder nou"
+      ],
       "Optional feedback": [
         "Feedback opțional"
       ],
@@ -14909,6 +15237,9 @@
       ],
       "Search parent folder": [
         "Căutare în folder părinte"
+      ],
+      "Search…": [
+        "Căutare…"
       ],
       "Select": [
         "Selectare"
@@ -15292,6 +15623,63 @@
       ],
       "No unread messages found": [
         "Nu au fost găsite mesaje necitite"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Ultimele 30 de zile"
+      ],
+      "Last 7 days": [
+        "Ultimele 7 zile"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtru",
+        "${ count } filtre",
+        "${ count } de filtre"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Custom range": [
+        "Interval personalizat"
+      ],
+      "Custom range…": [
+        "Interval personalizat…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Cu atașamente"
+      ],
+      "Has attachments": [
+        "Cu atașamente"
+      ],
+      "Label": [
+        "Eticheta"
+      ],
+      "Label:": [
+        "Eticheta:"
+      ],
+      "Remove ${ label }": [
+        "Eliminare ${ label }"
+      ],
+      "Starred": [
+        "Cu stea"
+      ],
+      "Unread": [
+        "Necitite"
       ]
     },
     "Section": {
@@ -17199,6 +17587,9 @@
       "Add credit/debit card": [
         "Adăugare card de credit/debit"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adăugare fișiere din ${ DRIVE_APP_NAME }"
+      ],
       "Add filter": [
         "Adăugare filtru"
       ],
@@ -17314,6 +17705,9 @@
       ],
       "Collaborate on documents": [
         "Colaborați la documente"
+      ],
+      "Computers": [
+        "Calculatoare"
       ],
       "Confirm recipient address?": [
         "Confirmați adresa destinatarului?"
@@ -17457,6 +17851,9 @@
       "Desktop": [
         "Desktop"
       ],
+      "Devices": [
+        "Dispozitive"
+      ],
       "Disconnected from Gmail": [
         "Deconectat de la Gmail"
       ],
@@ -17522,6 +17919,9 @@
       ],
       "Enable message content search": [
         "Activați căutarea în conținutul mesajelor"
+      ],
+      "Encryption built for tomorrow": [
+        "Criptare creată pentru viitor"
       ],
       "Enhance security with 2FA": [
         "Îmbunătățiți securitatea cu A2F"
@@ -17799,6 +18199,9 @@
       "Multiple accounts, 1 private inbox": [
         "Conturi multiple, un cont privat"
       ],
+      "My files": [
+        "Fișierele mele"
+      ],
       "Need more aliases?": [
         "Doriți mai multe aliasuri?"
       ],
@@ -17901,6 +18304,9 @@
       "Phone numbers": [
         "Numere de telefon"
       ],
+      "Photos": [
+        "Fotografii"
+      ],
       "Preview": [
         "Examinare"
       ],
@@ -17985,6 +18391,9 @@
       "Same inbox, shorter email address": [
         "Același cont, adresă de e-mail mai scurtă"
       ],
+      "Save to folder": [
+        "Salvare în folder"
+      ],
       "Schedule now, send later": [
         "Planificați acum, trimiteți mai târziu"
       ],
@@ -17993,6 +18402,9 @@
       ],
       "Schedule send:": [
         "Planificare trimitere:"
+      ],
+      "Search results": [
+        "Rezultate căutare"
       ],
       "Security center": [
         "Centru de securitate"
@@ -18078,6 +18490,9 @@
       "Share your link": [
         "Partajați-vă legătura web"
       ],
+      "Shared with me": [
+        "Partajate cu mine"
+      ],
       "Sign in and grant access": [
         "Conectați-vă și acordați acces"
       ],
@@ -18102,6 +18517,9 @@
       "Snooze:": [
         "Amânare:"
       ],
+      "Sort files/folders": [
+        "Sortare fișiere/foldere"
+      ],
       "Special offer": [
         "Ofertă specială"
       ],
@@ -18111,8 +18529,11 @@
       "Start import process": [
         "Începere proces de importare"
       ],
-      "Storage capacity warning": [
-        "Avertizare spațiu de stocare"
+      "Start your free trial": [
+        "Începeți perioada de probare"
+      ],
+      "Stop uploading?": [
+        "Opriți încărcarea?"
       ],
       "Subject missing": [
         "Subiect lipsă"
@@ -18132,6 +18553,12 @@
       "This field cannot contain only spaces": [
         "Acest câmp nu poate conține doar spații."
       ],
+      "This file has a missing or invalid signature": [
+        "Acest fișier are o semnătură lipsă sau nevalidă."
+      ],
+      "This folder has a missing or invalid signature": [
+        "Acest folder are o semnătură lipsă sau nevalidă."
+      ],
       "To": [
         "Către"
       ],
@@ -18140,6 +18567,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+      ],
+      "Today": [
+        "Astăzi"
       ],
       "Trash all messages?": [
         "Ștergeți toate mesajele?"
@@ -18250,6 +18680,9 @@
       "When is it most important to use a VPN?": [
         "Când este cel mai important să folosiți un VPN?"
       ],
+      "With free trial": [
+        "Cu probarea gratuită"
+      ],
       "You are all set": [
         "Totul este pregătit"
       ],
@@ -18264,6 +18697,9 @@
       ],
       "You're in control": [
         "Dețineți controlul"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Perioada de probare a ${ mailPlusName } este activă!"
       ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "Probarea gratuită pentru ${ planName } se încheie ${ textDate }"
@@ -18396,6 +18832,9 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Nu toate informațiile afișate aici au fost expuse pentru toți utilizatorii."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Deschidere în ${ DRIVE_APP_NAME }"
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Selectați schema PGP ce va fi folosită la semnare sau criptare de către un utilizator. Rețineți că PGP integrat forțează folosirea mesajelor simple."
@@ -18552,6 +18991,19 @@
         "Încercați un nume de utilizator mai scurt (max ${ n } caractere)",
         "Încercați un nume de utilizator mai scurt (max ${ n } caractere)",
         "Încercați un nume de utilizator mai scurt (max ${ n } caractere)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Numele trebuie să aibă cel mult un caracter.",
+        "Numele trebuie să aibă cel mult ${ MAX_NAME_LENGTH } caractere.",
+        "Numele trebuie să aibă cel mult ${ MAX_NAME_LENGTH } de caractere."
+      ],
+      "Name must not be empty": [
+        "Numele nu poate fi gol."
+      ],
+      "Name must not contain slashes (/)": [
+        "Numele nu trebuie să conțină bare oblice (/)"
       ]
     },
     "Video control": {

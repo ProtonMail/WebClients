@@ -84,6 +84,9 @@
       "Add email": [
         "Dodaj adres e-mail"
       ],
+      "Add filter": [
+        "Dodaj filtr"
+      ],
       "Add group": [
         "Dodaj grupę"
       ],
@@ -353,6 +356,9 @@
       ],
       "Copy version number to clipboard": [
         "Kopiuj numer wersji do schowka"
+      ],
+      "Create": [
+        "Utwórz"
       ],
       "Create a booking page": [
         "Utwórz stronę rezerwacji"
@@ -948,6 +954,9 @@
       "More info: ${ safeTitle }": [
         "Więcej informacji: ${ safeTitle }"
       ],
+      "More options": [
+        "Więcej opcji"
+      ],
       "More options for accounts": [
         "Więcej opcji dla kont"
       ],
@@ -1026,6 +1035,9 @@
       "New chat": [
         "Nowy czat"
       ],
+      "New folder": [
+        "Nowy folder"
+      ],
       "New message": [
         "Nowa wiadomość"
       ],
@@ -1064,9 +1076,6 @@
       ],
       "Open": [
         "Otwórz"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Otwórz ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otwórz ustawienia ${ CALENDAR_APP_NAME }"
@@ -1175,9 +1184,6 @@
       ],
       "Remove": [
         "Usuń"
-      ],
-      "Remove ${ attachmentName }": [
-        "Usuń ${ attachmentName }"
       ],
       "Remove button": [
         "Usuń przycisk"
@@ -1482,6 +1488,9 @@
       "Star": [
         "Oznacz gwiazdką"
       ],
+      "Start free trial": [
+        "Rozpocznij darmową wersję próbną"
+      ],
       "Start import": [
         "Rozpocznij importowanie"
       ],
@@ -1652,6 +1661,9 @@
       ],
       "Upgrade now": [
         "Ulepsz teraz"
+      ],
+      "Upload": [
+        "Prześlij"
       ],
       "Upload and share files": [
         "Prześlij i udostępnij pliki"
@@ -4269,12 +4281,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Aby nadal odbierać i wysyłać wiadomości Gmail w ${ BRAND_NAME }, połącz ponownie swoje konta."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Aby kontynuować korzystanie z ${ LUMO_SHORT_APP_NAME } w ${ MAIL_APP_NAME }, dodaj ją do swojej subskrypcji."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Aby kontynuować korzystanie z ${ LUMO_SHORT_APP_NAME } w ${ MAIL_APP_NAME }, poproś administratora o dostęp."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Aby używać asystenta pisania, dodaj go do swojej subskrypcji."
       ],
@@ -4292,12 +4298,6 @@
       ],
       "To start, give your organization a name.": [
         "Rozpocznij od nazwania organizacji."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Aby korzystać z ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, dodaj go do swojej subskrypcji."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Aby używać ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, poproś administratora o przyznanie uprawnień."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Włącz ochronę przed śledzeniem wiadomości, aby uniemożliwić reklamodawcom i innym firmom śledzenie Twojej lokalizacji i aktywności online."
@@ -4905,6 +4905,9 @@
       "Failed loading group members": [
         "Błąd podczas wczytywania członków grupy"
       ],
+      "Failed to create folder": [
+        "Nie udało się utworzyć folderu"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "Nie udało się zaszyfrować załącznika. Spróbuj ponownie."
       ],
@@ -5039,6 +5042,9 @@
       ],
       "No external key retrieved for user is valid for sending": [
         "Żaden z odzyskanych kluczy zewnętrznych dla użytkownika nie jest przeznaczony do wysyłania wiadomości"
+      ],
+      "No file to upload": [
+        "Brak plików do przesłania"
       ],
       "No valid address found": [
         "Nie znaleziono prawidłowego adresu"
@@ -5238,6 +5244,9 @@
       "Something went wrong while fetching available domains": [
         "Coś poszło nie tak podczas pobierania dostępnych domen"
       ],
+      "Something went wrong, please try again later": [
+        "Coś poszło nie tak. Spróbuj ponownie później"
+      ],
       "Something went wrong. Please try again.": [
         "Coś poszło nie tak. Spróbuj ponownie."
       ],
@@ -5358,14 +5367,23 @@
       "Unexpected error, we can't import the files": [
         "Nieoczekiwany błąd, nie możemy zaimportować plików"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Nieznana strategia rozwiązywania konfliktów: ${ strategy }"
+      ],
       "Unknown error": [
         "Wystąpił nieznany błąd"
       ],
       "Unknown error.": [
         "Wystąpił nieznany błąd."
       ],
+      "Unknown location": [
+        "Nieznana lokalizacja"
+      ],
       "Unknown payment token status": [
         "Token statusu płatności jest nieznany"
+      ],
+      "Upload failed": [
+        "Przesyłanie nie powiodło się"
       ],
       "Username must begin with a letter or digit": [
         "Nazwa użytkownika musi zaczynać się literą lub cyfrą"
@@ -5378,6 +5396,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Nie udało się wysłać kodu weryfikacyjnego tą metodą."
+      ],
+      "We were not able to load some items": [
+        "Nie udało się załadować niektórych elementów"
       ],
       "Wrong billing address": [
         "Nieprawidłowy adres rozliczeniowy"
@@ -5432,6 +5453,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Wyszukiwanie pasuje do zbyt wielu wyników. Sprecyzuj wyszukiwanie i spróbuj ponownie."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nieodszyfrowywalne urządzenie"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Zaszyfrowana nazwa"
       ]
     },
     "error": {
@@ -6972,6 +6999,12 @@
         "Zaznaczone kontakty: ${ selectedContactsLength }/${ contactsLength }",
         "Zaznaczone kontakty: ${ selectedContactsLength }/${ contactsLength }",
         "Zaznaczone kontakty: ${ selectedContactsLength }/${ contactsLength }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } zaznaczony folder",
@@ -8932,6 +8965,9 @@
       "This file is too large to preview": [
         "Plik jest zbyt duży do podglądu"
       ],
+      "This folder is empty": [
+        "Folder jest pusty"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "Zaproszenie zostało zapisane w wyłączonym kalendarzu."
       ],
@@ -9226,6 +9262,9 @@
       "Upload picture": [
         "Prześlij obraz"
       ],
+      "Uploaded": [
+        "Przesłano"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Przesyłanie ${ announced.name } do ${ DRIVE_SHORT_APP_NAME }"
       ],
@@ -9258,6 +9297,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numer wersji został skopiowany do schowka"
+      ],
+      "View only": [
+        "Tylko do odczytu"
       ],
       "View request": [
         "Wyświetl żądanie"
@@ -9451,6 +9493,9 @@
       "You cannot reply from the invited address.": [
         "Nie możesz odpowiedzieć z zaproszonego adresu."
       ],
+      "You cannot undo this action.": [
+        "Tej akcji nie można cofnąć."
+      ],
       "You do not have any messages here": [
         "Nie masz tutaj żadnych wiadomości"
       ],
@@ -9513,9 +9558,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Nie wpisano żadnego tematu wiadomości. Czy chcesz wysłać tę wiadomość mimo to?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Wykorzystano 100% dostępnej przestrzeni dyskowej. Rozważ zwolnienie części miejsca lub ulepszenie konta z dodatkową przestrzenią dyskową, aby wysyłać kolejne wiadomości."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Osiągnięto maksymalną liczbę 5 odpowiedzi."
@@ -10485,9 +10527,6 @@
       "Forwards to": [
         "Przekaż do"
       ],
-      "Free trial": [
-        "Darmowa wersja próbna"
-      ],
       "Frequency": [
         "Częstotliwość"
       ],
@@ -10565,6 +10604,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Zintegrowana aplikacja uwierzytelniająca 2FA"
+      ],
+      "Item #${ position }": [
+        "Element nr ${ position }"
       ],
       "Keyboard shortcut: ${ shortcut }": [
         "Skróty klawiszowe: ${ shortcut }"
@@ -10647,6 +10689,9 @@
       "Model": [
         "Model"
       ],
+      "Modified": [
+        "Zmodyfikowano"
+      ],
       "Move ${ sidebarElementName }": [
         "Przenieś ${ sidebarElementName }"
       ],
@@ -10676,6 +10721,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Minimum ${ MIN_PASSWORD_LENGTH } znaków"
+      ],
+      "My files": [
+        "Moje pliki"
       ],
       "Name": [
         "Nazwa"
@@ -10851,6 +10899,9 @@
       "Row": [
         "Wiersz"
       ],
+      "Search": [
+        "Szukaj"
+      ],
       "Search in": [
         "Przeszukaj"
       ],
@@ -10866,6 +10917,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Udostępnij swoją dostępność na stronach rezerwacji w ${ CALENDAR_APP_NAME } i organizuj bezpieczne spotkania za pomocą ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
       "Sieve script": [
         "Skrypt Sieve"
       ],
@@ -10877,6 +10931,9 @@
       ],
       "Single messages": [
         "Pojedyncze wiadomości"
+      ],
+      "Size": [
+        "Rozmiar"
       ],
       "Size:": [
         "Rozmiar:"
@@ -12817,6 +12874,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "Pomyślnie utworzono „${ ellipsedName }”"
+      ],
       "${ Filter.Name } created": [
         "Filtr ${ Filter.Name } został utworzony"
       ],
@@ -16439,6 +16499,9 @@
       "Collaborate on documents": [
         "Współpracuj nad dokumentami"
       ],
+      "Computers": [
+        "Urządzenia"
+      ],
       "Confirm recipient address?": [
         "Potwierdzasz adres odbiorcy?"
       ],
@@ -16579,6 +16642,9 @@
       ],
       "Desktop": [
         "Komputer"
+      ],
+      "Devices": [
+        "Urządzenia"
       ],
       "Disconnected from Gmail": [
         "Rozłączono z Gmailem"
@@ -16907,6 +16973,9 @@
       "Multiple accounts, 1 private inbox": [
         "Wiele kont, 1 prywatna skrzynka odbiorcza"
       ],
+      "My files": [
+        "Moje pliki"
+      ],
       "Need more aliases?": [
         "Potrzebujesz więcej aliasów?"
       ],
@@ -17008,6 +17077,9 @@
       ],
       "Phone numbers": [
         "Numery telefonów"
+      ],
+      "Photos": [
+        "Zdjęcia"
       ],
       "Preview": [
         "Podgląd"
@@ -17183,6 +17255,9 @@
       "Share your link": [
         "Udostępnij link"
       ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
       "Sign in and grant access": [
         "Zaloguj się i przyznaj dostęp"
       ],
@@ -17207,6 +17282,9 @@
       "Snooze:": [
         "Odłożone:"
       ],
+      "Sort files/folders": [
+        "Sortuj pliki / foldery"
+      ],
       "Special offer": [
         "Oferta specjalna"
       ],
@@ -17215,9 +17293,6 @@
       ],
       "Start import process": [
         "Rozpocznij proces importowania"
-      ],
-      "Storage capacity warning": [
-        "Ostrzeżenie o przestrzeni dyskowej"
       ],
       "Subject missing": [
         "Brak tematu"
@@ -17646,6 +17721,20 @@
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaki)",
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaków)",
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaków)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znak",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaki",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków"
+      ],
+      "Name must not be empty": [
+        "Nazwa nie może być pusta"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nazwa nie może zawierać ukośników (/)"
       ]
     },
     "Video control": {

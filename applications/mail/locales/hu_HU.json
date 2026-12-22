@@ -87,6 +87,9 @@
       "Add email": [
         "E-mail hozzáadása"
       ],
+      "Add filter": [
+        "Szűrő hozzáadása"
+      ],
       "Add group": [
         "Csoport hozzáadása"
       ],
@@ -345,6 +348,9 @@
       ],
       "Copy version number to clipboard": [
         "A verziószám másolása a vágólapra"
+      ],
+      "Create": [
+        "Létrehozás"
       ],
       "Create a new contact group": [
         "Új névjegy csoport létrehozása"
@@ -916,6 +922,9 @@
       "More info: ${ safeTitle }": [
         "További információk: ${ safeTitle }"
       ],
+      "More options": [
+        "További lehetőségek"
+      ],
       "More options for accounts": [
         "További lehetőségek a fiókokhoz"
       ],
@@ -988,6 +997,9 @@
       "New chat": [
         "Új csevegés"
       ],
+      "New folder": [
+        "Új mappa"
+      ],
       "New message": [
         "Új üzenet"
       ],
@@ -1032,9 +1044,6 @@
       ],
       "Open": [
         "Megnyitás"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } megnyitása"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } beállításainak megnyitása"
@@ -1138,8 +1147,8 @@
       "Remove": [
         "Eltávolítás"
       ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName } eltávolítása"
+      "Remove ${ file.name }": [
+        "${ file.name } eltávolítása"
       ],
       "Remove button": [
         "Gomb eltávolítása"
@@ -1579,6 +1588,9 @@
       ],
       "Upgrade now": [
         "Váltás nagyobb csomagra"
+      ],
+      "Upload": [
+        "Feltöltés"
       ],
       "Upload and share files": [
         "Fájlok feltöltése és megosztása"
@@ -4596,6 +4608,9 @@
       "Error while uploading attachments. Message is not sent.": [
         "Hiba történt a mellékletek feltöltése közben. Az üzenet nincs elküldve."
       ],
+      "Failed to create folder": [
+        "Nem sikerült létrehozni a mappát"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "Hiba a melléklet titkosítása során. Próbálja újra."
       ],
@@ -5008,6 +5023,9 @@
       "Unknown error.": [
         "Ismeretlen hiba."
       ],
+      "Unknown location": [
+        "Ismeretlen hely"
+      ],
       "Unknown payment token status": [
         "Ismeretlen fizetési token állapot"
       ],
@@ -5063,6 +5081,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A keresés túl sok találatot eredményezett. Korlátozza a keresést majd próbálja meg újra."
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nem dekódolható név"
       ]
     },
     "error": {
@@ -6451,6 +6472,10 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength }/${ contactsLength } névjegy kiválasztva",
         "${ selectedContactsLength }/${ contactsLength } névjegy kiválasztva"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } kijelölve",
+        "${ selectedCount } kijelölve"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } mappa kiválasztva",
@@ -8137,6 +8162,9 @@
       "This file is too large to preview": [
         "Ez a fájl túl nagy az előnézethez"
       ],
+      "This folder is empty": [
+        "Ez a mappa üres"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "Ez a meghívó egy letiltott naptárban van."
       ],
@@ -8239,6 +8267,9 @@
       ],
       "to ${ destinationElement } folder.": [
         "${ destinationElement } mappa áthelyezése."
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Új foglalási oldal hozzáadásához távolítson el egy meglévőt a ${ CALENDAR_APP_NAME } Foglalási oldalak oldalsávjából."
       ],
       "To avoid getting sidetracked by the open tabs in your browser, use the desktop app.": [
         "A böngészőben megnyitott fülök miatti figyelemelterelés elkerülése érdekében használja az asztali alkalmazást."
@@ -8387,6 +8418,9 @@
       "Upload picture": [
         "Kép feltöltése"
       ],
+      "Uploaded": [
+        "Feltöltve"
+      ],
       "Uppercase and lowercase letters": [
         "Kis- és nagybetűk"
       ],
@@ -8416,6 +8450,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "A verziószám sikeresen másolva a vágólapra"
+      ],
+      "View only": [
+        "Csak megtekintés"
       ],
       "View request": [
         "Kérelem megtekintése"
@@ -8585,6 +8622,9 @@
       "You cannot reply from the invited address.": [
         "Nem válaszolhat a meghívott címről."
       ],
+      "You cannot undo this action.": [
+        "Ez a művelet nem vonható vissza."
+      ],
       "You do not have any messages here": [
         "Itt nincsenek üzenetek"
       ],
@@ -8629,9 +8669,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Nem adott meg tárgyat az üzenethez. Elküldi tárgy nélkül?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Teljesen betelt a tárhelye. További üzenetek küldéséhez szabadítson fel helyet vagy vásároljon további tárhelyet."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Elérte a maximálisan lehetséges 5 választ."
@@ -9468,9 +9505,6 @@
       "Forwards to": [
         "Továbbít:"
       ],
-      "Free trial": [
-        "Ingyenes próba"
-      ],
       "Frequency": [
         "Gyakoriság"
       ],
@@ -9609,6 +9643,9 @@
       "Message:": [
         "Üzenet:"
       ],
+      "Modified": [
+        "Módosítva"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } áthelyezése"
       ],
@@ -9635,6 +9672,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Legalább ${ MIN_PASSWORD_LENGTH } karakterrel kell rendelkeznie."
+      ],
+      "My files": [
+        "Saját fájlok"
       ],
       "Name": [
         "Név"
@@ -9795,6 +9835,9 @@
       "Row": [
         "Sor"
       ],
+      "Search": [
+        "Keresés"
+      ],
       "Search in": [
         "Keresés:"
       ],
@@ -9810,6 +9853,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Ossza meg elérhetőségét időfoglaló táblákkal a ${ CALENDAR_APP_NAME } -ban, és indítson biztonságos megbeszéléseket a ${ MEET_APP_NAME }-ben!"
       ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
       "Sign emails": [
         "Üzenetek aláírása"
       ],
@@ -9818,6 +9864,9 @@
       ],
       "Single messages": [
         "Külön üzenetek"
+      ],
+      "Size": [
+        "Méret"
       ],
       "Size:": [
         "Méret:"
@@ -14475,7 +14524,7 @@
         "A(z) ${ feature } mostantól aktív"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "${ numMessages } message": [
         "${ numMessages } üzenet",
@@ -14627,6 +14676,9 @@
       "Collaborate on documents": [
         "Együttműködés dokumentumokon"
       ],
+      "Computers": [
+        "Számítógépek"
+      ],
       "Confirm recipient address?": [
         "Elfogadja a címzett címét?"
       ],
@@ -14751,6 +14803,9 @@
       ],
       "Desktop": [
         "Asztali számítógép"
+      ],
+      "Devices": [
+        "Eszköz"
       ],
       "Disconnected from Gmail": [
         "Leválasztva a Gmailről"
@@ -15058,6 +15113,9 @@
       "Moving a snoozed message": [
         "Halasztott üzenet áthelyezése"
       ],
+      "My files": [
+        "Saját fájlok"
+      ],
       "Need more aliases?": [
         "Több e-mail álnévre van szüksége?"
       ],
@@ -15153,6 +15211,9 @@
       ],
       "Phone numbers": [
         "Telefonszámok"
+      ],
+      "Photos": [
+        "Fényképek"
       ],
       "Preview": [
         "Előnézet"
@@ -15325,6 +15386,9 @@
       "Share your link": [
         "Ossza meg a hivatkozását"
       ],
+      "Shared with me": [
+        "Velem megosztva"
+      ],
       "Sign in and grant access": [
         "Jelentkezzen be és adjon hozzáférést"
       ],
@@ -15349,6 +15413,9 @@
       "Snooze:": [
         "Szüneteltetés:"
       ],
+      "Sort files/folders": [
+        "Fájlok és mappák rendezése"
+      ],
       "Special offer": [
         "Különleges ajánlat"
       ],
@@ -15357,9 +15424,6 @@
       ],
       "Start import process": [
         "Importálási folyamat indítása"
-      ],
-      "Storage capacity warning": [
-        "Tárhely figyelmeztetés"
       ],
       "Subject missing": [
         "Tárgy hiányzik"
@@ -15708,6 +15772,18 @@
       "Try a shorter username (${ n } character max)": [
         "Próbáljon egy rövidebb felhasznlónevet használni (maximum ${ n } karakter)",
         "Próbáljon egy rövidebb felhasznlónevet használni (maximum ${ n } karakter)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "A név maximum ${ MAX_NAME_LENGTH } karakter hosszú lehet",
+        "A név maximum ${ MAX_NAME_LENGTH } karakter hosszú lehet"
+      ],
+      "Name must not be empty": [
+        "A név nem lehet üres"
+      ],
+      "Name must not contain slashes (/)": [
+        "A név nem tartalmazhat perjeleket (/)"
       ]
     },
     "Video control": {

@@ -84,6 +84,9 @@
       "Add email": [
         "Dodaj e-poštni naslov"
       ],
+      "Add filter": [
+        "Dodaj filter"
+      ],
       "Add group": [
         "Dodaj skupino"
       ],
@@ -347,6 +350,9 @@
       ],
       "Copy version number to clipboard": [
         "Kopiraj številko različice v odložišče"
+      ],
+      "Create": [
+        "Ustvari"
       ],
       "Create a new contact group": [
         "Ustvari novo skupino stikov"
@@ -927,6 +933,9 @@
       "More info: ${ safeTitle }": [
         "Več informacij: ${ safeTitle }"
       ],
+      "More options": [
+        "Več možnosti"
+      ],
       "More options for accounts": [
         "Več možnosti za račune"
       ],
@@ -996,6 +1005,9 @@
       "Never show": [
         "Nikoli ne pokaži"
       ],
+      "New folder": [
+        "Nova mapa"
+      ],
       "New message": [
         "Novo sporočilo"
       ],
@@ -1034,9 +1046,6 @@
       ],
       "Open": [
         "Odpri"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Odpri ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Odprite nastavitve za ${ CALENDAR_APP_NAME }"
@@ -1139,9 +1148,6 @@
       ],
       "Remove": [
         "Odstrani"
-      ],
-      "Remove ${ attachmentName }": [
-        "Odstrani priponko ${ attachmentName }"
       ],
       "Remove button": [
         "Odstranite gumb"
@@ -1425,6 +1431,9 @@
       "Star": [
         "Označi z zvezdico"
       ],
+      "Start free trial": [
+        "Začnite brezplačni preizkus"
+      ],
       "Start import": [
         "Začni uvažati"
       ],
@@ -1574,6 +1583,9 @@
       ],
       "Upgrade now": [
         "Nadgradi zdaj"
+      ],
+      "Upload": [
+        "Naloži"
       ],
       "Upload and share files": [
         "Naloži in deli datoteke"
@@ -4103,9 +4115,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Če želite še naprej prejemati in pošiljati sporočila Gmail v ${ BRAND_NAME }, znova povežite svoje račune."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Za nadaljevanje uporabe storitve ${ LUMO_SHORT_APP_NAME } v ${ MAIL_APP_NAME } jo dodajte v vašo naročnino."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Če želite še naprej uporabljati pisnega pomočnika, ga dodajte v svojo naročnino."
       ],
@@ -4912,6 +4921,9 @@
       "No external key retrieved for user is valid for sending": [
         "Nobeden od zunanjih ključev za uporabnika ni veljaven za pošiljanje sporočil"
       ],
+      "No file to upload": [
+        "Ni datoteke za nalaganje"
+      ],
       "No valid address found": [
         "Nobenega veljavnega naslova ni bilo mogoče najti."
       ],
@@ -5116,6 +5128,9 @@
       "Something went wrong while fetching available domains": [
         "Med pridobivanjem razpoložljivih domen je prišlo do napake"
       ],
+      "Something went wrong, please try again later": [
+        "Nekaj ​​je šlo narobe. Poskusite kasneje."
+      ],
       "Something went wrong. Please try again.": [
         "Nekaj je šlo narobe. Poskusite znova."
       ],
@@ -5251,8 +5266,14 @@
       "Unknown error.": [
         "Neznana napaka."
       ],
+      "Unknown location": [
+        "Neznana lokacija"
+      ],
       "Unknown payment token status": [
         "Neznano stanje žetona plačila"
+      ],
+      "Upload failed": [
+        "Nalaganje ni uspelo"
       ],
       "Username must begin with a letter or digit": [
         "Uporabniško ime se mora začeti s črko ali številko"
@@ -5265,6 +5286,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "S to metodo nam ni uspelo poslati potrditvenega kode."
+      ],
+      "We were not able to load some items": [
+        "Nekatere predmete ni bilo mogoče naložiti"
       ],
       "Wrong billing address": [
         "Napačen naslov za izstavitev računa"
@@ -5331,6 +5355,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Vašemu iskanju ustreza preveč rezultatov. Omejite iskanje in poskusite znova."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Naprava, katere ni možno dešifrirati"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Ime, ki ga ni mogoče dešifrirati"
       ]
     },
     "error": {
@@ -6817,6 +6847,12 @@
         "${ selectedContactsLength }/${ contactsLength } contacts selected",
         "${ selectedContactsLength }/${ contactsLength } contacts selected",
         "${ selectedContactsLength }/${ contactsLength } contacts selected"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } izbrano",
+        "${ selectedCount } izbrani",
+        "${ selectedCount } izbrane",
+        "${ selectedCount } izbranih"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } izbrana mapa",
@@ -8549,6 +8585,9 @@
       "This file is too large to preview": [
         "Ta datoteka je prevelika za predogled"
       ],
+      "This folder is empty": [
+        "Ta mapa je prazna"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "To povabilo je shranjeno v onemogočenem koledarju."
       ],
@@ -8825,6 +8864,9 @@
       "Upload picture": [
         "Naloži fotografijo"
       ],
+      "Uploaded": [
+        "Naloženo"
+      ],
       "Uppercase and lowercase letters": [
         "Velike in male črke"
       ],
@@ -8854,6 +8896,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Številka različice je bila uspešno kopirana v odložišče"
+      ],
+      "View only": [
+        "Samo za branje"
       ],
       "Visa Secure logo": [
         "Visa Secure logotip"
@@ -9029,6 +9074,9 @@
       "You cannot reply from the invited address.": [
         "Ne morete odgovoriti iz povabljenega naslova."
       ],
+      "You cannot undo this action.": [
+        "Tega dejanja ne morete razveljaviti."
+      ],
       "You do not have any messages here": [
         "Tukaj nimate nobenega sporočila."
       ],
@@ -9088,9 +9136,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Sporočilu niste dodali zadeve. Ali ga vseeno želite poslati?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Popolnoma (100 %) ste zapolnili vaš prostor za shranjevanje. Za nadaljnje pošiljanje sporočil lahko sprostite nekaj prostora ali nadgradite svoj račun z dodatnim prostorom za shranjevanje."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Dosegli ste največje število 5 odgovorov."
@@ -10123,6 +10168,9 @@
       "Message:": [
         "Sporočilo:"
       ],
+      "Modified": [
+        "Spremenjeno"
+      ],
       "Move ${ sidebarElementName }": [
         "Premakni ${ sidebarElementName }"
       ],
@@ -10146,6 +10194,9 @@
       ],
       "Moved to Trash": [
         "Premaknjeno v smetnjak"
+      ],
+      "My files": [
+        "Moje datoteke"
       ],
       "Name": [
         "Ime"
@@ -10309,6 +10360,9 @@
       "Scrollable content": [
         "Vsebina, po kateri se lahko pomikate"
       ],
+      "Search": [
+        "Išči"
+      ],
       "Search in": [
         "Išči v"
       ],
@@ -10321,11 +10375,17 @@
       "Sender": [
         "Pošiljatelj"
       ],
+      "Shared with me": [
+        "Deljeno z mano"
+      ],
       "Sign emails": [
         "Podpiši sporočila"
       ],
       "Signature": [
         "Podpis"
+      ],
+      "Size": [
+        "Velikost"
       ],
       "Size:": [
         "Velikost:"
@@ -15522,6 +15582,9 @@
       "Collaborate on documents": [
         "Sodelujte pri dokumentih"
       ],
+      "Computers": [
+        "Računalniki"
+      ],
       "Confirm recipient address?": [
         "Potrdi naslov prejemnika?"
       ],
@@ -15659,6 +15722,9 @@
       ],
       "Desktop": [
         "Namizje"
+      ],
+      "Devices": [
+        "Naprave"
       ],
       "Disconnected from Gmail": [
         "Povezava z Gmailom je prekinjena"
@@ -15975,6 +16041,9 @@
       "Moving a snoozed message": [
         "Premikanje preloženega sporočila"
       ],
+      "My files": [
+        "Moje datoteke"
+      ],
       "Need more aliases?": [
         "Potrebujete več vzdevkov?"
       ],
@@ -16074,6 +16143,9 @@
       "Phone numbers": [
         "Telefonske številke"
       ],
+      "Photos": [
+        "Fotografije"
+      ],
       "Preview": [
         "Predogled"
       ],
@@ -16164,6 +16236,9 @@
       "Schedule send:": [
         "Načrtuj pošiljanje:"
       ],
+      "Search results": [
+        "Rezultati iskanja"
+      ],
       "Security center": [
         "Varnostno središče"
       ],
@@ -16242,6 +16317,9 @@
       "Share your link": [
         "Delite vašo povezavo"
       ],
+      "Shared with me": [
+        "Deljeno z mano"
+      ],
       "Sign in and grant access": [
         "Prijavite se in dodelite dostop."
       ],
@@ -16263,14 +16341,14 @@
       "Snooze:": [
         "Dremež:"
       ],
+      "Sort files/folders": [
+        "Razporedi datoteke/mape"
+      ],
       "Start a new import": [
         "Začni z novim uvozom"
       ],
       "Start import process": [
         "Začni uvažati"
-      ],
-      "Storage capacity warning": [
-        "Opozorilo o zmogljivosti shranjevanja"
       ],
       "Subject missing": [
         "Sporočilo je brez zadeve"
@@ -16626,6 +16704,20 @@
         "Poskusite s krajšim uporabniškim imenom (največ ${ n } znaka)",
         "Poskusite s krajšim uporabniškim imenom (največ ${ n } znaki)",
         "Poskusite s krajšim uporabniškim imenom (največ ${ n } znakov)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znak",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znaka",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znake",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znakov"
+      ],
+      "Name must not be empty": [
+        "Ime ne sme biti prazno"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ime ne sme vsebovati poševnic (/)"
       ]
     },
     "Video control": {
