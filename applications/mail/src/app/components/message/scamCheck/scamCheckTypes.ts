@@ -8,6 +8,18 @@ export enum ScamCheckVerdict {
     NOT_SURE = 'not_sure',
 }
 
+export enum ScamCheckScreen {
+    INTRO = 'intro',
+    CHECKING = 'checking',
+    RESULTS = 'results',
+    ERROR = 'error',
+}
+
+export enum ScamCheckFailure {
+    GENERAL = 'general',
+    BUSY = 'busy',
+}
+
 export const MIN_SCAM_CHECK_REASONS = 2;
 export const MIN_NOT_SURE_REASONS = 1;
 export const MAX_SCAM_CHECK_REASONS = 3;
