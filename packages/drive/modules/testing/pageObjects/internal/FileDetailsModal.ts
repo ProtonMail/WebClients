@@ -195,4 +195,30 @@ export class FileDetailsModal extends BaseModal {
         await this.advancedDetailsExpandButton.click();
         return this.driver.actions.textContent(this.digestRow);
     }
+
+    /**
+     * In the unit of `size` (`15.06 KB`) and within 1 of it, like `verifyEncryptedSizeCloseTo`, for
+     * files whose encryption overhead differs from the one `size` was measured with. Retried for a second.
+     */
+    async verifyTotalSizeCloseTo(size: string) {
+        await this.verifyNotLoading(this.totalSize);
+        const parseSize = (text: string) => {
+            const [, value, unit] = text.trim().match(/^([\d.]+)\s*(\S+)$/) ?? [];
+            return { value: parseFloat(value), unit };
+        };
+        const expected = parseSize(size);
+        // A size in another unit is never close, whatever its number
+        const isClose = async () => {
+            const shown = parseSize((await this.driver.actions.textContent(this.totalSize)) || '');
+            return shown.unit === expected.unit && Math.abs(shown.value - expected.value) <= 1;
+        };
+        const deadline = Date.now() + 1000;
+        while (!(await isClose())) {
+            if (Date.now() > deadline) {
+                const shown = await this.driver.actions.textContent(this.totalSize);
+                throw new Error(`Total size should be close to ${size}, got ${shown}`);
+            }
+            await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+    }
 }

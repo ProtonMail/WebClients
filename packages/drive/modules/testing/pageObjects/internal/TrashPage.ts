@@ -50,4 +50,9 @@ export class TrashPage extends BasePage {
     isEmptyTrashButtonDisabled() {
         return this.emptyTrashNotification.verifyEmptyTrashDisabled();
     }
+
+    async restoreFiles(...fileNames: string[]) {
+        await this.fileBrowser.selectItems(...fileNames);
+        await this.restoreModal.restoreSelected();
+    }
 }
