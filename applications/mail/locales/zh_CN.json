@@ -1868,6 +1868,15 @@
       ],
       "Start free trial": [
         "开始免费试用"
+      ],
+      "Activate free trial": [
+        "激活免费试用"
+      ],
+      "Create an email address": [
+        "创建邮箱地址"
+      ],
+      "Go to inbox": [
+        "前往收件箱"
       ]
     },
     "action": {
@@ -4514,6 +4523,12 @@
       ],
       "We’ll remind you before it ends": [
         "结束前我们会提醒您"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "之后每月 ${ monthlyPrice }。可随时取消。"
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "试用您的首个 Plus 功能：创建一个额外邮箱地址，用于购物、新闻通讯或任何您需要的用途。"
       ]
     },
     "description": {
@@ -5792,6 +5807,12 @@
       ],
       "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
         "“${ shownFileName }”无法保存到 ${ DRIVE_APP_NAME }。"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "我们无法开始您的免费试用。请重试。"
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "我们无法验证您的银行卡。请检查卡片信息或尝试其他银行卡。"
       ]
     },
     "error": {
@@ -10116,6 +10137,15 @@
       ],
       "Your Gmail mailbox: ${ mailboxSize }": [
         "您的 Gmail 邮箱：${ mailboxSize }"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "免费至 ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail 已连接"
+      ],
+      "Importing in the background.": [
+        "正在后台导入。"
       ]
     },
     "info": {
@@ -14137,6 +14167,12 @@
       ],
       "New credit/debit card": [
         "添加信用卡/借记卡"
+      ],
+      "Bitcoin": [
+        "Bitcoin"
+      ],
+      "PayPal": [
+        "PayPal"
       ]
     },
     "Payment.Sepa.Action": {
@@ -17851,6 +17887,12 @@
       ],
       "With free trial": [
         "含免费试用"
+      ],
+      "Start your free trial": [
+        "开始您的免费试用"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "您的 ${ mailPlusName } 试用已开启！"
       ]
     },
     "Title header for keys table": {
