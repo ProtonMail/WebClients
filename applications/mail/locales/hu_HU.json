@@ -1715,6 +1715,12 @@
       ],
       "Upload": [
         "Feltöltés"
+      ],
+      "Create": [
+        "Létrehozás"
+      ],
+      "New folder": [
+        "Új mappa"
       ]
     },
     "action": {
@@ -2148,7 +2154,7 @@
         "Probléma a weboldal elérésével"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ]
     },
     "Button": {
@@ -5075,6 +5081,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nem dekódolható név"
+      ],
+      "Failed to create folder": [
+        "Nem sikerült létrehozni a mappát"
       ]
     },
     "error": {
@@ -8839,6 +8848,12 @@
       ],
       "You cannot undo this action.": [
         "Ez a művelet nem vonható vissza."
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Új foglalási oldal hozzáadásához távolítson el egy meglévőt a ${ CALENDAR_APP_NAME } Foglalási oldalak oldalsávjából."
+      ],
+      "View only": [
+        "Csak megtekintés"
       ]
     },
     "info": {
@@ -14506,7 +14521,7 @@
         "A(z) ${ feature } mostantól aktív"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "${ numMessages } message": [
         "${ numMessages } üzenet",
@@ -16219,6 +16234,18 @@
       ],
       "Expires": [
         "Lejár"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "A név maximum ${ MAX_NAME_LENGTH } karakter hosszú lehet",
+        "A név maximum ${ MAX_NAME_LENGTH } karakter hosszú lehet"
+      ],
+      "Name must not be empty": [
+        "A név nem lehet üres"
+      ],
+      "Name must not contain slashes (/)": [
+        "A név nem tartalmazhat perjeleket (/)"
       ]
     }
   }

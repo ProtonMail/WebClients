@@ -1877,7 +1877,31 @@
         "Enviar"
       ],
       "Connect your domain": [
-        "Ligue o seu domínio"
+        "Interligue o seu domínio"
+      ],
+      "Activate free trial": [
+        "Ativar período de testes gratuito"
+      ],
+      "Create": [
+        "Criar"
+      ],
+      "Create an email address": [
+        "Criar um endereço de correio eletrónico"
+      ],
+      "Go to inbox": [
+        "Ir para a caixa de entrada"
+      ],
+      "New folder": [
+        "Nova pasta"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Abrir ${ name } no ${ DRIVE_APP_NAME }"
+      ],
+      "Save here": [
+        "Guardar aqui"
+      ],
+      "Start free trial": [
+        "Iniciar período de testes gratuito"
       ]
     },
     "action": {
@@ -4523,6 +4547,44 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
         "Para utilizar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }, adicione-o à sua subscrição."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia do ${ mailPlusName }, grátis. Hoje ${ todayPrice }.",
+        "${ BYOE_FREE_TRIAL_DAYS } dias do ${ mailPlusName }, grátis. Hoje ${ todayPrice }."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Voltar para Free, a não ser que atualize"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Traga as suas mensagens antigas e receba novas. Desbloqueie ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName }, grátis.",
+        "Traga as suas mensagens antigas e receba novas. Desbloqueie ${ BYOE_FREE_TRIAL_DAYS } dias de ${ mailPlusName }, grátis."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Acesso completo do ${ mailPlusName }"
+      ],
+      "Lightweight model for everyday tasks": [
+        "Modelo leve para as tarefas diárias"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Nada para cancelar. Atualize em qualquer altura."
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Receba novas mensagens do Gmail no ${ MAIL_APP_NAME }. As suas mensagens antigas ficam no Gmail."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Depois ${ monthlyPrice }/mês. Cancele em qualquer altura."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Experimente a sua primeira funcionalidade Plus: crie um endereço de correio eletrónico extra para as compras, boletins informativos, ou para o que precisar."
+      ],
+      "We’ll remind you before it ends": [
+        "Nós vamos lembrá-lo antes de terminar"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -5743,6 +5805,30 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Utilize letras minúsculas, números, e hífenes."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
+      "Failed to create folder": [
+        "Erro na criação da pasta"
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "A desencriptação do código do marcador falhou: ${ message }"
+      ],
+      "Failed to open folder": [
+        "Não foi possível abrir a pasta"
+      ],
+      "Something went wrong, please try again later": [
+        "Ocorreu algo de errado, por favor, tente novamente mais tarde"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Ocorreu algo de errado. Recarregue a página e tente novamente."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Nós não conseguimos iniciar o seu período de testes gratuito. Por favor, tente novamente."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Nós não conseguimos verificar o seu cartão. Verifique os detalhes ou tente outro cartão."
       ]
     },
     "error": {
@@ -10107,6 +10193,103 @@
       ],
       "You can add a domain or subdomain later in Settings.": [
         "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } mês grátis",
+        "${ BYOE_FREE_TRIAL_DAYS } meses grátis"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
+      "All filters removed": [
+        "Todos os filtros removidos"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Verificámos o suporte da ${ BRAND_NAME }"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
+      ],
+      "Document in foundation-search index": [
+        "Documento no índice de pesquisa da fundação"
+      ],
+      "Drafted an ${ kind }": [
+        "Redigiu um ${ kind }"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuito até ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail conetado"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Olá, ${ LUMO_SHORT_APP_NAME }, eu vou estar ausente e quero configurar uma resposta de ausência temporária. Pergunte-me as datas e o que deve dizer e depois mostre-me a mensagem antes de a ativar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Olá, ${ LUMO_SHORT_APP_NAME }, explique-me como me pode ajudar com a minha caixa de correio. Que tipo de coisas eu posso pedir, e com o que é que não me pode ajudar?"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
+      "Importing in the background.": [
+        "Importar em segundo plano."
+      ],
+      "Lookup of document ${ lookup.result.docId }": [
+        "Pesquisa do documento ${ lookup.result.docId }"
+      ],
+      "More storage for your import": [
+        "Mais armazenamento para a sua importação"
+      ],
+      "No folders here": [
+        "Sem pastas aqui"
+      ],
+      "No other folders here": [
+        "Sem outras pastas aqui"
+      ],
+      "Open a folder first": [
+        "Abra primeiro uma pasta"
+      ],
+      "Premium features from day one": [
+        "Funcionalidades Premium desde o primeiro dia"
+      ],
+      "Rewrote the draft": [
+        "Reescreveu o rascunho"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "A guardar ${ name } no ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "A guardar para ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "A guardar para ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "As respostas do inquérito não são encriptadas de ponta a ponta. Por favor, não partilhe nenhuma informação confidencial."
+      ],
+      "This folder is view only": [
+        "Esta pasta é só de visualização"
+      ],
+      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
+        "Este endereço do Gmail está registado com outra conta da ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, IA ${ LUMO_SHORT_APP_NAME } , e outros). Nós estamos a trabalhar para tornar esta ligação perfeita, mas por enquanto precisará de seguir alguns passos."
+      ],
+      "Unlimited folders and labels": [
+        "Pastas e etiquetas ilimitadas"
+      ],
+      "View only": [
+        "Ver apenas"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "A sua caixa de correio do Gmail: ${ mailboxSize }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ]
     },
     "info": {
@@ -11509,6 +11692,15 @@
       ],
       "Sieve script": [
         "Comando Sieve"
+      ],
+      "Custom date range": [
+        "Intervalo de datas personalizado"
+      ],
+      "IndexedDB store": [
+        "Armazenamento IndexedDB"
+      ],
+      "Unlocks free trial": [
+        "Desbloqueia o teste gratuito"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13340,6 +13532,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "O seu endereço do ${ BRAND_NAME } está pronto a usar"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" criado com sucesso"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -13437,6 +13632,9 @@
       ],
       "Your subscription renews soon": [
         "A sua subscrição renova em breve."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ]
     },
     "Offer fearue": {
@@ -13721,6 +13919,27 @@
       ],
       "Use it for private or sensitive mail": [
         "Utilize-o para correio privado ou sensível"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Como ouviu falar da ${ BRAND_NAME }?"
+      ],
+      "Just exploring for now": [
+        "Apenas a explorar por agora"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Manter o meu ''e-mail'' atual, utilizar ${ BRAND_NAME } para o correio que precisa de privacidade adicional"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Redes sociais ou um fórum, exemplo, Instagram ou Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Mudar do meu ''e-mail'' atual para aqui ao longo do tempo"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Utilize-o sobretudo para inscrições e contas"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Porque aderiu ao ${ MAIL_APP_NAME }?"
       ]
     },
     "Onboarding Proton": {
@@ -13809,6 +14028,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ]
     },
     "Option": {
@@ -14662,6 +14884,9 @@
       ],
       "your-organization": [
         "a-sua-organização"
+      ],
+      "New folder": [
+        "Nova pasta"
       ]
     },
     "Placeholder for contact group name": {
@@ -17926,6 +18151,27 @@
       ],
       "Search results": [
         "Resultados da procura"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
+      ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "Atenção: este Gmail está associado a outra conta do ${ BRAND_NAME }"
+      ],
+      "Save to folder": [
+        "Guardar na pasta"
+      ],
+      "Start your free trial": [
+        "Comece o seu período de testes gratuito"
+      ],
+      "Today": [
+        "Hoje"
+      ],
+      "With free trial": [
+        "Com teste gratuito"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "O seu período de testes do ${ mailPlusName } está ativo!"
       ]
     },
     "Title header for keys table": {
@@ -18067,6 +18313,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "A sua frase de recuperação está desatualizada. Obtenha uma nova para poder continuar a recuperar os seus dados."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Abrir no ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18720,6 +18969,61 @@
       ],
       "Starred": [
         "Com estrela"
+      ],
+      "${ count } filter": [
+        "${ count } filtro",
+        "${ count } filtros"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Custom range": [
+        "Intervalo personalizado"
+      ],
+      "Custom range…": [
+        "Intervalo personalizado…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Unread": [
+        "Não lida"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Últimos 30 dias"
+      ],
+      "Last 7 days": [
+        "Últimos 7 dias"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "O nome deve ter no máximo ${ MAX_NAME_LENGTH } carácter",
+        "O nome deve ter no máximo ${ MAX_NAME_LENGTH } carateres"
+      ],
+      "Name must not be empty": [
+        "O nome não pode estar vazio"
+      ],
+      "Name must not contain slashes (/)": [
+        "O nome não deve conter barras (/)"
       ]
     }
   }

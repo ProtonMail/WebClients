@@ -1832,6 +1832,15 @@
       ],
       "Upload": [
         "Upload"
+      ],
+      "Create": [
+        "Opret"
+      ],
+      "New folder": [
+        "Ny mappe"
+      ],
+      "Start free trial": [
+        "Start gratis prøveperiode"
       ]
     },
     "action": {
@@ -5706,6 +5715,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn, der ikke kan dekrypteres"
+      ],
+      "Failed to create folder": [
+        "Kunne ikke oprette mappe"
+      ],
+      "Something went wrong, please try again later": [
+        "Noget gik galt, prøv igen senere"
       ]
     },
     "error": {
@@ -10040,6 +10055,12 @@
       ],
       "You cannot undo this action.": [
         "Du kan ikke fortryde denne handling."
+      ],
+      "All filters removed": [
+        "Alle filtre fjernet"
+      ],
+      "View only": [
+        "Kun visning"
       ]
     },
     "info": {
@@ -11457,6 +11478,9 @@
       ],
       "Size": [
         "Størrelse"
+      ],
+      "Custom date range": [
+        "Brugerdefineret datointerval"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13292,6 +13316,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Din ${ BRAND_NAME }-adresse er klar til brug"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" oprettet"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -18568,6 +18595,53 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Nedgrader til ${ passBasicPlanTitle }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Sidste 30 dage"
+      ],
+      "Last 7 days": [
+        "Sidste 7 dage"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre"
+      ],
+      "Category": [
+        "Kategori"
+      ],
+      "Category:": [
+        "Kategori:"
+      ],
+      "Custom range": [
+        "Brugerdefineret interval"
+      ],
+      "Custom range…": [
+        "Brugerdefineret interval..."
+      ],
+      "Date": [
+        "Dato"
+      ],
+      "Date:": [
+        "Dato:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Navnet må højst være på ${ MAX_NAME_LENGTH } tegn",
+        "Navnet må højst være på ${ MAX_NAME_LENGTH } tegn"
+      ],
+      "Name must not be empty": [
+        "Navn må ikke være tomt"
+      ],
+      "Name must not contain slashes (/)": [
+        "Navnet må ikke indeholde skråstreger (/)"
       ]
     }
   }

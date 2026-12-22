@@ -1890,6 +1890,30 @@
       ],
       "Searching in ${ folderName }. Change folder": [
         "${ folderName } içinde aranıyor. Klasör değiştir"
+      ],
+      "Activate free trial": [
+        "Ücretsiz denemeyi etkinleştir"
+      ],
+      "Create": [
+        "Ekle"
+      ],
+      "Create an email address": [
+        "E-posta adresi oluşturun"
+      ],
+      "Go to inbox": [
+        "Gelen kutusuna git"
+      ],
+      "New folder": [
+        "Yeni klasör"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "${ name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
+      ],
+      "Save here": [
+        "Buraya kaydet"
+      ],
+      "Start free trial": [
+        "Ücretsiz deneme süresini başlat"
       ]
     },
     "action": {
@@ -4550,6 +4574,32 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısını kullanmak için aboneliğinize ekleyin."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }.",
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Yükseltmediğiniz sürece Free sürüme geri dönersiniz"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın."
+      ],
+      "Full ${ mailPlusName } access": [
+        "${ mailPlusName } tarifesine tam erişim"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "İptal edilecek bir şey yok. İstediğiniz zaman yükseltebilirsiniz."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Ardından ${ monthlyPrice }/ay. İstediğiniz zaman iptal edebilirsiniz."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "İlk Plus özelliğinizi deneyin: Alışveriş, bültenler ya da ihtiyacınız olan her şey için ek bir e-posta adresi oluşturun."
+      ],
+      "We’ll remind you before it ends": [
+        "Süre dolmadan size hatırlatacağız"
       ]
     },
     "description": {
@@ -5872,6 +5922,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "Failed to create folder": [
+        "Klasör oluşturulamadı."
+      ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
+      ],
+      "Something went wrong, please try again later": [
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Ücretsiz denemenizi başlatamadık. Lütfen tekrar deneyin."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Kartınızı doğrulayamadık. Bilgileri kontrol edin veya başka bir kart deneyin."
       ]
     },
     "error": {
@@ -10332,6 +10397,61 @@
       ],
       "${ label } filter removed": [
         "${ label } filtresi kaldırıldı"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz",
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz"
+      ],
+      "All filters removed": [
+        "Tüm filtreler kaldırıldı"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "${ trialEndLabel } tarihine kadar ücretsiz"
+      ],
+      "Gmail connected": [
+        "Gmail bağlandı"
+      ],
+      "Importing in the background.": [
+        "İçe aktarma arka planda devam ediyor."
+      ],
+      "More storage for your import": [
+        "İçe aktarmanız için daha fazla depolama alanı"
+      ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
+      ],
+      "Premium features from day one": [
+        "İlk günden itibaren ücretli özellikler"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "${ name } dosyası ${ DRIVE_APP_NAME } üzerine kaydediliyor"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "${ DRIVE_APP_NAME } üzerine kaydediliyor…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "${ DRIVE_APP_NAME } üzerine kaydediliyor… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
+      "Unlimited folders and labels": [
+        "Sınırsız sayıda klasör ve etiket"
+      ],
+      "View only": [
+        "Yalnızca görüntüleme"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Gmail e-posta kutunuz: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11764,6 +11884,12 @@
       ],
       "Search 2.0": [
         "Arama 2.0"
+      ],
+      "Custom date range": [
+        "Özel tarih aralığı"
+      ],
+      "Unlocks free trial": [
+        "Ücretsiz denemenin kilidini açar"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13607,6 +13733,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "${ BRAND_NAME } adresiniz kullanılmaya hazır"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" eklendi"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14956,6 +15085,9 @@
       ],
       "Search…": [
         "Ara…"
+      ],
+      "New folder": [
+        "Yeni klasör"
       ]
     },
     "Placeholder for contact group name": {
@@ -18229,6 +18361,21 @@
       ],
       "Search results": [
         "Arama sonuçları"
+      ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
+      "Start your free trial": [
+        "Ücretsiz denemenizi başlatın"
+      ],
+      "Today": [
+        "Bugün"
+      ],
+      "With free trial": [
+        "Ücretsiz deneme ile"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "${ mailPlusName } denemeniz başladı!"
       ]
     },
     "Title header for keys table": {
@@ -18370,6 +18517,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } uygulamasında aç"
       ]
     },
     "tooltip": {
@@ -19035,6 +19185,55 @@
       ],
       "Unread": [
         "Okunmamış"
+      ],
+      "${ count } filter": [
+        "${ count } filtre",
+        "${ count } filtre"
+      ],
+      "Custom range": [
+        "Özel aralık"
+      ],
+      "Custom range…": [
+        "Özel aralık..."
+      ],
+      "Date": [
+        "Tarih"
+      ],
+      "Date:": [
+        "Tarih:"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Son 30 gün"
+      ],
+      "Last 7 days": [
+        "Son 7 gün"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir",
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir"
+      ],
+      "Name must not be empty": [
+        "Ad boş olamaz"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ad içinde bölü karakteri bulunmamalıdır (/)"
       ]
     }
   }

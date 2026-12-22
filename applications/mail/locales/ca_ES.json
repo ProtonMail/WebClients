@@ -1856,7 +1856,7 @@
         "Neteja-ho tot"
       ],
       "Current search: ${ parts }. Change search": [
-        "Cerca actual: ${ parts }. Canvia la cerca"
+        "Cerca actual: ${ parts }. Canviar la cerca"
       ],
       "Forward": [
         "Reenvia"
@@ -1880,7 +1880,7 @@
         "Cerca missatges"
       ],
       "Searching in ${ folderName }. Change folder": [
-        "S'està cercant a ${ folderName }. Canvia de carpeta"
+        "S'està cercant a ${ folderName }. Canviar de carpeta"
       ],
       "Sort by ${ sortLabel }": [
         "Ordena per ${ sortLabel }"
@@ -1890,6 +1890,30 @@
       ],
       "Upload": [
         "Carrega"
+      ],
+      "Activate free trial": [
+        "Activa la prova gratuïta"
+      ],
+      "Create": [
+        "Crear"
+      ],
+      "Create an email address": [
+        "Crea una adreça de correu electrònic"
+      ],
+      "Go to inbox": [
+        "Aneu a la safata d'entrada"
+      ],
+      "New folder": [
+        "Crea una carpeta"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Obre ${ name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Save here": [
+        "Desar-ho aquí"
+      ],
+      "Start free trial": [
+        "Inicia el període de prova gratuït"
       ]
     },
     "action": {
@@ -4550,6 +4574,32 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
         "Per fer servir l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }, afegiu-lo a la vostra subscripció."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts. ${ todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts. ${ todayPrice } avui."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Torneu al pla gratuït, tret que milloreu el pla"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Accés complet a ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Res a cancel·lar. Milloreu el pla en qualsevol moment."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Després ${ monthlyPrice }/mes. Cancel·leu en qualsevol moment."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Proveu la vostra primera característica Plus: creeu una adreça de correu electrònic addicional per a compres, butlletins o allò que necessiteu."
+      ],
+      "We’ll remind you before it ends": [
+        "Us ho recordarem abans que acabi"
       ]
     },
     "description": {
@@ -5872,6 +5922,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "Failed to create folder": [
+        "No s'ha pogut crear la carpeta"
+      ],
+      "Failed to open folder": [
+        "No s'ha pogut obrir la carpeta"
+      ],
+      "Something went wrong, please try again later": [
+        "Alguna cosa ha anat malament. Torneu-ho a provar més tard"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "No hem pogut iniciar la vostra prova gratuïta. Torneu-ho a provar."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "No hem pogut verificar la vostra targeta. Reviseu les dades o proveu amb una altra targeta."
       ]
     },
     "error": {
@@ -10283,7 +10348,7 @@
         "S'ha afegit el filtre ${ label }"
       ],
       "${ label } filter removed": [
-        "S'ha esborrat el filtre ${ label }"
+        "S'ha eliminat el filtre ${ label }"
       ],
       "${ selectedCount } selected": [
         "${ selectedCount } seleccionat",
@@ -10332,6 +10397,61 @@
       ],
       "You cannot undo this action.": [
         "No pots desfer aquesta acció."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia gratuït",
+        "${ BYOE_FREE_TRIAL_DAYS } dies gratuïts"
+      ],
+      "All filters removed": [
+        "S’han eliminat tots els filtres"
+      ],
+      "Could not check folder permissions": [
+        "No s'han pogut comprovar els permisos de la carpeta"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuït fins al ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "S'ha connectat Gmail"
+      ],
+      "Importing in the background.": [
+        "S'està important en segon pla."
+      ],
+      "More storage for your import": [
+        "Més espai d'emmagatzematge per a la importació"
+      ],
+      "No folders here": [
+        "Aquí no hi ha cap carpeta"
+      ],
+      "No other folders here": [
+        "Aquí no hi ha cap altra carpeta"
+      ],
+      "Open a folder first": [
+        "Obriu primer una carpeta"
+      ],
+      "Premium features from day one": [
+        "Característiques prèmium des del primer dia"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "S'està desant ${ name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "S'està desant a ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "S'està desant a ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "Aquesta carpeta és només de lectura"
+      ],
+      "Unlimited folders and labels": [
+        "Nombre il·limitat de carpetes i etiquetes"
+      ],
+      "View only": [
+        "Només lectura"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "La vostra bústia de Gmail: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11764,6 +11884,12 @@
       ],
       "Size": [
         "Mida"
+      ],
+      "Custom date range": [
+        "Interval de dates personalitzat"
+      ],
+      "Unlocks free trial": [
+        "Desbloqueja la prova gratuïta"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13607,6 +13733,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "La vostra adreça de ${ BRAND_NAME } ja està a punt per fer-se servir"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "S'ha creat \"${ ellipsedName }\""
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14956,6 +15085,9 @@
       ],
       "Search…": [
         "Cerca…"
+      ],
+      "New folder": [
+        "Nova carpeta"
       ]
     },
     "Placeholder for contact group name": {
@@ -18229,6 +18361,21 @@
       ],
       "Search results": [
         "Resultats de la cerca"
+      ],
+      "Save to folder": [
+        "Desa a la carpeta"
+      ],
+      "Start your free trial": [
+        "Comenceu la prova gratuïta"
+      ],
+      "Today": [
+        "Avui"
+      ],
+      "With free trial": [
+        "Amb prova gratuïta"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "La prova de ${ mailPlusName } és activa!"
       ]
     },
     "Title header for keys table": {
@@ -18370,6 +18517,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Obrir-ho a ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -19016,7 +19166,7 @@
         "Té adjunts"
       ],
       "Remove ${ label }": [
-        "Esborra ${ label }"
+        "Elimina ${ label }"
       ],
       "Category": [
         "Categoria"
@@ -19041,14 +19191,49 @@
       ],
       "Unread": [
         "No llegits"
+      ],
+      "${ count } filter": [
+        "${ count } filtre",
+        "${ count } filtres"
+      ],
+      "Custom range": [
+        "Interval personalitzat"
+      ],
+      "Custom range…": [
+        "Interval personalitzat…"
       ]
     },
     "Search date": {
       "Last 30 days": [
-        "Últims 30 dies"
+        "Els darrers 30 dies"
       ],
       "Last 7 days": [
         "Últims 7 dies"
+      ],
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } carpeta",
+        "${ count } carpetes"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } element",
+        "${ itemCount } elements"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "El nom ha de tenir com a màxim ${ MAX_NAME_LENGTH } caràcter",
+        "El nom ha de tenir com a màxim ${ MAX_NAME_LENGTH } caràcters"
+      ],
+      "Name must not be empty": [
+        "El nom no pot estar buit"
+      ],
+      "Name must not contain slashes (/)": [
+        "El nom no pot contenir barres (/)"
       ]
     }
   }

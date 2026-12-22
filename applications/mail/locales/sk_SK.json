@@ -1904,6 +1904,24 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Použiť subdoménu ${ BRAND_NAME }"
+      ],
+      "Activate free trial": [
+        "Aktivovať bezplatné skúšobné obdobie"
+      ],
+      "Create": [
+        "Vytvoriť"
+      ],
+      "Create an email address": [
+        "Vytvoriť emailovú adresu"
+      ],
+      "Go to inbox": [
+        "Prejsť do doručenej pošty"
+      ],
+      "New folder": [
+        "Nový priečinok"
+      ],
+      "Start free trial": [
+        "Začať bezplatnú skúšobnú verziu"
       ]
     },
     "action": {
@@ -4628,6 +4646,12 @@
       ],
       "Your team's email addresses will use it, like you@yourdomain.com.": [
         "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Potom ${ monthlyPrice }/mesiac. Zrušiť môžete kedykoľvek."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Vyskúšajte prvú funkciu Plus: vytvorte si ďalšiu emailovú adresu na nákupy, newslettre alebo čokoľvek, čo potrebujete."
       ]
     },
     "description": {
@@ -5978,6 +6002,18 @@
       ],
       "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
         "Súbor „${ shownFileName }“ nie je možné uložiť do ${ DRIVE_APP_NAME }."
+      ],
+      "Failed to create folder": [
+        "Nepodarilo sa vytvoriť priečinok"
+      ],
+      "Something went wrong, please try again later": [
+        "Niečo sa pokazilo, skúste to znova neskôr, prosím"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Bezplatné skúšobné obdobie sa nepodarilo spustiť. Skúste to znova, prosím."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Kartu sa nepodarilo overiť. Skontrolujte údaje alebo skúste inú kartu."
       ]
     },
     "error": {
@@ -10710,6 +10746,21 @@
       ],
       "Your team's email addresses will end in:": [
         "Emailové adresy vášho tímu budú končiť na:"
+      ],
+      "All filters removed": [
+        "Všetky filtre boli odstránené"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Zadarmo do ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail je pripojený"
+      ],
+      "Importing in the background.": [
+        "Import prebieha na pozadí."
+      ],
+      "View only": [
+        "Len na prezeranie"
       ]
     },
     "info": {
@@ -12158,6 +12209,9 @@
       ],
       "Subdomain name": [
         "Názov subdomény"
+      ],
+      "Custom date range": [
+        "Vlastné obdobie"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -14101,6 +14155,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Vaša adresa ${ BRAND_NAME } je pripravená na použitie"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ úspešne vytvorené"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -18931,6 +18988,12 @@
       ],
       "Your subdomain is ready": [
         "Vaša subdoména je pripravená"
+      ],
+      "Start your free trial": [
+        "Začať bezplatné skúšobné obdobie"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Skúšobné obdobie plánu ${ mailPlusName } sa začalo!"
       ]
     },
     "Title header for keys table": {
@@ -19806,6 +19869,9 @@
       ],
       "Last 7 days": [
         "Posledných 7 dní"
+      ],
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
       ]
     },
     "Search filter": {
@@ -19841,6 +19907,32 @@
       ],
       "Unread": [
         "Neprečítané"
+      ],
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre",
+        "${ count } filtrov",
+        "${ count } filtrov"
+      ],
+      "Custom range": [
+        "Vlastné obdobie"
+      ],
+      "Custom range…": [
+        "Vlastné obdobie…"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znak",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znaky",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov"
+      ],
+      "Name must not be empty": [
+        "Názov nemôže byť prázdny"
+      ],
+      "Name must not contain slashes (/)": [
+        "Názov nesmie obsahovať lomky (/)"
       ]
     }
   }

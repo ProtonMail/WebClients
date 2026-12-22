@@ -1778,6 +1778,15 @@
       ],
       "Upload": [
         "Вивантажити"
+      ],
+      "Create": [
+        "Створити"
+      ],
+      "New folder": [
+        "Нова тека"
+      ],
+      "Start free trial": [
+        "Почати безплатний пробний період"
       ]
     },
     "action": {
@@ -5623,6 +5632,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Нерозшифровна назва"
+      ],
+      "Failed to create folder": [
+        "Не вдалося створити папку"
+      ],
+      "Something went wrong, please try again later": [
+        "Сталася помилка. Будь ласка, спробуйте ще раз пізніше"
       ]
     },
     "error": {
@@ -9794,6 +9809,9 @@
       ],
       "You cannot undo this action.": [
         "Цю дію не можна скасувати."
+      ],
+      "View only": [
+        "Лише перегляд"
       ]
     },
     "info": {
@@ -12956,6 +12974,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Ваша адреса ${ BRAND_NAME } готова до використання"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "«${ ellipsedName }» успішно створено"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -18237,6 +18258,20 @@
       ],
       "Passcode:": [
         "Код доступу"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символу",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів",
+        "Назва повинна бути до ${ MAX_NAME_LENGTH } символів"
+      ],
+      "Name must not be empty": [
+        "Назва не може бути порожня"
+      ],
+      "Name must not contain slashes (/)": [
+        "Назва не повинна містити скісних рисок (/)"
       ]
     }
   }

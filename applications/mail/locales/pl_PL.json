@@ -1790,6 +1790,15 @@
       ],
       "Upload": [
         "Prześlij"
+      ],
+      "Create": [
+        "Utwórz"
+      ],
+      "New folder": [
+        "Nowy folder"
+      ],
+      "Start free trial": [
+        "Rozpocznij darmową wersję próbną"
       ]
     },
     "action": {
@@ -5466,6 +5475,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Zaszyfrowana nazwa"
+      ],
+      "Failed to create folder": [
+        "Nie udało się utworzyć folderu"
+      ],
+      "Something went wrong, please try again later": [
+        "Coś poszło nie tak. Spróbuj ponownie później"
       ]
     },
     "error": {
@@ -9796,6 +9811,9 @@
       ],
       "You cannot undo this action.": [
         "Tej akcji nie można cofnąć."
+      ],
+      "View only": [
+        "Tylko do odczytu"
       ]
     },
     "info": {
@@ -12945,6 +12963,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Twój adres ${ BRAND_NAME } jest gotowy do użycia"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "Pomyślnie utworzono „${ ellipsedName }”"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -18298,6 +18319,20 @@
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znak",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaki",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków"
+      ],
+      "Name must not be empty": [
+        "Nazwa nie może być pusta"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nazwa nie może zawierać ukośników (/)"
       ]
     }
   }

@@ -1878,6 +1878,27 @@
       ],
       "Upload": [
         "Uploaden"
+      ],
+      "Activate free trial": [
+        "Gratis proefperiode activeren"
+      ],
+      "Create": [
+        "Aanmaken"
+      ],
+      "Create an email address": [
+        "E-mailadres aanmaken"
+      ],
+      "Go to inbox": [
+        "Naar postvak IN gaan"
+      ],
+      "New folder": [
+        "Nieuwe map"
+      ],
+      "Save here": [
+        "Hier opslaan"
+      ],
+      "Start free trial": [
+        "Start gratis proefperiode"
       ]
     },
     "action": {
@@ -4523,6 +4544,16 @@
       ],
       "Your emails come with you": [
         "Uw e-mails gaan met u mee"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dag ${ mailPlusName }, gratis. Vandaag voor ${ todayPrice }.",
+        "${ BYOE_FREE_TRIAL_DAYS } dagen ${ mailPlusName }, gratis. Vandaag voor ${ todayPrice }."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Daarna ${ monthlyPrice } per maand. U kunt op elk moment annuleren."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Probeer uw eerste Plus-functie: maak een extra e-mailadres aan voor winkelen, nieuwsbrieven of wat u maar nodig hebt."
       ]
     },
     "description": {
@@ -5839,6 +5870,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Onversleutelbare naam"
+      ],
+      "Failed to create folder": [
+        "Mislukt om map aan te maken"
+      ],
+      "Failed to open folder": [
+        "De map kon niet worden geopend"
+      ],
+      "Something went wrong, please try again later": [
+        "Er ging iets mis, probeer het later nog eens"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "We konden uw gratis proefperiode niet starten. Probeer het opnieuw."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "We konden uw kaart niet verifiëren. Controleer de kaartgegevens of probeer met een andere kaart."
       ]
     },
     "error": {
@@ -10290,6 +10336,36 @@
       ],
       "You cannot undo this action.": [
         "U kunt deze actie niet ongedaan maken."
+      ],
+      "Could not check folder permissions": [
+        "De machtigingen voor de map konden niet worden gecontroleerd"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratis tot ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail gekoppeld"
+      ],
+      "Importing in the background.": [
+        "Importeren gebeurt op de achtergrond."
+      ],
+      "More storage for your import": [
+        "Meer opslagruimte voor uw import"
+      ],
+      "No folders here": [
+        "Hier zijn geen mappen"
+      ],
+      "No other folders here": [
+        "Hier zijn geen andere mappen"
+      ],
+      "Open a folder first": [
+        "Open eerst een map"
+      ],
+      "This folder is view only": [
+        "Deze map is alleen-lezen"
+      ],
+      "View only": [
+        "Alleen weergeven"
       ]
     },
     "info": {
@@ -11719,6 +11795,9 @@
       ],
       "Size": [
         "Grootte"
+      ],
+      "Unlocks free trial": [
+        "Geeft toegang tot een gratis proefperiode"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13562,6 +13641,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Uw ${ BRAND_NAME }-adres is klaar voor gebruik"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" succesvol aangemaakt"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14908,6 +14990,9 @@
       ],
       "yourdomain.com": [
         "uwdomein.com"
+      ],
+      "New folder": [
+        "Nieuwe map"
       ]
     },
     "Placeholder for contact group name": {
@@ -18178,6 +18263,15 @@
       ],
       "Search results": [
         "Zoekresultaten"
+      ],
+      "Save to folder": [
+        "Opslaan in map"
+      ],
+      "Start your free trial": [
+        "Uw gratis proefperiode starten"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Uw proefperiode van ${ mailPlusName } is actief!"
       ]
     },
     "Title header for keys table": {
@@ -18945,6 +19039,28 @@
     "Admin role name": {
       "Copy of ${ translatedName }": [
         "Kopie van ${ translatedName }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } map",
+        "${ count } mappen"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Naam mag maximaal ${ MAX_NAME_LENGTH } teken lang zijn",
+        "Naam mag maximaal ${ MAX_NAME_LENGTH } tekens lang zijn"
+      ],
+      "Name must not be empty": [
+        "Naam mag niet leeg zijn"
+      ],
+      "Name must not contain slashes (/)": [
+        "Naam mag geen schuine strepen (/) bevatten"
       ]
     }
   }

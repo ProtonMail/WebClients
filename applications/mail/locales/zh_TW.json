@@ -1766,6 +1766,15 @@
       ],
       "Upload": [
         "上傳"
+      ],
+      "Create": [
+        "創建"
+      ],
+      "New folder": [
+        "新資料夾"
+      ],
+      "Start free trial": [
+        "開始免費試用"
       ]
     },
     "action": {
@@ -5420,6 +5429,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️無法解密的名字"
+      ],
+      "Failed to create folder": [
+        "建立資料夾失敗"
       ]
     },
     "error": {
@@ -9297,6 +9309,21 @@
       ],
       "You cannot undo this action.": [
         "此操作無法復原。"
+      ],
+      "All filters removed": [
+        "已移除所有篩選條件"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "儲存 ${ name } 至 ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "儲存至 ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "儲存至 ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "View only": [
+        "僅能檢視"
       ]
     },
     "info": {
@@ -10616,6 +10643,9 @@
       ],
       "Size": [
         "大小"
+      ],
+      "Custom date range": [
+        "自定日期範圍"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12310,6 +12340,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "您的 ${ BRAND_NAME } 位址已就緒"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "「${ ellipsedName }」已成功創建"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17144,6 +17177,57 @@
     "Action: calendar widget": {
       "Open ${ CALENDAR_APP_NAME }": [
         "開啟 ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "過去 30 天"
+      ],
+      "Last 7 days": [
+        "過去 7 天"
+      ]
+    },
+    "Search filter": {
+      "Category": [
+        "類別"
+      ],
+      "Category:": [
+        "類別:"
+      ],
+      "Custom range": [
+        "自訂範圍"
+      ],
+      "Custom range…": [
+        "自訂範圍…"
+      ],
+      "Date": [
+        "日期"
+      ],
+      "Date:": [
+        "日期："
+      ],
+      "Label": [
+        "標籤"
+      ],
+      "Label:": [
+        "標籤："
+      ],
+      "Unread": [
+        "未讀"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "名稱長度最多為 ${ MAX_NAME_LENGTH } 個字元"
+      ],
+      "Name must not be empty": [
+        "名稱不得留空"
+      ],
+      "Name must not contain slashes (/)": [
+        "名稱不得包含斜線 (/)"
       ]
     }
   }

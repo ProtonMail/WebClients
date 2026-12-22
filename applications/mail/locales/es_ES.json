@@ -1860,6 +1860,57 @@
       ],
       "Attach from ${ DRIVE_APP_NAME }": [
         "Adjuntar desde ${ DRIVE_APP_NAME }"
+      ],
+      "Activate free trial": [
+        "Activa la prueba gratuita"
+      ],
+      "Connect your domain": [
+        "Conecta tu dominio"
+      ],
+      "Create": [
+        "Crear"
+      ],
+      "Create an email address": [
+        "Crea una dirección de correo electrónico"
+      ],
+      "Create subdomain": [
+        "Crear un subdominio"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Búsqueda actual: ${ parts }. Cambiar búsqueda"
+      ],
+      "Go to inbox": [
+        "Ir a la bandeja de entrada"
+      ],
+      "Hide selected files": [
+        "Ocultar archivos seleccionados"
+      ],
+      "Keep uploading": [
+        "Seguir cargando"
+      ],
+      "New folder": [
+        "Nueva carpeta"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Abrir ${ name } en ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
+      ],
+      "Search messages": [
+        "Buscar mensajes"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Buscando en ${ folderName }. Cambiar carpeta"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
+      "Start free trial": [
+        "Inicia la prueba gratuita"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un subdominio de ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -2030,6 +2081,10 @@
       ],
       "Writing assistant seats": [
         "Licencias del asistente de escritura"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licencia del asistente de escritura ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licencias del asistente de escritura ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alert": {
@@ -4510,6 +4565,34 @@
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Para tener acceso ilimitado al asistente de escritura y más, pásate a ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Volverás al plan Gratuito, a menos que cambies a un plan superior"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Trae tus correos antiguos y recibe los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_DAYS } día de ${ mailPlusName } gratis.",
+        "Trae tus correos antiguos y recibe los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_DAYS } días de ${ mailPlusName } gratis."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecta un dominio de tu propiedad o reclama un subdominio de ${ BRAND_NAME } para activar tu organización de inmediato."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Acceso completo a ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Nada que cancelar. Mejora tu plan cuando quieras."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Después ${ monthlyPrice } al mes. Cancela cuando quieras."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Prueba tu primera función Plus: crea una dirección de correo electrónico adicional para compras, boletines informativos o lo que necesites"
+      ],
+      "We’ll remind you before it ends": [
+        "Te lo recordaremos antes de que termine"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo electrónico de tu equipo lo usarán, como tu@tudominio.com."
       ]
     },
     "description": {
@@ -5799,6 +5882,51 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles en este momento. Inténtalo de nuevo más tarde o conecta un dominio de tu propiedad."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "${ name } está vacío y no se cargó"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "${ name } se cargó, pero no se pudo añadir a la lista"
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "No se pudo guardar en ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to create folder": [
+        "Error al crear la carpeta"
+      ],
+      "Failed to upload ${ name }": [
+        "Error al cargar ${ name }"
+      ],
+      "Failed to upload files": [
+        "No se pudieron cargar los archivos"
+      ],
+      "Something went wrong, please try again later": [
+        "Se ha producido un error. Inténtalo de nuevo más tarde"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elige otro distinto."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Este archivo adjunto no se puede guardar en ${ DRIVE_APP_NAME }."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa letras minúsculas, números y guiones."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "No hemos podido obtener el archivo adjunto de ${ MAIL_APP_NAME }."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "No pudimos iniciar tu prueba gratuita. Inténtalo de nuevo."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "No pudimos verificar tu tarjeta. Comprueba los datos o intenta con otra tarjeta."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Hemos tenido un problema al cifrar tu archivo."
       ]
     },
     "error": {
@@ -10217,6 +10345,85 @@
       ],
       "You cannot undo this action.": [
         "No se puede deshacer esta acción."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } día gratis",
+        "${ BYOE_FREE_TRIAL_DAYS } días gratis"
+      ],
+      "${ label } filter added": [
+        "Filtro de ${ label } añadido"
+      ],
+      "${ label } filter removed": [
+        "Filtro ${ label } eliminado"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es tuyo. Úsalo para crear direcciones de equipo. Puedes conectar tu propio dominio más adelante, cuando estés listo."
+      ],
+      "All filters removed": [
+        "Se han quitado todos los filtros"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Los archivos que todavía se estén cargando se cancelarán."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratis hasta ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail conectado"
+      ],
+      "Importing in the background.": [
+        "Importando en segundo plano."
+      ],
+      "Open a folder of this device to upload into it": [
+        "Abre una carpeta de este dispositivo para cargarla"
+      ],
+      "Open a folder to upload into it": [
+        "Abre una carpeta para cargar archivos en ella"
+      ],
+      "Premium features from day one": [
+        "Funciones premium desde el primer día"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Guardando ${ name } en ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Guardando en ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Guardando en ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de crearlos."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar más adelante."
+      ],
+      "Unlimited folders and labels": [
+        "Carpetas y etiquetas ilimitadas"
+      ],
+      "Up to ${ maxItems }": [
+        "Hasta ${ maxItems }"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo letras, números y guiones."
+      ],
+      "View only": [
+        "Solo lectura"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puedes añadir un dominio o subdominio más tarde en Ajustes."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debes controlar la configuración DNS de este dominio para verificar la propiedad."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Tus direcciones de correo electrónico terminarán en @tusubdominio.${ apex }. Introduce a continuación un nombre único para tu organización."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Tu buzón de Gmail: ${ mailboxSize }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo electrónico de tu equipo terminarán en:"
       ]
     },
     "info": {
@@ -11600,7 +11807,7 @@
         "Código postal"
       ],
       "Scrollable content": [
-        "Contenido desplegable"
+        "Contenido desplazable"
       ],
       "Connect and import": [
         "Conectar e importar."
@@ -11640,6 +11847,18 @@
       ],
       "Size": [
         "Tamaño"
+      ],
+      "Breadcrumb": [
+        "Ruta de navegación"
+      ],
+      "Custom date range": [
+        "Rango de fechas personalizado"
+      ],
+      "Search 2.0": [
+        "Búsqueda 2.0"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13483,6 +13702,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Tu dirección de ${ BRAND_NAME } ya está lista para usar"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" creado"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14826,6 +15048,12 @@
       ],
       "yourdomain.com": [
         "tudominio.com"
+      ],
+      "Search…": [
+        "Buscar…"
+      ],
+      "your-organization": [
+        "tu-organización"
       ]
     },
     "Placeholder for contact group name": {
@@ -18081,6 +18309,36 @@
       ],
       "Search results": [
         "Resultados de búsqueda"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Añadir archivos desde ${ DRIVE_APP_NAME }"
+      ],
+      "Confirm your subdomain": [
+        "Confirma tu subdominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea tu subdominio de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tienes un dominio?"
+      ],
+      "Set up your email domain": [
+        "Configura tu dominio de correo electrónico"
+      ],
+      "Start your free trial": [
+        "Disfruta de tu prueba gratuita"
+      ],
+      "Today": [
+        "Hoy"
+      ],
+      "With free trial": [
+        "Con prueba gratuita"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "¡Tu ${ mailPlusName } periodo de prueba está activo!"
+      ],
+      "Your subdomain is ready": [
+        "Tu subdominio está listo"
       ]
     },
     "Title header for keys table": {
@@ -18222,6 +18480,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Abrir en ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18861,6 +19122,9 @@
       ],
       "Last 7 days": [
         "Últimos 7 días"
+      ],
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
       ]
     },
     "Search filter": {
@@ -18875,6 +19139,54 @@
       ],
       "Date:": [
         "Fecha:"
+      ],
+      "${ count } filter": [
+        "${ count } filtro",
+        "${ count } filtros"
+      ],
+      "Custom range": [
+        "Rango personalizado"
+      ],
+      "Custom range…": [
+        "Rango personalizado..."
+      ],
+      "Has attachment": [
+        "Tiene archivo adjunto"
+      ],
+      "Has attachments": [
+        "Tiene archivos adjuntos"
+      ],
+      "Label": [
+        "Etiqueta"
+      ],
+      "Label:": [
+        "Etiqueta:"
+      ],
+      "Remove ${ label }": [
+        "Eliminar ${ label }"
+      ],
+      "Starred": [
+        "Destacados"
+      ],
+      "Unread": [
+        "No leídos"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "El nombre debe tener como máximo ${ MAX_NAME_LENGTH } carácter.",
+        "El nombre debe tener como máximo ${ MAX_NAME_LENGTH } caracteres."
+      ],
+      "Name must not be empty": [
+        "El nombre no debe estar vacío."
+      ],
+      "Name must not contain slashes (/)": [
+        "El nombre no debe contener barras inclinadas (/)"
       ]
     }
   }

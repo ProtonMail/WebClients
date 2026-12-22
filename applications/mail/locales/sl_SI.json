@@ -1703,6 +1703,15 @@
       ],
       "Upload": [
         "Naloži"
+      ],
+      "Create": [
+        "Ustvari"
+      ],
+      "New folder": [
+        "Nova mapa"
+      ],
+      "Start free trial": [
+        "Začnite brezplačni preizkus"
       ]
     },
     "action": {
@@ -5350,6 +5359,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Ime, ki ga ni mogoče dešifrirati"
+      ],
+      "Something went wrong, please try again later": [
+        "Nekaj ​​je šlo narobe. Poskusite kasneje."
       ]
     },
     "error": {
@@ -9317,6 +9329,9 @@
       ],
       "You cannot undo this action.": [
         "Tega dejanja ne morete razveljaviti."
+      ],
+      "View only": [
+        "Samo za branje"
       ]
     },
     "info": {
@@ -17251,6 +17266,20 @@
         "Zaupaj ključema",
         "Zaupaj ključem",
         "Zaupaj ključem"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znak",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znaka",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znake",
+        "Ima lahko vsebuje največ ${ MAX_NAME_LENGTH } znakov"
+      ],
+      "Name must not be empty": [
+        "Ime ne sme biti prazno"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ime ne sme vsebovati poševnic (/)"
       ]
     }
   }
