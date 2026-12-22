@@ -14,7 +14,7 @@ import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSetting
 import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
 import { useSaveMeeting } from '@proton/meet/hooks/useSaveMeeting';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
+import { BOOKING_FORK_ENTRY_PATH, ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import { requestFork } from '@proton/shared/lib/authentication/fork/consume';
 import { APPS, HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
@@ -23,7 +23,6 @@ import { traceError } from '@proton/shared/lib/helpers/sentry';
 import { useBookingStore } from './booking.store';
 import type { BookingTimeslot } from './booking.store';
 import { prepareBookingSubmission } from './bookingSubmissionUtils';
-import { BOOKING_FORK_ENTRY_PATH } from './constants';
 import { useBookingsProvider } from './entryPoints/BookingsExternalProvider';
 import { getBookingSharedKeyPacket } from './utils/attendeeSharedKeyPacketHelper';
 import { saveBookingPendingDraft } from './utils/bookingPendingDraft';

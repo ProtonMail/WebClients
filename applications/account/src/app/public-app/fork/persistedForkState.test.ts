@@ -1,5 +1,4 @@
-import type { ValidatedRedirectUrl } from '@proton/shared/lib/authentication/fork/getValidatedRedirectUrl';
-import { getForkRedirectUrl } from '@proton/shared/lib/authentication/fork/produce';
+import { type ForkDestination, getForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
 import { APPS, HOUR, MINUTE } from '@proton/shared/lib/constants';
 import { setItem } from '@proton/shared/lib/helpers/sessionStorage';
 
@@ -9,7 +8,10 @@ import { clearForkState, saveForkState, takeSavedFork } from './persistedForkSta
 
 const readForkState = () => takeSavedFork()?.fork ?? null;
 
-const getForkData = (redirectUrl: ValidatedRedirectUrl | null): ProtonForkData => ({
+const getDestination = (redirectUrl: string | null) =>
+    getForkDestination({ app: APPS.PROTONMAIL, redirectUrl, returnUrl: undefined });
+
+const getForkData = (destination: ForkDestination = getDestination(null)): ProtonForkData => ({
     type: SSOType.Proton,
     payload: {
         forkParameters: {
@@ -25,21 +27,19 @@ const getForkData = (redirectUrl: ValidatedRedirectUrl | null): ProtonForkData =
             forkChallenge: undefined,
             payloadVersion: 1,
             unauthenticatedReturnUrl: '',
-            returnUrl: undefined,
-            redirectUrl,
+            destination,
         },
     },
 });
 
-const getDesktopForkData = (redirectUrl?: string): ProtonForkData => {
-    const forkData = getForkData(null);
+const getDesktopForkData = (): ProtonForkData => {
+    const forkData = getForkData();
     return {
         ...forkData,
         payload: {
             ...forkData.payload,
             desktopForkParameters: {
                 app: APPS.PROTONPASS,
-                redirectUrl,
                 qrCodePayload: {} as ProduceDesktopForkParameters['qrCodePayload'],
             },
         },
@@ -68,32 +68,32 @@ describe('persistedForkState', () => {
         expect(readForkState()).toBe(null);
     });
 
-    const readRedirectUrl = () => {
+    const readDestination = () => {
         const forkState = readForkState();
-        return forkState?.type === SSOType.Proton ? forkState.payload.forkParameters.redirectUrl : undefined;
+        return forkState?.type === SSOType.Proton ? forkState.payload.forkParameters.destination : undefined;
     };
 
-    it('restores redirectUrl as a URL and not as a string', () => {
-        saveForkState(getForkData(getForkRedirectUrl('http://localhost:8080/callback', APPS.PROTONMAIL)));
+    it('restores the destination as a URL and not as a string', () => {
+        saveForkState(getForkData(getDestination('http://localhost:8080/callback')));
 
-        const redirectUrl = readRedirectUrl()?.url;
+        const url = readDestination()?.url;
 
-        expect(redirectUrl).toBeInstanceOf(URL);
-        expect(redirectUrl?.href).toBe('http://localhost:8080/callback');
+        expect(url).toBeInstanceOf(URL);
+        expect(url?.href).toBe('http://localhost:8080/callback');
         // The property that matters: consumers can read protocol and hostname off it
-        expect(redirectUrl?.protocol).toBe('http:');
-        expect(redirectUrl?.hostname).toBe('localhost');
+        expect(url?.protocol).toBe('http:');
+        expect(url?.hostname).toBe('localhost');
     });
 
-    it('validates the saved redirectUrl again', () => {
+    it('validates the saved destination again', () => {
         const save = (href: string) => {
-            const { forkParameters } = getForkData(null).payload;
+            const { forkParameters } = getForkData().payload;
             setItem(
                 'fork-state',
                 JSON.stringify({
                     fork: {
                         type: SSOType.Proton,
-                        payload: { forkParameters: { ...forkParameters, redirectUrl: { url: href } } },
+                        payload: { forkParameters: { ...forkParameters, destination: { url: href } } },
                     },
                     savedAt: Date.now(),
                 })
@@ -101,23 +101,19 @@ describe('persistedForkState', () => {
         };
 
         save('http://localhost:8080/callback');
-        expect(readRedirectUrl()).toMatchObject({ consent: 'redirect' });
+        expect(readDestination()).toMatchObject({ consent: 'redirect' });
+        // A desktop sign-in's deep link, which its result page opens
+        save('protonpass://login');
+        expect(readDestination()).toMatchObject({ consent: 'desktop' });
+        expect(readDestination()?.url.href).toBe('protonpass://login');
+        save('javascript:alert(1)');
+        expect(readDestination()).toEqual(getDestination(null));
 
+        // A fork never lands there, so it lands on the app's fork page
         save('https://evil.com/');
-        expect(readRedirectUrl()).toBe(null);
-    });
-
-    it("validates the saved desktop sign-in's redirectUrl again", () => {
-        const readDesktopRedirectUrl = (redirectUrl: string) => {
-            saveForkState(getDesktopForkData(redirectUrl));
-            const forkState = readForkState();
-            return forkState?.type === SSOType.Proton ? forkState.payload.desktopForkParameters?.redirectUrl : null;
-        };
-
-        expect(readDesktopRedirectUrl('proton-pass://callback')).toBe('proton-pass://callback');
-        // The desktop result page opens it
-        expect(readDesktopRedirectUrl('javascript:alert(1)')).toBe(undefined);
-        expect(readDesktopRedirectUrl('https://evil.com/')).toBe(undefined);
+        expect(readDestination()).toEqual(getDestination(null));
+        save(`${getDestination(null).url.origin}/api/x`);
+        expect(readDestination()).toEqual(getDestination(null));
     });
 
     it('keeps an OAuth fork as it was', () => {
@@ -126,10 +122,10 @@ describe('persistedForkState', () => {
         expect(readForkState()).toEqual(oauthForkData);
     });
 
-    it('keeps a null redirectUrl as null', () => {
-        saveForkState(getForkData(null));
+    it("keeps the app's fork page", () => {
+        saveForkState(getForkData());
 
-        expect(readRedirectUrl()).toBe(null);
+        expect(readDestination()).toEqual(getDestination(null));
     });
 
     it('returns null for a saved proton fork without fork parameters', () => {
@@ -140,7 +136,7 @@ describe('persistedForkState', () => {
 
     // As long as the API keeps the desktop sign-in's code and the OAuth sign-in's flow; a web fork has nothing there
     it.each([
-        { name: 'a web fork', forkData: getForkData(null), lifetime: HOUR },
+        { name: 'a web fork', forkData: getForkData(), lifetime: HOUR },
         { name: 'a desktop sign-in', forkData: getDesktopForkData(), lifetime: 10 * MINUTE },
         { name: 'an OAuth sign-in', forkData: oauthForkData, lifetime: 10 * MINUTE },
     ])('keeps $name for the page loads of its lifetime', ({ forkData, lifetime }) => {
@@ -159,7 +155,7 @@ describe('persistedForkState', () => {
 
     it('gives a saved fork its full lifetime again when saved again', () => {
         vi.useFakeTimers();
-        const forkData = getForkData(null);
+        const forkData = getForkData();
         saveForkState(forkData);
         vi.advanceTimersByTime(9 * MINUTE);
         saveForkState(forkData);
@@ -170,19 +166,19 @@ describe('persistedForkState', () => {
     });
 
     it('drops a save without its time, from before the lifetime', () => {
-        setItem('fork-state', JSON.stringify({ fork: getForkData(null) }));
+        setItem('fork-state', JSON.stringify({ fork: getForkData() }));
 
         expect(readForkState()).toBe(null);
     });
 
     it('drops a save of the fork on its own, from before the interruptions', () => {
-        setItem('fork-state', JSON.stringify({ ...getForkData(null), savedAt: Date.now() }));
+        setItem('fork-state', JSON.stringify({ ...getForkData(), savedAt: Date.now() }));
 
         expect(readForkState()).toBe(null);
     });
 
     it('forgets the saved fork', () => {
-        saveForkState(getForkData(null));
+        saveForkState(getForkData());
         clearForkState();
 
         expect(readForkState()).toBe(null);
@@ -192,7 +188,7 @@ describe('persistedForkState', () => {
         const saved = { UID: 'uid', interruptions: ['reauth' as const, 'desktop-fork-consent' as const] };
 
         it('keeps what the session went through with the fork, and leaves the fork as it was', () => {
-            const forkData = getForkData(null);
+            const forkData = getForkData();
             saveForkState(forkData, saved);
 
             expect(takeSavedFork()).toEqual({ fork: forkData, interruptions: saved });
@@ -216,7 +212,7 @@ describe('persistedForkState', () => {
 
         it('gives them for 10 minutes only, even with a web fork that lives longer', () => {
             vi.useFakeTimers();
-            const forkData = getForkData(null);
+            const forkData = getForkData();
             saveForkState(forkData, saved);
             vi.advanceTimersByTime(10 * MINUTE);
             expect(takeSavedFork()).toEqual({ fork: forkData, interruptions: saved });
@@ -231,7 +227,7 @@ describe('persistedForkState', () => {
             setItem(
                 'fork-state',
                 JSON.stringify({
-                    fork: getForkData(null),
+                    fork: getForkData(),
                     interruptions: { UID: 'uid', interruptions: ['reauth', 'oauth-consent', 'everything'] },
                     savedAt: Date.now(),
                 })
@@ -242,9 +238,9 @@ describe('persistedForkState', () => {
 
         it('forgets them with the fork', () => {
             vi.useFakeTimers();
-            saveForkState(getForkData(null), saved);
+            saveForkState(getForkData(), saved);
             // A fork saved again without them, such as a new fork from the URL
-            saveForkState(getForkData(null));
+            saveForkState(getForkData());
             expect(takeSavedFork()?.interruptions).toBe(undefined);
 
             saveForkState(getDesktopForkData(), saved);

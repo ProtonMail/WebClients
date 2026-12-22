@@ -5,7 +5,6 @@ import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getClientID, isExtension } from '@proton/shared/lib/apps/helper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { produceExtensionFork } from '@proton/shared/lib/authentication/fork/extension';
-import { getValidatedProtonProtocol } from '@proton/shared/lib/authentication/fork/getValidatedProtonProtocol';
 import { getProduceForkUrl, getShouldReAuth, produceFork } from '@proton/shared/lib/authentication/fork/produce';
 import type { ForkCodeLocation, PushForkResponse } from '@proton/shared/lib/authentication/interface';
 import { type APP_NAMES, APPS, HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
@@ -96,7 +95,7 @@ const getForkLoginResult = async ({
 
     if (data.type === SSOType.Proton) {
         const { forkParameters, desktopForkParameters, searchParameters } = data.payload;
-        const { app, redirectUrl } = forkParameters;
+        const { app, destination } = forkParameters;
 
         if (
             // Reauth is only triggered when the user hasn't authenticated in this flow
@@ -160,7 +159,12 @@ const getForkLoginResult = async ({
             if (desktopForkParameters) {
                 const getAuthDesktopResult = (result: AuthDesktopState['result']): LoginResult => ({
                     type: 'auth-desktop',
-                    payload: { app, desktopForkParameters, result },
+                    payload: {
+                        app,
+                        childClientId: desktopForkParameters.qrCodePayload.childClientId,
+                        openUrl: destination.consent === 'desktop' ? destination.url.href : undefined,
+                        result,
+                    },
                     location: ACCOUNT_PATHS.AUTH_DESKTOP,
                 });
 
@@ -212,7 +216,7 @@ const getForkLoginResult = async ({
                 }
             }
 
-            if (!completedInterruptions.includes('desktop-fork-consent') && redirectUrl?.consent === 'desktop') {
+            if (!completedInterruptions.includes('desktop-fork-consent') && destination.consent === 'desktop') {
                 return {
                     type: 'desktop-fork-consent',
                     location: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
@@ -220,13 +224,13 @@ const getForkLoginResult = async ({
                 };
             }
 
-            if (!completedInterruptions.includes('fork-redirect-consent') && redirectUrl?.consent === 'redirect') {
+            if (!completedInterruptions.includes('fork-redirect-consent') && destination.consent === 'redirect') {
                 return {
                     type: 'fork-redirect-consent',
                     location: ACCOUNT_PATHS.AUTHORIZE_REDIRECT_CONSENT,
                     payload: {
                         session,
-                        redirectUrl: redirectUrl.url.href,
+                        redirectUrl: destination.url.href,
                     },
                 };
             }
@@ -238,7 +242,7 @@ const getForkLoginResult = async ({
             });
             const url = getProduceForkUrl(produceForkPayload, forkParameters, searchParameters);
 
-            if (getValidatedProtonProtocol(app, url.href)) {
+            if (destination.consent === 'desktop') {
                 return getDeepLinkLoginResult(app, url.href, forkParameters.childClientID || getClientID(app));
             }
 

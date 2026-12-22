@@ -20,7 +20,11 @@ const getPushForkRequestData = async (search: string) => {
     const forkParameters = getProduceForkParameters(new URLSearchParams(search));
     const api = vi.fn().mockResolvedValue({ Selector: 'selector' });
 
-    await produceFork({ api, session, forkParameters: { ...forkParameters, app: forkParameters.app! } });
+    await produceFork({
+        api,
+        session,
+        forkParameters: { ...forkParameters, app: forkParameters.app!, destination: forkParameters.destination! },
+    });
 
     expect(api).toHaveBeenCalledTimes(1);
     const { url, method, data } = api.mock.calls[0][0];
@@ -39,9 +43,14 @@ describe('produceFork', () => {
         expect(data.ChildClientID).toBe('ios-mail');
     });
 
-    it('should push the fork to the client id of another app given in the clientId param', async () => {
+    it('should push the fork to the client id of the app when the clientId param is of another app', async () => {
         const data = await getPushForkRequestData('?app=proton-mail&clientId=web-calendar');
-        expect(data.ChildClientID).toBe('web-calendar');
+        expect(data.ChildClientID).toBe('web-mail');
+    });
+
+    it("should push the fork to the client id of the app when the clientId param is a browser extension's", async () => {
+        const data = await getPushForkRequestData('?app=proton-mail&clientId=browser-pass&independent=1');
+        expect(data).toMatchObject({ ChildClientID: 'web-mail', Independent: 1 });
     });
 
     it('should push the fork to the client id of the app when the clientId param has no known platform', async () => {

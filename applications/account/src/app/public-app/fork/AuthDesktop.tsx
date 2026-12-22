@@ -9,7 +9,6 @@ import { getAppName } from '@proton/shared/lib/apps/helper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 
-import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
 import successImg from '../assets/method-success.svg';
 import userExclamationImg from '../assets/user-exclamation.svg';
 import { purifyMessage } from '../components/purifyMessage';
@@ -20,7 +19,10 @@ import Text from '../layout/Text';
 
 export type AuthDesktopState = {
     app: APP_NAMES;
-    desktopForkParameters: ProduceDesktopForkParameters;
+    /** The client signed in to, which names the app on the page */
+    childClientId: string;
+    /** The app's deep link, opened once signed in: a `proton-*://` destination of the fork */
+    openUrl: string | undefined;
     result: { type: 'success' } | { type: 'invalid-code' } | { type: 'error'; errorMessage: string };
 };
 
@@ -37,13 +39,9 @@ const View = ({ image, title, children }: { image: string; title: string; childr
 };
 
 const AuthDesktop = ({ state }: { state: AuthDesktopState }) => {
-    const { app, desktopForkParameters, result } = state;
+    const { app, childClientId, openUrl, result } = state;
 
-    const applicationName = getApplicationNameWithPlatform(
-        getAppName(app),
-        desktopForkParameters.qrCodePayload.childClientId
-    );
-    const redirectUrl = desktopForkParameters.redirectUrl;
+    const applicationName = getApplicationNameWithPlatform(getAppName(app), childClientId);
 
     return (
         <Layout toApp={app} hasDecoration={false}>
@@ -55,8 +53,8 @@ const AuthDesktop = ({ state }: { state: AuthDesktopState }) => {
                                 <Text className="mt-4">
                                     {getBoldFormattedText(c('Info').t`You may now start using **${applicationName}**`)}
                                 </Text>
-                                {redirectUrl && (
-                                    <ButtonLike as="a" href={redirectUrl}>
+                                {openUrl && (
+                                    <ButtonLike as="a" href={openUrl}>
                                         {c('Action').t`Open ${applicationName}`}
                                     </ButtonLike>
                                 )}
