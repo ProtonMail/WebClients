@@ -1,6 +1,7 @@
 import { expect } from 'vitest';
 import { type Locator, locators, page, userEvent } from 'vitest/browser';
 
+import { chooseFilesInPage } from '../../internal/fileChooser';
 import type { CheckOptions, PageDriver, PageLocator, PageRoot } from '../../pageObjects';
 
 declare module 'vitest/browser' {
@@ -204,5 +205,6 @@ export const createVitestBrowserPageDriver = ({
         css: (scope, selector) => (isVitestLocator(scope) ? scope : page).getBySelector(selector),
         step: (_title, body) => body(),
         path,
+        chooseFiles: chooseFilesInPage,
     },
 });

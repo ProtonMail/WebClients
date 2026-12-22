@@ -5,6 +5,7 @@ import {
     ComputersPage,
     ContextMenu,
     CreateFolderModal,
+    DuplicateFileModal,
     FileBrowser,
     FileDetailsModal,
     MoveToFolderModal,
@@ -13,6 +14,7 @@ import {
     RemoveDeviceModal,
     Sidebar,
     Toolbar,
+    TransferManager,
     TrashPage,
 } from '@proton/drive/modules/testing/pageObjects';
 import { createVitestBrowserPageDriver } from '@proton/drive/modules/testing/vitestBrowserPageDriver';
@@ -63,6 +65,8 @@ type DriveFixtures = {
     moveToFolderModal: MoveToFolderModal;
     fileDetailsModal: FileDetailsModal;
     contextMenu: ContextMenu;
+    transferManager: TransferManager;
+    duplicateFileModal: DuplicateFileModal;
 };
 
 /**
@@ -101,4 +105,6 @@ export const driveTest = test.extend<DriveFixtures>({
     moveToFolderModal: async ({}, provide) => provide(new MoveToFolderModal(driver)),
     fileDetailsModal: async ({}, provide) => provide(new FileDetailsModal(driver)),
     contextMenu: async ({}, provide) => provide(new ContextMenu(driver)),
+    transferManager: async ({}, provide) => provide(new TransferManager(driver)),
+    duplicateFileModal: async ({}, provide) => provide(new DuplicateFileModal(driver)),
 });

@@ -21,7 +21,7 @@ import {
     getItemSharedNotificationText,
     getNotificationName,
 } from './constants';
-import type { PageDriver, PageLocator } from './driver';
+import type { ChosenFile, PageDriver, PageLocator } from './driver';
 
 /**
  * For a given component perform the actions added as objects
@@ -59,6 +59,19 @@ export const performActionUsingComponent = async (
             break;
     }
 };
+
+/** A file to upload. */
+export type UploadFile = { name: string; content: string };
+/** A folder to upload, with its files and subfolders. */
+export type UploadFolder = { name: string; files: UploadFile[]; folders?: UploadFolder[] };
+
+const transferOf = ({ name, content }: UploadFile) => ({ name, size: content.length });
+
+// The files of `folder` and its subfolders, each with its path from the chosen folder.
+const folderFiles = (folder: UploadFolder, path: string): ChosenFile[] => [
+    ...folder.files.map((file) => ({ ...file, path: `${path}/${file.name}` })),
+    ...(folder.folders ?? []).flatMap((sub) => folderFiles(sub, `${path}/${sub.name}`)),
+];
 
 export class BasePage {
     protected readonly driver: PageDriver;
@@ -404,5 +417,126 @@ export class BasePage {
 
         await this.copyModal.copyToFolder({ parentFolder, destinationFolder });
         await this.notifications.verifySuccessText(expectedText);
+    }
+
+    /** Clicks "Upload file" or "Upload folder" in `usingComponent` (not drag and drop): it opens the file chooser. */
+    async openUploadChooser(isFolder: boolean, usingComponent: UsingComponent = Section.toolbar) {
+        await performActionUsingComponent(usingComponent, {
+            toolbar: () => this.toolbar.click(isFolder ? ToolbarButtons.uploadFolder : ToolbarButtons.uploadFile),
+            context: async () => {
+                await this.fileBrowser.clickEmptySpace();
+                await this.contextMenu.click(
+                    isFolder ? ContextMenuButtons.uploadFolder : ContextMenuButtons.uploadFile
+                );
+            },
+            CTA: async () => {
+                await this.sidebar.clickMainButton();
+                await (isFolder ? this.sidebar.uploadFolderButton : this.sidebar.uploadFileButton).click();
+            },
+        });
+    }
+
+    /**
+     * Uploads files, or folders, into the current folder, as the e2e `upload` does with files from disk: through the file
+     * chooser of `usingComponent`, or dropped on the file list. Then waits for the transfers to finish, unless
+     * `waitForTransferCompletion` is false.
+     */
+    async uploadItems(
+        items: UploadFile[] | UploadFolder[],
+        {
+            usingComponent = Section.toolbar,
+            waitForTransferCompletion = true,
+        }: { usingComponent?: UsingComponent; waitForTransferCompletion?: boolean } = {}
+    ) {
+        const folders = (items as (UploadFile | UploadFolder)[]).filter(
+            (item): item is UploadFolder => 'files' in item
+        );
+        const isFolder = folders.length > 0;
+        const files = isFolder
+            ? folders.flatMap((folder) => folderFiles(folder, folder.name))
+            : (items as UploadFile[]);
+
+        if (usingComponent === Section.dragAndDrop) {
+            await this.dropUploadItems(files);
+        } else {
+            await this.driver.actions.chooseFiles(() => this.openUploadChooser(isFolder, usingComponent), files);
+        }
+
+        await this.transferManager.verifyTransferManagerVisible(true);
+
+        if (waitForTransferCompletion) {
+            // As the e2e test: a folder is created by the app (size 0), then its own files, not those of its subfolders.
+            const transfers = isFolder
+                ? folders.flatMap((folder) => [{ name: folder.name, size: 0 }, ...folder.files.map(transferOf)])
+                : files.map(transferOf);
+            await this.transferManager.waitUntilAllTransfersCompleted(...transfers);
+            await this.fileBrowser.waitToFinishLoading();
+            await this.transferManager.verifyTransfersExist({ expectedFileNames: items.map(({ name }) => name) });
+        }
+    }
+
+    // As the e2e drag and drop: drag events to show the drop overlay, then a drop on it. Folders are dropped as files
+    // with their `webkitRelativePath`, the rest as Playwright's `Locator.drop()` does.
+    private async dropUploadItems(files: ChosenFile[]) {
+        const { root, actions, expect } = this.driver;
+        const zone = root.getByTestId('drag-and-drop-upload');
+        // As Playwright's `dispatchEvent`, which waits for the element.
+        await expect.visible(zone, { message: 'The drop zone should be visible' });
+        await actions.evaluateAll(
+            zone,
+            (elements) => {
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(new File([''], 'placeholder', { type: 'text/plain' }));
+                for (const type of ['dragenter', 'dragover']) {
+                    elements[0]?.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
+                }
+            },
+            null
+        );
+
+        const overlay = actions.css(zone, '.upload-drag-drop');
+        await expect.visible(overlay, { message: 'The drop overlay should be visible' });
+        await actions.evaluateAll(
+            overlay,
+            (elements, arg) => {
+                const element = elements[0];
+                const chosen = JSON.parse((arg as { files: string }).files) as {
+                    name: string;
+                    content: string;
+                    path?: string;
+                }[];
+                const dropped = chosen.map(({ name, content, path }) => {
+                    const file = new File([content], name);
+                    if (path) {
+                        Object.defineProperty(file, 'webkitRelativePath', { value: path });
+                    }
+                    return file;
+                });
+                if (chosen.some(({ path }) => path)) {
+                    const items = dropped.map((file) => ({
+                        kind: 'file',
+                        type: file.type,
+                        getAsFile: () => file,
+                        webkitGetAsEntry: () => null,
+                    }));
+                    const drop = new Event('drop', { bubbles: true, cancelable: true });
+                    Object.defineProperty(drop, 'dataTransfer', { value: { types: ['Files'], files: dropped, items } });
+                    element.dispatchEvent(drop);
+                    return;
+                }
+                const dataTransfer = new DataTransfer();
+                dropped.forEach((file) => dataTransfer.items.add(file));
+                const dispatch = (type: string) =>
+                    element.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
+                dispatch('dragenter');
+                // As Playwright: a target that does not accept the drag over it rejects the drop.
+                if (dispatch('dragover')) {
+                    dispatch('dragleave');
+                    throw new Error('The drop target rejected the drop');
+                }
+                dispatch('drop');
+            },
+            { files: JSON.stringify(files) }
+        );
     }
 }

@@ -53,6 +53,9 @@ export interface PageAssertions {
     editable(locator: PageLocator, editable: boolean, options?: CheckOptions): Promise<void>;
 }
 
+/** A file chosen in the file chooser. `path` is its path in a chosen folder, as `folder/sub/file.txt`. */
+export type ChosenFile = { name: string; content: string; path?: string };
+
 /** What `evaluateAll` can pass to the page: Playwright serializes it. */
 type EvaluateArg = string | number | boolean | null | undefined | Record<string, string | number | boolean | null>;
 
@@ -127,6 +130,11 @@ export interface PageActions {
     step<T>(title: string, body: () => Promise<T>): Promise<T>;
     /** The path of the current route, as `/photos`. */
     path(): string;
+    /**
+     * Runs `open`, which opens the browser's file chooser, and chooses `files` in it, as Playwright's `filechooser`
+     * event. Files with a `path` are the content of a chosen folder.
+     */
+    chooseFiles(open: () => Promise<void>, files: ChosenFile[]): Promise<void>;
 }
 
 /**

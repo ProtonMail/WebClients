@@ -106,3 +106,5 @@ export {
 } from './internal/TransferManager';
 export { TrashPage, TrashToolbarBtns } from './internal/TrashPage';
 export { VideoPlayer } from './internal/VideoPlayer';
+export type { ChosenFile } from './internal/driver';
+export type { UploadFile, UploadFolder } from './internal/BasePage';
