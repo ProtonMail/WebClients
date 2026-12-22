@@ -2,7 +2,7 @@ import { type ReactNode, type RefObject, useCallback, useMemo } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import Table from '@proton/components/components/table/Table';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';

@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import Row from '@proton/components/components/container/Row';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';

@@ -2,8 +2,8 @@ import type { ChangeEvent } from 'react';
 
 import { c } from 'ttag';
 
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import type { ModalOwnProps } from '@proton/components/components/modalTwo/Modal';
 import useLoading from '@proton/hooks/useLoading';
 import walletNotFoundImg from '@proton/styles/assets/img/illustrations/wallet_not_found.svg';

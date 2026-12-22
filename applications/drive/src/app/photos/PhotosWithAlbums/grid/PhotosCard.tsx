@@ -6,8 +6,8 @@ import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import { getMimeTypeDescription } from '@proton/drive/modules/intl';
 import { useThumbnail } from '@proton/drive/modules/thumbnails';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import liveCaptionsImg from '@proton/styles/assets/img/meet/live-captions.svg';
 

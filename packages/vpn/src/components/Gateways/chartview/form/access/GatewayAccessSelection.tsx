@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
 import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
 import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
-import Checkbox from '@proton/components/components/input/Checkbox';
 import Radio from '@proton/components/components/input/Radio';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';

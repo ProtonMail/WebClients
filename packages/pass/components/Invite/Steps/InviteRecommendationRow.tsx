@@ -1,7 +1,7 @@
 import type { CSSProperties, FC } from 'react';
 import type { ListRowProps } from 'react-virtualized';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import clsx from '@proton/utils/clsx';
 
 import type { MaybeNull } from '../../../types/utils';

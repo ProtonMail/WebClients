@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { Dispatch } from 'redux';
 import { c } from 'ttag';
 
-import Checkbox from '@proton/components/components/input/Checkbox';
+import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
 import { SettingsPanel } from '@proton/pass/components/Settings/SettingsPanel';
 import { settingsEditIntent } from '@proton/pass/store/actions/creators/settings';
 import type { FeatureFlagState } from '@proton/pass/store/reducers';
