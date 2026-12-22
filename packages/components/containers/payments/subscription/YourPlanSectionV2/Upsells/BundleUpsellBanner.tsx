@@ -2,18 +2,17 @@ import { c } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
-import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
 import { hasFreeOrPlus } from '@proton/payments/core/subscription/helpers';
-import { getPlanByName } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { canPurchasePlan } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getExploreText } from '@proton/shared/lib/apps/i18n';
@@ -34,22 +33,19 @@ const BundleUpsellBanner = () => {
 
     useLoad();
 
-    const [plansResult, loadingPlans] = usePlans();
-    const plans = plansResult?.plans;
+    const { plansMap, plansMapLoading } = usePreferredPlansMap();
 
-    const loading = loadingSubscriptions || loadingEntitlementCatalog || loadingPlans;
+    const loading = loadingSubscriptions || loadingEntitlementCatalog || plansMapLoading;
 
-    if (!plans || loading) {
+    const bundle = plansMap[plan];
+
+    if (loading || !bundle) {
         return null;
     }
 
     const { subscriptions } = multiSubscriptionContext;
-    const currency = subscriptions[0]?.Currency || user?.Currency || 'USD';
-
-    const bundle = getPlanByName(plansResult?.plans ?? [], plan, currency);
     const planPricePerCycle = getPricePerCycle(bundle, CYCLE.YEARLY) ?? 0;
-
-    const priceString = bundle ? getSimplePriceString(currency, planPricePerCycle / CYCLE.YEARLY) : undefined;
+    const priceString = getSimplePriceString(bundle.Currency, planPricePerCycle / CYCLE.YEARLY);
 
     const showUnlimitedUpsellBanner =
         user.canPay &&
@@ -82,11 +78,10 @@ const BundleUpsellBanner = () => {
                         <div className="text-left">
                             <b className="color-hint text-sm text-semibold">{c('Info').t`Did you know?`}</b>
                             <p className="m-0 text-lg color-norm">
-                                {priceString &&
-                                    getBoldFormattedText(
-                                        c('Info')
-                                            .t`You can get our premium privacy services in one bundle—and it’s just **${priceString}/month**.`
-                                    )}
+                                {getBoldFormattedText(
+                                    c('Info')
+                                        .t`You can get our premium privacy services in one bundle—and it’s just **${priceString}/month**.`
+                                )}
                             </p>
                         </div>
                     </div>

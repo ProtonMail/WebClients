@@ -12,8 +12,10 @@ import {
     multiSubscriptionTestCatalog,
 } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { getLongTestPlans } from '@proton/payments/testing/data-plans';
 import { makeEntitlements } from '@proton/payments/testing/makeEntitlements';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
+import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
@@ -71,7 +73,8 @@ const render = (
         user,
         subscriptions,
         hasMeet = false,
-    }: { user: Partial<UserModel>; subscriptions: readonly Subscription[]; hasMeet?: boolean }
+        plans,
+    }: { user: Partial<UserModel>; subscriptions: readonly Subscription[]; hasMeet?: boolean; plans?: Plan[] }
 ) => {
     const [first, ...others] = subscriptions;
 
@@ -80,6 +83,7 @@ const render = (
             user,
             subscription: first ? { ...first, SecondarySubscriptions: others } : undefined,
             entitlements: makeEntitlements(hasMeet ? [flagsMeet] : []),
+            plans,
         }),
     });
 };
@@ -161,6 +165,43 @@ describe.each([
             await settle();
             expect(screen.queryByRole('button', { name: text })).not.toBeInTheDocument();
         });
+    });
+});
+
+describe('BundleUpsellBanner price', () => {
+    const findMonthlyPrice = () => screen.findByText(/\/month$/);
+
+    it('uses the account currency, not the store currency of a Lumo Plus on iOS', async () => {
+        const iosLumoPlusInUsd = buildLumoSubscription(PLANS.LUMO, {
+            ID: 'ios-lumo-usd',
+            Currency: 'USD',
+            External: SubscriptionPlatform.iOS,
+        });
+
+        render(<BundleUpsellBanner />, {
+            user: { ...paidAdmin, Currency: 'EUR' },
+            subscriptions: [iosLumoPlusInUsd],
+        });
+
+        expect(await findMonthlyPrice()).toHaveTextContent(/^9\.99\s€\/month$/);
+    });
+
+    it('shows the currency of the price it found when Unlimited has no price in the regional currency', async () => {
+        const mailPlusInBrl = buildSubscription(
+            { planName: PLANS.MAIL, cycle: CYCLE.YEARLY, currency: 'BRL' },
+            { ID: 'mail-plus-brl' }
+        );
+        const plansWithoutUnlimitedInBrl = getLongTestPlans('BRL').filter(
+            (plan) => !(plan.Name === PLANS.BUNDLE && plan.Currency === 'BRL')
+        );
+
+        render(<BundleUpsellBanner />, {
+            user: { ...paidAdmin, Currency: 'BRL' },
+            subscriptions: [mailPlusInBrl],
+            plans: plansWithoutUnlimitedInBrl,
+        });
+
+        expect(await findMonthlyPrice()).toHaveTextContent(/^US\$9\.99\/month$/);
     });
 });
 
