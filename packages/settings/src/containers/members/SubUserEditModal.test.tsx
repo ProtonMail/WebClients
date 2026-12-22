@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { editMember } from '@proton/account/members/editMember';
+import { AdminRolesUIState } from '@proton/account/userPermissions/hooks';
 import { MEMBER_PRIVATE, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import type { EnhancedMember, MemberUnprivatization } from '@proton/shared/lib/interfaces/Member';
 import { MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
@@ -40,12 +41,17 @@ vi.mock('@proton/redux-shared-store/sharedProvider', async () => ({
     useDispatch: () => mockDispatch,
 }));
 
+let mockAdminRolesUI = AdminRolesUIState.Enabled;
+let mockCanUpdateUsers = true;
+let mockActorRoles: OrganizationRole[] = [];
 vi.mock('@proton/account/userPermissions/hooks', async () => {
     const actual: any = await vi.importActual('@proton/account/userPermissions/hooks');
     return {
         ...actual,
-        useAdminRolesUI: () => [actual.AdminRolesUIState.Enabled, false],
-        useUserPermissions: () => [{ Roles: [] }],
+        useAdminRolesUI: () => [mockAdminRolesUI, false],
+        useUserPermissions: () => [
+            { Roles: mockActorRoles, permissions: { 'account.user.update': mockCanUpdateUsers } },
+        ],
     };
 });
 
@@ -165,6 +171,91 @@ describe('SubUserEditModal', () => {
         mockDispatch.mockImplementation(mockDefaultDispatch);
         mockOrganizationKey = undefined;
         mockOrganization = defaultOrganization;
+        mockAdminRolesUI = AdminRolesUIState.Enabled;
+        mockCanUpdateUsers = true;
+        mockActorRoles = [];
+    });
+
+    describe('without the AdminRoles entitlement', () => {
+        beforeEach(() => {
+            mockAdminRolesUI = AdminRolesUIState.Disabled;
+        });
+
+        const openRoles = () => fireEvent.click(screen.getByRole('tab', { name: 'Roles and permissions' }));
+
+        it('replaces User Admin with Organization Admin in a single save', async () => {
+            mockActorRoles = [mockOwnerRole];
+            mockOrganizationKey = passwordlessOrganizationKey;
+            renderModal(getMember({ UserOrganizationRoles: [getRoleAssignment(mockUserAdminRole)] }));
+
+            openRoles();
+            fireEvent.click(screen.getByLabelText('User Admin'));
+            fireEvent.click(screen.getByLabelText('Organization Admin'));
+            await save();
+
+            expect(editMember).toHaveBeenCalledTimes(1);
+            expect(editMember).toHaveBeenCalledWith(expect.objectContaining({ roleIds: new Set(['owner-role']) }));
+        });
+
+        it('allows removing a direct role missing from the catalog, but locks new and inherited roles', async () => {
+            const customRole = {
+                ...mockOwnerRole,
+                Type: ROLE_TYPE.CUSTOM,
+                Name: 'Support',
+                OrganizationRoleID: 'support',
+            };
+            renderModal(
+                getMember({
+                    UserOrganizationRoles: [
+                        getRoleAssignment(customRole),
+                        {
+                            ...getRoleAssignment(mockUserAdminRole),
+                            Source: ROLE_SOURCE.GROUP,
+                            SourceGroupName: 'Staff',
+                        },
+                    ],
+                })
+            );
+
+            openRoles();
+            expect(screen.getByLabelText(/User Admin/)).toBeDisabled();
+            expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+            expect(screen.getByLabelText('Support')).toBeChecked();
+            fireEvent.click(screen.getByLabelText('Support'));
+            await save();
+
+            expect(editMember).toHaveBeenCalledWith(expect.objectContaining({ roleIds: new Set(['user-admin-role']) }));
+        });
+
+        it('skips role changes after undoing a removal', async () => {
+            renderModal(getMember({ UserOrganizationRoles: [getRoleAssignment(mockUserAdminRole)] }));
+            openRoles();
+            fireEvent.click(screen.getByLabelText('User Admin'));
+            fireEvent.click(screen.getByLabelText('User Admin'));
+            await save();
+            expect(editMember).toHaveBeenCalledWith(expect.objectContaining({ roleIds: undefined }));
+        });
+
+        it('locks unassigned delegated roles and requires the organization key to grant Owner', () => {
+            mockActorRoles = [mockOwnerRole];
+            renderModal(getMember({}));
+            openRoles();
+            expect(screen.getByLabelText('User Admin')).toBeDisabled();
+            expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        });
+
+        it.each([
+            { Self: 1, canUpdate: true },
+            { Self: 0, canUpdate: false },
+        ])('locks all roles for Self=$Self and account.user.update=$canUpdate', ({ Self, canUpdate }) => {
+            mockActorRoles = [mockOwnerRole];
+            mockOrganizationKey = passwordlessOrganizationKey;
+            mockCanUpdateUsers = canUpdate;
+            renderModal(getMember({ Self, UserOrganizationRoles: [getRoleAssignment(mockUserAdminRole)] }));
+            openRoles();
+            expect(screen.getByLabelText('User Admin')).toBeDisabled();
+            expect(screen.getByLabelText('Organization Admin')).toBeDisabled();
+        });
     });
 
     it.each([

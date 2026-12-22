@@ -25,11 +25,11 @@ import { adminTooltipText } from '../constants';
 
 interface Props {
     member: EnhancedMember;
-    onChangeSelectedRoles: (selectedRoles: Set<string>) => void;
+    disabled: boolean;
     hasToggledPrivate: boolean;
 }
 
-const MemberOwnerRoleToggle = ({ member, onChangeSelectedRoles, hasToggledPrivate }: Props) => {
+const MemberOwnerRoleToggle = ({ member, disabled, hasToggledPrivate }: Props) => {
     const dispatch = useDispatch();
     const silentApi = useSilentApi();
     const [organization] = useOrganization();
@@ -69,7 +69,6 @@ const MemberOwnerRoleToggle = ({ member, onChangeSelectedRoles, hasToggledPrivat
         if (!result.confirmed) {
             return;
         }
-        onChangeSelectedRoles(result.desiredRoleIds);
         if (result.changed) {
             createNotification({ text: c('Success').t`User updated` });
         }
@@ -83,7 +82,7 @@ const MemberOwnerRoleToggle = ({ member, onChangeSelectedRoles, hasToggledPrivat
                     <Toggle
                         id="admin-toggle"
                         loading={loadingRole || member.roleState === 'initial' || member.roleState === 'pending'}
-                        disabled={member.roleState === 'rejected'}
+                        disabled={disabled || member.roleState === 'rejected'}
                         checked={isChecked}
                         onChange={({ target }) => {
                             withLoadingRole(handleToggle(target.checked)).catch(errorHandler);

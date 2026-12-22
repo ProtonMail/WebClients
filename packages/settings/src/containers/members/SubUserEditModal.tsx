@@ -16,9 +16,9 @@ import {
     getRolesTabBanner,
 } from '@proton/account/organizationKey/actions';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
-import { isOrgKeyRequired } from '@proton/account/organizationRoles/helpers';
+import { isOrgKeyRequired, isOwnerRole } from '@proton/account/organizationRoles/helpers';
 import { useOrganizationRoles } from '@proton/account/organizationRoles/hooks';
-import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
@@ -56,6 +56,7 @@ import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Membe
 import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
 import noop from '@proton/utils/noop';
+import setsContainSameElements from '@proton/utils/setsContainSameElements';
 
 import AddressesProvider from '../addresses/AddressesProvider';
 import EditMemberAddresses from '../addresses/EditMemberAddresses';
@@ -175,14 +176,18 @@ const SubUserEditModal = ({
     const { createNotification } = useNotifications();
     const silentApi = useSilentApi();
 
-    // Unset until edited, so roles loaded after opening are not submitted as removals
     const [editedRoles, setEditedRoles] = useState<Set<string> | null>(null);
+    const [adminRolesUIState, loadingAdminRolesUI] = useAdminRolesUI();
+    const [{ permissions }] = useUserPermissions();
+    const restrictAssignments = adminRolesUIState === AdminRolesUIState.Disabled;
+    const assignedRoles = new Set(member.UserOrganizationRoles?.map(({ Role }) => Role.OrganizationRoleID));
+    const ownerRoleId = organizationRoles?.find(isOwnerRole)?.OrganizationRoleID;
     const selectedRoles =
-        editedRoles ?? new Set(member.UserOrganizationRoles?.map(({ Role }) => Role.OrganizationRoleID) ?? []);
+        restrictAssignments && editedRoles
+            ? new Set([...editedRoles].filter((id) => assignedRoles.has(id) || id === ownerRoleId))
+            : (editedRoles ?? assignedRoles);
     const hasMemberRoles = member.roleState === 'full' || member.roleState === 'stale';
     const loadingMemberRoles = member.roleState === 'initial' || member.roleState === 'pending';
-    const [adminRolesUIState, loadingAdminRolesUI] = useAdminRolesUI();
-    const submitsEditedRoles = adminRolesUIState === AdminRolesUIState.Enabled && editedRoles !== null;
     const { feature: adminRolesModalFeature, loading: adminRolesModalLoading } = useFeature(
         FeatureCode.AdminRolesOnboardingModal
     );
@@ -209,6 +214,13 @@ const SubUserEditModal = ({
         (selectedRolesRequireOrgKey || unprivatization.makeAdmin);
 
     const isSelf = Boolean(member.Self);
+    const canEditRoles =
+        !isSelf &&
+        !isPendingMagicLinkInvite &&
+        !loadingAdminRolesUI &&
+        adminRolesUIState !== AdminRolesUIState.Hidden &&
+        !!permissions?.['account.user.update'];
+    const submitsEditedRoles = canEditRoles && editedRoles !== null;
 
     const canTogglePrivate =
         // Organization must be keyful, so not family-style organization
@@ -398,7 +410,7 @@ const SubUserEditModal = ({
                 {adminRolesUIState === AdminRolesUIState.Disabled && (
                     <MemberOwnerRoleToggle
                         member={member}
-                        onChangeSelectedRoles={setEditedRoles}
+                        disabled={loadingAdminRolesUI || !permissions?.['account.user.update'] || editedRoles !== null}
                         hasToggledPrivate={hasToggledPrivate}
                     />
                 )}
@@ -621,7 +633,7 @@ const SubUserEditModal = ({
                                 member,
                                 memberDiff: getMemberDiff({ model, initialModel, hasVPN }),
                                 memberKeyPacketPayload: null,
-                                roleIds: submitsEditedRoles && hasMemberRoles ? editedRoles : undefined,
+                                roleIds: submitsEditedRoles && hasMemberRoles ? selectedRoles : undefined,
                                 api: silentApi,
                             })
                         );
@@ -674,20 +686,17 @@ const SubUserEditModal = ({
                                       content: (
                                           <RolesAndPermissionsTab
                                               selectedRoles={selectedRoles}
-                                              onChange={setEditedRoles}
-                                              userRoles={member.UserOrganizationRoles}
-                                              isEditingSelf={isSelf}
-                                              disabled={
-                                                  submitting ||
-                                                  isSelf ||
-                                                  isPendingMagicLinkInvite ||
-                                                  !hasMemberRoles ||
-                                                  adminRolesUIState !== AdminRolesUIState.Enabled
+                                              onChange={(roles) =>
+                                                  setEditedRoles(
+                                                      setsContainSameElements(assignedRoles, roles) ? null : roles
+                                                  )
                                               }
+                                              assignments={member.UserOrganizationRoles}
+                                              restrictAssignments={restrictAssignments}
+                                              isEditingSelf={isSelf}
+                                              disabled={submitting || !canEditRoles || !hasMemberRoles}
                                               banner={getRolesTabBanner({
-                                                  showUpgrade:
-                                                      adminRolesUIState === AdminRolesUIState.Disabled &&
-                                                      !loadingAdminRolesUI,
+                                                  showUpgrade: false,
                                                   pendingInvitation: isPendingMagicLinkInvite,
                                                   isEditingSelf: isSelf,
                                                   requiresSignInForAdmin,
@@ -703,7 +712,7 @@ const SubUserEditModal = ({
                     <div>{/* empty div to make it right aligned*/}</div>
                     <Button
                         loading={submitting}
-                        disabled={submitsEditedRoles && loadingMemberRoles}
+                        disabled={editedRoles !== null && (loadingMemberRoles || loadingAdminRolesUI)}
                         type="submit"
                         color="norm"
                     >

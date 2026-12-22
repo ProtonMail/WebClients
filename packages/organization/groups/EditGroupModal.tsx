@@ -7,7 +7,6 @@ import { c } from 'ttag';
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { getIsScimGroup } from '@proton/account/groups/groupFlags';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { getUpgradeForAdminRolesText } from '@proton/account/organizationKey/actions';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
@@ -49,6 +48,8 @@ const EditGroupModal = () => {
         actions,
         form,
         groupMembers,
+        canEditRoles,
+        hasRoleChanges,
         loadingGroupMembers,
         domainData,
     } = useGroupsManagement();
@@ -62,7 +63,8 @@ const EditGroupModal = () => {
     const [organization] = useOrganization();
     const [entitlements] = useEntitlementChecksForOrgAndUser();
 
-    const [adminRolesUIState, loadingAdminRolesUI] = useAdminRolesUI();
+    const [adminRolesUIState] = useAdminRolesUI();
+    const restrictAssignments = adminRolesUIState === AdminRolesUIState.Disabled;
 
     const isScimGroup = getIsScimGroup(groupData);
 
@@ -250,14 +252,10 @@ const EditGroupModal = () => {
                                           <RolesAndPermissionsTab
                                               selectedRoles={new Set(formValues.adminRoles)}
                                               onChange={(roles) => setFieldValue('adminRoles', Array.from(roles))}
+                                              assignments={groupData?.GroupOrganizationRoles}
                                               isGroupContext
-                                              disabled={loading || adminRolesUIState !== AdminRolesUIState.Enabled}
-                                              banner={
-                                                  adminRolesUIState === AdminRolesUIState.Disabled &&
-                                                  !loadingAdminRolesUI
-                                                      ? getUpgradeForAdminRolesText()
-                                                      : undefined
-                                              }
+                                              restrictAssignments={restrictAssignments}
+                                              disabled={loading || !canEditRoles}
                                           />
                                       ),
                                   },
@@ -270,7 +268,12 @@ const EditGroupModal = () => {
                     <Button color="weak" onClick={onCancel}>
                         {c('Action').t`Cancel`}
                     </Button>
-                    <Button color="norm" disabled={!dirty} loading={loading} onClick={onSave}>
+                    <Button
+                        color="norm"
+                        disabled={!dirty || (hasRoleChanges && !canEditRoles)}
+                        loading={loading}
+                        onClick={onSave}
+                    >
                         {c('Action').t`Save`}
                     </Button>
                 </ModalTwoFooter>

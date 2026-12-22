@@ -68,6 +68,8 @@ export interface GroupsManagementReturn {
     domainData: DomainData;
     addressToMemberMap: { [key: string]: EnhancedMember | undefined };
     addressEmailToMemberMap: { [key: string]: EnhancedMember | undefined };
+    canEditRoles: boolean;
+    hasRoleChanges: boolean;
     groupRolesMap: { [groupID: string]: RoleAssignment[] | undefined };
     addUsersToGroupModal: ModalStateReturnObj;
     getSerializedGroup: () =>
