@@ -1,6 +1,7 @@
 import {
     createOrganizationRole,
     deleteOrganizationRole as deleteOrganizationRoleConfig,
+    updateOrganizationRole,
 } from '@proton/shared/lib/api/organizationRoles';
 import {
     type OrganizationRoleDetail,
@@ -8,8 +9,13 @@ import {
     ROLE_TYPE,
 } from '@proton/shared/lib/interfaces/OrganizationRole';
 
-import { deleteOrganizationRole, duplicateOrganizationRole } from './actions';
-import { roleDetailCreated, roleDetailDeleted } from './index';
+import {
+    createCustomOrganizationRole,
+    deleteOrganizationRole,
+    duplicateOrganizationRole,
+    updateCustomOrganizationRole,
+} from './actions';
+import { roleDetailCreated, roleDetailDeleted, roleDetailUpdated } from './index';
 
 const buildDetail = (name: string, permissions: string[] = []) =>
     ({
@@ -85,6 +91,57 @@ describe('deleteOrganizationRole', () => {
         await expect(deleteOrganizationRole('role-id')(dispatch, () => ({}) as any, { api } as any)).rejects.toBe(
             error
         );
+        expect(dispatch).not.toHaveBeenCalled();
+    });
+});
+
+describe('createCustomOrganizationRole and updateCustomOrganizationRole', () => {
+    const fields = {
+        name: '  Helpdesk ',
+        description: ' ',
+        permissions: ['account.user.update', 'account.user.read', 'account.user.read'],
+    };
+    const payload = {
+        Name: 'Helpdesk',
+        Description: null,
+        Permissions: ['account.user.read', 'account.user.update'],
+    };
+
+    it('posts the trimmed name, no empty description and sorted permissions, then adds the role', async () => {
+        const created = buildDetail('Helpdesk');
+        const api = vi.fn().mockResolvedValue({ RoleDetail: created });
+        const dispatch = vi.fn();
+
+        const result = await createCustomOrganizationRole(fields)(dispatch, () => ({}) as any, { api } as any);
+
+        expect(result).toBe(created);
+        expect(api).toHaveBeenCalledWith(createOrganizationRole(payload));
+        expect(dispatch).toHaveBeenCalledWith(roleDetailCreated(created));
+    });
+
+    it('puts the whole role, then replaces it in the list', async () => {
+        const updated = buildDetail('Helpdesk');
+        const api = vi.fn().mockResolvedValue({ RoleDetail: updated });
+        const dispatch = vi.fn();
+
+        await updateCustomOrganizationRole({ roleID: 'role-id', ...fields })(dispatch, () => ({}) as any, {
+            api,
+        } as any);
+
+        expect(api).toHaveBeenCalledWith(updateOrganizationRole('role-id', payload));
+        expect(dispatch).toHaveBeenCalledWith(roleDetailUpdated(updated));
+    });
+
+    it('throws API errors and leaves the list as it is', async () => {
+        const error = { status: 422, data: { Code: 2500 } };
+        const api = vi.fn().mockRejectedValue(error);
+        const dispatch = vi.fn();
+
+        await expect(
+            updateCustomOrganizationRole({ roleID: 'role-id', ...fields })(dispatch, () => ({}) as any, {
+                api,
+            } as any)
+        ).rejects.toBe(error);
         expect(dispatch).not.toHaveBeenCalled();
     });
 });

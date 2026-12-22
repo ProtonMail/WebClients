@@ -36,6 +36,12 @@ vi.mock('./DeleteAdminRoleModal', () => ({
         <button type="button" onClick={onDelete}>{`Confirm delete of ${detail.Role.Name}`}</button>
     ),
 }));
+vi.mock('./AdminRoleModal', () => ({
+    __esModule: true,
+    default: ({ detail, canEdit }: { detail?: OrganizationRoleDetail; canEdit: boolean }) => (
+        <div>{`Modal for ${detail?.Role.Name ?? 'a new role'}${canEdit ? '' : ' (read-only)'}`}</div>
+    ),
+}));
 vi.mock('./RoleHoldersList', () => ({
     __esModule: true,
     default: ({ roleID, source }: { roleID: string; source: ROLE_SOURCE }) => (
@@ -217,6 +223,36 @@ describe('AdminRolesSection', () => {
         renderSection([helpdesk], false, { catalog });
 
         expect(screen.getByRole('button', { name: '1/3 permissions' })).toHaveTextContent('1/3');
+    });
+
+    describe('opening the role modal', () => {
+        it('offers Add admin role to admins who may create roles', () => {
+            const { unmount } = renderSection([helpdesk], false, { actorPermissions: ['account.role.create'] });
+            fireEvent.click(screen.getByRole('button', { name: 'Add admin role' }));
+            expect(screen.getByText('Modal for a new role')).toBeInTheDocument();
+            unmount();
+
+            renderSection([helpdesk], false, { actorPermissions: [] });
+            expect(screen.queryByRole('button', { name: 'Add admin role' })).not.toBeInTheDocument();
+        });
+
+        it('opens any role from its name, read-only when the user may not edit it', () => {
+            renderSection([owner, helpdesk], false, {
+                actorPermissions: ['account.role.update', ...helpdesk.Permissions],
+            });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Organization Admin' }));
+            expect(screen.getByText('Modal for Owner (read-only)')).toBeInTheDocument();
+        });
+
+        it('opens a custom role from Edit in its menu', () => {
+            renderSection([helpdesk], false, { actorPermissions: ['account.role.update', ...helpdesk.Permissions] });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+            fireEvent.click(screen.getByText('Edit'));
+
+            expect(screen.getByText('Modal for Helpdesk')).toBeInTheDocument();
+        });
     });
 
     describe('row menu', () => {

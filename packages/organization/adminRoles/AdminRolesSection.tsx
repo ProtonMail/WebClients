@@ -6,6 +6,7 @@ import { useOrganizationRoleDetails } from '@proton/account/organizationRoleDeta
 import { getTranslatedRoleName } from '@proton/account/organizationRoles/helpers';
 import { getPermissionCounts, getPermissionTotal } from '@proton/account/organizationRoles/permissionSections';
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
+import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import Pagination from '@proton/components/components/pagination/Pagination';
@@ -27,6 +28,7 @@ import { IcUsersFilled } from '@proton/icons/icons/IcUsersFilled';
 import { type OrganizationRoleDetail, ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import AdminRoleActions from './AdminRoleActions';
+import AdminRoleModal from './AdminRoleModal';
 import CountDropdown from './CountDropdown';
 import DeleteAdminRoleModal from './DeleteAdminRoleModal';
 import PermissionsList from './PermissionsList';
@@ -104,7 +106,18 @@ const AdminRolesSection = () => {
     const total = catalog?.length ? getPermissionTotal(catalog) : undefined;
     const allRoles = roleDetails ?? [];
     const { page, list, onNext, onPrevious, onSelect } = usePagination(allRoles, 1, PAGE_SIZE);
-    const { getActions, duplicateRole, deleteRole } = useAdminRoleActions();
+    const { canCreate, getActions, duplicateRole, deleteRole } = useAdminRoleActions();
+    const roleModal = useModalStateObject();
+    const { openModal: openRoleModal } = roleModal;
+    // undefined when creating a role
+    const [roleToOpen, setRoleToOpen] = useState<OrganizationRoleDetail>();
+    const handleOpen = useCallback(
+        (detail?: OrganizationRoleDetail) => {
+            setRoleToOpen(detail);
+            openRoleModal(true);
+        },
+        [openRoleModal]
+    );
     const deleteModal = useModalStateObject();
     const { openModal: openDeleteModal } = deleteModal;
     const [roleToDelete, setRoleToDelete] = useState<OrganizationRoleDetail>();
@@ -127,6 +140,11 @@ const AdminRolesSection = () => {
                 {c('Info')
                     .t`An admin role is a group of admin permissions that you can assign to the members of your organization.`}
             </SettingsParagraph>
+            {canCreate && (
+                <div className="flex justify-end mb-4">
+                    <Button color="norm" onClick={() => handleOpen()}>{c('Action').t`Add admin role`}</Button>
+                </div>
+            )}
             <Table borderWeak responsive="cards">
                 <TableHeader>
                     <tr className="bg-weak">
@@ -150,9 +168,15 @@ const AdminRolesSection = () => {
                             <TableRow key={Role.OrganizationRoleID}>
                                 <TableCell label={c('Header').t`Role`}>
                                     <div className="flex flex-nowrap items-center gap-1">
-                                        <span className="text-semibold text-ellipsis" title={roleName}>
+                                        <button
+                                            type="button"
+                                            className="text-semibold text-ellipsis color-norm text-underline text-left"
+                                            style={{ border: 0, background: 'transparent', padding: 0 }}
+                                            title={roleName}
+                                            onClick={() => handleOpen(detail)}
+                                        >
                                             {roleName}
-                                        </span>
+                                        </button>
                                         {Role.Type === ROLE_TYPE.PREDEFINED && (
                                             <IcLock
                                                 className="shrink-0 color-weak"
@@ -176,6 +200,7 @@ const AdminRolesSection = () => {
                                     <AdminRoleActions
                                         detail={detail}
                                         actions={getActions(detail)}
+                                        onEdit={handleOpen}
                                         onDuplicate={duplicateRole}
                                         onDelete={handleDelete}
                                     />
@@ -196,6 +221,13 @@ const AdminRolesSection = () => {
                         onSelect={onSelect}
                     />
                 </div>
+            )}
+            {roleModal.render && (
+                <AdminRoleModal
+                    detail={roleToOpen}
+                    canEdit={roleToOpen ? getActions(roleToOpen).canEdit : canCreate}
+                    {...roleModal.modalProps}
+                />
             )}
             {deleteModal.render && roleToDelete && (
                 <DeleteAdminRoleModal

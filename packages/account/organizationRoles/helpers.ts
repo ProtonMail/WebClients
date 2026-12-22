@@ -106,6 +106,10 @@ export const canEditRole = ({ role, ...context }: RoleActionContext & { role: Pi
 /** Assign or unassign, predefined roles included. */
 export const canAssignRole = (context: RoleActionContext) => canActOnRole('account.role.assign', context);
 
+/** Create a new custom role. */
+export const canCreateRole = (context: Omit<RoleActionContext, 'rolePermissions'>) =>
+    canActOnRole('account.role.create', { ...context, rolePermissions: [] });
+
 /** Duplicate a role, predefined roles included. The copy only keeps the permissions a custom role can hold. */
 export const canDuplicateRole = (context: RoleActionContext) => canActOnRole('account.role.create', context);
 
@@ -114,6 +118,7 @@ export const canDeleteRole = ({ role, ...context }: RoleActionContext & { role: 
     role.Type === ROLE_TYPE.CUSTOM && canActOnRole('account.role.delete', context);
 
 export interface RoleActions {
+    canEdit: boolean;
     canDuplicate: boolean;
     /** Show Delete in the menu */
     showDelete: boolean;
@@ -123,6 +128,7 @@ export interface RoleActions {
 
 /** What the current user may do with a role, for its row menu. */
 export const getRoleActions = ({ role, ...context }: RoleActionContext & { role: RoleIdentity }): RoleActions => ({
+    canEdit: canEditRole({ ...context, role }),
     canDuplicate: canDuplicateRole(context),
     showDelete: canActOnRole('account.role.delete', context),
     canDelete: canDeleteRole({ ...context, role }),
@@ -140,6 +146,23 @@ const ROLE_NAME_MAX_LENGTH = 191;
 const ROLE_NAME_PATTERN = /^[\p{Script=Latin}0-9]+(?: [\p{Script=Latin}0-9]+)*$/u;
 
 export const isValidRoleName = (name: string) => name.length <= ROLE_NAME_MAX_LENGTH && ROLE_NAME_PATTERN.test(name);
+
+/** Another role already has the name, ignoring case as the backend does. */
+export const isRoleNameTaken = ({
+    name,
+    roles,
+    roleID,
+}: {
+    name: string;
+    roles: Pick<OrganizationRole, 'OrganizationRoleID' | 'Name'>[];
+    /** The role being renamed, which may keep its own name */
+    roleID?: string;
+}) => {
+    const lowerName = name.trim().toLowerCase();
+    return roles.some(
+        ({ OrganizationRoleID, Name }) => OrganizationRoleID !== roleID && Name.toLowerCase() === lowerName
+    );
+};
 
 const ENGLISH_PREDEFINED_ROLE_NAMES: Record<PREDEFINED_ROLE_NAME, string> = {
     [PREDEFINED_ROLE_NAME.OWNER]: 'Organization Admin',
