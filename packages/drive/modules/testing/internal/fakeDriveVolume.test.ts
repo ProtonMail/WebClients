@@ -107,4 +107,23 @@ describe('createFakeDriveVolume', () => {
             'not supported'
         );
     });
+
+    it('lists no invitation, for Drive and Photos', async () => {
+        const { drive, photos } = createVolume();
+
+        expect(await Array.fromAsync(drive.iterateInvitations())).toEqual([]);
+        expect(await Array.fromAsync(photos.iterateInvitations())).toEqual([]);
+    });
+
+    it('lists the nodes shared by link, not those whose link was removed, as the SDK', async () => {
+        const { drive, photos } = createFakeDriveVolume({
+            shared: { name: 'shared.txt', share: { shareUrl: {} } },
+            other: { name: 'other.txt' },
+        });
+        await drive.shareNode('volume~other', { urlAccess: true });
+        await drive.unshareNode('volume~shared', { urlAccess: 'remove' });
+
+        expect(await Array.fromAsync(drive.iterateSharedNodeUids())).toEqual(['volume~other']);
+        expect(await Array.fromAsync(photos.iterateSharedNodeUids())).toEqual([]);
+    });
 });

@@ -97,5 +97,7 @@ export const createFakeSharing = () => {
         shareNode,
         unshareNode,
         withSharing,
+        /** The shared nodes, in the order they were shared. */
+        uids: () => [...sharing.keys()],
     };
 };
