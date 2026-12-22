@@ -190,7 +190,12 @@ describe('MailSidebar', () => {
         setupTest();
         await mailTestRender(<MailSidebar />, {
             preloadedState: {
-                availableApps: [APPS.PROTONMAIL, APPS.PROTONCALENDAR, APPS.PROTONVPN_SETTINGS, APPS.PROTONDRIVE],
+                userAvailableApps: getModelState([
+                    APPS.PROTONMAIL,
+                    APPS.PROTONCALENDAR,
+                    APPS.PROTONVPN_SETTINGS,
+                    APPS.PROTONDRIVE,
+                ]),
             },
         });
 

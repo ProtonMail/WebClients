@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { MockInstance } from 'vitest';
 
 import { availableAppsActions } from '@proton/account/availableApps';
+import { getModelState } from '@proton/account/testing/getModelState';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
@@ -67,7 +68,7 @@ const ComposerStandIn = () => {
 };
 
 const renderComposer = async (availableApps: APP_NAMES[] = [APPS.PROTONMAIL, APPS.PROTONDRIVE]) => {
-    const { Wrapper, store } = getStoreWrapper({ preloadedState: { availableApps } });
+    const { Wrapper, store } = getStoreWrapper({ preloadedState: { userAvailableApps: getModelState(availableApps) } });
     await act(async () => {
         render(
             <Wrapper>
