@@ -542,6 +542,14 @@ describe('adminRoles route', () => {
         expect(getOrganizationAppRoutes(params).routes.adminRoles.available).toBe(true);
     });
 
+    it('is hidden while the organization still needs to enable multi-user support', () => {
+        const organization = buildOrganizationWithKeys({ HasKeys: 0, UsedMembers: 1 });
+        const { setup, adminRoles } = getOrganizationAppRoutes({ ...params, organization }).routes;
+
+        expect(setup.available).toBe(true);
+        expect(adminRoles.available).toBe(false);
+    });
+
     it('is hidden when the CustomAdminRoles flag is off', () => {
         expect(getOrganizationAppRoutes({ ...params, flags: defaultFlags }).routes.adminRoles.available).toBe(false);
     });
