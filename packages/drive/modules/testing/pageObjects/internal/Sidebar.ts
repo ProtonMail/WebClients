@@ -112,6 +112,19 @@ export class Sidebar {
         }
     }
 
+    /**
+     * Waits for the folders to show up in the sidebar tree. They can be
+     * created elsewhere and only show up once the Drive events are polled.
+     */
+    async verifyFoldersVisible(...folderNames: string[]) {
+        for (const folderName of folderNames) {
+            await this.driver.expect.visible(this.getSidebarFolderOrDevice(folderName), {
+                message: `Folder "${folderName}" should be visible in the sidebar`,
+                timeout: WAIT_FOR_EVENT_LOOP,
+            });
+        }
+    }
+
     async verifyExpandedFolder(folderName: string[]) {
         const items = this.getAllExpandedFolders();
         const message = `Expanded folders should match what we expect`;
