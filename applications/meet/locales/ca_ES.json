@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participant més",
+        "${ hiddenCount } participants més"
+      ],
       "(opens in new tab)": [
         "(s'obre en una pestanya nova)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "càmera activada"
+      ],
+      "hand raised": [
+        "mà aixecada"
       ],
       "host": [
         "amfitrió"
@@ -519,6 +526,9 @@
       "Hide participants": [
         "Amaga els participants"
       ],
+      "Hide preview": [
+        "Amaga la previsualització"
+      ],
       "Hide timezones": [
         "Amaga els fusos horaris"
       ],
@@ -650,6 +660,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Obre la menció de ${ senderName } al xat"
+      ],
+      "Open picture-in-picture": [
+        "Obre la imatge dins de la imatge"
       ],
       "Open whiteboard": [
         "Obre la pissarra"
@@ -3952,6 +3965,9 @@
       "Show live captions?": [
         "Voleu que es mostrin els subtítols en directe?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Mostrar la previsualització pot crear un efecte mirall infinit."
+      ],
       "Sign in": [
         "Inicieu la sessió"
       ],
@@ -4260,6 +4276,9 @@
       ],
       "You’re in ${ roomLabel }": [
         "Sou a ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Esteu compartint la pantalla"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Sou l'última persona de la reunió. Quan sortiu, s'eliminarà la pissarra."

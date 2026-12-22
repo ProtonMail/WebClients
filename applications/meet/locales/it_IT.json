@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } partecipante in più",
+        "${ hiddenCount } partecipanti in più"
+      ],
       "(opens in new tab)": [
         "(si apre in una nuova scheda)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "fotocamera attiva"
+      ],
+      "hand raised": [
+        "mano alzata"
       ],
       "host": [
         "ospite"
@@ -519,6 +526,9 @@
       "Hide participants": [
         "Nascondi i partecipanti"
       ],
+      "Hide preview": [
+        "Nascondi anteprima"
+      ],
       "Hide timezones": [
         "Nascondi fusi orari"
       ],
@@ -650,6 +660,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Menzione pubblica da parte di ${ senderName } nella chat"
+      ],
+      "Open picture-in-picture": [
+        "Apri picture-in-picture"
       ],
       "Open whiteboard": [
         "Apri lavagna"
@@ -3952,6 +3965,9 @@
       "Show live captions?": [
         "Mostrare i sottotitoli in tempo reale?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "La visualizzazione dell'anteprima potrebbe creare un effetto specchio infinito."
+      ],
       "Sign in": [
         "Accedi"
       ],
@@ -4261,6 +4277,9 @@
       "You’re in ${ roomLabel }": [
         "Ti trovi in ${ roomLabel }"
       ],
+      "You’re sharing your screen": [
+        "Stai condividendo lo schermo"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Sei l'ultima persona presente alla riunione. Quando uscirai, la lavagna verrà cancellata."
       ],
@@ -4417,7 +4436,7 @@
         "Sfondo sfocato dell'ufficio"
       ],
       "Breakout room": [
-        "Standa di discussione di gruppo"
+        "Stanza di discussione di gruppo"
       ],
       "Browser": [
         "Browser"

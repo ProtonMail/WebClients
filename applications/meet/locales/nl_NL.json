@@ -113,6 +113,12 @@
       "Blurred office background applied": [
         "Vervaagde kantoorachtergrond toegepast"
       ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Groepsruimten sluiten over minder dan 10 seconden"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Groepsruimten sluiten over minder dan een minuut"
+      ],
       "Connection lost. Reconnecting…": [
         "Verbinding verbroken. Opnieuw verbinden…"
       ],
@@ -211,6 +217,12 @@
       ],
       "Your own background applied": [
         "Uw eigen achtergrond toegepast"
+      ],
+      "You’re back in the main room": [
+        "U bent terug in de hoofdruimte"
+      ],
+      "You’re in ${ roomLabel }": [
+        "U bent in ${ roomLabel }"
       ]
     },
     "Action": {
@@ -282,6 +294,9 @@
       "Blur background": [
         "Achtergrond vervagen"
       ],
+      "Breakout rooms": [
+        "Groepsruimten"
+      ],
       "Cancel": [
         "Annuleren"
       ],
@@ -302,6 +317,9 @@
       ],
       "Close": [
         "Sluiten"
+      ],
+      "Close breakout rooms": [
+        "Groepsruimten sluiten"
       ],
       "Close preview": [
         "Voorbeeld sluiten"
@@ -386,6 +404,9 @@
       ],
       "Dismiss": [
         "Negeren"
+      ],
+      "Dismiss message from the host": [
+        "Bericht van de host sluiten"
       ],
       "Dismiss new mentions": [
         "Nieuwe vermeldingen negeren"
@@ -498,6 +519,9 @@
       "Hide participants": [
         "Deelnemers verbergen"
       ],
+      "Hide preview": [
+        "Voorbeeld verbergen"
+      ],
       "Hide timezones": [
         "Tijdzones verbergen"
       ],
@@ -509,6 +533,9 @@
       ],
       "Join": [
         "Deelnemen"
+      ],
+      "Join ${ roomLabel }": [
+        "Deelnemen aan ${ roomLabel }"
       ],
       "Join and leave sounds": [
         "Geluiden bij deelnemen en verlaten"
@@ -591,6 +618,9 @@
       "Move": [
         "Verplaatsen"
       ],
+      "Move ${ participantName }": [
+        "${ participantName } verplaatsen"
+      ],
       "Mute ${ participantName }": [
         "Demp ${ participantName }"
       ],
@@ -614,6 +644,9 @@
       ],
       "Open ${ name }": [
         "${ name } openen"
+      ],
+      "Open breakout rooms": [
+        "Groepsruimten openen"
       ],
       "Open link": [
         "Link openen"
@@ -749,6 +782,9 @@
       "Return to dashboard": [
         "Terug naar dashboard"
       ],
+      "Return to main room": [
+        "Terugkeren naar de hoofdruimte"
+      ],
       "Room": [
         "Ruimte"
       ],
@@ -781,6 +817,9 @@
       ],
       "Send reply": [
         "Antwoord verzenden"
+      ],
+      "Send to all rooms": [
+        "Naar alle ruimtes verzenden"
       ],
       "Set as album cover": [
         "Instellen als omslag"
@@ -2199,6 +2238,15 @@
       "Bookmark password is not available": [
         "Wachtwoord voor bladwijzer is niet beschikbaar"
       ],
+      "Breakout rooms are already open": [
+        "Groepsruimten zijn al geopend"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Groepsruimten konden niet worden gesloten. Probeer het opnieuw."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Groepsruimten konden niet worden geopend. Probeer het opnieuw."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Camera en microfoon zijn niet gestart. Probeer ze opnieuw aan te zetten."
       ],
@@ -2325,8 +2373,14 @@
       "Enter a meeting name": [
         "Voer een vergadernaam in"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Voer een getal van 1 tot ${ maxRooms } in"
+      ],
       "Enter a time": [
         "Voer een tijd in"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Voer een geheel aantal minuten in of laat het leeg"
       ],
       "Enter your username without the domain (@example.com)": [
         "Voer uw gebruikersnaam in zonder het domein (@example.com)"
@@ -2677,6 +2731,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "De vergadering kon niet worden beëindigd. Controleer uw verbinding en probeer het opnieuw."
       ],
+      "The message could not be sent. Try again.": [
+        "Het bericht kon niet worden verzonden. Probeer het opnieuw."
+      ],
+      "The participant could not be moved. Try again.": [
+        "De deelnemer kon niet worden verplaatst. Probeer het opnieuw."
+      ],
       "The selected microphone is no longer available.": [
         "De geselecteerde microfoon is niet meer beschikbaar."
       ],
@@ -2731,6 +2791,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Voor deze vergadering is de nieuwste versie van ${ MEET_APP_NAME } nodig. Laad de pagina opnieuw en probeer het opnieuw. Als dat niet werkt, moet de host de vergadering beëindigen en opnieuw starten."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Dit bericht is te lang. Kort het in en probeer het opnieuw."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Om uw scherm te delen, sta dit toe in uw browserinstellingen en neem dan opnieuw deel aan de vergadering."
       ],
@@ -2742,6 +2805,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Om uw microfoon te gebruiken, staat u deze toe in uw browserinstellingen en neemt u daarna opnieuw deel aan het gesprek."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Te veel pogingen. Wacht even en probeer het opnieuw."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Te veel berichten. Wacht even en probeer het opnieuw."
       ],
       "Too many server errors, please try again later": [
         "Te veel serverfouten. Probeer het later opnieuw"
@@ -3076,6 +3145,9 @@
       "${ participantName } left": [
         "${ participantName } is vertrokken"
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } is verplaatst naar ${ roomLabel }"
+      ],
       "${ participantName } started the whiteboard": [
         "${ participantName } heeft het whiteboard gestart"
       ],
@@ -3204,6 +3276,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Controleer uw spammap en of ${ strong } het correcte e-mailadres is voordat u een nieuwe verificatiecode aanvraagt."
+      ],
+      "Breakout rooms are closing": [
+        "Groepsruimten worden gesloten"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Groepsruimten sluiten over ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Groepsruimten geopend"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Vervolg met de vergadering, erkent en stemt u in met de opname."
@@ -3433,6 +3514,12 @@
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Als u de toegang tot uw authenticator-app bent kwijtgeraakt, kunt u 1 van de 16 back-upherstelcodes gebruiken die u krijgt bij het instellen van tweefactorauthenticatie. ${ learnMoreLink }"
       ],
+      "In a breakout room": [
+        "In een groepsruimte"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "In een groepsruimte · ${ roomLabel }"
+      ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Open in Firefox ${ configPage } en stel ${ preference } in op ${ value }."
       ],
@@ -3559,6 +3646,9 @@
       "Message from ${ participantName }": [
         "Bericht van ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Bericht naar alle ruimtes verzonden"
+      ],
       "microphone": [
         "microfoon"
       ],
@@ -3570,6 +3660,9 @@
       ],
       "More options": [
         "Meer opties"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Verplaatsen naar ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Microfoon dempen"
@@ -3663,6 +3756,9 @@
       ],
       "Participant counts don’t match": [
         "Deelnemer hoeveelheid komt niet overeen"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Deelnemers worden gelijkmatig over de groepsruimten verdeeld."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Deelnemers kunnen live ondertiteling inschakelen. Schakel uw eigen ondertiteling in onder Weergave."
@@ -3790,6 +3886,9 @@
       "Restore": [
         "Herstel"
       ],
+      "Returning to the main room…": [
+        "Terugkeren naar de hoofdruimte…"
+      ],
       "Room deleted": [
         "Ruimte verwijderd"
       ],
@@ -3855,6 +3954,9 @@
       ],
       "Show live captions?": [
         "Toon live ondertiteling?"
+      ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Als je je voorbeeld laat zien, kan dit een oneindig spiegeleffect veroorzaken."
       ],
       "Sign in": [
         "Inloggen"
@@ -4159,6 +4261,15 @@
       "Your phone number will only be used for this one-time verification.": [
         "Uw telefoonnummer wordt alleen gebruikt voor deze eenmalige verificatie."
       ],
+      "You’re here": [
+        "U bent hier"
+      ],
+      "You’re in ${ roomLabel }": [
+        "U bent in ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "U deelt uw scherm"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "U bent de laatste in de vergadering. Wanneer u vertrekt, wordt het whiteboard verwijderd."
       ],
@@ -4275,8 +4386,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Deelnemers toestaan terug te keren naar de hoofdruimte"
+      ],
       "Anyone with the link can join": [
         "Iedereen met de koppeling kan deelnemen"
+      ],
+      "Assignment": [
+        "Toewijzing"
       ],
       "Attach screenshot(s)": [
         "Schermafbeelding(en) toevoegen"
@@ -4293,6 +4410,9 @@
       "Auto-detect": [
         "Automatisch detecteren"
       ],
+      "Automatic": [
+        "Automatisch"
+      ],
       "Automatic picture-in-picture": [
         "Automatisch beeld-in-beeld"
       ],
@@ -4304,6 +4424,9 @@
       ],
       "Blurred office background": [
         "Vervaagde kantoorachtergrond"
+      ],
+      "Breakout room": [
+        "Groepsruimte"
       ],
       "Browser": [
         "Browser"
@@ -4449,8 +4572,14 @@
       "Live captions": [
         "Live ondertiteling"
       ],
+      "Main room": [
+        "Hoofdruimte"
+      ],
       "Manage recordings": [
         "Beheer opnames"
+      ],
+      "Manual": [
+        "Handmatig"
       ],
       "Meeting ID": [
         "Vergaderingsnummer"
@@ -4463,6 +4592,9 @@
       ],
       "Message": [
         "Bericht"
+      ],
+      "Message to all rooms": [
+        "Bericht aan alle ruimtes"
       ],
       "Microphone Active": [
         "Microfoon actief"
@@ -4481,6 +4613,9 @@
       ],
       "Name": [
         "Naam"
+      ],
+      "Number of rooms": [
+        "Aantal groepsruimten"
       ],
       "Operating system": [
         "Besturingssysteem"
@@ -4524,6 +4659,12 @@
       "Reveal password": [
         "Wachtwoord tonen"
       ],
+      "Room ${ roomNumber }": [
+        "Ruimte ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Naam van ruimte ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Mijn naam opslaan op dit apparaat"
       ],
@@ -4559,6 +4700,9 @@
       ],
       "System information": [
         "Systeeminformatie"
+      ],
+      "Timer in minutes": [
+        "Timer in minuten"
       ],
       "Track SID": [
         "Track SID"
@@ -5222,6 +5366,9 @@
       "Blur and personal": [
         "Vervagen en persoonlijk"
       ],
+      "Breakout rooms": [
+        "Groepsruimten"
+      ],
       "Browser not supported": [
         "Browser wordt niet ondersteund"
       ],
@@ -5360,6 +5507,9 @@
       ],
       "Meeting locked": [
         "Vergadering vergrendeld"
+      ],
+      "Message from the host": [
+        "Bericht van de host"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"

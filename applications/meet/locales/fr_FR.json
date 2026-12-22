@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participant supplémentaire",
+        "${ hiddenCount } participants supplémentaires"
+      ],
       "(opens in new tab)": [
         "(s'ouvre dans un nouvel onglet)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "caméra allumée"
+      ],
+      "hand raised": [
+        "Main levée"
       ],
       "host": [
         "hôte"
@@ -519,6 +526,9 @@
       "Hide participants": [
         "Masquer les participants"
       ],
+      "Hide preview": [
+        "Masquer l'aperçu"
+      ],
       "Hide timezones": [
         "Masquer les fuseaux horaires"
       ],
@@ -650,6 +660,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Ouvrir la mention de ${ senderName } dans le chat"
+      ],
+      "Open picture-in-picture": [
+        "Activer le mode « image dans l'image »"
       ],
       "Open whiteboard": [
         "Ouvrir le tableau blanc"
@@ -3952,6 +3965,9 @@
       "Show live captions?": [
         "Afficher les sous-titres en direct ?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "L’affichage de votre aperçu peut créer un effet de miroir infini."
+      ],
       "Sign in": [
         "Se connecter"
       ],
@@ -4260,6 +4276,9 @@
       ],
       "You’re in ${ roomLabel }": [
         "Vous êtes dans ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Vous partagez votre écran"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Vous êtes la dernière personne présente dans cette réunion. Lorsque vous la quitterez, le tableau blanc sera supprimé."

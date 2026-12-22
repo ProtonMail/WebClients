@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } ακόμη συμμετέχων",
+        "${ hiddenCount } ακόμη συμμετέχοντες"
+      ],
       "(opens in new tab)": [
         "(ανοίγει σε νέα καρτέλα)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "κάμερα ενεργοποιημένη"
+      ],
+      "hand raised": [
+        "σηκωμένο χέρι"
       ],
       "host": [
         "παρουσιαστής"
@@ -519,6 +526,9 @@
       "Hide participants": [
         "Απόκρυψη συμμετεχόντων"
       ],
+      "Hide preview": [
+        "Απόκρυψη προεπισκόπησης"
+      ],
       "Hide timezones": [
         "Απόκρυψη ζωνών ώρας"
       ],
@@ -650,6 +660,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Ανοιχτή αναφορά από ${ senderName } στη συνομιλία"
+      ],
+      "Open picture-in-picture": [
+        "Άνοιγμα σε λειτουργία εικόνα μέσα σε εικόνα"
       ],
       "Open whiteboard": [
         "Άνοιγμα λευκοπίνακα"
@@ -3952,6 +3965,9 @@
       "Show live captions?": [
         "Εμφάνιση ζωντανών υπότιτλων;"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Η προβολή της προεπισκόπησής σας ενδέχεται να δημιουργήσει ένα φαινόμενο άπειρων καθρεφτών."
+      ],
       "Sign in": [
         "Σύνδεση"
       ],
@@ -4260,6 +4276,9 @@
       ],
       "You’re in ${ roomLabel }": [
         "Βρίσκεστε στο ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Μοιράζεστε την οθόνη σας"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Είστε ο τελευταίος στη σύσκεψη. Όταν αποχωρήσετε, ο πίνακας θα διαγραφεί."

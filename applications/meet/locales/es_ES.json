@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } participante más",
+        "${ hiddenCount } participantes más"
+      ],
       "(opens in new tab)": [
         "(se abre en una pestaña nueva)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "cámara encendida"
+      ],
+      "hand raised": [
+        "mano levantada"
       ],
       "host": [
         "anfitrión"
@@ -651,6 +658,9 @@
       "Open mention from ${ senderName } in chat": [
         "Abrir mención de ${ senderName } en el chat"
       ],
+      "Open picture-in-picture": [
+        "Abrir en modo imagen en imagen"
+      ],
       "Open whiteboard": [
         "Abrir pizarra"
       ],
@@ -1052,6 +1062,11 @@
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "Abrir en ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     },
     "Alt": {

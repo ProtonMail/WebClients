@@ -5,6 +5,12 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "Яшчэ ${ hiddenCount } удзельнік",
+        "Яшчэ ${ hiddenCount } удзельнікі",
+        "Яшчэ ${ hiddenCount } удзельнікаў",
+        "Яшчэ ${ hiddenCount } удзельнікаў"
+      ],
       "(opens in new tab)": [
         "(адкрыць у новай укладцы)"
       ],
@@ -19,6 +25,9 @@
       ],
       "camera on": [
         "камера ўключана"
+      ],
+      "hand raised": [
+        "рука паднятая"
       ],
       "host": [
         "арганізатар"
@@ -111,6 +120,9 @@
       ],
       "Blurred office background applied": [
         "Прыменена размытасць фону офіса"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Пакоі для групавых сустрэч закрыюцца менш чым праз адну хвіліну"
       ],
       "Connection lost. Reconnecting…": [
         "Падключэнне страчана. Адбываецца перападключэнне..."
@@ -211,6 +223,9 @@
       "Your own background applied": [
         "Ваш уласны фон прыменены"
       ],
+      "You’re back in the main room": [
+        "Вы вярнуліся ў асноўны пакой"
+      ],
       "You’re in ${ roomLabel }": [
         "Вы ў ${ roomLabel }"
       ]
@@ -288,6 +303,9 @@
       "Blur background": [
         "Размытасць фону"
       ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
       "Cancel": [
         "Скасаваць"
       ],
@@ -308,6 +326,9 @@
       ],
       "Close": [
         "Закрыць"
+      ],
+      "Close breakout rooms": [
+        "Закрыць пакоі для групавых сустрэч"
       ],
       "Close preview": [
         "Закрыць папярэдні прагляд"
@@ -392,6 +413,9 @@
       ],
       "Dismiss": [
         "Адхіліць"
+      ],
+      "Dismiss message from the host": [
+        "Адхіліць паведамленне ад арганізатара"
       ],
       "Dismiss new mentions": [
         "Адхіліць новае ўзгадванне"
@@ -504,6 +528,9 @@
       "Hide participants": [
         "Схаваць удзельнікаў"
       ],
+      "Hide preview": [
+        "Схаваць папярэдні прагляд"
+      ],
       "Hide timezones": [
         "Схаваць часавыя паясы"
       ],
@@ -515,6 +542,9 @@
       ],
       "Join": [
         "Далучыцца"
+      ],
+      "Join ${ roomLabel }": [
+        "Далучыцца да ${ roomLabel }"
       ],
       "Join and leave sounds": [
         "Гук пры далучэнні і выхадзе"
@@ -624,11 +654,17 @@
       "Open ${ name }": [
         "Адкрыць ${ name }"
       ],
+      "Open breakout rooms": [
+        "Адкрыць пакоі для групавых сустрэч"
+      ],
       "Open link": [
         "Адкрыць спасылку"
       ],
       "Open mention from ${ senderName } in chat": [
         "Адкрыць згадванне ад ${ senderName } у чаце"
+      ],
+      "Open picture-in-picture": [
+        "Адкрыць відарыс у відарысе"
       ],
       "Open whiteboard": [
         "Адкрыць дошку"
@@ -762,6 +798,9 @@
       "Return to dashboard": [
         "Вярнуцца ў панэль кіравання"
       ],
+      "Return to main room": [
+        "Вярнуцца ў галоўны пакой"
+      ],
       "Room": [
         "Пакой"
       ],
@@ -794,6 +833,9 @@
       ],
       "Send reply": [
         "Адправіць адказ"
+      ],
+      "Send to all rooms": [
+        "Адправіць ва ўсе пакоі"
       ],
       "Set as album cover": [
         "Задаць у якасці вокладкі альбома"
@@ -978,6 +1020,9 @@
       "View": [
         "Паглядзець"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Паглядзець прэзентацыю ${ presenterName }"
+      ],
       "View invoice": [
         "Паглядзець рахунак"
       ],
@@ -1028,6 +1073,11 @@
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "Адкрыць у ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     },
     "Alt": {
@@ -2199,6 +2249,9 @@
       "Bookmark password is not available": [
         "Пароль закладкі недаступны"
       ],
+      "Breakout rooms are already open": [
+        "Пакой для групавых сустрэч ужо адкрыты"
+      ],
       "Camera blocked": [
         "Камера заблакіравана"
       ],
@@ -2315,6 +2368,9 @@
       ],
       "Enter a meeting name": [
         "Увядзіце назву сустрэчы"
+      ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Увядзіце лічбу ад 1 да ${ maxRooms }"
       ],
       "Enter a time": [
         "Увядзіце час"
@@ -2557,7 +2613,7 @@
         "Выберыце відарыс JPEG, PNG або WebP"
       ],
       "Picture-in-picture failed. Try again.": [
-        "Збой функцыі «Малюнак у малюнку». Паўтарыце спробу."
+        "Збой функцыі відарыс у відарысе. Паўтарыце спробу."
       ],
       "Reaction not sent. Try again.": [
         "Рэакцыя не адпраўлена. Паўтарыце спробу."
@@ -2588,6 +2644,9 @@
       ],
       "Screen share is not supported on your device": [
         "Абагульванне экрана не падтрымліваецца на вашай прыладзе"
+      ],
+      "Send or remove the attached file first": [
+        "Спачатку адправіць або выдаліць далучаны файл"
       ],
       "Setting not saved. Try again.": [
         "Налады не захаваны. Паўтарыце спробу."
@@ -2640,11 +2699,17 @@
       "The host didn’t admit you": [
         "Арганізатар не прыняў вас"
       ],
+      "The message could not be sent. Try again.": [
+        "Немагчыма адправіць паведамленне. Паўтарыце спробу."
+      ],
       "The selected microphone is no longer available.": [
         "Выбраны мікрафон больш недаступны."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Запампаваны файл не адпавядае арыгіналу. Паўтарыце спробу."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Гэты эмодзі нельга выкарыстоўваць у якасці рэакцыі. Выберыце іншы."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Гэта поле перавышае максімальную колькасць сімвалаў (дазволена: ${ maximumLength })."
@@ -2660,6 +2725,9 @@
       ],
       "This file has no version available to download": [
         "У гэтага файла адсутнічае даступная версія для спампоўвання"
+      ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Занадта вялікі файл. Максімальны памер файла: ${ maxSize }"
       ],
       "This file name is too long. Rename the image and try again.": [
         "Занадта доўгая назва файла. Пераймянуйце відарыс і паўтарыце спробу."
@@ -2678,6 +2746,9 @@
       ],
       "This item is not shared": [
         "Гэты элемент не абагульваецца"
+      ],
+      "This message is too long. Shorten it and try again.": [
+        "Занадта доўгае паведамленне. Скараціце яго і паўтарыце спробу."
       ],
       "Too many server errors, please try again later": [
         "Занадта шмат памылак сервера. Паўтарыце спробу пазней"
@@ -2705,6 +2776,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Ключы спраўджання для ${ signatureType } недаступны"
+      ],
+      "Wait for the attached file to be sent": [
+        "Пачакайце, пакуль будзе адпраўлены далучаны файл"
       ],
       "Waiting room setting not saved. Try again.": [
         "Налады пакою чакання не захаваны. Паўтарыце спробу."
@@ -3048,6 +3122,9 @@
       "A participant left": [
         "Удзельнік выйшаў"
       ],
+      "A participant started the whiteboard": [
+        "Удзельнік запусціў дошку"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Нумар тэлефона можа быць выкарыстаны для спраўджання аднаго ўліковага запісу ${ BRAND_NAME }"
       ],
@@ -3111,6 +3188,15 @@
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Перад запытам новага кода спраўджання праверце папку са спамам, а таксама ці правільна ўказаны адрас ${ strong }."
       ],
+      "Breakout rooms are closing": [
+        "Пакоі для групавых сустрэч закрыты"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Пакоі для групавых сустрэч закрываюцца праз ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Пакоі для групавых сустрэч адкрыты"
+      ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Вы пацвярджаеце і згаджаецеся на запіс сустрэчы, калі працягніце ўдзел у ёй."
       ],
@@ -3143,6 +3229,9 @@
       ],
       "Connect a camera or check your system settings.": [
         "Падключыце камеру або праверце свае сістэмныя налады."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Падключыце мікрафон або праверце свае сістэмныя налады."
       ],
       "Connection lost": [
         "Падключэнне страчана"
@@ -3318,6 +3407,9 @@
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Вы можаце выкарыстаць 1 з 16 рэзервовых кодаў аднаўлення, якія вы атрымалі пры наладжванні двухфактарнай аўтэнтыфікацыі, калі вы страцілі доступ да вашай праграмы аўтэнтыфікацыі. ${ learnMoreLink }"
       ],
+      "In a breakout room": [
+        "У пакоі для групавых сустрэч"
+      ],
       "Incoming video off": [
         "Уваходнае відэа выключана"
       ],
@@ -3483,6 +3575,9 @@
       "No microphone detected": [
         "Мікрафон не выяўлены"
       ],
+      "No one can use the whiteboard": [
+        "Ніхто не можа выкарыстоўваць дошку"
+      ],
       "No publications": [
         "Няма публікацый"
       ],
@@ -3645,6 +3740,9 @@
       "Restore": [
         "Аднавіць"
       ],
+      "Returning to the main room…": [
+        "Вяртанне ў галоўны пакой…"
+      ],
       "Room deleted": [
         "Пакой выдалены"
       ],
@@ -3705,6 +3803,9 @@
       "Sign in": [
         "ўвайдзіце"
       ],
+      "Sign in and rejoin the call to share files": [
+        "Увайдзіце ў сістэму і паўторна далучыцеся да выкліку, каб абагуліць файлы"
+      ],
       "Something went wrong. Please try again.": [
         "Нешта пайшло не так. Паўтарыце спробу."
       ],
@@ -3746,6 +3847,9 @@
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Арганізатар выдаліў вас з гэтай сустрэчы. Папрасіце арганізатара запрасіць вас паўторна, калі лічыце гэта памылкай."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Арганізатар адключыў дошку для гэтай сустрэчы"
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
         "Дадзены браўзер не падтрымлівае папярэдні прагляд дакументаў PDF. Спампуйце файл."
@@ -3897,6 +4001,9 @@
       "You are almost there": [
         "Амаль усё гатова"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Вы зможаце завяршыць сустрэчу для кожнага ўдзельніка, як толькі зноў падключыцеся да яе."
+      ],
       "You can now return to the application to continue": [
         "Цяпер вы можаце вярнуцца да праграмы, каб працягнуць"
       ],
@@ -3951,6 +4058,9 @@
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
       ],
+      "You’re here": [
+        "Вы знаходзіцеся тут"
+      ],
       "You’re in ${ roomLabel }": [
         "Вы ў ${ roomLabel }"
       ]
@@ -3967,6 +4077,11 @@
       ],
       "Shift": [
         "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } або ${ secondKeys }"
       ]
     },
     "Keyboard shortcut name": {
@@ -4064,6 +4179,9 @@
       "Anyone with the link can join": [
         "Любы чалавек са спасылкай можа далучыцца"
       ],
+      "Assignment": [
+        "Прызначэнне"
+      ],
       "Attach screenshot(s)": [
         "Далучыць здымак(-і) экрана"
       ],
@@ -4079,6 +4197,12 @@
       "Auto-detect": [
         "Аўтаматычнае вызначэнне"
       ],
+      "Automatic": [
+        "Аўтаматычна"
+      ],
+      "Automatic picture-in-picture": [
+        "Аўтаматычна відарыс у відарысе"
+      ],
       "Beach landscape background": [
         "Фон пляжнага пейзажу"
       ],
@@ -4087,6 +4211,9 @@
       ],
       "Blurred office background": [
         "Размыты фон офіса"
+      ],
+      "Breakout room": [
+        "Пакой для групавых сустрэч"
       ],
       "Browser": [
         "Браўзер"
@@ -4147,6 +4274,9 @@
       ],
       "Download .ics": [
         "Спампаваць .ics"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Спампоўванне ${ attachment.name }"
       ],
       "Email address": [
         "Адрас электроннай пошты"
@@ -4229,8 +4359,14 @@
       "Live captions": [
         "Дынамічныя цітры"
       ],
+      "Main room": [
+        "Галоўны пакой"
+      ],
       "Manage recordings": [
         "Кіраванне запісамі"
+      ],
+      "Manual": [
+        "Уручную"
       ],
       "Meeting ID": [
         "Ідэнт. сустрэчы"
@@ -4243,6 +4379,9 @@
       ],
       "Message": [
         "Паведамленне"
+      ],
+      "Message to all rooms": [
+        "Паведамленне ўсім пакоям"
       ],
       "Microphone Active": [
         "Мікрафон актыўны"
@@ -4261,6 +4400,9 @@
       ],
       "Name": [
         "Назва"
+      ],
+      "Number of rooms": [
+        "Колькасць пакояў"
       ],
       "Operating system": [
         "Аперацыйная сістэма"
@@ -4304,6 +4446,12 @@
       "Reveal password": [
         "Паказаць пароль"
       ],
+      "Room ${ roomNumber }": [
+        "Пакой ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Назва пакоя ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Захаваць маё імя на гэтай прыладзе"
       ],
@@ -4339,6 +4487,9 @@
       ],
       "System information": [
         "Сістэмная інфармацыя"
+      ],
+      "Timer in minutes": [
+        "Таймер у хвілінах"
       ],
       "Track SID": [
         "Адсочваць SID"
@@ -4546,6 +4697,9 @@
     "Meeting schedule": {
       "${ leadingWeekdays } and ${ lastWeekday }": [
         "${ leadingWeekdays } і ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } у ${ endTimeLabel }"
       ],
       "Repeats daily": [
         "Паўтараць штодзень"
@@ -5005,6 +5159,9 @@
       "Blur and personal": [
         "Размытасць і асабістыя налады"
       ],
+      "Breakout rooms": [
+        "Пакоі для групавых сустрэч"
+      ],
       "Browser not supported": [
         "Браўзер не падтрымліваецца"
       ],
@@ -5121,6 +5278,9 @@
       ],
       "Launching Meeting...": [
         "Запуск сустрэчы..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Выйсці і выдаліць дошку?"
       ],
       "Local Participant": [
         "Лакальны ўдзельнік"
@@ -5280,6 +5440,9 @@
       ],
       "Use your camera?": [
         "Выкарыстоўваць камеру?"
+      ],
+      "Use your microphone?": [
+        "Выкарыстоўваць ваш мікрафон?"
       ],
       "Verify it’s you": [
         "Спраўдзіце, што гэта вы"
