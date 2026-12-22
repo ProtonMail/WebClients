@@ -3,11 +3,17 @@ import { test } from 'vitest';
 import type { FakeDriveClient, FakeVolumeConfig } from '@proton/drive/modules/testing';
 import {
     ComputersPage,
+    ContextMenu,
+    CreateFolderModal,
     FileBrowser,
+    FileDetailsModal,
+    MoveToFolderModal,
+    MyFilesPage,
     Notifications,
     RemoveDeviceModal,
     Sidebar,
     Toolbar,
+    TrashPage,
 } from '@proton/drive/modules/testing/pageObjects';
 import { createVitestBrowserPageDriver } from '@proton/drive/modules/testing/vitestBrowserPageDriver';
 
@@ -51,6 +57,12 @@ type DriveFixtures = {
     fileBrowser: FileBrowser;
     computersPage: ComputersPage;
     removeDeviceModal: RemoveDeviceModal;
+    trashPage: TrashPage;
+    myFilesPage: MyFilesPage;
+    createFolderModal: CreateFolderModal;
+    moveToFolderModal: MoveToFolderModal;
+    fileDetailsModal: FileDetailsModal;
+    contextMenu: ContextMenu;
 };
 
 /**
@@ -83,4 +95,10 @@ export const driveTest = test.extend<DriveFixtures>({
     fileBrowser: async ({}, provide) => provide(new FileBrowser(driver)),
     computersPage: async ({ notifications }, provide) => provide(new ComputersPage(driver, notifications)),
     removeDeviceModal: async ({}, provide) => provide(new RemoveDeviceModal(driver)),
+    trashPage: async ({ notifications }, provide) => provide(new TrashPage(driver, notifications)),
+    myFilesPage: async ({ notifications }, provide) => provide(new MyFilesPage(driver, notifications)),
+    createFolderModal: async ({}, provide) => provide(new CreateFolderModal(driver)),
+    moveToFolderModal: async ({}, provide) => provide(new MoveToFolderModal(driver)),
+    fileDetailsModal: async ({}, provide) => provide(new FileDetailsModal(driver)),
+    contextMenu: async ({}, provide) => provide(new ContextMenu(driver)),
 });

@@ -584,4 +584,71 @@ export class FileBrowser {
         const allItems = await this.getAllItemsName();
         return allItems.find((item) => item.includes(query));
     }
+
+    /**
+     * Root font size in px, which the rem-sized list rows scale with.
+     */
+    async getRootFontSize() {
+        return this.driver.actions.step('Get the root font size', () =>
+            this.driver.actions.evaluateAll(
+                this.scrollContainer,
+                () => parseFloat(getComputedStyle(document.documentElement).fontSize),
+                undefined
+            )
+        );
+    }
+
+    /**
+     * Height of each rendered list row, the vertical centre of the row, its checkbox and its file icon,
+     * and how many of its cells cut off their content.
+     */
+    async getRowsGeometry() {
+        return this.driver.actions.step('Measure the list rows', async () => {
+            // Measured in one pass: the virtualizer re-renders rows while the root font size changes
+            const rows = await this.driver.actions.evaluateAll(
+                this.scrollContainer.getByTestId('drive-explorer-row'),
+                (elements) => {
+                    const centerOf = (element: Element | null) => {
+                        if (!element) {
+                            return null;
+                        }
+                        const rect = element.getBoundingClientRect();
+                        return rect.top + rect.height / 2;
+                    };
+                    return elements.map((row) => ({
+                        height: row.getBoundingClientRect().height,
+                        center: centerOf(row),
+                        checkboxCenter: centerOf(row.querySelector('[data-testid="checkbox"] [type="checkbox"]')),
+                        iconCenter: centerOf(
+                            row.querySelector(
+                                '[data-testid="column-name"] [role="img"], [data-testid="column-name"] img'
+                            )
+                        ),
+                        clippedCells: Array.from((row as HTMLTableRowElement).cells).filter(
+                            (cell) => cell.scrollHeight > cell.clientHeight + 1
+                        ).length,
+                    }));
+                },
+                undefined
+            );
+
+            const defined = (value: number | null, name: string) => {
+                if (value === null) {
+                    throw new Error(`${name} should be rendered`);
+                }
+                return value;
+            };
+            return rows.map((row) => ({
+                ...row,
+                center: defined(row.center, 'Row'),
+                checkboxCenter: defined(row.checkboxCenter, 'Row checkbox'),
+                iconCenter: defined(row.iconCenter, 'Row icon'),
+            }));
+        });
+    }
+
+    /** Focuses the first item of the list, for keyboard navigation. */
+    async focusFirstItem() {
+        await this.driver.actions.focus(this.scrollContainer.getByTestId('item-a11y-activator').first());
+    }
 }

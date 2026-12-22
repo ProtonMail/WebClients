@@ -12,6 +12,7 @@ import {
 import { NotificationsText } from '../pageObjects';
 import { FakeDriveClient, FakeDrivePhotosClient } from './fakeDriveClients';
 import { createFakeSharing } from './fakeSharing';
+import { serveTrash } from './fakeTrash';
 import { createMockNodeEntity } from './nodeEntity';
 
 /**
@@ -266,20 +267,40 @@ export const createFakeDriveVolume = (
     drive.iterateDevices = async function* () {
         yield* devices.values();
     };
+    let nextFolderId = 1;
     drive.createFolder = async (parent, name) => {
-        const parentUid = (await getNode(parent)).uid;
+        // As the SDK's validateNodeName.
+        if (!name) {
+            throw new ValidationError('Name must not be empty');
+        }
+        if (name.length > 255) {
+            throw new ValidationError('Name must be 255 characters long at most');
+        }
+        const parentNode = await getNode(parent);
+        if (parentNode.type !== NodeType.Folder) {
+            throw new ValidationError('Creating folders in non-folders is not allowed');
+        }
+        const parentUid = parentNode.uid;
         const existing = findChild(parentUid, name);
         if (existing) {
             throw new NodeWithSameNameExistsValidationError(
-                'A file or folder with this name already exists',
+                'A file or folder with that name already exists',
                 2500,
                 existing.uid
             );
         }
+        // Seeded items can use any key, including new-1.
+        let uid: string;
+        do {
+            uid = `${VOLUME_ID}~new-${nextFolderId}`;
+            nextFolderId += 1;
+        } while (nodes.has(uid));
         const folder = createFolderNode({
-            uid: `${VOLUME_ID}~created${nodes.size}`,
+            uid,
             parentUid,
             name: { ok: true, value: name },
+            creationTime: new Date(),
+            modificationTime: new Date(),
         });
         nodes.set(folder.uid, folder);
         return withSharing(folder);
@@ -317,6 +338,15 @@ export const createFakeDriveVolume = (
         deprecatedShareId: 'photos-share',
     });
     photos.getMyPhotosRootFolder = async () => photosRoot;
+    photos.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
+    // No invitations, as the backend for a user nobody invited.
+    drive.iterateInvitations = async function* () {
+        yield* [];
+    };
+    photos.iterateInvitations = async function* () {
+        yield* [];
+    };
+    serveTrash(drive, photos, nodes);
 
     return { drive, photos, root };
 };
