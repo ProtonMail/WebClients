@@ -25,6 +25,7 @@ import AttachmentItem from './AttachmentItem';
 import AttachmentListDriveSaveStatus from './AttachmentListDriveSaveStatus';
 import type { AttachmentPreviewControls } from './AttachmentPreview';
 import AttachmentPreview from './AttachmentPreview';
+import SaveAllToDriveButton from './SaveAllToDriveButton';
 
 const AttachmentList = ({
     attachments,
@@ -36,6 +37,7 @@ const AttachmentList = ({
     onRemoveAttachment,
     onRemoveUpload,
     onSaveToDrive,
+    onSaveAllToDrive,
     className,
     outsideKey,
     noPaddingTop = false,
@@ -121,6 +123,11 @@ const AttachmentList = ({
         await onSaveToDrive?.(attachment);
     };
 
+    const handleSaveAllToDrive = (attachmentsToSave: Attachment[]) => {
+        setIsSaveToDriveSpotlightDismissed(true);
+        void onSaveAllToDrive?.(attachmentsToSave);
+    };
+
     const handlePreviewDownload = (attachment: Attachment, verificationStatus: MAIL_VERIFICATION_STATUS) => {
         setVerifiedAttachments((verifiedAttachments) => {
             return {
@@ -165,6 +172,9 @@ const AttachmentList = ({
     const canShowDownloadAll = isNumAttachmentsWithoutEmbedded ? pureAttachmentsCount > 0 : attachmentsCount > 0;
 
     const attachmentsToShow = isNumAttachmentsWithoutEmbedded ? pureAttachments : attachments;
+
+    // One attachment has its own button for that
+    const showSaveAllToDrive = showDriveSave && !!onSaveAllToDrive && attachmentsToShow.length >= 2;
 
     const noPadding = noPaddingTop && !expanded;
 
@@ -225,23 +235,31 @@ const AttachmentList = ({
                         </span>
                     )}
                 </TagButton>
-                {canShowDownloadAll && (
-                    <div className="shrink-0">
-                        <Tooltip title={c('Action').t`Download all attachments`} originalPlacement="top">
-                            <Button
-                                icon
-                                color="weak"
-                                shape="ghost"
-                                onClick={handleDownloadAll}
-                                disabled={!message.messageDocument?.initialized}
-                                className="ml-2"
-                                loading={showLoader}
-                                size="small"
-                                data-testid="attachment-list:download-all"
-                            >
-                                <IcArrowDownLine alt={c('Action').t`Download all attachments`} />
-                            </Button>
-                        </Tooltip>
+                {(showSaveAllToDrive || canShowDownloadAll) && (
+                    <div className="shrink-0 flex items-center flex-nowrap">
+                        {showSaveAllToDrive && (
+                            <SaveAllToDriveButton
+                                attachments={attachmentsToShow}
+                                onSaveAll={() => handleSaveAllToDrive(attachmentsToShow)}
+                            />
+                        )}
+                        {canShowDownloadAll && (
+                            <Tooltip title={c('Action').t`Download all attachments`} originalPlacement="top">
+                                <Button
+                                    icon
+                                    color="weak"
+                                    shape="ghost"
+                                    onClick={handleDownloadAll}
+                                    disabled={!message.messageDocument?.initialized}
+                                    className="ml-2"
+                                    loading={showLoader}
+                                    size="small"
+                                    data-testid="attachment-list:download-all"
+                                >
+                                    <IcArrowDownLine alt={c('Action').t`Download all attachments`} />
+                                </Button>
+                            </Tooltip>
+                        )}
                     </div>
                 )}
             </div>

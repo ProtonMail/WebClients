@@ -10,12 +10,14 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 interface Props extends ModalProps {
     onResolve: () => void;
     onReject: () => void;
+    hasMultipleAttachments?: boolean;
 }
 
 /**
- * Asks before saving an attachment whose signature failed verification to Drive.
+ * Asks before saving an attachment whose signature failed verification to Drive. A Save all of several files asks
+ * once for all of them.
  */
-const ConfirmSaveToDrive = ({ onResolve, onReject, ...rest }: Props) => {
+const ConfirmSaveToDrive = ({ onResolve, onReject, hasMultipleAttachments = false, ...rest }: Props) => {
     return (
         <Prompt
             title={c('Title').t`Verification error`}
@@ -27,12 +29,17 @@ const ConfirmSaveToDrive = ({ onResolve, onReject, ...rest }: Props) => {
             // Unlike download's prompt, Escape or a click outside counts as Cancel, so the save never waits forever
             onClose={onReject}
         >
-            {c('Warning')
-                .t`The attachment's signature failed verification. You can still save it to ${DRIVE_APP_NAME}, but it might have been tampered with.`}
+            {hasMultipleAttachments
+                ? c('Warning')
+                      .t`These attachments' signatures failed verification. You can still save them to ${DRIVE_APP_NAME}, but they might have been tampered with.`
+                : c('Warning')
+                      .t`The attachment's signature failed verification. You can still save it to ${DRIVE_APP_NAME}, but it might have been tampered with.`}
             <br />
             <Href href={getKnowledgeBaseUrl('/digital-signature')}>{c('Link').t`Learn more`}</Href>
             <br />
-            {c('Info').t`Do you want to save this attachment anyway?`}
+            {hasMultipleAttachments
+                ? c('Info').t`Do you want to save these attachments anyway?`
+                : c('Info').t`Do you want to save this attachment anyway?`}
         </Prompt>
     );
 };

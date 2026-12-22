@@ -3,7 +3,9 @@ import { shallowEqual } from 'react-redux';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import {
+    areAllAttachmentsSavedToDrive,
     attachmentDriveSaveByID,
+    isSavingAllToDrive,
     savingAttachmentIDs,
 } from '../../store/attachmentDriveSaves/attachmentDriveSavesSelectors';
 import { useMailSelector } from '../../store/hooks';
@@ -23,5 +25,25 @@ export const useSavingAttachmentIDs = (attachments: Attachment[]) => {
                 attachments.map((attachment) => attachment.ID || '')
             ),
         shallowEqual
+    );
+};
+
+/** Whether every one of the given attachments is saved to Drive, false when there are none. */
+export const useAreAllAttachmentsSavedToDrive = (attachments: Attachment[]) => {
+    return useMailSelector((state) =>
+        areAllAttachmentsSavedToDrive(
+            state,
+            attachments.map((attachment) => attachment.ID || '')
+        )
+    );
+};
+
+/** Whether any of the given attachments is saving because Save all started it. */
+export const useIsSavingAllToDrive = (attachments: Attachment[]) => {
+    return useMailSelector((state) =>
+        isSavingAllToDrive(
+            state,
+            attachments.map((attachment) => attachment.ID || '')
+        )
     );
 };

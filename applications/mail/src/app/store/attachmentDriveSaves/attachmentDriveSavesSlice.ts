@@ -8,9 +8,10 @@ import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
  * `drivePath` is the saved file's path in Drive, for Open in Drive.
  * A failed save keeps the ID of its error message, so a retry can close it. `signatureAccepted` is set once the
  * person saves despite the signature warning, and kept through retries so they aren't asked again.
+ * `isFromSaveAll` marks a save that Save all started, so its button can show it's busy, also after leaving the email.
  */
 export type AttachmentDriveSaveState =
-    | { status: 'saving'; percentage?: number; signatureAccepted?: boolean }
+    | { status: 'saving'; percentage?: number; signatureAccepted?: boolean; isFromSaveAll?: boolean }
     | { status: 'saved'; drivePath: string }
     | { status: 'failed'; notificationID?: number; signatureAccepted?: boolean };
 
@@ -26,15 +27,21 @@ const attachmentDriveSavesSlice = createSlice({
     name,
     initialState: {} as AttachmentDriveSavesState,
     reducers: {
-        start: (state, action: PayloadAction<string>) => {
-            state[action.payload] = { status: 'saving', ...keepSignatureAccepted(state[action.payload]) };
+        start: (state, action: PayloadAction<{ attachmentID: string; isFromSaveAll?: boolean }>) => {
+            const { attachmentID, isFromSaveAll } = action.payload;
+            state[attachmentID] = {
+                status: 'saving',
+                ...keepSignatureAccepted(state[attachmentID]),
+                ...(isFromSaveAll ? { isFromSaveAll } : {}),
+            };
         },
         progress: (state, action: PayloadAction<{ attachmentID: string; percentage: number }>) => {
             const { attachmentID, percentage } = action.payload;
-            if (state[attachmentID]?.status !== 'saving') {
+            const save = state[attachmentID];
+            if (save?.status !== 'saving') {
                 return;
             }
-            state[attachmentID] = { status: 'saving', percentage, ...keepSignatureAccepted(state[attachmentID]) };
+            save.percentage = percentage;
         },
         signatureAccepted: (state, action: PayloadAction<string>) => {
             const save = state[action.payload];

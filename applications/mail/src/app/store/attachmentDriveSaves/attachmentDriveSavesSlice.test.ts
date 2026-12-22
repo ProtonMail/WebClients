@@ -7,7 +7,7 @@ describe('attachmentDriveSavesSlice', () => {
     it('starting a save drops an earlier end state, leaving it busy with no percentage', () => {
         const next = reducer(
             { ID1: { status: 'failed', notificationID: 3 }, ID2: { status: 'saved', drivePath: '/volume/file' } },
-            attachmentDriveSavesActions.start('ID1')
+            attachmentDriveSavesActions.start({ attachmentID: 'ID1' })
         );
 
         expect(next).toEqual({ ID1: { status: 'saving' }, ID2: { status: 'saved', drivePath: '/volume/file' } });
@@ -26,6 +26,22 @@ describe('attachmentDriveSavesSlice', () => {
         const next = reducer({}, attachmentDriveSavesActions.signatureAccepted('ID1'));
 
         expect(next).toEqual({});
+    });
+
+    it('a save Save all started is marked, and stays marked through a progress report', () => {
+        const started = reducer({}, attachmentDriveSavesActions.start({ attachmentID: 'ID1', isFromSaveAll: true }));
+        const next = reducer(started, attachmentDriveSavesActions.progress({ attachmentID: 'ID1', percentage: 40 }));
+
+        expect(next.ID1).toEqual({ status: 'saving', isFromSaveAll: true, percentage: 40 });
+    });
+
+    it("a save started on its own isn't marked as Save all's, even after one that was", () => {
+        const next = reducer(
+            { ID1: { status: 'failed' } },
+            attachmentDriveSavesActions.start({ attachmentID: 'ID1', isFromSaveAll: false })
+        );
+
+        expect(next.ID1).toEqual({ status: 'saving' });
     });
 
     it('an accepted signature warning is kept through a progress report', () => {

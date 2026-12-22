@@ -161,11 +161,31 @@ describe('Message attachments', () => {
             }
         });
 
+        it('offers Save all to Drive in the attachments header when the flag is on and Drive is ready', async () => {
+            mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+            vi.mocked(useMailDrive).mockReturnValue({
+                drive: {} as ProtonDriveClient,
+                isDriveAvailable: true,
+            });
+
+            await setup({ data: { NumAttachments, Attachments } });
+
+            expect(
+                within(screen.getByTestId('attachment-list:header')).getByRole('button', {
+                    name: 'Save all to Proton Drive',
+                })
+            ).toBeInTheDocument();
+        });
+
         describe('in the full-screen preview', () => {
             const stubSave = () => {
                 mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
                 const onSaveToDrive = vi.fn(() => Promise.resolve());
-                vi.mocked(useSaveAttachmentToDrive).mockReturnValue({ onSaveToDrive, confirmSaveModal: null });
+                vi.mocked(useSaveAttachmentToDrive).mockReturnValue({
+                    onSaveToDrive,
+                    onSaveAllToDrive: vi.fn(() => Promise.resolve()),
+                    confirmSaveModal: null,
+                });
                 return onSaveToDrive;
             };
 

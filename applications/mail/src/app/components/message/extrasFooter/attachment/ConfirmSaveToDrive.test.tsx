@@ -4,10 +4,17 @@ import { mailTestRender } from '../../../../helpers/tests/render';
 import ConfirmSaveToDrive from './ConfirmSaveToDrive';
 
 describe('ConfirmSaveToDrive', () => {
-    const setup = async () => {
+    const setup = async (hasMultipleAttachments?: boolean) => {
         const onResolve = vi.fn();
         const onReject = vi.fn();
-        await mailTestRender(<ConfirmSaveToDrive open onResolve={onResolve} onReject={onReject} />);
+        await mailTestRender(
+            <ConfirmSaveToDrive
+                open
+                onResolve={onResolve}
+                onReject={onReject}
+                hasMultipleAttachments={hasMultipleAttachments}
+            />
+        );
         return { onResolve, onReject };
     };
 
@@ -28,6 +35,18 @@ describe('ConfirmSaveToDrive', () => {
         );
         expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
+    });
+
+    it('asks about these attachments when several are saved together', async () => {
+        await setup(true);
+
+        expect(
+            screen.getByText(
+                "These attachments' signatures failed verification. You can still save them to Proton Drive, but they might have been tampered with.",
+                { exact: false }
+            )
+        ).toBeInTheDocument();
+        expect(screen.getByText('Do you want to save these attachments anyway?', { exact: false })).toBeInTheDocument();
     });
 
     it('Escape rejects like Cancel', async () => {
