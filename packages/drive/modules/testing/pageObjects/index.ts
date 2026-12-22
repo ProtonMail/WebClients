@@ -60,6 +60,7 @@ export type {
 export { DriveSettingsRecoveryPage } from './internal/DriveSettingsRecoveryPage';
 export { DriveSettingsVersionHistoryPage } from './internal/DriveSettingsVersionHistoryPage';
 export { DuplicateFileModal } from './internal/DuplicateFileModal';
+export { EmptyFileUploadModal } from './internal/EmptyFileUploadModal';
 export { EmptyTrashModal } from './internal/EmptyTrashModal';
 export { EmptyTrashNotification } from './internal/EmptyTrashNotification';
 export { FileBrowser } from './internal/FileBrowser';

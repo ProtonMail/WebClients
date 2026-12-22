@@ -200,6 +200,29 @@ export class FileBrowser {
         return this.driver.actions.allTextContents(this.allItems);
     }
 
+    /**
+     * Names of every row of the list, scrolling through it: the list is windowed, so `getAllItemsName` only reads the
+     * rows in the page. Rows are told apart by item, so a name held by several items (the trash) is listed each time.
+     */
+    async getAllListedItemsNames() {
+        const names = new Map<string, string>();
+        await callForEachScrollablePage(this.driver, this.scrollContainer, async () => {
+            const rows = await this.driver.actions.evaluateAll(
+                this.driver.root.getByTestId('drive-explorer-row'),
+                (nodes) =>
+                    nodes.map((node) => [
+                        node.getAttribute('data-drive-explorer-item-uid') ?? '',
+                        node.querySelector('[data-testid="name-cell"]')?.textContent ?? '',
+                    ]),
+                undefined
+            );
+            for (const [uid, name] of rows) {
+                names.set(uid, name);
+            }
+        });
+        return [...names.values()];
+    }
+
     getPendingInvitesName() {
         return this.driver.actions.allTextContents(this.allPendingInvites);
     }
