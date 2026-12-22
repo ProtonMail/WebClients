@@ -98,7 +98,7 @@ describe('getWhatsIncluded with LumoPlans2026', () => {
         expect(getTexts({ [PLANS.MAIL_PRO]: 1, [ADDON_NAMES.LUMO_MAIL_PRO]: 1 }, true)).toEqual([
             ...withoutAddon,
             'Access to advanced AI models',
-            'Unlimited daily chats',
+            'More daily chats',
             'Full chat history with search',
             'Large file upload support',
             'API access, with 15 credits a month per user',
@@ -108,7 +108,7 @@ describe('getWhatsIncluded with LumoPlans2026', () => {
     it('keeps the current Lumo Plus benefits when the flag is off', () => {
         expect(getTexts({ [PLANS.LUMO]: 1 }, false)).toEqual([
             'Access to advanced AI models',
-            'Unlimited daily chats',
+            'More daily chats',
             'Full chat history with search',
             'Large file upload support',
         ]);

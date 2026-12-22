@@ -41,7 +41,7 @@ const getCard = (plan: PLANS, options: { prioritizeLumoFeatures?: boolean } = {}
 
 const currentLumoProfessionalTexts = [
     'Zero-access encryption',
-    'Unlimited daily chats',
+    'More daily chats',
     'Web search access',
     'Full chat history with search',
     'Upload and query multiple large files',
@@ -130,7 +130,7 @@ describe('Lumo 2026 plan cards', () => {
                 description: 'High-speed chats and advanced AI features.',
                 intro: undefined,
                 texts: [
-                    'Unlimited daily chats',
+                    'More daily chats',
                     'Web search access',
                     'Full chat history with search',
                     'Unlimited favorites for quick access',

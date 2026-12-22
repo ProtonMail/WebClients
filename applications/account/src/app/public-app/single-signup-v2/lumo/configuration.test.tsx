@@ -28,7 +28,7 @@ const getCardLines = (audience: Audience.B2B | Audience.B2C, plan: PLANS, isLumo
 
 const currentLumoProfessionalLines = [
     'Zero-access encryption',
-    'Unlimited daily chats',
+    'More daily chats',
     'Web search access',
     'Full chat history with search',
     'Upload and query multiple large files',
