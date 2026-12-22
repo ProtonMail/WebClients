@@ -1422,6 +1422,7 @@ export enum LUMO_API_ERRORS {
     CONTEXT_WINDOW_EXCEEDED = 'ContextWindow',
     HIGH_DEMAND = 'HighDemand',
     RATE_LIMIT = 'RateLimit',
+    CREDITS_EXHAUSTED = 'CreditsExhausted', // The organization's Lumo credits are spent, an admin has to add more
     GENERATION_ERROR = 'GenerationError', // This is a catch-all for any error that occurs during generation
     TIER_LIMIT = 'TierLimit', //not implemented yet for free and paid tiers - BE needs to be updated
     GENERATION_REJECTED = 'GenerationRejected',

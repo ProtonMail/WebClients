@@ -99,6 +99,20 @@ export const handleGenerationError = (error: GenerationError, userType: LUMO_USE
             );
             break;
 
+        case LUMO_API_ERRORS.CREDITS_EXHAUSTED:
+            dispatch(
+                addConversationError({
+                    conversationId: error.conversationId,
+                    errorTitle: c('collider_2025: Error Title')
+                        .t`Your organization is out of ${LUMO_SHORT_APP_NAME} credits`,
+                    errorMessage: c('collider_2025: Error Message')
+                        .t`An administrator needs to add credits before you can keep chatting.`,
+                    errorType: error.type,
+                    actionParams: error.actionParams,
+                })
+            );
+            break;
+
         case LUMO_API_ERRORS.GENERATION_REJECTED:
             dispatch(
                 addConversationError({
