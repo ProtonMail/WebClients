@@ -408,6 +408,9 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
       ]
     },
     "Accounts": {
@@ -6390,6 +6393,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Back to Free, unless you upgrade": [
+        "Voltar para Free, a não ser que faça upgrade"
       ]
     },
     "description": {
@@ -32091,6 +32097,14 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Permission description": {
+      "Manage groups of your organization": [
+        "Gerencie grupos da sua organização"
+      ],
+      "Manage users of your organization": [
+        "Gerencie usuários da sua organização"
       ]
     }
   }

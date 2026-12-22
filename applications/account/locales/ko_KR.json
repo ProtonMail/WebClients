@@ -2416,6 +2416,9 @@
       ],
       "Zoom out": [
         "축소"
+      ],
+      "See where you’re signed in": [
+        "내가 로그인한 기기 확인하기"
       ]
     },
     "action": {
@@ -5836,6 +5839,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "회원님의 플랜은 총 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 지원합니다"
+      ],
+      "Where you're signed in": [
+        "로그인된 곳"
       ]
     },
     "description": {
@@ -14550,6 +14556,21 @@
       ],
       "Zoom meeting": [
         "Zoom 미팅"
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**현재 복구 키와 복구 파일이 모두 무효화됩니다.** 추후에 새로운 복구 데이터를 생성할 수 있습니다."
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "양자 내성 암호화(PQC)를 켜려면 모든 기기에서 ${ BRAND_NAME } 앱을 최신 버전으로 업데이트해야 합니다. 이용하려면 구버전 앱의 세션을 로그아웃하거나 앱을 업데이트하세요. 가능한 앱을 업데이트하는 걸 권장합니다. 로그아웃하고 양자 내성 함호화를 켜면, 앱을 최신 버전으로 업그레이드하기 전까지는 해당 앱이나 기기에서 로그인이 불가합니다."
+      ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "양자 내성 암호화는 비상 접근이나 데이터 복구 절차가 진행 중인 경우 활성화할 수 없습니다."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "현재 플랜에서 이 기능이 지원되지 않습니다. 접근 권한을 얻으려면 관리자에게 문의하세요."
+      ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "${ PROTON_SENTINEL_NAME }을 활성화하려면 업그레이드하세요"
       ]
     },
     "info": {
@@ -16953,6 +16974,9 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "12 words, separated by spaces": [
+        "12자이며 공백으로 분리됨."
       ]
     },
     "label": {
@@ -21599,6 +21623,18 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "다시 시도해 주세요. 그래도 문제가 해결되지 않으면 당사 고객 지원팀에 문의해 주세요."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "새 키에서도 계속 쓰려면 복구 키를 입력하세요. 건너뛰면 새로 만들어야 합니다."
+      ],
+      "Keep recovery phrase": [
+        "복구 키 유지"
+      ],
+      "Keep your current recovery phrase?": [
+        "현재 복구 키를 유지하시겠습니까?"
+      ],
+      "Post-quantum protection is on": [
+        "양자 내성 암호화가 활성화되어 있습니다"
       ]
     },
     "pqc-optin: Action": {
@@ -29170,6 +29206,24 @@
       ],
       "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
         "보안 이메일, ${ VPN_SHORT_APP_NAME }, 클라우드 저장공간, 비밀번호 관리자가 포함된 개인정보 보호 제품군을 하나의 번들로 이용하세요."
+      ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "매년마다 ${ yearlyTotal }(이)가 청구됩니다."
+      ],
+      "Feature": [
+        "기능"
+      ],
+      "Included": [
+        "포함됨"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "신규 서비스는 추가 비용이 청구되지 않으며 추후 추가될 기능에 대한 얼리 엑세스 자격을 받습니다."
+      ],
+      "Not included": [
+        "포함되지 않음"
+      ],
+      "Your plan": [
+        "나의 플랜"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -29771,6 +29825,26 @@
       ],
       "Yearly, ${ untilString }": [
         "연간, ${ untilString }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "키 생성을 할 수 없음. 양자 내성 암호화를 활성화하려면 새로운 양자 내성 암호화 키 생성을 완료해야 합니다."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "주소 키 생성을 할 수 없음. 양자 내성 암호화를 활성화하려면 각각의 주소에 새로운 양자 내성 암호화 키 생성을 완료해야 합니다."
+      ]
+    },
+    "PQC compatibility warning": {
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**계정 접근을 계속하려면 모든 ${ BRAND_NAME } 앱을 최신 버전으로 업데이트하십시오**: 양자 내성 암호화의 활성화로 오래된 버전에서의 로그인 상태 유지가 불가능합니다."
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "이제 회원님의 계정은 양자 내성 암호화 키로 보호되고 있습니다."
       ]
     }
   }
