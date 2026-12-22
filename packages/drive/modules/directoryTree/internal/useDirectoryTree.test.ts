@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import type { Mocked } from 'vitest';
 
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
@@ -719,6 +719,72 @@ describe('useDirectoryTree', () => {
             expect(devicesSignal?.aborted).toBe(true);
             expect(sharedSignal?.aborted).toBe(false);
             expect(myFilesSignal?.aborted).toBe(false);
+        });
+    });
+
+    describe('event subscriptions', () => {
+        it('should follow events of a tree started from a node', async () => {
+            const ROOT_FOLDER_UID = 'root-folder-uid';
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: 'my-files-scope',
+            });
+            mockGetNode.mockResolvedValue({
+                ...createMockNode(ROOT_FOLDER_UID, 'Root folder', NodeType.Folder),
+                treeEventScopeId: 'my-files-scope',
+            });
+            mockFolderChildren.mockReturnValueOnce(
+                createMockIterator([createMockNode('child-1', 'Child 1', NodeType.Folder)])
+            );
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() =>
+                useDirectoryTreeWithStore({
+                    treeRootsStrategy: { type: 'FROM_NODE', rootNodeUid: ROOT_FOLDER_UID },
+                })
+            );
+            await act(async () => {
+                await result.current.initializeTree();
+            });
+            await waitFor(() =>
+                expect(findTreeItem(result.current.treeRoots, ROOT_FOLDER_UID).children['child-1']).toBeDefined()
+            );
+
+            expect(getMockEventManagerInstance().syncSubscriptions).toHaveBeenCalled();
+            expect(getMockEventManagerInstance().setRootedOutsideMyFiles).toHaveBeenCalledWith(false);
+        });
+
+        it('should not follow My files events for a tree started from a folder shared with the user', async () => {
+            const ROOT_FOLDER_UID = 'shared-folder-uid';
+            mockGetMyFilesRootFolder.mockResolvedValue({
+                uid: MY_FILES_ROOT_UID,
+                type: NodeType.Folder,
+                name: { ok: true, value: 'root' },
+                treeEventScopeId: 'my-files-scope',
+            });
+            mockGetNode.mockResolvedValue({
+                ...createMockNode(ROOT_FOLDER_UID, 'Shared folder', NodeType.Folder),
+                treeEventScopeId: 'shared-scope',
+            });
+            mockFolderChildren.mockReturnValueOnce(createMockIterator([]));
+
+            const useDirectoryTreeWithStore = createDirectoryTreeHookForTest();
+            const { result } = renderHook(() =>
+                useDirectoryTreeWithStore({
+                    treeRootsStrategy: { type: 'FROM_NODE', rootNodeUid: ROOT_FOLDER_UID },
+                })
+            );
+            await act(async () => {
+                await result.current.initializeTree();
+            });
+
+            const eventManager = getMockEventManagerInstance();
+            expect(eventManager.setRootedOutsideMyFiles).toHaveBeenCalledWith(true);
+            expect(eventManager.setRootedOutsideMyFiles.mock.invocationCallOrder[0]).toBeLessThan(
+                eventManager.syncSubscriptions.mock.invocationCallOrder[0]
+            );
         });
     });
 

@@ -15,7 +15,7 @@ export const SharedByMeView = () => {
     useAppTitle(c('Title').t`Shared`);
     const { setDefaultRoot } = useActiveShare();
 
-    useEffect(setDefaultRoot, []);
+    useEffect(() => setDefaultRoot(), [setDefaultRoot]);
 
     useEffect(() => {
         const abortController = new AbortController();

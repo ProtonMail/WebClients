@@ -13,7 +13,8 @@ import type {
     RejectInvitationsEvent,
     TrashedNodesEvent,
 } from './BusDriverTypes';
-import { BusDriverEventName } from './BusDriverTypes';
+import { BusDriverEventName, SdkClient } from './BusDriverTypes';
+import { ScopeEvents } from './ScopeEvents';
 
 const mockDriveClient = {} as BusDriverClient;
 
@@ -34,19 +35,31 @@ vi.mock('./errorHandling', async () => {
     };
 });
 
-const mockDispose = vi.fn();
-const mockSubscribeToTreeEvents = vi.fn();
+// A new mock per service, so that the drive and photos ones can be told apart.
+vi.mock('./ScopeEvents', () => ({
+    ScopeEvents: vi.fn(function () {
+        return { subscribe: vi.fn(), unsubscribe: vi.fn(), pollNow: vi.fn(), stop: vi.fn() };
+    }),
+}));
+
+const scopeEventsServices = () => vi.mocked(ScopeEvents).mock.results.map((result) => result.value);
+
+const mockGetMyFilesRootFolder = vi.fn(async () => ({ treeEventScopeId: 'own-scope' }));
+const mockGetMyPhotosRootFolder = vi.fn(async () => ({ treeEventScopeId: 'photos-scope' }));
+// Distinct from the drive client, so that the client of each service can be told apart.
+const mockPhotosClient = { getMyPhotosRootFolder: mockGetMyPhotosRootFolder };
 
 vi.mock('../../../sdk', () => ({
-    getDrive: vi.fn(() => ({
-        subscribeToTreeEvents: mockSubscribeToTreeEvents,
-    })),
-    getDriveForPhotos: vi.fn(() => ({})),
+    getDrive: vi.fn(() => ({ getMyFilesRootFolder: mockGetMyFilesRootFolder })),
+    getDriveForPhotos: vi.fn(() => mockPhotosClient),
     DriveEventType: {
         NodeCreated: 'NodeCreated',
         NodeUpdated: 'NodeUpdated',
         NodeDeleted: 'NodeDeleted',
         SharedWithMeUpdated: 'SharedWithMeUpdated',
+        TreeRefresh: 'TreeRefresh',
+        TreeRemove: 'TreeRemove',
+        FastForward: 'FastForward',
     },
 }));
 
@@ -342,88 +355,124 @@ describe('BusDriver', () => {
         });
     });
 
-    describe('subscription context management', () => {
+    describe('scope events', () => {
         beforeEach(() => {
+            eventBus.resetEvents();
             vi.clearAllMocks();
-            mockDispose.mockClear();
-            mockSubscribeToTreeEvents.mockClear();
-            mockSubscribeToTreeEvents.mockResolvedValue({ dispose: mockDispose });
         });
 
-        it('should handle basic subscription lifecycle', () => {
-            const scopeId = 'test-scope-123';
-            const key = `drive:${scopeId}`;
+        it('should create one scope events service per client, lazily', async () => {
+            expect(ScopeEvents).not.toHaveBeenCalled();
 
-            eventBus.subscribeSdkEventsScope(scopeId, 'context1');
-            eventBus.subscribeSdkEventsScope(scopeId, 'context2');
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            await eventBus.subscribeSdkEventsMyUpdates('trash');
+            await eventBus.subscribePhotosEventsMyUpdates('photos');
 
-            expect(mockSubscribeToTreeEvents).toHaveBeenCalledTimes(1);
-            expect(mockSubscribeToTreeEvents).toHaveBeenCalledWith(scopeId, expect.any(Function));
-
-            // We do as any as the property is private
-            expect((eventBus as any).treeEventSubscriptions.size).toBe(1);
-            expect((eventBus as any).treeEventSubscriptions.get(key)?.contexts.size).toBe(2);
+            expect(ScopeEvents).toHaveBeenCalledTimes(2);
+            const [driveCall, photosCall] = vi.mocked(ScopeEvents).mock.calls;
+            expect(driveCall[0].syncErrorShareType).toBe('main');
+            expect(photosCall[0].syncErrorShareType).toBe('photo');
+            await expect(driveCall[0].getOwnTreeEventScopeId()).resolves.toBe('own-scope');
+            expect(photosCall[0].client).toBe(mockPhotosClient);
+            await expect(photosCall[0].getOwnTreeEventScopeId()).resolves.toBe('photos-scope');
         });
 
-        it('should track contexts correctly', async () => {
-            const scopeId = 'test-scope-123';
-            const key = `drive:${scopeId}`;
+        it('should pass the contexts of the own scopes to the service of their client', async () => {
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            await eventBus.subscribePhotosEventsMyUpdates('photos');
+            await eventBus.unsubscribeSdkEventsMyUpdates('folders');
+            await eventBus.unsubscribePhotosEventsMyUpdates('photos');
 
-            eventBus.subscribeSdkEventsScope(scopeId, 'context1');
-            eventBus.subscribeSdkEventsScope(scopeId, 'context2');
-            const subscription = (eventBus as any).treeEventSubscriptions.get(key);
-
-            expect(subscription?.contexts.has('context1')).toBe(true);
-            expect(subscription?.contexts.has('context2')).toBe(true);
-            expect(subscription?.contexts.size).toBe(2);
-
-            await eventBus.unsubscribeSdkEventsScope(scopeId, 'context1');
-
-            expect((eventBus as any).treeEventSubscriptions.has(key)).toBe(true);
-            expect((eventBus as any).treeEventSubscriptions.get(key)?.contexts.size).toBe(1);
-            expect(mockDispose).not.toHaveBeenCalled();
-
-            await eventBus.unsubscribeSdkEventsScope(scopeId, 'context2');
-
-            expect((eventBus as any).treeEventSubscriptions.has(key)).toBe(false);
-            expect(mockDispose).toHaveBeenCalledTimes(1);
+            const [drive, photos] = scopeEventsServices();
+            expect(drive.subscribe).toHaveBeenCalledWith('folders');
+            expect(drive.unsubscribe).toHaveBeenCalledWith('folders');
+            expect(photos.subscribe).toHaveBeenCalledWith('photos');
+            expect(photos.unsubscribe).toHaveBeenCalledWith('photos');
+            expect(drive.subscribe).toHaveBeenCalledTimes(1);
+            expect(photos.subscribe).toHaveBeenCalledTimes(1);
         });
 
-        it('should only dispose when all contexts are removed', async () => {
-            const scopeId = 'test-scope-123';
-            const key = `drive:${scopeId}`;
+        it('should pass the contexts of other scopes to the service of their client', async () => {
+            eventBus.subscribeSdkEventsScope('shared-folder', 'folders');
+            eventBus.subscribePhotosEventsScope('shared-album', 'album-photos');
+            await eventBus.unsubscribeSdkEventsScope('shared-folder', 'folders');
+            await eventBus.unsubscribeSdkEventsScope('shared-album', 'album-photos', SdkClient.Photos);
 
-            eventBus.subscribeSdkEventsScope(scopeId, 'context1');
-            eventBus.subscribeSdkEventsScope(scopeId, 'context2');
-
-            await eventBus.unsubscribeSdkEventsScope(scopeId, 'context1');
-
-            expect((eventBus as any).treeEventSubscriptions.has(key)).toBe(true);
-            expect((eventBus as any).treeEventSubscriptions.get(key)?.contexts.size).toBe(1);
-            expect(mockDispose).not.toHaveBeenCalled();
-
-            await eventBus.unsubscribeSdkEventsScope(scopeId, 'context2');
-
-            expect((eventBus as any).treeEventSubscriptions.has(key)).toBe(false);
-            expect(mockDispose).toHaveBeenCalledTimes(1);
+            const [drive, photos] = scopeEventsServices();
+            expect(drive.subscribe).toHaveBeenCalledWith('folders', 'shared-folder');
+            expect(drive.unsubscribe).toHaveBeenCalledWith('folders', 'shared-folder');
+            expect(photos.subscribe).toHaveBeenCalledWith('album-photos', 'shared-album');
+            expect(photos.unsubscribe).toHaveBeenCalledWith('album-photos', 'shared-album');
         });
 
-        it('should handle unsubscribing non-existent context gracefully', async () => {
-            await expect(eventBus.unsubscribeSdkEventsScope('non-existent-scope', 'context1')).resolves.not.toThrow();
-            expect(mockDispose).not.toHaveBeenCalled();
+        it('should not create a service to unsubscribe or poll', async () => {
+            await eventBus.unsubscribeSdkEventsMyUpdates('folders');
+            await eventBus.unsubscribePhotosEventsMyUpdates('photos');
+            await eventBus.unsubscribeSdkEventsScope('shared-folder', 'folders');
+            await eventBus.pollSdkEventsMyUpdatesNow();
+
+            expect(ScopeEvents).not.toHaveBeenCalled();
         });
 
-        it('should create separate subscriptions for different scopes', () => {
-            eventBus.subscribeSdkEventsScope('scope1', 'context1');
-            eventBus.subscribeSdkEventsScope('scope2', 'context2');
+        it('should poll My files on demand', async () => {
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            await eventBus.subscribePhotosEventsMyUpdates('photos');
 
-            expect(mockSubscribeToTreeEvents).toHaveBeenCalledTimes(2);
-            expect(mockSubscribeToTreeEvents).toHaveBeenCalledWith('scope1', expect.any(Function));
-            expect(mockSubscribeToTreeEvents).toHaveBeenCalledWith('scope2', expect.any(Function));
+            await eventBus.pollSdkEventsMyUpdatesNow();
 
-            expect((eventBus as any).treeEventSubscriptions.size).toBe(2);
-            expect((eventBus as any).treeEventSubscriptions.has('drive:scope1')).toBe(true);
-            expect((eventBus as any).treeEventSubscriptions.has('drive:scope2')).toBe(true);
+            const [drive, photos] = scopeEventsServices();
+            expect(drive.pollNow).toHaveBeenCalledTimes(1);
+            expect(photos.pollNow).not.toHaveBeenCalled();
+        });
+
+        it('should emit events of the service with its client', async () => {
+            const emitInternalSpy = vi.spyOn(eventBus as any, 'emitInternal');
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            const { onEvent } = vi.mocked(ScopeEvents).mock.calls[0][0];
+
+            await onEvent({
+                type: 'NodeDeleted',
+                nodeUid: 'uid',
+                treeEventScopeId: 'own-scope',
+                eventId: 'e-1',
+            } as any);
+
+            expect(emitInternalSpy).toHaveBeenCalledWith(
+                { type: BusDriverEventName.DELETED_NODES, uids: ['uid'] },
+                expect.objectContaining({ getMyFilesRootFolder: expect.any(Function) })
+            );
+        });
+
+        it('should emit events of the photos service with the photos client', async () => {
+            const emitInternalSpy = vi.spyOn(eventBus as any, 'emitInternal');
+            await eventBus.subscribePhotosEventsMyUpdates('photos');
+            const { onEvent } = vi.mocked(ScopeEvents).mock.calls[0][0];
+
+            await onEvent({
+                type: 'NodeDeleted',
+                nodeUid: 'uid',
+                treeEventScopeId: 'photos-scope',
+                eventId: 'e-1',
+            } as any);
+
+            expect(emitInternalSpy).toHaveBeenCalledWith(
+                { type: BusDriverEventName.DELETED_NODES, uids: ['uid'] },
+                mockPhotosClient
+            );
+        });
+
+        it('should stop both services on reset and create new ones afterwards', async () => {
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            await eventBus.subscribePhotosEventsMyUpdates('photos');
+            const [drive, photos] = scopeEventsServices();
+
+            eventBus.resetEvents();
+
+            expect(drive.stop).toHaveBeenCalledTimes(1);
+            expect(photos.stop).toHaveBeenCalledTimes(1);
+
+            await eventBus.subscribeSdkEventsMyUpdates('folders');
+            expect(ScopeEvents).toHaveBeenCalledTimes(3);
         });
     });
 
@@ -524,6 +573,28 @@ describe('BusDriver', () => {
                 mockDriveClient
             );
             expect(emitInternalSpy).toHaveBeenCalledTimes(1);
+        });
+
+        it('should handle TreeRefresh SDK event as tree refresh', async () => {
+            await (eventBus as any).handleSdkEvent(
+                { type: 'TreeRefresh', treeEventScopeId: 'scope1' },
+                mockDriveClient
+            );
+
+            expect(emitInternalSpy).toHaveBeenCalledWith(
+                { type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: 'scope1' },
+                mockDriveClient
+            );
+            expect(emitInternalSpy).toHaveBeenCalledTimes(1);
+        });
+
+        it('should ignore FastForward SDK event', async () => {
+            await (eventBus as any).handleSdkEvent(
+                { type: 'FastForward', treeEventScopeId: 'scope1' },
+                mockDriveClient
+            );
+
+            expect(emitInternalSpy).not.toHaveBeenCalled();
         });
 
         it('should handle unknown SDK event types gracefully', async () => {

@@ -3,8 +3,6 @@ import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDrive
 import { useDevicesStore } from './useDevices.store';
 
 export const subscribeToDevicesEvents = () => {
-    void getBusDriver().subscribeSdkEventsMyUpdates('devices');
-
     const unsubscribeFromEvents = getBusDriver().subscribe(BusDriverEventName.ALL, async (event) => {
         const store = useDevicesStore.getState();
 
@@ -24,6 +22,5 @@ export const subscribeToDevicesEvents = () => {
 
     return () => {
         unsubscribeFromEvents();
-        void getBusDriver().unsubscribeSdkEventsMyUpdates('devices');
     };
 };

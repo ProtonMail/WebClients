@@ -5,6 +5,7 @@ import SidebarListItem from '@proton/components/components/sidebar/SidebarListIt
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
 import SidebarListItemContentIcon from '@proton/components/components/sidebar/SidebarListItemContentIcon';
 import useEventManager from '@proton/components/hooks/useEventManager';
+import { getBusDriver } from '@proton/drive/modules/busDriver';
 import useLoading from '@proton/hooks/useLoading';
 import type { IconComponent } from '@proton/icons/component';
 import { wait } from '@proton/shared/lib/helpers/promise';
@@ -53,7 +54,9 @@ const DriveSidebarListItem = ({
             const volumeId = volumeState.findVolumeId(shareId);
 
             if (volumeId) {
-                withRefreshing(Promise.all([coreEventManager.call(), wait(1000)])).catch(console.warn);
+                withRefreshing(
+                    Promise.all([coreEventManager.call(), getBusDriver().pollSdkEventsMyUpdatesNow(), wait(1000)])
+                ).catch(console.warn);
             }
         }
     };

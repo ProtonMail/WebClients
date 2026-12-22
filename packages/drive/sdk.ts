@@ -93,6 +93,7 @@ export {
     DecryptionError,
     DeviceType,
     DriveEventType,
+    IntegrityError,
     MemberRole,
     NodeType,
     NodeWithSameNameExistsValidationError,

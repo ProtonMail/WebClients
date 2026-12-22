@@ -15,9 +15,15 @@ export class TreeEventManager {
     private onlyFolders: boolean;
 
     private expandedSections: Set<Section> = new Set();
-    private expandedTreeEventScopeIds: Set<string> = new Set();
 
-    private subscribedTreeEventScopeIds = new Set<string>();
+    // Only My files is polled for the tree. Folders shared with the user are
+    // not polled: they reload their children when expanded again. Core events
+    // (REFRESH_SHARED_WITH_ME) only report changes to the Shared with me list.
+    private needsMyFilesEvents = false;
+    // A tree started from a node outside My files (a folder shared with the
+    // user) has nothing of My files to follow.
+    private isRootedOutsideMyFiles = false;
+    private isSubscribedToMyFilesEvents = false;
     private unsubBusDriver: (() => void) | null = null;
 
     constructor(store: DirectoryTreeStore, context: string, onlyFolders = false) {
@@ -27,10 +33,14 @@ export class TreeEventManager {
         this.startListener();
     }
 
+    setRootedOutsideMyFiles(isRootedOutsideMyFiles: boolean) {
+        this.isRootedOutsideMyFiles = isRootedOutsideMyFiles;
+    }
+
     syncSubscriptions() {
         const { expandedTreeIds: allExpanded, items: freshItems } = this.store.getState();
         const sections: Section[] = [];
-        const scopes: string[] = [];
+        let needsMyFilesEvents = false;
 
         for (const [treeId, isExpanded] of allExpanded) {
             const nodeUid = getNodeUidFromTreeItemId(treeId);
@@ -43,23 +53,25 @@ export class TreeEventManager {
             }
             if (storeItem.type === DirectoryTreeRootType.FilesRoot) {
                 sections.push('myFiles');
+                needsMyFilesEvents = true;
             } else if (storeItem.type === DirectoryTreeRootType.DevicesRoot) {
                 sections.push('devices');
+                needsMyFilesEvents = true;
             } else if (storeItem.type === DirectoryTreeRootType.SharesRoot) {
                 sections.push('sharedWithMe');
-            } else if (storeItem.treeEventScopeId) {
-                scopes.push(storeItem.treeEventScopeId);
+            } else if (!storeItem.isSharedWithMe && !this.isRootedOutsideMyFiles) {
+                needsMyFilesEvents = true;
             }
         }
 
         this.expandedSections = new Set(sections);
-        this.expandedTreeEventScopeIds = new Set(scopes);
+        this.needsMyFilesEvents = needsMyFilesEvents;
         this.reconcile();
     }
 
     destroy() {
         this.expandedSections = new Set();
-        this.expandedTreeEventScopeIds = new Set();
+        this.needsMyFilesEvents = false;
         if (this.unsubBusDriver) {
             this.unsubBusDriver();
             this.unsubBusDriver = null;
@@ -68,19 +80,12 @@ export class TreeEventManager {
     }
 
     private reconcile() {
-        const desiredScopes = new Set(this.expandedTreeEventScopeIds);
-
-        for (const scope of desiredScopes) {
-            if (!this.subscribedTreeEventScopeIds.has(scope)) {
-                getBusDriver().subscribeSdkEventsScope(scope, this.context);
-                this.subscribedTreeEventScopeIds.add(scope);
-            }
-        }
-        for (const scope of [...this.subscribedTreeEventScopeIds]) {
-            if (!desiredScopes.has(scope)) {
-                void getBusDriver().unsubscribeSdkEventsScope(scope, this.context);
-                this.subscribedTreeEventScopeIds.delete(scope);
-            }
+        if (this.needsMyFilesEvents && !this.isSubscribedToMyFilesEvents) {
+            void getBusDriver().subscribeSdkEventsMyUpdates(this.context);
+            this.isSubscribedToMyFilesEvents = true;
+        } else if (!this.needsMyFilesEvents && this.isSubscribedToMyFilesEvents) {
+            void getBusDriver().unsubscribeSdkEventsMyUpdates(this.context);
+            this.isSubscribedToMyFilesEvents = false;
         }
     }
 
@@ -94,20 +99,6 @@ export class TreeEventManager {
 
         const { node } = getNodeEntity(await getDrive().getNode(item.uid));
         return node.type === NodeType.Folder ? node : null;
-    }
-
-    // Remove scope when the last store item using it is deleted.
-    private removeScopeIfUnused(uid: string) {
-        const { items } = this.store.getState();
-        const item = items.get(uid);
-        if (item?.treeEventScopeId) {
-            const scopeStillNeeded = [...items.values()].some(
-                (i) => i.nodeUid !== uid && i.treeEventScopeId === item.treeEventScopeId
-            );
-            if (!scopeStillNeeded) {
-                this.expandedTreeEventScopeIds.delete(item.treeEventScopeId);
-            }
-        }
     }
 
     private async ensureDeviceInStore(rootUid: string) {
@@ -147,16 +138,13 @@ export class TreeEventManager {
                 case BusDriverEventName.TRASHED_NODES:
                 case BusDriverEventName.DELETED_NODES:
                     for (const uid of event.uids) {
-                        this.removeScopeIfUnused(uid);
                         removeItem(uid);
                     }
-                    this.reconcile();
                     break;
 
                 case BusDriverEventName.UPDATED_NODES:
                     for (const item of event.items) {
                         if (item.isTrashed) {
-                            this.removeScopeIfUnused(item.uid);
                             removeItem(item.uid);
                         } else {
                             const node = await this.getUpdatableNode(item);
@@ -167,7 +155,6 @@ export class TreeEventManager {
                                 });
                             }
                         }
-                        this.reconcile();
                     }
                     break;
 

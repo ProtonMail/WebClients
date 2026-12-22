@@ -194,11 +194,7 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
                 set({ eventSubscription: subscribeToSharedByMeEvents(get) });
             }
 
-            const eventManager = getBusDriver();
-            await Promise.all([
-                eventManager.subscribeSdkEventsMyUpdates(context),
-                eventManager.subscribePhotosEventsMyUpdates(context),
-            ]);
+            await getBusDriver().subscribePhotosEventsMyUpdates(context);
         },
         unsubscribeToEvents: async (context: string) => {
             const { activeContexts, eventSubscription } = get();
@@ -211,11 +207,7 @@ export const useSharedByMeStore = create<SharedByMeStore>()((set, get) => {
                 set({ eventSubscription: null });
             }
 
-            const eventManager = getBusDriver();
-            await Promise.all([
-                eventManager.unsubscribeSdkEventsMyUpdates(context),
-                eventManager.unsubscribePhotosEventsMyUpdates(context),
-            ]);
+            await getBusDriver().unsubscribePhotosEventsMyUpdates(context);
         },
     };
 });
