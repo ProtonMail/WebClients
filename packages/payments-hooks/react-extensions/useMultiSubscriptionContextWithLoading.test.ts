@@ -1,20 +1,14 @@
 import { renderHook } from '@testing-library/react';
 
-import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
-import { PLANS } from '@proton/payments/core/constants';
+import { FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/interface';
-import { toSubscriptionList } from '@proton/payments/core/subscription/multi-subscription-context';
 import { multiSubscriptionTestCatalog } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { useMultiSubscriptionContextWithLoading } from './useMultiSubscriptionContextWithLoading';
-
-vi.mock('@proton/account/allSubscriptions/hooks', () => ({
-    useAllSubscriptions: vi.fn(),
-}));
 
 vi.mock('@proton/account/subscription/hooks', () => ({
     useSubscription: vi.fn(),
@@ -36,10 +30,6 @@ const mockStores = ({
     vi.mocked(useSubscription).mockReturnValue([subscription, loadingSubscription] as ReturnType<
         typeof useSubscription
     >);
-    vi.mocked(useAllSubscriptions).mockReturnValue([
-        subscription === undefined ? undefined : toSubscriptionList(subscription),
-        loadingSubscription,
-    ]);
     vi.mocked(useEntitlementCatalogWhen).mockImplementation((isNeeded) => ({
         entitlementCatalog: loadingEntitlementCatalog ? undefined : multiSubscriptionTestCatalog,
         isLoading: isNeeded && loadingEntitlementCatalog,
@@ -48,7 +38,18 @@ const mockStores = ({
 
 describe('useMultiSubscriptionContextWithLoading', () => {
     beforeEach(() => {
+        vi.clearAllMocks();
         mockUseFlag().mockImplementation((name) => name === 'LumoMultiSubscriptions');
+    });
+
+    it('does not load the catalog for a free user', () => {
+        mockStores({ subscription: FREE_SUBSCRIPTION, loadingEntitlementCatalog: true });
+
+        const { result } = renderHook(() => useMultiSubscriptionContextWithLoading());
+
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(false);
+        expect(result.current[1]).toBe(false);
+        expect(result.current[0].subscriptions).toEqual([]);
     });
 
     it('is loading while the subscription loads', () => {
@@ -66,7 +67,7 @@ describe('useMultiSubscriptionContextWithLoading', () => {
 
         const { result } = renderHook(() => useMultiSubscriptionContextWithLoading());
 
-        expect(result.current[0].subscriptions.map(({ ID }) => ID)).toEqual([mailPlus.ID]);
+        expect(result.current[0].subscriptions).toEqual([mailPlus]);
         expect(result.current[0].lumoMultiSubscriptions).toBe(false);
         expect(result.current[1]).toBe(true);
     });
@@ -87,10 +88,32 @@ describe('useMultiSubscriptionContextWithLoading', () => {
 
         const { result } = renderHook(() => useMultiSubscriptionContextWithLoading());
 
-        expect(result.current[0].subscriptions.map(({ ID }) => ID)).toEqual([mailPlus.ID]);
+        expect(result.current[0].subscriptions).toEqual([mailPlus]);
         expect(result.current[0].entitlementCatalog).toBe(multiSubscriptionTestCatalog);
         expect(result.current[0].lumoMultiSubscriptions).toBe(true);
         expect(result.current[1]).toBe(false);
+    });
+
+    it('waits for the catalog when only the subscription is supplied', () => {
+        const mailPlus = buildSubscription(PLANS.MAIL);
+        mockStores({ subscription: undefined, loadingEntitlementCatalog: true });
+
+        const { result } = renderHook(() => useMultiSubscriptionContextWithLoading(mailPlus));
+
+        expect(result.current[0].subscriptions).toEqual([mailPlus]);
+        expect(result.current[1]).toBe(true);
+    });
+
+    it('waits for the subscription when only the catalog is supplied', () => {
+        mockStores({ subscription: undefined, loadingSubscription: true });
+
+        const { result } = renderHook(() =>
+            useMultiSubscriptionContextWithLoading(undefined, multiSubscriptionTestCatalog)
+        );
+
+        expect(result.current[0].subscriptions).toEqual([]);
+        expect(result.current[1]).toBe(true);
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(false);
     });
 
     it('does not wait for the stores when the caller passes the subscription and the catalog', () => {
@@ -101,7 +124,9 @@ describe('useMultiSubscriptionContextWithLoading', () => {
             useMultiSubscriptionContextWithLoading(mailPlus, multiSubscriptionTestCatalog)
         );
 
-        expect(result.current[0].subscriptions.map(({ ID }) => ID)).toEqual([mailPlus.ID]);
+        expect(useEntitlementCatalogWhen).toHaveBeenLastCalledWith(false);
+        expect(result.current[0].subscriptions).toEqual([mailPlus]);
+        expect(result.current[0].entitlementCatalog).toBe(multiSubscriptionTestCatalog);
         expect(result.current[0].lumoMultiSubscriptions).toBe(true);
         expect(result.current[1]).toBe(false);
     });

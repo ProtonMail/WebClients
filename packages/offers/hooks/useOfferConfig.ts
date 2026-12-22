@@ -1,7 +1,6 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { FeatureCode } from '@proton/features/interface';
 import useFeatures from '@proton/features/useFeatures';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { isDangerouslyAllowedSubscriptionEstimation } from '@proton/payments/core/subscription/purchase-eligibility';
 
 import type { OfferConfig, OfferId, Operation } from '../interface';
@@ -26,8 +25,7 @@ const OFFERS_FEATURE_FLAGS = Object.values(configs).map(({ featureCode }) => fea
 const useOfferConfig = () => {
     // Preload FF to avoid single API requests
     useFeatures([FeatureCode.Offers, ...OFFERS_FEATURE_FLAGS]);
-    const [, loadingSubscription] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
 
     const passFamilyPlan2024Yearly = usePassFamilyPlan2024Yearly();
     const mailTrial2023 = useMailTrial2023();
@@ -37,7 +35,7 @@ const useOfferConfig = () => {
     const allOffers: Operation[] = [unlimitedToDuoDiscounted, passFamilyPlan2024Yearly, mailTrial2023, goUnlimited2022];
 
     const validOffers: Operation[] = allOffers.filter((offer) => !offer.isLoading && offer.isValid);
-    const isLoading = allOffers.some((offer) => offer.isLoading) || loadingSubscription;
+    const isLoading = allOffers.some((offer) => offer.isLoading) || loadingMultiSubscriptionContext;
     const validOffer = validOffers.at(0); // using at(0) for type-safety
 
     const config = validOffer?.config;

@@ -95,10 +95,6 @@ vi.mock('@proton/account/subscription/hooks', () => ({
     useSubscription: () => [FREE_SUBSCRIPTION, false],
 }));
 
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: () => [undefined, false],
-}));
-
 vi.mock('@proton/account/organization/hooks', () => ({
     useOrganization: () => [undefined, false],
 }));
@@ -119,10 +115,10 @@ vi.mock('@proton/app-context/useConfig', () => ({
     useConfig: () => ({ APP_NAME: 'proton-account' }),
 }));
 
-vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContext', async () => {
+vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading', async () => {
     const { buildMultiSubscriptionContext } = await import('@proton/payments/testing/buildMultiSubscriptionContext');
     const freeUserContext = buildMultiSubscriptionContext([]);
-    return { useMultiSubscriptionContext: () => freeUserContext };
+    return { useMultiSubscriptionContextWithLoading: () => [freeUserContext, false] };
 });
 
 vi.mock('@proton/payments-hooks/react-extensions/usePaymentsApi', () => ({

@@ -1,7 +1,6 @@
 import { renderHook } from '@testing-library/react';
 
-import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog, useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
+import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
@@ -17,16 +16,11 @@ import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { useCanOfferPlanForMissingApp } from './useCanOfferPlanForMissingApp';
 
-vi.mock('@proton/account/allSubscriptions/hooks', () => ({
-    useAllSubscriptions: vi.fn(),
-}));
-
 vi.mock('@proton/account/subscription/hooks', () => ({
     useSubscription: vi.fn(),
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(),
     useEntitlementCatalogWhen: vi.fn(),
 }));
 
@@ -41,12 +35,10 @@ const mockAccount = ({ isFree, subscriptions }: { isFree: boolean; subscriptions
         first ? { ...first, SecondarySubscriptions: others } : undefined,
         false,
     ] as ReturnType<typeof useSubscription>);
-    vi.mocked(useAllSubscriptions).mockReturnValue([subscriptions, false]);
 };
 
 describe('useCanOfferPlanForMissingApp', () => {
     beforeEach(() => {
-        vi.mocked(useEntitlementCatalog).mockReturnValue([multiSubscriptionTestCatalog, false]);
         vi.mocked(useEntitlementCatalogWhen).mockReturnValue({
             entitlementCatalog: multiSubscriptionTestCatalog,
             isLoading: false,
@@ -110,7 +102,7 @@ describe('useCanOfferPlanForMissingApp', () => {
 
     it('reports loading while the subscriptions load', () => {
         mockAccount({ isFree: true, subscriptions: [] });
-        vi.mocked(useAllSubscriptions).mockReturnValue([undefined, true]);
+        vi.mocked(useSubscription).mockReturnValue([undefined, true] as ReturnType<typeof useSubscription>);
 
         const { result } = renderHook(() => useCanOfferPlanForMissingApp(APPS.PROTONMAIL, PLANS.MAIL));
 
