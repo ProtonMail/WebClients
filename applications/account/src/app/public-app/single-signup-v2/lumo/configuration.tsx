@@ -107,7 +107,7 @@ const getFreeLumoFeatures = () => {
 
 const getLumoPlusFeatures = () => {
     return [
-        getDailyChats('unlimited'),
+        getDailyChats('more'),
         getWebSearchAccess(),
         getChatHistory('full'),
         getFavourites('unlimited'),
@@ -126,8 +126,8 @@ const getLumoBusinessBenefits = (): BenefitItem[] => {
             },
         },
         {
-            id: 'unlimited-chats',
-            text: getDailyChats('unlimited').text,
+            id: 'more-chats',
+            text: getDailyChats('more').text,
             icon: {
                 component: IcCheckmark,
             },

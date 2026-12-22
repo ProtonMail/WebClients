@@ -26,11 +26,7 @@ import {
     getSyncAndBackupFeature,
     getVersionHistory,
 } from '@proton/payments-hooks/features/drive';
-import {
-    getFullChatHistoryText,
-    getUnlimitedChatsText,
-    getWebSearchAccess,
-} from '@proton/payments-hooks/features/lumo';
+import { getFullChatHistoryText, getMoreChatsText, getWebSearchAccess } from '@proton/payments-hooks/features/lumo';
 import { getNDomainsFeatureText } from '@proton/payments-hooks/features/mail';
 import {
     PAID_MAX_PARTICIPANTS,
@@ -181,7 +177,7 @@ export const getBusinessReferralPlanConfigs = (): BusinessPlanConfig[] => [
         iconTitle: LUMO_SHORT_APP_NAME,
         description: c('Plan description').t`Privacy-first AI writing assistant for your business.`,
         features: [
-            { icon: IcSpeechBubble, textGetter: getUnlimitedChatsText },
+            { icon: IcSpeechBubble, textGetter: getMoreChatsText },
             { icon: IcClockRotateLeft, textGetter: getFullChatHistoryText },
             { icon: IcMagnifier, textGetter: () => getWebSearchAccess().text },
         ],

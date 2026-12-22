@@ -44,14 +44,14 @@ export const getPrivateAIChatFeature = (): PlanCardFeatureDefinition => {
     };
 };
 
-export const getUnlimitedChatsText = () => {
-    return c('collider_2025: feature').t`Unlimited daily chats`;
+export const getMoreChatsText = () => {
+    return c('collider_2025: feature').t`More daily chats`;
 };
 
-export const getDailyChats = (type: 'limited' | 'unlimited'): PlanCardFeatureDefinition => {
+export const getDailyChats = (type: 'limited' | 'more'): PlanCardFeatureDefinition => {
     return {
         id: 'daily-chats',
-        text: type === 'limited' ? c('collider_2025: feature').t`Limited daily chats` : getUnlimitedChatsText(),
+        text: type === 'limited' ? c('collider_2025: feature').t`Limited daily chats` : getMoreChatsText(),
         included: true,
         icon: IcSpeechBubble,
     };
@@ -327,7 +327,7 @@ export const getLumoFreeFeatures = () => {
 
 export const getLumoPlusFeatures = () => {
     const items: PlanCardFeatureDefinition[] = [
-        getDailyChats('unlimited'),
+        getDailyChats('more'),
         getWebSearchAccess(),
         getChatHistory('full'),
         getFavourites('unlimited'),
@@ -342,7 +342,7 @@ export const getLumoPlusFeatures = () => {
 export const getLumoProfessionalFeatures = () => {
     return [
         getZeroAccessEncryption(),
-        getDailyChats('unlimited'),
+        getDailyChats('more'),
         getWebSearchAccess(),
         getChatHistory('full'),
         getUploadAndQuery('large'),
@@ -377,16 +377,16 @@ export const getLumoFeatures = (): PlanCardFeature[] => {
                 [PLANS.MAIL_BUSINESS]: getDailyChats('limited'),
                 [PLANS.BUNDLE_PRO]: getDailyChats('limited'),
                 [PLANS.BUNDLE_PRO_2024]: getDailyChats('limited'),
-                [PLANS.BUNDLE_BIZ_2025]: getDailyChats('unlimited'),
+                [PLANS.BUNDLE_BIZ_2025]: getDailyChats('more'),
                 [PLANS.PASS_PRO]: getDailyChats('limited'),
                 [PLANS.PASS_BUSINESS]: getDailyChats('limited'),
                 [PLANS.VPN_PRO]: getDailyChats('limited'),
                 [PLANS.VPN_BUSINESS]: getDailyChats('limited'),
-                [PLANS.LUMO]: getDailyChats('unlimited'),
-                [PLANS.LUMO_BUSINESS]: getDailyChats('unlimited'),
+                [PLANS.LUMO]: getDailyChats('more'),
+                [PLANS.LUMO_BUSINESS]: getDailyChats('more'),
                 [PLANS.MEET_BUSINESS]: getDailyChats('limited'),
                 [PLANS.MEET]: getDailyChats('limited'),
-                [PLANS.VISIONARY]: getDailyChats('unlimited'),
+                [PLANS.VISIONARY]: getDailyChats('more'),
                 [PLANS.VPN_PASS_BUNDLE_BUSINESS]: getDailyChats('limited'),
             },
         },

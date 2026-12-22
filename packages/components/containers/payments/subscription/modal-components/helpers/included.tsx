@@ -6,7 +6,7 @@ import {
     getFullChatHistoryText,
     getLumoApiAccess,
     getLumoTierAllFeatures,
-    getUnlimitedChatsText,
+    getMoreChatsText,
 } from '@proton/payments-hooks/features/lumo';
 import {
     PAID_MAX_ACTIVE_MEETINGS,
@@ -399,7 +399,7 @@ export const getWhatsIncluded = ({
         },
         {
             type: 'text',
-            text: getUnlimitedChatsText(),
+            text: getMoreChatsText(),
         },
         {
             type: 'text',
