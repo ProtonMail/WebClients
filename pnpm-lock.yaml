@@ -2557,8 +2557,8 @@ importers:
         specifier: 0.49.2
         version: 0.49.2(9310e51a5e9b5a4941775138a71854f9)
       '@proton-docs/sheets-editor':
-        specifier: 0.15.0
-        version: 0.15.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
+        specifier: 0.15.2
+        version: 0.15.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
@@ -19208,8 +19208,8 @@ packages:
       '@sentry/browser':
         optional: true
 
-  '@proton-docs/sheets-editor@0.15.0':
-    resolution: {integrity: sha256-//uP7Gz1YoYR7NHbXHw3uU1Dlt/kiE/4bW/+qxIHEfM=}
+  '@proton-docs/sheets-editor@0.15.2':
+    resolution: {integrity: sha256-jxnwBfBxccE8EdJj2Y0RppsptxqDHRli+QBjlW9SJk0=}
     peerDependencies:
       react: ^19.3.0
       react-dom: ^19.3.0
@@ -36822,7 +36822,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@proton-docs/sheets-editor@0.15.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)':
+  '@proton-docs/sheets-editor@0.15.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ariakit/react-components': 0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
