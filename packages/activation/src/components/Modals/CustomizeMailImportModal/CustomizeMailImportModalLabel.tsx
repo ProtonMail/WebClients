@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Row } from '@proton/atoms/Row/Row';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Field from '@proton/components/components/container/Field';
-import Row from '@proton/components/components/container/Row';
 import Label from '@proton/components/components/label/Label';
 import LabelStack from '@proton/components/components/labelStack/LabelStack';
 import useModalState from '@proton/components/components/modalTwo/useModalState';

@@ -3,10 +3,10 @@ import type { ChangeEvent } from 'react';
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { Row } from '@proton/atoms/Row/Row';
 import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
 import Alert from '@proton/components/components/alert/Alert';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
-import Row from '@proton/components/components/container/Row';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import FileInput from '@proton/components/components/input/FileInput';
 import Label from '@proton/components/components/label/Label';

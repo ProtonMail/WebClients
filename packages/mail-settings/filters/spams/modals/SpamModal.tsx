@@ -5,8 +5,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { Row } from '@proton/atoms/Row/Row';
 import Field from '@proton/components/components/container/Field';
-import Row from '@proton/components/components/container/Row';
 import Form from '@proton/components/components/form/Form';
 import Radio from '@proton/components/components/input/Radio';
 import Label from '@proton/components/components/label/Label';

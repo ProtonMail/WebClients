@@ -5,10 +5,10 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Href } from '@proton/atoms/Href/Href';
+import { Row } from '@proton/atoms/Row/Row';
 import { Toggle } from '@proton/atoms/Toggle/Toggle';
 import Alert from '@proton/components/components/alert/Alert';
 import Field from '@proton/components/components/container/Field';
-import Row from '@proton/components/components/container/Row';
 import Label from '@proton/components/components/label/Label';
 import Info from '@proton/components/components/link/Info';
 import SelectKeyFiles from '@proton/components/containers/keys/shared/SelectKeyFiles';
