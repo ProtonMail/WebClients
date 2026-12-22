@@ -20,6 +20,7 @@ import { PanelSide } from './panelSide';
 import { useLumoHotkey } from './useLumoHotkey';
 
 const SURFACE_MODE_KEY = 'lumo-mail-surface-mode-user-a';
+const CAT_DISMISSED_KEY = 'lumo-mail-cat-dismissed-user-a';
 
 const assistantOpened = vi.fn();
 const toggleDrawer = vi.fn();
@@ -429,15 +430,29 @@ describe('LumoFloatingPanelProvider', () => {
         expect(result.current.isCatDismissed).toBe(false);
     });
 
-    it('brings the dismissed cat back when the Drawer sidebar is hidden', () => {
+    it('keeps the cat dismissed when the Drawer sidebar is hidden', () => {
         const { result } = renderDetached();
         act(() => result.current.dismissCat());
 
         setAppInView(undefined, false);
         refresh();
 
-        expect(result.current.isCatDismissed).toBe(false);
+        expect(result.current.isCatDismissed).toBe(true);
         expect(result.current.isPanelOpen).toBe(false);
+    });
+
+    it('keeps the cat dismissed after a reload until the user brings it back', () => {
+        const beforeReload = renderDetached();
+        act(() => beforeReload.result.current.dismissCat());
+        beforeReload.unmount();
+
+        const { result } = renderPanel();
+        expect(result.current.isCatDismissed).toBe(true);
+
+        act(() => result.current.toggleLumo());
+
+        expect(result.current.isCatDismissed).toBe(false);
+        expect(window.localStorage.getItem(CAT_DISMISSED_KEY)).toBe('false');
     });
 
     it('switches sides on request', () => {
