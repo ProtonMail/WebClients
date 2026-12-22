@@ -16,11 +16,6 @@ interface ScamCheckAttachment {
     mimeType: string;
 }
 
-export interface ScamCheckContact {
-    name: string;
-    address: string;
-}
-
 export interface ScamCheckInput {
     senderAddress: string;
     senderName: string;
@@ -30,7 +25,7 @@ export interface ScamCheckInput {
     autoFlaggedPhishing: boolean;
     suspicious: boolean;
     senderInContacts: boolean;
-    contactWithSameName?: ScamCheckContact;
+    senderNameMatchesOtherContact: boolean;
     links: VisibleLink[];
     attachments: ScamCheckAttachment[];
     body: string;
