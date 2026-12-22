@@ -77,6 +77,7 @@ import {
     type CheckTrialPriceResult,
     checkTrialPriceCommon,
 } from '../../../single-signup-v2/modals/Trial2024UpsellModal';
+import BitcoinChangeModal, { type BitcoinChange } from './BitcoinChangeModal';
 import Box from './Box';
 import CycleSelector from './CycleSelector';
 import DollarOfferModal from './DollarOfferModal';
@@ -216,6 +217,13 @@ const Step1 = ({
     } = signupParameters;
 
     const [upsellModalProps, setUpsellModal, renderUpsellModal] = useModalState();
+    const [bitcoinChangeModalProps, setBitcoinChangeModal, renderBitcoinChangeModal] = useModalState();
+    /** The change waiting for the user to confirm it, since it affects the Bitcoin payment */
+    const [bitcoinChange, setBitcoinChange] = useState<{
+        change: BitcoinChange;
+        onConfirm: () => void;
+        onCancel: () => void;
+    }>();
     const [checkTrialResult, setCheckTrialResult] = useState<CheckTrialPriceResult | undefined>();
     const [checkingTrial, withCheckingTrial] = useLoading();
     const silentApi = useSilentApi();
@@ -443,6 +451,40 @@ const Step1 = ({
         telemetryContext,
     });
 
+    /**
+     * Once the deposit address is shown, the user may have sent a payment to it. A new amount or billing address
+     * replaces it, and the checkout stops waiting for a payment to the previous one, so these changes are confirmed.
+     * Without a `change`, there is nothing to confirm.
+     */
+    const confirmBitcoinChange = (
+        change: BitcoinChange | undefined,
+        onConfirm: () => void,
+        onCancel: () => void = noop
+    ) => {
+        if (!change || !paymentFacade.bitcoinChargebee.model.token) {
+            onConfirm();
+            return;
+        }
+        setBitcoinChange({ change, onConfirm, onCancel });
+        setBitcoinChangeModal(true);
+    };
+
+    /** Resolves once the change is applied, or cancelled */
+    const confirmBitcoinChangeAsync = (change: BitcoinChange, apply: () => Promise<void>) =>
+        new Promise<void>((resolve, reject) => {
+            confirmBitcoinChange(change, () => apply().then(resolve, reject), resolve);
+        });
+
+    /** A cycle change can pick another plan too */
+    const getCycleChange = (cycle: Cycle, planIDs?: PlanIDs): BitcoinChange | undefined => {
+        if (planIDs && getPlanNameFromIDs(planIDs) !== getPlanNameFromIDs(options.planIDs)) {
+            return 'plan';
+        }
+        if (cycle !== options.cycle) {
+            return 'billing-period';
+        }
+    };
+
     const handleChangeCurrency = (currency: Currency) => {
         handleUpdate('plan');
         void measure({
@@ -534,9 +576,20 @@ const Step1 = ({
         // The form reports its initial address while the prices load: a check then would be of the context's
         // default plan, and would cancel the check of the selected one
         onBillingAddressChange: (billingAddress: FullBillingAddressFlat) => {
-            if (!isLoadingModelDeps) {
-                payments.selectFullBillingAddress(billingAddress);
+            if (isLoadingModelDeps) {
+                return;
             }
+            const current = payments.billingAddress;
+            const changesAddress =
+                billingAddress.CountryCode !== current.CountryCode ||
+                (billingAddress.State ?? null) !== (current.State ?? null) ||
+                (billingAddress.ZipCode ?? null) !== (current.ZipCode ?? null);
+            confirmBitcoinChange(
+                changesAddress ? 'billing-address' : undefined,
+                () => payments.selectFullBillingAddress(billingAddress),
+                // The form already shows the new address, it goes back to the one of the deposit address
+                () => billingAddressHook.taxCountry.billingAddressChangedInModal(current)
+            );
         },
         initialBillingAddress: payments.billingAddress,
         initialVatNumber: signupParameters.vatNumber ?? '',
@@ -751,7 +804,9 @@ const Step1 = ({
                     currency={options.currency}
                     cycle={toggleUpsell?.from || options.cycle}
                     onChange={() => {
-                        void handleUpsellVPNPassBundle();
+                        confirmBitcoinChange('plan', () => {
+                            void handleUpsellVPNPassBundle();
+                        });
                     }}
                 />
             );
@@ -791,20 +846,24 @@ const Step1 = ({
                             return;
                         }
                         if (event.target.checked && upsellToCycle) {
-                            setToggleUpsell({
-                                from: options.cycle,
-                                to: upsellToCycle,
-                            });
-                            handleChangeCycle({
-                                cycle: upsellToCycle,
-                                mode: 'upsell',
+                            confirmBitcoinChange('billing-period', () => {
+                                setToggleUpsell({
+                                    from: options.cycle,
+                                    to: upsellToCycle,
+                                });
+                                handleChangeCycle({
+                                    cycle: upsellToCycle,
+                                    mode: 'upsell',
+                                });
                             });
                         } else if (toggleUpsell) {
-                            handleChangeCycle({
-                                cycle: toggleUpsell.from,
-                                mode: 'upsell',
+                            confirmBitcoinChange('billing-period', () => {
+                                handleChangeCycle({
+                                    cycle: toggleUpsell.from,
+                                    mode: 'upsell',
+                                });
+                                setToggleUpsell(undefined);
                             });
-                            setToggleUpsell(undefined);
                         }
                     }}
                 />
@@ -825,7 +884,7 @@ const Step1 = ({
             currency={options.currency}
             // Only while a currency change is checked
             loading={loadingPaymentDetails && options.currency !== payments.checkResult.Currency}
-            onSelect={(currency) => handleChangeCurrency(currency)}
+            onSelect={(currency) => confirmBitcoinChange('currency', () => handleChangeCurrency(currency))}
         />
     );
 
@@ -903,18 +962,22 @@ const Step1 = ({
                 <GiftCodeSummary
                     coupon={coupon}
                     couponConfig={payments.couponConfig}
-                    onApplyCode={async (code) => {
-                        const checkResult = await checkSelectionWithCoupon(code);
-                        setCouponCode(code);
+                    onApplyCode={(code) =>
+                        confirmBitcoinChangeAsync('apply-code', async () => {
+                            const checkResult = await checkSelectionWithCoupon(code);
+                            setCouponCode(code);
 
-                        if (checkResult.Coupon?.Code.toLowerCase() !== code.toLowerCase()) {
-                            throw new Error(c('Notification').t`Invalid code`);
-                        }
-                    }}
-                    onRemoveCode={async () => {
-                        await checkSelectionWithCoupon(undefined);
-                        setCouponCode(undefined);
-                    }}
+                            if (checkResult.Coupon?.Code.toLowerCase() !== code.toLowerCase()) {
+                                throw new Error(c('Notification').t`Invalid code`);
+                            }
+                        })
+                    }
+                    onRemoveCode={() =>
+                        confirmBitcoinChangeAsync('remove-code', async () => {
+                            await checkSelectionWithCoupon(undefined);
+                            setCouponCode(undefined);
+                        })
+                    }
                 />
             }
         />
@@ -999,21 +1062,28 @@ const Step1 = ({
                             disabled={isLoadingModelDeps || checkingTrial}
                             hideFreePlan={!!hideFreePlan}
                             onChangeCycle={(cycle) => {
-                                handleUpdate('plan');
-                                setToggleUpsell(undefined);
-                                handleChangeCycle({ cycle });
+                                confirmBitcoinChange(getCycleChange(cycle), () => {
+                                    handleUpdate('plan');
+                                    setToggleUpsell(undefined);
+                                    handleChangeCycle({ cycle });
+                                });
                             }}
                             onSelectPlan={(planName) => {
                                 measurePlanCardClick(planName);
-                                setToggleUpsell(undefined);
-                                if (options.plan.Name !== planName) {
-                                    void handleChangePlanIds({ [planName]: 1 }, planName);
-                                }
-                                accountDetailsRef.current?.scrollInto('email');
+                                const isOtherPlan = options.plan.Name !== planName;
+                                confirmBitcoinChange(isOtherPlan ? 'plan' : undefined, () => {
+                                    setToggleUpsell(undefined);
+                                    if (isOtherPlan) {
+                                        void handleChangePlanIds({ [planName]: 1 }, planName);
+                                    }
+                                    accountDetailsRef.current?.scrollInto('email');
+                                });
                             }}
                             onSelectFree={() => {
                                 measurePlanCardClick(PLANS.FREE);
-                                void handleSelectFree();
+                                confirmBitcoinChange('plan', () => {
+                                    void handleSelectFree();
+                                });
                             }}
                         />
                     </Box>
@@ -1027,13 +1097,15 @@ const Step1 = ({
                                     mode={mode}
                                     loading={Object.values(cyclePrices).some((price) => price?.loading)}
                                     onGetTheDeal={({ cycle, planIDs }) => {
-                                        handleUpdate('plan');
-                                        setToggleUpsell(undefined);
-                                        handleChangeCycle({
-                                            cycle,
-                                            planIDs,
+                                        confirmBitcoinChange(getCycleChange(cycle, planIDs), () => {
+                                            handleUpdate('plan');
+                                            setToggleUpsell(undefined);
+                                            handleChangeCycle({
+                                                cycle,
+                                                planIDs,
+                                            });
+                                            accountDetailsRef.current?.scrollInto('email');
                                         });
-                                        accountDetailsRef.current?.scrollInto('email');
                                     }}
                                     upsell={(() => {
                                         if (mode === 'vpn-pass-promotion') {
@@ -1058,12 +1130,14 @@ const Step1 = ({
                                     cycle={options.cycle}
                                     cycles={cycleData.cycles}
                                     onChangeCycle={({ cycle, upsellFrom, planIDs }) => {
-                                        handleUpdate('plan');
-                                        setToggleUpsell(undefined);
-                                        handleChangeCycle({
-                                            planIDs,
-                                            cycle,
-                                            mode: upsellFrom !== undefined ? 'upsell' : undefined,
+                                        confirmBitcoinChange(getCycleChange(cycle, planIDs), () => {
+                                            handleUpdate('plan');
+                                            setToggleUpsell(undefined);
+                                            handleChangeCycle({
+                                                planIDs,
+                                                cycle,
+                                                mode: upsellFrom !== undefined ? 'upsell' : undefined,
+                                            });
                                         });
                                     }}
                                     checkoutMapping={checkoutMappingPlanIDs}
@@ -1079,7 +1153,11 @@ const Step1 = ({
                                         <InlineLinkButton
                                             className="color-weak"
                                             disabled={checkingTrial}
-                                            onClick={handleSelectFree}
+                                            onClick={() =>
+                                                confirmBitcoinChange('plan', () => {
+                                                    void handleSelectFree();
+                                                })
+                                            }
                                         >
                                             {c('Action').t`sign up for free`}
                                         </InlineLinkButton>
@@ -1203,11 +1281,13 @@ const Step1 = ({
                         bundlePlanPriceInline={bundlePlanPriceInline}
                         loading={bundlePrice.loading || vpnPlusPrice.loading}
                         onToggle={(isVpnPassBundle) => {
-                            if (!isVpnPassBundle) {
-                                reportVpn2024SignupAddPass();
-                            }
-                            select({
-                                planIDs: { [isVpnPassBundle ? PLANS.VPN2024 : PLANS.VPN_PASS_BUNDLE]: 1 },
+                            confirmBitcoinChange('plan', () => {
+                                if (!isVpnPassBundle) {
+                                    reportVpn2024SignupAddPass();
+                                }
+                                select({
+                                    planIDs: { [isVpnPassBundle ? PLANS.VPN2024 : PLANS.VPN_PASS_BUNDLE]: 1 },
+                                });
                             });
                         }}
                     />
@@ -1258,7 +1338,9 @@ const Step1 = ({
                                                     plansMap={plansMap}
                                                     planIDs={options.planIDs}
                                                     currentPlan={selectedPlan}
-                                                    onChangePlanIDs={(planIDs: PlanIDs) => select({ planIDs })}
+                                                    onChangePlanIDs={(planIDs: PlanIDs) =>
+                                                        confirmBitcoinChange('plan', () => select({ planIDs }))
+                                                    }
                                                     isTrialMode={checkTrial}
                                                 />
                                                 <div className="border-bottom border-weak my-6" />
@@ -1273,6 +1355,16 @@ const Step1 = ({
                                                 sessionUID ? PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN : undefined
                                             }
                                             isAuthenticated={!!sessionUID}
+                                            confirmUserMethod={(paymentMethodValue, selectMethod) =>
+                                                confirmBitcoinChange(
+                                                    paymentFacade.selectedMethodValue ===
+                                                        PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN &&
+                                                        paymentMethodValue !== PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN
+                                                        ? 'payment-method'
+                                                        : undefined,
+                                                    selectMethod
+                                                )
+                                            }
                                             loadingBitcoin={loadingPaymentDetails}
                                             hideFirstLabel
                                             noMaxWidth
@@ -1435,6 +1527,20 @@ const Step1 = ({
                     </Box>
                 )}
             </div>
+            {renderBitcoinChangeModal && bitcoinChange && (
+                <BitcoinChangeModal
+                    {...bitcoinChangeModalProps}
+                    change={bitcoinChange.change}
+                    onConfirm={() => {
+                        bitcoinChange.onConfirm();
+                        bitcoinChangeModalProps.onClose();
+                    }}
+                    onClose={() => {
+                        bitcoinChange.onCancel();
+                        bitcoinChangeModalProps.onClose();
+                    }}
+                />
+            )}
             {renderUpsellModal && checkTrialResult && (
                 <DollarOfferModal
                     checkTrialResult={checkTrialResult}
