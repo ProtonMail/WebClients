@@ -1,4 +1,4 @@
-import Row from '@proton/components/components/container/Row'
+import { Row } from '@proton/atoms/Row/Row'
 import Form from '@proton/components/components/form/Form'
 import Radio from '@proton/components/components/input/Radio'
 import ModalTwo from '@proton/components/components/modalTwo/Modal'
