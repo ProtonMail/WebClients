@@ -2,6 +2,7 @@ import { Children, type ReactNode, isValidElement } from 'react';
 
 import clsx from '@proton/utils/clsx';
 
+import { useIsNgc } from '../../hooks/useIsNgc';
 import { getIsSubsectionAvailable } from './helper';
 import type { SubSectionConfig } from './interface';
 import { SettingsLayoutVariant } from './interface';
@@ -22,6 +23,7 @@ interface Props {
  * Renders nothing if all children are unavailable.
  */
 const SettingsNavGroup = ({ title, description, subsections, header, children, variant }: Props) => {
+    const isNgc = useIsNgc();
     const visibleChildren = Children.toArray(children).map((child, i) => {
         if (!isValidElement(child)) {
             return null;
@@ -44,7 +46,7 @@ const SettingsNavGroup = ({ title, description, subsections, header, children, v
             <div
                 className={clsx(
                     'flex flex-column overflow-hidden rounded-xl',
-                    variant !== SettingsLayoutVariant.Mobile && 'shadow-norm'
+                    variant !== SettingsLayoutVariant.Mobile && !isNgc && 'shadow-norm'
                 )}
             >
                 {header}

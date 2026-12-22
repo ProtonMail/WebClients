@@ -1,0 +1,6 @@
+// Same background as the settings cards of the NGC uplift (`SettingsNavItem`)
+.recover-data-banner {
+	:where(:root[data-ngc]) & {
+		background-color: var(--drawerappsection-background-color);
+	}
+}

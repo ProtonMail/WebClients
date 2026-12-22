@@ -4,6 +4,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import { RecoveryScoreBar } from './RecoveryScoreBar';
@@ -35,12 +36,13 @@ const RecoveryScoreBanner = ({ variant, loading: forceLoading = false }: Props) 
     const loading = forceLoading || loadingScore;
     const scoreHint = getRecoveryScoreHint(score);
     const scoreTitle = getRecoveryScoreTitle(score);
+    const isNgc = useIsNgc();
 
     return (
         <section
             className={clsx(
-                'rounded-xl bg-elevated flex flex-column relative overflow-hidden',
-                variant !== SettingsLayoutVariant.Mobile && 'shadow-norm'
+                'recovery-score-banner rounded-xl bg-elevated flex flex-column relative overflow-hidden',
+                variant !== SettingsLayoutVariant.Mobile && !isNgc && 'shadow-norm'
             )}
         >
             {detailsModal}

@@ -5,11 +5,14 @@ import { useLoadRecoveryState } from '@proton/account/safetyReview/recoveryState
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME, PROTON_SENTINEL_NAME } from '@proton/shared/lib/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import SentinelShieldDark from './SentinelShield-dark.svg';
 import SentinelShield from './SentinelShield.svg';
+
+import './SentinelBanner.scss';
 
 interface Props {
     variant: SettingsLayoutVariant;
@@ -17,6 +20,7 @@ interface Props {
 const SentinelBanner = ({ variant: layoutVariant }: Props) => {
     const theme = useTheme();
     const isDarkTheme = theme.information.dark;
+    const isNgc = useIsNgc();
     useLoadRecoveryState();
     const { loading, variant } = useSelector(selectSentinelRecoveryBannerDisplay);
 
@@ -34,8 +38,8 @@ const SentinelBanner = ({ variant: layoutVariant }: Props) => {
     return (
         <section
             className={clsx(
-                'rounded-xl bg-elevated p-4 flex items-center gap-4',
-                layoutVariant !== SettingsLayoutVariant.Mobile && 'shadow-norm'
+                'sentinel-banner rounded-xl bg-elevated p-4 flex items-center gap-4',
+                layoutVariant !== SettingsLayoutVariant.Mobile && !isNgc && 'shadow-norm'
             )}
         >
             <div className="shrink-0">
