@@ -296,6 +296,9 @@
       "More options for accounts": [
         "Mais opções para contas"
       ],
+      "New folder": [
+        "Nova pasta"
+      ],
       "New key": [
         "Nova chave"
       ],
@@ -400,6 +403,9 @@
       ],
       "Save": [
         "Salvar"
+      ],
+      "Save here": [
+        "Salvar aqui"
       ],
       "Scroll to bottom": [
         "Rolar para o final"
@@ -1895,6 +1901,9 @@
       "You've reached a usage limit. Please try again later.": [
         "Você alcançou o limite de uso. Tente novamente mais tarde."
       ],
+      "You've reached your limit for now. Try again later.": [
+        "Você atingiu o seu limite por agora. Tente novamente mais tarde."
+      ],
       "Your chats can't be saved right now. Anything you write will be lost if you reload the page.": [
         "Suas conversas não podem ser salvas no momento. Tudo o que você escrever será perdido se você recarregar a página."
       ],
@@ -1958,6 +1967,9 @@
       ],
       "Switch to ${ canSwitchTo } or try again later.": [
         "Alterne para ${ canSwitchTo } ou tente novamente mais tarde."
+      ],
+      "Talk to your admin about a higher plan.": [
+        "Fale com o seu administrador sobre um plano superior."
       ],
       "Try again later.": [
         "Tente novamente mais tarde."
@@ -3075,6 +3087,9 @@
       ],
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Você atingiu o limite de imagens deste período. Faça upgrade para continuar criando imagens."
+      ],
+      "Your balance pays for API requests.": [
+        "Seu saldo serve para pagar as solicitações de API."
       ],
       "Your memories are already up to date.": [
         "Suas memórias já estão atualizadas."
@@ -5830,9 +5845,6 @@
       "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
         "${ basic } não inclui conjuntos de habilidades. Faça upgrade para ${ plus } para obter conjuntos de habilidades, 2x de uso do Basic e geração de imagens estendida."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } de ${ total } bate-papo preparado",
         "${ completed } de ${ total } bate-papos preparados"
@@ -7428,10 +7440,6 @@
       ],
       "ESE": [
         "SSE"
-      ],
-      "Every ${ cycle } month": [
-        "A cada ${ cycle } mês",
-        "A cada ${ cycle } meses"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "A cada ${ dayName } em ${ timeLabel }"
@@ -9667,9 +9675,6 @@
       "Start from a template": [
         "Começar a partir de um modelo"
       ],
-      "Subscription": [
-        "Assinatura"
-      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Ensine ${ LUMO_SHORT_APP_NAME } como você trabalha"
       ],
@@ -10788,6 +10793,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "\"Conecte seu CRM, site, impressoras e outros dispositivos."
       ],
@@ -10898,6 +10906,16 @@
       ],
       "Your ${ PLAN_NAMES[PLANS.PASS] } subscription is at a special price of ${ price } per year. By downgrading to a Free plan, you will permanently lose the discount, even if you upgrade again in the future.": [
         "Sua assinatura ${ PLAN_NAMES[PLANS.PASS] } está com um preço especial de ${ price } por ano. Ao fazer downgrade para um plano Free, você perderá o desconto de forma definitiva, mesmo que faça upgrade novamente no futuro."
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } pasta",
+        "${ count } pastas"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
       ]
     },
     "driveplus2024: Deal details": {
@@ -11036,6 +11054,9 @@
       "Failed to add the files. Try again.": [
         "Erro ao adicionar o arquivo. Tente novamente."
       ],
+      "Failed to create folder": [
+        "Falha ao criar a pasta"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Falha ao descriptografar a chave de marcador: ${ message }"
       ],
@@ -11080,6 +11101,9 @@
       ],
       "Failed to load the membership data": [
         "Falha ao carregar os dados da associação"
+      ],
+      "Failed to open folder": [
+        "Falha ao abrir pasta"
       ],
       "Failed to upload ${ name }": [
         "Falha ao enviar ${ name }"
@@ -11282,6 +11306,9 @@
       ],
       "Something went wrong": [
         "Algo deu errado"
+      ],
+      "Something went wrong, please try again later": [
+        "Ocorreu um erro, tente novamente mais tarde"
       ],
       "Something went wrong. Please try again.": [
         "Ocorreu um erro. Tente novamente."
@@ -11609,10 +11636,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ itemCount } item": [
-        "${ itemCount } item",
-        "${ itemCount } itens"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
@@ -11755,6 +11778,9 @@
       ],
       "content from outside sources": [
         "conteúdo de fontes externas"
+      ],
+      "Could not check folder permissions": [
+        "Não foi possível verificar as permissões de pasta"
       ],
       "Country code": [
         "Código do país"
@@ -11952,6 +11978,9 @@
       "No Drive documents are loaded for inspection in this session.": [
         "Nenhum documento do Drive foi carregado para inspeção nesta sessão."
       ],
+      "No folders here": [
+        "Nenhuma pasta aqui"
+      ],
       "No payment is required at this time.": [
         "Neste momento, não é necessário pagamento."
       ],
@@ -12051,6 +12080,9 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Comece a compartilhá-lo com contatos e a usá-lo em serviços online."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envie um depósito usado o seguinte endereço ou escaneie o código QR. O seu depósito aparecerá na sua conta após confirmação."
@@ -12177,6 +12209,9 @@
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "O processo de verificação abrirá uma nova guia. Desative os bloqueadores de pop-ups. Você não será cobrado. Qualquer quantia usada para verificar seu cartão será reembolsada imediatamente."
       ],
+      "View only": [
+        "Somente visualização"
+      ],
       "Visa Secure logo": [
         "Logotipo do Visa Secure"
       ],
@@ -12231,6 +12266,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Você está usando mais armazenamento do que o incluído em um plano ${ downgradedPlanName }. Exclua ou remova dados para fazer o downgrade."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Você pode adicionar um domínio ou subdomínio mais tarde nas configurações."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Você pode alterar isso a qualquer momento em ${ settingsLink }."
       ],
@@ -12265,6 +12303,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Você pode ser redirecionado para o site do seu banco."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Você perderá o acesso aos recursos do ${ planTitle } nessa data."
@@ -12541,6 +12582,9 @@
       "Name": [
         "Nome"
       ],
+      "Navigation": [
+        "Navegação"
+      ],
       "Notification": [
         "Notificação"
       ],
@@ -12783,6 +12827,9 @@
       "Assets": [
         "Ativos"
       ],
+      "Back to my plan": [
+        "Voltar ao meu plano"
+      ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Simula a recusa de uma mensagem desta conversa pelo backend: exibe o aviso, substitui o campo de mensagem por \"Iniciar nova conversa\" e salva o bloqueio no IndexedDB para mantê-lo após recarregar. O desbloqueio o remove de ambos."
       ],
@@ -12891,6 +12938,9 @@
       "Last token": [
         "Último token"
       ],
+      "Loading plans…": [
+        "Carregando planos…"
+      ],
       "Local storage (IndexedDB)": [
         "Armazenamento local (IndexedDB)"
       ],
@@ -12987,6 +13037,15 @@
       "Personal": [
         "Pessoal"
       ],
+      "Plan": [
+        "Plano"
+      ],
+      "Plan preview": [
+        "Pré-visualização do plano"
+      ],
+      "Plans": [
+        "Planos"
+      ],
       "Positioning": [
         "Posicionamento"
       ],
@@ -12998,6 +13057,9 @@
       ],
       "Preview empty usage": [
         "Pré-visualizar uso vazio"
+      ],
+      "Preview plan": [
+        "Pré-visualizar o plano"
       ],
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Exibe uma prévia do cartão “Faça upgrade para trabalhar com arquivos maiores” com um arquivo de exemplo. Cartão na área de composição: aparece acima do campo de mensagem, como ao anexar um arquivo grande. O envio fica bloqueado enquanto o cartão está visível. No chat: o cartão aparece abaixo da conversa quando o envio é interrompido antes da leitura do arquivo ou quando a resposta é gerada sem que o arquivo seja lido por inteiro (abra uma conversa primeiro). O cartão fica oculto em contas Plus. A configuração não é salva."
@@ -13070,6 +13132,9 @@
       ],
       "Show sample usage": [
         "Mostrar exemplo de uso"
+      ],
+      "Showing": [
+        "Mostrando"
       ],
       "Simulate $50 purchase": [
         "Simular compra de US$50"
@@ -13190,6 +13255,9 @@
       ],
       "Yes": [
         "Sim"
+      ],
+      "Your real plan": [
+        "Seu plano real"
       ]
     },
     "lumo: Test Renderer": {
@@ -13237,6 +13305,9 @@
       "Admins manage access and API credits": [
         "Os administradores gerem o acesso e os créditos da API"
       ],
+      "API access": [
+        "Acesso à API"
+      ],
       "API access, with ${ credits } credit a month": [
         "Acesso à API com um crédito ${ credits } ao mês",
         "Acesso à API, com ${ credits } créditos por mês"
@@ -13257,6 +13328,9 @@
       "Extended image generation": [
         "Geração de imagens estendida"
       ],
+      "Image generation": [
+        "Geração de imagens"
+      ],
       "Includes:": [
         "Incluí:"
       ],
@@ -13272,17 +13346,38 @@
       "Maximum image generation": [
         "Geração de imagens máxima"
       ],
+      "Maximum scheduled tasks": [
+        "Máximo de tarefas agendadas"
+      ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
+      "Maximum usage": [
+        "Uso máximo"
+      ],
       "More image generation": [
         "Mais geração de imagens"
+      ],
+      "More scheduled tasks": [
+        "Mais tarefas agendadas"
+      ],
+      "More Skills and Projects": [
+        "Mais habilidades e projetos"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "Scheduled tasks": [
+        "Tarefas agendadas"
+      ],
+      "Skills and Projects": [
+        "Habilidades e projetos"
+      ],
+      "Unlimited Skills and Projects": [
+        "Habilidades e projetos ilimitados"
       ]
     },
     "lumo_2026: Info": {
@@ -13297,6 +13392,14 @@
       ],
       "For teams and organizations": [
         "Para equipes e organizações"
+      ],
+      "The best of ${ LUMO_SHORT_APP_NAME }, at no extra cost": [
+        "O melhor do${ LUMO_SHORT_APP_NAME }, sem custo adicional"
+      ]
+    },
+    "lumo_2026: Title": {
+      "Using ${ LUMO_SHORT_APP_NAME } for work?": [
+        "Usando o ${ LUMO_SHORT_APP_NAME } para o trabalho?"
       ]
     },
     "lumo_2026:Title": {
@@ -14223,6 +14326,11 @@
         "Suporte para ${ n } domínios de e-mail personalizados"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" criado com sucesso"
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Algumas imagens não foram enviadas devido a nomes de arquivo duplicados na seleção atual."
@@ -14759,6 +14867,9 @@
       ],
       "Main street 12": [
         "Rua Principal, 12"
+      ],
+      "New folder": [
+        "Nova pasta"
       ],
       "Organization name": [
         "Nome da organização"
@@ -15641,6 +15752,9 @@
       "Reverse charge not supported": [
         "Carregamento reverso não suportado"
       ],
+      "Save to folder": [
+        "Salvar na pasta"
+      ],
       "Select a plan": [
         "Selecione um plano"
       ],
@@ -15682,6 +15796,9 @@
       ],
       "Summary": [
         "Resumo"
+      ],
+      "This file has a missing or invalid signature": [
+        "Este arquivo tem uma assinatura faltando ou inválida"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ativar ${ DARK_WEB_MONITORING_NAME }"
@@ -15825,6 +15942,18 @@
       "Try a shorter username (${ n } character max)": [
         "Tente um nome de usuário mais curto (máximo de ${ n } caractere)",
         "Tente um nome de usuário mais curto (máximo de ${ n } caracteres)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "O nome deve ter no máximo ${ MAX_NAME_LENGTH } caractere",
+        "O nome deve ter no máximo ${ MAX_NAME_LENGTH } caracteres"
+      ],
+      "Name must not be empty": [
+        "O nome não pode estar vazio"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nome não deve conter barras (/)"
       ]
     },
     "Visionary upsell": {

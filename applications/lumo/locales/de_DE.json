@@ -132,6 +132,9 @@
       "Create key": [
         "Schlüssel erstellen"
       ],
+      "Create subdomain": [
+        "Subdomain erstellen"
+      ],
       "Decrease": [
         "Verkleinern"
       ],
@@ -271,6 +274,9 @@
       "More options for accounts": [
         "Mehr Optionen für Konten"
       ],
+      "New folder": [
+        "Neuer Ordner"
+      ],
       "New key": [
         "Neuer Schlüssel"
       ],
@@ -372,6 +378,9 @@
       ],
       "Save": [
         "Speichern"
+      ],
+      "Save here": [
+        "Hier speichern"
       ],
       "Scroll to bottom": [
         "Zum Ende scrollen"
@@ -477,6 +486,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Verwende ${ VPN_SHORT_APP_NAME } für Daten-Privatsphäre"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
       ],
       "Use a different card": [
         "Eine andere Karte verwenden"
@@ -602,6 +614,11 @@
       ],
       "Writing assistant seats": [
         "Benutzerlizenzen für Schreibassistenten"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -1702,6 +1719,9 @@
       ],
       "Automatic top-up could not be saved. Please try again.": [
         "Das automatische Aufladen konnte nicht gespeichert werden. Bitte versuche es erneut."
+      ],
+      "Chats can't be saved on this device, possibly because its storage for this app is full. They are still synced to your account.": [
+        "Unterhaltungen können auf diesem Gerät nicht gespeichert werden, möglicherweise weil der Speicher für diese App voll ist. Sie werden trotzdem mit deinem Konto synchronisiert."
       ],
       "Could not download this file.": [
         "Diese Datei konnte nicht heruntergeladen werden."
@@ -5300,9 +5320,6 @@
       "\"${ title }\": this chat could not be exported.": [
         "„${ title }”: Dieser Chat konnte nicht exportiert werden."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } von ${ total } Chat vorbereitet",
         "${ completed } von ${ total } Chats vorbereitet"
@@ -6520,10 +6537,6 @@
       ],
       "ESE": [
         "OSO"
-      ],
-      "Every ${ cycle } month": [
-        "Im Abstand von ${ cycle } Monat",
-        "Im Abstand von ${ cycle } Monaten"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Jeden ${ dayName } um ${ timeLabel }"
@@ -8468,9 +8481,6 @@
       "Start from a template": [
         "Mit einer Vorlage beginnen"
       ],
-      "Subscription": [
-        "Abonnement"
-      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Bringe ${ LUMO_SHORT_APP_NAME } bei, wie du arbeitest"
       ],
@@ -9671,6 +9681,16 @@
         "Dein ${ PLAN_NAMES[PLANS.PASS] }-Abonnement hat einen Sonderpreis von ${ price } pro Jahr. Durch ein Downgrade auf ein kostenloses Abonnement verlierst du den Rabatt dauerhaft, auch wenn du in Zukunft wieder ein Upgrade durchführst."
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } Ordner",
+        "${ count } Ordner"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } Eintrag",
+        "${ itemCount } Einträge"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Erweiterter Versionsverlauf"
@@ -9690,6 +9710,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } ist dein Benutzername. Um ${ emailAddress } zu erstellen, gehe bitte zu Einstellungen > Identität und E-Mail-Adressen > Kurzdomain (pm.me)"
       ],
@@ -9795,6 +9818,9 @@
       "Expiration date cannot be in the past": [
         "Ablaufdatum darf nicht in der Vergangenheit liegen"
       ],
+      "Failed to create folder": [
+        "Ordner konnte nicht erstellt werden."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Lesezeichenschlüssel konnte nicht entschlüsselt werden: ${ message }"
       ],
@@ -9836,6 +9862,9 @@
       ],
       "Failed to load the membership data": [
         "Daten der Mitgliedschaft konnten nicht geladen werden"
+      ],
+      "Failed to open folder": [
+        "Ordner konnte nicht geöffnet werden"
       ],
       "Failed to verify invitation": [
         "Einladung konnte nicht verifiziert werden"
@@ -10033,6 +10062,9 @@
       "Something went wrong": [
         "Etwas ist schief gelaufen."
       ],
+      "Something went wrong, please try again later": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+      ],
       "Something went wrong. Please try again.": [
         "Etwas ist schief gelaufen. Bitte versuche es später erneut."
       ],
@@ -10107,6 +10139,9 @@
       ],
       "Upload failed": [
         "Hochladen fehlgeschlagen"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -10387,6 +10422,9 @@
       "${ storage } storage": [
         "${ storage } Speicherplatz"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität - unbegrenzte **Hide-my-email Aliase** und **Dark-Web-Warnungen**, falls deine Daten je nach außen gelangen."
       ],
@@ -10492,6 +10530,9 @@
       ],
       "content from outside sources": [
         "Inhalte aus externen Quellen"
+      ],
+      "Could not check folder permissions": [
+        "Berechtigungen des Ordners konnten nicht überprüft werden"
       ],
       "Country code": [
         "Ländercode"
@@ -10689,6 +10730,12 @@
       "No Drive documents are loaded for inspection in this session.": [
         "In dieser Sitzung sind keine Drive-Dokumente zur Überprüfung geladen."
       ],
+      "No folders here": [
+        "Keine Ordner hier"
+      ],
+      "No other folders here": [
+        "Keine weiteren Ordner hier"
+      ],
       "No payment is required at this time.": [
         "Zu diesem Zeitpunkt ist keine Zahlung erforderlich."
       ],
@@ -10706,6 +10753,9 @@
       ],
       "Number of dedicated VPN servers in the organization": [
         "Anzahl der dedizierten VPN-Server in der Organisation"
+      ],
+      "Open a folder first": [
+        "Bitte zuerst einen Ordner öffnen"
       ],
       "or discover other features:": [
         "oder entdecke andere Funktionen:"
@@ -10779,6 +10829,9 @@
       "Start sharing it with contacts and use it for online services.": [
         "Gib es an deine Kontakte weiter und nutze es für Online-Dienste."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Tätige eine Einzahlung über die folgende Adresse oder scanne den QR-Code. Die Einzahlung wird nach der Bestätigung auf deinem Konto gutgeschrieben."
       ],
@@ -10816,6 +10869,9 @@
       "This folder is empty": [
         "Dieser Ordner ist leer."
       ],
+      "This folder is view only": [
+        "Dieser Ordner ist schreibgeschützt"
+      ],
       "This information is zero-access encrypted.": [
         "Diese Informationen sind mit Zero-Access-Verschlüsselung geschützt."
       ],
@@ -10827,6 +10883,9 @@
       ],
       "This may indicate that projects were deleted but their indexed files weren't cleaned up, or that spaces failed to load from IndexedDB.": [
         "Das könnte darauf hindeuten, dass Projekte gelöscht wurden, ihre indizierten Daten aber nicht bereinigt wurden, oder dass die Spaces nicht aus IndexedDB geladen werden konnten."
+      ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
       ],
       "This request contains invisible characters, shown below as codes like [U+200B]. They can hide data being sent out. Only approve if you expected them.": [
         "Diese Anfrage enthält unsichtbare Zeichen, die unten als Codes wie [U+200B] dargestellt sind. Diese können gesendete Daten verbergen. Stimme der Anfrage nur zu, wenn du diese Zeichen erwartet hast."
@@ -10888,6 +10947,9 @@
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Die Verifizierung öffnet einen neuen Tab — bitte deaktiviere daher alle Pop-up-Blocker. Dein Konto wird nicht belastet. Jeder Betrag, der zur Verifizierung der Karte verwendet wird, wird sofort zurückerstattet."
       ],
+      "View only": [
+        "Nur anzeigen"
+      ],
       "Visa Secure logo": [
         "Visa Secure Logo"
       ],
@@ -10939,6 +11001,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du verwendest mehr Speicherplatz, als in einem ${ downgradedPlanName }-Abonnement enthalten sind. Bitte lösche einige Daten, um zu downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Dies kann jederzeit in den ${ settingsLink } geändert werden."
       ],
@@ -10971,6 +11036,9 @@
       "You may be redirected to your bank’s website.": [
         "Du wirst möglicherweise zur Website deiner Bank weitergeleitet."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
+      ],
       "You will lose access to ${ planTitle } features on this date.": [
         "An diesem Datum verlierst du den Zugang zu ${ planTitle }-Funktionen."
       ],
@@ -10986,6 +11054,9 @@
       ],
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "Dein Konto ist derzeit so konfiguriert, dass die Rückerstattung der Umsatzsteuer nicht angewendet wird. Dies wird für das ausgewählte Abonnement nicht unterstützt. Um fortzufahren, entferne entweder die Umsatzsteuer-Identifikationsnummer aus der Rechnungsadresse oder wähle anderes Abonnement."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
       ],
       "Your email will only be used for this one-time verification.": [
         "Deine E-Mail-Adresse wird nur für diese einmalige Überprüfung verwendet."
@@ -11011,6 +11082,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Dein Abonnement wird am ${ renewalTime } automatisch verlängert."
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
         "Du verlierst auch den Zugang zu den Funktionen von ${ boldPlanTitle }:"
@@ -11237,6 +11311,9 @@
       "Name": [
         "Name"
       ],
+      "Navigation": [
+        "Navigation"
+      ],
       "Notification": [
         "Benachrichtigung"
       ],
@@ -11299,6 +11376,9 @@
       ],
       "Street address": [
         "Straße und Hausnummer"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
       ],
       "Subscription options": [
         "Abonnement-Optionen"
@@ -11856,6 +11936,9 @@
       ],
       "Admins manage access and API credits": [
         "Administratoren verwalten Zugriffsrechte und API-Guthaben"
+      ],
+      "API access": [
+        "API-Zugriff"
       ],
       "API access, with ${ credits } credit a month": [
         "API-Zugriff mit ${ credits } Credit pro Monat",
@@ -12843,6 +12926,11 @@
         "Support für ${ n } benutzerdefinierte E-Mail-Domains"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ erfolgreich erstellt"
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Einige Bilder wurden wegen doppelter Dateinamen in der aktuellen Auswahl nicht hochgeladen."
@@ -13370,6 +13458,9 @@
       ],
       "Main street 12": [
         "Hauptstraße 12"
+      ],
+      "New folder": [
+        "Neuer Ordner"
       ],
       "Organization name": [
         "Name der Organisation"
@@ -14144,6 +14235,9 @@
       "Devices": [
         "Geräte"
       ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
+      ],
       "Downgrade account": [
         "Konto downgraden"
       ],
@@ -14237,6 +14331,9 @@
       "Reverse charge not supported": [
         "Rückerstattungen der Umsatzsteuer nicht unterstützt"
       ],
+      "Save to folder": [
+        "In Ordner speichern"
+      ],
       "Select a plan": [
         "Abonnement auswählen"
       ],
@@ -14245,6 +14342,9 @@
       ],
       "Set up email forwarding": [
         "E-Mail-Weiterleitung einrichten"
+      ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
       ],
       "Set up your organization": [
         "Organisation einrichten"
@@ -14314,6 +14414,9 @@
       ],
       "Your shorter address is now ready": [
         "Deine kürzere E-Mail-Adresse ist jetzt fertig"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -14412,6 +14515,18 @@
       "Try a shorter username (${ n } character max)": [
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)",
         "Bitte einen kürzeren Benutzernamen verwenden (max. ${ n } Zeichen)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein",
+        "Name darf höchstens ${ MAX_NAME_LENGTH } Zeichen lang sein"
+      ],
+      "Name must not be empty": [
+        "Name darf nicht leer sein"
+      ],
+      "Name must not contain slashes (/)": [
+        "Name darf keine Schrägstriche (/) enthalten."
       ]
     },
     "Visionary upsell": {

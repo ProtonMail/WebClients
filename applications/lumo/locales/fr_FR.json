@@ -296,6 +296,9 @@
       "More options for accounts": [
         "Plus d'options pour les comptes"
       ],
+      "New folder": [
+        "Nouveau dossier"
+      ],
       "New key": [
         "Nouvelle clé"
       ],
@@ -400,6 +403,9 @@
       ],
       "Save": [
         "Enregistrer"
+      ],
+      "Save here": [
+        "Enregistrer ici"
       ],
       "Scroll to bottom": [
         "Défiler vers le bas"
@@ -5851,9 +5857,6 @@
       "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
         "${ basic } ne comprend pas les ensembles de compétences. Passez à ${ plus } pour en bénéficier, ainsi que d'une utilisation 2 fois supérieure à celle de Basic et d'une génération d'images étendue."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } discussion préparée sur ${ total }",
         "${ completed } discussions préparées sur ${ total }"
@@ -6406,7 +6409,7 @@
         "Les informations déduites sont compilées et échangées. Un seul profil peut transiter par des dizaines d'entreprises dont vous n'avez jamais entendu parler."
       ],
       "Inferred political leanings power micro-targeted messaging designed to change how you feel — and how you vote — often without you noticing.": [
-        "Les opinions politiques déduites alimentent des messages micro-ciblés conçus pour modifier vos sentiments — et votre vote — souvent à votre insu."
+        "Les opinions politiques déduites alimentent des messages micro-ciblés conçus pour modifier vos sentiments et votre vote, souvent à votre insu."
       ],
       "Initializing Drive...": [
         "Initialisation de Drive en cours..."
@@ -7465,10 +7468,6 @@
       ],
       "ESE": [
         "ESE"
-      ],
-      "Every ${ cycle } month": [
-        "Chaque ${ cycle } mois.",
-        "Tous les ${ cycle } mois."
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Chaque ${ dayName } à ${ timeLabel }"
@@ -8688,9 +8687,6 @@
         "${ urlCount } URL",
         "${ urlCount } URL"
       ],
-      "Analysed a file": [
-        "Analyse d'un fichier"
-      ],
       "Analysing a file": [
         "Analyse d'un fichier en cours",
         "Analyse des fichiers en cours"
@@ -8719,9 +8715,6 @@
       ],
       "Checked prices": [
         "Prix ​​vérifiés"
-      ],
-      "Checked the weather": [
-        "Météo consultée"
       ],
       "Checked the weather in ${ location }": [
         "Météo à ${ location } consultée"
@@ -8858,9 +8851,6 @@
       ],
       "Licking the notes into shape": [
         "Un coup de langue pour des notes au poil"
-      ],
-      "Looked at your image": [
-        "Image analysée"
       ],
       "Looked things up online": [
         "J'ai fait des recherches en ligne."
@@ -9348,7 +9338,7 @@
         "Base de connaissances du chat"
       ],
       "ChatGPT import": [
-        "Importation ChatGPT"
+        "Import ChatGPT"
       ],
       "Chats": [
         "Discussions"
@@ -9645,7 +9635,7 @@
         "Planifier une tâche"
       ],
       "Schedule task, currently loading…": [
-        "Programmez la tâche, chargement en cours"
+        "Programmez la tâche, chargement en cours…"
       ],
       "Scheduled": [
         "Programmé"
@@ -9712,9 +9702,6 @@
       ],
       "Start from a template": [
         "Démarrer à partir d'un modèle"
-      ],
-      "Subscription": [
-        "Abonnement"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Apprenez à ${ LUMO_SHORT_APP_NAME } votre façon de travailler."
@@ -10952,6 +10939,16 @@
         "Votre abonnement ${ PLAN_NAMES[PLANS.PASS] } est au prix réduit de ${ price } par an. En passant à un abonnement gratuit, vous perdrez définitivement cette remise, même si vous décidez ensuite de passer à nouveau à un abonnement payant."
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } dossier",
+        "${ count } dossiers"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } élément",
+        "${ itemCount } éléments"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Historique des versions plus détaillé"
@@ -11094,6 +11091,9 @@
       "Failed to add the files. Try again.": [
         "Les fichiers n'ont pas pu être ajoutés. Veuillez réessayer."
       ],
+      "Failed to create folder": [
+        "La création du dossier n'a pas abouti."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "La clé de signet n'a pas pu être déchiffrée : ${ message }"
       ],
@@ -11138,6 +11138,9 @@
       ],
       "Failed to load the membership data": [
         "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to open folder": [
+        "L'ouverture du dossier n'a pas abouti"
       ],
       "Failed to upload ${ name }": [
         "${ name } n'a pas pu être importé."
@@ -11340,6 +11343,9 @@
       ],
       "Something went wrong": [
         "Une erreur s'est produite."
+      ],
+      "Something went wrong, please try again later": [
+        "Un problème est survenu, veuillez réessayer plus tard"
       ],
       "Something went wrong. Please try again.": [
         "Une erreur s'est produite. Nous vous invitons à réessayer."
@@ -11667,10 +11673,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "marque ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ itemCount } item": [
-        "${ itemCount } élément",
-        "${ itemCount } éléments"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inclut l'assistant d'écriture ${ BRAND_NAME } Scribe."
       ],
@@ -11816,6 +11818,9 @@
       ],
       "content from outside sources": [
         "contenu de sources externes"
+      ],
+      "Could not check folder permissions": [
+        "Impossible de vérifier les autorisations du dossier"
       ],
       "Country code": [
         "Indicatif du pays"
@@ -12016,6 +12021,12 @@
       "No Drive documents are loaded for inspection in this session.": [
         "Aucun document Drive n'est chargé pour inspection dans cette session."
       ],
+      "No folders here": [
+        "Aucun dossier ici"
+      ],
+      "No other folders here": [
+        "Aucun autre dossier ici"
+      ],
       "No payment is required at this time.": [
         "Aucun paiement n'est nécessaire pour le moment."
       ],
@@ -12036,6 +12047,9 @@
       ],
       "Number of dedicated VPN servers in the organization": [
         "Nombre de serveurs VPN dédiés dans l'organisation"
+      ],
+      "Open a folder first": [
+        "Ouvrez d’abord un dossier"
       ],
       "Open a folder of this device to upload into it": [
         "Ouvrez un dossier de cet appareil pour y importer des fichiers."
@@ -12162,6 +12176,9 @@
       "This folder is empty": [
         "Ce dossier est vide."
       ],
+      "This folder is view only": [
+        "Ce dossier est en lecture seule"
+      ],
       "This information is zero-access encrypted.": [
         "Ces informations sont chiffrées par un chiffrement zéro accès."
       ],
@@ -12249,6 +12266,9 @@
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "La vérification ouvrira un nouvel onglet : veillez à désactiver les bloqueurs de pop-up. Vous ne serez pas facturé, le montant utilisé pour vérifier la carte vous sera immédiatement remboursé."
+      ],
+      "View only": [
+        "Lecture seule"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -12623,6 +12643,9 @@
       "Name": [
         "Nom"
       ],
+      "Navigation": [
+        "Navigation"
+      ],
       "Notification": [
         "Notification"
       ],
@@ -12865,6 +12888,9 @@
       "Assets": [
         "Ressources"
       ],
+      "Back to my plan": [
+        "Retour à mon abonnement"
+      ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Reproduit le comportement en cas de refus d'un message par le backend pour cette discussion : affiche la notification, remplace l'éditeur par « Démarrer une nouvelle discussion » et enregistre le verrouillage dans IndexedDB afin qu'il soit conservé après un rechargement. Le déverrouillage le retire des deux emplacements."
       ],
@@ -12976,6 +13002,9 @@
       "Last token": [
         "Dernier jeton"
       ],
+      "Loading plans…": [
+        "Chargement des abonnements en cours…"
+      ],
       "Local storage (IndexedDB)": [
         "Stockage local (IndexedDB)"
       ],
@@ -13081,6 +13110,15 @@
       "Personal": [
         "Personnel"
       ],
+      "Plan": [
+        "Abonnement"
+      ],
+      "Plan preview": [
+        "Aperçu d'abonnement"
+      ],
+      "Plans": [
+        "Abonnements"
+      ],
       "Positioning": [
         "Positionnement"
       ],
@@ -13092,6 +13130,9 @@
       ],
       "Preview empty usage": [
         "Créer un aperçu d'utilisation sans données"
+      ],
+      "Preview plan": [
+        "Aperçu de l'abonnement"
       ],
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Affiche la carte \"mise à jour du travail avec des fichiers plus volumineux\" avec un fichier d'exemple. Carte d'éditeur : Apparaît au-dessus de l'éditeur, par exemple lorsqu'un fichier volumineux est joint. L'envoi est suspendu tant que cette fonctionnalité est activée. Dans le tchat : Carte au-dessous de la conversation, pour un envoi interrompu avant lecture ou une réponse donnée sans lire l'intégralité du fichier (ouvrir la conversation d'abord). Fonctionnalité cachée pour les comptes Plus et non conservée."
@@ -13290,6 +13331,9 @@
       ],
       "Yes": [
         "Oui"
+      ],
+      "Your real plan": [
+        "Votre abonnement réel"
       ]
     },
     "lumo: Test Renderer": {
@@ -13337,6 +13381,9 @@
       "Admins manage access and API credits": [
         "Les administrateurs gèrent les accès et les crédits API"
       ],
+      "API access": [
+        "Accès API"
+      ],
       "API access, with ${ credits } credit a month": [
         "Accès à l'API, avec ${ credits } crédit par mois",
         "Accès à l'API, avec ${ credits } crédits par mois"
@@ -13360,6 +13407,9 @@
       "Includes:": [
         "Inclut :"
       ],
+      "Larger context window": [
+        "Fenêtre de contexte plus grande"
+      ],
       "Limited image generation": [
         "Quantité limitée de générations d'images"
       ],
@@ -13369,8 +13419,14 @@
       "Limited Skills, Projects, and scheduled tasks": [
         "Accès limité aux compétences, aux projets et aux tâches planifiées"
       ],
+      "Maximum context window": [
+        "Fenêtre de contexte maximale"
+      ],
       "Maximum image generation": [
         "Quantité maximale de générations d'images"
+      ],
+      "Maximum scheduled tasks": [
+        "Nombre maximal de tâches planifiées"
       ],
       "Maximum Skills and Projects": [
         "Quantité maximale de compétences et projets"
@@ -13378,11 +13434,17 @@
       "More image generation": [
         "Plus de génération d'images"
       ],
+      "More scheduled tasks": [
+        "Plus de tâches planifiées"
+      ],
       "More Skills, Projects, and scheduled tasks": [
         "Plus de compétences, de projets et de tâches planifiées"
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "Unlimited Skills and Projects": [
+        "Compétences et projets illimités"
       ]
     },
     "lumo_2026: Info": {
@@ -13397,6 +13459,9 @@
       ],
       "For teams and organizations": [
         "Pour les équipes et les organisations"
+      ],
+      "The best of ${ LUMO_SHORT_APP_NAME }, at no extra cost": [
+        "Le meilleur de ${ LUMO_SHORT_APP_NAME }, sans frais supplémentaires"
       ]
     },
     "lumo_2026:Title": {
@@ -14323,6 +14388,11 @@
         "Prise en charge pour ${ n } domaines de messagerie personnalisés"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "« ${ ellipsedName } » a été créé."
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Certaines images n'ont pas été importées car la sélection en cours contient des noms de fichier dupliqués."
@@ -14853,6 +14923,9 @@
       ],
       "Main street 12": [
         "12, boulevard de la liberté"
+      ],
+      "New folder": [
+        "Nouveau dossier"
       ],
       "Organization name": [
         "Nom de l'organisation"
@@ -15735,6 +15808,9 @@
       "Reverse charge not supported": [
         "Le régime de TVA intracommunautaire n'est pas pris en charge."
       ],
+      "Save to folder": [
+        "Enregistrer dans le dossier"
+      ],
       "Select a plan": [
         "Choisir un abonnement"
       ],
@@ -15925,6 +16001,18 @@
       "Try a shorter username (${ n } character max)": [
         "Essayez d'utiliser un nom d'utilisateur plus court (${ n } caractère maximum).",
         "Essayez d'utiliser un nom d'utilisateur plus court (${ n } caractères maximum)."
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Le nom doit être composé d'${ MAX_NAME_LENGTH } caractère au maximum.",
+        "Le nom doit être composé de ${ MAX_NAME_LENGTH } caractères au maximum."
+      ],
+      "Name must not be empty": [
+        "Le nom ne doit pas être vide."
+      ],
+      "Name must not contain slashes (/)": [
+        "Le nom ne doit pas contenir de barres obliques (/)"
       ]
     },
     "Visionary upsell": {
