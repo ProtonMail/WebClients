@@ -20,7 +20,7 @@ interface Props {
  * The Proton Translate logo for the header: the designer's lockup at its own proportions, where the shared
  * logo fits it to the box of the other apps' logos. The wordmark takes the text colour of the theme.
  */
-export const TranslateLogo = ({ variant = 'full', height = 24, className }: Props) => {
+export const TranslateLogo = ({ variant = 'full', height = 25, className }: Props) => {
     const uid = useId();
     const width = TRANSLATE_LOGO_WIDTHS[variant];
 
