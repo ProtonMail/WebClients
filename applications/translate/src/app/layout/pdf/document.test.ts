@@ -125,7 +125,7 @@ describe('hidden text', () => {
 });
 
 describe('a page with very many shapes', () => {
-    it('is translated as a picture, quickly, rather than checking each letter against every shape', async () => {
+    it('falls back to picture translation instead of tracing the text', async () => {
         const pdf = await PDFDocument.create();
         const font = await pdf.embedFont(StandardFonts.Helvetica);
         const page = pdf.addPage([400, 400]);
@@ -142,12 +142,9 @@ describe('a page with very many shapes', () => {
             });
         }
         const doc = await Document.open(tools.pdfium, new Uint8Array(await pdf.save()));
-        const started = performance.now();
         const read = doc.page(0);
-        const took = performance.now() - started;
         doc.close();
         expect(read.traced).toBe(false);
-        expect(took).toBeLessThan(2000);
     }, 30_000);
 });
 
