@@ -55,6 +55,9 @@
       ]
     },
     "account_search_index": {
+      "Members": [
+        "メンバー"
+      ],
       "Onboarding checklist": [
         "初期設定チェックリスト"
       ],
@@ -398,6 +401,9 @@
       "Connect to video conferencing": [
         "ビデオ会議に接続"
       ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
       "Connect your email": [
         "メールを接続する"
       ],
@@ -494,6 +500,9 @@
       "Create Gateway": [
         "ゲートウェイ作成"
       ],
+      "Create key": [
+        "キーを作成"
+      ],
       "Create label": [
         "ラベルの作成"
       ],
@@ -508,6 +517,9 @@
       ],
       "Create recovery phrase": [
         "回復フレーズを作成"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
       ],
       "Create users": [
         "ユーザーを作成"
@@ -539,6 +551,9 @@
       "Delete": [
         "削除"
       ],
+      "Delete ${ token.Name }": [
+        "${ token.Name }を削除"
+      ],
       "Delete account": [
         "アカウントを削除"
       ],
@@ -556,6 +571,9 @@
       ],
       "Delete group": [
         "グループを削除"
+      ],
+      "Delete key": [
+        "キーを削除"
       ],
       "Delete link": [
         "リンクを削除"
@@ -1868,6 +1886,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "データプライバシーのために${ VPN_SHORT_APP_NAME }を使用する"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
+      ],
       "Use a different card": [
         "別のカードを使用"
       ],
@@ -2212,6 +2233,11 @@
     "Admin": {
       "admin": [
         "管理者"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
       ]
     },
     "Admin roles onboarding": {
@@ -3018,6 +3044,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "以前のインポートの重複はスキップされます。Easy Switchの設定で元に戻すか、古いメールをインポートします。"
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "最新のメールから順にインポートされます。すでにインポート済みのメールが再度コピーされることはありません。"
       ]
@@ -3338,6 +3367,43 @@
         "開く"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "キャンセル"
+      ],
+      "Toggle API access for everyone": [
+        "全員のAPIアクセスを切り替える"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "チャージがすでに進行中です。1分後に再試行してください。"
+      ],
+      "API access could not be loaded.": [
+        "APIへのアクセスに失敗しました。"
+      ],
+      "Could not retrieve your encryption key": [
+        "暗号鍵を取得できませんでした"
+      ],
+      "Failed to create API key": [
+        "APIキーの作成に失敗しました"
+      ],
+      "Failed to delete API key": [
+        "APIキーの削除に失敗しました"
+      ],
+      "Failed to load API keys": [
+        "APIキーの読み込みに失敗しました"
+      ],
+      "Name is required": [
+        "名前は必須です"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名前は191文字以内で入力してください。"
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "しきい値は${ formattedMinThreshold } から ${ formattedMaxThreshold } までの整数で入力してください。"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "高度なAIモデルへのアクセス"
@@ -3391,11 +3457,17 @@
       ]
     },
     "collider_2025: Info": {
+      "${ formattedCredits } credit": [
+        "${ formattedCredits }クレジット"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } は、プライバシーを第一に考えたAIで、お客様のデータを安全に保ちながら、より多くのことを達成するのに役立ちます。その可能性を最大限に引き出し、導入される新しい機能への早期アクセスをお楽しみください。"
       ],
       "Add ${ LUMO_APP_NAME }": [
         "${ LUMO_APP_NAME }を追加"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "残高が ${ formattedThreshold } に達したときに、${ formattedAmount } を追加します"
       ],
       "Advanced account and network security in one plan": [
         "1つのプランで高度なアカウントとネットワークセキュリティ"
@@ -3406,14 +3478,73 @@
       "AI assistant that respects your privacy": [
         "プライバシーを尊重するAIアシスタント"
       ],
+      "API key creation is turned off for your organization.": [
+        "組織ではAPIキーの作成がオフになっています。"
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "APIキーを作成するには組織の管理者に${ LUMO_SHORT_APP_NAME }のシートの割り当てを依頼してください。"
+      ],
+      "Expired ${ date }": [
+        "有効期限: ${ date }"
+      ],
+      "Expires ${ date }": [
+        "有効期限: ${ date }"
+      ],
+      "Expires today": [
+        "有効期限は本日です"
+      ],
+      "Expires tomorrow": [
+        "明日有効期限切れ"
+      ],
       "High-speed chats and advanced AI features.": [
         "高速チャットと高度なAI機能。"
+      ],
+      "Loading usage…": [
+        "使用状況を読み込み中…"
+      ],
+      "More than a year left at current usage": [
+        "現在の使用量で残り1年以上あります"
+      ],
+      "No longer active in the organization": [
+        "この組織では活動していません"
+      ],
+      "Not priced yet": [
+        "価格は未設定です"
       ],
       "Open source": [
         "オープンソース"
       ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "招待が保留中です。承諾されるまで、${ LUMO_APP_NAME } API を利用できません。"
+      ],
       "Private video calls for the conversations that matter.": [
         "プライベートなビデオ通話で、大切な会話を。"
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "組織で ${ LUMO_APP_NAME } API が無効になっています。"
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "管理者"
+      ],
+      "API access for everyone": [
+        "誰でも利用できるAPIアクセス"
+      ],
+      "Former and disabled members": [
+        "以前のメンバーと無効なメンバー"
+      ],
+      "Member": [
+        "メンバー"
+      ],
+      "Output": [
+        "出力"
+      ],
+      "Unknown member": [
+        "不明なメンバー"
+      ],
+      "When balance reaches": [
+        "残高が達したとき"
       ]
     },
     "collider_2025: Navigation": {
@@ -3422,6 +3553,72 @@
       ],
       "Conversations": [
         "会話"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "APIキーが削除されました"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1年"
+      ],
+      "180 days": [
+        "180日間"
+      ],
+      "30 days": [
+        "30日"
+      ],
+      "90 days": [
+        "90日"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "有効"
+      ],
+      "API requests are paused.": [
+        "APIリクエストは一時停止されています。"
+      ],
+      "Automatic top-up failed.": [
+        "自動チャージに失敗しました。"
+      ],
+      "Automatic top-up paused.": [
+        "自動チャージは一時停止中です。"
+      ],
+      "Expired": [
+        "有効期限切れ"
+      ],
+      "Expiring soon": [
+        "まもなく期限切れ"
+      ],
+      "Your API balance is running low.": [
+        "APIの残高が少なくなっています。"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "新しいAPIキーを作成"
+      ],
+      "No API keys yet": [
+        "APIキーはまだありません"
+      ],
+      "Your new API key": [
+        "お客様の新しいAPIキー"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "クレジット"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "このキーが表示されるのは今回限りです。今すぐコピーしてください。"
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "残高 ${ formattedBalance } がしきい値に達したため、保存するとすぐに ${ formattedAmount } がチャージされます。"
       ]
     },
     "color": {
@@ -4880,6 +5077,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "最初に組織を有効にし、メールアドレスをカスタマイズするように設定してください。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM、ウェブサイト、プリンターなどを接続。"
       ],
@@ -4934,6 +5134,9 @@
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "友達を ${ BRAND_NAME } に招待して、最大 ${ credits } のクレジットを獲得しましょう。"
       ],
+      "Google can't profile you here": [
+        "ここではGoogleはあなたをプロファイルできません"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "チームが機密性の高いビジネスおよびクライアント情報のパスワードを安全に保管できるよう支援します。"
       ],
@@ -4973,6 +5176,9 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "ほとんどの問題は、ステップバイステップのガイドに従うことで、数分で解決できます。"
       ],
+      "No ads, no trackers": [
+        "広告もトラッカーもなし"
+      ],
       "No ads. No trackers": [
         "広告もトラッカーも一切ありません"
       ],
@@ -4990,6 +5196,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }内からGmailの閲覧、返信、最新情報の確認が行えます"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "${ MAIL_APP_NAME }で新しいGmailのメールを受け取る。古いメールはGmailに残ります。"
       ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "追加するカテゴリと、各カテゴリのプッシュ通知を受け取るかどうかを選択します。"
@@ -5105,6 +5314,9 @@
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "外部アカウントアドレスの1件が${ MAIL_APP_NAME }に接続されました。"
       ],
+      "Your emails come with you": [
+        "あなたのメールはあなたとともに"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "お客様の無料の${ MAIL_APP_NAME }アカウントはストレージ容量が限られているため、直近のGmailメッセージから${ newUserStorageText }分のみインポートされます。"
       ],
@@ -5116,6 +5328,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "あなたのプランでは、合計${ MAX_SYNC_PAID_USER }件のGmailアドレスをサポートしています。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -6541,6 +6756,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } から外部アカウントに接続できません"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }。必要に応じて${ statusPageLink }も確認してください。"
       ],
@@ -7291,6 +7509,9 @@
       "Tab closed": [
         "タブが閉じられました"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
       "The address is already activated": [
         "アドレスはすでに有効化されています"
       ],
@@ -7459,6 +7680,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "アップロードされたファイルは有効な秘密鍵ではありません。確認して再度お試しください。"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
       "Username must begin with a letter or digit": [
         "ユーザー名は英字か数字で始めなければいけません"
       ],
@@ -7548,6 +7772,9 @@
       ],
       "You must set a name": [
         "名前を設定してください"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
       ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "SMTP 送信トークンを生成するにはカスタムドメインアドレスが必要です。"
@@ -9635,6 +9862,9 @@
       "${ storage } storage": [
         "${ storage } ストレージ"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "トライアル期間は残り ${ timeRemaining } です。アクセス権を失わないよう、${ addPaymentMethodLink } を行ってください。${ learnMoreLink }"
       ],
@@ -10204,6 +10434,9 @@
       ],
       "Changed your mind?": [
         "気が変わりましたか？"
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "文字数は課金されたトークン数から、1 トークンあたり${ ESTIMATED_CHARACTERS_PER_TOKEN }文字として推定しています。使用したクレジットは正確な値です。"
       ],
       "Check your network and try again.": [
         "ネットワーク接続を確認し、もう一度お試しください。"
@@ -11432,6 +11665,9 @@
       "Only sign in on devices you trust": [
         "信頼できるデバイスでのみサインインしてください"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "APIの残高を確認できるのはサブスクリプションの支払いを行っている人のみです。"
+      ],
       "Only you can see the label": [
         "ラベルが見えるのはあなただけです"
       ],
@@ -11957,6 +12193,9 @@
       "Store this password and file in a safe place. You’ll need them again to import your key.": [
         "このパスワードとファイルを、安全な場所に保管しましょう。鍵をインポートする際にも必要になります。"
       ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
       "Submit": [
         "送信"
       ],
@@ -12193,6 +12432,9 @@
       ],
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "このメッセージはサポートチームに届きません、サービスに関する問題や、当社からのさらなる対応が必要な場合は、${ supportLink } をご利用ください。"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "このパスワードは、お客様の ${ BRAND_NAME } アカウントへのログインに使用されます"
@@ -12488,6 +12730,9 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "既存のメールを使用するか、無料の${ protonDomain }アドレスを作成してください。"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "${ MAIL_APP_NAME } で複数のメールアドレスを使用できます。新しい ${ BRAND_NAME } アドレスを追加するか、別のメールアカウントを接続して、単一の受信トレイからすべてを管理できます。"
       ],
@@ -12773,6 +13018,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } プランに含まれるストレージを超えるストレージを使用しています。 ダウングレードするには、データを削除してください。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
       "You can add your own custom domain to ${ MAIL_APP_NAME }": [
         "独自ドメインを ${ MAIL_APP_NAME }に追加できます"
       ],
@@ -12923,6 +13171,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "バックアップしてある組織用の鍵のパスワードで、組織用の秘密鍵を有効化する必要があります。"
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "支払い方法として PayPal を追加するには、クレジットカードまたは銀行口座が PayPal アカウントにリンクされている必要があります。"
       ],
@@ -13049,6 +13300,9 @@
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "データは ${ importedEmailAddressStrong } から ${ BRAND_NAME } アカウントにインポートできる状態です。"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
       "Your email will only be used for this one-time verification.": [
         "メールアドレスは、この一度限りの認証にのみ使用されます。"
       ],
@@ -13141,6 +13395,9 @@
       ],
       "Your support ticket has been closed. Thank you for contacting ${ BRAND_NAME } support.": [
         "サポート チケットは終了しました。 ${ BRAND_NAME } サポートにお問い合わせいただきありがとうございます。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ],
       "Your total monthly cost for all managed companies.": [
         "すべての管理対象会社の月間総コスト。"
@@ -14211,6 +14468,9 @@
       "Confirm second password": [
         "セカンドパスワードを確認"
       ],
+      "Connect and import": [
+        "接続とインポート"
+      ],
       "Contacts": [
         "連絡先"
       ],
@@ -14249,6 +14509,9 @@
       ],
       "Create password": [
         "パスワードを作成"
+      ],
+      "Created": [
+        "作成日時"
       ],
       "Credits": [
         "クレジット"
@@ -14475,6 +14738,9 @@
       "Expires": [
         "有効期限"
       ],
+      "Expires in": [
+        "有効期限"
+      ],
       "File": [
         "ファイル"
       ],
@@ -14598,6 +14864,9 @@
       "Inherit color from parent folder": [
         "親フォルダーの色を継承"
       ],
+      "Input": [
+        "入力"
+      ],
       "Integrated 2FA authenticator": [
         "2要素認証システムの統合"
       ],
@@ -14624,6 +14893,9 @@
       ],
       "Key": [
         "鍵"
+      ],
+      "Key name": [
+        "キー名"
       ],
       "Key strength": [
         "鍵の強度"
@@ -14663,6 +14935,9 @@
       ],
       "Level for NetShield blocker filtering": [
         "NetShield ブロッカーのフィルタリング強度"
+      ],
+      "Limited-time offer": [
+        "期間限定オファー"
       ],
       "Link label (optional)": [
         "リンクラベル(オプション)"
@@ -15204,6 +15479,9 @@
       "Statement": [
         "適用状態"
       ],
+      "Status": [
+        "ステータス"
+      ],
       "Sticky labels": [
         "スティッキーラベル"
       ],
@@ -15221,6 +15499,9 @@
       ],
       "Strong password": [
         "強力なパスワード"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ],
       "Subscription options": [
         "サブスクリプションのオプション"
@@ -16686,9 +16967,6 @@
       ],
       "Back": [
         "戻る"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "${ MEET_SHORT_APP_NAME } に戻る"
       ],
       "Back to calendar": [
         "カレンダーに戻る"
@@ -19292,6 +19570,9 @@
       "Edit billing address": [
         "請求先アドレスを編集"
       ],
+      "Expiry": [
+        "有効期限"
+      ],
       "Got it": [
         "分かりました"
       ],
@@ -19648,6 +19929,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "例:https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "例：マイ自動化スクリプト"
+      ],
       "E.g., ": [
         "例: "
       ],
@@ -19780,6 +20064,9 @@
       "Your organization name": [
         "あなたの組織の名前"
       ],
+      "your-organization": [
+        "あなたの組織"
+      ],
       "yourdomain.com": [
         "yourdomain.com"
       ],
@@ -19882,11 +20169,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "${ upsellPlanTitle }にアップグレード"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**すべての${ BRAND_NAME }アプリを更新する必要があります**：新しい鍵は古いバージョンのアプリでは機能しません。"
       ]
     },
     "PQC key generation": {
@@ -24206,6 +24488,9 @@
       "Anytime, anywhere access": [
         "いつでもどこでもアクセス"
       ],
+      "API keys": [
+        "API キー"
+      ],
       "App": [
         "アプリ"
       ],
@@ -24368,6 +24653,9 @@
       "Confirm": [
         "確認"
       ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
       "Connect ${ name }": [
         "${ name } に接続"
       ],
@@ -24457,6 +24745,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "${ BRAND_NAME } アドレスを作成"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
       ],
       "Created": [
         "作成済み"
@@ -24637,6 +24928,9 @@
       ],
       "Distraction-free emailing": [
         "自由なメール送信"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
       ],
       "Domain names": [
         "ドメイン名"
@@ -25099,6 +25393,9 @@
       ],
       "Manage passwords & vaults": [
         "パスワードと保管庫を管理"
+      ],
+      "Members": [
+        "メンバー"
       ],
       "Messages": [
         "メッセージ"
@@ -25915,6 +26212,9 @@
       ],
       "Your storage": [
         "あなたのストレージ"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ],
       "Your subscriptions": [
         "あなたのサブスクリプション"

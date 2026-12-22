@@ -58,6 +58,9 @@
       "12-word phrase": [
         "φράση 12 λέξεων"
       ],
+      "Access tokens": [
+        "Διακριτικά πρόσβασης"
+      ],
       "Account events": [
         "Συμβάντα λογαριασμού"
       ],
@@ -79,6 +82,18 @@
       "Allow list": [
         "Λίστα επιτρεπόμενων"
       ],
+      "API access": [
+        "Πρόσβαση API"
+      ],
+      "API credits": [
+        "Πιστωτικές μονάδες API"
+      ],
+      "API keys": [
+        "Κλειδία API"
+      ],
+      "API usage": [
+        "Χρήση API"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -93,6 +108,9 @@
       ],
       "Automatic renewal": [
         "Αυτόματη ανανέωση"
+      ],
+      "Automatic top-up": [
+        "Αυτόματη αναπλήρωση"
       ],
       "Automatically delete data": [
         "Αυτόματη διαγραφή δεδομένων"
@@ -244,6 +262,9 @@
       "Linux desktop app": [
         "Εφαρμογή Linux για υπολογιστές"
       ],
+      "Members": [
+        "Μέλη"
+      ],
       "Mnemonic": [
         "Μνημονικό"
       ],
@@ -354,6 +375,12 @@
       ],
       "Telemetry": [
         "Τηλεμετρία"
+      ],
+      "Tokens": [
+        "Μονάδες"
+      ],
+      "Top up": [
+        "Αναπλήρωση"
       ],
       "Trusted contact": [
         "Αξιόπιστη επαφή"
@@ -854,6 +881,9 @@
       "Create an email address": [
         "Δημιουργία μιας διεύθυνσης ηλεκτρονικού ταχυδρομείου"
       ],
+      "Create API key": [
+        "Δημιουργία κλειδιού API"
+      ],
       "Create calendar": [
         "Δημιουργία ημερολογίου"
       ],
@@ -868,6 +898,9 @@
       ],
       "Create Gateway": [
         "Δημιουργία Πύλης"
+      ],
+      "Create key": [
+        "Δημιουργία κλειδιού"
       ],
       "Create label": [
         "Δημιουργία ετικέτας"
@@ -920,6 +953,9 @@
       "Delete": [
         "Διαγραφή"
       ],
+      "Delete ${ token.Name }": [
+        "Διαγραφή ${ token.Name }"
+      ],
       "Delete account": [
         "Διαγραφή λογαριασμού"
       ],
@@ -943,6 +979,9 @@
       ],
       "Delete group": [
         "Διαγραφή ομάδας"
+      ],
+      "Delete key": [
+        "Διαγραφή κλειδιού"
       ],
       "Delete link": [
         "Διαγραφή συνδέσμου"
@@ -1595,6 +1634,9 @@
       "Manage subscriptions": [
         "Διαχείριση συνδρομών"
       ],
+      "Manage users": [
+        "Διαχείριση χρηστών"
+      ],
       "Manage users/addresses": [
         "Διαχείριση χρηστών/διευθύνσεων"
       ],
@@ -2029,6 +2071,9 @@
       ],
       "See plan features": [
         "Προβολή δυνατοτήτων προγράμματος"
+      ],
+      "See where you’re signed in": [
+        "Δείτε πού είστε συνδεδεμένοι"
       ],
       "Select": [
         "Επιλέξτε"
@@ -3145,6 +3190,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Τρέχουσα συνεδρία"
+      ],
+      "Update app to enable PQC support": [
+        "Ενημερώστε την εφαρμογή για να ενεργοποιήσετε την υποστήριξη PQC"
       ]
     },
     "bf2023: Action": {
@@ -4097,6 +4145,76 @@
         "Ανάπτυξη"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Προσθήκη χρήστη"
+      ],
+      "Cancel": [
+        "Ακύρωση"
+      ],
+      "Manage": [
+        "Διαχείριση"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Διαχείριση αυτόματης αναπλήρωσης και ορίου δαπανών"
+      ],
+      "Save settings": [
+        "Αποθήκευση ρυθμίσεων"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Εναλλαγή πρόσβασης API για τον ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Ενεργοποίηση/απενεργοποίηση πρόσβασης στο API για όλους"
+      ],
+      "Top up balance": [
+        "Ανανέωση υπολοίπου"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "Μια αναπλήρωση βρίσκεται ήδη σε εξέλιξη. Δοκιμάστε ξανά σε ένα λεπτό."
+      ],
+      "API access could not be loaded.": [
+        "Δεν ήταν δυνατή η φόρτωση της πρόσβασης στο API."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Η αυτόματη αναπλήρωση δεν μπόρεσε να αποθηκευτεί. Παρακαλούμε προσπαθήστε ξανά."
+      ],
+      "Could not load usage.": [
+        "Δεν ήταν δυνατή η φόρτωση της χρήσης."
+      ],
+      "Could not retrieve your encryption key": [
+        "Δεν ήταν δυνατή η ανάκτηση του κλειδιού κρυπτογράφησής σας"
+      ],
+      "Failed to create API key": [
+        "Αποτυχία δημιουργίας API key"
+      ],
+      "Failed to delete API key": [
+        "Αποτυχία διαγραφής API key"
+      ],
+      "Failed to load API keys": [
+        "Αποτυχία φόρτωσης κλειδιών API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Το όριο πρέπει να είναι ακέραιο ποσό, τουλάχιστον ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Απαιτείται όνομα"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Το όνομα πρέπει να έχει 191 χαρακτήρες ή λιγότερους"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Μόνο ο κύριος διαχειριστής του οργανισμού μπορεί να αλλάξει αυτές τις ρυθμίσεις."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Το όριο πρέπει να είναι ακέραιος αριθμός μεταξύ ${ formattedMinThreshold } και ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Το ποσό αναπλήρωσης πρέπει να είναι ακέραιος αριθμός μεταξύ ${ formattedMinAmount } και ${ formattedMaxAmount }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Πρόσβαση σε προηγμένα μοντέλα Τεχνητής Νοημοσύνης"
@@ -4150,11 +4268,28 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "Το \"${ tokenToDelete.Name }\" θα σταματήσει να λειτουργεί αμέσως. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } πίστωση",
+        "${ formattedCredits } πιστώσεις"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } από ${ formattedLimit } αγοράστηκαν αυτόματα αυτόν τον μήνα"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } είναι μια τεχνητή νοημοσύνη που δίνει προτεραιότητα στην ιδιωτικότητα και σας βοηθά να ολοκληρώσετε περισσότερα ενώ διατηρείτε τα δεδομένα σας ασφαλή. Ξεκλειδώστε όλες τις δυνατότητές της και απολαύστε πρόωρη πρόσβαση σε νέες δυνατότητες καθώς αυτές παρουσιάζονται."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Απομένουν περίπου ${ estimatedDays } ημέρα με την τρέχουσα χρήση",
+        "Απομένουν περίπου ${ estimatedDays } ημέρες με την τρέχουσα χρήση"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "Προσθήκη ${ LUMO_APP_NAME }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Προσθήκη ${ formattedAmount } όταν το υπόλοιπό σας φτάσει το ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Προηγμένη ασφάλεια λογαριασμού και δικτύου σε ένα πλάνο"
@@ -4165,14 +4300,151 @@
       "AI assistant that respects your privacy": [
         "Βοηθός τεχνητής νοημοσύνης που σέβεται την ιδιωτικότητά σας"
       ],
+      "API key creation is turned off for your organization.": [
+        "Η δημιουργία κλειδιών API είναι απενεργοποιημένη για τον οργανισμό σας."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Ζητήστε από τον διαχειριστή του οργανισμού σας να σας εκχωρήσει μια θέση στο ${ LUMO_SHORT_APP_NAME }, ώστε να μπορέσετε να δημιουργήσετε κλειδιά API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Αντιστοιχίστε μια θέση στο ${ LUMO_SHORT_APP_NAME } για να δημιουργήσετε ένα προσωπικό κλειδί API."
+      ],
+      "Balance unavailable": [
+        "Το υπόλοιπο δεν είναι διαθέσιμο"
+      ],
+      "Expired ${ date }": [
+        "Έχει λήξει ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Λήγει στις ${ date }"
+      ],
+      "Expires today": [
+        "Λήγει σήμερα"
+      ],
+      "Expires tomorrow": [
+        "Λήγει αύριο"
+      ],
       "High-speed chats and advanced AI features.": [
         "Υψηλής ταχύτητας συνομιλίες και προηγμένα χαρακτηριστικά AI."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Διατηρήστε τα αιτήματα API σε λειτουργία όταν το υπόλοιπό σας μειωθεί."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "λιγότερο από ${ formattedMinimum } μονάδες"
+      ],
+      "Less than one day left at current usage": [
+        "Απομένει λιγότερο από μία ημέρα με την τρέχουσα χρήση"
+      ],
+      "Loading balance…": [
+        "Φόρτωση υπολοίπου…"
+      ],
+      "Loading usage…": [
+        "Φόρτωση χρήσης…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Επιτεύχθηκε το μηνιαίο όριο δαπανών. Οι αυτόματες ανανεώσεις έχουν τεθεί σε παύση μέχρι τον επόμενο μήνα."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Μηνιαίο όριο δαπανών: ${ formattedSpent } από ${ formattedLimit } αγοράστηκαν αυτόματα (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Απομένει πάνω από ένας χρόνος με την τρέχουσα χρήση"
+      ],
+      "No longer active in the organization": [
+        "Δεν είναι πλέον ενεργό στον οργανισμό"
+      ],
+      "No members match your search.": [
+        "Δε βρέθηκαν μέλη που να πληρούν τα κριτήρια της αναζήτησής σας."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Κανένα μηνιαίο όριο στις αυτόματες ανανεώσεις υπολοίπου"
+      ],
+      "Not priced yet": [
+        "Δεν έχει οριστεί ακόμη τιμή"
       ],
       "Open source": [
         "Ανοιχτού κώδικα"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Διακόψτε τις αυτόματες ανανεώσεις υπολοίπου μέχρι τον επόμενο μήνα, μόλις φτάσουν σε αυτό το ποσό."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Εκκρεμεί πρόσκληση. Δεν είναι δυνατή η χρήση του API του ${ LUMO_APP_NAME } μέχρι να γίνει αποδοχή."
+      ],
       "Private video calls for the conversations that matter.": [
         "Ιδιωτικές βιντεοκλήσεις για τις σημαντικές συνομιλίες."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "Το API του ${ LUMO_APP_NAME } είναι απενεργοποιημένο για τον οργανισμό σας."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Πραγματοποιήστε αναπλήρωση υπολοίπου μέσω της προεπιλεγμένης μεθόδου πληρωμής σας, όταν το υπόλοιπό σας μειωθεί."
+      ],
+      "Usage estimate unavailable": [
+        "Η εκτίμηση χρήσης δεν είναι διαθέσιμη"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Ο οργανισμός σας έχει απενεργοποιήσει τη δημιουργία κλειδιών API. Επικοινωνήστε με τον διαχειριστή σας."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Διαχειριστής"
+      ],
+      "All sources": [
+        "Όλες οι πηγές"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "Πρόσβαση σε API για όλους"
+      ],
+      "Automatic top-up": [
+        "Αυτόματη αναπλήρωση"
+      ],
+      "Balance used": [
+        "Χρησιμοποιηθέν υπόλοιπο"
+      ],
+      "Cached input": [
+        "Προσωρινή αποθήκευση"
+      ],
+      "Chat": [
+        "Συνομιλία"
+      ],
+      "Former and disabled members": [
+        "Πρώην μέλη και μέλη με αναπηρία"
+      ],
+      "Limit": [
+        "Όριο"
+      ],
+      "Member": [
+        "Μέλος"
+      ],
+      "Monthly spending limit": [
+        "Μηνιαίο όριο δαπανών"
+      ],
+      "Output": [
+        "Αποτέλεσμα"
+      ],
+      "Remaining balance": [
+        "Υπόλοιπο ποσό"
+      ],
+      "Search members": [
+        "Αναζήτηση μελών"
+      ],
+      "Top up by": [
+        "Αναπλήρωση μέσω"
+      ],
+      "Uncached input": [
+        "Μη αποθηκευμένη είσαγωγή"
+      ],
+      "Unknown member": [
+        "Άγνωστο μέλος"
+      ],
+      "When balance reaches": [
+        "Όταν το υπόλοιπο φτάσει"
       ]
     },
     "collider_2025: Navigation": {
@@ -4181,6 +4453,116 @@
       ],
       "Conversations": [
         "Συνομιλίες"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Το κλειδί API διαγράφηκε"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 έτος"
+      ],
+      "180 days": [
+        "180 ημέρες"
+      ],
+      "30 days": [
+        "30 ημέρες"
+      ],
+      "90 days": [
+        "90 ημέρες"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Αναζήτηση μελών"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Ενεργή"
+      ],
+      "API requests are paused.": [
+        "Τα αιτήματα API έχουν τεθεί σε παύση."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Τα αιτήματα API έχουν τεθεί σε παύση. Συμπληρώστε το υπόλοιπό σας για να συνεχίσετε τα αιτήματα."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Οι αυτόματες πληρωμές είναι απενεργοποιημένες για τον τρόπο πληρωμής σας."
+      ],
+      "Automatic top-up failed.": [
+        "Η αυτόματη αναπλήρωση απέτυχε."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Η αυτόματη αναπλήρωση απέτυχε. Ενημερώστε τον τρόπο πληρωμής σας για να συνεχιστούν οι αυτόματες αναπληρώσεις."
+      ],
+      "Automatic top-up paused.": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση. Ενημερώστε τον τρόπο πληρωμής σας για να συνεχιστούν οι αυτόματες αναπληρώσεις."
+      ],
+      "Expired": [
+        "Έχει λήξει"
+      ],
+      "Expiring soon": [
+        "Λήγει σύντομα"
+      ],
+      "The last payment did not go through.": [
+        "Η τελευταία πληρωμή δεν ολοκληρώθηκε."
+      ],
+      "Your API balance is running low.": [
+        "Το υπόλοιπο του API σας εξαντλείται."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Το υπόλοιπο του API σας εξαντλείται. Συμπληρώστε το υπόλοιπό σας για να αποφύγετε διακοπές."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Η αυτόματη αναπλήρωση είναι ενεργοποιημένη"
+      ],
+      "Automatic top-up failed": [
+        "Η αυτόματη αναπλήρωση απέτυχε"
+      ],
+      "Automatic top-up off": [
+        "Αυτόματη αναπλήρωση"
+      ],
+      "Automatic top-up paused": [
+        "Η αυτόματη αναπλήρωση έχει τεθεί σε παύση"
+      ],
+      "Balance settings": [
+        "Ρυθμίσεις υπολοίπου"
+      ],
+      "Create new API key": [
+        "Δημιουργήστε νέο κλειδί API"
+      ],
+      "Delete API key?": [
+        "Διαγραφή κλειδιού API;"
+      ],
+      "No API keys yet": [
+        "Δεν υπάρχουν ακόμη κλειδιά API"
+      ],
+      "Your new API key": [
+        "Το νέο σας κλειδί API"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "πιστώσεις"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Για την αυτόματη αναπλήρωση, απαιτείται η ορισμός μιας κάρτας ή του PayPal ως προεπιλεγμένης μεθόδου πληρωμής, με ενεργοποιημένες τις αυτόματες πληρωμές."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Αυτή είναι η μόνη φορά που θα δείτε αυτό το κλειδί. Αντιγράψτε το τώρα."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Το υπόλοιπό σας ${ formattedBalance }, έφτασε στο όριο του, επομένως η λειτουργία αναπλήρωσης θα προσθέσει άμεσα το ποσό των ${ formattedAmount }."
       ]
     },
     "color": {
@@ -5637,9 +6019,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "Η διατερματική κρυπτογράφηση του ${ BRAND_NAME } σημαίνει ότι μόνο ο διαχειριστής σας μπορεί να ξεκλειδώσει τα δεδομένα σας, εάν χάσετε τον κωδικό πρόσβασής σας."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν. ${ plan.todayPrice } σήμερα.",
-        "${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν. ${ plan.todayPrice } σήμερα."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα.",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "Το ${ DOCS_SHORT_APP_NAME } στο ${ DRIVE_APP_NAME } σάς επιτρέπει να συνεργάζεστε με άλλους σε ένα ασφαλές, κρυπτογραφημένο περιβάλλον."
@@ -5683,6 +6065,9 @@
       "Available with ${ title }": [
         "Διατίθεται με το ${ title }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Επιστροφή στο Free, εκτός και αν κάνετε αναβάθμιση"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Αποκλείστε την ικανότητα της Google να δημιουργήσει το προφίλ σας. Το Gmail δεν μπορεί να δει τι κάνετε στο ${ MAIL_APP_NAME }"
       ],
@@ -5692,9 +6077,9 @@
       "Bring over your files and folders from another provider.": [
         "Μεταφέρετε τα αρχεία και τους φακέλους σας από άλλον πάροχο."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν.",
-        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "Μεταφέρετε το μηνύματα ηλεκτρονικού ταχυδρομείου, τα ημερολόγια και τις επαφές της ομάδας σας στο ${ BRAND_NAME } σε λίγα βήματα, με τη βοήθεια του βοηθού μετεγκατάστασης."
@@ -5765,6 +6150,9 @@
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Για απρόσκοπτη ενσωμάτωση της ομάδας σας στο ${ BRAND_NAME }, εισαγάγετε τα δεδομένα σας από το Google, το Outlook και άλλα."
       ],
+      "Full ${ mailPlusName } access": [
+        "Πλήρης πρόσβαση ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Λάβετε ειδοποίηση εάν ο κωδικός πρόσβασής σας ή άλλα δεδομένα διαρρεύσουν από υπηρεσία τρίων."
       ],
@@ -5830,6 +6218,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Σημειώστε ότι τα μηνύματα ηλεκτρονικού ταχυδρομείου που αποστέλλονται σε αυτήν τη διεύθυνση, ακόμη και από άλλες διευθύνσεις ${ BRAND_NAME }, δε θα είναι πλέον διατερματικά κρυπτογραφημένα."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Δεν υπάρχει τίποτα για ακύρωση. Κάντε αναβάθμιση οποιαδήποτε στιγμή."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Μόλις αποσυνδεθείτε και απενεργοποιηθεί, δε θα μπορείτε πλέον να στέλνετε ή να λαμβάνετε μηνύματα ως ${ address.Email } στο ${ BRAND_NAME }. Τα μηνύματα που αποστέλλονται σε αυτήν τη διεύθυνση θα εξακολουθούν να φτάνουν στο Gmail, αλλά όχι στο ${ MAIL_APP_NAME }."
@@ -5954,6 +6345,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Ξεκινήσαμε την εισαγωγή των ηλεκτρονικών μηνυμάτων σας από το Gmail. Θα σας ενημερώσουμε όταν ολοκληρωθεί."
+      ],
+      "We’ll remind you before it ends": [
+        "Θα σας το υπενθυμίσουμε πριν λήξει"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Λυπόμαστε που φεύγετε. Αν έχετε λίγο χρόνο, θα εκτιμούσαμε πραγματικά να μας πείτε γιατί θέλετε να ακυρώσετε. Τα σχόλιά σας μας βοηθούν να κάνουμε το ${ BRAND_NAME } καλύτερο για όλους."
@@ -8547,6 +8941,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Τα ανεβασμένα αρχεία δεν είναι έγκυρα ιδιωτικά κλειδιά. Παρακαλούμε βεβαιωθείτε και δοκιμάστε ξανά."
       ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Δεν ήταν δυνατή η φόρτωση της χρήσης. Δοκιμάστε ξανά αργότερα."
+      ],
       "Use an email on a domain configured for SSO": [
         "Χρησιμοποιήστε ένα email σε έναν τομέα που έχει ρυθμιστεί για SSO"
       ],
@@ -10725,9 +11122,9 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Η τεχνολογία κρυπτογράφησης του ${ BRAND_NAME } σημαίνει ότι κανείς δεν μπορεί να έχει πρόσβαση στον κωδικό πρόσβασής σας - ούτε καν εμείς."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
-        "${ BYOE_FREE_TRIAL_MONTHS } μήνας δωρεάν",
-        "${ BYOE_FREE_TRIAL_MONTHS } μήνες δωρεάν"
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα δωρεάν",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες δωρεάν"
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "Το ${ CALENDAR_APP_NAME } απαιτεί μια διεύθυνση ${ BRAND_NAME } για ασφαλή συγχρονισμό και κρυπτογράφηση εκδηλώσεων. ${ claimAddressButton }."
@@ -11130,10 +11527,6 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Περισσότερο",
         "+ ${ invisibleCount } Περισσότερα"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "+ ${ plusAddresses } διεύθυνση και δικός σας τομέας",
-        "+ ${ plusAddresses } διευθύνσεις και δικός σας τομέας"
       ],
       "1 device per user": [
         "1 συσκευή ανά χρήστη"
@@ -11671,6 +12064,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Ενεργοποιώντας αυτή τη ρύθμιση, θα μπορείτε να συνδεθείτε μόνο με το όνομα χρήστη σας, **${ username }**, ή με το **${ firstEmail }**."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Κλήσεις προς το API του ${ LUMO_APP_NAME } από τον οργανισμό σας."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Κλήσεις προς το API του ${ TRANSLATE_APP_NAME } από τον οργανισμό σας. Χρεώνονται από τις ίδιες πιστωτικές μονάδες με το API του ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Can you access your active session?": [
         "Μπορείτε να έχετε πρόσβαση στην ενεργή σας συνεδρία;"
       ],
@@ -11703,6 +12102,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Οι αλλαγές στην προεπιλεγμένη γλώσσα και ώρα αντικατοπτρίζονται στον ιστό. Για να αλλάξετε την προεπιλογή για τις εφαρμογές για κινητά, μεταβείτε στις ρυθμίσεις της συσκευής σας."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Ο αριθμός των χαρακτήρων υπολογίζεται με βάση τα tokens που χρεώνονται, με αναλογία ${ ESTIMATED_CHARACTERS_PER_TOKEN } χαρακτήρες ανά token. Οι πιστωτικές μονάδες που χρησιμοποιήθηκαν είναι ακριβείς."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Χαρακτήρες που μεταφράστηκαν και πιστωτικές μονάδες που χρησιμοποιήθηκαν από κάθε μέλος τις τελευταίες 30 ημέρες, καθώς και ποιοι έχουν δικαίωμα χρήσης του API. Ο αριθμός των χαρακτήρων υπολογίζεται βάσει των tokens που χρεώθηκαν."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Ελέγξτε αν η φράση ανάκτησης μπορεί να χρησιμοποιηθεί για την πλήρη ανάκτηση του λογαριασμού σας."
@@ -12192,6 +12597,12 @@
       ],
       "Enabling auto-deletion…": [
         "Ενεργοποίηση αυτόματης διαγραφής…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Για να ενεργοποιήσετε την προστασία μετά την κβαντική εποχή, πρέπει να διαθέτετε ενημερωμένες εφαρμογές ${ BRAND_NAME } σε όλες τις συσκευές σας. Για να αποκτήσετε πρόσβαση, αποσυνδεθείτε από τις συνεδρίες σε παλαιότερες εκδόσεις εφαρμογών ή ενημερώστε τις εφαρμογές σας. Συνιστούμε την ενημέρωση των εφαρμογών, όπου αυτό είναι δυνατό. Εάν επιλέξετε να αποσυνδεθείτε και να ενεργοποιήσετε την προστασία PQC, η πρόσβαση στη συγκεκριμένη εφαρμογή ή συσκευή θα διακοπεί, έως ότου ενημερώσετε την εφαρμογή σας."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Για την ενεργοποίηση της μετα-κβαντικής προστασίας, απαιτείται η ρύθμιση Ιδιωτικός χρήστης στον λογαριασμό σας. Για να αποκτήσετε πρόσβαση, επεξεργαστείτε τον χρήστη σας στη διαχείριση χρηστών και ενεργοποιήστε την επιλογή Ιδιωτικός χρήστης."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "Η ενεργοποίηση ξανά της ανάκτησης μέσω φράσης θα παράξει μια νέα φράση ανάκτησης."
@@ -12829,6 +13240,12 @@
       "Keys created": [
         "Τα κλειδιά δημιουργήθηκαν"
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Τα κλειδιά παρέχουν στα σενάρια και τα εργαλεία σας πρόσβαση στο API του ${ LUMO_APP_NAME }, συμπεριλαμβανομένου του API του ${ TRANSLATE_APP_NAME }. Κάθε κλειδί εμφανίζεται μόνο μία φορά, κατά τη δημιουργία του."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Τα κλειδιά παρέχουν στα σενάρια και τα εργαλεία σας πρόσβαση στο API του ${ LUMO_APP_NAME }. Κάθε κλειδί εμφανίζεται μόνο μία φορά, κατά τη δημιουργία του."
+      ],
       "Know when it's done": [
         "Μάθετε πότε έχει γίνει"
       ],
@@ -12910,6 +13327,12 @@
       "Loading ${ appName }": [
         "Φόρτωση ${ appName }"
       ],
+      "Loading API keys…": [
+        "Φόρτωση κλειδιών API…"
+      ],
+      "Loading balance…": [
+        "Φόρτωση υπολοίπου…"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Φόρτωση ημερολογίου, παρακαλούμε περιμένετε. Θα μεταφερθείτε στην πλατφόρμα προγραμματισμού Calendly σε μια νέα καρτέλα."
       ],
@@ -12921,6 +13344,9 @@
       ],
       "Loading preview": [
         "Φόρτωση προεπισκόπησης"
+      ],
+      "Loading usage…": [
+        "Φόρτωση χρήσης…"
       ],
       "Loading...": [
         "Φόρτωση..."
@@ -13018,6 +13444,9 @@
       "More cards": [
         "Περισσότερες κάρτες"
       ],
+      "More storage for your import": [
+        "Περισσότερος αποθηκευτικός χώρος για την εισαγωγή σας"
+      ],
       "Multi-user support not enabled.": [
         "Η υποστήριξη πολλαπλών χρηστών δεν είναι ενεργοποιημένη."
       ],
@@ -13071,6 +13500,9 @@
       ],
       "No addresses exist": [
         "Δεν υπάρχουν διευθύνσεις"
+      ],
+      "No API calls in this period.": [
+        "Καμία κλήση API σε αυτή την περίοδο."
       ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Δεν υπάρχουν ακόμη αναλύσεις χρέωσης. Οι αναλύσεις σας ανά περίοδο χρέωσης θα εμφανίζονται εδώ. Μόλις είναι διαθέσιμες, μπορείτε να τις κατεβάσετε ως CSV."
@@ -13213,6 +13645,9 @@
       "Only sign in on devices you trust": [
         "Συνδεθείτε μόνο σε συσκευές που εμπιστεύεστε"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Μόνο το άτομο που πληρώνει για τη συνδρομή μπορεί να δει το API υπόλοιπό του."
+      ],
       "Only you can see the label": [
         "Μόνο εσείς μπορείτε να δείτε την ετικέτα"
       ],
@@ -13320,6 +13755,9 @@
       "Password verified": [
         "Ο Κωδικός πρόσβασης επαληθεύτηκε"
       ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Πληρώνετε μόνο για τους χαρακτήρες που στέλνετε προς μετάφραση. Οι τιμές αναφέρονται σε πιστωτικές μονάδες ανά 1 εκατομμύριο χαρακτήρες."
+      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Οι πληρωμές προστατεύονται με κρυπτογράφηση TLS και με Ελβετικούς νόμους περί ιδιωτικότητας."
       ],
@@ -13421,11 +13859,17 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "Η μετακβαντική προστασία δεν μπορεί να ενεργοποιηθεί όσο βρίσκεται σε εξέλιξη μια διαδικασία πρόσβασης έκτακτης ανάγκης ή ανάκτησης δεδομένων."
+      ],
       "Predefined roles can't be deleted": [
         "Οι προκαθορισμένοι ρόλοι δεν μπορούν να διαγραφούν"
       ],
       "Preference saved": [
         "Η προτίμηση αποθηκεύτηκε"
+      ],
+      "Premium features from day one": [
+        "Premium δυνατότητες από την πρώτη μέρα"
       ],
       "Preview": [
         "Προεπισκόπηση"
@@ -14364,6 +14808,12 @@
       "Today": [
         "Σήμερα"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokens και πιστωτικές μονάδες που χρησιμοποιήθηκαν από κάθε μέλος τις τελευταίες 30 ημέρες, καθώς και ποιοι μπορούν να χρησιμοποιήσουν το API."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Ανανεώστε το υπόλοιπο του API σας στο ${ LUMO_SHORT_APP_NAME }. Η χρήση του API αφαιρείται από αυτό το υπόλοιπο."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Προσθέστε στο λογαριασμό πιστωτικές μονάδες, τις οποίες μπορείτε να χρησιμοποιήσετε για να έχετε μια νέα συνδρομή πακέτου/πλάνου ή να ανανεώσετε το τρέχον πακέτο σας. Λαμβάνετε μία πιστωτική μονάδα για κάθε ${ i18nCurrency } που ξοδεύτηκε."
       ],
@@ -14426,6 +14876,9 @@
       ],
       "Unknown app": [
         "Άγνωστη εφαρμογή"
+      ],
+      "Unlimited folders and labels": [
+        "Απεριόριστοι φάκελοι και ετικέτες"
       ],
       "Unlock streaming with VPN Plus.": [
         "Ξεκλειδώστε τη ροή με το VPN Plus."
@@ -15231,6 +15684,12 @@
       "Your browser blocked the new tab.": [
         "Το πρόγραμμα περιήγησής σας απέκλεισε τη νέα καρτέλα."
       ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Οι κλήσεις σας προς το API του ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Οι κλήσεις σας προς το API του ${ TRANSLATE_APP_NAME }. Χρεώνονται από τις ίδιες πιστωτικές μονάδες με το API του ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Τα δεδομένα σας είναι έτοιμα για εισαγωγή από ${ importedEmailAddressStrong } στο λογαριασμό σας στο ${ BRAND_NAME }."
       ],
@@ -15281,6 +15740,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Το Gmail σας συνδέεται με αυτή τη ${ MAIL_APP_NAME } διεύθυνση"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Το γραμματοκιβώτιο του Gmail σας: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Το Google Drive σας μπορεί να είναι κενό ή να περιέχει μόνο αρχεία που δεν υποστηρίζονται."
@@ -16257,6 +16719,12 @@
       "Anything that needs your attention, plus emails from disabled categories": [
         "Οτιδήποτε χρειάζεται την προσοχή σας, καθώς και ηλεκτρονικά μηνύματα από απενεργοποιημένες κατηγορίες"
       ],
+      "API access": [
+        "Πρόσβαση API"
+      ],
+      "API key": [
+        "Κλειδί API"
+      ],
       "App password": [
         "Κωδικός πρόσβασης εφαρμογής"
       ],
@@ -16440,6 +16908,15 @@
       "Category": [
         "Κατηγορία"
       ],
+      "Characters": [
+        "Χαρακτήρες"
+      ],
+      "Characters in": [
+        "Εισερχόμενοι χαρακτήρες"
+      ],
+      "Characters out": [
+        "Εξερχόμενοι χαρακτήρες"
+      ],
       "Choose a name for the generated certificate file": [
         "Επιλέξτε όνομα για το παραγόμενο αρχείο διαμόρφωσης"
       ],
@@ -16571,6 +17048,9 @@
       ],
       "Create password": [
         "Δημιουργία κωδικού πρόσβασης"
+      ],
+      "Created": [
+        "Δημιουργήθηκε"
       ],
       "Credits": [
         "Πιστώσεις"
@@ -16813,6 +17293,9 @@
       "Expires": [
         "Λήγει"
       ],
+      "Expires in": [
+        "Λήγει σε"
+      ],
       "File": [
         "Αρχείο"
       ],
@@ -16845,9 +17328,6 @@
       ],
       "Free": [
         "Δωρεάν"
-      ],
-      "Free trial": [
-        "Δωρεάν δοκιμή"
       ],
       "Free VPN included": [
         "Συμπεριλαμβάνεται δωρεάν VPN"
@@ -16945,6 +17425,12 @@
       "Inherit color from parent folder": [
         "Κληρονόμηση χρώματος από το γονικό φάκελο"
       ],
+      "Input": [
+        "Εισαγωγή"
+      ],
+      "Input tokens": [
+        "Εισερχόμενα tokens"
+      ],
       "Integrated 2FA authenticator": [
         "Ενσωματωμένος ελεγκτής 2FA"
       ],
@@ -16986,6 +17472,9 @@
       ],
       "Key": [
         "Κλειδί"
+      ],
+      "Key name": [
+        "Όνομα κλειδιού"
       ],
       "Key strength": [
         "Ισχύς κλειδιού"
@@ -17088,6 +17577,9 @@
       ],
       "Maximum number of words": [
         "Μέγιστος αριθμός λέξεων"
+      ],
+      "Member": [
+        "Μέλος"
       ],
       "Members without 2FA": [
         "Μέλη δίχως 2FA"
@@ -17281,6 +17773,9 @@
       "Other amount": [
         "Άλλο ποσό"
       ],
+      "Output tokens": [
+        "Εξερχόμενα tokens"
+      ],
       "Parent domain and subdomains (default)": [
         "Γονικός τομέας και υποτομείς (προεπιλογή)"
       ],
@@ -17316,6 +17811,9 @@
       ],
       "Pending": [
         "Σε εκκρεμότητα"
+      ],
+      "Period": [
+        "Περίοδος"
       ],
       "Phone number": [
         "Αριθμός τηλεφώνου"
@@ -17627,6 +18125,9 @@
       "Statement": [
         "Δήλωση"
       ],
+      "Status": [
+        "Κατάσταση"
+      ],
       "Sticky labels": [
         "Κολλώδεις ετικέτες"
       ],
@@ -17702,6 +18203,9 @@
       "Token name": [
         "Όνομα διακριτικού"
       ],
+      "Tokens": [
+        "Tokens"
+      ],
       "Total": [
         "Σύνολο"
       ],
@@ -17731,6 +18235,9 @@
       ],
       "Unlimited logins and devices": [
         "Απεριόριστες συνδέσεις και συσκευές"
+      ],
+      "Unlocks free trial": [
+        "Ξεκλειδώνει τη δωρεάν δοκιμή"
       ],
       "Updates": [
         "Ενημερώσεις"
@@ -19341,8 +19848,8 @@
       "Back": [
         "Πίσω"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Πίσω στη ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "Πίσω στη ${ appName }"
       ],
       "Back to calendar": [
         "Πίσω στο Ημερολόγιο"
@@ -21089,6 +21596,15 @@
       "Label as...": [
         "Ορίστε ετικέτα..."
       ],
+      "Last 30 days": [
+        "Τελευταίες 30 μέρες"
+      ],
+      "Last 7 days": [
+        "Τελευταίες 7 ημέρες"
+      ],
+      "Last 90 days": [
+        "Τελευταίες 90 ημέρες"
+      ],
       "Left to Right": [
         "Αριστερά προς Δεξιά"
       ],
@@ -21139,6 +21655,9 @@
       ],
       "Plain text": [
         "Ακατέργαστο κείμενο"
+      ],
+      "Previous 30 days": [
+        "Προηγούμενες 30 ημέρες"
       ],
       "Push notifications": [
         "Προώθηση ειδοποιήσεων"
@@ -22448,6 +22967,9 @@
       "Data retention": [
         "Διατήρηση δεδομένων"
       ],
+      "Devices": [
+        "Συσκευές"
+      ],
       "Domain names": [
         "Ονόματα τομέων"
       ],
@@ -22538,6 +23060,20 @@
         "ενημέρωση"
       ]
     },
+    "Permission description": {
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Διαχειριστείτε τους κοινόχρηστους διακομιστές ${ VPN_SHORT_APP_NAME } και το ποιος μπορεί να τους χρησιμοποιήσει"
+      ],
+      "Manage users of your organization": [
+        "Διαχειριστείτε τους χρήστες του οργανισμού σας"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Δείτε την κατάσταση των κωδικών πρόσβασης και τη χρήση του ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Συγχρονίστε αυτόματα τους χρήστες από τον πάροχο ταυτότητάς σας"
+      ]
+    },
     "Permission section": {
       "Mail": [
         "Ηλεκτρονικό Ταχυδρομείο"
@@ -22622,6 +23158,9 @@
       ],
       "e.g. https://idp.example.com/XXXXX": [
         "π.χ. https://idp.example.com/XXXXX"
+      ],
+      "e.g. My automation script": [
+        "π.χ. Το σενάριο αυτοματοποίησής μου"
       ],
       "E.g., ": [
         "Για παράδειγμα, "
@@ -22902,8 +23441,8 @@
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Πρέπει να ενημερώσετε όλες τις εφαρμογές ${ BRAND_NAME }**: τα νέα σας κλειδιά δε θα λειτουργούν σε παλαιότερες εκδόσεις εφαρμογών."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Ενημερώστε όλες τις εφαρμογές ${ BRAND_NAME } για να διατηρήσετε την πρόσβαση στον λογαριασμό**: Η ενεργοποίησή του σημαίνει ότι δε θα μπορείτε να συνδεθείτε σε παλαιότερες εκδόσεις της εφαρμογής."
       ]
     },
     "PQC key generation": {
@@ -26950,6 +27489,9 @@
       "Fingerprint copied to clipboard": [
         "Το αποτύπωμα αντιγράφηκε στο πρόχειρο"
       ],
+      "Funds added": [
+        "Προστέθηκαν κεφάλαια"
+      ],
       "Gift code applied": [
         "Εφαρμόστηκε ο κωδικός δώρου"
       ],
@@ -27652,6 +28194,9 @@
       "Add filter": [
         "Προσθήκη φίλτρου"
       ],
+      "Add funds": [
+        "Προσθήκη κεφαλαίων"
+      ],
       "Add new company": [
         "Προσθήκη νέας εταιρείας"
       ],
@@ -27742,6 +28287,12 @@
       "Anytime, anywhere access": [
         "Πρόσβαση ανά πάσα στιγμή, από οπουδήποτε"
       ],
+      "API keys": [
+        "Κλειδία API"
+      ],
+      "API usage": [
+        "Χρήση API"
+      ],
       "App": [
         "Εφαρμογή"
       ],
@@ -27804,6 +28355,9 @@
       ],
       "Backup and export": [
         "Αντίγραφο ασφαλείας και εξαγωγή"
+      ],
+      "Balance": [
+        "Υπόλοιπο"
       ],
       "Billing cycle": [
         "Κύκλος χρέωσης"
@@ -28795,6 +29349,9 @@
       "Managers": [
         "Διαχειριστές"
       ],
+      "Members": [
+        "Μέλη"
+      ],
       "Messages": [
         "Μηνύματα"
       ],
@@ -28980,6 +29537,9 @@
       ],
       "Pause list": [
         "Παύση λίστας"
+      ],
+      "Pay as you go": [
+        "Πληρώνετε με τη χρήση"
       ],
       "Pay invoice": [
         "Πληρωμή τιμολογίου"
@@ -29428,9 +29988,6 @@
       "Stay secure and connected anywhere": [
         "Παραμείνετε ασφαλείς και συνδεδεμένοι οπουδήποτε"
       ],
-      "Storage for your import": [
-        "Αποθηκευτικός χώρος για την εισαγωγή σας"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Ενισχύστε την ασφάλεια σε όλες τις συσκευές σας με το ${ passPlusPlanName }. ${ upgradeButton }"
       ],
@@ -29518,6 +30075,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Για να κάνετε προεπισκόπηση αυτού του υπολογιστικού φύλλου, ανοίξτε το στο ${ SHEETS_APP_NAME } ή κάντε λήψη του."
+      ],
+      "Today": [
+        "Σήμερα"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Αντιμετώπιση προβλημάτων με το ${ LUMO_SHORT_APP_NAME }"
@@ -29713,6 +30273,9 @@
       ],
       "WireGuard configuration": [
         "Διαμόρφωση WireGuard"
+      ],
+      "With free trial": [
+        "Με δωρεάν δοκιμή"
       ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "Με τον λογαριασμό σας ${ BRAND_NAME }, έχετε πρόσβαση σε όλες τις εφαρμογές ${ BRAND_NAME }"

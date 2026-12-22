@@ -444,6 +444,9 @@
       "Create Gateway": [
         "Vytvořit bránu"
       ],
+      "Create key": [
+        "Vytvořit klíč"
+      ],
       "Create label": [
         "Vytvořit štítek"
       ],
@@ -489,6 +492,9 @@
       "Delete": [
         "Smazat"
       ],
+      "Delete ${ token.Name }": [
+        "Smazat ${ token.Name }"
+      ],
       "Delete account": [
         "Smazat účet"
       ],
@@ -506,6 +512,9 @@
       ],
       "Delete group": [
         "Smazat skupinu"
+      ],
+      "Delete key": [
+        "Smazat klíč"
       ],
       "Delete link": [
         "Smazat odkaz"
@@ -3220,6 +3229,31 @@
         "Rozbalit"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Zrušit"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Nepodařilo se načíst váš šifrovací klíč"
+      ],
+      "Failed to create API key": [
+        "Nepodařilo se vytvořit klíč API"
+      ],
+      "Failed to delete API key": [
+        "Nepodařilo se smazat API klíč"
+      ],
+      "Failed to load API keys": [
+        "Nepodařilo se načíst klíče API"
+      ],
+      "Name is required": [
+        "Název je povinný"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Název nesmí být delší než 191 znaků"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Přístup k pokročilým modelům AI"
@@ -3288,8 +3322,14 @@
       "AI assistant that respects your privacy": [
         "AI asistent, který respektuje vaše soukromí"
       ],
+      "Expires tomorrow": [
+        "Vyprší zítra"
+      ],
       "High-speed chats and advanced AI features.": [
         "Velmi rychlé konverzace a pokročilé funkce AI."
+      ],
+      "Loading usage…": [
+        "Načítání údajů o využití…"
       ],
       "Open source": [
         "Otevřený zdrojový kód"
@@ -3298,12 +3338,63 @@
         "Soukromé videohovory pro důležité konverzace."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Výstup"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Zpět do konverzací"
       ],
       "Conversations": [
         "Konverzace"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Klíč API smazán"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 rok"
+      ],
+      "180 days": [
+        "180 dní"
+      ],
+      "30 days": [
+        "30 dní"
+      ],
+      "90 days": [
+        "90 dní"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktivní"
+      ],
+      "Expired": [
+        "Platnost vypršela"
+      ],
+      "Expiring soon": [
+        "Brzy vyprší"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Vytvořit nový API klíč"
+      ],
+      "No API keys yet": [
+        "Zatím žádné klíče API"
+      ],
+      "Your new API key": [
+        "Váš nový klíč API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Tento kód uvidíte jen jednou. Zkopírujte si ho."
       ]
     },
     "color": {
@@ -13746,6 +13837,9 @@
       "Create password": [
         "Vytvořit heslo"
       ],
+      "Created": [
+        "Vytvořeno"
+      ],
       "Credits": [
         "Kredity"
       ],
@@ -13965,6 +14059,9 @@
       "Expires": [
         "Vyprší"
       ],
+      "Expires in": [
+        "Vyprší za"
+      ],
       "File": [
         "Soubor"
       ],
@@ -14114,6 +14211,9 @@
       ],
       "Key": [
         "Klíč"
+      ],
+      "Key name": [
+        "Název klíče"
       ],
       "Key strength": [
         "Síla klíče"
@@ -14669,6 +14769,9 @@
       ],
       "Statement": [
         "Prohlášení"
+      ],
+      "Status": [
+        "Stav"
       ],
       "Sticky labels": [
         "Připnuté štítky"
@@ -15833,10 +15936,10 @@
     },
     "member_password_reset": {
       "${ n } user is waiting for your approval.": [
-        "${ n } uživatel čeká na vaše potvrzení",
-        "${ n } uživatelé čekají na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení"
+        "${ n } uživatel čeká na vaše potvrzení.",
+        "${ n } uživatelé čekají na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení."
       ]
     },
     "Message": {
@@ -16197,9 +16300,6 @@
       ],
       "Back": [
         "Zpět"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Zpět do ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Zpět do Kalendáře"
@@ -19097,6 +19197,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "např.: https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "např. můj automatizační skript"
+      ],
       "E.g., ": [
         "Např., "
       ],
@@ -19334,11 +19437,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Navýšit na ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Musíte aktualizovat všechny aplikace ${ BRAND_NAME }**: vaše nové klíče nebudou na starších verzích aplikací fungovat."
       ]
     },
     "PQC key generation": {
@@ -24672,6 +24770,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Spravujte soubory napříč zařízeními s Windows, Mac, Android a iOS."
+      ],
+      "Members": [
+        "Členové"
       ],
       "Messages": [
         "Zprávy"

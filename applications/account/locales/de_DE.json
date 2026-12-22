@@ -58,6 +58,9 @@
       "12-word phrase": [
         "12-Wort-Phrase"
       ],
+      "Access tokens": [
+        "Zugangstoken"
+      ],
       "Account events": [
         "Kontoereignisse"
       ],
@@ -76,6 +79,18 @@
       "Allow list": [
         "Freigabeliste"
       ],
+      "API access": [
+        "API-Zugriff"
+      ],
+      "API credits": [
+        "API-Guthaben"
+      ],
+      "API keys": [
+        "API-Schlüssel"
+      ],
+      "API usage": [
+        "API-Nutzung"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -90,6 +105,9 @@
       ],
       "Automatic renewal": [
         "Automatische Verlängerung"
+      ],
+      "Automatic top-up": [
+        "Guthaben automatisch aufladen"
       ],
       "Automatically delete data": [
         "Daten automatisch löschen"
@@ -235,6 +253,9 @@
       "Linux desktop app": [
         "Linux Desktop-App"
       ],
+      "Members": [
+        "Mitglieder"
+      ],
       "Mnemonic": [
         "Eselsbrücke"
       ],
@@ -345,6 +366,12 @@
       ],
       "Telemetry": [
         "Telemetrie"
+      ],
+      "Tokens": [
+        "Token"
+      ],
+      "Top up": [
+        "Guthaben aufladen"
       ],
       "Trusted contact": [
         "Vertrauenswürdiger Kontakt"
@@ -827,6 +854,9 @@
       "Create account": [
         "Konto erstellen"
       ],
+      "Create API key": [
+        "API-Schlüssel anlegen"
+      ],
       "Create calendar": [
         "Kalender erstellen"
       ],
@@ -838,6 +868,9 @@
       ],
       "Create Gateway": [
         "Gateway erstellen"
+      ],
+      "Create key": [
+        "Schlüssel erstellen"
       ],
       "Create label": [
         "Kategorie erstellen"
@@ -853,6 +886,9 @@
       ],
       "Create recovery phrase": [
         "Wiederherstellungsphrase erstellen"
+      ],
+      "Create subdomain": [
+        "Subdomain erstellen"
       ],
       "Create users": [
         "Benutzer erstellen"
@@ -887,6 +923,9 @@
       "Delete": [
         "Löschen"
       ],
+      "Delete ${ token.Name }": [
+        "„${ token.Name }“ löschen"
+      ],
       "Delete account": [
         "Konto löschen"
       ],
@@ -910,6 +949,9 @@
       ],
       "Delete group": [
         "Gruppe löschen"
+      ],
+      "Delete key": [
+        "Schlüssel löschen"
       ],
       "Delete link": [
         "Link löschen"
@@ -1553,6 +1595,9 @@
       "Manage subscriptions": [
         "Abonnements verwalten"
       ],
+      "Manage users": [
+        "Benutzer verwalten"
+      ],
       "Manage users/addresses": [
         "Benutzer/Adressen verwalten"
       ],
@@ -1961,6 +2006,9 @@
       "Search settings": [
         "Sucheinstellungen"
       ],
+      "Search users": [
+        "Benutzer suchen"
+      ],
       "Secure account": [
         "Konto schützen"
       ],
@@ -1972,6 +2020,9 @@
       ],
       "See plan features": [
         "Funktionen des Abonnements anzeigen"
+      ],
+      "See where you’re signed in": [
+        "Nachsehen, wo du angemeldet bist"
       ],
       "Select": [
         "Auswählen"
@@ -2366,6 +2417,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Verwende ${ VPN_SHORT_APP_NAME } für Daten-Privatsphäre"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Verwende eine ${ BRAND_NAME }-Subdomain"
+      ],
       "Use a different card": [
         "Eine andere Karte verwenden"
       ],
@@ -2754,6 +2808,11 @@
         "Administrator"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
+      ]
+    },
     "Admin roles onboarding": {
       "2 new admin roles": [
         "2 neue Administratorenrollen"
@@ -3062,6 +3121,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Aktuelle Sitzung"
+      ],
+      "Update app to enable PQC support": [
+        "App aktualisieren, um Post-Quantum-Schutz zu aktivieren"
       ]
     },
     "bf2023: Action": {
@@ -4014,6 +4076,67 @@
         "Erweitern"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Benutzer hinzufügen"
+      ],
+      "Cancel": [
+        "Abbrechen"
+      ],
+      "Manage": [
+        "Verwalten"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Verwalte automatische Aufladungen und Ausgabenlimits"
+      ],
+      "Save settings": [
+        "Einstellungen speichern"
+      ],
+      "Top up balance": [
+        "Guthaben hinzufügen"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "Eine Aufladung wird bereits ausgeführt. Versuche es bitte in einer Minute erneut."
+      ],
+      "API access could not be loaded.": [
+        "Der API-Zugriff konnte nicht geladen werden."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Das automatische Aufladen konnte nicht gespeichert werden. Bitte versuche es erneut."
+      ],
+      "Could not retrieve your encryption key": [
+        "Dein Verschlüsselungsschlüssel konnte nicht abgerufen werden."
+      ],
+      "Failed to create API key": [
+        "API-Schlüssel konnte nicht erstellt werden"
+      ],
+      "Failed to delete API key": [
+        "API-Schlüssel konnte nicht gelöscht werden"
+      ],
+      "Failed to load API keys": [
+        "API-Schlüssel konnten nicht geladen werden"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Der Höchstbetrag muss ein ganzzahliger Betrag von mindestens ${ formattedSavedAmount } sein."
+      ],
+      "Name is required": [
+        "Name ist erforderlich"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Name muss 191 Zeichen oder weniger umfassen"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Nur der Hauptadministrator der Organisation darf diese Einstellungen ändern."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Schwellenwert muss ein ganzzahliger Betrag zwischen ${ formattedMinThreshold } und ${ formattedMaxThreshold } sein"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Der Aufladebetrag muss ein ganzzahliger Betrag zwischen ${ formattedMinAmount } und ${ formattedMaxAmount } sein."
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Zugang zu erweiterten KI-Modellen"
@@ -4067,11 +4190,28 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "„${ tokenToDelete.Name }“ wird sofort ungültig. Das Löschen kann nicht widerrufen werden."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } Guthaben",
+        "${ formattedCredits } Guthaben"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } von ${ formattedLimit } wurden diesen Monat automatisch ausgegeben"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } ist eine datenschutzorientierte KI, die dir hilft, mehr zu erledigen und gleichzeitig dafür sorgt, dass deine Daten sicher bleiben. Entfalte ihr volles Potenzial und genieße den Vorabzugriff auf neue Funktionen, sobald sie eingeführt werden."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Noch etwa ${ estimatedDays } Tag bei gleichbleibender Nutzung",
+        "Noch etwa ${ estimatedDays } Tage bei gleichbleibender Nutzung"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "${ LUMO_APP_NAME } hinzufügen"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "${ formattedAmount } wird hinzugefügt, sobald dein Guthaben ${ formattedThreshold } erreicht"
       ],
       "Advanced account and network security in one plan": [
         "Erweiterte Konto- und Netzwerksicherheit in einem Abonnement"
@@ -4082,14 +4222,127 @@
       "AI assistant that respects your privacy": [
         "KI-Assistent, der deine Privatsphäre respektiert"
       ],
+      "API key creation is turned off for your organization.": [
+        "Das Erstellen von API-Schlüsseln ist in deiner Organisation deaktiviert"
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Bitte den Administrator deiner Organisation, dir eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuzuweisen, damit du API-Schlüssel erstellen kannst."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuweisen, um einen persönlichen API-Schlüssel erstellen zu können."
+      ],
+      "Balance unavailable": [
+        "Kontostand nicht verfügbar."
+      ],
+      "Expired ${ date }": [
+        "Abgelaufen am ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Gültig bis ${ date }"
+      ],
+      "Expires today": [
+        "Nur noch heute gültig"
+      ],
+      "Expires tomorrow": [
+        "Läuft morgen ab"
+      ],
       "High-speed chats and advanced AI features.": [
         "Schnelle Chats und erweiterte KI-Funktionen."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Lasse API-Anfragen weiterlaufen, wenn dein Guthaben niedrig wird."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "Weniger als ${ formattedMinimum } Credits"
+      ],
+      "Less than one day left at current usage": [
+        "Weniger als ein Tag bei der aktuellen Nutzung übrig"
+      ],
+      "Loading balance…": [
+        "Guthaben wird geladen"
+      ],
+      "Loading usage…": [
+        "Nutzung wird geladen…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Das monatliche Ausgabenlimit wurde erreicht. Automatisches Aufladen wird bis zum nächsten Monat ausgesetzt."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Monatliches Ausgabenlimit: ${ formattedSpent } von ${ formattedLimit } wurden automatisch ausgegeben (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Bei derzeitiger Nutzung noch mehr als ein Jahr verbleibend"
+      ],
+      "No longer active in the organization": [
+        "Nicht mehr Mitglied der Organisation"
+      ],
+      "No members match your search.": [
+        "Keine Mitglieder entsprechen deiner Suche.f"
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Keine monatliche Obergrenze für das automatische Aufladen"
+      ],
+      "Not priced yet": [
+        "Noch kein Preis festgelegt"
       ],
       "Open source": [
         "Open Source"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Sobald dieser Betrag erreicht ist, wird das automatische Aufladen bis zum nächsten Monat ausgesetzt."
+      ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
+      ],
+      "Usage estimate unavailable": [
+        "Geschätzte Verwendung nicht verfügbar"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Das Erstellen von API-Schlüsseln wurde von deiner Organisation deaktiviert. Wende dich bitte an deinen Administrator."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Admin"
+      ],
+      "Automatic top-up": [
+        "Automatisches Hinzufügen"
+      ],
+      "Balance used": [
+        "Verwendetes Guthaben"
+      ],
+      "Cached input": [
+        "Zwischengespeicherte Eingabe"
+      ],
+      "Former and disabled members": [
+        "Ehemalige und deaktivierte Mitglieder"
+      ],
+      "Limit": [
+        "Limit"
+      ],
+      "Member": [
+        "Mitglied"
+      ],
+      "Monthly spending limit": [
+        "Monatliche Ausgabenlimite"
+      ],
+      "Output": [
+        "Ausgabe"
+      ],
+      "Remaining balance": [
+        "Verbleibendes Guthaben"
+      ],
+      "Search members": [
+        "Mitglieder suchen"
+      ],
+      "Top up by": [
+        "Aufladen bis"
+      ],
+      "Unknown member": [
+        "Unbekanntes Mitglied"
+      ],
+      "When balance reaches": [
+        "Wenn Ausgleich erreicht ist"
       ]
     },
     "collider_2025: Navigation": {
@@ -4098,6 +4351,104 @@
       ],
       "Conversations": [
         "Unterhaltungen"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-Schlüssel gelöscht"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 Jahr"
+      ],
+      "180 days": [
+        "180 Tage"
+      ],
+      "30 days": [
+        "30 Tage"
+      ],
+      "90 days": [
+        "90 Tage"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Mitglieder suchen"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-Anfragen sind pausiert. Lade dein Guthaben auf, um mit Anfragen fortzufahren."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Für deine Zahlungsmethode ist das automatische Bezahlen deaktiviert."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Das automatische Aufladen ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um das automatische Aufladen fortsetzen zu können."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Das automatische Aufladen wurde unterbrochen. Aktualisiere deine Zahlungsmethode, um das automatische Aufladen fortsetzen zu können."
+      ],
+      "Expired": [
+        "Abgelaufen"
+      ],
+      "Expiring soon": [
+        "Läuft bald ab"
+      ],
+      "The last payment did not go through.": [
+        "Die letzte Zahlung konnte nicht durchgeführt werden."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Dein API-Guthaben geht zur Neige. Lade dein Guthaben auf, um Unterbrechungen zu vermeiden."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisches Hinzufügen aktiviert"
+      ],
+      "Automatic top-up failed": [
+        "Das automatische Aufladen ist fehlgeschlagen"
+      ],
+      "Automatic top-up off": [
+        "Automatisches Hinzufügen ausgeschaltet"
+      ],
+      "Automatic top-up paused": [
+        "Automatisches Aufladen unterbrochen"
+      ],
+      "Balance settings": [
+        "Guthaben-Einstellungen"
+      ],
+      "Create new API key": [
+        "Neue API-Schlüssel erstellen"
+      ],
+      "Delete API key?": [
+        "API-Schlüssel löschen?"
+      ],
+      "No API keys yet": [
+        "Noch keine API-Schlüssel"
+      ],
+      "Your new API key": [
+        "Dein neuer API-Schlüssel"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "Einheiten"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Für die automatische Aufladung muss eine Karte oder PayPal als Standardzahlungsmethode hinterlegt und die Option „Automatisches Bezahlen“ aktiviert sein."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dies ist das einzige Mal, dass du diesen Schlüssel siehst. Kopiere ihn jetzt."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Dein Guthaben in Höhe von ${ formattedBalance } hat den Schwellenwert erreicht. Daher wird durch das Sparen sofort ein Betrag von ${ formattedAmount } gutgeschrieben."
       ]
     },
     "color": {
@@ -5545,9 +5896,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "Dank der Ende-zu-Ende-Verschlüsselung von ${ BRAND_NAME } kann nur dein Administrator deine Daten entsperren, falls du dein Passwort vergessen hast."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ mailPlusName } für ${ BYOE_FREE_TRIAL_MONTHS } Monat kostenlos. Heute: ${ plan.todayPrice }.",
-        "${ mailPlusName } für ${ BYOE_FREE_TRIAL_MONTHS } Monate kostenlos. Heute: ${ plan.todayPrice }."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag(e) lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }.",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage lang ${ mailPlusName } kostenlos. Heute: ${ todayPrice }."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } ermöglicht es dir, mit anderen in einer sicheren, verschlüsselten Umgebung zusammenzuarbeiten."
@@ -5588,6 +5939,9 @@
       "Available with ${ title }": [
         "Verfügbar mit ${ title }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Zurück zum kostenlosen Abonnement, sofern du dein Abonnement nicht erweiterst"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Verhindere, dass Google ein Profil von dir erstellt. Gmail kann nicht sehen, was du in ${ MAIL_APP_NAME } machst"
       ],
@@ -5597,9 +5951,12 @@
       "Bring over your files and folders from another provider.": [
         "Übertrage deine Dateien und Ordner von einem anderen Anbieter."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monat lang ${ mailPlusName } kostenlos.",
-        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monate lang ${ mailPlusName } kostenlos."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tag lang kostenlos nutzen.",
+        "Übernimm deine bisherigen E-Mails und empfange neue. So kannst du ${ mailPlusName } ${ BYOE_FREE_TRIAL_DAYS } Tage lang kostenlos nutzen."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Bring die E-Mails, Kalender und Kontakte deines Teams in wenigen Schritten mit dem Migrationsassistenten zu ${ BRAND_NAME }."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Schaffe Vertrauen und Wiedererkennungswert für deine Marke mit professionellen E-Mail-Adressen auf deiner eigenen Domain."
@@ -5657,6 +6014,9 @@
       ],
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Um dein Team nahtlos bei ${ BRAND_NAME } einzubinden, importiere deine Daten aus Google, Outlook und anderen Quellen."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Voller Zugriff auf ${ mailPlusName }"
       ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Lass dich benachrichtigen, wenn dein Passwort oder andere Daten von einem Service eines Drittanbieters preisgegeben wurden."
@@ -5720,6 +6080,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Bitte beachte, dass E-Mails an diese Adresse – selbst von anderen ${ BRAND_NAME }-Adressen – nicht mehr Ende-zu-Ende-verschlüsselt gesendet werden."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Es muss nichts gekündigt werden. Du kannst dein Abonnement jederzeit erweitern."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Sobald die Verbindung getrennt und deaktiviert ist, kannst du keine E-Mails mehr als ${ address.Email } in ${ BRAND_NAME } senden oder empfangen. E-Mails an diese Adresse kommen weiterhin in Gmail an, aber nicht in ${ MAIL_APP_NAME }."
@@ -5829,6 +6192,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Wir haben mit dem Import deiner E-Mails von Gmail begonnen. Wir benachrichtigen dich, wenn der Vorgang abgeschlossen ist."
+      ],
+      "We’ll remind you before it ends": [
+        "Du wirst daran erinnert, bevor der kostenlose Zeitraum endet."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Wir bedauern, dass du gehst. Wenn du einen Moment Zeit hast, würden wir uns sehr freuen zu erfahren, warum du kündigen möchtest. Dein Feedback hilft uns, ${ BRAND_NAME } für alle besser zu machen."
@@ -7393,6 +7759,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kann sich nicht mit deinem externen Account verbinden"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomains von ${ BRAND_NAME } sind derzeit nicht verfügbar. Bitte versuche es später erneut oder verbinde eine eigene Domain."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Du kannst auch auf unserer ${ statusPageLink } nachsehen."
       ],
@@ -8191,6 +8560,9 @@
       "Something went wrong. Please try again.": [
         "Etwas ist schief gelaufen. Bitte versuche es später erneut."
       ],
+      "Something went wrong. Reload the page and try again.": [
+        "Etwas ist schiefgelaufen. Bitte lade die Seite neu und versuche es erneut."
+      ],
       "status page": [
         "Statusseite"
       ],
@@ -8359,8 +8731,14 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Die hochgeladenen Dateien sind keine gültige privaten Schlüssel. Bitte überprüfe die Dateien und versuche es erneut."
       ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Der Verbrauch konnte nicht geladen werden. Bitte versuche es später erneut."
+      ],
       "Use an email on a domain configured for SSO": [
         "Verwende eine E-Mail-Adresse mit einer Domain, für die SSO konfiguriert ist"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Verwende Kleinbuchstaben, Zahlen und Bindestriche."
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -10509,6 +10887,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }'s Verschlüsselungstechnologie bedeutet, dass keiner Zugriff auf dein Passwort hat - nicht einmal wir."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } Tag kostenlos",
+        "${ BYOE_FREE_TRIAL_DAYS } Tage kostenlos"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } braucht eine ${ BRAND_NAME }-Adresse für sichere Termin-Synchronisierung und Verschlüsselung. ${ claimAddressButton }."
       ],
@@ -10567,6 +10949,14 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: Vorschau in niedriger Auflösung"
+      ],
+      "${ groupCount } group selected": [
+        "${ groupCount } Gruppe ausgewählt",
+        "${ groupCount } Gruppen ausgewählt"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "${ groupPart } und ${ userPart } ausgewählt",
+        "${ groupPart } und ${ userPart } ausgewählt"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } deiner Familienmitglieder verwenden die Zwei-Faktor-Authentifizierung.",
@@ -10768,6 +11158,9 @@
       "${ storeName } app to copy data to ${ BRAND_NAME }": [
         "${ storeName }-App um Daten nach ${ BRAND_NAME } zu kopieren"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } gehört dir. Verwende sie, um Team-Adressen einzurichten. Du kannst später jederzeit deine eigene Domain verknüpfen, wenn du so weit bist."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } verbleiben für deine Testversion. ${ addPaymentMethodLink }, um zu verhindern, dass du den Zugriff verlierst. ${ learnMoreLink }"
       ],
@@ -10783,6 +11176,10 @@
       ],
       "${ url } deleted.": [
         "${ url } gelöscht."
+      ],
+      "${ userCount } user selected": [
+        "${ userCount } Benutzer ausgewählt",
+        "${ userCount } Benutzer ausgewählt"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität - unbegrenzte **Hide-my-email Aliase** und **Dark-Web-Warnungen**, falls deine Daten je nach außen gelangen."
@@ -10884,10 +11281,6 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Weiteres",
         "+ ${ invisibleCount } Weitere"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "zusätzlich ${ plusAddresses } E-Mail-Adresse und deine eigene Domain",
-        "zusätzlich ${ plusAddresses } E-Mail-Adressen und deine eigene Domain"
       ],
       "1 device per user": [
         "1 Gerät je Benutzer"
@@ -11083,6 +11476,9 @@
       ],
       "All users": [
         "Alle Benutzer"
+      ],
+      "All users selected": [
+        "Alle Benutzer ausgewählt"
       ],
       "All your changes will be lost.": [
         "Alle deine Änderungen gehen dabei verloren."
@@ -11395,6 +11791,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Wenn diese Option aktiviert ist, kannst du dich nur noch mit deinem Benutzernamen **${ username }** oder mit **${ firstEmail }** anmelden."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Aufrufe der ${ LUMO_APP_NAME }-API durch deine Organisation"
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Aufrufe der ${ TRANSLATE_APP_NAME }-API durch deine Organisation. Dafür wird dasselbe API-Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
+      ],
       "Can you access your active session?": [
         "Kannst du auf deine aktive Sitzung zugreifen?"
       ],
@@ -11424,6 +11826,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Änderungen an deiner Standardsprache und -zeit werden im Web übernommen. Um die Standardeinstellungen für mobile Apps zu ändern, gehe zu den Einstellungen auf deinem Gerät."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Die Zeichenanzahl wird anhand der abgerechneten Tokens geschätzt. Dabei werden ${ ESTIMATED_CHARACTERS_PER_TOKEN } Zeichen pro Token angesetzt. Der Verbrauch an Credits wird exakt ermittelt."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Übersicht über die von den einzelnen Mitgliedern in den letzten 30 Tagen übersetzten Zeichen und verbrauchten Credits sowie darüber, wer die API nutzen darf. Die Zeichenanzahl wird anhand der abgerechneten Tokens geschätzt."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Überprüfe, ob sich deine Wiederherstellungsphrase zur vollständigen Wiederherstellung deines Kontos verwenden lässt."
@@ -11892,6 +12300,12 @@
       ],
       "Enabling auto-deletion…": [
         "Automatisches Löschen wird aktiviert…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Um Post-Quanten-Schutz zu aktivieren, müssen auf all deinen Geräten aktualisierte ${ BRAND_NAME }-Apps installiert sein. Für den Zugang meldest du dich bei Sitzungen in veralteten Apps ab oder aktualisierst deine Apps. Wir empfehlen, Apps wo möglich zu aktualisieren. Wenn du dich abmeldest und Post-Quanten-Schutz einschaltest, wirst du in dieser App bzw. auf diesem Gerät ausgesperrt, bis du deine App aktualisierst."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Um Post-Quanten-Schutz zu aktivieren, muss in deinem Konto die Einstellung „Privater Benutzer“ aktiviert sein. Um Zugriff zu erhalten, deinen Benutzer in der Benutzerverwaltung bearbeiten und „Privater Benutzer“ einschalten."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "Wenn du die Wiederherstellung mittels Phrase erneut aktivierst, wird eine neue Wiederherstellungsphrase generiert."
@@ -12505,6 +12919,12 @@
       "Keys created": [
         "Schlüssel erstellt"
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Mit API-Schlüsseln können deine Skripte und Tools auf die ${ LUMO_APP_NAME }-API zugreifen, einschließlich der ${ TRANSLATE_APP_NAME }-API. Jeder Schlüssel wird nur bei seiner Erstellung einmal angezeigt."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Mit API-Schlüsseln können deine Skripte und Tools auf die ${ LUMO_APP_NAME }-API zugreifen. Jeder Schlüssel wird nur bei seiner Erstellung einmal angezeigt."
+      ],
       "Know when it's done": [
         "Erkennen, wenn es abgeschlossen ist"
       ],
@@ -12580,6 +13000,12 @@
       "Loading ${ appName }": [
         "${ appName } wird geladen"
       ],
+      "Loading API keys…": [
+        "API-Schlüssel werden geladen …"
+      ],
+      "Loading balance…": [
+        "Guthaben wird geladen …"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Kalender wird geladen, bitte warte. Du wirst in einer neuen Registerkarte zu unserer Terminplanungsplattform Calendly weitergeleitet."
       ],
@@ -12591,6 +13017,9 @@
       ],
       "Loading preview": [
         "Vorschau wird geladen"
+      ],
+      "Loading usage…": [
+        "Verbrauch wird geladen …"
       ],
       "Loading...": [
         "Wird geladen..."
@@ -12685,6 +13114,9 @@
       "More cards": [
         "Weitere Karten"
       ],
+      "More storage for your import": [
+        "Mehr Speicherplatz für deinen Import"
+      ],
       "Multi-user support not enabled.": [
         "Mehrbenutzerunterstützung nicht aktiviert."
       ],
@@ -12739,6 +13171,9 @@
       "No addresses exist": [
         "Keine Adressen vorhanden"
       ],
+      "No API calls in this period.": [
+        "Keine API-Aufrufe in diesem Zeitraum."
+      ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Es liegen noch keine Abrechnungsaufstellungen vor. Deine Aufstellungen nach Abrechnungszeitraum werden hier angezeigt. Sobald sie verfügbar sind, kannst du sie als CSV-Datei herunterladen."
       ],
@@ -12786,6 +13221,9 @@
       ],
       "No single sign-on": [
         "Kein Single Sign-on"
+      ],
+      "No users or groups selected": [
+        "Keine Benutzer oder Gruppen ausgewählt"
       ],
       "No users to display": [
         "Keine Benutzer vorhanden"
@@ -12853,6 +13291,9 @@
       "Only sign in on devices you trust": [
         "Melde dich nur auf Geräten an, denen du vertraust"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Nur die Person, die das Abonnement bezahlt, kann das API-Guthaben einsehen."
+      ],
       "Only you can see the label": [
         "Nur du kannst die Kategorie sehen"
       ],
@@ -12864,6 +13305,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Öffne die Anleitung für empfohlene Aktionen und hilfreiche Links."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "${ dnsSettingsLink } öffnen, um die Einträge hinzuzufügen"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Öffne deine aktive Sitzung im Browser und gehe zu **Einstellungen → Alle Einstellungen → Wiederherstellung → Einstellungen für Passwort zurücksetzen**."
@@ -12947,6 +13391,9 @@
       ],
       "Password verified": [
         "Passwort verifiziert"
+      ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Du zahlst nur für die Zeichen, die du zur Übersetzung sendest. Preise in Credits pro 1 Mio. Zeichen."
       ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Zahlungen sind durch TLS-Verschlüsselung und Schweizer Datenschutzgesetze geschützt."
@@ -13046,8 +13493,14 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "Der Post-Quantum-Schutz kann nicht aktiviert werden, solange ein Notfallzugriff oder eine Datenwiederherstellung läuft."
+      ],
       "Preference saved": [
         "Einstellung gespeichert"
+      ],
+      "Premium features from day one": [
+        "Premium-Funktionen von Anfang an"
       ],
       "Preview": [
         "Vorschau"
@@ -13105,6 +13558,12 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Wende dich an uns, wenn du Hilfe zu ${ BRAND_NAME } benötigst."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Lies nach, wo und wie du deine ${ providerName }-DNS aktualisierst: ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Lies nach, wo und wie du deine DNS aktualisierst: ${ guideLink }."
       ],
       "Reading connections…": [
         "Verbindungen werden abgerufen …"
@@ -13426,6 +13885,9 @@
       "Store this password and file in a safe place. You’ll need them again to import your key.": [
         "Bewahre das Passwort und die Datei an einem sicheren Ort auf. Du benötigst sie erneut, um deinen Schlüssel zu importieren."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomains können nach ihrer Erstellung nicht mehr geändert werden."
+      ],
       "Submit": [
         "Senden"
       ],
@@ -13689,6 +14151,9 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Diese Nachricht wird das Support-Team nicht erreichen, wenn du ein Problem mit unserem Service hast oder weitere Maßnahmen von unserer Seite benötigst, ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Dieser Name kann später nicht mehr geändert werden."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Dieses Passwort wird für die Anmeldung bei deinem ${ BRAND_NAME }-Konto verwendet"
       ],
@@ -13815,6 +14280,9 @@
       "To create your first user group, go to": [
         "Um deine erste Benutzergruppe zu erstellen, gehe zu"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Um deine erste Benutzergruppe zu erstellen, gehe zu ${ groupsLink }."
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Wähle eine Wiederherstellungsmethode aus, um deine gesperrten Daten nach dem Zurücksetzen des Passworts zu entschlüsseln und anzuzeigen."
       ],
@@ -13908,6 +14376,12 @@
       "Today": [
         "Heute"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Von jedem Mitglied in den letzten 30 Tagen verbrauchte Tokens und Credits sowie Informationen dazu, wer die API nutzen kann."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Lade dein ${ LUMO_SHORT_APP_NAME }-API-Guthaben auf. Die Kosten für die API-Nutzung werden von diesem Guthaben abgezogen."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Lade dein Konto mit Guthaben auf, mit dem du ein anderes Abonnement abschließen oder dein aktuelles Abonnement verlängern kannst. Du erhältst ein Guthaben für jeden ${ i18nCurrency }, der ausgegeben wird."
       ],
@@ -13967,6 +14441,9 @@
       ],
       "Unknown app": [
         "Unbekannte App"
+      ],
+      "Unlimited folders and labels": [
+        "Unbegrenzte Anzahl an Ordnern und Kategorien"
       ],
       "Unlock streaming with VPN Plus.": [
         "Streaming mit VPN Plus freischalten."
@@ -14431,6 +14908,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du verwendest mehr Speicherplatz, als in einem ${ downgradedPlanName }-Abonnement enthalten sind. Bitte lösche einige Daten, um zu downgraden."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kannst später in den Einstellungen eine Domain oder Subdomain hinzufügen."
+      ],
       "You can add your own custom domain to ${ MAIL_APP_NAME }": [
         "Du kannst deine eigene Domain zu ${ MAIL_APP_NAME } hinzufügen."
       ],
@@ -14592,6 +15072,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Du musst den privaten Schlüssel deiner Organisation mit dem Passwort für den gesicherten Organisationsschlüssel aktivieren, das du von deinem Organisationsadministrator erhalten hast."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Du musst die DNS-Einstellungen dieser Domain verwalten können, um zu bestätigen, dass sie dir gehört."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Deinem PayPal-Konto muss eine Kreditkarte oder ein Bankkonto zugeordnet sein, um es als Zahlungsmethode hinzufügen zu können."
       ],
@@ -14741,11 +15224,20 @@
       "Your browser blocked the new tab.": [
         "Dein Browser hat den neuen Tab blockiert."
       ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Deine Aufrufe der ${ LUMO_APP_NAME }-API"
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Deine Aufrufe der ${ TRANSLATE_APP_NAME }-API. Dafür wird dasselbe Guthaben verwendet wie für die ${ LUMO_SHORT_APP_NAME }-API."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Deine Daten sind bereit für den Import von ${ importedEmailAddressStrong } in dein ${ BRAND_NAME }-Konto."
       ],
       "Your default language and time for ${ BRAND_NAME } services.": [
         "Deine Standardsprache und -zeit für die Dienste von ${ BRAND_NAME }."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Deine E-Mail-Adressen haben künftig die Endung @yoursubdomain.${ apex }. Gib unten einen eindeutigen Namen für deine Organisation ein."
       ],
       "Your email will only be used for this one-time verification.": [
         "Deine E-Mail-Adresse wird nur für diese einmalige Überprüfung verwendet."
@@ -14788,6 +15280,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Dein Gmail-Konto ist mit dieser ${ MAIL_APP_NAME }-Adresse verknüpft"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Größe deines Gmail-Postfachs: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Möglicherweise ist dein Google Drive leer oder enthält nur Dateien, die nicht unterstützt werden."
@@ -14864,6 +15359,9 @@
       ],
       "Your support ticket has been closed. Thank you for contacting ${ BRAND_NAME } support.": [
         "Dein Support-Ticket wurde geschlossen. Vielen Dank, dass du den Support von ${ BRAND_NAME } kontaktiert hast."
+      ],
+      "Your team's email addresses will end in:": [
+        "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
       ],
       "Your total monthly cost for all managed companies.": [
         "Deine monatlichen Gesamtkosten für alle verwalteten Unternehmen."
@@ -15656,6 +16154,9 @@
       "ALL": [
         "ALLE"
       ],
+      "All users": [
+        "Alle Benutzer"
+      ],
       "All-day event notifications": [
         "Benachrichtigungen zu ganztägigen Terminen"
       ],
@@ -15745,6 +16246,12 @@
       ],
       "Anything that needs your attention, plus emails from disabled categories": [
         "Alles, was deine Aufmerksamkeit erfordert, sowie E-Mails aus deaktivierten Kategorien"
+      ],
+      "API access": [
+        "API-Zugriff"
+      ],
+      "API key": [
+        "API-Schlüssel"
       ],
       "App password": [
         "App-Passwort"
@@ -15926,6 +16433,15 @@
       "Category": [
         "Kategorie"
       ],
+      "Characters": [
+        "Zeichen"
+      ],
+      "Characters in": [
+        "Eingegebene Zeichen"
+      ],
+      "Characters out": [
+        "Ausgegebene Zeichen"
+      ],
       "Choose a name for the generated certificate file": [
         "Wähle einen Namen für die erzeugte Zertifikatsdatei"
       ],
@@ -16058,6 +16574,9 @@
       "Create password": [
         "Passwort erstellen"
       ],
+      "Created": [
+        "Erstellt"
+      ],
       "Credits": [
         "Guthaben"
       ],
@@ -16100,6 +16619,9 @@
       ],
       "Deals, offers, and marketing emails": [
         "Angebote, Aktionen und Marketing-E-Mails"
+      ],
+      "Dedicated servers": [
+        "Dezidierte Server"
       ],
       "Dedicated VPN servers": [
         "Dezidierte VPN-Server"
@@ -16293,6 +16815,9 @@
       "Expires": [
         "Gültig bis"
       ],
+      "Expires in": [
+        "Läuft ab in"
+      ],
       "File": [
         "Datei"
       ],
@@ -16325,9 +16850,6 @@
       ],
       "Free": [
         "Kostenlos"
-      ],
-      "Free trial": [
-        "Kostenlose Testversion"
       ],
       "Free VPN included": [
         "Kostenloses VPN inbegriffen"
@@ -16422,6 +16944,12 @@
       "Inherit color from parent folder": [
         "Farbe vom übergeordneten Ordner übernehmen"
       ],
+      "Input": [
+        "Eingabe"
+      ],
+      "Input tokens": [
+        "Eingabe-Token"
+      ],
       "Integrated 2FA authenticator": [
         "Integrierter 2FA-Authentifikator"
       ],
@@ -16463,6 +16991,9 @@
       ],
       "Key": [
         "Schlüssel"
+      ],
+      "Key name": [
+        "Schlüsselname"
       ],
       "Key strength": [
         "Schlüsselstärke"
@@ -16565,6 +17096,9 @@
       ],
       "Maximum number of words": [
         "Maximale Anzahl von Wörtern"
+      ],
+      "Member": [
+        "Mitglied"
       ],
       "Members without 2FA": [
         "Mitglieder ohne 2FA"
@@ -16752,6 +17286,9 @@
       "Other amount": [
         "Anderer Betrag"
       ],
+      "Output tokens": [
+        "Ausgabe-Token"
+      ],
       "Parent domain and subdomains (default)": [
         "Übergeordnete Domain und Subdomains (Standard)"
       ],
@@ -16787,6 +17324,9 @@
       ],
       "Pending": [
         "Ausstehend"
+      ],
+      "Period": [
+        "Zeitraum"
       ],
       "Phone number": [
         "Telefonnummer"
@@ -17065,6 +17605,9 @@
       "Special Offer!": [
         "Sonderangebot"
       ],
+      "Specific users": [
+        "Bestimmte Benutzer"
+      ],
       "Starred": [
         "Markiert"
       ],
@@ -17092,6 +17635,9 @@
       "Statement": [
         "Aussage"
       ],
+      "Status": [
+        "Status"
+      ],
       "Sticky labels": [
         "Angeheftete Kategorien"
       ],
@@ -17109,6 +17655,9 @@
       ],
       "Strong password": [
         "Starkes Passwort"
+      ],
+      "Subdomain name": [
+        "Name der Subdomain"
       ],
       "Subscription options": [
         "Abonnement-Optionen"
@@ -17164,6 +17713,9 @@
       "Token name": [
         "Name des Tokens"
       ],
+      "Tokens": [
+        "Token"
+      ],
       "Total": [
         "Gesamt"
       ],
@@ -17193,6 +17745,9 @@
       ],
       "Unlimited logins and devices": [
         "Unbegrenzte Anmeldungen und Geräte"
+      ],
+      "Unlocks free trial": [
+        "Ermöglicht eine kostenlose Testphase"
       ],
       "Updates": [
         "Aktualisierungen"
@@ -17542,6 +18097,9 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "${ providerName }-DNS-Einstellungen"
+      ],
       "Activity log": [
         "Ereignisprotokoll"
       ],
@@ -18777,8 +19335,8 @@
       "Back": [
         "Zurück"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Zurück zu ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "Zurück zu ${ appName }"
       ],
       "Back to calendar": [
         "Zurück zum Kalender"
@@ -20522,6 +21080,15 @@
       "Label as...": [
         "Kategorisieren als …"
       ],
+      "Last 30 days": [
+        "Letzte 30 Tage"
+      ],
+      "Last 7 days": [
+        "Letzte 7 Tage"
+      ],
+      "Last 90 days": [
+        "Letzte 90 Tage"
+      ],
       "Left to Right": [
         "Links nach Rechts"
       ],
@@ -20572,6 +21139,9 @@
       ],
       "Plain text": [
         "Klartext"
+      ],
+      "Previous 30 days": [
+        "Vorige 30 Tage"
       ],
       "Push notifications": [
         "Push-Benachrichtigungen"
@@ -21926,6 +22496,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "z.B. https://idp.beispiel.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "z. B. Mein Automatisierungsskript"
+      ],
       "E.g., ": [
         "Z. B. "
       ],
@@ -22202,8 +22775,8 @@
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Du musst alle ${ BRAND_NAME }-Apps aktualisieren**: Deine neuen Schlüssel funktionieren nicht auf älteren App-Versionen."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Alle ${ BRAND_NAME }-Apps aktualisieren, um den Kontozugriff zu erhalten**: Wenn du das aktivierst, kannst du dich bei älteren App-Versionen nicht mehr anmelden."
       ]
     },
     "PQC key generation": {
@@ -22359,6 +22932,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Unbekannt"
       ],
       "Yahoo": [
         "Yahoo"
@@ -26206,6 +26782,9 @@
       "Fingerprint copied to clipboard": [
         "Fingerabdruck in die Zwischenablage kopiert"
       ],
+      "Funds added": [
+        "Guthaben aufgeladen"
+      ],
       "Gift code applied": [
         "Gutscheincode eingelöst"
       ],
@@ -26884,8 +27463,14 @@
       "Add filter": [
         "Filter hinzufügen"
       ],
+      "Add funds": [
+        "Guthaben aufladen"
+      ],
       "Add new company": [
         "Neues Unternehmen hinzufügen"
+      ],
+      "Add new servers": [
+        "Neue Server hinzufügen"
       ],
       "Add PayPal payment method": [
         "PayPal als Zahlungsmethode hinzufügen"
@@ -26968,6 +27553,12 @@
       "Anytime, anywhere access": [
         "Jederzeit und überall Zugang"
       ],
+      "API keys": [
+        "API Schlüssel"
+      ],
+      "API usage": [
+        "API-Nutzung"
+      ],
       "App": [
         "App"
       ],
@@ -27030,6 +27621,9 @@
       ],
       "Backup and export": [
         "Sichern und exportieren"
+      ],
+      "Balance": [
+        "Guthaben"
       ],
       "Billing cycle": [
         "Abrechnungszeitraum"
@@ -27475,6 +28069,9 @@
       ],
       "Distraction-free emailing": [
         "Ablenkungsfreier E-Mail-Verkehr"
+      ],
+      "Do you already own a domain?": [
+        "Hast du bereits eine eigene Domain?"
       ],
       "Domain names": [
         "Domainnamen"
@@ -27976,6 +28573,9 @@
       "Managers": [
         "Manager"
       ],
+      "Members": [
+        "Mitglieder"
+      ],
       "Messages": [
         "Nachrichten"
       ],
@@ -28017,6 +28617,9 @@
       ],
       "More storage needed to finish your import": [
         "Um den Import abzuschließen, wird mehr Speicherplatz benötigt"
+      ],
+      "Moving from ${ displayName }?": [
+        "Von ${ displayName } verschieben?"
       ],
       "Multi-user support": [
         "Mehrbenutzerunterstützung"
@@ -28158,6 +28761,9 @@
       ],
       "Pause list": [
         "Ausschlussliste"
+      ],
+      "Pay as you go": [
+        "Nach Verbrauch bezahlen"
       ],
       "Pay invoice": [
         "Rechnung bezahlen"
@@ -28447,6 +29053,9 @@
       "Set up secure sending (SPF)": [
         "Sicheren E-Mail-Versand einrichten (SPF)"
       ],
+      "Set up your email domain": [
+        "Richte deinen E-Mail-Domain ein"
+      ],
       "Set up your family account": [
         "Richte dein Family-Konto ein"
       ],
@@ -28585,9 +29194,6 @@
       "Stay secure and connected anywhere": [
         "Bleibe überall sicher und verbunden"
       ],
-      "Storage for your import": [
-        "Speicherplatz für deinen Import"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Deine Sicherheit auf all deinen Geräten mit ${ passPlusPlanName } stärken. ${ upgradeButton }"
       ],
@@ -28672,6 +29278,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Um diese Tabelle in der Vorschau anzuzeigen, öffne sie in ${ SHEETS_APP_NAME } oder lade sie herunter."
+      ],
+      "Today": [
+        "Heute"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Probleme mit ${ LUMO_SHORT_APP_NAME } lösen"
@@ -28868,6 +29477,9 @@
       "WireGuard configuration": [
         "WireGuard-Konfiguration"
       ],
+      "With free trial": [
+        "Mit kostenloser Testphase"
+      ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "Mit deinem ${ BRAND_NAME }-Konto erhältst du Zugriff auf alle ${ BRAND_NAME }-Apps"
       ],
@@ -28948,6 +29560,9 @@
       ],
       "Your storage": [
         "Dein Speicherplatz"
+      ],
+      "Your subdomain is ready": [
+        "Deine Subdomain ist eingerichtet"
       ],
       "Your subscriptions": [
         "Deine Abonnements"

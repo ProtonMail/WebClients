@@ -764,6 +764,9 @@
       "Create Gateway": [
         "Ṣẹ̀dá ipa ọ̀nà"
       ],
+      "Create key": [
+        "Ṣẹ̀dá kọ́kọ́rọ́"
+      ],
       "Create label": [
         "Ṣẹ̀dá àkọlé"
       ],
@@ -812,6 +815,9 @@
       "Delete": [
         "Pa á rẹ́"
       ],
+      "Delete ${ token.Name }": [
+        "Pa ${ token.Name } rẹ́"
+      ],
       "Delete account": [
         "Pa àkántì rẹ́"
       ],
@@ -835,6 +841,9 @@
       ],
       "Delete group": [
         "Pa ẹgbẹ́ rẹ́"
+      ],
+      "Delete key": [
+        "Pa kọ́kọ́rọ́ rẹ́"
       ],
       "Delete link": [
         "Pa ojú òpó rẹ́"
@@ -3678,6 +3687,31 @@
         "Fé"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Fagi lé e"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "A kò lè gba kọ́kọ́rọ́ sísọ di àṣírí yín."
+      ],
+      "Failed to create API key": [
+        "A kò lè ṣẹ̀dá kọ́kọ́rọ́ API."
+      ],
+      "Failed to delete API key": [
+        "A kò lè pa kọ́kọ́rọ́ API rẹ́."
+      ],
+      "Failed to load API keys": [
+        "A kò lè gbé àwọn kọ́kọ́rọ́ API wá."
+      ],
+      "Name is required": [
+        "A nílò orúkọ."
+      ],
+      "Name must be 191 characters or fewer": [
+        "Orúkọ náà gbọdọ̀ jẹ́ àmì 191 tàbí kí ó kere ju bẹ́ẹ̀."
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Ìráàyèsí sí àwọn módéèlù AI tó gbọ̀nghán"
@@ -3746,8 +3780,14 @@
       "AI assistant that respects your privacy": [
         "Ìrànlọ́wọ́ AI tó ń tẹ́rì sí àṣírí yín"
       ],
+      "Expires tomorrow": [
+        "Yóò wá sí òpin lọ́la"
+      ],
       "High-speed chats and advanced AI features.": [
         "Ìbánisọ̀rọ̀ tí ó yára púpọ̀ àti àwọn àbùdá AI tó gbọ̀nghán"
+      ],
+      "Loading usage…": [
+        "Ó ń gbé ìlò jáde…"
       ],
       "Open source": [
         "Ti gbogbo ènìyàn"
@@ -3756,12 +3796,63 @@
         "Àwọn ìpè fídíò ti àṣírí fún àwọn ìjíròrò tó ṣe pàtàkì."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Èsì"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Padà sí àwọn ìjíròrò"
       ],
       "Conversations": [
         "Àwọn ìjíròrò"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "A ti pa kọ́kọ́rọ́ API rẹ́."
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ọdún"
+      ],
+      "180 days": [
+        "180 ọjọ́"
+      ],
+      "30 days": [
+        "30 ọjọ́"
+      ],
+      "90 days": [
+        "90 ọjọ́"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Tí ó ń ṣiṣẹ́"
+      ],
+      "Expired": [
+        "Tí ó ti wá sí òpin"
+      ],
+      "Expiring soon": [
+        "Tí ó máa parí láìpẹ́"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Ṣẹ̀dá kọ́kọ́rọ́ API tuntun"
+      ],
+      "No API keys yet": [
+        "Kò sí kọ́kọ́rọ́ API síbẹ̀"
+      ],
+      "Your new API key": [
+        "Kọ́kọ́rọ́ API tuntun yín"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ìgbà kan ṣoṣo ni ẹ máa rí kọ́kọ́rọ́ yìí. Ẹ ṣàdàkọ rẹ̀."
       ]
     },
     "color": {
@@ -14799,6 +14890,9 @@
       "Create password": [
         "Ṣẹ̀dá ọ̀rọ̀ ìgbaniwọlé"
       ],
+      "Created": [
+        "Ìṣẹ̀dá"
+      ],
       "Credits": [
         "Krẹ́díìtì"
       ],
@@ -15024,6 +15118,9 @@
       "Expires": [
         "Yóò wá sí òpin"
       ],
+      "Expires in": [
+        "Yóò wá sí òpin láàrín"
+      ],
       "File": [
         "Fáìlì"
       ],
@@ -15182,6 +15279,9 @@
       ],
       "Key": [
         "Kọ́kọ́rọ́"
+      ],
+      "Key name": [
+        "Orúkọ kọ́kọ́rọ́"
       ],
       "Key strength": [
         "Agbára kọ́kọ́rọ́"
@@ -15761,6 +15861,9 @@
       ],
       "Statement": [
         "Ìkìlọ̀"
+      ],
+      "Status": [
+        "Ipò"
       ],
       "Sticky labels": [
         "Àwọn àkọlé àdúró"
@@ -17280,9 +17383,6 @@
       ],
       "Back": [
         "Padà"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Padà sí ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Padà sí kàlẹ́ndà"
@@ -20225,6 +20325,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "àpẹẹrẹ: https://idp.ayelujarayin.ng/XXXXX"
       ],
+      "e.g. My automation script": [
+        "àpẹẹrẹ: àwọn ohun tí a kọ fún ìṣiṣẹ́ àdáṣe mi"
+      ],
       "E.g., ": [
         "Àpẹẹrẹ, "
       ],
@@ -20459,11 +20562,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Gbé e ga sí ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Ẹ gbọdọ̀ mú gbogbo àwọn áàpù ${ BRAND_NAME } dé ojú ìwọ̀n**: àwọn kọ́kọ́rọ́ tuntun yín kò ní ṣiṣẹ́ lórí àwọn ẹ̀yà áàpù àtìpó."
       ]
     },
     "PQC key generation": {
@@ -25781,6 +25879,9 @@
       ],
       "Manage managers": [
         "Bójú tó àwọn olùṣàkóso"
+      ],
+      "Members": [
+        "Àwọn ọmọ ẹgbẹ́"
       ],
       "Messages": [
         "Àwọn iṣẹ́-rírán"

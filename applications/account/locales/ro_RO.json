@@ -58,6 +58,9 @@
       "12-word phrase": [
         "Frază de 12 cuvinte"
       ],
+      "Access tokens": [
+        "Coduri de acces"
+      ],
       "Account events": [
         "Evenimente cont"
       ],
@@ -79,6 +82,18 @@
       "Allow list": [
         "Listă adrese permise"
       ],
+      "API access": [
+        "Acces la API"
+      ],
+      "API credits": [
+        "Credite API"
+      ],
+      "API keys": [
+        "Chei API"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -93,6 +108,9 @@
       ],
       "Automatic renewal": [
         "Reînnoire automată"
+      ],
+      "Automatic top-up": [
+        "Alimentare automată"
       ],
       "Automatically delete data": [
         "Ștergere automată date"
@@ -244,6 +262,9 @@
       "Linux desktop app": [
         "Aplicație desktop Linux"
       ],
+      "Members": [
+        "Membri"
+      ],
       "Mnemonic": [
         "Cuvinte mnemonice"
       ],
@@ -354,6 +375,12 @@
       ],
       "Telemetry": [
         "Telemetrie"
+      ],
+      "Tokens": [
+        "Tokenuri"
+      ],
+      "Top up": [
+        "Alimentare"
       ],
       "Trusted contact": [
         "Contact aprobat"
@@ -854,6 +881,9 @@
       "Create an email address": [
         "Creați o adresă de e-mail"
       ],
+      "Create API key": [
+        "Create cheie API"
+      ],
       "Create calendar": [
         "Creare calendar"
       ],
@@ -868,6 +898,9 @@
       ],
       "Create Gateway": [
         "Creare poartă de acces"
+      ],
+      "Create key": [
+        "Creare cheie"
       ],
       "Create label": [
         "Creare etichetă"
@@ -920,6 +953,9 @@
       "Delete": [
         "Ștergere"
       ],
+      "Delete ${ token.Name }": [
+        "Ștergere ${ token.Name }"
+      ],
       "Delete account": [
         "Ștergere cont"
       ],
@@ -943,6 +979,9 @@
       ],
       "Delete group": [
         "Ștergere grup"
+      ],
+      "Delete key": [
+        "Ștergere cheie"
       ],
       "Delete link": [
         "Ștergere legătură web"
@@ -1595,6 +1634,9 @@
       "Manage subscriptions": [
         "Gestionare abonamente"
       ],
+      "Manage users": [
+        "Gestionare utilizatori"
+      ],
       "Manage users/addresses": [
         "Gestionare utilizatori/adrese"
       ],
@@ -2029,6 +2071,9 @@
       ],
       "See plan features": [
         "Afișare caracteristici plan"
+      ],
+      "See where you’re signed in": [
+        "Vedeți unde v-ați conectat"
       ],
       "Select": [
         "Selectare"
@@ -3158,6 +3203,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Sesiune curentă"
+      ],
+      "Update app to enable PQC support": [
+        "Actualizați aplicația pentru activarea criptării post-cuantice"
       ]
     },
     "bf2023: Action": {
@@ -4125,6 +4173,76 @@
         "Extindere"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Adăugare utilizator"
+      ],
+      "Cancel": [
+        "Anulare"
+      ],
+      "Manage": [
+        "Gestionare"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gestionați alimentarea automată și limita de cheltuieli"
+      ],
+      "Save settings": [
+        "Salvare setări"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Comutare acces la API pentru ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Comutare acces la API pentru toată lumea"
+      ],
+      "Top up balance": [
+        "Alimentare sold"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "O reîncărcare este deja în derulare. Reîncercați într-un minut."
+      ],
+      "API access could not be loaded.": [
+        "Accesul la API nu a putut fi încărcat."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Alimentarea automată nu a putut fi salvată. Reîncercați."
+      ],
+      "Could not load usage.": [
+        "Nu s-a putut încărca utilizarea."
+      ],
+      "Could not retrieve your encryption key": [
+        "Nu s-a putut prelua cheia de criptare"
+      ],
+      "Failed to create API key": [
+        "Nu s-a putut șterge cheia API."
+      ],
+      "Failed to delete API key": [
+        "Nu s-a putut șterge cheia API"
+      ],
+      "Failed to load API keys": [
+        "Eroare la încărcarea cheilor API."
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Limita trebuie să fie o sumă întreagă de cel puțin ${ formattedSavedAmount }."
+      ],
+      "Name is required": [
+        "Numele este obligatoriu"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Numele trebuie să aibă maxim 191 de caractere."
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Doar administratorul principal al organizației poate modifica aceste setări."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Pragul trebuie să fie o valoare întreagă cuprinsă între ${ formattedMinThreshold } și ${ formattedMaxThreshold }."
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Suma de alimentare trebuie să fie între ${ formattedMinAmount } și ${ formattedMaxAmount }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Acces la modele de IA avansate"
@@ -4178,11 +4296,30 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "„${ tokenToDelete.Name }” va înceta să funcționeze imediat. Această acțiune nu poate fi anulată."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } credit",
+        "${ formattedCredits } credite",
+        "${ formattedCredits } de credite"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } din ${ formattedLimit } cumpărat automat luna aceasta"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } este o aplicație de inteligență artificială axată pe confidențialitate, care vă ajută să realizați mai mult, păstrându-vă în același timp datele în siguranță. Deblocați-i întregul potențial și bucurați-vă de acces timpuriu la noile funcții pe măsură ce sunt introduse."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }",
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }",
+        "Zile rămase cu folosirea actuală: ${ estimatedDays }"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "Adăugare ${ LUMO_APP_NAME }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Se adaugă ${ formattedAmount } atunci când soldul atinge ${ formattedThreshold }."
       ],
       "Advanced account and network security in one plan": [
         "Securitate avansată a contului și a rețelei într-un singur plan"
@@ -4193,14 +4330,151 @@
       "AI assistant that respects your privacy": [
         "Asistent de IA care vă respectă confidențialitatea"
       ],
+      "API key creation is turned off for your organization.": [
+        "Crearea cheilor API este dezactivată pentru organizație."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Solicitați administratorului organizației să vă aloce o licență ${ LUMO_SHORT_APP_NAME } pentru a crea chei API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Alocați o licență ${ LUMO_SHORT_APP_NAME } pentru a crea o cheie API personală."
+      ],
+      "Balance unavailable": [
+        "Sold indisponibil"
+      ],
+      "Expired ${ date }": [
+        "Expirat ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Expiră ${ date }"
+      ],
+      "Expires today": [
+        "Expiră astăzi"
+      ],
+      "Expires tomorrow": [
+        "Expiră mâine"
+      ],
       "High-speed chats and advanced AI features.": [
         "Conversații rapide și funcții avansate de inteligență artificială."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Menține solicitările API active atunci când soldul devine scăzut."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "mai puțin de ${ formattedMinimum } credite"
+      ],
+      "Less than one day left at current usage": [
+        "Mai puțin de o zi rămasă la nivelul actual de utilizare."
+      ],
+      "Loading balance…": [
+        "Se încarcă soldul…"
+      ],
+      "Loading usage…": [
+        "Se încarcă utilizarea…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Limita lunară de cheltuieli a fost atinsă. Alimentarea automată este suspendată până luna viitoare."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Limită lunară de cheltuieli: ${ formattedSpent } din ${ formattedLimit } cumpărat automat (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Mai mult de un an rămas la nivelul actual de utilizare."
+      ],
+      "No longer active in the organization": [
+        "Nu mai este activ în organizație."
+      ],
+      "No members match your search.": [
+        "Niciun membru nu corespunde căutării."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Fără limită lunară pentru alimentările automate"
+      ],
+      "Not priced yet": [
+        "Încă fără preț"
       ],
       "Open source": [
         "Cod sursă public"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Suspendare alimentări automate până luna viitoare după ce se atinge această sumă."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitație în așteptare. Nu puteți utiliza API-ul ${ LUMO_APP_NAME } până când invitația este acceptată."
+      ],
       "Private video calls for the conversations that matter.": [
         "Videoconferințe private pentru conversațiile importante."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "API-ul ${ LUMO_APP_NAME } este dezactivat pentru organizație."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Alimentare cont folosind metoda de plată implicită atunci când soldul devine scăzut."
+      ],
+      "Usage estimate unavailable": [
+        "Estimare utilizare nedisponibilă"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Organizația a dezactivat crearea cheilor API. Contactați administratorul."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrator"
+      ],
+      "All sources": [
+        "Toate sursele"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "Acces API pentru toată lumea"
+      ],
+      "Automatic top-up": [
+        "Alimentare automată"
+      ],
+      "Balance used": [
+        "Sold utilizat"
+      ],
+      "Cached input": [
+        "Date de intrare stocate în buffer"
+      ],
+      "Chat": [
+        "Conversație"
+      ],
+      "Former and disabled members": [
+        "Membri foști și dezactivați"
+      ],
+      "Limit": [
+        "Limită"
+      ],
+      "Member": [
+        "Membru"
+      ],
+      "Monthly spending limit": [
+        "Limită lunară de cheltuieli"
+      ],
+      "Output": [
+        "Ieșire"
+      ],
+      "Remaining balance": [
+        "Sold rămas"
+      ],
+      "Search members": [
+        "Căutare membri"
+      ],
+      "Top up by": [
+        "Alimentare prin"
+      ],
+      "Uncached input": [
+        "Date de intrare nestocate în buffer"
+      ],
+      "Unknown member": [
+        "Membru necunoscut"
+      ],
+      "When balance reaches": [
+        "Când soldul ajunge la"
       ]
     },
     "collider_2025: Navigation": {
@@ -4209,6 +4483,116 @@
       ],
       "Conversations": [
         "Conversații"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Cheie API ștearsă"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 an"
+      ],
+      "180 days": [
+        "180 de zile"
+      ],
+      "30 days": [
+        "30 de zile"
+      ],
+      "90 days": [
+        "90 de zile"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Căutare membri"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Activa"
+      ],
+      "API requests are paused.": [
+        "Solicitările pentru API sunt suspendate."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Solicitările API sunt suspendate. Alimentați-vă soldul pentru a relua solicitările."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Plățile automate sunt dezactivate pentru metoda de plată."
+      ],
+      "Automatic top-up failed.": [
+        "Alimentare automată eșuată."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Alimentarea automată a eșuat. Actualizați metoda de plată pentru a relua reîncărcările automate."
+      ],
+      "Automatic top-up paused.": [
+        "Alimentare automată suspendată."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Alimentarea automată este suspendată. Actualizați metoda de plată pentru a relua reîncărcările automate."
+      ],
+      "Expired": [
+        "Expirată"
+      ],
+      "Expiring soon": [
+        "Expiră în curând"
+      ],
+      "The last payment did not go through.": [
+        "Ultima plată nu a fost efectuată."
+      ],
+      "Your API balance is running low.": [
+        "Soldul pentru API este pe sfârșite."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Soldul API-ului este scăzut. Alimentați-vă soldul pentru a evita întreruperile."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Alimentare automată activată"
+      ],
+      "Automatic top-up failed": [
+        "Alimentare automată eșuată"
+      ],
+      "Automatic top-up off": [
+        "Alimentare automată dezactivată"
+      ],
+      "Automatic top-up paused": [
+        "Alimentare automată suspendată"
+      ],
+      "Balance settings": [
+        "Setări sold"
+      ],
+      "Create new API key": [
+        "Creare cheie API nouă"
+      ],
+      "Delete API key?": [
+        "Ștergeți cheia API?"
+      ],
+      "No API keys yet": [
+        "Încă nu există chei API"
+      ],
+      "Your new API key": [
+        "Cheie API nouă"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "credite"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Alimentarea automată necesită un card sau PayPal setat ca metodă de plată implicită cu plățile automate activate."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Aceasta este singura dată când veți vedea această cheie. Copiați-o acum."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Soldul de ${ formattedBalance } a atins pragul, așa că funcția de economisire va adăuga imediat ${ formattedAmount }."
       ]
     },
     "color": {
@@ -5671,10 +6055,10 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "Criptarea bilaterală oferită de ${ BRAND_NAME } înseamnă că doar administratorul vă poate debloca datele dacă vă pierdeți parola."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit. ${ plan.todayPrice } astăzi.",
-        "${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit. ${ plan.todayPrice } astăzi.",
-        "${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit. ${ plan.todayPrice } astăzi."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } în ${ DRIVE_APP_NAME } vă permite să lucrați împreună cu alte persoane într-un mediu sigur și criptat."
@@ -5718,6 +6102,9 @@
       "Available with ${ title }": [
         "Disponibil cu ${ title }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Înapoi la Free, doar dacă nu modificați."
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blocați capacitatea Google de a vă analiza profilul. Gmail nu poate vedea ce faceți în ${ MAIL_APP_NAME }."
       ],
@@ -5727,10 +6114,10 @@
       "Bring over your files and folders from another provider.": [
         "Transferați-vă fișierele și folderele de la un alt furnizor."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit.",
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit.",
-        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "Transferați e-mailurile, calendarele și contactele echipei personale în ${ BRAND_NAME } în câțiva pași, folosind asistentul de migrare."
@@ -5801,6 +6188,9 @@
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Pentru o înrolare fără probleme a echipei la ${ BRAND_NAME }, importați-vă datele din Google, Outlook și altele."
       ],
+      "Full ${ mailPlusName } access": [
+        "Acces complet la ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Primiți notificări dacă parola sau alte date v-au fost divulgate de la un serviciu terță parte."
       ],
@@ -5866,6 +6256,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Rețineți că mesajele trimise la această adresă, chiar și de la alte adrese ${ BRAND_NAME }, nu vor mai fi criptate bilateral."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Nimic de anulat. Puteți modifica oricând."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "După deconectare și dezactivare, nu veți mai putea trimite sau primi mesaje ca ${ address.Email } în ${ BRAND_NAME }. Mesajele trimise la această adresă vor ajunge în continuare în Gmail, dar nu și în ${ MAIL_APP_NAME }."
@@ -5991,6 +6384,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "S-a început importarea mesajelor de pe Gmail. Vă vom anunța când va fi gata."
+      ],
+      "We’ll remind you before it ends": [
+        "Vă vom notifica înainte de încheiere."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ne pare rău să vă vedem plecând. Dacă aveți un moment, am aprecia foarte mult să aflăm de ce doriți să anulați. Feedback-ul dvs. ne ajută să facem ${ BRAND_NAME } mai bun pentru toată lumea."
@@ -8605,6 +9001,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Fișierele încărcate nu sunt chei private valide. Verificați și reîncercați."
       ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Nu s-a putut încărca utilizarea. Reîncercați."
+      ],
       "Use an email on a domain configured for SSO": [
         "Utilizați o adresă de e-mail de pe un domeniu configurat pentru SSO."
       ],
@@ -10815,10 +11214,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Tehnologia de criptare ${ BRAND_NAME } semnifică faptul că nimeni nu vă poate accesa parola - nici măcar noi."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
-        "${ BYOE_FREE_TRIAL_MONTHS } lună gratuit",
-        "${ BYOE_FREE_TRIAL_MONTHS } luni gratuit",
-        "${ BYOE_FREE_TRIAL_MONTHS } de luni gratuit"
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi gratuită",
+        "${ BYOE_FREE_TRIAL_DAYS } zile gratuite",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile gratuite"
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } necesită o adresă ${ BRAND_NAME } pentru sincronizarea și criptarea securizată a evenimentelor. ${ claimAddressButton }."
@@ -11260,11 +11659,6 @@
         "+ ${ invisibleCount } Mai multe",
         "+ ${ invisibleCount } Mai multe",
         "+ ${ invisibleCount } Mai multe"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "+ ${ plusAddresses } adresă și propriul domeniu",
-        "+ ${ plusAddresses } adrese și propriul domeniu",
-        "+ ${ plusAddresses } de adrese și propriul domeniu"
       ],
       "1 device per user": [
         "Un dispozitiv per utilizator"
@@ -11810,6 +12204,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Activând această opțiune, vă veți putea autentifica doar folosind numele de utilizator, **${ username }** sau **${ firstEmail }**."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Apelurile către ${ LUMO_APP_NAME } API de către organizație."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Apelurile către ${ TRANSLATE_APP_NAME } API de către organizație. Sunt plătite din aceleași credite ca și ${ LUMO_SHORT_APP_NAME } API."
+      ],
       "Can you access your active session?": [
         "Vă puteți accesa sesiunea activă?"
       ],
@@ -11842,6 +12242,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Modificările limbii și orei implicite se reflectă pe web. Pentru a schimba setările implicite pentru aplicațiile mobile, accesați setările dispozitivului."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Numărul de caractere este estimat pe baza tokenurilor facturate, la o rată de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caractere per token. Creditele utilizate sunt exacte."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Numărul de caractere traduse și creditele utilizate de fiecare membru în ultimele 30 de zile, precum și informații despre cine poate utiliza API-ul. Numărul de caractere este estimat pe baza tokenurilor facturate."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Verificați dacă fraza de recuperare poate fi folosită pentru a vă recupera complet contul."
@@ -12337,6 +12743,12 @@
       ],
       "Enabling auto-deletion…": [
         "Se activează ștergerea automată…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Pentru a activa protecția post-cuantică, este necesar să aveți aplicațiile ${ BRAND_NAME } actualizate pe toate dispozitivele. Pentru a obține acces, deconectați-vă din sesiunile deschise în aplicațiile învechite sau actualizați-vă aplicațiile. Vă recomandăm să actualizați aplicațiile ori de câte ori este posibil. Dacă alegeți să vă deconectați și să activați protecția post-cuantică (PQC), accesul la aplicația sau dispozitivul respectiv va fi restricționat până când veți actualiza aplicația."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Activarea protecției post-cuantice necesită setarea „Utilizator privat” în cont. Pentru a obține acces, editați utilizatorul în secțiunea de gestionare a utilizatorilor și activați opțiunea „Utilizator privat”."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "Activând din nou fraza de recuperare se va genera o nouă fraza de recuperare."
@@ -12977,6 +13389,12 @@
       "Keys created": [
         "Cheile au fost create."
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Cheile oferă scripturilor și instrumentelor acces la API-ul ${ LUMO_APP_NAME }, API-ul ${ TRANSLATE_APP_NAME } este inclus. Fiecare cheie este afișată o singură dată, când o creați."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Cheile oferă scripturilor și instrumentelor acces la API-ul ${ LUMO_APP_NAME }. Fiecare cheie este afișată o singură dată, când o creați."
+      ],
       "Know when it's done": [
         "Știți când este gata"
       ],
@@ -13058,6 +13476,12 @@
       "Loading ${ appName }": [
         "Se încarcă ${ appName }"
       ],
+      "Loading API keys…": [
+        "Se încarcă cheile API…"
+      ],
+      "Loading balance…": [
+        "Se încarcă soldul…"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Calendarul se încarcă, așteptați. Pagina se va redirecționa către platforma noastră de planificări Calendly într-o filă nouă."
       ],
@@ -13069,6 +13493,9 @@
       ],
       "Loading preview": [
         "Se încarcă previzualizarea"
+      ],
+      "Loading usage…": [
+        "Se încarcă utilizarea…"
       ],
       "Loading...": [
         "Se încarcă…"
@@ -13166,6 +13593,9 @@
       "More cards": [
         "Mai multe carduri"
       ],
+      "More storage for your import": [
+        "Mai mult spațiu de stocare pentru importare"
+      ],
       "Multi-user support not enabled.": [
         "Suportul pentru utilizatori multipli nu e activat."
       ],
@@ -13219,6 +13649,9 @@
       ],
       "No addresses exist": [
         "Nu există adrese"
+      ],
+      "No API calls in this period.": [
+        "Nici o apelare API în această perioadă."
       ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Încă nu există detalieri ale facturilor. Detaliile în funcție de perioada de facturare vor apărea aici. După ce sunt disponibile, le puteți descărca în format de fișier CSV."
@@ -13361,6 +13794,9 @@
       "Only sign in on devices you trust": [
         "Conectați-vă doar pe dispozitive de încredere"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Doar persoana care plătește abonamentul poate vedea soldul API."
+      ],
       "Only you can see the label": [
         "Numai dvs. puteți vedea eticheta."
       ],
@@ -13470,6 +13906,9 @@
       "Password verified": [
         "Parolă verificată"
       ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Plătiți doar pentru caracterele pe care le trimiteți la tradus. Prețurile sunt exprimate în credite per 1 milion de caractere."
+      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Plățile sunt protejate de criptarea TLS și de legile de confidențialitate elvețiene."
       ],
@@ -13573,11 +14012,17 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "Protecția post-cuantică nu poate fi activată în timp ce este în desfășurare un acces de urgență sau o recuperare a datelor."
+      ],
       "Predefined roles can't be deleted": [
         "Rolurile predefinite nu pot fi șterse."
       ],
       "Preference saved": [
         "Preferință salvată"
+      ],
+      "Premium features from day one": [
+        "Funții premium din prima zi"
       ],
       "Preview": [
         "Examinare"
@@ -14518,6 +14963,12 @@
       "Today": [
         "Azi"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokenuri și credite utilizate de fiecare membru în ultimele 30 de zile, precum și cine poate utiliza API-ul."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Alimentați-vă soldul API pentru ${ LUMO_SHORT_APP_NAME }. Utilizarea API-ului se deduce din acest sold."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Alimentați-vă contul cu credite pe care le puteți folosi pentru a vă cumpăra un plan nou sau pentru a-l reînnoi pe cel existent. Veți obține câte un credit pentru fiecare ${ i18nCurrency } cheltuit."
       ],
@@ -14580,6 +15031,9 @@
       ],
       "Unknown app": [
         "Aplicație necunoscută"
+      ],
+      "Unlimited folders and labels": [
+        "Foldere și etichete nelimitate"
       ],
       "Unlock streaming with VPN Plus.": [
         "Deblocați transmisiile în flux cu VPN Plus."
@@ -15397,6 +15851,12 @@
       "Your browser blocked the new tab.": [
         "Navigatorul web a blocat noua filă."
       ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Apelurile către ${ LUMO_APP_NAME } API."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Apelurile către ${ TRANSLATE_APP_NAME } API. Sunt plătite din aceleași credite ca și ${ LUMO_SHORT_APP_NAME } API."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Datele vă sunt pregătite pentru importare din ${ importedEmailAddressStrong } în contul ${ BRAND_NAME }."
       ],
@@ -15447,6 +15907,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Contul Gmail vi se conectează la această adresă ${ MAIL_APP_NAME }."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Contul de Gmail: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Drive s-ar putea să fie gol sau să conțină fișiere nesuportate."
@@ -15515,12 +15978,12 @@
         "Fraza de recuperare vă va permite să vă conectați și să vă recuperați datele dacă accesul la contul ${ BRAND_NAME } rămâne blocat. Este compusă din 12 cuvinte și acționează ca o parolă de rezervă."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your session stays active until you sign out or change your password.": [
         "Sesiunea va rămâne activă până când vă deconectații sau vă schimbați parola."
@@ -16432,6 +16895,12 @@
       "Anything that needs your attention, plus emails from disabled categories": [
         "Orice vă solicită atenția, plus mesaje din categoriile dezactivate"
       ],
+      "API access": [
+        "Acces la API"
+      ],
+      "API key": [
+        "Cheie API"
+      ],
       "App password": [
         "Parola aplicației"
       ],
@@ -16615,6 +17084,15 @@
       "Category": [
         "Categoria"
       ],
+      "Characters": [
+        "Caractere"
+      ],
+      "Characters in": [
+        "Caractere intrate"
+      ],
+      "Characters out": [
+        "Caractere ieșite"
+      ],
       "Choose a name for the generated certificate file": [
         "Alegeți un nume pentru fișierul certificatului generat"
       ],
@@ -16746,6 +17224,9 @@
       ],
       "Create password": [
         "Creare parolă"
+      ],
+      "Created": [
+        "Creat la"
       ],
       "Credits": [
         "Credite"
@@ -16989,6 +17470,9 @@
       "Expires": [
         "Expirare"
       ],
+      "Expires in": [
+        "Expiră în"
+      ],
       "File": [
         "Fișier"
       ],
@@ -17021,9 +17505,6 @@
       ],
       "Free": [
         "Free"
-      ],
-      "Free trial": [
-        "Probare gratuită"
       ],
       "Free VPN included": [
         "VPN gratuit inclus"
@@ -17121,6 +17602,12 @@
       "Inherit color from parent folder": [
         "Moștenire culoare de la folderul părinte"
       ],
+      "Input": [
+        "Intrare"
+      ],
+      "Input tokens": [
+        "Tokenuri intrare"
+      ],
       "Integrated 2FA authenticator": [
         "Autentificator A2F integrat"
       ],
@@ -17162,6 +17649,9 @@
       ],
       "Key": [
         "Cheia"
+      ],
+      "Key name": [
+        "Nume cheie"
       ],
       "Key strength": [
         "Putere cheie"
@@ -17264,6 +17754,9 @@
       ],
       "Maximum number of words": [
         "Număr maxim de cuvinte"
+      ],
+      "Member": [
+        "Membru"
       ],
       "Members without 2FA": [
         "Membri fără A2F"
@@ -17457,6 +17950,9 @@
       "Other amount": [
         "Altă sumă"
       ],
+      "Output tokens": [
+        "Tokenuri ieșire"
+      ],
       "Parent domain and subdomains (default)": [
         "Domeniu părinte și subdomeniu (implicit)"
       ],
@@ -17492,6 +17988,9 @@
       ],
       "Pending": [
         "În așteptare"
+      ],
+      "Period": [
+        "Perioada"
       ],
       "Phone number": [
         "Număr de telefon"
@@ -17804,6 +18303,9 @@
       "Statement": [
         "Declaraţie"
       ],
+      "Status": [
+        "Stare"
+      ],
       "Sticky labels": [
         "Etichete adezive"
       ],
@@ -17879,6 +18381,9 @@
       "Token name": [
         "Nume cod de acces"
       ],
+      "Tokens": [
+        "Tokenuri"
+      ],
       "Total": [
         "Total"
       ],
@@ -17908,6 +18413,9 @@
       ],
       "Unlimited logins and devices": [
         "Conectări și dispozitive nelimitate"
+      ],
+      "Unlocks free trial": [
+        "Deblocați probarea gratuită"
       ],
       "Updates": [
         "Actualizări"
@@ -18688,7 +19196,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"
@@ -19543,8 +20051,8 @@
       "Back": [
         "Înapoi"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Înapoi la ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "Înapoi la ${ appName }"
       ],
       "Back to calendar": [
         "Înapoi la calendar"
@@ -21325,6 +21833,15 @@
       "Label as...": [
         "Etichetare cu..."
       ],
+      "Last 30 days": [
+        "Ultimele 30 de zile"
+      ],
+      "Last 7 days": [
+        "Ultimele 7 zile"
+      ],
+      "Last 90 days": [
+        "Ultimele 90 de zile"
+      ],
       "Left to Right": [
         "De la stânga la dreapta"
       ],
@@ -21375,6 +21892,9 @@
       ],
       "Plain text": [
         "Text simplu"
+      ],
+      "Previous 30 days": [
+        "Ultimele 30 de zile"
       ],
       "Push notifications": [
         "Notificări instante"
@@ -22707,6 +23227,9 @@
       "Data retention": [
         "Păstrarea datelor"
       ],
+      "Devices": [
+        "Dispozitive"
+      ],
       "Domain names": [
         "Nume de domenii"
       ],
@@ -22718,6 +23241,9 @@
       ],
       "No permission": [
         "Fără permisiune"
+      ],
+      "Organization filters": [
+        "Filtre organizație"
       ],
       "Organization key": [
         "Cheie organizație"
@@ -22795,6 +23321,83 @@
       ],
       "update": [
         "actualizare"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Adăugați și verificați domenii, configurați o adresă colectoare."
+      ],
+      "Choose which apps and features can be used": [
+        "Alegeți ce aplicații și funcții pot fi utilizate."
+      ],
+      "Control how long your organization's emails are kept": [
+        "Controlați durata de păstrare a e-mailurilor organizației."
+      ],
+      "Create, edit and assign admin roles": [
+        "Creați, editați și atribuiți roluri de administrator."
+      ],
+      "Manage groups of your organization": [
+        "Gestionați grupurile din organizație."
+      ],
+      "Manage service accounts and their access": [
+        "Gestionați conturile de serviciu și accesul acestora."
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gestionați serverele partajate ale ${ VPN_SHORT_APP_NAME } și persoanele care le pot utiliza."
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gestionați site-urile pentru care completarea automată cu ${ PASS_SHORT_APP_NAME } este oprită."
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gestionați mesajele nedorite, precum și listele de adrese blocare și permise pentru toți membrii."
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gestionați cheia care protejează datele organizației."
+      ],
+      "Manage users of your organization": [
+        "Gestionați utilizatorii din organizație."
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gestionați cine deține seifurile organizației."
+      ],
+      "See and remove the devices users sign in with": [
+        "Vedeți și eliminați dispozitivele cu care utilizatorii se conectează."
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Vedeți conexiunile și modificările pentru porțile de acces din ${ VPN_SHORT_APP_NAME }."
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Vedeți cum vă folosește echipa ${ PASS_SHORT_APP_NAME }."
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Consultați starea parolelor și utilizarea ${ PASS_SHORT_APP_NAME }."
+      ],
+      "See who signed in to your accounts and when": [
+        "Vedeți cine și când s-a conectat la conturi."
+      ],
+      "Set password rules and two-factor requirements": [
+        "Stabiliți reguli pentru parole și cerințe privind autentificarea cu doi factori."
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Stabiliți reguli pentru crearea, blocarea și partajarea seifurilor."
+      ],
+      "Set the rules for passwords generated by members": [
+        "Stabiliți regulile pentru parolele generate de către membri."
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configurați porți de acces în ${ VPN_SHORT_APP_NAME }, adăugați servere și alocați utilizatori."
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configurați autentificarea unică (SSO) cu furnizorul de identitate."
+      ],
+      "Set your organization's name, logo and branding": [
+        "Stabiliți numele, logo-ul și identitatea de brand pentru organizație."
+      ],
+      "Sync users from your identity provider automatically": [
+        "Sincronizați automat utilizatorii de la furnizorul de identitate."
+      ],
+      "Update the encryption keys of users": [
+        "Actualizați cheile de criptare ale utilizatorilor."
       ]
     },
     "Permission section": {
@@ -22881,6 +23484,9 @@
       ],
       "e.g. https://idp.example.com/XXXXX": [
         "ex. https://idp.exemplu.com/XXXXX"
+      ],
+      "e.g. My automation script": [
+        "de ex. Scriptul meu de automatizare"
       ],
       "E.g., ": [
         "Ex.: "
@@ -23163,8 +23769,8 @@
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Trebuie să actualizați toate aplicațiile ${ BRAND_NAME }**: noile chei nu vor funcționa pe versiunile mai vechi ale acestora."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Actualizare toate aplicațiile ${ BRAND_NAME } pentru a menține accesul la cont**: activarea acestei opțiuni înseamnă că nu vă veți mai putea autentifica folosind versiuni mai vechi ale aplicațiilor."
       ]
     },
     "PQC key generation": {
@@ -27294,6 +27900,9 @@
       "Fingerprint copied to clipboard": [
         "Amprenta a fost copiată în memorie"
       ],
+      "Funds added": [
+        "Fonduri adăugate"
+      ],
       "Gift code applied": [
         "Cod cadou aplicat"
       ],
@@ -28010,6 +28619,9 @@
       "Add filter": [
         "Adăugare filtru"
       ],
+      "Add funds": [
+        "Adăugare fonduri"
+      ],
       "Add new company": [
         "Adăugare companie"
       ],
@@ -28100,6 +28712,12 @@
       "Anytime, anywhere access": [
         "Acces oricând, oriunde"
       ],
+      "API keys": [
+        "Chei API"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
       "App": [
         "Aplicație"
       ],
@@ -28162,6 +28780,9 @@
       ],
       "Backup and export": [
         "Conservare și exportare"
+      ],
+      "Balance": [
+        "Sold"
       ],
       "Billing cycle": [
         "Ciclu de facturare"
@@ -29159,6 +29780,9 @@
       "Managers": [
         "Manageri"
       ],
+      "Members": [
+        "Membri"
+      ],
       "Messages": [
         "Mesaje"
       ],
@@ -29344,6 +29968,9 @@
       ],
       "Pause list": [
         "Listă suspendări"
+      ],
+      "Pay as you go": [
+        "Plată per utilizare"
       ],
       "Pay invoice": [
         "Plată factură"
@@ -29792,9 +30419,6 @@
       "Stay secure and connected anywhere": [
         "Rămâneți în siguranță și vă conectați oriunde"
       ],
-      "Storage for your import": [
-        "Spațiu de stocare pentru importări"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Consolidați-vă securitatea pe toate dispozitivele cu ${ passPlusPlanName }. ${ upgradeButton }"
       ],
@@ -29883,6 +30507,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+      ],
+      "Today": [
+        "Astăzi"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Depanare cu ${ LUMO_SHORT_APP_NAME }"
@@ -30078,6 +30705,9 @@
       ],
       "WireGuard configuration": [
         "Configurare WireGuard"
+      ],
+      "With free trial": [
+        "Cu probarea gratuită"
       ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "Cu contul ${ BRAND_NAME } obțineți acces la toate aplicațiile ${ BRAND_NAME }"

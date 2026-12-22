@@ -39,24 +39,27 @@
         "${ name } och ${ remainingCount } andra potentiella läckor har upptäckts. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } och 1 annan potentiell läcka upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "${ name } och 1 annan potentiell läcka upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "En potentiell läcka på ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Din information hittades i minst en dataläcka. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
+        "Din information hittades i minst en dataläcka. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärder. ${ link }"
       ]
     },
     "account_search_index": {
       "12-word phrase": [
         "12-ordsfras"
+      ],
+      "Access tokens": [
+        "Åtkomsttoken"
       ],
       "Account events": [
         "Kontohändelser"
@@ -79,6 +82,18 @@
       "Allow list": [
         "Tillåt lista"
       ],
+      "API access": [
+        "API-åtkomst"
+      ],
+      "API credits": [
+        "API-krediter"
+      ],
+      "API keys": [
+        "API-nycklar"
+      ],
+      "API usage": [
+        "API-användning"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -93,6 +108,9 @@
       ],
       "Automatic renewal": [
         "Automatisk förnyelse"
+      ],
+      "Automatic top-up": [
+        "Automatisk påfyllning"
       ],
       "Automatically delete data": [
         "Ta bort data automatiskt"
@@ -161,7 +179,7 @@
         "Nedgradera till Free"
       ],
       "Download apps": [
-        "Ladda ned appar"
+        "Ladda ner appar"
       ],
       "Download recovery file": [
         "Ladda ner återställningsfil"
@@ -243,6 +261,9 @@
       ],
       "Linux desktop app": [
         "Linus-app för stationär dator"
+      ],
+      "Members": [
+        "Medlemmar"
       ],
       "Mnemonic": [
         "Mnemonic"
@@ -354,6 +375,12 @@
       ],
       "Telemetry": [
         "Telemetri"
+      ],
+      "Tokens": [
+        "Tokens"
+      ],
+      "Top up": [
+        "Fyll på"
       ],
       "Trusted contact": [
         "Betrodd kontakt"
@@ -854,6 +881,9 @@
       "Create an email address": [
         "Skapa en e-postadress"
       ],
+      "Create API key": [
+        "Skapa API-nyckel"
+      ],
       "Create calendar": [
         "Skapa kalender"
       ],
@@ -868,6 +898,9 @@
       ],
       "Create Gateway": [
         "Skapa gateway"
+      ],
+      "Create key": [
+        "Skapa nyckel"
       ],
       "Create label": [
         "Skapa etikett"
@@ -920,6 +953,9 @@
       "Delete": [
         "Ta bort"
       ],
+      "Delete ${ token.Name }": [
+        "Ta bort ${ token.Name }"
+      ],
       "Delete account": [
         "Ta bort konto"
       ],
@@ -943,6 +979,9 @@
       ],
       "Delete group": [
         "Ta bort grupp"
+      ],
+      "Delete key": [
+        "Ta bort nyckel"
       ],
       "Delete link": [
         "Ta bort länk"
@@ -1065,7 +1104,7 @@
         "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download Bridge for ${ platform }": [
-        "Ladda ned Bridge för ${ platform }"
+        "Ladda ner Bridge för ${ platform }"
       ],
       "Download CSV sample": [
         "Ladda ner CSV-exempel"
@@ -1074,25 +1113,25 @@
         "Ladda ned daglig uppdelning (CSV)"
       ],
       "Download for macOS": [
-        "Ladda ned för macOS"
+        "Ladda ner för macOS"
       ],
       "Download for Windows": [
-        "Ladda ned för Windows"
+        "Ladda ner för Windows"
       ],
       "Download ICS": [
-        "Ladda ned ICS"
+        "Ladda ner ICS"
       ],
       "Download latest": [
-        "Ladda ned senaste"
+        "Ladda ner senaste"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Download monthly summary (CSV)": [
-        "Ladda ned månadssammanfattning (CSV)"
+        "Ladda ner månadssammanfattning (CSV)"
       ],
       "Download our CSV template": [
-        "Ladda ned vår CSV-mall"
+        "Ladda ner vår CSV-mall"
       ],
       "Download recovery file": [
         "Ladda ner återställningsfil"
@@ -1101,13 +1140,13 @@
         "Ladda ned återställningskit"
       ],
       "Download the ${ MAIL_APP_NAME } Export Tool": [
-        "Ladda ned exportverktyget för ${ MAIL_APP_NAME }"
+        "Ladda ner exportverktyget för ${ MAIL_APP_NAME }"
       ],
       "Download the desktop app": [
         "Ladda ner appen för stationär dator"
       ],
       "Download updated file": [
-        "Ladda ned uppdaterad fil"
+        "Ladda ner uppdaterad fil"
       ],
       "Dropbox": [
         "Dropbox"
@@ -1209,7 +1248,7 @@
         "Aktivera stöd för flera användare"
       ],
       "Enable post-quantum protection": [
-        "Aktivera post-kvantumskydd"
+        "Aktivera postkvantskydd"
       ],
       "Encrypt and export": [
         "Kryptera och exportera"
@@ -1594,6 +1633,9 @@
       ],
       "Manage subscriptions": [
         "Hantera prenumerationer"
+      ],
+      "Manage users": [
+        "Hantera användare"
       ],
       "Manage users/addresses": [
         "Hantera användare/adresser"
@@ -2029,6 +2071,9 @@
       ],
       "See plan features": [
         "Se paketfunktioner"
+      ],
+      "See where you’re signed in": [
+        "Se var du är inloggad"
       ],
       "Select": [
         "Välj"
@@ -3145,6 +3190,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Nuvarande session"
+      ],
+      "Update app to enable PQC support": [
+        "Uppdatera appen för att aktivera stöd för PQC"
       ]
     },
     "bf2023: Action": {
@@ -3400,7 +3448,7 @@
         "Om du vill lyfta din professionella identitet är det viktigt att lära sig varför och hur man skapar en anpassad e-postdomän. De flesta använder gratis e-postadresser med standarddomäner som tillhandahålls av deras e-posttjänst."
       ],
       "If you want to leave Google, one of the first things you must do is stop using its proprietary browser, Chrome, and its built-in password manager. A vital first step towards leaving Google is downloading your passwords so you can transition more easily to a new, better password manager.": [
-        "Om du vill lämna Google är en av de första sakerna du måste göra att sluta använda deras egenutvecklade webbläsare, Chrome, och dess inbyggda lösenordshanterare. Ett viktigt första steg mot att lämna Google är att ladda ned dina lösenord så att du enklare kan övergå till en ny, bättre lösenordshanterare."
+        "Om du vill lämna Google är en av de första sakerna du måste göra att sluta använda deras egenutvecklade webbläsare, Chrome, och dess inbyggda lösenordshanterare. Ett viktigt första steg mot att lämna Google är att ladda ner dina lösenord så att du enklare kan övergå till en ny, bättre lösenordshanterare."
       ],
       "In this article, we look at who can see your internet history when you use WiFi, what they can see, and why they might do this.": [
         "I denna artikel tittar vi på vem som kan se din internethistorik när du använder WiFi, vad de kan se och varför de kan göra detta."
@@ -3758,7 +3806,7 @@
     },
     "Calendar export section description": {
       "Download an ICS file with all the events from the selected calendar.": [
-        "Ladda ned en ICS-fil med alla händelser från den valda kalendern."
+        "Ladda ner en ICS-fil med alla händelser från den valda kalendern."
       ]
     },
     "Calendar import section description": {
@@ -4097,6 +4145,76 @@
         "Expandera"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Lägg till användare"
+      ],
+      "Cancel": [
+        "Avbryt"
+      ],
+      "Manage": [
+        "Hantera"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Hantera automatisk påfyllning och köpgräns"
+      ],
+      "Save settings": [
+        "Spara inställningar"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Slå på/av API-åtkomst för ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Slå på/av API-åtkomst för alla"
+      ],
+      "Top up balance": [
+        "Fyll på saldo"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "En påfyllning pågår redan. Försök igen om en minut."
+      ],
+      "API access could not be loaded.": [
+        "API-åtkomst kunde inte laddas."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatisk påfyllning kunde inte sparas. Försök igen."
+      ],
+      "Could not load usage.": [
+        "Kunde inte ladda användning."
+      ],
+      "Could not retrieve your encryption key": [
+        "Kunde inte hämta din krypteringsnyckel"
+      ],
+      "Failed to create API key": [
+        "Misslyckades att skapa API-nyckel"
+      ],
+      "Failed to delete API key": [
+        "Misslyckades att ta bort API-nyckel"
+      ],
+      "Failed to load API keys": [
+        "Misslyckades att ladda API-nycklar"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Gränsen måste vara ett helt belopp på minst ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Namn är obligatoriskt"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Namn måste vara 191 tecken långt eller färre"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Bara organisations huvudadministratör kan ändra de här inställningarna."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Tröskelvärdet måste vara ett heltal mellan ${ formattedMinThreshold } och ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Påfyllningsbeloppet måste vara ett helt belopp mellan ${ formattedMinAmount } och ${ formattedMaxAmount }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Åtkomst till avancerade AI-modeller"
@@ -4150,11 +4268,28 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "“${ tokenToDelete.Name }“ kommer att sluta fungera omedelbart. Detta kan inte ångras."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kredit",
+        "${ formattedCredits } krediter"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } av ${ formattedLimit } köpt automatiskt den här månaden"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } är en AI som prioriterar integritet som hjälper dig att få mer gjort samtidigt som dina data hålls säkra. Lås upp dess fulla potential och njut av förhandstillgång till nya funktioner allt eftersom de introduceras."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Ungefär ${ estimatedDays } dag kvar med nuvarande användning",
+        "Ungefär ${ estimatedDays } dagar kvar med nuvarande användning"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "Lägg till ${ LUMO_APP_NAME }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Lägger till ${ formattedAmount } när ditt saldo når ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Avancerad konto- och nätverkssäkerhet i ett paket"
@@ -4165,14 +4300,151 @@
       "AI assistant that respects your privacy": [
         "AI-assistent som respekterar din integritet"
       ],
+      "API key creation is turned off for your organization.": [
+        "Skapande av API-nycklar är avstängt för din organisation."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Be din organisationsadministratör att tilldela dig en ${ LUMO_SHORT_APP_NAME }-licens så du kan skapa API-nycklar."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Tilldela en ${ LUMO_SHORT_APP_NAME }-licens för att skapa en personlig API-nyckel."
+      ],
+      "Balance unavailable": [
+        "Saldo ej tillgängligt"
+      ],
+      "Expired ${ date }": [
+        "Löpte ut ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Löper ut ${ date }"
+      ],
+      "Expires today": [
+        "Löper ut idag"
+      ],
+      "Expires tomorrow": [
+        "Löper ut i morgon"
+      ],
       "High-speed chats and advanced AI features.": [
         "Chattar med hög hastighet och avancerade AI-funktioner."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Se till att API-anrop fortsätter att fungera när ditt saldo blir lågt."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "mindre än ${ formattedMinimum } krediter"
+      ],
+      "Less than one day left at current usage": [
+        "Mindre än en dag kvar med nuvarande användning"
+      ],
+      "Loading balance…": [
+        "Laddar saldo …"
+      ],
+      "Loading usage…": [
+        "Laddar användning …"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Gränsen för månatliga utgifter har nåtts. Automatisk påfyllning är pausad fram till nästa månad."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Månadsvis utgiftsgräns: ${ formattedSpent } av ${ formattedLimit } har förbrukats automatiskt (${ limitSpentPercent } %)"
+      ],
+      "More than a year left at current usage": [
+        "Mer än ett år kvar med nuvarande användning"
+      ],
+      "No longer active in the organization": [
+        "Inte längre aktiv i organisationen"
+      ],
+      "No members match your search.": [
+        "Inga medlemmar matchar din sökning."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Ingen månadsgräns på automatiska påfyllningar"
+      ],
+      "Not priced yet": [
+        "Inte prissatt än"
       ],
       "Open source": [
         "Öppen källkod"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Pausa automatiska påfyllningar fram till nästa månad när detta belopp har nåtts."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Pågående inbjudan. Kan inte använda ${ LUMO_APP_NAME } API innan de accepterar."
+      ],
       "Private video calls for the conversations that matter.": [
         "Privata videosamtal för de konversationer som är viktiga."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "Den ${ LUMO_APP_NAME } API är avstängd för din organisation."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Fyll på från din förvalda betalningsmetod när saldot blir lågt."
+      ],
+      "Usage estimate unavailable": [
+        "Användningsuppskattning ej tillgänglig"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Din organisation har stängt av skapandet av API-nycklar. Kontakta din administratör."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administratör"
+      ],
+      "All sources": [
+        "Alla källor"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "API-åtkomst för alla"
+      ],
+      "Automatic top-up": [
+        "Automatisk påfyllning"
+      ],
+      "Balance used": [
+        "Använt saldo"
+      ],
+      "Cached input": [
+        "Cachad indata"
+      ],
+      "Chat": [
+        "Chatta"
+      ],
+      "Former and disabled members": [
+        "Tidigare och inaktiverade medlemmar"
+      ],
+      "Limit": [
+        "Gräns"
+      ],
+      "Member": [
+        "Medlem"
+      ],
+      "Monthly spending limit": [
+        "Köpgräns per månad"
+      ],
+      "Output": [
+        "Utdata"
+      ],
+      "Remaining balance": [
+        "Återstående saldo"
+      ],
+      "Search members": [
+        "Sök medlemmar"
+      ],
+      "Top up by": [
+        "Påfyll med"
+      ],
+      "Uncached input": [
+        "Icke-cachad indata"
+      ],
+      "Unknown member": [
+        "Okänd medlem"
+      ],
+      "When balance reaches": [
+        "När saldot når"
       ]
     },
     "collider_2025: Navigation": {
@@ -4181,6 +4453,116 @@
       ],
       "Conversations": [
         "Konversationer"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-nyckel borttagen"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 år"
+      ],
+      "180 days": [
+        "180 dagar"
+      ],
+      "30 days": [
+        "30 dagar"
+      ],
+      "90 days": [
+        "90 dagar"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Sök medlemmar"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused.": [
+        "API-förfrågningar är pausade."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-förfrågningar är pausade. Fyll på ditt saldo för att återuppta förfrågningar."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatiska betalningar är av för din betalningsmetod."
+      ],
+      "Automatic top-up failed.": [
+        "Automatisk påfyllning misslyckades."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatisk påfyllning misslyckades. Uppdatera din betalningsmetod för att återuppta automatiska påfyllningar."
+      ],
+      "Automatic top-up paused.": [
+        "Automatisk påfyllning pausad."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatisk påfyllning pausad. Uppdatera din betalningsmetod för att återuppta automatiska påfyllningar."
+      ],
+      "Expired": [
+        "Löpt ut"
+      ],
+      "Expiring soon": [
+        "Löper snart ut"
+      ],
+      "The last payment did not go through.": [
+        "Den senaste betalningen gick inte igenom."
+      ],
+      "Your API balance is running low.": [
+        "Ditt API-saldo börjar ta slut."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Ditt API-saldo börjar bli lågt. Fyll på ditt saldo för att undvika avbrott."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisk påfyllning aktiverad"
+      ],
+      "Automatic top-up failed": [
+        "Automatisk påfyllning misslyckades"
+      ],
+      "Automatic top-up off": [
+        "Automatisk påfyllning avstängt"
+      ],
+      "Automatic top-up paused": [
+        "Automatisk påfyllning pausades"
+      ],
+      "Balance settings": [
+        "Saldoinställningar"
+      ],
+      "Create new API key": [
+        "Skapa ny API-nyckel"
+      ],
+      "Delete API key?": [
+        "Ta bort API-nyckel?"
+      ],
+      "No API keys yet": [
+        "Inga API-nycklar än"
+      ],
+      "Your new API key": [
+        "Din nya API-nyckel"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "krediter"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "För automatisk påfyllning krävs att ett kort eller PayPal har angetts som förvald betalningsmetod, med automatisk betalning aktiverad."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Detta är den enda gången du kommer se denna nyckel. Kopiera den nu."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Din balans av ${ formattedBalance } har nått tröskeln, så sparandet fyller på ${ formattedAmount } direkt."
       ]
     },
     "color": {
@@ -5637,9 +6019,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "${ BRAND_NAME }s end-to-end-kryptering innebär att endast din administratör kan låsa upp din data om du förlorar ditt lösenord."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_MONTHS } månad av ${ mailPlusName }, gratis ${ plan.todayPrice } idag.",
-        "${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis ${ plan.todayPrice } idag."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dag med ${ mailPlusName }, gratis. ${ todayPrice } i dag.",
+        "${ BYOE_FREE_TRIAL_DAYS } dagar med ${ mailPlusName }, gratis. ${ todayPrice } i dag."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } i ${ DRIVE_APP_NAME } låter dig arbeta tillsammans med andra i en säker, krypterad miljö."
@@ -5683,6 +6065,9 @@
       "Available with ${ title }": [
         "Tillgänglig med ${ title }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Tillbaka till Free, om du inte uppgraderar"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blocka Googles möjlighet att profilera dig. Gmail kan inte se vad du gör i ${ MAIL_APP_NAME }."
       ],
@@ -5692,9 +6077,9 @@
       "Bring over your files and folders from another provider.": [
         "För över dina filer och mappar från en annan leverantör."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månad av ${ mailPlusName }, gratis.",
-        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_DAYS } dag med ${ mailPlusName }, gratis.",
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_DAYS } dagar med ${ mailPlusName }, gratis."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "Ta med ditt teams e-post, kalendrar och kontakter till ${ BRAND_NAME } i några få steg med migreringsassistenten."
@@ -5765,6 +6150,9 @@
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "För en sömlös introduktion av ditt team till ${ BRAND_NAME }, importera din data från Google, Outlook och andra."
       ],
+      "Full ${ mailPlusName } access": [
+        "Full åtkomst till ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Bli aviserad om ditt lösenord eller annan data har läckt från en tjänst från tredje part."
       ],
@@ -5830,6 +6218,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Observera att e-post som skickas till denna adress, även från andra ${ BRAND_NAME }-adresser, inte längre kommer vara end-to-end-krypterade."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Inget att avbryta. Uppgradera när som helst."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "När den har kopplats bort och inaktiverats kommer du inte längre att kunna skicka eller ta emot e-post som ${ address.Email } i ${ BRAND_NAME }. E-postmeddelanden som skickas till den här adressen kommer fortfarande att hamna i Gmail, men inte i ${ MAIL_APP_NAME }."
@@ -5954,6 +6345,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Vi har börjat importera din e-post från Gmail. Vi meddelar dig när det är klart."
+      ],
+      "We’ll remind you before it ends": [
+        "Vi påminner dig innan den slutar"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
@@ -6255,7 +6649,7 @@
         "Webbläsare"
       ],
       "Calendar": [
-        "Kalender"
+        "Calendar"
       ],
       "Chrome": [
         "Chrome"
@@ -6264,40 +6658,40 @@
         "Stationär dator"
       ],
       "Download for Brave": [
-        "Ladda ned för Brave"
+        "Ladda ner för Brave"
       ],
       "Download for Chrome": [
-        "Ladda ned för Chrome"
+        "Ladda ner för Chrome"
       ],
       "Download for Edge": [
-        "Ladda ned för Edge"
+        "Ladda ner för Edge"
       ],
       "Download for Firefox": [
-        "Ladda ned för Firefox"
+        "Ladda ner för Firefox"
       ],
       "Download for Linux": [
-        "Ladda ned för Linux"
+        "Ladda ner för Linux"
       ],
       "Download for macOS": [
-        "Ladda ned för macOS"
+        "Ladda ner för macOS"
       ],
       "Download for Safari": [
-        "Ladda ned för Safari"
+        "Ladda ner för Safari"
       ],
       "Download for Windows": [
-        "Ladda ned för Windows"
+        "Ladda ner för Windows"
       ],
       "Download on Snap store": [
-        "Ladda ned på Snap Store"
+        "Ladda ner på Snap Store"
       ],
       "Download on the Apple App Store": [
-        "Ladda ned på Apple App Store"
+        "Ladda ner på Apple App Store"
       ],
       "Download on the Google Play Store": [
-        "Ladda ned på Google Play Butik"
+        "Ladda ner på Google Play Butik"
       ],
       "download the app (APK)": [
-        "ladda ned appen (APK)"
+        "ladda ner appen (APK)"
       ],
       "Edge": [
         "Edge"
@@ -6386,7 +6780,7 @@
         ".rpm för Fedora/Red Hat"
       ],
       "You can also download the app through the ${ linkSnapStore }.": [
-        "Du kan också ladda ned appen via ${ linkSnapStore }."
+        "Du kan också ladda ner appen via ${ linkSnapStore }."
       ]
     },
     "drive_signup_2023: Title": {
@@ -6725,7 +7119,7 @@
         "Ändra andra e-postprenumerationer"
       ],
       "Click the button below to unsubscribe from ${ categories } emails.": [
-        "Klicka på knappen nedan för att avsluta prenumerationen på e-postmeddelanden om ${ categories }."
+        "Klicka på knappen nedan för att avsluta prenumerationen på e-postmeddelanden gällande ${ categories }."
       ],
       "Email subscriptions": [
         "E-postprenumerationer"
@@ -6749,7 +7143,7 @@
         "Uppdatera e-postpreferenser"
       ],
       "We're sorry to see you go.": [
-        "Tråkigt att du vill lämna oss."
+        "Vi beklagar att du vill lämna oss."
       ],
       "Which emails do you want to receive from ${ BRAND_NAME }?": [
         "Vilka e-postmeddelanden vill du få från ${ BRAND_NAME }?"
@@ -6758,7 +7152,7 @@
         "Du började prenumerera på e-post från kategorin ${ categoriesJsx } igen."
       ],
       "You unsubscribed from ${ categories } emails, and will no longer receive this type of email from ${ BRAND_NAME }.": [
-        "Du avprenumererade från e-post om ${ categories } och kommer inte längre att ta emot e-postmeddelanden från ${ BRAND_NAME }."
+        "Du avslutade din prenumeration från e-post angående ${ categories } och kommer inte längre ta emot denna sorts e-postmeddelanden från ${ BRAND_NAME }."
       ]
     },
     "Email verification": {
@@ -6891,7 +7285,7 @@
         "För kompatibilitet har postkvantkryptering inaktiveras för ${ boldForwarderEmail }."
       ],
       "For compatibility, post-quantum encryption has been disabled, and a new encryption key has been generated for ${ boldForwarderEmail }.": [
-        "För kompatibilitet har post-kvantumkryptering inaktiverats och en ny krypteringsnyckel har genererats för ${ boldForwarderEmail }."
+        "För kompatibilitet har postkvantkryptering inaktiverats och en ny krypteringsnyckel har genererats för ${ boldForwarderEmail }."
       ],
       "For compatibility, post-quantum encryption will be disabled for ${ boldForwarderEmail }.": [
         "För kompatibilitet kommer postkvantkryptering att inaktiveras för ${ boldForwarderEmail }."
@@ -7630,7 +8024,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ned en mapp"
+        "Kan inte ladda ner en mapp"
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Kan inte, flytta objekt utan giltigt namn, byt namn på objektet först"
@@ -7785,7 +8179,7 @@
         "Löpt ut"
       ],
       "Failed loading group members": [
-        "Misslyckades att ladda gruppmedlemmar"
+        "Misslyckades med att ladda gruppmedlemmar"
       ],
       "Failed to activate your address. Please try again.": [
         "Misslyckades att aktivera din adress. Försök igen."
@@ -8138,7 +8532,7 @@
         "Kontrollera om ditt ABN är registrerat för moms vid gränsöverskridande handel"
       ],
       "Please complete the billing details": [
-        "Vänligen fyll i faktureringsdetaljer"
+        "Vänligen fyll i faktureringsuppgifterna"
       ],
       "Please configure a custom domain before adding addresses.": [
         "Konfigurera en anpassad domän innan du lägger till adresser."
@@ -8458,7 +8852,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ned"
+        "Denna fil har ingen version tillgänglig att ladda ner"
       ],
       "This file version could not be uploaded": [
         "Denna filversion kunde inte laddas upp"
@@ -8546,6 +8940,9 @@
       ],
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Uppladdade filer är inte giltiga privata nycklar. Verifiera och försök igen."
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Användning kunde inte laddas. Försök igen senare."
       ],
       "Use an email on a domain configured for SSO": [
         "Använd en e-post på en domän konfigurerad för SSO"
@@ -8911,7 +9308,7 @@
     },
     "Error message, unsubscribe": {
       "Please ${ signIn } to update your email subscription preferences.": [
-        "${ signIn } för att uppdatera dina prenumerationsinställningar för e-post."
+        "${ signIn } för att uppdatera dina inställningar för e-postprenumerationer."
       ],
       "sign in": [
         "logga in"
@@ -10003,7 +10400,7 @@
         "Hantera användare och grupper, tilldela roller och fördela licenser till medlemmar."
       ],
       "Manages security settings and can view all event logs and user details.": [
-        "Hanterar säkerhetsinställningar och kan visa alla händelseloggar och användardetaljer."
+        "Hanterar säkerhetsinställningar och kan visa alla händelseloggar och användaruppgifter."
       ],
       "Roles and permissions": [
         "Roller och behörigheter"
@@ -10514,7 +10911,7 @@
         "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner den från Yahoo i tre enkla steg:"
       ],
       "To import contacts to ${ BRAND_NAME }, you need a ${ knowledgeBaseLink }. Download this before you start the import process.": [
-        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ned detta innan du startar importprocessen."
+        "För att importera kontakter till ${ BRAND_NAME } behöver du en ${ knowledgeBaseLink }. Ladda ner detta innan du startar importprocessen."
       ],
       "To import emails to ${ BRAND_NAME }, you need an ${ appPasswordLink } from Yahoo. Get it by following these steps:": [
         "För att importera e-post till ${ BRAND_NAME } behöver du en ${ appPasswordLink } från Yahoo. Skaffa den genom att följa dessa steg:"
@@ -10728,9 +11125,9 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }s krypteringsteknologi innebär att ingen kan få åtkomst till dina lösenord - inte ens vi."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
-        "${ BYOE_FREE_TRIAL_MONTHS } månad gratis",
-        "${ BYOE_FREE_TRIAL_MONTHS } månader gratis"
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dag gratis",
+        "${ BYOE_FREE_TRIAL_DAYS } dagar gratis"
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } kräver en ${ BRAND_NAME }-adress för säker synkronisering och kryptering av händelse. ${ claimAddressButton }."
@@ -10960,8 +11357,8 @@
         "${ providerName }-konto"
       ],
       "${ provisioningCounter } server is still being set up. This usually takes around ${ provisioningDuration }.": [
-        "${ provisioningCounter } server håller fortfarande på att konfigureras. Detta tar vanligtvis cirka ${ provisioningDuration }.",
-        "${ provisioningCounter } servrar håller fortfarande på att konfigureras. Detta tar vanligtvis cirka ${ provisioningDuration }."
+        "${ provisioningCounter } server håller fortfarande på att ställas in. Detta tar vanligtvis cirka ${ provisioningDuration }.",
+        "${ provisioningCounter } servrar håller fortfarande på att ställas in. Detta tar vanligtvis cirka ${ provisioningDuration }."
       ],
       "${ quarantine }: asking the recipient platforms to mark the unauthorized emails as spam or quarantine them.": [
         "${ quarantine }: ber mottagarplattformarna att markera de oauktoriserade e-postmeddelandena som skräppost eller sätta dem i karantän."
@@ -11133,10 +11530,6 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Mer",
         "+ ${ invisibleCount } Mer"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "+ ${ plusAddresses } adress och din egen domän",
-        "+ ${ plusAddresses } adresser och din egen domän"
       ],
       "1 device per user": [
         "1 enhet per användare"
@@ -11674,6 +12067,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Genom att slå på den här, kommer du bara att kunna logga in med ditt användarnamn, **${ username }**, eller med **${ firstEmail }**."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Anrop till ${ LUMO_APP_NAME }-API:et från din organisation."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Anrop till ${ TRANSLATE_APP_NAME }-API:et från din organisation. De betalas från samma krediter som ${ LUMO_SHORT_APP_NAME }-API:et."
+      ],
       "Can you access your active session?": [
         "Kan du komma åt din aktiva session?"
       ],
@@ -11706,6 +12105,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Ändringar av ditt standardspråk och din tid återspeglas på webben. För att ändra standardinställningarna för mobilappar går du till inställningarna på din enhet."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Tecken uppskattas utifrån fakturerade tokens, med ${ ESTIMATED_CHARACTERS_PER_TOKEN } tecken per token. De använda krediterna är exakta."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Tecken som översatts och krediter som använts av varje medlem under de senaste 30 dagarna, och vilka som kan använda API:et. Tecken uppskattas utifrån fakturerade tokens."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Kontrollera om din återställningsfras kan användas för att helt återställa ditt konto."
@@ -12077,19 +12482,19 @@
         "Nedgradera"
       ],
       "Download ${ mobileConfigArtifact } and open it on each Mac to install the profile, then approve it in System Settings.": [
-        "Ladda ned ${ mobileConfigArtifact } och öppna den på varje Mac för att installera profilen. Godkänn den sedan i systeminställningarna."
+        "Ladda ner ${ mobileConfigArtifact } och öppna den på varje Mac för att installera profilen. Godkänn den sedan i systeminställningarna."
       ],
       "Download ${ powershellArtifact } and run on each device as the system user to automatically place the device profile.": [
-        "Ladda ned ${ powershellArtifact } och kör den på varje enhet som systemanvändare för att automatiskt placera enhetsprofilen."
+        "Ladda ner ${ powershellArtifact } och kör den på varje enhet som systemanvändare för att automatiskt placera enhetsprofilen."
       ],
       "Download ${ removeScriptLink } and run it on each device as the system user to delete the profile automatically.": [
-        "Ladda ned ${ removeScriptLink } och kör det på varje enhet som systemanvändare för att ta bort profilen automatiskt."
+        "Ladda ner ${ removeScriptLink } och kör det på varje enhet som systemanvändare för att ta bort profilen automatiskt."
       ],
       "Download ${ VPN_APP_NAME }": [
-        "Ladda ned ${ VPN_APP_NAME }"
+        "Ladda ner ${ VPN_APP_NAME }"
       ],
       "Download current logs": [
-        "Ladda ned nuvarande loggar"
+        "Ladda ner nuvarande loggar"
       ],
       "Download on the App Store": [
         "Ladda ner på App Store"
@@ -12098,13 +12503,13 @@
         "Ladda ner vår CSV-mall, fyll i användaruppgifterna och ladda sedan upp din färdiga CSV-fil för att skapa konton för dessa användare."
       ],
       "Download the app and import existing codes.": [
-        "Ladda ned appen och importera befintliga koder."
+        "Ladda ner appen och importera befintliga koder."
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
       ],
       "Download your PGP keys for use with other PGP-compatible services.": [
-        "Ladda ned dina PGP-nycklar för användning med andra PGP-kompatibla tjänster."
+        "Ladda ner dina PGP-nycklar för användning med andra PGP-kompatibla tjänster."
       ],
       "Drop file here to upload": [
         "Släpp fil här för att ladda upp"
@@ -12195,6 +12600,12 @@
       ],
       "Enabling auto-deletion…": [
         "Aktiverar automatisk borttagning…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Att aktivera postkvantskydd kräver uppdaterade ${ BRAND_NAME }-appar på alla dina enheter. För att få åtkomst loggar du ut från sessioner i föråldrade appar eller uppdaterar dina appar. Vi rekommenderar att du uppdaterar apparna där det är möjligt. Om du väljer att logga ut och aktivera PQC blir du utelåst från den appen/enheten tills du uppgraderar din app."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Att aktivera postkvantskydd kräver inställningen Privat användare på ditt konto. För att få åtkomst redigerar du din användare i användarhanteringen och aktiverar Privat användare."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "Att aktivera återställning med fras igen kommer generera en ny återställningsfras."
@@ -12356,22 +12767,22 @@
         "Snabb och fokuserad. E-post och kalender, direkt på din stationära dator."
       ],
       "Featured in": [
-        "Som sett i"
+        "Omnämnd i"
       ],
       "Featured in Clubic": [
-        "Som sett i Clubic"
+        "Omnämnd i Clubic"
       ],
       "Featured in Digital Trends": [
-        "Som sett i Digital Trends"
+        "Omnämnd i Digital Trends"
       ],
       "Featured in PC Magazine": [
-        "Som sett i PC Magazine"
+        "Omnämnd i PC Magazine"
       ],
       "Featured in TechRadar": [
-        "Som sett i TechRadar"
+        "Omnämnd i TechRadar"
       ],
       "Featured in ZDNet": [
-        "Som sett i ZDNet"
+        "Omnämnd i ZDNet"
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Endast filer (inga foton, ${ DOCS_APP_NAME } eller ${ SHEETS_APP_NAME }) – totalt upp till 100 GB, 100 000 filer och 50 GB per fil"
@@ -12449,7 +12860,7 @@
         "Gateways"
       ],
       "Generate the device profile and download a configuration file.": [
-        "Generera enhetsprofilen och ladda ned en konfigurationsfil."
+        "Generera enhetsprofilen och ladda ner en konfigurationsfil."
       ],
       "Generating a new recovery phrase will deactivate your current recovery phrase.": [
         "Att generera en ny återställningsfras kommer inaktivera din nuvarande återställningsfras."
@@ -12832,6 +13243,12 @@
       "Keys created": [
         "Nycklar skapade"
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Nycklar ger dina skript och verktyg åtkomst till ${ LUMO_APP_NAME }-API:et, inklusive ${ TRANSLATE_APP_NAME }-API:et. Varje nyckel visas bara en gång, när du skapar den."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Nycklar ger dina skript och verktyg åtkomst till ${ LUMO_APP_NAME }-API:et. Varje nyckel visas bara en gång, när du skapar den."
+      ],
       "Know when it's done": [
         "Vet när det är klart"
       ],
@@ -12913,8 +13330,14 @@
       "Loading ${ appName }": [
         "Laddar ${ appName }"
       ],
+      "Loading API keys…": [
+        "Laddar API-nycklar …"
+      ],
+      "Loading balance…": [
+        "Laddar saldo …"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+        "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading eduGAIN data...": [
         "Laddar eduGAIN-data …"
@@ -12924,6 +13347,9 @@
       ],
       "Loading preview": [
         "Laddar förhandsgranskning"
+      ],
+      "Loading usage…": [
+        "Laddar användning …"
       ],
       "Loading...": [
         "Laddar …"
@@ -12944,7 +13370,7 @@
         "Stora e-posttjänster kan avvisa eller filtrera din e-post till skräppost om SPF/DKIM/DMARC saknas eller inte är korrekt inställda."
       ],
       "Make a change to continue": [
-        "Gör en förändring för att fortsätta"
+        "Gör en ändring för att fortsätta"
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Säkerställ att du ${ addARecoveryMethod } så du kan komma åt ditt konto ifall du glömmer ditt lösenord."
@@ -13021,6 +13447,9 @@
       "More cards": [
         "Fler kort"
       ],
+      "More storage for your import": [
+        "Mer lagringsutrymme för din import"
+      ],
       "Multi-user support not enabled.": [
         "Stöd för flera användare är inte aktiverat."
       ],
@@ -13074,6 +13503,9 @@
       ],
       "No addresses exist": [
         "Inga adresser finns"
+      ],
+      "No API calls in this period.": [
+        "Inga API-anrop under denna period."
       ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Inga fakturaspecifikationer finns ännu. Dina specifikationer per faktureringsperiod kommer att visas här. När de finns tillgängliga kan du ladda ned dem som en CSV-fil."
@@ -13216,6 +13648,9 @@
       "Only sign in on devices you trust": [
         "Logga endast in på enheter du litar på"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Bara personen som betalar för prenumerationen kan se API-saldot."
+      ],
       "Only you can see the label": [
         "Endast du kan se etiketten"
       ],
@@ -13323,6 +13758,9 @@
       "Password verified": [
         "Lösenord verifierat"
       ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Betala bara för de tecken som du skickar för översättning. Priser i krediter per 1 miljon tecken."
+      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Betalningar är skyddad med TLS-kryptering och schweiziska integritetslagar."
       ],
@@ -13413,7 +13851,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ned filen."
+        "Använd en annan webbläsare eller ladda ner filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -13424,11 +13862,17 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "Postkvantskydd kan inte aktiveras medan en nödåtkomst eller dataåterställning pågår."
+      ],
       "Predefined roles can't be deleted": [
         "Fördefinierade roller kan inte tas bort"
       ],
       "Preference saved": [
         "Preferens sparad"
+      ],
+      "Premium features from day one": [
+        "Premiumfunktioner från dag ett"
       ],
       "Preview": [
         "Förhandsgranska"
@@ -13887,7 +14331,7 @@
         "Support för övervakning av anpassade domäner och icke ${ BRAND_NAME }-e-postadresser kommer snart."
       ],
       "Support for post-quantum keys is enabled for your account.": [
-        "Stöd för post-kvantumnycklar är aktiverat för ditt konto."
+        "Stöd för postkvantnycklar är aktiverat för ditt konto."
       ],
       "support team": [
         "supportteam"
@@ -14185,7 +14629,7 @@
         "Detta kommer att inaktivera din nuvarande återställningsfras. Du kommer inte att kunna använda den för att komma åt ditt konto eller dekryptera dina data."
       ],
       "This will download a file containing your private key. Protect this file by encrypting it with a password.": [
-        "Detta kommer att ladda ned en fil som innehåller din privata nyckel. Skydda denna fil genom att kryptera den med ett lösenord."
+        "Detta kommer att ladda ner en fil som innehåller din privata nyckel. Skydda denna fil genom att kryptera den med ett lösenord."
       ],
       "This will enable PayPal to be used to pay for your ${ BRAND_NAME } subscription. We will redirect you to PayPal in a new browser tab. If you use any pop-up blockers, please disable them to continue.": [
         "Detta gör att PayPal kan användas för att betala för din ${ BRAND_NAME }-prenumeration. Vi kommer omdirigera dig till PayPal i en ny webbläsarflik. Om du använder popup-blockerare, inaktivera dem för att fortsätta."
@@ -14278,7 +14722,7 @@
         "För att aktivera Alltid-på VPN måste enhetsprofilen nå ${ policiesPath } på varje enhet – klienten ${ VPN_APP_NAME } identifierar den där och tillämpar profilen automatiskt. ${ learnMore }."
       ],
       "To enable post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
-        "För att aktivera postkvantumskydd behöver du slutföra genereringen av dina nya postkvantums-krypteringsnycklar."
+        "För att aktivera postkvantskydd behöver du slutföra genereringen av dina nya postkvantkrypteringsnycklar."
       ],
       "To ensure the highest possible security of your account, disable **Recovery by email**.": [
         "För att säkerställa högsta möjliga säkerhet för ditt konto, inaktivera **Återställning via e-post**."
@@ -14367,6 +14811,12 @@
       "Today": [
         "Idag"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Tokens och krediter som använts av varje medlem under de senaste 30 dagarna, och vilka som kan använda API:et."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Fyll på ditt API-saldo för ${ LUMO_SHORT_APP_NAME }. API-användning dras från detta saldo."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Fyll på ditt konto med krediter som du kan använda för att prenumerera på en ny plan eller förnya din nuvarande plan. Du får en kredit för varje ${ i18nCurrency } som spenderas."
       ],
@@ -14430,6 +14880,9 @@
       "Unknown app": [
         "Okänd app"
       ],
+      "Unlimited folders and labels": [
+        "Obegränsade mappar och etiketter"
+      ],
       "Unlock streaming with VPN Plus.": [
         "Lås upp streaming med VPN Plus."
       ],
@@ -14440,7 +14893,7 @@
         "Osparade ändringar"
       ],
       "Unsubscribe link expired": [
-        "Länk för att avsluta prenumeration löpt ut"
+        "Länk för att avsluta prenumeration har löpt ut"
       ],
       "Unsupported file": [
         "Fil stöds inte"
@@ -14596,7 +15049,7 @@
         "Visa VPN-sessionsdetaljer för din organisation."
       ],
       "View, download, and manage your invoices.": [
-        "Visa, ladda ned och hantera dina fakturor."
+        "Visa, ladda ner och hantera dina fakturor."
       ],
       "Visa Secure logo": [
         "Logga för Visa Secure"
@@ -15199,7 +15652,7 @@
         "Dina ${ VPN_APP_NAME }- och ${ MAIL_APP_NAME }-konton är länkade. För att ta bort båda, logga in på ${ loginLink } och ta bort ditt konto där."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your account activity is visible in the ${ accountMonitorLink }.": [
         "Din kontoaktivitet är synlig i den ${ accountMonitorLink }."
@@ -15233,6 +15686,12 @@
       ],
       "Your browser blocked the new tab.": [
         "Din webbläsare blockerade den nya fliken."
+      ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Dina anrop till ${ LUMO_APP_NAME }-API:et."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Dina anrop till ${ TRANSLATE_APP_NAME }-API:et. De betalas från samma krediter som ${ LUMO_SHORT_APP_NAME }-API:et."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Din data är redo att importeras från ${ importedEmailAddressStrong } till ditt ${ BRAND_NAME }-konto."
@@ -15284,6 +15743,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Din Gmail ansluter till denna ${ MAIL_APP_NAME }-adress"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Din Gmail-brevlåda: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Din Google Drive kan vara tom eller innehålla bara filer som inte stöds."
@@ -16260,6 +16722,12 @@
       "Anything that needs your attention, plus emails from disabled categories": [
         "Allt som behöver din uppmärksamhet, plus e-post från inaktiverade kategorier"
       ],
+      "API access": [
+        "API-åtkomst"
+      ],
+      "API key": [
+        "API-nyckel"
+      ],
       "App password": [
         "Applösenord"
       ],
@@ -16276,7 +16744,7 @@
         "Tillämpa policy till"
       ],
       "Apply to": [
-        "Använd på"
+        "Tillämpa på"
       ],
       "Ask members to set up 2FA": [
         "Be medlemmar att ställa in 2FA"
@@ -16443,6 +16911,15 @@
       "Category": [
         "Kategori"
       ],
+      "Characters": [
+        "Tecken"
+      ],
+      "Characters in": [
+        "Tecken in"
+      ],
+      "Characters out": [
+        "Tecken ut"
+      ],
       "Choose a name for the generated certificate file": [
         "Välj ett namn för den genererade certifikatfilen"
       ],
@@ -16574,6 +17051,9 @@
       ],
       "Create password": [
         "Skapa lösenord"
+      ],
+      "Created": [
+        "Skapad"
       ],
       "Credits": [
         "Krediter"
@@ -16816,6 +17296,9 @@
       "Expires": [
         "Löper ut"
       ],
+      "Expires in": [
+        "Löper ut om"
+      ],
       "File": [
         "Fil"
       ],
@@ -16848,9 +17331,6 @@
       ],
       "Free": [
         "Free"
-      ],
-      "Free trial": [
-        "Gratis provperiod"
       ],
       "Free VPN included": [
         "Gratis VPN inkluderad"
@@ -16948,6 +17428,12 @@
       "Inherit color from parent folder": [
         "Ärv färg från överordnad mapp"
       ],
+      "Input": [
+        "Indata"
+      ],
+      "Input tokens": [
+        "Indatatokens"
+      ],
       "Integrated 2FA authenticator": [
         "Integrerad 2FA-autentisering"
       ],
@@ -16989,6 +17475,9 @@
       ],
       "Key": [
         "Nyckel"
+      ],
+      "Key name": [
+        "Nyckelnamn"
       ],
       "Key strength": [
         "Nyckelstyrka"
@@ -17091,6 +17580,9 @@
       ],
       "Maximum number of words": [
         "Maximalt antal ord"
+      ],
+      "Member": [
+        "Medlem"
       ],
       "Members without 2FA": [
         "Medlemmar utan 2FA"
@@ -17284,6 +17776,9 @@
       "Other amount": [
         "Annat belopp"
       ],
+      "Output tokens": [
+        "Utdatatokens"
+      ],
       "Parent domain and subdomains (default)": [
         "Överordnad domän och underdomäner (standard)"
       ],
@@ -17319,6 +17814,9 @@
       ],
       "Pending": [
         "Väntande"
+      ],
+      "Period": [
+        "Period"
       ],
       "Phone number": [
         "Telefonnummer"
@@ -17630,6 +18128,9 @@
       "Statement": [
         "Uttryck"
       ],
+      "Status": [
+        "Status"
+      ],
       "Sticky labels": [
         "Klistra etiketter"
       ],
@@ -17705,6 +18206,9 @@
       "Token name": [
         "Tokennamn"
       ],
+      "Tokens": [
+        "Tokens"
+      ],
       "Total": [
         "Totalt"
       ],
@@ -17734,6 +18238,9 @@
       ],
       "Unlimited logins and devices": [
         "Obegränsat antal inloggningar och enheter"
+      ],
+      "Unlocks free trial": [
+        "Låser upp gratis provperiod"
       ],
       "Updates": [
         "Uppdateringar"
@@ -18302,7 +18809,7 @@
         "Logga in"
       ],
       "Snap store": [
-        "Snap store"
+        "Snap Store"
       ],
       "switch account": [
         "byt konto"
@@ -19344,8 +19851,8 @@
       "Back": [
         "Tillbaka"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Tillbaka till ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "Tillbaka till ${ appName }"
       ],
       "Back to calendar": [
         "Tillbaka till kalender"
@@ -20037,7 +20544,7 @@
         "Om du byter till ett annat paket förlorar du alla ${ visionary }-paketets förmåner och kommer inte att kunna byta tillbaka till ${ visionary }."
       ],
       "Our ${ visionary } plan is no longer available to new subscribers as it is a special plan for original ${ BRAND_NAME } users with special features and benefits.": [
-        "Vårt ${ visionary }-paket är inte längre tillgänglig för nya prenumeranter eftersom det är ett specialpaket för ursprungliga ${ BRAND_NAME }-användare med specialfunktioner och fördelar."
+        "Vårt ${ visionary }-paket är inte längre tillgängligt för nya prenumeranter eftersom det är ett specialpaket med specialfunktioner och fördelar för ursprungliga ${ BRAND_NAME }-användare."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Betala en gång, säkra dina lösenord och din identitet för alltid."
@@ -20246,7 +20753,7 @@
         "Tvinga utloggning från användares sessioner när användaruppgifterna tros ha äventyrats"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-stöd är begränsat till användning av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
+        "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
       ],
       "Increase or reallocate storage for a user": [
         "Öka eller omfördela lagringsutrymme för en användare"
@@ -20551,7 +21058,7 @@
         "En extern adress kan inte vara standard"
       ],
       "Downloaded 2FA recovery codes": [
-        "Laddade ned 2FA-återställningskoder"
+        "Laddade ner 2FA-återställningskoder"
       ],
       "Email notifications have been disabled": [
         "E-postaviseringar har inaktiverats"
@@ -20728,7 +21235,7 @@
     },
     "Oauth instructions video alternative": {
       "Select what ${ BRAND_NAME } can access: view your email messages and settings, view and download your contacts, view and download all agendas you access from Google Calendar.": [
-        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ned dina kontakter, visa och ladda ned alla agendor du kommer åt från Google Kalender."
+        "Välj vad ${ BRAND_NAME } kan komma åt: visa dina e-postmeddelanden och inställningar, visa och ladda ner dina kontakter, visa och ladda ner alla agendor du kommer åt från Google Kalender."
       ]
     },
     "Offer": {
@@ -21095,6 +21602,15 @@
       "Label as...": [
         "Märk som …"
       ],
+      "Last 30 days": [
+        "Senaste 30 dagarna"
+      ],
+      "Last 7 days": [
+        "Senaste 7 dagarna"
+      ],
+      "Last 90 days": [
+        "Senaste 90 dagarna"
+      ],
       "Left to Right": [
         "Vänster till höger"
       ],
@@ -21145,6 +21661,9 @@
       ],
       "Plain text": [
         "Oformaterad text"
+      ],
+      "Previous 30 days": [
+        "Föregående 30 dagar"
       ],
       "Push notifications": [
         "Pushaviseringar"
@@ -21648,10 +22167,10 @@
         "Skapar ditt konto"
       ],
       "Download and install the relevant apps and extensions to start using ${ PASS_APP_NAME }": [
-        "Ladda ned och installera relevanta appar och tillägg för att börja använda ${ PASS_APP_NAME }"
+        "Ladda ner och installera relevanta appar och tillägg för att börja använda ${ PASS_APP_NAME }"
       ],
       "Download the ${ PASS_APP_NAME } app from Google Play and install it to start using ${ PASS_APP_NAME2 } on your phone.": [
-        "Ladda ned appen ${ PASS_APP_NAME } från Google Play och installera den för att börja använda ${ PASS_APP_NAME2 } på din telefon."
+        "Ladda ner appen ${ PASS_APP_NAME } från Google Play och installera den för att börja använda ${ PASS_APP_NAME2 } på din telefon."
       ],
       "Download the ${ PASS_APP_NAME } app from the App Store and install it to start using ${ PASS_APP_NAME2 } on your phone.": [
         "Ladda ner appen ${ PASS_APP_NAME } från App Store och installera den för att börja använda ${ PASS_APP_NAME2 } på din telefon."
@@ -22150,7 +22669,7 @@
         "Redigera faktureringsadress"
       ],
       "Expiry": [
-        "Upphörande"
+        "Utgång"
       ],
       "Got it": [
         "Jag förstår"
@@ -22213,7 +22732,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Skatter ${ rate }%"
+        "Skatter ${ rate } %"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -22460,6 +22979,9 @@
       "Data retention": [
         "Databevaring"
       ],
+      "Devices": [
+        "Enheter"
+      ],
       "Domain names": [
         "Domännamn"
       ],
@@ -22471,6 +22993,9 @@
       ],
       "No permission": [
         "Ingen behörighet"
+      ],
+      "Organization filters": [
+        "Organisationsfilter"
       ],
       "Organization key": [
         "Organisationsnyckel"
@@ -22548,6 +23073,83 @@
       ],
       "update": [
         "uppdatera"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Lägg till och verifiera domäner, ställ in en catch-all-adress"
+      ],
+      "Choose which apps and features can be used": [
+        "Välj vilka appar och funktioner som kan användas"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Kontrollera hur länge din organisations e-postmeddelanden behålls"
+      ],
+      "Create, edit and assign admin roles": [
+        "Skapa, redigera och tilldela adminroller"
+      ],
+      "Manage groups of your organization": [
+        "Hantera grupper i din organisation"
+      ],
+      "Manage service accounts and their access": [
+        "Hantera tjänstekonton och deras åtkomst"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Hantera delade ${ VPN_SHORT_APP_NAME }-servrar och vem som kan använda dem"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Hantera webbplatser där automatisk ifyllning i ${ PASS_SHORT_APP_NAME } är pausad"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Hantera skräppost-, blockerings- och tillåtelselistor för alla medlemmar"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Hantera nyckeln som skyddar din organisations data"
+      ],
+      "Manage users of your organization": [
+        "Hantera användare i din organisation"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Hantera vem som äger din organisations valv"
+      ],
+      "See and remove the devices users sign in with": [
+        "Se och ta bort enheterna som användare loggar in med"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Se anslutningar och ändringar på dina ${ VPN_SHORT_APP_NAME }-gateways"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Se hur ditt team använder ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Se lösenordshälsan och användningen av ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Se vem som loggade in på dina konton och när"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Ställ in lösenordsregler och tvåfaktorskrav"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Ställ in regler för skapande av valv, låsning och delning"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Ställ in reglerna för lösenord som genereras av medlemmar"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Ställ in ${ VPN_SHORT_APP_NAME }-gateways, lägg till servrar och tilldela användare"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Ställ in enkel inloggning med din identitetsleverantör"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Ställ in din organisations namn, logga och varumärke"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Synkronisera användare från din identitetsleverantör automatiskt"
+      ],
+      "Update the encryption keys of users": [
+        "Uppdatera krypteringsnycklarna för användare"
       ]
     },
     "Permission section": {
@@ -22634,6 +23236,9 @@
       ],
       "e.g. https://idp.example.com/XXXXX": [
         "t.ex. https://idp.exempel.se/XXXXX"
+      ],
+      "e.g. My automation script": [
+        "t.ex. “Mitt automatiseringsskript“"
       ],
       "E.g., ": [
         "T.ex., "
@@ -22905,17 +23510,17 @@
     },
     "PQC account key generation": {
       "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
-        "Kunde inte generera nycklar. För att aktivera post-kvantumskydd kommer du att behöva slutföra genereringen av dina nya post-kvantumkrypteringsnycklar."
+        "Kunde inte generera nycklar. För att aktivera postkvantskydd kommer du att behöva slutföra genereringen av dina nya postkvantkrypteringsnycklar."
       ]
     },
     "PQC adress key generation": {
       "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
-        "Kunde inte generera adressnycklar. För att aktivera post-kvantumskydd kommer du att behöva slutföra genereringen av dina nya post-kvantumkrypteringsnycklar för varje adress."
+        "Kunde inte generera adressnycklar. För att aktivera postkvantskydd kommer du att behöva slutföra genereringen av dina nya postkvantkrypteringsnycklar för varje adress."
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Du måste uppdatera alla ${ BRAND_NAME }-appar**: dina nya nycklar fungerar inte på äldre appversioner."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Uppdatera alla ${ BRAND_NAME }-appar för att behålla åtkomsten till kontot**: att aktivera detta innebär att du inte kommer att kunna logga in i äldre appversioner."
       ]
     },
     "PQC key generation": {
@@ -22934,10 +23539,10 @@
         "Aktivera och generera nycklar"
       ],
       "Enable post-quantum protection?": [
-        "Aktivera post-kvantumskydd?"
+        "Aktivera postkvantskydd?"
       ],
       "Enabling post-quantum protection...": [
-        "Aktiverar post-kvantumskydd …"
+        "Aktiverar postkvantskydd …"
       ],
       "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
         "Ange din återställningsfras för att fortsätta använda den med dina nya nycklar. Om du hoppar över detta kommer du att behöva skapa en ny."
@@ -22958,7 +23563,7 @@
         "Försök igen. Om det inte fungerar, kontakta vårt kundsupportteam."
       ],
       "Post-quantum protection is on": [
-        "Post-kvantumskydd är på"
+        "Postkvantskydd är på"
       ]
     },
     "pqc-optin: Action": {
@@ -22982,10 +23587,10 @@
         "Genererar post-kvantum kontonyckel"
       ],
       "Generating post-quantum address keys for each address": [
-        "Genererar adressnycklar för post-kvantum för varje adress."
+        "Genererar adressnycklar för postkvant för varje adress."
       ],
       "Opting into post-quantum protection": [
-        "Aktivering av post-kvantumskydd"
+        "Aktivering av postkvantskydd"
       ],
       "Updating recovery phrase": [
         "Uppdaterar återställningsfras"
@@ -23281,7 +23886,7 @@
         "Dataåterställning tillåten på denna enhet"
       ],
       "Download recovery file": [
-        "Ladda ned återställningsfil"
+        "Ladda ner återställningsfil"
       ],
       "Email recovery enabled": [
         "Återställning via e-post aktiverat"
@@ -23308,7 +23913,7 @@
         "Återställningskontakter tillagda"
       ],
       "Recovery file downloaded": [
-        "Återställningsfil nedladdad"
+        "Återställningsfil nerladdad"
       ],
       "Recovery phrase saved": [
         "Återställningsfras sparad"
@@ -23348,10 +23953,10 @@
         "kopiera återställningsfras"
       ],
       "Download PDF": [
-        "Ladda ned PDF"
+        "Ladda ner PDF"
       ],
       "download PDF": [
-        "ladda ned PDF"
+        "ladda ner PDF"
       ],
       "I understand that if I lose my recovery phrase, I may permanently lose access to my account.": [
         "Jag förstår att om jag förlorar min återställningsfras kan jag permanent förlora åtkomst till mitt konto."
@@ -23838,13 +24443,13 @@
         "Klar"
       ],
       "Download": [
-        "Ladda ned"
+        "Ladda ner"
       ],
       "Download recovery file": [
-        "Ladda ned återställningsfil"
+        "Ladda ner återställningsfil"
       ],
       "Downloaded recovery file": [
-        "Laddade ned återställningsfil"
+        "Laddade ner återställningsfil"
       ],
       "Emergency contacts enabled": [
         "Nödkontakter aktiverade"
@@ -24340,7 +24945,7 @@
         "För att säkerställa högsta möjliga säkerhet för ditt konto, inaktivera återställning via e-post och SMS."
       ],
       "To make sure that you can always access your ${ BRAND_NAME } Account, download your recovery phrase.": [
-        "För att säkerställa att du alltid kan komma åt ditt ${ BRAND_NAME }-konto, ladda ned din återställningsfras."
+        "För att säkerställa att du alltid kan komma åt ditt ${ BRAND_NAME }-konto, ladda ner din återställningsfras."
       ],
       "You have recommended actions from ${ PROTON_SENTINEL_NAME }": [
         "Du har rekommenderade åtgärder från ${ PROTON_SENTINEL_NAME }"
@@ -25899,7 +26504,7 @@
         "Använd reservlösenordet istället"
       ],
       "User details:": [
-        "Användardetaljer:"
+        "Användaruppgifter:"
       ],
       "Verification didn't finish": [
         "Verifiering avslutades inte"
@@ -26254,7 +26859,7 @@
     },
     "Subscribe to calendar page": {
       "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
-        "För att prenumerera på en extern eller offentlig kalender och dess uppdateringar, ange URL:en. En skrivskyddad version av kalendern kommer att läggas till i dina Andra kalendrar."
+        "För att prenumerera på en extern eller offentlig kalender och dess uppdateringar, ange URL:en. En skrivskyddad version av kalendern kommer att läggas till i dina andra kalendrar."
       ]
     },
     "Subscribed calendar section description": {
@@ -26962,6 +27567,9 @@
       "Fingerprint copied to clipboard": [
         "Fingeravtryck kopierat till urklipp"
       ],
+      "Funds added": [
+        "Insättning tillagd"
+      ],
       "Gift code applied": [
         "Presentkod tillämpad"
       ],
@@ -27667,6 +28275,9 @@
       "Add filter": [
         "Lägg till filter"
       ],
+      "Add funds": [
+        "Sätt in pengar"
+      ],
       "Add new company": [
         "Lägg till nytt företag"
       ],
@@ -27757,6 +28368,12 @@
       "Anytime, anywhere access": [
         "Åtkomst när som helst, var som helst"
       ],
+      "API keys": [
+        "API-nycklar"
+      ],
+      "API usage": [
+        "API-användning"
+      ],
       "App": [
         "App"
       ],
@@ -27819,6 +28436,9 @@
       ],
       "Backup and export": [
         "Säkerhetskopiering och export"
+      ],
+      "Balance": [
+        "Saldo"
       ],
       "Billing cycle": [
         "Faktureringscykel"
@@ -28305,28 +28925,28 @@
         "Nedgradera konto"
       ],
       "Download ${ app }": [
-        "Ladda ned ${ app }"
+        "Ladda ner ${ app }"
       ],
       "Download ${ DRIVE_APP_NAME } apps": [
         "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
-        "Ladda ned ${ MAIL_APP_NAME } och ${ CALENDAR_APP_NAME }"
+        "Ladda ner ${ MAIL_APP_NAME } och ${ CALENDAR_APP_NAME }"
       ],
       "Download ${ PASS_APP_NAME } for your devices": [
-        "Ladda ned ${ PASS_APP_NAME } för dina enheter"
+        "Ladda ner ${ PASS_APP_NAME } för dina enheter"
       ],
       "Download apps": [
-        "Ladda ned appar"
+        "Ladda ner appar"
       ],
       "Download the desktop app": [
-        "Ladda ned skrivbordsappen"
+        "Ladda ner skrivbordsappen"
       ],
       "Download the mobile apps": [
-        "Ladda ned mobilapparna"
+        "Ladda ner mobilapparna"
       ],
       "Download your recovery phrase": [
-        "Ladda ned din återställningsfras"
+        "Ladda ner din återställningsfras"
       ],
       "Downloads": [
         "Nedladdningar"
@@ -28567,7 +29187,7 @@
         "Få **${ referralInfo.uiData.refereeRewardAmount }** i krediter med ${ planTitle }"
       ],
       "Get access to the desktop app with ${ mailPlusPlanName }. ${ upgradeButton }": [
-        "Skaffa åtkomst till appen för stationär dator med ${ mailPlusPlanName }. ${ upgradeButton }"
+        "Få åtkomst till skrivbordsappen med ${ mailPlusPlanName }. ${ upgradeButton }"
       ],
       "Get complete privacy coverage": [
         "Få fullständig integritetstäckning"
@@ -28813,6 +29433,9 @@
       "Managers": [
         "Managers"
       ],
+      "Members": [
+        "Medlemmar"
+      ],
       "Messages": [
         "Meddelanden"
       ],
@@ -28999,6 +29622,9 @@
       "Pause list": [
         "Pauslista"
       ],
+      "Pay as you go": [
+        "Betala per användning"
+      ],
       "Pay invoice": [
         "Betala faktura"
       ],
@@ -29030,7 +29656,7 @@
         "Policyer"
       ],
       "Post-quantum protection": [
-        "Post-kvantumskydd"
+        "Postkvantskydd"
       ],
       "Preparing your import": [
         "Förbereder din import"
@@ -29312,7 +29938,7 @@
         "Ställ in din organisation"
       ],
       "Set your password": [
-        "Välj ditt lösenord"
+        "Ställ in ditt lösenord"
       ],
       "Settings": [
         "Inställningar"
@@ -29446,9 +30072,6 @@
       "Stay secure and connected anywhere": [
         "Håll dig säker och ansluten var som helst"
       ],
-      "Storage for your import": [
-        "Lagringsutrymme för din import"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Stärk din säkerhet på alla dina enheter med ${ passPlusPlanName }. ${ upgradeButton }"
       ],
@@ -29532,10 +30155,13 @@
         "Tidszon"
       ],
       "To preview this spreadsheet, download it.": [
-        "För att förhandsgranska detta kalkylblad, ladda ned det."
+        "För att förhandsgranska detta kalkylblad, ladda ner det."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
-        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ned det."
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+      ],
+      "Today": [
+        "Idag"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Felsök med ${ LUMO_SHORT_APP_NAME }"
@@ -29734,6 +30360,9 @@
       ],
       "WireGuard configuration": [
         "WireGuard-konfiguration"
+      ],
+      "With free trial": [
+        "Med gratis provperiod"
       ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "Med ditt ${ BRAND_NAME }-konto får du tillgång till alla ${ BRAND_NAME }-appar"
@@ -30303,7 +30932,7 @@
         "När du klickar på en länk kommer denna funktion mot nätfiske be dig att bekräfta webbsidans URL."
       ],
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
-        "När du flyttar ett e-postmeddelande till skräppost kommer du automatiskt avsluta prenumeration från avsändarens e-postlistor."
+        "När du flyttar ett e-postmeddelande till Skräppost kommer du automatiskt avsluta prenumeration från avsändarens e-postlistor."
       ],
       "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
         "Ditt lagringsutrymme i ${ DRIVE_APP_NAME } är fullt. Uppgradera för att slutföra importen."
@@ -30322,7 +30951,7 @@
         "Din organisation har nått sin gräns av ${ maxServiceAccounts } tjänstekonton."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
@@ -30810,7 +31439,7 @@
         "Hantera användare och grupper, tilldela roller och allokera licenser till medlemmar."
       ],
       "Manages security settings and can view all event logs and user details.": [
-        "Hanterar säkerhetsinställningar och kan visa alla händelseloggar och användardetaljer."
+        "Hanterar säkerhetsinställningar och kan visa alla händelseloggar och användaruppgifter."
       ],
       "Name": [
         "Namn"

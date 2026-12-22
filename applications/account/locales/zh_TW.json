@@ -54,6 +54,11 @@
         "您的資料在最少一次的資料外洩之中被發現。開啟 ${ DARK_WEB_MONITORING_NAME } 來瀏覽詳細資料及採取行動。 ${ link }"
       ]
     },
+    "account_search_index": {
+      "API usage": [
+        "應用程式介面使用方法"
+      ]
+    },
     "Accounts": {
       "Accounts": [
         "帳號"
@@ -459,6 +464,9 @@
       "Create Gateway": [
         "創建閘道器"
       ],
+      "Create key": [
+        "创建密钥"
+      ],
       "Create label": [
         "創建標籤"
       ],
@@ -504,6 +512,9 @@
       "Delete": [
         "刪除"
       ],
+      "Delete ${ token.Name }": [
+        "刪除 ${ token.Name }"
+      ],
       "Delete account": [
         "刪除帳號"
       ],
@@ -521,6 +532,9 @@
       ],
       "Delete group": [
         "刪除群組"
+      ],
+      "Delete key": [
+        "刪除金鑰"
       ],
       "Delete link": [
         "刪除連結"
@@ -3212,6 +3226,31 @@
         "展開"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "取消"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "無法取得您的加密金鑰"
+      ],
+      "Failed to create API key": [
+        "無法建立 API 金鑰"
+      ],
+      "Failed to delete API key": [
+        "刪除 API 金鑰失敗"
+      ],
+      "Failed to load API keys": [
+        "無法載入應用程式介面金鑰"
+      ],
+      "Name is required": [
+        "需要姓名。"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名稱長度必須在 191 個字元或以下"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "存取進階 AI 模型"
@@ -3280,8 +3319,26 @@
       "AI assistant that respects your privacy": [
         "尊重您隱私的 AI 助理"
       ],
+      "Expired ${ date }": [
+        "已於 ${ date } 過期"
+      ],
+      "Expires ${ date }": [
+        "於 ${ date } 過期"
+      ],
+      "Expires today": [
+        "今天到期"
+      ],
+      "Expires tomorrow": [
+        "明天到期"
+      ],
       "High-speed chats and advanced AI features.": [
         "高速聊天和先進的人工智慧功能。"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "小於 ${ formattedMinimum } 可用額度"
+      ],
+      "Loading usage…": [
+        "正在載入使用量…"
       ],
       "Open source": [
         "開放原始碼"
@@ -3290,12 +3347,66 @@
         "用於重要交談的私密視訊。"
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "輸出"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "回到對話"
       ],
       "Conversations": [
         "對話"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API金鑰已刪除"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 年"
+      ],
+      "180 days": [
+        "180 天"
+      ],
+      "30 days": [
+        "30 天"
+      ],
+      "90 days": [
+        "90 天"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "生效"
+      ],
+      "Expired": [
+        "已過期"
+      ],
+      "Expiring soon": [
+        "即將過期"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "建立新的 API 金鑰"
+      ],
+      "Delete API key?": [
+        "刪除 API 金鑰？"
+      ],
+      "No API keys yet": [
+        "尚無應用程式介面金鑰"
+      ],
+      "Your new API key": [
+        "您的新應用程式介面金鑰"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "這是您唯一會看到此金鑰的時機。請立即複製。"
       ]
     },
     "color": {
@@ -13585,6 +13696,9 @@
       "Create password": [
         "建立密碼"
       ],
+      "Created": [
+        "已創建"
+      ],
       "Credits": [
         "額度"
       ],
@@ -13807,6 +13921,9 @@
       "Expires": [
         "有效期限"
       ],
+      "Expires in": [
+        "到期時間"
+      ],
       "File": [
         "檔案"
       ],
@@ -13956,6 +14073,9 @@
       ],
       "Key": [
         "金鑰"
+      ],
+      "Key name": [
+        "金鑰名稱"
       ],
       "Key strength": [
         "金鑰強度"
@@ -14517,6 +14637,9 @@
       ],
       "Statement": [
         "陳述式"
+      ],
+      "Status": [
+        "狀態"
       ],
       "Sticky labels": [
         "硬標籤"
@@ -15989,9 +16112,6 @@
       ],
       "Back": [
         "返回"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "回到 ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "返回行事曆"
@@ -17630,6 +17750,15 @@
       "Label as...": [
         "標籤為..."
       ],
+      "Last 30 days": [
+        "過去 30 天"
+      ],
+      "Last 7 days": [
+        "過去 7 天"
+      ],
+      "Last 90 days": [
+        "過去 90 天"
+      ],
       "Left to Right": [
         "由左至右"
       ],
@@ -17677,6 +17806,9 @@
       ],
       "Plain text": [
         "純文字"
+      ],
+      "Previous 30 days": [
+        "前 30 天"
       ],
       "Push notifications": [
         "推播通知"
@@ -18767,6 +18899,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "例如 https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "例如：我的自動化指令碼"
+      ],
       "E.g., ": [
         "例如： "
       ],
@@ -18998,11 +19133,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "升級至${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**您必須更新所有的 ${ BRAND_NAME } apps**: 您的全新金鑰是無法使用在舊版的應用程式。"
       ]
     },
     "PQC key generation": {
@@ -23233,6 +23363,9 @@
       "Anytime, anywhere access": [
         "任何時間，任何地點存取"
       ],
+      "API usage": [
+        "應用程式介面使用方法"
+      ],
       "App": [
         "應用程式"
       ],
@@ -24087,6 +24220,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "在 Windows、Mac、Android 及 iOS 上跨裝置管理檔案。"
+      ],
+      "Members": [
+        "成員"
       ],
       "Messages": [
         "訊息"

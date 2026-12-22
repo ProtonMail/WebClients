@@ -398,6 +398,9 @@
       "Delete group": [
         "Csoport törlése"
       ],
+      "Delete key": [
+        "Kulcs törlése"
+      ],
       "Delete logo": [
         "Logó törlése"
       ],
@@ -2285,6 +2288,14 @@
       ],
       "Expand": [
         "Kibontás"
+      ]
+    },
+    "collider_2025: Action": {
+      "Add user": [
+        "Felhasználó hozzáadása"
+      ],
+      "Manage": [
+        "Kezel"
       ]
     },
     "collider_2025: feature": {
@@ -9934,6 +9945,9 @@
       "Country": [
         "Ország"
       ],
+      "Created": [
+        "Létrehozva"
+      ],
       "Credits": [
         "Kredit"
       ],
@@ -10095,9 +10109,6 @@
       ],
       "Free": [
         "Ingyenes"
-      ],
-      "Free trial": [
-        "Ingyenes próba"
       ],
       "From: ${ fromEmail }": [
         "Feladó: ${ fromEmail }"
@@ -10573,6 +10584,9 @@
       ],
       "Statement": [
         "Feltétel"
+      ],
+      "Status": [
+        "Állapot"
       ],
       "Storage": [
         "Tároló"
@@ -16928,7 +16942,7 @@
         "${ friendsSubscribed } Felíratkozott barát"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "${ MAIL_APP_NAME } Export Tool": [
         "${ MAIL_APP_NAME } Export Tool"
@@ -17702,6 +17716,9 @@
       ],
       "Main password": [
         "Főjelszó"
+      ],
+      "Members": [
+        "Tagok"
       ],
       "Messages": [
         "Üzenetek"

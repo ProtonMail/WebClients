@@ -447,6 +447,9 @@
       "Create Gateway": [
         "Utwórz bramę"
       ],
+      "Create key": [
+        "Utwórz klucz"
+      ],
       "Create label": [
         "Utwórz etykietę"
       ],
@@ -492,6 +495,9 @@
       "Delete": [
         "Usuń"
       ],
+      "Delete ${ token.Name }": [
+        "Usuń token ${ token.Name }"
+      ],
       "Delete account": [
         "Usuń konto"
       ],
@@ -509,6 +515,9 @@
       ],
       "Delete group": [
         "Usuń grupę"
+      ],
+      "Delete key": [
+        "Usuń klucz"
       ],
       "Delete link": [
         "Usuń link"
@@ -3259,6 +3268,31 @@
         "Rozwiń"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Anuluj"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Nie udało się pobrać Twojego klucza szyfrowania"
+      ],
+      "Failed to create API key": [
+        "Nie udało się utworzyć klucza interfejsu API"
+      ],
+      "Failed to delete API key": [
+        "Nie udało się usunąć klucza interfejsu API"
+      ],
+      "Failed to load API keys": [
+        "Nie udało się załadować kluczy interfejsu API"
+      ],
+      "Name is required": [
+        "Nazwa jest wymagana"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Nazwa musi mieć maksymalnie 191 znaków"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Dostęp do zaawansowanych modeli AI"
@@ -3327,8 +3361,14 @@
       "AI assistant that respects your privacy": [
         "Asystent AI, który szanuje Twoją prywatność"
       ],
+      "Expires tomorrow": [
+        "Wygasa jutro"
+      ],
       "High-speed chats and advanced AI features.": [
         "Szybkie czaty i zaawansowane funkcje AI."
+      ],
+      "Loading usage…": [
+        "Ładowanie użycia…"
       ],
       "Open source": [
         "Otwarty kod źródłowy"
@@ -3337,12 +3377,63 @@
         "Prywatne rozmowy wideo dla ważnych dla Ciebie wątków."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Wyjście"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Powrót do wątków"
       ],
       "Conversations": [
         "Wątki"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Usunięto klucz interfejsu API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 rok"
+      ],
+      "180 days": [
+        "180 dni"
+      ],
+      "30 days": [
+        "30 dni"
+      ],
+      "90 days": [
+        "90 dni"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktywny"
+      ],
+      "Expired": [
+        "Wygasł"
+      ],
+      "Expiring soon": [
+        "Wkrótce wygasa"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Utwórz nowy klucz interfejsu API"
+      ],
+      "No API keys yet": [
+        "Brak kluczy interfejsu API"
+      ],
+      "Your new API key": [
+        "Twój nowy klucz interfejsu API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "To jedyny moment, kiedy zobaczysz ten klucz. Skopiuj go teraz."
       ]
     },
     "color": {
@@ -13893,6 +13984,9 @@
       "Create password": [
         "Utwórz hasło"
       ],
+      "Created": [
+        "Utworzono"
+      ],
       "Credits": [
         "Środki"
       ],
@@ -14115,6 +14209,9 @@
       "Expires": [
         "Wygasa"
       ],
+      "Expires in": [
+        "Wygasa za"
+      ],
       "File": [
         "Plik"
       ],
@@ -14147,9 +14244,6 @@
       ],
       "Free": [
         "Za darmo"
-      ],
-      "Free trial": [
-        "Darmowa wersja próbna"
       ],
       "Free VPN included": [
         "Darmowy VPN w zestawie"
@@ -14267,6 +14361,9 @@
       ],
       "Key": [
         "Klucz"
+      ],
+      "Key name": [
+        "Nazwa klucza"
       ],
       "Key strength": [
         "Siła klucza"
@@ -14828,6 +14925,9 @@
       ],
       "Statement": [
         "Kryterium"
+      ],
+      "Status": [
+        "Status"
       ],
       "Sticky labels": [
         "Automatyczne etykiety"
@@ -16354,9 +16454,6 @@
       ],
       "Back": [
         "Wstecz"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Powrót do ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Powrót do kalendarza"
@@ -19295,6 +19392,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "np. https://idp.przyklad.pl/XXXXX"
       ],
+      "e.g. My automation script": [
+        "np. Mój skrypt automatyzacji"
+      ],
       "E.g., ": [
         "Np. "
       ],
@@ -19532,11 +19632,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Ulepsz do planu ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Musisz zaktualizować wszystkie aplikacje ${ BRAND_NAME }**: Twoje nowe klucze nie będą działać na starszych wersjach aplikacji."
       ]
     },
     "PQC key generation": {
@@ -24874,6 +24969,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Zarządzaj plikami na różnych urządzeniach z systemami Windows, Mac, Android i iOS."
+      ],
+      "Members": [
+        "Użytkownicy"
       ],
       "Messages": [
         "Wiadomości"

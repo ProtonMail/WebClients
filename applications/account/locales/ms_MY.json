@@ -764,6 +764,9 @@
       "Create Gateway": [
         "Cipta get laluan"
       ],
+      "Create key": [
+        "Cipta kunci"
+      ],
       "Create label": [
         "Cipta label"
       ],
@@ -812,6 +815,9 @@
       "Delete": [
         "Padam"
       ],
+      "Delete ${ token.Name }": [
+        "Padam ${ token.Name }"
+      ],
       "Delete account": [
         "Padam akaun"
       ],
@@ -835,6 +841,9 @@
       ],
       "Delete group": [
         "Padam kumpulan"
+      ],
+      "Delete key": [
+        "Padam kunci"
       ],
       "Delete link": [
         "Padam pautan"
@@ -3678,6 +3687,31 @@
         "Kembangkan"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Batal"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Kunci penyulitan anda tidak dapat diperoleh"
+      ],
+      "Failed to create API key": [
+        "Kunci API tidak dapat dicipta"
+      ],
+      "Failed to delete API key": [
+        "Kunci API tidak dapat dipadam"
+      ],
+      "Failed to load API keys": [
+        "Kunci API tidak dapat dimuatkan"
+      ],
+      "Name is required": [
+        "Nama diperlukan"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Nama mestilah 191 aksara atau kurang"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Akses kepada model AI termaju"
@@ -3746,8 +3780,14 @@
       "AI assistant that respects your privacy": [
         "Pembantu AI yang menghormati privasi anda"
       ],
+      "Expires tomorrow": [
+        "Luput esok"
+      ],
       "High-speed chats and advanced AI features.": [
         "Sembang berkelajuan tinggi dan ciri AI termaju."
+      ],
+      "Loading usage…": [
+        "Sedang memuatkan penggunaan…"
       ],
       "Open source": [
         "Sumber terbuka"
@@ -3756,12 +3796,63 @@
         "Panggilan video peribadi untuk perbualan yang penting."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Output"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Kembali ke perbualan"
       ],
       "Conversations": [
         "Perbualan"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Kunci API telah dipadam"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 tahun"
+      ],
+      "180 days": [
+        "180 hari"
+      ],
+      "30 days": [
+        "30 hari"
+      ],
+      "90 days": [
+        "90 hari"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktif"
+      ],
+      "Expired": [
+        "Telah luput"
+      ],
+      "Expiring soon": [
+        "Akan luput tidak lama lagi"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Cipta kunci API baharu"
+      ],
+      "No API keys yet": [
+        "Tiada kunci API lagi"
+      ],
+      "Your new API key": [
+        "Kunci API baharu anda"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ini satu-satunya kali anda akan melihat kunci ini. Salin sekarang."
       ]
     },
     "color": {
@@ -14766,6 +14857,9 @@
       "Create password": [
         "Cipta kata laluan"
       ],
+      "Created": [
+        "Dicipta"
+      ],
       "Credits": [
         "Kredit"
       ],
@@ -14991,6 +15085,9 @@
       "Expires": [
         "Luput"
       ],
+      "Expires in": [
+        "Luput dalam"
+      ],
       "File": [
         "Fail"
       ],
@@ -15149,6 +15246,9 @@
       ],
       "Key": [
         "Kunci"
+      ],
+      "Key name": [
+        "Nama kunci"
       ],
       "Key strength": [
         "Kekuatan kunci"
@@ -15728,6 +15828,9 @@
       ],
       "Statement": [
         "Pernyataan"
+      ],
+      "Status": [
+        "Status"
       ],
       "Sticky labels": [
         "Label melekat"
@@ -17247,9 +17350,6 @@
       ],
       "Back": [
         "Kembali"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Kembali ke ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Kembali ke kalendar"
@@ -20192,6 +20292,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "cth. https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "cth. Skrip automasi saya"
+      ],
       "E.g., ": [
         "Cth "
       ],
@@ -20426,11 +20529,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Naik taraf kepada ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Anda perlu mengemas kini semua apl ${ BRAND_NAME }**: kunci baharu anda tidak akan berfungsi pada versi apl yang lebih lama."
       ]
     },
     "PQC key generation": {
@@ -25745,6 +25843,9 @@
       ],
       "Manage managers": [
         "Urus pengurus"
+      ],
+      "Members": [
+        "Ahli"
       ],
       "Messages": [
         "Mesej"

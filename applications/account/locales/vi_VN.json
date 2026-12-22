@@ -450,6 +450,9 @@
       "Create Gateway": [
         "Tạo Cổng"
       ],
+      "Create key": [
+        "Tạo khóa"
+      ],
       "Create label": [
         "Tạo nhãn"
       ],
@@ -495,6 +498,9 @@
       "Delete": [
         "Xóa"
       ],
+      "Delete ${ token.Name }": [
+        "Xóa ${ token.Name }"
+      ],
       "Delete account": [
         "Xóa tài khoản"
       ],
@@ -512,6 +518,9 @@
       ],
       "Delete group": [
         "Xóa nhóm"
+      ],
+      "Delete key": [
+        "Xóa khóa"
       ],
       "Delete link": [
         "Xóa liên kết"
@@ -3184,6 +3193,31 @@
         "Mở rộng"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Hủy"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Không thể truy xuất khóa mã hóa"
+      ],
+      "Failed to create API key": [
+        "Không thể tạo khóa API"
+      ],
+      "Failed to delete API key": [
+        "Không thể xóa khóa API"
+      ],
+      "Failed to load API keys": [
+        "Không thể tải các khóa API"
+      ],
+      "Name is required": [
+        "Bắt buộc nhập tên"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Tên phải từ 191 ký tự trở xuống"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Truy cập các mô hình AI nâng cao"
@@ -3252,8 +3286,14 @@
       "AI assistant that respects your privacy": [
         "Trợ lý AI tôn trọng quyền riêng tư của bạn"
       ],
+      "Expires tomorrow": [
+        "Hết hạn vào ngày mai"
+      ],
       "High-speed chats and advanced AI features.": [
         "Trò chuyện tốc độ cao và các tính năng AI nâng cao."
+      ],
+      "Loading usage…": [
+        "Đang tải dữ liệu sử dụng…"
       ],
       "Open source": [
         "Mã nguồn mở"
@@ -3262,12 +3302,63 @@
         "Cuộc gọi video riêng tư cho các hội thoại quan trọng."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Đầu ra"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Quay lại hội thoại"
       ],
       "Conversations": [
         "Hội thoại"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Đã xóa khóa API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 năm"
+      ],
+      "180 days": [
+        "180 ngày"
+      ],
+      "30 days": [
+        "30 ngày"
+      ],
+      "90 days": [
+        "90 ngày"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Hoạt động"
+      ],
+      "Expired": [
+        "Đã hết hạn"
+      ],
+      "Expiring soon": [
+        "Sắp hết hạn"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Tạo khóa API mới"
+      ],
+      "No API keys yet": [
+        "Chưa có khóa API nào"
+      ],
+      "Your new API key": [
+        "Khóa API mới"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Đây là lần duy nhất khóa này hiển thị. Hãy sao chép ngay."
       ]
     },
     "color": {
@@ -13365,6 +13456,9 @@
       "Create password": [
         "Tạo mật khẩu"
       ],
+      "Created": [
+        "Đã tạo"
+      ],
       "Credits": [
         "Tiền"
       ],
@@ -13581,6 +13675,9 @@
       "Expires": [
         "Hết hạn"
       ],
+      "Expires in": [
+        "Hết hạn sau"
+      ],
       "File": [
         "Tệp"
       ],
@@ -13730,6 +13827,9 @@
       ],
       "Key": [
         "Khóa"
+      ],
+      "Key name": [
+        "Tên khóa"
       ],
       "Key strength": [
         "Độ mạnh khóa"
@@ -14282,6 +14382,9 @@
       ],
       "Statement": [
         "Sao kê"
+      ],
+      "Status": [
+        "Trạng thái"
       ],
       "Sticky labels": [
         "Nhãn dính"
@@ -15780,9 +15883,6 @@
       ],
       "Back": [
         "Quay lại"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Quay lại ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Quay lại lịch"
@@ -18530,6 +18630,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "ví dụ: https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "Ví dụ: Tập lệnh tự động hóa của tôi"
+      ],
       "E.g., ": [
         "Ví dụ, "
       ],
@@ -18761,11 +18864,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Nâng cấp lên ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Phải cập nhật tất cả ứng dụng ${ BRAND_NAME }**: các khóa mới sẽ không hoạt động trên các phiên bản ứng dụng cũ hơn."
       ]
     },
     "PQC key generation": {
@@ -23815,6 +23913,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Quản lý tệp trên các thiết bị Windows, Mac, Android và iOS."
+      ],
+      "Members": [
+        "Thành viên"
       ],
       "Messages": [
         "Thư"

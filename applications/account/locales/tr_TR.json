@@ -58,6 +58,9 @@
       "12-word phrase": [
         "12 sözcüklü ifade"
       ],
+      "Access tokens": [
+        "Erişim kodları"
+      ],
       "Account events": [
         "Hesap etkinlikleri"
       ],
@@ -79,6 +82,18 @@
       "Allow list": [
         "İzin verilenler listesi"
       ],
+      "API access": [
+        "API erişimi"
+      ],
+      "API credits": [
+        "API kredileri"
+      ],
+      "API keys": [
+        "API anahtarları"
+      ],
+      "API usage": [
+        "API kullanımı"
+      ],
       "App Store": [
         "Uygulama mağazası"
       ],
@@ -93,6 +108,9 @@
       ],
       "Automatic renewal": [
         "Otomatik yenileme"
+      ],
+      "Automatic top-up": [
+        "Otomatik bakiye yükleme"
       ],
       "Automatically delete data": [
         "Verileri otomatik olarak sil"
@@ -244,6 +262,9 @@
       "Linux desktop app": [
         "Linux bilgisayar uygulaması"
       ],
+      "Members": [
+        "Üyeler"
+      ],
       "Mnemonic": [
         "Anımsatıcı"
       ],
@@ -354,6 +375,12 @@
       ],
       "Telemetry": [
         "Telemetri"
+      ],
+      "Tokens": [
+        "Token'lar"
+      ],
+      "Top up": [
+        "Kredi yükleme"
       ],
       "Trusted contact": [
         "Güvenilir kişi"
@@ -854,6 +881,9 @@
       "Create an email address": [
         "E-posta adresi oluşturun"
       ],
+      "Create API key": [
+        "API anahtarı oluştur"
+      ],
       "Create calendar": [
         "Takvim ekle"
       ],
@@ -868,6 +898,9 @@
       ],
       "Create Gateway": [
         "Ağ geçidi ekle"
+      ],
+      "Create key": [
+        "Anahtar oluştur"
       ],
       "Create label": [
         "Etiket oluştur"
@@ -920,6 +953,9 @@
       "Delete": [
         "Sil"
       ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } sil"
+      ],
       "Delete account": [
         "Hesabı sil"
       ],
@@ -943,6 +979,9 @@
       ],
       "Delete group": [
         "Grubu sil"
+      ],
+      "Delete key": [
+        "Anahtarı sil"
       ],
       "Delete link": [
         "Bağlantıyı sil"
@@ -1595,6 +1634,9 @@
       "Manage subscriptions": [
         "Abonelik yönetimi"
       ],
+      "Manage users": [
+        "Kullanıcıları yönet"
+      ],
       "Manage users/addresses": [
         "Kullanıcıları/adresleri yönetin"
       ],
@@ -2029,6 +2071,9 @@
       ],
       "See plan features": [
         "Tarife özelliklerini görün"
+      ],
+      "See where you’re signed in": [
+        "Nerede oturum açtığınızı görün"
       ],
       "Select": [
         "Seçin"
@@ -3145,6 +3190,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Geçerli oturum"
+      ],
+      "Update app to enable PQC support": [
+        "PQC desteğini etkinleştirmek için uygulamayı güncelleyin"
       ]
     },
     "bf2023: Action": {
@@ -4097,6 +4145,76 @@
         "Genişlet"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Kullanıcı ekle"
+      ],
+      "Cancel": [
+        "İptal"
+      ],
+      "Manage": [
+        "Yönetim"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Hesaba otomatik ekleme ve harcama sınırı yönetimi"
+      ],
+      "Save settings": [
+        "Ayarları kaydet"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "${ member.name } için API erişimini aç/kapat"
+      ],
+      "Toggle API access for everyone": [
+        "Herkes için API erişimini aç/kapat"
+      ],
+      "Top up balance": [
+        "Hesap tutarına ekleme yap"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "Sürmekte olan bir hesaba ekleme işlemi var. Bir dakika sonra yeniden deneyin."
+      ],
+      "API access could not be loaded.": [
+        "API erişimi yüklenemedi."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Hesaba otomatik ekleme kaydedilemedi. Lütfen yeniden deneyin."
+      ],
+      "Could not load usage.": [
+        "Kullanım bilgileri yüklenemedi."
+      ],
+      "Could not retrieve your encryption key": [
+        "Şifreleme anahtarınız alınamadı"
+      ],
+      "Failed to create API key": [
+        "API anahtarı oluşturulamadı"
+      ],
+      "Failed to delete API key": [
+        "API anahtarı silinemedi"
+      ],
+      "Failed to load API keys": [
+        "API anahtarları yüklenemedi"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Sınır en az ${ formattedSavedAmount } tutarında bir tam sayı olmalıdır"
+      ],
+      "Name is required": [
+        "Adın yazılması zorunludur"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Ad en fazla 191 karakter uzunluğunda olabilir"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Bu ayarları yalnızca kuruluşun birincil yöneticisi değiştirebilir."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Eşik değeri ${ formattedMinThreshold } ile ${ formattedMaxThreshold } arasında bir tam sayı olmalıdır"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Hesaba eklenecek tutar ${ formattedMinAmount } ile ${ formattedMaxAmount } arasında bir tam sayı olmalıdır"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Gelişmiş yapay zeka modellerine erişme"
@@ -4150,11 +4268,28 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" çalışmayı hemen durduracak. Bu işlem geri alınamaz."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kredi",
+        "${ formattedCredits } kredi"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "Bu ay otomatik olarak ${ formattedSpent } / ${ formattedLimit } harcandı"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } verilerinizin güvenliğini sağlarken, daha fazla iş yapmanıza yardımcı olan gizliliğe öncelik veren bir yapay zekadır. Tam potansiyelini açığa çıkarın ve yeni özellikler tanıtıldıkça erken erişimin keyfini çıkarın."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı",
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "${ LUMO_APP_NAME } uygulamasını ekle"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Hesap tutarınız ${ formattedThreshold } olduğunda ${ formattedAmount } eklenecek"
       ],
       "Advanced account and network security in one plan": [
         "Gelişmiş hesap ve ağ güvenliği tek bir tarifede"
@@ -4165,14 +4300,151 @@
       "AI assistant that respects your privacy": [
         "Gizliliğinize saygı duyan yapay zeka yardımcısı"
       ],
+      "API key creation is turned off for your organization.": [
+        "Kuruluşunuz için API anahtarı oluşturma özelliği kapatıldı."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "API anahtarları oluşturmak için kuruluş yöneticinizden size bir ${ LUMO_SHORT_APP_NAME } koltuğu tahsis etmesini isteyin."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Kişisel bir API anahtarı oluşturmak için bir ${ LUMO_SHORT_APP_NAME } koltuğu atayın."
+      ],
+      "Balance unavailable": [
+        "Hesap tutarı kullanılamıyor"
+      ],
+      "Expired ${ date }": [
+        "${ date } tarihinde sona erdi"
+      ],
+      "Expires ${ date }": [
+        "Süre sonu: ${ date }"
+      ],
+      "Expires today": [
+        "Bu gün sona eriyor"
+      ],
+      "Expires tomorrow": [
+        "Geçerlilik süresi yarın doluyor"
+      ],
       "High-speed chats and advanced AI features.": [
         "Yüksek hızlı sohbetler ve gelişmiş yapay zeka özellikleri."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Hesabınızdaki tutar azaldığında API isteklerinin kesilmemesini sağlayın."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "${ formattedMinimum } krediden az"
+      ],
+      "Less than one day left at current usage": [
+        "Geçerli kullanım düzeyiyle bir günden az süre kaldı"
+      ],
+      "Loading balance…": [
+        "Hesabınızdaki tutar yükleniyor…"
+      ],
+      "Loading usage…": [
+        "Kullanım yükleniyor…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Aylık harcama sınırı aşıldı. Hesaba otomatik eklemeler sonraki aya kadar duraklatıldı."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Aylık harcama sınırı: ${ formattedSpent } / ${ formattedLimit } tutar otomatik olarak harcandı (%${ limitSpentPercent })"
+      ],
+      "More than a year left at current usage": [
+        "Geçerli kullanım düzeyi ile bir yıldan fazla süre kaldı"
+      ],
+      "No longer active in the organization": [
+        "Organizasyonda artık aktif değil"
+      ],
+      "No members match your search.": [
+        "Aramanız ile eşleşen bir üye yok."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Hesaba otomatik eklemelerde aylık sınır yoktur"
+      ],
+      "Not priced yet": [
+        "Henüz fiyatı belirlenmemiş"
       ],
       "Open source": [
         "Açık kaynaklı"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Bu tutara ulaşıldığında sonraki aya kadar hesaba otomatik ekleme duraklatılır."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Davet bekliyor. Kabul edilene kadar ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
+      ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME } API uygulamasını kuruluşunuz için kapatıldı."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Belirteçleriniz azaldığında varsayılan ödeme yönteminiz ile hesap tutarına ekleme yapın."
+      ],
+      "Usage estimate unavailable": [
+        "Kullanım öngörüsü kullanılamıyor"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Kuruluşunuz API anahtarı oluşturmayı kapattı. Yöneticinizle iletişime geçin."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Yönetici"
+      ],
+      "All sources": [
+        "Tüm kaynaklar"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "Herkes için API erişimi"
+      ],
+      "Automatic top-up": [
+        "Hesaba otomatik ekleme"
+      ],
+      "Balance used": [
+        "Hesap tutarından kullanılan"
+      ],
+      "Cached input": [
+        "Ön belleğe alınmış giriş"
+      ],
+      "Chat": [
+        "Sohbet"
+      ],
+      "Former and disabled members": [
+        "Önceki ve devre dışı kullanıcılar"
+      ],
+      "Limit": [
+        "Sınır"
+      ],
+      "Member": [
+        "Üye"
+      ],
+      "Monthly spending limit": [
+        "Aylık harcama sınırı"
+      ],
+      "Output": [
+        "Çıktı"
+      ],
+      "Remaining balance": [
+        "Hesaptaki tutar"
+      ],
+      "Search members": [
+        "Üye ara"
+      ],
+      "Top up by": [
+        "Hesabınıza şununla ekleme yapın"
+      ],
+      "Uncached input": [
+        "Önbelleğe alınmamış girdi"
+      ],
+      "Unknown member": [
+        "Üye bilinmiyor"
+      ],
+      "When balance reaches": [
+        "Hesap tutarı şu olduğunda"
       ]
     },
     "collider_2025: Navigation": {
@@ -4181,6 +4453,116 @@
       ],
       "Conversations": [
         "Yazışmalar"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API anahtarı silindi"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 yıl"
+      ],
+      "180 days": [
+        "180 gün"
+      ],
+      "30 days": [
+        "30 gün"
+      ],
+      "90 days": [
+        "90 gün"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Üye ara"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Kullanıma alınmış"
+      ],
+      "API requests are paused.": [
+        "API istekleri duraklatıldı."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API istekleri duraklatıldı. İstekleri sürdürmek için hesabınızdaki tutara ekleme yapın."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Ödeme yönteminiz için hesaba otomatik ekleme kapalı."
+      ],
+      "Automatic top-up failed.": [
+        "Otomatik bakiye yükleme başarısız oldu."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Hesaba otomatik ekleme yapılamadı. Otomatik eklemeyi sürdürmek için ödeme yönteminizi güncelleyin."
+      ],
+      "Automatic top-up paused.": [
+        "Otomatik bakiye yükleme duraklatıldı."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Hesaba otomatik ekleme duraklatıldı. Otomatik eklemeyi sürdürmek için ödeme yönteminizi güncelleyin."
+      ],
+      "Expired": [
+        "Geçerlilik süresi dolmuş"
+      ],
+      "Expiring soon": [
+        "Yakında süresi dolacak"
+      ],
+      "The last payment did not go through.": [
+        "Son ödeme yapılamadı."
+      ],
+      "Your API balance is running low.": [
+        "API bakiyeniz azalıyor."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "API hesabınızdaki tutar azalıyor. Kesinti olmaması için hesabınıza ekleme yapın."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Hesaba otomatik ekleme açık"
+      ],
+      "Automatic top-up failed": [
+        "Hesaba otomatik ekleme yapılamadı"
+      ],
+      "Automatic top-up off": [
+        "Hesaba otomatik ekleme kapalı"
+      ],
+      "Automatic top-up paused": [
+        "Hesaba otomatik ekleme duraklatıldı"
+      ],
+      "Balance settings": [
+        "Hesaptaki tutar ayarları"
+      ],
+      "Create new API key": [
+        "Yeni API anahtarı oluştur"
+      ],
+      "Delete API key?": [
+        "API anahtarı silinsin mi?"
+      ],
+      "No API keys yet": [
+        "Henüz API anahtarı yok"
+      ],
+      "Your new API key": [
+        "Yeni API anahtarınız"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kredi"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Hesaba otomatik ekleme için otomatik ödemeye açık ve varsayılan ödeme yöntemi olarak ayarlanmış bir kart veya PayPal hesabı gereklidir."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Bu anahtarı yalnızca bir kez göreceksiniz. Hemen kopyalayın."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Hesabınızdaki tutar ${ formattedBalance } ve eşik değerine ulaştı. Bu nedenle hesabınıza hemen ${ formattedAmount } eklenecek."
       ]
     },
     "color": {
@@ -5637,9 +6019,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "${ BRAND_NAME } uçtan uca şifreleme özelliği sayesinde parolanızı kaybettiğinizde verilerinizin kilidini yalnızca yöneticiniz açabilir."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz kullanın. Bugün sadece ${ plan.todayPrice }.",
-        "${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz kullanın. Bugün sadece ${ plan.todayPrice }."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }.",
+        "Ücretsiz ${ BYOE_FREE_TRIAL_DAYS } günlük ${ mailPlusName } tarifesi. Bugünkü fiyatı ${ todayPrice }."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME }, ${ DRIVE_APP_NAME } ile diğer kişilerle güvenli, şifrelenmiş bir ortamda birlikte çalışın."
@@ -5683,6 +6065,9 @@
       "Available with ${ title }": [
         "${ title } ile kullanılabilir"
       ],
+      "Back to Free, unless you upgrade": [
+        "Yükseltmediğiniz sürece Free sürüme geri dönersiniz"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Google tarafından profilinizin çıkarılmasını engelleyin. Gmail ${ MAIL_APP_NAME } üzerinde yaptıklarınızı göremez"
       ],
@@ -5692,9 +6077,9 @@
       "Bring over your files and folders from another provider.": [
         "Dosyalarınızı ve klasörlerinizi başka bir hizmet sağlayıcıdan buraya aktarın."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
-        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } tarifesini ${ BYOE_FREE_TRIAL_DAYS } gün boyunca ücretsiz olarak kullanın."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "Taşıma yardımcısı sayesinde birkaç adımda ekibinizin e-postalarını, takvimlerini ve kişilerini ${ BRAND_NAME } hizmetlerine taşıyın."
@@ -5765,6 +6150,9 @@
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Ekibinizin ${ BRAND_NAME } hizmetlerine sorunsuz bir şekilde uyum sağlaması için verilerinizi Google, Outlook ve diğer kaynaklardan içe aktarın."
       ],
+      "Full ${ mailPlusName } access": [
+        "${ mailPlusName } tarifesine tam erişim"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Parolanız veya diğer verileriniz üçüncü taraf bir hizmet tarafından açığa çıkarsa bildirim alın."
       ],
@@ -5830,6 +6218,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Bu adrese gönderilen e-postaların, diğer ${ BRAND_NAME } adreslerinden gönderilseler bile, artık uçtan uca şifrelenmiş olmayacağını unutmayın."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "İptal edilecek bir şey yok. İstediğiniz zaman yükseltebilirsiniz."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Bağlantı kesilip hesap kullanımdan kaldırıldıktan sonra ${ BRAND_NAME } üzerinden ${ address.Email } adresiyle e-posta gönderip alamayacaksınız. Bu adrese gönderilen e-postalar Gmail üzerine ulaşacak ancak ${ MAIL_APP_NAME } üzerine ulaşmayacak."
@@ -5954,6 +6345,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmail üzerindeki e-postalarınızı içe aktarmaya başladık. Tamamlandığında sizi bilgilendireceğiz."
+      ],
+      "We’ll remind you before it ends": [
+        "Süre dolmadan size hatırlatacağız"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Aramızdan ayrıldığınız için üzgünüz. Vakit ayırıp iptal etme nedeninizi paylaşırsanız çok seviniriz. Geri bildiriminiz ${ BRAND_NAME } hizmetlerini herkes için daha iyi yapmamıza yardımcı olur."
@@ -8547,6 +8941,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Yüklenen dosyalar geçerli kişisel anahtarlar değil. Lütfen doğrulayıp yeniden deneyin."
       ],
+      "Usage couldn't be loaded. Try again later.": [
+        "Kullanım bilgisi yüklenemedi. Daha sonra tekrar deneyin."
+      ],
       "Use an email on a domain configured for SSO": [
         "SSO için yapılandırılmış etki alanındaki e-posta adresini kullanın"
       ],
@@ -10725,9 +11122,9 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } şifreleme teknolojisi kimsenin parolanıza erişememesini sağlar. Biz bile erişemeyiz."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
-        "${ BYOE_FREE_TRIAL_MONTHS } ay ücretsiz",
-        "${ BYOE_FREE_TRIAL_MONTHS } ay ücretsiz"
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz",
+        "${ BYOE_FREE_TRIAL_DAYS } gün ücretsiz"
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } etkinlikleri güvenli olarak eşitlemek ve şifrelemek için bir ${ BRAND_NAME } adresine gerek duyar. ${ claimAddressButton }."
@@ -11130,10 +11527,6 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } diğer",
         "+ ${ invisibleCount } diğer"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "+ ${ plusAddresses } adres ve kendi etki alanınız",
-        "+ ${ plusAddresses } adres ve kendi etki alanınız"
       ],
       "1 device per user": [
         "Her kullanıcı için 1 aygıt"
@@ -11671,6 +12064,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "Bu seçeneği açtığınızda, yalnızca kullanıcı adınız **${ username }** ya da **${ firstEmail }** ile oturum açabileceksiniz."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Kuruluşunuz tarafından ${ LUMO_APP_NAME } API’sine yapılan çağrılar."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Kuruluşunuz tarafından ${ TRANSLATE_APP_NAME } API’sine yapılan çağrılar. Bunlar ${ LUMO_SHORT_APP_NAME } API’si ile aynı kredilerden karşılanır."
+      ],
       "Can you access your active session?": [
         "Etkin oturumunuza erişebiliyor musunuz?"
       ],
@@ -11703,6 +12102,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Varsayılan dil ve saat ayarlarındaki değişiklikler siteye de yansıtılır. Mobil uygulamalardaki varsayılan ayarları değiştirmek için aygıtınızdaki ayarlara gidin."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Karakter sayısı, faturalandırılan token'lerden token başına ${ ESTIMATED_CHARACTERS_PER_TOKEN } karakter olacak şekilde hesaplanır. Kullanılan krediler tam olarak bu miktardır."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Son 30 gün içinde her üyenin çevirdiği karakterler ve kullandığı kaynaklar ile API’yi kimlerin kullanabileceği. Karakter sayısı faturalandırılan token'lere göre tahmin edilmektedir."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Kurtarma ifadenizin hesabınızı tümüyle kurtarmaya uygun olup olmadığına bakın."
@@ -12192,6 +12597,12 @@
       ],
       "Enabling auto-deletion…": [
         "Otomatik silme özelliği açılıyor…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Kuantum sonrası korumayı etkinleştirmek için tüm aygıtlarınızda ${ BRAND_NAME } uygulamalarının güncel olması gerekir. Erişim sağlamak için güncel olmayan uygulamalardaki oturumları kapatın veya uygulamalarınızı güncelleyin. Mümkün olduğunda uygulamaları güncellemenizi öneririz. Oturumdan kapatıp PQC’yi etkinleştirmeyi tercih ederseniz uygulamanızı güncelleyene kadar o uygulama/aygıtta erişiminiz engellenecektir."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Kuantum sonrası korumayı etkinleştirmek için hesabınızda Özel kullanıcı ayarının etkinleştirilmesi gerekir. Bu özelliğe erişmek için kullanıcı yönetimi bölümünden kullanıcı profilinizi düzenleyin ve Özel kullanıcı seçeneğini açın."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "İfade ile kurtarmayı yeniden açtığınızda, yeni bir kurtarma ifadesi oluşturulur."
@@ -12829,6 +13240,12 @@
       "Keys created": [
         "Anahtarlar oluşturuldu"
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Anahtarlar komut dosyalarınızın ve araçlarınızın ${ LUMO_APP_NAME } API’sine erişimini sağlar. Buna ${ TRANSLATE_APP_NAME } API’si de dahildir. Her anahtar yalnızca oluşturulduğunda bir kez gösterilir."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Anahtarlar betiklerinizin ve araçlarınızın ${ LUMO_APP_NAME } API’sine erişmesini sağlar. Her anahtar yalnızca oluşturulduğunda bir kez gösterilir."
+      ],
       "Know when it's done": [
         "Ne zaman tamamlandığını bilin"
       ],
@@ -12910,6 +13327,12 @@
       "Loading ${ appName }": [
         "${ appName } yükleniyor"
       ],
+      "Loading API keys…": [
+        "API anahtarları yükleniyor…"
+      ],
+      "Loading balance…": [
+        "Bakiye yükleniyor…"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Takvim yüklenirken lütfen bekleyin. Yeni bir sekmede zamanlama platformumuz Calendly açılacak."
       ],
@@ -12921,6 +13344,9 @@
       ],
       "Loading preview": [
         "Ön izleme yükleniyor"
+      ],
+      "Loading usage…": [
+        "Kullanım verileri yükleniyor…"
       ],
       "Loading...": [
         "Yükleniyor..."
@@ -13018,6 +13444,9 @@
       "More cards": [
         "Diğer kartlar"
       ],
+      "More storage for your import": [
+        "İçe aktarmanız için daha fazla depolama alanı"
+      ],
       "Multi-user support not enabled.": [
         "Çok kullanıcı desteği açılmamış."
       ],
@@ -13071,6 +13500,9 @@
       ],
       "No addresses exist": [
         "Herhangi bir adres yok"
+      ],
+      "No API calls in this period.": [
+        "Bu dönemde herhangi bir API çağrısı yapılmamış."
       ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Fatura kırılımları henüz hazırlanmamış. Fatura dönemine göre kırılımlarınız burada görüntülenecek. Hazır olduğunda CSV biçiminde indirebilirsiniz."
@@ -13213,6 +13645,9 @@
       "Only sign in on devices you trust": [
         "Yalnızca güvendiğiniz aygıtlarda oturum açın"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "API bakiyesini yalnızca abonelik ücretini ödeyen kişi görebilir."
+      ],
       "Only you can see the label": [
         "Etiketi yalnızca siz görebilirsiniz"
       ],
@@ -13320,6 +13755,9 @@
       "Password verified": [
         "Parola doğrulandı"
       ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Yalnızca çevirisi için gönderdiğiniz karakterler için ödeme yapın. Fiyatlar 1 milyon karakter başına kredi cinsindendir."
+      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Ödemeler TLS şifrelemesi ve İsviçre gizlilik yasaları ile korunmaktadır."
       ],
@@ -13421,11 +13859,17 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "Acil erişim veya veri kurtarma devam ederken kuantum sonrası koruma özelliği etkinleştirilemez."
+      ],
       "Predefined roles can't be deleted": [
         "Önceden tanımlanmış roller silinemez"
       ],
       "Preference saved": [
         "Ayar kaydedildi"
+      ],
+      "Premium features from day one": [
+        "İlk günden itibaren ücretli özellikler"
       ],
       "Preview": [
         "Ön izleme"
@@ -14364,6 +14808,12 @@
       "Today": [
         "Bugün"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Son 30 gün içinde her bir üye tarafından kullanılan token'ler ve krediler ile API’yi kimlerin kullanabileceği."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "${ LUMO_SHORT_APP_NAME } API hesabınızdaki tutara ek yapın. API kullanımı bu kalan tutardan düşülür."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Hesabınıza yeni bir tarifeye abone olmak ya da geçerli tarifenizi yenilemek için kullanabileceğiniz bir miktar kredi ekleyin. Bir kredi için ${ i18nCurrency } ödersiniz."
       ],
@@ -14426,6 +14876,9 @@
       ],
       "Unknown app": [
         "Bilinmeyen uygulama"
+      ],
+      "Unlimited folders and labels": [
+        "Sınırsız sayıda klasör ve etiket"
       ],
       "Unlock streaming with VPN Plus.": [
         "VPN Plus ile yayın akışı hizmetlerine erişin."
@@ -15231,6 +15684,12 @@
       "Your browser blocked the new tab.": [
         "Tarayıcınız yeni sekme açılmasını engelledi."
       ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "${ LUMO_APP_NAME } API’sine yaptığınız çağrılar."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "${ TRANSLATE_APP_NAME } API’sine yaptığınız çağrılar. Bunlar ${ LUMO_SHORT_APP_NAME } API’siyle aynı kredilerden karşılanır."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Verileriniz ${ importedEmailAddressStrong } üzerinden ${ BRAND_NAME } hesabınız içine aktarılmaya hazır."
       ],
@@ -15281,6 +15740,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail hesabınız bu ${ MAIL_APP_NAME } adresine bağlanır"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Gmail e-posta kutunuz: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Drive depolama alanınız boş olabilir veya yalnızca desteklenmeyen dosyaları içeriyor olabilir."
@@ -16257,6 +16719,12 @@
       "Anything that needs your attention, plus emails from disabled categories": [
         "Dikkatinizi gerektiren her şey ve kapatılmış kategorilerden gelen e-postalar"
       ],
+      "API access": [
+        "API erişimi"
+      ],
+      "API key": [
+        "API anahtarı"
+      ],
       "App password": [
         "Uygulama parolası"
       ],
@@ -16440,6 +16908,15 @@
       "Category": [
         "Kategori"
       ],
+      "Characters": [
+        "Karakter"
+      ],
+      "Characters in": [
+        "Karakterler"
+      ],
+      "Characters out": [
+        "Çıkış karakterleri"
+      ],
       "Choose a name for the generated certificate file": [
         "Oluşturulan sertifika dosyasının adını yazın"
       ],
@@ -16571,6 +17048,9 @@
       ],
       "Create password": [
         "Parola oluştur"
+      ],
+      "Created": [
+        "Oluşturulma"
       ],
       "Credits": [
         "Kredi"
@@ -16813,6 +17293,9 @@
       "Expires": [
         "Geçerlilik süresi sonu"
       ],
+      "Expires in": [
+        "Geçerlilik sonu"
+      ],
       "File": [
         "Dosya"
       ],
@@ -16845,9 +17328,6 @@
       ],
       "Free": [
         "Free"
-      ],
-      "Free trial": [
-        "Ücretsiz deneme"
       ],
       "Free VPN included": [
         "Free VPN ile"
@@ -16945,6 +17425,12 @@
       "Inherit color from parent folder": [
         "Üst klasörün rengi devralınsın"
       ],
+      "Input": [
+        "Giriş"
+      ],
+      "Input tokens": [
+        "Giriş token'ları"
+      ],
       "Integrated 2FA authenticator": [
         "Bütünleşik iki adımlı kimlik doğrulayıcı"
       ],
@@ -16986,6 +17472,9 @@
       ],
       "Key": [
         "Anahtar"
+      ],
+      "Key name": [
+        "Anahtar adı"
       ],
       "Key strength": [
         "Anahtar karmaşıklığı"
@@ -17088,6 +17577,9 @@
       ],
       "Maximum number of words": [
         "En fazla sözcük sayısı"
+      ],
+      "Member": [
+        "Üye"
       ],
       "Members without 2FA": [
         "İki adımlı doğrulama kullanmayan üyeler"
@@ -17281,6 +17773,9 @@
       "Other amount": [
         "Diğer tutar"
       ],
+      "Output tokens": [
+        "Çıktı token'ları"
+      ],
       "Parent domain and subdomains (default)": [
         "Ana etki alanı ve alt etki alanları (varsayılan)"
       ],
@@ -17316,6 +17811,9 @@
       ],
       "Pending": [
         "Bekliyor"
+      ],
+      "Period": [
+        "Dönem"
       ],
       "Phone number": [
         "Telefon numarası"
@@ -17627,6 +18125,9 @@
       "Statement": [
         "Değerlendirme"
       ],
+      "Status": [
+        "Durum"
+      ],
       "Sticky labels": [
         "Etiketler sabitlensin"
       ],
@@ -17702,6 +18203,9 @@
       "Token name": [
         "Kod adı"
       ],
+      "Tokens": [
+        "Token'lar"
+      ],
       "Total": [
         "Toplam"
       ],
@@ -17731,6 +18235,9 @@
       ],
       "Unlimited logins and devices": [
         "Sınırsız sayıda oturum açma ve aygıt"
+      ],
+      "Unlocks free trial": [
+        "Ücretsiz denemenin kilidini açar"
       ],
       "Updates": [
         "Güncellemeler"
@@ -19341,8 +19848,8 @@
       "Back": [
         "Geri"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "${ MEET_SHORT_APP_NAME } uygulamasına dön"
+      "Back to ${ appName }": [
+        "${ appName } uygulamasına dön"
       ],
       "Back to calendar": [
         "Takvime dön"
@@ -21089,6 +21596,15 @@
       "Label as...": [
         "Etiketle..."
       ],
+      "Last 30 days": [
+        "Son 30 gün"
+      ],
+      "Last 7 days": [
+        "Son 7 gün"
+      ],
+      "Last 90 days": [
+        "Son 90 gün"
+      ],
       "Left to Right": [
         "Soldan sağa"
       ],
@@ -21139,6 +21655,9 @@
       ],
       "Plain text": [
         "Düz yazı"
+      ],
+      "Previous 30 days": [
+        "Önceki 30 gün"
       ],
       "Push notifications": [
         "Anlık bildirimler"
@@ -22448,6 +22967,9 @@
       "Data retention": [
         "Verileri saklama süresi"
       ],
+      "Devices": [
+        "Aygıtlar"
+      ],
       "Domain names": [
         "Etki alanı adları"
       ],
@@ -22459,6 +22981,9 @@
       ],
       "No permission": [
         "İzin verilmemiş"
+      ],
+      "Organization filters": [
+        "Organizasyon filtreleri"
       ],
       "Organization key": [
         "Kuruluş anahtarı"
@@ -22536,6 +23061,83 @@
       ],
       "update": [
         "güncelle"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Etki alanlarını ekleyin ve doğrulayın, genel adresi ayarlayın"
+      ],
+      "Choose which apps and features can be used": [
+        "Hangi uygulamaların ve özelliklerin kullanılabileceğini seçin"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Kuruluşunuzun e-postalarının ne kadar süreyle saklanacağını belirleyin"
+      ],
+      "Create, edit and assign admin roles": [
+        "Yönetici rollerini oluşturun, düzenleyin ve atayın"
+      ],
+      "Manage groups of your organization": [
+        "Kuruluşunuzdaki grupları yönetin"
+      ],
+      "Manage service accounts and their access": [
+        "Hizmet hesaplarını ve erişim haklarını yönetin"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Paylaşılan ${ VPN_SHORT_APP_NAME } sunucularını ve bunları kimlerin kullanabileceğini yönetin"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "${ PASS_SHORT_APP_NAME } otomatik doldurmanın devre dışı bırakıldığı siteleri yönet"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Tüm üyeler için istenmeyen, engelleme ve izin listelerini yönetin"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Kuruluşunuzun verilerini koruyan anahtarı yönetin"
+      ],
+      "Manage users of your organization": [
+        "Kuruluşunuzdaki kullanıcıları yönetin"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Kuruluşunuzun kasalarının sahiplerini yönetin"
+      ],
+      "See and remove the devices users sign in with": [
+        "Kullanıcıların oturum açarken kullandıkları aygıtları görüntüleyin ve kaldırın"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "${ VPN_SHORT_APP_NAME } ağ geçitlerinizdeki bağlantıları ve değişiklikleri görüntüleyin"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Ekibinizin ${ PASS_SHORT_APP_NAME } uygulamasını nasıl kullandığını görün"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Parola durumunu ve ${ PASS_SHORT_APP_NAME } kullanımını inceleyin"
+      ],
+      "See who signed in to your accounts and when": [
+        "Hesaplarınızda kimlerin ne zaman oturum açtığını görün"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Parola kuralları ve iki adımlı doğrulama gerekliliklerini belirleyin"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Kasa oluşturma, kilitleme ve paylaşma kuralları belirleyin"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Üyeler tarafından oluşturulan parolalar için kurallar belirleyin"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "${ VPN_SHORT_APP_NAME } ağ geçitlerini kurun, sunucuları ekleyin ve kullanıcılara atayın"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Kimlik sağlayıcınızla tek oturum açma özelliğini kurun"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Kuruluşunuzun adını, logosunu ve marka kimliğini belirleyin"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Kimlik sağlayıcınızdaki kullanıcıları otomatik olarak eşitleyin"
+      ],
+      "Update the encryption keys of users": [
+        "Kullanıcıların şifreleme anahtarlarını güncelleyin"
       ]
     },
     "Permission section": {
@@ -22622,6 +23224,9 @@
       ],
       "e.g. https://idp.example.com/XXXXX": [
         "örnek: https://idp.ornek.com/XXXXX"
+      ],
+      "e.g. My automation script": [
+        "Örnek: Otomasyon betiğim"
       ],
       "E.g., ": [
         "Örneğin, "
@@ -22902,8 +23507,8 @@
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Tüm ${ BRAND_NAME } uygulamalarını güncellemelisiniz**: Yeni anahtarlarınız uygulamaların eski sürümlerinde çalışmayacak."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Hesap erişiminizi sürdürmek için tüm ${ BRAND_NAME } uygulamalarını güncelleyin**: Bu seçeneği etkinleştirdiğinizde eski uygulama sürümlerinde oturum açamayacaksınız."
       ]
     },
     "PQC key generation": {
@@ -26950,6 +27555,9 @@
       "Fingerprint copied to clipboard": [
         "Parmak izi panoya kopyalandı"
       ],
+      "Funds added": [
+        "Hesaba ekleme yapıldı"
+      ],
       "Gift code applied": [
         "Hediye kodu uygulandı"
       ],
@@ -27652,6 +28260,9 @@
       "Add filter": [
         "Süzgeç ekle"
       ],
+      "Add funds": [
+        "Hesaba ekleme yap"
+      ],
       "Add new company": [
         "Yeni birim ekle"
       ],
@@ -27742,6 +28353,12 @@
       "Anytime, anywhere access": [
         "Her zaman, her yerden erişim"
       ],
+      "API keys": [
+        "API anahtarları"
+      ],
+      "API usage": [
+        "API kullanımı"
+      ],
       "App": [
         "Uygulama"
       ],
@@ -27804,6 +28421,9 @@
       ],
       "Backup and export": [
         "Yedekleme ve dışa aktarma"
+      ],
+      "Balance": [
+        "Bakiye"
       ],
       "Billing cycle": [
         "Fatura dönemi"
@@ -28795,6 +29415,9 @@
       "Managers": [
         "Yöneticiler"
       ],
+      "Members": [
+        "Üyeler"
+      ],
       "Messages": [
         "İletiler"
       ],
@@ -28980,6 +29603,9 @@
       ],
       "Pause list": [
         "Duraklatma listesi"
+      ],
+      "Pay as you go": [
+        "Kullandığın kadar öde"
       ],
       "Pay invoice": [
         "Faturayı öde"
@@ -29428,9 +30054,6 @@
       "Stay secure and connected anywhere": [
         "Her yerde güvende ve bağlı kalın"
       ],
-      "Storage for your import": [
-        "İçe aktarmanız için depolama alanı"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "${ passPlusPlanName } ile tüm aygıtlarınızda güvenliğinizi artırın. ${ upgradeButton }"
       ],
@@ -29518,6 +30141,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Bu elektronik tabloyu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
+      ],
+      "Today": [
+        "Bugün"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } ile sorun çözün"
@@ -29713,6 +30339,9 @@
       ],
       "WireGuard configuration": [
         "WireGuard yapılandırması"
+      ],
+      "With free trial": [
+        "Ücretsiz deneme ile"
       ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "${ BRAND_NAME } hesabınızla tüm ${ BRAND_NAME } uygulamalarına erişebilirsiniz"

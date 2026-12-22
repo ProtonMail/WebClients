@@ -76,6 +76,9 @@
       "Allow list": [
         "白名单"
       ],
+      "API usage": [
+        "API 用量"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -845,6 +848,9 @@
       "Create Gateway": [
         "创建网关"
       ],
+      "Create key": [
+        "创建密钥"
+      ],
       "Create label": [
         "新建标签"
       ],
@@ -896,6 +902,9 @@
       "Delete": [
         "删除"
       ],
+      "Delete ${ token.Name }": [
+        "删除 ${ token.Name }"
+      ],
       "Delete account": [
         "删除账户"
       ],
@@ -919,6 +928,9 @@
       ],
       "Delete group": [
         "删除组"
+      ],
+      "Delete key": [
+        "删除密钥"
       ],
       "Delete link": [
         "删除链接"
@@ -4027,6 +4039,31 @@
         "展开"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "取消"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "无法获取您的加密密钥"
+      ],
+      "Failed to create API key": [
+        "创建 API 密钥失败"
+      ],
+      "Failed to delete API key": [
+        "删除 API 密钥失败"
+      ],
+      "Failed to load API keys": [
+        "加载 API 密钥失败"
+      ],
+      "Name is required": [
+        "昵称 (必填)"
+      ],
+      "Name must be 191 characters or fewer": [
+        "名称不得超过 191 个字符"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "访问高级 AI 模型"
@@ -4095,8 +4132,14 @@
       "AI assistant that respects your privacy": [
         "尊重您隐私的 AI 助手"
       ],
+      "Expires tomorrow": [
+        "明天过期"
+      ],
       "High-speed chats and advanced AI features.": [
         "高速聊天和高级 AI 功能"
+      ],
+      "Loading usage…": [
+        "正在加载使用量…"
       ],
       "Open source": [
         "开源"
@@ -4105,12 +4148,63 @@
         "私密视频通话，用于重要会话。"
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "输出"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "返回会话"
       ],
       "Conversations": [
         "会话"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API 密钥已删除"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 年"
+      ],
+      "180 days": [
+        "180 天"
+      ],
+      "30 days": [
+        "30 天"
+      ],
+      "90 days": [
+        "90 天"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "启用"
+      ],
+      "Expired": [
+        "已过期"
+      ],
+      "Expiring soon": [
+        "即将过期"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "创建新的 API 密钥"
+      ],
+      "No API keys yet": [
+        "暂无 API 密钥"
+      ],
+      "Your new API key": [
+        "您的新 API 密钥"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "这是您唯一一次看到此密钥的机会。请立即复制！"
       ]
     },
     "color": {
@@ -5608,9 +5702,6 @@
       ],
       "Bring over your files and folders from another provider.": [
         "从其他服务商迁移您的文件和文件夹。"
-      ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "借助迁移助手，只需几步即可将团队的邮件、日历和联系人迁移到 ${ BRAND_NAME }。"
@@ -8389,6 +8480,9 @@
       ],
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "上传的文件不是有效的私钥。请验证并重试。"
+      ],
+      "Usage couldn't be loaded. Try again later.": [
+        "无法获取使用量。请稍候重试。"
       ],
       "Use an email on a domain configured for SSO": [
         "使用已配置 SSO 的域名下的邮箱"
@@ -12594,6 +12688,9 @@
       "Loading preview": [
         "正在载入预览"
       ],
+      "Loading usage…": [
+        "正在加载使用量…"
+      ],
       "Loading...": [
         "加载中..."
       ],
@@ -16140,6 +16237,9 @@
       "Create password": [
         "创建密码"
       ],
+      "Created": [
+        "创建时间"
+      ],
       "Credits": [
         "余额"
       ],
@@ -16377,6 +16477,9 @@
       "Expires": [
         "有效期至"
       ],
+      "Expires in": [
+        "有效期至"
+      ],
       "File": [
         "文件"
       ],
@@ -16409,9 +16512,6 @@
       ],
       "Free": [
         "Free"
-      ],
-      "Free trial": [
-        "免费试用"
       ],
       "Free VPN included": [
         "包含免费 VPN"
@@ -16550,6 +16650,9 @@
       ],
       "Key": [
         "密钥"
+      ],
+      "Key name": [
+        "密钥名称"
       ],
       "Key strength": [
         "密钥强度"
@@ -17186,6 +17289,9 @@
       ],
       "Statement": [
         "要求"
+      ],
+      "Status": [
+        "状态"
       ],
       "Sticky labels": [
         "自动加标签"
@@ -18870,8 +18976,8 @@
       "Back": [
         "后退"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "返回 ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "返回 ${ appName }"
       ],
       "Back to calendar": [
         "返回日历"
@@ -20584,6 +20690,15 @@
       "Label as...": [
         "标记为..."
       ],
+      "Last 30 days": [
+        "最近 30 天"
+      ],
+      "Last 7 days": [
+        "最近 7 天"
+      ],
+      "Last 90 days": [
+        "最近 90 天"
+      ],
       "Left to Right": [
         "从左到右"
       ],
@@ -21977,6 +22092,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "类似于 https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "例如：我的自动化脚本"
+      ],
       "E.g., ": [
         "例如："
       ],
@@ -22251,11 +22369,6 @@
     "PQC adress key generation": {
       "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
         "无法生成地址密钥！若要激活后量子保护，您需要为每个地址完成新后量子加密密钥的生成。"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**您必须更新所有 ${ BRAND_NAME } 应用**：您的新密钥将无法在旧版本应用上使用。"
       ]
     },
     "PQC key generation": {
@@ -26967,6 +27080,9 @@
       "Anytime, anywhere access": [
         "随时随地访问"
       ],
+      "API usage": [
+        "API 用量"
+      ],
       "App": [
         "应用"
       ],
@@ -28001,6 +28117,9 @@
       ],
       "Managers": [
         "管理员"
+      ],
+      "Members": [
+        "成员"
       ],
       "Messages": [
         "邮件"

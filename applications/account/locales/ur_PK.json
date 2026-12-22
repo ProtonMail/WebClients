@@ -764,6 +764,9 @@
       "Create Gateway": [
         "گیٹ وے بنائیں"
       ],
+      "Create key": [
+        "کلید بنائیں"
+      ],
       "Create label": [
         "لیبل بنائیں"
       ],
@@ -812,6 +815,9 @@
       "Delete": [
         "حذف کریں"
       ],
+      "Delete ${ token.Name }": [
+        "${ token.Name } حذف کریں"
+      ],
       "Delete account": [
         "اکاؤنٹ حذف کریں"
       ],
@@ -835,6 +841,9 @@
       ],
       "Delete group": [
         "گروپ حذف کریں"
+      ],
+      "Delete key": [
+        "کلید حذف کریں"
       ],
       "Delete link": [
         "لنک حذف کریں"
@@ -3701,6 +3710,31 @@
         "توسیع کریں"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "منسوخ کریں"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "آپ کی انکرپشن کلید حاصل نہیں کی جا سکی۔"
+      ],
+      "Failed to create API key": [
+        "API کلید نہیں بنائی جا سکی۔"
+      ],
+      "Failed to delete API key": [
+        "API کلید حذف نہیں کی جا سکی۔"
+      ],
+      "Failed to load API keys": [
+        "API کلیدیں لوڈ نہیں ہو سکیں۔"
+      ],
+      "Name is required": [
+        "نام درکار ہے"
+      ],
+      "Name must be 191 characters or fewer": [
+        "نام 191 حروف یا اس سے کم ہونا چاہیے"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "جدید AI ماڈلز تک رسائی"
@@ -3769,8 +3803,14 @@
       "AI assistant that respects your privacy": [
         "AI اسسٹنٹ جو آپ کی رازداری کا احترام کرتا ہے"
       ],
+      "Expires tomorrow": [
+        "میعاد کل ختم ہو گی"
+      ],
       "High-speed chats and advanced AI features.": [
         "تیز رفتار چیٹس اور جدید AI خصوصیات"
+      ],
+      "Loading usage…": [
+        "استعمال لوڈ ہو رہا ہے…"
       ],
       "Open source": [
         "اوپن سورس"
@@ -3779,12 +3819,63 @@
         "اہم گفتگوؤں کے لیے نجی ویڈیو کالز۔"
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "آؤٹ پٹ"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "گفتگوؤں پر واپس جائیں"
       ],
       "Conversations": [
         "گفتگوئیں"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API کلید حذف ہو گئی۔"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 سال"
+      ],
+      "180 days": [
+        "180 دن"
+      ],
+      "30 days": [
+        "30 دن"
+      ],
+      "90 days": [
+        "90 دن"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "فعال"
+      ],
+      "Expired": [
+        "میعاد ختم ہوچکا"
+      ],
+      "Expiring soon": [
+        "جلد میعاد ختم ہو گی"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "نئی API کلید بنائیں"
+      ],
+      "No API keys yet": [
+        "ابھی کوئی API کلید نہیں"
+      ],
+      "Your new API key": [
+        "آپ کی نئی API کلید"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "آپ یہ کلید صرف ایک بار دیکھیں گے۔ اسے ابھی کاپی کریں۔"
       ]
     },
     "color": {
@@ -14898,6 +14989,9 @@
       "Create password": [
         "پاس ورڈ بنائیں"
       ],
+      "Created": [
+        "بنائی گئی"
+      ],
       "Credits": [
         "کریڈٹس"
       ],
@@ -15124,6 +15218,9 @@
       "Expires": [
         "میعاد ختم ہوتی ہے"
       ],
+      "Expires in": [
+        "میعاد ختم ہونے میں"
+      ],
       "File": [
         "فائل"
       ],
@@ -15282,6 +15379,9 @@
       ],
       "Key": [
         "کلید"
+      ],
+      "Key name": [
+        "کلید کا نام"
       ],
       "Key strength": [
         "کلید کی طاقت"
@@ -15862,6 +15962,9 @@
       ],
       "Statement": [
         "بیان"
+      ],
+      "Status": [
+        "حیثیت"
       ],
       "Sticky labels": [
         "چسپاں لیبلز"
@@ -17400,9 +17503,6 @@
       ],
       "Back": [
         "واپس جائیں"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "${ MEET_SHORT_APP_NAME } پر واپس جائیں"
       ],
       "Back to calendar": [
         "کیلنڈر پر واپس جائیں"
@@ -20379,6 +20479,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "مثلاً https://idp.example.pk/XXXXX"
       ],
+      "e.g. My automation script": [
+        "مثلاً میری آٹومیشن اسکرپٹ"
+      ],
       "E.g., ": [
         "مثلاً، "
       ],
@@ -20615,11 +20718,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "${ upsellPlanTitle } پر اپ گریڈ کریں"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**${ BRAND_NAME } کی تمام ایپس اپ ڈیٹ کرنا لازم ہے**: آپ کی نئی کلیدیں پرانے ایپ ورژنز پر کام نہیں کریں گی۔"
       ]
     },
     "PQC key generation": {
@@ -26022,6 +26120,9 @@
       ],
       "Manage managers": [
         "مینیجرز کا انتظام"
+      ],
+      "Members": [
+        "ارکان"
       ],
       "Messages": [
         "پیغامات"
