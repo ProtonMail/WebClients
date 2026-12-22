@@ -255,6 +255,43 @@ describe('SubscriptionContainer', () => {
         expect(screen.queryByTestId('b2c-plan')).not.toBeInTheDocument();
     });
 
+    it.each([PLANS.VPN2024, PLANS.VPN_PASS_BUNDLE])('offers Pass on the %s checkout', async (plan) => {
+        props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+        props.planIDs = { [plan]: 1 };
+
+        await initialize(props);
+        await waitUntilChecked();
+
+        expect(screen.getByTestId('pass-bundle-banner')).toBeInTheDocument();
+    });
+
+    it.each([PLANS.VPN2024, PLANS.VPN_PASS_BUNDLE])(
+        'offers no other add-on next to Pass on the %s checkout',
+        async (plan) => {
+            props.app = 'proton-account';
+            props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+            props.planIDs = { [plan]: 1 };
+
+            await initialize(props);
+            await waitUntilChecked();
+
+            expect(screen.queryByTestId('meet-addon-banner')).not.toBeInTheDocument();
+            expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
+        }
+    );
+
+    it('keeps an existing Meet add-on removable on the VPN Plus checkout', async () => {
+        props.app = 'proton-account';
+        props.step = SUBSCRIPTION_STEPS.CHECKOUT;
+        props.planIDs = { [PLANS.VPN2024]: 1, [ADDON_NAMES.MEET_VPN2024]: 1 };
+
+        await initialize(props);
+        await waitUntilChecked();
+
+        expect(screen.getByTestId('meet-addon-active')).toBeInTheDocument();
+        expect(screen.getByTestId('pass-bundle-banner')).toBeInTheDocument();
+    });
+
     it('should open on the B2C audience by default', async () => {
         props.step = SUBSCRIPTION_STEPS.PLAN_SELECTION;
 

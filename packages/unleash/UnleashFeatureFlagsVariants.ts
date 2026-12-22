@@ -11,7 +11,6 @@ export const FLAGS_WITH_VARIANT = [
     'WebApiRateLimiter',
     'MaxContactsImport',
     'ShowLiteAppCheckoutV2',
-    'Vpn2024AddonsExperiment',
     'MeetSpotlightType',
     'OrganizationLevelEasySwitch',
     'B2BAlwaysOnWindowsRelease',
@@ -42,11 +41,6 @@ export type OrganizationLevelEasySwitchVariant = 'Config';
 export type B2BAlwaysOnWindowsReleaseVariant = 'version';
 export type MeetScreenShareAudioSupportedElectronVersionVariant = 'version';
 export type PingOMaticEventLoopIntervalVariant = 'Config';
-export type EnableVpn2024AddonsExperimentVariant =
-    | 'lumo-addon-only'
-    | 'meet-addon-only'
-    | 'pass-addon-only'
-    | 'no-addon';
 export type CheckoutCondensedAddonsVariant = 'control' | 'condensed';
 export type InboxBringYourOwnEmailCleanupExperimentVariant = 'Control' | 'Treatment';
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
@@ -78,7 +72,6 @@ type FeatureFlagVariantMap = {
     MaxContactsImport: VariantReturnType<MaxContactsImportVariant>;
     ShowLiteAppCheckoutV2: VariantReturnType<ShowLiteAppCheckoutV2Variant>;
     OrganizationLevelEasySwitch: VariantReturnType<OrganizationLevelEasySwitchVariant>;
-    Vpn2024AddonsExperiment: VariantReturnType<EnableVpn2024AddonsExperimentVariant>;
     MeetSpotlightType: VariantReturnType<MeetSpotlightTypeVariant>;
     B2BAlwaysOnWindowsRelease: VariantReturnType<B2BAlwaysOnWindowsReleaseVariant>;
     MeetScreenShareAudioSupportedElectronVersion: VariantReturnType<MeetScreenShareAudioSupportedElectronVersionVariant>;

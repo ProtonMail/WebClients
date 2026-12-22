@@ -276,12 +276,6 @@ describe('event payloads sent to Proton Analytics', () => {
         expect(sentEvent()).toMatchSnapshot();
     });
 
-    it('vpn2024_addons_experiment_seen', () => {
-        checkoutTelemetry.subscriptionContainer.reportVpn2024AddonsExperimentSeen({ variant: 'pass-addon-only' });
-
-        expect(sentEvent()).toMatchSnapshot();
-    });
-
     it('checkout_condensed_addons_experiment_seen', () => {
         checkoutTelemetry.subscriptionContainer.reportCheckoutCondensedAddonsExperimentSeen({ variant: 'condensed' });
 
