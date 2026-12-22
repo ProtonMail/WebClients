@@ -22,7 +22,7 @@ const sharedUrlLinkPage = new SharedUrlLinkPage(driver, notifications);
  * The public page of the item `uid`, as an anonymous visitor, at `/urls/TOKEN#generatedPassword` as the page reads it from the
  * address bar. Above it, as UrlsApp: the authentication store of a visitor with no session.
  */
-const renderPublicPage = (volume: FakeVolumeConfig, uid: string) => {
+const renderPublicPage = async (volume: FakeVolumeConfig, uid: string) => {
     const { drive } = createFakeDriveVolume(volume, { author: 'owner@example.com' });
     serveFakePublicLink(drive, uid);
     // Every flag off. The flag store is a vanilla zustand store, which the zustand mock does not reset: put it back.
@@ -30,7 +30,12 @@ const renderPublicPage = (volume: FakeVolumeConfig, uid: string) => {
     featureFlagStore.setState({ isEnabled: () => false });
 
     const previousUrl = window.location.href;
-    window.history.replaceState({}, '', '/urls/TOKEN#generatedPassword');
+    const link = (await drive.getSharingInfo(uid))?.urlAccess;
+    if (!link) {
+        throw new Error('Expected a public link in the test volume');
+    }
+    const { pathname, hash } = new URL(link.url);
+    window.history.replaceState({}, '', pathname + hash);
     onTestFinished(() => {
         featureFlagStore.setState({ isEnabled });
         window.history.replaceState({}, '', previousUrl);
@@ -49,14 +54,14 @@ const renderPublicPage = (volume: FakeVolumeConfig, uid: string) => {
                 <PublicPage />
             </AuthenticationProvider>
         </CompatRouter>,
-        { drive, initialUrl: '/urls/TOKEN' }
+        { drive, initialUrl: pathname }
     );
 };
 
 describe('PublicPage', () => {
     // Same check as e2e shared-file.test.ts "fails with wrong password".
     it('says that the password is wrong, and asks for it again', async () => {
-        renderPublicPage(
+        await renderPublicPage(
             {
                 sharedJpg: {
                     name: 'sharedWithPassword.jpg',
@@ -77,7 +82,7 @@ describe('PublicPage', () => {
 
     // Same check as e2e shared-file.test.ts "Expired link shows non-existing or expired page".
     it('shows the not found page for an expired link', async () => {
-        renderPublicPage(
+        await renderPublicPage(
             {
                 sharedHtml: {
                     name: 'shared.html',
