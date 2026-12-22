@@ -1,0 +1,68 @@
+$tape-stripe-period: 39.6px;
+
+.scam-check-art {
+	--scam-check-accent: var(--iris-500);
+	--scam-check-tint: 10%;
+
+	min-block-size: 9.25rem;
+	background-color: color-mix(in srgb, var(--scam-check-accent) var(--scam-check-tint), transparent);
+
+	&--info {
+		--scam-check-accent: var(--signal-info);
+		--scam-check-tint: 12%;
+	}
+
+	&--warning {
+		--scam-check-accent: var(--signal-warning);
+		--scam-check-tint: 12%;
+	}
+
+	&--danger {
+		--scam-check-accent: var(--signal-danger);
+		--scam-check-tint: 12%;
+	}
+
+	&--weak {
+		--scam-check-accent: var(--text-weak);
+		--scam-check-tint: 8%;
+	}
+}
+
+.scam-check-art-image {
+	block-size: 8rem;
+	margin-block-end: -0.3rem;
+}
+
+.scam-check-sign {
+	inset-block-start: 1rem;
+	inset-inline-start: 1.5rem;
+	border: 2px solid var(--scam-check-accent);
+}
+
+.scam-check-sign-icon {
+	color: var(--scam-check-accent);
+}
+
+.scam-check-tape {
+	block-size: 0.75rem;
+	background-image: repeating-linear-gradient(135deg, var(--amber-500) 0 14px, var(--iris-800) 14px 28px);
+
+	&--moving {
+		background-size: $tape-stripe-period $tape-stripe-period;
+		animation: scam-check-tape-move 0.8s linear infinite;
+
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+}
+
+@keyframes scam-check-tape-move {
+	from {
+		background-position: 0 0;
+	}
+
+	to {
+		background-position: $tape-stripe-period 0;
+	}
+}

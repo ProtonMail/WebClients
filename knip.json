@@ -118,13 +118,7 @@
             "ignoreDependencies": ["react-router"]
         },
         "applications/mail": {
-            "entry": [
-                "src/app/index.{ts,tsx}",
-                "src/app/eo.tsx",
-                "src/app/appBoot.ts",
-                "webpack.config.{js,ts}",
-                "src/app/components/message/scamCheck/**"
-            ],
+            "entry": ["src/app/index.{ts,tsx}", "src/app/eo.tsx", "src/app/appBoot.ts", "webpack.config.{js,ts}"],
             "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/meet": {
