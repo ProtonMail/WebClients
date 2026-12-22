@@ -1,10 +1,12 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import ModalsProvider from '@proton/components/containers/modals/Provider';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import type * as PaymentFacadeModule from '@proton/payments-ui/client-extensions/usePaymentFacade';
+import type * as BillingAddressModule from '@proton/payments-ui/ui/billing-address/hooks/useBillingAddress';
 import { getCheckoutUi, getOptimisticCheckResult } from '@proton/payments/core/checkout';
-import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { COUPON_CODES, CYCLE, PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
 import { getOptimisticPaymentStatus } from '@proton/payments/core/payment-status';
 import type { PlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
 import { PLANS_MAP } from '@proton/payments/testing/data-plans';
@@ -54,10 +56,50 @@ vi.mock('./CycleSelector', () => ({
     ),
 }));
 
+const mockSelectMethod = vi.fn();
 vi.mock('@proton/payments-ui/containers/payments/PaymentWrapper', () => ({
     __esModule: true,
-    default: () => null,
+    default: ({ confirmUserMethod }: any) => (
+        <button onClick={() => confirmUserMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_CARD, mockSelectMethod)}>
+            pay with card
+        </button>
+    ),
 }));
+
+/** The deposit address shown to the user, and the method they picked */
+const mockBitcoin = {
+    token: null as string | null,
+    selectedMethodValue: undefined as string | undefined,
+};
+vi.mock('@proton/payments-ui/client-extensions/usePaymentFacade', async (importOriginal) => {
+    const actual = await importOriginal<typeof PaymentFacadeModule>();
+    return {
+        ...actual,
+        usePaymentFacade: (...args: Parameters<typeof actual.usePaymentFacade>) => {
+            const facade = actual.usePaymentFacade(...args);
+            return {
+                ...facade,
+                selectedMethodValue: mockBitcoin.selectedMethodValue ?? facade.selectedMethodValue,
+                bitcoinChargebee: {
+                    ...facade.bitcoinChargebee,
+                    model: { ...facade.bitcoinChargebee.model, token: mockBitcoin.token },
+                },
+            };
+        },
+    };
+});
+
+const mockBillingAddressProps: { current?: { onBillingAddressChange?: (billingAddress: any) => void } } = {};
+vi.mock('@proton/payments-ui/ui/billing-address/hooks/useBillingAddress', async (importOriginal) => {
+    const actual = await importOriginal<typeof BillingAddressModule>();
+    return {
+        ...actual,
+        useBillingAddress: (props: Parameters<typeof actual.useBillingAddress>[0]) => {
+            mockBillingAddressProps.current = props;
+            return actual.useBillingAddress(props);
+        },
+    };
+});
 
 const mockAccountStepDetails = vi.fn((_: { defaultEmail?: string }) => null);
 vi.mock('../../../single-signup-v2/AccountStepDetails', () => ({
@@ -372,5 +414,92 @@ describe('VPN Step1 trial link', () => {
 
         expect(await screen.findByText(trialUsersNote)).toBeInTheDocument();
         expect(screen.queryByText(/Already have an account\?/)).not.toBeInTheDocument();
+    });
+});
+
+describe('VPN Step1 Bitcoin deposit address', () => {
+    beforeEach(() => {
+        payments.selectPlan.mockClear();
+        payments.selectNewPlan.mockClear();
+        payments.selectFullBillingAddress.mockClear();
+        mockSelectMethod.mockClear();
+        mockBitcoin.token = 'token-1';
+        mockBitcoin.selectedMethodValue = PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN;
+    });
+
+    afterEach(() => {
+        mockBitcoin.token = null;
+        mockBitcoin.selectedMethodValue = undefined;
+    });
+
+    it('changes the cycle without a warning before a deposit address is shown', async () => {
+        mockBitcoin.token = null;
+        render();
+
+        await userEvent.click(await screen.findByText('change cycle'));
+
+        expect(screen.queryByText('Change billing period?')).not.toBeInTheDocument();
+        expect(payments.selectPlan).toHaveBeenCalledWith(expect.objectContaining({ cycle: CYCLE.YEARLY }));
+    });
+
+    it('keeps the cycle when the user cancels the warning', async () => {
+        render();
+
+        await userEvent.click(await screen.findByText('change cycle'));
+        expect(await screen.findByText('Change billing period?')).toBeInTheDocument();
+
+        await userEvent.click(screen.getByTestId('bitcoin-change-cancel'));
+
+        expect(payments.selectPlan).not.toHaveBeenCalled();
+    });
+
+    it('changes the cycle once the user confirms the warning', async () => {
+        render();
+
+        await userEvent.click(await screen.findByText('change cycle'));
+        await userEvent.click(await screen.findByTestId('bitcoin-change-confirm'));
+
+        expect(payments.selectPlan).toHaveBeenCalledWith(expect.objectContaining({ cycle: CYCLE.YEARLY }));
+    });
+
+    it('warns before a code changes the amount', async () => {
+        render();
+
+        await userEvent.click(await screen.findByText('apply code'));
+        expect(await screen.findByText('Apply code?')).toBeInTheDocument();
+        expect(payments.selectNewPlan).not.toHaveBeenCalled();
+
+        await userEvent.click(screen.getByTestId('bitcoin-change-confirm'));
+
+        await waitFor(() =>
+            expect(payments.selectNewPlan).toHaveBeenCalledWith(expect.objectContaining({ coupon: 'GIFT10' }))
+        );
+    });
+
+    it('keeps the billing address of the deposit address when the user cancels the warning', async () => {
+        render();
+        await screen.findByText('change cycle');
+        payments.selectFullBillingAddress.mockClear();
+
+        act(() => mockBillingAddressProps.current?.onBillingAddressChange?.({ CountryCode: 'DE', State: null }));
+        expect(await screen.findByText('Change billing address?')).toBeInTheDocument();
+
+        await userEvent.click(screen.getByTestId('bitcoin-change-cancel'));
+
+        expect(payments.selectFullBillingAddress).not.toHaveBeenCalledWith(
+            expect.objectContaining({ CountryCode: 'DE' })
+        );
+    });
+
+    it('warns before leaving Bitcoin for another payment method', async () => {
+        render();
+
+        await userEvent.click(await screen.findByText('pay with card'));
+        expect(await screen.findByText('Change payment method?')).toBeInTheDocument();
+        expect(mockSelectMethod).not.toHaveBeenCalled();
+
+        await userEvent.click(screen.getByTestId('bitcoin-change-confirm'));
+
+        expect(mockSelectMethod).toHaveBeenCalled();
     });
 });

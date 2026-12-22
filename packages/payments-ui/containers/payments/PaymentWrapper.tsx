@@ -21,6 +21,8 @@ type Props = ReturnType<typeof usePaymentFacade> & {
     defaultMethod?: PAYMENT_METHOD_TYPES;
     themeCode: ThemeCode;
     onMethod?: (availablePaymentMethod: AvailablePaymentMethod | undefined, source?: 'user_action') => void;
+    /** Called when the user picks a payment method: it's only selected once `select` is called */
+    confirmUserMethod?: (paymentMethodValue: string | undefined, select: () => void) => void;
     onChargebeeInitialized?: () => void;
     showCardIcons?: boolean;
     startTrial?: boolean;
@@ -34,10 +36,39 @@ type Props = ReturnType<typeof usePaymentFacade> & {
     minCreditLabel?: string;
 };
 
-const PaymentWrapper = ({ methods, isAuthenticated: isAuthenticatedProp, onMethod, ...rest }: Props) => {
+const PaymentWrapper = ({
+    methods,
+    isAuthenticated: isAuthenticatedProp,
+    onMethod,
+    confirmUserMethod,
+    ...rest
+}: Props) => {
     const { UID } = useAuthentication();
     const { APP_NAME } = useConfig();
     const isAuthenticated = !!UID || !!isAuthenticatedProp;
+
+    const selectMethod = (newPaymentMethodValue: string | undefined, source: 'user_action' | undefined) => {
+        const newAvailablePaymentMethod = methods.selectMethod(newPaymentMethodValue);
+        onMethod?.(newAvailablePaymentMethod, source);
+        if (source === 'user_action' && newAvailablePaymentMethod && rest.checkResult) {
+            checkoutTelemetry.reportSubscriptionEstimationChange({
+                action: 'payment_method_changed',
+                subscription: rest.subscription,
+                userCurrency: rest.user?.Currency,
+                selectedPlanIDs: rest.checkResult.requestData.Plans,
+                selectedCurrency: rest.checkResult.Currency,
+                selectedCycle: rest.checkResult.Cycle,
+                selectedCoupon: rest.checkResult.Coupon?.Code,
+                selectedOffer: rest.checkResult.OfferName,
+                paymentMethodValue: newAvailablePaymentMethod.value,
+                paymentMethodType: newAvailablePaymentMethod.type,
+                context: rest.telemetryContext,
+                build: APP_NAME,
+                product: rest.product,
+                isTrial: rest.isTrialIntended,
+            });
+        }
+    };
 
     return (
         <PaymentsNoApi
@@ -47,26 +78,11 @@ const PaymentWrapper = ({ methods, isAuthenticated: isAuthenticatedProp, onMetho
                 const newPaymentMethodValue =
                     typeof newPaymentMethod === 'string' ? newPaymentMethod : newPaymentMethod?.value;
 
-                const newAvailablePaymentMethod = methods.selectMethod(newPaymentMethodValue);
-                onMethod?.(newAvailablePaymentMethod, source);
-                if (source === 'user_action' && newAvailablePaymentMethod && rest.checkResult) {
-                    checkoutTelemetry.reportSubscriptionEstimationChange({
-                        action: 'payment_method_changed',
-                        subscription: rest.subscription,
-                        userCurrency: rest.user?.Currency,
-                        selectedPlanIDs: rest.checkResult.requestData.Plans,
-                        selectedCurrency: rest.checkResult.Currency,
-                        selectedCycle: rest.checkResult.Cycle,
-                        selectedCoupon: rest.checkResult.Coupon?.Code,
-                        selectedOffer: rest.checkResult.OfferName,
-                        paymentMethodValue: newAvailablePaymentMethod.value,
-                        paymentMethodType: newAvailablePaymentMethod.type,
-                        context: rest.telemetryContext,
-                        build: APP_NAME,
-                        product: rest.product,
-                        isTrial: rest.isTrialIntended,
-                    });
+                if (source === 'user_action' && confirmUserMethod) {
+                    confirmUserMethod(newPaymentMethodValue, () => selectMethod(newPaymentMethodValue, source));
+                    return;
                 }
+                selectMethod(newPaymentMethodValue, source);
             }}
             lastUsedMethod={methods.lastUsedMethod}
             loading={methods.loading}
