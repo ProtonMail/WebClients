@@ -38,6 +38,7 @@ export interface AttachmentListProps {
      * its own errors.
      */
     onSaveToDrive?: (attachment: Attachment) => Promise<void>;
+    onSaveAllToDrive?: (attachments: Attachment[]) => Promise<void>;
     className?: string;
     outsideKey?: OutsideKey;
     noPaddingTop?: boolean;

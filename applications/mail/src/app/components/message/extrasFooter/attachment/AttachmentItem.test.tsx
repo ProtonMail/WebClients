@@ -416,8 +416,25 @@ describe('AttachmentItem', () => {
             expect(onSaveToDrive).toHaveBeenCalledTimes(1);
         });
 
-        it('shows the save row after the attachment once saved', async () => {
+        it('shows the save row after the attachment once a save failed', async () => {
             const { getByTestId } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                    onSaveToDrive={() => Promise.resolve()}
+                />,
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'failed' } } } }
+            );
+
+            const container = getByTestId('attachment-item');
+            expect(container.lastElementChild).toBe(getByTestId('attachment-drive-save-row'));
+        });
+
+        it('once saved, shows no line under the attachment, only its open icon', async () => {
+            const { getByTestId, queryByTestId } = await mailTestRender(
                 <AttachmentItem
                     attachment={archive}
                     primaryAction={AttachmentAction.Preview}
@@ -429,8 +446,8 @@ describe('AttachmentItem', () => {
                 { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', drivePath: '/volume/file' } } } }
             );
 
-            const container = getByTestId('attachment-item');
-            expect(container.lastElementChild).toBe(getByTestId('attachment-drive-save-row'));
+            expect(queryByTestId('attachment-drive-save-row')).toBe(null);
+            expect(getByTestId('attachment-item:archive.zip--open-in-drive')).toBeVisible();
         });
 
         it('Try again on a failed attachment calls onSaveToDrive with that attachment', async () => {
@@ -461,7 +478,7 @@ describe('AttachmentItem', () => {
                     onPrimary={noop}
                     onSecondary={noop}
                 />,
-                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saved', drivePath: '/volume/file' } } } }
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'failed' } } } }
             );
 
             expect(queryByTestId('attachment-drive-save-row')).toBe(null);

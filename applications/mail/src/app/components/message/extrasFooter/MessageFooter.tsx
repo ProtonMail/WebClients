@@ -9,9 +9,10 @@ interface Props {
     message: MessageState;
     outsideKey?: OutsideKey;
     onSaveToDrive?: (attachment: Attachment) => Promise<void>;
+    onSaveAllToDrive?: (attachments: Attachment[]) => Promise<void>;
 }
 
-const MessageFooter = ({ message, outsideKey, onSaveToDrive }: Props) => {
+const MessageFooter = ({ message, outsideKey, onSaveToDrive, onSaveAllToDrive }: Props) => {
     const attachments = getAttachments(message.data);
 
     return (
@@ -25,6 +26,7 @@ const MessageFooter = ({ message, outsideKey, onSaveToDrive }: Props) => {
                 className="message-attachments-list"
                 outsideKey={outsideKey}
                 onSaveToDrive={onSaveToDrive}
+                onSaveAllToDrive={onSaveAllToDrive}
             />
         </div>
     );

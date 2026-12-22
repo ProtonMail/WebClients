@@ -61,6 +61,25 @@ describe('useDriveRoomCheck', () => {
         expect(createNotification).toHaveBeenCalledWith({ text: contactAdministratorText, type: 'error' });
     });
 
+    it.each([
+        [
+            'someone who can manage billing',
+            [true, false] as [boolean, boolean],
+            'Not enough Drive storage to save these attachments. Free up space in Drive and try again.',
+        ],
+        [
+            "someone who can't manage billing",
+            [false, false] as [boolean, boolean],
+            'Not enough Drive storage to save these attachments. Free up space in Drive or contact your administrator to get more storage.',
+        ],
+    ])('says these attachments for several files, to %s', (_, canUpdateBilling, text) => {
+        const { result } = setup(canUpdateBilling);
+
+        result.current.showDriveFullError({ hasMultipleAttachments: true });
+
+        expect(createNotification).toHaveBeenCalledWith({ text, type: 'error' });
+    });
+
     it('uses the free-up-space wording while billing permissions are still loading', () => {
         const { result } = setup([false, true]);
 

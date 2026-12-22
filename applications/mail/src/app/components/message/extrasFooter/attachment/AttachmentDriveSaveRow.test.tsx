@@ -33,11 +33,10 @@ describe('AttachmentDriveSaveRow', () => {
         expect(queryByTestId('attachment-drive-save-row')).toBe(null);
     });
 
-    it('says Saved to Drive with no link', async () => {
-        const { getByText, queryByRole } = await renderRow({ status: 'saved', drivePath: '/volume/file' });
+    it('shows nothing once saved, as the open icon on the attachment shows it', async () => {
+        const { queryByTestId } = await renderRow({ status: 'saved', drivePath: '/volume/file' });
 
-        getByText('Saved to Drive');
-        expect(queryByRole('button')).toBe(null);
+        expect(queryByTestId('attachment-drive-save-row')).toBe(null);
     });
 
     it("the couldn't-save row shows Couldn't save, and Try again calls onRetry", async () => {

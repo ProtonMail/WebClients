@@ -9,7 +9,7 @@ import useAppLink from '@proton/components/components/link/useAppLink';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { ConnectionError, ProtonDriveError } from '@proton/drive/sdk';
 import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
-import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
+import type { MessageState, MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { event, initialize } from '@proton/mail-message/store/messages/read/messagesReadActions';
 import { APPS, EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
@@ -45,7 +45,7 @@ const failedTitle = "Couldn't save “invoice.pdf” to Proton Drive";
 const generalSentence = 'We hit a snag while encrypting your file.';
 
 const drive = { uid: 'drive' } as unknown as ProtonDriveClient;
-const message = { localID: 'message' } as MessageStateWithData;
+const message = { localID: 'message', data: { ID: 'message' } } as MessageStateWithData;
 const attachment: Attachment = { ID: 'attachment', Name: 'invoice.pdf', MIMEType: 'application/pdf', Size: 3 };
 const otherAttachment: Attachment = { ID: 'other', Name: 'budget.xlsx', MIMEType: 'application/vnd.ms-excel', Size: 3 };
 const file: DriveFile = { data: new Uint8Array([1, 2, 3]), name: 'invoice.pdf', mediaType: 'application/pdf', size: 3 };
@@ -74,10 +74,12 @@ const driveFull = () => {
 
 const createDeferred = <T,>() => {
     let resolve: (value: T) => void = () => {};
-    const promise = new Promise<T>((_resolve) => {
+    let reject: (reason: unknown) => void = () => {};
+    const promise = new Promise<T>((_resolve, _reject) => {
         resolve = _resolve;
+        reject = _reject;
     });
-    return { promise, resolve };
+    return { promise, resolve, reject };
 };
 
 describe('useSaveAttachmentToDrive', () => {
@@ -86,12 +88,16 @@ describe('useSaveAttachmentToDrive', () => {
     const appLink = vi.fn();
     const hasDriveRoom = vi.fn();
     const showDriveFullError = vi.fn();
-    const prepareForDrive = vi.fn();
+    const prepareForDrive = vi.fn<ReturnType<typeof useDownload>['prepareForDrive']>();
     let onSaveToDrive: ((attachment: Attachment) => Promise<void>) | undefined;
+    let onSaveAllToDrive: ((attachments: Attachment[]) => Promise<void>) | undefined;
+
+    let messageToSave: MessageState = message;
 
     const Harness = () => {
-        const result = useSaveAttachmentToDrive(message);
+        const result = useSaveAttachmentToDrive(messageToSave);
         onSaveToDrive = result.onSaveToDrive;
+        onSaveAllToDrive = result.onSaveAllToDrive;
         return <>{result.confirmSaveModal}</>;
     };
 
@@ -100,12 +106,15 @@ describe('useSaveAttachmentToDrive', () => {
         fits = true,
         prepared = { status: 'ready', file },
         saves = {},
+        messageState = message,
     }: {
         isDriveAvailable?: boolean;
         fits?: boolean;
         prepared?: PreparedDriveFile;
         saves?: AttachmentDriveSavesState;
+        messageState?: MessageState;
     } = {}) => {
+        messageToSave = messageState;
         vi.mocked(useMailDrive).mockReturnValue({ drive: isDriveAvailable ? drive : null, isDriveAvailable });
         vi.mocked(useDriveRoomCheck).mockReturnValue({ hasDriveRoom, showDriveFullError });
         vi.mocked(useDownload).mockReturnValue({ prepareForDrive } as unknown as ReturnType<typeof useDownload>);
@@ -126,6 +135,7 @@ describe('useSaveAttachmentToDrive', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         onSaveToDrive = undefined;
+        onSaveAllToDrive = undefined;
     });
 
     const renderLastMessage = () => {
@@ -166,10 +176,11 @@ describe('useSaveAttachmentToDrive', () => {
         vi.mocked(saveToDrive).mockRejectedValue(driveFailed(new TypeError('Failed to fetch')));
     };
 
-    it("gives no handler while Drive isn't available", async () => {
+    it("gives no handlers while Drive isn't available", async () => {
         await setup({ isDriveAvailable: false });
 
         expect(onSaveToDrive).toBeUndefined();
+        expect(onSaveAllToDrive).toBeUndefined();
     });
 
     it('saves a ready attachment with the client and prepared file, and shows a success message with the padlock icon that closes itself', async () => {
@@ -221,6 +232,16 @@ describe('useSaveAttachmentToDrive', () => {
         expect(showDriveFullError).toHaveBeenCalledTimes(1);
         expect(createNotification).not.toHaveBeenCalled();
         expect(traceInitiativeError).not.toHaveBeenCalled();
+    });
+
+    it("fails with Mail's sentence, without fetching the attachment, while the email's details haven't loaded", async () => {
+        await setup({ messageState: { localID: message.localID } });
+
+        await onSaveToDrive!(attachment);
+
+        expect(prepareForDrive).not.toHaveBeenCalled();
+        expect(saveToDrive).not.toHaveBeenCalled();
+        expectFailedNotification("We couldn't get the attachment from Proton Mail.");
     });
 
     it("doesn't upload an attachment that can't be decrypted, shows a short error with no Try again and reports nothing", async () => {
@@ -596,6 +617,311 @@ describe('useSaveAttachmentToDrive', () => {
             expect(store.getState().attachmentDriveSaves[attachment.ID!]).toEqual({ status: 'failed' });
             expect(createNotification).not.toHaveBeenCalled();
             expect(saveToDrive).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('Save all', () => {
+        type SavedFile = { drivePath: string; name: string };
+        const thirdAttachment: Attachment = {
+            ID: 'third',
+            Name: 'contract.docx',
+            MIMEType: 'application/msword',
+            Size: 3,
+        };
+        const savedInvoice = { drivePath: '/volume/invoice', name: 'invoice.pdf' };
+        const savedBudget = { drivePath: '/volume/budget', name: 'budget.xlsx' };
+        const savedContract = { drivePath: '/volume/contract', name: 'contract.docx' };
+        const uploadFailure = () => driveFailed(new TypeError('Failed to fetch'));
+        const badlySigned = (name: string): PreparedDriveFile => ({
+            status: 'signatureInvalid',
+            file: { ...file, name },
+        });
+
+        // Each attachment is prepared as its own file (or as given by name), and each upload waits until settled
+        const holdUploads = (prepared: Record<string, PreparedDriveFile | Promise<PreparedDriveFile>> = {}) => {
+            const uploads = new Map<string, ReturnType<typeof createDeferred<SavedFile>>>();
+            prepareForDrive.mockImplementation(async (_message: MessageStateWithData, { Name = '' }: Attachment) => {
+                return prepared[Name] ?? { status: 'ready', file: { ...file, name: Name } };
+            });
+            vi.mocked(saveToDrive).mockImplementation((_client, { name }) => {
+                const upload = createDeferred<SavedFile>();
+                uploads.set(name, upload);
+                return upload.promise;
+            });
+            // The latest upload of the attachment
+            return (uploaded: Attachment) => uploads.get(uploaded.Name!)!;
+        };
+
+        const successMessages = () => {
+            return createNotification.mock.calls.filter(([options]) => options.type === 'success');
+        };
+
+        const preparedAttachmentIDs = () => {
+            return prepareForDrive.mock.calls.map(([, prepared]) => prepared.ID);
+        };
+
+        it('starts only the attachments not saving or saved, checking room for their sizes together', async () => {
+            const savedAttachment: Attachment = { ID: 'saved', Name: 'saved.pdf', Size: 100 };
+            const savingAttachment: Attachment = { ID: 'saving', Name: 'saving.pdf', Size: 200 };
+            const failedAttachment: Attachment = { ...otherAttachment, Size: 5 };
+            await setup({
+                saves: {
+                    saved: { status: 'saved', drivePath: '/volume/saved' },
+                    saving: { status: 'saving' },
+                    [failedAttachment.ID!]: { status: 'failed' },
+                },
+            });
+            holdUploads();
+
+            void onSaveAllToDrive!([attachment, savedAttachment, savingAttachment, failedAttachment]);
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            expect(hasDriveRoom).toHaveBeenNthCalledWith(1, 3 + 5);
+            expect(preparedAttachmentIDs()).toEqual([attachment.ID, failedAttachment.ID]);
+        });
+
+        it("marks the saves it starts as Save all's, while a save from the attachment's own button isn't", async () => {
+            const { store } = await setup();
+            holdUploads();
+
+            void onSaveToDrive!(otherAttachment);
+            void onSaveAllToDrive!([attachment, otherAttachment]);
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            expect(store.getState().attachmentDriveSaves[attachment.ID!]).toHaveProperty('isFromSaveAll', true);
+            expect(store.getState().attachmentDriveSaves[otherAttachment.ID!]).not.toHaveProperty('isFromSaveAll');
+        });
+
+        it("starts nothing and shows Drive full once, for several attachments, when they don't fit together", async () => {
+            const { store } = await setup({ fits: false });
+
+            await onSaveAllToDrive!([attachment, otherAttachment]);
+
+            expect(showDriveFullError).toHaveBeenCalledTimes(1);
+            expect(showDriveFullError).toHaveBeenCalledWith({ hasMultipleAttachments: true });
+            expect(prepareForDrive).not.toHaveBeenCalled();
+            expect(store.getState().attachmentDriveSaves).toEqual({});
+        });
+
+        it("shows Drive full for one attachment when only one is left to start and it doesn't fit", async () => {
+            await setup({ fits: false, saves: { other: { status: 'saved', drivePath: '/volume/budget' } } });
+
+            await onSaveAllToDrive!([attachment, otherAttachment]);
+
+            expect(showDriveFullError).toHaveBeenCalledTimes(1);
+            expect(showDriveFullError).toHaveBeenCalledWith({ hasMultipleAttachments: false });
+        });
+
+        it('asks the signature question once, for several attachments, and Save uploads every badly signed one', async () => {
+            await setup();
+            holdUploads({ 'invoice.pdf': badlySigned('invoice.pdf'), 'budget.xlsx': badlySigned('budget.xlsx') });
+
+            void onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(prepareForDrive).toHaveBeenCalledTimes(2));
+            expect(
+                await screen.findByText('Do you want to save these attachments anyway?', { exact: false })
+            ).toBeInTheDocument();
+            fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+        });
+
+        it('Cancel on the signature question skips only the badly signed attachments', async () => {
+            const { store } = await setup();
+            const upload = holdUploads({
+                'invoice.pdf': badlySigned('invoice.pdf'),
+                'contract.docx': badlySigned('contract.docx'),
+            });
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment, thirdAttachment]);
+            fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(1));
+            upload(otherAttachment).resolve(savedBudget);
+            await saving;
+
+            expect(saveToDrive).toHaveBeenCalledWith(drive, { ...file, name: 'budget.xlsx' }, expect.any(Function));
+            expect(store.getState().attachmentDriveSaves).toEqual({
+                other: { status: 'saved', drivePath: '/volume/budget' },
+            });
+        });
+
+        it('shows Drive full once, for several attachments, when Drive refuses more than one of them for space', async () => {
+            await setup();
+            const upload = holdUploads();
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(attachment).reject(driveFull());
+            upload(otherAttachment).reject(driveFull());
+            await saving;
+
+            expect(showDriveFullError).toHaveBeenCalledTimes(1);
+            expect(showDriveFullError).toHaveBeenCalledWith({ hasMultipleAttachments: true });
+        });
+
+        it("gives an attachment that can't be decrypted its own named error at once, and saves the others", async () => {
+            await setup();
+            const upload = holdUploads({ 'budget.xlsx': { status: 'cannotSave' } });
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(1));
+            expect(createNotification).toHaveBeenCalledTimes(1);
+            renderLastMessage();
+            expect(screen.getByText("“budget.xlsx” can't be saved to Proton Drive.")).toBeInTheDocument();
+
+            upload(attachment).resolve(savedInvoice);
+            await saving;
+            expect(successMessages()).toHaveLength(1);
+        });
+
+        it('ends with one message counting the saved files, shown once the last save ends, whose Open Drive opens My files', async () => {
+            const { store } = await setup();
+            const upload = holdUploads();
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(otherAttachment).resolve(savedBudget);
+            await vi.waitFor(() =>
+                expect(store.getState().attachmentDriveSaves[otherAttachment.ID!]?.status).toBe('saved')
+            );
+            expect(successMessages()).toHaveLength(0);
+            upload(attachment).resolve(savedInvoice);
+            await saving;
+
+            expect(createNotification).toHaveBeenCalledTimes(1);
+            expect(createNotification).toHaveBeenCalledWith({
+                type: 'success',
+                text: expect.anything(),
+                icon: IcLockCheckFilled,
+            });
+            renderLastMessage();
+            expect(screen.getByText('2 files saved securely to Proton Drive')).toBeInTheDocument();
+            fireEvent.click(screen.getByRole('button', { name: 'Open Drive' }));
+            expect(appLink).toHaveBeenCalledWith('/', APPS.PROTONDRIVE, true);
+        });
+
+        it("ends with the file's own saved message when only one of them saved", async () => {
+            await setup();
+            const upload = holdUploads();
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(attachment).reject(uploadFailure());
+            upload(otherAttachment).resolve(savedBudget);
+            await saving;
+
+            expect(successMessages()).toHaveLength(1);
+            renderLastMessage();
+            expect(screen.getByText('“budget.xlsx” saved securely to Proton Drive')).toBeInTheDocument();
+            fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
+            expect(appLink).toHaveBeenCalledWith('/volume/budget', APPS.PROTONDRIVE, true);
+        });
+
+        it('ends with no saved message when none of them saved', async () => {
+            await setup();
+            const upload = holdUploads();
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(attachment).reject(uploadFailure());
+            upload(otherAttachment).reject(uploadFailure());
+            await saving;
+
+            expect(failedNotifications()).toHaveLength(2);
+            expect(successMessages()).toHaveLength(0);
+        });
+
+        it("an attachment's own click during a Save all keeps its own message and isn't counted", async () => {
+            await setup();
+            const upload = holdUploads();
+
+            const savingAll = onSaveAllToDrive!([attachment, otherAttachment]);
+            const savingOne = onSaveToDrive!(thirdAttachment);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(3));
+            upload(thirdAttachment).resolve(savedContract);
+            await savingOne;
+            expect(successMessages()).toHaveLength(1);
+            renderLastMessage();
+            expect(screen.getByText('“contract.docx” saved securely to Proton Drive')).toBeInTheDocument();
+
+            upload(attachment).resolve(savedInvoice);
+            upload(otherAttachment).resolve(savedBudget);
+            await savingAll;
+            expect(successMessages()).toHaveLength(2);
+            renderLastMessage();
+            expect(screen.getByText('2 files saved securely to Proton Drive')).toBeInTheDocument();
+        });
+
+        it("Try again on a file during a Save all keeps that file's own message and isn't counted", async () => {
+            await setup();
+            const upload = holdUploads();
+
+            const savingAll = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(otherAttachment).reject(uploadFailure());
+            await vi.waitFor(() => expect(failedNotifications()).toHaveLength(1));
+            renderFailedNotification();
+            fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(3));
+            upload(otherAttachment).resolve(savedBudget);
+            await vi.waitFor(() => expect(successMessages()).toHaveLength(1));
+            renderLastMessage();
+            expect(screen.getByText('“budget.xlsx” saved securely to Proton Drive')).toBeInTheDocument();
+
+            upload(attachment).resolve(savedInvoice);
+            await savingAll;
+            expect(successMessages()).toHaveLength(2);
+            renderLastMessage();
+            expect(screen.getByText('“invoice.pdf” saved securely to Proton Drive')).toBeInTheDocument();
+        });
+
+        it('leaving the email while the signature question is open skips the files waiting on it and ends with the message for the rest', async () => {
+            const { store, unmount } = await setup();
+            const upload = holdUploads({ 'budget.xlsx': badlySigned('budget.xlsx') });
+
+            void onSaveAllToDrive!([attachment, otherAttachment, thirdAttachment]);
+            await screen.findByRole('button', { name: 'Cancel' });
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
+            upload(attachment).resolve(savedInvoice);
+            upload(thirdAttachment).resolve(savedContract);
+            unmount();
+
+            await vi.waitFor(() => expect(successMessages()).toHaveLength(1));
+            renderLastMessage();
+            expect(screen.getByText('2 files saved securely to Proton Drive')).toBeInTheDocument();
+            expect(saveToDrive).toHaveBeenCalledTimes(2);
+            expect(store.getState().attachmentDriveSaves[otherAttachment.ID!]).toBeUndefined();
+        });
+
+        it('skips, without asking, a badly signed file that finishes preparing after the email closed with no answer yet', async () => {
+            const preparing = createDeferred<PreparedDriveFile>();
+            const { store, unmount } = await setup();
+            const upload = holdUploads({ 'budget.xlsx': preparing.promise });
+
+            const saving = onSaveAllToDrive!([attachment, otherAttachment]);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(1));
+            upload(attachment).resolve(savedInvoice);
+            unmount();
+            preparing.resolve(badlySigned('budget.xlsx'));
+            await saving;
+
+            expect(saveToDrive).toHaveBeenCalledTimes(1);
+            expect(store.getState().attachmentDriveSaves[otherAttachment.ID!]).toBeUndefined();
+            expect(successMessages()).toHaveLength(1);
+        });
+
+        it('uploads a badly signed file that finishes preparing after the email closed, once Save was chosen for an earlier one', async () => {
+            const preparing = createDeferred<PreparedDriveFile>();
+            const { unmount } = await setup();
+            holdUploads({ 'invoice.pdf': badlySigned('invoice.pdf'), 'budget.xlsx': preparing.promise });
+
+            void onSaveAllToDrive!([attachment, otherAttachment]);
+            fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(1));
+            unmount();
+            preparing.resolve(badlySigned('budget.xlsx'));
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalledTimes(2));
         });
     });
 

@@ -2,7 +2,11 @@ import type { ReactNode } from 'react';
 
 import { act, fireEvent, waitFor, within } from '@testing-library/react';
 
+import useAppLink from '@proton/components/components/link/useAppLink';
+import { FeatureCode } from '@proton/features/interface';
+import { getFeatureFlagsState } from '@proton/features/testing/features';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
+import { APPS } from '@proton/shared/lib/constants';
 import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
@@ -16,6 +20,7 @@ import AttachmentList from './AttachmentList';
 import SaveToDriveSpotlight from './SaveToDriveSpotlight';
 
 vi.mock('./SaveToDriveSpotlight', () => ({ __esModule: true, default: vi.fn() }));
+vi.mock('@proton/components/components/link/useAppLink');
 
 const mockPreview = vi.hoisted(() => vi.fn());
 const mockPreviewProps = vi.hoisted(() => vi.fn());
@@ -173,7 +178,7 @@ describe('AttachmentsList', () => {
         });
 
         describe('spotlight', () => {
-            const photo = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' } as Attachment;
+            const photo: Attachment = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' };
 
             const list = (
                 onSaveToDrive: (attachment: Attachment) => Promise<void>,
@@ -235,8 +240,191 @@ describe('AttachmentsList', () => {
             });
         });
 
+        describe('Save all', () => {
+            const photo: Attachment = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' };
+            const saveAllButton = { name: 'Save all to Proton Drive' };
+
+            const list = ({
+                attachments = [archive, photo],
+                messageImages = createMessageImages([]),
+                onSaveAllToDrive = vi.fn(() => Promise.resolve()),
+            }: {
+                attachments?: Attachment[];
+                messageImages?: typeof props.message.messageImages;
+                onSaveAllToDrive?: (attachments: Attachment[]) => Promise<void>;
+            } = {}) => {
+                return (
+                    <AttachmentList
+                        {...props}
+                        message={{ ...props.message, messageImages }}
+                        attachments={attachments}
+                        primaryAction={AttachmentAction.Preview}
+                        secondaryAction={AttachmentAction.Download}
+                        collapsable={false}
+                        onSaveToDrive={() => Promise.resolve()}
+                        onSaveAllToDrive={onSaveAllToDrive}
+                    />
+                );
+            };
+
+            const withoutEmbeddedImagesInTheList = {
+                features: getFeatureFlagsState([[FeatureCode.NumAttachmentsWithoutEmbedded, true]]),
+            };
+
+            beforeEach(() => {
+                mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+            });
+
+            it('shows Save all to Proton Drive for two attachments', async () => {
+                const { getByRole } = await mailTestRender(list());
+
+                expect(getByRole('button', saveAllButton)).toBeEnabled();
+            });
+
+            it.each([
+                ['one attachment', [archive], undefined],
+                ['one file and an embedded image left out of the list', [archive, embeddedAttachment], messageImages],
+            ])('shows no Save all button for %s', async (_, attachments, listMessageImages) => {
+                const { queryByRole } = await mailTestRender(list({ attachments, messageImages: listMessageImages }), {
+                    preloadedState: withoutEmbeddedImagesInTheList,
+                });
+
+                expect(queryByRole('button', saveAllButton)).toBeNull();
+            });
+
+            it.each([
+                ['the flag is off', () => mockUseFlag(false), list()],
+                [
+                    "there's no Save all handler",
+                    () => {},
+                    <AttachmentList
+                        {...props}
+                        message={{ ...props.message, messageImages: createMessageImages([]) }}
+                        attachments={[archive, photo]}
+                        primaryAction={AttachmentAction.Preview}
+                        secondaryAction={AttachmentAction.Download}
+                        collapsable={false}
+                        onSaveToDrive={() => Promise.resolve()}
+                    />,
+                ],
+            ])('shows no Save all button when %s', async (_, prepare, element) => {
+                prepare();
+                const { queryByRole } = await mailTestRender(element);
+
+                expect(queryByRole('button', saveAllButton)).toBeNull();
+            });
+
+            it("hands only the list's files to Save all and dismisses the spotlight", async () => {
+                const onSaveAllToDrive = vi.fn(() => Promise.resolve());
+                const { getByRole } = await mailTestRender(
+                    list({ attachments: [archive, photo, embeddedAttachment], messageImages, onSaveAllToDrive }),
+                    { preloadedState: withoutEmbeddedImagesInTheList }
+                );
+                expect(getLastSpotlightProps()?.isDismissed).toBe(false);
+
+                fireEvent.click(getByRole('button', saveAllButton));
+
+                expect(onSaveAllToDrive).toHaveBeenCalledWith([archive, photo]);
+                expect(getLastSpotlightProps()?.isDismissed).toBe(true);
+            });
+
+            it('disables Save all, without pulsing, while an attachment saves from its own button', async () => {
+                const { getByRole, container } = await mailTestRender(list(), {
+                    preloadedState: { attachmentDriveSaves: { ID4: { status: 'saving', percentage: 10 } } },
+                });
+
+                expect(getByRole('button', saveAllButton)).toBeDisabled();
+                expect(container.querySelector('.save-all-to-drive-logo--saving')).toBeNull();
+            });
+
+            it('pulses the logo and ignores clicks while the saves Save all started run', async () => {
+                const onSaveAllToDrive = vi.fn(() => Promise.resolve());
+                const { getByTestId, container } = await mailTestRender(list({ onSaveAllToDrive }), {
+                    preloadedState: {
+                        attachmentDriveSaves: { ID3: { status: 'saving', percentage: 10, isFromSaveAll: true } },
+                    },
+                });
+
+                const button = getByTestId('attachment-list:save-all-to-drive');
+                expect(button).toHaveAttribute('aria-busy', 'true');
+                expect(button).toHaveAttribute('aria-disabled', 'true');
+                expect(button).toHaveAccessibleName('Saving to Proton Drive…');
+                expect(container.querySelector('.save-all-to-drive-logo--saving')).not.toBeNull();
+
+                fireEvent.click(button);
+
+                expect(onSaveAllToDrive).not.toHaveBeenCalled();
+            });
+
+            it('once every attachment is saved, shows the logo with a tick that opens My files in Drive', async () => {
+                const appLink = vi.fn();
+                vi.mocked(useAppLink).mockReturnValue(appLink);
+                const { getByTestId, queryByRole, container } = await mailTestRender(list(), {
+                    preloadedState: {
+                        attachmentDriveSaves: {
+                            ID3: { status: 'saved', drivePath: '/volume/archive' },
+                            ID4: { status: 'saved', drivePath: '/volume/photo' },
+                        },
+                    },
+                });
+
+                const savedButton = getByTestId('attachment-list:saved-to-drive');
+                expect(savedButton).toHaveAccessibleName('Saved to Drive Open in Proton Drive');
+                expect(container.querySelector('.save-all-to-drive-tick')).not.toBeNull();
+                expect(queryByRole('button', saveAllButton)).toBeNull();
+
+                fireEvent.click(savedButton);
+
+                expect(appLink).toHaveBeenCalledWith('/', APPS.PROTONDRIVE, true);
+            });
+
+            it('once every attachment is saved, the attachments show no line under them, and each keeps its open icon', async () => {
+                const { getByTestId, queryAllByTestId } = await mailTestRender(list(), {
+                    preloadedState: {
+                        attachmentDriveSaves: {
+                            ID3: { status: 'saved', drivePath: '/volume/archive' },
+                            ID4: { status: 'saved', drivePath: '/volume/photo' },
+                        },
+                    },
+                });
+
+                expect(queryAllByTestId('attachment-drive-save-row')).toHaveLength(0);
+                expect(getByTestId('attachment-item:archive.zip--open-in-drive')).toBeVisible();
+                expect(getByTestId('attachment-item:photo.png--open-in-drive')).toBeVisible();
+            });
+
+            it('when one attachment failed, only that one has a line under it and the header keeps Save all', async () => {
+                const { getAllByTestId, getByRole, getByTestId, queryByTestId } = await mailTestRender(list(), {
+                    preloadedState: {
+                        attachmentDriveSaves: {
+                            ID3: { status: 'saved', drivePath: '/volume/archive' },
+                            ID4: { status: 'failed' },
+                        },
+                    },
+                });
+
+                const [archiveItem, photoItem] = getAllByTestId('attachment-item');
+                expect(within(archiveItem).queryByTestId('attachment-drive-save-row')).toBeNull();
+                expect(getByTestId('attachment-item:archive.zip--open-in-drive')).toBeVisible();
+                within(photoItem).getByText("Couldn't save");
+                expect(getByRole('button', saveAllButton)).toBeEnabled();
+                expect(queryByTestId('attachment-list:saved-to-drive')).toBeNull();
+            });
+
+            it('with one attachment, so no Save all, a saved attachment shows no line under it, only its open icon', async () => {
+                const { getByTestId, queryByTestId } = await mailTestRender(list({ attachments: [archive] }), {
+                    preloadedState: {
+                        attachmentDriveSaves: { ID3: { status: 'saved', drivePath: '/volume/archive' } },
+                    },
+                });
+
+                expect(queryByTestId('attachment-drive-save-row')).toBeNull();
+                expect(getByTestId('attachment-item:archive.zip--open-in-drive')).toBeVisible();
+            });
+        });
+
         describe('while saving', () => {
-            const photo = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' } as Attachment;
+            const photo: Attachment = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' };
             const oneFileLine = "Encrypting and saving to Drive. It'll continue even if you leave this email.";
             const twoFilesLine =
                 "Encrypting and saving 2 files to Drive. They'll continue even if you leave this email.";
@@ -334,7 +522,7 @@ describe('AttachmentsList', () => {
                 const { getByTestId, store } = await renderList({});
 
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                    store.dispatch(attachmentDriveSavesActions.start({ attachmentID: 'ID3' }));
                 });
 
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
@@ -343,7 +531,7 @@ describe('AttachmentsList', () => {
             it('after the save ends, the status is empty, and when the same file starts saving again it reads Uploading <name> to Drive again', async () => {
                 const { getByTestId, store } = await renderList({});
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                    store.dispatch(attachmentDriveSavesActions.start({ attachmentID: 'ID3' }));
                 });
 
                 act(() => {
@@ -354,7 +542,7 @@ describe('AttachmentsList', () => {
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
 
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                    store.dispatch(attachmentDriveSavesActions.start({ attachmentID: 'ID3' }));
                 });
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
             });
@@ -368,10 +556,10 @@ describe('AttachmentsList', () => {
             it("a new percentage doesn't change the status", async () => {
                 const { getByTestId, store } = await renderList({});
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.start('ID4'));
+                    store.dispatch(attachmentDriveSavesActions.start({ attachmentID: 'ID4' }));
                 });
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                    store.dispatch(attachmentDriveSavesActions.start({ attachmentID: 'ID3' }));
                 });
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
 
@@ -386,11 +574,11 @@ describe('AttachmentsList', () => {
             it('with the flag on, each attachment shows its own save row', async () => {
                 const { getAllByTestId } = await renderList({
                     ID3: { status: 'saving', percentage: 25 },
-                    ID4: { status: 'saved', drivePath: '/volume/file' },
+                    ID4: { status: 'failed' },
                 });
 
                 const photoItem = getAllByTestId('attachment-item')[1];
-                within(photoItem).getByText('Saved to Drive');
+                within(photoItem).getByText("Couldn't save");
             });
         });
     });

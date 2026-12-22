@@ -4,8 +4,6 @@ import { c } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
-import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
-import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import clsx from '@proton/utils/clsx';
 
@@ -63,15 +61,10 @@ const AttachmentDriveSaveRow = ({ attachment, onRetry }: Props) => {
     }
 
     switch (state.status) {
-        // The Save to Drive button shows the save's progress, and opens the saved file once saved
+        // The Save to Drive button shows the save's progress, and stays shown as the open icon once saved
         case 'saving':
-            return null;
         case 'saved':
-            return (
-                <Row icon={<IcLockCheckFilled className="color-success" />} className="color-weak">
-                    <span className="flex-1 min-w-0">{c('Info').t`Saved to ${DRIVE_SHORT_APP_NAME}`}</span>
-                </Row>
-            );
+            return null;
         case 'failed':
             return (
                 <Row icon={<IcExclamationCircleFilled />} className="color-danger">
