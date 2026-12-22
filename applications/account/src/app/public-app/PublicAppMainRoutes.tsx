@@ -11,11 +11,11 @@ import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProvi
 
 import bornPrivateActivatePage from '../../pages/born-private.activate';
 import bornPrivateRecoveryPage from '../../pages/born-private.recovery';
-import AccountLoaderPage from '../AccountLoaderPage';
 import { ACCOUNT_PATHS } from '../accountPaths';
 import locales from '../locales';
 import AccountPublicApp from './AccountPublicApp';
 import { ProductAttribution } from './ProductAttribution';
+import PublicAppLoaderPage from './PublicAppLoaderPage';
 import UnleashFlagStarter from './UnleashFlagStarter';
 import AppSwitcherContainer from './appSwitcher/AppSwitcherContainer';
 import type { OnLoginCallback } from './authSession';
@@ -57,7 +57,7 @@ const PublicAppMainRoutes = () => {
     const locationState = PublicAppContext.useSelector((state) => state.context.locationState);
     const productParam = PublicAppContext.useSelector((state) => state.context.productParam);
     const signInPath = PublicAppContext.useSelector(selectSignInPath);
-    const loader = <AccountLoaderPage />;
+    const loader = <PublicAppLoaderPage />;
 
     const runLogin: OnLoginCallback = (session) => runMachineLogin(publicApp, session);
     const [, setState] = useState(1);

@@ -1,33 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { readFileSync } from 'fs';
-import { join } from 'path';
-
 import { NgcContext } from '@proton/theme/NgcThemeProvider';
 
+import { bootScreenStyle as style } from '../bootScreenStyle';
 import PrivateAppLoaderPage from './PrivateAppLoaderPage';
-
-/**
- * A theme's stylesheet, compressed, with its selectors (`:root`, `.ui-standard`, `.ui-prominent`…) scoped under the
- * loader of the `<html>` that `html` matches. The NGC uplift's values, under `:root[data-ngc]`, keep that attribute
- * on `<html>`, where privateBoot.ts sets it.
- */
-const getScopedThemeStyle = (theme: string, html: string) => {
-    const scope = `${html} .app-root-loader`;
-    return readFileSync(join(__dirname, `../../../../../packages/colors/themes/dist/${theme}.theme.css`), 'utf8')
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\s*([{},;])\s*/g, '$1')
-        .replace(/:\s+/g, ':')
-        .replace(/:root\[data-ngc\]/g, `${html}[data-ngc] .app-root-loader`)
-        .replace(/:root/g, scope)
-        .replace(/(^|[},])(\.ui-[\w-]+)/g, `$1${scope} $2`)
-        .trim();
-};
-
-const style = [
-    getScopedThemeStyle('duotone', 'html:not([data-boot-theme="dark"])'),
-    getScopedThemeStyle('carbon', 'html[data-boot-theme="dark"]'),
-].join('');
 
 /**
  * The loader page in the NGC uplift's layout, which also draws the classic one: its canvas classes only take effect

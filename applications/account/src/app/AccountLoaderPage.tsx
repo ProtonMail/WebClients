@@ -9,14 +9,15 @@ import clsx from '@proton/utils/clsx';
 interface Props {
     text?: string;
     loaderClassName?: string;
+    className?: string;
 }
 
-const AccountLoaderPage = ({ text, loaderClassName = '' }: Props) => {
+const AccountLoaderPage = ({ text, loaderClassName = '', className }: Props) => {
     const appName = getAppName(APPS.PROTONACCOUNT);
     const textToDisplay = text || c('Info').t`Loading ${appName}`;
 
     return (
-        <div className="h-full">
+        <div className={clsx('h-full', className)}>
             <div className={clsx(['absolute inset-center text-center'])}>
                 <div>
                     <ProtonLoader className={loaderClassName} />

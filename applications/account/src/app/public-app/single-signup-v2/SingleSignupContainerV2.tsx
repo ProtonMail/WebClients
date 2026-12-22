@@ -99,6 +99,7 @@ import {
 import ExpiredError from '../standalone/ExpiredError';
 import { PublicAppContext } from '../state-machine/PublicAppContext';
 import { selectSignInPath } from '../state-machine/publicAppStateMachine';
+import { B2B_SIGNUP_PATHS } from '../theme/getThemeFromLocation';
 import Layout from './Layout';
 import LoginModal from './LoginModal';
 import { SignupV2ThemeProvider, getSignupV2Theme } from './SignupV2ThemeProvider';
@@ -232,18 +233,7 @@ const SingleSignupContainerV2 = ({
     const location = useLocationWithoutLocale<{ invite?: InviteData }>();
     const getIsOffersEnabled = useGetIsOffersEnabled();
     const audience = (() => {
-        if (
-            [
-                ACCOUNT_PATHS.PASS_SIGNUP_B2B,
-                ACCOUNT_PATHS.MAIL_SIGNUP_B2B,
-                ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
-                ACCOUNT_PATHS.CALENDAR_SIGNUP_B2B,
-                ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
-                ACCOUNT_PATHS.MEET_SIGNUP_B2B,
-                ACCOUNT_PATHS.BUSINESS_SIGNUP,
-                ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC,
-            ].includes(location.pathname as any)
-        ) {
+        if (B2B_SIGNUP_PATHS.includes(location.pathname)) {
             return Audience.B2B;
         }
         return Audience.B2C;
