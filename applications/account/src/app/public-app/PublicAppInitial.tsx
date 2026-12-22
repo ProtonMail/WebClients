@@ -4,7 +4,7 @@ import { Route, Switch } from 'react-router-dom';
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 
-import AccountLoaderPage from '../AccountLoaderPage';
+import PublicAppLoaderPage from './PublicAppLoaderPage';
 import { PublicAppContext } from './state-machine/PublicAppContext';
 import { forkPaths } from './state-machine/publicAppStateMachine';
 
@@ -35,7 +35,7 @@ export const PublicAppInitial = () => {
         return () => subscription.unsubscribe();
     }, [actorRef, errorHandler]);
 
-    const loader = <AccountLoaderPage />;
+    const loader = <PublicAppLoaderPage />;
 
     return (
         <Switch>

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import { useTheme } from '@proton/theme/ThemeProvider';
 
-import { getPublicAppThemeSetting } from './getPublicAppThemeSetting';
+import { getThemeSetting } from './PublicAppThemeProvider';
 
 /**
  * Syncs the theme when the location changes (e.g., navigating from login to signup).
@@ -13,7 +13,7 @@ export const LocationThemeSync = () => {
     const theme = useTheme();
 
     useEffect(() => {
-        theme.setThemeSetting(getPublicAppThemeSetting());
+        theme.setThemeSetting(getThemeSetting());
     }, [location.pathname]);
 
     return null;

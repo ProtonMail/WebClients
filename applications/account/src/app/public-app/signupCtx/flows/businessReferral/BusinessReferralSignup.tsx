@@ -4,6 +4,7 @@ import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentCont
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 
 import { ACCOUNT_PATHS } from '../../../../accountPaths';
+import PublicAppLoaderPage from '../../../PublicAppLoaderPage';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
@@ -26,7 +27,8 @@ const BusinessReferralRouter = () => {
     const payments = usePaymentOptimistic();
 
     if (!payments.initializationStatus.triggered) {
-        return null;
+        // Not an empty frame, which shows the light Storefront page between the dark loader and the dark layout
+        return <PublicAppLoaderPage />;
     }
 
     return (

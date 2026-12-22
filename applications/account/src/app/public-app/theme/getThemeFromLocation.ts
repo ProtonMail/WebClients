@@ -6,6 +6,32 @@ import type { ThemeSetting } from '@proton/theme/themes';
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import { stripLocaleTagPrefix } from '../localePrefix';
 
+/** The single signup's business audience (SingleSignupContainerV2), which draws a dark layout */
+export const B2B_SIGNUP_PATHS: string[] = [
+    ACCOUNT_PATHS.PASS_SIGNUP_B2B,
+    ACCOUNT_PATHS.MAIL_SIGNUP_B2B,
+    ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
+    ACCOUNT_PATHS.CALENDAR_SIGNUP_B2B,
+    ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
+    ACCOUNT_PATHS.MEET_SIGNUP_B2B,
+    ACCOUNT_PATHS.BUSINESS_SIGNUP,
+    ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC,
+];
+
+/**
+ * Whether the page draws its own dark layout on the Storefront theme, whose colours are light: the business signups,
+ * the business referral, and the signups with ?theme=dark (getSignupV2Theme). The loaders take dark colours there.
+ */
+export const getHasDarkSignupLayout = (location: Pick<Location, 'pathname' | 'search'>) => {
+    const pathname = stripTrailingSlash(stripLocaleTagPrefix(location.pathname).pathname);
+    return (
+        B2B_SIGNUP_PATHS.includes(pathname) ||
+        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL ||
+        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL_SIGNUP ||
+        (pathname.includes('signup') && new URLSearchParams(location.search).get('theme') === 'dark')
+    );
+};
+
 /**
  * Primary purpose of this functionality is to ensure that the initial loader page has the same theme
  * as the rest of the page to avoid a flash
@@ -35,17 +61,7 @@ export const getThemeFromLocation = (
         };
     }
 
-    if (
-        (pathname.includes('signup') && (hasVisionary || hasDarkTheme)) ||
-        pathname === ACCOUNT_PATHS.PASS_SIGNUP_B2B ||
-        pathname === ACCOUNT_PATHS.MAIL_SIGNUP_B2B ||
-        pathname === ACCOUNT_PATHS.DRIVE_SIGNUP_B2B ||
-        pathname === ACCOUNT_PATHS.LUMO_SIGNUP_B2B ||
-        pathname === ACCOUNT_PATHS.BUSINESS_SIGNUP ||
-        pathname === ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC ||
-        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL ||
-        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL_SIGNUP
-    ) {
+    if ((pathname.includes('signup') && hasVisionary) || getHasDarkSignupLayout(location)) {
         return {
             DarkTheme: ThemeTypes.Storefront,
             Mode: ThemeModeSetting.Dark,

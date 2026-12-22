@@ -70,23 +70,29 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
             'utf8'
         ),
     };
-    // Sets the theme of private.ejs's static loader before the first paint: its own runtime, so it doesn't wait for
-    // the deferred runtime.js, and a blocking script in <head> (PrivateBootInHeadPlugin)
+    const publicTemplateParameters = {
+        ...originalTemplateParameters,
+        // The static loader, kept in sync with the loader page by publicAppBootScreen.test.tsx
+        publicBootScreen: readFileSync(path.resolve(__dirname, 'src/app/public-app/publicAppBootScreen.snap'), 'utf8'),
+    };
+    // Set the theme of private.ejs's and public.ejs's static loaders before the first paint: their own runtime, so
+    // they don't wait for the deferred runtime.js, and a blocking script in <head> (BootInHeadPlugin)
     const privateBoot = { import: path.resolve('./src/app/private-app/privateBoot.ts'), runtime: false as const };
     const privateChunks = [...getIndexChunks('private-index'), 'private-boot'];
+    const publicBoot = { import: path.resolve('./src/app/public-app/publicBoot.ts'), runtime: false as const };
     plugins.push({
         apply: (compiler) => {
-            compiler.hooks.compilation.tap('PrivateBootInHeadPlugin', (compilation) => {
-                HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap('PrivateBootInHeadPlugin', (data) => {
-                    const isPrivateBoot = (tag: HtmlTagObject) =>
-                        tag.tagName === 'script' && /\/private-boot\.[^/]*js$/.test(`${tag.attributes.src}`);
-                    const tags = data.bodyTags.filter(isPrivateBoot);
+            compiler.hooks.compilation.tap('BootInHeadPlugin', (compilation) => {
+                HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap('BootInHeadPlugin', (data) => {
+                    const isBoot = (tag: HtmlTagObject) =>
+                        tag.tagName === 'script' && /\/(private|public)-boot\.[^/]*js$/.test(`${tag.attributes.src}`);
+                    const tags = data.bodyTags.filter(isBoot);
                     tags.forEach((tag) => {
                         tag.attributes.defer = false;
                     });
                     // Before the stylesheets, which a script would otherwise wait for
                     data.headTags = [...tags, ...data.headTags];
-                    data.bodyTags = data.bodyTags.filter((tag) => !isPrivateBoot(tag));
+                    data.bodyTags = data.bodyTags.filter((tag) => !isBoot(tag));
                     return data;
                 });
             });
@@ -126,6 +132,7 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
         ['private-index']: [path.resolve('./src/app/private-app/index.tsx'), getSupportedEntry()],
         ['private-boot']: privateBoot,
         ['public-index']: [path.resolve('./src/app/public-app/index.tsx'), getSupportedEntry()],
+        ['public-boot']: publicBoot,
         ['lite-index']: [path.resolve('./src/app/lite-app/index.tsx'), getSupportedEntry()],
         storage: path.resolve('./src/app/hostStorage.ts'),
         unsupported,
@@ -156,9 +163,9 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
         new HtmlWebpackPlugin({
             filename: 'index.html',
             template: path.resolve('./src/public.ejs'),
-            templateParameters: originalTemplateParameters,
+            templateParameters: publicTemplateParameters,
             scriptLoading: 'defer',
-            chunks: getIndexChunks('public-index'),
+            chunks: [...getIndexChunks('public-index'), 'public-boot'],
             inject: 'body',
         })
     );
