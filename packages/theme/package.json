@@ -4,6 +4,7 @@
     "license": "GPL-3.0",
     "sideEffects": false,
     "exports": {
+        "./ColorSchemeSync": "./ColorSchemeSync.tsx",
         "./constants": "./constants.ts",
         "./initElectronClassnames": "./initElectronClassnames.ts",
         "./NgcThemeProvider": "./NgcThemeProvider.tsx",

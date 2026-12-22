@@ -26,6 +26,7 @@ import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
 import { telemetry } from '@proton/shared/lib/telemetry';
 import { initTracker } from '@proton/telemetry-tracker/lib/tracker';
+import ColorSchemeSync from '@proton/theme/ColorSchemeSync';
 import { initElectronClassnames } from '@proton/theme/initElectronClassnames';
 
 import config from '../config';
@@ -108,6 +109,7 @@ const PublicApp = () => {
         <ProtonApp config={config} ThemeProvider={PublicAppThemeProvider}>
             <AuthenticationProvider store={authentication}>
                 <Router history={history}>
+                    <ColorSchemeSync />
                     <LocationThemeSync />
                     <ProtonStoreProvider store={store}>
                         <ApiProvider api={services.api}>
