@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
+import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
@@ -20,9 +21,9 @@ import useLoading from '@proton/hooks/useLoading';
 import { InvoiceDocument, queryInvoices } from '@proton/payments/core/api/api';
 import { CYCLE, InvoiceOwner, InvoiceState } from '@proton/payments/core/constants';
 import type { InvoiceResponse } from '@proton/payments/core/interface';
+import { getBusinessSubscription } from '@proton/payments/core/subscription/business-subscription';
 import { getPlanTitle, getRenewalTime } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import paymentlessIllustration from '@proton/styles/assets/img/illustrations/b2b-trial-end-paymentless.svg';
 import illustration from '@proton/styles/assets/img/illustrations/b2b-trial-end.svg';
@@ -62,7 +63,7 @@ const PaymentfulTrialEndedModal = ({ subscription, planTitle, onClose, ...rest }
         </span>
     );
 
-    const cycle = subscription?.Cycle;
+    const cycle = subscription.Cycle;
 
     const renewalFrequency =
         cycle === CYCLE.MONTHLY
@@ -144,12 +145,14 @@ const PaymentlessTrialEndedModal = ({ planTitle, onClose, ...rest }: Paymentless
 
 const TrialEndedModal = ({ onClose, ...rest }: ModalStateProps) => {
     const api = useApi();
-    const [subscription] = useSubscription();
+    const [subscriptions = []] = useAllSubscriptions();
+    const [entitlementCatalog] = useEntitlementCatalog();
+    const subscription = getBusinessSubscription(subscriptions, entitlementCatalog);
     const getPaymentMethods = useGetPaymentMethods();
     const [hasPaymentMethod, setHasPaymentMethod] = useState<boolean>();
 
     const planTitle = getPlanTitle(subscription);
-    const hasPaidSubscription = planTitle !== undefined && !!subscription && !isFreeSubscription(subscription);
+    const hasPaidSubscription = planTitle !== undefined && !!subscription;
 
     useEffect(() => {
         if (!hasPaidSubscription) {
