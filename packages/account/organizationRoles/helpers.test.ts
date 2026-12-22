@@ -5,6 +5,7 @@ import { PERMISSION_FLAGS, ROLE_TYPE } from '@proton/shared/lib/interfaces/Organ
 
 import {
     canAssignRole,
+    canCreateRole,
     canDeleteRole,
     canDuplicateRole,
     canEditRole,
@@ -15,6 +16,7 @@ import {
     getTranslatedRoleName,
     isAssignableToCustomRole,
     isOrgKeyRequired,
+    isRoleNameTaken,
     isOwnerRole,
     isSensitivePermission,
     isValidRoleName,
@@ -116,18 +118,49 @@ describe('canDuplicateRole, canDeleteRole and getRoleActions', () => {
 
     it('greys out Delete on predefined roles only for admins who may delete custom roles', () => {
         expect(getRoleActions({ ...context, role: custom('Pass Admin') })).toEqual({
+            canEdit: false,
             canDuplicate: true,
             showDelete: true,
             canDelete: true,
         });
         expect(getRoleActions({ ...context, role: predefined('Security Admin') })).toEqual({
+            canEdit: false,
             canDuplicate: true,
             showDelete: true,
             canDelete: false,
         });
         expect(
             getRoleActions({ ...context, role: predefined('Security Admin'), actorPermissions: rolePermissions })
-        ).toEqual({ canDuplicate: false, showDelete: false, canDelete: false });
+        ).toEqual({ canEdit: false, canDuplicate: false, showDelete: false, canDelete: false });
+    });
+
+    it('allows editing custom roles with account.role.update', () => {
+        const editor = { ...context, actorPermissions: ['account.role.update', ...rolePermissions] };
+        expect(getRoleActions({ ...editor, role: custom('Pass Admin') }).canEdit).toBe(true);
+        expect(getRoleActions({ ...editor, role: predefined('Security Admin') }).canEdit).toBe(false);
+    });
+
+    it('allows creating a role with account.role.create', () => {
+        expect(canCreateRole({ actorPermissions: ['account.role.create'], isAdminRolesEnabled: true })).toBe(true);
+        expect(canCreateRole({ actorPermissions: ['account.role.create'], isAdminRolesEnabled: false })).toBe(false);
+        expect(canCreateRole({ actorPermissions: [], isAdminRolesEnabled: true })).toBe(false);
+    });
+});
+
+describe('isRoleNameTaken', () => {
+    const roles = [
+        { OrganizationRoleID: 'owner', Name: 'Owner' },
+        { OrganizationRoleID: 'helpdesk', Name: 'Helpdesk' },
+    ];
+
+    it('compares names ignoring case and surrounding spaces', () => {
+        expect(isRoleNameTaken({ name: ' helpDESK ', roles })).toBe(true);
+        expect(isRoleNameTaken({ name: 'owner', roles })).toBe(true);
+        expect(isRoleNameTaken({ name: 'Pass Admin', roles })).toBe(false);
+    });
+
+    it('lets a role keep its own name', () => {
+        expect(isRoleNameTaken({ name: 'Helpdesk', roles, roleID: 'helpdesk' })).toBe(false);
     });
 });
 

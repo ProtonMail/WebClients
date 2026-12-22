@@ -7,6 +7,7 @@ import {
     organizationRoleDetailsReducer,
     roleDetailCreated,
     roleDetailDeleted,
+    roleDetailUpdated,
 } from './index';
 
 const detail = (id: string) => ({ Role: { OrganizationRoleID: id } }) as OrganizationRoleDetail;
@@ -52,6 +53,20 @@ describe('roleDetailCreated', () => {
     it('ignores a role already in the list or a list not loaded yet', () => {
         expect(reducer(state([detail('a')]), roleDetailCreated(detail('a'))).value).toEqual([detail('a')]);
         expect(reducer(state(undefined), roleDetailCreated(detail('a'))).value).toBeUndefined();
+    });
+});
+
+describe('roleDetailUpdated', () => {
+    it('replaces the role in place', () => {
+        const updated = { ...detail('a'), Permissions: ['account.user.read'] };
+        expect(reducer(state([detail('a'), detail('b')]), roleDetailUpdated(updated)).value).toEqual([
+            updated,
+            detail('b'),
+        ]);
+    });
+
+    it('ignores a list not loaded yet', () => {
+        expect(reducer(state(undefined), roleDetailUpdated(detail('a'))).value).toBeUndefined();
     });
 });
 

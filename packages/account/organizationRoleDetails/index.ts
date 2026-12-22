@@ -53,6 +53,14 @@ const slice = createSlice({
                 state.value.push(action.payload);
             }
         },
+        roleDetailUpdated: (state, action: PayloadAction<OrganizationRoleDetail>) => {
+            const id = action.payload.Role.OrganizationRoleID;
+            if (state.value) {
+                state.value = state.value.map((detail) =>
+                    detail.Role.OrganizationRoleID === id ? action.payload : detail
+                );
+            }
+        },
         roleDetailDeleted: (state, action: PayloadAction<string>) => {
             if (state.value) {
                 state.value = state.value.filter(({ Role }) => Role.OrganizationRoleID !== action.payload);
@@ -66,4 +74,4 @@ const slice = createSlice({
 
 export const organizationRoleDetailsReducer = { [name]: slice.reducer };
 export const organizationRoleDetailsThunk = modelThunk.thunk;
-export const { roleDetailCreated, roleDetailDeleted } = slice.actions;
+export const { roleDetailCreated, roleDetailUpdated, roleDetailDeleted } = slice.actions;

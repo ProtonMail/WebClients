@@ -14,6 +14,7 @@ import type { OrganizationRoleDetail } from '@proton/shared/lib/interfaces/Organ
 interface Props {
     detail: OrganizationRoleDetail;
     actions: RoleActions;
+    onEdit: (detail: OrganizationRoleDetail) => void;
     onDuplicate: (detail: OrganizationRoleDetail) => Promise<void>;
     onDelete: (detail: OrganizationRoleDetail) => void;
 }
@@ -21,7 +22,8 @@ interface Props {
 /** The ⋮ menu of a row of the Admin roles table, with the actions the viewer may run. */
 const AdminRoleActions = ({
     detail,
-    actions: { canDuplicate, showDelete, canDelete },
+    actions: { canEdit, canDuplicate, showDelete, canDelete },
+    onEdit,
     onDuplicate,
     onDelete,
 }: Props) => {
@@ -29,7 +31,7 @@ const AdminRoleActions = ({
     const [duplicating, withDuplicating] = useLoading();
 
     // A greyed out Delete never shows the menu on its own
-    if (!canDuplicate && !canDelete) {
+    if (!canEdit && !canDuplicate && !canDelete) {
         return null;
     }
 
@@ -50,6 +52,18 @@ const AdminRoleActions = ({
             </Button>
             <Dropdown isOpen={isOpen} anchorRef={anchorRef} onClose={close} originalPlacement="bottom-end">
                 <DropdownMenu>
+                    {canEdit && (
+                        <DropdownMenuButton
+                            className="text-left"
+                            onClick={() => {
+                                close();
+                                onEdit(detail);
+                            }}
+                        >
+                            {c('Action').t`Edit`}
+                        </DropdownMenuButton>
+                    )}
+                    {canEdit && (canDuplicate || showDelete) && <div className="dropdown-item-hr" />}
                     {canDuplicate && (
                         <DropdownMenuButton
                             className="text-left"

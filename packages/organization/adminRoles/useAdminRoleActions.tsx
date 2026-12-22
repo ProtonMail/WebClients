@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { c } from 'ttag';
 
 import { deleteOrganizationRole, duplicateOrganizationRole } from '@proton/account/organizationRoleDetails/actions';
-import { type RoleActions, getRoleActions } from '@proton/account/organizationRoles/helpers';
+import { type RoleActions, canCreateRole, getRoleActions } from '@proton/account/organizationRoles/helpers';
 import { usePermissionCatalog } from '@proton/account/permissionCatalog/hooks';
 import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -59,7 +59,9 @@ const useAdminRoleActions = () => {
         [dispatch, createNotification]
     );
 
-    return { getActions, duplicateRole, deleteRole };
+    const canCreate = canCreateRole({ actorPermissions, isAdminRolesEnabled });
+
+    return { canCreate, getActions, duplicateRole, deleteRole };
 };
 
 export default useAdminRoleActions;
