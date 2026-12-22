@@ -387,7 +387,7 @@ export const KnowledgeBasePanel = ({
     const { requestSheetSelection: handleSelectExcelSheets, modal: excelSheetSelectionModal } =
         useExcelSheetSelection();
 
-    const { handleLocalFileProcessing } = useFileHandling({
+    const { handleLocalFileProcessing, handleDeleteAttachment } = useFileHandling({
         messageChain,
         spaceId,
         onSelectExcelSheets: handleSelectExcelSheets,
@@ -630,7 +630,11 @@ export const KnowledgeBasePanel = ({
                                     activeHistoricalFiles={activeHistoricalFiles}
                                     onView={handleFileClick}
                                     onViewFile={onViewFile}
-                                    onRemove={(id) => dispatch(locallyDeleteAttachmentFromLocalRequest(id))}
+                                    onRemove={
+                                        isGuest
+                                            ? handleDeleteAttachment
+                                            : (id) => dispatch(locallyDeleteAttachmentFromLocalRequest(id))
+                                    }
                                     onExclude={handleExcludeHistoricalFile}
                                 />
 
