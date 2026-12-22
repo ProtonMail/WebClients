@@ -78,7 +78,11 @@ import { softDeleteSpaceFromLocal } from './spaces';
 class MoveConversationError extends Error {
     reason?: MoveConversationToSpaceFailure['reason'];
 
-    constructor(message: string, reason?: MoveConversationToSpaceFailure['reason']) {
+    constructor(
+        message: string,
+        reason?: MoveConversationToSpaceFailure['reason'],
+        readonly missingAttachments?: MoveConversationToSpaceFailure['missingAttachments']
+    ) {
         super(message);
         this.reason = reason;
     }
@@ -120,19 +124,30 @@ function getPushOutcome(action: Action): { key: string; ok: boolean; error?: str
  * space list don't carry assets, so a file that another device just created (an artifact pointer refreshed from
  * the server, for example) can be unknown here until the space itself is fetched.
  */
-type AssetDiscovery = { loaded: boolean; remoteIds: Map<AttachmentId, string>; deleted: Set<AttachmentId> };
+type AssetDiscovery = {
+    loaded: boolean;
+    verified: boolean;
+    remoteIds: Map<AttachmentId, string>;
+    deleted: Set<AttachmentId>;
+};
 
-const newAssetDiscovery = (): AssetDiscovery => ({ loaded: false, remoteIds: new Map(), deleted: new Set() });
+const newAssetDiscovery = (): AssetDiscovery => ({
+    loaded: false,
+    verified: false,
+    remoteIds: new Map(),
+    deleted: new Set(),
+});
 
 function* discoverRemoteAsset(
     id: AttachmentId,
     spaceId: string,
     discovery: AssetDiscovery
-): SagaIterator<{ remoteId?: string; deleted: boolean }> {
+): SagaIterator<{ remoteId?: string; missing: boolean }> {
     if (!discovery.loaded) {
-        const remoteSpaceId: string | undefined = yield select(
-            (s: LumoState) => s.idmap?.local2remote?.space?.[spaceId]
-        );
+        const dbApi: DbApi = yield getContext('dbApi');
+        const remoteSpaceId: string | undefined =
+            (yield select((s: LumoState) => s.idmap?.local2remote?.space?.[spaceId])) ??
+            (yield call([dbApi, dbApi.getRemoteIdFromLocalId], 'space', spaceId));
         if (remoteSpaceId) {
             const lumoApi: LumoApi = yield getContext('lumoApi');
             let remoteSpace: GetSpaceRemote | null;
@@ -142,8 +157,13 @@ function* discoverRemoteAsset(
                 console.error('moveConversation: cannot fetch the project to look up its files', e);
                 throw new MoveConversationError('cannot look up the files of the chat', 'unavailable');
             }
-            remoteSpace?.assets.forEach((asset) => discovery.remoteIds.set(asset.id, asset.remoteId));
-            remoteSpace?.deletedAssets.forEach((asset) => discovery.deleted.add(asset.id));
+            if (remoteSpace?.space?.id === spaceId && !remoteSpace.space.deleted) {
+                // GET space caps its asset list, so an omitted entry at the limit may still exist.
+                discovery.verified =
+                    remoteSpace.assets.length + remoteSpace.deletedAssets.length < MAX_ASSETS_PER_SPACE;
+                remoteSpace.assets.forEach((asset) => discovery.remoteIds.set(asset.id, asset.remoteId));
+                remoteSpace.deletedAssets.forEach((asset) => discovery.deleted.add(asset.id));
+            }
         }
         discovery.loaded = true;
     }
@@ -153,16 +173,14 @@ function* discoverRemoteAsset(
         // Record the mapping, as loading the space normally would, so the download below can use it.
         yield put(addIdMapEntry({ type: 'attachment', localId: id, remoteId, saveToIdb: true }));
     }
-    return { remoteId, deleted: discovery.deleted.has(id) };
+    return { remoteId, missing: discovery.deleted.has(id) || (discovery.verified && !remoteId) };
 }
 
 /**
  * Finds the full attachment (with binary data in `attachmentDataCache`), loading it from IndexedDB when needed
  * and from the server when it only exists remotely.
  *
- * Returns undefined only when the file is confirmed gone: soft-deleted locally, or deleted on the server.
- * Anything else that can't be turned into a local copy throws `unavailable`, so the move is aborted instead of
- * leaving a reference to a file whose key is about to be deleted.
+ * Returns undefined for files confirmed missing or deleted. Other lookup failures abort the move.
  */
 function* resolveFullAttachment(
     id: AttachmentId,
@@ -190,8 +208,8 @@ function* resolveFullAttachment(
 
     let remoteId: string | undefined = yield select((s: LumoState) => s.idmap?.local2remote?.attachment?.[id]);
     if (!remoteId) {
-        const found: { remoteId?: string; deleted: boolean } = yield call(discoverRemoteAsset, id, spaceId, discovery);
-        if (found.deleted) {
+        const found: { remoteId?: string; missing: boolean } = yield call(discoverRemoteAsset, id, spaceId, discovery);
+        if (found.missing) {
             return undefined;
         }
         remoteId = found.remoteId;
@@ -209,6 +227,15 @@ function* resolveFullAttachment(
         throw new MoveConversationError(`attachment ${id} could not be fetched`, 'unavailable');
     }
     if (!remote) {
+        const found: SagaReturnType<typeof discoverRemoteAsset> = yield call(
+            discoverRemoteAsset,
+            id,
+            spaceId,
+            discovery
+        );
+        if (found.missing) {
+            return undefined;
+        }
         throw new MoveConversationError(`attachment ${id} is not available`, 'unavailable');
     }
     if (remote.deleted) {
@@ -273,13 +300,20 @@ const getTransferredMetadata = (conversation: Conversation) => ({
     artifactAssets: conversation.artifactAssets ?? {},
 });
 
-const ATTACHMENT_URL = /\(attachment:([^)\s]+)\)/g;
+const ATTACHMENT_URL = /(?:!\[[^\]\n]*\])?\(attachment:([^)\s]+)\)/g;
 
 /** Generated images are embedded in message text as `attachment:<id>` URLs, which the renderer resolves directly. */
-const remapAttachmentUrls = (text: string, idMap: Map<AttachmentId, AttachmentId>): string =>
+const remapAttachmentUrls = (
+    text: string,
+    idMap: Map<AttachmentId, AttachmentId>,
+    missing: ReadonlyMap<AttachmentId, string | undefined>
+): string =>
     text.replace(ATTACHMENT_URL, (match, id: string) => {
+        if (missing.has(id)) {
+            return '';
+        }
         const newId = idMap.get(id);
-        return newId ? `(attachment:${newId})` : match;
+        return newId ? match.replace(`(attachment:${id})`, `(attachment:${newId})`) : match;
     });
 
 function* copyConversation(request: MoveConversationToSpaceRequest, created: Created): SagaIterator<CopyResult> {
@@ -357,28 +391,49 @@ function* copyConversation(request: MoveConversationToSpaceRequest, created: Cre
 
     // Attachments owned by the source space and referenced by the messages move along. Other references (e.g. files
     // from another space) are left untouched.
-    const referencedIds = new Set<AttachmentId>();
+    const references = new Map<AttachmentId, string | undefined>();
     for (const message of messages) {
         // A reference that names another space's file is not ours to move, and needs no lookup.
         message.attachments?.forEach((a) => {
             if (!a.spaceId || a.spaceId === conversation.spaceId) {
-                referencedIds.add(a.id);
+                references.set(a.id, a.filename?.trim() || references.get(a.id));
             }
         });
     }
-    Object.values(conversation.artifactAssets ?? {}).forEach((pointer) => referencedIds.add(pointer.attachmentId));
+    for (const { attachmentId } of Object.values(conversation.artifactAssets ?? {})) {
+        if (!references.has(attachmentId)) {
+            references.set(attachmentId, undefined);
+        }
+    }
 
     // Allocated first: copied generated files point back at the chat that produced them.
     const newConvId = newConversationId();
 
     const attachmentIdMap = new Map<AttachmentId, AttachmentId>();
     const newAttachments: Attachment[] = [];
+    const missing = new Map<AttachmentId, string | undefined>();
+    const resolved: Attachment[] = [];
     const discovery = newAssetDiscovery();
-    for (const oldId of referencedIds) {
+    for (const [oldId, messageFilename] of references) {
         const full: Attachment | undefined = yield call(resolveFullAttachment, oldId, conversation.spaceId, discovery);
-        if (!full || full.spaceId !== conversation.spaceId) {
-            continue;
+        if (!full) {
+            const cached: Attachment | undefined = yield select(selectAttachmentById(oldId));
+            missing.set(oldId, messageFilename || cached?.filename?.trim() || undefined);
+        } else if (full.spaceId === conversation.spaceId) {
+            resolved.push(full);
         }
+    }
+    const confirmed = new Set(request.confirmedMissingAttachmentIds);
+    if ([...missing.keys()].some((id) => !confirmed.has(id))) {
+        throw new MoveConversationError(
+            'referenced files are missing',
+            'unavailable',
+            [...missing].map(([id, filename]) => ({ id, filename }))
+        );
+    }
+
+    for (const full of resolved) {
+        const oldId = full.id;
         const newId = newAttachmentId();
         attachmentIdMap.set(oldId, newId);
 
@@ -432,13 +487,15 @@ function* copyConversation(request: MoveConversationToSpaceRequest, created: Cre
         status: ConversationStatus.COMPLETED,
         artifactAssets: conversation.artifactAssets
             ? Object.fromEntries(
-                  Object.entries(conversation.artifactAssets).map(([artifactId, pointer]) => [
-                      artifactId,
-                      {
-                          attachmentId: remapAttachmentId(pointer.attachmentId),
-                          syncedMessageId: remapMessageId(pointer.syncedMessageId),
-                      },
-                  ])
+                  Object.entries(conversation.artifactAssets)
+                      .filter(([, pointer]) => !missing.has(pointer.attachmentId))
+                      .map(([artifactId, pointer]) => [
+                          artifactId,
+                          {
+                              attachmentId: remapAttachmentId(pointer.attachmentId),
+                              syncedMessageId: remapMessageId(pointer.syncedMessageId),
+                          },
+                      ])
               )
             : undefined,
     });
@@ -450,14 +507,19 @@ function* copyConversation(request: MoveConversationToSpaceRequest, created: Cre
             conversationId: newConvId,
             parentId: message.parentId ? messageIdMap.get(message.parentId) : undefined,
             // Generated images are referenced by id in both the content and its text blocks.
-            content: message.content === undefined ? undefined : remapAttachmentUrls(message.content, attachmentIdMap),
+            content:
+                message.content === undefined
+                    ? undefined
+                    : remapAttachmentUrls(message.content, attachmentIdMap, missing),
             blocks: message.blocks?.map((block) =>
                 block.type === 'text'
-                    ? { ...block, content: remapAttachmentUrls(block.content, attachmentIdMap) }
+                    ? { ...block, content: remapAttachmentUrls(block.content, attachmentIdMap, missing) }
                     : block
             ),
-            attachments: message.attachments?.map((a) => remapShallowAttachment(a, attachmentIdMap, targetSpaceId)),
-            contextFiles: message.contextFiles?.map(remapAttachmentId),
+            attachments: message.attachments
+                ?.filter((a) => !missing.has(a.id))
+                .map((a) => remapShallowAttachment(a, attachmentIdMap, targetSpaceId)),
+            contextFiles: message.contextFiles?.filter((id) => !missing.has(id)).map(remapAttachmentId),
             compaction: message.compaction && {
                 ...message.compaction,
                 summarizedMessageIds: message.compaction.summarizedMessageIds.map(remapMessageId),
@@ -610,6 +672,10 @@ export function* moveConversationToSpace({
                     ...payload,
                     error,
                     reason: e instanceof MoveConversationError ? e.reason : undefined,
+                    ...(e instanceof MoveConversationError &&
+                        e.missingAttachments && {
+                            missingAttachments: e.missingAttachments,
+                        }),
                 })
             );
             return;

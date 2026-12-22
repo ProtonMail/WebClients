@@ -7,6 +7,7 @@ import type { Priority } from '../../../remote/scheduler';
 import type { GetConversationRemote, IdMapEntry, RemoteConversation } from '../../../remote/types';
 import type {
     ArtifactAssetPointer,
+    AttachmentId,
     Conversation,
     ConversationId,
     EditConversation,
@@ -85,6 +86,7 @@ export type MoveConversationToSpaceRequest = {
     targetSpaceId: SpaceId;
     /** Identifies this attempt, so a result is never taken for another attempt at the same chat. */
     attemptId: string;
+    confirmedMissingAttachmentIds?: AttachmentId[];
 };
 export type MoveConversationToSpaceSuccess = MoveConversationToSpaceRequest & {
     newConversationId: ConversationId;
@@ -107,6 +109,7 @@ export type MoveConversationToSpaceProgress = MoveConversationToSpaceRequest & {
 };
 export type MoveConversationToSpaceFailure = MoveConversationToSpaceRequest & {
     error: string;
+    missingAttachments?: { id: AttachmentId; filename?: string }[];
     /** Set when the failure is a known, user-actionable condition. */
     reason?: 'limit' | 'busy' | 'unsupported' | 'unavailable' | 'privacy';
 };

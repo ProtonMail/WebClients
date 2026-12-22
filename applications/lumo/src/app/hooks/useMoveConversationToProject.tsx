@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { addListener } from '@reduxjs/toolkit';
@@ -16,7 +16,7 @@ import {
     moveConversationToSpaceRequest,
     moveConversationToSpaceSuccess,
 } from '../redux/slices/core/conversations';
-import type { ConversationId, SpaceId } from '../types';
+import type { AttachmentId, ConversationId, SpaceId } from '../types';
 import { sendConversationMoveToProjectEvent } from '../util/telemetry';
 import { useLumoNavigate } from './useLumoNavigate';
 
@@ -27,7 +27,7 @@ const getProgressText = ({ stage, total }: MoveConversationToSpaceProgress, proj
     switch (stage) {
         case 'loading':
             return c('collider_2025:Info')
-                .t`Moving chat to ${projectName}: downloading its messages and files. This can take a while on a slow connection.`;
+                .t`Checking the chat’s messages and files before moving it to ${projectName}. This can take a while on a slow connection.`;
         case 'copying':
             return total
                 ? c('collider_2025:Info').ngettext(
@@ -57,28 +57,71 @@ export const getMoveFailureText = (reason: MoveConversationToSpaceFailure['reaso
     }
 };
 
-/**
- * Moves a chat into a project. The saga copies the chat (messages and files included) into the project, waits for
- * the copy to sync, then removes the original, so a failed move leaves the original chat untouched.
- */
-// Chats being moved from this tab. The modal unmounts as soon as a project is picked, so this can't live in its state.
-export const movingConversations = new Set<ConversationId>();
+type MoveOptions = {
+    confirmedMissingAttachmentIds?: AttachmentId[];
+    onSuccess: () => void;
+};
 
-export const useMoveConversationToProject = (conversationId: ConversationId) => {
+type MoveRecovery = {
+    spaceId: SpaceId;
+    name: string;
+    missing: NonNullable<MoveConversationToSpaceFailure['missingAttachments']>;
+};
+export const movingConversations = new Set<ConversationId>();
+const recoveries = new Map<ConversationId, MoveRecovery>();
+const subscribers = new Map<() => void, ConversationId | undefined>();
+
+function subscribeToMoves(listener: () => void, openPickerFor?: ConversationId) {
+    subscribers.set(listener, openPickerFor);
+    return () => {
+        subscribers.delete(listener);
+    };
+}
+
+export function setConversationMoveState(id: ConversationId, state?: true | MoveRecovery) {
+    if (state === true) {
+        movingConversations.add(id);
+    } else {
+        movingConversations.delete(id);
+    }
+
+    if (state && state !== true) {
+        recoveries.set(id, state);
+    } else {
+        recoveries.delete(id);
+    }
+    subscribers.forEach((_, listener) => listener());
+}
+
+export const getMissingFilesRecoveryText = () =>
+    c('collider_2025:Warning')
+        .t`Some files could not be found. Choose Move to project from the affected chat’s menu to continue without the missing files.`;
+
+export const useMoveConversationToProject = (conversationId: ConversationId, isPickerOpen: boolean) => {
     const dispatch = useLumoDispatch();
     const navigate = useLumoNavigate();
     const location = useLocation();
-    const { createNotification, hideNotification } = useNotifications();
-    const [isMoving, setIsMoving] = useState(() => movingConversations.has(conversationId));
+    const { createNotification, removeNotification } = useNotifications();
+    const subscribe = useCallback(
+        (listener: () => void) => subscribeToMoves(listener, isPickerOpen ? conversationId : undefined),
+        [conversationId, isPickerOpen]
+    );
+    const moveState = useSyncExternalStore(subscribe, () =>
+        movingConversations.has(conversationId) ? true : recoveries.get(conversationId)
+    );
+    const dismissRecovery = () => {
+        if (recoveries.has(conversationId)) {
+            setConversationMoveState(conversationId);
+        }
+    };
 
     const moveToProject = useCallback(
-        (targetSpaceId: SpaceId, projectName: string) => {
+        (targetSpaceId: SpaceId, projectName: string, options: MoveOptions) => {
             // Reopening the modal during a slow move must not start a second attempt.
             if (movingConversations.has(conversationId)) {
                 return;
             }
-            movingConversations.add(conversationId);
-            setIsMoving(true);
+            setConversationMoveState(conversationId, true);
             const attemptId = uuidv4();
             const wasActive = location.pathname.includes(conversationId);
             const startedAt = Date.now();
@@ -92,7 +135,7 @@ export const useMoveConversationToProject = (conversationId: ConversationId) => 
                     return;
                 }
                 if (progressNotificationId !== undefined) {
-                    hideNotification(progressNotificationId);
+                    removeNotification(progressNotificationId);
                 }
                 shownStage = latestProgress.stage;
                 progressNotificationId = createNotification({
@@ -108,7 +151,7 @@ export const useMoveConversationToProject = (conversationId: ConversationId) => 
                 clearTimeout(progressTimer);
                 latestProgress = undefined;
                 if (progressNotificationId !== undefined) {
-                    hideNotification(progressNotificationId);
+                    removeNotification(progressNotificationId);
                     progressNotificationId = undefined;
                 }
             };
@@ -132,11 +175,17 @@ export const useMoveConversationToProject = (conversationId: ConversationId) => 
 
                         stopProgress();
                         unsubscribe();
-                        movingConversations.delete(conversationId);
-                        setIsMoving(false);
+                        const missing = moveConversationToSpaceFailure.match(action)
+                            ? action.payload.missingAttachments
+                            : undefined;
+                        setConversationMoveState(
+                            conversationId,
+                            missing?.length ? { spaceId: targetSpaceId, name: projectName, missing } : undefined
+                        );
                         const durationMs = Date.now() - startedAt;
 
                         if (moveConversationToSpaceSuccess.match(action)) {
+                            options.onSuccess();
                             sendConversationMoveToProjectEvent({ result: 'success', durationMs });
                             if (action.payload.cleanupFailed) {
                                 createNotification({
@@ -161,6 +210,12 @@ export const useMoveConversationToProject = (conversationId: ConversationId) => 
                                 reason: action.payload.reason ?? 'other',
                                 durationMs,
                             });
+                            if (missing?.length) {
+                                if (![...subscribers.values()].includes(conversationId)) {
+                                    createNotification({ text: getMissingFilesRecoveryText(), type: 'warning' });
+                                }
+                                return;
+                            }
                             const text = getMoveFailureText(action.payload.reason, projectName);
                             createNotification({ text, type: 'error' });
                         }
@@ -168,10 +223,22 @@ export const useMoveConversationToProject = (conversationId: ConversationId) => 
                 })
             );
 
-            dispatch(moveConversationToSpaceRequest({ conversationId, targetSpaceId, attemptId }));
+            dispatch(
+                moveConversationToSpaceRequest({
+                    conversationId,
+                    targetSpaceId,
+                    attemptId,
+                    confirmedMissingAttachmentIds: options.confirmedMissingAttachmentIds,
+                })
+            );
         },
-        [conversationId, createNotification, dispatch, hideNotification, location.pathname, navigate]
+        [conversationId, createNotification, dispatch, location.pathname, navigate, removeNotification]
     );
 
-    return { moveToProject, isMoving };
+    return {
+        moveToProject,
+        isMoving: moveState === true,
+        recovery: moveState === true ? undefined : moveState,
+        dismissRecovery,
+    };
 };
