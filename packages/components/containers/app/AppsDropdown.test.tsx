@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 
 import { unauthenticatedSwitcherApps } from '@proton/account/availableApps/apps';
+import { getModelState } from '@proton/account/testing/getModelState';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 
@@ -25,7 +26,7 @@ describe('UnAuthenticatedAppsDropdown', () => {
 
     it('ignores the available apps from the store', () => {
         renderWithProviders(<UnAuthenticatedAppsDropdown app={APPS.PROTONMEET} />, {
-            preloadedState: { availableApps: [APPS.PROTONMAIL, APPS.PROTONDRIVE] },
+            preloadedState: { userAvailableApps: getModelState([APPS.PROTONMAIL, APPS.PROTONDRIVE]) },
         });
 
         openDropdown();
@@ -38,7 +39,7 @@ describe('AppsDropdown', () => {
     it('lists the available apps from the store, in order', () => {
         const availableApps = [APPS.PROTONMAIL, APPS.PROTONDRIVE, APPS.PROTONPASS];
         renderWithProviders(<AppsDropdown app={APPS.PROTONMAIL} />, {
-            preloadedState: { availableApps: availableApps },
+            preloadedState: { userAvailableApps: getModelState(availableApps) },
         });
 
         openDropdown();
@@ -51,7 +52,7 @@ describe('AppsDropdown', () => {
         ['a single app', [APPS.PROTONMAIL]],
     ])('renders nothing with %s', (_, availableApps) => {
         const { container } = renderWithProviders(<AppsDropdown app={APPS.PROTONMAIL} />, {
-            preloadedState: { availableApps: availableApps },
+            preloadedState: { userAvailableApps: getModelState(availableApps) },
         });
 
         expect(container).toBeEmptyDOMElement();

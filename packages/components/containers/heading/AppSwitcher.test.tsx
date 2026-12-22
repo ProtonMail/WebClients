@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import type { MockedFunction } from 'vitest';
 
+import { getModelState } from '@proton/account/testing/getModelState';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { APPS } from '@proton/shared/lib/constants';
 
@@ -24,7 +25,7 @@ describe('AppSwitcher', () => {
         const availableApps = [APPS.PROTONMAIL, APPS.PROTONCALENDAR, APPS.PROTONDRIVE];
 
         renderWithProviders(<AppSwitcher app={APPS.PROTONMAIL} />, {
-            preloadedState: { availableApps: availableApps },
+            preloadedState: { userAvailableApps: getModelState(availableApps) },
         });
 
         expect(screen.getAllByRole('link').map((link) => link.getAttribute('title'))).toEqual(
@@ -36,7 +37,7 @@ describe('AppSwitcher', () => {
         mockViewport(true);
 
         const { container } = renderWithProviders(<AppSwitcher app={APPS.PROTONMAIL} />, {
-            preloadedState: { availableApps: [APPS.PROTONMAIL] },
+            preloadedState: { userAvailableApps: getModelState([APPS.PROTONMAIL]) },
         });
 
         expect(container).toBeEmptyDOMElement();
@@ -46,7 +47,7 @@ describe('AppSwitcher', () => {
         mockViewport(false);
 
         const { container } = renderWithProviders(<AppSwitcher app={APPS.PROTONMAIL} />, {
-            preloadedState: { availableApps: [APPS.PROTONMAIL, APPS.PROTONDRIVE] },
+            preloadedState: { userAvailableApps: getModelState([APPS.PROTONMAIL, APPS.PROTONDRIVE]) },
         });
 
         expect(container).toBeEmptyDOMElement();

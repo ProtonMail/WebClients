@@ -13,7 +13,7 @@ import { bootstrapEvent } from '../bootstrap/action';
 import { getModelState } from '../testing/getModelState';
 import { userReducer } from '../user';
 import { getAvailableAppsFromResponse } from './apps';
-import { availableAppsReducer, fetchAvailableApps, selectAvailableApps } from './index';
+import { availableAppsReducer, fetchAvailableApps, selectAvailableApps, selectHasFetchedAvailableApps } from './index';
 import { availableAppsListener } from './listener';
 
 const reducer = combineReducers({ ...userReducer, ...availableAppsReducer });
@@ -30,7 +30,7 @@ const setup = ({
     const extraThunkArguments = { api } as unknown as ProtonThunkArguments;
     return getTestStore({
         reducer,
-        preloadedState: { user: getModelState(buildUser(user)), availableApps },
+        preloadedState: { user: getModelState(buildUser(user)), userAvailableApps: getModelState(availableApps) },
         extraThunkArguments,
     });
 };
@@ -126,6 +126,45 @@ describe('fetchAvailableApps', () => {
         await expect(store.dispatch(fetchAvailableApps())).rejects.toThrow('Offline');
 
         expect(selectAvailableApps(store.getState())).toEqual([APPS.PROTONMAIL, APPS.PROTONCALENDAR]);
+        expect(selectHasFetchedAvailableApps(store.getState())).toBe(false);
+    });
+});
+
+describe('selectHasFetchedAvailableApps', () => {
+    it('is false for a list restored from the cache, until it is fetched again', async () => {
+        const api = vi.fn(async () => toResponse(['Mail']));
+        // The cache never stores fetchedEphemeral
+        const restored = {
+            value: [APPS.PROTONMAIL],
+            error: undefined,
+            meta: { fetchedAt: 1, fetchedEphemeral: undefined },
+        };
+        const { store } = getTestStore({
+            reducer,
+            preloadedState: { user: getModelState(buildUser()), userAvailableApps: restored },
+            extraThunkArguments: { api } as unknown as ProtonThunkArguments,
+        });
+
+        expect(selectHasFetchedAvailableApps(store.getState())).toBe(false);
+
+        await store.dispatch(fetchAvailableApps());
+
+        expect(selectHasFetchedAvailableApps(store.getState())).toBe(true);
+    });
+
+    it('ignores the bare array that caches from before the model hold', async () => {
+        const api = vi.fn(async () => toResponse(['Mail']));
+        const { store } = getTestStore({
+            reducer,
+            preloadedState: { user: getModelState(buildUser()), availableApps: [APPS.PROTONDRIVE] } as any,
+            extraThunkArguments: { api } as unknown as ProtonThunkArguments,
+        });
+
+        expect(selectAvailableApps(store.getState())).toEqual([]);
+
+        await store.dispatch(fetchAvailableApps());
+
+        expect(selectAvailableApps(store.getState())).toEqual([APPS.PROTONMAIL]);
     });
 });
 
