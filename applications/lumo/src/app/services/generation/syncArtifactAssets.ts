@@ -13,6 +13,10 @@ export function syncArtifactAssets(dispatch: LumoDispatch, conversationId: strin
                 conversationId,
                 artifactId,
                 messageId: latest.messageId,
+                positionInMessage: latest.positionInMessage ?? 0,
+                earlierVersions: entry.versions
+                    .slice(0, -1)
+                    .map((version) => [version.messageId, version.positionInMessage ?? 0]),
                 title: entry.title,
                 type: entry.type,
                 content: latest.content,

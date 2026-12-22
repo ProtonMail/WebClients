@@ -104,7 +104,7 @@ import {
 import { addResourceLimitError, clearMessageLimitReached } from '../slices/meta/errors';
 import { setReduxLoadedFromIdb } from '../slices/meta/initialization';
 import type { LumoState } from '../store';
-import { syncArtifactAssetSerialized } from './artifactAssets';
+import { clearGeneratedUploads, reconcileGeneratedUploads, syncArtifactAssetSerialized } from './artifactAssets';
 import {
     deserializeAttachmentSaga,
     indexAttachment,
@@ -536,6 +536,7 @@ export function* rootSaga(opts?: { crashIfErrors: boolean }) {
 
         function*() { yield takeEvery(pushConversationRequest, noRaceSameId(pushConversation))},
         function*() { yield takeEvery(pushConversationSuccess, logPushConversationSuccess)},
+        function*() { yield takeEvery(pushConversationSuccess, reconcileGeneratedUploads)},
         function*() { yield takeEvery(pushConversationFailure, logPushConversationFailure)},
         function*() { yield takeEvery(pushConversationNeedsRetry, retryPushConversation)},
         function*() { yield takeEvery(pullConversationRequest, dedupSameId(pullConversation))},
@@ -575,6 +576,8 @@ export function* rootSaga(opts?: { crashIfErrors: boolean }) {
 
         function*() { yield takeEvery(addResourceLimitError, persistMessageLimitReached)},
         function*() { yield takeEvery(clearMessageLimitReached, persistMessageLimitCleared)},
+        function*() { yield takeEvery(deleteConversation, clearGeneratedUploads)},
+        function*() { yield takeEvery(deleteAllSpacesSuccess, clearGeneratedUploads)},
         function*() { yield takeEvery(deleteConversation, persistMessageLimitCleared)},
         function*() { yield takeEvery(deleteAllSpacesSuccess, persistAllMessageLimitsCleared)},
 

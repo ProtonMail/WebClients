@@ -1,5 +1,5 @@
 import type { SagaIterator } from 'redux-saga';
-import { call, put, select } from 'redux-saga/effects';
+import { call, delay, getContext, put, race, select } from 'redux-saga/effects';
 
 import {
     artifactTypeSupportsAssetSync,
@@ -7,14 +7,27 @@ import {
     preparedFileToBytes,
 } from '../../components/Conversation/artifact/buildArtifactAssetFile';
 import type { ParsedArtifact } from '../../components/Conversation/artifact/parseArtifacts';
-import { attachmentDataCache } from '../../services/attachmentDataCache';
-import type { Attachment } from '../../types';
-import { selectConversationById } from '../selectors';
+import type { DbApi } from '../../indexedDb/db';
+import type { GeneratedUpload } from '../../indexedDb/localFlagsDb';
+import type { LumoApi } from '../../remote/api';
+import type { Attachment, Conversation } from '../../types';
+import { selectConversationById, selectRemoteIdFromLocal } from '../selectors';
 import type { SyncArtifactAssetRequest } from '../slices/artifactAssetSync';
-import { addAttachment, locallyDeleteAttachmentFromLocalRequest, newAttachmentId } from '../slices/core/attachments';
-import { pushConversationRequest, setConversationArtifactAsset } from '../slices/core/conversations';
+import {
+    addAttachment,
+    locallyDeleteAttachmentFromLocalRequest,
+    locallyDeleteAttachmentFromRemoteRequest,
+    newAttachmentId,
+} from '../slices/core/attachments';
+import {
+    pushConversationRequest,
+    type pushConversationSuccess,
+    setConversationArtifactAsset,
+} from '../slices/core/conversations';
 import { getArtifactSyncKey, pendingArtifactSyncKeys, syncingArtifactKeys } from './artifactAssetSyncState';
-import { pushAttachment } from './attachments';
+import { findGeneratedFile, uploadGeneratedFile } from './attachments';
+
+const UPLOAD_TIMEOUT_MS = 30_000;
 
 function* syncArtifactAsset({ payload }: { payload: SyncArtifactAssetRequest }): SagaIterator<void> {
     const { conversationId, artifactId, messageId, title, type, content, language } = payload;
@@ -23,7 +36,7 @@ function* syncArtifactAsset({ payload }: { payload: SyncArtifactAssetRequest }):
         return;
     }
 
-    const conversation = yield select(selectConversationById(conversationId));
+    const conversation: Conversation | undefined = yield select(selectConversationById(conversationId));
     if (!conversation?.spaceId) {
         return;
     }
@@ -50,9 +63,17 @@ function* syncArtifactAsset({ payload }: { payload: SyncArtifactAssetRequest }):
     }
 
     const bytes = preparedFileToBytes(prepared.data);
-    const attachmentId = newAttachmentId();
-
-    attachmentDataCache.setData(attachmentId, bytes);
+    const dbApi: DbApi = yield getContext('dbApi');
+    const upload: GeneratedUpload = yield call(
+        dbApi.localFlags.reserveGeneratedUpload,
+        conversationId,
+        messageId,
+        payload.positionInMessage,
+        existingPointer?.attachmentId,
+        newAttachmentId(),
+        payload.earlierVersions
+    );
+    const attachmentId = upload.id;
 
     const attachment: Attachment = {
         id: attachmentId,
@@ -70,15 +91,12 @@ function* syncArtifactAsset({ payload }: { payload: SyncArtifactAssetRequest }):
         },
     };
 
-    yield put(addAttachment(attachment));
-
-    try {
-        yield call(pushAttachment, { payload: { id: attachmentId, priority: 'background' } });
-    } catch (error) {
-        console.error('syncArtifactAsset: push failed', { conversationId, artifactId, attachmentId, error });
+    const uploaded: Attachment | undefined = yield call(uploadGeneratedFile, { ...attachment, data: bytes }, upload);
+    if (!uploaded) {
         return;
     }
 
+    yield put(addAttachment(uploaded));
     yield put(
         setConversationArtifactAsset({
             id: conversationId,
@@ -87,12 +105,109 @@ function* syncArtifactAsset({ payload }: { payload: SyncArtifactAssetRequest }):
         })
     );
     yield put(pushConversationRequest({ id: conversationId }));
+}
 
-    const previousAttachmentId = existingPointer?.attachmentId;
-    if (previousAttachmentId && previousAttachmentId !== attachmentId) {
-        // Superseded generated asset: mark dirty and push HTTP DELETE (Option A). Remote-only
-        // soft delete would leave stale rows in GET /assets/generated.
-        yield put(locallyDeleteAttachmentFromLocalRequest(previousAttachmentId));
+function references(conversation: Conversation, id: string) {
+    return Object.values(conversation.artifactAssets ?? {}).some(({ attachmentId }) => attachmentId === id);
+}
+
+function* retireSupersededUploads(
+    conversation: Conversation,
+    savedId: string,
+    candidates: Set<string>,
+    uploads: Map<string, GeneratedUpload>
+): SagaIterator<void> {
+    const api: LumoApi = yield getContext('lumoApi');
+    const spaceId: string | undefined = yield select(selectRemoteIdFromLocal('space', conversation.spaceId));
+    if (!spaceId) {
+        return;
+    }
+    for (const wait of [0, 5000, 30000]) {
+        if (!candidates.size) {
+            return;
+        }
+        if (wait) {
+            yield delay(wait);
+        }
+        for (const candidate of candidates) {
+            const orphan = uploads.get(candidate);
+            if (!orphan) {
+                candidates.delete(candidate);
+                continue;
+            }
+            try {
+                const remoteId: string | undefined = yield call(findGeneratedFile, candidate, spaceId, orphan);
+                if (!remoteId) {
+                    continue;
+                }
+                const live: Conversation | undefined = yield select(selectConversationById(conversation.id));
+                if (!live || live.spaceId !== conversation.spaceId || !references(live, savedId)) {
+                    return;
+                }
+                if (!references(live, candidate)) {
+                    yield call([api, api.deleteAttachment], remoteId, 'background');
+                    yield put(locallyDeleteAttachmentFromRemoteRequest(candidate));
+                    candidates.delete(candidate);
+                }
+            } catch {
+                console.warn('Could not retire a superseded generated file');
+            }
+        }
+    }
+}
+
+export function* reconcileGeneratedUploads({
+    payload: { id, savedArtifactIds },
+}: ReturnType<typeof pushConversationSuccess>): SagaIterator<void> {
+    if (!savedArtifactIds?.length) {
+        return;
+    }
+    try {
+        const dbApi: DbApi = yield getContext('dbApi');
+        const rows: GeneratedUpload[] = yield call(dbApi.localFlags.generatedUploads, id);
+        const uploads = new Map(rows.map((row) => [row.id, row]));
+        for (const savedId of savedArtifactIds) {
+            const saved = uploads.get(savedId);
+            if (!saved?.previousId && !saved?.superseded?.length) {
+                continue;
+            }
+            const conversation: Conversation | undefined = yield select(selectConversationById(id));
+            if (!conversation?.spaceId || !references(conversation, savedId)) {
+                continue;
+            }
+            const candidates = new Set<string>();
+            const visited = new Set<string>(savedArtifactIds);
+            let row: GeneratedUpload | undefined = saved;
+            while (row) {
+                for (const candidate of row.superseded ?? []) {
+                    if (!visited.has(candidate) && !references(conversation, candidate)) {
+                        candidates.add(candidate);
+                    }
+                }
+                const previous: string | undefined = row.previousId;
+                if (!previous || visited.has(previous) || references(conversation, previous)) {
+                    break;
+                }
+                visited.add(previous);
+                yield put(locallyDeleteAttachmentFromLocalRequest(previous));
+                row = uploads.get(previous);
+            }
+            if (candidates.size) {
+                yield call(retireSupersededUploads, conversation, savedId, candidates, uploads);
+            }
+            yield call(dbApi.localFlags.finishGeneratedCleanup, saved, [...candidates]);
+        }
+    } catch {
+        console.warn('Could not reconcile generated file uploads');
+    }
+}
+
+export function* clearGeneratedUploads({ payload }: { payload?: string }): SagaIterator<void> {
+    const dbApi: DbApi = yield getContext('dbApi');
+    try {
+        yield call(dbApi.localFlags.clearGeneratedUploads, payload);
+    } catch {
+        console.warn('Could not clear local generated file IDs');
     }
 }
 
@@ -115,9 +230,15 @@ export function* syncArtifactAssetSerialized({ payload }: { payload: SyncArtifac
     syncingArtifactKeys.add(key);
     try {
         let next: SyncArtifactAssetRequest | undefined = payload;
+        const earlier: [string, number][] = [];
         while (next) {
             try {
-                yield call(syncArtifactAsset, { payload: next });
+                yield race({
+                    sync: call(syncArtifactAsset, {
+                        payload: { ...next, earlierVersions: [...(next.earlierVersions ?? []), ...earlier] },
+                    }),
+                    timeout: delay(UPLOAD_TIMEOUT_MS),
+                });
             } catch (error) {
                 console.error('syncArtifactAsset: failed', {
                     conversationId: next.conversationId,
@@ -125,6 +246,7 @@ export function* syncArtifactAssetSerialized({ payload }: { payload: SyncArtifac
                     error,
                 });
             }
+            earlier.push([next.messageId, next.positionInMessage]);
             next = pendingArtifactSyncRequests.get(key);
             pendingArtifactSyncRequests.delete(key);
             pendingArtifactSyncKeys.delete(key);

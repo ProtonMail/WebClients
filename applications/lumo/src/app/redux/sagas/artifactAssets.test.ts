@@ -1,17 +1,23 @@
 import type { UnknownAction } from '@reduxjs/toolkit';
 import { runSaga } from 'redux-saga';
-import type { Mock } from 'vitest';
 
+import { CREATIONS_LIST_PAGE_SIZE } from '../../features/creations/creationsPagination';
+import { LocalFlagsDb } from '../../indexedDb/localFlagsDb';
+import { convertAssetFromApi } from '../../remote/conversion';
+import type { NewAssetToApi } from '../../remote/types';
+import { attachmentDataCache } from '../../services/attachmentDataCache';
 import type { SyncArtifactAssetRequest } from '../slices/artifactAssetSync';
 import { addAttachment, locallyDeleteAttachmentFromLocalRequest } from '../slices/core/attachments';
-import { setConversationArtifactAsset } from '../slices/core/conversations';
+import {
+    pushConversationRequest,
+    pushConversationSuccess,
+    setConversationArtifactAsset,
+} from '../slices/core/conversations';
+import { addIdMapEntry } from '../slices/core/idmap';
 import type { LumoState } from '../store';
-import { syncArtifactAssetSerialized } from './artifactAssets';
-import { pushAttachment } from './attachments';
-
-vi.mock('./attachments', () => {
-    return { pushAttachment: vi.fn() };
-});
+import { hasPendingArtifactSync } from './artifactAssetSyncState';
+import { reconcileGeneratedUploads, syncArtifactAssetSerialized } from './artifactAssets';
+import { ConflictClientError } from './sagaErrors';
 
 vi.mock('../../components/Conversation/artifact/buildArtifactAssetFile', () => {
     return {
@@ -36,6 +42,7 @@ const createRequest = (messageId: string): SyncArtifactAssetRequest => {
         conversationId,
         artifactId,
         messageId,
+        positionInMessage: 0,
         title: 'Snippet',
         type: 'code',
         content: `console.log('${messageId}');`,
@@ -43,32 +50,33 @@ const createRequest = (messageId: string): SyncArtifactAssetRequest => {
     };
 };
 
-interface Deferred {
-    promise: Promise<void>;
-    resolve: () => void;
-}
-
-const createDeferred = (): Deferred => {
-    let resolve = () => {};
-    const promise = new Promise<void>((res) => {
-        resolve = res;
+let nextUser = 0;
+const createHarness = (user = `artifact-user-${++nextUser}`) => {
+    const completions: (() => void)[] = [];
+    const postAttachment = vi.fn((asset: NewAssetToApi, _priority: string, _signal: AbortSignal) => {
+        return new Promise<string>((resolve) => {
+            completions.push(() => resolve(`remote-${asset.AssetTag}`));
+        });
     });
-    return { promise, resolve };
-};
-
-const flush = async () => {
-    for (let i = 0; i < 10; i++) {
-        await Promise.resolve();
-    }
-};
-
-/**
- * Runs each request as its own saga (as `takeEvery` would) against a state whose pointer updates
- * when the saga dispatches `setConversationArtifactAsset`.
- */
-const createHarness = () => {
+    const listGeneratedAssets = vi.fn();
+    const updateAttachment = vi.fn().mockResolvedValue(undefined);
+    const getSpace = vi.fn().mockResolvedValue({ assets: [] });
+    const getAttachment = vi.fn();
+    const deleteAttachment = vi.fn().mockResolvedValue('deleted');
+    const context = {
+        lumoApi: { postAttachment, getSpace, getAttachment, deleteAttachment, listGeneratedAssets },
+        dbApi: { updateAttachment, localFlags: new LocalFlagsDb(user) },
+    };
     const dispatched: UnknownAction[] = [];
     const state = {
+        idmap: {
+            local2remote: {
+                attachment: { [previousAttachmentId]: 'remote-previous' },
+                space: { 'space-1': 'remote-space-1' },
+            },
+        },
+        attachments: { [previousAttachmentId]: { id: previousAttachmentId, spaceId: 'space-1' } },
+        spaces: { 'space-1': { id: 'space-1', spaceKey: new Uint8Array(32).toBase64() } },
         conversations: {
             [conversationId]: {
                 id: conversationId,
@@ -82,6 +90,13 @@ const createHarness = () => {
 
     const dispatch = (action: UnknownAction) => {
         dispatched.push(action);
+        if (addAttachment.match(action)) {
+            state.attachments[action.payload.id] = action.payload;
+        }
+        if (addIdMapEntry.match(action)) {
+            const { type, localId, remoteId } = action.payload;
+            state.idmap.local2remote[type][localId] = remoteId;
+        }
         if (setConversationArtifactAsset.match(action)) {
             const { artifactId: id, pointer } = action.payload;
             const conversation = state.conversations[conversationId];
@@ -90,49 +105,49 @@ const createHarness = () => {
     };
 
     const run = (request: SyncArtifactAssetRequest) => {
-        return runSaga({ dispatch, getState: () => state }, syncArtifactAssetSerialized, {
+        return runSaga({ context, dispatch, getState: () => state }, syncArtifactAssetSerialized, {
             payload: request,
         }).toPromise();
     };
 
+    const acknowledge = (savedArtifactIds: string[]) => {
+        return runSaga(
+            { context, dispatch, getState: () => state },
+            reconcileGeneratedUploads,
+            pushConversationSuccess({ id: conversationId, savedArtifactIds })
+        ).toPromise();
+    };
+
     const uploadedIds = () => {
-        return dispatched.filter(addAttachment.match).map((action) => action.payload.id);
+        return postAttachment.mock.calls.map(([asset]) => asset.AssetTag);
     };
 
     const deletedIds = () => {
         return dispatched.filter(locallyDeleteAttachmentFromLocalRequest.match).map((action) => action.payload);
     };
 
-    return { state, run, uploadedIds, deletedIds };
+    const waitForUploads = (count: number) => vi.waitFor(() => expect(postAttachment).toHaveBeenCalledTimes(count));
+    const succeed = (index: number) => completions[index]();
+
+    return { state, run, acknowledge, uploadedIds, deletedIds, dispatched, waitForUploads, succeed, ...context };
 };
 
 describe('syncArtifactAssetSerialized', () => {
-    const pushAttachmentMock = pushAttachment as unknown as Mock;
-    let pushes: Deferred[];
-
-    beforeEach(() => {
-        pushes = [];
-        pushAttachmentMock.mockReset();
-        pushAttachmentMock.mockImplementation(() => {
-            const deferred = createDeferred();
-            pushes.push(deferred);
-            return deferred.promise;
-        });
-    });
-
     it('uploads a version once when the same request arrives during its upload', async () => {
         const harness = createHarness();
-
         const first = harness.run(createRequest('msg-1'));
-        await flush();
+        await harness.waitForUploads(1);
         const second = harness.run(createRequest('msg-1'));
-        await flush();
 
-        expect(pushes).toHaveLength(1);
-        pushes[0].resolve();
+        expect(harness.uploadedIds()).toHaveLength(1);
+        harness.succeed(0);
         await Promise.all([first, second]);
 
         expect(harness.uploadedIds()).toHaveLength(1);
+        expect(harness.deletedIds()).toEqual([]);
+        await harness.acknowledge([previousAttachmentId]);
+        expect(harness.deletedIds()).toEqual([]);
+        await harness.acknowledge(harness.uploadedIds());
         expect(harness.deletedIds()).toEqual([previousAttachmentId]);
         expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]).toEqual({
             attachmentId: harness.uploadedIds()[0],
@@ -142,62 +157,162 @@ describe('syncArtifactAssetSerialized', () => {
 
     it('syncs a newer version after the running upload and replaces the right attachment', async () => {
         const harness = createHarness();
-
         const first = harness.run(createRequest('msg-1'));
-        await flush();
+        await harness.waitForUploads(1);
         const second = harness.run(createRequest('msg-2'));
-        await flush();
 
-        expect(pushes).toHaveLength(1);
-        pushes[0].resolve();
-        await flush();
+        expect(harness.uploadedIds()).toHaveLength(1);
+        harness.succeed(0);
+        await harness.waitForUploads(2);
 
-        expect(pushes).toHaveLength(2);
-        pushes[1].resolve();
+        expect(harness.uploadedIds()).toHaveLength(2);
+        harness.succeed(1);
         await Promise.all([first, second]);
 
         const [v1AttachmentId, v2AttachmentId] = harness.uploadedIds();
         expect(harness.uploadedIds()).toHaveLength(2);
-        expect(harness.deletedIds()).toEqual([previousAttachmentId, v1AttachmentId]);
+        expect(v2AttachmentId).not.toBe(v1AttachmentId);
+        expect(harness.deletedIds()).toEqual([]);
+        await harness.acknowledge([v2AttachmentId]);
+        expect(harness.deletedIds().sort()).toEqual([previousAttachmentId, v1AttachmentId].sort());
         expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]).toEqual({
             attachmentId: v2AttachmentId,
             syncedMessageId: 'msg-2',
         });
     });
 
-    it('only runs the newest of several requests that arrive during an upload', async () => {
+    it('runs the newest queued version after a stalled upload times out and retires a late upload after acknowledgement', async () => {
         const harness = createHarness();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+        try {
+            const first = harness.run(createRequest('msg-1'));
+            await harness.waitForUploads(1);
+            await harness.run(createRequest('msg-2'));
+            await harness.run(createRequest('msg-3'));
 
-        const runs = [harness.run(createRequest('msg-1'))];
-        await flush();
-        runs.push(harness.run(createRequest('msg-2')), harness.run(createRequest('msg-3')));
-        await flush();
+            await vi.advanceTimersByTimeAsync(30_000);
+            await harness.waitForUploads(2);
+            expect(harness.lumoApi.postAttachment.mock.calls[0][2].aborted).toBe(true);
+            expect(harness.deletedIds()).toEqual([]);
+            harness.succeed(1);
+            await first;
+            harness.succeed(0);
+            await vi.advanceTimersByTimeAsync(0);
 
-        pushes[0].resolve();
-        await flush();
-        expect(pushes).toHaveLength(2);
-        pushes[1].resolve();
-        await Promise.all(runs);
-
-        expect(harness.uploadedIds()).toHaveLength(2);
-        expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]?.syncedMessageId).toBe('msg-3');
+            expect(hasPendingArtifactSync(conversationId)).toBe(false);
+            expect(harness.uploadedIds()).toHaveLength(2);
+            const [orphan, replacement] = harness.uploadedIds();
+            harness.lumoApi.listGeneratedAssets.mockResolvedValue([]);
+            harness.lumoApi.getSpace.mockResolvedValueOnce({ assets: [] }).mockResolvedValue({
+                assets: [{ id: orphan, remoteId: 'remote-orphan' }],
+            });
+            expect(harness.deletedIds()).toEqual([]);
+            expect(harness.lumoApi.deleteAttachment).not.toHaveBeenCalled();
+            const cleanup = harness.acknowledge([replacement]);
+            await vi.waitFor(() => expect(harness.lumoApi.listGeneratedAssets).toHaveBeenCalledTimes(1));
+            expect(harness.lumoApi.deleteAttachment).not.toHaveBeenCalled();
+            await vi.advanceTimersByTimeAsync(5000);
+            await cleanup;
+            expect(harness.lumoApi.deleteAttachment).toHaveBeenCalledWith('remote-orphan', 'background');
+            expect(harness.deletedIds()).toEqual([previousAttachmentId]);
+            expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]).toEqual({
+                attachmentId: harness.uploadedIds()[1],
+                syncedMessageId: 'msg-3',
+            });
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
-    it('keeps syncing a creation after a failed upload', async () => {
-        const harness = createHarness();
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-        pushAttachmentMock.mockImplementationOnce(() => {
-            return Promise.reject(new Error('network'));
+    it('releases the creation after failed retries and recovers the uploaded file after restart', async () => {
+        const user = 'restart-user';
+        const started = Math.floor(Date.now() / 1000);
+        const harness = createHarness(user);
+        const attemptTimes = [started - 3600, started - 2700, started - 1800, started - 900];
+        const clock = vi.spyOn(Date, 'now');
+        try {
+            for (const attempt of attemptTimes) {
+                clock.mockReturnValue(attempt * 1000);
+                await harness.dbApi.localFlags.reserveGeneratedUpload(
+                    conversationId,
+                    'msg-1',
+                    0,
+                    previousAttachmentId,
+                    'upload-reservation'
+                );
+            }
+        } finally {
+            clock.mockRestore();
+        }
+        harness.lumoApi.postAttachment.mockRejectedValue(new Error('response lost'));
+        await harness.run(createRequest('msg-1'));
+        const [id] = harness.uploadedIds();
+        expect(id).toEqual(expect.any(String));
+        expect(harness.uploadedIds()).toEqual([id, id, id]);
+        expect(hasPendingArtifactSync(conversationId)).toBe(false);
+        expect(harness.dbApi.updateAttachment).not.toHaveBeenCalled();
+        expect(harness.deletedIds()).toEqual([]);
+        expect(harness.dispatched.some(pushConversationRequest.match)).toBe(false);
+        expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]).toEqual({
+            attachmentId: previousAttachmentId,
+            syncedMessageId: 'msg-0',
         });
 
-        await harness.run(createRequest('msg-1'));
-        const retry = harness.run(createRequest('msg-1'));
-        await flush();
-        pushes[0].resolve();
-        await retry;
+        const originalPost = harness.lumoApi.postAttachment.mock.calls[0][0];
+        const recover = (remoteId: string) =>
+            convertAssetFromApi({ ...originalPost, ID: remoteId, CreateTime: new Date().toISOString() }, 'space-1');
+        const retry = { ...createRequest('msg-1'), content: 'regenerated on restart' };
 
-        expect(harness.uploadedIds()).toHaveLength(2);
-        expect(harness.state.conversations[conversationId].artifactAssets?.[artifactId]?.syncedMessageId).toBe('msg-1');
-        consoleError.mockRestore();
+        const inSpace = createHarness(user);
+        inSpace.lumoApi.postAttachment.mockRejectedValue(new ConflictClientError('already uploaded'));
+        inSpace.lumoApi.getSpace.mockResolvedValue({ assets: [{ id, remoteId: 'existing-id' }] });
+        inSpace.lumoApi.getAttachment.mockResolvedValue(recover('existing-id'));
+        await inSpace.run(retry);
+        expect(inSpace.uploadedIds()).toEqual([id]);
+        expect(inSpace.lumoApi.listGeneratedAssets).not.toHaveBeenCalled();
+        expect(inSpace.deletedIds()).toEqual([]);
+
+        attachmentDataCache.delete(id);
+        const restarted = createHarness(user);
+        restarted.lumoApi.postAttachment.mockRejectedValue(new ConflictClientError('already uploaded'));
+        const remoteCreated = attemptTimes[1];
+        const page = Array.from({ length: CREATIONS_LIST_PAGE_SIZE }, (_, index) => ({
+            AssetTag: 'unrelated-' + index,
+            SpaceID: 'remote-space-1',
+            CreateTime: new Date((remoteCreated - index) * 1000).toISOString(),
+        }));
+        restarted.lumoApi.listGeneratedAssets.mockImplementation(({ createTimeSince, createTimeUntil }) => {
+            if (createTimeSince > remoteCreated || createTimeUntil < remoteCreated - CREATIONS_LIST_PAGE_SIZE) {
+                return Promise.resolve([]);
+            }
+            if (createTimeUntil >= remoteCreated) {
+                return Promise.resolve(page);
+            }
+            return Promise.resolve([
+                { AssetTag: id, SpaceID: 'other-space', ID: 'wrong-space' },
+                { AssetTag: id, SpaceID: 'remote-space-1', ID: 'recovered-remote-id' },
+            ]);
+        });
+        restarted.lumoApi.getAttachment.mockResolvedValue(recover('recovered-remote-id'));
+        await restarted.run(retry);
+        expect(restarted.lumoApi.getAttachment).toHaveBeenCalledWith('recovered-remote-id', 'space-1');
+        expect(new TextDecoder().decode(attachmentDataCache.getData(id))).toBe(createRequest('msg-1').content);
+
+        expect(new Set(restarted.uploadedIds())).toEqual(new Set([id]));
+        expect(restarted.lumoApi.getSpace).toHaveBeenCalledWith('remote-space-1');
+        expect(restarted.dispatched).toContainEqual(
+            addIdMapEntry({ type: 'attachment', localId: id, remoteId: 'recovered-remote-id', saveToIdb: true })
+        );
+        expect(restarted.dbApi.updateAttachment).toHaveBeenCalledTimes(1);
+        expect(restarted.dbApi.updateAttachment).toHaveBeenCalledWith(expect.objectContaining({ id }), {
+            dirty: false,
+        });
+        expect(restarted.state.conversations[conversationId].artifactAssets?.[artifactId]).toEqual({
+            attachmentId: id,
+            syncedMessageId: 'msg-1',
+        });
+        expect(restarted.deletedIds()).toEqual([]);
+        await restarted.acknowledge([id]);
+        expect(restarted.deletedIds()).toEqual([previousAttachmentId]);
     });
 });

@@ -29,6 +29,7 @@ export type PushConversationRequest = {
     priority?: Priority;
 };
 export type PushConversationSuccess = PushConversationRequest & {
+    savedArtifactIds?: string[];
     conversation?: Conversation;
     serializedConversation?: SerializedConversation;
     entry?: IdMapEntry;
