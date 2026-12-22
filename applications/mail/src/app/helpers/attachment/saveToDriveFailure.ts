@@ -1,4 +1,5 @@
 import { getApiError, getApiErrorMessage, getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 
 /**
  * Why a save to Drive failed. `serverMessage` and `driveMessage` are translated explanations to show as they are.
@@ -45,4 +46,23 @@ export const getShouldReportSaveToDriveFailure = (failure: SaveToDriveFailure) =
 /** The error behind a failure, for its class name and code in the report. */
 export const getSaveToDriveFailureCause = (error: unknown) => {
     return error instanceof SaveToDriveError ? error.cause : error;
+};
+
+/**
+ * Reports a failure to Sentry without any error message or cause, which can carry user data such as the
+ * attachment's name: only the kind of failure, the error's class name and a numeric code when there is one.
+ */
+export const reportSaveToDriveFailure = (reason: SaveToDriveFailure['kind'], cause: unknown) => {
+    const errorName = cause instanceof Error ? cause.name : typeof cause;
+    const code = (cause as { code?: unknown } | null | undefined)?.code;
+    const errorCode = typeof code === 'number' ? code : undefined;
+
+    traceInitiativeError(
+        SentryMailInitiatives.SAVE_TO_DRIVE,
+        new Error(`Save to Drive failed (${reason}, ${errorName})`),
+        {
+            tags: { reason },
+            extra: { errorName, ...(errorCode !== undefined && { errorCode }) },
+        }
+    );
 };

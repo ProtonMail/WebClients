@@ -1,78 +1,44 @@
-import { useEffect, useRef } from 'react';
-
 import { c } from 'ttag';
 
-import { useNotifications } from '@proton/app-context/useNotifications';
-import useAppLink from '@proton/components/components/link/useAppLink';
-import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
-import useIsMounted from '@proton/hooks/useIsMounted';
-import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import { getMessageHasData } from '@proton/mail-message/helpers/message/messages';
 import { useGetMessage } from '@proton/mail-message/hooks/message/useGetMessage';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
-import { APPS, DRIVE_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
+import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
-import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';
-import SaveToDriveFailedNotification from '../../components/notifications/SaveToDriveFailedNotification';
-import SavedFilesToDriveNotification from '../../components/notifications/SavedFilesToDriveNotification';
-import SavedToDriveNotification from '../../components/notifications/SavedToDriveNotification';
-import { getShownFileName } from '../../components/notifications/saveToDriveFileName';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
-import type { SaveToDriveFailure } from '../../helpers/attachment/saveToDriveFailure';
 import {
     SaveToDriveError,
     getSaveToDriveFailure,
     getSaveToDriveFailureCause,
     getShouldReportSaveToDriveFailure,
+    reportSaveToDriveFailure,
 } from '../../helpers/attachment/saveToDriveFailure';
+import { getUploadPercentage } from '../../helpers/attachment/saveToDriveProgress';
 import { attachmentDriveSaveByID } from '../../store/attachmentDriveSaves/attachmentDriveSavesSelectors';
 import { attachmentDriveSavesActions } from '../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import { useMailDispatch, useMailStore } from '../../store/hooks';
 import { useDownload } from './useDownload';
 import { useDriveRoomCheck } from './useDriveRoomCheck';
+import { useSaveToDriveConfirmation } from './useSaveToDriveConfirmation';
+import type { SavedDriveFile } from './useSaveToDriveNotifications';
+import { useSaveToDriveNotifications } from './useSaveToDriveNotifications';
 
 const getMailRequestFailureSentence = () => {
     return c('Error').t`We couldn't get the attachment from ${MAIL_APP_NAME}.`;
 };
 
 /**
- * Reports a failure to Sentry without any error message or cause, which can carry user data such as the
- * attachment's name: only the kind of failure, the error's class name and a numeric code when there is one.
+ * How one attachment's save asks the signature question and tells how it went: on its own, or as part of a Save all,
+ * whose saves share one question, one Drive full message and one saved message.
  */
-const reportFailure = (reason: SaveToDriveFailure['kind'], cause: unknown) => {
-    const errorName = cause instanceof Error ? cause.name : typeof cause;
-    const code = (cause as { code?: unknown } | null | undefined)?.code;
-    const errorCode = typeof code === 'number' ? code : undefined;
-
-    traceInitiativeError(
-        SentryMailInitiatives.SAVE_TO_DRIVE,
-        new Error(`Save to Drive failed (${reason}, ${errorName})`),
-        {
-            tags: { reason },
-            extra: { errorName, ...(errorCode !== undefined && { errorCode }) },
-        }
-    );
-};
-
-interface SavedDriveFile {
-    name: string;
-    drivePath: string;
-}
-
-/**
- * One Save all click. Only the saves it started share its end message, its Drive full message and its answer to the
- * signature warning. Kept here rather than in the store with the rest of the save state: the store can't tell these
- * saves from an attachment's own button or Try again running at the same time, which keep their own messages.
- */
-interface SaveAllBatch {
-    hasMultipleAttachments: boolean;
-    savedFiles: SavedDriveFile[];
-    isDriveFullShown: boolean;
-    signatureConfirmation?: Promise<boolean>;
+interface SaveOptions {
+    isFromSaveAll: boolean;
+    askToSaveDespiteSignature: () => Promise<boolean> | undefined;
+    showDriveFull: () => void;
+    onSaved: (savedFile: SavedDriveFile) => void;
 }
 
 /**
@@ -85,105 +51,42 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
     const { hasDriveRoom, showDriveFullError } = useDriveRoomCheck();
     const { prepareForDrive } = useDownload();
     const getMessage = useGetMessage();
-    const { createNotification, hideNotification } = useNotifications();
-    // Here rather than in the message: notifications render outside Mail's router, which useAppLink needs
-    const appLink = useAppLink();
-    const [confirmSaveModal, showConfirmSave] = useModalTwo(ConfirmSaveToDrive);
+    const { showSaved, showSavedFiles, showCannotBeSaved, showCouldntSave, hideCouldntSave } =
+        useSaveToDriveNotifications();
+    const { confirmSaveModal, askToSaveDespiteSignature } = useSaveToDriveConfirmation();
     const store = useMailStore();
     const dispatch = useMailDispatch();
-    const isMounted = useIsMounted();
-    const attachmentIDsAwaitingConfirmationRef = useRef(new Set<string>());
-    const declinePendingConfirmationsRef = useRef(new Set<() => void>());
-
-    useEffect(() => {
-        const attachmentIDsAwaitingConfirmation = attachmentIDsAwaitingConfirmationRef.current;
-        const declinePendingConfirmations = declinePendingConfirmationsRef.current;
-        // The signature warning never answers once its email closes, so its save would stay busy
-        return () => {
-            attachmentIDsAwaitingConfirmation.forEach((attachmentID) =>
-                dispatch(attachmentDriveSavesActions.clear(attachmentID))
-            );
-            // As Cancel, so a Save all waiting on the answer still ends
-            declinePendingConfirmations.forEach((decline) => decline());
-        };
-    }, [dispatch]);
-
-    const showSaved = ({ name, drivePath }: SavedDriveFile) => {
-        createNotification({
-            type: 'success',
-            text: (
-                <SavedToDriveNotification
-                    fileName={name}
-                    onOpenInDrive={() => appLink(drivePath, APPS.PROTONDRIVE, true)}
-                />
-            ),
-            icon: IcLockCheckFilled,
-        });
-    };
-
-    /** Shows the attachment's error message, whose Try again runs `retry`, and keeps the attachment failed. */
-    const showCouldntSave = (attachment: Attachment, retry: () => Promise<void>, explanation?: string) => {
-        const attachmentID = attachment.ID || '';
-        const notificationID = createNotification({
-            text: (
-                <SaveToDriveFailedNotification
-                    fileName={attachment.Name}
-                    sentence={explanation || c('Error').t`We hit a snag while encrypting your file.`}
-                    onRetry={() => {
-                        void retry();
-                    }}
-                />
-            ),
-            type: 'error',
-        });
-        dispatch(attachmentDriveSavesActions.failed({ attachmentID, notificationID }));
-    };
 
     /** The one place that decides what the person sees, and what's reported, for each kind of failure. */
-    const fail = (attachment: Attachment, error: unknown, retry: () => Promise<void>, batch?: SaveAllBatch) => {
+    const fail = (attachment: Attachment, error: unknown, retry: () => Promise<void>, showDriveFull: () => void) => {
         const attachmentID = attachment.ID || '';
         const failure = getSaveToDriveFailure(error);
         if (getShouldReportSaveToDriveFailure(failure)) {
-            reportFailure(failure.kind, getSaveToDriveFailureCause(error));
+            reportSaveToDriveFailure(failure.kind, getSaveToDriveFailureCause(error));
         }
+
+        const failWithTryAgain = (explanation?: string) => {
+            const notificationID = showCouldntSave(attachment.Name, retry, explanation);
+            dispatch(attachmentDriveSavesActions.failed({ attachmentID, notificationID }));
+        };
 
         switch (failure.kind) {
             case 'driveFull':
                 dispatch(attachmentDriveSavesActions.clear(attachmentID));
-                if (!batch) {
-                    showDriveFullError();
-                    return;
-                }
-                // It names no file, so a Save all shows it once
-                if (!batch.isDriveFullShown) {
-                    batch.isDriveFullShown = true;
-                    showDriveFullError({ hasMultipleAttachments: batch.hasMultipleAttachments });
-                }
+                showDriveFull();
                 return;
-            case 'cannotDecrypt': {
+            case 'cannotDecrypt':
                 dispatch(attachmentDriveSavesActions.clear(attachmentID));
-                const shownFileName = getShownFileName(attachment.Name);
-                // An element, not a string: the container renders string text as HTML, and the name is the sender's
-                createNotification({
-                    text: (
-                        <span>
-                            {shownFileName
-                                ? c('Error').t`“${shownFileName}” can't be saved to ${DRIVE_APP_NAME}.`
-                                : c('Error').t`This attachment can't be saved to ${DRIVE_APP_NAME}.`}
-                        </span>
-                    ),
-                    type: 'error',
-                });
+                showCannotBeSaved(attachment.Name);
                 return;
-            }
             case 'mailRequestFailed':
-                showCouldntSave(attachment, retry, failure.serverMessage || getMailRequestFailureSentence());
+                failWithTryAgain(failure.serverMessage || getMailRequestFailureSentence());
                 return;
             case 'driveFailed':
-                showCouldntSave(attachment, retry, failure.driveMessage);
+                failWithTryAgain(failure.driveMessage);
                 return;
             case 'unexpected':
-                showCouldntSave(attachment, retry);
+                failWithTryAgain();
                 return;
             default: {
                 const unhandled: never = failure;
@@ -192,26 +95,7 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
         }
     };
 
-    const getConfirmation = async (attachmentID: string, hasMultipleAttachments = false) => {
-        attachmentIDsAwaitingConfirmationRef.current.add(attachmentID);
-        let decline = () => {};
-        const declined = new Promise<boolean>((resolve) => {
-            decline = () => resolve(false);
-        });
-        declinePendingConfirmationsRef.current.add(decline);
-        try {
-            const confirmed = showConfirmSave({ hasMultipleAttachments }).then(() => true);
-            return await Promise.race([confirmed, declined]);
-        } catch {
-            // Unlike download, Cancel isn't passed on: the attachment's button doesn't catch it
-            return false;
-        } finally {
-            attachmentIDsAwaitingConfirmationRef.current.delete(attachmentID);
-            declinePendingConfirmationsRef.current.delete(decline);
-        }
-    };
-
-    const upload = async (client: ProtonDriveClient, file: DriveFile, attachmentID: string, batch?: SaveAllBatch) => {
+    const upload = async (client: ProtonDriveClient, file: DriveFile, attachmentID: string) => {
         // Drive's code stays out of Mail's main bundle until someone saves
         const { saveToDrive } = await import(
             /* webpackChunkName: "mail-save-to-drive" */ '../../helpers/attachment/saveToDrive'
@@ -219,30 +103,29 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
 
         let shownPercentage: number | undefined;
         const onProgress = (uploadedBytes: number) => {
-            // An empty file has no percentage: it stays busy until Drive confirms
-            if (file.size <= 0) {
-                return;
-            }
-            // Held at 99 until Drive confirms: the bytes sent are encrypted, so they reach the size early
-            const percentage = Math.min(99, Math.floor((uploadedBytes / file.size) * 100));
+            const percentage = getUploadPercentage(uploadedBytes, file.size);
             // Drive reports every upload event, so only a new whole percentage reaches the store
-            if (percentage === shownPercentage) {
+            if (percentage === undefined || percentage === shownPercentage) {
                 return;
             }
             shownPercentage = percentage;
             dispatch(attachmentDriveSavesActions.progress({ attachmentID, percentage }));
         };
 
-        const { drivePath, name } = await saveToDrive(client, file, onProgress);
-        dispatch(attachmentDriveSavesActions.saved({ attachmentID, drivePath }));
-        if (batch) {
-            batch.savedFiles.push({ name, drivePath });
-            return;
-        }
-        showSaved({ name, drivePath });
+        const savedFile: SavedDriveFile = await saveToDrive(client, file, onProgress);
+        dispatch(attachmentDriveSavesActions.saved({ attachmentID, drivePath: savedFile.drivePath }));
+        return savedFile;
     };
 
-    const save = async (client: ProtonDriveClient, attachment: Attachment, batch?: SaveAllBatch): Promise<void> => {
+    const ownSaveOptions: SaveOptions = {
+        isFromSaveAll: false,
+        askToSaveDespiteSignature: () => askToSaveDespiteSignature(),
+        showDriveFull: () => showDriveFullError(),
+        onSaved: showSaved,
+    };
+
+    /** Saves one attachment. Failures show their own message, apart from Drive full, which goes to `showDriveFull`. */
+    const save = async (client: ProtonDriveClient, attachment: Attachment, options: SaveOptions): Promise<void> => {
         const attachmentID = attachment.ID || '';
         // Read before anything is awaited: a running save carries on, and another click starts nothing
         const previousSave = attachmentDriveSaveByID(store.getState(), { ID: attachmentID });
@@ -250,12 +133,12 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
             return;
         }
         if (previousSave?.status === 'failed' && previousSave.notificationID !== undefined) {
-            hideNotification(previousSave.notificationID);
+            hideCouldntSave(previousSave.notificationID);
         }
-        dispatch(attachmentDriveSavesActions.start({ attachmentID, isFromSaveAll: !!batch }));
+        dispatch(attachmentDriveSavesActions.start({ attachmentID, isFromSaveAll: options.isFromSaveAll }));
         const stop = () => dispatch(attachmentDriveSavesActions.clear(attachmentID));
         // The error message's Try again, which can run after the email has closed, saves on its own, never in a batch
-        const retry = () => save(client, attachment);
+        const retry = () => save(client, attachment, ownSaveOptions);
 
         try {
             // Checked before fetching, so an attachment that won't fit is never downloaded or decrypted
@@ -272,23 +155,16 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
             }
             const isSignatureAccepted = previousSave?.status === 'failed' && !!previousSave.signatureAccepted;
             if (prepared.status === 'signatureInvalid' && !isSignatureAccepted) {
-                // A Save all asks once: its answer covers its later files, also once the email has closed
-                let confirmation = batch?.signatureConfirmation;
+                const confirmation = options.askToSaveDespiteSignature();
+                // The email closed while the attachment was prepared, so its signature warning can't open
                 if (!confirmation) {
-                    // The email closed while the attachment was prepared, so its signature warning can't open
-                    if (!isMounted()) {
-                        // A retry stays failed, to be tried again from the email where the warning can open
-                        if (previousSave?.status === 'failed') {
-                            dispatch(attachmentDriveSavesActions.failed({ attachmentID }));
-                        } else {
-                            stop();
-                        }
-                        return;
+                    // A retry stays failed, to be tried again from the email where the warning can open
+                    if (previousSave?.status === 'failed') {
+                        dispatch(attachmentDriveSavesActions.failed({ attachmentID }));
+                    } else {
+                        stop();
                     }
-                    confirmation = getConfirmation(attachmentID, batch?.hasMultipleAttachments);
-                    if (batch) {
-                        batch.signatureConfirmation = confirmation;
-                    }
+                    return;
                 }
                 if (!(await confirmation)) {
                     stop();
@@ -297,32 +173,17 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
                 // Unlike download, which asks every time, the answer is kept so a retry doesn't ask again
                 dispatch(attachmentDriveSavesActions.signatureAccepted(attachmentID));
             }
-            await upload(client, prepared.file, attachmentID, batch);
+            options.onSaved(await upload(client, prepared.file, attachmentID));
         } catch (error) {
-            fail(attachment, error, retry, batch);
+            fail(attachment, error, retry, options.showDriveFull);
         }
     };
 
-    const showSavedFiles = (savedFiles: SavedDriveFile[]) => {
-        if (savedFiles.length === 1) {
-            showSaved(savedFiles[0]);
-            return;
-        }
-        if (savedFiles.length > 1) {
-            createNotification({
-                type: 'success',
-                text: (
-                    <SavedFilesToDriveNotification
-                        savedFileCount={savedFiles.length}
-                        onOpenDrive={() => appLink('/', APPS.PROTONDRIVE, true)}
-                    />
-                ),
-                icon: IcLockCheckFilled,
-            });
-        }
-    };
-
-    /** Starts every attachment not already saving or saved, and ends in one message for those it saved. */
+    /**
+     * Starts every attachment not already saving or saved, and ends in one message for those it saved. Its shared
+     * state lives here rather than in the store: the store can't tell its saves from an attachment's own button or
+     * Try again running at the same time, which keep their own messages.
+     */
     const saveAll = async (client: ProtonDriveClient, attachments: Attachment[]) => {
         const state = store.getState();
         const attachmentsToSave = attachments.filter((attachment) => {
@@ -339,14 +200,37 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
             showDriveFullError({ hasMultipleAttachments });
             return;
         }
-        const batch: SaveAllBatch = { hasMultipleAttachments, savedFiles: [], isDriveFullShown: false };
-        await Promise.allSettled(attachmentsToSave.map((attachment) => save(client, attachment, batch)));
-        showSavedFiles(batch.savedFiles);
+
+        let signatureConfirmation: Promise<boolean> | undefined;
+        let isDriveFullShown = false;
+        const savedFiles: SavedDriveFile[] = [];
+        const options: SaveOptions = {
+            isFromSaveAll: true,
+            // Asked once: the answer covers its later files, also once the email has closed
+            askToSaveDespiteSignature: () => {
+                if (!signatureConfirmation) {
+                    signatureConfirmation = askToSaveDespiteSignature(hasMultipleAttachments);
+                }
+                return signatureConfirmation;
+            },
+            // It names no file, so it's shown once
+            showDriveFull: () => {
+                if (!isDriveFullShown) {
+                    isDriveFullShown = true;
+                    showDriveFullError({ hasMultipleAttachments });
+                }
+            },
+            onSaved: (savedFile) => {
+                savedFiles.push(savedFile);
+            },
+        };
+        await Promise.allSettled(attachmentsToSave.map((attachment) => save(client, attachment, options)));
+        showSavedFiles(savedFiles);
     };
 
     const onSaveToDrive = drive
         ? (attachment: Attachment) => {
-              return save(drive, attachment);
+              return save(drive, attachment, ownSaveOptions);
           }
         : undefined;
 
