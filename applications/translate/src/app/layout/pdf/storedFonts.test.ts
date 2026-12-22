@@ -29,12 +29,13 @@ describe('readStoredFont', () => {
         ]);
     });
 
-    it('is quick with ranges that make no sense', () => {
-        const start = performance.now();
+    it('reads ranges that make no sense within the codes a font has, and gives up on too many', () => {
         expect(readFont([-1_000_000_000, 5, 500])?.getWidth(3)).toBe(500);
         expect(readFont([9, 3, 500, 0, 1_000_000_000, 600])?.getWidth(3)).toBe(600);
-        expect(() => readFont(Array.from({ length: 10_000 }, () => [0, 65535, 500]).flat())).toThrow();
-        expect(performance.now() - start).toBeLessThan(1000);
+        // Four ranges over every code are as many widths as a font may have: the fifth is one too many.
+        expect(() => readFont(Array.from({ length: 5 }, () => [0, 65535, 500]).flat())).toThrow(
+            'The font has too many widths'
+        );
     });
 });
 

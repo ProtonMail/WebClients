@@ -19,6 +19,7 @@ describe('isBrokenAddress', () => {
         ['addresses', 'www.'.repeat(20_000) + 'a'],
         ['words', 'a//b '.repeat(20_000)],
     ])('is quick on a long run of %s', (_, before) => {
+        // Still timed: it is linear by construction, with no cap or step to count. It takes about 2 ms.
         const start = performance.now();
         isBrokenAddress(before, 'a.b');
         isBrokenAddress(`${before}x`, 'a.b');
