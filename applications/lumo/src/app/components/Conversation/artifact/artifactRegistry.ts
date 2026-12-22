@@ -12,6 +12,7 @@ import type { ArtifactType, ParsedArtifact } from './parseArtifacts';
 type ArtifactVersionSource = 'prompt' | 'inline-edit' | 'manual-edit';
 
 export interface ArtifactVersion {
+    positionInMessage?: number;
     messageId: MessageId;
     content: string;
     /** The artifact's title as of this version (titles can change between revisions). */
@@ -120,9 +121,10 @@ export function buildArtifactRegistry(linearChain: Message[]): ArtifactRegistry 
             continue;
         }
 
-        for (const artifact of getParsedArtifacts(message)) {
+        for (const [positionInMessage, artifact] of getParsedArtifacts(message).entries()) {
             const entry = registry[artifact.id];
             const version: ArtifactVersion = {
+                positionInMessage,
                 messageId: message.id,
                 content: artifact.content,
                 title: artifact.title,

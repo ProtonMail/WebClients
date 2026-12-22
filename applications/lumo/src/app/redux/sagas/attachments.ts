@@ -1,17 +1,20 @@
 import isEqual from 'lodash/isEqual';
 import type { SagaIterator } from 'redux-saga';
-import { call, delay, fork, getContext, put, select } from 'redux-saga/effects';
+import { call, cancelled, delay, fork, getContext, put, select } from 'redux-saga/effects';
 
 import { MAX_ASSETS_PER_SPACE } from '../../constants/limits';
 import type { AesGcmCryptoKey } from '../../crypto/types';
+import { CREATIONS_LIST_PAGE_SIZE, getNextCreationsListUntil } from '../../features/creations/creationsPagination';
 import type { DbApi } from '../../indexedDb/db';
+import type { GeneratedUpload } from '../../indexedDb/localFlagsDb';
 import { isGeneratedArtifactAttachment } from '../../lib/generatedArtifactAttachment';
 import { serializeCachedAttachment } from '../../lib/serializeCachedAttachment';
-import type { LumoApi, RemoteStatus } from '../../remote/api';
+import type { GeneratedAssetFromApi, LumoApi, RemoteStatus } from '../../remote/api';
 import { AssetType } from '../../remote/api';
 import { convertNewAttachmentToApi } from '../../remote/conversion';
 import type { Priority } from '../../remote/scheduler';
 import type {
+    GetSpaceRemote,
     IdMapEntry,
     LocalId,
     RemoteDeletedAttachment,
@@ -271,7 +274,8 @@ export function* logPullAttachmentFailure({ payload: attachmentId }: { payload: 
 function* httpPostAttachment(
     serializedAttachment: SerializedAttachment,
     priority: Priority,
-    assetType?: number
+    assetType?: number,
+    signal?: AbortSignal
 ): SagaIterator<IdMapEntry> {
     console.log('Saga triggered: httpPostAttachment', serializedAttachment);
     const type: ResourceType = 'attachment';
@@ -284,13 +288,151 @@ function* httpPostAttachment(
     const remoteSpaceId: RemoteId = yield call(waitForMapping, 'space', localSpaceId);
     const attachmentToApi = convertNewAttachmentToApi(serializedAttachment, remoteSpaceId, assetType);
     const lumoApi: LumoApi = yield getContext('lumoApi');
-    const remoteId = yield call([lumoApi, lumoApi.postAttachment], attachmentToApi, priority);
+    const remoteId = yield call([lumoApi, lumoApi.postAttachment], attachmentToApi, priority, signal);
     if (!remoteId) {
         throw new ClientError(`client error while posting ${type} ${localId}, not retrying`);
     }
     const entry = { type, localId, remoteId };
     yield put(addIdMapEntry({ ...entry, saveToIdb: true }));
     return entry;
+}
+
+const UPLOAD_WINDOW_SECONDS = 5 * 60;
+
+export function* findGeneratedFile(
+    id: AttachmentId,
+    spaceId: RemoteId,
+    upload: GeneratedUpload
+): SagaIterator<RemoteId | undefined> {
+    const api: LumoApi = yield getContext('lumoApi');
+    const space: GetSpaceRemote | null = yield call([api, api.getSpace], spaceId);
+    const match = space?.assets.find((item) => item.id === id);
+    if (match) {
+        return match.remoteId;
+    }
+
+    const dbApi: DbApi = yield getContext('dbApi');
+    const attempts: number[] = yield call(dbApi.localFlags.nextGeneratedWindows, upload);
+    for (const attempt of attempts) {
+        const since = attempt - UPLOAD_WINDOW_SECONDS;
+        let until: number | undefined = attempt + UPLOAD_WINDOW_SECONDS;
+        while (until !== undefined && until >= since) {
+            const page: GeneratedAssetFromApi[] = yield call([api, api.listGeneratedAssets], {
+                assetType: AssetType.GeneratedDoc,
+                pageSize: CREATIONS_LIST_PAGE_SIZE,
+                createTimeSince: since,
+                createTimeUntil: until,
+            });
+            const file = page.find((item) => item.AssetTag === id && item.SpaceID === spaceId && !item.DeleteTime);
+            if (file) {
+                return file.ID;
+            }
+            until = getNextCreationsListUntil(page, until);
+        }
+    }
+}
+
+function* postGeneratedFile(
+    serialized: SerializedAttachment,
+    spaceId: string,
+    upload: GeneratedUpload
+): SagaIterator<'created' | RemoteFilledAttachment | undefined> {
+    const controller = new AbortController();
+    try {
+        yield call(httpPostAttachment, serialized, 'background', AssetType.GeneratedDoc, controller.signal);
+        return 'created';
+    } catch (error) {
+        if (!isClientError(error)) {
+            throw error;
+        }
+        if (!isConflictClientError(error) && !isLimitReachedError(error)) {
+            return;
+        }
+        const remoteSpaceId: RemoteId = yield call(waitForMapping, 'space', spaceId);
+        const remoteId: RemoteId | undefined = yield call(findGeneratedFile, serialized.id, remoteSpaceId, upload);
+        if (remoteId) {
+            const api: LumoApi = yield getContext('lumoApi');
+            const remote: RemoteFilledAttachment | RemoteDeletedAttachment | null = yield call(
+                [api, api.getAttachment],
+                remoteId,
+                spaceId
+            );
+            if (
+                remote &&
+                !remote.deleted &&
+                remote.encrypted &&
+                remote.id === serialized.id &&
+                remote.remoteId === remoteId &&
+                remote.remoteSpaceId === remoteSpaceId &&
+                remote.spaceId === spaceId
+            ) {
+                return remote;
+            }
+            return;
+        }
+        if (isLimitReachedError(error)) {
+            yield put(
+                addResourceLimitError({
+                    resource: 'assets',
+                    limit: MAX_ASSETS_PER_SPACE,
+                    spaceId,
+                    serverMessage: error.serverMessage,
+                })
+            );
+        }
+        return;
+    } finally {
+        if (yield cancelled()) {
+            controller.abort();
+        }
+    }
+}
+
+export function* uploadGeneratedFile(
+    attachment: Attachment,
+    upload: GeneratedUpload
+): SagaIterator<Attachment | undefined> {
+    if (!attachment.spaceId) {
+        return;
+    }
+    const serialized: SerializedAttachment = yield call(serializeAttachmentSaga, attachment);
+    const uploaded: 'created' | RemoteFilledAttachment | undefined = yield call(callWithRetry, postGeneratedFile, [
+        serialized,
+        attachment.spaceId,
+        upload,
+    ]);
+    if (!uploaded) {
+        return;
+    }
+
+    let confirmed: Attachment;
+    if (uploaded === 'created') {
+        if (attachment.data) {
+            attachmentDataCache.setData(attachment.id, attachment.data);
+        }
+        confirmed = cleanAttachment(attachment);
+    } else {
+        confirmed = yield call(deserializeAttachmentSaga, uploaded);
+        const asset = confirmed.generatedArtifactAsset;
+        if (
+            !asset ||
+            asset.conversationId !== attachment.generatedArtifactAsset?.conversationId ||
+            asset.artifactId !== attachment.generatedArtifactAsset?.artifactId
+        ) {
+            return;
+        }
+        yield put(
+            addIdMapEntry({ type: 'attachment', localId: attachment.id, remoteId: uploaded.remoteId, saveToIdb: true })
+        );
+    }
+
+    const dbApi: DbApi = yield getContext('dbApi');
+    try {
+        yield call([dbApi, dbApi.updateAttachment], uploaded === 'created' ? serialized : uploaded, { dirty: false });
+    } catch (error) {
+        yield call(reportLocalSaveFailure, 'uploadGeneratedFile', error);
+    }
+    return confirmed;
 }
 
 function* httpDeleteAttachment(localId: LocalId, remoteId: RemoteId, priority: Priority): SagaIterator<RemoteStatus> {

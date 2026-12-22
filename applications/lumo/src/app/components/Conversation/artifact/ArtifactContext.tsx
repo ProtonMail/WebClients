@@ -302,7 +302,10 @@ export const ArtifactProvider = ({
             return;
         }
 
-        syncArtifactAssets(dispatch, conversationId, registry);
+        const sync = () => syncArtifactAssets(dispatch, conversationId, registry);
+        sync();
+        window.addEventListener('online', sync);
+        return () => window.removeEventListener('online', sync);
     }, [conversationId, dispatch, isArtifactsViewFlagEnabled, registry]);
 
     const isLoadingPanelOpen = !panelUserClosed && selectedId === null && artifactPanelGenerationLoading;

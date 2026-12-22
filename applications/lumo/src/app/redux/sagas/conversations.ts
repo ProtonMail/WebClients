@@ -263,6 +263,7 @@ function* httpPutConversation(
         const deletedConversation: DeletedConversation = { ...serializedConversation, deleted: true };
         yield put(locallyDeleteConversationFromRemoteRequest(deletedConversation.id));
     }
+    return status;
 }
 
 function* httpDeleteConversation(localId: LocalId, remoteId: RemoteId, priority: Priority): SagaIterator<RemoteStatus> {
@@ -332,17 +333,26 @@ export function* pushConversation({ payload }: { payload: PushConversationReques
 
         // Choose between POST or PUT
         let entry: IdMapEntry | undefined;
+        let status: RemoteStatus = 'ok';
         if (!remoteId) {
             // POST
             entry = yield call(callWithRetry, httpPostConversation, [serializedConversation, priority]);
         } else {
             // PUT
-            yield call(callWithRetry, httpPutConversation, [serializedConversation, remoteId, priority]);
+            status = yield call(callWithRetry, httpPutConversation, [serializedConversation, remoteId, priority]);
         }
 
         // Finish
         const updated: boolean = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedConversation));
-        yield put(updated ? pushConversationSuccess({ ...payload, entry }) : pushConversationNeedsRetry(payload));
+        const savedArtifactIds =
+            status === 'ok' && conversation.artifactAssets
+                ? Object.values(conversation.artifactAssets).map(({ attachmentId }) => attachmentId)
+                : undefined;
+        yield put(
+            updated
+                ? pushConversationSuccess({ ...payload, entry, savedArtifactIds })
+                : pushConversationNeedsRetry(payload)
+        );
     } catch (e) {
         // Retry unless it's a 4xx client error (in which case we expect retrying to fail again)
         console.error(e);

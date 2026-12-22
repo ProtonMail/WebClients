@@ -7,6 +7,8 @@ export type SyncArtifactAssetRequest = {
     conversationId: ConversationId;
     artifactId: string;
     messageId: MessageId;
+    positionInMessage: number;
+    earlierVersions?: [MessageId, number][];
     title: string;
     type: ArtifactType;
     content: string;

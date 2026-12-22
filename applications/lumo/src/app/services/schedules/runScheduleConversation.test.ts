@@ -220,6 +220,8 @@ it('shares chat settings and tool composition, preserves streamed metadata, and 
         syncArtifactAssetRequest({
             conversationId: h.target.conversationId,
             artifactId: 'report',
+            positionInMessage: 0,
+            earlierVersions: [],
             messageId: h.target.assistant.id,
             title: 'Scheduled report',
             type: 'document',

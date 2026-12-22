@@ -157,14 +157,14 @@ export interface LumoApi {
         remoteConversationId: RemoteId | undefined
     ): Promise<RemoteMessage | null>;
 
-    postAttachment(attachmentArgs: NewAssetToApi, priority: Priority): Promise<RemoteId | null>;
+    postAttachment(attachmentArgs: NewAssetToApi, priority: Priority, signal?: AbortSignal): Promise<RemoteId | null>;
     deleteAttachment(attachmentId: RemoteId, priority: Priority): Promise<RemoteStatus>;
     getAttachment(
         attachmentId: RemoteId,
         spaceId: LocalId
     ): Promise<RemoteFilledAttachment | RemoteDeletedAttachment | null>;
 
-    postAsset(assetArgs: NewAssetToApi, priority: Priority): Promise<RemoteId | null>;
+    postAsset(assetArgs: NewAssetToApi, priority: Priority, signal?: AbortSignal): Promise<RemoteId | null>;
     deleteAsset(assetId: RemoteId, priority: Priority): Promise<RemoteStatus>;
     getAsset(assetId: RemoteId, spaceId: LocalId): Promise<RemoteFilledAsset | RemoteDeletedAsset | null>;
 
@@ -201,9 +201,11 @@ export class LumoApi {
     private async callPostJson(
         resourceName: ResourceName,
         resource: PostableResource,
-        path?: string
+        path?: string,
+        signal?: AbortSignal
     ): Promise<RemoteId> {
-        const response = await this.sendPostJson(resourceName, resource, path);
+        signal?.throwIfAborted();
+        const response = await this.sendPostJson(resourceName, resource, path, signal);
         const json = await response.json();
         if (!response.ok) {
             if (response.status === 409) {
@@ -240,12 +242,14 @@ export class LumoApi {
     private async sendPostJson(
         resourceName: ResourceName,
         resource: PostableResource,
-        path?: string
+        path?: string,
+        signal?: AbortSignal
     ): Promise<Response> {
         path = !path ? `/${resourceName}` : path.startsWith('/') ? path : `/${path}`;
         const url = `/api/lumo/v1${path}`;
         console.log(`lumo api: http post ${url}`);
         const response = await fetch(url, {
+            signal,
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -544,14 +548,14 @@ export class LumoApi {
         return this.scheduler.schedule(fn, priority);
     }
 
-    public postAsset(asset: NewAssetToApi, priority: Priority): Promise<RemoteId> {
+    public postAsset(asset: NewAssetToApi, priority: Priority, signal?: AbortSignal): Promise<RemoteId> {
         const path = `/spaces/${asset.SpaceID}/assets`;
-        const fn = () => this.callPostJson('assets', asset, path);
+        const fn = () => this.callPostJson('assets', asset, path, signal);
         return this.scheduler.schedule(fn, priority);
     }
 
-    public postAttachment(attachmentArgs: NewAssetToApi, priority: Priority): Promise<RemoteId> {
-        return this.postAsset(attachmentArgs, priority);
+    public postAttachment(attachmentArgs: NewAssetToApi, priority: Priority, signal?: AbortSignal): Promise<RemoteId> {
+        return this.postAsset(attachmentArgs, priority, signal);
     }
 
     public deleteSpace(id: RemoteId, priority: Priority): Promise<RemoteStatus> {
