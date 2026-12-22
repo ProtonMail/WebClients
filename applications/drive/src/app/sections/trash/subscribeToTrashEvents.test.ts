@@ -1,10 +1,10 @@
-import type { Mock } from 'vitest';
-
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { type BusDriverClient, BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { createMockNodeEntity } from '@proton/drive/modules/testing';
+import { NodeType } from '@proton/drive/sdk';
 
 import { subscribeToTrashEvents } from './subscribeToTrashEvents';
-import { useTrashStore } from './useTrash.store';
+import { type TrashItem, useTrashStore } from './useTrash.store';
 
 vi.mock('@proton/shared/lib/helpers/promise', async () => ({
     ...(await vi.importActual('@proton/shared/lib/helpers/promise')),
@@ -23,10 +23,6 @@ vi.mock('@proton/drive/sdk', async () => ({
     getDriveForPhotos: () => ({ getMyPhotosRootFolder }),
 }));
 
-vi.mock('@proton/drive/legacy/sdkUtils/getNodeEntity', () => ({
-    getNodeEntity: vi.fn((node) => ({ node })),
-}));
-
 vi.mock('@proton/drive/modules/nodes', () => ({
     getFormattedNodeLocation: vi.fn(async () => '/My files'),
 }));
@@ -39,27 +35,27 @@ vi.mock('../../utils/sdk/mapNodeToLegacyItem', () => ({
     getRootNode: vi.fn(async (node) => node),
 }));
 
-vi.mock('./useTrash.store', () => {
-    const items = new Map<string, unknown>();
-    const store = {
-        items,
-        getItem: (uid: string) => items.get(uid),
-        setItem: vi.fn((item: { uid: string }) => items.set(item.uid, item)),
-        removeItem: vi.fn((uid: string) => items.delete(uid)),
-    };
-    return {
-        useTrashStore: { getState: () => store },
-        createTrashItem: vi.fn((rawNode: { uid: string }) => ({ uid: rawNode.uid })),
-    };
-});
-
 const client = {
-    getNode: vi.fn(async (uid: string) => ({ uid, treeEventScopeId: 'my-files-scope', trashTime: new Date() })),
+    getNode: vi.fn(async (uid: string) =>
+        createMockNodeEntity({ uid, treeEventScopeId: 'my-files-scope', trashTime: new Date() })
+    ),
     getSharingInfo: vi.fn(),
 } as unknown as BusDriverClient;
 
 const nextNode = (node: { treeEventScopeId: string; trashTime?: Date }) =>
-    vi.mocked(client.getNode).mockImplementationOnce(async (uid) => ({ uid, ...node }) as never);
+    vi
+        .mocked(client.getNode)
+        .mockImplementationOnce(async (uid) => createMockNodeEntity({ uid: uid as string, ...node }) as never);
+
+const trashItem = (uid: string): TrashItem => ({
+    uid,
+    name: uid,
+    type: NodeType.File,
+    modificationTime: new Date(0),
+    size: 0,
+});
+
+const isInTrash = (uid: string) => useTrashStore.getState().items.has(uid);
 
 const emitUpdated = (items: { uid: string; isTrashed?: boolean }[]) =>
     getBusDriver().emit(
@@ -69,19 +65,11 @@ const emitUpdated = (items: { uid: string; isTrashed?: boolean }[]) =>
 
 describe('subscribeToTrashEvents', () => {
     let unsubscribe: () => void;
-    const store = useTrashStore.getState() as unknown as {
-        items: Map<string, unknown>;
-        setItem: Mock;
-        removeItem: Mock;
-    };
 
     beforeEach(() => {
         vi.clearAllMocks();
-        store.items.clear();
         getMyFilesRootFolder.mockResolvedValue({ treeEventScopeId: 'my-files-scope' });
         getMyPhotosRootFolder.mockResolvedValue({ treeEventScopeId: 'my-photos-scope' });
-        vi.spyOn(getBusDriver(), 'subscribeSdkEventsMyUpdates').mockResolvedValue();
-        vi.spyOn(getBusDriver(), 'unsubscribeSdkEventsMyUpdates').mockResolvedValue();
         vi.spyOn(getBusDriver(), 'subscribePhotosEventsMyUpdates').mockResolvedValue();
         vi.spyOn(getBusDriver(), 'unsubscribePhotosEventsMyUpdates').mockResolvedValue();
         unsubscribe = subscribeToTrashEvents();
@@ -95,7 +83,7 @@ describe('subscribeToTrashEvents', () => {
         await emitUpdated([{ uid: 'node-1', isTrashed: true }]);
 
         expect(client.getNode).toHaveBeenCalledWith('node-1');
-        expect(store.items.has('node-1')).toBe(true);
+        expect(isInTrash('node-1')).toBe(true);
     });
 
     it('adds a photo trashed elsewhere', async () => {
@@ -103,7 +91,7 @@ describe('subscribeToTrashEvents', () => {
 
         await emitUpdated([{ uid: 'photo-1', isTrashed: true }]);
 
-        expect(store.items.has('photo-1')).toBe(true);
+        expect(isInTrash('photo-1')).toBe(true);
     });
 
     it('ignores a node trashed in a folder shared with the user', async () => {
@@ -111,7 +99,7 @@ describe('subscribeToTrashEvents', () => {
 
         await emitUpdated([{ uid: 'shared-node', isTrashed: true }]);
 
-        expect(store.setItem).not.toHaveBeenCalled();
+        expect(isInTrash('shared-node')).toBe(false);
     });
 
     it('ignores a node restored again before it was loaded', async () => {
@@ -119,7 +107,7 @@ describe('subscribeToTrashEvents', () => {
 
         await emitUpdated([{ uid: 'node-1', isTrashed: true }]);
 
-        expect(store.setItem).not.toHaveBeenCalled();
+        expect(isInTrash('node-1')).toBe(false);
     });
 
     it('still adds a node of My files when the Photos root fails to load, and reports it', async () => {
@@ -127,7 +115,7 @@ describe('subscribeToTrashEvents', () => {
 
         await emitUpdated([{ uid: 'node-1', isTrashed: true }]);
 
-        expect(store.items.has('node-1')).toBe(true);
+        expect(isInTrash('node-1')).toBe(true);
         expect(handleSdkError).toHaveBeenCalledWith(
             expect.any(Error),
             expect.objectContaining({ showNotification: false })
@@ -142,12 +130,12 @@ describe('subscribeToTrashEvents', () => {
             { uid: 'node-2', isTrashed: true },
         ]);
 
-        expect(store.items.has('node-1')).toBe(false);
-        expect(store.items.has('node-2')).toBe(true);
+        expect(isInTrash('node-1')).toBe(false);
+        expect(isInTrash('node-2')).toBe(true);
     });
 
     it('does not load again a node already in the trash', async () => {
-        store.items.set('node-1', { uid: 'node-1' });
+        useTrashStore.getState().setItem(trashItem('node-1'));
 
         await emitUpdated([{ uid: 'node-1', isTrashed: true }]);
 
@@ -155,19 +143,18 @@ describe('subscribeToTrashEvents', () => {
     });
 
     it('removes a node restored elsewhere', async () => {
-        store.items.set('node-1', { uid: 'node-1' });
+        useTrashStore.getState().setItem(trashItem('node-1'));
 
         await emitUpdated([{ uid: 'node-1', isTrashed: false }]);
 
-        expect(store.items.has('node-1')).toBe(false);
+        expect(isInTrash('node-1')).toBe(false);
     });
 
     it('ignores updates without trash state', async () => {
-        store.items.set('node-1', { uid: 'node-1' });
+        useTrashStore.getState().setItem(trashItem('node-1'));
 
         await emitUpdated([{ uid: 'node-1' }, { uid: 'node-2' }]);
 
-        expect(store.removeItem).not.toHaveBeenCalled();
-        expect(store.setItem).not.toHaveBeenCalled();
+        expect([...useTrashStore.getState().items.keys()]).toEqual(['node-1']);
     });
 });

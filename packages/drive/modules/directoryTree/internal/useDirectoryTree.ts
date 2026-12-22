@@ -246,10 +246,12 @@ function useDirectoryTree(
     }, []);
 
     const initializeFromNode = useCallback(
-        async (rootNodeUid: string, myFilesRootUid: string) => {
+        async (rootNodeUid: string, myFilesRoot: { uid: string; treeEventScopeId: string }) => {
+            const myFilesRootUid = myFilesRoot.uid;
             try {
                 const node = await drive.getNode(rootNodeUid);
                 const { uid, type } = node;
+                eventManager.setRootedOutsideMyFiles(node.treeEventScopeId !== myFilesRoot.treeEventScopeId);
                 const nodeRootTreeItemId = makeTreeItemId(null, uid);
                 addItem({
                     nodeUid: uid,
@@ -267,13 +269,14 @@ function useDirectoryTree(
                 const controller = new AbortController();
                 expandAbortControllers.current.set(nodeRootTreeItemId, controller);
                 changeExpanded(nodeRootTreeItemId, true);
+                eventManager.syncSubscriptions();
                 void loadChildren(uid, controller.signal);
             } catch (error) {
                 handleSdkError(error);
                 throw error;
             }
         },
-        [drive, addItem, loadChildren, changeExpanded]
+        [drive, addItem, loadChildren, changeExpanded, eventManager]
     );
 
     const initializeAllRoots = useCallback(
@@ -325,7 +328,7 @@ function useDirectoryTree(
         const myFilesRootUid = myFilesRoot.uid;
 
         if (strategy.type === 'FROM_NODE') {
-            await initializeFromNode(strategy.rootNodeUid, myFilesRootUid);
+            await initializeFromNode(strategy.rootNodeUid, myFilesRoot);
             return;
         }
 

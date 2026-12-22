@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { getBusDriver } from '@proton/drive/modules/busDriver';
+import { SdkClient, getBusDriver } from '@proton/drive/modules/busDriver';
 import type { Member, MemberRole } from '@proton/drive/sdk';
 
 export interface AlbumItem {
@@ -252,6 +252,6 @@ export const useAlbumsStore = create<AlbumsStore>()((set, get) => ({
 
     subscribeToAlbumEvents: async (treeEventScopeId: string, context: string) => {
         getBusDriver().subscribePhotosEventsScope(treeEventScopeId, context);
-        return () => getBusDriver().unsubscribeSdkEventsScope(treeEventScopeId, context, 'photos');
+        return () => getBusDriver().unsubscribeSdkEventsScope(treeEventScopeId, context, SdkClient.Photos);
     },
 }));

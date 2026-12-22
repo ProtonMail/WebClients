@@ -1,5 +1,4 @@
 import type { CoreApiEvent, DriveEvent } from '@protontech/drive-sdk';
-import type { EventSubscription } from '@protontech/drive-sdk/dist/internal/events/interface';
 
 import type { EventManager } from '@proton/shared/lib/eventManager/eventManager';
 import { wait } from '@proton/shared/lib/helpers/promise';
@@ -13,7 +12,10 @@ import {
     type BusDriverEventListener,
     type BusDriverEventMap,
     BusDriverEventName,
+    SdkClient,
+    type SdkClientName,
 } from './BusDriverTypes';
+import { ScopeEvents } from './ScopeEvents';
 import { sendErrorReport } from './errorHandling';
 
 const logger = logging.getLogger('bus-driver');
@@ -91,17 +93,11 @@ const logWarning = (label: string, rest: string | Record<string, unknown> = '') 
 class BusDriver {
     private listeners = new Map<string, BusDriverEventListener<BusDriverEvent>[]>();
 
-    private myFilesRootFolderTreeEventScopeId: string | undefined;
+    // Event scopes polled through each SDK client: its own scope (My files,
+    // or the photos one) and the open shared folder or album.
+    private myFilesEvents: ScopeEvents | undefined;
 
-    private photosRootFolderTreeEventScopeId: string | undefined;
-
-    private treeEventSubscriptions = new Map<
-        string,
-        {
-            subscription: Promise<EventSubscription>;
-            contexts: Set<string>;
-        }
-    >();
+    private myPhotosEvents: ScopeEvents | undefined;
 
     private driveEventSubscription:
         | {
@@ -217,241 +213,133 @@ class BusDriver {
         this.listeners.clear();
         this.driveEventSubscription?.unsubscribeCoreEventManager();
         this.driveEventSubscription = undefined;
-        for (const { subscription } of this.treeEventSubscriptions.values()) {
-            void subscription.then(({ dispose }) => dispose());
-        }
-        this.treeEventSubscriptions.clear();
+        this.resetEvents();
     }
 
     /**
-     * Subscribe to my updates sdk events (Basically user main volume events)
+     * Subscribe to the events of My files.
+     * They're polled while at least one context is subscribed.
      * @param context - A unique context identifier (e.g., 'trashContainer', 'folderView')
      */
     async subscribeSdkEventsMyUpdates(context: string): Promise<void> {
-        const drive = getDrive();
-        let treeEventScopeId = this.myFilesRootFolderTreeEventScopeId;
-        try {
-            if (!treeEventScopeId) {
-                const rootFolder = await drive.getMyFilesRootFolder();
-                treeEventScopeId = rootFolder.treeEventScopeId;
-                this.myFilesRootFolderTreeEventScopeId = rootFolder.treeEventScopeId;
-            }
-            this.subscribeSdkEventsScope(treeEventScopeId, context);
-        } catch (error) {
-            sendErrorReport(error);
+        this.getMyFilesEvents().subscribe(context);
+        if (this.debugMode) {
+            logDebug('[BusDriver] Subscribed to my files events', { context });
         }
     }
 
     /**
-     * Subscribe to my updates photo-sdk events
+     * Subscribe to the events of the user's photos.
+     * @param context - A unique context identifier
      */
     async subscribePhotosEventsMyUpdates(context: string): Promise<void> {
-        const drive = getDriveForPhotos();
-        let treeEventScopeId = this.photosRootFolderTreeEventScopeId;
-        try {
-            if (!treeEventScopeId) {
-                const rootFolder = await drive.getMyPhotosRootFolder();
-                treeEventScopeId = rootFolder.treeEventScopeId;
-
-                this.photosRootFolderTreeEventScopeId = treeEventScopeId;
-            }
-            this.subscribePhotosEventsScope(treeEventScopeId, context);
-        } catch (error) {
-            sendErrorReport(error);
+        this.getMyPhotosEvents().subscribe(context);
+        if (this.debugMode) {
+            logDebug('[BusDriver] Subscribed to my photos events', { context });
         }
     }
 
     /**
-     * Unsubscribe from  Subscribe to my updates sdk events for a given context
-     * Only reset myFilesRootFolderTreeEventScopeId when no contexts remain
+     * Unsubscribe from my updates sdk events for a given context
      * @param context - The context identifier that was used when subscribing
      */
     async unsubscribeSdkEventsMyUpdates(context: string): Promise<void> {
-        if (!this.myFilesRootFolderTreeEventScopeId) {
-            logWarning(
-                `[BusDriver] Trying to unsubscribe to SdkEventsMyUpdates without having the treeEventScopeId for it`,
-                { context }
-            );
-            return;
-        }
-
-        await this.unsubscribeSdkEventsScope(this.myFilesRootFolderTreeEventScopeId, context, 'drive');
-
-        // We only reset in case there is no more subscription to it
-        const key = this.getTreeSubscriptionKey(this.myFilesRootFolderTreeEventScopeId, 'drive');
-        if (!this.treeEventSubscriptions.get(key)) {
-            this.myFilesRootFolderTreeEventScopeId = undefined;
+        this.myFilesEvents?.unsubscribe(context);
+        if (this.debugMode) {
+            logDebug('[BusDriver] Unsubscribed from my files events', { context });
         }
     }
 
     /**
      * Unsubscribe from photo-sdk events for a given context
-     * Only reset photosRootFolderTreeEventScopeId when no contexts remain
      */
     async unsubscribePhotosEventsMyUpdates(context: string): Promise<void> {
-        const treeEventScopeId = this.photosRootFolderTreeEventScopeId;
-
-        if (!treeEventScopeId) {
-            logWarning(
-                `[BusDriver] Trying to unsubscribe to PhotosEventsMyUpdates without having the treeEventScopeId for it`,
-                { context }
-            );
-            return;
-        }
-
-        await this.unsubscribeSdkEventsScope(treeEventScopeId, context, 'photos');
-
-        const key = this.getTreeSubscriptionKey(treeEventScopeId, 'photos');
-        if (!this.treeEventSubscriptions.get(key)) {
-            this.photosRootFolderTreeEventScopeId = undefined;
+        this.myPhotosEvents?.unsubscribe(context);
+        if (this.debugMode) {
+            logDebug('[BusDriver] Unsubscribed from my photos events', { context });
         }
     }
 
     /**
-     * Subscribe to a specific tree event scope with context tracking
-     * @param treeEventScopeId - The tree event scope ID to subscribe to
-     * @param context - A unique context identifier (e.g., 'trashContainer', 'folderView')
+     * Subscribe to the events of a scope of the drive client, e.g. an open shared folder.
+     * It's polled every 30s while at least one context is subscribed.
+     * @param context - A unique context identifier
      */
     subscribeSdkEventsScope(treeEventScopeId: string, context: string) {
-        const key = this.getTreeSubscriptionKey(treeEventScopeId, 'drive');
-        const existing = this.treeEventSubscriptions.get(key);
-
-        if (existing) {
-            if (existing.contexts.has(context)) {
-                if (this.debugMode) {
-                    logDebug('[BusDriver] Given context already exist for SDK scope subscription', {
-                        context,
-                        totalContexts: existing.contexts.size,
-                        allContexts: Array.from(existing.contexts),
-                    });
-                }
-                return;
-            }
-            existing.contexts.add(context);
-            if (this.debugMode) {
-                logDebug('[BusDriver] Added context to existing SDK scope subscription', {
-                    treeEventScopeId,
-                    context,
-                    totalContexts: existing.contexts.size,
-                    allContexts: Array.from(existing.contexts),
-                });
-            }
-            return;
-        }
-
-        const drive = getDrive();
-        const subscription = drive.subscribeToTreeEvents(treeEventScopeId, async (event: DriveEvent) => {
-            await this.handleSdkEvent(event, drive);
-        });
-
-        this.treeEventSubscriptions.set(key, {
-            subscription,
-            contexts: new Set([context]),
-        });
-
+        this.getMyFilesEvents().subscribe(context, treeEventScopeId);
         if (this.debugMode) {
-            logDebug('[BusDriver] Subscribed to new SDK scope events', {
-                treeEventScopeId,
-                context,
-                totalScopes: this.treeEventSubscriptions.size,
-            });
+            logDebug('[BusDriver] Subscribed to scope events', { context, client: SdkClient.Drive });
         }
     }
+
     /**
-     * Subscribe to a specific tree event scope with context tracking
-     * @param treeEventScopeId - The tree event scope ID to subscribe to
-     * @param context - A unique context identifier (e.g., 'trashContainer', 'folderView')
+     * Subscribe to the events of a scope of the photos client, e.g. an open shared album.
+     * @param context - A unique context identifier
      */
     subscribePhotosEventsScope(treeEventScopeId: string, context: string) {
-        const key = this.getTreeSubscriptionKey(treeEventScopeId, 'photos');
-        const existing = this.treeEventSubscriptions.get(key);
-
-        if (existing) {
-            if (existing.contexts.has(context)) {
-                if (this.debugMode) {
-                    logDebug('[BusDriver] Given context already exist for Photos scope subscription', {
-                        context,
-                        totalContexts: existing.contexts.size,
-                        allContexts: Array.from(existing.contexts),
-                    });
-                }
-                return;
-            }
-            existing.contexts.add(context);
-            if (this.debugMode) {
-                logDebug('[BusDriver] Added context to existing Photos scope subscription', {
-                    treeEventScopeId,
-                    context,
-                    totalContexts: existing.contexts.size,
-                    allContexts: Array.from(existing.contexts),
-                });
-            }
-            return;
-        }
-
-        const photosClient = getDriveForPhotos();
-        const subscription = photosClient.subscribeToTreeEvents(treeEventScopeId, async (event: DriveEvent) => {
-            await this.handleSdkEvent(event, photosClient);
-        });
-
-        this.treeEventSubscriptions.set(key, {
-            subscription,
-            contexts: new Set([context]),
-        });
-
+        this.getMyPhotosEvents().subscribe(context, treeEventScopeId);
         if (this.debugMode) {
-            logDebug('[BusDriver] Subscribed to new Photos scope events', {
-                treeEventScopeId,
-                context,
-                totalScopes: this.treeEventSubscriptions.size,
-            });
+            logDebug('[BusDriver] Subscribed to scope events', { context, client: SdkClient.Photos });
         }
     }
 
     /**
-     * Unsubscribe from a specific tree event scope for a given context
-     * Only disposes the actual subscription when no contexts remain
-     * @param treeEventScopeId - The tree event scope ID to unsubscribe from
-     * @param context - The context identifier that was used when subscribing
+     * Unsubscribe from the events of a scope for a given context
      */
     async unsubscribeSdkEventsScope(
         treeEventScopeId: string,
         context: string,
-        client: 'drive' | 'photos' = 'drive'
+        client: SdkClientName = SdkClient.Drive
     ): Promise<void> {
-        const key = this.getTreeSubscriptionKey(treeEventScopeId, client);
-        const existing = this.treeEventSubscriptions.get(key);
-        if (!existing) {
-            logWarning(
-                '[BusDriver] Trying to unsubscribe to SdkEventsScope without having the treeEventScopeId for it',
-                {
-                    treeEventScopeId,
-                    context,
-                    client,
-                }
-            );
-            return;
+        (client === SdkClient.Drive ? this.myFilesEvents : this.myPhotosEvents)?.unsubscribe(context, treeEventScopeId);
+        if (this.debugMode) {
+            logDebug('[BusDriver] Unsubscribed from scope events', { context, client });
         }
+    }
 
-        existing.contexts.delete(context);
+    /**
+     * Polls the events of My files right away. Does nothing if nothing is
+     * subscribed to them.
+     */
+    async pollSdkEventsMyUpdatesNow(): Promise<void> {
+        await this.myFilesEvents?.pollNow();
+    }
 
-        if (existing.contexts.size === 0) {
-            await existing.subscription.then(({ dispose }) => dispose());
-            this.treeEventSubscriptions.delete(key);
-            if (this.debugMode) {
-                logDebug('[BusDriver] Unsubscribed from SDK scope events', {
-                    treeEventScopeId,
-                    remainingScopes: this.treeEventSubscriptions.size,
-                });
-            }
-        } else if (this.debugMode) {
-            logDebug('[BusDriver] Removed context from SDK scope subscription', {
-                treeEventScopeId,
-                removedContext: context,
-                remainingContexts: existing.contexts.size,
-                allContexts: Array.from(existing.contexts),
+    /**
+     * Stops polling events and forgets the cursors.
+     * Must be called when the session ends.
+     */
+    resetEvents(): void {
+        this.myFilesEvents?.stop();
+        this.myPhotosEvents?.stop();
+        this.myFilesEvents = undefined;
+        this.myPhotosEvents = undefined;
+    }
+
+    private getMyFilesEvents(): ScopeEvents {
+        if (!this.myFilesEvents) {
+            const drive = getDrive();
+            this.myFilesEvents = new ScopeEvents({
+                client: drive,
+                getOwnTreeEventScopeId: async () => (await drive.getMyFilesRootFolder()).treeEventScopeId,
+                onEvent: (event) => this.handleSdkEvent(event, drive),
+                syncErrorShareType: 'main',
             });
         }
+        return this.myFilesEvents;
+    }
+
+    private getMyPhotosEvents(): ScopeEvents {
+        if (!this.myPhotosEvents) {
+            const photos = getDriveForPhotos();
+            this.myPhotosEvents = new ScopeEvents({
+                client: photos,
+                getOwnTreeEventScopeId: async () => (await photos.getMyPhotosRootFolder()).treeEventScopeId,
+                onEvent: (event) => this.handleSdkEvent(event, photos),
+                syncErrorShareType: 'photo',
+            });
+        }
+        return this.myPhotosEvents;
     }
 
     /**
@@ -508,10 +396,6 @@ class BusDriver {
                 logDebug('[BusDriver] Subscribed to SDK drive events', { context });
             }
         }
-    }
-
-    private getTreeSubscriptionKey(treeEventScopeId: string, client: 'drive' | 'photos') {
-        return `${client}:${treeEventScopeId}`;
     }
 
     /**
@@ -601,6 +485,23 @@ class BusDriver {
                 case DriveEventType.SharedWithMeUpdated:
                     await this.emitInternal({ type: BusDriverEventName.REFRESH_SHARED_WITH_ME }, driveClient);
                     break;
+                // The server could not provide all events since the last
+                // processed one. Incremental updates cannot be trusted, the
+                // whole scope must be reloaded.
+                case DriveEventType.TreeRefresh:
+                    await this.emitInternal(
+                        { type: BusDriverEventName.REFRESH_TREE, treeEventScopeId: event.treeEventScopeId },
+                        driveClient
+                    );
+                    break;
+                // ScopeEvents stops polling the scope on TreeRemove before the
+                // event reaches here, and keeps the cursor FastForward moves.
+                case DriveEventType.TreeRemove:
+                case DriveEventType.FastForward:
+                    break;
+                default:
+                    // Fails to compile when the SDK adds an event type not handled above
+                    event satisfies never;
             }
         } catch (error) {
             sendErrorReport(error);

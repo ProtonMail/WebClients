@@ -17,8 +17,6 @@ import {
     getEasySwitchSidebarUserType,
 } from './getEasySwitchSidebarUserType';
 
-const EVENTS_CONTEXT = 'easySwitchSidebar';
-
 const getMyFilesRootStats = async (signal: AbortSignal) => {
     try {
         const drive = getDrive();
@@ -83,20 +81,14 @@ export const useEasySwitchSidebarUserType = (hasCompletedImport: boolean) => {
                 return;
             }
 
-            const busDriver = getBusDriver();
-            void busDriver.subscribeSdkEventsMyUpdates(EVENTS_CONTEXT);
-
-            const unsubscribe = busDriver.subscribe(BusDriverEventName.CREATED_NODES, async (event) => {
+            const unsubscribe = getBusDriver().subscribe(BusDriverEventName.CREATED_NODES, async (event) => {
                 if (event.items.some((item) => item.parentUid === emptyRootUid && !item.isTrashed)) {
                     setInput((prev) => prev && { ...prev, rootItemCount: 1 });
                     setEmptyRootUid(undefined);
                 }
             });
 
-            return () => {
-                unsubscribe();
-                void busDriver.unsubscribeSdkEventsMyUpdates(EVENTS_CONTEXT);
-            };
+            return unsubscribe;
         },
         [emptyRootUid]
     );

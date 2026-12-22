@@ -47,7 +47,6 @@ const isInOwnScope = async (treeEventScopeId: string) => {
 
 export const subscribeToTrashEvents = () => {
     const eventManager = getBusDriver();
-    void eventManager.subscribeSdkEventsMyUpdates('trashFiles');
     void eventManager.subscribePhotosEventsMyUpdates('trashPhotos');
     const unsubscribeFromEvents = eventManager.subscribe(BusDriverEventName.ALL, async (event, client) => {
         const store = useTrashStore.getState();
@@ -94,7 +93,6 @@ export const subscribeToTrashEvents = () => {
 
     return () => {
         unsubscribeFromEvents();
-        void getBusDriver().unsubscribeSdkEventsMyUpdates('trashFiles');
         void getBusDriver().unsubscribePhotosEventsMyUpdates('trashPhotos');
     };
 };

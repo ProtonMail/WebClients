@@ -129,15 +129,6 @@ function expandFolderScope(
     return item;
 }
 
-function collapseFolderScope(
-    store: ReturnType<typeof directoryTreeStoreFactory>,
-    manager: TreeEventManager,
-    folder: TreeStoreItem
-) {
-    store.getState().setExpanded(folder.treeItemId, false);
-    manager.syncSubscriptions();
-}
-
 const makeSharedWithMeDrive = (nodes: ({ uid: string } & Record<string, unknown>)[]) => ({
     iterateSharedWithMeNodeUids: vi.fn().mockReturnValue(makeAsyncIterator(nodes.map((node) => node.uid))),
     iterateNodes: vi
@@ -153,15 +144,15 @@ describe('TreeEventManager', () => {
 
     const mockSubscribeSdkDriveEvents = vi.fn().mockResolvedValue(undefined);
     const mockUnsubscribeSdkDriveEvents = vi.fn().mockResolvedValue(undefined);
-    const mockSubscribeSdkEventsScope = vi.fn();
-    const mockUnsubscribeSdkEventsScope = vi.fn().mockResolvedValue(undefined);
+    const mockSubscribeSdkEventsMyUpdates = vi.fn().mockResolvedValue(undefined);
+    const mockUnsubscribeSdkEventsMyUpdates = vi.fn().mockResolvedValue(undefined);
 
     const mockBusDriver = {
         subscribe: vi.fn(),
         subscribeSdkDriveEvents: mockSubscribeSdkDriveEvents,
         unsubscribeSdkDriveEvents: mockUnsubscribeSdkDriveEvents,
-        subscribeSdkEventsScope: mockSubscribeSdkEventsScope,
-        unsubscribeSdkEventsScope: mockUnsubscribeSdkEventsScope,
+        subscribeSdkEventsMyUpdates: mockSubscribeSdkEventsMyUpdates,
+        unsubscribeSdkEventsMyUpdates: mockUnsubscribeSdkEventsMyUpdates,
     };
 
     const fireEvent = async (event: any) => {
@@ -765,74 +756,60 @@ describe('TreeEventManager', () => {
             expect(unsubscribe).toHaveBeenCalledTimes(1);
         });
 
-        it('expand node from Alice → subscribeSdkEventsScope(aliceScope); expand 2nd Alice node → no change; collapse first → no change; collapse second → unsubscribeSdkEventsScope(aliceScope)', () => {
+        it('expand My files → follows My files events once; collapse everything → stops', () => {
             const { store, manager } = createManager();
-            const ALICE_SCOPE = 'scope-alice';
 
-            const alice1 = expandFolderScope(store, manager, ALICE_SCOPE, {
-                nodeUid: 'alice-1',
-                parentUid: SHARED_WITH_ME_ROOT_ID,
-            });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledTimes(1);
+            expandSection(store, manager, 'myFiles');
+            expandSection(store, manager, 'devices');
+            expect(mockSubscribeSdkEventsMyUpdates).toHaveBeenCalledTimes(1);
+            expect(mockSubscribeSdkEventsMyUpdates).toHaveBeenCalledWith(TEST_CONTEXT);
 
-            const alice2 = expandFolderScope(store, manager, ALICE_SCOPE, { nodeUid: 'alice-2', parentUid: 'alice-1' });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledTimes(1); // no change
+            collapseSection(store, manager, 'myFiles');
+            expect(mockUnsubscribeSdkEventsMyUpdates).not.toHaveBeenCalled(); // devices still expanded
 
-            collapseFolderScope(store, manager, alice1);
-            expect(mockUnsubscribeSdkEventsScope).not.toHaveBeenCalled(); // alice-2 still expanded
-
-            collapseFolderScope(store, manager, alice2);
-            expect(mockUnsubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
+            collapseSection(store, manager, 'devices');
+            expect(mockUnsubscribeSdkEventsMyUpdates).toHaveBeenCalledWith(TEST_CONTEXT);
         });
 
-        it('expand node from Alice → sub; expand node from Bob → sub; collapse Alice → unsub Alice only', () => {
+        it('expand a folder of My files → follows My files events', () => {
             const { store, manager } = createManager();
-            const ALICE_SCOPE = 'scope-alice';
-            const BOB_SCOPE = 'scope-bob';
 
-            const alice = expandFolderScope(store, manager, ALICE_SCOPE, {
+            expandFolderScope(store, manager, 'own-scope', { nodeUid: 'folder', parentUid: 'my-files-root' });
+
+            expect(mockSubscribeSdkEventsMyUpdates).toHaveBeenCalledWith(TEST_CONTEXT);
+        });
+
+        it('expand Shared with me and a folder shared with me → nothing is polled', () => {
+            const { store, manager } = createManager();
+
+            expandSection(store, manager, 'shared');
+            store
+                .getState()
+                .addItem(makeItem({ nodeUid: 'alice-root', parentUid: SHARED_WITH_ME_ROOT_ID, isSharedWithMe: true }));
+            expandFolderScope(store, manager, 'scope-alice', {
                 nodeUid: 'alice-root',
                 parentUid: SHARED_WITH_ME_ROOT_ID,
             });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
 
-            expandFolderScope(store, manager, BOB_SCOPE, { nodeUid: 'bob-root', parentUid: SHARED_WITH_ME_ROOT_ID });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledWith(BOB_SCOPE, TEST_CONTEXT);
-
-            collapseFolderScope(store, manager, alice);
-            expect(mockUnsubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
-            expect(mockUnsubscribeSdkEventsScope).not.toHaveBeenCalledWith(BOB_SCOPE, TEST_CONTEXT);
+            expect(mockSubscribeSdkEventsMyUpdates).not.toHaveBeenCalled();
         });
 
-        it('expand Alice node → sub; event deletes that node → unsub from aliceScope', async () => {
+        it('expand a folder of a tree rooted outside My files → nothing is polled', () => {
             const { store, manager } = createManager();
-            const ALICE_SCOPE = 'scope-alice';
+            manager.setRootedOutsideMyFiles(true);
 
-            expandFolderScope(store, manager, ALICE_SCOPE, {
-                nodeUid: 'alice-root',
-                parentUid: SHARED_WITH_ME_ROOT_ID,
-            });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
+            expandFolderScope(store, manager, 'scope-alice', { nodeUid: 'alice-folder' });
 
-            await fireEvent({ type: BusDriverEventName.DELETED_NODES, uids: ['alice-root'] });
-
-            expect(mockUnsubscribeSdkEventsScope).toHaveBeenCalledWith(ALICE_SCOPE, TEST_CONTEXT);
+            expect(mockSubscribeSdkEventsMyUpdates).not.toHaveBeenCalled();
         });
 
-        it('expand two Alice nodes → sub; event deletes one → no unsub (other still expanded)', async () => {
+        it('destroy() stops following My files events', () => {
             const { store, manager } = createManager();
-            const ALICE_SCOPE = 'scope-alice';
+            expandSection(store, manager, 'myFiles');
 
-            expandFolderScope(store, manager, ALICE_SCOPE, { nodeUid: 'alice-1', parentUid: SHARED_WITH_ME_ROOT_ID });
-            expandFolderScope(store, manager, ALICE_SCOPE, { nodeUid: 'alice-2', parentUid: 'alice-1' });
-            expect(mockSubscribeSdkEventsScope).toHaveBeenCalledTimes(1);
+            manager.destroy();
 
-            await fireEvent({ type: BusDriverEventName.DELETED_NODES, uids: ['alice-1'] });
-
-            // alice-2 still has the same scopeId, so scope is still needed
-            expect(mockUnsubscribeSdkEventsScope).not.toHaveBeenCalled();
-            expect(store.getState().items.has('alice-1')).toBe(false);
+            expect(mockUnsubscribeSdkEventsMyUpdates).toHaveBeenCalledWith(TEST_CONTEXT);
         });
 
         it('destroy() removes all subscriptions', () => {

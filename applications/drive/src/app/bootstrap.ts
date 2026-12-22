@@ -26,6 +26,7 @@ import noop from '@proton/utils/noop';
 import locales from './locales';
 import { type DriveState, extendStore, setupStore } from './redux-store/store';
 import { clearOPFS } from './utils/opfs';
+import { resetDriveEventsOnSessionRemoval } from './utils/resetDriveEventsOnSessionRemoval';
 import { Features, measureFeaturePerformance } from './utils/telemetry';
 import { loadStreamsPolyfill } from './utils/webStreamsPolyfill';
 
@@ -166,6 +167,8 @@ export const bootstrapApp = async ({ config }: { config: ProtonConfig }) => {
 
         // Register callback to clear OPFS entries on logout
         registerSessionRemovalListener(clearOPFS);
+        // Stop polling Drive events and forget their cursors on logout
+        registerSessionRemovalListener(resetDriveEventsOnSessionRemoval(() => authentication.getUID()));
 
         return {
             ...userData,

@@ -19,6 +19,13 @@ export type BusDriverClient =
 
 export type NodeEventMeta = { uid: string; parentUid: string | undefined; isTrashed?: boolean; isShared?: boolean };
 
+/** The SDK client a scope belongs to. */
+export const SdkClient = {
+    Drive: 'drive',
+    Photos: 'photos',
+} as const;
+export type SdkClientName = (typeof SdkClient)[keyof typeof SdkClient];
+
 export enum BusDriverEventName {
     // Specific events that update only a part of the view, can be optimistic or not
     MOVED_NODES = 'MOVED_NODES',
@@ -47,6 +54,8 @@ export enum BusDriverEventName {
 
     // Refresh events
     REFRESH_SHARED_WITH_ME = 'REFRESH_SHARED_WITH_ME',
+    // Events of the scope were missed, everything loaded from it must be reloaded
+    REFRESH_TREE = 'REFRESH_TREE',
 
     // Only available to listen to with .subscribe()
     ALL = '*',
@@ -119,6 +128,11 @@ export interface RefreshShareWithMeEvent {
     type: BusDriverEventName.REFRESH_SHARED_WITH_ME;
 }
 
+interface RefreshTreeEvent {
+    type: BusDriverEventName.REFRESH_TREE;
+    treeEventScopeId: string;
+}
+
 export type BusDriverEvent =
     | MovedNodesEvent
     | TrashedNodesEvent
@@ -133,7 +147,8 @@ export type BusDriverEvent =
     | AcceptInvitationsEvent
     | RejectInvitationsEvent
     | RemoveMeEvent
-    | RefreshShareWithMeEvent;
+    | RefreshShareWithMeEvent
+    | RefreshTreeEvent;
 
 export type BusDriverEventListener<T extends BusDriverEvent> = (
     event: T,
@@ -155,5 +170,6 @@ export type BusDriverEventMap = {
     [BusDriverEventName.REJECT_INVITATIONS]: RejectInvitationsEvent;
     [BusDriverEventName.REMOVE_ME]: RemoveMeEvent;
     [BusDriverEventName.REFRESH_SHARED_WITH_ME]: RefreshShareWithMeEvent;
+    [BusDriverEventName.REFRESH_TREE]: RefreshTreeEvent;
     [BusDriverEventName.ALL]: BusDriverEvent;
 };

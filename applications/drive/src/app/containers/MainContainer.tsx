@@ -260,6 +260,17 @@ const MainContainer: FunctionComponent = () => {
         };
     }, [coreEventManager, loading]);
 
+    // My files is polled for as long as Drive is open, whatever the view.
+    useEffect(() => {
+        if (loading) {
+            return;
+        }
+        void getBusDriver().subscribeSdkEventsMyUpdates('mainContainer');
+        return () => {
+            void getBusDriver().unsubscribeSdkEventsMyUpdates('mainContainer');
+        };
+    }, [loading]);
+
     useEffect(() => {
         let drive = getDrive();
 

@@ -28,11 +28,11 @@ describe('useSharedByMeStore events', () => {
     });
 
     describe('subscribeToEvents', () => {
-        it('polls My files and the Photos scope for the context', async () => {
+        it('polls the Photos scope only, relying on the main container for My files', async () => {
             await useSharedByMeStore.getState().subscribeToEvents('sharedLinksContainer');
 
-            expect(mockBusDriver.subscribeSdkEventsMyUpdates).toHaveBeenCalledWith('sharedLinksContainer');
             expect(mockBusDriver.subscribePhotosEventsMyUpdates).toHaveBeenCalledWith('sharedLinksContainer');
+            expect(mockBusDriver.subscribeSdkEventsMyUpdates).not.toHaveBeenCalled();
         });
 
         it('adds the context and starts the Shared by me listeners', async () => {
@@ -44,12 +44,12 @@ describe('useSharedByMeStore events', () => {
     });
 
     describe('unsubscribeToEvents', () => {
-        it('stops polling My files and the Photos scope for the context and removes it', async () => {
+        it('stops polling the Photos scope for the context and removes it', async () => {
             await useSharedByMeStore.getState().subscribeToEvents('sharedLinksContainer');
             await useSharedByMeStore.getState().unsubscribeToEvents('sharedLinksContainer');
 
-            expect(mockBusDriver.unsubscribeSdkEventsMyUpdates).toHaveBeenCalledWith('sharedLinksContainer');
             expect(mockBusDriver.unsubscribePhotosEventsMyUpdates).toHaveBeenCalledWith('sharedLinksContainer');
+            expect(mockBusDriver.unsubscribeSdkEventsMyUpdates).not.toHaveBeenCalled();
             expect(useSharedByMeStore.getState().activeContexts.size).toBe(0);
         });
 

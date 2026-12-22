@@ -1,4 +1,4 @@
-import type { NodeEntity, NodeOrUid } from '@protontech/drive-sdk';
+import type { EventScheduler, NodeEntity, NodeOrUid } from '@protontech/drive-sdk';
 
 import {
     type Device,
@@ -338,6 +338,17 @@ export const createFakeDriveVolume = (
     // Shared by me: the nodes with a share, in the order they were shared.
     drive.iterateSharedNodeUids = async function* () {
         yield* sharing.uids();
+    };
+    // Inert: no events are produced.
+    drive.getEventScheduler = async () =>
+        ({
+            addScope: () => {},
+            removeScope: () => {},
+            setForeground: () => {},
+            setBackground: () => {},
+        }) as unknown as EventScheduler;
+    drive.iterateEvents = async function* () {
+        yield* [];
     };
 
     const photos = new FakeDrivePhotosClient();
