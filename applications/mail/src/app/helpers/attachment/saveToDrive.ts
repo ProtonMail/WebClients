@@ -1,7 +1,13 @@
 import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
 import type { AdditionalMetadata, NodeEntity, ProtonDriveClient, Thumbnail } from '@proton/drive/sdk';
-import { NodeType, NodeWithSameNameExistsValidationError, ProtonDriveError, ValidationError } from '@proton/drive/sdk';
+import {
+    NodeType,
+    NodeWithSameNameExistsValidationError,
+    ProtonDriveError,
+    ValidationError,
+    splitNodeUid,
+} from '@proton/drive/sdk';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
 /*
@@ -132,7 +138,8 @@ export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile, onP
         const root = await drive.getMyFilesRootFolder();
         const prepared = await prepareUpload(file);
         const saved = await uploadUnderFreeName(drive, root, file, prepared, onProgress);
-        return { name: saved.name, drivePath: getDriveNodePath(saved.nodeUid) };
+        const { volumeId, nodeId } = splitNodeUid(saved.nodeUid);
+        return { name: saved.name, drivePath: getDriveNodePath(volumeId, nodeId) };
     } catch (error) {
         throw new SaveToDriveError(isStorageFull(error) ? 'storageFull' : 'other', error);
     }

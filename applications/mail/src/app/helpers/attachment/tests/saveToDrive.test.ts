@@ -96,7 +96,7 @@ describe('saveToDrive', () => {
     it("uploads to the My files root with the file's name, type and exact byte size, and returns its name and Drive path", async () => {
         const { drive, uploaded, uploadFromStream, getFileUploader } = setup();
 
-        await expect(saveToDrive(drive, file)).resolves.toEqual({ name: 'invoice.pdf', drivePath: '/n/volume~file' });
+        await expect(saveToDrive(drive, file)).resolves.toEqual({ name: 'invoice.pdf', drivePath: '/volume/file' });
 
         expect(getFileUploader).toHaveBeenCalledWith(root, 'invoice.pdf', {
             mediaType: 'application/pdf',
@@ -124,7 +124,7 @@ describe('saveToDrive', () => {
 
         await expect(saveToDrive(drive, file)).resolves.toEqual({
             name: 'invoice (1).pdf',
-            drivePath: '/n/volume~copy',
+            drivePath: '/volume/copy',
         });
 
         expect(getAvailableName).toHaveBeenCalledWith(root, 'invoice.pdf', 'file');
@@ -217,7 +217,7 @@ describe('saveToDrive', () => {
         const { drive, uploadFromStream, getFileUploader } = setup();
         mockImageThumbnails();
 
-        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/n/volume~file' });
+        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/volume/file' });
 
         expect(generateThumbnail).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/png' }), 'photo.png', 4);
         expect(getFileUploader).toHaveBeenCalledWith(root, 'photo.png', {
@@ -247,7 +247,7 @@ describe('saveToDrive', () => {
             return Promise.reject(new Error('Worker crashed'));
         }, 'image/png');
 
-        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/n/volume~file' });
+        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/volume/file' });
 
         expect(getFileUploader).toHaveBeenCalledWith(root, 'photo.png', { mediaType: 'image/png', expectedSize: 4 });
         expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), [], undefined);
@@ -261,7 +261,7 @@ describe('saveToDrive', () => {
 
         await expect(saveToDrive(drive, image)).resolves.toEqual({
             name: 'photo (1).png',
-            drivePath: '/n/volume~file',
+            drivePath: '/volume/file',
         });
 
         expect(getFileUploader).toHaveBeenNthCalledWith(2, root, 'photo (1).png', {
