@@ -26,6 +26,7 @@ const productParamToHeader: { [key in NonNullable<ProductParam>]: AllowedProduct
     'proton-account-lite': 'generic',
     'proton-admin': '',
     'proton-authenticator': 'pass',
+    'proton-bridge': 'mail',
     'proton-calendar': 'calendar',
     'proton-console': '',
     'proton-contacts': 'mail',

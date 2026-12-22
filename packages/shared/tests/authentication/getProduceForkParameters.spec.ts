@@ -1,4 +1,5 @@
 import { getProduceForkParameters } from '../../lib/authentication/fork/produce';
+import { APPS } from '../../lib/constants';
 
 const getDestination = (value?: string, app = 'proton-mail') => {
     const searchParams = new URLSearchParams({ app });
@@ -84,6 +85,10 @@ describe('getProduceForkParameters', () => {
 
     it('should have no destination when the app is unknown', () => {
         expect(getDestination('http://localhost:8080/login', 'not-an-app')).toBe(undefined);
+    });
+
+    it('should not fork to a desktop-only app on the web', () => {
+        expect(getProduceForkParameters(new URLSearchParams({ app: APPS.PROTONBRIDGE })).app).toBeUndefined();
     });
 
     describe('forkChallenge', () => {

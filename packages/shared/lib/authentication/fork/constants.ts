@@ -43,7 +43,7 @@ export const ForkableApps = new Set(
 );
 
 /** Apps without a page to consume a web fork, so they sign in only through a desktop fork (`/desktop/login`) */
-export const DesktopOnlyForkableApps = new Set<APP_NAMES>();
+export const DesktopOnlyForkableApps = new Set<APP_NAMES>([APPS.PROTONBRIDGE]);
 
 export enum ForkSearchParameters {
     App = 'app',
