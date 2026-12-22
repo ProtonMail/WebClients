@@ -246,8 +246,12 @@ export const getOrganizationAppRoutes = ({
             // The section renders its own title and description: a route description isn't large,
             // and without one the default title has a large bottom margin
             noTitle: true,
-            available: getAdminRolesPageAvailability({ permissions, isAdminRolesUIShown, isCustomAdminRolesEnabled })
-                .adminRoles,
+            available: getAdminRolesPageAvailability({
+                organization,
+                permissions,
+                isAdminRolesUIShown,
+                isCustomAdminRolesEnabled,
+            }).adminRoles,
             subsections: [
                 {
                     id: 'admin-roles',
