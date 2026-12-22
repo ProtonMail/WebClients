@@ -13,6 +13,7 @@ import { NotificationsText } from '../pageObjects';
 import { FakeDriveClient, FakeDrivePhotosClient } from './fakeDriveClients';
 import { createFakeSharing } from './fakeSharing';
 import { serveTrash } from './fakeTrash';
+import { serveUploads } from './fakeUploads';
 import { createMockNodeEntity } from './nodeEntity';
 
 /**
@@ -80,7 +81,7 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
  * Moves and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
- * public links are served as the SDK does.
+ * public links are served as the SDK does, uploads as `serveUploads` says.
  * `photos` serves an empty Photos root, which the app loads on start.
  * Anything else throws: stub it on `drive` or `photos` in the test.
  */
@@ -268,7 +269,7 @@ export const createFakeDriveVolume = (
         yield* devices.values();
     };
     let nextFolderId = 1;
-    drive.createFolder = async (parent, name) => {
+    drive.createFolder = async (parent, name, modificationTime) => {
         // As the SDK's validateNodeName.
         if (!name) {
             throw new ValidationError('Name must not be empty');
@@ -300,7 +301,7 @@ export const createFakeDriveVolume = (
             parentUid,
             name: { ok: true, value: name },
             creationTime: new Date(),
-            modificationTime: new Date(),
+            modificationTime: modificationTime ?? new Date(),
         });
         nodes.set(folder.uid, folder);
         return withSharing(folder);
@@ -347,6 +348,23 @@ export const createFakeDriveVolume = (
         yield* [];
     };
     serveTrash(drive, photos, nodes);
+
+    // As the backend for a user nobody invited: the sidebar loads them on start.
+    drive.iterateInvitations = async function* () {
+        yield* [];
+    };
+    photos.iterateInvitations = async function* () {
+        yield* [];
+    };
+
+    serveUploads(drive, {
+        volumeId: VOLUME_ID,
+        getNode,
+        findChild,
+        hasNode: (uid) => nodes.has(uid),
+        setNode: (node) => nodes.set(node.uid, node),
+        createFileNode,
+    });
 
     return { drive, photos, root };
 };

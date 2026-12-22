@@ -2,6 +2,7 @@ import { queryAllByLabelText, queryAllByRole } from '@testing-library/dom';
 import { waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { chooseFilesInPage } from '../../internal/fileChooser';
 import type { CheckOptions, PageDriver, PageLocator, PageRoot, RoleOptions } from '../../pageObjects';
 
 // Under the 5 s test timeout, so a failure names the check instead of timing out the test.
@@ -537,6 +538,7 @@ export const createHappyDomPageDriver = ({
             css: (scope, selector) => scopeOf(scope).under(selector, (element) => bySelector(element, selector)),
             step: (_title, body) => body(),
             path,
+            chooseFiles: chooseFilesInPage,
         },
     };
 };
