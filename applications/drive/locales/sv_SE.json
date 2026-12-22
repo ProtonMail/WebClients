@@ -8294,7 +8294,7 @@
         "Nästa, logga in på ditt Google-konto och tillåt ${ BRAND_NAME } att få tillgång till Google Drive. Vi importerar dina filer och mappar till ${ DRIVE_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
@@ -8371,6 +8371,9 @@
       ],
       "Loading video…": [
         "Laddar video …"
+      ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "Denna förhandsgranskning kan inte spela upp DTS-ljud. Ladda ner videon för att titta på den med ljud i en kompatibel spelare."
       ]
     },
     "info": {

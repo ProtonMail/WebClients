@@ -1470,6 +1470,9 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Usa un subdominio de ${ BRAND_NAME }"
+      ],
+      "Connect your domain": [
+        "Conecta tu dominio"
       ]
     },
     "Action: Docs": {
@@ -1596,6 +1599,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
         "${ LUMO_SHORT_APP_NAME } licencias del asistente de escritura"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licencia del asistente de escritura ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licencias del asistente de escritura ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alert": {
@@ -3388,6 +3395,12 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Tu cuenta gratuita de ${ MAIL_APP_NAME } tiene almacenamiento limitado, así que solo se importan tus correos electrónicos de Gmail más recientes."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecta un dominio de tu propiedad o reclama un subdominio de ${ BRAND_NAME } para activar tu organización de inmediato."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo electrónico de tu equipo lo usarán, como tu@tudominio.com."
       ]
     },
     "description": {
@@ -4656,6 +4669,9 @@
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Usa letras minúsculas, números y guiones."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elige otro distinto."
       ]
     },
     "error": {
@@ -8262,6 +8278,18 @@
       ],
       "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
         "Tus direcciones de correo electrónico terminarán en @tusubdominio.${ apex }. Introduce a continuación un nombre único para tu organización."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar más adelante."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo letras, números y guiones."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debes controlar la configuración DNS de este dominio para verificar la propiedad."
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo electrónico de tu equipo terminarán en:"
       ]
     },
     "info": {
@@ -9226,6 +9254,9 @@
       ],
       "Volume": [
         "Volumen"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ]
     },
     "Label for contact group color": {
@@ -12411,6 +12442,9 @@
       ],
       "yourdomain.com": [
         "tudominio.com"
+      ],
+      "your-organization": [
+        "tu-organización"
       ]
     },
     "Placeholder for contact group name": {
@@ -15309,6 +15343,18 @@
       ],
       "Set up your email domain": [
         "Configura tu dominio de correo electrónico"
+      ],
+      "Confirm your subdomain": [
+        "Confirma tu subdominio"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea tu subdominio de ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tienes un dominio?"
+      ],
+      "Your subdomain is ready": [
+        "Tu subdominio está listo"
       ]
     },
     "Today icon tooltip in mini calendar": {
