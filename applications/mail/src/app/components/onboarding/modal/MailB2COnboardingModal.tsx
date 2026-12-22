@@ -11,7 +11,7 @@ import { useVariant } from '@proton/unleash/useVariant';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useMailDispatch } from '../../../store/hooks';
-import { useOnboardingTracking } from '../../../telemetry/onboardingEvents';
+import { useOnboardingTracking, useTrackOnboardingShown } from '../../../telemetry/onboardingEvents';
 import { usePostSignupSurvey } from '../../postSignupSurvey/hooks/usePostSignupSurvey';
 import { getSurveyOnboardingSteps } from '../../postSignupSurvey/onboarding/PostSignupSurveyStep';
 import { getSurveyOnboardingPlan } from '../../postSignupSurvey/onboarding/getSurveyOnboardingPlan';
@@ -126,6 +126,8 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
     const dispatch = useMailDispatch();
     const { trackFlowFinished, trackFlowDismissed } = useOnboardingTracking();
     const [loading, setLoading] = useState(true);
+    useTrackOnboardingShown(!!props.open && !loading, welcomeFlags.isReplay);
+
     const [imgsToPreload, setImgsToPreload] = useState<string[]>([]);
     const [steps, setSteps] = useState<Set<StepId>>(new Set());
     // Survey questions asked in place of the app download cards
