@@ -290,6 +290,9 @@
       "Deselect all": [
         "Kijelölés megszüntetése"
       ],
+      "Disable auto-add ${ MEET_APP_NAME } links feature": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolása"
+      ],
       "Discard": [
         "Elvetés"
       ],
@@ -824,6 +827,9 @@
       "Submit": [
         "Küldés"
       ],
+      "Switch accounts": [
+        "Fiókváltás"
+      ],
       "Switch or add account": [
         "Fiók váltása vagy hozzáadása"
       ],
@@ -850,6 +856,9 @@
       ],
       "Try another method": [
         "Másik módszer"
+      ],
+      "Turn off auto-add": [
+        "Automatikus hozzáadás kikapcsolása"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } bekapcsolása"
@@ -5577,6 +5586,9 @@
       "This will sign you out of all accounts currently logged in.": [
         "Ez minden jelenleg bejelentkezett fiókjából kilépteti."
       ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Új foglalási oldal hozzáadásához távolítson el egy meglévőt a ${ CALENDAR_APP_NAME } Foglalási oldalak oldalsávjából."
+      ],
       "To complete your payment, please send ${ btcAmountBold } to the address below.": [
         "A befizetés befejezéséhez, kérjük küldjön ${ btcAmountBold }-t az alábbi címre."
       ],
@@ -6501,6 +6513,9 @@
       ],
       "Secondary time zone": [
         "Másodlagos időzóna"
+      ],
+      "Securely share parts of your schedule through a booking page you can send to anyone.": [
+        "Napirendje részleteinek biztonságos megosztása egy foglalási oldalon, amit bárkinek elküldhet."
       ],
       "Show others when I'm busy": [
         "Mutassa meg másoknak, ha elfoglalt vagyok"
@@ -10122,6 +10137,9 @@
       "Answer sent and event deleted": [
         "Válasz elküldve és az esemény törölve"
       ],
+      "Auto-add ${ MEET_APP_NAME } links disabled": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolva"
+      ],
       "Billing details updated": [
         "Számlázási adatok frissítve"
       ],
@@ -10439,7 +10457,7 @@
         "A(z) ${ feature } mostantól aktív"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "Account recovery": [
         "Fiók helyreállítás"

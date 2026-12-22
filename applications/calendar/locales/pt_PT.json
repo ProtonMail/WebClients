@@ -222,6 +222,9 @@
       "Connect to video conferencing": [
         "Ligar à videoconferência"
       ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
       "Contact group": [
         "Grupo de contactos"
       ],
@@ -568,6 +571,9 @@
       ],
       "Loading Zoom configuration": [
         "A carregar a configuração de Zoom"
+      ],
+      "Log in now": [
+        "Inicie a sessão agora"
       ],
       "Make this participant optional": [
         "Tornar este participante opcional"
@@ -922,6 +928,9 @@
       ],
       "Subscribe now": [
         "Subscrever agora"
+      ],
+      "Switch accounts": [
+        "Mudar de conta"
       ],
       "Switch or add account": [
         "Trocar ou adicionar conta"
@@ -3055,6 +3064,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isto primeiro para ativar a sua organização e personalizar o seu endereço de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Ligue o seu CRM, sítio web, impressoras e muito mais."
       ],
@@ -3198,6 +3210,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "A sua conta gratuita do ${ MAIL_APP_NAME } tem armazenamento limitado, pelo que apenas iremos importar os seus e-mails mais recentes do Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ],
       "You’ll get a secure email with the details shortly.": [
         "Em breve, irá receber uma mensagem segura com os detalhes."
@@ -3490,6 +3505,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } não se consegue conectar à sua conta externa"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Também pode consultar a nossa ${ statusPageLink }"
@@ -4005,6 +4023,9 @@
       ],
       "Unknown payment token status": [
         "Estado do símbolo de pagamento desconhecido"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ],
       "Username must begin with a letter or digit": [
         "O nome de utilizador deve começar com uma letra ou um algarismo"
@@ -4570,6 +4591,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirme o seu agendamento"
+      ],
+      "Log in to confirm": [
+        "Inicie a sessão para confirmar"
       ]
     },
     "Google Meet": {
@@ -5103,6 +5127,9 @@
       "${ storage } storage": [
         "${ storage } de armazenamento"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
       ],
@@ -5610,6 +5637,9 @@
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Se não encontrar o e-mail na sua caixa de entrada, verifique a pasta de spam."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
       "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
         "Importar ${ calendarCount } de ${ totalCalendarsCount } calendário",
         "Importar ${ calendarCount } de ${ totalCalendarsCount } calendários"
@@ -5957,6 +5987,10 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "Informação de recuperação ficará neste aparelho a não ser que escolha apagá-lo."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundo",
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundos"
+      ],
       "Referral link copied to your clipboard": [
         "Ligação de referência copiada para a área de transferência"
       ],
@@ -6023,6 +6057,9 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Mantenha-se ligado sem esforço ativando as seguintes definições de VPN:"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envie um depósito utilizando o seguinte endereço ou digitalize o código QR. O seu depósito será apresentado na sua conta após confirmação."
@@ -6109,6 +6146,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Esta reserva foi efetuada através do ${ CALENDAR_APP_NAME }, parte do conjunto de produtos focados na privacidade da ${ BRAND_NAME }."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este ''e-mail'' não pertence à conta em que se autenticou. ${ switchAccountButton } para o utilizar."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "Este evento foi atualizado pelo organizador. Deseja alterar a sua resposta só para esta ocorrência da série?"
       ],
@@ -6166,6 +6206,9 @@
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Para ajudar a lembrar-se da sua palavra-passe, pedimos que a introduza periodicamente. Aos poucos vamos pedindo cada vez menos."
       ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para garantir que ninguém faz uma reserva em nome de outra pessoa, inicie a sessão com a conta que é titular deste endereço."
+      ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Para assinar novamente os contactos, temos de os verificar todos contra a lista de chaves de encriptação disponíveis na conta. Se não houver correspondências, o contacto será assinado novamente com a chave principal."
       ],
@@ -6216,6 +6259,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
       ],
       "Users": [
         "Utilizadores"
@@ -6364,6 +6410,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para optar por um plano inferior."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Também pode combinar calendários importados com calendários existentes de ${ BRAND_NAME }."
       ],
@@ -6413,6 +6462,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Pode ser redirecionado para o sítio Web do seu banco."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
       ],
       "You previously rejected this invitation. Ask the owner for a re-invite": [
         "Rejeitou anteriormente este convite. Pergunte ao proprietário para reenviar o convite"
@@ -6490,6 +6542,9 @@
       "Your email address was exposed:": [
         "O seu endereço de e-mail foi exposto:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
       "Your email will only be used for this one-time verification.": [
         "O seu e-mail só será utilizado para esta verificação única."
       ],
@@ -6556,6 +6611,9 @@
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "Parece que o fuso horário do seu sistema mudou para ${ timezone }. Deseja atualizar a sua preferência de fuso horário?"
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "A sua avaliação terminará em ${ timeRemaining }."
@@ -9129,6 +9187,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Última oportunidade para obter 80% de desconto no seu primeiro mês do ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
+      ],
       "Last day to save": [
         "Último dia para poupar"
       ],
@@ -9269,6 +9330,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Cancele a qualquer momento antes dessa data.** Poderá utilizar o ${ planTitle } até ao fim do período de teste, sem qualquer custo."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**Assim que a sua subscrição completa começar...** Ainda pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
@@ -9606,6 +9670,9 @@
       ],
       "Edit billing address": [
         "Editar endereço de faturação"
+      ],
+      "Expiry": [
+        "Expira"
       ],
       "Got it": [
         "Entendido"
@@ -10047,6 +10114,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ],
       "yourdomain.com": [
         "oseudomínio.com"
@@ -11826,6 +11896,9 @@
       ],
       "Create public link": [
         "Criar ligação pública"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moeda"

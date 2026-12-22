@@ -578,6 +578,9 @@
       "Loading Zoom configuration": [
         "S'està carregant la configuració de Zoom"
       ],
+      "Log in now": [
+        "Inicia la sessió ara"
+      ],
       "Make this participant optional": [
         "Fer opcional aquest participant"
       ],
@@ -934,6 +937,9 @@
       ],
       "Subscribe now": [
         "Subscriviu-vos ara"
+      ],
+      "Switch accounts": [
+        "Canvia de compte"
       ],
       "Switch or add account": [
         "Canvia o afegeix un compte"
@@ -4606,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmeu la reserva"
+      ],
+      "Log in to confirm": [
+        "Inicieu la sessió per confirmar"
       ]
     },
     "Google Meet": {
@@ -6008,6 +6017,10 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "La informació de recuperació es mantindrà en aquest dispositiu llevat que escolliu eliminar-la."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Us estem redirigint a l'inici de sessió d'aquí a ${ remaining } segon",
+        "Us estem redirigint a l'inici de sessió d'aquí a ${ remaining } segons"
+      ],
       "Referral link copied to your clipboard": [
         "S'ha copiat l'enllaç de recomanació al porta-retalls"
       ],
@@ -6166,6 +6179,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Aquesta reserva s'ha fet mitjançant ${ CALENDAR_APP_NAME }, que forma part del paquet de productes de ${ BRAND_NAME } que prioritzen la privacitat."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Aquest correu electrònic no pertany al compte amb què heu iniciat la sessió. ${ switchAccountButton } per utilitzar-lo."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "L'organitzador ha actualitzat aquest esdeveniment. Voleu canviar la vostra resposta només per a aquesta ocurrència de la sèrie?"
       ],
@@ -6228,6 +6244,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Per ajudar-vos a recordar la contrasenya, us demanarem que la introduïu periòdicament. Amb el temps, us la demanarem menys sovint."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Per assegurar-nos que ningú no reservi en nom d'una altra persona, inicieu la sessió amb el compte propietari d'aquesta adreça."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Per tornar a signar els vostres contactes necessitem comprovar cada contacte comparant-lo amb la llista de claus xifrades disponibles al vostre compte. Si no es troben coincidències, el vostre contacte es tornarà a signar amb la clau de xifratge primària."

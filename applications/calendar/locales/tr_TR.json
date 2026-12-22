@@ -578,6 +578,9 @@
       "Loading Zoom configuration": [
         "Zoom yapılandırması yükleniyor"
       ],
+      "Log in now": [
+        "Şimdi oturum aç"
+      ],
       "Make this participant optional": [
         "Bu katılımcı isteğe bağlı olsun"
       ],
@@ -934,6 +937,9 @@
       ],
       "Subscribe now": [
         "Şimdi abone olun"
+      ],
+      "Switch accounts": [
+        "Hesap değiştir"
       ],
       "Switch or add account": [
         "Hesap değiştirin ya da ekleyin"
@@ -4606,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Rezervasyonunuzu onaylayın"
+      ],
+      "Log in to confirm": [
+        "Onaylamak için oturum açın"
       ]
     },
     "Google Meet": {
@@ -6008,6 +6017,10 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "Siz silmeyi seçmedikçe kurtarma bilgileri bu aygıt üzerinde kalacak."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "${ remaining } saniye içinde oturum açma sayfasına yönlendirileceksiniz",
+        "${ remaining } saniye içinde oturum açma sayfasına yönlendirileceksiniz"
+      ],
       "Referral link copied to your clipboard": [
         "Öneri bağlantısı panonuza kopyalandı"
       ],
@@ -6166,6 +6179,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Bu rezervasyon, ${ BRAND_NAME } gizlilik odaklı ürünleri paketinin bir parçası olan ${ CALENDAR_APP_NAME } ile yapılmıştır."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Bu e-posta adresi oturum açtığınız hesaba ait değil. Kullanmak için ${ switchAccountButton } düğmesine tıklayın."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "Bu etkinlik düzenleyici tarafından güncellendi. Yanıtınızı yalnızca bu dizideki bu etkinlik için değiştirmek ister misiniz?"
       ],
@@ -6228,6 +6244,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Parolanızı unutmamanız için belirli aralıklarla parolanızı yazmanızı isteyeceğiz. Zamanla bunu daha az isteyeceğiz."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Başka birinin adına rezervasyon yapılmasını önlemek için bu adresin sahibi olan hesapla oturum açın."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Kişilerinizi yeniden imzalamak için, her kişiyi hesabınızda bulunan şifreleme anahtarı listesiyle karşılaştırarak denetlememiz gerekir. Herhangi bir eşleşme bulunamazsa, kişiniz birincil şifreleme anahtarıyla yeniden imzalanır."
