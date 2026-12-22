@@ -16,7 +16,6 @@ import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferr
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
-    getCanAccessFamilyPlans,
     getHasConsumerVpnPlan,
     getPlanIDs,
     hasAllProductsB2CPlan,
@@ -381,7 +380,7 @@ const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionPro
             enabled: showVisionaryAfterOwnOffer && duoSubscription !== undefined,
             element: duoSubscription && (
                 <>
-                    <FamilyBanner app={app} subscription={duoSubscription} />
+                    {isOffered(PLANS.FAMILY) && <FamilyBanner app={app} subscription={duoSubscription} />}
                     {visionarySolo}
                 </>
             ),
@@ -836,7 +835,7 @@ const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionPro
         },
         {
             subscription: bundleSubscription,
-            enabled: bundleSubscription !== undefined && getCanAccessFamilyPlans(bundleSubscription),
+            enabled: bundleSubscription !== undefined,
             element: bundleSubscription && (
                 <>
                     <MeetAddonBanner />
@@ -862,11 +861,11 @@ const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionPro
         },
         {
             subscription: duoSubscription,
-            enabled: duoSubscription !== undefined && getCanAccessFamilyPlans(duoSubscription),
+            enabled: duoSubscription !== undefined,
             element: duoSubscription && (
                 <>
                     <MeetAddonBanner />
-                    <FamilyBanner app={app} subscription={duoSubscription} />
+                    {isOffered(PLANS.FAMILY) && <FamilyBanner app={app} subscription={duoSubscription} />}
                 </>
             ),
         },

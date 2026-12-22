@@ -7,7 +7,6 @@ import { userThunk } from '@proton/account/user';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { isPaymentsPreloaded, usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
-import { getCanSubscriptionAccessDuoPlan } from '@proton/payments/core/subscription/helpers';
 import { createMultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -34,18 +33,16 @@ export const useGetUpsell = () => {
                 dispatch(entitlementCatalogThunk()),
             ]);
             const plansMap = getPlansMap(plans, currency);
-            const canAccessDuoPlan = getCanSubscriptionAccessDuoPlan(subscription);
             const [resolvedUpsell] = resolveUpsellsToDisplay({
                 app,
                 subscription,
                 plansMap,
                 freePlan,
                 openSubscriptionModal,
-                canAccessDuoPlan,
                 user,
                 multiSubscriptionContext: createMultiSubscriptionContext({
                     lumoMultiSubscriptions,
-                    subscription: subscription,
+                    subscription,
                     entitlementCatalog,
                 }),
                 ...pick(user, ['canPay', 'isFree', 'hasPaidMail']),

@@ -49,7 +49,7 @@ import { getPlansLimit, getPlansQuantity } from '../plan/feature-limits';
 import { getTrialInfoForSingleSubscription } from '../trials';
 import { isFreeSubscription } from '../type-guards';
 import { FREE_PLAN } from './freePlans';
-import { getSubscriptionsArray, hasLumoMobileSubscription, isManagedExternally } from './helpers/external-management';
+import { getSubscriptionsArray, isManagedExternally } from './helpers/external-management';
 import { getPlanIDs, isSubscriptionUnchanged } from './helpers/plan-ids';
 import { isUpcomingSubscriptionUnpaid } from './helpers/upcoming-term';
 import type { MaybeFreeSubscription, Subscription, SubscriptionEstimation } from './interface';
@@ -58,7 +58,6 @@ import type { MaybeFreeSubscription, Subscription, SubscriptionEstimation } from
 export type { MaybeFreeSubscription } from '../subscription/interface';
 export {
     getSubscriptionsArray,
-    hasLumoMobileSubscription,
     hasNoExternallyManagedLumoSubscription,
     isManagedExternally,
 } from './helpers/external-management';
@@ -186,37 +185,6 @@ export const getUpgradedPlan = (subscription: MaybeFreeSubscription, app: Produc
         return PLANS.BUNDLE_PRO_2024;
     }
     return PLANS.BUNDLE;
-};
-
-export const getCanAccessFamilyPlans = (subscription: MaybeFreeSubscription) => {
-    return !hasLumoMobileSubscription(subscription);
-};
-
-const getCanAccessDuoPlanCondition: Set<PLANS | ADDON_NAMES> = new Set([
-    PLANS.MAIL,
-    PLANS.DRIVE,
-    PLANS.DRIVE_1TB,
-    PLANS.PASS,
-    PLANS.PASS_FAMILY,
-    PLANS.VPN,
-    PLANS.VPN2024,
-    PLANS.LUMO_BASIC,
-    PLANS.LUMO,
-    PLANS.LUMO_ULTRA,
-    PLANS.BUNDLE,
-    PLANS.MAIL_PRO,
-    PLANS.VISIONARY,
-    PLANS.MAIL_BUSINESS,
-    PLANS.BUNDLE_PRO,
-    PLANS.BUNDLE_PRO_2024,
-]);
-
-export const getCanSubscriptionAccessDuoPlan = (subscription: MaybeFreeSubscription) => {
-    if (hasLumoMobileSubscription(subscription)) {
-        return false;
-    }
-
-    return hasFree(subscription) || subscription?.Plans?.some(({ Name }) => getCanAccessDuoPlanCondition.has(Name));
 };
 
 export const canStartSelfServeTrial = (entitlementCatalog: EntitlementCatalog | undefined, planIDs: PlanIDs) =>

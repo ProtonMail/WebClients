@@ -22,7 +22,6 @@ import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscr
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
-    getCanSubscriptionAccessDuoPlan,
     getHasVpnOnlyB2BPlan,
     hasLumo,
     hasPassBasic,
@@ -60,7 +59,6 @@ const YourPlanSectionInner = ({ app }: Props) => {
     const [entitlements, entitlementsLoading] = useEntitlementChecksForOrgAndUser();
     const [invites = []] = useUserInvitations();
     const openSubscriptionModal = useSubscriptionModalRaw();
-    const canAccessDuoPlan = getCanSubscriptionAccessDuoPlan(subscription);
     const { plansMap, plansMapLoading } = usePreferredPlansMap();
     const isReferralExpansionEnabled = useFlag('ReferralExpansionDiscover');
     useLoad();
@@ -71,7 +69,6 @@ const YourPlanSectionInner = ({ app }: Props) => {
         plansMap,
         freePlan,
         openSubscriptionModal,
-        canAccessDuoPlan,
         user,
         isReferralExpansionEnabled,
         multiSubscriptionContext,

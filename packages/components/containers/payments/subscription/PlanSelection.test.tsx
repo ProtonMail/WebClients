@@ -1148,19 +1148,19 @@ describe('useAccessiblePlans next to several subscriptions', () => {
     const webMailPlus = buildSubscription(PLANS.MAIL);
     const webLumoPlus = buildLumoSubscription(PLANS.LUMO);
 
-    const getPlanNames = (lumoMultiSubscriptions: boolean) => {
+    const getPlanNames = (lumoMultiSubscriptions: boolean, subscriptions = [webMailPlus, webLumoPlus]) => {
         mockUseFlag.mockImplementation((flag: string) => flag === 'DuoPlan');
 
         const props: AccessiblePlansHookProps = {
             selectedProductPlans: { b2c: PLANS.MAIL, b2b: PLANS.MAIL_PRO, family: PLANS.FAMILY },
-            subscription: webMailPlus,
+            subscription: subscriptions[0],
             plans,
             currency: 'USD',
             app: APPS.PROTONMAIL,
             paymentStatus: { CountryCode: 'CH', VendorStates: {} as any },
             user: buildUser({ Currency: 'USD' }),
             audience: Audience.B2C,
-            multiSubscriptionContext: buildMultiSubscriptionContext([webMailPlus, webLumoPlus], lumoMultiSubscriptions),
+            multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions, lumoMultiSubscriptions),
         };
 
         const { result } = renderHook(() => useAccessiblePlans(props));
@@ -1184,6 +1184,35 @@ describe('useAccessiblePlans next to several subscriptions', () => {
 
         expect(individual).toEqual([PLANS.MAIL, PLANS.BUNDLE, PLANS.DUO]);
         expect(family).toEqual([PLANS.DUO, PLANS.FAMILY]);
+    });
+
+    it.each([
+        { holder: 'Family', planName: PLANS.FAMILY },
+        { holder: 'Visionary', planName: PLANS.VISIONARY },
+        { holder: 'Duo', planName: PLANS.DUO },
+        { holder: 'VPN + Pass', planName: PLANS.VPN_PASS_BUNDLE },
+    ] as const)('offers Duo to a $holder subscriber, with the flag off and on', ({ planName }) => {
+        const subscriptions = [buildLumoSubscription(planName, { ID: planName })];
+        const expected = {
+            individual: [PLANS.MAIL, PLANS.BUNDLE, PLANS.DUO],
+            family: [PLANS.DUO, PLANS.FAMILY],
+        };
+
+        expect(getPlanNames(false, subscriptions)).toEqual(expected);
+        expect(getPlanNames(true, subscriptions)).toEqual(expected);
+    });
+
+    it('offers Duo next to web Lumo Plus and web VPN + Pass only with the flag off, where checkout accepts it', () => {
+        const subscriptions = [
+            buildLumoSubscription(PLANS.LUMO, { ID: PLANS.LUMO }),
+            buildLumoSubscription(PLANS.VPN_PASS_BUNDLE, { ID: PLANS.VPN_PASS_BUNDLE }),
+        ];
+
+        expect(getPlanNames(false, subscriptions)).toEqual({
+            individual: [PLANS.MAIL, PLANS.BUNDLE, PLANS.DUO],
+            family: [PLANS.DUO, PLANS.FAMILY],
+        });
+        expect(getPlanNames(true, subscriptions)).toEqual({ individual: [PLANS.VPN2024, PLANS.BUNDLE], family: [] });
     });
 });
 

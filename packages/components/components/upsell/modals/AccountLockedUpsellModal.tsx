@@ -4,15 +4,14 @@ import { c } from 'ttag';
 
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
 import type { Currency } from '@proton/payments/core/interface';
 import { getPriceStartsFrom } from '@proton/payments/core/price-helpers';
-import { getCanSubscriptionAccessDuoPlan } from '@proton/payments/core/subscription/helpers';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { isPlanOffered } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
@@ -99,7 +98,6 @@ const AccountLockedUpsellModal = ({ onSubscribed, ...rest }: AccountLockedUpsell
     const [plansResult, planResultLoading] = usePlans();
     const [user] = useUser();
     const [paymentStatus] = usePaymentStatus();
-    const [subscription] = useSubscription();
     const multiSubscriptionContext = useMultiSubscriptionContext();
 
     const upsellRef = getUpsellRef({
@@ -121,7 +119,6 @@ const AccountLockedUpsellModal = ({ onSubscribed, ...rest }: AccountLockedUpsell
         void upsellConfig.onUpgrade?.();
     };
 
-    const canAccessDuoPlan = getCanSubscriptionAccessDuoPlan(subscription);
     const currency = getPreferredCurrency({
         user,
         paymentStatus,
@@ -129,16 +126,10 @@ const AccountLockedUpsellModal = ({ onSubscribed, ...rest }: AccountLockedUpsell
         plans: plansResult?.plans,
     });
     const plansMap = getPlansMap(plansResult?.plans ?? [], currency);
-    const planOptions = [
-        plansMap[PLANS.MAIL],
-        plansMap[PLANS.BUNDLE],
-        canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
-        plansMap[PLANS.FAMILY],
-    ]
+    const planOptions = [plansMap[PLANS.MAIL], plansMap[PLANS.BUNDLE], plansMap[PLANS.DUO], plansMap[PLANS.FAMILY]]
+        .filter(isTruthy)
+        .filter((plan) => isPlanOffered(multiSubscriptionContext, { [plan.Name]: 1 }, [cycle]))
         .map((plan) => {
-            if (!plan) {
-                return null;
-            }
             const price = getPriceStartsFrom(plan, cycle, plansMap);
             if (!price) {
                 return null;

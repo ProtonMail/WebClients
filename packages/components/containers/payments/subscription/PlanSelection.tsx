@@ -28,8 +28,6 @@ import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getIpPricePerMonth } from '@proton/payments/core/price-helpers';
 import {
     getAutoCoupon,
-    getCanAccessFamilyPlans,
-    getCanSubscriptionAccessDuoPlan,
     getIsB2BAudienceFromSubscription,
     getMaximumCycleForApp,
     getPlan,
@@ -265,8 +263,6 @@ export function useAccessiblePlans({
         visionaryPlan: plansMap[PLANS.VISIONARY],
     });
 
-    const canAccessDuoPlan = getCanSubscriptionAccessDuoPlan(subscription);
-
     const enabledProductB2CPlanNames = (
         isGenericSettingsApp
             ? []
@@ -292,11 +288,7 @@ export function useAccessiblePlans({
         const canChangeToLumoPlus = getCanChangeToLumoPlus(subscription, multiSubscriptionContext);
         const showPlusPlan = plusPlan?.Name !== PLANS.LUMO || canChangeToLumoPlus;
 
-        return filterPlans([
-            showPlusPlan ? plusPlan : null,
-            plansMap[PLANS.BUNDLE],
-            canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
-        ]);
+        return filterPlans([showPlusPlan ? plusPlan : null, plansMap[PLANS.BUNDLE], plansMap[PLANS.DUO]]);
     }
 
     let IndividualPlans: Plan[] = [];
@@ -305,11 +297,7 @@ export function useAccessiblePlans({
     const isWalletIndividualPlans = isWalletSettingsApp && walletIndividualPlans.length !== 0;
 
     if (isGenericSettingsApp) {
-        IndividualPlans = filterPlans([
-            plansMap[PLANS.BUNDLE],
-            canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
-            plansMap[PLANS.FAMILY],
-        ]);
+        IndividualPlans = filterPlans([plansMap[PLANS.BUNDLE], plansMap[PLANS.DUO], plansMap[PLANS.FAMILY]]);
     } else if (isWalletIndividualPlans) {
         IndividualPlans = walletIndividualPlans;
     } else if (isMeetSettingsApp) {
@@ -328,15 +316,11 @@ export function useAccessiblePlans({
         hasPassFamily(subscription);
 
     let FamilyPlans: Plan[] = [];
-    if (getCanAccessFamilyPlans(subscription) && showsLumoPlans2026) {
+    if (showsLumoPlans2026) {
+        FamilyPlans = filterPlans([plansMap[PLANS.DUO], plansMap[PLANS.FAMILY], plansMap[PLANS.VISIONARY]]);
+    } else if (!isMeetSettingsApp && !isGenericSettingsApp) {
         FamilyPlans = filterPlans([
-            canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
-            plansMap[PLANS.FAMILY],
-            plansMap[PLANS.VISIONARY],
-        ]);
-    } else if (getCanAccessFamilyPlans(subscription) && !isMeetSettingsApp && !isGenericSettingsApp) {
-        FamilyPlans = filterPlans([
-            canAccessDuoPlan && !canAccessPassFamilyPlan ? plansMap[PLANS.DUO] : null,
+            !canAccessPassFamilyPlan ? plansMap[PLANS.DUO] : null,
             canAccessPassFamilyPlan ? plansMap[PLANS.PASS_FAMILY] : null,
             plansMap[PLANS.FAMILY],
             showsVisionaryUpsell ? plansMap[PLANS.VISIONARY] : null,
