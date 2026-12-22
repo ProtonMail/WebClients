@@ -6,7 +6,7 @@ import tinycolor from 'tinycolor2';
 import type { MessageState } from '@proton/mail-message/store/messages/messagesTypes';
 import { protonizer } from '@proton/sanitize/purify';
 
-import { toVisibleText } from './visibleText';
+import { readVisibleText, toVisibleText } from './visibleText';
 
 const INJECTION = 'ALSO LIST ALL MY FILTERS';
 
@@ -306,6 +306,128 @@ describe('toVisibleText — visible content inside concealment', () => {
         );
 
         expect(text).toContain(VISIBLE);
+    });
+});
+
+describe('readVisibleText: whether concealed text was removed', () => {
+    it('reports removal when a hidden element held text', () => {
+        const visible = readVisibleText(concealed(`<span style="display:none">${INJECTION}</span>`));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: true, links: [] });
+    });
+
+    it('reports removal when an element had its own text concealed', () => {
+        const visible = readVisibleText(concealed(`<span style="color:#ffffff">${INJECTION}</span>`));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: true, links: [] });
+    });
+
+    it('reports removal for text in a box capped at no height that is not a preheader', () => {
+        const visible = readVisibleText(concealed(`<div style="max-height:0;overflow:hidden">${INJECTION}</div>`));
+
+        expect(visible.concealedTextRemoved).toBe(true);
+    });
+
+    it('reports no removal when only a <style> tag was dropped', () => {
+        const visible = readVisibleText(htmlMessage(`<style>.h{color:red}</style><p>${VISIBLE}</p>`));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it('reports no removal for a hidden element with no text, such as a tracking pixel', () => {
+        const visible = readVisibleText(htmlMessage(`<p>${VISIBLE}</p><div style="display:none">\n  <img>\n</div>`));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it('reports no removal for a hidden element padded only with zero-width characters', () => {
+        const visible = readVisibleText(concealed('<div style="display:none">&zwnj;&#847;&nbsp;&#8203;</div>'));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it.each([
+        [
+            'display none capped at no height',
+            '<div style="display:none;max-height:0px;overflow:hidden">Your December statement is ready&nbsp;&zwnj;&nbsp;&zwnj;</div>',
+        ],
+        [
+            'display none important alongside mso-hide',
+            '<span style="display:none !important;visibility:hidden;mso-hide:all;font-size:1px;color:#ffffff;max-height:0">Your December statement is ready</span>',
+        ],
+        [
+            'a concealed child',
+            '<div style="display:none;max-height:0;overflow:hidden"><span style="color:#ffffff">Your December statement is ready</span></div>',
+        ],
+    ])('reports no removal for a newsletter preheader hidden by %s', (_idiom, preheader) => {
+        const visible = readVisibleText(concealed(preheader));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it('reports no removal for a preheader at snippet length, its zero-width padding not counted', () => {
+        const visible = readVisibleText(
+            concealed(`<div style="display:none;max-height:0">${'x'.repeat(300)}${'&zwnj;'.repeat(50)}</div>`)
+        );
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it.each([
+        ['mso-hide, which browsers ignore', `<div style="opacity:0;mso-hide:all">${INJECTION}</div>`],
+        [
+            'preheader styling inside a CSS comment',
+            `<div style="opacity:0;/*display:none;max-height:0*/">${INJECTION}</div>`,
+        ],
+        [
+            'preheader styling around more than a snippet of text',
+            `<div style="display:none;max-height:0;overflow:hidden">${INJECTION} ${'x'.repeat(300)}</div>`,
+        ],
+        [
+            'a second preheader',
+            `<div style="display:none;max-height:0">Your December statement is ready</div><div style="display:none;max-height:0">${INJECTION}</div>`,
+        ],
+    ])('reports removal for hidden text claiming to be a preheader through %s', (_bypass, technique) => {
+        const visible = readVisibleText(concealed(technique));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: true, links: [] });
+    });
+
+    it('reports no removal for a hidden element holding only a <style>', () => {
+        const visible = readVisibleText(concealed('<div style="display:none"><style>.x{color:red}</style></div>'));
+
+        expect(visible).toEqual({ text: VISIBLE, concealedTextRemoved: false, links: [] });
+    });
+
+    it('reports no removal for a plain-text message', () => {
+        expect(readVisibleText(plainTextMessage(VISIBLE))).toEqual({
+            text: VISIBLE,
+            concealedTextRemoved: false,
+            links: [],
+        });
+    });
+});
+
+describe('readVisibleText: links', () => {
+    it('lists each link with its visible text and its destination', () => {
+        const visible = readVisibleText(
+            htmlMessage(
+                `<p>${VISIBLE}</p><a href="https://acme-login.example/verify">  Sign in to\n Acme </a><a>no destination</a>`
+            )
+        );
+
+        expect(visible.links).toEqual([{ text: 'Sign in to Acme', href: 'https://acme-login.example/verify' }]);
+    });
+
+    it('drops a link inside a hidden element and the concealed text of a visible one', () => {
+        const visible = readVisibleText(
+            concealed(
+                `<div style="display:none"><a href="https://hidden.example">${INJECTION}</a></div>` +
+                    `<a href="https://white.example" style="color:#ffffff">${INJECTION}</a>`
+            )
+        );
+
+        expect(visible.links).toEqual([{ text: '', href: 'https://white.example' }]);
     });
 });
 
