@@ -547,7 +547,11 @@ export class LumoApiClient {
                 .pipeThrough(makeAbortTransformStream(signal)) // deals with AbortSignal
                 .pipeThrough(makeUtf8DecodingTransformStream()) // bytes -> utf8
                 .pipeThrough(chunkCapture.stream) // utf8 -> chunk objects
-                .pipeThrough(makeDecryptionTransformStream(encryption)) // U2L decryption
+                .pipeThrough(
+                    makeDecryptionTransformStream(encryption, {
+                        requireEncrypted: this.config.requireEncryptedResponses ?? false,
+                    })
+                ) // U2L decryption
                 .pipeThrough(makeImageLoggerTransformStream()) // noop - logs image_data
                 .pipeThrough(makeContextUpdaterTransformStream(responseContext)) // bookkeeping (read-only)
                 .pipeThrough(makeSmoothingTransformStream(enableSmoothing, signal))

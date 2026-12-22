@@ -14,12 +14,37 @@ function makeResponseAd(requestId: string) {
     return `lumo.response.${requestId}.chunk`;
 }
 
+export class UnencryptedResponseError extends Error {
+    constructor(reason: 'unencrypted' | 'undecryptable') {
+        super(
+            reason === 'unencrypted'
+                ? 'A text chunk arrived unencrypted while encryption is on'
+                : 'A text chunk could not be decrypted'
+        );
+        this.name = 'UnencryptedResponseError';
+    }
+}
+
+interface DecryptionOptions {
+    /** See `requireEncryptedResponses` in `LumoApiClientConfig`. */
+    requireEncrypted?: boolean;
+}
+
 const makeDecryptionTransformer = (
-    encryption: RequestEncryptionParams | null
+    encryption: RequestEncryptionParams | null,
+    { requireEncrypted = false }: DecryptionOptions = {}
 ): Transformer<GenerationResponseMessage, GenerationResponseMessageDecrypted> => {
     const responseAd = consider(makeResponseAd)(encryption?.requestId);
+    const isStrict = requireEncrypted && !!encryption && !!responseAd;
     return {
         async transform(value: GenerationResponseMessage, controller: TransformStreamDefaultController) {
+            // In strict mode a text chunk has to come encrypted: a plaintext one could have been written by anyone
+            // between the browser and the model, not only by the model.
+            if (isStrict && value.type === 'token_data' && !value.encrypted) {
+                controller.error(new UnencryptedResponseError('unencrypted'));
+                return;
+            }
+
             // Decrypt token_data (text chunks)
             const shouldDecryptText = value.type === 'token_data' && value.encrypted && encryption && responseAd;
 
@@ -35,7 +60,11 @@ const makeDecryptionTransformer = (
                     return;
                 } catch (error) {
                     console.error('Failed to decrypt chunk:', error);
-                    // do nothing - do not emit the encrypted chunk, do not throw an error
+                    if (isStrict) {
+                        // A missing chunk changes the answer: it isn't shown as if it were whole.
+                        controller.error(new UnencryptedResponseError('undecryptable'));
+                    }
+                    // otherwise do nothing - do not emit the encrypted chunk, do not throw an error
                     return;
                 }
             }
@@ -146,9 +175,10 @@ const makeDecryptionTransformer = (
 };
 
 export const makeDecryptionTransformStream = (
-    encryption: RequestEncryptionParams | null
+    encryption: RequestEncryptionParams | null,
+    options?: DecryptionOptions
 ): TransformStream<GenerationResponseMessage, GenerationResponseMessageDecrypted> =>
-    new TransformStream(makeDecryptionTransformer(encryption));
+    new TransformStream(makeDecryptionTransformer(encryption, options));
 
 // Native tool calls arrive on the OpenAI `delta.tool_calls` path, whose arguments are
 // U2L-encrypted but never pass through the transform above. Decrypt them with the same

@@ -173,6 +173,12 @@ export interface LumoApiClientConfig {
     imageTools: ToolName[];
     /** When true and no `clientToolExecutor` is supplied, registers the Lumo Desktop bridge executor. */
     enableDesktopTools: boolean;
+    /**
+     * With U2L encryption on, end the stream with an error when a text chunk arrives unencrypted or fails to
+     * decrypt, instead of showing the first and dropping the second. Off by default: turn it on only where the
+     * backend is known to encrypt every text chunk of the requests made (Translate, which uses no tools).
+     */
+    requireEncryptedResponses?: boolean;
     /** Reuse the product's attachment conversions for tool-read files. */
     processToolFile?: ToolFileProcessor;
     interceptors: {
