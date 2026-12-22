@@ -1,9 +1,9 @@
+import type { QRCodePayload } from '@proton/account/signInWithAnotherDevice/qrCodePayload';
 import { type ForkDestination, getForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
 import { APPS, HOUR, MINUTE } from '@proton/shared/lib/constants';
 import { setItem } from '@proton/shared/lib/helpers/sessionStorage';
 
-import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
-import { type OAuthForkData, type ProtonForkData, SSOType } from '../actions/forkInterface';
+import { type ForkDelivery, type OAuthForkData, type ProtonForkData, SSOType } from '../actions/forkInterface';
 import { clearForkState, saveForkState, takeSavedFork } from './persistedForkState';
 
 const readForkState = () => takeSavedFork()?.fork ?? null;
@@ -11,12 +11,18 @@ const readForkState = () => takeSavedFork()?.fork ?? null;
 const getDestination = (redirectUrl: string | null) =>
     getForkDestination({ app: APPS.PROTONMAIL, redirectUrl, returnUrl: undefined });
 
-const getForkData = (destination: ForkDestination = getDestination(null)): ProtonForkData => ({
+const qrCodePayload = { version: 0, userCode: 'ABCD2345', childClientId: 'macos-mail' } as QRCodePayload;
+
+const getForkData = (
+    delivery: ForkDelivery = { type: 'page', destination: getDestination(null) },
+    app: ProtonForkData['payload']['forkParameters']['app'] = APPS.PROTONMAIL
+): ProtonForkData => ({
     type: SSOType.Proton,
     payload: {
+        delivery,
         forkParameters: {
             state: 'state',
-            app: APPS.PROTONMAIL,
+            app,
             localID: 0,
             independent: false,
             forkVersion: 1,
@@ -27,24 +33,13 @@ const getForkData = (destination: ForkDestination = getDestination(null)): Proto
             forkChallenge: undefined,
             payloadVersion: 1,
             unauthenticatedReturnUrl: '',
-            destination,
         },
     },
 });
 
-const getDesktopForkData = (): ProtonForkData => {
-    const forkData = getForkData();
-    return {
-        ...forkData,
-        payload: {
-            ...forkData.payload,
-            desktopForkParameters: {
-                app: APPS.PROTONPASS,
-                qrCodePayload: {} as ProduceDesktopForkParameters['qrCodePayload'],
-            },
-        },
-    };
-};
+const getPageForkData = (destination: ForkDestination) => getForkData({ type: 'page', destination });
+
+const getDesktopForkData = (openUrl?: string) => getForkData({ type: 'device', qrCodePayload, openUrl });
 
 const oauthForkData = {
     type: SSOType.OAuth,
@@ -68,13 +63,17 @@ describe('persistedForkState', () => {
         expect(readForkState()).toBe(null);
     });
 
-    const readDestination = () => {
+    const readDelivery = () => {
         const forkState = readForkState();
-        return forkState?.type === SSOType.Proton ? forkState.payload.forkParameters.destination : undefined;
+        return forkState?.type === SSOType.Proton ? forkState.payload.delivery : undefined;
+    };
+    const readDestination = () => {
+        const delivery = readDelivery();
+        return delivery?.type === 'page' ? delivery.destination : undefined;
     };
 
     it('restores the destination as a URL and not as a string', () => {
-        saveForkState(getForkData(getDestination('http://localhost:8080/callback')));
+        saveForkState(getPageForkData(getDestination('http://localhost:8080/callback')));
 
         const url = readDestination()?.url;
 
@@ -93,7 +92,7 @@ describe('persistedForkState', () => {
                 JSON.stringify({
                     fork: {
                         type: SSOType.Proton,
-                        payload: { forkParameters: { ...forkParameters, destination: { url: href } } },
+                        payload: { forkParameters, delivery: { type: 'page', destination: { url: href } } },
                     },
                     savedAt: Date.now(),
                 })
@@ -114,6 +113,43 @@ describe('persistedForkState', () => {
         expect(readDestination()).toEqual(getDestination(null));
         save(`${getDestination(null).url.origin}/api/x`);
         expect(readDestination()).toEqual(getDestination(null));
+    });
+
+    it("validates a desktop sign-in's saved deep link again", () => {
+        saveForkState(getDesktopForkData('protonpass://login'));
+        expect(readDelivery()).toEqual({ type: 'device', qrCodePayload, openUrl: 'protonpass://login' });
+
+        saveForkState(getDesktopForkData('https://evil.com/'));
+        expect(readDelivery()).toEqual({ type: 'device', qrCodePayload, openUrl: undefined });
+    });
+
+    it('restores the deep link of a desktop sign-in to an app without a fork page', () => {
+        saveForkState(getForkData({ type: 'device', qrCodePayload, openUrl: 'protonmail://login' }, APPS.PROTONBRIDGE));
+        expect(readDelivery()).toEqual({ type: 'device', qrCodePayload, openUrl: 'protonmail://login' });
+    });
+
+    it("delivers an extension's saved fork by message, whatever the save says", () => {
+        saveForkState(
+            getForkData({ type: 'page', destination: getDestination(null) }, APPS.PROTONPASSBROWSEREXTENSION)
+        );
+
+        expect(readDelivery()).toEqual({ type: 'extension', app: APPS.PROTONPASSBROWSEREXTENSION });
+    });
+
+    it('drops a fork saved before it had a delivery', () => {
+        const { forkParameters } = getForkData().payload;
+        setItem(
+            'fork-state',
+            JSON.stringify({
+                fork: {
+                    type: SSOType.Proton,
+                    payload: { forkParameters: { ...forkParameters, destination: getDestination(null) } },
+                },
+                savedAt: Date.now(),
+            })
+        );
+
+        expect(readForkState()).toBe(null);
     });
 
     it('keeps an OAuth fork as it was', () => {

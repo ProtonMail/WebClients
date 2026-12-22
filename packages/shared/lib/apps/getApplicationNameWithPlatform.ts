@@ -9,6 +9,12 @@ export const getApplicationNameWithPlatform = (name: string, clientID: string) =
         return c('Info').t`${name} CLI`;
     }
 
+    // A client someone else built on a Proton SDK, e.g. `external-drive`
+    if (lowerCaseClientID.startsWith('external-')) {
+        // translator: an app built by another company that uses a Proton service, e.g. "Proton Drive (third-party app)"
+        return c('Info').t`${name} (third-party app)`;
+    }
+
     if (lowerCaseClientID.includes('windows')) {
         return c('Info').t`${name} for Windows`;
     }

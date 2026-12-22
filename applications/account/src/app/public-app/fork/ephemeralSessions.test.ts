@@ -92,19 +92,22 @@ const getProtonForkData = ({
             forkChallenge: undefined,
             payloadVersion: 1,
             unauthenticatedReturnUrl: '',
-            destination: getForkDestination({ app: APPS.PROTONPASS, redirectUrl: null, returnUrl: undefined }),
         },
-        desktopForkParameters: isDesktopFork
+        delivery: isDesktopFork
             ? {
-                  app: APPS.PROTONPASS,
+                  type: 'device',
                   qrCodePayload: {
                       version: 0,
                       userCode: 'ABCDEFGH',
                       encodedBytes: undefined,
                       childClientId: 'macos-pass',
                   },
+                  openUrl: undefined,
               }
-            : undefined,
+            : {
+                  type: 'page',
+                  destination: getForkDestination({ app: APPS.PROTONPASS, redirectUrl: null, returnUrl: undefined }),
+              },
     },
 });
 

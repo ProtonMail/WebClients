@@ -21,29 +21,28 @@ export enum ForkType {
 
 export type ForkPayloadVersion = 1 | 2 | 3;
 
-export const ForkableApps = new Set(
-    [
-        APPS.PROTONMAIL,
-        APPS.PROTONCONTACTS,
-        APPS.PROTONDRIVE,
-        APPS.PROTONCALENDAR,
-        APPS.PROTONPASS,
-        APPS.PROTONDOCS,
-        APPS.PROTONEXTENSION,
-        APPS.PROTONPASSBROWSEREXTENSION,
-        APPS.PROTONVPNBROWSEREXTENSION,
-        APPS.PROTONWALLET,
-        APPS.PROTONLUMO,
-        APPS.PROTONAUTHENTICATOR,
-        APPS.PROTONMEET,
-        APPS.PROTONSPACES,
-        APPS.PROTONCONSOLE,
-        APPS.PROTONTRANSLATE,
-    ].filter(Boolean)
-);
+/** Apps that consume a web fork on `FORK_PATH` of their own subdomain, or by message for an extension */
+export const ForkableApps: ReadonlySet<APP_NAMES> = new Set<APP_NAMES>([
+    APPS.PROTONMAIL,
+    APPS.PROTONCONTACTS,
+    APPS.PROTONDRIVE,
+    APPS.PROTONCALENDAR,
+    APPS.PROTONPASS,
+    APPS.PROTONDOCS,
+    APPS.PROTONEXTENSION,
+    APPS.PROTONPASSBROWSEREXTENSION,
+    APPS.PROTONVPNBROWSEREXTENSION,
+    APPS.PROTONWALLET,
+    APPS.PROTONLUMO,
+    APPS.PROTONAUTHENTICATOR,
+    APPS.PROTONMEET,
+    APPS.PROTONSPACES,
+    APPS.PROTONCONSOLE,
+    APPS.PROTONTRANSLATE,
+]);
 
 /** Apps without a page to consume a web fork, so they sign in only through a desktop fork (`/desktop/login`) */
-export const DesktopOnlyForkableApps = new Set<APP_NAMES>([APPS.PROTONBRIDGE]);
+export const DesktopOnlyForkableApps: ReadonlySet<APP_NAMES> = new Set<APP_NAMES>([APPS.PROTONBRIDGE]);
 
 export enum ForkSearchParameters {
     App = 'app',

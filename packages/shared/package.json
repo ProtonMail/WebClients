@@ -109,6 +109,7 @@
         "./lib/authentication/createSecureSessionStorage": "./lib/authentication/createSecureSessionStorage.ts",
         "./lib/authentication/error": "./lib/authentication/error.ts",
         "./lib/authentication/fork/blob": "./lib/authentication/fork/blob.ts",
+        "./lib/authentication/fork/clientID": "./lib/authentication/fork/clientID.ts",
         "./lib/authentication/fork/constants": "./lib/authentication/fork/constants.ts",
         "./lib/authentication/fork/consume": "./lib/authentication/fork/consume.ts",
         "./lib/authentication/fork/extension": "./lib/authentication/fork/extension.ts",

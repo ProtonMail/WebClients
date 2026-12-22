@@ -242,7 +242,7 @@ export const getLoginResult = ({
                     payload: {
                         searchParameters,
                         forkParameters: protonForkState.payload.forkParameters,
-                        desktopForkParameters: protonForkState.payload.desktopForkParameters,
+                        delivery: protonForkState.payload.delivery,
                     },
                 },
                 session,

@@ -10,7 +10,7 @@ import type { LoginResult } from '../actions/interface';
 /** The fork asks for an independent session, for an extension, a desktop app or a deep link: a sign-in for another app. */
 export const getIsSignInForAnotherApp = (forkState: ProduceForkData | null) =>
     forkState?.type === SSOType.Proton &&
-    (Boolean(forkState.payload.desktopForkParameters) || forkState.payload.forkParameters.independent);
+    (forkState.payload.delivery.type === 'device' || forkState.payload.forkParameters.independent);
 
 /**
  * The other app has its session, the desktop code expired, or the app isn't available to the user; a failed push keeps

@@ -1,8 +1,9 @@
-import { getSavedForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
-import { HOUR, MINUTE } from '@proton/shared/lib/constants';
+import type { QRCodePayload } from '@proton/account/signInWithAnotherDevice/qrCodePayload';
+import { getDeepLinkHref, getSavedForkDestination } from '@proton/shared/lib/authentication/fork/forkDestination';
+import { type APP_NAMES, HOUR, MINUTE } from '@proton/shared/lib/constants';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/sessionStorage';
 
-import { type ProduceForkData, SSOType } from '../actions/forkInterface';
+import { type ForkDelivery, type ProduceForkData, SSOType, getWebForkDelivery } from '../actions/forkInterface';
 import type { AuthInterruption } from '../authSession';
 
 const FORK_STATE_KEY = 'fork-state';
@@ -12,8 +13,8 @@ const FORK_STATE_KEY = 'fork-state';
  * the API; a web fork has nothing in the API until the push, so it gets long enough for an upgrade or a partner's
  * sign-in.
  */
-const getForkStateLifetime = (fork: ProduceForkData | undefined) =>
-    fork?.type === SSOType.Proton && !fork.payload?.desktopForkParameters ? HOUR : 10 * MINUTE;
+const getForkStateLifetime = (fork: ProduceForkData | null) =>
+    fork?.type === SSOType.Proton && fork.payload.delivery.type !== 'device' ? HOUR : 10 * MINUTE;
 
 /**
  * Keeps the fork across page loads, such as a reload, a partner's sign-in or an upgrade, until it's used up, cancelled
@@ -71,28 +72,40 @@ const getSavedDestinationHref = (saved: unknown) => {
     }
 };
 
+/** A saved Proton fork's delivery as session storage may hold it */
+type SavedForkDelivery = { type?: unknown; destination?: unknown; qrCodePayload?: QRCodePayload; openUrl?: unknown };
+
+/**
+ * The saved fork's delivery, validated again since session storage may hold one changed since it was saved. A URL
+ * does not survive JSON, it serializes to its href, so it's parsed back.
+ */
+const getSavedForkDelivery = (saved: SavedForkDelivery, app: APP_NAMES): ForkDelivery => {
+    if (saved.type === 'device' && saved.qrCodePayload) {
+        return {
+            type: 'device',
+            qrCodePayload: saved.qrCodePayload,
+            openUrl: getDeepLinkHref(app, saved.openUrl),
+        };
+    }
+    return getWebForkDelivery(app, getSavedForkDestination(getSavedDestinationHref(saved.destination), app));
+};
+
 const getSavedForkState = (forkState: ProduceForkData | undefined): ProduceForkData | null => {
     if (typeof forkState !== 'object' || forkState === null || !('type' in forkState)) {
         return null;
     }
     if (forkState.type === SSOType.Proton) {
-        const forkParameters = forkState.payload?.forkParameters;
-        // The type says this is always there, but the value comes from session storage, so treat a
-        // missing one as nothing saved rather than handing consumers a half-built fork.
-        if (!forkParameters) {
+        const { forkParameters, delivery } = forkState.payload ?? {};
+        // The type says these are always there, but the value comes from session storage, so treat a missing one,
+        // such as in a fork saved before deliveries, as nothing saved rather than handing consumers a half-built fork.
+        if (!forkParameters || !delivery) {
             return null;
         }
-        // A URL does not survive JSON, it serializes to its href. Parse it back, and validate it again since
-        // session storage may hold one saved before validation or changed since.
-        const { destination } = forkParameters;
         return {
             ...forkState,
             payload: {
                 ...forkState.payload,
-                forkParameters: {
-                    ...forkParameters,
-                    destination: getSavedForkDestination(getSavedDestinationHref(destination), forkParameters.app),
-                },
+                delivery: getSavedForkDelivery(delivery as SavedForkDelivery, forkParameters.app),
             },
         };
     }
@@ -117,12 +130,12 @@ export const takeSavedFork = (): SavedFork | null => {
         const saved: { fork?: ProduceForkData; interruptions?: unknown; savedAt?: unknown } = JSON.parse(
             getItem(FORK_STATE_KEY) || ''
         );
+        const fork = getSavedForkState(saved.fork);
         const age = typeof saved.savedAt === 'number' ? Date.now() - saved.savedAt : undefined;
-        if (age === undefined || age > getForkStateLifetime(saved.fork)) {
+        if (age === undefined || age > getForkStateLifetime(fork)) {
             clearForkState();
             return null;
         }
-        const fork = getSavedForkState(saved.fork);
         if (!fork) {
             return null;
         }

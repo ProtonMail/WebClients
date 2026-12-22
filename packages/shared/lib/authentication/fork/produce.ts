@@ -10,6 +10,7 @@ import type { PushForkResponse } from '../interface';
 import type { ResumedSessionResult } from '../persistedSessionHelper';
 import { getReturnUrl } from '../returnUrl';
 import { getForkBlobData, getForkEncryptedBlob } from './blob';
+import { getValidatedClientID } from './clientID';
 import type { ForkPayloadVersion, ForkType } from './constants';
 import { FORK_PATH, ForkSearchParameters } from './constants';
 import { type ForkDestination, getForkDestination, getForkUrlAtDestination } from './forkDestination';
@@ -17,7 +18,6 @@ import {
     getEmailSessionForkSearchParameter,
     getLocalIDForkSearchParameter,
     getValidatedApp,
-    getValidatedClientID,
     getValidatedForkType,
     getValidatedPayloadVersion,
 } from './validation';
@@ -141,13 +141,9 @@ const produceForkConsumption = (
 
 export const getProduceForkUrl = (
     payload: ProduceForkPayload,
-    produceForkParameters: ProduceForkParametersFull,
+    destination: ForkDestination,
     searchParameters?: URLSearchParams
-) =>
-    getForkUrlAtDestination(
-        produceForkParameters.destination,
-        new URL(produceForkConsumption(payload, searchParameters))
-    );
+) => getForkUrlAtDestination(destination, new URL(produceForkConsumption(payload, searchParameters)));
 
 export interface ProduceForkParameters {
     state: string;
@@ -165,8 +161,6 @@ export interface ProduceForkParameters {
     payloadType: 'offline' | 'default';
     payloadVersion: ForkPayloadVersion;
     unauthenticatedReturnUrl: string;
-    /** Where the fork lands, from the `redirectUrl` and `returnUrl` parameters */
-    destination: ForkDestination;
     email?: string;
     partnerId?: string;
     /**
@@ -181,8 +175,7 @@ export interface ProduceForkParametersFull extends ProduceForkParameters {
 
 export const getProduceForkParameters = (
     searchParams: URLSearchParams
-): Omit<ProduceForkParametersFull, 'localID' | 'app' | 'destination'> &
-    Partial<Pick<ProduceForkParametersFull, 'localID' | 'app' | 'destination'>> => {
+): Omit<ProduceForkParametersFull, 'localID' | 'app'> & Partial<Pick<ProduceForkParametersFull, 'localID' | 'app'>> => {
     const app = searchParams.get(ForkSearchParameters.App) || '';
     const state = searchParams.get(ForkSearchParameters.State) || '';
     const localID = getLocalIDForkSearchParameter(searchParams);
@@ -207,13 +200,6 @@ export const getProduceForkParameters = (
         return '';
     })();
     const validatedApp = getValidatedApp(app);
-    const destination =
-        validatedApp &&
-        getForkDestination({
-            app: validatedApp,
-            redirectUrl: searchParams.get('redirectUrl'),
-            returnUrl: getReturnUrl(searchParams),
-        });
     const payloadType = (() => {
         const value = searchParams.get(ForkSearchParameters.PayloadType) || '';
         if (value === 'offline') {
@@ -261,15 +247,18 @@ export const getProduceForkParameters = (
         forkChallenge,
         partnerId,
         unauthenticatedReturnUrl,
-        destination,
     };
 };
 
 export const getRequiredForkParameters = (
     forkParameters: ReturnType<typeof getProduceForkParameters>
 ): forkParameters is ProduceForkParametersFull => {
-    return Boolean(forkParameters.app && forkParameters.destination);
+    return Boolean(forkParameters.app);
 };
+
+/** Where the fork lands, from the `redirectUrl` and `returnUrl` parameters of the fork url */
+export const getProduceForkDestination = (searchParams: URLSearchParams, app: APP_NAMES) =>
+    getForkDestination({ app, redirectUrl: searchParams.get('redirectUrl'), returnUrl: getReturnUrl(searchParams) });
 
 const BYPASS_SESSION_MIN_AGE = 30_000; // 30 seconds
 export const getShouldReAuth = (

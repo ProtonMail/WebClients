@@ -2,7 +2,7 @@ import { signInWithAnotherDevicePush } from '@proton/account/signInWithAnotherDe
 import { getForkCodeLocation, pushForkSession } from '@proton/shared/lib/api/auth';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
-import { getClientID, isExtension } from '@proton/shared/lib/apps/helper';
+import { getClientID } from '@proton/shared/lib/apps/helper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { produceExtensionFork } from '@proton/shared/lib/authentication/fork/extension';
 import { getProduceForkUrl, getShouldReAuth, produceFork } from '@proton/shared/lib/authentication/fork/produce';
@@ -94,8 +94,8 @@ const getForkLoginResult = async ({
     const api = getUIDApi(session.data.UID, normalApi);
 
     if (data.type === SSOType.Proton) {
-        const { forkParameters, desktopForkParameters, searchParameters } = data.payload;
-        const { app, destination } = forkParameters;
+        const { forkParameters, delivery, searchParameters } = data.payload;
+        const { app } = forkParameters;
 
         if (
             // Reauth is only triggered when the user hasn't authenticated in this flow
@@ -130,7 +130,7 @@ const getForkLoginResult = async ({
         }
 
         try {
-            if (isExtension(app)) {
+            if (delivery.type === 'extension') {
                 const childClientID = forkParameters.childClientID || getClientID(app);
                 const { Selector: selector } = await api<PushForkResponse>(
                     pushForkSession({
@@ -140,7 +140,7 @@ const getForkLoginResult = async ({
                     })
                 );
                 const result = await produceExtensionFork({
-                    app,
+                    app: delivery.app,
                     payload: {
                         selector,
                         session: session.data,
@@ -148,7 +148,7 @@ const getForkLoginResult = async ({
                     },
                 });
 
-                const state: AuthExtensionState = { ...result, app };
+                const state: AuthExtensionState = { ...result, app: delivery.app };
                 return {
                     type: 'auth-ext',
                     payload: state,
@@ -156,20 +156,20 @@ const getForkLoginResult = async ({
                 };
             }
 
-            if (desktopForkParameters) {
+            if (delivery.type === 'device') {
                 const getAuthDesktopResult = (result: AuthDesktopState['result']): LoginResult => ({
                     type: 'auth-desktop',
                     payload: {
                         app,
-                        childClientId: desktopForkParameters.qrCodePayload.childClientId,
-                        openUrl: destination.consent === 'desktop' ? destination.url.href : undefined,
+                        childClientId: delivery.qrCodePayload.childClientId,
+                        openUrl: delivery.openUrl,
                         result,
                     },
                     location: ACCOUNT_PATHS.AUTH_DESKTOP,
                 });
 
                 if (!completedInterruptions.includes('desktop-fork-consent')) {
-                    const { userCode, childClientId } = desktopForkParameters.qrCodePayload;
+                    const { userCode, childClientId } = delivery.qrCodePayload;
                     // Where the device showing the code is, for the user to check; the consent works without it
                     let location: ForkCodeLocation | undefined;
                     try {
@@ -194,7 +194,7 @@ const getForkLoginResult = async ({
                 try {
                     await signInWithAnotherDevicePush({
                         api,
-                        qrCodePayload: desktopForkParameters.qrCodePayload,
+                        qrCodePayload: delivery.qrCodePayload,
                         keyPassword: session.data.keyPassword,
                         offlineKey: session.data.offlineKey,
                         forkParameters: {
@@ -216,6 +216,7 @@ const getForkLoginResult = async ({
                 }
             }
 
+            const { destination } = delivery;
             if (!completedInterruptions.includes('desktop-fork-consent') && destination.consent === 'desktop') {
                 return {
                     type: 'desktop-fork-consent',
@@ -240,7 +241,7 @@ const getForkLoginResult = async ({
                 session: session.data,
                 forkParameters,
             });
-            const url = getProduceForkUrl(produceForkPayload, forkParameters, searchParameters);
+            const url = getProduceForkUrl(produceForkPayload, destination, searchParameters);
 
             if (destination.consent === 'desktop') {
                 return getDeepLinkLoginResult(app, url.href, forkParameters.childClientID || getClientID(app));
@@ -256,10 +257,10 @@ const getForkLoginResult = async ({
         } catch (e) {
             const { code } = getApiError(e);
             if (getIsProductDisabledResult(code)) {
-                return getProductDisabledLoginResult({ app: forkParameters.app, session, paths, api });
+                return getProductDisabledLoginResult({ app, session, paths, api });
             }
             if (getIsSessionLimitResult(code)) {
-                return getSessionLimitLoginResult({ app: forkParameters.app, session, error: e });
+                return getSessionLimitLoginResult({ app, session, error: e });
             }
             throw e;
         }

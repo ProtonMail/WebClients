@@ -1,5 +1,5 @@
+import { getValidatedClientID } from '../../lib/authentication/fork/clientID';
 import { ForkableApps } from '../../lib/authentication/fork/constants';
-import { getValidatedClientID } from '../../lib/authentication/fork/validation';
 import { APPS, APPS_CONFIGURATION, type APP_NAMES } from '../../lib/constants';
 
 describe('getValidatedClientID', () => {
@@ -22,6 +22,7 @@ describe('getValidatedClientID', () => {
             [APPS.PROTONDRIVE, 'apple_tv-drive'],
             [APPS.PROTONDRIVE, 'android_tv-drive'],
             [APPS.PROTONDRIVE, 'vega_tv-drive'],
+            [APPS.PROTONDRIVE, 'external-drive'],
             [APPS.PROTONLUMO, 'linux-lumo'],
             [APPS.PROTONDOCS, 'ios-docs'],
             [APPS.PROTONVPNBROWSEREXTENSION, 'browser-vpn'],
@@ -42,6 +43,7 @@ describe('getValidatedClientID', () => {
             [APPS.PROTONDOCS, 'web-drive'],
             [APPS.PROTONCONTACTS, 'web-mail'],
             [APPS.PROTONMAIL, 'web-contacts'],
+            [APPS.PROTONPASS, 'external-drive'],
         ])('rejects %s with %s', (app, clientID) => {
             expect(getValidatedClientID(clientID, app)).toBeUndefined();
         });
@@ -81,25 +83,28 @@ describe('getValidatedClientID', () => {
     });
 
     describe('an app whose own client id has no platform', () => {
-        const app = APPS.PROTONADMIN;
-        const { clientID } = APPS_CONFIGURATION[app];
-        beforeEach(() => {
-            APPS_CONFIGURATION[app].clientID = 'bridge';
-        });
-        afterEach(() => {
-            APPS_CONFIGURATION[app].clientID = clientID;
-        });
+        const app = APPS.PROTONBRIDGE;
 
         it.each(['linux-bridge', 'macos-bridge', 'windows-bridge'])('accepts %s', (requested) => {
             expect(getValidatedClientID(requested, app)).toBe(requested);
         });
 
-        it.each(['bridge', 'browser-bridge', 'macos-mail', 'macos-bridg', 'macos-bridges'])(
-            'rejects %s',
-            (requested) => {
-                expect(getValidatedClientID(requested, app)).toBeUndefined();
-            }
-        );
+        it.each([
+            'bridge',
+            'browser-bridge',
+            'macos-mail',
+            'macos-bridg',
+            'macos-bridges',
+            // Bridge only has desktop clients
+            'web-bridge',
+            'ios-bridge',
+            'android-bridge',
+            'apple_tv-bridge',
+            'cli-bridge',
+            'external-bridge',
+        ])('rejects %s', (requested) => {
+            expect(getValidatedClientID(requested, app)).toBeUndefined();
+        });
     });
 
     describe('a malformed client id', () => {

@@ -1,4 +1,7 @@
-import type { ProduceForkParametersFull } from '@proton/shared/lib/authentication/fork/produce';
+import {
+    type ProduceForkParametersFull,
+    getProduceForkDestination,
+} from '@proton/shared/lib/authentication/fork/produce';
 import {
     type ActiveSession,
     GetActiveSessionType,
@@ -50,7 +53,13 @@ describe('getActiveSessionLoginResult', () => {
     it('opens the account switcher in the language of the page for a fork', async () => {
         const forkState: ProduceForkData = {
             type: SSOType.Proton,
-            payload: { forkParameters: { app: APPS.PROTONMAIL } as ProduceForkParametersFull },
+            payload: {
+                forkParameters: { app: APPS.PROTONMAIL } as ProduceForkParametersFull,
+                delivery: {
+                    type: 'page',
+                    destination: getProduceForkDestination(new URLSearchParams(), APPS.PROTONMAIL),
+                },
+            },
         };
         expect(await getResult({ sessions: [session], forkState })).toMatchObject({
             type: 'sessions-switcher',
@@ -61,7 +70,13 @@ describe('getActiveSessionLoginResult', () => {
     it('signs in to the saved fork with the session it resumes', async () => {
         const forkState: ProduceForkData = {
             type: SSOType.Proton,
-            payload: { forkParameters: { app: APPS.PROTONPASS } as ProduceForkParametersFull },
+            payload: {
+                forkParameters: { app: APPS.PROTONPASS } as ProduceForkParametersFull,
+                delivery: {
+                    type: 'page',
+                    destination: getProduceForkDestination(new URLSearchParams(), APPS.PROTONPASS),
+                },
+            },
         };
         const initialSearchParams = new URLSearchParams();
         const result = await getActiveSessionLoginResult({
