@@ -482,6 +482,9 @@
       "Encrypted": [
         "Criptografado"
       ],
+      "Exit full screen": [
+        "Sair da tela cheia"
+      ],
       "Expand folder": [
         "Expandir pasta"
       ],
@@ -514,6 +517,9 @@
       ],
       "Full data": [
         "Dados completos"
+      ],
+      "Full screen": [
+        "Tela cheia"
       ],
       "Generate password": [
         "Gerar senha"
@@ -737,6 +743,9 @@
       "Move to trash": [
         "Mover para a lixeira"
       ],
+      "Mute": [
+        "Silenciar"
+      ],
       "Name your album": [
         "Dê um nome ao seu álbum"
       ],
@@ -800,11 +809,17 @@
       "Open navigation": [
         "Abrir navegação"
       ],
+      "Pause": [
+        "Pausar"
+      ],
       "Pay": [
         "Pagar"
       ],
       "Pay ${ price } now": [
         "Pagar ${ price } agora"
+      ],
+      "Play": [
+        "Reproduzir"
       ],
       "Preview": [
         "Pré-visualização"
@@ -952,6 +967,9 @@
       ],
       "Resume in settings": [
         "Retomar nas configurações"
+      ],
+      "Resume playback": [
+        "Retomar reprodução"
       ],
       "Retry": [
         "Tentar novamente"
@@ -1220,6 +1238,9 @@
       "Unmark for deletion": [
         "Desmarcar para exclusão"
       ],
+      "Unmute": [
+        "Ativar som"
+      ],
       "Untrust": [
         "Não confiar"
       ],
@@ -1331,6 +1352,11 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Desativar"
       ]
     },
     "Action: Docs": {
@@ -2974,6 +3000,9 @@
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
       ],
       "Connect your CRM, website, printers, and more.": [
         "\"Conecte seu CRM, site, impressoras e outros dispositivos."
@@ -6045,6 +6074,9 @@
       "Loading preview": [
         "Carregando visualização"
       ],
+      "Loading video…": [
+        "Carregando vídeo..."
+      ],
       "Loading...": [
         "Carregando..."
       ],
@@ -6582,6 +6614,9 @@
       "Storage almost full": [
         "Armazenamento quase cheio"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envie um depósito usado o seguinte endereço ou escaneie o código QR. O seu depósito aparecerá na sua conta após confirmação."
       ],
@@ -7047,6 +7082,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Você está usando mais armazenamento do que o incluído em um plano ${ downgradedPlanName }. Exclua ou remova dados para fazer o downgrade."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Você pode adicionar um domínio ou subdomínio mais tarde nas configurações."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Você pode mesclar calendários importados com calendários existentes da ${ BRAND_NAME }."
       ],
@@ -7109,6 +7147,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Você pode ser redirecionado para o site do seu banco."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
       ],
       "You need access": [
         "Você precisa de acesso"
@@ -7476,6 +7517,12 @@
       ],
       "Attach screenshot(s)": [
         "Anexar captura(s) de tela"
+      ],
+      "Audio & subtitles": [
+        "Áudio e legendas"
+      ],
+      "Audio track": [
+        "Faixa de áudio"
       ],
       "Authenticator app": [
         "Aplicativo de autenticação"
@@ -7910,6 +7957,12 @@
       "Photo": [
         "Foto"
       ],
+      "Playback position": [
+        "Posição de reprodução"
+      ],
+      "Playback speed": [
+        "Velocidade de reprodução"
+      ],
       "Please provide full details to help us take appropriate action": [
         "Forneça todos os detalhes para tomarmos uma medida apropriada"
       ],
@@ -8033,6 +8086,9 @@
       "Subscription options": [
         "Opções de assinatura"
       ],
+      "Subtitles": [
+        "Legendas"
+      ],
       "Sync with system": [
         "Sincronizar com o sistema"
       ],
@@ -8092,6 +8148,9 @@
       ],
       "Visible columns:": [
         "Colunas visíveis:"
+      ],
+      "Volume": [
+        "Volume"
       ],
       "Vulnerable": [
         "Vulnerável"

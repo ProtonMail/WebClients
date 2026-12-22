@@ -492,6 +492,9 @@
       "Encrypted": [
         "Зашыфравана"
       ],
+      "Exit full screen": [
+        "Выйсці з поўнаэкраннага рэжыму"
+      ],
       "Expand folder": [
         "Разгарнуць папку"
       ],
@@ -524,6 +527,9 @@
       ],
       "Full data": [
         "Поўныя даныя"
+      ],
+      "Full screen": [
+        "Поўнаэкранны рэжым"
       ],
       "Generate password": [
         "Згенерыраваць пароль"
@@ -747,6 +753,9 @@
       "Move to trash": [
         "Перамясціць у сметніцу"
       ],
+      "Mute": [
+        "Выключыць гук"
+      ],
       "Name your album": [
         "Назавіце свой альбом"
       ],
@@ -810,11 +819,17 @@
       "Open navigation": [
         "Адкрыць панэль навігацыі"
       ],
+      "Pause": [
+        "Прыпыніць"
+      ],
       "Pay": [
         "Аплаціць"
       ],
       "Pay ${ price } now": [
         "Аплаціць ${ price }"
+      ],
+      "Play": [
+        "Прайграць"
       ],
       "Preview": [
         "Папярэдні прагляд"
@@ -962,6 +977,9 @@
       ],
       "Resume in settings": [
         "Узнавіць у наладах"
+      ],
+      "Resume playback": [
+        "Працягнуць прайграванне"
       ],
       "Retry": [
         "Паўтарыць"
@@ -1230,6 +1248,9 @@
       "Unmark for deletion": [
         "Прыбраць пазнаку для выдалення"
       ],
+      "Unmute": [
+        "Уключыць гук"
+      ],
       "Untrust": [
         "Не давяраць"
       ],
@@ -1280,6 +1301,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Скарыстацца ${ VPN_SHORT_APP_NAME } для захавання прыватнасці даных"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Скарыстацца іншай карткай"
@@ -1340,6 +1364,11 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Адключыць"
       ]
     },
     "Action: Docs": {
@@ -1488,6 +1517,11 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     },
     "Alert": {
@@ -1945,7 +1979,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -6166,6 +6200,9 @@
       "Loading preview": [
         "Загрузка папярэдняга прагляду"
       ],
+      "Loading video…": [
+        "Загружаецца відэа…"
+      ],
       "Loading...": [
         "Загрузка..."
       ],
@@ -6706,6 +6743,9 @@
       "Storage almost full": [
         "Сховішча амаль запоўнена"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Адпраўце дэпазіт выкарыстоўваючы наступны адрас або адсканіруйце QR-код. Ваш дэпазіт адлюструецца на вашым рахунку пасля пацвярджэння."
       ],
@@ -6828,6 +6868,9 @@
       ],
       "This month": [
         "У гэтым месяцы"
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
       ],
       "This sign-in request is no longer pending": [
         "Гэты запыт на ўваход больш не чакае разгляду"
@@ -6996,6 +7039,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Маленькія і вялікія літары"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
       ],
       "Use this form to notify us of inappropriate, illegal,\nor otherwise malicious shared files. You are about to report:": [
         "Выкарыстоўвайце гэту форму, каб апавясціць нас пра непрымальны, недапушчальны або іншы шкодны абагулены файл. Вы збіраецеся паскардзіцца:"
@@ -7176,6 +7222,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Вы выкарыстоўваеце больш сховішча, чым гэта прадугледжана тарыфным планам ${ downgradedPlanName }. Выдаліце або перамясціце даныя, калі вы ўсё яшчэ хочаце панізіць свой тарыфны план."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Вы таксама можаце аб'яднаць імпартаваныя календары з існуючымі календарамі ${ BRAND_NAME }."
@@ -7400,7 +7449,10 @@
         "Месца ў вашым сховішчы амаль скончылася. Імпарт быў прыпынены, каб пакінуць месца для вашых новых лістоў. Вы можаце прымусова працягнуць імпарт і запоўніць астатнюю дыскавую прастору або палепшыць тарыфны план і атрымаць больш месца ў сховішчы."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -7604,6 +7656,12 @@
       ],
       "Attach screenshot(s)": [
         "Далучыць здымак(-і) экрана"
+      ],
+      "Audio & subtitles": [
+        "Аўдыя і субцітры"
+      ],
+      "Audio track": [
+        "Гукавая дарожка"
       ],
       "Authenticator app": [
         "Праграма аўтэнтыфікацыі"
@@ -8040,6 +8098,12 @@
       "Photo": [
         "Фатаграфія"
       ],
+      "Playback position": [
+        "Пазіцыя прайгравання"
+      ],
+      "Playback speed": [
+        "Хуткасць прайгравання"
+      ],
       "Please provide full details to help us take appropriate action": [
         "Забяспечце нас падрабязнымі звесткамі, каб мы змаглі прыняць адпаведныя меры"
       ],
@@ -8163,6 +8227,9 @@
       "Subscription options": [
         "Параметры падпіскі"
       ],
+      "Subtitles": [
+        "Субцітры"
+      ],
       "Sync with system": [
         "Сінхранізаваць з сістэмай"
       ],
@@ -8222,6 +8289,9 @@
       ],
       "Visible columns:": [
         "Бачныя слупкі:"
+      ],
+      "Volume": [
+        "Гук"
       ],
       "Vulnerable": [
         "Уразлівы"
@@ -8520,6 +8590,12 @@
         "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -10636,6 +10712,12 @@
         "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
@@ -12980,6 +13062,9 @@
       "Create new group": [
         "Стварэнне новай групы"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
       "Created by": [
         "Створана"
       ],
@@ -13087,6 +13172,9 @@
       ],
       "Disconnected from Gmail": [
         "Адключана ад Gmail"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
       ],
       "Downgrade account": [
         "Панізіць уліковы запіс"
