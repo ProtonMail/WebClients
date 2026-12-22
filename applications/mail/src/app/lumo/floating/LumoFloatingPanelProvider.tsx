@@ -69,6 +69,10 @@ const getSurfaceModeKey = (userID: string) => {
     return `lumo-mail-surface-mode-${userID}`;
 };
 
+const getCatDismissedKey = (userID: string) => {
+    return `lumo-mail-cat-dismissed-${userID}`;
+};
+
 // The drawer reopens its last app on load, so a Lumo tab left there would otherwise sit beside the pet
 const getIsLumoLastInDrawer = (userID: string) => {
     const stored = getItem(getLocalStorageUserDrawerKey(userID));
@@ -90,12 +94,12 @@ const LumoFloatingPanelBody = memo(function LumoFloatingPanelBody({ onValue }: P
     const [sideState, setSideState] = useState(INITIAL_PANEL_SIDE_STATE);
     const [cardWidth, setCardWidth] = useState(CARD_MIN_WIDTH);
     const [isCatHidden, setIsCatHidden] = useState(false);
-    const [isCatDismissed, setIsCatDismissed] = useState(false);
+    const [isCatDismissed, setIsCatDismissed] = useLocalState(false, getCatDismissedKey(user.ID));
     const hasComposers = useMailSelector(selectComposersCount) > 0;
     // A spotlight at the bottom right takes the corner like a composer does, so the panel steps aside the same way
     const hasBottomRightSpotlight = useMailSelector(selectBottomRightSpotlightShown);
     const isCornerTaken = hasComposers || hasBottomRightSpotlight;
-    const { appInView, toggleDrawerApp, showDrawerSidebar } = useDrawer();
+    const { appInView, toggleDrawerApp } = useDrawer();
     const { assistantOpened } = useLumoMailTelemetry();
     const { offline } = useApiStatus();
     const isOnline = useOnline();
@@ -105,13 +109,6 @@ const LumoFloatingPanelBody = memo(function LumoFloatingPanelBody({ onValue }: P
     useEffect(() => {
         setSideState(isCornerTaken ? composersOpened : composersClosed);
     }, [isCornerTaken]);
-
-    // The sidebar button is the only visible way back from a dismiss, so hiding the sidebar brings the cat back
-    useEffect(() => {
-        if (!showDrawerSidebar) {
-            setIsCatDismissed(false);
-        }
-    }, [showDrawerSidebar]);
 
     const toggleDrawer = toggleDrawerApp({ app: DRAWER_NATIVE_APPS.LUMO });
     const isCurrentSurfaceOpen = isDetached ? isPanelOpen : isAppInView(DRAWER_NATIVE_APPS.LUMO, appInView);
