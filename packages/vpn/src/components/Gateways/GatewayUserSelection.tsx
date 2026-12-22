@@ -4,8 +4,8 @@ import { c, msgid } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
 import { Input } from '@proton/atoms/Input/Input';
+import { Row } from '@proton/atoms/Row/Row';
 import Field from '@proton/components/components/container/Field';
-import Row from '@proton/components/components/container/Row';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import type { SelectChangeEvent } from '@proton/components/components/selectTwo/select';

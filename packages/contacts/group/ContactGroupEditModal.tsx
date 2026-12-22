@@ -6,6 +6,7 @@ import { c, msgid } from 'ttag';
 import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
+import { Row } from '@proton/atoms/Row/Row';
 import {
     type AddressesAutocompleteItem,
     getContactsAutocompleteItems,
@@ -13,7 +14,6 @@ import {
 import Alert from '@proton/components/components/alert/Alert';
 import Autocomplete from '@proton/components/components/autocomplete/Autocomplete';
 import Field from '@proton/components/components/container/Field';
-import Row from '@proton/components/components/container/Row';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import Label from '@proton/components/components/label/Label';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
