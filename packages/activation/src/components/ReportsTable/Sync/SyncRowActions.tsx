@@ -12,10 +12,10 @@ import useLoading from '@proton/hooks/useLoading';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 
-import { getTokensByFeature } from '../../../api/api';
 import { ApiSyncState } from '../../../api/api.interface';
+import { fetchTokensByFeature } from '../../../helpers/fetchTokensByFeature';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
-import type { ImportToken, OAuthProps } from '../../../interface';
+import type { OAuthProps } from '../../../interface';
 import { EASY_SWITCH_FEATURES, EASY_SWITCH_SOURCES, OAUTH_PROVIDER } from '../../../interface';
 import { useEasySwitchDispatch } from '../../../logic/store';
 import { SyncTokenStrategy, deleteSyncItem, resumeSyncItem } from '../../../logic/sync/sync.actions';
@@ -42,13 +42,11 @@ const SyncRowActions = ({ syncItem }: Props) => {
     const handleReconnectClick = async () => {
         const features = [EASY_SWITCH_FEATURES.IMPORT_MAIL];
 
-        const { Tokens } = await api<{ Tokens: ImportToken[] }>(
-            getTokensByFeature({
-                Account: syncItem.account,
-                Features: features,
-                Provider: OAUTH_PROVIDER.GOOGLE,
-            })
-        );
+        const Tokens = await fetchTokensByFeature(api, {
+            Account: syncItem.account,
+            Features: features,
+            Provider: OAUTH_PROVIDER.GOOGLE,
+        });
 
         if (Tokens.length > 0) {
             void dispatch(

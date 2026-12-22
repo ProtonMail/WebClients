@@ -4,7 +4,7 @@ import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
-import { getTokensByFeature } from '../api/api';
+import { fetchTokensByFeature } from '../helpers/fetchTokensByFeature';
 import {
     type BYOE_PROVIDER,
     EASY_SWITCH_FEATURES,
@@ -52,13 +52,11 @@ export const useReconnectBYOEAddress = ({
 
     /** The provider token the user already granted for this address, if any. Reconnecting then needs no OAuth. */
     const getExistingToken = async (address: Address): Promise<ImportToken | undefined> => {
-        const { Tokens } = await api<{ Tokens: ImportToken[] }>(
-            getTokensByFeature({
-                Account: address.Email,
-                Features: [EASY_SWITCH_FEATURES.BYOE],
-                Provider: provider,
-            })
-        );
+        const Tokens = await fetchTokensByFeature(api, {
+            Account: address.Email,
+            Features: [EASY_SWITCH_FEATURES.BYOE],
+            Provider: provider,
+        });
         return Tokens[0];
     };
 

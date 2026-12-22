@@ -7,18 +7,12 @@ import type { WithLoading } from '@proton/hooks/useLoading';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { getIsBYOEAccount } from '@proton/shared/lib/keys/accountType';
 
-import { getTokensByFeature } from '../api/api';
 import type { ReconnectBYOEAddressResult } from '../byoe/reconnectBYOEAddress.interface';
 import { useReconnectBYOEAddress } from '../byoe/useReconnectBYOEAddress';
 import { getBYOEDisabledNotification } from '../constants';
 import { getBYOEAddressLimit } from '../helpers/byoeAddresses';
-import {
-    EASY_SWITCH_FEATURES,
-    EASY_SWITCH_SOURCES,
-    type ImportToken,
-    OAUTH_PROVIDER,
-    type OAuthProps,
-} from '../interface';
+import { fetchTokensByFeature } from '../helpers/fetchTokensByFeature';
+import { EASY_SWITCH_FEATURES, EASY_SWITCH_SOURCES, OAUTH_PROVIDER, type OAuthProps } from '../interface';
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../logic/store';
 import { SyncTokenStrategy, createSyncItem, resumeSyncItem } from '../logic/sync/sync.actions';
 import { selectSyncByEmail } from '../logic/sync/sync.selectors';
@@ -45,13 +39,11 @@ const useReconnectSync = (address: Address) => {
     // Used to reconnect after losing a sync. We need to resume the sync.
     const handleGrantPermission = async (withLoading: WithLoading, address: Address) => {
         const features = [getIsBYOEAccount(user) ? EASY_SWITCH_FEATURES.BYOE : EASY_SWITCH_FEATURES.IMPORT_MAIL];
-        const { Tokens } = await api<{ Tokens: ImportToken[] }>(
-            getTokensByFeature({
-                Account: sync?.account || address.Email,
-                Features: features,
-                Provider: OAUTH_PROVIDER.GOOGLE,
-            })
-        );
+        const Tokens = await fetchTokensByFeature(api, {
+            Account: sync?.account || address.Email,
+            Features: features,
+            Provider: OAUTH_PROVIDER.GOOGLE,
+        });
 
         // It's possible that the sync has been lost, and deleted backend side (after some time they are deleted)
         // In that case the user has to re-create a sync.

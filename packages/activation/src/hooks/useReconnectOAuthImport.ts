@@ -4,8 +4,9 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useEventManager from '@proton/components/hooks/useEventManager';
 
-import { createToken, getTokensByFeature, resumeImport, updateImport } from '../api/api';
+import { createToken, resumeImport, updateImport } from '../api/api';
 import { getScopeFromProvider } from '../components/Modals/OAuth/OAuthModal.helpers';
+import { fetchTokensByFeature } from '../helpers/fetchTokensByFeature';
 import { getImportProviderFromApiProvider } from '../helpers/getImportProviderFromApiProvider';
 import type { EASY_SWITCH_SOURCES, ImportToken, ImportType, OAuthProps } from '../interface';
 import type { Importer } from '../logic/importers/importers.interface';
@@ -43,9 +44,11 @@ export const useReconnectOAuthImport = (source: EASY_SWITCH_SOURCES) => {
 
         const providerNumber = getProviderNumber(importProvider);
 
-        const { Tokens } = await api<{ Tokens: ImportToken[] }>(
-            getTokensByFeature({ Account: account, Features: features, Provider: providerNumber })
-        );
+        const Tokens = await fetchTokensByFeature(api, {
+            Account: account,
+            Features: features,
+            Provider: providerNumber,
+        });
 
         if (Tokens.length > 0) {
             await resumeWithToken(Tokens[0]);
