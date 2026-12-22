@@ -95,7 +95,7 @@
         "Käytä elinikäistä etukoodia"
       ],
       "Authenticate": [
-        "Todenna"
+        "Tunnistaudu"
       ],
       "Back": [
         "Takaisin"
@@ -122,7 +122,7 @@
         "Peru joukkovalinta"
       ],
       "Cancel email change": [
-        "Peruuta sähköpostiosoitteen vaihtaminen"
+        "Peru sähköpostiosoitteen vaihto"
       ],
       "Change": [
         "Muuta"
@@ -1049,7 +1049,7 @@
         "Kutsuja ei voida tällä hetkellä lähettää"
       ],
       "Could not confirm this invite at the moment": [
-        "Kutsun vahvistus ei nyt onnistunut"
+        "Kutsua ei voitu juuri nyt vahvistaa."
       ],
       "Could not leave item.": [
         "Kohteesta ei voitu poistua."
@@ -1101,7 +1101,7 @@
         "Havaittiin ${ errors.length } virheellinen CSV-rivi"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Verkkotunnusta ei voitu vahvistaa. Varmista, että olet lisännyt oikeat DNS-tietueet"
+        "Verkkotunnusta ei voitu vahvistaa. Varmista, että olet lisännyt oikeat DNS-tietueet."
       ],
       "Editing item failed": [
         "Kohteen muokkaus epäonnistui"
@@ -1146,7 +1146,7 @@
         "Yhteystiedon estäminen epäonnistui"
       ],
       "Failed to cancel mailbox change": [
-        "Postilaatikon vaihtamisen peruminen epäonnistui"
+        "Postilaatikon vaihdon peruminen epäonnistui"
       ],
       "Failed to change mailbox": [
         "Postilaatikon vaihtaminen epäonnistui"
@@ -1946,7 +1946,7 @@
         "Valitse tallennettu pääsyavain, jolla kirjaudutaan osoitteeseen ${ domain }"
       ],
       "Close this window in order to use a security key or another passkey.": [
-        "Sulje tämä ikkuna käyttääksesi suojausavainta tai eri pääsyavainta."
+        "Sulje ikkuna käyttääksesi suojausavainta tai eri pääsyavainta."
       ],
       "Close this window in order to use another passkey manager.": [
         "Sulje ikkuna käyttääksesi jotain toista pääsyavainhallintaa."
@@ -2557,7 +2557,7 @@
         "Kopioi painamalla Enter-näppäintä"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "Suojana on ${ PROTON_SENTINEL_LINK }, edistynyt tilinsuojausohjelmamme"
+        "Edistyneen tilisuojausohjelmamme ${ PROTON_SENTINEL_LINK }in suojaama"
       ],
       "Quickly autofill your 2FA tokens.": [
         "Automaattitäytä vahvistuskoodisi nopeasti."
@@ -2834,10 +2834,10 @@
         "Rajattomasti Hide-my-email-aliaksia ja edistynyt aliashallinta"
       ],
       "Unlock ${ PASS_APP_NAME } to access your passkeys": [
-        "Avaa ${ PASS_APP_NAME } päästäksesi käsiksi pääsyavaimiisi"
+        "Käytä pääsyavaimiasi avaamalla ${ PASS_APP_NAME }"
       ],
       "Unlock ${ PASS_APP_NAME } to save this passkey": [
-        "Avaa ${ PASS_APP_NAME } tallentaaksesi tämän pääsyavaimen"
+        "Tallenna pääsyavain avaamalla ${ PASS_APP_NAME }"
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with biometrics": [
         "Avaa ${ PASS_SHORT_APP_NAME } biometrisillä tiedoilla"
@@ -3027,10 +3027,10 @@
         "Et enää saa ilmoitusta tähän sähköpostiosoitteeseen liittyvistä tietomurroista."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "Teillä ei ole enää pääsyä jakamiseen, 2FA-tunnistautumiseen ja muihin erityisominaisuuksiin sovelluksessa ${ PASS_APP_NAME }"
+        "Et voi enää käyttää jakamista, kaksivaiheista tunnistautumista ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Et voi enää käyttää jakamista, 2FA:ta, maksukortteja ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
+        "Et voi enää käyttää jakamista, kaksivaiheista tunnistautumista, maksukortteja ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "Tällä PIN-koodilla voit avata ${ PASS_APP_NAME }in sen lukkiuduttua toimettomuuden seuraksena automaattisesti."
@@ -4345,7 +4345,7 @@
     },
     "new_plans: feature": {
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "SSH agent": [
         "SSH-agentti"
@@ -4661,7 +4661,7 @@
         "Syötä vahvistuskoodi, jonka lähetimme toiseen laitteeseesi."
       ],
       "If you didn't make this request, cancel it now.": [
-        "Jos et tehnyt tätä pyyntöä, peruuta se nyt."
+        "Jos et tehnyt tätä pyyntöä, peru se nyt."
       ],
       "Invalid confirmation code": [
         "Virheellinen vahvistuskoodi"
@@ -4908,7 +4908,7 @@
         "Selaimet"
       ],
       "Cancel changing your email?": [
-        "Perutaanko sähköpostiosoitteesi vaihtaminen?"
+        "Perutaanko sähköpostiosoitteesi vaihto?"
       ],
       "Change mailbox email": [
         "Vaihda postilaatikon sähköpostiosoitetta"
