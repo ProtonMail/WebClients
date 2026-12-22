@@ -7,6 +7,7 @@ import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
+import { withPageTitle } from '@proton/docs-shared/withPageTitle'
 import { getDrive } from '~/drive-sdk/drive'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
@@ -29,6 +30,7 @@ import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import { fetchExternalImageAsBase64 } from '../__utils/fetchExternalImageAsBase64'
 import { useSuggestionsAllowed } from '../__utils/flags'
 import { getNodeName } from '../__utils/getNodeName'
+import { renameDocument } from '../__utils/renameDocument'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
 import { type LoaderDeps, commentsOf } from '../__utils/loadDocument'
 import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
@@ -137,7 +139,9 @@ export function DocumentViewerV2({
   )
   const fetchImage = useEvent((url: string) => fetchExternalImageAsBase64(url, { apiUrl: API_URL, uid }))
   const onPresenceUpdate = useEvent((update: Uint8Array<ArrayBuffer>) => receivePresenceFromEditor(update))
-  const getDocumentName = useEvent(() => node && getNodeName(node))
+  // The name the title menu's Rename gave, until Drive reports the node renamed
+  const [renamedName, setRenamedName] = useState<string>()
+  const getDocumentName = useEvent(() => renamedName ?? (node && getNodeName(node)))
   // The viewer is keyed by the document, so these never change for it
   const [loaderDeps] = useState<LoaderDeps>(() => ({
     client,
@@ -188,6 +192,7 @@ export function DocumentViewerV2({
   }, [opened])
   const role = ('role' in status && status.role) || 'Viewer'
   const node = useLiveDocumentNode('node' in status ? status.node : undefined)
+  useEffect(() => setRenamedName(undefined), [node])
   const snapshot = useSyncExternalStore(session?.subscribe ?? subscribeToNothing, session?.getSnapshot ?? getNothing)
   const sessionComments = commentsOf(session)
   const suggestionsEnabled = suggestionsAllowed && sessionComments !== undefined
@@ -242,8 +247,23 @@ export function DocumentViewerV2({
       leaveTrash()
     }
   }, [fileActions.trashState, inTrash, leaveTrash])
+  // The title menu's Rename. The node shows the new name only once Drive reports it, so the name is kept until then.
+  const renameTo = async (name: string) => {
+    if (!node) {
+      throw new Error('Cannot rename a document that has not loaded')
+    }
+    const newName = await renameDocument(node, name)
+    setRenamedName(newName)
+    return newName
+  }
   const print = () => {
-    exportInvoker?.printAsPDF().catch((error) => logger.warn('Failed to print the document', error))
+    if (!exportInvoker) {
+      return
+    }
+    const name = getDocumentName()
+    withPageTitle(document, name, () => exportInvoker.printAsPDF(name)).catch((error) =>
+      logger.warn('Failed to print the document', error),
+    )
   }
   const showComments = () => {
     exportInvoker?.showCommentsPanel().catch((error) => logger.warn('Failed to show the comments panel', error))
@@ -342,6 +362,7 @@ export function DocumentViewerV2({
       isCreatingSpreadsheet={fileActions.isCreatingSpreadsheet}
       isMakingACopy={fileActions.isMakingACopy}
       onFileMenuAction={onFileMenuAction}
+      rename={{ to: renameTo }}
       // A viewer made an editor after the session opened has no comments until the document opens again
       hasComments={Boolean(sessionComments)}
       hasUnreadComments={comments?.hasUnread ?? false}

@@ -391,7 +391,7 @@ describe('ClientEditorBridge', () => {
       args: ['docx'],
       returnValue: EXPORTED_DOCX,
     },
-    { functionName: 'printAsPDF', call: (invoker) => invoker.printAsPDF(), args: [] },
+    { functionName: 'printAsPDF', call: (invoker) => invoker.printAsPDF('Plans'), args: ['Plans'] },
     {
       functionName: 'getCurrentSelection',
       call: (invoker) => invoker.getCurrentSelection('md'),

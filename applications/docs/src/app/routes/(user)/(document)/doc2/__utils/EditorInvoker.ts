@@ -115,9 +115,9 @@ export class EditorInvoker implements EditorMethodsCalledByDoc2 {
     return this.invokeEditorMethod('addCopiedCommentHeaders', [comments])
   }
 
-  // Firefox and Safari answer only once the user closes the print dialog, so this waits for no answer
-  async printAsPDF(): Promise<void> {
-    return this.invokeEditorMethod('printAsPDF', [], null)
+  // The editor answers only once the user closes the print dialog, so this waits for no answer
+  async printAsPDF(documentName?: string): Promise<void> {
+    return this.invokeEditorMethod('printAsPDF', [documentName], null)
   }
 
   async getCurrentSelection(format: DataTypesThatDocumentCanBeExportedAs): Promise<string | null> {

@@ -1,9 +1,10 @@
-import { act, render, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, waitFor } from '@testing-library/react'
 import type { ComponentProps, ReactNode } from 'react'
 import type { DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { ClientRequiresEditorMethods } from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
 import type { EditorInitializationConfig } from '@proton/docs-shared/EditorInitializationConfig'
 import { loadLocales } from '@proton/account/bootstrap'
+import { isMac } from '@proton/shared/lib/helpers/browser'
 import { setDateLocales } from '@proton/shared/lib/i18n'
 import { enGBLocale, enUSLocale } from '@proton/shared/lib/i18n/dateFnLocales'
 import type { EditorConfig } from '../Lib/useBridge'
@@ -19,6 +20,7 @@ vi.mock('@proton/docs-shared/Bridge/BridgeOriginProvider', () => ({
 vi.mock('@proton/docs-shared/Bridge/EditorReadyEvent', () => ({
   EDITOR_READY_POST_MESSAGE_EVENT: 'editor-ready',
 }))
+vi.mock('../Shared/environment', () => ({ IS_CHROME: true }))
 vi.mock('@proton/hooks/useEffectOnce', () => ({ __esModule: true, default: vi.fn() }))
 vi.mock('@proton/account/bootstrap', () => ({ loadLocales: vi.fn() }))
 vi.mock('../Lib/Bootstrap', () => ({ bootstrapEditorApp: vi.fn() }))
@@ -56,6 +58,7 @@ function setup(documentType: DocumentType = 'doc', isFeatureFlagEnabled = async 
   const clientInvoker = {
     reportUserInterfaceError,
     checkIfFeatureFlagIsEnabled: vi.fn(isFeatureFlagEnabled),
+    handleFileMenuAction: vi.fn().mockResolvedValue(undefined),
   }
   const bridgeState = {
     application: {
@@ -97,8 +100,44 @@ function setup(documentType: DocumentType = 'doc', isFeatureFlagEnabled = async 
     })
   }
 
-  return { bridgeState, handler, reportUserInterfaceError, initialize, rerender: () => view.rerender(element()) }
+  return {
+    bridgeState,
+    clientInvoker,
+    handler,
+    reportUserInterfaceError,
+    initialize,
+    rerender: () => view.rerender(element()),
+  }
 }
+
+describe('App printing', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('titles the frame with the document name, then answers only once it has printed', async () => {
+    const { handler } = setup()
+    // Firefox and Safari name the PDF after the frame's title
+    const print = vi.fn(() => expect(document.title).toBe('Plans'))
+    vi.stubGlobal('print', print)
+
+    await handler.printAsPDF('Plans')
+
+    // The client puts its tab's title back once answered, and Chrome names the PDF after it
+    expect(print).toHaveBeenCalledTimes(1)
+  })
+
+  it('has the client print on the print shortcut, so the PDF is named after the document', () => {
+    const { clientInvoker } = setup()
+    const print = vi.fn()
+    vi.stubGlobal('print', print)
+
+    fireEvent.keyDown(window, { key: 'p', ...(isMac() ? { metaKey: true } : { ctrlKey: true }) })
+
+    expect(clientInvoker.handleFileMenuAction).toHaveBeenCalledExactlyOnceWith({ type: 'print' })
+    expect(print).not.toHaveBeenCalled()
+  })
+})
 
 // Vitest wraps an error thrown by a mock factory and keeps the original as `cause`.
 const thrownBy = (error: Error) => expect.objectContaining({ cause: error })

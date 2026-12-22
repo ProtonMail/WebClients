@@ -9,6 +9,7 @@ import type { ClientRequiresEditorMethods } from '@proton/docs-shared/Bridge/Cli
 import { FileMenuActionEvent } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import { DocUpdateOrigin } from '@proton/docs-shared/Doc/DocState'
 import { InternalEventPublishStrategy } from '@proton/docs-shared/Events/InternalEventPublishStrategy'
+import { withPageTitle } from '@proton/docs-shared/withPageTitle'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
 import type { SerializedEditorState } from 'lexical'
 import type { DocumentState, DocumentStateValues, PublicDocumentState } from '../State/DocumentState'
@@ -338,7 +339,9 @@ export class EditorController implements EditorControllerInterface {
       throw new Error('Editor invoker not initialized')
     }
 
-    void this.editorInvoker.printAsPDF()
+    const editorInvoker = this.editorInvoker
+    const documentName = this.documentState.getProperty('documentName')
+    return withPageTitle(document, documentName, () => editorInvoker.printAsPDF(documentName))
   }
 
   async getEditorJSON(): Promise<SerializedEditorState | undefined> {

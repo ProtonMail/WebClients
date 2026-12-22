@@ -12,6 +12,7 @@ import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 import type { DocumentRole } from '../__utils/getDocumentRole'
+import { renameDocument } from '../__utils/renameDocument'
 import { DocumentTitleMenu } from './DocumentTitleMenu'
 import { useWordCountState } from './WordCount'
 
@@ -211,7 +212,7 @@ describe('DocumentTitleMenu', () => {
     test('shows while the share link allows it, asked each time the menu opens, and renames through it', async () => {
       let allowed = true
       const rename = vi.fn(async (name: string) => name)
-      await openMenu('Editor', { isPublic: true, publicRename: { isAllowed: () => allowed, rename } })
+      await openMenu('Editor', { isPublic: true, rename: { isAllowed: () => allowed, to: rename } })
 
       expect(menuItemNames()).toEqual([
         'Rename document',
@@ -244,7 +245,7 @@ describe('DocumentTitleMenu', () => {
       const rename = vi.fn(async () => {
         throw new Error('Edit window is over')
       })
-      await openMenu('Editor', { isPublic: true, publicRename: { isAllowed: () => true, rename } })
+      await openMenu('Editor', { isPublic: true, rename: { isAllowed: () => true, to: rename } })
 
       await userEvent.click(menuItem('Rename document'))
       await userEvent.clear(screen.getByTestId('rename-input'))
@@ -602,9 +603,7 @@ describe('DocumentTitleMenu', () => {
         const publicRename = vi.fn()
         await openMenu(
           'Editor',
-          who === 'a public visitor'
-            ? { isPublic: true, publicRename: { isAllowed: () => true, rename: publicRename } }
-            : {},
+          who === 'a public visitor' ? { isPublic: true, rename: { isAllowed: () => true, to: publicRename } } : {},
         )
         await userEvent.click(menuItem('Rename document'))
         await userEvent.clear(screen.getByTestId('rename-input'))
@@ -820,6 +819,8 @@ function menuElement(role: DocumentRole, overrides: MenuOverrides = {}) {
             isCreatingSpreadsheet={false}
             isMakingACopy={false}
             onFileMenuAction={vi.fn()}
+            // The private viewer's Rename
+            rename={{ to: (name) => renameDocument(overrides.node ?? NODE, name) }}
             {...overrides}
           />
         </ApplicationProvider>

@@ -53,7 +53,6 @@ import type { EditorInvoker } from '../__utils/EditorInvoker'
 import { downloadLogs } from '../__utils/debugDownloads'
 import { canOrganizeDocument, type DocumentRole } from '../__utils/getDocumentRole'
 import { getNodeName } from '../__utils/getNodeName'
-import { renameDocument } from '../__utils/renameDocument'
 import type { TrashState } from '../__utils/useDocumentFileActions'
 import type { WordCount } from './WordCount'
 
@@ -76,14 +75,14 @@ export type DocumentTitleMenuProps = {
   /**
    * A visitor through a share link: no member-only item, as /doc's public mode, since the document action permissions
    * don't cover them: New document, New spreadsheet, Make a copy, Move to folder, See version history and Move to trash.
-   * Rename only with `publicRename`.
+   * Rename only while `rename.isAllowed` says so.
    */
   isPublic?: boolean
   /**
-   * A public visitor's Rename, through the share link: shown while `isAllowed` says so, asked each time the menu
-   * renders
+   * The viewer's Rename, resolving to the name Drive gave. A member may rename when they may organize the document; a
+   * public visitor while `isAllowed` says so, asked each time the menu renders
    */
-  publicRename?: { isAllowed: () => boolean; rename: (name: string) => Promise<string> }
+  rename?: { to: (name: string) => Promise<string>; isAllowed?: () => boolean }
 }
 
 /**
@@ -102,7 +101,7 @@ export function DocumentTitleMenu({
   isMakingACopy,
   onFileMenuAction,
   isPublic = false,
-  publicRename,
+  rename,
 }: DocumentTitleMenuProps) {
   const { logger } = useApplication()
   const { api } = useDocsSession()
@@ -128,7 +127,7 @@ export function DocumentTitleMenu({
 
   // A public node has no membership, so the role alone would let a public editor organize it
   const canOrganize = !isPublic && canOrganizeDocument(role, node)
-  const canRename = isPublic ? !!publicRename?.isAllowed() : canOrganize
+  const canRename = !!rename && (isPublic ? !!rename.isAllowed?.() : canOrganize)
 
   useAppTitle(title)
 
@@ -196,7 +195,7 @@ export function DocumentTitleMenu({
 
   const confirmRename = () => {
     const typedName = renameEdit?.value?.trim()
-    if (!typedName || typedName === renameEdit?.startName?.trim() || typedName === title) {
+    if (!rename || !typedName || typedName === renameEdit?.startName?.trim() || typedName === title) {
       cancelRename()
       return
     }
@@ -210,8 +209,8 @@ export function DocumentTitleMenu({
     setTitle(typedName)
     setIsRenamePending(true)
     // The name Drive gave the document, which differs from the typed one when that was taken
-    const renamed = publicRename ? publicRename.rename(typedName) : renameDocument(node, typedName)
-    renamed
+    rename
+      .to(typedName)
       .then(
         (newName) => {
           latestNodeNameRef.current = newName
