@@ -619,6 +619,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Eliminar todos los enlaces expirados (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Eliminar fecha de caducidad"
+      ],
       "Remove link": [
         "Eliminar el enlace"
       ],
@@ -700,6 +703,9 @@
       "Set access level": [
         "Configurar el nivel de acceso"
       ],
+      "Set expiration": [
+        "Establecer caducidad"
+      ],
       "Set expiration time": [
         "Establecer el tiempo de expiración"
       ],
@@ -741,6 +747,9 @@
       ],
       "Show more": [
         "Mostrar más"
+      ],
+      "Show passwords": [
+        "Mostrar contraseñas"
       ],
       "Sign in in the app instead": [
         "Use la aplicación para iniciar sesión"
@@ -1344,6 +1353,9 @@
       "Failed to update folder": [
         "No se ha podido actualizar la carpeta"
       ],
+      "Failed to update members' access expiration.": [
+        "No se pudo actualizar la caducidad del acceso de los miembros."
+      ],
       "Failed to update monitoring settings": [
         "Error al actualizar los ajustes de monitoreo"
       ],
@@ -1793,6 +1805,12 @@
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "Hay una nueva versión disponible de ${ PASS_APP_NAME }. Actualízala para disfrutar de las últimas funciones y errores corregidos."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Un usuario con conocimientos técnicos aún podría extraerlas de su dispositivo, así que cambia las contraseñas cuando le retires el acceso."
+      ],
+      "Access expires in ${ remaining }": [
+        "El acceso caduca en ${ remaining }"
+      ],
       "Access successfully confirmed": [
         "Se ha confirmado el acceso."
       ],
@@ -2132,6 +2150,9 @@
       "Expires in": [
         "Expira en"
       ],
+      "Expires in ${ remaining }": [
+        "Caduca en ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Caduca el ${ formattedDate }"
       ],
@@ -2330,6 +2351,12 @@
       "Medium Priority": [
         "Prioridad media"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Los miembros perderán el acceso el ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Fecha de caducidad del acceso de los miembros actualizada"
+      ],
       "Monitoring settings successfully updated": [
         "Se han actualizado los ajustes de monitoreo."
       ],
@@ -2417,6 +2444,9 @@
       "Only aliases are shown": [
         "Solo se muestran los alias"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Solo se aplica a los miembros que no son administradores. Los administradores conservan su acceso de forma indefinida."
+      ],
       "Only cards are shown": [
         "Solo se muestran las tarjetas"
       ],
@@ -2458,6 +2488,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Se ha registrado el bloqueo por contraseña. Utilízalo para desbloquear ${ PASS_APP_NAME }."
+      ],
+      "Passwords hidden": [
+        "Contraseñas ocultas"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Las contraseñas de más de ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } semana se eliminarán automáticamente del historial.",
@@ -2721,6 +2754,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Simplemente usa ${ emailBold } la próxima vez que necesites un alias: se creará ${ automaticallyBold } la primera vez que reciba un correo electrónico. Para tener un control más detallado, también puedes definir ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Algunos miembros tienen una fecha de caducidad de acceso"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Iniciar ${ PASS_APP_NAME } sin conexión requerirá tu contraseña de ${ BRAND_NAME }."
       ],
@@ -2830,6 +2866,9 @@
       "This mailbox will use your previous email.": [
         "Este buzón usará el correo electrónico anterior."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Esto solo se aplica a los usuarios con permiso de visualización; los editores y los administradores siempre pueden ver las contraseñas."
+      ],
       "This operation is irreversible.": [
         "Esta operación es irreversible."
       ],
@@ -2920,6 +2959,10 @@
       "Unverified": [
         "Sin verificar"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Actualizado ${ updated } de ${ payload.targetCount } miembro",
+        "Actualizado ${ updated } de ${ payload.targetCount } miembros"
+      ],
       "Updated item": [
         "Elemento actualizado"
       ],
@@ -2972,6 +3015,9 @@
       "Viewer": [
         "Lector"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Los usuarios con permiso de visualización todavía pueden usar el autocompletado. Sin embargo, no pueden ver ni copiar las contraseñas."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Estamos teniendo problemas en sincronizar los datos a tu almacenamiento local. Asegúrate de tener suficiente espacio en el disco para que ${ PASS_SHORT_APP_NAME } funcione correctamente."
       ],
@@ -2996,6 +3042,9 @@
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Cuando envíes un correo electrónico desde este alias, el correo electrónico mostrará ${ emailSender } como remitente."
+      ],
+      "When should members lose access?": [
+        "¿Cuándo deberían los miembros perder el acceso?"
       ],
       "You are about to create:": [
         "Vas a crear:"
@@ -3094,6 +3143,9 @@
       ],
       "You're invited to a vault.": [
         "Se te ha invitado a una caja fuerte."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Tu acceso se eliminará el ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Tu cuenta está restringida porque tu organización ha aplicado la autenticación de dos factores. Activa la autenticación de dos factores en los ajustes de tu cuenta o contacta con tu administrador."
@@ -3256,6 +3308,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "El acceso caduca"
+      ],
+      "Access settings": [
+        "Ajustes de acceso"
       ],
       "Access tokens": [
         "Tokens de acceso"
@@ -3463,6 +3521,9 @@
       ],
       "Custom": [
         "Personalizado"
+      ],
+      "Custom date…": [
+        "Fecha personalizada…"
       ],
       "Custom expiration (minutes)": [
         "Caducidad personalizada (minutos)"
@@ -3695,6 +3756,15 @@
       "Imported on : ": [
         "Importado el: "
       ],
+      "In 1 day": [
+        "En 1 día"
+      ],
+      "In 1 month": [
+        "En 1 mes"
+      ],
+      "In 1 week": [
+        "En 1 semana"
+      ],
       "In the past week": [
         "La semana pasada"
       ],
@@ -3847,6 +3917,9 @@
       ],
       "Middle name": [
         "Segundo nombre"
+      ],
+      "Mixed": [
+        "Mixto"
       ],
       "Modified": [
         "Modificado"
@@ -4093,6 +4166,9 @@
       ],
       "Seed Phrase": [
         "Frase de recuperación"
+      ],
+      "Select a date": [
+        "Selecciona una fecha"
       ],
       "Select a domain": [
         "Seleccionar un dominio"
@@ -5004,6 +5080,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Caducidad del acceso"
+      ],
       "Access tokens are not included in your plan": [
         "Los tokens de acceso no están incluidos en tu plan"
       ],
@@ -5455,6 +5534,9 @@
       ],
       "Select the default domain for aliases": [
         "Seleccionar el dominio por defecto por los alias"
+      ],
+      "Set expiration time": [
+        "Establecer tiempo de caducidad"
       ],
       "Set extra password": [
         "Configurar la contraseña adicional"
