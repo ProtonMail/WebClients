@@ -7,3 +7,4 @@ export {
 } from './internal/fakeDriveVolume';
 export { createMockNodeEntity } from './internal/nodeEntity';
 export { setDriveClientsForTest } from './internal/setDriveClientsForTest';
+export { type FakeSharedWithMeItem, serveSharedWithMe } from './internal/fakeSharedWithMe';

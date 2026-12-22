@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 
-import type { FakeDriveClient, FakeVolumeConfig } from '@proton/drive/modules/testing';
+import type { FakeDriveClient, FakeSharedWithMeItem, FakeVolumeConfig } from '@proton/drive/modules/testing';
 import {
     ComputersPage,
     ContextMenu,
@@ -12,7 +12,13 @@ import {
     MyFilesPage,
     Notifications,
     RemoveDeviceModal,
+    ShareLinkModal,
+    ShareModal,
+    ShareModalSettings,
+    SharedLinksPage,
+    SharedWithMePage,
     Sidebar,
+    SubmitReportModal,
     Toolbar,
     TransferManager,
     TrashPage,
@@ -67,6 +73,16 @@ type DriveFixtures = {
     contextMenu: ContextMenu;
     transferManager: TransferManager;
     duplicateFileModal: DuplicateFileModal;
+    sharedLinksPage: SharedLinksPage;
+    shareModal: ShareModal;
+    shareLinkModal: ShareLinkModal;
+    shareModalSettings: ShareModalSettings;
+    /** What other users share with the user, as the e2e `share.members` of their volume. */
+    sharedWithMe: Record<string, FakeSharedWithMeItem>;
+    /** The feature flags turned on, as the e2e `driveFeaturesToMock`. */
+    featureFlags: string[];
+    sharedWithMePage: SharedWithMePage;
+    submitReportModal: SubmitReportModal;
 };
 
 /**
@@ -78,8 +94,8 @@ export const driveTest = test.extend<DriveFixtures>({
     url: '/',
     app: [
         // Needs `notifications` to record the notifications from the first render.
-        async ({ volumeConfig, url, notifications: _ }, provide) => {
-            await provide(await renderDriveApp({ volume: volumeConfig, url }));
+        async ({ volumeConfig, url, sharedWithMe, featureFlags, notifications: _ }, provide) => {
+            await provide(await renderDriveApp({ volume: volumeConfig, url, sharedWithMe, featureFlags }));
         },
         { auto: true },
     ],
@@ -107,4 +123,12 @@ export const driveTest = test.extend<DriveFixtures>({
     contextMenu: async ({}, provide) => provide(new ContextMenu(driver)),
     transferManager: async ({}, provide) => provide(new TransferManager(driver)),
     duplicateFileModal: async ({}, provide) => provide(new DuplicateFileModal(driver)),
+    sharedLinksPage: async ({ notifications }, provide) => provide(new SharedLinksPage(driver, notifications)),
+    shareModal: async ({}, provide) => provide(new ShareModal(driver)),
+    shareLinkModal: async ({}, provide) => provide(new ShareLinkModal(driver)),
+    shareModalSettings: async ({}, provide) => provide(new ShareModalSettings(driver)),
+    sharedWithMe: {},
+    featureFlags: [],
+    sharedWithMePage: async ({ notifications }, provide) => provide(new SharedWithMePage(driver, notifications)),
+    submitReportModal: async ({}, provide) => provide(new SubmitReportModal(driver)),
 });

@@ -331,6 +331,14 @@ export const createFakeDriveVolume = (
     drive.unshareNode = async (node, settings) => sharing.unshareNode((await getNode(node)).uid, settings);
     drive.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
     drive.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
+    // No invitation yet: the sidebar loads them on start.
+    drive.iterateInvitations = async function* () {
+        yield* [];
+    };
+    // Shared by me: the nodes with a share, in the order they were shared.
+    drive.iterateSharedNodeUids = async function* () {
+        yield* sharing.uids();
+    };
 
     const photos = new FakeDrivePhotosClient();
     const photosRoot = createFolderNode({
@@ -340,22 +348,15 @@ export const createFakeDriveVolume = (
     });
     photos.getMyPhotosRootFolder = async () => photosRoot;
     photos.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
-    // No invitations, as the backend for a user nobody invited.
-    drive.iterateInvitations = async function* () {
-        yield* [];
-    };
     photos.iterateInvitations = async function* () {
         yield* [];
     };
-    serveTrash(drive, photos, nodes);
+    photos.iterateSharedNodeUids = async function* () {
+        yield* [];
+    };
+    photos.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
 
-    // As the backend for a user nobody invited: the sidebar loads them on start.
-    drive.iterateInvitations = async function* () {
-        yield* [];
-    };
-    photos.iterateInvitations = async function* () {
-        yield* [];
-    };
+    serveTrash(drive, photos, nodes);
 
     serveUploads(drive, {
         volumeId: VOLUME_ID,

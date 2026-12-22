@@ -5,7 +5,12 @@ import ProtonApp from '@proton/components/containers/app/ProtonApp';
 import StandardPrivateApp from '@proton/components/containers/app/StandardPrivateApp';
 import { DrawerProvider } from '@proton/components/hooks/drawer/useDrawer';
 import { featureFlagStore } from '@proton/drive/modules/flags';
-import { type FakeVolumeConfig, createFakeDriveVolume } from '@proton/drive/modules/testing';
+import {
+    type FakeSharedWithMeItem,
+    type FakeVolumeConfig,
+    createFakeDriveVolume,
+    serveSharedWithMe,
+} from '@proton/drive/modules/testing';
 import { renderWithDrive } from '@proton/drive/modules/testing/renderWithDrive';
 import { type NodeEntity, splitNodeUid } from '@proton/drive/sdk';
 import type { ModelState } from '@proton/redux-utilities/initialModelState/interface';
@@ -22,6 +27,7 @@ import config from '../../config';
 import MainContainer from '../../containers/MainContainer';
 import { ShareState, ShareType, type ShareWithKey } from '../../legacy/store/_shares/interface';
 import { useSharesStore } from '../../legacy/zustand/share/shares.store';
+import { useContextMenuStore } from '../../modules/contextMenu';
 import { useUserSettingsStore } from '../../modules/userSettings';
 import { generateKeys, setupCryptoProxyForTesting } from './crypto';
 
@@ -81,18 +87,26 @@ export const currentAppPath = () => appPath;
 
 /**
  * Renders the Drive web app (`MainContainer`, below login and account bootstrap) at `url`, with My files served from
- * `volume` (same shape as the e2e `volumeConfig`), every flag off. Returns the fake Drive client,
+ * `volume` (same shape as the e2e `volumeConfig`). Feature flags are off by default. Returns the fake Drive client,
  * to stub calls or check them, and the user, author of every node.
+ * `sharedWithMe`: what other users share with the user. `featureFlags`: the feature flags turned on.
  */
 export const renderDriveApp = async ({
     url = '/',
     volume = {},
+    sharedWithMe = {},
+    featureFlags = [],
 }: {
     url?: string;
     volume?: FakeVolumeConfig;
+    sharedWithMe?: Record<string, FakeSharedWithMeItem>;
+    featureFlags?: string[];
 } = {}) => {
+    useContextMenuStore.setState(useContextMenuStore.getInitialState());
+
     const user = buildUser();
     const { drive, photos, root } = createFakeDriveVolume(volume, { author: user.Email });
+    serveSharedWithMe({ drive, photos }, sharedWithMe, { invitee: user.Email });
 
     // App.tsx does this once the user and the Drive settings are loaded.
     useUserSettingsStore.getState().initialize(user, {
@@ -104,14 +118,19 @@ export const renderDriveApp = async ({
     });
     seedLegacyDefaultShare(root, user.Email);
 
-    // As bootstrap.ts. Never started, so it makes no request and every flag is off.
+    // Use the supplied feature flags without starting the client or making requests.
     const unleashClient = new UnleashClient({
         url: 'https://unleash.example.com',
         clientKey: 'test',
         appName: 'drive',
         disableRefresh: true,
         disableMetrics: true,
-        bootstrap: [],
+        bootstrap: featureFlags.map((name) => ({
+            name,
+            enabled: true,
+            variant: { name: 'disabled', enabled: false },
+            impressionData: false,
+        })),
     });
     featureFlagStore.getState().setClient(unleashClient);
 
