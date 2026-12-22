@@ -9,6 +9,7 @@ export enum ScamCheckVerdict {
 }
 
 export const MIN_SCAM_CHECK_REASONS = 2;
+export const MIN_NOT_SURE_REASONS = 1;
 export const MAX_SCAM_CHECK_REASONS = 3;
 
 interface ScamCheckAttachment {
