@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Row from '@proton/components/components/container/Row';
+import { Row } from '@proton/atoms/Row/Row';
 import Form from '@proton/components/components/form/Form';
 import Radio from '@proton/components/components/input/Radio';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';

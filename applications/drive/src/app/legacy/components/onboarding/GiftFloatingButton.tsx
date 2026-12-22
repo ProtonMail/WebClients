@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom-v5-compat';
 
 import { c, msgid } from 'ttag';
 
+import { Row } from '@proton/atoms/Row/Row';
 import type { ThemeColorUnion } from '@proton/colors/types';
 import FloatingButton from '@proton/components/components/button/FloatingButton';
-import Row from '@proton/components/components/container/Row';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useAuthentication from '@proton/components/hooks/useAuthentication';

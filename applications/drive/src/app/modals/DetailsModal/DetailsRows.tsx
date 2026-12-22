@@ -1,4 +1,4 @@
-import Row from '@proton/components/components/container/Row';
+import { Row } from '@proton/atoms/Row/Row';
 import TimeIntl from '@proton/components/components/time/TimeIntl';
 import humanSize, { bytesSize } from '@proton/shared/lib/helpers/humanSize';
 

@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Checkbox } from '@proton/atoms/Checkbox/Checkbox';
-import Row from '@proton/components/components/container/Row';
+import { Row } from '@proton/atoms/Row/Row';
 import Radio from '@proton/components/components/input/Radio';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';

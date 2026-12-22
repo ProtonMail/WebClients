@@ -3,8 +3,8 @@ import { useMemo } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Row } from '@proton/atoms/Row/Row';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import Row from '@proton/components/components/container/Row';
 import Form from '@proton/components/components/form/Form';
 import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
