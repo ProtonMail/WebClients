@@ -91,7 +91,7 @@ export const currentAppPath = () => appPath;
 /**
  * Renders the Drive web app (`MainContainer`, below login and account bootstrap) at `url`, with My files served from
  * `volume` (same shape as the e2e `volumeConfig`). Photos default to an empty root. Feature flags are off by default. Returns the fake Drive client,
- * to stub calls or check them, and the user, author of every node.
+ * to stub calls or check them, and the user, author of every node. The downloads fixture controls file downloads.
  * `sharedWithMe`: what other users share with the user. `featureFlags`: the feature flags turned on.
  */
 export const renderDriveApp = async ({
@@ -111,7 +111,7 @@ export const renderDriveApp = async ({
 
     const user = buildUser();
     const fakeVolume = createFakeDriveVolume(volume, { author: user.Email });
-    const { drive, root } = fakeVolume;
+    const { drive, root, downloads } = fakeVolume;
     const photos = photosConfig ? createFakePhotosVolume(photosConfig, { author: user.Email }) : fakeVolume.photos;
     serveSharedWithMe({ drive, photos }, sharedWithMe, { invitee: user.Email });
 
@@ -191,5 +191,5 @@ export const renderDriveApp = async ({
             },
         }
     );
-    return { ...view, drive, photos, root, user };
+    return { ...view, drive, photos, root, user, downloads };
 };

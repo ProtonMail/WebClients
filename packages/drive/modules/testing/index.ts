@@ -5,6 +5,7 @@ export {
     type FakeVolumeItem,
     createFakeDriveVolume,
 } from './internal/fakeDriveVolume';
+export type { FakeDownloadBehaviour, FakeDownloads } from './internal/fakeDownloads';
 export { createMockNodeEntity } from './internal/nodeEntity';
 export { setDriveClientsForTest } from './internal/setDriveClientsForTest';
 export { type FakePhoto, type FakePhotosConfig, createFakePhotosVolume } from './internal/fakePhotosVolume';
