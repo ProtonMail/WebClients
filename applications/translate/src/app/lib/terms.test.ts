@@ -43,6 +43,7 @@ describe('findRecurringPhrases at the size of a long document', () => {
             (_, index) =>
                 `The ${names[index % names.length]} and ${names[(index * 7) % names.length]} serve ${names[(index * 13) % names.length]} daily.`
         );
+        // Still timed: it is linear by construction, with no cap or step to count. It takes about 0.5 s.
         const started = performance.now();
         findRecurringPhrases(texts);
         expect(performance.now() - started).toBeLessThan(5000);

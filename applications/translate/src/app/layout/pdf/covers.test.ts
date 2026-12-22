@@ -14,21 +14,18 @@ describe('Covers', () => {
         expect(covers.near(rect(9.6, 15, 18, 25))).toContain(box);
     });
 
-    it('gives up quickly on a page with too many shapes over its letters', () => {
-        // 200,000 rectangles over the same line: every letter is under all of them.
-        const all = Array.from({ length: 200_000 }, (_, order) => ({
-            rect: rect(0, 0, 300, 20),
-            order,
+    it('gives up on a page with too many shapes over its letters', () => {
+        // A page-wide shape, and 200,000 small ones in its first cell: 201,024 entries, under the cap on entries, but
+        // every letter in that cell is checked against 200,001 shapes, so the 50th passes the cap on checks.
+        const page = { rect: rect(0, 0, 320, 320), order: 0, isOpaque: false };
+        const small = Array.from({ length: 200_000 }, (_, index) => ({
+            rect: rect(1, 1, 5, 5),
+            order: index + 1,
             isOpaque: false,
         }));
-        const covers = new Covers(all);
-        const started = performance.now();
-        let found: unknown = [];
-        for (let i = 0; i < 50_000 && found; i++) {
-            found = covers.near(rect(i % 290, 5, (i % 290) + 6, 15));
-        }
-        expect(found).toBeUndefined();
-        expect(performance.now() - started).toBeLessThan(1000);
+        const covers = new Covers([page, ...small]);
+        const found = Array.from({ length: 50 }, () => covers.near(rect(2, 2, 4, 4))?.length);
+        expect(found).toEqual([...Array(49).fill(200_001), undefined]);
     });
 
     it('gives up on shapes that would fill too many cells', () => {

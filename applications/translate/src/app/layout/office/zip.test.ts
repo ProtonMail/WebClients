@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { strFromU8, strToU8, zipSync } from 'fflate';
+import { Inflate, strFromU8, strToU8, zipSync } from 'fflate';
 
 import { MAX_ENTRIES, MAX_XML_PART_BYTES, unpackOffice } from './zip';
 
@@ -40,6 +40,7 @@ describe('unpackOffice', () => {
         expect(files['word/empty.xml']).toEqual(new Uint8Array(0));
     });
 
+    // Each directory entry is bounds-checked before the next is read, so a forged count costs one read, whatever it says.
     it('refuses a forged ZIP64 count of four billion entries at once', () => {
         // 102 bytes: a ZIP64 end of directory that says 0xffffffff entries, its locator, and the end of directory
         const data = new Uint8Array(56 + 20 + 22);
@@ -50,9 +51,7 @@ describe('unpackOffice', () => {
         view.setUint32(56 + 8, 0, true);
         view.setUint32(76, END_OF_DIRECTORY, true);
         view.setUint16(76 + 10, 0xffff, true);
-        const started = performance.now();
         expectDamaged(() => unpackOffice(data));
-        expect(performance.now() - started).toBeLessThan(100);
     });
 
     it('refuses more entries than a document has, and a count the directory does not hold', () => {
@@ -74,12 +73,18 @@ describe('unpackOffice', () => {
         // 40 MiB of one letter packs into about 40 kB.
         const bomb = zipSync({ 'word/document.xml': new Uint8Array(40 * 1024 * 1024).fill(97) });
         expect(bomb.length).toBeLessThan(100_000);
+        // Counted, not timed: a time limit fails on a busy CI runner.
+        const push = vi.spyOn(Inflate.prototype, 'push');
         expectDamaged(() => unpackOffice(bomb));
-        // Declared small, it stops as soon as the output passes what it declared.
-        const lying = declareSize(bomb, 'word/document.xml', 1000);
-        const started = performance.now();
-        expectDamaged(() => unpackOffice(lying));
-        expect(performance.now() - started).toBeLessThan(1000);
+        // Declared past the limit, nothing is inflated.
+        expect(push).not.toHaveBeenCalled();
+        // Declared smaller than its packed bytes, it is refused before inflating too.
+        expectDamaged(() => unpackOffice(declareSize(bomb, 'word/document.xml', 1000)));
+        expect(push).not.toHaveBeenCalled();
+        // Declared small but plausible, it stops in the first of its three steps, as soon as the output passes that.
+        expectDamaged(() => unpackOffice(declareSize(bomb, 'word/document.xml', 100_000)));
+        expect(push).toHaveBeenCalledTimes(1);
+        push.mockRestore();
     });
 
     it('refuses parts with a password', () => {

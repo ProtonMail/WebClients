@@ -259,8 +259,12 @@ describe('findRelationshipTags', () => {
 
     it('reads tags that never close in one pass', () => {
         const text = '<Relationship Target="a" '.repeat(80_000);
-        const start = performance.now();
-        expect(findRelationshipTags(text)).toEqual([]);
-        expect(performance.now() - start).toBeLessThan(500);
+        // Counted, not timed: a time limit fails on a busy CI runner. The first tag that never closes ends the search.
+        const indexOf = vi.spyOn(String.prototype, 'indexOf');
+        const tags = findRelationshipTags(text);
+        const ends = indexOf.mock.calls.filter(([search]) => search === '>').length;
+        indexOf.mockRestore();
+        expect(tags).toEqual([]);
+        expect(ends).toBe(1);
     });
 });

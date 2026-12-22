@@ -54,9 +54,14 @@ describe('prepareSlides with crafted parts', () => {
         files['ppt/slideMasters/slideMaster1.xml'] = strToU8(
             `<p:sldMaster ${NAMESPACES}><p:cSld><p:spTree>${'<!-- <p:pic> -->'.repeat(60_000)}${shape(3, 30)}</p:spTree></p:cSld></p:sldMaster>`
         );
-        const started = performance.now();
-        prepareSlides(zipSync(files) as Uint8Array<ArrayBuffer>);
-        expect(performance.now() - started).toBeLessThan(1000);
+        const data = zipSync(files) as Uint8Array<ArrayBuffer>;
+        // Counted, not timed: a time limit fails on a busy CI runner. The first picture that never closes ends the
+        // search for the others.
+        const indexOf = vi.spyOn(String.prototype, 'indexOf');
+        prepareSlides(data);
+        const ends = indexOf.mock.calls.filter(([search]) => search === '</p:pic>').length;
+        indexOf.mockRestore();
+        expect(ends).toBe(1);
     });
 });
 
