@@ -1,0 +1,53 @@
+import type { VisibleLink } from '../../../lumo/helpers/visibleText';
+
+export enum ScamCheckVerdict {
+    NO_CLEAR_SIGNS = 'no_clear_signs',
+    BE_CAREFUL = 'be_careful',
+    LIKELY_SCAM = 'likely_scam',
+    LIKELY_PHISHING_OR_MALICIOUS = 'likely_phishing_or_malicious',
+    NOT_SURE = 'not_sure',
+}
+
+export const MIN_SCAM_CHECK_REASONS = 2;
+export const MAX_SCAM_CHECK_REASONS = 3;
+
+interface ScamCheckAttachment {
+    name: string;
+    mimeType: string;
+}
+
+export interface ScamCheckContact {
+    name: string;
+    address: string;
+}
+
+export interface ScamCheckInput {
+    senderAddress: string;
+    senderName: string;
+    subject: string;
+    differingReplyTos: string[];
+    dmarcFailed: boolean;
+    autoFlaggedPhishing: boolean;
+    suspicious: boolean;
+    senderInContacts: boolean;
+    contactWithSameName?: ScamCheckContact;
+    links: VisibleLink[];
+    attachments: ScamCheckAttachment[];
+    body: string;
+    concealedTextRemoved: boolean;
+}
+
+export interface ScamCheckReason {
+    reason: string;
+    quote: string;
+}
+
+export interface ScamCheckResult {
+    verdict: ScamCheckVerdict;
+    reasons: ScamCheckReason[];
+    injectionAttempt: boolean;
+}
+
+export class ScamCheckReplyError extends Error {
+    name = 'ScamCheckReplyError';
+}

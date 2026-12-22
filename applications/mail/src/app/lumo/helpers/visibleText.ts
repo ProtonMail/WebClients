@@ -142,6 +142,76 @@ const ownTextNodes = (element: Element): Text[] =>
         (node): node is Text => node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim()
     );
 
+/** Newsletter preview text pads itself with these so the inbox snippet holds nothing after it. */
+const INVISIBLE_CHARACTERS = /[\u00ad\u034f\u200b-\u200d\u2060\ufeff]/g;
+
+/** An inbox snippet is a sentence or two; anything longer is not a preheader, whatever its styling. */
+const PREHEADER_MAX_LENGTH = 300;
+
+const readableText = (text: string | null): string => {
+    return text?.replace(INVISIBLE_CHARACTERS, '').trim() ?? '';
+};
+
+const hasReadableText = (text: string | null): boolean => {
+    return !!readableText(text);
+};
+
+/** A nested `<style>` is dropped, not concealed, so its CSS must not count as hidden text. */
+const subtreeTextOutsideStyles = (element: Element): string => {
+    return [...element.childNodes]
+        .map((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                return node.textContent ?? '';
+            }
+            if (node.nodeType === Node.ELEMENT_NODE && (node as Element).tagName !== 'STYLE') {
+                return subtreeTextOutsideStyles(node as Element);
+            }
+            return '';
+        })
+        .join('');
+};
+
+/**
+ * The preheader idiom: text hidden in the body so it shows only as the inbox snippet. Read from the computed
+ * style, as `mso-hide` paints nothing in a browser and raw CSS text carries comments and custom properties.
+ */
+const isPreheaderStyle = (style: CSSStyleDeclaration): boolean => {
+    return style.display === 'none' && parseFloat(style.maxHeight) === 0;
+};
+
+/** Only the first, and only at snippet length, so a sender cannot exempt any amount of hidden text. */
+const findPreheader = (hidden: Element[], styleOf: ComputedStyleReader): Element | undefined => {
+    const preheader = hidden.find((element) => {
+        return isPreheaderStyle(styleOf(element));
+    });
+    if (!preheader || readableText(subtreeTextOutsideStyles(preheader)).length > PREHEADER_MAX_LENGTH) {
+        return undefined;
+    }
+    return preheader;
+};
+
+/** A newsletter's hidden preheader is not concealment worth reporting, and neither is an empty hidden element. */
+const removesReadableText = (hidden: Element[], ownTextConcealed: Element[], styleOf: ComputedStyleReader): boolean => {
+    const preheader = findPreheader(hidden, styleOf);
+    const isInPreheader = (element: Element): boolean => {
+        return !!preheader?.contains(element);
+    };
+
+    return (
+        hidden.some((element) => {
+            return !isInPreheader(element) && hasReadableText(subtreeTextOutsideStyles(element));
+        }) ||
+        ownTextConcealed.some((element) => {
+            return (
+                !isInPreheader(element) &&
+                ownTextNodes(element).some((node) => {
+                    return hasReadableText(node.textContent);
+                })
+            );
+        })
+    );
+};
+
 /** Unparseable is not invisible: jsdom reports `canvastext`, which tinycolor rejects. */
 const isUnreadable = (element: Element, styleOf: ComputedStyleReader): boolean => {
     const color = tinycolor(styleOf(element).color);
@@ -154,8 +224,11 @@ const isUnreadable = (element: Element, styleOf: ComputedStyleReader): boolean =
     return tinycolor.readability(painted, background) < UNREADABLE_CONTRAST;
 };
 
-/** Decide before mutating: removing a `<style>` withdraws rules the later elements are read against. */
-const stripConcealed = (body: HTMLElement, view: Window): void => {
+/**
+ * Decide before mutating: removing a `<style>` withdraws rules the later elements are read against. Returns
+ * whether any text was removed; a dropped `<style>` does not count.
+ */
+const stripConcealed = (body: HTMLElement, view: Window): boolean => {
     const elements = [body, ...body.querySelectorAll<HTMLElement>('*')];
     if (elements.length > MAX_ELEMENTS) {
         // Fail closed: a tool error beats handing over an unchecked body.
@@ -182,6 +255,8 @@ const stripConcealed = (body: HTMLElement, view: Window): void => {
         }
     });
 
+    const textRemoved = removesReadableText(hidden, ownTextConcealed, styleOf);
+
     // Turndown emits a style element's text content, so raw CSS would reach the model as prose.
     styles.forEach((style) => style.remove());
     // Own text only: a child that restores its colour, size or visibility is visible.
@@ -192,6 +267,8 @@ const stripConcealed = (body: HTMLElement, view: Window): void => {
     });
     // Detached, the body would still hand its content back to the caller holding it.
     hidden.forEach((element) => (element === body ? body.replaceChildren() : element.remove()));
+
+    return textRemoved;
 };
 
 /**
@@ -280,13 +357,33 @@ const inIsolatedDocument = <T>(html: string, read: (body: HTMLElement, view: Win
     }
 };
 
+export interface VisibleLink {
+    text: string;
+    href: string;
+}
+
+export interface VisibleText {
+    text: string;
+    concealedTextRemoved: boolean;
+    links: VisibleLink[];
+}
+
+const readVisibleLinks = (body: HTMLElement): VisibleLink[] => {
+    return [...body.querySelectorAll('a[href]')].map((anchor) => {
+        return {
+            text: (anchor.textContent ?? '').replace(/\s+/g, ' ').trim(),
+            href: anchor.getAttribute('href') ?? '',
+        };
+    });
+};
+
 /**
  * The model-facing body of an email, with text the reader could not see removed. Lumo-only: `toText` drives
  * the composer's downconvert, and that output must not change.
  */
-export const toVisibleText = (message: MessageState): string => {
+export const readVisibleText = (message: MessageState): VisibleText => {
     if (isPlainText(message.data)) {
-        return getPlainTextContent(message);
+        return { text: getPlainTextContent(message), concealedTextRemoved: false, links: [] };
     }
 
     // Serialized, never the store's own document: the renderer draws from that tree.
@@ -294,8 +391,8 @@ export const toVisibleText = (message: MessageState): string => {
     // Renderer rules first, as in its frame, so the email's own rules still win at equal specificity.
     const html = rendererLinkStyle() + withoutRemoteLoads(headStyles(stored) + bodyContent(stored));
     const visible = inIsolatedDocument(html, (body, view) => {
-        stripConcealed(body, view);
-        return body.innerHTML;
+        const concealedTextRemoved = stripConcealed(body, view);
+        return { html: body.innerHTML, concealedTextRemoved, links: readVisibleLinks(body) };
     });
 
     if (visible === undefined) {
@@ -303,5 +400,13 @@ export const toVisibleText = (message: MessageState): string => {
         throw new Error('Cannot read the email body: no isolated document to resolve the cascade in.');
     }
 
-    return exportPlainText(visible).trim();
+    return {
+        text: exportPlainText(visible.html).trim(),
+        concealedTextRemoved: visible.concealedTextRemoved,
+        links: visible.links,
+    };
+};
+
+export const toVisibleText = (message: MessageState): string => {
+    return readVisibleText(message).text;
 };
