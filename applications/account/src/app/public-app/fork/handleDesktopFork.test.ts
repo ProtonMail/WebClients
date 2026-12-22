@@ -86,6 +86,10 @@ describe('handleDesktopFork', () => {
         await expect(setup(search, childClientId)).rejects.toThrow('Invalid app specified');
     });
 
+    it.each(['linux-bridge', 'macos-bridge', 'windows-bridge'])('signs %s in to Bridge', async (childClientId) => {
+        expect((await getForkParameters('app=bridge', childClientId)).app).toBe(APPS.PROTONBRIDGE);
+    });
+
     it.each([
         ['app=mail', 'cli-pass'],
         ['app=mail', 'macos-pass'],

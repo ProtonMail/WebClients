@@ -87,6 +87,7 @@ export const APPS = {
     PROTONSPACES: 'proton-spaces',
     PROTONCONSOLE: 'proton-console',
     PROTONTRANSLATE: 'proton-translate',
+    PROTONBRIDGE: 'proton-bridge',
 } as const;
 
 interface AppConfiguration {
@@ -360,6 +361,16 @@ export const APPS_CONFIGURATION: { [key in APP_NAMES]: AppConfiguration } = {
         icon: 'brand-proton',
         settingsSlug: 'translate',
         product: Product.Lumo,
+    },
+    [APPS.PROTONBRIDGE]: {
+        publicPath: '',
+        subdomain: '',
+        name: `${MAIL_APP_NAME} Bridge`,
+        bareName: 'Bridge',
+        clientID: 'bridge',
+        icon: 'brand-proton-mail',
+        settingsSlug: '',
+        product: Product.Mail,
     },
     [APPS.PROTONSPACES]: {
         publicPath: '',
