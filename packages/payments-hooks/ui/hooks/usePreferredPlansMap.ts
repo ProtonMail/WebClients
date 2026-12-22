@@ -1,6 +1,5 @@
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
 import type { Currency } from '@proton/payments/core/interface';
@@ -10,7 +9,7 @@ import { getPlansMap as getPlansMapInner } from '@proton/payments/core/subscript
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import { useMultiSubscriptionContext } from '../../react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '../../react-extensions/useMultiSubscriptionContextWithLoading';
 
 type PreferredCurrencyOverrides = Partial<Parameters<typeof getPreferredCurrency>[0]>;
 
@@ -56,8 +55,7 @@ export const getPreferredPlansMap = ({
 export const usePreferredPlansMap = (currencyFallback?: boolean): PreferredPlansMapHook => {
     const [plansData, plansLoading] = usePlans();
     const [status, statusLoading] = usePaymentStatus();
-    const [, subscriptionLoading] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const [user] = useUser();
 
     const getPlansMap = (overrides: PreferredCurrencyOverrides = {}) => {
@@ -74,6 +72,6 @@ export const usePreferredPlansMap = (currencyFallback?: boolean): PreferredPlans
     return {
         ...getPlansMap(),
         getPlansMap,
-        plansMapLoading: plansLoading || statusLoading || subscriptionLoading,
+        plansMapLoading: plansLoading || statusLoading || loadingMultiSubscriptionContext,
     };
 };

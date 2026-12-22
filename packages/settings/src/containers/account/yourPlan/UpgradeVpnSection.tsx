@@ -6,7 +6,7 @@ import SettingsSectionWide from '@proton/components/containers/account/SettingsS
 import { useUpsellsToDisplay } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import UpsellPanels from '@proton/components/containers/payments/subscription/panels/UpsellPanels';
 import useLoad from '@proton/components/hooks/useLoad';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';
@@ -24,8 +24,8 @@ const UpgradeVpnSectionInner = ({ app }: Props) => {
     const [user] = useUser();
     const [plansResult, loadingPlans] = usePlans();
     const freePlan = plansResult?.freePlan || FREE_PLAN;
-    const [subscription, loadingSubscription] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [subscription] = useSubscription();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const openSubscriptionModal = useSubscriptionModalRaw();
     const { plansMap, plansMapLoading } = usePreferredPlansMap();
 
@@ -42,7 +42,7 @@ const UpgradeVpnSectionInner = ({ app }: Props) => {
         ...pick(user, ['canPay', 'isFree', 'hasPaidMail']),
     });
 
-    const loading = loadingSubscription || loadingPlans || plansMapLoading || upsellsLoading;
+    const loading = loadingMultiSubscriptionContext || loadingPlans || plansMapLoading || upsellsLoading;
 
     if (!subscription || loading) {
         return <Loader />;

@@ -1,10 +1,9 @@
 import { screen } from '@testing-library/react';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { getModelState } from '@proton/account/testing/getModelState';
 import { userDefault } from '@proton/components/hooks/helpers/tests/useUser';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
@@ -26,11 +25,8 @@ vi.mock('@proton/components/containers/payments/subscription/PlanSelection', () 
 vi.mock('../../ui/context/PaymentContext', () => ({
     PaymentsContextProvider: ({ children }: { children: any }) => children,
 }));
-vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
-    useEntitlementCatalog: vi.fn(() => [undefined, false]),
-}));
-vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContext', () => ({
-    useMultiSubscriptionContext: vi.fn(),
+vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading', () => ({
+    useMultiSubscriptionContextWithLoading: vi.fn(),
 }));
 vi.mock('@proton/payments-hooks/react-extensions/usePaymentsApi', () => ({
     usePaymentsApi: () => ({ paymentsApi: {} }),
@@ -50,8 +46,7 @@ vi.mock('./plansSectionTelemetry', () => ({
     }),
 }));
 
-const mockUseMultiSubscriptionContext = vi.mocked(useMultiSubscriptionContext);
-const mockUseEntitlementCatalog = vi.mocked(useEntitlementCatalog);
+const mockUseMultiSubscriptionContextWithLoading = vi.mocked(useMultiSubscriptionContextWithLoading);
 
 const webMailPlus = buildSubscription({ planName: PLANS.MAIL, currency: 'CHF', cycle: CYCLE.YEARLY });
 const webLumoPlus = buildLumoSubscription(PLANS.LUMO, { Cycle: CYCLE.MONTHLY, Currency: 'CHF' });
@@ -65,7 +60,7 @@ const renderPlansSection = ({
     loadedSubscription: Subscription;
     multiSubscriptionContext: MultiSubscriptionContext;
 }) => {
-    mockUseMultiSubscriptionContext.mockReturnValue(multiSubscriptionContext);
+    mockUseMultiSubscriptionContextWithLoading.mockReturnValue([multiSubscriptionContext, false]);
 
     renderWithProviders(<PlansSection app={app} />, {
         preloadedState: {
@@ -127,8 +122,10 @@ describe('PlansSection default cycle', () => {
 
 describe('PlansSection while the entitlement catalog loads', () => {
     it('waits for the entitlement catalog before choosing the cycle and plans', () => {
-        mockUseEntitlementCatalog.mockReturnValueOnce([undefined, true]);
-        mockUseMultiSubscriptionContext.mockReturnValue(buildMultiSubscriptionContextFromSubscription(webMailPlus));
+        mockUseMultiSubscriptionContextWithLoading.mockReturnValue([
+            buildMultiSubscriptionContextFromSubscription(webMailPlus),
+            true,
+        ]);
 
         renderWithProviders(<PlansSection app={APPS.PROTONMAIL} />, {
             preloadedState: {

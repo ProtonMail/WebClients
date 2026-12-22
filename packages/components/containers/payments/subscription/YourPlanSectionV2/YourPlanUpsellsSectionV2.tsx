@@ -2,7 +2,6 @@ import { type ReactNode, useEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -10,7 +9,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useLoading from '@proton/hooks/useLoading';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { isPaymentsPreloaded, usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
@@ -136,7 +135,7 @@ export type UpsellsHook = {
 const upsellCycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
 
 const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionProps) => {
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const { subscriptions, entitlementCatalog } = multiSubscriptionContext;
     const isOffered = (plan: PLANS) => isPlanOffered(multiSubscriptionContext, { [plan]: 1 }, upsellCycles);
     const showsDuo = isOffered(PLANS.DUO);
@@ -991,7 +990,7 @@ const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionPro
 
     return {
         upsellSection: upsellSection?.element,
-        loading,
+        loading: loading || loadingMultiSubscriptionContext,
     };
 };
 
@@ -1005,9 +1004,8 @@ export const YourPlanUpsellsSectionV2 = ({ app }: YourPlanSectionV2Props) => {
     const { APP_NAME } = useConfig();
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscription] = useSubscription();
     const { plansMap, plansMapLoading } = usePreferredPlansMap();
-    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
     const freePlan = plansResult?.freePlan || FREE_PLAN;
     const [preferredCurrency, loadingCurrency] = useAutomaticCurrency();
     const currentPlanIDs = getPlanIDs(subscription);
@@ -1022,13 +1020,7 @@ export const YourPlanUpsellsSectionV2 = ({ app }: YourPlanSectionV2Props) => {
         plansMap,
     });
 
-    const loading =
-        loadingSubscription ||
-        loadingEntitlementCatalog ||
-        loadingPlans ||
-        plansMapLoading ||
-        upsellLoading ||
-        loadingCurrency;
+    const loading = loadingPlans || plansMapLoading || upsellLoading || loadingCurrency;
 
     const hasTrackedPageView = useRef(false);
 

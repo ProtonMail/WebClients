@@ -4,7 +4,6 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { c, msgid } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -15,7 +14,7 @@ import useModalState from '@proton/components/components/modalTwo/useModalState'
 import Prompt from '@proton/components/components/prompt/Prompt';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useLoad from '@proton/components/hooks/useLoad';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import {
@@ -236,7 +235,7 @@ export const AutomaticSubscriptionModal = () => {
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
     const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
 
     const [user] = useUser();
     const tmpProps = useRef<{ props: OpenCallbackProps; eligibility: Eligibility } | undefined>(undefined);
@@ -244,7 +243,6 @@ export const AutomaticSubscriptionModal = () => {
     const [unavailableModalProps, setUnavailableModal, renderUnavailableModal] = useModalState();
     const [promotionAppliedProps, setPromotionAppliedModal, renderPromotionAppliedModal] = useModalState();
     const [paymentStatus, loadingPaymentStatus] = usePaymentStatus();
-    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
     const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
 
     const goToApp = useAppLink();
@@ -259,7 +257,7 @@ export const AutomaticSubscriptionModal = () => {
             loadingSubscriptions ||
             loadingSubscriptionModal ||
             loadingPaymentStatus ||
-            loadingEntitlementCatalog ||
+            loadingMultiSubscriptionContext ||
             !paymentStatus
         ) {
             return;
@@ -434,7 +432,7 @@ export const AutomaticSubscriptionModal = () => {
         loadingPlans,
         loadingSubscriptions,
         loadingPaymentStatus,
-        loadingEntitlementCatalog,
+        loadingMultiSubscriptionContext,
         paymentStatus,
         subscriptions,
         multiSubscriptionContext,

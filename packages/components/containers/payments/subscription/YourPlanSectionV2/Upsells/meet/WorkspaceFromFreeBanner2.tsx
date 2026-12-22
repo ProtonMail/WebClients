@@ -1,13 +1,11 @@
 import { c } from 'ttag';
 
-import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { hasFreeOrPlus } from '@proton/payments/core/subscription/helpers';
@@ -34,9 +32,7 @@ import { PlanIcon } from '../../PlanIcon';
 
 const BundleUpsellBanner = () => {
     const [user] = useUser();
-    const [, loadingSubscriptions] = useAllSubscriptions();
-    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const plan = PLANS.BUNDLE_PRO_2024;
 
@@ -45,7 +41,7 @@ const BundleUpsellBanner = () => {
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
 
-    const loading = loadingSubscriptions || loadingEntitlementCatalog || loadingPlans;
+    const loading = loadingMultiSubscriptionContext || loadingPlans;
 
     if (!plans || loading) {
         return null;

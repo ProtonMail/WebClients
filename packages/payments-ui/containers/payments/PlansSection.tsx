@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
@@ -21,7 +20,7 @@ import useLoad from '@proton/components/hooks/useLoad';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useMultiSubscriptionContextWithLoading } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContextWithLoading';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { getDefaultSelectedProductPlans } from '@proton/payments-hooks/subscription/helpers/payment';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
@@ -74,8 +73,8 @@ const PlansSectionInner = ({ app }: Props) => {
     const [loading, withLoading] = useLoading();
     const [user] = useUser();
     const { APP_NAME } = useConfig();
-    const [subscription = FREE_SUBSCRIPTION, loadingSubscription] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [subscription = FREE_SUBSCRIPTION] = useSubscription();
+    const [multiSubscriptionContext, loadingMultiSubscriptionContext] = useMultiSubscriptionContextWithLoading();
     const [organization, loadingOrganization] = useOrganization();
     const [plansResult, loadingPlans] = usePlans();
     const [paymentStatus, statusLoading] = usePaymentStatus();
@@ -100,11 +99,9 @@ const PlansSectionInner = ({ app }: Props) => {
 
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const { sendPageLoad, sendCtaClick, sendSubscriptionSuccess } = usePlansSectionTelemetry({ app });
-    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
     const isLoading =
         loadingPlans ||
-        loadingEntitlementCatalog ||
-        loadingSubscription ||
+        loadingMultiSubscriptionContext ||
         loadingOrganization ||
         statusLoading ||
         !paymentStatus ||
