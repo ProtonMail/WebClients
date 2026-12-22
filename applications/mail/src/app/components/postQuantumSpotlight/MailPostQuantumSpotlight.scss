@@ -1,0 +1,19 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+$inset: rem(16);
+
+// Mirrors .drawer-sidebar's min-inline-size
+$drawer-sidebar-width: rem(46);
+
+// Mirrors LumoFloatingPanel's clearance for the drawer's show button, when the drawer icon strip is hidden
+$drawer-button-clearance: rem(32);
+
+// Kept clear of the drawer icon strip; the Lumo cat steps aside while it shows (`bottomRightSpotlightShown`)
+.post-quantum-spotlight {
+	inset-block-end: $inset;
+	inset-inline-end: $inset + $drawer-button-clearance;
+
+	&--drawer-sidebar {
+		inset-inline-end: $drawer-sidebar-width + $inset;
+	}
+}

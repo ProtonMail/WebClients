@@ -14,6 +14,7 @@ import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 import { getItem } from '@proton/shared/lib/helpers/storage';
 
 import { useMailSelector } from '../../store/hooks';
+import { selectBottomRightSpotlightShown } from '../../store/layout/layoutSliceSelectors';
 import type { PublisherProps } from '../provider/PublishedProvider';
 import { PublishedProvider } from '../provider/PublishedProvider';
 import { usePublishToProvider } from '../provider/usePublishToProvider';
@@ -91,6 +92,9 @@ const LumoFloatingPanelBody = memo(function LumoFloatingPanelBody({ onValue }: P
     const [isCatHidden, setIsCatHidden] = useState(false);
     const [isCatDismissed, setIsCatDismissed] = useState(false);
     const hasComposers = useMailSelector(selectComposersCount) > 0;
+    // A spotlight at the bottom right takes the corner like a composer does, so the panel steps aside the same way
+    const hasBottomRightSpotlight = useMailSelector(selectBottomRightSpotlightShown);
+    const isCornerTaken = hasComposers || hasBottomRightSpotlight;
     const { appInView, toggleDrawerApp, showDrawerSidebar } = useDrawer();
     const { assistantOpened } = useLumoMailTelemetry();
     const { offline } = useApiStatus();
@@ -99,8 +103,8 @@ const LumoFloatingPanelBody = memo(function LumoFloatingPanelBody({ onValue }: P
     const canOpenDrawer = !offline && isOnline;
 
     useEffect(() => {
-        setSideState(hasComposers ? composersOpened : composersClosed);
-    }, [hasComposers]);
+        setSideState(isCornerTaken ? composersOpened : composersClosed);
+    }, [isCornerTaken]);
 
     // The sidebar button is the only visible way back from a dismiss, so hiding the sidebar brings the cat back
     useEffect(() => {
