@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { CondensedAddonRow } from './CondensedAddonRow';
-import { CondensedAddonsCard } from './CondensedAddonsCard';
 
 const onAddMock = vi.fn();
 
@@ -11,7 +10,9 @@ const description = 'Lumo is a privacy-first AI';
 const renderRow = () =>
     render(
         <CondensedAddonRow
+            icon={<span>icon</span>}
             name="Lumo"
+            subtitle="Privacy-first AI assistant"
             price={<span>€1 per month</span>}
             description={description}
             onAdd={onAddMock}
@@ -24,10 +25,12 @@ beforeEach(() => {
 });
 
 describe('CondensedAddonRow', () => {
-    it('should show the name and the price', () => {
+    it('should show the icon, the name, the subtitle and the price', () => {
         renderRow();
 
+        expect(screen.getByText('icon')).toBeInTheDocument();
         expect(screen.getByText('Lumo')).toBeInTheDocument();
+        expect(screen.getByText('Privacy-first AI assistant')).toBeInTheDocument();
         expect(screen.getByText('€1 per month')).toBeInTheDocument();
     });
 
@@ -84,19 +87,5 @@ describe('CondensedAddonRow', () => {
 
         await userEvent.keyboard('{Enter}');
         expect(onAddMock).toHaveBeenCalledTimes(1);
-    });
-});
-
-describe('CondensedAddonsCard', () => {
-    it('should wrap each child in its own row', () => {
-        render(
-            <CondensedAddonsCard>
-                <span>first</span>
-                <span>second</span>
-            </CondensedAddonsCard>
-        );
-
-        const card = screen.getByTestId('condensed-addons-card');
-        expect(card.querySelectorAll('.condensed-addons-card-row')).toHaveLength(2);
     });
 });

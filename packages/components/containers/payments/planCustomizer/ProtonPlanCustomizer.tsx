@@ -7,13 +7,12 @@ import type { AddonFlags, CustomizerCopyContext } from '@proton/payments/core/ad
 import { type ADDON_NAMES, ADDON_PREFIXES, FREE_SUBSCRIPTION } from '@proton/payments/core/constants';
 import type { CouponConfigMetadata } from '@proton/payments/core/coupon-config/interface';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
-import { getAddonType } from '@proton/payments/core/plan/addons';
+import { getAddonType, hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
 import { setQuantity } from '@proton/payments/core/planIDs';
-import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
+import { type MaybeFreeSubscription, getPlanIDs } from '@proton/payments/core/subscription/helpers';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
-import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -22,13 +21,13 @@ import clsx from '@proton/utils/clsx';
 
 import Price from '../../../components/price/Price';
 import ScribeAddon from '../ScribeAddon';
-import { CondensedAddonsCard } from './CondensedAddonsCard';
 import { IPsNumberCustomiser } from './IPsNumberCustomiser';
 import LumoAddon from './LumoAddon';
 import MeetAddon from './MeetAddon';
 import { NumberCustomiser } from './NumberCustomiser';
 import type { CustomiserMode, SharedAddonCustomizerProps } from './addonCustomizerHelpers';
 import { computeAddonCustomizerItems } from './addonCustomizerHelpers';
+import { useCheckoutAddonsPlacement } from './useCheckoutAddonsPlacement';
 
 import './ProtonPlanCustomizer.scss';
 
@@ -180,48 +179,34 @@ export interface Props extends ComponentPropsWithoutRef<'div'> {
     separator?: boolean;
     telemetryContext: PaymentTelemetryContext;
     header?: ReactNode;
-    /** App the checkout was opened from; Lumo/Meet addons are hidden for Mail and Calendar. */
-    app?: ProductParam;
-    /** Checkout experiment CheckoutCondensedAddons: group Lumo/Meet into one card. Only SubscriptionContainer passes it. */
-    condensedAddons?: boolean;
     multiSubscriptionContext: MultiSubscriptionContext;
 }
 
-const isCondensableAddon = (addonName: ADDON_NAMES) => {
+const isOptionalAddon = (addonName: ADDON_NAMES) => {
     const addonType = getAddonType(addonName);
     return addonType === ADDON_PREFIXES.LUMO || addonType === ADDON_PREFIXES.MEET;
 };
 
-export const ProtonPlanCustomizer = ({
-    cycle,
-    mode,
-    currency,
-    onChangePlanIDs,
-    selectedPlanIDs,
-    plansMap,
-    loading,
-    latestSubscription = FREE_SUBSCRIPTION,
-    isTrialMode = false,
-    allowedAddonTypes,
-    addonFlags = {},
-    couponConfig,
-    className,
-    showUsersTooltip,
-    audience,
-    separator = false,
-    telemetryContext,
-    header,
-    app,
-    condensedAddons = false,
-    multiSubscriptionContext,
-    ...rest
-}: Props) => {
-    const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
-
-    const normalizedSelectedPlan = SelectedPlan.createNormalized(selectedPlanIDs, plansMap, cycle, currency);
-
-    const addonCustomizerItems = computeAddonCustomizerItems({
-        normalizedSelectedPlan,
+const getAddonCustomizerItems = (
+    {
+        cycle,
+        mode,
+        currency,
+        onChangePlanIDs,
+        selectedPlanIDs,
+        plansMap,
+        loading,
+        latestSubscription = FREE_SUBSCRIPTION,
+        isTrialMode = false,
+        allowedAddonTypes,
+        addonFlags = {},
+        couponConfig,
+        multiSubscriptionContext,
+    }: Props,
+    scribeToLumo: boolean
+) =>
+    computeAddonCustomizerItems({
+        normalizedSelectedPlan: SelectedPlan.createNormalized(selectedPlanIDs, plansMap, cycle, currency),
         plansMap,
         cycle,
         loading,
@@ -233,13 +218,45 @@ export const ProtonPlanCustomizer = ({
         scribeToLumo,
         couponConfig,
         isSignup: mode === 'signup',
-        app,
         multiSubscriptionContext,
     });
 
-    if (addonCustomizerItems.length === 0) {
-        return null;
-    }
+/**
+ * Whether the checkout shows Meet or Lumo, from the same add-on items the customizer renders. An add-on the user
+ * already has and cannot change renders nothing (NumberCustomiser), unless Meet is locked to the members.
+ */
+export const getHasOptionalAddonOffered = (props: Props) => {
+    const isMeetLocked =
+        SelectedPlan.createNormalized(props.selectedPlanIDs, props.plansMap, props.cycle, props.currency).getTotal(
+            'MaxMembers'
+        ) > 0;
+    return getAddonCustomizerItems(props, false).some(
+        ({ addonName, sharedAddonCustomizerProps: { value, min, max } }) => {
+            if (!isOptionalAddon(addonName)) {
+                return false;
+            }
+            const canChange = value === 0 || max === undefined || min === undefined || max > min;
+            return canChange || (isMeetLocked && getAddonType(addonName) === ADDON_PREFIXES.MEET);
+        }
+    );
+};
+
+const useAddonCustomizerItems = (props: Props) => {
+    const {
+        cycle,
+        mode,
+        currency,
+        onChangePlanIDs,
+        selectedPlanIDs,
+        plansMap,
+        showUsersTooltip,
+        audience,
+        telemetryContext,
+    } = props;
+    const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
+
+    const normalizedSelectedPlan = SelectedPlan.createNormalized(selectedPlanIDs, plansMap, cycle, currency);
+    const addonCustomizerItems = getAddonCustomizerItems(props, scribeToLumo);
 
     const renderItem = (
         {
@@ -270,26 +287,50 @@ export const ProtonPlanCustomizer = ({
         />
     );
 
-    const renderItems = () => {
-        if (!condensedAddons) {
-            return addonCustomizerItems.map((item) => renderItem(item));
-        }
+    return { addonCustomizerItems, renderItem };
+};
 
-        // The card takes the place of the first Lumo/Meet item, the other items keep their order
-        const condensableItems = addonCustomizerItems.filter(({ addonName }) => isCondensableAddon(addonName));
-        const cardIndex = addonCustomizerItems.findIndex(({ addonName }) => isCondensableAddon(addonName));
+export const ProtonPlanCustomizer = (props: Props) => {
+    const {
+        selectedPlanIDs,
+        latestSubscription = FREE_SUBSCRIPTION,
+        mode,
+        className,
+        separator = false,
+        header,
+        cycle,
+        currency,
+        onChangePlanIDs,
+        plansMap,
+        loading,
+        isTrialMode,
+        allowedAddonTypes,
+        addonFlags,
+        couponConfig,
+        showUsersTooltip,
+        audience,
+        telemetryContext,
+        multiSubscriptionContext,
+        ...rest
+    } = props;
+    const { placement } = useCheckoutAddonsPlacement(selectedPlanIDs, mode);
+    const { addonCustomizerItems, renderItem } = useAddonCustomizerItems(props);
 
-        return addonCustomizerItems.flatMap((item, index) => {
-            if (index === cardIndex) {
-                return [
-                    <CondensedAddonsCard key="condensed-addons">
-                        {condensableItems.map((condensableItem) => renderItem(condensableItem, true))}
-                    </CondensedAddonsCard>,
-                ];
-            }
-            return isCondensableAddon(item.addonName) ? [] : [renderItem(item)];
-        });
+    const ownedPlanIDs = [selectedPlanIDs, getPlanIDs(latestSubscription)];
+    const isOwned = (addonName: ADDON_NAMES) => {
+        const addonType = getAddonType(addonName);
+        return !!addonType && ownedPlanIDs.some((planIDs) => hasAddonFromPlanIDs(addonType, planIDs));
     };
+    const items = addonCustomizerItems.filter(({ addonName }) => {
+        if (placement === 'default' || !isOptionalAddon(addonName)) {
+            return true;
+        }
+        return placement === 'no-addons' && isOwned(addonName);
+    });
+
+    if (items.length === 0) {
+        return null;
+    }
 
     return (
         <>
@@ -302,8 +343,37 @@ export const ProtonPlanCustomizer = ({
                 ])}
                 {...rest}
             >
-                {renderItems()}
+                {items.map((item) => renderItem(item))}
             </div>
         </>
+    );
+};
+
+const OptionalAddonsSection = ({ className, children }: { className?: string; children: ReactNode }) => (
+    <div className={clsx(['optional-addons', className])} data-testid="optional-addons">
+        <h3 className="text-sm text-semibold text-uppercase color-weak mb-2">{c('Label').t`Optional add-ons`}</h3>
+        <div className="optional-addons-card border rounded-lg">{children}</div>
+    </div>
+);
+
+/** Renders only in the `optional` arm of the CheckoutAddonsPlacement experiment. */
+export const OptionalAddons = (props: Props) => {
+    const { placement } = useCheckoutAddonsPlacement(props.selectedPlanIDs, props.mode);
+    const { addonCustomizerItems, renderItem } = useAddonCustomizerItems(props);
+    const optionalItems = addonCustomizerItems.filter(({ addonName }) => isOptionalAddon(addonName));
+
+    if (placement !== 'optional' || (optionalItems.length === 0 && !props.children)) {
+        return null;
+    }
+
+    return (
+        <OptionalAddonsSection className={props.className}>
+            {optionalItems.map((item) => (
+                <div key={item.addonName} className="optional-addons-row">
+                    {renderItem(item, true)}
+                </div>
+            ))}
+            {props.children}
+        </OptionalAddonsSection>
     );
 };

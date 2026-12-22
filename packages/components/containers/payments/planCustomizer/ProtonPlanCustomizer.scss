@@ -3,3 +3,23 @@
 	border-block-end: 1px solid var(--border-norm);
 	margin-block-end: var(--space-6);
 }
+
+.optional-addons-card {
+	background: linear-gradient(85deg, rgb(112 76 255 / 0.15) 0%, rgb(70 26 255 / 0.04) 100%);
+}
+
+.optional-addons-row {
+	padding: var(--space-4);
+
+	&:empty {
+		display: none;
+	}
+
+	&:not(:empty) ~ &:not(:empty) {
+		border-block-start: 1px solid var(--border-weak);
+	}
+}
+
+.optional-addons:not(:has(.optional-addons-row:not(:empty))) {
+	display: none;
+}

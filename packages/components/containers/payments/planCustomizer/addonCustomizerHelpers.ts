@@ -20,7 +20,6 @@ import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/h
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
-import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
@@ -340,7 +339,6 @@ export function computeAddonCustomizerItems({
     scribeToLumo = false,
     couponConfig,
     isSignup,
-    app,
     multiSubscriptionContext,
 }: {
     normalizedSelectedPlan: SelectedPlan;
@@ -355,7 +353,6 @@ export function computeAddonCustomizerItems({
     allowedAddonTypes?: ADDON_PREFIXES[];
     couponConfig?: CouponConfigMetadata;
     isSignup: boolean;
-    app?: ProductParam;
     multiSubscriptionContext: MultiSubscriptionContext;
 }): AddonCustomizerItem[] {
     const visibilityContext = {
@@ -363,7 +360,6 @@ export function computeAddonCustomizerItems({
         couponConfig,
         planIDs: normalizedSelectedPlan.planIDs,
         isSignup,
-        app,
         multiSubscriptionContext,
     };
 

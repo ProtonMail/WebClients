@@ -276,8 +276,8 @@ describe('event payloads sent to Proton Analytics', () => {
         expect(sentEvent()).toMatchSnapshot();
     });
 
-    it('checkout_condensed_addons_experiment_seen', () => {
-        checkoutTelemetry.subscriptionContainer.reportCheckoutCondensedAddonsExperimentSeen({ variant: 'condensed' });
+    it('checkout_addons_placement_seen', () => {
+        checkoutTelemetry.subscriptionContainer.reportCheckoutAddonsPlacementSeen({ variant: 'optional' });
 
         expect(sentEvent()).toMatchSnapshot();
     });

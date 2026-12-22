@@ -1,4 +1,3 @@
-import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { FeatureFlag } from '@proton/unleash/Flags';
 
 import type { ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
@@ -20,8 +19,6 @@ export interface AddonCustomizerContext {
     featureFlagEnabled: boolean;
     /** True when rendered in a signup flow (some addons hide at signup). */
     isSignup: boolean;
-    /** App the checkout was opened from (some addons hide in Mail/Calendar contexts). */
-    app?: ProductParam;
     multiSubscriptionContext: MultiSubscriptionContext;
 }
 

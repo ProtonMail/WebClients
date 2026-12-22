@@ -5,11 +5,12 @@ import { ADDON_NAMES, ADDON_PREFIXES, CYCLE, FREE_SUBSCRIPTION, PLANS } from '@p
 import type { FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { noSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { buildMultiSubscriptionContext } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { PLANS_MAP } from '@proton/payments/testing/data-plans';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
-import { type Props, ProtonPlanCustomizer } from './ProtonPlanCustomizer';
+import { OptionalAddons, type Props, ProtonPlanCustomizer, getHasOptionalAddonOffered } from './ProtonPlanCustomizer';
 
 const onChangePlanIDsMock = vi.fn();
 
@@ -24,17 +25,23 @@ vi.mock('@proton/unleash/standaloneClient', () => ({
     getStandaloneUnleashClient: () => ({ isEnabled: (...args: any[]) => mockIsEnabled(...args) }),
 }));
 
+const mockUseConfig = vi.fn().mockReturnValue({ APP_NAME: 'proton-account' });
 vi.mock('@proton/app-context/useConfig', () => ({
     __esModule: true,
-    useConfig: vi.fn().mockReturnValue({
-        APP_NAME: 'proton-account',
-    }),
+    useConfig: () => mockUseConfig(),
+}));
+
+const mockVariantName = vi.fn().mockReturnValue('disabled');
+vi.mock('@proton/unleash/useVariant', () => ({
+    useVariant: () => ({ name: mockVariantName() }),
 }));
 
 beforeEach(() => {
     vi.clearAllMocks();
     mockUseFlag.mockReturnValue(false);
     mockIsEnabled.mockReturnValue(false);
+    mockUseConfig.mockReturnValue({ APP_NAME: 'proton-account' });
+    mockVariantName.mockReturnValue('disabled');
 });
 
 const buildProps = ({
@@ -528,21 +535,30 @@ it('should balance scribes and lumos when total exceeds members', () => {
     });
 });
 
-describe('condensed add-ons', () => {
+describe('optional add-ons', () => {
     const unlimitedProps = buildProps({ selectedPlanIDs: { [PLANS.BUNDLE]: 1 }, meetAddonEnabled: true });
 
-    it('should keep the banners when condensedAddons is not passed', () => {
-        render(<ProtonPlanCustomizer {...unlimitedProps} />);
+    beforeEach(() => {
+        mockVariantName.mockReturnValue('optional');
+    });
+
+    const renderDefaultPlacement = (props: Props) => {
+        mockVariantName.mockReturnValue('default');
+        return render(<ProtonPlanCustomizer {...props} />);
+    };
+
+    it('should keep the banners in the default placement', () => {
+        renderDefaultPlacement(unlimitedProps);
 
         expect(screen.getByTestId('lumo-addon-banner')).toBeInTheDocument();
         expect(screen.getByTestId('meet-addon-banner')).toBeInTheDocument();
-        expect(screen.queryByTestId('condensed-addons-card')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('optional-addons')).not.toBeInTheDocument();
     });
 
     it('should group Meet then Lumo into one card instead of the banners', () => {
-        render(<ProtonPlanCustomizer {...unlimitedProps} condensedAddons />);
+        render(<OptionalAddons {...unlimitedProps} />);
 
-        const cards = screen.getAllByTestId('condensed-addons-card');
+        const cards = screen.getAllByTestId('optional-addons');
         expect(cards).toHaveLength(1);
         expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
         expect(screen.queryByTestId('meet-addon-banner')).not.toBeInTheDocument();
@@ -582,18 +598,20 @@ describe('condensed add-ons', () => {
     ])(
         'should show the same added state as today inside the card once $addon is added',
         ({ addon, rowTestId, otherRowTestId }) => {
-            const { rerender } = render(<ProtonPlanCustomizer {...unlimitedProps} condensedAddons />);
+            const { rerender } = render(<OptionalAddons {...unlimitedProps} />);
 
             fireEvent.click(screen.getByTestId(`${rowTestId}-add-button`));
             const newPlanIDs = { [PLANS.BUNDLE]: 1, [addon]: 1 };
             expect(onChangePlanIDsMock).toHaveBeenCalledWith(newPlanIDs);
 
+            mockVariantName.mockReturnValue('default');
             rerender(<ProtonPlanCustomizer {...unlimitedProps} selectedPlanIDs={newPlanIDs} />);
             const controlTestIds = getRenderedTestIds();
             expect(controlTestIds.length).toBeGreaterThan(0);
 
-            rerender(<ProtonPlanCustomizer {...unlimitedProps} selectedPlanIDs={newPlanIDs} condensedAddons />);
-            const card = screen.getByTestId('condensed-addons-card');
+            mockVariantName.mockReturnValue('optional');
+            rerender(<OptionalAddons {...unlimitedProps} selectedPlanIDs={newPlanIDs} />);
+            const card = screen.getByTestId('optional-addons');
             expect(getRenderedTestIds()).toEqual(controlTestIds);
             controlTestIds.forEach((testId) => {
                 expect(card).toContainElement(screen.getByTestId(testId));
@@ -604,25 +622,20 @@ describe('condensed add-ons', () => {
     );
 
     it('should show the blocked decrease reason inside the card when renewal is disabled', () => {
-        const planIDs: PlanIDs = {
-            [PLANS.MAIL_PRO]: 1,
-            [ADDON_NAMES.MEMBER_MAIL_PRO]: 1,
-            [ADDON_NAMES.LUMO_MAIL_PRO]: 1,
-        };
+        const planIDs: PlanIDs = { [PLANS.FAMILY]: 1, [ADDON_NAMES.LUMO_FAMILY]: 1 };
 
         render(
-            <ProtonPlanCustomizer
+            <OptionalAddons
                 {...buildProps({
                     selectedPlanIDs: planIDs,
                     latestSubscription: buildSubscription(planIDs, { Renew: Renew.Disabled }),
                 })}
-                condensedAddons
             />
         );
 
-        const card = screen.getByTestId('condensed-addons-card');
-        expect(screen.getByTestId(`decrease-addon-${ADDON_NAMES.LUMO_MAIL_PRO}`)).toBeDisabled();
-        expect(card).toContainElement(screen.getByTestId(`decrease-addon-${ADDON_NAMES.LUMO_MAIL_PRO}`));
+        const card = screen.getByTestId('optional-addons');
+        expect(screen.getByTestId(`decrease-addon-${ADDON_NAMES.LUMO_FAMILY}`)).toBeDisabled();
+        expect(card).toContainElement(screen.getByTestId(`decrease-addon-${ADDON_NAMES.LUMO_FAMILY}`));
         expect(within(card).getByTestId('decrease-blocked-reason')).toHaveTextContent(
             'Please reactivate your subscription first to decrease the number of add-ons.'
         );
@@ -637,13 +650,14 @@ describe('condensed add-ons', () => {
         });
 
         // Single-user plan: with renewal off the Lumo stepper has min === max, so today nothing is shown for Lumo
-        const { rerender } = render(<ProtonPlanCustomizer {...props} />);
+        const { rerender } = renderDefaultPlacement(props);
         expect(getRenderedTestIds()).toEqual([]);
         expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
         expect(screen.getByTestId('meet-addon-banner')).toBeInTheDocument();
 
-        rerender(<ProtonPlanCustomizer {...props} condensedAddons />);
-        const card = screen.getByTestId('condensed-addons-card');
+        mockVariantName.mockReturnValue('optional');
+        rerender(<OptionalAddons {...props} />);
+        const card = screen.getByTestId('optional-addons');
         expect(getRenderedTestIds()).toEqual([]);
         expect(screen.queryByTestId('lumo-addon-row')).not.toBeInTheDocument();
         expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
@@ -653,34 +667,32 @@ describe('condensed add-ons', () => {
 
     it('should not render the card when Lumo and Meet are not available', () => {
         render(
-            <ProtonPlanCustomizer
+            <OptionalAddons
                 {...buildProps({
                     selectedPlanIDs: { [PLANS.BUNDLE]: 1 },
                     lumoAddonEnabled: false,
                     meetAddonEnabled: false,
                 })}
-                condensedAddons
             />
         );
 
-        expect(screen.queryByTestId('condensed-addons-card')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('optional-addons')).not.toBeInTheDocument();
     });
 
     it('should show the added Meet state in the card when Meet is already selected', () => {
         const planIDs: PlanIDs = { [PLANS.BUNDLE]: 1, [ADDON_NAMES.MEET_BUNDLE]: 1 };
 
         render(
-            <ProtonPlanCustomizer
+            <OptionalAddons
                 {...buildProps({
                     selectedPlanIDs: planIDs,
                     latestSubscription: buildSubscription(planIDs),
                     meetAddonEnabled: true,
                 })}
-                condensedAddons
             />
         );
 
-        const card = screen.getByTestId('condensed-addons-card');
+        const card = screen.getByTestId('optional-addons');
         expect(screen.queryByTestId('meet-addon-row')).not.toBeInTheDocument();
         expect(card).toContainElement(screen.getByTestId('meet-addon-active'));
         expect(card).toContainElement(screen.getByTestId('lumo-addon-row'));
@@ -688,16 +700,12 @@ describe('condensed add-ons', () => {
 
     it('should reach the seat stepper inside the card with Tab', async () => {
         // Multi-user plan, so the Lumo stepper has room to increase and its button is enabled
-        const planIDs: PlanIDs = {
-            [PLANS.MAIL_PRO]: 1,
-            [ADDON_NAMES.MEMBER_MAIL_PRO]: 2,
-            [ADDON_NAMES.LUMO_MAIL_PRO]: 1,
-        };
+        const planIDs: PlanIDs = { [PLANS.FAMILY]: 1, [ADDON_NAMES.LUMO_FAMILY]: 1 };
 
-        render(<ProtonPlanCustomizer {...buildProps({ selectedPlanIDs: planIDs })} condensedAddons />);
+        render(<OptionalAddons {...buildProps({ selectedPlanIDs: planIDs })} />);
 
-        const card = screen.getByTestId('condensed-addons-card');
-        const increaseButton = screen.getByTestId(`increase-addon-${ADDON_NAMES.LUMO_MAIL_PRO}`);
+        const card = screen.getByTestId('optional-addons');
+        const increaseButton = screen.getByTestId(`increase-addon-${ADDON_NAMES.LUMO_FAMILY}`);
         expect(increaseButton).toBeEnabled();
         expect(card).toContainElement(increaseButton);
 
@@ -706,5 +714,153 @@ describe('condensed add-ons', () => {
             await userEvent.tab();
         }
         expect(increaseButton).toHaveFocus();
+    });
+});
+
+describe('optional add-ons placement', () => {
+    const unlimitedProps = buildProps({ selectedPlanIDs: { [PLANS.BUNDLE]: 1 }, meetAddonEnabled: true });
+
+    beforeEach(() => {
+        mockVariantName.mockReturnValue('optional');
+    });
+
+    it('should move Meet and Lumo out of the plan customizer', () => {
+        render(<ProtonPlanCustomizer {...unlimitedProps} />);
+
+        expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('meet-addon-banner')).not.toBeInTheDocument();
+    });
+
+    it('should show them under an Optional add-ons title', () => {
+        render(<OptionalAddons {...unlimitedProps} />);
+
+        const section = screen.getByTestId('optional-addons');
+        expect(within(section).getByText('Optional add-ons')).toBeInTheDocument();
+        expect(within(section).getByTestId('meet-addon-row')).toBeInTheDocument();
+        expect(within(section).getByTestId('lumo-addon-row')).toBeInTheDocument();
+    });
+});
+
+describe('CheckoutAddonsPlacement experiment', () => {
+    const unlimitedProps = buildProps({ selectedPlanIDs: { [PLANS.BUNDLE]: 1 }, meetAddonEnabled: true });
+
+    it('should render no optional add-ons section outside the optional arm', () => {
+        mockVariantName.mockReturnValue('default');
+        render(<OptionalAddons {...unlimitedProps} />);
+
+        expect(screen.queryByTestId('optional-addons')).not.toBeInTheDocument();
+    });
+
+    it('should hide Meet and Lumo in the no-addons arm', () => {
+        mockVariantName.mockReturnValue('no-addons');
+        render(
+            <>
+                <ProtonPlanCustomizer {...unlimitedProps} />
+                <OptionalAddons {...unlimitedProps} />
+            </>
+        );
+
+        expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('meet-addon-banner')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('optional-addons')).not.toBeInTheDocument();
+    });
+
+    it('should keep an add-on the user already has in the no-addons arm', () => {
+        mockVariantName.mockReturnValue('no-addons');
+        const planIDs: PlanIDs = { [PLANS.BUNDLE]: 1, [ADDON_NAMES.MEET_BUNDLE]: 1 };
+        render(
+            <ProtonPlanCustomizer
+                {...buildProps({
+                    selectedPlanIDs: planIDs,
+                    latestSubscription: buildSubscription(planIDs),
+                    meetAddonEnabled: true,
+                })}
+            />
+        );
+
+        expect(screen.getByTestId('meet-addon-active')).toBeInTheDocument();
+        expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
+    });
+
+    it.each(
+        [
+            {
+                name: 'a business plan',
+                props: buildProps({ selectedPlanIDs: { [PLANS.MAIL_PRO]: 1 }, meetAddonEnabled: true }),
+                app: 'proton-account',
+            },
+            { name: 'signup', props: { ...unlimitedProps, mode: 'signup' as const }, app: 'proton-account' },
+            { name: 'the lite app', props: unlimitedProps, app: 'proton-account-lite' },
+        ].flatMap((testCase) => ['optional', 'no-addons'].map((variant) => ({ ...testCase, variant })))
+    )('should keep today’s checkout for $name in the $variant arm', ({ props, app, variant }) => {
+        mockVariantName.mockReturnValue(variant);
+        mockUseConfig.mockReturnValue({ APP_NAME: app });
+        render(<ProtonPlanCustomizer {...props} />);
+
+        expect(screen.getByTestId('lumo-addon-banner')).toBeInTheDocument();
+        expect(screen.getByTestId('meet-addon-banner')).toBeInTheDocument();
+    });
+});
+
+describe('getHasOptionalAddonOffered', () => {
+    const vpnPlusProps = (addonFlags: Props['addonFlags']): Props => ({
+        ...buildProps({ selectedPlanIDs: { [PLANS.VPN2024]: 1 } }),
+        addonFlags,
+        multiSubscriptionContext: buildMultiSubscriptionContext([]),
+    });
+
+    it('follows an addon flag that shows Lumo where its visibility rules hide it', () => {
+        expect(getHasOptionalAddonOffered(vpnPlusProps({ [ADDON_PREFIXES.MEET]: false }))).toBe(false);
+        expect(
+            getHasOptionalAddonOffered(vpnPlusProps({ [ADDON_PREFIXES.LUMO]: true, [ADDON_PREFIXES.MEET]: false }))
+        ).toBe(true);
+    });
+
+    it('follows addon flags that hide Meet where its visibility rules show it', () => {
+        expect(getHasOptionalAddonOffered(vpnPlusProps({}))).toBe(true);
+        expect(
+            getHasOptionalAddonOffered(vpnPlusProps({ [ADDON_PREFIXES.LUMO]: false, [ADDON_PREFIXES.MEET]: false }))
+        ).toBe(false);
+    });
+
+    it('does not count an add-on the user already has and cannot change, since it renders nothing', () => {
+        const planIDs: PlanIDs = { [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 };
+        const props: Props = {
+            ...buildProps({
+                selectedPlanIDs: planIDs,
+                latestSubscription: buildSubscription(planIDs, { Renew: Renew.Disabled }),
+            }),
+            addonFlags: { [ADDON_PREFIXES.LUMO]: true, [ADDON_PREFIXES.MEET]: false },
+        };
+
+        render(<ProtonPlanCustomizer {...props} />);
+        expect(screen.queryByTestId(`${ADDON_NAMES.LUMO_BUNDLE}-customizer`)).not.toBeInTheDocument();
+        expect(screen.queryByTestId('lumo-addon-banner')).not.toBeInTheDocument();
+        expect(getHasOptionalAddonOffered(props)).toBe(false);
+    });
+
+    it('counts Meet locked to the members, since it still shows its active state', () => {
+        const planIDs: PlanIDs = { [PLANS.FAMILY]: 1, [ADDON_NAMES.MEET_FAMILY]: 6 };
+        const props: Props = {
+            ...buildProps({ selectedPlanIDs: planIDs, latestSubscription: buildSubscription(planIDs) }),
+            addonFlags: { [ADDON_PREFIXES.MEET]: true, [ADDON_PREFIXES.LUMO]: false },
+        };
+
+        render(<ProtonPlanCustomizer {...props} />);
+        expect(screen.getByTestId('meet-addon-active')).toBeInTheDocument();
+        expect(getHasOptionalAddonOffered(props)).toBe(true);
+    });
+
+    it('renders one Optional add-ons heading when extra rows are passed in', () => {
+        mockVariantName.mockReturnValue('optional');
+        render(
+            <OptionalAddons {...buildProps({ selectedPlanIDs: { [PLANS.BUNDLE]: 1 }, meetAddonEnabled: true })}>
+                <div data-testid="extra-row">Extra</div>
+            </OptionalAddons>
+        );
+
+        expect(screen.getAllByText('Optional add-ons')).toHaveLength(1);
+        expect(screen.getByTestId('optional-addons')).toContainElement(screen.getByTestId('extra-row'));
+        expect(screen.getByTestId('optional-addons')).toContainElement(screen.getByTestId('meet-addon-row'));
     });
 });

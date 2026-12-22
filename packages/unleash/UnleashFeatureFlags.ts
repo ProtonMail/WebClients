@@ -451,7 +451,7 @@ enum MeetFeatureFlag {
 
 enum PaymentsFeatureFlag {
     ApplePayCapabilities = 'ApplePayCapabilities',
-    CheckoutCondensedAddons = 'CheckoutCondensedAddons',
+    CheckoutAddonsPlacement = 'CheckoutAddonsPlacement',
     DomainVpnBiz2023 = 'DomainVpnBiz2023',
     EmailForInvoices = 'EmailForInvoices',
     EmailForInvoicesKillSwitch = 'EmailForInvoicesKillSwitch',

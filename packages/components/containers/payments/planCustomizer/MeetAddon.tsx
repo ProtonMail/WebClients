@@ -3,6 +3,7 @@ import { type ReactElement, useState } from 'react';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { IcMeetCamera } from '@proton/icons/icons/IcMeetCamera';
 import { IcMinus } from '@proton/icons/icons/IcMinus';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -65,7 +66,6 @@ interface MeetAddonProps extends Omit<NumberCustomiserProps, 'label' | 'tooltip'
     onRemoveMeet: () => void;
     locked?: boolean;
     telemetryContext: PaymentTelemetryContext;
-    /** Checkout experiment CheckoutCondensedAddons: render a row of the condensed addons card instead of the banner. */
     condensed?: boolean;
 }
 
@@ -91,7 +91,9 @@ const MeetAddon = ({
         if (condensed) {
             return (
                 <CondensedAddonRow
+                    icon={<IcMeetCamera size={5} />}
                     name={PLAN_NAMES[PLANS.MEET_BUSINESS]}
+                    subtitle={c('meet_2025: Info').t`End-to-end encrypted video calls`}
                     price={price}
                     description={getMeetAddonDescription()}
                     onAdd={handleAdd}

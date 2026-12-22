@@ -8,7 +8,7 @@
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { telemetry } from '@proton/shared/lib/telemetry';
-import type { CheckoutCondensedAddonsVariant } from '@proton/unleash/UnleashFeatureFlagsVariants';
+import type { CheckoutAddonsPlacementVariant } from '@proton/unleash/UnleashFeatureFlagsVariants';
 
 import type { SubscriptionModificationStepTelemetry } from './helpers';
 
@@ -116,18 +116,16 @@ export function reportAudienceChange(props: {
 }
 
 /**
- * Reports the first time the condensed add-ons checkout experiment variant is seen.
+ * Reports exposure to the CheckoutAddonsPlacement experiment, once per subscription modal.
  *
- * **Event Name:** `subscription_modification_checkout_condensed_addons_experiment_seen`
+ * **Event Name:** `subscription_modification_checkout_addons_placement_seen`
  *
- * **When to call:** Once per checkout opening, after feature flags are ready, and only for users who are eligible for
- * the experiment (Free or B2C Plus users upgrading to Proton Unlimited) and assigned to an arm. Use the
- * `useCheckoutCondensedAddons` hook for automatic tracking.
+ * **When to call:** Only for checkouts in the experiment (B2C, not signup, not the lite app) that offer at least one
+ * optional add-on (Meet, Lumo) or the Pass offer, so every arm, `default` included, counts only users who could see
+ * a difference.
  *
- * **Purpose:** Track experiment exposure — which variant each eligible user was assigned to.
- *
- * @param props.variant - The experiment variant name (`'control'` or `'condensed'`)
+ * @param props.variant - The experiment arm (`'default'`, `'optional'` or `'no-addons'`)
  */
-export function reportCheckoutCondensedAddonsExperimentSeen(props: { variant: CheckoutCondensedAddonsVariant }) {
-    telemetry.sendCustomEvent('subscription_modification_checkout_condensed_addons_experiment_seen', props);
+export function reportCheckoutAddonsPlacementSeen(props: { variant: CheckoutAddonsPlacementVariant }) {
+    telemetry.sendCustomEvent('subscription_modification_checkout_addons_placement_seen', props);
 }
