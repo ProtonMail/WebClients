@@ -1853,6 +1853,72 @@
       ],
       "Upload": [
         "Nahrať"
+      ],
+      "Activate free trial": [
+        "Aktivovať bezplatné skúšobné obdobie"
+      ],
+      "Add ${ count } file": [
+        "Pridať ${ count } súbor",
+        "Pridať ${ count } súbory",
+        "Pridať ${ count } súborov",
+        "Pridať ${ count } súborov"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Priložiť z ${ DRIVE_APP_NAME }"
+      ],
+      "Clear all": [
+        "Vyčistiť všetko"
+      ],
+      "Connect your domain": [
+        "Pripojiť vlastnú doménu"
+      ],
+      "Create": [
+        "Vytvoriť"
+      ],
+      "Create an email address": [
+        "Vytvoriť emailovú adresu"
+      ],
+      "Create subdomain": [
+        "Vytvoriť subdoménu"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Aktuálne vyhľadávanie: ${ parts }. Zmeniť vyhľadávanie"
+      ],
+      "Forward": [
+        "Dopredu"
+      ],
+      "Go to inbox": [
+        "Prejsť do doručenej pošty"
+      ],
+      "Hide selected files": [
+        "Skryť vybrané súbory"
+      ],
+      "Keep uploading": [
+        "Pokračovať v nahrávaní"
+      ],
+      "New folder": [
+        "Nový priečinok"
+      ],
+      "Open ${ row.name }": [
+        "Otvoriť položku ${ row.name }"
+      ],
+      "Search messages": [
+        "Hľadať správy"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Hľadá sa v priečinku ${ folderName }. Zmeniť priečinok"
+      ],
+      "Sort by ${ sortLabel }": [
+        "Zoradiť podľa: ${ sortLabel }"
+      ],
+      "Start free trial": [
+        "Začať bezplatnú skúšobnú verziu"
+      ],
+      "Stop uploading": [
+        "Zastaviť nahrávanie"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Použiť subdoménu ${ BRAND_NAME }"
       ]
     },
     "action": {
@@ -4550,6 +4616,36 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Už ste vytvorili 10 aliasov. Získajte neobmedzený počet aliasov a 500 GB úložiska s ${ BRAND_NAME } Unlimited."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Pripojte vlastnú doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME } a aktivujte organizáciu hneď."
+      ],
+      "request access from your admin": [
+        "požiadajte správcu o prístup"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Potom ${ monthlyPrice }/mesiac. Zrušiť môžete kedykoľvek."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Ak chcete naďalej používať asistenta písania ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Ak chcete naďalej používať asistenta písania ${ LUMO_SHORT_APP_NAME }, pridajte si ho do predplatného."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Ak chcete používať asistenta písania ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Ak chcete používať asistenta písania ${ LUMO_SHORT_APP_NAME }, pridajte si ho do predplatného."
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Ak chcete používať asistenta písania a ďalšie funkcie, prejdite na ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Vyskúšajte prvú funkciu Plus: vytvorte si ďalšiu emailovú adresu na nákupy, newslettre alebo čokoľvek, čo potrebujete."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
       ]
     },
     "description": {
@@ -5846,6 +5942,69 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Súbor ${ name } je prázdny, preto sa nenahral"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Súbor ${ name } sa nahral, ale nepodarilo sa ho pridať do zoznamu"
+      ],
+      "Couldn't load this folder.": [
+        "Tento priečinok sa nepodarilo načítať."
+      ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "Nepodarilo sa uložiť do ${ DRIVE_APP_NAME }"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Súbor „${ shownFileName }“ sa nepodarilo uložiť do ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to add the files. Try again.": [
+        "Súbory sa nepodarilo pridať. Skúste to znova."
+      ],
+      "Failed to create folder": [
+        "Nepodarilo sa vytvoriť priečinok"
+      ],
+      "Failed to load files": [
+        "Súbory sa nepodarilo načítať"
+      ],
+      "Failed to upload ${ name }": [
+        "Nepodarilo sa nahrať súbor ${ name }"
+      ],
+      "Failed to upload files": [
+        "Súbory sa nepodarilo nahrať"
+      ],
+      "Something went wrong, please try again later": [
+        "Niečo sa pokazilo, skúste to znova neskôr, prosím"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Niečo sa pokazilo. Obnovte stránku a skúste to znova."
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "Táto subdoména je obsadená. Vyberte inú."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Túto prílohu nie je možné uložiť do ${ DRIVE_APP_NAME }."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Použite malé písmená, číslice a spojovníky."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Prílohu z ${ MAIL_APP_NAME } sa nepodarilo získať."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Bezplatné skúšobné obdobie sa nepodarilo spustiť. Skúste to znova, prosím."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Kartu sa nepodarilo overiť. Skontrolujte údaje alebo skúste inú kartu."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Pri šifrovaní súboru sa vyskytol problém."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Súbor „${ shownFileName }“ nie je možné uložiť do ${ DRIVE_APP_NAME }."
       ]
     },
     "error": {
@@ -10503,6 +10662,90 @@
       ],
       "You cannot undo this action.": [
         "Túto akciu nie je možné vrátiť späť."
+      ],
+      "${ label } filter added": [
+        "Pridaný filter: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Odstránený filter: ${ label }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
+      ],
+      "All filters removed": [
+        "Všetky filtre boli odstránené"
+      ],
+      "Checking if you can upload into this folder": [
+        "Overuje sa, či môžete nahrávať do tohto priečinka"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Nahrávanie nedokončených súborov sa zruší."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Zadarmo do ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail je pripojený"
+      ],
+      "Importing in the background.": [
+        "Import prebieha na pozadí."
+      ],
+      "Not supported": [
+        "Nepodporované"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Otvorte priečinok tohto zariadenia, ak doň chcete nahrávať"
+      ],
+      "Open a folder to upload into it": [
+        "Otvorte priečinok, ak doň chcete nahrávať"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Zapnite postkvantové šifrovanie a chráňte svoje emaily pred budúcimi kvantovými počítačmi."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Vyberte najviac ${ maxItems } súbor",
+        "Vyberte najviac ${ maxItems } súbory",
+        "Vyberte najviac ${ maxItems } súborov",
+        "Vyberte najviac ${ maxItems } súborov"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomény po vytvorení nie je možné zmeniť."
+      ],
+      "This name can't be changed later.": [
+        "Tento názov neskôr nebude možné zmeniť."
+      ],
+      "Up to ${ maxItems }": [
+        "Najviac ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Najviac ${ maxItems } súbor",
+        "Najviac ${ maxItems } súbory",
+        "Najviac ${ maxItems } súborov",
+        "Najviac ${ maxItems } súborov"
+      ],
+      "Uploading ${ progress }%": [
+        "Nahrávanie: ${ progress } %"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Použite len písmená, číslice a spojovníky."
+      ],
+      "View only": [
+        "Len na prezeranie"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
+      ],
+      "You can't upload into this folder": [
+        "Do tohto priečinka nemôžete nahrávať"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Na overenie vlastníctva musíte mať prístup k nastaveniam DNS tejto domény."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
+      ],
+      "Your team's email addresses will end in:": [
+        "Emailové adresy vášho tímu budú končiť na:"
       ]
     },
     "info": {
@@ -11939,6 +12182,21 @@
       ],
       "Size": [
         "Veľkosť"
+      ],
+      "Breadcrumb": [
+        "Navigačná cesta"
+      ],
+      "Custom date range": [
+        "Vlastné obdobie"
+      ],
+      "Folder ${ row.name }": [
+        "Priečinok ${ row.name }"
+      ],
+      "Search 2.0": [
+        "Vyhľadávanie 2.0"
+      ],
+      "Subdomain name": [
+        "Názov subdomény"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13868,6 +14126,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Vaša adresa ${ BRAND_NAME } je pripravená na použitie"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ úspešne vytvorené"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14853,6 +15114,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Vaše predplatné má v súčasnosti platnú zľavu. Prechodom na túto novú akciu sa existujúca zľava prestane uplatňovať."
+      ],
+      "Expiry": [
+        "Vypršanie platnosti"
       ]
     },
     "Payments.Error": {
@@ -15222,6 +15486,12 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "Search…": [
+        "Hľadať…"
+      ],
+      "your-organization": [
+        "vasa-organizacia"
       ]
     },
     "Placeholder for contact group name": {
@@ -17227,6 +17497,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Úspešne ste zrušili svoje predplatné."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Súbor bol bezpečne uložený do ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "Súbor „${ shownFileName }“ bol bezpečne uložený do ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18641,6 +18917,45 @@
       ],
       "Sort files/folders": [
         "Zoradiť súbory/priečinky"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Pridať súbory z ${ DRIVE_APP_NAME }"
+      ],
+      "Confirm your subdomain": [
+        "Potvrďte subdoménu"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Vytvorte si subdoménu ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "Už vlastníte doménu?"
+      ],
+      "Encryption built for tomorrow": [
+        "Šifrovanie pripravené na budúcnosť"
+      ],
+      "Search results": [
+        "Výsledky vyhľadávania"
+      ],
+      "Set up your email domain": [
+        "Nastavte si emailovú doménu"
+      ],
+      "Start your free trial": [
+        "Začať bezplatné skúšobné obdobie"
+      ],
+      "Stop uploading?": [
+        "Zastaviť nahrávanie?"
+      ],
+      "This file has a missing or invalid signature": [
+        "Tento súbor nemá podpis alebo má neplatný podpis"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Tento priečinok nemá podpis alebo má neplatný podpis"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Skúšobné obdobie plánu ${ mailPlusName } sa začalo!"
+      ],
+      "Your subdomain is ready": [
+        "Vaša subdoména je pripravená"
       ]
     },
     "Title header for keys table": {
@@ -19493,6 +19808,93 @@
       ],
       "Passcode:": [
         "Prístupový kód:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Odstrániť ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Otvoriť ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Posledných 30 dní"
+      ],
+      "Last 7 days": [
+        "Posledných 7 dní"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre",
+        "${ count } filtrov",
+        "${ count } filtrov"
+      ],
+      "Category": [
+        "Kategória"
+      ],
+      "Category:": [
+        "Kategória:"
+      ],
+      "Custom range": [
+        "Vlastné obdobie"
+      ],
+      "Custom range…": [
+        "Vlastné obdobie…"
+      ],
+      "Date": [
+        "Dátum"
+      ],
+      "Date:": [
+        "Dátum:"
+      ],
+      "Has attachment": [
+        "Má prílohu"
+      ],
+      "Has attachments": [
+        "Má prílohy"
+      ],
+      "Label": [
+        "Štítok"
+      ],
+      "Label:": [
+        "Štítok:"
+      ],
+      "Remove ${ label }": [
+        "Odstrániť filter: ${ label }"
+      ],
+      "Starred": [
+        "S hviezdičkou"
+      ],
+      "Unread": [
+        "Neprečítané"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znak",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znaky",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov",
+        "Meno môže obsahovať maximálne ${ MAX_NAME_LENGTH } znakov"
+      ],
+      "Name must not be empty": [
+        "Názov nemôže byť prázdny"
+      ],
+      "Name must not contain slashes (/)": [
+        "Názov nesmie obsahovať lomky (/)"
       ]
     }
   }

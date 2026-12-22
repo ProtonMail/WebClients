@@ -1889,6 +1889,39 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Выкарыстоўваць паддамены ${ BRAND_NAME }"
+      ],
+      "Activate free trial": [
+        "Актываваць бясплатны пробны перыяд"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Далучыць з ${ DRIVE_APP_NAME }"
+      ],
+      "Create": [
+        "Стварыць"
+      ],
+      "Create an email address": [
+        "Стварыць паштовы адрас"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Бягучы пошук: ${ parts }. Змяніць пошук"
+      ],
+      "Go to inbox": [
+        "Перайсці ва Уваходныя"
+      ],
+      "New folder": [
+        "Новая папка"
+      ],
+      "Save here": [
+        "Захаваць тут"
+      ],
+      "Search messages": [
+        "Пошук паведамленняў"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Пошук у ${ folderName }. Змяніць папку"
+      ],
+      "Start free trial": [
+        "Пачаць бясплатны пробны перыяд"
       ]
     },
     "action": {
@@ -2488,7 +2521,7 @@
     },
     "Calendar attachment tooltip": {
       "Has a calendar event": [
-        "Мае падзею ў календары"
+        "Ёсць падзея ў календары"
       ]
     },
     "Calendar invite buttons label": {
@@ -2907,7 +2940,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -4572,6 +4605,9 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Вы ўжо стварылі 10 псеўданімаў. Атрымайце неабмежаваную колькасць псеўданімаў і 500 ГБ сховішча з ${ BRAND_NAME } Unlimited."
+      ],
+      "request access from your admin": [
+        "запытайце доступ у свайго адміністратара"
       ]
     },
     "description": {
@@ -5862,6 +5898,42 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "${ name } is empty and was not uploaded": [
+        "Файл ${ name } нічога не змяшчае і ён не быў запампаваны"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Файл з назвай ${ name } быў загружаны, але яго немагчыма дадаць у спіс"
+      ],
+      "Couldn't load this folder.": [
+        "Немагчыма загрузіць гэту папку."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Немагчыма захаваць файл «${ shownFileName }» у ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to create folder": [
+        "Не ўдалося стварыць папку"
+      ],
+      "Failed to upload ${ name }": [
+        "Не ўдалося запампаваць ${ name }"
+      ],
+      "Something went wrong, please try again later": [
+        "Нешта пайшло не так. Паўтарыце спробу"
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Нешта пайшло не так. Перазагрузіце старонку і паўтарыце спробу."
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Гэта далучэнне немагчыма захаваць у ${ DRIVE_APP_NAME }."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Немагчыма атрымаць далучэнне ад ${ MAIL_APP_NAME }."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Немагчыма пачаць ваш бясплатны пробны перыяд. Паўтарыце спробу."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Пры шыфраванні вашага файла ўзнікла перашкода."
       ]
     },
     "error": {
@@ -6349,7 +6421,7 @@
         "Фільтрацыя і сартаванне лістоў"
       ],
       "Has attachments": [
-        "Змяшчаюць укладанні"
+        "Змяшчае далучэнні"
       ],
       "Read": [
         "Прачытаныя"
@@ -10398,7 +10470,7 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -10459,6 +10531,69 @@
       ],
       "You cannot undo this action.": [
         "Гэта дзеянне немагчыма адрабіць."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатны дзень",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатныя дні",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатных дзён",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатных дзён"
+      ],
+      "${ label } filter added": [
+        "Фільтр дададзены: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Фільтр выдалены: ${ label }"
+      ],
+      "All filters removed": [
+        "Усе фільтр выдалены"
+      ],
+      "Could not check folder permissions": [
+        "Немагчыма праверыць правы доступу да папкі"
+      ],
+      "Files still uploading will be cancelled.": [
+        "Запампоўванне файлаў, якое ўсё яшчэ працягваецца, будзе скасавана."
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Бясплатна да ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail падключаны"
+      ],
+      "Importing in the background.": [
+        "Імпартаванне ў фонавым рэжыме."
+      ],
+      "No folders here": [
+        "Тут няма папак"
+      ],
+      "Not found in the foundation-search index.": [
+        "Не знойдзена ў асноўным індэксе пошуку."
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Націсніце ${ shortcut }, каб ${ MAIL_APP_NAME } можна было выклікаць у любы момант."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Запампоўванне «${ announced.name }» у ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
+      ],
+      "View only": [
+        "Толькі прагляд"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
+      ],
+      "You can't upload into this folder": [
+        "Вы не можаце запампоўваць у гэту папку"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ]
     },
     "info": {
@@ -11901,6 +12036,12 @@
       ],
       "Size": [
         "Памер"
+      ],
+      "Custom date range": [
+        "Карыстальніцкі дыяпазон даных"
+      ],
+      "Search 2.0": [
+        "Пошук 2.0"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12392,6 +12533,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ]
     },
     "lumo_2026: Info": {
@@ -13815,6 +13962,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Ваш адрас ${ BRAND_NAME } гатовы да выкарыстання"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" паспяхова створаны"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14202,6 +14352,9 @@
       ],
       "YouTube, a podcast or a creator": [
         "YouTube, падкаст або стваральнік"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Зрабіць ${ BRAND_NAME } маёй асноўнай электроннай поштай"
       ]
     },
     "Onboarding Proton": {
@@ -14528,6 +14681,12 @@
       ],
       "You'll lose access to:": [
         "Вы страціце доступ да:"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ]
     },
     "pass_signup_2024: Title": {
@@ -15149,6 +15308,12 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "New folder": [
+        "Новая папка"
+      ],
+      "Search…": [
+        "Пошук…"
       ]
     },
     "Placeholder for contact group name": {
@@ -17139,6 +17304,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Вы паспяхова скасавалі сваю падпіску."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Файл бяспечна захаваны ў ${ DRIVE_APP_NAME }"
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "Файл з назвай «${ shownFileName }» бяспечна захаваны ў ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18565,6 +18736,33 @@
       ],
       "Stop uploading?": [
         "Спыніць запампоўванне?"
+      ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Дадаць файлы з ${ DRIVE_APP_NAME }"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
+      ],
+      "Encryption built for tomorrow": [
+        "Шыфраванне з абаронай ад будучых пагроз"
+      ],
+      "Save to folder": [
+        "Захаваць у папку"
+      ],
+      "Search results": [
+        "Вынікі пошуку"
+      ],
+      "Start your free trial": [
+        "Пачаць бясплатную пробную версію"
+      ],
+      "Today": [
+        "Сёння"
+      ],
+      "With free trial": [
+        "З бясплатным пробным перыядам"
       ]
     },
     "Title header for keys table": {
@@ -19402,6 +19600,93 @@
       ],
       "Passcode:": [
         "Код доступу:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Выдаліць ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Адкрыць ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "За апошнія 30 дзён"
+      ],
+      "Last 7 days": [
+        "За апошнія 7 дзён"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } фільтр",
+        "${ count } фільтры",
+        "${ count } фільтраў",
+        "${ count } фільтраў"
+      ],
+      "Category": [
+        "Катэгорыя"
+      ],
+      "Category:": [
+        "Катэгорыя:"
+      ],
+      "Custom range": [
+        "Карыстальніцкі дыяпазон"
+      ],
+      "Custom range…": [
+        "Карыстальніцкі дыяпазон…"
+      ],
+      "Date": [
+        "Дата"
+      ],
+      "Date:": [
+        "Дата:"
+      ],
+      "Has attachment": [
+        "Ёсць далучэнне"
+      ],
+      "Has attachments": [
+        "Змяшчае далучэнні"
+      ],
+      "Label": [
+        "Метка"
+      ],
+      "Label:": [
+        "Метка:"
+      ],
+      "Remove ${ label }": [
+        "Выдаліць ${ label }"
+      ],
+      "Starred": [
+        "З зорачкай"
+      ],
+      "Unread": [
+        "Непрачытаныя"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвала",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў"
+      ],
+      "Name must not be empty": [
+        "Назва не можа быць пустой"
+      ],
+      "Name must not contain slashes (/)": [
+        "Назва не павінна змяшчаць слэшы (/)"
       ]
     }
   }

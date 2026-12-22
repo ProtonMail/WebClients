@@ -1811,6 +1811,39 @@
       ],
       "Upload": [
         "업로드"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에서 첨부"
+      ],
+      "Connect your domain": [
+        "나의 도메인 연결"
+      ],
+      "Create": [
+        "생성"
+      ],
+      "Create subdomain": [
+        "서브도메인 생성"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "현재 검색: ${ parts }. 검색 변경"
+      ],
+      "Dock to side panel": [
+        "사이드 패널에 도킹"
+      ],
+      "New folder": [
+        "새 폴더"
+      ],
+      "Search messages": [
+        "메시지 검색"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "${ folderName }(에)서 검색 중입니다. 폴더를 변경하세요"
+      ],
+      "Start free trial": [
+        "무료 체험 시작"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 서브도메인 사용"
       ]
     },
     "action": {
@@ -4389,6 +4422,18 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "이미 10개 별칭을 생성했습니다. ${ BRAND_NAME } Unlimited로 무제한 별칭과 500 GB 스토리지를 받아보세요."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
+      "request access from your admin": [
+        "관리자에게 접근 권한을 요청하세요"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
       ]
     },
     "description": {
@@ -5628,6 +5673,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 복호화할 수 없는 이름"
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "\"${ shownFileName }\"(을)를 ${ DRIVE_APP_NAME }로 저장할 수 없습니다"
+      ],
+      "Failed to create folder": [
+        "폴더 생성 실패"
+      ],
+      "Something went wrong, please try again later": [
+        "오류가 발생했습니다. 다시 시도하십시오"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "이 첨부 파일은 ${ DRIVE_APP_NAME }에 저장할 수 없습니다."
+      ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "${ MAIL_APP_NAME }에서 첨부 파일을 가져올 수 없습니다."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "\"${ shownFileName }\"(을)를 ${ DRIVE_APP_NAME }로 저장할 수 없습니다."
       ]
     },
     "error": {
@@ -6463,6 +6529,9 @@
       ],
       "Username": [
         "사용자 이름"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME }을 더 낫게 만들도록 도와주세요"
       ]
     },
     "Hint": {
@@ -9781,6 +9850,51 @@
       ],
       "You cannot undo this action.": [
         "이 동작은 실행취소할 수 없습니다."
+      ],
+      "${ label } filter added": [
+        "${ label } 필터가 추가되었습니다"
+      ],
+      "${ label } filter removed": [
+        "${ label } 필터가 삭제되었습니다"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
+      ],
+      "All filters removed": [
+        "모든 필터가 제거되었습니다"
+      ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "관리자에게 플랜을 업그레이드하거나 ${ CALENDAR_APP_NAME }의 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
+      ],
+      "forward": [
+        "전달"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "서브도메인은 생성 후에는 변경할 수 없습니다."
+      ],
+      "This folder is view only": [
+        "이 폴더는 보기 전용입니다"
+      ],
+      "This name can't be changed later.": [
+        "이 이름은 나중에 변경할 수 없습니다."
+      ],
+      "Tidy up my inbox": [
+        "받은 편지함 정돈"
+      ],
+      "View only": [
+        "보기 전용"
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "나중에 설정에서 도메인이나 서브도메인을 추가할 수 있습니다."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "회원님의 이메일 주소가 @yoursubdomain.${ apex }(으)로 끝납니다. 아래에 회원님의 조직에 딱 맞는 이름으로 입력하세요."
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "현재 나의 Gmail 메일함: ${ mailboxSize }"
+      ],
+      "Your team's email addresses will end in:": [
+        "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
       ]
     },
     "info": {
@@ -11172,6 +11286,21 @@
       ],
       "Size": [
         "크기"
+      ],
+      "Connect and import": [
+        "연결 및 불러오기"
+      ],
+      "Custom date range": [
+        "사용자 지정 날짜 범위"
+      ],
+      "Limited-time offer": [
+        "기간 한정 할인"
+      ],
+      "Search 2.0": [
+        "검색 2.0"
+      ],
+      "Subdomain name": [
+        "서브도메인 이름"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12866,6 +12995,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "${ BRAND_NAME } 주소를 사용할 수 있습니다."
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\"이(가) 성공적으로 생성되었습니다"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -13244,6 +13376,9 @@
       ],
       "YouTube, a podcast or a creator": [
         "YouTube, 팟 캐스트 및 크리에이터"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "로그인 및 계정에 주로 사용"
       ]
     },
     "Onboarding Proton": {
@@ -14129,6 +14264,9 @@
       ],
       "ZIP code": [
         "우편 번호"
+      ],
+      "Search…": [
+        "검색..."
       ]
     },
     "Placeholder for contact group name": {
@@ -15906,6 +16044,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "구독을 성공적으로 취소하셨습니다."
+      ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "파일이 ${ DRIVE_APP_NAME }에 안전하게 저장되었습니다"
       ]
     },
     "Success notification": {
@@ -17233,6 +17374,24 @@
       ],
       "Sort files/folders": [
         "파일/폴더 분류"
+      ],
+      "Confirm your subdomain": [
+        "내 서브도메인 확인"
+      ],
+      "Do you already own a domain?": [
+        "이미 도메인을 소유하고 계신가요?"
+      ],
+      "Save to folder": [
+        "폴더에 저장"
+      ],
+      "Search results": [
+        "검색 결과"
+      ],
+      "You open these sometimes": [
+        "가끔 열어요"
+      ],
+      "Your subdomain is ready": [
+        "서브도메인이 준비되었습니다"
       ]
     },
     "Title header for keys table": {
@@ -17485,6 +17644,12 @@
     "Visionary upsell": {
       "Password vaults": [
         "비밀번호 금고"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "2014년에 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }을 가능하게 해준 크라우드펀딩 후원자들의 이름을 따서 지어진 특별 플랜. 모든 유료 ${ BRAND_NAME } 서비스를 하나의 플랜인 Visionary에서 누려보세요."
+      ],
+      "Subscribers only": [
+        "구독자 특전"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -17887,6 +18052,69 @@
       ],
       "Passcode:": [
         "비밀번호:"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } 열기"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }의 복사본"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count }개 폴더"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "지난 30일"
+      ],
+      "Last 7 days": [
+        "지난 7일"
+      ]
+    },
+    "Search filter": {
+      "Category:": [
+        "카테고리:"
+      ],
+      "Date": [
+        "날짜"
+      ],
+      "Date:": [
+        "날짜:"
+      ],
+      "Has attachments": [
+        "첨부 파일 포함"
+      ],
+      "Label": [
+        "라벨"
+      ],
+      "Label:": [
+        "라벨:"
+      ],
+      "Remove ${ label }": [
+        "${ label } 제거"
+      ],
+      "Starred": [
+        "별표 표시됨"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "이름은 최대 ${ MAX_NAME_LENGTH }글자까지입니다."
+      ],
+      "Name must not be empty": [
+        "이름은 비워둘 수 없습니다"
+      ],
+      "Name must not contain slashes (/)": [
+        "이름에 슬래시(/)를 포함할 수 없습니다."
       ]
     }
   }

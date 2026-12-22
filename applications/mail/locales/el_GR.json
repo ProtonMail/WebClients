@@ -1875,6 +1875,42 @@
       ],
       "Upload": [
         "Ανέβασμα"
+      ],
+      "Activate free trial": [
+        "Ενεργοποίηση δωρεάν δοκιμής"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Επισύναψη από το ${ DRIVE_APP_NAME }"
+      ],
+      "Create": [
+        "Δημιουργία"
+      ],
+      "Create an email address": [
+        "Δημιουργία μιας διεύθυνσης ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Τρέχουσα αναζήτηση: ${ parts }. Αλλαγή αναζήτησης"
+      ],
+      "Go to inbox": [
+        "Μετάβαση στα εισερχόμενα"
+      ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα του ${ name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Save here": [
+        "Αποθήκευση εδώ"
+      ],
+      "Search messages": [
+        "Αναζήτηση μηνυμάτων"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Αναζήτηση στο ${ folderName }. Αλλαγή φακέλου"
+      ],
+      "Start free trial": [
+        "Εκκίνηση δωρεάν δοκιμής"
       ]
     },
     "action": {
@@ -4537,6 +4573,32 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
         "Για να χρησιμοποιήσετε τον βοηθό γραφής ${ LUMO_SHORT_APP_NAME }, προσθέστε τον στη συνδρομή σας."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα.",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Επιστροφή στο Free, εκτός και αν κάνετε αναβάθμιση"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Πλήρης πρόσβαση ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Δεν υπάρχει τίποτα για ακύρωση. Κάντε αναβάθμιση οποιαδήποτε στιγμή."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Στη συνέχεια, ${ monthlyPrice }/μήνα. Ακύρωση ανά πάσα στιγμή."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Δοκιμάστε την πρώτη σας λειτουργία Plus: δημιουργήστε μία επιπλέον διεύθυνση email για αγορές, ενημερωτικά δελτία ή οτιδήποτε άλλο χρειάζεστε."
+      ],
+      "We’ll remind you before it ends": [
+        "Θα σας το υπενθυμίσουμε πριν λήξει"
       ]
     },
     "description": {
@@ -5856,6 +5918,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "Failed to create folder": [
+        "Αποτυχία δημιουργίας φακέλου"
+      ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
+      ],
+      "Something went wrong, please try again later": [
+        "Κάτι πήγε στραβά, παρακαλούμε δοκιμάστε ξανά αργότερα"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Δεν μπορέσαμε να ξεκινήσουμε τη δωρεάν δοκιμή σας. Προσπαθήστε ξανά."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Δεν μπορέσαμε να επαληθεύσουμε την κάρτα σας. Ελέγξτε τις λεπτομέρειες ή δοκιμάστε άλλη κάρτα."
       ]
     },
     "error": {
@@ -10310,6 +10387,67 @@
       ],
       "You cannot undo this action.": [
         "Δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα δωρεάν",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες δωρεάν"
+      ],
+      "${ label } filter added": [
+        "${ label } φίλτρο προστέθηκε"
+      ],
+      "${ label } filter removed": [
+        "${ label } φίλτρο αφαιρέθηκε"
+      ],
+      "All filters removed": [
+        "Αφαιρέθηκαν όλα τα φίλτρα"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Δωρεάν έως τις ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Το Gmail συνδέθηκε"
+      ],
+      "Importing in the background.": [
+        "Εισαγωγή στο παρασκήνιο."
+      ],
+      "More storage for your import": [
+        "Περισσότερος αποθηκευτικός χώρος για την εισαγωγή σας"
+      ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Premium features from day one": [
+        "Premium δυνατότητες από την πρώτη μέρα"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Αποθήκευση ${ name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Αποθήκευση στο ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Αποθήκευση στο ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
+      ],
+      "Unlimited folders and labels": [
+        "Απεριόριστοι φάκελοι και ετικέτες"
+      ],
+      "View only": [
+        "Ανάγνωση μόνο"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Το γραμματοκιβώτιο του Gmail σας: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11739,6 +11877,15 @@
       ],
       "Size": [
         "Μέγεθος"
+      ],
+      "Custom date range": [
+        "Προσαρμοσμένο εύρος ημερομηνιών"
+      ],
+      "Search 2.0": [
+        "Αναζήτηση 2.0"
+      ],
+      "Unlocks free trial": [
+        "Ξεκλειδώνει τη δωρεάν δοκιμή"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13568,6 +13715,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Η διεύθυνσή σας ${ BRAND_NAME } είναι έτοιμη για χρήση"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "Το \"${ ellipsedName }\" δημιουργήθηκε επιτυχώς"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14908,6 +15058,12 @@
       ],
       "ZIP code": [
         "Ταχυδρομικός κώδικας"
+      ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
+      "Search…": [
+        "Αναζήτηση…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18175,6 +18331,24 @@
       ],
       "This folder has a missing or invalid signature": [
         "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
+      "Search results": [
+        "Αποτελέσματα αναζήτησης"
+      ],
+      "Start your free trial": [
+        "Ξεκινήστε τη δωρεάν δοκιμή σας"
+      ],
+      "Today": [
+        "Σήμερα"
+      ],
+      "With free trial": [
+        "Με δωρεάν δοκιμή"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Η δοκιμή σας ${ mailPlusName } είναι σε εξέλιξη!"
       ]
     },
     "Title header for keys table": {
@@ -18316,6 +18490,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα με ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18937,6 +19114,94 @@
       ],
       "Passcode:": [
         "Κωδικός πρόσβασης:"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Αφαίρεση ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Άνοιγμα ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Τελευταίες 30 ημέρες"
+      ],
+      "Last 7 days": [
+        "Τελευταίες 7 ημέρες"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } φίλτρο",
+        "${ count } φίλτρα"
+      ],
+      "Category": [
+        "Κατηγορία"
+      ],
+      "Category:": [
+        "Κατηγορία:"
+      ],
+      "Custom range": [
+        "Προσαρμοσμένο εύρος"
+      ],
+      "Custom range…": [
+        "Προσαρμοσμένο εύρος…"
+      ],
+      "Date": [
+        "Ημερομηνία"
+      ],
+      "Date:": [
+        "Ημερομηνία:"
+      ],
+      "Has attachment": [
+        "Έχει συνημμένο"
+      ],
+      "Has attachments": [
+        "Έχει συνημμένα"
+      ],
+      "Label": [
+        "Ετικέτα"
+      ],
+      "Label:": [
+        "Ετικέτα:"
+      ],
+      "Remove ${ label }": [
+        "Αφαίρεση ${ label }"
+      ],
+      "Starred": [
+        "Με αστέρι"
+      ],
+      "Unread": [
+        "Μη αναγνωσμένα"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Το όνομα δεν πρέπει να υπερβαίνει τον ${ MAX_NAME_LENGTH } χαρακτήρα",
+        "Το όνομα δεν πρέπει να υπερβαίνει τους ${ MAX_NAME_LENGTH } χαρακτήρες"
+      ],
+      "Name must not be empty": [
+        "Το όνομα δεν πρέπει να είναι κενό"
+      ],
+      "Name must not contain slashes (/)": [
+        "Το όνομα δεν πρέπει να περιέχει κάθετες γραμμές (/)"
       ]
     }
   }

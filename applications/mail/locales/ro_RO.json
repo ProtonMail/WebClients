@@ -1885,6 +1885,39 @@
       ],
       "Upload": [
         "Încărcare"
+      ],
+      "Activate free trial": [
+        "Activare perioadă de probare"
+      ],
+      "Create": [
+        "Creare"
+      ],
+      "Create an email address": [
+        "Creați o adresă de e-mail"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Căutare curentă: ${ parts }. Modificare căutare."
+      ],
+      "Go to inbox": [
+        "Accesare primite"
+      ],
+      "New folder": [
+        "Folder nou"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Deschidere ${ name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Save here": [
+        "Salvare aici"
+      ],
+      "Search messages": [
+        "Căutare mesaje"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Se caută în ${ folderName }. Modificare folder."
+      ],
+      "Start free trial": [
+        "Începeți evaluarea gratuită"
       ]
     },
     "action": {
@@ -4579,6 +4612,34 @@
       ],
       "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
         "Pentru a folosi asistentul de scriere ${ LUMO_SHORT_APP_NAME }, adăugați-l la abonament."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi.",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit. ${ todayPrice } astăzi."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Înapoi la Free, doar dacă nu modificați."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zi de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } zile de ${ mailPlusName }, gratuit.",
+        "Importați-vă e-mailurile vechi și primiți-le pe cele noi. Deblocați ${ BYOE_FREE_TRIAL_DAYS } de zile de ${ mailPlusName }, gratuit."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Acces complet la ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Nimic de anulat. Puteți modifica oricând."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Apoi ${ monthlyPrice }/lună. Anulați oricând."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Încercați prima funcționalitate din Plus: creați o adresă de e-mail suplimentară pentru cumpărături, buletine informative sau orice altceva aveți nevoie."
+      ],
+      "We’ll remind you before it ends": [
+        "Vă vom notifica înainte de încheiere."
       ]
     },
     "description": {
@@ -5912,6 +5973,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nume nedecriptabil."
+      ],
+      "Failed to create folder": [
+        "Crearea folderului a eșuat."
+      ],
+      "Failed to open folder": [
+        "Deschiderea folderului a eșuat."
+      ],
+      "Something went wrong, please try again later": [
+        "Ceva nu a funcționat bine. Reîncercați mai târziu."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Perioada de probare nu a putut fi pornită. Reîncercați."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Cardul nu vi s-a putut verifica. Verificați detaliile și reîncercați cu alt card."
       ]
     },
     "error": {
@@ -10502,6 +10578,68 @@
       ],
       "You cannot undo this action.": [
         "Nu puteți anula această acțiune."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } zi gratuită",
+        "${ BYOE_FREE_TRIAL_DAYS } zile gratuite",
+        "${ BYOE_FREE_TRIAL_DAYS } de zile gratuite"
+      ],
+      "${ label } filter added": [
+        "Filtru adăugat: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Filtru eliminat: ${ label }"
+      ],
+      "All filters removed": [
+        "Toate filtrele s-au eliminat"
+      ],
+      "Could not check folder permissions": [
+        "Nu s-au putut verifica permisiunile folderului"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuit până la ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail conectat"
+      ],
+      "Importing in the background.": [
+        "Se importă în fundal."
+      ],
+      "More storage for your import": [
+        "Mai mult spațiu de stocare pentru importare"
+      ],
+      "No folders here": [
+        "Aici nu există foldere."
+      ],
+      "No other folders here": [
+        "Aici nu există alte foldere."
+      ],
+      "Open a folder first": [
+        "Deschideți mai întâi un folder"
+      ],
+      "Premium features from day one": [
+        "Funții premium din prima zi"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Se salvează ${ name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Se salvează în ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Se salvează în ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "Acest folder poate doar fi vizualizat"
+      ],
+      "Unlimited folders and labels": [
+        "Foldere și etichete nelimitate"
+      ],
+      "View only": [
+        "Doar vizualizare"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Contul de Gmail: ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11939,6 +12077,15 @@
       ],
       "Size": [
         "Mărime"
+      ],
+      "Custom date range": [
+        "Interval de date personalizat"
+      ],
+      "Search 2.0": [
+        "Căutare 2.0"
+      ],
+      "Unlocks free trial": [
+        "Deblocați probarea gratuită"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13818,6 +13965,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Adresa ${ BRAND_NAME } este gata de utilizare"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }” a fost creat."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -15168,6 +15318,12 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "New folder": [
+        "Folder nou"
+      ],
+      "Search…": [
+        "Căutare…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18529,6 +18685,24 @@
       ],
       "This folder has a missing or invalid signature": [
         "Acest folder are o semnătură lipsă sau nevalidă."
+      ],
+      "Save to folder": [
+        "Salvare în folder"
+      ],
+      "Search results": [
+        "Rezultate căutare"
+      ],
+      "Start your free trial": [
+        "Începeți perioada de probare"
+      ],
+      "Today": [
+        "Astăzi"
+      ],
+      "With free trial": [
+        "Cu probarea gratuită"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Perioada de probare a ${ mailPlusName } este activă!"
       ]
     },
     "Title header for keys table": {
@@ -18670,6 +18844,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Fraza de recuperare este învechită. Obțineți una nouă pentru a vă putea recupera în continuare datele."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Deschidere în ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -19346,6 +19523,88 @@
     "Action: calendar widget": {
       "Open ${ CALENDAR_APP_NAME }": [
         "Deschidere ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } folder",
+        "${ count } foldere",
+        "${ count } de foldere"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } articol",
+        "${ itemCount } articole",
+        "${ itemCount } de articole"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Ultimele 30 de zile"
+      ],
+      "Last 7 days": [
+        "Ultimele 7 zile"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtru",
+        "${ count } filtre",
+        "${ count } de filtre"
+      ],
+      "Category": [
+        "Categoria"
+      ],
+      "Category:": [
+        "Categoria:"
+      ],
+      "Custom range": [
+        "Interval personalizat"
+      ],
+      "Custom range…": [
+        "Interval personalizat…"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Date:": [
+        "Data:"
+      ],
+      "Has attachment": [
+        "Cu atașamente"
+      ],
+      "Has attachments": [
+        "Cu atașamente"
+      ],
+      "Label": [
+        "Eticheta"
+      ],
+      "Label:": [
+        "Eticheta:"
+      ],
+      "Remove ${ label }": [
+        "Eliminare ${ label }"
+      ],
+      "Starred": [
+        "Cu stea"
+      ],
+      "Unread": [
+        "Necitite"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Numele trebuie să aibă cel mult un caracter.",
+        "Numele trebuie să aibă cel mult ${ MAX_NAME_LENGTH } caractere.",
+        "Numele trebuie să aibă cel mult ${ MAX_NAME_LENGTH } de caractere."
+      ],
+      "Name must not be empty": [
+        "Numele nu poate fi gol."
+      ],
+      "Name must not contain slashes (/)": [
+        "Numele nu trebuie să conțină bare oblice (/)"
       ]
     }
   }

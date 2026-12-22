@@ -1875,6 +1875,42 @@
       ],
       "Upload": [
         "Importer"
+      ],
+      "Activate free trial": [
+        "Activer l'essai gratuit"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Joindre depuis ${ DRIVE_APP_NAME }"
+      ],
+      "Create": [
+        "Créer"
+      ],
+      "Create an email address": [
+        "Créer une adresse e-mail"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Recherche actuelle : ${ parts }. Modifier la recherche"
+      ],
+      "Go to inbox": [
+        "Aller à la boîte de réception"
+      ],
+      "New folder": [
+        "Nouveau dossier"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Ouvrir ${ name } dans ${ DRIVE_APP_NAME }"
+      ],
+      "Save here": [
+        "Enregistrer ici"
+      ],
+      "Search messages": [
+        "Rechercher des messages"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Recherche dans ${ folderName }. Changer de dossier"
+      ],
+      "Start free trial": [
+        "Commencer votre essai gratuit"
       ]
     },
     "action": {
@@ -4525,6 +4561,44 @@
       ],
       "request access from your admin": [
         "demandez l'accès à votre administrateur"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } jour de ${ mailPlusName } gratuit. ${ todayPrice } aujourd'hui.",
+        "${ BYOE_FREE_TRIAL_DAYS } jours de ${ mailPlusName } gratuit. ${ todayPrice } aujourd'hui."
+      ],
+      "Back to Free, unless you upgrade": [
+        "Retour à Free, sauf si vous changez d'abonnement"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_DAYS } jour de ${ mailPlusName } gratuitement.",
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_DAYS } jours de ${ mailPlusName } gratuitement."
+      ],
+      "Full ${ mailPlusName } access": [
+        "Accès complet à ${ mailPlusName }"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Il n'y a rien à annuler. Changez d'abonnement à tout moment."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Puis ${ monthlyPrice } par mois. Annulez à tout moment."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pour continuer à utiliser l'assistant d'écriture ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pour continuer à utiliser l'assistant d'écriture ${ LUMO_SHORT_APP_NAME }, ajoutez-le à votre abonnement."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Pour utiliser l'assistant d'écriture ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Pour utiliser l'assistant d'écriture ${ LUMO_SHORT_APP_NAME }, ajoutez le à votre abonnement"
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Essayez votre première fonctionnalité Plus : créez une adresse e-mail supplémentaire pour vos achats, vos newsletters ou tout autre besoin."
+      ],
+      "We’ll remind you before it ends": [
+        "Nous vous préviendrons avant la fin de l'essai"
       ]
     },
     "description": {
@@ -5844,6 +5918,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Failed to create folder": [
+        "La création du dossier n'a pas abouti."
+      ],
+      "Failed to open folder": [
+        "L'ouverture du dossier n'a pas abouti"
+      ],
+      "Something went wrong, please try again later": [
+        "Un problème est survenu, veuillez réessayer plus tard"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Nous n'avons pas pu commencer votre essai gratuit. Veuillez réessayer."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Nous n'avons pas pu vérifier votre carte. Vérifiez les informations ou essayez avec une autre carte."
       ]
     },
     "error": {
@@ -10298,6 +10387,67 @@
       ],
       "You cannot undo this action.": [
         "Vous ne pouvez pas annuler cette action."
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } jour gratuit",
+        "${ BYOE_FREE_TRIAL_DAYS } jours gratuits"
+      ],
+      "${ label } filter added": [
+        "Le filtre ${ label } a été ajouté"
+      ],
+      "${ label } filter removed": [
+        "Le filtre ${ label } a été retiré"
+      ],
+      "All filters removed": [
+        "Tous les filtres ont été retirés"
+      ],
+      "Could not check folder permissions": [
+        "Impossible de vérifier les autorisations du dossier"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuit jusqu'au ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail connecté"
+      ],
+      "Importing in the background.": [
+        "Importation en arrière-plan."
+      ],
+      "More storage for your import": [
+        "Plus d’espace de stockage pour votre import"
+      ],
+      "No folders here": [
+        "Aucun dossier ici"
+      ],
+      "No other folders here": [
+        "Aucun autre dossier ici"
+      ],
+      "Open a folder first": [
+        "Ouvrez d’abord un dossier"
+      ],
+      "Premium features from day one": [
+        "Fonctionnalités premium dès le premier jour"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Enregistrer ${ name } dans ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Enregistrement en cours dans ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Enregistrement en cours dans ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "Ce dossier est en lecture seule"
+      ],
+      "Unlimited folders and labels": [
+        "Nombre illimité de dossiers et de labels"
+      ],
+      "View only": [
+        "Lecture seule"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Votre messagerie Gmail : ${ mailboxSize }"
       ]
     },
     "info": {
@@ -11727,6 +11877,15 @@
       ],
       "Size": [
         "Taille"
+      ],
+      "Custom date range": [
+        "Plage de dates personnalisée"
+      ],
+      "Search 2.0": [
+        "Recherche 2.0"
+      ],
+      "Unlocks free trial": [
+        "Déverrouiller l'essai gratuit"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13556,6 +13715,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Votre adresse ${ BRAND_NAME } est prête à être utilisée"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "« ${ ellipsedName } » a été créé."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -14896,6 +15058,12 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "New folder": [
+        "Nouveau dossier"
+      ],
+      "Search…": [
+        "Rechercher…"
       ]
     },
     "Placeholder for contact group name": {
@@ -18163,6 +18331,24 @@
       ],
       "This folder has a missing or invalid signature": [
         "Il manque une signature pour ce dossier, ou bien elle n'est pas valide."
+      ],
+      "Save to folder": [
+        "Enregistrer dans le dossier"
+      ],
+      "Search results": [
+        "Résultats de la recherche"
+      ],
+      "Start your free trial": [
+        "Commencez votre essai gratuit"
+      ],
+      "Today": [
+        "Aujourd'hui"
+      ],
+      "With free trial": [
+        "Avec l'essai gratuit"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Votre version d'essai ${ mailPlusName } est activée"
       ]
     },
     "Title header for keys table": {
@@ -18304,6 +18490,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Votre phrase de récupération n'est plus valide. Générez-en une nouvelle afin de pouvoir continuer à récupérer vos données."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Ouvrir dans ${ DRIVE_APP_NAME }"
       ]
     },
     "tooltip": {
@@ -18925,6 +19114,94 @@
       ],
       "Passcode:": [
         "Code d’accès :"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Retirer ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Ouvrir ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } dossier",
+        "${ count } dossiers"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } élément",
+        "${ itemCount } éléments"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name } : ${ day }"
+      ],
+      "Last 30 days": [
+        "Les 30 derniers jours"
+      ],
+      "Last 7 days": [
+        "Les 7 derniers jours"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filtre",
+        "${ count } filtres"
+      ],
+      "Category": [
+        "Catégorie"
+      ],
+      "Category:": [
+        "Catégorie :"
+      ],
+      "Custom range": [
+        "Plage personnalisée"
+      ],
+      "Custom range…": [
+        "Plage personnalisée…"
+      ],
+      "Date": [
+        "Date"
+      ],
+      "Date:": [
+        "Date :"
+      ],
+      "Has attachment": [
+        "Avec une pièce jointe"
+      ],
+      "Has attachments": [
+        "Avec pièces jointes"
+      ],
+      "Label": [
+        "Label"
+      ],
+      "Label:": [
+        "Label :"
+      ],
+      "Remove ${ label }": [
+        "Retirer ${ label }"
+      ],
+      "Starred": [
+        "Favoris"
+      ],
+      "Unread": [
+        "Non lus"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Le nom doit être composé d'${ MAX_NAME_LENGTH } caractère au maximum.",
+        "Le nom doit être composé de ${ MAX_NAME_LENGTH } caractères au maximum."
+      ],
+      "Name must not be empty": [
+        "Le nom ne doit pas être vide."
+      ],
+      "Name must not contain slashes (/)": [
+        "Le nom ne doit pas contenir de barres obliques (/)"
       ]
     }
   }

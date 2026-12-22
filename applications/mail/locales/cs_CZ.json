@@ -1721,6 +1721,15 @@
       ],
       "Upload": [
         "Nahrát"
+      ],
+      "Create": [
+        "Vytvořit"
+      ],
+      "New folder": [
+        "Nová složka"
+      ],
+      "Start free trial": [
+        "Spustit zkušební verzi zdarma"
       ]
     },
     "action": {
@@ -5320,6 +5329,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovatelný název"
+      ],
+      "Failed to create folder": [
+        "Vytvoření složky selhalo"
       ]
     },
     "error": {
@@ -9332,6 +9344,9 @@
       ],
       "You cannot undo this action.": [
         "Tuto akci nemůžete vzít zpět."
+      ],
+      "View only": [
+        "Pouze prohlížení"
       ]
     },
     "info": {
@@ -12354,6 +12369,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Vaše adresa ${ BRAND_NAME } je připravena k použití"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" úspěšně vytvořena"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -17514,6 +17532,20 @@
       ],
       "Passcode:": [
         "Přístupový kód:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znak",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaky",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků"
+      ],
+      "Name must not be empty": [
+        "Název nesmí být prázdný"
+      ],
+      "Name must not contain slashes (/)": [
+        "Název nesmí obsahovat lomítka (/)"
       ]
     }
   }

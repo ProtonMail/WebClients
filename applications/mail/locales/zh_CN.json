@@ -1835,6 +1835,45 @@
       ],
       "Upload": [
         "已上传"
+      ],
+      "Activate free trial": [
+        "激活免费试用"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "从 ${ DRIVE_APP_NAME } 添加附件"
+      ],
+      "Create": [
+        "创建"
+      ],
+      "Create an email address": [
+        "创建邮箱地址"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "当前搜索：${ parts }。更改搜索"
+      ],
+      "Go to inbox": [
+        "前往收件箱"
+      ],
+      "New folder": [
+        "新建文件夹"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "在 ${ DRIVE_APP_NAME } 中打开 ${ name }"
+      ],
+      "Remove ${ file.name }": [
+        "移除 ${ file.name }"
+      ],
+      "Save here": [
+        "保存到此处"
+      ],
+      "Search messages": [
+        "搜索邮件"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "正在 ${ folderName } 中搜索。更改文件夹"
+      ],
+      "Start free trial": [
+        "开始免费试用"
       ]
     },
     "action": {
@@ -4447,6 +4486,48 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "您已创建了 10 个别名。使用 ${ BRAND_NAME }  Unlimited，获得无限别名和 500 GB 的存储空间。"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "免费享受 ${ BYOE_FREE_TRIAL_DAYS } 天的 ${ mailPlusName }。今天仅需 ${ todayPrice }。"
+      ],
+      "Back to Free, unless you upgrade": [
+        "除非升级，否则将恢复为免费版"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_DAYS } 天的 ${ mailPlusName }。"
+      ],
+      "Full ${ mailPlusName } access": [
+        "完整的 ${ mailPlusName } 访问权限"
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "无需取消。可随时升级。"
+      ],
+      "request access from your admin": [
+        "请向管理员申请访问权限"
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "之后每月 ${ monthlyPrice }。可随时取消。"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "要继续使用 ${ LUMO_SHORT_APP_NAME } 写作助手，${ requestAccessFromAdmin }。"
+      ],
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "要继续使用 ${ LUMO_SHORT_APP_NAME } 写作助手，请将其添加到您的订阅。"
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "要使用 ${ LUMO_SHORT_APP_NAME } 写作助手，${ requestAccessFromAdmin }。"
+      ],
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "要使用 ${ LUMO_SHORT_APP_NAME } 写作助手，请将其添加到您的订阅。"
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "要使用写作助手及更多功能，请升级到 ${ LUMO_SHORT_APP_NAME }。"
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "试用您的首个 Plus 功能：创建一个额外邮箱地址，用于购物、新闻通讯或任何您需要的用途。"
+      ],
+      "We’ll remind you before it ends": [
+        "结束前我们会提醒您"
       ]
     },
     "description": {
@@ -5707,6 +5788,27 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 无法解密的名称"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "无法将“${ shownFileName }”保存到 ${ DRIVE_APP_NAME }"
+      ],
+      "Failed to create folder": [
+        "创建文件夹失败"
+      ],
+      "Failed to open folder": [
+        "无法打开文件夹"
+      ],
+      "Something went wrong, please try again later": [
+        "发生错误，请稍后重试"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "我们无法开始您的免费试用。请重试。"
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "我们无法验证您的银行卡。请检查卡片信息或尝试其他银行卡。"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "“${ shownFileName }”无法保存到 ${ DRIVE_APP_NAME }。"
       ]
     },
     "error": {
@@ -9977,6 +10079,69 @@
       ],
       "You cannot undo this action.": [
         "您无法撤销此操作。"
+      ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "免费 ${ BYOE_FREE_TRIAL_DAYS } 天"
+      ],
+      "${ label } filter added": [
+        "已添加 ${ label } 筛选器"
+      ],
+      "${ label } filter removed": [
+        "已移除 ${ label } 筛选器"
+      ],
+      "All filters removed": [
+        "已移除所有筛选器"
+      ],
+      "Could not check folder permissions": [
+        "无法检查文件夹权限"
+      ],
+      "Free until ${ trialEndLabel }": [
+        "免费至 ${ trialEndLabel }"
+      ],
+      "Gmail connected": [
+        "Gmail 已连接"
+      ],
+      "Importing in the background.": [
+        "正在后台导入。"
+      ],
+      "More storage for your import": [
+        "为您的导入提供更多存储空间"
+      ],
+      "No folders here": [
+        "此处没有文件夹"
+      ],
+      "No other folders here": [
+        "此处没有其他文件夹"
+      ],
+      "Open a folder first": [
+        "请先打开文件夹"
+      ],
+      "Premium features from day one": [
+        "从第一天起尊享高级功能"
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "开启后量子加密以保护您的邮件免受未来量子计算机的威胁。"
+      ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "正在将 ${ name } 保存到 ${ DRIVE_APP_NAME }"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "正在保存到 ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "正在保存到 ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
+      ],
+      "This folder is view only": [
+        "此文件夹仅可查看"
+      ],
+      "Unlimited folders and labels": [
+        "无限文件夹和标签"
+      ],
+      "View only": [
+        "仅查看"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "您的 Gmail 邮箱：${ mailboxSize }"
       ]
     },
     "info": {
@@ -11389,6 +11554,15 @@
       ],
       "Size": [
         "大小"
+      ],
+      "Custom date range": [
+        "自定义日期范围"
+      ],
+      "Search 2.0": [
+        "搜索 2.0"
+      ],
+      "Unlocks free trial": [
+        "解锁免费试用"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13168,6 +13342,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "您的 ${ BRAND_NAME } 地址已准备就绪"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "“${ ellipsedName }”创建成功"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -13966,6 +14143,12 @@
       ],
       "New credit/debit card": [
         "添加信用卡/借记卡"
+      ],
+      "Bitcoin": [
+        "Bitcoin"
+      ],
+      "PayPal": [
+        "PayPal"
       ]
     },
     "Payment.Sepa.Action": {
@@ -14123,6 +14306,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "您当前的订阅已享有折扣优惠，转用新的促销意味着现有折扣将不再适用。"
+      ],
+      "Expiry": [
+        "过期时间"
       ]
     },
     "Payments.Error": {
@@ -14495,6 +14681,12 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "New folder": [
+        "新建文件夹"
+      ],
+      "Search…": [
+        "搜索…"
       ]
     },
     "Placeholder for contact group name": {
@@ -17653,6 +17845,27 @@
       ],
       "Sort files/folders": [
         "文件/文件夹排序"
+      ],
+      "Encryption built for tomorrow": [
+        "为未来打造的加密"
+      ],
+      "Save to folder": [
+        "保存到文件夹"
+      ],
+      "Search results": [
+        "搜索结果"
+      ],
+      "Start your free trial": [
+        "开始您的免费试用"
+      ],
+      "Today": [
+        "今天"
+      ],
+      "With free trial": [
+        "含免费试用"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "您的 ${ mailPlusName } 试用已开启！"
       ]
     },
     "Title header for keys table": {
@@ -17794,6 +18007,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "在 ${ DRIVE_APP_NAME } 中打开"
       ]
     },
     "tooltip": {
@@ -18370,6 +18586,90 @@
       ],
       "Passcode:": [
         "密码："
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "移除 ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "打开 ${ CALENDAR_APP_NAME }"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } 个文件夹"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } 个项目"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }：${ day }"
+      ],
+      "Last 30 days": [
+        "最近 30 天"
+      ],
+      "Last 7 days": [
+        "最近 7 天"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } 个筛选器"
+      ],
+      "Category": [
+        "分类"
+      ],
+      "Category:": [
+        "分类："
+      ],
+      "Custom range": [
+        "自定义范围"
+      ],
+      "Custom range…": [
+        "自定义范围…"
+      ],
+      "Date": [
+        "日期"
+      ],
+      "Date:": [
+        "日期："
+      ],
+      "Has attachment": [
+        "包含附件"
+      ],
+      "Has attachments": [
+        "包含附件"
+      ],
+      "Label": [
+        "标签"
+      ],
+      "Label:": [
+        "标签："
+      ],
+      "Remove ${ label }": [
+        "移除 ${ label }"
+      ],
+      "Starred": [
+        "星标邮件"
+      ],
+      "Unread": [
+        "未读"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "名称不能超过 ${ MAX_NAME_LENGTH } 个字符"
+      ],
+      "Name must not be empty": [
+        "名称不能为空"
+      ],
+      "Name must not contain slashes (/)": [
+        "名称不能包含斜杠 (/)"
       ]
     }
   }

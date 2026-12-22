@@ -1266,6 +1266,15 @@
       ],
       "Upload": [
         "Sali"
+      ],
+      "Create": [
+        "Asnulfu"
+      ],
+      "New folder": [
+        "Akaram amaynut"
+      ],
+      "Start free trial": [
+        "Bdu aneɛruḍ baṭel"
       ]
     },
     "action": {
@@ -5928,6 +5937,9 @@
       ],
       "You cannot undo this action.": [
         "Ur tezmireḍ ara ad tesfesxeḍ tigawt-a."
+      ],
+      "View only": [
+        "Sken kan"
       ]
     },
     "info": {
@@ -10356,6 +10368,15 @@
       ],
       "Yearly, ${ untilString }": [
         "S useggas, ${ untilString }"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n usekkil deg teɣzi ma aṭas",
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n yisekkilen deg teɣzi ma aṭas"
+      ],
+      "Name must not be empty": [
+        "Isem ur ilaq ara ad yili d ilem"
       ]
     }
   }

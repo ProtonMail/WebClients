@@ -1709,6 +1709,15 @@
       ],
       "Upload": [
         "Unggah"
+      ],
+      "Create": [
+        "Buat"
+      ],
+      "New folder": [
+        "Folder baru"
+      ],
+      "Start free trial": [
+        "Mulai uji coba gratis"
       ]
     },
     "action": {
@@ -5178,6 +5187,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nama tidak dapat didekripsi"
+      ],
+      "Failed to create folder": [
+        "Folder gagal dibuat"
       ]
     },
     "error": {
@@ -8797,6 +8809,9 @@
       ],
       "You cannot undo this action.": [
         "Anda tidak dapat mengurungkan tindakan ini."
+      ],
+      "View only": [
+        "Hanya lihat"
       ]
     },
     "info": {
@@ -11725,6 +11740,9 @@
       ],
       "Your ${ BRAND_NAME } address is ready to use": [
         "Alamat ${ BRAND_NAME } Anda siap digunakan"
+      ],
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" berhasil dibuat"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -16455,6 +16473,17 @@
       ],
       "Passcode:": [
         "Kode sandi:"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nama tidak boleh melebihi ${ MAX_NAME_LENGTH } karakter"
+      ],
+      "Name must not be empty": [
+        "Nama tidak boleh kosong"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nama tidak boleh mengandung garis miring (\\/)"
       ]
     }
   }
