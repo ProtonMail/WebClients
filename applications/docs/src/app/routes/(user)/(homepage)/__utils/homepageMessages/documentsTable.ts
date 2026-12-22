@@ -10,12 +10,11 @@ export function createDocumentsTableMessages(): Pick<HomepageMessages, 'document
       recentDocuments: c('Info').t`Recent documents`,
       recentSpreadsheets: c('Info').t`Recent spreadsheets`,
       trash: c('Info').t`Trash`,
-      selected: (selection: { selectedIds: readonly string[] }) =>
-        c('Info').ngettext(
-          msgid`${selection.selectedIds.length} selected`,
-          `${selection.selectedIds.length} selected`,
-          selection.selectedIds.length,
-        ),
+      selected: (selection: { selectedIds: readonly string[] }) => {
+        // Named as in Drive's msgid, so its translations apply
+        const selectedCount = selection.selectedIds.length
+        return c('Info').ngettext(msgid`${selectedCount} selected`, `${selectedCount} selected`, selectedCount)
+      },
       selectAll: c('Label').t`Select all`,
       selectDocument: (document: { name: string }) => c('Label').t`Select ${document.name}`,
       move: c('Action').t`Move`,

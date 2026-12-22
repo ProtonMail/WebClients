@@ -183,9 +183,9 @@ const getCells = (
                     size="small"
                     tabIndex={-1}
                     onClick={() => openFolder(row)}
-                    title={c('Action').t`Open ${row.name}`}
+                    title={c('Label').t`Open ${row.name}`}
                 >
-                    <IcChevronRight className="color-weak" alt={c('Action').t`Open ${row.name}`} />
+                    <IcChevronRight className="color-weak" alt={c('Label').t`Open ${row.name}`} />
                 </Button>
             ) : (
                 <span />
