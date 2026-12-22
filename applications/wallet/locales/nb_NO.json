@@ -121,6 +121,9 @@
       "Create folder": [
         "Opprett mappe"
       ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
       "Decrease": [
         "Reduser"
       ],
@@ -215,10 +218,10 @@
         "Behold mitt abonnement"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about Bitcoin via Email": [
-        "Lær mer om Bitcoin via E-post"
+        "Les mer om Bitcoin via E-post"
       ],
       "Manage advanced account protections": [
         "Administrer avansert kontobeskyttelse"
@@ -424,6 +427,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
+      ],
       "Use a different card": [
         "Bruk et annet kort"
       ],
@@ -586,6 +592,11 @@
       ],
       "Value": [
         "Verdi"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2360,6 +2371,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } er ditt brukernavn. For å opprette ${ emailAddress }, gå til Innstillinger > Identitet og adresser > Kort domene (pm.me)"
       ],
@@ -2533,6 +2547,9 @@
       ],
       "Unknown payment token status": [
         "Ukjent status for betalingstoken"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
@@ -2820,6 +2837,9 @@
       "${ storage } storage": [
         "${ storage } lagringsplass"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skjuler trafikken din. ${ PASS_SHORT_APP_NAME } skjule identiteten din\n— ubegrenset antall **hide-my-email-aliaser** og **varsler på det mørke nettet** hvis dataene dine noen gang lekker ut."
       ],
@@ -3021,7 +3041,7 @@
         "JCB-logo"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Loading": [
         "Laster"
@@ -3118,6 +3138,9 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Begynn å dele det med kontakter og bruk det til nettjenester."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Send inn et innskudd ved å bruke følgende adresse eller skann QR-koden. Innskuddet ditt vil gjenspeiles i kontoen din etter bekreftelse."
@@ -3231,6 +3254,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
       "You can change this anytime in ${ settingsLink }.": [
         "Du kan endre dette når som helst i ${ settingsLink }."
       ],
@@ -3278,6 +3304,9 @@
       ],
       "Your checkout has opened in a new tab. Please complete your payment there and return to this page when finished.": [
         "Handlekurven din har åpnet i en ny fane. Fullfør betalingen der og kom tilbake til denne siden når du er ferdig."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -3670,7 +3699,7 @@
         "Hvordan bruke grupper"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Request an invite": [
         "Be om en invitasjon"
@@ -5907,6 +5936,9 @@
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
       ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
+      ],
       "Set up your organization": [
         "Konfigurer organisasjonen din"
       ],
@@ -6576,7 +6608,7 @@
         "For bedre personvern anbefaler vi ${ walletAccountCreation } for å motta Bitcoin via e-post. ${ learnMore }."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Local currency": [
         "Lokal valuta"
@@ -6933,7 +6965,7 @@
         "Inviter en venn"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "My wallet had a passphrase": [
         "Lommeboken min hadde en passordfrase"
