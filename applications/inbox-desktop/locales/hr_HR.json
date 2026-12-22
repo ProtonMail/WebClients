@@ -62,13 +62,16 @@
         "Omogući dijagnostičke zapisnike"
       ],
       "Enable diagnostic logs from the Chromium engine.": [
-        "Omogući dijagnostičke zapisnike iz Chromium motora."
+        "Omogući dijagnostičke zapisnike pogona Chromium."
       ],
       "Enable Hardware Acceleration": [
         "Omogući hardversko ubrzanje"
       ],
       "Force Reload": [
         "Prisilno ponovno učitaj"
+      ],
+      "Help and feedback": [
+        "Pomoć i povratne informacije"
       ],
       "Hide ${ MAIL_APP_NAME }": [
         "Sakrij ${ MAIL_APP_NAME }"
@@ -79,6 +82,9 @@
       "Minimize": [
         "Minimiziraj"
       ],
+      "OK": [
+        "U redu"
+      ],
       "Paste": [
         "Zalijepi"
       ],
@@ -86,10 +92,10 @@
         "Zalijepi i uskladi stil"
       ],
       "Profile app startup": [
-        "Profilaj pokretanje aplikacije"
+        "Profiliraj pokretanje aplikacije"
       ],
       "Profile on next launch": [
-        "Profilaj pri sljedećem pokretanju"
+        "Profiliraj pri sljedećem pokretanju"
       ],
       "Quit": [
         "Zatvori"
@@ -104,13 +110,16 @@
         "Ponovno učitaj"
       ],
       "Restart and profile now": [
-        "Ponovno pokreni i profilaj sada"
+        "Odmah ponovno pokreni aplikaciju i izmjeri brzinu pokretanja"
       ],
       "Restart with logging": [
         "Ponovno pokreni uz bilježenje zapisnika"
       ],
       "Select All": [
         "Odaberi sve"
+      ],
+      "Set as default email app": [
+        "Postavi kao zadanu aplikaciju za e-poštu"
       ],
       "Show All": [
         "Prikaži sve"
@@ -125,10 +134,10 @@
         "Pokreni ${ MAIL_APP_NAME } prilikom prijave"
       ],
       "Start Speaking": [
-        "Započnite govoriti"
+        "Pokreni čitanje naglas"
       ],
       "Stop Speaking": [
-        "Prekini govoriti"
+        "Zaustavi čitanje naglas"
       ],
       "Switch to ${ appName }": [
         "Prebaci na aplikaciju ${ appName }"
@@ -137,7 +146,7 @@
         "Ovi zapisnici pomažu nam u dijagnosticiranju problema. Aplikacija će se ponovno pokrenuti kako bi se primijenila promjena."
       ],
       "This will measure how long the app takes to start and save a report to your logs folder.": [
-        "Ovo će izmjeriti koliko je aplikaciji potrebno da se pokrene i spremiti izvješće u vašu mapu sa zapisnicima."
+        "Izmjerit će se vrijeme pokretanja aplikacije, a izvješće će se spremiti u Vašu mapu sa zapisnicima."
       ],
       "Toggle Full Screen": [
         "Uključi/isključi prikaz preko cijelog zaslona"
@@ -148,11 +157,14 @@
       "Uninstall ${ MAIL_APP_NAME }": [
         "Deinstaliraj ${ MAIL_APP_NAME }"
       ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Verzija ${ version } (${ buildInfo })\n${ pkg.config.copyright }"
+      ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
-        "Kada je hardversko ubrzanje omogućeno, aplikacija koristi namjenski grafički hardver vašeg uređaja za iscrtavanje. To može uzrokovati probleme s kompatibilnošću na nekim sustavima."
+        "Kada je hardversko ubrzanje omogućeno, aplikacija koristi namjenski grafički hardver Vašeg uređaja za iscrtavanje. To može uzrokovati probleme s kompatibilnošću na nekim sustavima."
       ],
       "Without hardware acceleration, the app uses software rendering instead of your graphics card. You may notice slower animations and higher CPU usage.": [
-        "Bez hardverskog ubrzanja, aplikacija koristi softversko iscrtavanje umjesto vaše grafičke kartice. Možda ćete primijetiti sporije animacije i veće opterećenje procesora."
+        "Kad je hardversko ubrzanje isključeno, aplikacija za iscrtavanje upotrebljava softver umjesto grafičke kartice. Animacije mogu biti sporije, a opterećenje procesora veće."
       ],
       "Zoom": [
         "Povećaj"
@@ -192,10 +204,10 @@
         "Govor"
       ],
       "Start Speaking": [
-        "Započnite govoriti"
+        "Pokreni čitanje naglas"
       ],
       "Stop Speaking": [
-        "Prekini govoriti"
+        "Zaustavi čitanje naglas"
       ]
     },
     "Context Menu": {
@@ -255,11 +267,19 @@
       "File": [
         "Datoteka"
       ],
+      "Help": [
+        "Pomoć"
+      ],
       "View": [
         "Prikaz"
       ],
       "Window": [
         "Prozor"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "O aplikaciji ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {
