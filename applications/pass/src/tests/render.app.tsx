@@ -43,15 +43,27 @@ export const unmountApp = () => {
     vi.resetModules();
 };
 
+type SystemEvent = 'onSystemWake' | 'onSystemLock' | 'onWindowActivity';
+
 /** Desktop bridge exposed by the Electron preload script. Methods the tests do not drive
  * resolve to nothing, `on*` subscriptions return their unsubscribe function. */
-const createTestBridge = (subscriptions: Record<string, (callback: any) => void>) =>
+const createTestBridge = (
+    systemListeners: Record<SystemEvent, Set<() => void>>,
+    onCheckAutoLock: (check: () => Promise<void>) => void
+) =>
     new Proxy({} as NonNullable<Window['ctxBridge']>, {
         get: (_, name: string) => {
-            const subscribe = subscriptions[name];
-            if (subscribe) {
-                return (callback: unknown) => {
-                    subscribe(callback);
+            if (name in systemListeners) {
+                const listeners = systemListeners[name as SystemEvent];
+                return (callback: () => void) => {
+                    listeners.add(callback);
+                    return () => listeners.delete(callback);
+                };
+            }
+
+            if (name === 'onCheckAutoLock') {
+                return (check: () => Promise<void>) => {
+                    onCheckAutoLock(check);
                     return noop;
                 };
             }
@@ -67,16 +79,15 @@ const createTestBridge = (subscriptions: Record<string, (callback: any) => void>
  * The app builds its singletons (API, connectivity, stores, crypto) when its modules load: each call
  * loads a fresh copy of them, so tests do not share state. The crypto proxy is set up again for that copy. */
 export const renderApp = async ({ persisted, cache, desktop = false }: RenderAppOptions) => {
-    let wake: () => void = noop;
+    const systemListeners: Record<SystemEvent, Set<() => void>> = {
+        onSystemWake: new Set(),
+        onSystemLock: new Set(),
+        onWindowActivity: new Set(),
+    };
+    const emit = (event: SystemEvent) => systemListeners[event].forEach((listener) => listener());
     let checkAutoLock: () => Promise<void> = async () => {};
     setDesktopBuild(desktop);
-
-    if (desktop) {
-        window.ctxBridge = createTestBridge({
-            onSystemWake: (callback) => (wake = callback),
-            onCheckAutoLock: (check) => (checkAutoLock = check),
-        });
-    }
+    if (desktop) window.ctxBridge = createTestBridge(systemListeners, (check) => (checkAutoLock = check));
 
     Object.assign(process.env, {
         API_URL: TEST_API_URL,
@@ -111,9 +122,24 @@ export const renderApp = async ({ persisted, cache, desktop = false }: RenderApp
     const { App } = await import('proton-pass-web/app/App');
     unmount = render(<App />).unmount;
 
+    const { store } = await import('proton-pass-web/app/Store/store');
+    const { authStore } = await import('@proton/pass/lib/auth/store');
+    const { lockCreateSuccess } = await import('@proton/pass/store/actions/creators/auth');
+    const { getEpoch } = await import('@proton/pass/utils/time/epoch');
+
     return {
+        /** What a successful lock update from the settings does: the password check needs SRP, which the test backend lacks */
+        setLockTTL: (ttl: number) => {
+            authStore.setLockTTL(ttl);
+            authStore.setLockLastExtendTime(getEpoch());
+            store.dispatch(lockCreateSuccess('test-lock-ttl', { mode: authStore.getLockMode(), locked: false, ttl }));
+        },
         /** What the Electron main process sends when the system resumes or the screen unlocks */
-        systemWake: () => wake(),
+        systemWake: () => emit('onSystemWake'),
+        /** What the Electron main process sends when the screen locks or the system sleeps */
+        systemLock: () => emit('onSystemLock'),
+        /** What the Electron main process sends when the window moves or resizes */
+        windowActivity: () => emit('onWindowActivity'),
         /** What the Electron main process asks before the SSH agent uses a key */
         checkAutoLock: () => checkAutoLock(),
     };

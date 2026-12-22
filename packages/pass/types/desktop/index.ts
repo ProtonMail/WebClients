@@ -46,8 +46,12 @@ export type ContextBridgeApi = {
     windowShow: () => Promise<void>;
 
     onWindowHide: (callback: () => void) => () => void;
+    /** Window moved or resized */
+    onWindowActivity: (callback: () => void) => () => void;
 
     onSystemWake: (callback: () => void) => () => void;
+    /** Screen lock or system sleep */
+    onSystemLock: (callback: () => void) => () => void;
 
     writeToClipboard: (text: string) => Promise<void>;
     readFromClipboard: () => Promise<string>;

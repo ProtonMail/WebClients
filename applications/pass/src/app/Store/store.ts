@@ -7,6 +7,7 @@ import { requestMiddleware } from '@proton/pass/store/request/middleware';
 import { asyncRequestDispatcherFactory } from '@proton/pass/store/request/utils';
 
 import { broadcastMiddleware } from './broadcast';
+import { lockMiddleware } from './lock.middleware';
 import { sshAgentMiddleware } from './ssh-agent.middleware';
 
 export const sagaMiddleware = createSagaMiddleware();
@@ -20,7 +21,14 @@ const configuredStore = configureStore({
             serializableCheck: false,
             thunk: false,
             immutableCheck: false,
-        }).concat(broadcastMiddleware, ...desktopMiddleware, requestMiddleware, itemEditMiddleware, sagaMiddleware),
+        }).concat(
+            broadcastMiddleware,
+            lockMiddleware,
+            ...desktopMiddleware,
+            requestMiddleware,
+            itemEditMiddleware,
+            sagaMiddleware
+        ),
     devTools: ENV !== 'production',
 });
 

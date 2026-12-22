@@ -525,6 +525,11 @@ export const createAuthService = ({
         onLocked: async (mode, localID, broadcast) => {
             if (broadcast) sw?.send({ type: 'locked', localID, mode, broadcast });
 
+            /** The auto-lock can lock while nobody is there: no biometrics prompt until the window is shown again */
+            if (clientBooted(app.getState().status)) {
+                history.replace({ ...history.location, state: { skipAutoUnlock: true } });
+            }
+
             flushSync(() => {
                 app.setBooted(false);
                 app.setStatus(AppStatusFromLockMode[mode]);

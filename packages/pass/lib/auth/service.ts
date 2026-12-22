@@ -510,8 +510,9 @@ export const createAuthService = (config: AuthServiceConfig) => {
         /** Check lock status and extend if valid. First checks for auto-lock
          * conditions, then delegates to the adapter which handles both validation
          * and extension (required for session PIN locks that need both local
-         * and backend-side extension). */
-        checkLock: async (): Promise<Lock> => {
+         * and backend-side extension). The local deadline restarts from
+         * `lastActivity`: the time of the user's last input, now by default. */
+        checkLock: async (lastActivity: number = getEpoch()): Promise<Lock> => {
             const mode = authStore.getLockMode();
             const localID = authStore.getLocalID();
 
@@ -522,7 +523,7 @@ export const createAuthService = (config: AuthServiceConfig) => {
                 (async () => {
                     const lock = await getLockAdapter(mode).check();
                     const shouldSync = lock.mode !== LockMode.NONE && !lock.locked;
-                    if (shouldSync) await authService.syncLock({ lockLastExtendTime: getEpoch() });
+                    if (shouldSync) await authService.syncLock({ lockLastExtendTime: lastActivity });
                     await config.onLockUpdate?.(lock, localID, false);
                     return lock;
                 })()

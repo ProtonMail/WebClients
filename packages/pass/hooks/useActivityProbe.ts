@@ -9,7 +9,7 @@ import { createActivityProbe } from '../utils/time/probe';
 const PROBE_START_DEBOUNCE_MS = 250;
 
 /** Debounces probe start calls to handle scenarios where effect dependencies
- * may change rapidly (e.g., LockProbeProvider's online state during network
+ * may change rapidly (e.g., connectivity changes during network
  * instability). This ensures the probe only starts if conditions remain stable
  * for at least PROBE_START_DEBOUNCE_MS. The cancel function is immediate and
  * clears both any pending debounced start calls and active probe intervals. */

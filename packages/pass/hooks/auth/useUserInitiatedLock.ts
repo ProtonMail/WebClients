@@ -8,7 +8,7 @@ export const useUserInitiatedLock = (onLock: () => void) => {
     const history = useHistory<MaybeNull<AuthRouteState>>();
 
     return useCallback(() => {
-        history.replace({ ...history.location, state: { userInitiatedLock: true } });
+        history.replace({ ...history.location, state: { skipAutoUnlock: true } });
         onLock();
     }, [onLock]);
 };
