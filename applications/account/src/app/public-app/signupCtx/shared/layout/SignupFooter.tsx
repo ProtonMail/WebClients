@@ -9,7 +9,7 @@ import { getLocaleTermsURL } from '../../../helper';
 import LanguageSelect from '../../../layout/LanguageSelect';
 import SignupSupportDropdown from '../../../signup/SignupSupportDropdown';
 
-export const SignupFooter = ({ app }: { app: APP_NAMES }) => {
+export const SignupFooter = ({ app }: { app?: APP_NAMES }) => {
     return (
         <footer
             className="flex justify-center items-center p-4 gap-8"

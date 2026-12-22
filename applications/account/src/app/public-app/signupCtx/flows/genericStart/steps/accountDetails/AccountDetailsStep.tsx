@@ -1,30 +1,33 @@
-import { Aside } from '../../components/Layout/Aside';
-import { Footer } from '../../components/Layout/Footer';
-import Header from '../../components/Layout/Header';
-import Layout from '../../components/Layout/Layout';
-import { Main } from '../../components/Layout/Main';
-import { Wrapper } from '../../components/Layout/Wrapper';
+import { useSignup } from '../../../../context/SignupContext';
+import { SignupAside } from '../../../../shared/layout/SignupAside';
+import { SignupFooter } from '../../../../shared/layout/SignupFooter';
+import { SignupHeader } from '../../../../shared/layout/SignupHeader';
+import { SignupMain } from '../../../../shared/layout/SignupMain';
+import { SignupWrapper } from '../../../../shared/layout/SignupWrapper';
+import GenericStartLayout from '../../components/GenericStartLayout';
 import { PricingCard } from '../../components/PricingCard/PricingCard';
 import AccountDetailsForm from './AccountDetailsForm';
 
 import '../../../../shared/styles/arizona.scss';
 
 const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) => {
+    const { loginUrl } = useSignup();
+
     return (
-        <Layout>
-            <Header showSignIn />
+        <GenericStartLayout>
+            <SignupHeader signInHref={loginUrl} />
 
-            <Wrapper minHeight="calc(100vh - 4.25rem - 3.85rem)">
-                <Main>
+            <SignupWrapper minHeight="calc(100vh - 4.25rem - 3.85rem)">
+                <SignupMain>
                     <AccountDetailsForm onSuccess={onSuccess} />
-                </Main>
-                <Aside>
+                </SignupMain>
+                <SignupAside>
                     <PricingCard />
-                </Aside>
-            </Wrapper>
+                </SignupAside>
+            </SignupWrapper>
 
-            <Footer />
-        </Layout>
+            <SignupFooter />
+        </GenericStartLayout>
     );
 };
 
