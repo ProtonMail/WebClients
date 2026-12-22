@@ -36,17 +36,17 @@ export const useAutoUnlock = ({ loading, onUnlock, error = false }: Props) => {
          * prompt takes focus, losing `isError`. */
         if (isError || error || unlockDeclined) return;
 
-        /** if user has triggered the lock - don't auto-prompt.  */
-        const { userInitiatedLock = false } = history?.location.state ?? {};
+        /** Set by the Lock button, and by any lock of an open app on web and desktop */
+        const { skipAutoUnlock = false } = history?.location.state ?? {};
 
-        /** If page is hidden away - remove the `userInitiatedLock` flag
+        /** If page is hidden away - remove the `skipAutoUnlock` flag
          * to force biometrics prompt when re-opening the app */
-        if (!visible && userInitiatedLock) history.replace({ ...history.location, state: null });
+        if (!visible && skipAutoUnlock) history.replace({ ...history.location, state: null });
 
         /** Allow auto unlock in extension dropdown (in a frame) unfocused */
         const focusOrFrame = document.hasFocus() || !isMainFrame();
 
-        if (!visible || loading || userInitiatedLock) return;
+        if (!visible || loading || skipAutoUnlock) return;
 
         /** Firefox may render the popup before focusing it: the focus event
          * does not change visibility, so retry once focus is acquired */

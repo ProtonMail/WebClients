@@ -11,7 +11,6 @@ import { BulkSelectProvider } from '@proton/pass/components/Bulk/BulkSelectProvi
 import { useAppState } from '@proton/pass/components/Core/AppStateProvider';
 import { useAuthStore } from '@proton/pass/components/Core/AuthStoreProvider';
 import { useAppConnectivityBar } from '@proton/pass/components/Core/ConnectivityProvider';
-import { LockProbeProvider } from '@proton/pass/components/Core/LockProbeProvider';
 import { FolderActionsProvider } from '@proton/pass/components/Folders/FolderActionsProvider';
 import { Header } from '@proton/pass/components/Header/Header';
 import { InviteProvider } from '@proton/pass/components/Invite/InviteProvider';
@@ -39,7 +38,6 @@ import { selectLockMode, selectLockSetupRequired } from '@proton/pass/store/sele
 import { selectIsSSO } from '@proton/pass/store/selectors/user';
 import { SpotlightMessage } from '@proton/pass/types/worker/spotlight';
 import { APPS } from '@proton/shared/lib/constants';
-import noop from '@proton/utils/noop';
 
 import { ExtensionInstallBar } from './Header/ExtensionInstallBar';
 import { LinuxUpdateBar } from './Header/LinuxUpdateBar';
@@ -99,7 +97,6 @@ export const PrivateApp: FC = () => {
     const authStore = useAuthStore();
     const auth = useAuthService();
     const logout = useCallback(() => auth.logout({ soft: true }), []);
-    const handleProbe = useCallback(() => auth.checkLock().catch(noop), []);
 
     const onReauth = useCallback<OnReauthFn>((reauth, fork) => {
         const localID = authStore?.getLocalID();
@@ -117,38 +114,36 @@ export const PrivateApp: FC = () => {
     }, []);
 
     return (
-        <LockProbeProvider onProbe={handleProbe}>
-            <PasswordUnlockProvider onReauth={onReauth}>
-                <PinUnlockProvider>
-                    <OrganizationProvider>
-                        <BulkSelectProvider>
-                            <ItemActionsProvider>
-                                <VaultActionsProvider>
-                                    <FolderActionsProvider>
-                                        <InviteProvider>
-                                            <PasswordProvider>
-                                                <UpsellingProvider>
-                                                    <SpotlightProvider>
-                                                        <InAppNotificationProvider>
-                                                            <OnboardingProvider>
-                                                                {lockSetup ? (
-                                                                    <LockOnboarding onCancel={logout} />
-                                                                ) : (
-                                                                    <Main />
-                                                                )}
-                                                            </OnboardingProvider>
-                                                        </InAppNotificationProvider>
-                                                    </SpotlightProvider>
-                                                </UpsellingProvider>
-                                            </PasswordProvider>
-                                        </InviteProvider>
-                                    </FolderActionsProvider>
-                                </VaultActionsProvider>
-                            </ItemActionsProvider>
-                        </BulkSelectProvider>
-                    </OrganizationProvider>
-                </PinUnlockProvider>
-            </PasswordUnlockProvider>
-        </LockProbeProvider>
+        <PasswordUnlockProvider onReauth={onReauth}>
+            <PinUnlockProvider>
+                <OrganizationProvider>
+                    <BulkSelectProvider>
+                        <ItemActionsProvider>
+                            <VaultActionsProvider>
+                                <FolderActionsProvider>
+                                    <InviteProvider>
+                                        <PasswordProvider>
+                                            <UpsellingProvider>
+                                                <SpotlightProvider>
+                                                    <InAppNotificationProvider>
+                                                        <OnboardingProvider>
+                                                            {lockSetup ? (
+                                                                <LockOnboarding onCancel={logout} />
+                                                            ) : (
+                                                                <Main />
+                                                            )}
+                                                        </OnboardingProvider>
+                                                    </InAppNotificationProvider>
+                                                </SpotlightProvider>
+                                            </UpsellingProvider>
+                                        </PasswordProvider>
+                                    </InviteProvider>
+                                </FolderActionsProvider>
+                            </VaultActionsProvider>
+                        </ItemActionsProvider>
+                    </BulkSelectProvider>
+                </OrganizationProvider>
+            </PinUnlockProvider>
+        </PasswordUnlockProvider>
     );
 };

@@ -14,7 +14,7 @@ import { partialMerge } from '../../utils/object/merge';
 
 export type ItemNewRouteParams = { type: ItemType };
 export type ItemRouteOptions = { scope?: ItemScope };
-export type AuthRouteState = { error?: string; userInitiatedLock?: boolean };
+export type AuthRouteState = { error?: string; skipAutoUnlock?: boolean };
 export type ItemScope = Unpack<typeof ItemScopes>;
 
 export enum PublicRoutes {

@@ -30,6 +30,7 @@ const contextBridgeApi: ContextBridgeApi = {
     /* window */
     windowShow: () => invoke('window:show'),
     onWindowHide: (callback) => handler('window:hide', callback),
+    onWindowActivity: (callback) => handler('window:activity', callback),
 
     /** client */
     setAppState: (state) => invoke('client:setAppState', state),
@@ -41,6 +42,7 @@ const contextBridgeApi: ContextBridgeApi = {
 
     /* system */
     onSystemWake: (callback) => handler('system:wake', callback),
+    onSystemLock: (callback) => handler('system:lock', callback),
 
     /* clipboard */
     writeToClipboard: (text) => invoke('clipboard:write', text),

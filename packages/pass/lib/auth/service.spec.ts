@@ -4,6 +4,7 @@ import { APPS } from '@proton/shared/lib/constants';
 
 import type { Api } from '../../types/api/api';
 import { createMemoryStore } from '../../utils/store';
+import { getEpoch } from '../../utils/time/epoch';
 import { getForkChallenge } from './fork';
 import type { Lock } from './lock/types';
 import { LockMode } from './lock/types';
@@ -200,6 +201,52 @@ describe('Core AuthService', () => {
             const [update] = syncLock.mock.calls[0];
             expect(update).toEqual({ lockLastExtendTime: expect.any(Number) });
             expect(onLockUpdate).toHaveBeenCalledWith(lock, 0, false);
+        });
+
+        test('should restart the local deadline from now by default', async () => {
+            vi.useFakeTimers({ now: 1_000_000 });
+            registerFakeAdapter(LockMode.SESSION);
+            adapterCheck.mockResolvedValue({ mode: LockMode.SESSION, locked: false, ttl: 600 });
+
+            await auth.checkLock();
+            vi.useRealTimers();
+
+            expect(authStore.getLockLastExtendTime()).toBe(1_000);
+        });
+
+        test('should restart the local deadline from the last activity', async () => {
+            registerFakeAdapter(LockMode.SESSION);
+            adapterCheck.mockResolvedValue({ mode: LockMode.SESSION, locked: false, ttl: 600 });
+            authStore.setLockLastExtendTime(getEpoch() - 300);
+            const lastActivity = getEpoch() - 120;
+
+            await auth.checkLock(lastActivity);
+
+            expect(authStore.getLockLastExtendTime()).toBe(lastActivity);
+            expect(onSessionPersist).toHaveBeenCalledWith(
+                expect.stringContaining(`"lockLastExtendTime":${lastActivity}`)
+            );
+        });
+
+        test('should lock instead of extending when activity comes after the deadline', async () => {
+            adapterCheck = vi.fn();
+            const lock = vi.fn().mockResolvedValue({ mode: LockMode.SESSION, locked: true, ttl: 600 });
+            auth.registerLockAdapter({
+                type: LockMode.SESSION,
+                check: adapterCheck,
+                create: vi.fn(),
+                delete: vi.fn(),
+                lock,
+                unlock: vi.fn(),
+            });
+            const lastExtendTime = getEpoch() - 601;
+            authStore.setLockLastExtendTime(lastExtendTime);
+
+            const result = await auth.checkLock(getEpoch());
+
+            expect(result).toEqual({ mode: LockMode.SESSION, locked: true, ttl: 600 });
+            expect(adapterCheck).not.toHaveBeenCalled();
+            expect(authStore.getLockLastExtendTime()).toBe(lastExtendTime);
         });
 
         test('should not call `syncLock` when the adapter reports the lock as `locked`', async () => {

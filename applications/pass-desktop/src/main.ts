@@ -20,7 +20,7 @@ import { setTagCookie } from './lib/updater/helpers';
 import { getUpdateStore } from './lib/updater/store';
 import { startUpdater } from './lib/updater/updater';
 import { userAgent } from './lib/user-agent';
-import { onHideWindow } from './lib/window';
+import { forwardWindowActivity, onHideWindow } from './lib/window';
 import { getWindowConfig, registerWindowManagementHandlers } from './lib/window-management';
 import { setApplicationMenu } from './menu-view/application-menu';
 import { startup } from './startup';
@@ -122,6 +122,7 @@ const createWindow = async (session: Session): Promise<BrowserWindow> => {
 
     setApplicationMenu(ctx.window, ctx);
     registerWindowManagementHandlers(ctx.window);
+    forwardWindowActivity(ctx.window);
 
     ctx.window.on('show', () => {
         if (isMac()) void app.dock?.show();

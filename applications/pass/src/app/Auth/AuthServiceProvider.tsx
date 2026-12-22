@@ -4,6 +4,7 @@ import { matchPath, useHistory } from 'react-router-dom';
 
 import { useServiceWorker } from 'proton-pass-web/app/ServiceWorker/client/ServiceWorkerProvider';
 import type { ServiceWorkerClientMessageHandler } from 'proton-pass-web/app/ServiceWorker/client/client';
+import { registerLockListeners } from 'proton-pass-web/app/Store/lock.middleware';
 import { createAuthService } from 'proton-pass-web/lib/auth';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -70,6 +71,13 @@ export const AuthServiceProvider: FC<PropsWithChildren<{ connectivity: Connectiv
                 ),
         })
     );
+
+    /** Not behind the public route guard below: the desktop
+     * sign in boots the app from a public route */
+    useEffect(() => {
+        const stopAutoLock = registerLockListeners(authService);
+        return () => stopAutoLock({ cancelActive: true });
+    }, []);
 
     useEffect(() => {
         if (isUnauthorizedPath(getCurrentLocation())) return;
