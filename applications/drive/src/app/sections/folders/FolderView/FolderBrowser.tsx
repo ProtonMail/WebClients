@@ -99,7 +99,7 @@ export function FolderBrowser({
         storageSize: item.size,
     }));
 
-    const { moveNodes } = useMoveNodes();
+    const { moveNodes } = useMoveNodes(getDrive());
 
     const isAvailableTarget = useCallback((uid: string) => {
         const item = useFolderStore.getState().items.get(uid);

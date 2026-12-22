@@ -1,9 +1,13 @@
-import { type NodeType, NodeWithSameNameExistsValidationError } from '@protontech/drive-sdk';
 import { c } from 'ttag';
 
 import { handleSdkError } from '../../../legacy/errorHandling';
-import { BusDriverEventName, getBusDriver } from '../../../modules/busDriver';
-import { ProtonDriveError, getDrive, useDrive } from '../../../sdk';
+import { type BusDriverClient, BusDriverEventName, getBusDriver } from '../../../modules/busDriver';
+import {
+    type NodeType,
+    NodeWithSameNameExistsValidationError,
+    type ProtonDriveClient,
+    ProtonDriveError,
+} from '../../../sdk';
 import { useCopiedItemsNotification } from './useCopiedItemsNotification';
 
 interface Item {
@@ -26,8 +30,9 @@ const getErrorMessage = (error: Error | unknown, extra: {}) => {
     return c('Error').t`Something went wrong, please try again later`;
 };
 
-export const useCopyItems = () => {
-    const { drive } = useDrive();
+type Drive = Pick<ProtonDriveClient, 'copyNodes' | 'getAvailableName' | 'trashNodes'> & BusDriverClient;
+
+export const useCopyItems = (drive: Drive) => {
     const { showCopiedItemsNotifications, showUndoCopyNotification } = useCopiedItemsNotification();
 
     const undoCopy = async (copies: Pick<Item, 'uid' | 'name'>[]) => {
@@ -52,9 +57,9 @@ export const useCopyItems = () => {
         showUndoCopyNotification(deleted, errors);
     };
 
-    const copyItems = async (itemsToCopy: Item[], targetFolderUid: string) => {
+    const copyItems = async (itemsToCopy: Item[], targetFolderUid: string, signal?: AbortSignal) => {
         const itemsByUid = Object.fromEntries(itemsToCopy.map((item) => [item.uid, item]));
-        const copies: Record<string, { uid: string; name: any; parentUid: string }> = {};
+        const copies: Record<string, { uid: string; name: string; parentUid: string }> = {};
         const errors: { error: string }[] = [];
 
         try {
@@ -66,34 +71,42 @@ export const useCopyItems = () => {
                         parentUid: targetFolderUid,
                     };
                 } else {
-                    if (result.error instanceof NodeWithSameNameExistsValidationError) {
-                        // Try creating file with a different name in case of a conflict
-                        const availableName = await drive.getAvailableName(
-                            targetFolderUid,
-                            itemsByUid[result.uid].name,
-                            itemsByUid[result.uid].type
-                        );
-                        const { done, value } = await drive
-                            .copyNodes([{ uid: result.uid, name: availableName }], targetFolderUid)
-                            .next();
-                        if (!done) {
-                            const conflict = value;
-                            if (conflict.ok) {
-                                copies[conflict.newUid] = {
-                                    uid: conflict.newUid,
-                                    name: availableName,
-                                    parentUid: targetFolderUid,
-                                };
-                            } else {
-                                errors.push({
-                                    error: getErrorMessage(conflict.error, { uid: result.uid, targetFolderUid }),
-                                });
+                    let error: unknown = result.error;
+                    if (error instanceof NodeWithSameNameExistsValidationError) {
+                        try {
+                            // Try creating file with a different name in case of a conflict
+                            const availableName = await drive.getAvailableName(
+                                targetFolderUid,
+                                itemsByUid[result.uid].name,
+                                itemsByUid[result.uid].type
+                            );
+                            if (signal?.aborted) {
+                                break;
                             }
-
-                            continue;
+                            const { done, value: retry } = await drive
+                                .copyNodes([{ uid: result.uid, name: availableName }], targetFolderUid)
+                                .next();
+                            if (!done) {
+                                error = retry.ok ? undefined : retry.error;
+                                if (retry.ok) {
+                                    copies[retry.newUid] = {
+                                        uid: retry.newUid,
+                                        name: availableName,
+                                        parentUid: targetFolderUid,
+                                    };
+                                }
+                            }
+                        } catch (retryError) {
+                            error = retryError;
                         }
                     }
-                    errors.push({ error: getErrorMessage(result.error, { uid: result.uid, targetFolderUid }) });
+                    if (error) {
+                        errors.push({ error: getErrorMessage(error, { uid: result.uid, targetFolderUid }) });
+                    }
+                }
+
+                if (signal?.aborted) {
+                    break;
                 }
             }
         } catch (error) {
@@ -109,7 +122,7 @@ export const useCopyItems = () => {
                 type: BusDriverEventName.CREATED_NODES,
                 items: copiesList,
             },
-            getDrive()
+            drive
         );
         const undoHandler = async () => {
             await undoCopy(copiesList);

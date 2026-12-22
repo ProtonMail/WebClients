@@ -276,7 +276,7 @@ export const FilePickerPhoneView = (props: FilePickerViewProps) => {
                                 </span>
                             </DropdownButton>
                         ) : (
-                            // A single location, like a move, which stays in the items' location: no menu.
+                            // A single location: no menu.
                             <span className="text-lg text-semibold text-ellipsis">
                                 {getLocationLabel(path.location)}
                             </span>

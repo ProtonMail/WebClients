@@ -1,10 +1,19 @@
+import { useEffect } from 'react';
+
 import type { NodeOrUid } from '@protontech/drive-sdk';
+import { create } from 'zustand';
 
 import NotificationsChildren from '@proton/components/containers/notifications/Children';
 
-import { type FakeDriveClient, type FakeVolumeConfig, createFakeDriveVolume } from '../../../modules/testing';
+import { useMoveItemsModal } from '..';
+import { BusDriverEventName, getBusDriver } from '../../../modules/busDriver';
+import {
+    MoveCopyPickerProvider,
+    type FakeDriveClient,
+    type FakeVolumeConfig,
+    createFakeDriveVolume,
+} from '../../../modules/testing';
 import type { MoveToFolderModal, PageDriver } from '../../../modules/testing/pageObjects';
-import { useMoveItemsModal } from './MoveItemsModal';
 
 export const target = { name: 'Target folder', children: {} };
 export const file1 = { name: 'file1.txt' };
@@ -32,12 +41,46 @@ export const createDrive = async (config: FakeVolumeConfig) => {
     return { drive, root, uidOf };
 };
 
-export function MoveItemsModalHost({ nodeUids }: { nodeUids: string[] }) {
+type HostProps = {
+    drive: FakeDriveClient;
+    nodeUids: string[];
+    onMoved?: () => void;
+    /** As the Drive folder view, stop rendering the modal while this folder is empty: its items are `nodeUids`. */
+    folderUid?: string;
+};
+
+export function MoveItemsModalHost({ enabled, ...props }: HostProps & { enabled?: boolean }) {
+    return (
+        <MoveCopyPickerProvider enabled={enabled}>
+            <Host {...props} />
+        </MoveCopyPickerProvider>
+    );
+}
+
+// A store, as the folder view's: the host renders without the modal before the move ends. React state renders later.
+const useFolder = create(() => ({ isEmpty: false }));
+
+function Host({ drive, nodeUids, onMoved, folderUid }: HostProps) {
     const { moveItemsModal, showMoveItemsModal } = useMoveItemsModal();
+    const isEmpty = useFolder((state) => state.isEmpty);
+    useEffect(() => {
+        if (folderUid) {
+            useFolder.setState({ isEmpty: false });
+            return getBusDriver().subscribe(BusDriverEventName.MOVED_NODES, async ({ items }) =>
+                useFolder.setState({ isEmpty: items.every(({ parentUid }) => parentUid !== folderUid) })
+            );
+        }
+    }, [folderUid]);
     return (
         <>
-            <button onClick={() => showMoveItemsModal({ nodeUids })}>Open</button>
-            {moveItemsModal}
+            {isEmpty ? (
+                <p>Empty folder</p>
+            ) : (
+                <>
+                    <button onClick={() => showMoveItemsModal({ drive, nodeUids, onMoved })}>Open</button>
+                    {moveItemsModal}
+                </>
+            )}
             <NotificationsChildren />
         </>
     );

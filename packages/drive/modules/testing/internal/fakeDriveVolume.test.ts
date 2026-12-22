@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MemberRole, ServerError, ValidationError } from '../../../sdk';
+import { MemberRole, NodeType, ServerError, ValidationError } from '../../../sdk';
 import { createFakeDriveVolume } from './fakeDriveVolume';
 
 const createVolume = () =>
@@ -24,6 +24,33 @@ describe('createFakeDriveVolume', () => {
         const [result] = await move(drive, 'volume~folder', 'volume~file');
 
         expect(result).toMatchObject({ ok: false, error: { message: 'Moving item to a non-folder is not allowed' } });
+    });
+
+    it('copies a folder with its content, and refuses a name taken in the target until given a free one', async () => {
+        const { drive } = createVolume();
+        const copy = async (item: string | { uid: string; name: string }) => {
+            const results = [];
+            for await (const result of drive.copyNodes([item], 'volume~root')) {
+                results.push(result);
+            }
+            return results[0];
+        };
+
+        const conflict = await copy('volume~folder');
+        const name = await drive.getAvailableName('volume~root', 'Folder', NodeType.Folder);
+        const copied = await copy({ uid: 'volume~folder', name });
+
+        expect(conflict).toMatchObject({ ok: false, error: { code: 2500 } });
+        expect(name).toBe('Folder (1)');
+        expect(await drive.getAvailableName('volume~root', 'a.txt', NodeType.File)).toBe('a (1).txt');
+        if (!copied.ok) {
+            throw copied.error;
+        }
+        const children = [];
+        for await (const child of drive.iterateFolderChildren(copied.newUid)) {
+            children.push(child.name);
+        }
+        expect(children).toEqual([{ ok: true, value: 'Sub' }]);
     });
 
     it('fails to move a folder into itself or a sub-folder, as the backend', async () => {

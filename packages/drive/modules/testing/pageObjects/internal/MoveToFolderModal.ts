@@ -1,67 +1,46 @@
-import { BaseModal } from './BaseModal';
 import { ContextMenu, ContextMenuButtons } from './ContextMenu';
-import { CreateFolderModal } from './CreateFolderModal';
 import { FileBrowser } from './FileBrowser';
+import { FolderPickerModal } from './FolderPickerModal';
 import { Toolbar, ToolbarButtons } from './Toolbar';
 import { Section } from './constants';
 import type { PageDriver } from './driver';
 
-export class MoveToFolderModal extends BaseModal {
-    private readonly createFolderModal: CreateFolderModal;
+/** Paths start at `My files` or `Computers`, else in My files. */
+const splitPath = (path: string[]): { location: 'My files' | 'Computers'; folders: string[] } => {
+    const [first, ...rest] = path;
+    if (first === 'My files' || first === 'Computers') {
+        return { location: first, folders: rest };
+    }
+    return { location: 'My files', folders: path };
+};
+
+/** The move modal: the shared picker in folder mode, with "Move here". */
+export class MoveToFolderModal extends FolderPickerModal {
     private readonly fileBrowser: FileBrowser;
     private readonly toolbar: Toolbar;
     private readonly contextMenu: ContextMenu;
-    private readonly createNewFolderButton = this.modal.getByRole('button', { name: 'New folder' });
 
     constructor(driver: PageDriver) {
-        super(driver, { submit: 'Move' });
-        this.createFolderModal = new CreateFolderModal(driver);
+        super(driver, { submit: 'Move here' });
         this.fileBrowser = new FileBrowser(driver);
         this.toolbar = new Toolbar(driver);
         this.contextMenu = new ContextMenu(driver);
     }
 
-    async verifyCreateNewFolderDisabled() {
-        await this.driver.expect.enabled(this.createNewFolderButton, false, {
-            message: 'Create new folder button should be disabled',
-        });
-    }
-
-    async createNewFolder(folderName: string) {
-        await this.createNewFolderButton.click();
-        await this.createFolderModal.createFolder(folderName);
-        // The app selects the new folder only after an async expand of its parent;
-        // submitting earlier moves items into the parent instead.
-        await this.verifyDirectoryTreeItemSelected(folderName);
-    }
-
+    /** Opens the folder at `path`, from `My files` or `Computers` (My files when it starts with neither). */
     async selectFolder(...path: string[]) {
-        await this.selectInDirectoryTree(path);
+        const { location, folders } = splitPath(path);
+        await this.openPath(location, folders);
     }
 
-    /** Selects a folder under a tree root other than My files, such as a folder shared with the user. */
+    /** Opens a folder under `root`, a folder shared with the user. */
     async selectFolderUnder(root: string, ...path: string[]) {
-        await this.selectInDirectoryTree(path, { root });
-    }
-
-    /** Expects the tree to start at `root` alone: none of My files, Computers and Shared with me shows besides it. */
-    async verifyTreeRoot(root: string) {
-        await this.waitForOpened();
-        const names = this.directoryTree.getByTestId('directorytree-item-name');
-        await this.driver.expect.visible(names.getByText(root, { exact: true }), {
-            message: `The move tree should start at "${root}"`,
-        });
-        for (const other of ['My files', 'Computers', 'Shared with me'].filter((name) => name !== root)) {
-            await this.driver.expect.count(names.getByText(other, { exact: true }), 0, {
-                message: `The move tree should not show "${other}"`,
-            });
-        }
+        await this.openPath('Shared with me', [root, ...path]);
     }
 
     /**
-     * @param filesToMove an array of strings (can be a single file).
-     * @param options an object that accepts an optional expand folder, and a required folder to move object.
-     * @param usingComponent defaults to toolbar, can be changed to context as well.
+     * Selects `filesToMove`, opens the move modal from the toolbar or the context menu, opens the folder and moves.
+     * `root`: a computer's name, for a folder of that computer.
      */
     async moveToFolder(
         filesToMove: string[],
@@ -77,8 +56,14 @@ export class MoveToFolderModal extends BaseModal {
             await this.contextMenu.click(ContextMenuButtons.moveToFolder);
         }
 
-        const path = options.expandFolder ? [options.expandFolder, options.folderToMoveTo] : [options.folderToMoveTo];
-        await this.selectInDirectoryTree(path, { root: options.root });
+        const folders = options.expandFolder
+            ? [options.expandFolder, options.folderToMoveTo]
+            : [options.folderToMoveTo];
+        if (options.root) {
+            await this.openPath('Computers', [options.root, ...folders]);
+        } else {
+            await this.openPath('My files', folders);
+        }
 
         await this.submit();
         await this.waitForClosed();

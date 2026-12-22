@@ -33,6 +33,8 @@ export type FakeVolumeItem = {
     content?: { type: 'empty' } | { type: 'size'; size: string } | { type: 'text'; value: string };
     /** Shared by public link, as quark takes it: `{ shareUrl: { permission: 'read' } }`. */
     share?: { shareUrl: FakeShareUrl };
+    /** Shared by another user with this role: in Shared with me instead of My files. Top level only. */
+    sharedWithMe?: 'read' | 'read_write';
     children?: Record<string, FakeVolumeItem>;
 };
 /** A computer, at the top level of the config: quark's device with its synced folders (`folders`). */
@@ -77,12 +79,13 @@ const sizeOf = (content: FakeVolumeItem['content']) => {
 };
 
 /**
- * A fake Drive client serving My files and the computers from `config`.
+ * A fake Drive client serving My files, the folders shared with the user and the computers from `config`.
  * Node uids are `volume~<path of config keys>` (`volume~folder.file2`), the root is `volume~root`.
  * A device `<key>` has the uid `device~<key>`, the share `device-<key>` and the root folder `volume~<key>`.
- * Moves and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
+ * Moves, copies, trash and new folders follow the backend rules and errors, a rename to a name taken in the folder fails as the backend does,
  * items with `state: 'Trashed'` are listed in the trash, devices are listed and removed with their folders and links,
  * public links are served as the SDK does, uploads as `serveUploads` says.
+ * The role of a `sharedWithMe` folder is not enforced on writes, and created or copied nodes don't take it.
  * `photos` serves an empty Photos root, which the app loads on start.
  * Downloads serve zero-filled files of the configured size.
  * Anything else throws: stub it on `drive` or `photos` in the test.
@@ -121,7 +124,19 @@ export const createFakeDriveVolume = (
     const sharing = createFakeSharing();
     const { setUrlAccess, withSharing } = sharing;
 
-    const addItems = (items: Record<string, FakeVolumeItem>, parentUid: string, path: string) => {
+    // As the SDK: a share's root carries the user's role and membership, and what is in it inherits the role.
+    const getMemberFields = ({ sharedWithMe }: FakeVolumeItem, parentUid: string | undefined) => {
+        if (sharedWithMe) {
+            const role = sharedWithMe === 'read_write' ? MemberRole.Editor : MemberRole.Viewer;
+            const sharedBy: NodeEntity['keyAuthor'] = { ok: true, value: 'owner@example.com' };
+            const inviteTime = new Date('2024-01-01T00:00:00Z');
+            return { directRole: role, membership: { role, sharedBy, inviteTime, acceptedBy: signedByAuthor } };
+        }
+        return parentUid && nodes.get(parentUid)?.directRole !== MemberRole.Admin
+            ? { directRole: MemberRole.Inherited }
+            : {};
+    };
+    const addItems = (items: Record<string, FakeVolumeItem>, parentUid: string | undefined, path: string) => {
         for (const [key, item] of Object.entries(items)) {
             const itemPath = path ? `${path}.${key}` : key;
             const fields = {
@@ -129,6 +144,7 @@ export const createFakeDriveVolume = (
                 parentUid,
                 name: { ok: true, value: item.name },
                 trashTime: item.state === 'Trashed' ? new Date('2024-02-01T00:00:00Z') : undefined,
+                ...getMemberFields(item, parentUid),
             } satisfies Partial<NodeEntity>;
             const node = item.children
                 ? createFolderNode(fields)
@@ -153,7 +169,7 @@ export const createFakeDriveVolume = (
     const devices = new Map<string, Device>();
     for (const [key, item] of Object.entries(config)) {
         if (!('folders' in item)) {
-            addItems({ [key]: item }, root.uid, '');
+            addItems({ [key]: item }, item.sharedWithMe ? undefined : root.uid, '');
             continue;
         }
         const name = item.name ?? 'RootFolder';
@@ -267,6 +283,13 @@ export const createFakeDriveVolume = (
             }
         }
     };
+    drive.iterateSharedWithMeNodeUids = async function* () {
+        for (const node of nodes.values()) {
+            if (node.membership && !node.trashTime) {
+                yield node.uid;
+            }
+        }
+    };
     drive.iterateDevices = async function* () {
         yield* devices.values();
     };
@@ -327,6 +350,61 @@ export const createFakeDriveVolume = (
             }
         };
         removeFolder(removed.rootFolderUid);
+    };
+    // A copy of `node` and everything inside it, under `parentUid`: returns the copy's uid.
+    const copyTree = (node: NodeEntity, parentUid: string, name: string | undefined): string => {
+        const copy = {
+            ...node,
+            uid: `${VOLUME_ID}~created${nodes.size}`,
+            parentUid,
+            name: { ok: true as const, value: name ?? '' },
+        };
+        const children = [...nodes.values()].filter((child) => child.parentUid === node.uid && !child.trashTime);
+        nodes.set(copy.uid, copy);
+        for (const child of children) {
+            copyTree(child, copy.uid, nameOf(child));
+        }
+        return copy.uid;
+    };
+    // Errors of the SDK (non-folder target) and of the copy endpoint (2500), yielded as the SDK does.
+    drive.copyNodes = async function* (items, newParent) {
+        const target = await getNode(newParent);
+        for (const item of items) {
+            const node = await getNode(uidOf(item as NodeOrUid));
+            const uid = node.uid;
+            const name = typeof item !== 'string' && typeof item.name === 'string' ? item.name : nameOf(node);
+            const existing = findChild(target.uid, name);
+            if (target.type !== NodeType.Folder) {
+                yield { uid, ok: false, error: new ValidationError('Copying item to a non-folder is not allowed') };
+            } else if (existing) {
+                const error = new NodeWithSameNameExistsValidationError(
+                    'A file or folder with this name already exists',
+                    2500,
+                    existing.uid
+                );
+                yield { uid, ok: false, error };
+            } else {
+                yield { uid, ok: true, newUid: copyTree(node, target.uid, name) };
+            }
+        }
+    };
+    // "Name (1).ext", "Name (2).ext"… like the SDK: the first name not taken in the folder.
+    drive.getAvailableName = async (parent, name, nodeType) => {
+        const parentUid = uidOf(parent);
+        const dot = nodeType === NodeType.Folder ? -1 : name.lastIndexOf('.');
+        const [base, extension] = dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ''];
+        let candidate = name;
+        for (let index = 1; findChild(parentUid, candidate); index++) {
+            candidate = `${base} (${index})${extension}`;
+        }
+        return candidate;
+    };
+    drive.trashNodes = async function* (uids) {
+        for (const uid of uids.map(uidOf)) {
+            const node = await getNode(uid);
+            nodes.set(uid, { ...node, trashTime: new Date() });
+            yield { uid, ok: true };
+        }
     };
     drive.getSharingInfo = async (node) => sharing.getSharingInfo(uidOf(node));
     drive.shareNode = async (node, settings) => sharing.shareNode((await getNode(node)).uid, settings);

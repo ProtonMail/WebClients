@@ -7,16 +7,18 @@ import type { ModalStateProps } from '@proton/components/components/modalTwo/use
 import shallowEqual from '@proton/utils/shallowEqual';
 
 import type { DirectoryTreeItem } from '../../../components/DirectoryTree/DirectoryTree';
+import type { DrivePickerClient } from '../../../internal/DrivePickerClient';
 import { handleSdkError, sendErrorReport } from '../../../legacy/errorHandling';
 import { getNodeEntity } from '../../../legacy/sdkUtils/getNodeEntity';
 import { directoryTreeFactory, getNodeUidFromTreeItemId, makeTreeItemId } from '../../../modules/directoryTree';
 import { type MoveNodesItemMap, type MoveNodesResult, useMoveNodes } from '../../../modules/moveNodes';
 import { getMissingUid, isMissingNode } from '../../../modules/nodes';
 import type { NodeEntity, ProtonDriveClient, Result } from '../../../sdk';
-import { NodeType, getDrive } from '../../../sdk';
+import { NodeType } from '../../../sdk';
 import { useCreateFolderModal } from '../../createFolderModal';
 
 export type MoveItemsModalInnerProps = {
+    drive: DrivePickerClient & Pick<ProtonDriveClient, 'moveNodes'>;
     nodeUids: string[];
     onMoved?: (result: MoveNodesResult) => void;
 };
@@ -49,7 +51,7 @@ const useMoveItemsModalDirectoryTree = directoryTreeFactory();
 // The resulting UID is used as the scope root for the move modal's directory tree.
 const resolveTreeScopeRootUid = async (
     nodeUids: string[],
-    drive: ProtonDriveClient
+    drive: Pick<ProtonDriveClient, 'getNodeHierarchy'>
 ): Promise<Result<string, Error>> => {
     let commonRootUid: string | undefined;
 
@@ -78,7 +80,13 @@ const resolveTreeScopeRootUid = async (
     return { ok: true, value: commonRootUid };
 };
 
-export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalProps }: UseMoveItemsModalStateProps) => {
+export const useMoveItemsModalState = ({
+    drive,
+    onClose,
+    nodeUids,
+    onMoved,
+    ...modalProps
+}: UseMoveItemsModalStateProps) => {
     const [directoryTreeLoading, setDirectoryTreeLoading] = useState(true);
     const [scopeMoveNodeUid, setScopeMoveNodeUid] = useState<string | null>(null);
 
@@ -107,7 +115,7 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
     const { onExit } = modalProps;
     const { createFolderModal, showCreateFolderModal } = useCreateFolderModal();
 
-    const { moveNodes } = useMoveNodes();
+    const { moveNodes } = useMoveNodes(drive);
     const [nodes, setNodes] = useState<NodeTarget[] | null>(null);
 
     const { createNotification } = useNotifications();
@@ -115,7 +123,7 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
     useEffect(() => {
         const controller = new AbortController();
         const fn = async () => {
-            const rootNodeResult = await resolveTreeScopeRootUid(nodeUids, getDrive());
+            const rootNodeResult = await resolveTreeScopeRootUid(nodeUids, drive);
             if (controller.signal.aborted) {
                 return;
             }
@@ -132,7 +140,7 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
         };
         void fn();
         return () => controller.abort();
-    }, [createNotification, customOnClose, nodeUids]);
+    }, [createNotification, customOnClose, drive, nodeUids]);
 
     useEffect(() => {
         if (!scopeMoveNodeUid) {
@@ -155,7 +163,6 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
     useEffect(() => {
         const fetchNodes = async () => {
             try {
-                const drive = getDrive();
                 const fetchedNodes: NodeTarget[] = [];
                 for await (const maybeMissingNode of drive.iterateNodes(uids)) {
                     if (isMissingNode(maybeMissingNode)) {
@@ -186,7 +193,7 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
         };
 
         void fetchNodes();
-    }, [uids, onExit]);
+    }, [drive, uids, onExit]);
 
     const handleSelect = useCallback((treeItemId: string, targetItem: DirectoryTreeItem) => {
         // Make sure we always move files to a real folder (e.g. My files, any subfolder, a device folder) and not a
@@ -257,6 +264,7 @@ export const useMoveItemsModalState = ({ onClose, nodeUids, onMoved, ...modalPro
 
     return {
         loaded: true as const,
+        drive,
         handleSubmit,
         createFolderModal,
         nodes,

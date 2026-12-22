@@ -91,7 +91,9 @@ export const serveSharedWithMe = (
             }
         }
     };
-    drive.iterateSharedWithMeNodeUids = async function* () {
+    const { iterateSharedWithMeNodeUids } = drive;
+    drive.iterateSharedWithMeNodeUids = async function* (signal) {
+        yield* iterateSharedWithMeNodeUids.call(drive, signal);
         yield* sharedWithMe;
     };
     drive.leaveSharedNode = async (node) => {

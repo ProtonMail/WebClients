@@ -81,9 +81,9 @@ export class FilePickerModal extends BaseModal {
         return (await actions.count(this.list)) === 0;
     }
 
-    /** The row of a file or folder, by its name. Names in the tests must not contain each other. */
+    /** The row of a file or folder, by its exact name. */
     row(name: string) {
-        return this.rows.filter({ hasText: name });
+        return this.driver.actions.has(this.rows, this.driver.root.getByText(name, { exact: true }));
     }
 
     /**

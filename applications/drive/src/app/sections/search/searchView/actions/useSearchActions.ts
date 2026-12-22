@@ -106,7 +106,7 @@ export const useSearchActions = () => {
     };
 
     const handleMove = (uids: string[]) => {
-        showMoveItemsModal({ nodeUids: uids });
+        showMoveItemsModal({ drive: getDrive(), nodeUids: uids });
     };
 
     const handleShare = (uid: string) => {

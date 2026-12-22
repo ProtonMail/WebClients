@@ -9,7 +9,7 @@ import useAppTitle from '@proton/components/hooks/useAppTitle';
 import { type MoveNodesItemMap, useMoveNodes } from '@proton/drive/modules/moveNodes';
 import { SortField } from '@proton/drive/modules/sorting';
 import { uploadManager } from '@proton/drive/modules/upload';
-import { generateNodeUid, splitNodeUid } from '@proton/drive/sdk';
+import { generateNodeUid, getDrive, splitNodeUid } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { useUserSettings } from '../../../legacy/store';
@@ -74,7 +74,7 @@ export function FolderView({ shareId, nodeUid }: FolderViewProps) {
         };
     }, [shareId, nodeUid, load]);
 
-    const { moveNodes } = useMoveNodes();
+    const { moveNodes } = useMoveNodes(getDrive());
     const handleDrop = useCallback(
         (itemUids: string[], newParentUid: string) => {
             const itemMap = itemUids.reduce<MoveNodesItemMap>((acc, uid) => {

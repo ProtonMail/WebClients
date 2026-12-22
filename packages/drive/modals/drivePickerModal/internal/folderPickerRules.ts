@@ -46,19 +46,21 @@ export const getFolderPath = async (
 export enum FolderBlockedReason {
     /** A location root ("Shared with me", "Computers"): a list, not a folder. */
     NotAFolder = 'not-a-folder',
-    /** The role of the folder, or where the items are, is still being read. */
+    /** The role of the folder is still being read. */
     Checking = 'checking',
     Unavailable = 'unavailable',
     ViewOnly = 'view-only',
 }
 
 export const getFolderBlockedReason = (
-    uploadBlockedReason: UploadBlockedReason | undefined
+    uploadBlockedReason: UploadBlockedReason | undefined,
+    allowDeviceRoot = false
 ): FolderBlockedReason | undefined => {
     switch (uploadBlockedReason) {
         case UploadBlockedReason.Unavailable:
             return FolderBlockedReason.Unavailable;
         case UploadBlockedReason.DeviceRoot:
+            return allowDeviceRoot ? undefined : FolderBlockedReason.NotAFolder;
         case UploadBlockedReason.NotAFolder:
             return FolderBlockedReason.NotAFolder;
         case UploadBlockedReason.Checking:

@@ -15,13 +15,14 @@ const config = {
     },
 } satisfies FakeVolumeConfig;
 const { folder, file, folderWithChildren } = config;
+const featureFlags = ['DriveWebMoveCopyModal'];
 
 // As the e2e `myFilesPage.open`, once the app has loaded.
 const openMyFiles = (toolbar: Toolbar) =>
     toolbar.verifySingleButtonState({ button: ToolbarButtons.createNewFolder, visible: true });
 
 describe('Move item to folder', () => {
-    test.scoped({ volumeConfig: { folder, file } });
+    test.scoped({ volumeConfig: { folder, file }, featureFlags });
 
     // Same check as e2e move-file.test.ts "Should succeed to move an item into a new folder created via Create New Folder link".
     test('moves an item into a folder created from the move modal', async ({
@@ -38,8 +39,7 @@ describe('Move item to folder', () => {
         await toolbar.openMoveModal();
         await fileBrowser.waitToFinishLoading();
 
-        await moveToFolderModal.verifyCreateNewFolderDisabled();
-        await moveToFolderModal.selectFolder('My files');
+        await moveToFolderModal.verifyOpenedIn('My files');
         await moveToFolderModal.createNewFolder(newFolderName);
 
         await notifications.verifySuccessText(`"${newFolderName}" ${NotificationsText.successCreate}`);
@@ -72,7 +72,7 @@ describe('Move item to folder', () => {
             await moveToFolderModal.submit();
 
             await notifications.verifyErrorText(NotificationsText.errorSameNameMove);
-            // Settled: the move tree store outlives the test.
+            // Settled before the next test.
             await moveToFolderModal.waitForClosed();
         });
     });
@@ -80,29 +80,23 @@ describe('Move item to folder', () => {
 
 describe('Move folder', () => {
     // Same data as tests/drive/features/actions/move/move-folder.test.ts.
-    test.scoped({ volumeConfig: { folder } });
+    test.scoped({ volumeConfig: { folder }, featureFlags });
 
-    // Same check as e2e move-folder.test.ts "Should show error when moving to subfolder of self".
-    test('does not move a folder into a subfolder of itself', async ({
+    // Same check as e2e move-folder.test.ts "Should not list the folder being moved, nor move it to its own folder".
+    test('does not list the folder being moved, nor move it to its own folder', async ({
         moveToFolderModal,
-        notifications,
         fileBrowser,
         toolbar,
     }) => {
         await openMyFiles(toolbar);
-        // The e2e test takes a random word of 7 letters (chance.word).
-        const newFolder = 'subfldr';
 
         await fileBrowser.selectItems(folder.name);
         await toolbar.openMoveModal();
         await fileBrowser.waitToFinishLoading();
-        await moveToFolderModal.selectFolder(folder.name);
 
-        await moveToFolderModal.createNewFolder(newFolder);
-
-        await notifications.verifySuccessText(`"${newFolder}" ${NotificationsText.successCreate}`);
-
+        await moveToFolderModal.verifyOpenedIn('My files');
+        await moveToFolderModal.verifyNotListed(folder.name);
         await moveToFolderModal.verifySubmitButtonState({ enabled: false });
-        await moveToFolderModal.verifyTooltip(`Can't move a folder into itself`);
+        await moveToFolderModal.verifyBlockedReason('Already in this folder');
     });
 });

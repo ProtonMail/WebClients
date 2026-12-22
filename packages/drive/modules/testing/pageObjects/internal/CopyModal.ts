@@ -1,8 +1,13 @@
-import { BaseModal } from './BaseModal';
+import { FolderPickerModal } from './FolderPickerModal';
+import type { PageDriver } from './driver';
 
-export class CopyModal extends BaseModal {
-    private readonly copyButton = this.modal.getByRole('button', { name: 'Make a copy', exact: true });
+/** The copy modal: the shared picker in folder mode, with "Copy here". */
+export class CopyModal extends FolderPickerModal {
+    constructor(driver: PageDriver) {
+        super(driver, { submit: 'Copy here' });
+    }
 
+    /** Opens `destinationFolder` in My files, under `parentFolder` if given, and copies there. */
     async copyToFolder({
         parentFolder,
         destinationFolder,
@@ -17,15 +22,12 @@ export class CopyModal extends BaseModal {
             parents = [parentFolder];
         }
 
-        await this.selectInDirectoryTree([...parents, destinationFolder]);
+        await this.openPath('My files', [...parents, destinationFolder]);
 
-        await this.driver.expect.enabled(this.copyButton, true, {
-            message: 'Copy button should be enabled',
-            timeout: 500,
+        await this.driver.expect.enabled(this.confirmButton, true, {
+            message: 'Copy here should be enabled',
         });
-
-        await this.copyButton.click();
-
+        await this.submit();
         await this.waitForClosed();
     }
 }

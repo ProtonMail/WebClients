@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
 import { handleSdkError } from '../../../legacy/errorHandling';
-import { BusDriverEventName, type NodeEventMeta, getBusDriver } from '../../../modules/busDriver';
-import { getDrive, useDrive } from '../../../sdk';
+import { type BusDriverClient, BusDriverEventName, type NodeEventMeta, getBusDriver } from '../../../modules/busDriver';
+import type { ProtonDriveClient } from '../../../sdk';
 import { useMovedItemsNotification } from './useMovedItemsNotification';
 
 type MoveNodeItem = {
@@ -18,8 +18,9 @@ export type MoveNodesResult = {
     targetFolderUid: string;
 };
 
-export const useMoveNodes = () => {
-    const { drive } = useDrive();
+type Drive = Pick<ProtonDriveClient, 'moveNodes'> & BusDriverClient;
+
+export const useMoveNodes = (drive: Drive) => {
     const { createMovedItemsNotifications } = useMovedItemsNotification();
     const [isLoading, setIsLoading] = useState(false);
 
@@ -57,11 +58,15 @@ export const useMoveNodes = () => {
             }
         }
 
-        await getBusDriver().emit({ type: BusDriverEventName.MOVED_NODES, items: eventItems }, getDrive());
+        await getBusDriver().emit({ type: BusDriverEventName.MOVED_NODES, items: eventItems }, drive);
         createMovedItemsNotifications(successItems, failedItems);
     };
 
-    const moveNodes = async (itemMap: MoveNodesItemMap, targetFolderUid: string): Promise<MoveNodesResult> => {
+    const moveNodes = async (
+        itemMap: MoveNodesItemMap,
+        targetFolderUid: string,
+        signal?: AbortSignal
+    ): Promise<MoveNodesResult> => {
         const successItems = [];
         const failedItems = [];
         const eventItems = [];
@@ -76,6 +81,11 @@ export const useMoveNodes = () => {
                     eventItems.push({ uid, parentUid: targetFolderUid });
                 } else {
                     failedItems.push({ uid: result.uid, error: result.error });
+                }
+
+                // Stop here rather than in the SDK, which would throw and lose the notification and undo of finished items.
+                if (signal?.aborted) {
+                    break;
                 }
             }
 
@@ -93,7 +103,7 @@ export const useMoveNodes = () => {
                     type: BusDriverEventName.MOVED_NODES,
                     items: eventItems,
                 },
-                getDrive()
+                drive
             );
 
             return { movedUids: successItems.map((item) => item.uid), failedItems, targetFolderUid };

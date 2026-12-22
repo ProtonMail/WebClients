@@ -408,7 +408,7 @@ export function DocumentTitleDropdown({
       return
     }
     const { volumeId, linkId } = documentState.getProperty('entitlements').nodeMeta as NodeMeta
-    showMoveItemsModal({ nodeUids: [generateNodeUid(volumeId, linkId)] })
+    showMoveItemsModal({ drive: getDrive(), nodeUids: [generateNodeUid(volumeId, linkId)] })
   }, [canOrganize, documentState, showMoveItemsModal])
 
   const trashDocument = useCallback(async () => {

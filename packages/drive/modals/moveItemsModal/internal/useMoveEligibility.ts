@@ -15,7 +15,7 @@ type SelectedItemsConfig = {
 export const useMoveEligibility = (
     selectedItemConfigs: SelectedItemsConfig[],
     targetFolderUid: string | undefined,
-    drive: ProtonDriveClient
+    drive: Pick<ProtonDriveClient, 'getNodeHierarchy'>
 ) => {
     const [isInvalidMove, setIsInvalidMove] = useState(true);
     const [invalidMoveMessage, setInvalidMoveMessage] = useState<string | undefined>();

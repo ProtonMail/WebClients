@@ -5,6 +5,7 @@ import { useConfirmActionModal } from '@proton/components/components/confirmActi
 import Toolbar from '@proton/components/components/toolbar/Toolbar';
 import { useCopyItemsModal } from '@proton/drive/modals/copyItemsModal';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
+import { getDrive } from '@proton/drive/sdk';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { LayoutButton } from '../../legacy/components/sections/ToolbarButtons';
@@ -46,7 +47,10 @@ const SharedWithMeToolbar = ({ uids }: SharedWithMeToolbarProps) => {
 
     const { copyModal, showCopyItemsModal } = useCopyItemsModal();
     function convertDataShowModal(items: DirectShareItem[]) {
-        showCopyItemsModal(items.map((item) => ({ uid: item.nodeUid, name: item.name, type: item.type })));
+        showCopyItemsModal({
+            drive: getDrive(),
+            itemsToCopy: items.map((item) => ({ uid: item.nodeUid, name: item.name, type: item.type })),
+        });
     }
 
     return (

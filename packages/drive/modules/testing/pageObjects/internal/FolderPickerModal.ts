@@ -15,6 +15,14 @@ export class FolderPickerModal extends FilePickerModal {
         this.newFolderButton = this.modal.getByRole('button', { name: 'New folder', exact: true });
     }
 
+    /** Exercise the original dialog during the rollout. */
+    async submitInDirectoryTree(folder: string, button: 'Move' | 'Make a copy') {
+        await this.driver.expect.visible(this.directoryTree);
+        await this.selectInDirectoryTree([folder]);
+        await this.modal.getByRole('button', { name: button, exact: true }).click();
+        await this.waitForClosed();
+    }
+
     /** The open folder: the last crumb of the breadcrumb. Large screen only. */
     private crumb(name: string) {
         return this.modal.getByRole('navigation', { name: 'Breadcrumb' }).getByText(name, { exact: true });
@@ -27,6 +35,10 @@ export class FolderPickerModal extends FilePickerModal {
     async openPath(location: FolderPickerLocation, path: string[]) {
         await this.waitForOpened();
         await this.goToLocationRoot(location);
+        // Move and Copy callers can name the location itself as the destination.
+        if (path.length === 1 && path[0] === location) {
+            return;
+        }
         for (const name of path) {
             await this.driver.expect.visible(this.row(name), { message: `"${name}" should be listed` });
             await this.openFolder(name);

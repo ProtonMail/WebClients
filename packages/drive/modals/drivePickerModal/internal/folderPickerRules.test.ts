@@ -11,3 +11,8 @@ it.each([
 ])('checks folder availability for %s', (input, expected) => {
     expect(getFolderBlockedReason(input)).toBe(expected);
 });
+
+it('allows a computer root only when the host asks for it', () => {
+    expect(getFolderBlockedReason(UploadBlockedReason.DeviceRoot, true)).toBeUndefined();
+    expect(getFolderBlockedReason(UploadBlockedReason.NotAFolder, true)).toBe(FolderBlockedReason.NotAFolder);
+});
