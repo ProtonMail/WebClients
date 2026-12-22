@@ -42,7 +42,15 @@ import clsx from '@proton/utils/clsx';
 
 import CustomLogo from './CustomLogo';
 
-const LogoIconShape = ({ children, border = true, size }: { children: ReactNode; border?: boolean; size: number }) => {
+export const LogoIconShape = ({
+    children,
+    border = true,
+    size,
+}: {
+    children: ReactNode;
+    border?: boolean;
+    size: number;
+}) => {
     return (
         <div
             className={clsx(
