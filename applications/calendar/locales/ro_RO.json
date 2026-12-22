@@ -581,6 +581,9 @@
       "Loading Zoom configuration": [
         "Se încarcă configurația Zoom"
       ],
+      "Log in now": [
+        "Autentificare acum"
+      ],
       "Make this participant optional": [
         "Stabilire acest participant ca opțional"
       ],
@@ -937,6 +940,9 @@
       ],
       "Subscribe now": [
         "Abonați-vă acum"
+      ],
+      "Switch accounts": [
+        "Schimbare cont"
       ],
       "Switch or add account": [
         "Schimbare sau adăugare cont"
@@ -4659,6 +4665,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmare rezervare"
+      ],
+      "Log in to confirm": [
+        "Conectați-vă pentru a confirma"
       ]
     },
     "Google Meet": {
@@ -6097,6 +6106,11 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "Informațiile de recuperare vor rămâne pe acest dispozitiv până când le selectați să fie șterse."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Se va redirecționa la autentificare peste ${ remaining } secundă",
+        "Se va redirecționa la autentificare peste ${ remaining } secunde",
+        "Se va redirecționa la autentificare peste ${ remaining } de secunde"
+      ],
       "Referral link copied to your clipboard": [
         "Legătura de recomandare a fost copiată în memorie."
       ],
@@ -6257,6 +6271,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Această rezervare a fost făcută prin ${ CALENDAR_APP_NAME }, parte din suita de produse cu confidențialitate prioritară de la ${ BRAND_NAME }."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Această adresă de e-mail nu aparține contului în care v-ați conectat. ${ switchAccountButton } pentru a o utiliza."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "Acest eveniment a fost actualizat de către organizator. Doriți să vă schimbați răspunsul doar pentru această manifestare din serie?"
       ],
@@ -6319,6 +6336,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Pentru a vă ajuta să vă amintiți parola, vă vom solicita să o introduceți periodic. Vi se va solicita mai rar în timp."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Pentru a vă asigura că nimeni nu efectuează o rezervare în numele altei persoane, autentificați-vă folosind contul căruia îi aparține această adresă."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Pentru a vă resemna contactele, trebuie să verificăm fiecare contact în lista de chei de criptare disponibile în cont. Dacă nu se găsește nicio potrivire, contactul va fi resemnat cu cheia de criptare primară."
@@ -6714,12 +6734,12 @@
         "Locul unde vă aflați este vizibil și poate fi folosit pentru a vă restricționa accesul la internet."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
@@ -7792,7 +7812,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"

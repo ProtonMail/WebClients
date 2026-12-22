@@ -487,6 +487,9 @@
       "Encrypted": [
         "Criptat"
       ],
+      "Exit full screen": [
+        "Ieșire din ecran complet"
+      ],
       "Expand folder": [
         "Extindere folder"
       ],
@@ -519,6 +522,9 @@
       ],
       "Full data": [
         "Date complete"
+      ],
+      "Full screen": [
+        "Ecran complet"
       ],
       "Generate password": [
         "Generare parolă"
@@ -742,6 +748,9 @@
       "Move to trash": [
         "Mutare în «Gunoi»"
       ],
+      "Mute": [
+        "Fără sunet"
+      ],
       "Name your album": [
         "Denumiți albumul"
       ],
@@ -805,11 +814,17 @@
       "Open navigation": [
         "Deschidere navigare"
       ],
+      "Pause": [
+        "Suspendare"
+      ],
       "Pay": [
         "Plătire"
       ],
       "Pay ${ price } now": [
         "Plătire ${ price } acum"
+      ],
+      "Play": [
+        "Redare"
       ],
       "Preview": [
         "Examinare"
@@ -957,6 +972,9 @@
       ],
       "Resume in settings": [
         "Reluare în setări"
+      ],
+      "Resume playback": [
+        "Reluare redare"
       ],
       "Retry": [
         "Reîncercare"
@@ -1225,6 +1243,9 @@
       "Unmark for deletion": [
         "Anulare marcare ștergere"
       ],
+      "Unmute": [
+        "Cu sunet"
+      ],
       "Untrust": [
         "Dezaprobare"
       ],
@@ -1337,6 +1358,11 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Dezactivare"
       ]
     },
     "Action: Docs": {
@@ -6145,6 +6171,9 @@
       "Loading preview": [
         "Se încarcă previzualizarea"
       ],
+      "Loading video…": [
+        "Se încarcă videoclipul…"
+      ],
       "Loading...": [
         "Se încarcă…"
       ],
@@ -6814,6 +6843,9 @@
       "This name can't be changed later.": [
         "Acest nume nu poate fi modificat ulterior."
       ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "Această vizualizare nu poate reda audio în format DTS. Descarcați videoclipul pentru a-l viziona cu sunet într-un program de redare compatibil."
+      ],
       "This sign-in request is no longer pending": [
         "Această solicitare de autentificare nu mai este în așteptare."
       ],
@@ -7395,12 +7427,12 @@
         "Fraza anterioară de recuperare"
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
         "Spațiul de stocare este aproape plin, astfel că importarea s-a întrerupt pentru a face loc unor mesaje noi. O puteți relua oricând din setări sau puteți modifica planul pentru a obține mai mult spațiu de stocare."
@@ -7608,6 +7640,12 @@
       ],
       "Attach screenshot(s)": [
         "Atașare capturi de ecran"
+      ],
+      "Audio & subtitles": [
+        "Audio și subtitrări"
+      ],
+      "Audio track": [
+        "Pistă audio"
       ],
       "Authenticator app": [
         "Aplicația Authenticator"
@@ -8043,6 +8081,12 @@
       "Photo": [
         "Fotografie"
       ],
+      "Playback position": [
+        "Poziție de redare"
+      ],
+      "Playback speed": [
+        "Viteză redare"
+      ],
       "Please provide full details to help us take appropriate action": [
         "Furnizați-ne mai multe detalii pentru a ne ajuta să luăm măsurile potrivite."
       ],
@@ -8166,6 +8210,9 @@
       "Subscription options": [
         "Opțiuni abonament"
       ],
+      "Subtitles": [
+        "Subtitrări"
+      ],
       "Sync with system": [
         "Ca în sistem"
       ],
@@ -8225,6 +8272,9 @@
       ],
       "Visible columns:": [
         "Coloane vizibile:"
+      ],
+      "Volume": [
+        "Volum"
       ],
       "Vulnerable": [
         "Vulnerabilă"
@@ -8512,7 +8562,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"

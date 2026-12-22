@@ -154,6 +154,9 @@
       "Create new password": [
         "Opprett nytt passord"
       ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
       "Decline invitation": [
         "Avslå invitasjon"
       ],
@@ -296,7 +299,7 @@
         "Senere"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Make a copy": [
         "Lag en kopi"
@@ -640,6 +643,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
+      ],
       "Use authentication code": [
         "Bruk autentiseringskode"
       ],
@@ -774,6 +780,11 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2223,6 +2234,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } er oppdatert. Oppfrisk siden."
       ],
@@ -2718,6 +2732,9 @@
       "Update Too Large": [
         "Oppdatering for stor"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
+      ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
       ],
@@ -3064,6 +3081,9 @@
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } valgt",
         "${ selection.selectedIds.length } valgt"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } igjen av prøveperioden. ${ addPaymentMethodLink } for å unngå å miste tilgang. ${ learnMoreLink }"
@@ -3443,7 +3463,7 @@
         "Hold filene dine sikre med ende-til-ende-kryptering."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -3701,6 +3721,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Hold deg tilkoblet uten problemer ved å aktivere følgende VPN-innstillinger:"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "Abonnementet fornyes automatisk hver ${ cycle } måned.",
         "Abonnementet fornyes automatisk hver ${ cycle } måned."
@@ -3939,6 +3962,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
       "You can now return to the application to continue": [
         "Du kan nå gå tilbake til programmet for å fortsette"
       ],
@@ -4008,6 +4034,9 @@
       ],
       "Your email address was exposed:": [
         "E-postadressen din ble eksponert:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -4435,7 +4464,7 @@
         "hvis dataene dine er lekket"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Pay invoice": [
         "Betal faktura"
@@ -4472,7 +4501,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -6432,7 +6461,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -7104,6 +7133,9 @@
       "Are you trying to sign in?": [
         "Prøver du å logge på?"
       ],
+      "Can't connect": [
+        "Kan ikke koble til"
+      ],
       "Cancel subscription?": [
         "Avbryte abonnement?"
       ],
@@ -7346,6 +7378,9 @@
       ],
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ],
       "Set up your organization": [
         "Konfigurer organisasjonen din"

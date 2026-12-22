@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } weiterer Teilnehmer",
+        "${ hiddenCount } weitere Teilnehmer"
+      ],
       "(opens in new tab)": [
         "(wird in einem neuen Tab geöffnet)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "Kamera an"
+      ],
+      "hand raised": [
+        "Hand gehoben"
       ],
       "host": [
         "Organisator"
@@ -477,6 +484,9 @@
       "Hide participants": [
         "Teilnehmer ausblenden"
       ],
+      "Hide preview": [
+        "Vorschau ausblenden"
+      ],
       "Hide timezones": [
         "Zeitzonen ausblenden"
       ],
@@ -599,6 +609,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Offene Erwähnung von ${ senderName } im Chat"
+      ],
+      "Open picture-in-picture": [
+        "Bild-in-Bild öffnen"
       ],
       "Participants": [
         "Teilnehmer"
@@ -963,6 +976,11 @@
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "In ${ SHEETS_APP_NAME } öffnen"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopie von ${ translatedName }"
       ]
     },
     "Alt": {
@@ -2216,6 +2234,9 @@
       "Couldn’t start the microphone test.": [
         "Der Mikrofontest konnte nicht gestartet werden."
       ],
+      "Couldn’t upload the file.": [
+        "Datei konnte nicht hochgeladen werden."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Das Erstellen von Dokumenten außerhalb von Ordnern ist nicht zulässig"
       ],
@@ -2424,6 +2445,9 @@
       "Not a valid number": [
         "Keine gültige Zahl"
       ],
+      "Not enough storage in your ${ DRIVE_APP_NAME }.": [
+        "Nicht genügend Speicher in deinem ${ DRIVE_APP_NAME }."
+      ],
       "Not enough storage space to record. Free up space and try again.": [
         "Nicht genügend Speicherplatz für die Aufzeichnung. Gib Speicherplatz frei und versuche es erneut."
       ],
@@ -2571,6 +2595,9 @@
       "This file has no version available to download": [
         "Für diese Datei steht keine Version zum Herunterladen zur Verfügung"
       ],
+      "This file is too big. Files can be up to ${ maxSize }.": [
+        "Diese Datei ist zu groß. Dateien können bis zu ${ maxSize } groß sein."
+      ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
         "Diese Datei ist zu groß. Wähle eine unter ${ maxMegabytes } MB."
       ],
@@ -2669,6 +2696,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Dein Mikrofon ist gerade belegt. Schließe andere Apps oder Tabs, die das Mikrofon nutzen, und versuche es dann erneut."
+      ],
+      "You’re sending files too fast. Wait a moment and try again.": [
+        "Du sendest Dateien zu schnell. Warte einen Moment und versuche es dann noch einmal."
       ]
     },
     "Error message": {
@@ -3644,8 +3674,14 @@
       "Show live captions?": [
         "Live-Untertitel anzeigen?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Wenn du deine Vorschau anzeigst, kann dies zu einem unendlichen Spiegeleffekt führen."
+      ],
       "Sign in": [
         "Anmelden"
+      ],
+      "Sign in and rejoin the call to share files": [
+        "Anmelden und dem Anruf wieder beitreten um Dateien zu teilen."
       ],
       "Sort by": [
         "Sortieren nach"
@@ -3700,6 +3736,9 @@
       ],
       "This conversation started before you joined.": [
         "Diese Unterhaltung begann, bevor du beigetreten bist."
+      ],
+      "This file is over ${ limit } and can’t be downloaded in the call.": [
+        "Diese Datei ist über ${ limit } groß und kann im Anruf nicht heruntergeladen werden."
       ],
       "This file is too large to preview": [
         "Die Datei ist zu groß, um in der Vorschau angezeigt zu werden."
@@ -3901,6 +3940,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Deine Telefonnummer wird nur für diese einmalige Überprüfung verwendet."
+      ],
+      "You’re sharing your screen": [
+        "Du teilst deinen Bildschirm"
       ]
     },
     "Label": {
@@ -3946,6 +3988,9 @@
       ],
       "Auto-detect": [
         "Automatische Erkennung"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatisches Bild-in-Bild"
       ],
       "Beach landscape background": [
         "Hintergrund mit Strandlandschaft"
@@ -4494,6 +4539,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Immer"
+      ],
       "Audio was breaking up": [
         "Audio war unterbrochen"
       ],
@@ -4509,6 +4557,9 @@
       "I couldn't see the presentation": [
         "Ich konnte die Präsentation nicht sehen"
       ],
+      "Never": [
+        "Nie"
+      ],
       "Others couldn't hear me": [
         "Andere konnten mich nicht hören"
       ],
@@ -4520,6 +4571,12 @@
       ],
       "Video quality was poor": [
         "Die Videoqualität war schlecht"
+      ],
+      "When I share my screen": [
+        "Wenn ich meinen Bildschirm teile"
+      ],
+      "When I switch tabs": [
+        "Wenn ich Tabs wechsle"
       ]
     },
     "passwordless": {
@@ -4554,6 +4611,9 @@
     "Placeholder": {
       "A way to contact you": [
         "Eine Möglichkeit, dich zu kontaktieren"
+      ],
+      "Add a caption...": [
+        "Beschriftung hinzufügen..."
       ],
       "E.g., ": [
         "Z. B. "

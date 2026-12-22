@@ -485,6 +485,9 @@
       "Create Gateway": [
         "Создать Шлюз"
       ],
+      "Create key": [
+        "Создать ключ"
+      ],
       "Create label": [
         "Создать ярлык"
       ],
@@ -530,6 +533,9 @@
       "Delete": [
         "Удалить"
       ],
+      "Delete ${ token.Name }": [
+        "Удалить ${ token.Name }"
+      ],
       "Delete account": [
         "Удалить аккаунт"
       ],
@@ -547,6 +553,9 @@
       ],
       "Delete group": [
         "Удалить группу"
+      ],
+      "Delete key": [
+        "Удалить ключ"
       ],
       "Delete link": [
         "Удалить ссылку"
@@ -3305,6 +3314,34 @@
         "Развернуть"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Добавить пользователя"
+      ],
+      "Cancel": [
+        "Отмена"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Не удалось получить ваш ключ шифрования"
+      ],
+      "Failed to create API key": [
+        "Не удалось создать API-ключ"
+      ],
+      "Failed to delete API key": [
+        "Не удалось удалить API-ключ"
+      ],
+      "Failed to load API keys": [
+        "Не удалось загрузить API-ключи"
+      ],
+      "Name is required": [
+        "Имя обязательно"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Имя должно содержать не более 191 символа"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Получить доступ к передовым моделям ИИ"
@@ -3373,8 +3410,14 @@
       "AI assistant that respects your privacy": [
         "ИИ-ассистент, который уважает вашу конфиденциальность"
       ],
+      "Expires tomorrow": [
+        "Истекает завтра"
+      ],
       "High-speed chats and advanced AI features.": [
         "Высокоскоростные чаты и расширенные функции ИИ."
+      ],
+      "Loading usage…": [
+        "Загрузка данных об использовании…"
       ],
       "Open source": [
         "С открытым исходным кодом"
@@ -3383,12 +3426,63 @@
         "Конфиденциальные видеозвонки для важных цепочек писем."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Вывод"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Назад к цепочкам писем"
       ],
       "Conversations": [
         "Цепочки писем"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-ключ удален"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 год"
+      ],
+      "180 days": [
+        "180 дней"
+      ],
+      "30 days": [
+        "30 дней"
+      ],
+      "90 days": [
+        "90 дней"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Активен"
+      ],
+      "Expired": [
+        "Срок действия истек"
+      ],
+      "Expiring soon": [
+        "Скоро истекает"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Создать новый API-ключ"
+      ],
+      "No API keys yet": [
+        "Пока нет API-ключей"
+      ],
+      "Your new API key": [
+        "Ваш новый API-ключ"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Вы видите этот ключ в первый и последний раз. Скопируйте его сейчас."
       ]
     },
     "color": {
@@ -13908,6 +14002,9 @@
       "Create password": [
         "Создать пароль"
       ],
+      "Created": [
+        "Создано"
+      ],
       "Credits": [
         "Кредиты"
       ],
@@ -14127,6 +14224,9 @@
       "Expires": [
         "Срок действия"
       ],
+      "Expires in": [
+        "Истекает через"
+      ],
       "File": [
         "Файл"
       ],
@@ -14282,6 +14382,9 @@
       ],
       "Key": [
         "Ключ"
+      ],
+      "Key name": [
+        "Название ключа"
       ],
       "Key strength": [
         "Стойкость ключа"
@@ -14843,6 +14946,9 @@
       ],
       "Statement": [
         "Отчет"
+      ],
+      "Status": [
+        "Состояние"
       ],
       "Sticky labels": [
         "Закрепленные ярлыки"
@@ -16363,9 +16469,6 @@
       ],
       "Back": [
         "Назад"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Назад к ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Вернуться в Календарь"
@@ -19265,6 +19368,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "например, https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "например, Мой скрипт автоматизации"
+      ],
       "E.g., ": [
         "Например, "
       ],
@@ -19505,11 +19611,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Улучшить до ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Вы должны обновить все приложения ${ BRAND_NAME }**: ваши новые ключи не будут работать на старых версиях приложений."
       ]
     },
     "PQC key generation": {
@@ -24873,6 +24974,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Управляйте файлами на устройствах под управлением Windows, Mac, Android и iOS."
+      ],
+      "Members": [
+        "Участники"
       ],
       "Messages": [
         "Сообщения"

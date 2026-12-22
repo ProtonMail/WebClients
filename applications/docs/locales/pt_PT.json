@@ -121,6 +121,9 @@
       "Connect to video conferencing": [
         "Ligar à videoconferência"
       ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
       "Continue": [
         "Continuar"
       ],
@@ -2026,6 +2029,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isto primeiro para ativar a sua organização e personalizar o seu endereço de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Ligue o seu CRM, sítio web, impressoras e muito mais."
       ],
@@ -2094,6 +2100,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "A sua conta e os métodos de recuperação de dados estão definidos."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "Downgrade account reason": {
@@ -2222,6 +2231,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } foi atualizado. Atualize a página."
       ],
@@ -2327,6 +2339,9 @@
       ],
       "Failed to create public share node": [
         "Erro ao criar o nó de partilha público"
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "A desencriptação do código do marcador falhou: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
         "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
@@ -2623,6 +2638,9 @@
       ],
       "Update Too Large": [
         "Atualização muito grande"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ],
       "Username must begin with a letter or digit": [
         "O nome de utilizador deve começar com uma letra ou um algarismo"
@@ -2945,6 +2963,9 @@
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ requestCount } nova autenticação na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
         "${ requestCount } novas autenticações na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
@@ -3275,6 +3296,9 @@
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Se não encontrar o e-mail na sua caixa de entrada, verifique a pasta de spam."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
         "Se se remover, perderá o acesso a \"${ fileName }\" e não poderá abri-lo novamente, a menos que o proprietário o partilhe consigo."
       ],
@@ -3555,6 +3579,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Mantenha-se ligado sem esforço ativando as seguintes definições de VPN:"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "A subscrição é renovada automaticamente a cada ${ cycle } mês.",
         "A subscrição é renovada automaticamente a cada ${ cycle } meses."
@@ -3688,6 +3715,9 @@
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
+      ],
       "Users": [
         "Utilizadores"
       ],
@@ -3778,6 +3808,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para optar por um plano inferior."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
       "You can now return to the application to continue": [
         "Pode agora voltar à aplicação e continuar."
       ],
@@ -3795,6 +3828,9 @@
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "Talvez não tenha as permissões necessárias para o visualizar com a conta selecionada. Tente uma conta diferente ou contacte o proprietário para obter acesso."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Perderá o acesso às funcionalidades ${ planTitle } nesta data."
@@ -3845,6 +3881,9 @@
       "Your email address was exposed:": [
         "O seu endereço de e-mail foi exposto:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
       "Your email will only be used for this one-time verification.": [
         "O seu e-mail só será utilizado para esta verificação única."
       ],
@@ -3891,6 +3930,9 @@
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "A sua subscrição será renovada automaticamente em ${ renewalTime }."
       ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
+      ],
       "Your trial will end in ${ timeRemaining }.": [
         "A sua avaliação terminará em ${ timeRemaining }."
       ],
@@ -3925,6 +3967,9 @@
       ],
       "Allow editors to change permissions and share": [
         "Permitir que os editores alterem permissões e partilhem"
+      ],
+      "Allow editors to change permissions and share.": [
+        "Permitir que os editores alterem as permissões e partilha."
       ],
       "Anonymous": [
         "Anónimo"
@@ -5528,6 +5573,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Última oportunidade para obter 80% de desconto no seu primeiro mês do ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
+      ],
       "Last day to save": [
         "Último dia para poupar"
       ],
@@ -5632,6 +5680,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Cancele a qualquer momento antes dessa data.** Poderá utilizar o ${ planTitle } até ao fim do período de teste, sem qualquer custo."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**Assim que a sua subscrição completa começar...** Ainda pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
@@ -5918,6 +5969,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ],
       "yourdomain.com": [
         "oseudomínio.com"
@@ -6950,6 +7004,9 @@
       ],
       "Create a new folder": [
         "Criar uma pasta"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moeda"

@@ -84,6 +84,9 @@
       "Add email": [
         "ელფოსტის დამატება"
       ],
+      "Add filter": [
+        "ფილტრის დამატება"
+      ],
       "Add group": [
         "ჯგუფის დამატება"
       ],
@@ -348,6 +351,9 @@
       ],
       "Copy version number to clipboard": [
         "ვერსიის ნომრის კოპირება ბუფერში"
+      ],
+      "Create": [
+        "შექმნა"
       ],
       "Create a booking page": [
         "დაჯავშნის გვერდის შექმნა"
@@ -919,6 +925,9 @@
       "More info: ${ safeTitle }": [
         "გაიგეთ მეტი: ${ safeTitle }"
       ],
+      "More options": [
+        "მეტი პარამეტრი"
+      ],
       "More options for accounts": [
         "მეტი პარამეტრი ანგარიშებისთვის"
       ],
@@ -988,6 +997,9 @@
       "Never show": [
         "არასდროს მაჩვენო"
       ],
+      "New folder": [
+        "ახალი საქაღალდე"
+      ],
       "New message": [
         "ახალი შეტყობინება"
       ],
@@ -1026,9 +1038,6 @@
       ],
       "Open": [
         "გახსნა"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME }-ის გახსნა"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME }-ის მორგება"
@@ -1131,9 +1140,6 @@
       ],
       "Remove": [
         "წაშლა"
-      ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName }-ის წაშლა"
       ],
       "Remove button": [
         "ღილაკის მოცილება"
@@ -1426,6 +1432,9 @@
       "Star": [
         "ვარსკვლავი"
       ],
+      "Start free trial": [
+        "უფასო საცდელი ვერსიის ჩართვა"
+      ],
       "Start import": [
         "შემოტანის დაწყება"
       ],
@@ -1581,6 +1590,9 @@
       ],
       "Upgrade now": [
         "ტარიფის განახლება"
+      ],
+      "Upload": [
+        "ატვირთვა"
       ],
       "Upload and share files": [
         "ფაილების ატვირთვა და გაზიარება"
@@ -4099,12 +4111,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "${ BRAND_NAME }-ში Gmail-ის შეტყობინებების მიღებისა და გაგზავნის გასაგრძელებლად, გთხოვთ, ხელახლა დააკავშიროთ თქვენი ანგარიშები."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ LUMO_SHORT_APP_NAME }-ის ${ MAIL_APP_NAME }-ში გამოყენების გასაგრძელებლად, დაამატეთ ის თქვენს გამოწერას."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ LUMO_SHORT_APP_NAME }-ის ${ MAIL_APP_NAME }-ში გამოსაყენებლად, მოითხოვეთ წვდომა თქვენი ადმინისტრატორისგან."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "იმისათვის, რომ გააგრძელოთ წერის დამხმარის გამოყენება, დაამატეთ ის თქვენს გამოწერაში."
       ],
@@ -4688,6 +4694,9 @@
       "Failed loading group members": [
         "ჯგუფის წევრების ჩატვირთვა ჩავარდა"
       ],
+      "Failed to create folder": [
+        "საქაღალდის შექმნა ჩავარდა"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "მიმაგრებული ფაილის დაშიფვრის შეცდომა. თავიდან სცადეთ."
       ],
@@ -4817,6 +4826,9 @@
       ],
       "No external key retrieved for user is valid for sending": [
         "მომხმარებლისთვის მიღებული არც ერთი გარე გასაღები გასაგზავნად არ გამოდგება"
+      ],
+      "No file to upload": [
+        "ასატვირთი ფაილის გარეშე"
       ],
       "No valid address found": [
         "სწორი მისამართები ნაპოვნი არაა"
@@ -5117,14 +5129,23 @@
       "Unexpected error, we can't import the files": [
         "მოულოდნელი შეცდომა, ფაილების შემოტანა ვერ ხერხდება"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "უცნობი კონფლიქტის სტრატეგია: ${ strategy }"
+      ],
       "Unknown error": [
         "უცნობი შეცდომა"
       ],
       "Unknown error.": [
         "უცნობი შეცდომა."
       ],
+      "Unknown location": [
+        "უცნობი მდებარეობა"
+      ],
       "Unknown payment token status": [
         "გადახდის სტატუსის არასწორი კოდი"
+      ],
+      "Upload failed": [
+        "ატვირთვა ჩავარდა"
       ],
       "Username must begin with a letter or digit": [
         "მომხმარებლის სახელი ასოთი ან ციფრით უნდა იწყებოდეს"
@@ -5137,6 +5158,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "ამ მეთოდით დამოწმების კოდი ვერ გავაგზავნეთ."
+      ],
+      "We were not able to load some items": [
+        "ჩვენ ვერ ჩავტვირთეთ ზოგიერთი ელემენტი"
       ],
       "Wrong billing address": [
         "არასწორი გადახდის მისამართი"
@@ -5184,6 +5208,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "თქვენმა ძებნამ მეტისმეტად ბევრი შედეგი მოიტანა. დაადეთ უფრო მეტი ლიმიტი და თავიდან სცადეთ."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ არაგაშიფვრადი მოწყობილობა"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ არგაშიფვრადი სახელი"
       ]
     },
     "error": {
@@ -6579,6 +6609,10 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "მონიშნულია ${ selectedContactsLength }/${ contactsLength } კონტაქტი",
         "მონიშნულია ${ selectedContactsLength }/${ contactsLength } კონტაქტი"
+      ],
+      "${ selectedCount } selected": [
+        "მონიშნულია ${ selectedCount }",
+        "მონიშნულია ${ selectedCount }"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "მონიშნულია ${ selectedFoldersCountLocalized } საქაღალდე",
@@ -8177,6 +8211,9 @@
       "This file is too large to preview": [
         "მინიატურისთვის ეს ფაილი მეტისმეტად დიდია"
       ],
+      "This folder is empty": [
+        "ეს საქაღალდე ცარიელია"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "ეს მოსაწვევი შენახულია გამორთულ კალენდარში."
       ],
@@ -8448,6 +8485,9 @@
       "Upload picture": [
         "სურათის ატვრთვა"
       ],
+      "Uploaded": [
+        "ატვირთულია"
+      ],
       "Uppercase and lowercase letters": [
         "დიდი და პატარა ასოები"
       ],
@@ -8477,6 +8517,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "ვერსიის ნომერი წარმატებით დაკოპირდა ბუფერში"
+      ],
+      "View only": [
+        "მხოლოდ დათვალიერებისთვის"
       ],
       "Visa Secure logo": [
         "Visa-ის დაცულობის ლოგო"
@@ -8645,6 +8688,9 @@
       "You cannot reply from the invited address.": [
         "მოსაწვევი მისამართიდან პასუხის გაცემა არ შეგიძლიათ."
       ],
+      "You cannot undo this action.": [
+        "თქვენ არ შეგიძლიათ ამ ქმედების დაბრუნება."
+      ],
       "You do not have any messages here": [
         "აქ შეტყობინებები არ გაქვთ"
       ],
@@ -8692,9 +8738,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "თქვენი ელფოსტისთვის სათაური არ მიგითითებიათ. მაინც გნებავთ შეტყობინების გაგზავნა?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "მიაღწიეთ თქვენი საცავის სივრცის 100%-ს. გაასუფთავეთ ადგილი ან განაახლეთ თქვენი სატარიფო გეგმა უფრო მეტი საცავის სივრცით."
       ],
       "You have reached the maximum number of 5 replies.": [
         "თქვენ მიაღწიეთ 5 (მაქსიმალური) პასუხის რაოდენობას."
@@ -9647,6 +9690,9 @@
       "Integrated 2FA authenticator": [
         "ჩაშენებული 2FA ავთენტიკატორი"
       ],
+      "Item #${ position }": [
+        "ელემენტი #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "კლავიატურის მალსახმობი: ${ shortcut }"
       ],
@@ -9716,6 +9762,9 @@
       "Message:": [
         "შეტყობინება:"
       ],
+      "Modified": [
+        "შეცვლილია"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName }-ის გადატანა"
       ],
@@ -9742,6 +9791,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "პაროლი ${ MIN_PASSWORD_LENGTH } სიმბოლოს მაინც უნდა შეიცავდეს"
+      ],
+      "My files": [
+        "ჩემი ფაილები"
       ],
       "Name": [
         "სახელი"
@@ -9902,6 +9954,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, ჟენევა"
       ],
+      "Search": [
+        "ძებნა"
+      ],
       "Search in": [
         "რაში მოვძებნო"
       ],
@@ -9917,11 +9972,17 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "გააზიარეთ თქვენი ხელმისაწვდომობა ${ CALENDAR_APP_NAME }-ის დაჯავშნის გვერდებთან და უმასპინძლეთ უსაფრთხო შეხვედრებს ${ MEET_APP_NAME }-ით."
       ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
       "Sign emails": [
         "ელფოსტის ხელმოწერა"
       ],
       "Signature": [
         "ხელმოწერა"
+      ],
+      "Size": [
+        "ზომა"
       ],
       "Size:": [
         "ზომა:"
@@ -11744,6 +11805,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "„${ ellipsedName }“ წარმატებით შეიქმნა"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } შეიქმნა"
       ],
@@ -15055,6 +15119,9 @@
       "Collaborate on documents": [
         "იმუშავეთ ერთად დოკუმენტებზე"
       ],
+      "Computers": [
+        "კომპიუტერები"
+      ],
       "Confirm recipient address?": [
         "დავადასტურო მიმღების მისამართი?"
       ],
@@ -15185,6 +15252,9 @@
       ],
       "Desktop": [
         "სამუშაო მაგიდა"
+      ],
+      "Devices": [
+        "მოწყობილობები"
       ],
       "Disconnected from Gmail": [
         "გათიშულია Gmail-დან"
@@ -15494,6 +15564,9 @@
       "Multiple accounts, 1 private inbox": [
         "ერთზე მეტი ანგარიში, 1 პირადი საფოსტო ყუთი"
       ],
+      "My files": [
+        "ჩემი ფაილები"
+      ],
       "Need more aliases?": [
         "მეტი ფსევდონიმი გჭირდებათ?"
       ],
@@ -15592,6 +15665,9 @@
       ],
       "Phone numbers": [
         "ტელეფონის ნომრები"
+      ],
+      "Photos": [
+        "ფოტოები"
       ],
       "Preview": [
         "გადახედვა"
@@ -15764,6 +15840,9 @@
       "Share your link": [
         "გააზიარეთ თქვენი ბმული"
       ],
+      "Shared with me": [
+        "ჩემთვის გაზიარებული"
+      ],
       "Sign in and grant access": [
         "შესვლა და წვდომის მინიჭება"
       ],
@@ -15785,14 +15864,14 @@
       "Snooze:": [
         "დროებით დადუმება:"
       ],
+      "Sort files/folders": [
+        "ფაილების/საქაღალდეების დალაგება"
+      ],
       "Start a new import": [
         "ახალი შემოტანის დაწყება"
       ],
       "Start import process": [
         "შემოტანის დაწყება"
-      ],
-      "Storage capacity warning": [
-        "საცავის მოცულობის გაფრთხილება"
       ],
       "Subject missing": [
         "საგნის გარეშე"
@@ -16177,6 +16256,18 @@
       "Try a shorter username (${ n } character max)": [
         "სცადეთ უფრო მოკლე მომხმარებლის სახელი (მაქს ${ n } სიმბოლო)",
         "სცადეთ უფრო მოკლე მომხმარებლის სახელი (მაქს ${ n } სიმბოლო)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "სახელში სიმბოლოების მაქსიმალური რაოდენობაა ${ MAX_NAME_LENGTH }",
+        "სახელში სიმბოლოების მაქსიმალური რაოდენობაა ${ MAX_NAME_LENGTH }"
+      ],
+      "Name must not be empty": [
+        "სახელი არ შეიძლება, იყოს ცარიელი"
+      ],
+      "Name must not contain slashes (/)": [
+        "სახელი არ უნდა შეიცავდეს დახრილ ხაზებს (/)"
       ]
     },
     "Video control": {

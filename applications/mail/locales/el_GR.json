@@ -45,6 +45,9 @@
       "Activate": [
         "Ενεργοποίηση"
       ],
+      "Activate free trial": [
+        "Ενεργοποίηση δωρεάν δοκιμής"
+      ],
       "Activate recovery": [
         "Ενεργοποίηση ανάκτησης"
       ],
@@ -56,6 +59,10 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Προσθήκη ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Add ${ count } file": [
+        "Προσθήκη ${ count } αρχείου",
+        "Προσθήκη ${ count } αρχείων"
       ],
       "Add ${ name }": [
         "Προσθέστε το ${ name }"
@@ -92,6 +99,9 @@
       ],
       "Add email": [
         "Προσθήκη email"
+      ],
+      "Add filter": [
+        "Προσθήκη φίλτρου"
       ],
       "Add group": [
         "Προσθήκη ομάδας"
@@ -159,6 +169,9 @@
       "At most ${ maxContacts } contact is allowed per contact group": [
         "Το πολύ ${ maxContacts } επαφή επιτρέπεται ανά ομάδα επαφών",
         "Το πολύ ${ maxContacts } επαφές επιτρέπονται ανά ομάδα επαφών"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Επισύναψη από το ${ DRIVE_APP_NAME }"
       ],
       "Attach screenshot(s)": [
         "Επισύναψη στιγμιότυπου/ων οθόνης"
@@ -240,6 +253,9 @@
       ],
       "Clear": [
         "Καθαρισμός"
+      ],
+      "Clear all": [
+        "Εκκαθάριση όλων"
       ],
       "Clear all formatting": [
         "Απαλοιφή μορφοποιήσεων"
@@ -370,6 +386,9 @@
       "Copy version number to clipboard": [
         "Αντιγραφή αριθμού έκδοσης στο πρόχειρο"
       ],
+      "Create": [
+        "Δημιουργία"
+      ],
       "Create a booking page": [
         "Δημιουργήστε μια σελίδα κρατήσεων"
       ],
@@ -387,6 +406,9 @@
       ],
       "Create an alias": [
         "Δημιουργία ψευδωνύμου"
+      ],
+      "Create an email address": [
+        "Δημιουργία μιας διεύθυνσης ηλεκτρονικού ταχυδρομείου"
       ],
       "Create and copy alias": [
         "Δημιουργία και αντιγραφή ψευδωνύμου"
@@ -411,6 +433,9 @@
       ],
       "Create subdomain": [
         "Δημιουργία υποτομέα"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Τρέχουσα αναζήτηση: ${ parts }. Αλλαγή αναζήτησης"
       ],
       "Custom": [
         "Προσαρμοσμένο"
@@ -642,6 +667,9 @@
       "Formalize": [
         "Επισημοποίηση"
       ],
+      "Forward": [
+        "Προώθηση"
+      ],
       "Forward as attachment": [
         "Προώθηση ως συνημμένο"
       ],
@@ -686,6 +714,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "Πηγαίνετε στο ${ planOrAppName }"
+      ],
+      "Go to inbox": [
+        "Μετάβαση στα εισερχόμενα"
       ],
       "Go to label": [
         "Μετάβαση στην ετικέτα"
@@ -749,6 +780,9 @@
       ],
       "Hide more benefits": [
         "Απόκρυψη περισσότερων οφελών"
+      ],
+      "Hide selected files": [
+        "Απόκρυψη επιλεγμένων αρχείων"
       ],
       "Hide toolbar": [
         "Απόκρυψη γραμμής εργαλείων"
@@ -837,6 +871,9 @@
       ],
       "Keep my subscription": [
         "Διατηρήστε την συνδρομή μου"
+      ],
+      "Keep uploading": [
+        "Συνέχιση μεταφόρτωσης"
       ],
       "Label as": [
         "Απόδοση ετικετών"
@@ -982,6 +1019,9 @@
       "More info: ${ safeTitle }": [
         "Περισσότερες πληροφορίες: ${ safeTitle }"
       ],
+      "More options": [
+        "Περισσότερες επιλογές"
+      ],
       "More options for accounts": [
         "Περισσότερες επιλογές για λογαριασμούς"
       ],
@@ -1060,6 +1100,9 @@
       "New chat": [
         "Νέα συνομιλία"
       ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
       "New message": [
         "Νέο μήνυμα"
       ],
@@ -1105,11 +1148,14 @@
       "Open": [
         "Άνοιγμα"
       ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Άνοιγμα ${ CALENDAR_APP_NAME }"
-      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Ανοίξτε τις ρυθμίσεις του ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ name } in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα του ${ name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Άνοιγμα ${ row.name }"
       ],
       "Open debug menu": [
         "Άνοιγμα μενού εντοπισμού σφαλμάτων"
@@ -1225,8 +1271,8 @@
       "Remove": [
         "Αφαίρεση"
       ],
-      "Remove ${ attachmentName }": [
-        "Αφαίρεση ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "Αφαίρεση ${ file.name }"
       ],
       "Remove button": [
         "Κουμπί αναίρεσης"
@@ -1324,6 +1370,9 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Αποθήκευση ${ name } στο ${ DRIVE_APP_NAME }"
       ],
+      "Save here": [
+        "Αποθήκευση εδώ"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "Αποθήκευση στο ${ DRIVE_APP_NAME }"
       ],
@@ -1347,6 +1396,12 @@
       ],
       "Search message content": [
         "Αναζήτηση εντός περιεχομένου μηνυμάτων"
+      ],
+      "Search messages": [
+        "Αναζήτηση μηνυμάτων"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Αναζήτηση στο ${ folderName }. Αλλαγή φακέλου"
       ],
       "See business plans": [
         "Δείτε τα προγράμματα για επιχειρήσεις"
@@ -1528,11 +1583,17 @@
       "Snooze": [
         "Αναβολή"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ταξινόμηση κατά ${ sortLabel }"
+      ],
       "Special Offer": [
         "Ειδική Προσφορά"
       ],
       "Star": [
         "Αστέρι"
+      ],
+      "Start free trial": [
+        "Εκκίνηση δωρεάν δοκιμής"
       ],
       "Start import": [
         "Έναρξη εισαγωγής"
@@ -1560,6 +1621,9 @@
       ],
       "Stop moving to Trash": [
         "Διακοπή μετακίνησης στα Διαγραμμένα"
+      ],
+      "Stop uploading": [
+        "Διακοπή μεταφόρτωσης"
       ],
       "Strikethrough": [
         "Διακριτή διαγραφή"
@@ -1706,6 +1770,9 @@
       "Upgrade now": [
         "Αναβάθμιση τώρα"
       ],
+      "Upload": [
+        "Ανέβασμα"
+      ],
       "Upload and share files": [
         "Μεταφορτώστε και μοιραστείτε αρχεία"
       ],
@@ -1849,6 +1916,16 @@
       "Trust key": [
         "Κλειδί Εμπιστοσύνης",
         "Κλειδιά Εμπιστοσύνης"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Αφαίρεση ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Άνοιγμα ${ CALENDAR_APP_NAME }"
       ]
     },
     "Action: rename folder": {
@@ -4151,6 +4228,10 @@
       ]
     },
     "Description": {
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα.",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν. ${ todayPrice } σήμερα."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "Το ${ DOCS_SHORT_APP_NAME } στο ${ DRIVE_APP_NAME } σάς επιτρέπει να συνεργάζεστε με άλλους σε ένα ασφαλές, κρυπτογραφημένο περιβάλλον."
       ],
@@ -4190,12 +4271,15 @@
       "Available storage: ${ storageText }": [
         "Διαθέσιμος χώρος αποθήκευσης: ${ storageText }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Επιστροφή στο Free, εκτός και αν κάνετε αναβάθμιση"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Αποκλείστε την ικανότητα της Google να δημιουργήσει το προφίλ σας. Το Gmail δεν μπορεί να δει τι κάνετε στο ${ MAIL_APP_NAME }"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν.",
-        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας email και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_DAYS } μέρες ${ mailPlusName }, δωρεάν."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Ρυθμίστε πρώτα αυτό για να ενεργοποιήσετε τον οργανισμό σας και να προσαρμόσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας."
@@ -4254,6 +4338,9 @@
       "For unlimited access to the writing assistant and more, upgrade to ${ BRAND_NAME } Duo.": [
         "Για απεριόριστη πρόσβαση στον βοηθό γραφής και πολλά άλλα, κάντε αναβάθμιση σε ${ BRAND_NAME } Duo."
       ],
+      "Full ${ mailPlusName } access": [
+        "Πλήρης πρόσβαση ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Λάβετε ειδοποίηση εάν ο κωδικός πρόσβασής σας ή άλλα δεδομένα διαρρεύσουν από υπηρεσία τρίων."
       ],
@@ -4303,11 +4390,17 @@
       "No labels": [
         "Καμία ετικέτα"
       ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Δεν υπάρχει τίποτα για ακύρωση. Κάντε αναβάθμιση οποιαδήποτε στιγμή."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Διαβάστε, απαντήστε και μείνετε ενημερωμένοι στο Gmail μέσα από το ${ MAIL_APP_NAME }"
       ],
       "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
         "Λάβετε νέα μηνύματα Gmail στο ${ MAIL_APP_NAME }. Τα παλιά σας ηλεκτρονικά μηνύματα παραμένουν στο Gmail."
+      ],
+      "request access from your admin": [
+        "ζητήστε πρόσβαση από τον διαχειριστή σας"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Κάντε δεξί κλικ σε ένα email και επιλέξτε \"Μετακίνηση σε\" ή σύρετέ το και αποθέστε το σε άλλη κατηγορία. Παρόμοια μηνύματα θα ταξινομούνται αυτόματα εκεί στο μέλλον."
@@ -4330,6 +4423,9 @@
       "Simplify syncing and scheduling with shared calendars.": [
         "Απλοποιήστε τον συγχρονισμό και τον προγραμματισμό με τα κοινοποιημένα ημερολόγια."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Στη συνέχεια, ${ monthlyPrice }/μήνα. Ακύρωση ανά πάσα στιγμή."
+      ],
       "This may happen if permissions were removed or your password changed.": [
         "Αυτό μπορεί να συμβεί εάν τα δικαιώματα αφαιρέθηκαν ή αν άλλαξε ο κωδικός σας."
       ],
@@ -4346,11 +4442,11 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Για να συνεχίσετε να λαμβάνετε και να στέλνετε μηνύματα Gmail στο ${ BRAND_NAME }, παρακαλούμε επανασυνδέστε τους λογαριασμούς σας."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Για να συνεχίσετε να χρησιμοποιείτε το ${ LUMO_SHORT_APP_NAME } στο ${ MAIL_APP_NAME }, προσθέστε το στη συνδρομή σας."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Για να συνεχίσετε να χρησιμοποιείτε τον βοηθό γραφής ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Για να συνεχίσετε να χρησιμοποιείτε το ${ LUMO_SHORT_APP_NAME } στο ${ MAIL_APP_NAME }, ζητήστε πρόσβαση από τον διαχειριστή σας."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Για να συνεχίσετε να χρησιμοποιείτε τον βοηθό γραφής ${ LUMO_SHORT_APP_NAME }, προσθέστε τον στη συνδρομή σας."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Για να συνεχίσετε να χρησιμοποιείτε τον βοηθό γραφής, προσθέστε τον στη συνδρομή σας."
@@ -4370,14 +4466,17 @@
       "To start, give your organization a name.": [
         "Για να ξεκινήσετε, δώστε ένα όνομα στον οργανισμό σας."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Για να χρησιμοποιήσετε το ${ LUMO_SHORT_APP_NAME } στο ${ MAIL_APP_NAME }, προσθέστε το στη συνδρομή σας."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "Για να χρησιμοποιήσετε τον βοηθό γραφής ${ LUMO_SHORT_APP_NAME }, ${ requestAccessFromAdmin }."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Για να χρησιμοποιήσετε το ${ LUMO_SHORT_APP_NAME } στο ${ MAIL_APP_NAME }, ζητήστε πρόσβαση από τον διαχειριστή σας."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "Για να χρησιμοποιήσετε τον βοηθό γραφής ${ LUMO_SHORT_APP_NAME }, προσθέστε τον στη συνδρομή σας."
       ],
       "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
         "Για να χρησιμοποιήσετε τον βοηθό γραφής και πολλά άλλα, κάντε αναβάθμιση σε ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Δοκιμάστε την πρώτη σας λειτουργία Plus: δημιουργήστε μία επιπλέον διεύθυνση email για αγορές, ενημερωτικά δελτία ή οτιδήποτε άλλο χρειάζεστε."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Ενεργοποιήστε την προστασία παρακολούθησης ηλεκτρονικού ταχυδρομείου για να αποτρέψετε διαφημιστές και άλλους χρήστες από την παρακολούθηση της τοποθεσίας και της δραστηριότητάς σας στο διαδίκτυο."
@@ -4414,6 +4513,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Ξεκινήσαμε την εισαγωγή των ηλεκτρονικών μηνυμάτων σας από το Gmail. Θα σας ενημερώσουμε όταν ολοκληρωθεί."
+      ],
+      "We’ll remind you before it ends": [
+        "Θα σας το υπενθυμίσουμε πριν λήξει"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Λυπόμαστε που φεύγετε. Αν έχετε λίγο χρόνο, θα εκτιμούσαμε πραγματικά να μας πείτε γιατί θέλετε να ακυρώσετε. Τα σχόλιά σας μας βοηθούν να κάνουμε το ${ BRAND_NAME } καλύτερο για όλους."
@@ -4583,6 +4685,16 @@
       ],
       "Download for Windows": [
         "Λήψη για Windows"
+      ]
+    },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } φάκελος",
+        "${ count } φάκελοί"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } στοιχείο",
+        "${ itemCount } στοιχεία"
       ]
     },
     "driveplus2024: Deal details": {
@@ -4788,6 +4900,12 @@
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Μπορείτε επίσης να ελέγξετε την ${ statusPageLink }"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Το ${ name } είναι κενό και δε μεταφορτώθηκε"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Το ${ name } ανέβηκε, αλλά δεν ήταν δυνατό να προστεθεί στη λίστα"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } είναι το όνομα χρήστη σας. Για να δημιουργήσετε το ${ emailAddress }, παρακαλούμε μεταβείτε στις Ρυθμίσεις > Ταυτότητα και διευθύνσεις > Σύντομος τομέας (pm.me)"
       ],
@@ -4960,8 +5078,17 @@
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
       ],
+      "Couldn't load this folder.": [
+        "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου από τη συσκευή σας. Μπορεί να έχει μετακινηθεί, διαγραφεί ή το πρόγραμμα περιήγησης να έχασε πρόσβαση σε αυτό. Μεταφέρετε το ξανά ή ανεβάστε το με το κουμπί «Μεταφόρτωση»."
+      ],
       "Couldn't save to ${ DRIVE_APP_NAME }": [
         "Δεν ήταν δυνατή η αποθήκευση στο ${ DRIVE_APP_NAME }"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Δεν ήταν δυνατή η αποθήκευση του \"${ shownFileName }\" στο ${ DRIVE_APP_NAME }"
       ],
       "Creating documents in non-folders is not allowed": [
         "Η δημιουργία εγγράφων σε μη φακέλους δεν επιτρέπεται"
@@ -5043,6 +5170,12 @@
       "Failed loading group members": [
         "Αποτυχία φόρτωσης μελών ομάδας"
       ],
+      "Failed to add the files. Try again.": [
+        "Αποτυχία προσθήκης των αρχείων. Δοκιμάστε ξανά."
+      ],
+      "Failed to create folder": [
+        "Αποτυχία δημιουργίας φακέλου"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Αποτυχία αποκρυπτογράφησης κλειδιού σελιδοδείκτη: ${ message }"
       ],
@@ -5073,6 +5206,9 @@
       "Failed to get inviter keys": [
         "Αποτυχία λήψης κλειδιών προσκλητού"
       ],
+      "Failed to load files": [
+        "Αποτυχία φόρτωσης αρχείων"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Αποτυχία φόρτωσης δεδομένων συνδρομής. Παρακαλούμε δοκιμάστε ξανά αργότερα."
       ],
@@ -5085,8 +5221,17 @@
       "Failed to load the STL preview": [
         "Αποτυχία φόρτωσης της προεπισκόπησης STL"
       ],
+      "Failed to open folder": [
+        "Αποτυχία ανοίγματος φακέλου"
+      ],
       "Failed to open to contact": [
         "Αποτυχία ανοίγματος επαφής"
+      ],
+      "Failed to upload ${ name }": [
+        "Αποτυχία μεταφόρτωσης του ${ name }"
+      ],
+      "Failed to upload files": [
+        "Αποτυχία μεταφόρτωσης αρχείων"
       ],
       "Failed to verify invitation": [
         "Αποτυχία επαλήθευσης πρόσκλησης"
@@ -5254,6 +5399,9 @@
       ],
       "No file data was received. Please try again.": [
         "Δεν ελήφθησαν δεδομένα αρχείου. Δοκιμάστε ξανά."
+      ],
+      "No file to upload": [
+        "Δεν υπάρχει αρχείο για μεταφόρτωση"
       ],
       "No valid address found": [
         "Δεν βρέθηκε έγκυρη διεύθυνση"
@@ -5493,6 +5641,9 @@
       "Something went wrong while fetching available domains": [
         "Κάτι πήγε στραβά κατά την ανάκτηση των διαθέσιμων τομέων"
       ],
+      "Something went wrong, please try again later": [
+        "Κάτι πήγε στραβά, παρακαλούμε δοκιμάστε ξανά αργότερα"
+      ],
       "Something went wrong. Please try again.": [
         "Κάτι πήγε στραβά. Παρακαλούμε δοκιμάστε ξανά."
       ],
@@ -5647,14 +5798,23 @@
       "Unexpected error, we can't import the files": [
         "Μη αναμενόμενο σφάλμα, δεν είναι δυνατή η εισαγωγή των αρχείων"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Άγνωστη στρατηγική διένεξης: ${ strategy }"
+      ],
       "Unknown error": [
         "Άγνωστο σφάλμα"
       ],
       "Unknown error.": [
         "Άγνωστο σφάλμα."
       ],
+      "Unknown location": [
+        "Άγνωστη τοποθεσία"
+      ],
       "Unknown payment token status": [
         "Άγνωστη κατάσταση πληρωμής"
+      ],
+      "Upload failed": [
+        "Αποτυχία μεταφόρτωσης"
       ],
       "Use lowercase letters, numbers, and hyphens.": [
         "Χρησιμοποιήστε πεζά γράμματα, αριθμούς και παύλες."
@@ -5677,11 +5837,20 @@
       "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
         "Δεν μπορέσαμε να λάβουμε το συνημμένο από το ${ MAIL_APP_NAME }."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "Δεν μπορέσαμε να ξεκινήσουμε τη δωρεάν δοκιμή σας. Προσπαθήστε ξανά."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "Δεν μπορέσαμε να επαληθεύσουμε την κάρτα σας. Ελέγξτε τις λεπτομέρειες ή δοκιμάστε άλλη κάρτα."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Δεν μπορέσαμε να αποστείλουμε κωδικό επιβεβαίωσης με αυτήν τη μέθοδο."
       ],
       "We hit a snag while encrypting your file.": [
         "Προέκυψε κάποιο πρόβλημα κατά την κρυπτογράφηση του αρχείου σας."
+      ],
+      "We were not able to load some items": [
+        "Δεν μπορέσαμε να φορτώσουμε ορισμένα στοιχεία"
       ],
       "Wrong billing address": [
         "Λανθασμένη διεύθυνσης χρέωσης"
@@ -5753,6 +5922,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Η αναζήτησή σας ταίριαξε με υπερβολικό αριθμό αποτελεσμάτων. Παρακαλούμε περιορίστε την αναζήτησή σας και δοκιμάστε ξανά."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Το \"${ shownFileName }\" δεν είναι δυνατό να αποθηκευτεί στο ${ DRIVE_APP_NAME }."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Μη αποκρυπτογραφήσιμη συσκευή"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
       ]
     },
     "error": {
@@ -6997,6 +7175,10 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "Ο διαχειριστής κωδικών πρόσβασης του ${ BRAND_NAME } σάς επιτρέπει να δημιουργείτε, να αποθηκεύετε και να συμπληρώνετε αυτόματα κωδικούς πρόσβασης, ώστε να μη χρειάζεται ποτέ να τους επαναφέρετε."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } μέρα δωρεάν",
+        "${ BYOE_FREE_TRIAL_DAYS } μέρες δωρεάν"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "Το ${ CALENDAR_APP_NAME } απαιτεί μια διεύθυνση ${ BRAND_NAME } για ασφαλή συγχρονισμό και κρυπτογράφηση εκδηλώσεων. ${ claimAddressButton }."
       ],
@@ -7118,6 +7300,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } σήμα"
       ],
+      "${ label } filter added": [
+        "${ label } φίλτρο προστέθηκε"
+      ],
+      "${ label } filter removed": [
+        "${ label } φίλτρο αφαιρέθηκε"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } περιλαμβάνει τον ${ BRAND_NAME } Scribe βοηθό γραφής"
       ],
@@ -7227,6 +7415,10 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength }/${ contactsLength } επιλεγμένη επαφή",
         "${ selectedContactsLength }/${ contactsLength } επιλεγμένες επαφές"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } επιλεγμένο",
+        "${ selectedCount } επιλεγμένα"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } επιλεγμένος φάκελος",
@@ -7434,6 +7626,9 @@
       "All (${ totalFoldersCount } label)": [
         "Όλες (${ totalFoldersCount } ετικέτα)",
         "Όλες (${ totalFoldersCount } ετικέτες)"
+      ],
+      "All filters removed": [
+        "Αφαιρέθηκαν όλα τα φίλτρα"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Όλα τα μηνύματα από αυτήν τη λίστα αλληλογραφίας θα επισημαίνονται ως αναγνωσμένα."
@@ -7661,6 +7856,9 @@
       "Checking contact ${ progress } of ${ max }...": [
         "Έλεγχος επαφής ${ progress } από ${ max }..."
       ],
+      "Checking if you can upload into this folder": [
+        "Έλεγχος αν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
+      ],
       "Choose a plan that works best for you.": [
         "Επιλέξτε το πλάνο που σας ταιριάζει καλύτερα."
       ],
@@ -7723,6 +7921,9 @@
       ],
       "Copy your referral link": [
         "Αντιγράψτε τον σύνδεσμο παραπομπής σας"
+      ],
+      "Could not check folder permissions": [
+        "Δεν ήταν δυνατός ο έλεγχος των δικαιωμάτων φακέλου"
       ],
       "Couldn't save": [
         "Αδυναμία αποθήκευσης"
@@ -7998,9 +8199,6 @@
       "Encrypt message": [
         "Κρυπτογράφηση μηνύματος"
       ],
-      "Encrypted": [
-        "Κρυπτογραφημένο"
-      ],
       "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
         "Κρυπτογράφηση και αποθήκευση ${ count } αρχείου στο ${ DRIVE_SHORT_APP_NAME }. Η διαδικασία θα συνεχιστεί ακόμα κι αν αποχωρήσετε από αυτό το ηλεκτρονικό μήνυμα.",
         "Κρυπτογράφηση και αποθήκευση ${ count } αρχείων στο ${ DRIVE_SHORT_APP_NAME }. Η διαδικασία θα συνεχιστεί ακόμα κι αν αποχωρήσετε από αυτό το ηλεκτρονικό μήνυμα."
@@ -8084,6 +8282,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Μόνο αρχεία (όχι φωτογραφίες, ${ DOCS_APP_NAME } ή ${ SHEETS_APP_NAME }) - έως 100 GB συνολικά, 100.000 αρχεία και 50 GB ανά αρχείο"
       ],
+      "Files still uploading will be cancelled.": [
+        "Τα αρχεία που εξακολουθούν να μεταφορτώνονται θα ακυρωθούν."
+      ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Τα φίλτρα λειτουργούν σε όλα τα μηνύματα ηλεκτρονικού ταχυδρομείου, συμπεριλαμβανομένων των εισερχόμενων καθώς και των απεσταλμένων μηνυμάτων ηλεκτρονικού ταχυδρομείου. Κάθε φίλτρο πρέπει να περιέχει τουλάχιστον ένα όνομα, μια συνθήκη και μια ενέργεια."
       ],
@@ -8122,6 +8323,9 @@
         "Δωρεάν δοκιμή για ${ ASSISTANT_TRIAL_TIME_DAYS } ημέρα",
         "Δωρεάν δοκιμή για ${ ASSISTANT_TRIAL_TIME_DAYS } ημέρες"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Δωρεάν έως τις ${ trialEndLabel }"
+      ],
       "From": [
         "Από"
       ],
@@ -8139,6 +8343,9 @@
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "Δώστε στους εισερχόμενους λογαριασμούς μια ετικέτα με χρωματική κωδικοποίηση, όπως \"${ suggestedLabelName }\". Μόλις εξοφληθούν, αλλάξτε την ετικέτα σε \"${ suggestedPaidLabelName }\"."
+      ],
+      "Gmail connected": [
+        "Το Gmail συνδέθηκε"
       ],
       "Google Pay mark": [
         "Σήμα Google Pay"
@@ -8237,6 +8444,9 @@
       ],
       "Important note": [
         "Σημαντική σημείωση"
+      ],
+      "Importing in the background.": [
+        "Εισαγωγή στο παρασκήνιο."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Γίνεται εισαγωγή δεδομένων από ${ fromEmail } προς ${ toEmail }."
@@ -8475,6 +8685,9 @@
       "More refine actions": [
         "Περισσότερες ενέργειες βελτίωσης"
       ],
+      "More storage for your import": [
+        "Περισσότερος αποθηκευτικός χώρος για την εισαγωγή σας"
+      ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Τα περισσότερα δημόσια δίκτυα WiFi είναι ασφαλή, αλλά ορισμένα στερούνται ασφάλειας, εκθέτοντάς σας σε απειλές στον κυβερνοχώρο. Ένα VPN κρυπτογραφεί την κίνησή σας, διατηρώντας σας προστατευμένους."
       ],
@@ -8547,6 +8760,9 @@
       "No folder selected": [
         "Δεν επιλέχθηκε φάκελος"
       ],
+      "No folders here": [
+        "Δεν υπάρχουν αρχεία εδώ"
+      ],
       "No group found": [
         "Καμία ομάδα δεν βρέθηκε"
       ],
@@ -8567,6 +8783,9 @@
       ],
       "No more results found": [
         "Δεν βρέθηκαν άλλα αποτελέσματα"
+      ],
+      "No other folders here": [
+        "Δεν υπάρχουν άλλοι φάκελοι εδώ"
       ],
       "No payment is required at this time.": [
         "Δεν απαιτείται πληρωμή αυτή τη στιγμή."
@@ -8598,6 +8817,9 @@
       "Not found in the foundation-search index.": [
         "Δε βρέθηκε στο θεμελιώδες ευρετήριο αναζήτησης."
       ],
+      "Not supported": [
+        "Δεν υποστηρίζεται"
+      ],
       "Not supported by this browser": [
         "Δεν υποστηρίζεται από αυτό το πρόγραμμα περιήγησης"
       ],
@@ -8621,6 +8843,15 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Ένα η περισσότερα από τα αξιόπιστα κλειδιά σας έχουν επισημανθεί ως \"παραβιασμένα\" από τον κάτοχό τους. Σας συνιστούμε να τα επισημάνετε ως \"μη αξιόπιστα\"."
+      ],
+      "Open a folder first": [
+        "Ανοίξτε πρώτα έναν φάκελο"
+      ],
+      "Open a folder of this device to upload into it": [
+        "Ανοίξτε έναν φάκελο αυτής της συσκευής για να ανεβάσετε αρχεία σε αυτόν"
+      ],
+      "Open a folder to upload into it": [
+        "Ανοίξτε έναν φάκελο για μεταφόρτωση σε αυτόν"
       ],
       "open draft": [
         "άνοιγμα προσχέδιου"
@@ -8764,6 +8995,9 @@
       "Preferences updated": [
         "Οι προτιμήσεις ενημερώθηκαν"
       ],
+      "Premium features from day one": [
+        "Premium δυνατότητες από την πρώτη μέρα"
+      ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Πατήστε ${ shortcut } για να έχετε την εφαρμογή ${ MAIL_APP_NAME } σε απόσταση ενός κλικ."
       ],
@@ -8802,6 +9036,9 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "Προστατέψτε τη διεύθυνσή σας από το να διαρρεύσει σε λίστες αλληλογραφίας ή ενοχλητικούς αποστολείς, με ${ hideMyEmailAliasesLink }."
+      ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "Προστατέψτε τα μηνύματα ηλεκτρονικού ταχυδρομείου σας από μελλοντικούς κβαντικούς υπολογιστές, ενεργοποιώντας τη μετα-κβαντική κρυπτογράφηση."
       ],
       "Public sharing of documents is not yet supported.": [
         "Η δημόσια κοινή χρήση εγγράφων δεν υποστηρίζεται ακόμη."
@@ -8966,8 +9203,17 @@
       "Saved: ${ dateString }": [
         "Αποθηκεύτηκε: ${ dateString }"
       ],
+      "Saving ${ name } to ${ DRIVE_APP_NAME }": [
+        "Αποθήκευση ${ name } στο ${ DRIVE_APP_NAME }"
+      ],
       "Saving draft": [
         "Αποθήκευση προχείρου"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }…": [
+        "Αποθήκευση στο ${ DRIVE_APP_NAME }…"
+      ],
+      "Saving to ${ DRIVE_APP_NAME }… ${ formattedPercentage }": [
+        "Αποθήκευση στο ${ DRIVE_APP_NAME }… ${ formattedPercentage }"
       ],
       "Scan the QR code with your mobile device": [
         "Σαρώστε τον κωδικό QR με την κινητή συσκευή σας"
@@ -9017,6 +9263,10 @@
       ],
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Επιλέξτε τη μορφή ηλεκτρονικού ταχυδρομείου που θέλετε να χρησιμοποιηθεί από προεπιλογή κατά την αποστολή ενός E-mail σε αυτό το E-mail."
+      ],
+      "Select up to ${ maxItems } file": [
+        "Επιλέξτε έως ${ maxItems } αρχείο",
+        "Επιλέξτε έως ${ maxItems } αρχεία"
       ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Επιλέξτε ποια ημερολόγια θέλετε να εισαγάγετε. Θα δημιουργηθεί ένα νέο ημερολόγιο για κάθε εισαγόμενο ημερολόγιο σύμφωνα με τον αριθμό των ημερολογίων που είναι διαθέσιμα στο πλάνο σας."
@@ -9310,6 +9560,12 @@
       "This file is too large to preview": [
         "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
       ],
+      "This folder is empty": [
+        "Αυτός ο φάκελος είναι κενός"
+      ],
+      "This folder is view only": [
+        "Αυτός ο φάκελος είναι μόνο για προβολή"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Αυτή η διεύθυνση Gmail είναι καταχωρημένη σε έναν άλλο λογαριασμό ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } ΤΝ και άλλους). Προσπαθούμε να κάνουμε αυτήν τη σύνδεση απρόσκοπτη, αλλά προς το παρόν θα πρέπει να κάνετε μερικά βήματα."
       ],
@@ -9539,6 +9795,9 @@
       "Unknown app": [
         "Άγνωστη εφαρμογή"
       ],
+      "Unlimited folders and labels": [
+        "Απεριόριστοι φάκελοι και ετικέτες"
+      ],
       "Unlock message": [
         "Ξεκλείδωμα μηνύματος"
       ],
@@ -9559,6 +9818,13 @@
       ],
       "Unsupported file": [
         "Μη υποστηριζόμενο αρχείο"
+      ],
+      "Up to ${ maxItems }": [
+        "Έως και ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Έως ${ maxItems } αρχείο",
+        "Έως ${ maxItems } αρχεία"
       ],
       "Update filter": [
         "Ενημέρωση φίλτρου"
@@ -9629,8 +9895,14 @@
       "Upload picture": [
         "Ανέβασμα εικόνας"
       ],
+      "Uploaded": [
+        "Ανέβηκε"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Μεταφόρτωση του ${ announced.name } στο ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ progress }%": [
+        "Μεταφόρτωση ${ progress }%"
       ],
       "Uppercase and lowercase letters": [
         "Κεφαλαία και πεζά γράμματα"
@@ -9664,6 +9936,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Ο αριθμός έκδοσης αντιγράφηκε με επιτυχία στο πρόχειρο"
+      ],
+      "View only": [
+        "Ανάγνωση μόνο"
       ],
       "View request": [
         "Προβολή αίτησης"
@@ -9860,8 +10135,14 @@
       "You can use ${ VPN_APP_NAME } for free, today.": [
         "Μπορείτε να χρησιμοποιήσετε το ${ VPN_APP_NAME } δωρεάν, σήμερα."
       ],
+      "You can't upload into this folder": [
+        "Δεν μπορείτε να ανεβάσετε αρχεία σε αυτόν τον φάκελο"
+      ],
       "You cannot reply from the invited address.": [
         "Δεν μπορείτε να απαντήσετε από την προσκεκλημένη διεύθυνση."
+      ],
+      "You cannot undo this action.": [
+        "Δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια."
       ],
       "You do not have any messages here": [
         "Δεν έχετε μηνύματα εδώ"
@@ -9916,9 +10197,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Δεν έχετε ορίσει το θέμα του μηνύματός σας. Θέλετε να το αποστείλετε ως έχει;"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Έχετε φτάσει το 100% της χωρητικότητας αποθήκευσης. Εξετάστε το ενδεχόμενο να ελευθερώσετε χώρο ή να αναβαθμίσετε τον λογαριασμό σας με επιπλέον χώρο αποθήκευσης για να συνθέσετε νέα μηνύματα."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Έχετε φτάσει το μέγιστο όριο των 5 απαντήσεων."
@@ -10075,6 +10353,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Το Gmail σας συνδέεται με αυτή τη ${ MAIL_APP_NAME } διεύθυνση"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "Το γραμματοκιβώτιο του Gmail σας: ${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Τα ενημερωτικά δελτία στο Gmail σας ομαδοποιούνται πλέον ανά αποστολέα, ξεχωριστά από την προσωπική σας αλληλογραφία. Διαβάστε τα, αποθηκεύστε τα ή διακόψτε τη λήψη τους, όλα σε ένα μέρος."
@@ -10619,6 +10900,9 @@
       "Bookings, billings, and orders": [
         "Κρατήσεις, λογαριασμοί και παραγγελίες"
       ],
+      "Breadcrumb": [
+        "Ίχνος πλοήγησης"
+      ],
       "Browser": [
         "Πρόγραμμα περιήγησης"
       ],
@@ -10766,6 +11050,9 @@
       "Current context": [
         "Τρέχον πλαίσιο"
       ],
+      "Custom date range": [
+        "Προσαρμοσμένο εύρος ημερομηνιών"
+      ],
       "Date": [
         "Ημερομηνία"
       ],
@@ -10910,11 +11197,17 @@
       "First name": [
         "Όνομα"
       ],
+      "Folder ${ row.name }": [
+        "Φάκελος ${ row.name }"
+      ],
       "Folder location": [
         "Τοποθεσία φακέλου"
       ],
       "Folder name": [
         "Όνομα φακέλου"
+      ],
+      "Folders": [
+        "Φάκελοι"
       ],
       "Font family": [
         "Οικογένεια γραμματοσειρών"
@@ -10924,9 +11217,6 @@
       ],
       "Forwards to": [
         "Προώθηση σε"
-      ],
-      "Free trial": [
-        "Δωρεάν δοκιμή"
       ],
       "Frequency": [
         "Συχνότητα"
@@ -11018,6 +11308,9 @@
       "Integrated 2FA authenticator": [
         "Ενσωματωμένος ελεγκτής 2FA"
       ],
+      "Item #${ position }": [
+        "Στοιχείο #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Συντόμευση πληκτρολογίου: ${ shortcut }"
       ],
@@ -11105,6 +11398,9 @@
       "Model": [
         "Μοντέλο"
       ],
+      "Modified": [
+        "Τροποποιήθηκε"
+      ],
       "Move ${ sidebarElementName }": [
         "Μετακίνηση ${ sidebarElementName }"
       ],
@@ -11134,6 +11430,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Πρέπει να περιέχει τουλάχιστον ${ MIN_PASSWORD_LENGTH } χαρακτήρες"
+      ],
+      "My files": [
+        "Τα Αρχεία μου"
       ],
       "Name": [
         "Όνομα"
@@ -11321,6 +11620,12 @@
       "Scrollable content": [
         "Περιεχόμενο με δυνατότητα κύλισης"
       ],
+      "Search": [
+        "Αναζήτηση"
+      ],
+      "Search 2.0": [
+        "Αναζήτηση 2.0"
+      ],
       "Search in": [
         "Αναζήτηση σε"
       ],
@@ -11336,6 +11641,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Μοιραστείτε τη διαθεσιμότητά σας με σελίδες κράτησης στο ${ CALENDAR_APP_NAME }, και φιλοξενήστε ασφαλείς συσκέψεις με το ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Σε κοινή χρήση με εμένα"
+      ],
       "Sieve script": [
         "Σενάριο Sieve"
       ],
@@ -11347,6 +11655,9 @@
       ],
       "Single messages": [
         "Μεμονωμένα μηνύματα"
+      ],
+      "Size": [
+        "Μέγεθος"
       ],
       "Size:": [
         "Μέγεθος:"
@@ -11452,6 +11763,9 @@
       ],
       "Undisclosed Recipients": [
         "Άγνωστοι παραλήπτες"
+      ],
+      "Unlocks free trial": [
+        "Ξεκλειδώνει τη δωρεάν δοκιμή"
       ],
       "Unsafe or problematic": [
         "Μη ασφαλές ή προβληματικό"
@@ -13339,6 +13653,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "Το \"${ ellipsedName }\" δημιουργήθηκε επιτυχώς"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } δημιουργήθηκε"
       ],
@@ -14610,6 +14927,9 @@
       "Name or email address": [
         "Όνομα ή ηλ. διεύθυνση"
       ],
+      "New folder": [
+        "Νέος φάκελος"
+      ],
       "Optional feedback": [
         "Προαιρετικά σχόλια"
       ],
@@ -14657,6 +14977,9 @@
       ],
       "Search parent folder": [
         "Αναζήτηση σε γονικό φάκελο"
+      ],
+      "Search…": [
+        "Αναζήτηση…"
       ],
       "Select": [
         "Επιλογή"
@@ -15032,6 +15355,62 @@
       ],
       "No unread messages found": [
         "Δεν βρέθηκαν μη διαβασμένα μηνύματα"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Τελευταίες 30 ημέρες"
+      ],
+      "Last 7 days": [
+        "Τελευταίες 7 ημέρες"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } φίλτρο",
+        "${ count } φίλτρα"
+      ],
+      "Category": [
+        "Κατηγορία"
+      ],
+      "Category:": [
+        "Κατηγορία:"
+      ],
+      "Custom range": [
+        "Προσαρμοσμένο εύρος"
+      ],
+      "Custom range…": [
+        "Προσαρμοσμένο εύρος…"
+      ],
+      "Date": [
+        "Ημερομηνία"
+      ],
+      "Date:": [
+        "Ημερομηνία:"
+      ],
+      "Has attachment": [
+        "Έχει συνημμένο"
+      ],
+      "Has attachments": [
+        "Έχει συνημμένα"
+      ],
+      "Label": [
+        "Ετικέτα"
+      ],
+      "Label:": [
+        "Ετικέτα:"
+      ],
+      "Remove ${ label }": [
+        "Αφαίρεση ${ label }"
+      ],
+      "Starred": [
+        "Με αστέρι"
+      ],
+      "Unread": [
+        "Μη αναγνωσμένα"
       ]
     },
     "Section": {
@@ -16864,6 +17243,9 @@
       "Add credit/debit card": [
         "Προσθήκη πιστωτικής/χρεωστικής κάρτας"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Προσθήκη αρχείων από ${ DRIVE_APP_NAME }"
+      ],
       "Add filter": [
         "Προσθήκη φίλτρου"
       ],
@@ -16978,6 +17360,9 @@
       ],
       "Collaborate on documents": [
         "Συνεργαστείτε σε έγγραφα"
+      ],
+      "Computers": [
+        "Υπολογιστές"
       ],
       "Confirm recipient address?": [
         "Επιβεβαίωση διεύθυνσης παραλήπτη;"
@@ -17116,6 +17501,9 @@
       "Desktop": [
         "Υπολογιστής"
       ],
+      "Devices": [
+        "Συσκευές"
+      ],
       "Disconnected from Gmail": [
         "Αποσυνδεδεμένο από το Gmail"
       ],
@@ -17181,6 +17569,9 @@
       ],
       "Enable message content search": [
         "Ενεργοποίηση αναζήτησης εντός περιεχομένου μηνυμάτων"
+      ],
+      "Encryption built for tomorrow": [
+        "Κρυπτογράφηση σχεδιασμένη για το αύριο"
       ],
       "Enhance security with 2FA": [
         "Ενισχύστε την ασφάλεια με την πιστοποίηση δύο παραγόντων (2FA)"
@@ -17455,6 +17846,9 @@
       "Multiple accounts, 1 private inbox": [
         "Πολλαπλοί λογαριασμοί, 1 ιδιωτικά εισερχόμενο"
       ],
+      "My files": [
+        "Τα αρχεία μου"
+      ],
       "Need more aliases?": [
         "Χρειάζεστε περισσότερα ψευδώνυμα;"
       ],
@@ -17557,6 +17951,9 @@
       "Phone numbers": [
         "Αριθμοί Τηλεφώνου"
       ],
+      "Photos": [
+        "Φωτογραφίες"
+      ],
       "Preview": [
         "Προεπισκόπηση"
       ],
@@ -17641,6 +18038,9 @@
       "Same inbox, shorter email address": [
         "Ίδια εισερχόμενα, μικρότερη διεύθυνση ηλεκτρονικού ταχυδρομείου"
       ],
+      "Save to folder": [
+        "Αποθήκευση σε φάκελο"
+      ],
       "Schedule now, send later": [
         "Προγραμματίστε τώρα, στείλτε αργότερα"
       ],
@@ -17649,6 +18049,9 @@
       ],
       "Schedule send:": [
         "Προγραμματισμός αποστολής:"
+      ],
+      "Search results": [
+        "Αποτελέσματα αναζήτησης"
       ],
       "Security center": [
         "Κέντρο ασφαλείας"
@@ -17734,6 +18137,9 @@
       "Share your link": [
         "Κοινοποιήστε το σύνδεσμο σας"
       ],
+      "Shared with me": [
+        "Κοινή χρήση με εμένα"
+      ],
       "Sign in and grant access": [
         "Εισέλθετε και παραχωρήστε πρόσβαση"
       ],
@@ -17758,6 +18164,9 @@
       "Snooze:": [
         "Αναβολή:"
       ],
+      "Sort files/folders": [
+        "Ταξινόμηση αρχείων/φάκελων"
+      ],
       "Special offer": [
         "Ειδική προσφορά"
       ],
@@ -17767,8 +18176,11 @@
       "Start import process": [
         "Έναρξη διαδικασίας εισαγωγής"
       ],
-      "Storage capacity warning": [
-        "Προειδοποίηση χωρητικότητας αποθήκευσης"
+      "Start your free trial": [
+        "Ξεκινήστε τη δωρεάν δοκιμή σας"
+      ],
+      "Stop uploading?": [
+        "Διακοπή μεταφόρτωσης;"
       ],
       "Subject missing": [
         "Λείπει το θέμα"
@@ -17788,6 +18200,12 @@
       "This field cannot contain only spaces": [
         "Αυτό το πεδίο δεν μπορεί να περιέχει μόνο κενά διαστήματα"
       ],
+      "This file has a missing or invalid signature": [
+        "Αυτός το αρχείο έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
+      "This folder has a missing or invalid signature": [
+        "Αυτός ο φάκελος έχει υπογραφή που λείπει ή είναι άκυρη"
+      ],
       "To": [
         "Προς"
       ],
@@ -17796,6 +18214,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Για να κάνετε προεπισκόπηση αυτού του υπολογιστικού φύλλου, ανοίξτε το στο ${ SHEETS_APP_NAME } ή κάντε λήψη του."
+      ],
+      "Today": [
+        "Σήμερα"
       ],
       "Trash all messages?": [
         "Αποστολή όλων των μηνυμάτων στον κάδο απορριμμάτων;"
@@ -17904,6 +18325,9 @@
       "When is it most important to use a VPN?": [
         "Πότε είναι πιο σημαντικό να χρησιμοποιήσετε ένα VPN;"
       ],
+      "With free trial": [
+        "Με δωρεάν δοκιμή"
+      ],
       "You are all set": [
         "Είστε έτοιμοι"
       ],
@@ -17918,6 +18342,9 @@
       ],
       "You're in control": [
         "Εσείς έχετε τον έλεγχο"
+      ],
+      "Your ${ mailPlusName } trial is on!": [
+        "Η δοκιμή σας ${ mailPlusName } είναι σε εξέλιξη!"
       ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "Η δωρεάν δοκιμή του ${ planName } λήγει στις ${ textDate }"
@@ -18050,6 +18477,9 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Δεν εκτέθηκαν όλες οι πληροφορίες που παρατίθενται εδώ για όλους τους χρήστες."
+      ],
+      "Open in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα με ${ DRIVE_APP_NAME }"
       ],
       "Select the PGP scheme to be used when signing or encrypting to a user. Note that PGP/Inline forces plain text messages": [
         "Επιλέξτε το σχέδιο PGP που θα χρησιμοποιηθεί κατά την υπογραφή ή την κρυπτογράφηση σε ένα χρήστη. Σημειώστε ότι το PGP / Inline αναγκάζει την προβολή ως απλά μηνύματα κειμένου"
@@ -18204,6 +18634,18 @@
       "Try a shorter username (${ n } character max)": [
         "Προσπαθήστε να εισάγετε ένα συντομότερο όνομα χρήστη (έως ${ n } χαρακτήρα)",
         "Προσπαθήστε να εισάγετε ένα συντομότερο όνομα χρήστη (έως ${ n } χαρακτήρες)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Το όνομα δεν πρέπει να υπερβαίνει τον ${ MAX_NAME_LENGTH } χαρακτήρα",
+        "Το όνομα δεν πρέπει να υπερβαίνει τους ${ MAX_NAME_LENGTH } χαρακτήρες"
+      ],
+      "Name must not be empty": [
+        "Το όνομα δεν πρέπει να είναι κενό"
+      ],
+      "Name must not contain slashes (/)": [
+        "Το όνομα δεν πρέπει να περιέχει κάθετες γραμμές (/)"
       ]
     },
     "Video control": {

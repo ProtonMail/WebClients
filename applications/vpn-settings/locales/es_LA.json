@@ -36,6 +36,9 @@
       "12-word phrase": [
         "Frase de 12 palabras"
       ],
+      "Access tokens": [
+        "Tokens de acceso"
+      ],
       "Account events": [
         "Eventos de la cuenta"
       ],
@@ -54,6 +57,18 @@
       "Allow list": [
         "Lista de permitidos"
       ],
+      "API access": [
+        "Acceso a la API"
+      ],
+      "API credits": [
+        "Créditos de la API"
+      ],
+      "API keys": [
+        "Claves de la API"
+      ],
+      "API usage": [
+        "Uso de la API"
+      ],
       "Audit log": [
         "Registro de auditoría"
       ],
@@ -62,6 +77,9 @@
       ],
       "Automatic renewal": [
         "Renovación automática"
+      ],
+      "Automatic top-up": [
+        "Recarga automática"
       ],
       "Automatically delete data": [
         "Eliminar datos automáticamente"
@@ -174,6 +192,9 @@
       "Light mode": [
         "Modo claro"
       ],
+      "Members": [
+        "Miembros"
+      ],
       "Mnemonic": [
         "Mnemónico"
       ],
@@ -272,6 +293,12 @@
       ],
       "Telemetry": [
         "Telemetría"
+      ],
+      "Tokens": [
+        "Tokens"
+      ],
+      "Top up": [
+        "Recargar"
       ],
       "Trusted contact": [
         "Contacto de confianza"
@@ -612,6 +639,9 @@
       ],
       "Create folder": [
         "Crear una carpeta"
+      ],
+      "Create gateway": [
+        "Crear puerta de enlace"
       ],
       "Create Gateway": [
         "Crear puerta de enlace"
@@ -2217,6 +2247,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Sesión actual"
+      ],
+      "Update app to enable PQC support": [
+        "Actualice la aplicación para activar la protección postcuántica"
       ]
     },
     "bf2023: Action": {
@@ -7811,6 +7844,9 @@
       "Are you sure you want to cancel editing the group?": [
         "¿En verdad desea cancelar la edición de el grupo?"
       ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "¿En verdad desea eliminar el rol ${ roleName }?"
+      ],
       "Are you sure you want to discard your changes?": [
         "¿Está seguro que quiere descartar los cambios?"
       ],
@@ -7837,6 +7873,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Pregunte al administrador de la organización para configurar puertas de enlace."
+      ],
+      "Assigned directly": [
+        "Asignado directamente"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Al menos ${ BETTER_PASSWORD_LENGTH } caracteres"
@@ -8369,6 +8408,9 @@
       "Enter a time-based one-time password from an app": [
         "Ingrese una contraseña de un solo uso basada en tiempo desde una aplicación"
       ],
+      "Enter a valid gateway name to continue": [
+        "Ingrese un nombre de puerta de enlace válido para continuar"
+      ],
       "Enter code": [
         "Ingresar código"
       ],
@@ -8615,6 +8657,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Si ha restablecido la contraseña recientemente, puede usar ${ recoveryMethodLink } para desbloquear sus datos. Si esto se debe a un restablecimiento de contraseña anterior, puede evitar que el mensaje vuelva a aparecer."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Si su cuenta está gestionada por una organización, póngase en contacto con su administración para restablecer su contraseña."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Si su organización tiene figuras públicas, maneja datos sensibles o podría ser objetivo de ciberataques, se le recomienda encarecidamente activar ${ PROTON_SENTINEL_NAME } para todos en su organización."
       ],
@@ -8812,6 +8857,9 @@
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "La mayoría de servicios de correo podrían rechazar o filtrar los correos como spam si faltan SPF/DKIM/DMARC o no están bien configurados."
       ],
+      "Make a change to continue": [
+        "Realice un cambio para continuar"
+      ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Asegúrese de ${ addARecoveryMethod } de tal modo que pueda volver a tener acceso a la cuenta en caso de olvidar la contraseña."
       ],
@@ -8925,6 +8973,9 @@
       ],
       "No results found": [
         "No se encontraron resultados"
+      ],
+      "No servers selected": [
+        "No hay servidores seleccionados"
       ],
       "No service accounts match your search.": [
         "No hay cuentas de servicio que coincidan con su búsqueda."
@@ -9081,6 +9132,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Periódicamente, le solicita verificar su contraseña de ${ BRAND_NAME } para asegurar que no la olvide. Se reducirá la frecuencia conforme pasa el tiempo."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Elija al menos un servidor dedicado para continuar"
+      ],
       "Please add a password for the user on row": [
         "Agregue una contraseña para el usuario en la fila.",
         "Agregue contraseñas para los usuarios en las filas."
@@ -9136,6 +9190,9 @@
       ],
       "Podcast": [
         "Podcast"
+      ],
+      "Predefined roles can't be deleted": [
+        "Los roles predefinidos no se pueden eliminar"
       ],
       "Preference saved": [
         "Preferencia guardada"
@@ -9239,6 +9296,12 @@
       "Registering your subscription…": [
         "Registrando su suscripción…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "Elimine algunos servidores de los países que superan su límite"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Elimine algunos servidores para mantenerse dentro de la cantidad de servidores disponibles"
+      ],
       "Request a phone call": [
         "Solicite una llamada telefónica"
       ],
@@ -9292,6 +9355,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Seleccione un grupo para ver sus miembros y ajustes."
+      ],
+      "Select at least one user or group to continue": [
+        "Seleccione al menos un usuario o grupo para continuar"
       ],
       "Select one or multiple user affiliations": [
         "Seleccione una o varias afiliaciones para el usuario"
@@ -10094,6 +10160,10 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "Con ${ AUTHENTICATOR_APP_NAME } puede:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Con ${ groupUserCount } usuario asignado al rol vía un grupo",
+        "Con ${ groupUserCount } usuarios asignados al rol vía un grupo"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "Con un plan ${ boldProfessionalPlan }, puede comprar ${ boldDedicatedServers } para la organización y configurar ${ boldGateways } para controlar cuáles usuarios pueden acceder a ellas."
       ],
@@ -10829,6 +10899,9 @@
       "Apply policy to": [
         "Aplicar la política a"
       ],
+      "Apply to": [
+        "Aplica a"
+      ],
       "Ask members to set up 2FA": [
         "Pida a los miembros que configuren la autenticación en dos pasos."
       ],
@@ -11018,6 +11091,9 @@
       ],
       "Dedicated servers": [
         "Servidores dedicados"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Servidores dedicados (${ serverCount })"
       ],
       "Default language": [
         "Idioma por defecto"
@@ -14865,6 +14941,9 @@
       "Edit billing address": [
         "Editar dirección de facturación"
       ],
+      "Expiry": [
+        "Vencimiento"
+      ],
       "Got it": [
         "Entiendo"
       ],
@@ -15167,6 +15246,9 @@
       "Data retention": [
         "Conservación de datos"
       ],
+      "Devices": [
+        "Dispositivos"
+      ],
       "Domain names": [
         "Nombres de dominio"
       ],
@@ -15178,6 +15260,9 @@
       ],
       "No permission": [
         "Sin permiso"
+      ],
+      "Organization filters": [
+        "Filtros de la organización"
       ],
       "Organization key": [
         "Clave de la organización"
@@ -15255,6 +15340,83 @@
       ],
       "update": [
         "actualizar"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Añada y verifique dominios, configure una dirección catch-all"
+      ],
+      "Choose which apps and features can be used": [
+        "Elija cuáles aplicaciones y funciones pueden usarse"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Controle cuánto tiempo se conservan los correos electrónicos de su organización"
+      ],
+      "Create, edit and assign admin roles": [
+        "Cree, edite y asigne roles de administrador"
+      ],
+      "Manage groups of your organization": [
+        "Gestione grupos de su organización"
+      ],
+      "Manage service accounts and their access": [
+        "Gestione cuentas de servicio y sus accesos"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gestione servidores compartidos de ${ VPN_SHORT_APP_NAME } y quién puede usarlos"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gestione los sitios donde se pause el completado automático de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gestione el spam y las listas de bloqueo y permitidos para todos los miembros"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gestione la clave que protege los datos de su organización"
+      ],
+      "Manage users of your organization": [
+        "Gestione los usuarios de su organización"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gestione quién posee las bóvedas de su organización"
+      ],
+      "See and remove the devices users sign in with": [
+        "Vea y elimine los dispositivos con los que los usuarios inician sesión"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Vea las conexiones y los cambios en las puertas de enlace de ${ VPN_SHORT_APP_NAME }"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Vea cómo su equipo usa ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Vea el estado de la contraseña y el uso de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Vea quién inició sesión en sus cuentas y cuándo"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Configure reglas para las contraseñas y requerimientos de dos factores"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Configure reglas para la creación de bóvedas, su bloqueo y uso compartido"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Configure las reglas para las contraseñas generadas por los miembros"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configure puertas de enlace de ${ VPN_SHORT_APP_NAME }, añada servidores y asigne usuarios"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configure el inicio de sesión único con su proveedor de identidad"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Configure el nombre de su organización, el logotipo y su imagen de marca"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Sincronice automáticamente los usuarios de su proveedor de identidad"
+      ],
+      "Update the encryption keys of users": [
+        "Actualice las claves de cifrado de los usuarios"
       ]
     },
     "Permission section": {
@@ -18543,6 +18705,12 @@
       "Problem reported": [
         "Se notificó el problema."
       ],
+      "Role created": [
+        "Rol creado"
+      ],
+      "Role deleted": [
+        "Rol eliminado"
+      ],
       "Service account deleted": [
         "Cuenta de servicio eliminada"
       ],
@@ -19048,6 +19216,12 @@
       "Amount due": [
         "Monto adeudado"
       ],
+      "API keys": [
+        "Claves de la API"
+      ],
+      "API usage": [
+        "Uso de la API"
+      ],
       "App": [
         "Aplicación"
       ],
@@ -19092,6 +19266,9 @@
       ],
       "Auto-deletion is active": [
         "La eliminación automática está activa."
+      ],
+      "Balance": [
+        "Balance"
       ],
       "Billing cycle": [
         "Ciclo de facturación"
@@ -19342,6 +19519,9 @@
       ],
       "Delete account": [
         "Eliminar cuenta"
+      ],
+      "Delete admin role?": [
+        "¿Eliminar rol de administrador?"
       ],
       "Delete from list?": [
         "¿Eliminar de esta lista?"
@@ -19700,6 +19880,9 @@
       "Make your business stand out": [
         "Haga que su negocio se destaque"
       ],
+      "Members": [
+        "Miembros"
+      ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migre su organización a ${ BRAND_NAME }"
       ],
@@ -19945,6 +20128,12 @@
       ],
       "Reverse charge not supported": [
         "Cargo inverso no soportado"
+      ],
+      "Review changes": [
+        "Revisar cambios"
+      ],
+      "Review new gateway": [
+        "Revise la puerta de enlace nueva"
       ],
       "Revoke certificate?": [
         "¿Revocar certificado?"

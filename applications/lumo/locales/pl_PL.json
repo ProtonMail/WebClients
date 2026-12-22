@@ -236,6 +236,9 @@
       "More options for accounts": [
         "Więcej opcji dla kont"
       ],
+      "New folder": [
+        "Nowy folder"
+      ],
       "New key": [
         "Nowy klucz"
       ],
@@ -4991,6 +4994,9 @@
       "Error connecting to the Bitcoin API.": [
         "Wystąpił błąd podczas łączenia z interfejsem API Bitcoina."
       ],
+      "Failed to create folder": [
+        "Nie udało się utworzyć folderu"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Nie udało się załadować danych subskrypcji. Spróbuj ponownie później."
       ],
@@ -5098,6 +5104,9 @@
       ],
       "Something went wrong": [
         "Coś poszło nie tak"
+      ],
+      "Something went wrong, please try again later": [
+        "Coś poszło nie tak. Spróbuj ponownie później"
       ],
       "Something went wrong. Please try again.": [
         "Coś poszło nie tak. Spróbuj ponownie."
@@ -5818,6 +5827,9 @@
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Otworzy się nowa karta w celu potwierdzenia płatności. Wyłącz blokadę wyskakujących okien. Twoje konto nie zostanie obciążone, kwota pobrana w celu zweryfikowania karty płatniczej, zostanie od razu zwrócona."
       ],
+      "View only": [
+        "Tylko do odczytu"
+      ],
       "Visa Secure logo": [
         "Logo Visa Secure"
       ],
@@ -6152,6 +6164,9 @@
       ],
       "Name": [
         "Nazwa"
+      ],
+      "Navigation": [
+        "Nawigacja"
       ],
       "Notification": [
         "Powiadomienie"
@@ -7560,6 +7575,11 @@
         "Wsparcie dla ${ n } niestandardowych domen",
         "Wsparcie dla ${ n } niestandardowych domen",
         "Wsparcie dla ${ n } niestandardowych domen"
+      ]
+    },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "Pomyślnie utworzono „${ ellipsedName }”"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -9090,6 +9110,20 @@
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaki)",
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaków)",
         "Użyj krótszej nazwy użytkownika (maksymalnie ${ n } znaków)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znak",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaki",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków",
+        "Nazwa może zawierać maksymalnie ${ MAX_NAME_LENGTH } znaków"
+      ],
+      "Name must not be empty": [
+        "Nazwa nie może być pusta"
+      ],
+      "Name must not contain slashes (/)": [
+        "Nazwa nie może zawierać ukośników (/)"
       ]
     },
     "VPN B2B cancellation reason": {

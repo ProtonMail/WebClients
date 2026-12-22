@@ -296,6 +296,9 @@
       "More options for accounts": [
         "Meer opties voor accounts"
       ],
+      "New folder": [
+        "Nieuwe map"
+      ],
       "New key": [
         "Nieuwe sleutel"
       ],
@@ -400,6 +403,9 @@
       ],
       "Save": [
         "Opslaan"
+      ],
+      "Save here": [
+        "Hier opslaan"
       ],
       "Scroll to bottom": [
         "Naar beneden scrollen"
@@ -1890,7 +1896,7 @@
         "Het bijvulbedrag moet een geheel bedrag zijn tussen ${ formattedMinAmount } en ${ formattedMaxAmount }"
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for higher chat limits, extended history, access to advanced AI models, and more.": [
-        "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus voor hogere gesprekslimieten, uitgebreide historiek, toegang tot geavanceerde AI-modellen, en meer."
+        "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus voor hogere gesprekslimieten, uitgebreide historiek, toegang tot geavanceerde AI-modellen en meer."
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited chats, extended history, access to advanced AI models, and more.": [
         "Upgrade naar ${ LUMO_SHORT_APP_NAME } Plus voor onbeperkte gesprekken, uitgebreide geschiedenis, toegang tot geavanceerde AI-modellen en meer."
@@ -1966,7 +1972,7 @@
         "Meld u gratis aan om met grotere bestanden te werken."
       ],
       "Switch to ${ canSwitchTo } or try again later.": [
-        "Schakel over naar ${ canSwitchTo } of probeer later opnieuw."
+        "Schakel over naar ${ canSwitchTo } of probeer het later opnieuw."
       ],
       "Switch to ${ canSwitchTo }, try again later, or talk to your admin about a higher plan.": [
         "Schakel over naar ${ canSwitchTo }, probeer het later opnieuw, of spreek uw beheerder aan over een hoger plan."
@@ -2046,7 +2052,7 @@
         "U heeft uw limiet voor Apertus 1.5 bereikt"
       ],
       "You've reached your limit for now": [
-        "U hebt voorlopig uw limiet bereikt"
+        "U heeft voorlopig uw limiet bereikt"
       ]
     },
     "collider_2025: Failure": {
@@ -2442,6 +2448,9 @@
       ],
       "Check your access and create a key before your first API request.": [
         "Controleer uw toegang en maak een sleutel aan voordat u uw eerste API-verzoek doet."
+      ],
+      "Check your balance and create a key before your first API request.": [
+        "Controleer uw tegoed en maak een sleutel aan voordat u uw eerste API-verzoek doet."
       ],
       "Check your connection and try again. The rest of the docs still works.": [
         "Controleer uw verbinding en probeer het opnieuw. De rest van de documentatie werkt nog."
@@ -3091,6 +3100,9 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "U heeft de limiet voor het aantal afbeeldingen voor deze periode bereikt. Upgrade om afbeeldingen te blijven maken."
       ],
+      "Your balance pays for API requests.": [
+        "Uw tegoed wordt gebruikt voor API-verzoeken."
+      ],
       "Your memories are already up to date.": [
         "Uw herinneringen zijn al actueel."
       ],
@@ -3696,14 +3708,23 @@
       "Active": [
         "Actief"
       ],
+      "API requests are paused.": [
+        "API-verzoeken zijn onderbroken."
+      ],
       "API requests are paused. Top up your balance to resume requests.": [
         "API-verzoeken zijn gepauzeerd. Vul uw saldo aan om verzoeken te hervatten."
       ],
       "Automatic payments are off for your payment method.": [
         "Automatische betalingen staan uit voor uw betaalmethode."
       ],
+      "Automatic top-up failed.": [
+        "Automatisch opwaarderen is mislukt."
+      ],
       "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
         "Automatisch bijvullen mislukt. Werk uw betaalmethode bij om automatisch bijvullen te hervatten."
+      ],
+      "Automatic top-up paused.": [
+        "Automatisch opwaarderen is onderbroken."
       ],
       "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
         "Automatische aanvulling gepauzeerd. Werk uw betaalmethode bij om automatische aanvullingen te hervatten."
@@ -3719,6 +3740,9 @@
       ],
       "The last payment did not go through.": [
         "De laatste betaling is niet gelukt."
+      ],
+      "Your API balance is running low.": [
+        "Uw API-tegoed raakt op."
       ],
       "Your API balance is running low. Top up your balance to avoid interruptions.": [
         "Uw API-saldo raakt op. Vul uw saldo aan om onderbrekingen te voorkomen."
@@ -3886,6 +3910,9 @@
       ],
       "Check organization access": [
         "Toegang van organisatie controleren"
+      ],
+      "Check your balance": [
+        "Tegoed controleren"
       ],
       "Choose your dictation language": [
         "Kies uw dicteertaal"
@@ -5830,9 +5857,6 @@
       "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
         "${ basic } bevat geen skillsets. Upgrade naar ${ plus } voor skillsets, 2x basisgebruik en uitgebreide afbeeldingsgeneratie."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } van ${ total } chat voorbereid",
         "${ completed } van ${ total } chats voorbereid"
@@ -7444,10 +7468,6 @@
       ],
       "ESE": [
         "ZZO"
-      ],
-      "Every ${ cycle } month": [
-        "Elke ${ cycle } maand",
-        "Elke ${ cycle } maanden"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Elke ${ dayName } om ${ timeLabel }"
@@ -9683,9 +9703,6 @@
       "Start from a template": [
         "Beginnen met een sjabloon"
       ],
-      "Subscription": [
-        "Abonnement"
-      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Leer ${ LUMO_SHORT_APP_NAME } hoe u werkt"
       ],
@@ -10922,6 +10939,16 @@
         "Uw ${ PLAN_NAMES[PLANS.PASS] }-abonnement heeft een speciale prijs van ${ price } per jaar. Als u downgrade naar een Free abonnement, zult u permanent uw korting verliezen, zelfs als u in de toekomst opnieuw upgrade."
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } map",
+        "${ count } mappen"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } items"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Uitgebreide versiegeschiedenis bekijken"
@@ -11064,6 +11091,9 @@
       "Failed to add the files. Try again.": [
         "Bestanden toevoegen is mislukt. Probeer het opnieuw."
       ],
+      "Failed to create folder": [
+        "Mislukt om map aan te maken"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Kan de bladwijzersleutel niet decoderen: ${ message }"
       ],
@@ -11108,6 +11138,9 @@
       ],
       "Failed to load the membership data": [
         "Kan de lidmaatschapsgegevens niet laden"
+      ],
+      "Failed to open folder": [
+        "De map kon niet worden geopend"
       ],
       "Failed to upload ${ name }": [
         "Uploaden van ${ name } is mislukt"
@@ -11310,6 +11343,9 @@
       ],
       "Something went wrong": [
         "Er is iets fout gegaan."
+      ],
+      "Something went wrong, please try again later": [
+        "Er ging iets mis, probeer het later nog eens"
       ],
       "Something went wrong. Please try again.": [
         "Er is iets fout gegaan. Probeer het later nog eens."
@@ -11637,10 +11673,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME }-markering"
       ],
-      "${ itemCount } item": [
-        "${ itemCount } item",
-        "${ itemCount } items"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } bevat ${ BRAND_NAME } Scribe schrijfassistent"
       ],
@@ -11786,6 +11818,9 @@
       ],
       "content from outside sources": [
         "inhoud van externe bronnen"
+      ],
+      "Could not check folder permissions": [
+        "De machtigingen voor de map konden niet worden gecontroleerd"
       ],
       "Country code": [
         "Landcode"
@@ -11986,6 +12021,12 @@
       "No Drive documents are loaded for inspection in this session.": [
         "Geen Drive-documenten geladen voor inspectie in deze sessie."
       ],
+      "No folders here": [
+        "Hier zijn geen mappen"
+      ],
+      "No other folders here": [
+        "Hier zijn geen andere mappen"
+      ],
       "No payment is required at this time.": [
         "Er is op dit moment geen betaling vereist."
       ],
@@ -12006,6 +12047,9 @@
       ],
       "Number of dedicated VPN servers in the organization": [
         "Aantal gereserveerde VPN-servers in uw organisatie"
+      ],
+      "Open a folder first": [
+        "Open eerst een map"
       ],
       "Open a folder of this device to upload into it": [
         "Open een map op dit apparaat om erin te uploaden"
@@ -12132,6 +12176,9 @@
       "This folder is empty": [
         "Deze map is leeg"
       ],
+      "This folder is view only": [
+        "Deze map is alleen-lezen"
+      ],
       "This information is zero-access encrypted.": [
         "Uw informatie is zero-access versleuteld."
       ],
@@ -12219,6 +12266,9 @@
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Verificatie opent een nieuw tabblad, schakel alle popup blockers uit. U wordt niet in rekening gebracht. Elk bedrag dat wordt gebruikt om de kaart te verifiëren zal onmiddellijk worden terugbetaald."
+      ],
+      "View only": [
+        "Alleen weergeven"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -12592,6 +12642,9 @@
       ],
       "Name": [
         "Naam"
+      ],
+      "Navigation": [
+        "Navigatie"
       ],
       "Notification": [
         "Notificatie"
@@ -14293,6 +14346,11 @@
         "Ondersteuning voor ${ n } aangepaste e-maildomeinen"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" succesvol aangemaakt"
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Sommige afbeeldingen zijn niet geüpload vanwege dubbele bestandsnamen in de huidige selectie."
@@ -14823,6 +14881,9 @@
       ],
       "Main street 12": [
         "Hoofdstraat 12"
+      ],
+      "New folder": [
+        "Nieuwe map"
       ],
       "Organization name": [
         "Organisatienaam"
@@ -15705,6 +15766,9 @@
       "Reverse charge not supported": [
         "Omgekeerde btw niet ondersteund"
       ],
+      "Save to folder": [
+        "Opslaan in map"
+      ],
       "Select a plan": [
         "Selecteer een abonnement"
       ],
@@ -15895,6 +15959,18 @@
       "Try a shorter username (${ n } character max)": [
         "Probeer een kortere gebruikersnaam (maximum ${ n } teken)",
         "Probeer een kortere gebruikersnaam (maximum ${ n } tekens)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Naam mag maximaal ${ MAX_NAME_LENGTH } teken lang zijn",
+        "Naam mag maximaal ${ MAX_NAME_LENGTH } tekens lang zijn"
+      ],
+      "Name must not be empty": [
+        "Naam mag niet leeg zijn"
+      ],
+      "Name must not contain slashes (/)": [
+        "Naam mag geen schuine strepen (/) bevatten"
       ]
     },
     "Visionary upsell": {

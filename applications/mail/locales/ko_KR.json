@@ -87,6 +87,9 @@
       "Add email": [
         "이메일 추가"
       ],
+      "Add filter": [
+        "필터 추가"
+      ],
       "Add group": [
         "그룹 추가"
       ],
@@ -152,6 +155,9 @@
       ],
       "At most ${ maxContacts } contact is allowed per contact group": [
         "연락처 그룹 당 최대 ${ maxContacts }개 연락처가 허용됩니다"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }에서 첨부"
       ],
       "Attach screenshot(s)": [
         "스크린샷 첨부"
@@ -303,6 +309,9 @@
       "Connect to video conferencing": [
         "화상 회의에 연결하기"
       ],
+      "Connect your domain": [
+        "나의 도메인 연결"
+      ],
       "Connect your email": [
         "이메일 연결하기"
       ],
@@ -360,6 +369,9 @@
       "Copy version number to clipboard": [
         "버전 넘버를 클립보드에 복사하기"
       ],
+      "Create": [
+        "생성"
+      ],
       "Create a booking page": [
         "예약 페이지 만들기"
       ],
@@ -398,6 +410,12 @@
       ],
       "Create new password": [
         "새로운 비밀번호 생성"
+      ],
+      "Create subdomain": [
+        "서브도메인 생성"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "현재 검색: ${ parts }. 검색 변경"
       ],
       "Custom": [
         "사용자 정의"
@@ -473,6 +491,9 @@
       ],
       "Display navigation bar": [
         "네비게이션 바 보이기"
+      ],
+      "Dock to side panel": [
+        "사이드 패널에 도킹"
       ],
       "Don't show this again": [
         "다시 보지 않기"
@@ -954,6 +975,9 @@
       "More info: ${ safeTitle }": [
         "추가 정보: ${ safeTitle }"
       ],
+      "More options": [
+        "더 많은 옵션"
+      ],
       "More options for accounts": [
         "계정 추가 옵션"
       ],
@@ -1032,6 +1056,9 @@
       "New chat": [
         "새로운 채팅"
       ],
+      "New folder": [
+        "새 폴더"
+      ],
       "New message": [
         "새 메시지"
       ],
@@ -1073,9 +1100,6 @@
       ],
       "Open": [
         "열기"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } 열기"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } 설정 열기"
@@ -1191,8 +1215,8 @@
       "Remove": [
         "삭제"
       ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName } 삭제"
+      "Remove ${ file.name }": [
+        "${ file.name } 삭제"
       ],
       "Remove button": [
         "버튼 삭제"
@@ -1313,6 +1337,9 @@
       ],
       "Search message content": [
         "메시지 내용 검색"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "${ folderName }(에)서 검색 중입니다. 폴더를 변경하세요"
       ],
       "See business plans": [
         "비즈니스 플랜 보기"
@@ -1500,6 +1527,9 @@
       "Star": [
         "별표"
       ],
+      "Start free trial": [
+        "무료 체험 시작"
+      ],
       "Start import": [
         "가져오기 시작"
       ],
@@ -1671,6 +1701,9 @@
       "Upgrade now": [
         "지금 업그레이드"
       ],
+      "Upload": [
+        "업로드"
+      ],
       "Upload and share files": [
         "파일 업로드 및 공유하기"
       ],
@@ -1688,6 +1721,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "데이터 개인정보 보호를 위해 ${ VPN_SHORT_APP_NAME } 사용하기"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 서브도메인 사용"
       ],
       "Use a different card": [
         "다른 카드 사용"
@@ -1809,6 +1845,11 @@
     "Action Modal": {
       "Trust key": [
         "키 신뢰"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME } 열기"
       ]
     },
     "Action: rename folder": {
@@ -1954,6 +1995,11 @@
       ],
       "Writing assistant seats": [
         "글쓰기 도우미 이용 권한"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }의 복사본"
       ]
     },
     "Alert": {
@@ -4111,6 +4157,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "먼저 구성하여 조직을 활성화한 뒤 이메일 주소를 사용자화하세요."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM, 웹 사이트, 프린터 등에 연렬하세요."
       ],
@@ -4216,6 +4265,9 @@
       "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
         "새로운 Gmail 메시지를 ${ MAIL_APP_NAME }에서 수신하세요. 과거 이메일은 Gmail에 여전히 유지됩니다."
       ],
+      "request access from your admin": [
+        "관리자에게 접근 권한을 요청하세요"
+      ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "이메일에서 우클릭하여 \"다음으로 이동\"을 선택하거나 다른 카테고리로 이동하려면 드래그 앤 드롭하세요. 유사한 이메일이 추후에 선택한 카테고리로 자동 분류됩니다."
       ],
@@ -4252,11 +4304,8 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "${ BRAND_NAME }에서 Gmail 메시지를 계속 송수신 하려면, 계정을 다시 연결해주세요."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }을(를) 계속 사용하려면 구독에 추가하십시오."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }을(를) 계속 사용하려면 관리자에게 접근 권한을 요청하세요."
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "글쓰기 도우미를 계속 사용하기 위해, 구독에 추가해 주세요."
@@ -4276,11 +4325,8 @@
       "To start, give your organization a name.": [
         "시작하려면 먼저 조직의 이름을 지정하세요."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 구독에 추가하세요."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 관리자에게 접근 권한을 요청하십시오."
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME } 글쓰기 도우미를 계속 사용하려면, ${ requestAccessFromAdmin }."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "위치와 온라인 활동을 추적하는 광고주와 기타 사람들로부터의 추적을 방지하기 위해 이메일 추적기 보호 기능을 활성화하세요."
@@ -4669,6 +4715,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } 외부 계정에 연결할 수 없었습니다."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } for <${ email }>. 다른 키를 추가하거나 이 연락처에 대한 암호화를 비활성화하여 문제를 해결할 수 있습니다."
       ],
@@ -4846,6 +4895,12 @@
       "Could not unlock this item": [
         "이 항목을 잠금 해제할 수 없음"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "\"${ shownFileName }\"(을)를 ${ DRIVE_APP_NAME }로 저장할 수 없습니다"
+      ],
       "Creating documents in non-folders is not allowed": [
         "폴더가 없는 곳에 문서를 생성하는 것이 허용되지 않습니다."
       ],
@@ -4923,6 +4978,9 @@
       ],
       "Failed loading group members": [
         "그룹 구성원을 로드하는 데 실패했습니다"
+      ],
+      "Failed to create folder": [
+        "폴더 생성 실패"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "북마크 키 복호화 불가: ${ message }"
@@ -5121,6 +5179,9 @@
       ],
       "No file data was received. Please try again.": [
         "수신된 데이터가 없습니다. 다시 시도하세요."
+      ],
+      "No file to upload": [
+        "업로드할 파일 없음"
       ],
       "No valid address found": [
         "유효한 주소를 찾을 수 없습니다"
@@ -5353,6 +5414,9 @@
       "Something went wrong while fetching available domains": [
         "사용가능한 도메인을 가져오는 동안 문제가 발생했습니다."
       ],
+      "Something went wrong, please try again later": [
+        "오류가 발생했습니다. 다시 시도하십시오"
+      ],
       "Something went wrong. Please try again.": [
         "문제가 발생했습니다. 다시 시도해주세요."
       ],
@@ -5431,6 +5495,9 @@
       "This action cannot be performed": [
         "이 동작을 실행할 수 없습니다"
       ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "이 첨부 파일은 ${ DRIVE_APP_NAME }에 저장할 수 없습니다."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "이 필드가 최대 ${ maximumLength } 글자를 초과합니다."
       ],
@@ -5497,14 +5564,23 @@
       "Unexpected error, we can't import the files": [
         "예상치 못한 오류가 발생하여, 파일을 가져올 수 없습니다."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "알 수 없는 충돌 전략: ${ strategy }"
+      ],
       "Unknown error": [
         "알 수 없는 오류"
       ],
       "Unknown error.": [
         "알 수 없는 오류."
       ],
+      "Unknown location": [
+        "알 수 없는 위치"
+      ],
       "Unknown payment token status": [
         "알 수 없는 결제 토큰 상태"
+      ],
+      "Upload failed": [
+        "업로드 실패"
       ],
       "Username must begin with a letter or digit": [
         "사용자명은 문자로 시작해야 합니다"
@@ -5521,8 +5597,14 @@
       "Verification keys for ${ signatureType } are not available": [
         "${ signatureType }용 인증 키가 사용할 수 없습니다"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "${ MAIL_APP_NAME }에서 첨부 파일을 가져올 수 없습니다."
+      ],
       "We couldn’t send a verification code using this method.": [
         "해당 방법으로 인증 코드를 전송할 수 없습니다."
+      ],
+      "We were not able to load some items": [
+        "일부 항목을 불러올 수 없습니다"
       ],
       "Wrong billing address": [
         "청구 주소가 잘못되었습니다"
@@ -5592,6 +5674,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "검색 결과가 너무 많습니다. 검색을 제한하고 다시 시도해주세요."
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "\"${ shownFileName }\"(을)를 ${ DRIVE_APP_NAME }로 저장할 수 없습니다."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 복호화할 수 없는 기기"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 복호화할 수 없는 이름"
       ]
     },
     "error": {
@@ -6398,6 +6489,9 @@
       "Hardware not compatible": [
         "하드웨어가 호환되지 않음"
       ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME }을 더 낫게 만들도록 도와주세요"
+      ],
       "Password ends with": [
         "비밀번호 마지막 글자"
       ],
@@ -6899,6 +6993,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } 마크"
       ],
+      "${ label } filter added": [
+        "${ label } 필터가 추가되었습니다"
+      ],
+      "${ label } filter removed": [
+        "${ label } 필터가 삭제되었습니다"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME }에는 ${ BRAND_NAME } Scribe 글쓰기 도우미가 포함됩니다."
       ],
@@ -6989,6 +7089,9 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength }/${ contactsLength } 연락처 선택됨"
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }개 선택됨"
+      ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized }개 폴더 선택함"
       ],
@@ -6997,6 +7100,9 @@
       ],
       "${ storage } storage": [
         "저장공간 ${ storage }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount }개 읽지 않음"
@@ -7174,6 +7280,9 @@
       ],
       "All (${ totalFoldersCount } label)": [
         "총 (${ totalFoldersCount } 개 라벨)"
+      ],
+      "All filters removed": [
+        "모든 필터가 제거되었습니다"
       ],
       "All messages from this mailing list will be marked as read.": [
         "해당 메일링 리스트의 모든 메시지가 읽음 표시됩니다."
@@ -7825,6 +7934,9 @@
       ],
       "Forgot password?": [
         "비밀번호를 잊으셨나요?"
+      ],
+      "forward": [
+        "전달"
       ],
       "Found ${ count } contact": [
         "${ count }개의 연락처 찾음"
@@ -8813,6 +8925,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "이 브라우저에서 브라우저 저장소를 지원하지 않습니다. 메시지 내용 검색을 사용하려면 기능의 지원이 필요합니다."
       ],
+      "Subdomains can't be changed after creation.": [
+        "서브도메인은 생성 후에는 변경할 수 없습니다."
+      ],
       "Subject": [
         "제목"
       ],
@@ -8972,6 +9087,9 @@
       "This file is too large to preview": [
         "용량이 너무 커 미리보기를 사용할 수 없는 파일입니다."
       ],
+      "This folder is empty": [
+        "이 폴더는 비어 있어요"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "해당 Gmail 주소는 다른 ${ BRAND_NAME } 계정 (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI 등)과 연결되어 있습니다. 다른 주소와의 연결성을 향상시키기 위해 노력 중에 있지만, 아직까지는 회원님께서 수행해야 할 조치가 있습니다."
       ],
@@ -9065,6 +9183,9 @@
       "This message will expire tomorrow at ${ value }": [
         "이 메시지는 내일 ${ value }에 만료됩니다"
       ],
+      "This name can't be changed later.": [
+        "이 이름은 나중에 변경할 수 있습니다."
+      ],
       "This only needs to be done once.": [
         "이 작업은 한 번이면 됩니다."
       ],
@@ -9088,6 +9209,9 @@
       ],
       "This will sign you out of all accounts currently logged in.": [
         "현재 로그인된 모든 계정에서 로그아웃하게 됩니다."
+      ],
+      "Tidy up my inbox": [
+        "받은 편지함 정돈"
       ],
       "to ${ destinationElement } folder.": [
         "(${ destinationElement } 폴더)"
@@ -9272,6 +9396,9 @@
       "Upload picture": [
         "사진 업로드"
       ],
+      "Uploaded": [
+        "업로드 완료"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } 파일을 ${ DRIVE_SHORT_APP_NAME }에 업로드하고 있습니다"
       ],
@@ -9304,6 +9431,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "버전 넘버를 클립보드에 복사했습니다"
+      ],
+      "View only": [
+        "보기 전용"
       ],
       "View request": [
         "요청 보기"
@@ -9449,6 +9579,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } 플랜에 포함된 저장 공간보다 더 많이 사용하고 계십니다. 다운그레이드를 진행하려면 일부 데이터를 지우거나 완전 삭제하세요."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "나중에 설정에서 도메인이나 서브도메인을 추가할 수 있습니다."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "첨부 파일로 추가하거나 메일 본문에 인라인으로 표시할 수 있습니다."
       ],
@@ -9490,6 +9623,9 @@
       ],
       "You cannot reply from the invited address.": [
         "초대된 주소로 더 이상 회신할 수 없습니다."
+      ],
+      "You cannot undo this action.": [
+        "이 동작은 실행취소할 수 없습니다."
       ],
       "You do not have any messages here": [
         "여기엔 아무런 메시지가 없네요"
@@ -9535,9 +9671,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "사용자의 이메일에 제목이 있지 않습니다. 이 메시지를 계속 보내시겠어요?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "저장 공간의 100%를 채웠습니다. 새 메시지를 작성하려면 일부 공간을 비우거나 계정의 추가 저장 공간 업그레이드를 고려해보세요."
       ],
       "You have reached the maximum number of 5 replies.": [
         "최대 5개 답장에 도달했습니다."
@@ -9641,6 +9774,9 @@
       "Your email address was exposed:": [
         "사용자의 이메일 주소가 노출되었습니다:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "회원님의 이메일 주소가 @yoursubdomain.${ apex }(으)로 끝납니다. 아래에 회원님의 조직에 딱 맞는 이름으로 입력하세요."
+      ],
       "Your email will only be used for this one-time verification.": [
         "회원님의 이메일 주소는 이번 인증에만 사용됩니다."
       ],
@@ -9658,6 +9794,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail이 이 ${ MAIL_APP_NAME } 주소에 연결됩니다"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "현재 나의 Gmail 메일함: ${ mailboxSize }"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Gmail 뉴스레터가 개인 메일과 나뉘어 발신자별로 묶입니다. 한곳에서 읽고 유지하거나 중단하세요."
@@ -9718,6 +9857,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "사용자의 구독이 ${ renewalTime }에 자동으로 갱신됩니다."
+      ],
+      "Your team's email addresses will end in:": [
+        "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "무료 체험이 ${ timeRemaining }에 종료됩니다."
@@ -10324,6 +10466,9 @@
       "Current context": [
         "현재 컨텍스트"
       ],
+      "Custom date range": [
+        "사용자 지정 날짜 범위"
+      ],
       "Date": [
         "날짜"
       ],
@@ -10474,6 +10619,9 @@
       "Folder name": [
         "폴더 이름"
       ],
+      "Folders": [
+        "폴더"
+      ],
       "Font family": [
         "글꼴 모음"
       ],
@@ -10482,9 +10630,6 @@
       ],
       "Forwards to": [
         "다음으로 전달:"
-      ],
-      "Free trial": [
-        "무료 체험"
       ],
       "Frequency": [
         "빈도"
@@ -10576,6 +10721,9 @@
       "Integrated 2FA authenticator": [
         "2단계 인증기 내장"
       ],
+      "Item #${ position }": [
+        "항목 #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "키보드 단축키: ${ shortcut }"
       ],
@@ -10617,6 +10765,9 @@
       ],
       "Let our AI help with this request": [
         "이 요청에 대해 Lumo AI에게 물어보세요"
+      ],
+      "Limited-time offer": [
+        "기간 한정 할인"
       ],
       "Location": [
         "위치"
@@ -10660,6 +10811,9 @@
       "Model": [
         "모델"
       ],
+      "Modified": [
+        "수정됨"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } 이동"
       ],
@@ -10689,6 +10843,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "최소한 ${ MIN_PASSWORD_LENGTH }글자여야 합니다."
+      ],
+      "My files": [
+        "내 파일"
       ],
       "Name": [
         "이름"
@@ -10870,6 +11027,12 @@
       "Row": [
         "행"
       ],
+      "Search": [
+        "검색"
+      ],
+      "Search 2.0": [
+        "검색 2.0"
+      ],
       "Search in": [
         "검색"
       ],
@@ -10885,6 +11048,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "${ CALENDAR_APP_NAME }에서 예약 페이지를 통해 가능한 일정을 공유하고, ${ MEET_APP_NAME }으로 안전하게 회의를 개최하세요."
       ],
+      "Shared with me": [
+        "나와 공유됨"
+      ],
       "Sieve script": [
         "Sieve 스크립트"
       ],
@@ -10896,6 +11062,9 @@
       ],
       "Single messages": [
         "단문 메시지"
+      ],
+      "Size": [
+        "크기"
       ],
       "Size:": [
         "크기:"
@@ -10941,6 +11110,9 @@
       ],
       "Strong password": [
         "강력한 비밀번호"
+      ],
+      "Subdomain name": [
+        "서브도메인 이름"
       ],
       "Subject:": [
         "제목:"
@@ -12750,6 +12922,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\"이(가) 성공적으로 생성되었습니다"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } 생성됨"
       ],
@@ -13458,6 +13633,9 @@
       "File attachments (up to 10GB)": [
         "파일 첨부 (최대 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } 없음"
+      ],
       "Team policies": [
         "팀 정책"
       ]
@@ -13992,6 +14170,9 @@
       "Search parent folder": [
         "상위 폴더 검색"
       ],
+      "Search…": [
+        "검색..."
+      ],
       "Select": [
         "선택"
       ],
@@ -14355,6 +14536,40 @@
       ],
       "No unread messages found": [
         "읽지 않은 메시지 발견되지 않음"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "지난 30일"
+      ],
+      "Last 7 days": [
+        "지난 7일"
+      ]
+    },
+    "Search filter": {
+      "Category:": [
+        "카테고리:"
+      ],
+      "Date": [
+        "날짜"
+      ],
+      "Date:": [
+        "날짜:"
+      ],
+      "Has attachments": [
+        "첨부 파일 포함"
+      ],
+      "Label": [
+        "라벨"
+      ],
+      "Label:": [
+        "라벨:"
+      ],
+      "Starred": [
+        "별표 표시됨"
       ]
     },
     "Section": {
@@ -15694,6 +15909,9 @@
       "Email address copied to clipboard": [
         "이메일 주소가 클립보드에 복사되었습니다"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "파일이 ${ DRIVE_APP_NAME }에 안전하게 저장되었습니다"
+      ],
       "Fingerprint copied to clipboard": [
         "지문이 클립보드에 복사됨"
       ],
@@ -16196,8 +16414,14 @@
       "Collaborate on documents": [
         "문서에서 협업하기"
       ],
+      "Computers": [
+        "컴퓨터"
+      ],
       "Confirm recipient address?": [
         "수신자의 주소를 확인할까요?"
+      ],
+      "Confirm your subdomain": [
+        "내 서브도메인 확인"
       ],
       "Connect a Gmail address": [
         "Gmail 주소 연결"
@@ -16322,6 +16546,9 @@
       "Desktop": [
         "데스크톱"
       ],
+      "Devices": [
+        "기기"
+      ],
       "Disconnected from Gmail": [
         "Gmail 연결 해제됨"
       ],
@@ -16330,6 +16557,9 @@
       ],
       "Distraction-free emailing": [
         "방해 없는 이메일"
+      ],
+      "Do you already own a domain?": [
+        "이미 도메인을 소유하고 계신가요?"
       ],
       "Don't give spam a chance": [
         "스팸 메일에 기회를 주지 마세요"
@@ -16652,6 +16882,9 @@
       "Multiple accounts, 1 private inbox": [
         "여러 계정, 하나의 받은 편지함"
       ],
+      "My files": [
+        "내 파일"
+      ],
       "Need more aliases?": [
         "별칭이 더 필요하신가요?"
       ],
@@ -16754,6 +16987,9 @@
       "Phone numbers": [
         "전화번호"
       ],
+      "Photos": [
+        "사진"
+      ],
       "Preview": [
         "미리 보기"
       ],
@@ -16847,6 +17083,9 @@
       "Schedule send:": [
         "스케줄 발송:"
       ],
+      "Search results": [
+        "검색 결과"
+      ],
       "Security center": [
         "보안 센터"
       ],
@@ -16928,6 +17167,9 @@
       "Share your link": [
         "링크 공유"
       ],
+      "Shared with me": [
+        "나와 공유됨"
+      ],
       "Sign in and grant access": [
         "로그인 및 엑세스 권한 부여"
       ],
@@ -16952,6 +17194,9 @@
       "Snooze:": [
         "방해금지:"
       ],
+      "Sort files/folders": [
+        "파일/폴더 분류"
+      ],
       "Special offer": [
         "특별 제안"
       ],
@@ -16960,9 +17205,6 @@
       ],
       "Start import process": [
         "불러오기 과정 시작"
-      ],
-      "Storage capacity warning": [
-        "저장 용량 경고"
       ],
       "Subject missing": [
         "제목을 찾을 수 없습니다."
@@ -17102,6 +17344,9 @@
       "You can now create unlimited folders and labels": [
         "무제한 폴더 및 라벨을 생성할 수 있습니다."
       ],
+      "You open these sometimes": [
+        "가끔 열어요"
+      ],
       "You're in control": [
         "내가 직접 관리"
       ],
@@ -17143,6 +17388,9 @@
       ],
       "Your shorter address is now ready": [
         "짧은 주소가 준비되었습니다"
+      ],
+      "Your subdomain is ready": [
+        "서브도메인이 준비되었습니다"
       ]
     },
     "Title header for keys table": {
@@ -17382,6 +17630,17 @@
       ],
       "Try a shorter username (${ n } character max)": [
         "더 짧은 이름을 사용하세요 (최대 ${ n }글자)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "이름은 최대 ${ MAX_NAME_LENGTH }글자까지입니다."
+      ],
+      "Name must not be empty": [
+        "이름은 비워둘 수 없습니다"
+      ],
+      "Name must not contain slashes (/)": [
+        "이름에 슬래시(/)를 포함할 수 없습니다."
       ]
     },
     "Video control": {

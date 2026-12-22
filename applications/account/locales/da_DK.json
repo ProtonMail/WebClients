@@ -827,6 +827,9 @@
       "Create Gateway": [
         "Opret gateway"
       ],
+      "Create key": [
+        "Opret nøgle"
+      ],
       "Create label": [
         "Opret etiket"
       ],
@@ -875,6 +878,9 @@
       "Delete": [
         "Slet"
       ],
+      "Delete ${ token.Name }": [
+        "Slet ${ token.Name }"
+      ],
       "Delete account": [
         "Slet konto"
       ],
@@ -898,6 +904,9 @@
       ],
       "Delete group": [
         "Slet gruppe"
+      ],
+      "Delete key": [
+        "Slet nøgle"
       ],
       "Delete link": [
         "Slet link"
@@ -3984,6 +3993,76 @@
         "Udvid"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Tilføj bruger"
+      ],
+      "Cancel": [
+        "Annuller"
+      ],
+      "Manage": [
+        "Administrer"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Administrer automatisk optankning og forbrugsgrænser"
+      ],
+      "Save settings": [
+        "Gem indstillinger"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Aktivér/deaktiver API-adgang for ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Aktivér/deaktiver API-adgang til alle"
+      ],
+      "Top up balance": [
+        "Tank saldo op"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "En optankning er allerede i gang. Prøv igen om et minut."
+      ],
+      "API access could not be loaded.": [
+        "API-adgang kunne ikke indlæses."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "Automatiske optankning kunne ikke gemmes. Prøv igen."
+      ],
+      "Could not load usage.": [
+        "Kunne ikke indlæse forbrug."
+      ],
+      "Could not retrieve your encryption key": [
+        "Kunne ikke hente din krypteringsnøgle"
+      ],
+      "Failed to create API key": [
+        "Kunne ikke oprette API-nøgle"
+      ],
+      "Failed to delete API key": [
+        "Kunne ikke slette API-nøgle"
+      ],
+      "Failed to load API keys": [
+        "Kunne ikke indlæse API-nøgler"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "Grænsen skal være et helt beløb på mindst ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "Navn er påkrævet"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Navn skal være på 191 tegn eller færre"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Kun organisationens primære administrator kan ændre disse indstillinger."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Grænseværdien skal være et helt beløb mellem ${ formattedMinThreshold } og ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "Optankningsbeløbet skal være et helt beløb mellem ${ formattedMinAmount } og ${ formattedMaxAmount }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Adgang til avancerede AI-modeller"
@@ -4037,11 +4116,21 @@
       ]
     },
     "collider_2025: Info": {
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } kredit",
+        "${ formattedCredits } kreditter"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "${ formattedSpent } af ${ formattedLimit } købt automatisk denne måned"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } er en privatlivsfokuseret AI, der hjælper dig med at få mere fra hånden, samtidig med at dine data forbliver sikre. Frigør dets fulde potentiale, og få tidlig adgang til nye funktioner, efterhånden som de introduceres."
       ],
       "Add ${ LUMO_APP_NAME }": [
         "Tilføj ${ LUMO_APP_NAME }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "Tilføjer ${ formattedAmount } når din saldo når ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Avanceret konto- og netværkssikkerhed i ét abonnement"
@@ -4052,14 +4141,121 @@
       "AI assistant that respects your privacy": [
         "En AI-assistent der respekterer dit privatliv"
       ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Tildel en ${ LUMO_SHORT_APP_NAME }-plads for at oprette en personlig API-nøgle."
+      ],
+      "Balance unavailable": [
+        "Saldo utilgængelig"
+      ],
+      "Expires tomorrow": [
+        "Udløber i morgen"
+      ],
       "High-speed chats and advanced AI features.": [
         "Højhastighedschats og avancerede AI-funktioner."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Hold API-kald kørende når din saldo er lav."
+      ],
+      "Less than one day left at current usage": [
+        "Mindre end én dag tilbage med det nuværende forbrug"
+      ],
+      "Loading balance…": [
+        "Indlæser saldo..."
+      ],
+      "Loading usage…": [
+        "Indlæser forbrugsdata..."
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "Månedlig forbrugsgrænse nået. Automatisk optankning er sat på pause indtil næste måned."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Månedlig forbrugsgrænse: ${ formattedSpent } af ${ formattedLimit } købt automatisk (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Mere end et år tilbage med det nuværende forbrug"
+      ],
+      "No members match your search.": [
+        "Ingen medlemmer passer til din søgning."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "Ingen månedlig grænse på automatisk optankning"
+      ],
+      "Not priced yet": [
+        "Ikke prissat endnu"
       ],
       "Open source": [
         "Open source"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Sæt automatisk optankning på pause indtil næste måned, så snart de når denne grænse."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Afventede invitation. Du kan ikke bruge ${ LUMO_APP_NAME }-API'et indtil de accepterer."
+      ],
       "Private video calls for the conversations that matter.": [
         "Private videoopkald til de samtaler, der betyder noget."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME }-API'et er slået fra i din organisation."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Tank op fra din standard betalingsmetode når din saldo er lav."
+      ],
+      "Usage estimate unavailable": [
+        "Forbrugsestimat er ikke tilgængeligt"
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Admin"
+      ],
+      "All sources": [
+        "Alle kilder"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "API-adgang til alle"
+      ],
+      "Automatic top-up": [
+        "Automatisk optankning"
+      ],
+      "Balance used": [
+        "Opbrugt saldo"
+      ],
+      "Cached input": [
+        "Cachelagret input"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Limit": [
+        "Grænse"
+      ],
+      "Member": [
+        "Medlem"
+      ],
+      "Monthly spending limit": [
+        "Månedlig forbrugsgrænse"
+      ],
+      "Output": [
+        "Output"
+      ],
+      "Remaining balance": [
+        "Resterende saldo"
+      ],
+      "Search members": [
+        "Søg i medlemmer"
+      ],
+      "Top up by": [
+        "Tank op indtil"
+      ],
+      "Unknown member": [
+        "Ukendt medlem"
+      ],
+      "When balance reaches": [
+        "Når saldoen når"
       ]
     },
     "collider_2025: Navigation": {
@@ -4068,6 +4264,101 @@
       ],
       "Conversations": [
         "Samtaler"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-nøgle slettet"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 år"
+      ],
+      "180 days": [
+        "180 dage"
+      ],
+      "30 days": [
+        "30 dage"
+      ],
+      "90 days": [
+        "90 dage"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Søg i medlemmer"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "API-kald er sat på pause. Top din saldo op for at genoptage kald."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Automatiske betalinger er slået fra for din betalingsmetode."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Automatisk optankning mislykkedes. Opdater din betalingsmetode for at genoptage automatisk optankninger."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "Automatisk optankning sat på pause. Opdater din betalingsmetode for at genoptage automatiske optankninger."
+      ],
+      "Expired": [
+        "Udløbet"
+      ],
+      "Expiring soon": [
+        "Udløber snart"
+      ],
+      "The last payment did not go through.": [
+        "Den sidste betaling gik ikke igennem."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "Din API-saldo er ved at være tom. Tank din saldo op for at undgå afbrydelser."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Automatisk optankning aktiveret"
+      ],
+      "Automatic top-up failed": [
+        "Automatisk optankning mislykkedes"
+      ],
+      "Automatic top-up off": [
+        "Automatisk optankning deaktiveret"
+      ],
+      "Automatic top-up paused": [
+        "Automatisk optankning sat på pause"
+      ],
+      "Balance settings": [
+        "Indstillinger for saldo"
+      ],
+      "Create new API key": [
+        "Opret ny API-nøgle"
+      ],
+      "No API keys yet": [
+        "Ingen API-nøgler endnu"
+      ],
+      "Your new API key": [
+        "Din nye API-nøgle"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "kreditter"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "Automatisk optankning kræver et kort eller PayPal angivet som standard betalingsmetode, og med automatiske betalinger slået til."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Dette er den eneste gang, du vil se denne nøgle. Kopiér den nu."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "Din saldo på ${ formattedBalance } har nået grænseværdien, så ved at gemme tankes ${ formattedAmount } op med det samme."
       ]
     },
     "color": {
@@ -5556,10 +5847,6 @@
       ],
       "Bring over your files and folders from another provider.": [
         "Overfør dine filer og mapper fra en anden udbyder."
-      ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
-        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Opbyg tillid og brandgenkendelse med professionelle e-mailadresser på dit eget domæne."
@@ -13820,6 +14107,9 @@
       "Today": [
         "I dag"
       ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Tank din ${ LUMO_SHORT_APP_NAME } API-saldo op. API-forbrug fratrækkes denne saldo."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Genopfyld din konto med kredit, som du kan benytte på et nyt abonnement eller fornyelse af dit nuværende. Du får én kredit pr. brugte ${ i18nCurrency }."
       ],
@@ -15940,6 +16230,9 @@
       "Create password": [
         "Opret adgangskode"
       ],
+      "Created": [
+        "Oprettet"
+      ],
       "Credits": [
         "Kreditter"
       ],
@@ -16172,6 +16465,9 @@
       "Expires": [
         "Udløber"
       ],
+      "Expires in": [
+        "Udløber om"
+      ],
       "File": [
         "Fil"
       ],
@@ -16204,9 +16500,6 @@
       ],
       "Free": [
         "Free"
-      ],
-      "Free trial": [
-        "Gratis prøveperiode"
       ],
       "Free VPN included": [
         "Gratis VPN inkluderet"
@@ -16342,6 +16635,9 @@
       ],
       "Key": [
         "Nøgle"
+      ],
+      "Key name": [
+        "Nøglenavn"
       ],
       "Key strength": [
         "Nøglestyrke"
@@ -16967,6 +17263,9 @@
       ],
       "Statement": [
         "Udsagn"
+      ],
+      "Status": [
+        "Status"
       ],
       "Sticky labels": [
         "Klæbende etiketter"
@@ -18635,9 +18934,6 @@
       ],
       "Back": [
         "Tilbage"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Tilbage til ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Tilbage til kalenderen"
@@ -21791,6 +22087,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "f.eks. https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "f.eks. mit automatiseringsscript"
+      ],
       "E.g., ": [
         "F.eks., "
       ],
@@ -22054,11 +22353,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Opgradér til ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Du skal opdatere alle ${ BRAND_NAME }-apps**: Dine nye nøgler vil ikke fungere i ældre appversioner."
       ]
     },
     "PQC key generation": {
@@ -26008,6 +26302,9 @@
       "Fingerprint copied to clipboard": [
         "Fingeraftryk kopieret til udklipsholder"
       ],
+      "Funds added": [
+        "Beløb tilføjet"
+      ],
       "Gift code applied": [
         "Gavekode anvendt"
       ],
@@ -26694,6 +26991,9 @@
       ],
       "Add filter": [
         "Tilføj filter"
+      ],
+      "Add funds": [
+        "Tilføj beløb"
       ],
       "Add new company": [
         "Tilføj en ny virksomhed"
@@ -27786,6 +28086,9 @@
       ],
       "Manage passwords & vaults": [
         "Administrer adgangskoder og bokse"
+      ],
+      "Members": [
+        "Medlemmer"
       ],
       "Messages": [
         "Beskeder"

@@ -764,6 +764,9 @@
       "Create Gateway": [
         "Tengeneza lango"
       ],
+      "Create key": [
+        "Tengeneza ufunguo"
+      ],
       "Create label": [
         "Unda lebo"
       ],
@@ -812,6 +815,9 @@
       "Delete": [
         "Futa"
       ],
+      "Delete ${ token.Name }": [
+        "Futa ${ token.Name }"
+      ],
       "Delete account": [
         "Futa akaunti"
       ],
@@ -835,6 +841,9 @@
       ],
       "Delete group": [
         "Futa kikundi"
+      ],
+      "Delete key": [
+        "Futa ufunguo"
       ],
       "Delete link": [
         "Futa kiungo"
@@ -3705,6 +3714,31 @@
         "Panua"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Ghairi"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Ufunguo wako wa usimbaji fiche haukuweza kupatikana"
+      ],
+      "Failed to create API key": [
+        "Ufunguo wa API haukuweza kutengenezwa."
+      ],
+      "Failed to delete API key": [
+        "Ufunguo wa API haukuweza kufutwa."
+      ],
+      "Failed to load API keys": [
+        "Funguo za API hazikuweza kupakiwa."
+      ],
+      "Name is required": [
+        "Jina linahitajika."
+      ],
+      "Name must be 191 characters or fewer": [
+        "Jina lazima lisizidi herufi 191."
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Ufikiaji wa mifano ya AI ya hali ya juu"
@@ -3773,8 +3807,14 @@
       "AI assistant that respects your privacy": [
         "Msaidizi wa AI anayeheshimu faragha yako"
       ],
+      "Expires tomorrow": [
+        "Inaisha kesho"
+      ],
       "High-speed chats and advanced AI features.": [
         "Mazungumzo ya kasi ya juu na vipengele bora vya AI."
+      ],
+      "Loading usage…": [
+        "Inapakia matumizi…"
       ],
       "Open source": [
         "Chanzo huria"
@@ -3783,12 +3823,63 @@
         "Simu za video za faragha kwa mazungumzo yenye umuhimu."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Matokeo"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Rudi kwenye mazungumzo"
       ],
       "Conversations": [
         "Mazungumzo"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Ufunguo wa API umefutwa."
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "Mwaka 1"
+      ],
+      "180 days": [
+        "Siku 180"
+      ],
+      "30 days": [
+        "Siku 30"
+      ],
+      "90 days": [
+        "Siku 90"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Hai"
+      ],
+      "Expired": [
+        "Iliyoisha muda"
+      ],
+      "Expiring soon": [
+        "Inaisha hivi karibuni"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Tengeneza ufunguo mpya wa API"
+      ],
+      "No API keys yet": [
+        "Bado hakuna funguo za API"
+      ],
+      "Your new API key": [
+        "Ufunguo wako mpya wa API"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Hii ndiyo mara pekee ya kuona ufunguo huu. Nakili sasa."
       ]
     },
     "color": {
@@ -14914,6 +15005,9 @@
       "Create password": [
         "Tengeneza nenosiri"
       ],
+      "Created": [
+        "Imeundwa"
+      ],
       "Credits": [
         "Salio"
       ],
@@ -15140,6 +15234,9 @@
       "Expires": [
         "Muda unaisha"
       ],
+      "Expires in": [
+        "Inaisha baada ya"
+      ],
       "File": [
         "Faili"
       ],
@@ -15298,6 +15395,9 @@
       ],
       "Key": [
         "Ufunguo"
+      ],
+      "Key name": [
+        "Jina la ufunguo"
       ],
       "Key strength": [
         "Nguvu ya ufunguo"
@@ -15878,6 +15978,9 @@
       ],
       "Statement": [
         "Kauli"
+      ],
+      "Status": [
+        "Hali"
       ],
       "Sticky labels": [
         "Lebo za kubandika"
@@ -17398,9 +17501,6 @@
       ],
       "Back": [
         "Rudi"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Rudi kwenye ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Rudi kwenye kalenda"
@@ -20389,6 +20489,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "k.m. https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "mf. Hati yangu ya uendeshaji kiotomatiki"
+      ],
       "E.g., ": [
         "Kwa mfano, "
       ],
@@ -20625,11 +20728,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Pandisha daraja hadi ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Ni lazima usasisha programu zote za ${ BRAND_NAME }**: funguo zako mpya hazitafanya kazi kwenye matoleo ya zamani ya programu."
       ]
     },
     "PQC key generation": {
@@ -26036,6 +26134,9 @@
       ],
       "Manage managers": [
         "Dhibiti wameneja"
+      ],
+      "Members": [
+        "Wanachama"
       ],
       "Messages": [
         "Ujumbe"

@@ -444,6 +444,9 @@
       "Create Gateway": [
         "რაუტერის შექმნა"
       ],
+      "Create key": [
+        "გასაღების შექმნა"
+      ],
       "Create label": [
         "ჭდის შექმნა"
       ],
@@ -489,6 +492,9 @@
       "Delete": [
         "წაშლა"
       ],
+      "Delete ${ token.Name }": [
+        "წაშალეთ ${ token.Name }"
+      ],
       "Delete account": [
         "ანგარიშის წაშლა"
       ],
@@ -506,6 +512,9 @@
       ],
       "Delete group": [
         "ჯგუფის წაშლა"
+      ],
+      "Delete key": [
+        "გასაღების წაშლა"
       ],
       "Delete link": [
         "ბმულის წაშლა"
@@ -3176,6 +3185,31 @@
         "ამოკეცვა"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "გაუქმება"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "თქვენი დაშიფვრის გასაღების მიღება ვერ მოხერხდა"
+      ],
+      "Failed to create API key": [
+        "API გასაღების შექმნა ვერ მოხერხდა"
+      ],
+      "Failed to delete API key": [
+        "API გასაღების წაშლა ვერ მოხერხდა"
+      ],
+      "Failed to load API keys": [
+        "API გასაღებების ჩატვირთვა ვერ მოხერხდა"
+      ],
+      "Name is required": [
+        "სახელი აუცილებელია"
+      ],
+      "Name must be 191 characters or fewer": [
+        "სახელი უნდა შედგებოდეს 191 ან ნაკლები სიმბოლოსგან"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "წვდომა განვითარებულ ხი მოდელებთან"
@@ -3244,8 +3278,14 @@
       "AI assistant that respects your privacy": [
         "დამხმარე ხი, რომელიც თქვენს კონფიდენციალობას ითვალისწინებს"
       ],
+      "Expires tomorrow": [
+        "იწურება ხვალ"
+      ],
       "High-speed chats and advanced AI features.": [
         "სწრაფი ჩატები და დამატებითი ხი-ის ფუნქციები"
+      ],
+      "Loading usage…": [
+        "გამოყენების ჩატვირთვა…"
       ],
       "Open source": [
         "ღია კოდი"
@@ -3254,12 +3294,63 @@
         "პირადი ვიდეოზარები მნიშვნელოვანი საუბრებისთვის."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "გამოტანა"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "საუბრებზე დაბრუნება"
       ],
       "Conversations": [
         "საუბრები"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API გასაღები წაიშალა"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 წელი"
+      ],
+      "180 days": [
+        "180 დღე"
+      ],
+      "30 days": [
+        "30 დღე"
+      ],
+      "90 days": [
+        "90 დღე"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "აქტიური"
+      ],
+      "Expired": [
+        "ვადაგასულია"
+      ],
+      "Expiring soon": [
+        "ვადა მალე იწურება"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "ახალი API-ის გასაღების შექმნა"
+      ],
+      "No API keys yet": [
+        "ჯერ API გასაღებები არ არის"
+      ],
+      "Your new API key": [
+        "თქვენი ახალი API გასაღები"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "ეს არის ერთადერთი შემთხვევა, როდესაც ამ გასაღებს ნახავთ. დააკოპირეთ ახლავე."
       ]
     },
     "color": {
@@ -13450,6 +13541,9 @@
       "Create password": [
         "პაროლის შექმნა"
       ],
+      "Created": [
+        "შექმნილია"
+      ],
       "Credits": [
         "კრედიტები"
       ],
@@ -13667,6 +13761,9 @@
       "Expires": [
         "ვადა"
       ],
+      "Expires in": [
+        "ვადა გასდის"
+      ],
       "File": [
         "ფაილი"
       ],
@@ -13816,6 +13913,9 @@
       ],
       "Key": [
         "გასაღები"
+      ],
+      "Key name": [
+        "გასაღების სახელი"
       ],
       "Key strength": [
         "გასაღების სიძლიერე"
@@ -14369,6 +14469,9 @@
       ],
       "Statement": [
         "განცხადება"
+      ],
+      "Status": [
+        "სტატუსი"
       ],
       "Sticky labels": [
         "წებოვანი ჭდეები"
@@ -15848,9 +15951,6 @@
       ],
       "Back": [
         "უკან"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "${ MEET_SHORT_APP_NAME }-ზე დაბრუნება"
       ],
       "Back to calendar": [
         "კალენდარზე დაბრუნება"
@@ -18642,6 +18742,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "მაგ: https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "მაგ. ჩემი ავტომატიზაციის სკრიპტი"
+      ],
       "E.g., ": [
         "მაგ. "
       ],
@@ -18875,11 +18978,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "სატარიფო გეგმის განახლება: ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**თქვენ უნდა განაახლოთ ყველა ${ BRAND_NAME } აპი**: თქვენი ახალი გასაღებები არ იმუშავებს აპის ძველ ვერსიებზე."
       ]
     },
     "PQC key generation": {
@@ -24032,6 +24130,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "მართეთ ფაილები Windows-ზე, Mac-ზე, Android-ზე და iOS-ზე."
+      ],
+      "Members": [
+        "წევრები"
       ],
       "Messages": [
         "შეტყობინებები"

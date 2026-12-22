@@ -482,6 +482,9 @@
       "Encrypted": [
         "Crittografato"
       ],
+      "Exit full screen": [
+        "Esci dalla modalità schermo intero"
+      ],
       "Expand folder": [
         "Espandi cartella"
       ],
@@ -514,6 +517,9 @@
       ],
       "Full data": [
         "Dati completi"
+      ],
+      "Full screen": [
+        "Schermo intero"
       ],
       "Generate password": [
         "Genera password"
@@ -737,6 +743,9 @@
       "Move to trash": [
         "Sposta nel cestino"
       ],
+      "Mute": [
+        "Silenzia"
+      ],
       "Name your album": [
         "Dai un nome al tuo album"
       ],
@@ -800,11 +809,17 @@
       "Open navigation": [
         "Apri navigazione"
       ],
+      "Pause": [
+        "Metti in pausa"
+      ],
       "Pay": [
         "Paga"
       ],
       "Pay ${ price } now": [
         "Paga ${ price } adesso"
+      ],
+      "Play": [
+        "Riproduci"
       ],
       "Preview": [
         "Anteprima"
@@ -952,6 +967,9 @@
       ],
       "Resume in settings": [
         "Riprendi nelle impostazioni"
+      ],
+      "Resume playback": [
+        "Riprendi riproduzione"
       ],
       "Retry": [
         "Riprova"
@@ -1220,6 +1238,9 @@
       "Unmark for deletion": [
         "Deseleziona per l'eliminazione"
       ],
+      "Unmute": [
+        "Riattiva l'audio"
+      ],
       "Untrust": [
         "Non considerare attendibile"
       ],
@@ -1331,6 +1352,11 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Disattiva"
       ]
     },
     "Action: Docs": {
@@ -6057,6 +6083,9 @@
       "Loading preview": [
         "Caricamento dell'anteprima in corso"
       ],
+      "Loading video…": [
+        "Caricamento del video in corso…"
+      ],
       "Loading...": [
         "Caricamento in corso..."
       ],
@@ -6716,6 +6745,9 @@
       ],
       "This name can't be changed later.": [
         "Questo nome non può essere modificato più tardi."
+      ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "Questa anteprima non è in grado di riprodurre l'audio DTS. Scarica il video per guardarlo con l'audio utilizzando un lettore compatibile."
       ],
       "This sign-in request is no longer pending": [
         "Questa richiesta di accesso non è più in sospeso"
@@ -7498,6 +7530,12 @@
       "Attach screenshot(s)": [
         "Allega screenshot"
       ],
+      "Audio & subtitles": [
+        "Audio e sottotitoli"
+      ],
+      "Audio track": [
+        "Traccia audio"
+      ],
       "Authenticator app": [
         "App di autenticazione"
       ],
@@ -7931,6 +7969,12 @@
       "Photo": [
         "Foto"
       ],
+      "Playback position": [
+        "Posizione di riproduzione"
+      ],
+      "Playback speed": [
+        "Velocità di riproduzione"
+      ],
       "Please provide full details to help us take appropriate action": [
         "Fornisci tutti i dettagli per aiutarci a intervenire nel modo più appropriato."
       ],
@@ -8054,6 +8098,9 @@
       "Subscription options": [
         "Opzioni di abbonamento"
       ],
+      "Subtitles": [
+        "Sottotitoli"
+      ],
       "Sync with system": [
         "Sincronizza con il sistema"
       ],
@@ -8113,6 +8160,9 @@
       ],
       "Visible columns:": [
         "Colonne visibili:"
+      ],
+      "Volume": [
+        "Volume"
       ],
       "Vulnerable": [
         "Vulnerabile"

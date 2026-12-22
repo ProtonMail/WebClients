@@ -45,6 +45,9 @@
       "Activate": [
         "Актываваць"
       ],
+      "Activate free trial": [
+        "Актываваць бясплатны пробны перыяд"
+      ],
       "Activate recovery": [
         "Актываваць аднаўленне"
       ],
@@ -56,6 +59,12 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Дадаць ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Add ${ count } file": [
+        "Дадаць ${ count } файл",
+        "Дадаць ${ count } файлы",
+        "Дадаць ${ count } файлаў",
+        "Дадаць ${ count } файлаў"
       ],
       "Add ${ name }": [
         "Дадаць ${ name }"
@@ -92,6 +101,9 @@
       ],
       "Add email": [
         "Дадаць электронную пошту"
+      ],
+      "Add filter": [
+        "Дадаць фільтр"
       ],
       "Add group": [
         "Дадаць групу"
@@ -161,6 +173,9 @@
         "У групе кантактаў можа быць не больш за ${ maxContacts } кантакты",
         "У групе кантактаў можа быць не больш за ${ maxContacts } кантактаў",
         "У групе кантактаў можа быць не больш за ${ maxContacts } кантактаў"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "Далучыць з ${ DRIVE_APP_NAME }"
       ],
       "Attach screenshot(s)": [
         "Далучыць здымак(-і) экрана"
@@ -242,6 +257,9 @@
       ],
       "Clear": [
         "Ачысціць"
+      ],
+      "Clear all": [
+        "Ачысціць усе"
       ],
       "Clear all formatting": [
         "Ачысціць усё фарматаванне"
@@ -372,6 +390,9 @@
       "Copy version number to clipboard": [
         "Скапіяваць нумар версіі ў буфер абмену"
       ],
+      "Create": [
+        "Стварыць"
+      ],
       "Create a booking page": [
         "Стварыць старонку браніравання"
       ],
@@ -389,6 +410,9 @@
       ],
       "Create an alias": [
         "Стварыць псеўданім"
+      ],
+      "Create an email address": [
+        "Стварыць паштовы адрас"
       ],
       "Create and copy alias": [
         "Стварыць і скапіяваць псеўданім"
@@ -413,6 +437,9 @@
       ],
       "Create subdomain": [
         "Стварыць паддамены"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Бягучы пошук: ${ parts }. Змяніць пошук"
       ],
       "Custom": [
         "Карыстальніцкі"
@@ -648,6 +675,9 @@
       "Formalize": [
         "Фармалізаваць"
       ],
+      "Forward": [
+        "Наперад"
+      ],
       "Forward as attachment": [
         "Пераслаць як далучэнне"
       ],
@@ -692,6 +722,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "Перайсці ў ${ planOrAppName }"
+      ],
+      "Go to inbox": [
+        "Перайсці ва Уваходныя"
       ],
       "Go to label": [
         "Перайсці ў меткі"
@@ -755,6 +788,9 @@
       ],
       "Hide more benefits": [
         "Схаваць больш пераваг"
+      ],
+      "Hide selected files": [
+        "Схаваць выбраныя файлы"
       ],
       "Hide toolbar": [
         "Схаваць панэль інструментаў"
@@ -845,6 +881,9 @@
       ],
       "Keep my subscription": [
         "Пакінуць падпіску"
+      ],
+      "Keep uploading": [
+        "Пакінуць запампоўванне"
       ],
       "Label as": [
         "Пазначыць як"
@@ -990,6 +1029,9 @@
       "More info: ${ safeTitle }": [
         "Больш інфармацыі: ${ safeTitle }"
       ],
+      "More options": [
+        "Дадатковыя параметры"
+      ],
       "More options for accounts": [
         "Больш параметраў для ўліковых запісаў"
       ],
@@ -1068,6 +1110,9 @@
       "New chat": [
         "Новы чат"
       ],
+      "New folder": [
+        "Новая папка"
+      ],
       "New message": [
         "Новае паведамленне"
       ],
@@ -1113,11 +1158,11 @@
       "Open": [
         "Адкрыць"
       ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Адкрыць ${ CALENDAR_APP_NAME }"
-      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Адкрыць налады ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Адкрыць ${ row.name }"
       ],
       "Open debug menu": [
         "Адкрыць меню адладкі"
@@ -1233,8 +1278,8 @@
       "Remove": [
         "Выдаліць"
       ],
-      "Remove ${ attachmentName }": [
-        "Выдаліць ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "Выдаліць ${ file.name }"
       ],
       "Remove button": [
         "Выдаліць кнопку"
@@ -1332,6 +1377,9 @@
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Захаваць ${ name } у ${ DRIVE_APP_NAME }"
       ],
+      "Save here": [
+        "Захаваць тут"
+      ],
       "Save to ${ DRIVE_APP_NAME }": [
         "Захаваць у ${ DRIVE_APP_NAME }"
       ],
@@ -1355,6 +1403,12 @@
       ],
       "Search message content": [
         "Пошук змесціва паведамлення"
+      ],
+      "Search messages": [
+        "Пошук паведамленняў"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Пошук у ${ folderName }. Змяніць папку"
       ],
       "See business plans": [
         "Паглядзець тарыфныя планы для бізнесу"
@@ -1536,11 +1590,17 @@
       "Snooze": [
         "Адкладанне"
       ],
+      "Sort by ${ sortLabel }": [
+        "Сартаваць па ${ sortLabel }"
+      ],
       "Special Offer": [
         "Спецыяльная прапанова"
       ],
       "Star": [
         "Пазначыць зорачкай"
+      ],
+      "Start free trial": [
+        "Пачаць бясплатны пробны перыяд"
       ],
       "Start import": [
         "Пачаць імпартаванне"
@@ -1568,6 +1628,9 @@
       ],
       "Stop moving to Trash": [
         "Спыніць перамяшчэнне ў сметніцу"
+      ],
+      "Stop uploading": [
+        "Спыніць запампоўванне"
       ],
       "Strikethrough": [
         "Перакрэслены"
@@ -1716,6 +1779,9 @@
       "Upgrade now": [
         "Палепшыць зараз"
       ],
+      "Upload": [
+        "Запампаваць"
+      ],
       "Upload and share files": [
         "Запампаваць і абагуліць файлы"
       ],
@@ -1733,6 +1799,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Скарыстацца ${ VPN_SHORT_APP_NAME } для захавання прыватнасці даных"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Выкарыстоўваць паддамены ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Скарыстацца іншай карткай"
@@ -1860,6 +1929,16 @@
         "Давяраць ключам",
         "Давяраць ключам",
         "Давяраць ключам"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "Выдаліць ${ attachmentName }"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "Адкрыць ${ CALENDAR_APP_NAME }"
       ]
     },
     "Action: rename folder": {
@@ -2041,6 +2120,11 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Копія ${ translatedName }"
       ]
     },
     "Alert": {
@@ -2446,7 +2530,7 @@
     },
     "Calendar attachment tooltip": {
       "Has a calendar event": [
-        "Мае падзею ў календары"
+        "Ёсць падзея ў календары"
       ]
     },
     "Calendar invite buttons label": {
@@ -2865,7 +2949,7 @@
         "Запампаваць і запытаць некалькі вялікіх файлаў"
       ],
       "Upload and query small files": [
-        "Запампаваць і запытаць маленькія файлы"
+        "Запампоўка і запыт маленькіх файлаў"
       ],
       "Web search access": [
         "Доступ да пошуку ў інтэрнэце"
@@ -4231,12 +4315,6 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Не давайце магчымасці Google ствараць ваш профіль. Gmail больш не зможа бачыць, што вы робіце ў ${ MAIL_APP_NAME }"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяц карыстання тарыфным планам ${ mailPlusName } бясплатна.",
-        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцы карыстання тарыфным планам ${ mailPlusName } бясплатна.",
-        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна.",
-        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна."
-      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Спачатку сканфігурыруйце гэтыя функцыі для актывацыі сваёй арганізацыі, а потым наладзьце адрас сваёй электроннай пошты."
       ],
@@ -4348,6 +4426,9 @@
       "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
         "Атрымлівайце новыя паведамленні Gmail у ${ MAIL_APP_NAME }. Вашы старыя лісты застануцца ў Gmail."
       ],
+      "request access from your admin": [
+        "запытайце доступ у свайго адміністратара"
+      ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "Націсніце правай кнопкай мышы па лісту і выберыце \"Перамясціць у\" або перацягніце яго ў іншую катэгорыю. Аналагічныя лісты будуць сартавацца там у будучыні."
       ],
@@ -4387,12 +4468,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Перападключыце свае ўліковыя запісы, каб працягнуць атрыманне і адпраўку паведамленняў Gmail у ${ BRAND_NAME }."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Каб працягнуць карыстацца ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }, дадайце яе ў сваю падпіску."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Запытайце доступ у свайго адміністратара, каб працягнуць карыстацца ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Дадайце памочніка ў апісанні ў сваю падпіску, каб працягнуць карыстацца ім."
       ],
@@ -4410,12 +4485,6 @@
       ],
       "To start, give your organization a name.": [
         "Спачатку дайце назву сваёй арганізацыі."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Каб выкарыстоўваць ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }, дадайце яго ў сваю падпіску."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Запытайце доступ у свайго адміністратара, каб выкарыстоўваць ${ LUMO_SHORT_APP_NAME } у ${ MAIL_APP_NAME }."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Уключыце абарону ад праграм сачэння электроннай пошты, каб прадухіліць рэкламу і іншыя спосабы вызначэння вашага месцазнаходжання і актыўнасці ў інтэрнэце."
@@ -4834,6 +4903,12 @@
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Вы можаце таксама праверыць наш ${ statusPageLink }"
       ],
+      "${ name } is empty and was not uploaded": [
+        "Файл ${ name } нічога не змяшчае і ён не быў запампаваны"
+      ],
+      "${ name } was uploaded, but couldn't be added to the list": [
+        "Файл з назвай ${ name } быў загружаны, але яго немагчыма дадаць у спіс"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } з'яўляецца вашым імем карыстальніка. Перайдзіце ў Налады -> Ідэнтычнасць і адрасы -> Кароткі дамен (pm.me), каб стварыць ${ emailAddress }."
       ],
@@ -5008,6 +5083,12 @@
       "Could not unlock this item": [
         "Немагчыма разблакіраваць гэты элемент"
       ],
+      "Couldn't load this folder.": [
+        "Немагчыма загрузіць гэту папку."
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "Немагчыма захаваць файл «${ shownFileName }» у ${ DRIVE_APP_NAME }"
+      ],
       "Creating documents in non-folders is not allowed": [
         "Стварэнне дакументаў па-за іх межамі забаронена"
       ],
@@ -5089,6 +5170,9 @@
       "Failed loading group members": [
         "Збой загрузкі ўдзельнікаў групы"
       ],
+      "Failed to create folder": [
+        "Не ўдалося стварыць папку"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Не ўдалося расшыфраваць ключ закладкі: ${ message }"
       ],
@@ -5119,6 +5203,9 @@
       "Failed to get inviter keys": [
         "Не ўдалося атрымаць ключы запрашэння"
       ],
+      "Failed to load files": [
+        "Не ўдалося загрузіць файлы"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Не ўдалося загрузіць даныя падпіскі. Паўтарыце спробу пазней."
       ],
@@ -5133,6 +5220,12 @@
       ],
       "Failed to open to contact": [
         "Не ўдалося адкрыць кантакт"
+      ],
+      "Failed to upload ${ name }": [
+        "Не ўдалося запампаваць ${ name }"
+      ],
+      "Failed to upload files": [
+        "Не ўдалося запампаваць файлы"
       ],
       "Failed to verify invitation": [
         "Не ўдалося спраўдзіць запрашэнне"
@@ -5304,6 +5397,9 @@
       ],
       "No file data was received. Please try again.": [
         "Ніякія даныя файла не былі атрыманы. Паўтарыце спробу."
+      ],
+      "No file to upload": [
+        "Няма файла для запампоўкі"
       ],
       "No valid address found": [
         "Не знойдзена сапраўдных адрасоў"
@@ -5545,8 +5641,14 @@
       "Something went wrong while fetching available domains": [
         "Нешта пайшло не так пры атрыманні даступных даменаў"
       ],
+      "Something went wrong, please try again later": [
+        "Нешта пайшло не так. Паўтарыце спробу"
+      ],
       "Something went wrong. Please try again.": [
         "Нешта пайшло не так. Паўтарыце спробу."
+      ],
+      "Something went wrong. Reload the page and try again.": [
+        "Нешта пайшло не так. Перазагрузіце старонку і паўтарыце спробу."
       ],
       "Sorry, ${ BRAND_NAME } can't decrypt your message. Please check that all your keys are active.": [
         "На жаль, ${ BRAND_NAME } не змог расшыфраваць ваша паведамленне. Пераканайцеся, што ўсе вашы ключы актыўныя."
@@ -5626,6 +5728,9 @@
       "This action cannot be performed": [
         "Гэта дзеянне немагчыма выканаць"
       ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Гэта далучэнне немагчыма захаваць у ${ DRIVE_APP_NAME }."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Гэта поле перавышае максімальную колькасць сімвалаў (дазволена: ${ maximumLength })."
       ],
@@ -5692,14 +5797,23 @@
       "Unexpected error, we can't import the files": [
         "Нечаканая памылка. Немагчыма імпартаваць файлы."
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Невядомая стратэгія канфлікту: ${ strategy }"
+      ],
       "Unknown error": [
         "Невядомая памылка"
       ],
       "Unknown error.": [
         "Невядомая памылка."
       ],
+      "Unknown location": [
+        "Невядомае размяшчэнне"
+      ],
       "Unknown payment token status": [
         "Невядомы статус плацежнага токена"
+      ],
+      "Upload failed": [
+        "Збой запампоўвання"
       ],
       "Username must begin with a letter or digit": [
         "Імя карыстальніка павінна пачынацца з літары або лічбы"
@@ -5716,8 +5830,20 @@
       "Verification keys for ${ signatureType } are not available": [
         "Ключы спраўджання для ${ signatureType } недаступны"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "Немагчыма атрымаць далучэнне ад ${ MAIL_APP_NAME }."
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "Немагчыма пачаць ваш бясплатны пробны перыяд. Паўтарыце спробу."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Немагчыма адправіць код спраўджання з дапамогай гэтага спосабу."
+      ],
+      "We hit a snag while encrypting your file.": [
+        "Пры шыфраванні вашага файла ўзнікла перашкода."
+      ],
+      "We were not able to load some items": [
+        "Не ўдалося загрузіць некаторыя элементы"
       ],
       "Wrong billing address": [
         "Няправільны плацежны адрас"
@@ -5793,6 +5919,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Ваш пошук вярнуў занадта шмат вынікаў. Абмяжуйце вобласць пошуку і паўтарыце спробу."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Прылада не паддаецца расшыфроўцы"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Назва не паддаецца расшыфроўцы"
       ]
     },
     "error": {
@@ -6280,7 +6412,7 @@
         "Фільтрацыя і сартаванне лістоў"
       ],
       "Has attachments": [
-        "Змяшчаюць укладанні"
+        "Змяшчае далучэнні"
       ],
       "Read": [
         "Прачытаныя"
@@ -7073,6 +7205,12 @@
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
         "Менеджар пароляў ${ BRAND_NAME } дазваляе ствараць, захоўваць і аўтазапаўняць паролі і таму, вам ніколі не давядзецца скідаць іх."
       ],
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатны дзень",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатныя дні",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатных дзён",
+        "${ BYOE_FREE_TRIAL_DAYS } бясплатных дзён"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } патрабуе адрас ${ BRAND_NAME } для бяспечнай сінхранізацыі падзей і шыфравання. ${ claimAddressButton }"
       ],
@@ -7244,6 +7382,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Пазначана ${ IDEAL_WERO_BRAND_NAME }"
       ],
+      "${ label } filter added": [
+        "Фільтр дададзены: ${ label }"
+      ],
+      "${ label } filter removed": [
+        "Фільтр выдалены: ${ label }"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } уключае памочнік у напісанні ${ BRAND_NAME } Scribe"
       ],
@@ -7378,6 +7522,12 @@
         "Выбраны ${ selectedContactsLength } кантакты з ${ contactsLength }",
         "Выбраны ${ selectedContactsLength } кантактаў з ${ contactsLength }",
         "Выбраны ${ selectedContactsLength } кантактаў з ${ contactsLength }"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны",
+        "${ selectedCount } выбраны"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "Выбрана ${ selectedFoldersCountLocalized } папка",
@@ -7594,6 +7744,9 @@
         "Усе (${ totalFoldersCount } меткі)",
         "Усе (${ totalFoldersCount } метак)",
         "Усе (${ totalFoldersCount } метак)"
+      ],
+      "All filters removed": [
+        "Усе фільтр выдалены"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Усе паведамленні з гэтага спіса рассылкі будуць пазначаны як прачытаныя."
@@ -7886,6 +8039,9 @@
       "Copy your referral link": [
         "Скапіяваць сваю рэферальную спасылку"
       ],
+      "Could not check folder permissions": [
+        "Немагчыма праверыць правы доступу да папкі"
+      ],
       "Couldn't save": [
         "Не ўдалося захаваць"
       ],
@@ -8165,9 +8321,6 @@
       "Encrypt message": [
         "Зашыфраваць паведамленне"
       ],
-      "Encrypted": [
-        "Зашыфравана"
-      ],
       "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
         "Шыфраванне і захаванне ${ count } файла ў ${ DRIVE_SHORT_APP_NAME }. Працэс працягнецца нават калі вы выйдзіце з электроннай пошты.",
         "Шыфраванне і захаванне ${ count } файлаў у ${ DRIVE_SHORT_APP_NAME }. Працэс працягнецца нават калі вы выйдзіце з электроннай пошты.",
@@ -8261,6 +8414,9 @@
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Толькі файлы (без фатаграфій, ${ DOCS_APP_NAME } або ${ SHEETS_APP_NAME }). Абмежаванні: агульны аб'ём не больш за 100 ГБ, 100 000 файлаў і 50 ГБ на файл."
       ],
+      "Files still uploading will be cancelled.": [
+        "Запампоўванне файлаў, якое ўсё яшчэ працягваецца, будзе скасавана."
+      ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "Фільтры працуюць для ўсіх лістоў, уключаючы ўваходныя і выходныя лісты. Кожны фільтр павінен змяшчаць прынамсі назву, умову і дзеянне."
       ],
@@ -8303,6 +8459,9 @@
         "Бясплатна паспрабуйце на працягу ${ ASSISTANT_TRIAL_TIME_DAYS } дзён",
         "Бясплатна паспрабуйце на працягу ${ ASSISTANT_TRIAL_TIME_DAYS } дзён"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Бясплатна да ${ trialEndLabel }"
+      ],
       "From": [
         "Ад"
       ],
@@ -8320,6 +8479,9 @@
       ],
       "Give incoming bills a color-coded label, such as “${ suggestedLabelName }“. Once they're paid, change the label to “${ suggestedPaidLabelName }“.": [
         "Давайце сваім уваходным рахункам маркіраваныя колерам меткі такія як “${ suggestedLabelName }“. Змяніце метку на “${ suggestedPaidLabelName }“ пасля правядзення аплаты."
+      ],
+      "Gmail connected": [
+        "Gmail падключаны"
       ],
       "Google Pay mark": [
         "Пазнака Google Pay"
@@ -8416,6 +8578,9 @@
       ],
       "Important note": [
         "Важная заўвага"
+      ],
+      "Importing in the background.": [
+        "Імпартаванне ў фонавым рэжыме."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Імпартаванне вашых даных з ${ fromEmail } у ${ toEmail }."
@@ -8720,6 +8885,9 @@
       "No folder selected": [
         "Папка не выбрана"
       ],
+      "No folders here": [
+        "Тут няма папак"
+      ],
       "No group found": [
         "Група не знойдзена"
       ],
@@ -8768,6 +8936,12 @@
       "Not connected": [
         "Не падключана"
       ],
+      "Not found in the foundation-search index.": [
+        "Не знойдзена ў асноўным індэксе пошуку."
+      ],
+      "Not supported": [
+        "Не падтрымліваецца"
+      ],
       "Not supported by this browser": [
         "Не падтрымліваецца гэтым браўзерам"
       ],
@@ -8791,6 +8965,9 @@
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Адзін або некалькі вашых давераных ключоў былі пазначаны іх уладальнікам як \"скампраметаваныя\". Рэкамендуецца не давяраць гэтым ключам."
+      ],
+      "Open a folder to upload into it": [
+        "Адкрыць папку, каб запампаваць у яе"
       ],
       "open draft": [
         "адкрыць чарнавік"
@@ -8935,6 +9112,9 @@
       ],
       "Preferences updated": [
         "Параметры абноўлены"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Націсніце ${ shortcut }, каб ${ MAIL_APP_NAME } можна было выклікаць у любы момант."
       ],
       "Preview failed to be loaded": [
         "Не ўдалося загрузіць папярэдні прагляд"
@@ -9200,6 +9380,12 @@
       "Select the email format you want to be used by default when sending an email to this email address.": [
         "Выберыце фармат лістоў, які вы хочаце выкарыстоўваць прадвызначана пры адпраўцы лістоў на гэты адрас электроннай пошты."
       ],
+      "Select up to ${ maxItems } file": [
+        "Выберыце да ${ maxItems } файла",
+        "Выберыце да ${ maxItems } файлаў",
+        "Выберыце да ${ maxItems } файлаў",
+        "Выберыце да ${ maxItems } файлаў"
+      ],
       "Select which calendars to import. A new calendar will be created for each imported calendar according to the number of calendars available in your plan.": [
         "Выберыце, якія календары імпартаваць. Новыя календары будуць створаны для кожнага імпартаванага календара з улікам колькасці календароў, якія даступны на вашым тарыфным плане."
       ],
@@ -9325,6 +9511,9 @@
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Магчымасці сховішча не падтрымліваюцца ў гэтым браўзеры. Гэта падтрымка неабходна, каб уключыць пошук па змесціве."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Паддамены не могуць быць зменены пасля стварэння."
       ],
       "Subject": [
         "Тэма"
@@ -9494,6 +9683,9 @@
       "This file is too large to preview": [
         "Занадта вялікі файл для папярэдняга прагляду"
       ],
+      "This folder is empty": [
+        "Гэта папка пустая"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Гэты адрас Gmail зарэгістраваны з іншым уліковым запісам ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ШІ ${ LUMO_SHORT_APP_NAME } і іншыя сэрвісы). Наша каманда працуе над тым, каб гэта падключэнне было бясшвовым. У цяперашні час вам неабходна выканаць некалькі крокаў."
       ],
@@ -9589,6 +9781,9 @@
       ],
       "This message will expire tomorrow at ${ value }": [
         "Тэрмін дзеяння гэтага паведамлення міне заўтра ў ${ value }"
+      ],
+      "This name can't be changed later.": [
+        "Гэту назву нельга будзе змяніць пазней."
       ],
       "This only needs to be done once.": [
         "Гэта неабходна зрабіць толькі адзін раз."
@@ -9743,6 +9938,15 @@
       "Unsupported file": [
         "Файл не падтрымліваецца"
       ],
+      "Up to ${ maxItems }": [
+        "Да ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Да ${ maxItems } файла",
+        "Да ${ maxItems } файлаў",
+        "Да ${ maxItems } файлаў",
+        "Да ${ maxItems } файлаў"
+      ],
       "Update filter": [
         "Абнавіць фільтр"
       ],
@@ -9812,6 +10016,15 @@
       "Upload picture": [
         "Запампоўванне малюнка"
       ],
+      "Uploaded": [
+        "Запампавана"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Запампоўванне «${ announced.name }» у ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ progress }%": [
+        "Запампоўванне ${ progress }%"
+      ],
       "Uppercase and lowercase letters": [
         "Маленькія і вялікія літары"
       ],
@@ -9827,6 +10040,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "Выкарыстоўваць спалучэнні клавіш для больш хуткага кіравання вашымі лістамі."
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "Выкарыстоўвайце толькі літары, лічбы і злучкі"
+      ],
       "Users": [
         "Карыстальнікі"
       ],
@@ -9841,6 +10057,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Нумар версіі паспяхова скапіяваны ў буферу абмену"
+      ],
+      "View only": [
+        "Толькі прагляд"
       ],
       "View request": [
         "Паглядзець запыт"
@@ -9980,6 +10199,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Вы выкарыстоўваеце больш сховішча, чым гэта прадугледжана тарыфным планам ${ downgradedPlanName }. Выдаліце або перамясціце даныя, калі вы ўсё яшчэ хочаце панізіць свой тарыфны план."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Вы можаце дадаць свой дамен або паддамен пазней у Наладах"
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Вы можаце дадаць яго як далучэнне або адлюстраваць у якасці ўбудаванага далучэння ў целе ліста."
       ],
@@ -10025,8 +10247,14 @@
       "You can use ${ VPN_APP_NAME } for free, today.": [
         "Сёння вы можаце бясплатна выкарыстоўваць ${ VPN_APP_NAME }."
       ],
+      "You can't upload into this folder": [
+        "Вы не можаце запампоўваць у гэту папку"
+      ],
       "You cannot reply from the invited address.": [
         "Вы не можаце адказаць з запрошанага адраса."
+      ],
+      "You cannot undo this action.": [
+        "Гэта дзеянне немагчыма адрабіць."
       ],
       "You do not have any messages here": [
         "Тут няма паведамленняў"
@@ -10093,9 +10321,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Вы не пазначылі тэму ліста. Вы ўсё роўна хочаце адправіць паведамленне?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Ёмістасць сховішча запоўнена на 100%. Паспрабуйце вызваліць крыху прасторы або павялічце аб'ём сховішча ў сваім уліковым запісе, каб працягнуць ствараць новыя паведамленні."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Вы дасягнулі максімальнай колькасці ў 5 адказаў."
@@ -10329,7 +10554,10 @@
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
-        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
+        "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }"
+      ],
+      "Your team's email addresses will end in:": [
+        "Адрасы электроннай пошты вашай каманды будуць заканчвацца на:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Ваш пробны перыяд завершыцца праз ${ timeRemaining }."
@@ -10822,6 +11050,9 @@
       "Bookings, billings, and orders": [
         "Браніраванні, выстаўленні рахункаў і заказы"
       ],
+      "Breadcrumb": [
+        "Навігацыйны ланцуг"
+      ],
       "Browser": [
         "Браўзер"
       ],
@@ -10969,6 +11200,9 @@
       "Current context": [
         "Бягучы кантэкст"
       ],
+      "Custom date range": [
+        "Карыстальніцкі дыяпазон даных"
+      ],
       "Date": [
         "Дата"
       ],
@@ -11113,11 +11347,17 @@
       "First name": [
         "Імя"
       ],
+      "Folder ${ row.name }": [
+        "Папка ${ row.name }"
+      ],
       "Folder location": [
         "Размяшчэнне папкі"
       ],
       "Folder name": [
         "Назва папкі"
+      ],
+      "Folders": [
+        "Папкі"
       ],
       "Font family": [
         "Сямейства шрыфтоў"
@@ -11127,9 +11367,6 @@
       ],
       "Forwards to": [
         "Перасылаць на"
-      ],
-      "Free trial": [
-        "Бясплатная пробная версія"
       ],
       "Frequency": [
         "Перыядычнасць"
@@ -11221,6 +11458,9 @@
       "Integrated 2FA authenticator": [
         "Інтэграваны аўтэнтыфікатар 2ФА"
       ],
+      "Item #${ position }": [
+        "Элемент #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Спалучэнні клавіш: ${ shortcut }"
       ],
@@ -11308,6 +11548,9 @@
       "Model": [
         "Мадэль"
       ],
+      "Modified": [
+        "Зменена"
+      ],
       "Move ${ sidebarElementName }": [
         "Перамясціць ${ sidebarElementName }"
       ],
@@ -11337,6 +11580,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Пароль павінен мець прынамсі ${ MIN_PASSWORD_LENGTH } сімвалы(аў)"
+      ],
+      "My files": [
+        "Мае файлы"
       ],
       "Name": [
         "Назва"
@@ -11524,6 +11770,12 @@
       "Scrollable content": [
         "Змесціва з прагорткай"
       ],
+      "Search": [
+        "Пошук"
+      ],
+      "Search 2.0": [
+        "Пошук 2.0"
+      ],
       "Search in": [
         "Шукаць у"
       ],
@@ -11539,6 +11791,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Абагуліце сваю даступнасць з дапамогай старонак браніравання ў ${ CALENDAR_APP_NAME } і праводзьце бяспечныя сустрэчы з ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Абагулена са мной"
+      ],
       "Sieve script": [
         "Сцэнарый Sieve"
       ],
@@ -11550,6 +11805,9 @@
       ],
       "Single messages": [
         "Асобныя паведамленні"
+      ],
+      "Size": [
+        "Памер"
       ],
       "Size:": [
         "Памер:"
@@ -12212,6 +12470,12 @@
         "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
         "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Доступ па API з аплатай ${ credits } крэдыт у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдыты ў месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка",
+        "Доступ па API з аплатай ${ credits } крэдытаў у месяц за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -13627,6 +13891,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" паспяхова створаны"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } створаны"
       ],
@@ -13990,6 +14257,9 @@
       "Let's get started": [
         "Давайце пачнём"
       ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Зрабіць ${ BRAND_NAME } маёй асноўнай электроннай поштай"
+      ],
       "Make the most of your paid plan.": [
         "Атрымлівайце максімум ад свайго платнага тарыфнага плана."
       ],
@@ -14345,6 +14615,12 @@
         "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
         "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіяй",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі",
+        "Абмежавана ${ PASS_BASIC_MAX_USERS } ліцэнзіямі"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
@@ -14892,6 +15168,9 @@
       "Name or email address": [
         "Імя або адрас пошты"
       ],
+      "New folder": [
+        "Новая папка"
+      ],
       "Optional feedback": [
         "Неабавязковы водгук"
       ],
@@ -14939,6 +15218,9 @@
       ],
       "Search parent folder": [
         "Пошук бацькоўскай папкі"
+      ],
+      "Search…": [
+        "Пошук…"
       ],
       "Select": [
         "Выбраць"
@@ -15330,6 +15612,64 @@
       ],
       "No unread messages found": [
         "Непрачытаныя паведамленні не знойдзены"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "За апошнія 30 дзён"
+      ],
+      "Last 7 days": [
+        "За апошнія 7 дзён"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } фільтр",
+        "${ count } фільтры",
+        "${ count } фільтраў",
+        "${ count } фільтраў"
+      ],
+      "Category": [
+        "Катэгорыя"
+      ],
+      "Category:": [
+        "Катэгорыя:"
+      ],
+      "Custom range": [
+        "Карыстальніцкі дыяпазон"
+      ],
+      "Custom range…": [
+        "Карыстальніцкі дыяпазон…"
+      ],
+      "Date": [
+        "Дата"
+      ],
+      "Date:": [
+        "Дата:"
+      ],
+      "Has attachment": [
+        "Ёсць далучэнне"
+      ],
+      "Has attachments": [
+        "Змяшчае далучэнні"
+      ],
+      "Label": [
+        "Метка"
+      ],
+      "Label:": [
+        "Метка:"
+      ],
+      "Remove ${ label }": [
+        "Выдаліць ${ label }"
+      ],
+      "Starred": [
+        "З зорачкай"
+      ],
+      "Unread": [
+        "Непрачытаныя"
       ]
     },
     "Section": {
@@ -16852,6 +17192,9 @@
       "Email address copied to clipboard": [
         "Адрас электроннай пошты скапіяваны ў буфер абмену"
       ],
+      "File saved securely to ${ DRIVE_APP_NAME }": [
+        "Файл бяспечна захаваны ў ${ DRIVE_APP_NAME }"
+      ],
       "Fingerprint copied to clipboard": [
         "Адбітак скапіяваны ў буфер абмену"
       ],
@@ -16998,6 +17341,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Вы паспяхова скасавалі сваю падпіску."
+      ],
+      "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
+        "Файл з назвай «${ shownFileName }» бяспечна захаваны ў ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17291,6 +17637,9 @@
       "Add credit/debit card": [
         "Дадаць крэдытную/плацежную картку"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Дадаць файлы з ${ DRIVE_APP_NAME }"
+      ],
       "Add filter": [
         "Дадаць фільтр"
       ],
@@ -17408,6 +17757,9 @@
       "Collaborate on documents": [
         "Сумесная праца над дакументамі"
       ],
+      "Computers": [
+        "Камп'ютары"
+      ],
       "Confirm recipient address?": [
         "Пацвердзіць адрас атрымальніка?"
       ],
@@ -17467,6 +17819,9 @@
       ],
       "Create new group": [
         "Стварэнне новай групы"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Стварэнне вашага паддамена ${ BRAND_NAME }"
       ],
       "Currency": [
         "Валюта"
@@ -17552,6 +17907,9 @@
       "Desktop": [
         "Для камп'ютара"
       ],
+      "Devices": [
+        "Прылады"
+      ],
       "Disconnected from Gmail": [
         "Адключана ад Gmail"
       ],
@@ -17560,6 +17918,9 @@
       ],
       "Distraction-free emailing": [
         "Адпраўка электроннай пошты без адцягнення ўвагі"
+      ],
+      "Do you already own a domain?": [
+        "У вас ужо ёсць дамен?"
       ],
       "Don't give spam a chance": [
         "Не давайце спамерам шансаў"
@@ -17614,6 +17975,9 @@
       ],
       "Enable message content search": [
         "Уключыць пошук па змесціве паведамлення"
+      ],
+      "Encryption built for tomorrow": [
+        "Шыфраванне з абаронай ад будучых пагроз"
       ],
       "Enhance security with 2FA": [
         "Паляпшэнне бяспекі з дапамогай 2ФА"
@@ -17894,6 +18258,9 @@
       "Multiple accounts, 1 private inbox": [
         "Некалькі ўліковых запісаў і 1 прыватная паштовая скрыня"
       ],
+      "My files": [
+        "Мае файлы"
+      ],
       "Need more aliases?": [
         "Патрабуецца больш псеўданімаў?"
       ],
@@ -17996,6 +18363,9 @@
       "Phone numbers": [
         "Нумары тэлефонаў"
       ],
+      "Photos": [
+        "Фатаграфіі"
+      ],
       "Preview": [
         "Папярэдні прагляд"
       ],
@@ -18080,6 +18450,9 @@
       "Same inbox, shorter email address": [
         "Тая ж паштовая скрыня, карацейшы адрас электроннай пошты"
       ],
+      "Save to folder": [
+        "Захаваць у папку"
+      ],
       "Schedule now, send later": [
         "Заплануйце цяпер, а адпраўце пазней"
       ],
@@ -18088,6 +18461,9 @@
       ],
       "Schedule send:": [
         "Запланаваць адпраўку:"
+      ],
+      "Search results": [
+        "Вынікі пошуку"
       ],
       "Security center": [
         "Цэнтр бяспекі"
@@ -18173,6 +18549,9 @@
       "Share your link": [
         "Абагуліць сваю спасылку"
       ],
+      "Shared with me": [
+        "Абагулена са мной"
+      ],
       "Sign in and grant access": [
         "Увайсці і даць доступ"
       ],
@@ -18197,6 +18576,9 @@
       "Snooze:": [
         "Адкладанне:"
       ],
+      "Sort files/folders": [
+        "Сартаванне файлаў/папак"
+      ],
       "Special offer": [
         "Спецыяльная прапанова"
       ],
@@ -18206,8 +18588,11 @@
       "Start import process": [
         "Пачаць працэс імпартавання"
       ],
-      "Storage capacity warning": [
-        "Папярэджанне пра ёмістасць сховішча"
+      "Start your free trial": [
+        "Пачаць бясплатную пробную версію"
+      ],
+      "Stop uploading?": [
+        "Спыніць запампоўванне?"
       ],
       "Subject missing": [
         "Няма тэмы"
@@ -18235,6 +18620,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Адкрыйце гэту электронную табліцу ў ${ SHEETS_APP_NAME } або спампуйце яе для папярэдняга прагляду."
+      ],
+      "Today": [
+        "Сёння"
       ],
       "Trash all messages?": [
         "Перамясціць у сметніцу ўсе паведамленні?"
@@ -18346,6 +18734,9 @@
       ],
       "When is it most important to use a VPN?": [
         "У якіх выпадках варта выкарыстоўваць VPN?"
+      ],
+      "With free trial": [
+        "З бясплатным пробным перыядам"
       ],
       "You are all set": [
         "Усё гатова"
@@ -18642,6 +19033,20 @@
         "Паспрабуйце больш кароткае імя карыстальніка (максімум ${ n } сімвалы)",
         "Паспрабуйце больш кароткае імя карыстальніка (максімум ${ n } сімвалаў)",
         "Паспрабуйце больш кароткае імя карыстальніка (максімум ${ n } сімвалаў)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвала",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў",
+        "Назва павінна быць да ${ MAX_NAME_LENGTH } сімвалаў"
+      ],
+      "Name must not be empty": [
+        "Назва не можа быць пустой"
+      ],
+      "Name must not contain slashes (/)": [
+        "Назва не павінна змяшчаць слэшы (/)"
       ]
     },
     "Video control": {

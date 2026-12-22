@@ -59,12 +59,6 @@
       "Center align": [
         "Keskitä"
       ],
-      "characters": [
-        "merkkiä"
-      ],
-      "characters out of": [
-        "merkkiä /"
-      ],
       "Check List": [
         "Tarkistuslista"
       ],
@@ -259,12 +253,6 @@
       ],
       "Undo": [
         "Kumoa"
-      ],
-      "words": [
-        "sanaa"
-      ],
-      "words out of": [
-        "sanaa /"
       ]
     },
     "color": {
@@ -410,6 +398,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } ja ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } kirjoittaa...",
         "${ usersTranslation } kirjoittavat..."
@@ -422,6 +413,9 @@
       ],
       "Comments": [
         "Kommentit"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Miellyttävämpi silmille pimeään aikaan. Ota käyttöön asiakirjavalikosta, kohdasta Teema."
       ],
       "Editing": [
         "Muokkaus"
@@ -447,11 +441,20 @@
       "Loading": [
         "Ladataan"
       ],
+      "Loading document…": [
+        "Ladataan asiakirjaa..."
+      ],
+      "Loading emoji…": [
+        "Ladataan emojia..."
+      ],
       "Loading spreadsheet content...": [
         "Ladataan laskentataulukon sisältöä..."
       ],
       "New": [
         "Uusi"
+      ],
+      "New in Docs": [
+        "Uutta Docsissa"
       ],
       "No comments": [
         "Kommentteja ei ole"
@@ -482,6 +485,9 @@
       ],
       "Viewing": [
         "Katselu"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Kirjoita potenssit kuten x², kemialliset kaavat kuten H₂O, ja aloita uusi sivu mistä tahansa. Löydät ne ylävalikosta ⋮ -painikkeen takaa."
       ],
       "You cannot undo this action.": [
         "Et voi kumota toimintoa."
@@ -1055,7 +1061,7 @@
         "Avaa alueen lukitus"
       ],
       "Convert to range": [
-        "Linkki kopioitiin leikepöydälle"
+        "Muunna alueeksi"
       ],
       "Convert to table": [
         "Muunna taulukoksi"
@@ -1590,6 +1596,9 @@
       "Light": [
         "Vaalea"
       ],
+      "Sync with system": [
+        "Järjestelmäasetus"
+      ],
       "System": [
         "Järjestelmä"
       ],
@@ -1618,6 +1627,9 @@
       ],
       "Conditional formatting": [
         "Ehdollinen muotoilu"
+      ],
+      "Convert to table": [
+        "Muunna taulukoksi"
       ],
       "Font size": [
         "Fonttikoko"
@@ -2621,6 +2633,9 @@
       ]
     },
     "sheets_2025:Spreadsheet whats new": {
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Lisää otsikot, suodattimet ja rivien vuoroväritys. Napsauta soluja hiiren oikealla painikkeella › Muunna taulukoksi."
+      ],
       "Back": [
         "Takaisin"
       ],
@@ -2630,8 +2645,23 @@
       "Got it": [
         "Selvä"
       ],
+      "New in Sheets": [
+        "Uutta Sheetsissä"
+      ],
       "Next": [
         "Seuraava"
+      ],
+      "Quick stats for your selection": [
+        "Pikatilastot valitusta alueesta"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Laske pikatoiminnolla solujen summa, keskiarvo ja lukumäärä valitsemalla soluja."
+      ],
+      "Sheets now has dark mode": [
+        "Sheetsissä on nyt tumma tila"
+      ],
+      "Turn your data into a table": [
+        "Muunna tietoa taulukoksi"
       ]
     },
     "Title": {
@@ -2641,11 +2671,17 @@
       "Delete thread": [
         "Poista ketju"
       ],
+      "Docs now has dark mode": [
+        "Docsissa on nyt tumma tila"
+      ],
       "Language not supported": [
         "Kieltä ei tueta"
       ],
       "Outline": [
         "Rakenne"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Yläindeksi, alaindeksi ja sivunvaihdot"
       ]
     },
     "Warning": {

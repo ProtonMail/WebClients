@@ -444,6 +444,9 @@
       "Create Gateway": [
         "สร้างเกตเวย์"
       ],
+      "Create key": [
+        "สร้างคีย์"
+      ],
       "Create label": [
         "สร้างป้ายชื่อ"
       ],
@@ -489,6 +492,9 @@
       "Delete": [
         "ลบ"
       ],
+      "Delete ${ token.Name }": [
+        "ลบ ${ token.Name }"
+      ],
       "Delete account": [
         "ลบบัญชี"
       ],
@@ -506,6 +512,9 @@
       ],
       "Delete group": [
         "ลบกลุ่ม"
+      ],
+      "Delete key": [
+        "ลบคีย์"
       ],
       "Delete link": [
         "ลบลิงก์"
@@ -3152,6 +3161,31 @@
         "ขยาย"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "ยกเลิก"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "ไม่สามารถดึงข้อมูลคีย์การเข้ารหัสลับได้"
+      ],
+      "Failed to create API key": [
+        "ไม่สามารถสร้างคีย์ API ได้"
+      ],
+      "Failed to delete API key": [
+        "ลบคีย์ API ล้มเหลว"
+      ],
+      "Failed to load API keys": [
+        "ไม่สามารถโหลดคีย์ API ได้"
+      ],
+      "Name is required": [
+        "จำเป็นต้องระบุชื่อ"
+      ],
+      "Name must be 191 characters or fewer": [
+        "ชื่อต้องมีความยาวไม่เกิน 191 ตัวอักษร"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "เข้าถึงโมเดล AI ขั้นสูง"
@@ -3220,8 +3254,14 @@
       "AI assistant that respects your privacy": [
         "ผู้ช่วย AI ที่เคารพความเป็นส่วนตัว"
       ],
+      "Expires tomorrow": [
+        "หมดอายุพรุ่งนี้"
+      ],
       "High-speed chats and advanced AI features.": [
         "แชทความเร็วสูงและคุณสมบัติ AI ขั้นสูง"
+      ],
+      "Loading usage…": [
+        "กำลังโหลดการใช้งาน…"
       ],
       "Open source": [
         "โอเพนซอร์ส"
@@ -3230,12 +3270,63 @@
         "การโทรวิดีโอส่วนตัวสำหรับบทสนทนาที่สำคัญ"
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "ผลลัพธ์"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "กลับไปที่บทสนทนา"
       ],
       "Conversations": [
         "บทสนทนา"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "ลบคีย์ API แล้ว"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 ปี"
+      ],
+      "180 days": [
+        "180 วัน"
+      ],
+      "30 days": [
+        "30 วัน"
+      ],
+      "90 days": [
+        "90 วัน"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "ใช้งานอยู่"
+      ],
+      "Expired": [
+        "หมดอายุแล้ว"
+      ],
+      "Expiring soon": [
+        "จะหมดอายุในไม่ช้า"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "สร้างคีย์ API ใหม่"
+      ],
+      "No API keys yet": [
+        "ยังไม่มีคีย์ API"
+      ],
+      "Your new API key": [
+        "คีย์ API ใหม่"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "นี่เป็นครั้งเดียวที่จะได้เห็นคีย์นี้ คัดลอกไว้ตอนนี้เลย"
       ]
     },
     "color": {
@@ -13297,6 +13388,9 @@
       "Create password": [
         "สร้างรหัสผ่าน"
       ],
+      "Created": [
+        "ถูกสร้างแล้ว"
+      ],
       "Credits": [
         "เครดิต"
       ],
@@ -13513,6 +13607,9 @@
       "Expires": [
         "หมดอายุ"
       ],
+      "Expires in": [
+        "หมดอายุใน"
+      ],
       "File": [
         "ไฟล์"
       ],
@@ -13662,6 +13759,9 @@
       ],
       "Key": [
         "คีย์"
+      ],
+      "Key name": [
+        "ชื่อคีย์"
       ],
       "Key strength": [
         "ความแข็งแกร่งของคีย์"
@@ -14214,6 +14314,9 @@
       ],
       "Statement": [
         "คำสั่ง"
+      ],
+      "Status": [
+        "สถานะ"
       ],
       "Sticky labels": [
         "ป้ายกำกับแบบตรึง"
@@ -15674,9 +15777,6 @@
       ],
       "Back": [
         "กลับ"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "กลับไปที่ ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "กลับไปที่ปฏิทิน"
@@ -18424,6 +18524,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "เช่น https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "เช่น สคริปต์การทำงานอัตโนมัติ"
+      ],
       "E.g., ": [
         "เช่น "
       ],
@@ -18655,11 +18758,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "อัปเกรดเป็น ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**ต้องอัปเดตแอป ${ BRAND_NAME } ทั้งหมด**: คีย์ใหม่จะไม่สามารถใช้งานร่วมกับแอปเวอร์ชันเก่าได้"
       ]
     },
     "PQC key generation": {
@@ -23706,6 +23804,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "จัดการไฟล์ข้ามอุปกรณ์บน Windows, Mac, Android และ iOS"
+      ],
+      "Members": [
+        "สมาชิก"
       ],
       "Messages": [
         "ข้อความ"

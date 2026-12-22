@@ -222,6 +222,9 @@
       "Connect to video conferencing": [
         "Conectarte a la videoconferencia"
       ],
+      "Connect your domain": [
+        "Conecta tu dominio"
+      ],
       "Contact group": [
         "Grupo de contactos"
       ],
@@ -302,6 +305,9 @@
       ],
       "Create new password": [
         "Crear una contraseña nueva"
+      ],
+      "Create subdomain": [
+        "Crear un subdominio"
       ],
       "Customize": [
         "Personalizar"
@@ -571,6 +577,9 @@
       ],
       "Loading Zoom configuration": [
         "Cargando la configuración de Zoom"
+      ],
+      "Log in now": [
+        "Iniciar sesión ahora"
       ],
       "Make this participant optional": [
         "Hacer opcional a este participante"
@@ -929,6 +938,9 @@
       "Subscribe now": [
         "Suscríbete ahora"
       ],
+      "Switch accounts": [
+        "Cambiar de cuenta"
+      ],
       "Switch or add account": [
         "Cambiar o añadir cuenta"
       ],
@@ -1009,6 +1021,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Usar ${ VPN_SHORT_APP_NAME } para la privacidad de los datos"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Usa un subdominio de ${ BRAND_NAME }"
       ],
       "Use a different card": [
         "Utilizar una tarjeta diferente"
@@ -1167,6 +1182,10 @@
         "${ seats } licencia de ${ LUMO_APP_NAME }",
         "${ seats } licencias de ${ LUMO_APP_NAME }"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licencia del asistente de escritura ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licencias del asistente de escritura ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } licencia de ${ MEET_APP_NAME }",
         "${ seats } licencias de ${ MEET_APP_NAME }"
@@ -1202,6 +1221,11 @@
       ],
       "Writing assistant seats": [
         "Licencias del asistente de escritura"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Copia de ${ translatedName }"
       ]
     },
     "Alarm notification": {
@@ -3052,6 +3076,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configura esto primero para activar tu organización y personalizar tu dirección de correo electrónico."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecta un dominio de tu propiedad o reclama un subdominio de ${ BRAND_NAME } para activar tu organización de inmediato."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Conecta tu CRM, sitio web, impresoras y mucho más."
       ],
@@ -3195,6 +3222,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Tu cuenta gratuita de ${ MAIL_APP_NAME } tiene almacenamiento limitado, así que solo se importan tus correos electrónicos de Gmail más recientes."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Las direcciones de correo electrónico de tu equipo lo usarán, como tu@tudominio.com."
       ],
       "You’ll get a secure email with the details shortly.": [
         "Recibirás un correo electrónico seguro con los detalles en breve."
@@ -3487,6 +3517,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } no se puede conectar a tu cuenta externa."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Los subdominios de ${ BRAND_NAME } no están disponibles en este momento. Inténtalo de nuevo más tarde o conecta un dominio de tu propiedad."
       ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. También puedes comprobar nuestra ${ statusPageLink }"
@@ -3928,6 +3961,9 @@
       "Tab closed": [
         "Pestaña cerrada"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Ese subdominio ya está en uso. Elige otro distinto."
+      ],
       "The address might be misspelled": [
         "La dirección podría estar mal escrita."
       ],
@@ -4002,6 +4038,9 @@
       ],
       "Unknown payment token status": [
         "Estado del token de pago desconocido"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Usa letras minúsculas, números y guiones."
       ],
       "Username must begin with a letter or digit": [
         "El nombre de usuario debe comenzar con una letra o un número."
@@ -4573,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirma tu reserva"
+      ],
+      "Log in to confirm": [
+        "Inicia sesión para confirmar"
       ]
     },
     "Google Meet": {
@@ -5105,6 +5147,9 @@
       ],
       "${ storage } storage": [
         "${ storage } de almacenamiento"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } es tuyo. Úsalo para crear direcciones de equipo. Puedes conectar tu propio dominio más adelante, cuando estés listo."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Te quedan ${ timeRemaining } de prueba. ${ addPaymentMethodLink } para evitar perder el acceso. ${ learnMoreLink }"
@@ -5972,6 +6017,10 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "La información de recuperación permanecerá en este dispositivo a menos que la elimines."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Te redirigiremos al inicio de sesión en ${ remaining } segundo",
+        "Te redirigiremos al inicio de sesión en ${ remaining } segundos"
+      ],
       "Referral link copied to your clipboard": [
         "El enlace de referido se ha copiado en el portapapeles"
       ],
@@ -6041,6 +6090,9 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Mantente en línea sin ningún esfuerzo al activar los siguientes ajustes VPN:"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Los subdominios no se pueden cambiar después de crearlos."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envía un depósito usando la siguiente dirección o escanea el código QR. Tu depósito aparecerá en tu cuenta después de la confirmación."
@@ -6127,6 +6179,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Esta reserva se realizó a través de ${ CALENDAR_APP_NAME }, parte de la suite de productos de privacidad de ${ BRAND_NAME }."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este correo electrónico no pertenece a la cuenta en la que has iniciado sesión. ${ switchAccountButton } para usarlo."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "El organizador ha actualizado este evento. ¿Quieres cambiar tu respuesta solo para este evento en esta serie?"
       ],
@@ -6153,6 +6208,9 @@
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Esto significa que tu proveedor de servicios de internet y los sitios web que visitas no pueden conectar tu información personal con tu actividad en línea."
+      ],
+      "This name can't be changed later.": [
+        "Este nombre no se puede cambiar más adelante."
       ],
       "This sign-in request is no longer pending": [
         "Esta solicitud de inicio de sesión ya no está pendiente"
@@ -6186,6 +6244,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Para ayudarte a recordar tu contraseña, te pedimos que la introduzcas periódicamente. Con el tiempo, te la pedimos con menos frecuencia."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para asegurarte de que nadie reserve a nombre de otra persona, inicia sesión con la cuenta que es titular de esta dirección."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Para volver a firmar tus contactos, necesitamos verificar cada contacto respecto a la lista de claves de cifrado disponibles en tu cuenta. Si no se encuentra ninguna coincidencia, tu contacto volverá a estar firmado con la clave de cifrado principal."
@@ -6237,6 +6298,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Letras mayúsculas y minúsculas"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Usa solo letras, números y guiones."
       ],
       "Users": [
         "Usuarios"
@@ -6385,6 +6449,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Estás usando más almacenamiento del que se incluye en un plan ${ downgradedPlanName }. Elimina o borra datos para poder cambiar de plan."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Puedes añadir un dominio o subdominio más tarde en Ajustes."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "También puedes combinar calendarios importados con calendarios ${ BRAND_NAME } existentes."
       ],
@@ -6434,6 +6501,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Puedes ser redirigido al sitio web de tu banco."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Debes controlar la configuración DNS de este dominio para verificar la propiedad."
       ],
       "You previously rejected this invitation. Ask the owner for a re-invite": [
         "Ya habías rechazado esta invitación. Solicita al propietario una nueva invitación."
@@ -6511,6 +6581,9 @@
       "Your email address was exposed:": [
         "La dirección de correo electrónico fue expuesta:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Tus direcciones de correo electrónico terminarán en @tusubdominio.${ apex }. Introduce a continuación un nombre único para tu organización."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Tu correo electrónico se utilizará solo para esta verificación única."
       ],
@@ -6577,6 +6650,9 @@
       ],
       "Your system time zone seems to have changed to ${ timezone }. Do you want to update your time zone preference?": [
         "La zona horaria del sistema parece haber cambiado a ${ timezone }. ¿Quieres actualizar tu preferencia de zona horaria?"
+      ],
+      "Your team's email addresses will end in:": [
+        "Las direcciones de correo electrónico de tu equipo terminarán en:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Tu prueba acaba en ${ timeRemaining }."
@@ -7272,6 +7348,9 @@
       ],
       "Strong password": [
         "Contraseña segura"
+      ],
+      "Subdomain name": [
+        "Nombre del subdominio"
       ],
       "Subscription options": [
         "Opciones de suscripción"
@@ -9646,6 +9725,9 @@
       "Edit billing address": [
         "Editar dirección de facturación"
       ],
+      "Expiry": [
+        "Expiración"
+      ],
       "Got it": [
         "Entiendo"
       ],
@@ -10086,6 +10168,9 @@
       ],
       "Your organization name": [
         "El nombre de tu organización"
+      ],
+      "your-organization": [
+        "tu-organización"
       ],
       "yourdomain.com": [
         "tudominio.com"
@@ -11827,6 +11912,9 @@
       "Collaborate on documents": [
         "Colabora en documentos"
       ],
+      "Confirm your subdomain": [
+        "Confirma tu subdominio"
+      ],
       "Connect apps and devices": [
         "Conectar aplicaciones y dispositivos"
       ],
@@ -11865,6 +11953,9 @@
       ],
       "Create public link": [
         "Crear enlace público"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crea tu subdominio de ${ BRAND_NAME }"
       ],
       "Currency": [
         "Moneda"
@@ -11921,6 +12012,9 @@
       ],
       "Disconnected from Gmail": [
         "Desconectado de Gmail"
+      ],
+      "Do you already own a domain?": [
+        "¿Ya tienes un dominio?"
       ],
       "Does not repeat": [
         "No se repite"
@@ -12277,6 +12371,9 @@
       "Set up email forwarding": [
         "Configurar el reenvío de correo electrónico"
       ],
+      "Set up your email domain": [
+        "Configura tu dominio de correo electrónico"
+      ],
       "Set up your organization": [
         "Configura tu organización"
       ],
@@ -12459,6 +12556,9 @@
       ],
       "Your shorter address is now ready": [
         "Tu dirección en formato más corto ya está lista."
+      ],
+      "Your subdomain is ready": [
+        "Tu subdominio está listo"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

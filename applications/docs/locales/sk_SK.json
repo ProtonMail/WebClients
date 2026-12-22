@@ -121,6 +121,9 @@
       "Connect to video conferencing": [
         "Pripojiť sa k videokonferencii"
       ],
+      "Connect your domain": [
+        "Pripojiť vlastnú doménu"
+      ],
       "Continue": [
         "Pokračovať"
       ],
@@ -153,6 +156,9 @@
       ],
       "Create new password": [
         "Vytvoriť nové heslo"
+      ],
+      "Create subdomain": [
+        "Vytvoriť subdoménu"
       ],
       "Decline invitation": [
         "Odmietnuť pozvánku"
@@ -640,6 +646,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Používajte ${ VPN_SHORT_APP_NAME } na ochranu osobných údajov"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Použiť subdoménu ${ BRAND_NAME }"
+      ],
       "Use authentication code": [
         "Použiť overovací kód"
       ],
@@ -800,6 +809,11 @@
       ],
       "Writing assistant seats": [
         "Licencie pre asistenta písania"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
       ]
     },
     "Apps dropdown": {
@@ -2059,6 +2073,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Najprv nakonfigurujte túto možnosť, aby ste aktivovali svoju organizáciu a prispôsobili svoju emailovú adresu."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Pripojte vlastnú doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME } a aktivujte organizáciu hneď."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Pripojte svoj CRM, webovú stránku, tlačiarne a ďalšie."
       ],
@@ -2127,6 +2144,9 @@
       ],
       "Your account and data recovery methods are set.": [
         "Váš účet a metódy obnovy údajov sú nastavené."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
       ]
     },
     "Downgrade account reason": {
@@ -2255,6 +2275,9 @@
       ]
     },
     "Error": {
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } bol aktualizovaný. Obnovte stránku, prosím."
       ],
@@ -2636,6 +2659,9 @@
       "Stopping the sharing of this item has failed": [
         "Ukončenie zdieľania tejto položky zlyhalo"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Táto subdoména je obsadená. Vyberte inú."
+      ],
       "The address might be misspelled": [
         "Adresa môže obsahovať preklep"
       ],
@@ -2755,6 +2781,9 @@
       ],
       "Update Too Large": [
         "Aktualizácia je príliš veľká"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Použite malé písmená, číslice a spojovníky."
       ],
       "Username must begin with a letter or digit": [
         "Používateľské meno musí začínať písmenom alebo číslom"
@@ -3126,6 +3155,9 @@
         "Vybrané: ${ selection.selectedIds.length }",
         "Vybrané: ${ selection.selectedIds.length }",
         "Vybrané: ${ selection.selectedIds.length }"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Zostáva vám ešte ${ timeRemaining } v rámci skúšobnej doby. Kliknite na ${ addPaymentMethodLink }, aby ste neprišli o prístup. ${ learnMoreLink }"
@@ -3769,6 +3801,9 @@
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Zostaňte ľahko pripojení povolením nasledujúcich nastavení VPN:"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomény po vytvorení nie je možné zmeniť."
+      ],
       "Subscription auto-renews every ${ cycle } month.": [
         "Predplatné sa obnovuje automaticky každý ${ cycle } mesiac.",
         "Predplatné sa obnovuje automaticky každé ${ cycle } mesiace.",
@@ -3877,6 +3912,9 @@
       "This message will be presented again later": [
         "Toto hlásenie sa objaví znova neskôr"
       ],
+      "This name can't be changed later.": [
+        "Tento názov neskôr nebude možné zmeniť."
+      ],
       "This sign-in request is no longer pending": [
         "Táto žiadosť o prihlásenie už nečaká na vybavenie"
       ],
@@ -3924,6 +3962,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Veľké a malé písmená"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Použite len písmená, číslice a spojovníky."
       ],
       "Users": [
         "Používatelia"
@@ -4018,6 +4059,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Využívate viac úložiska než je zahrnuté v pláne ${ downgradedPlanName }. Vymažte alebo odstráňte údaje, aby ste mohli plán znížiť, prosím."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
+      ],
       "You can now return to the application to continue": [
         "Teraz sa môžete vrátiť do aplikácie a pokračovať"
       ],
@@ -4035,6 +4079,9 @@
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "Je možné, že nemáte potrebné oprávnenia na zobrazenie s vybraným účtom. Skúste použiť iný účet alebo sa obráťte na vlastníka, aby vám poskytol prístup."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Na overenie vlastníctva musíte mať prístup k nastaveniam DNS tejto domény."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "V tento deň stratíte prístup k funkciám ${ planTitle }."
@@ -4090,6 +4137,9 @@
       "Your email address was exposed:": [
         "Vaša emailová adresa bola prezradená:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Váš email bude použitý iba pre toto jednorazové overenie."
       ],
@@ -4137,6 +4187,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Vaše predplatné sa automaticky obnoví dňa ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Emailové adresy vášho tímu budú končiť na:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Vaše skúšobné obdobie končí ${ timeRemaining }."
@@ -4403,6 +4456,9 @@
       ],
       "Strong password": [
         "Silné heslo"
+      ],
+      "Subdomain name": [
+        "Názov subdomény"
       ],
       "Sync with system": [
         "Podľa systému"
@@ -6299,6 +6355,9 @@
       "Your organization name": [
         "Názov vašej organizácie"
       ],
+      "your-organization": [
+        "vasa-organizacia"
+      ],
       "yourdomain.com": [
         "vasadomena.com"
       ]
@@ -7378,6 +7437,9 @@
       "Computers": [
         "Počítače"
       ],
+      "Confirm your subdomain": [
+        "Potvrďte subdoménu"
+      ],
       "Connect apps and devices": [
         "Pripojenie aplikácií a zariadení"
       ],
@@ -7392,6 +7454,9 @@
       ],
       "Create a new folder": [
         "Vytvoriť nový priečinok"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Vytvorte si subdoménu ${ BRAND_NAME }"
       ],
       "Currency": [
         "Mena"
@@ -7425,6 +7490,9 @@
       ],
       "Discard changes?": [
         "Zrušiť zmeny?"
+      ],
+      "Do you already own a domain?": [
+        "Už vlastníte doménu?"
       ],
       "Document Size Limit Exceeded": [
         "Prekročený limit veľkosti dokumentu"
@@ -7603,6 +7671,9 @@
       "Set up email forwarding": [
         "Nastaviť preposielanie emailov"
       ],
+      "Set up your email domain": [
+        "Nastavte si emailovú doménu"
+      ],
       "Set up your organization": [
         "Nastaviť svoju organizáciu"
       ],
@@ -7710,6 +7781,9 @@
       ],
       "Your exposed information": [
         "Vaše odhalené informácie"
+      ],
+      "Your subdomain is ready": [
+        "Vaša subdoména je pripravená"
       ]
     },
     "Today icon tooltip in mini calendar": {

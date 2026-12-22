@@ -36,6 +36,9 @@
       "12-word phrase": [
         "Frase de 12 palavras"
       ],
+      "Access tokens": [
+        "Tokens de acesso"
+      ],
       "Account events": [
         "Eventos da conta"
       ],
@@ -53,6 +56,18 @@
       ],
       "Allow list": [
         "Lista de permitidos"
+      ],
+      "API access": [
+        "Acesso à API"
+      ],
+      "API credits": [
+        "Créditos de API"
+      ],
+      "API keys": [
+        "Chaves de API"
+      ],
+      "API usage": [
+        "Uso de API"
       ],
       "Audit log": [
         "Registro de auditoria"
@@ -174,6 +189,9 @@
       "Light mode": [
         "Modo claro"
       ],
+      "Members": [
+        "Membros"
+      ],
       "Mnemonic": [
         "Mnemônica"
       ],
@@ -272,6 +290,12 @@
       ],
       "Telemetry": [
         "Telemetria"
+      ],
+      "Tokens": [
+        "Tokens"
+      ],
+      "Top up": [
+        "Recarregar"
       ],
       "Trusted contact": [
         "Contato confiável"
@@ -3974,6 +3998,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isso primeiro para ativar sua organização e personalizar seu endereço de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Conecte um próprio domínio, ou reivindique um subdomínio da ${ BRAND_NAME } para ativar sua organização em seguida."
+      ],
       "Connect your ${ BRAND_NAME } Account to another service.": [
         "Conecte sua conta da ${ BRAND_NAME } a outro serviço."
       ],
@@ -4078,6 +4105,9 @@
       ],
       "Protect access to your account and get alerted to suspicious activity.": [
         "Proteja o acesso da sua conta e receba alertas sobre atividades suspeitas."
+      ],
+      "Review where and how your account has been used.": [
+        "Revise onde e como sua conta foi usada."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Configure contas para todos os usuários e convide-os a ingressar no ${ BRAND_NAME }."
@@ -7606,6 +7636,9 @@
       "Account successfully updated": [
         "Conta atualizada"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Ative o ${ PROTON_SENTINEL_NAME } para começar a rastejar as localizações, o provedor da Internet, e a atividade suspeita."
+      ],
       "active": [
         "ativo"
       ],
@@ -7814,6 +7847,9 @@
       "Ask your organization admin to setup Gateways.": [
         "Peça ao administrador de sua organização para configurar os Gateways."
       ],
+      "Assigned directly": [
+        "Atribuída diretamente"
+      ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Pelo menos ${ BETTER_PASSWORD_LENGTH } caracteres"
       ],
@@ -7981,6 +8017,9 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Configure a autenticação SAML para a sua organização através de um provedor de identidade como Okta, Microsoft Azure ou Google Identity Platform. Isso habilitará o SAML para toda a organização."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Conecte um domínio personalizado ou use um subdomínio da ${ BRAND_NAME } para adicionar usuários"
       ],
       "Connect a custom domain to add users": [
         "Conecte a um domínio personalizado para adicionar usuários"
@@ -8339,6 +8378,12 @@
       "Ensure your organization is always protected": [
         "Garanta que sua organização esteja sempre protegida"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Insira uma senha de uso único com validade limitada, gerada por um aplicativo"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Insira um nome de gateway válido para continuar"
+      ],
       "Enter code": [
         "Inserir código"
       ],
@@ -8585,6 +8630,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Se você redefiniu sua senha recentemente, você pode ${ recoveryMethodLink } para desbloquear seus dados. Se isso se dever a uma redefinição de senha antiga, você pode impedir que a mensagem apareça novamente."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Se sua conta é gerenciada pela sua organização, entre em contato com seu administrador para redefinir sua senha."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Se a sua organização tem figuras públicas, lida com dados sensíveis ou pode ser alvo de ataques cibernéticos, é altamente recomendável que você ative ${ PROTON_SENTINEL_NAME } para todos na sua organização."
       ],
@@ -8781,6 +8829,9 @@
       ],
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Os principais serviços de e-mail podem rejeitar ou filtrar seus e-mails para spam se o SPF/DKIM/DMARC estiver faltando ou não estiver configurado corretamente."
+      ],
+      "Make a change to continue": [
+        "Faça uma alteração para continuar"
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Certifique-se de ${ addARecoveryMethod } para poder voltar à sua conta se esquecer sua senha."
@@ -9206,6 +9257,9 @@
       "Registering your subscription…": [
         "Registrando sua assinatura…"
       ],
+      "Remove some servers from the countries that are over their limit": [
+        "Remova alguns servidores dos países que estão acima do limite"
+      ],
       "Request a phone call": [
         "Solicitar uma chamada telefônica"
       ],
@@ -9259,6 +9313,9 @@
       ],
       "Select a group to view its members and settings.": [
         "Selecione um grupo para ver seus membros e configurações."
+      ],
+      "Select at least one user or group to continue": [
+        "Selecione pelo menos um usuário ou grupo para continuar"
       ],
       "Select one or multiple user affiliations": [
         "Selecione uma ou várias afiliações de usuário"
@@ -9366,6 +9423,9 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Usuários de SSO não podem entrar em dispositivos nos quais a VPN sempre ativa é obrigatória."
       ],
+      "Start monitoring the dark web": [
+        "Começar a monitorar a Dark Web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Comece a compartilhá-lo com contatos e a usá-lo em serviços online."
       ],
@@ -9383,6 +9443,9 @@
       ],
       "Storage used by this user": [
         "Armazenamento usado por este usuário"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
       ],
       "Submit": [
         "Enviar"
@@ -9727,6 +9790,9 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Para proteger a sua conexão de internet, baixe e instale o aplicativo ${ VPN_APP_NAME } no seu dispositivo e conecte a um servidor."
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Para começar a rastrear a atividade detalhada da conta, ative o ${ PROTON_SENTINEL_NAME }."
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Recarregue sua conta com créditos que podem ser usados para assinar um novo plano ou renovar seu plano atual. Você recebe um crédito a cada ${ i18nCurrency } gasto."
@@ -10119,6 +10185,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Você está usando mais armazenamento do que o incluído em um plano ${ downgradedPlanName }. Exclua ou remova dados para fazer o downgrade."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Você pode adicionar um domínio ou subdomínio mais tarde nas configurações."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Você pode mesclar calendários importados com calendários existentes da ${ BRAND_NAME }."
       ],
@@ -10238,6 +10307,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Você deve ativar a chave privada da sua organização com a chave de backup fornecida pelo administrador da sua organização."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Você deve controlar as configurações de DNS para poder verificar s propriedade."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Você deve ter um cartão de crédito ou uma conta bancária vinculada na sua conta do PayPal para que possa ser adicionada como método de pagamento."
       ],
@@ -10336,6 +10408,9 @@
       "Your account was successfully updated with this promotion": [
         "Sua conta foi atualizada com essa promoção."
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "A aprovação do seu administrador expirou antes de definir uma nova senha. Começar de novo e peça ao seu administrador que aprove novamente a redefinição da sua senha."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Seu perfil de dispositivo VPN sempre ativa está pronto para implantação."
       ],
@@ -10401,6 +10476,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Seu número de telefone somente será usado nessa verificação única."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Seu plano não inclui o ${ DARK_WEB_MONITORING_NAME }. Peça ao seu administrador para fazer upgrade."
       ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Seu perfil e as alterações feitas nele ficarão visíveis para outros usuários da ${ BRAND_NAME }."
@@ -11723,7 +11801,7 @@
         "Seu e-mail de recuperação"
       ],
       "Your recovery phone number": [
-        "O seu número de telefone de recuperação"
+        "Seu número de telefone de recuperação"
       ],
       "Zero-access architecture": [
         "Arquitetura de acesso zero"
@@ -11751,6 +11829,11 @@
     "Label (end date/advanced search)": {
       "To": [
         "Para"
+      ]
+    },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Este subdomínio é fornecido pela ${ BRAND_NAME } e o registro de DNS é gerenciado por você."
       ]
     },
     "Label for adding a new custom domain": {
@@ -12188,6 +12271,9 @@
       ],
       "Enable detailed events": [
         "Ativar evento detalhados"
+      ],
+      "Records the IP addresses for each event": [
+        "Registra os endereços de IP para cada evento"
       ],
       "Track IP addresses, locations, internet provider, and suspicious activity": [
         "Rastrear endereços IP, localizações, provedor de internet e atividades suspeitas"
@@ -15093,11 +15179,17 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "${ PASS_SHORT_APP_NAME } políticas de permissões"
+      ],
       "Access control": [
         "Controle de acesso"
       ],
       "Activity monitor - ${ PASS_APP_NAME }": [
         "Monitor de atividade - ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor de atividade - Gateways do ${ VPN_SHORT_APP_NAME }"
       ],
       "Activity monitor - Account": [
         "Monitor de conta - conta"
@@ -15111,6 +15203,9 @@
       "Data retention": [
         "Retenção de dados"
       ],
+      "Devices": [
+        "Dispositivos"
+      ],
       "Domain names": [
         "Nomes do domínio"
       ],
@@ -15122,6 +15217,9 @@
       ],
       "No permission": [
         "Sem permissão"
+      ],
+      "Organization filters": [
+        "Filtros da organização"
       ],
       "Organization key": [
         "Chave da organização"
@@ -15184,6 +15282,9 @@
       ],
       "delete": [
         "exclusão"
+      ],
+      "enable or disable accounts": [
+        "ativar ou desativar contas"
       ],
       "export": [
         "exportar"
@@ -18992,6 +19093,12 @@
       "Amount due": [
         "Valor a pagar"
       ],
+      "API keys": [
+        "Chaves de API"
+      ],
+      "API usage": [
+        "Uso de API"
+      ],
       "App": [
         "Aplicativo"
       ],
@@ -19036,6 +19143,9 @@
       ],
       "Auto-deletion is active": [
         "A exclusão automática está ativa."
+      ],
+      "Balance": [
+        "Saldo"
       ],
       "Billing cycle": [
         "Ciclo de faturamento"
@@ -19646,6 +19756,9 @@
       ],
       "Make your business stand out": [
         "Faça sua empresa se destacar"
+      ],
+      "Members": [
+        "Membros"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migre sua organização para a ${ BRAND_NAME }"
@@ -20530,6 +20643,9 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Endereço IP de origem e provedor de serviços de internet (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Endereço de IP de origem, localização aproximada e provedor de serviços da Internet (ISP)"
       ],
       "People who trust you to request access to their account": [
         "Pessoas que confiam em você para solicitar acesso à conta delas"

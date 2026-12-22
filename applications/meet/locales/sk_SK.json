@@ -5,6 +5,12 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } ďalší účastník",
+        "${ hiddenCount } ďalší účastníci",
+        "${ hiddenCount } ďalších účastníkov",
+        "${ hiddenCount } ďalších účastníkov"
+      ],
       "(opens in new tab)": [
         "(otvorí sa na novej karte)"
       ],
@@ -19,6 +25,9 @@
       ],
       "camera on": [
         "kamera zapnutá"
+      ],
+      "hand raised": [
+        "zdvihnutá ruka"
       ],
       "host": [
         "hostiteľ"
@@ -114,6 +123,12 @@
       ],
       "Blurred office background applied": [
         "Použité rozostrené pozadie kancelárie"
+      ],
+      "Breakout rooms close in less than 10 seconds": [
+        "Vedľajšie miestnosti sa zatvoria o menej ako 10 sekúnd"
+      ],
+      "Breakout rooms close in less than a minute": [
+        "Vedľajšie miestnosti sa zatvoria o menej ako minútu"
       ],
       "Connection lost. Reconnecting…": [
         "Pripojenie bolo prerušené. Opätovné pripájanie…"
@@ -213,6 +228,12 @@
       ],
       "Your own background applied": [
         "Vaše vlastné pozadie bolo použité"
+      ],
+      "You’re back in the main room": [
+        "Ste späť v hlavnej miestnosti"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ste tu: ${ roomLabel }"
       ]
     },
     "Action": {
@@ -252,6 +273,9 @@
       "Allow live captions": [
         "Povoliť živé titulky"
       ],
+      "Allow whiteboard": [
+        "Povoliť tabuľu"
+      ],
       "Anyone with the link can join immediately": [
         "Každý, kto má tento odkaz, sa môže ihneď pripojiť"
       ],
@@ -285,6 +309,9 @@
       "Blur background": [
         "Rozostriť pozadie"
       ],
+      "Breakout rooms": [
+        "Vedľajšie miestnosti"
+      ],
       "Cancel": [
         "Zrušiť"
       ],
@@ -305,6 +332,9 @@
       ],
       "Close": [
         "Zatvoriť"
+      ],
+      "Close breakout rooms": [
+        "Zatvoriť vedľajšie miestnosti"
       ],
       "Close preview": [
         "Zavrieť náhľad"
@@ -389,6 +419,9 @@
       ],
       "Dismiss": [
         "Odmietnuť"
+      ],
+      "Dismiss message from the host": [
+        "Zavrieť správu od organizátora"
       ],
       "Dismiss new mentions": [
         "Zavrieť nové zmienky"
@@ -513,6 +546,9 @@
       "Join": [
         "Pripojiť sa"
       ],
+      "Join ${ roomLabel }": [
+        "Pripojiť sa: ${ roomLabel }"
+      ],
       "Join and leave sounds": [
         "Zvuky pri vstupe a odchode"
       ],
@@ -594,6 +630,9 @@
       "Move": [
         "Presun"
       ],
+      "Move ${ participantName }": [
+        "Presunúť účastníka ${ participantName }"
+      ],
       "Mute ${ participantName }": [
         "Stlmiť účastníka ${ participantName }"
       ],
@@ -618,11 +657,17 @@
       "Open ${ name }": [
         "Otvoriť súbor ${ name }"
       ],
+      "Open breakout rooms": [
+        "Otvoriť vedľajšie miestnosti"
+      ],
       "Open link": [
         "Otvoriť odkaz"
       ],
       "Open mention from ${ senderName } in chat": [
         "Otvoriť zmienku od ${ senderName } v chate"
+      ],
+      "Open picture-in-picture": [
+        "Otvoriť obraz v obraze"
       ],
       "Open whiteboard": [
         "Otvoriť tabuľu"
@@ -756,6 +801,9 @@
       "Return to dashboard": [
         "Späť na nástenku."
       ],
+      "Return to main room": [
+        "Vrátiť sa do hlavnej miestnosti"
+      ],
       "Room": [
         "Miestnosť"
       ],
@@ -788,6 +836,9 @@
       ],
       "Send reply": [
         "Odoslať odpoveď"
+      ],
+      "Send to all rooms": [
+        "Odoslať do všetkých miestností"
       ],
       "Set as album cover": [
         "Nastaviť ako obal albumu"
@@ -1027,9 +1078,17 @@
         "Otvoriť v ${ SHEETS_APP_NAME }"
       ]
     },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
+      ]
+    },
     "Alt": {
       "Allow live captions": [
         "Povoliť živé titulky"
+      ],
+      "Allow whiteboard": [
+        "Povoliť tabuľu"
       ],
       "Audio settings": [
         "Nastavenie zvuku"
@@ -2202,6 +2261,15 @@
       "Bookmark password is not available": [
         "Heslo záložky nie je k dispozícii"
       ],
+      "Breakout rooms are already open": [
+        "Vedľajšie miestnosti sú už otvorené"
+      ],
+      "Breakout rooms could not be closed. Try again.": [
+        "Vedľajšie miestnosti sa nepodarilo zatvoriť. Skúste to znova."
+      ],
+      "Breakout rooms could not be opened. Try again.": [
+        "Vedľajšie miestnosti sa nepodarilo otvoriť. Skúste to znova."
+      ],
       "Camera and microphone didn’t start. Try turning them on again.": [
         "Kamera a mikrofón sa nespustili. Skúste ich zapnúť znova."
       ],
@@ -2328,8 +2396,14 @@
       "Enter a meeting name": [
         "Zadajte názov schôdze"
       ],
+      "Enter a number from 1 to ${ maxRooms }": [
+        "Zadajte číslo od 1 do ${ maxRooms }"
+      ],
       "Enter a time": [
         "Zadajte čas"
+      ],
+      "Enter a whole number of minutes, or leave it empty": [
+        "Zadajte celý počet minút alebo pole nechajte prázdne"
       ],
       "Enter your username without the domain (@example.com)": [
         "Zadajte používateľské meno bez domény (@príklad.com)"
@@ -2682,6 +2756,12 @@
       "The meeting could not be ended. Check your connection and try again.": [
         "Schôdzu sa nepodarilo ukončiť. Skontrolujte pripojenie a skúste to znova."
       ],
+      "The message could not be sent. Try again.": [
+        "Správu sa nepodarilo odoslať. Skúste to znova."
+      ],
+      "The participant could not be moved. Try again.": [
+        "Účastníka sa nepodarilo presunúť. Skúste to znova."
+      ],
       "The selected microphone is no longer available.": [
         "Vybraný mikrofón už nie je k dispozícii."
       ],
@@ -2736,6 +2816,9 @@
       "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
         "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, organizátor musí schôdzu ukončiť a znova spustiť."
       ],
+      "This message is too long. Shorten it and try again.": [
+        "Táto správa je príliš dlhá. Skráťte ju a skúste to znova."
+      ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Ak chcete zdieľať svoju obrazovku, povoľte túto funkciu v nastaveniach prehliadača a potom sa opäť pripojte k hovoru."
       ],
@@ -2747,6 +2830,12 @@
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Ak chcete používať mikrofón, povoľte jeho používanie v nastaveniach prehliadača a potom sa znovu pripojte k hovoru."
+      ],
+      "Too many attempts. Wait a moment and try again.": [
+        "Príliš veľa pokusov. Chvíľu počkajte a skúste to znova."
+      ],
+      "Too many messages. Wait a moment and try again.": [
+        "Príliš veľa správ. Chvíľu počkajte a skúste to znova."
       ],
       "Too many server errors, please try again later": [
         "Vyskytlo sa príliš veľa chýb servera, skúste to neskôr, prosím"
@@ -3099,6 +3188,9 @@
       "${ participantName } left": [
         "Odchod účastníka: ${ participantName }"
       ],
+      "${ participantName } moved to ${ roomLabel }": [
+        "${ participantName } je teraz v miestnosti: ${ roomLabel }"
+      ],
       "${ participantName } started the whiteboard": [
         "Účastník ${ participantName } spustil tabuľu"
       ],
@@ -3233,6 +3325,15 @@
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Pred vyžiadaním nového overovacieho kódu skontrolujte priečinok spam a skontrolujte, či je adresa ${ strong } správna."
+      ],
+      "Breakout rooms are closing": [
+        "Vedľajšie miestnosti sa zatvárajú"
+      ],
+      "Breakout rooms close in ${ countdown }": [
+        "Vedľajšie miestnosti sa zatvoria o ${ countdown }"
+      ],
+      "Breakout rooms opened": [
+        "Vedľajšie miestnosti sú otvorené"
       ],
       "By continuing in the meeting, you acknowledge and consent to being recorded.": [
         "Pokračovaním v stretnutí beriete na vedomie a súhlasíte s nahrávaním."
@@ -3396,6 +3497,9 @@
       "Everyone has been disconnected from the call.": [
         "Všetci účastníci boli od hovoru odpojení."
       ],
+      "Everyone in the meeting can use the whiteboard": [
+        "Tabuľu môžu používať všetci účastníci schôdze"
+      ],
       "Everything on the whiteboard will be deleted for everyone in the meeting.": [
         "Celý obsah tabule sa vymaže pre všetkých na schôdzi."
       ],
@@ -3458,6 +3562,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "Ak ste stratili prístup k aplikácii na overovanie, môžete použiť jeden zo 16 záložných obnovovacích kódov, ktoré ste dostali pri nastavovaní dvojfaktorovej autentifikácie. ${ learnMoreLink }"
+      ],
+      "In a breakout room": [
+        "Vo vedľajšej miestnosti"
+      ],
+      "In a breakout room · ${ roomLabel }": [
+        "Vo vedľajšej miestnosti · ${ roomLabel }"
       ],
       "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
         "Vo Firefoxe otvorte ${ configPage } a nastavte ${ preference } na ${ value }."
@@ -3585,6 +3695,9 @@
       "Message from ${ participantName }": [
         "Správa od ${ participantName }"
       ],
+      "Message sent to all rooms": [
+        "Správa bola odoslaná do všetkých miestností"
+      ],
       "microphone": [
         "mikrofón"
       ],
@@ -3596,6 +3709,9 @@
       ],
       "More options": [
         "Ďalšie možnosti"
+      ],
+      "Moving to ${ roomLabel }…": [
+        "Prechod do: ${ roomLabel }…"
       ],
       "Mute microphone": [
         "Stlmiť mikrofón"
@@ -3623,6 +3739,9 @@
       ],
       "No microphone detected": [
         "Mikrofón nebol zistený"
+      ],
+      "No one can use the whiteboard": [
+        "Tabuľu nemôže používať nikto"
       ],
       "No publications": [
         "Žiadne publikácie"
@@ -3686,6 +3805,9 @@
       ],
       "Participant counts don’t match": [
         "Počty účastníkov sa nezhodujú"
+      ],
+      "Participants are spread evenly across the rooms.": [
+        "Účastníci sa rovnomerne rozdelia do miestností."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Účastníci si môžu zapnúť titulky v reálnom čase. Zapnite si ich sami v nastaveniach v časti Zobrazenie."
@@ -3813,6 +3935,9 @@
       "Restore": [
         "Obnoviť"
       ],
+      "Returning to the main room…": [
+        "Návrat do hlavnej miestnosti…"
+      ],
       "Room deleted": [
         "Miestnosť vymazaná"
       ],
@@ -3932,6 +4057,9 @@
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Organizátor momentálne nie je v schôdzi. Počty účastníkov sa opäť zhodnú, keď sa organizátor pripojí."
+      ],
+      "The host turned off the whiteboard for this meeting": [
+        "Organizátor vypol tabuľu pre túto schôdzu"
       ],
       "The meeting will end for all participants, and the whiteboard will be deleted.": [
         "Schôdza sa ukončí pre všetkých účastníkov a tabuľa sa vymaže."
@@ -4179,6 +4307,12 @@
       "Your phone number will only be used for this one-time verification.": [
         "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
       ],
+      "You’re here": [
+        "Ste tu"
+      ],
+      "You’re in ${ roomLabel }": [
+        "Ste tu: ${ roomLabel }"
+      ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Na schôdzi už nie je nikto okrem vás. Po vašom odchode sa tabuľa vymaže."
       ],
@@ -4297,8 +4431,14 @@
       "Agent": [
         "Agent"
       ],
+      "Allow participants to return to the main room": [
+        "Povoliť účastníkom návrat do hlavnej miestnosti"
+      ],
       "Anyone with the link can join": [
         "Pripojiť sa môže ktokoľvek s odkazom"
+      ],
+      "Assignment": [
+        "Priradenie"
       ],
       "Attach screenshot(s)": [
         "Priložiť snímok(ky) obrazovky"
@@ -4315,6 +4455,12 @@
       "Auto-detect": [
         "Zistiť automaticky"
       ],
+      "Automatic": [
+        "Automaticky"
+      ],
+      "Automatic picture-in-picture": [
+        "Automatický obraz v obraze"
+      ],
       "Beach landscape background": [
         "Pozadie s plážovou scenériou"
       ],
@@ -4323,6 +4469,9 @@
       ],
       "Blurred office background": [
         "Rozmazané pozadie kancelárie"
+      ],
+      "Breakout room": [
+        "Vedľajšia miestnosť"
       ],
       "Browser": [
         "Prehliadač"
@@ -4468,8 +4617,14 @@
       "Live captions": [
         "Živé titulky"
       ],
+      "Main room": [
+        "Hlavná miestnosť"
+      ],
       "Manage recordings": [
         "Spravovať nahrávky"
+      ],
+      "Manual": [
+        "Manuálne"
       ],
       "Meeting ID": [
         "ID schôdze"
@@ -4482,6 +4637,9 @@
       ],
       "Message": [
         "Správa"
+      ],
+      "Message to all rooms": [
+        "Správa pre všetky miestnosti"
       ],
       "Microphone Active": [
         "Mikrofón aktívny"
@@ -4500,6 +4658,9 @@
       ],
       "Name": [
         "Meno"
+      ],
+      "Number of rooms": [
+        "Počet miestností"
       ],
       "Operating system": [
         "Operačný systém"
@@ -4543,6 +4704,12 @@
       "Reveal password": [
         "Odkryť heslo"
       ],
+      "Room ${ roomNumber }": [
+        "Miestnosť ${ roomNumber }"
+      ],
+      "Room ${ roomNumber } name": [
+        "Názov miestnosti ${ roomNumber }"
+      ],
       "Save my name on this device": [
         "Uložiť moje meno v tomto zariadení"
       ],
@@ -4578,6 +4745,9 @@
       ],
       "System information": [
         "Systémové informácie"
+      ],
+      "Timer in minutes": [
+        "Časovač v minútach"
       ],
       "Track SID": [
         "SID stopy"
@@ -4890,6 +5060,9 @@
       ]
     },
     "Option": {
+      "Always": [
+        "Vždy"
+      ],
       "Audio was breaking up": [
         "Trhaný zvuk"
       ],
@@ -4905,6 +5078,9 @@
       "I couldn't see the presentation": [
         "Prezentáciu nebolo vidieť"
       ],
+      "Never": [
+        "Nikdy"
+      ],
       "Others couldn't hear me": [
         "Ostatní ma nepočuli"
       ],
@@ -4916,6 +5092,12 @@
       ],
       "Video quality was poor": [
         "Kvalita videa bola zlá"
+      ],
+      "When I share my screen": [
+        "Keď zdieľam obrazovku"
+      ],
+      "When I switch tabs": [
+        "Pri prepnutí karty"
       ]
     },
     "passwordless": {
@@ -5241,6 +5423,9 @@
       "Blur and personal": [
         "Rozostrenie a osobné nastavenia"
       ],
+      "Breakout rooms": [
+        "Vedľajšie miestnosti"
+      ],
       "Browser not supported": [
         "Prehliadač nie je podporovaný"
       ],
@@ -5381,6 +5566,9 @@
       ],
       "Meeting locked": [
         "Schôdza je zamknutá"
+      ],
+      "Message from the host": [
+        "Správa od organizátora"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"

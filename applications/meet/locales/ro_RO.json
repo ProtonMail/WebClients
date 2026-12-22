@@ -5,6 +5,11 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "Participanți: ${ hiddenCount }",
+        "Participanți: ${ hiddenCount }",
+        "Participanți: ${ hiddenCount }"
+      ],
       "(opens in new tab)": [
         "(se deschide în filă nouă)"
       ],
@@ -19,6 +24,9 @@
       ],
       "camera on": [
         "cameră pornită"
+      ],
+      "hand raised": [
+        "mână ridicată"
       ],
       "host": [
         "gazdă"
@@ -522,6 +530,9 @@
       "Hide participants": [
         "Ascundere participanți"
       ],
+      "Hide preview": [
+        "Ascundere vizualizare"
+      ],
       "Hide timezones": [
         "Ascundere fusuri orare"
       ],
@@ -653,6 +664,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Deschidere mențiune de la ${ senderName } în conversație"
+      ],
+      "Open picture-in-picture": [
+        "Deschidere imagine-în-imagine"
       ],
       "Open whiteboard": [
         "Deschidere panou de desenare"
@@ -3972,6 +3986,9 @@
       "Show live captions?": [
         "Afișați subtitrările live?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Afișându-vă vizualizarea poate duce la un efect de oglindire infinit."
+      ],
       "Sign in": [
         "înregistrați-vă"
       ],
@@ -4280,6 +4297,9 @@
       ],
       "You’re in ${ roomLabel }": [
         "Sunteți în ${ roomLabel }"
+      ],
+      "You’re sharing your screen": [
+        "Vă partajați ecranul"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."

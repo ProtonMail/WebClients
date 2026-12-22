@@ -36,7 +36,7 @@
         "Вы уверены, что хотите удалить эти ${ count } беседы?"
       ],
       "Are you sure you want to delete this conversation?": [
-        "Вы действительно хотите удалить эту цепочку писем?"
+        "Вы действительно хотите удалить эту беседу?"
       ],
       "Attach screenshot(s)": [
         "Вложить снимок(ки) экрана"
@@ -242,6 +242,9 @@
       "More options for accounts": [
         "Больше настроек для аккаунтов"
       ],
+      "New folder": [
+        "Новая папка"
+      ],
       "New key": [
         "Новый ключ"
       ],
@@ -285,7 +288,7 @@
         "Предыдущая страница"
       ],
       "Re-index all content - conversations and files": [
-        "Переиндексировать всё содержимое — цепочки писем и файлы"
+        "Переиндексировать всё содержимое — беседы и файлы"
       ],
       "Redo": [
         "Повторить"
@@ -1600,7 +1603,7 @@
         "Генерация изображений"
       ],
       "Memory settings": [
-        "Параметры памяти"
+        "Настройки памяти"
       ],
       "Model selection menu": [
         "Меню выбора модели"
@@ -1626,7 +1629,7 @@
         "В файле \"${ fileName }\" несколько листов. Выберите листы, которые хотите включить в контекст цепочки писем."
       ],
       "${ DRIVE_SHORT_APP_NAME } storage not set up yet": [
-        "Хранилище ${ DRIVE_SHORT_APP_NAME } еще не настроено"
+        "Хранилище ${ DRIVE_SHORT_APP_NAME } ещё не настроено"
       ],
       "${ expiringInOneDay } chat will expire in 1 day": [
         "Срок действия ${ expiringInOneDay } чата истекает через 1 день",
@@ -2755,7 +2758,7 @@
         "${ LUMO_SHORT_APP_NAME } — занятой котик"
       ],
       "Conversation too long": [
-        "Цепочка писем слишком длинная"
+        "Беседа слишком длинная"
       ],
       "Failed to index file for search: ${ processingResult.message }": [
         "Не удалось индексировать файл для поиска: ${ processingResult.message }"
@@ -5442,6 +5445,9 @@
       "Error connecting to the Bitcoin API.": [
         "Ошибка при подключении к API Биткоин."
       ],
+      "Failed to create folder": [
+        "Не удалось создать папку"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Не удалось загрузить данные о подписке. Повторите попытку позже."
       ],
@@ -6251,6 +6257,9 @@
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Проверка будет происходить в новой вкладке. Отключите блокировщики всплывающих окон. Мы не будем снимать ваши средства. Любая сумма, используемая для проверки вашей карты, будет немедленно возвращена."
       ],
+      "View only": [
+        "Режим просмотра"
+      ],
       "Visa Secure logo": [
         "Логотип Visa Secure"
       ],
@@ -6579,6 +6588,9 @@
       ],
       "Name": [
         "Имя"
+      ],
+      "Navigation": [
+        "Навигация"
       ],
       "Notification": [
         "Уведомление"
@@ -7975,6 +7987,11 @@
         "Поддержка ${ n } пользовательских доменов электронной почты",
         "Поддержка ${ n } пользовательских доменов электронной почты",
         "Поддержка ${ n } пользовательских доменов электронной почты"
+      ]
+    },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" успешно создано"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -9498,6 +9515,20 @@
         "Попробуйте более короткое имя пользователя (максимум ${ n } знака)",
         "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)",
         "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символа",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов",
+        "Имя должно состоять не более чем из ${ MAX_NAME_LENGTH } символов"
+      ],
+      "Name must not be empty": [
+        "Имя не может быть пустым"
+      ],
+      "Name must not contain slashes (/)": [
+        "Имя не должно содержать косую черту (/)"
       ]
     },
     "VPN B2B cancellation reason": {

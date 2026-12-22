@@ -36,6 +36,9 @@
       "12-word phrase": [
         "Frază de 12 cuvinte"
       ],
+      "Access tokens": [
+        "Coduri de acces"
+      ],
       "Account events": [
         "Evenimente cont"
       ],
@@ -54,6 +57,18 @@
       "Allow list": [
         "Listă adrese permise"
       ],
+      "API access": [
+        "Acces la API"
+      ],
+      "API credits": [
+        "Credite API"
+      ],
+      "API keys": [
+        "Chei API"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
       "Audit log": [
         "Jurnal de audit"
       ],
@@ -62,6 +77,9 @@
       ],
       "Automatic renewal": [
         "Reînnoire automată"
+      ],
+      "Automatic top-up": [
+        "Alimentare automată"
       ],
       "Automatically delete data": [
         "Ștergere automată date"
@@ -174,6 +192,9 @@
       "Light mode": [
         "Mod luminos"
       ],
+      "Members": [
+        "Membri"
+      ],
       "Mnemonic": [
         "Cuvinte mnemonice"
       ],
@@ -272,6 +293,12 @@
       ],
       "Telemetry": [
         "Telemetrie"
+      ],
+      "Tokens": [
+        "Tokenuri"
+      ],
+      "Top up": [
+        "Alimentare"
       ],
       "Trusted contact": [
         "Contact aprobat"
@@ -2233,6 +2260,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Sesiune curentă"
+      ],
+      "Update app to enable PQC support": [
+        "Actualizați aplicația pentru activarea criptării post-cuantice"
       ]
     },
     "bf2023: Action": {
@@ -10650,12 +10680,12 @@
         "Fraza de recuperare vă va permite să vă conectați și să vă recuperați datele dacă accesul la contul ${ BRAND_NAME } rămâne blocat. Este compusă din 12 cuvinte și acționează ca o parolă de rezervă."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every ${ cycle } month.": [
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }.",
-        "Planul planificat începe ${ renewalTime }. Interval luni reînnoire automată: ${ cycle }."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } lună.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } luni.",
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat la ${ cycle } de luni."
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
-        "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
+        "Planul planificat începe la ${ renewalTime } și se va reînnoi automat lunar."
       ],
       "Your session stays active until you sign out or change your password.": [
         "Sesiunea va rămâne activă până când vă deconectații sau vă schimbați parola."
@@ -12455,7 +12485,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2X Utilizare de bază"
+        "Utilizare 2x Basic"
       ],
       "5x Plus usage": [
         "Utilizare Plus 5X"
@@ -15433,6 +15463,9 @@
       "Data retention": [
         "Păstrarea datelor"
       ],
+      "Devices": [
+        "Dispozitive"
+      ],
       "Domain names": [
         "Nume de domenii"
       ],
@@ -15444,6 +15477,9 @@
       ],
       "No permission": [
         "Fără permisiune"
+      ],
+      "Organization filters": [
+        "Filtre organizație"
       ],
       "Organization key": [
         "Cheie organizație"
@@ -15521,6 +15557,83 @@
       ],
       "update": [
         "actualizare"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Adăugați și verificați domenii, configurați o adresă colectoare."
+      ],
+      "Choose which apps and features can be used": [
+        "Alegeți ce aplicații și funcții pot fi utilizate."
+      ],
+      "Control how long your organization's emails are kept": [
+        "Controlați durata de păstrare a e-mailurilor organizației."
+      ],
+      "Create, edit and assign admin roles": [
+        "Creați, editați și atribuiți roluri de administrator."
+      ],
+      "Manage groups of your organization": [
+        "Gestionați grupurile din organizație."
+      ],
+      "Manage service accounts and their access": [
+        "Gestionați conturile de serviciu și accesul acestora."
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gestionați serverele partajate ale ${ VPN_SHORT_APP_NAME } și persoanele care le pot utiliza."
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gestionați site-urile pentru care completarea automată cu ${ PASS_SHORT_APP_NAME } este oprită."
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gestionați mesajele nedorite, precum și listele de adrese blocare și permise pentru toți membrii."
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gestionați cheia care protejează datele organizației."
+      ],
+      "Manage users of your organization": [
+        "Gestionați utilizatorii din organizație."
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gestionați cine deține seifurile organizației."
+      ],
+      "See and remove the devices users sign in with": [
+        "Vedeți și eliminați dispozitivele cu care utilizatorii se conectează."
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Vedeți conexiunile și modificările pentru porțile de acces din ${ VPN_SHORT_APP_NAME }."
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Vedeți cum vă folosește echipa ${ PASS_SHORT_APP_NAME }."
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Consultați starea parolelor și utilizarea ${ PASS_SHORT_APP_NAME }."
+      ],
+      "See who signed in to your accounts and when": [
+        "Vedeți cine și când s-a conectat la conturi."
+      ],
+      "Set password rules and two-factor requirements": [
+        "Stabiliți reguli pentru parole și cerințe privind autentificarea cu doi factori."
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Stabiliți reguli pentru crearea, blocarea și partajarea seifurilor."
+      ],
+      "Set the rules for passwords generated by members": [
+        "Stabiliți regulile pentru parolele generate de către membri."
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configurați porți de acces în ${ VPN_SHORT_APP_NAME }, adăugați servere și alocați utilizatori."
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configurați autentificarea unică (SSO) cu furnizorul de identitate."
+      ],
+      "Set your organization's name, logo and branding": [
+        "Stabiliți numele, logo-ul și identitatea de brand pentru organizație."
+      ],
+      "Sync users from your identity provider automatically": [
+        "Sincronizați automat utilizatorii de la furnizorul de identitate."
+      ],
+      "Update the encryption keys of users": [
+        "Actualizați cheile de criptare ale utilizatorilor."
       ]
     },
     "Permission section": {
@@ -19397,6 +19510,12 @@
       "Amount due": [
         "Suma datorată"
       ],
+      "API keys": [
+        "Chei API"
+      ],
+      "API usage": [
+        "Utilizare API"
+      ],
       "App": [
         "Aplicație"
       ],
@@ -19441,6 +19560,9 @@
       ],
       "Auto-deletion is active": [
         "Ștergerea automată este activă"
+      ],
+      "Balance": [
+        "Sold"
       ],
       "Billing cycle": [
         "Ciclu de facturare"
@@ -20055,6 +20177,9 @@
       ],
       "Make your business stand out": [
         "Scoateți-vă afacerea în evidență"
+      ],
+      "Members": [
+        "Membri"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migrați-vă organizația la ${ BRAND_NAME }"

@@ -10946,10 +10946,10 @@
     },
     "member_password_reset": {
       "${ n } user is waiting for your approval.": [
-        "${ n } uživatel čeká na vaše potvrzení",
-        "${ n } uživatelé čekají na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení",
-        "${ n } uživatelů čeká na vaše potvrzení"
+        "${ n } uživatel čeká na vaše potvrzení.",
+        "${ n } uživatelé čekají na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení.",
+        "${ n } uživatelů čeká na vaše potvrzení."
       ]
     },
     "Message": {
@@ -17457,6 +17457,9 @@
       ],
       "Make your business stand out": [
         "Dejte vaší firmě vyniknout"
+      ],
+      "Members": [
+        "Členové"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Migrujte svou organizaci do ${ BRAND_NAME }"

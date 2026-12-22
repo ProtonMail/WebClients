@@ -236,6 +236,9 @@
       "More options for accounts": [
         "Další možnosti účtů"
       ],
+      "New folder": [
+        "Nová složka"
+      ],
       "New key": [
         "Nový klíč"
       ],
@@ -2604,7 +2607,7 @@
         "Získejte ${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "Upgrade": [
-        "Upgradovat"
+        "Navýšit"
       ]
     },
     "collider_2025: Warning": {
@@ -2718,7 +2721,7 @@
         "Zavřít"
       ],
       "Code": [
-        "Code"
+        "Kód"
       ],
       "Copy link & caption": [
         "Kopírovat odkaz a popisek"
@@ -4936,6 +4939,9 @@
       "Error connecting to the Bitcoin API.": [
         "Chyba při připojování k Bitcoin API."
       ],
+      "Failed to create folder": [
+        "Vytvoření složky selhalo"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Nepodařilo se načíst údaje o předplatném. Zkuste to prosím později."
       ],
@@ -5739,6 +5745,9 @@
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Proces ověření otevře novou záložku, vypněte prosím veškerá blokování vyskakovacích oken. Nebude účtován žádný poplatek. Jakákoli částka použitá pro ověření karty bude obratem vrácena."
       ],
+      "View only": [
+        "Pouze prohlížení"
+      ],
       "Visa Secure logo": [
         "Logo Visa Secure"
       ],
@@ -6067,6 +6076,9 @@
       ],
       "Name": [
         "Jméno"
+      ],
+      "Navigation": [
+        "Navigace"
       ],
       "Notification": [
         "Oznámení"
@@ -7466,6 +7478,11 @@
         "Podpora ${ n } vlastních e-mailových domén",
         "Podpora ${ n } vlastních e-mailových domén",
         "Podpora ${ n } vlastních e-mailových domén"
+      ]
+    },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" úspěšně vytvořena"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -8964,6 +8981,20 @@
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaky)",
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaků)",
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaků)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znak",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaky",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků"
+      ],
+      "Name must not be empty": [
+        "Název nesmí být prázdný"
+      ],
+      "Name must not contain slashes (/)": [
+        "Název nesmí obsahovat lomítka (/)"
       ]
     },
     "VPN B2B cancellation reason": {

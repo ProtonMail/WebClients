@@ -252,6 +252,9 @@
       "Connect to video conferencing": [
         "Ligar à videoconferência"
       ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
       "Contact group": [
         "Grupo de contactos"
       ],
@@ -467,6 +470,9 @@
       "Encrypted": [
         "Encriptado"
       ],
+      "Exit full screen": [
+        "Sair do ecrã completo"
+      ],
       "Expand folder": [
         "Expandir pasta"
       ],
@@ -499,6 +505,9 @@
       ],
       "Full data": [
         "Dados completos"
+      ],
+      "Full screen": [
+        "Ecrã completo"
       ],
       "Generate password": [
         "Gerar uma palavra-passe"
@@ -716,6 +725,9 @@
       "Move to trash": [
         "Mover para o lixo"
       ],
+      "Mute": [
+        "Silenciar"
+      ],
       "Name your album": [
         "Dê um nome ao seu álbum"
       ],
@@ -776,11 +788,17 @@
       "Open navigation": [
         "Abrir navegação"
       ],
+      "Pause": [
+        "Pausar"
+      ],
       "Pay": [
         "Pagar"
       ],
       "Pay ${ price } now": [
         "Pague ${ price } agora"
+      ],
+      "Play": [
+        "Reproduzir"
       ],
       "Preview": [
         "Antever"
@@ -925,6 +943,9 @@
       ],
       "Resume in settings": [
         "Retomar nas definições"
+      ],
+      "Resume playback": [
+        "Resumir reprodução"
       ],
       "Retry": [
         "Repetir"
@@ -1190,6 +1211,9 @@
       "Unmark for deletion": [
         "Desmarcar para eliminação"
       ],
+      "Unmute": [
+        "Reativar som"
+      ],
       "Untrust": [
         "Não confiar"
       ],
@@ -1298,6 +1322,11 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ]
+    },
+    "Action to disable subtitles": {
+      "Off": [
+        "Desl."
       ]
     },
     "Action: Docs": {
@@ -2939,6 +2968,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "Configure isto primeiro para ativar a sua organização e personalizar o seu endereço de e-mail."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Ligue o seu CRM, sítio web, impressoras e muito mais."
       ],
@@ -3076,6 +3108,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "A sua conta gratuita do ${ MAIL_APP_NAME } tem armazenamento limitado, pelo que apenas iremos importar os seus e-mails mais recentes do Gmail."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -3318,6 +3353,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } não se consegue conectar à sua conta externa"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } foi atualizado. Atualize a página."
       ],
@@ -3497,6 +3535,9 @@
       ],
       "Failed to create public share node": [
         "Erro ao criar o nó de partilha público"
+      ],
+      "Failed to decrypt bookmark key: ${ message }": [
+        "A desencriptação do código do marcador falhou: ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
         "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
@@ -3819,6 +3860,9 @@
       "Something went wrong while fetching available domains": [
         "Ocorreu um erro ao obter os domínios disponíveis"
       ],
+      "Something went wrong, please try again later": [
+        "Ocorreu algo de errado, por favor, tente novamente mais tarde"
+      ],
       "Something went wrong. Please try again.": [
         "Ocorreu um erro. Tente novamente mais tarde."
       ],
@@ -3944,6 +3988,9 @@
       ],
       "Upload failed": [
         "Falha ao carregar"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ],
       "Username must begin with a letter or digit": [
         "O nome de utilizador deve começar com uma letra ou um algarismo"
@@ -4863,6 +4910,9 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "O ${ appName } precisa da sua permissão para ${ enableDesktopNotifications }."
       ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } perdeu o acesso ao Google Drive. Religue para continuar a importação."
+      ],
       "${ BRAND_NAME } Scribe writing assistant": [
         "Assistente de escrita ${ BRAND_NAME } Scribe"
       ],
@@ -5031,6 +5081,9 @@
       ],
       "${ storage } storage": [
         "${ storage } de armazenamento"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
@@ -5229,6 +5282,9 @@
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Com base na sua questão, um assistente de IA pode pedir-lhe mais informação ou apresentar-lhe uma solução antes de o transferir para um assessor humano. ${ learnMoreLink }"
       ],
+      "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
+        "Uma vez que ${ DRIVE_APP_NAME } está encriptado de ponta a ponta, nós não podemos aceder ou desencriptar os seus ficheiros para si. Para desbloquear a unidade depois de uma redefinição da palavra-passe, tem de ter uma das seguintes opções:"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de pedir um novo código de verificação, verifique a sua pasta de spam e verifique que ${ strong } é o endereço correto."
       ],
@@ -5261,6 +5317,9 @@
       ],
       "Can't read this file": [
         "Não é possível ler este ficheiro"
+      ],
+      "Can't rename to same name": [
+        "Não pode renomear para o mesmo nome"
       ],
       "Can't write into folder": [
         "Não é possível escrever na pasta"
@@ -5350,6 +5409,9 @@
       ],
       "Custom email domains": [
         "Domínios de e-mail personalizados"
+      ],
+      "Data integrity check failed": [
+        "A verificação da integridade dos dados falhou"
       ],
       "Dec": [
         "Dez"
@@ -5572,6 +5634,9 @@
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Se não encontrar o e-mail na sua caixa de entrada, verifique a pasta de spam."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
         "Se se remover, perderá o acesso a \"${ fileName }\" e não poderá abri-lo novamente, a menos que o proprietário o partilhe consigo."
       ],
@@ -5629,6 +5694,9 @@
       ],
       "Indexed ${ first } and ${ second }": [
         "Indexado ${ first } e ${ second }"
+      ],
+      "Indexed ${ first }, ${ second }, ${ third } and ${ fourth }": [
+        "Indexado ${ first }, ${ second }, ${ third } e ${ fourth }"
       ],
       "Indexing in progress": [
         "Indexação em progresso"
@@ -5690,6 +5758,9 @@
       "Key fingerprint": [
         "Impressão digital da chave"
       ],
+      "Know when it's done": [
+        "Saiba quando estiver concluído"
+      ],
       "Label all imported messages as": [
         "Etiquetar todas as mensagens importadas como"
       ],
@@ -5737,6 +5808,9 @@
       ],
       "Loading preview": [
         "A carregar a pré-visualização"
+      ],
+      "Loading video…": [
+        "A carregar o vídeo…"
       ],
       "Loading...": [
         "A carregar..."
@@ -5876,6 +5950,9 @@
       ],
       "On public WiFi networks": [
         "Nas redes WiFi públicas"
+      ],
+      "One of your encrypted drives is locked. This is most likely due to a recent password reset.": [
+        "Uma das suas unidades encriptadas está bloqueada. Provavelmente, isto deve-se a uma redefinição de palavra-passe recente."
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Uma ou mais chaves confiáveis foram marcadas como \"comprometidas\" pelo proprietário. Recomendamos que \"desconfie\" dessas chaves."
@@ -6062,6 +6139,9 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "Informação de recuperação ficará neste aparelho a não ser que escolha apagá-lo."
       ],
+      "Recovery process might take some time.": [
+        "O processo de recuperação pode demorar algum tempo."
+      ],
       "Referral link copied to your clipboard": [
         "Ligação de referência copiada para a área de transferência"
       ],
@@ -6104,11 +6184,17 @@
       "Search data is corrupted": [
         "Os dados da procura estão corrompidos"
       ],
+      "Search encountered an internal error. Rebuild the index to recover.": [
+        "A procura encontrou um erro interno. Recrie o índice para recuperar."
+      ],
       "Search engine error": [
         "Erro do mecanismo de procura"
       ],
       "Search error": [
         "Erro de procura"
+      ],
+      "Search is ready. Your files have been indexed.": [
+        "A procura está pronta. Os seus ficheiros foram indexados."
       ],
       "Search module is not available.": [
         "O módulo de procura não está disponível."
@@ -6196,6 +6282,9 @@
       ],
       "Storage almost full": [
         "Armazenamento que cheio"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Envie um depósito utilizando o seguinte endereço ou digitalize o código QR. O seu depósito será apresentado na sua conta após confirmação."
@@ -6308,6 +6397,9 @@
       "This name can't be changed later.": [
         "Este nome não pode ser alterado mais tarde."
       ],
+      "This preview can't play DTS audio. Download the video to watch it with sound in a compatible player.": [
+        "Esta pré-visualização não pode reproduzir áudio DTS. Transfira o vídeo para o ver com som num reprodutor compatível."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único pode ser utilizado por sítios web e fornecedores de serviços de internet (ISP) para ligar a sua localização e histórico de navegação ao seu dispositivo."
       ],
@@ -6410,6 +6502,9 @@
       "Unknown date": [
         "Data desconhecida"
       ],
+      "Unlock drive to recover files": [
+        "Desbloquear a unidade para recuperar os ficheiros"
+      ],
       "Unsaved changes": [
         "Alterações não guardadas"
       ],
@@ -6451,6 +6546,9 @@
       ],
       "Uppercase and lowercase letters": [
         "Letras maiúsculas e minúsculas"
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
       ],
       "Use this form to notify us of inappropriate, illegal,\nor otherwise malicious shared files. You are about to report:": [
         "Utilize este formulário para nos notificar de ficheiros partilhados inadequados, ilegais,\nou ficheiros partilhados maliciosos. Está prestes a denunciar:"
@@ -6515,6 +6613,9 @@
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "A página será redirecionada para um novo separador PayPal no seu navegador, para concluir a transação. Se utiliza bloqueadores de janelas, desative-os."
+      ],
+      "We'll copy them from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nós iremos copiá-los do Google Drive para ${ DRIVE_APP_NAME }"
       ],
       "We'll email you once import is complete.": [
         "Enviaremos um e-mail para si assim que a importação estiver concluída."
@@ -6594,6 +6695,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Está a utilizar mais armazenamento do que o incluído no plano ${ downgradedPlanName }. Elimine ou remova dados para optar por um plano inferior."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Também pode combinar calendários importados com calendários existentes de ${ BRAND_NAME }."
       ],
@@ -6647,6 +6751,9 @@
       "You may be redirected to your bank’s website.": [
         "Pode ser redirecionado para o sítio Web do seu banco."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
       "You need access": [
         "Precisa de acesso"
       ],
@@ -6696,6 +6803,9 @@
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "A sua conta está atualmente configurada para aplicar o regime de autoliquidação. Isto não é suportado para o plano selecionado. Para continuar, remova o número de IVA do endereço de faturação ou selecione um plano diferente."
       ],
+      "Your browser ran out of space while indexing files for search. Free up storage, then rebuild the index.": [
+        "O seu navegador ficou sem espaço ao indexar os ficheiros para a procura. Liberte armazenamento, e recrie o índice."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Os seus dados estão prontos para serem importados de ${ importedEmailAddressStrong } para a sua conta ${ BRAND_NAME }."
       ],
@@ -6704,6 +6814,9 @@
       ],
       "Your email address was exposed:": [
         "O seu endereço de e-mail foi exposto:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
       ],
       "Your email will only be used for this one-time verification.": [
         "O seu e-mail só será utilizado para esta verificação única."
@@ -6777,6 +6890,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "A sua subscrição será renovada automaticamente em ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "A sua avaliação terminará em ${ timeRemaining }."
@@ -6929,6 +7045,9 @@
       "Allow editors to change permissions and share": [
         "Permitir que os editores alterem permissões e partilhem"
       ],
+      "Allow editors to change permissions and share.": [
+        "Permitir que os editores alterem as permissões e partilha."
+      ],
       "Amount": [
         "Quantia"
       ],
@@ -6947,6 +7066,9 @@
       "App password": [
         "Palavra-passe da aplicação"
       ],
+      "Applications in a business setting": [
+        "Aplicações num contexto empresarial"
+      ],
       "Apply to all duplicated files": [
         "Aplicar a todos os ficheiros duplicados"
       ],
@@ -6961,6 +7083,12 @@
       ],
       "Attach screenshot(s)": [
         "Anexar capturas de ecrã"
+      ],
+      "Audio & subtitles": [
+        "Áudio e legendas"
+      ],
+      "Audio track": [
+        "Faixa de áudio"
       ],
       "Authenticator app": [
         "Aplicação de autenticação"
@@ -7380,6 +7508,12 @@
       "Photo": [
         "Fotografia"
       ],
+      "Playback position": [
+        "Posição da reprodução"
+      ],
+      "Playback speed": [
+        "Velocidade de reprodução"
+      ],
       "Please provide full details to help us take appropriate action": [
         "Forneça todos os detalhes para nos ajudar a tomar as medidas adequadas."
       ],
@@ -7503,6 +7637,9 @@
       "Subscription options": [
         "Opções da subscrição"
       ],
+      "Subtitles": [
+        "Legendas"
+      ],
       "Sync with system": [
         "Sincronizar com o sistema"
       ],
@@ -7533,6 +7670,9 @@
       "Upload picture": [
         "Enviar imagem"
       ],
+      "Upload your first file": [
+        "Envie o seu primeiro ficheiro"
+      ],
       "Uploaded by": [
         "Enviado por"
       ],
@@ -7550,6 +7690,9 @@
       ],
       "Visible columns:": [
         "Colunas visíveis:"
+      ],
+      "Volume": [
+        "Volume"
       ],
       "Vulnerable": [
         "Vulnerável"
@@ -9145,6 +9288,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" copied": [
+        "\"${ ellipsedName }\" copiado"
+      ],
       "\"${ ellipsedName }\" created successfully": [
         "\"${ ellipsedName }\" criado com sucesso"
       ],
@@ -9267,6 +9413,9 @@
       "Failed to reject share invitation": [
         "Erro ao rejeitar o convite de partilha"
       ],
+      "Failed to remove device": [
+        "A remoção do dispositivo falhou"
+      ],
       "Failed to remove the file": [
         "Não foi possível remover o ficheiro"
       ],
@@ -9322,6 +9471,9 @@
       ],
       "The item was not added to your drive": [
         "O item não foi adicionado à sua unidade"
+      ],
+      "The item was successfully added to your drive": [
+        "O item foi adicionado com sucesso à sua unidade"
       ],
       "The link to your item was deleted": [
         "A ligação ao seu item foi eliminada."
@@ -9392,6 +9544,9 @@
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Última oportunidade para obter 80% de desconto no seu primeiro mês do ${ plan }."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ],
       "Last day to save": [
         "Último dia para poupar"
@@ -9529,6 +9684,9 @@
       ]
     },
     "Onboarding Info": {
+      "Access your files on the go": [
+        "Aceda aos seus ficheiros em qualquer lugar"
+      ],
       "Choose your favorite theme": [
         "Escolha o seu tema favorito"
       ],
@@ -9571,6 +9729,9 @@
       "Manage access": [
         "Gerir o acesso"
       ],
+      "Scan the QR code to install the mobile app": [
+        "Digitalize o código QR para instalar a aplicação móvel"
+      ],
       "Securely share files and folders": [
         "Partilhe ficheiros e pastas com segurança"
       ],
@@ -9593,6 +9754,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Cancele a qualquer momento antes dessa data.** Poderá utilizar o ${ planTitle } até ao fim do período de teste, sem qualquer custo."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**Assim que a sua subscrição completa começar...** Ainda pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
@@ -9886,6 +10050,9 @@
       ],
       "Edit billing address": [
         "Editar a morada de faturação"
+      ],
+      "Expiry": [
+        "Expira"
       ],
       "Got it": [
         "Entendido"
@@ -10312,6 +10479,9 @@
       ],
       "Your organization name": [
         "O nome da sua organização"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ],
       "yourdomain.com": [
         "oseudomínio.com"
@@ -11513,6 +11683,9 @@
       "Your favorited photos will appear here": [
         "As suas fotografias favoritas aparecerão aqui"
       ],
+      "Your Live Photos will appear here": [
+        "As suas \"Fotografias em Direto\" irão aparecer aqui"
+      ],
       "Your videos will appear here": [
         "Os seus vídeos aparecerão aqui"
       ]
@@ -11702,6 +11875,9 @@
     "Tag": {
       "Favorites": [
         "Favoritos"
+      ],
+      "Live Photos": [
+        "Fotografias em Direto"
       ],
       "Panoramas": [
         "Panoramas"
@@ -11935,6 +12111,9 @@
       ],
       "Create new group": [
         "Criar um grupo"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
       ],
       "Created by": [
         "Criado por"
@@ -12256,6 +12435,9 @@
       "Modified": [
         "Modificado"
       ],
+      "More storage needed to finish your import": [
+        "É necessário mais espaço para terminar a sua importação"
+      ],
       "My files": [
         "Os meus ficheiros"
       ],
@@ -12300,6 +12482,9 @@
       ],
       "No screenshots": [
         "Sem capturas de ecrã"
+      ],
+      "No selfies": [
+        "Sem autorretratos"
       ],
       "No shared albums": [
         "Sem álbuns partilhados"
@@ -12745,6 +12930,9 @@
       ],
       "Your import is paused": [
         "A sua importação está pausada"
+      ],
+      "Your import is paused to save space": [
+        "A sua importação está pausada para poupar espaço"
       ],
       "Your plan": [
         "O seu plano"

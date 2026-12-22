@@ -84,6 +84,9 @@
       "Add email": [
         "Přidat e-mail"
       ],
+      "Add filter": [
+        "Přidat filtr"
+      ],
       "Add group": [
         "Přidat skupinu"
       ],
@@ -350,6 +353,9 @@
       ],
       "Copy version number to clipboard": [
         "Zkopírovat číslo verze do schránky"
+      ],
+      "Create": [
+        "Vytvořit"
       ],
       "Create a booking page": [
         "Vytvořit rezervační stránku"
@@ -927,6 +933,9 @@
       "More info: ${ safeTitle }": [
         "Více informací: ${ safeTitle }"
       ],
+      "More options": [
+        "Více možností"
+      ],
       "More options for accounts": [
         "Další možnosti účtů"
       ],
@@ -996,6 +1005,9 @@
       "Never show": [
         "Nikdy nezobrazovat"
       ],
+      "New folder": [
+        "Nová složka"
+      ],
       "New message": [
         "Nová zpráva"
       ],
@@ -1034,9 +1046,6 @@
       ],
       "Open": [
         "Otevřít"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Otevřít ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otevřít nastavení ${ CALENDAR_APP_NAME }"
@@ -1139,9 +1148,6 @@
       ],
       "Remove": [
         "Odstranit"
-      ],
-      "Remove ${ attachmentName }": [
-        "Odebrat ${ attachmentName }"
       ],
       "Remove button": [
         "Odebrat tlačítko"
@@ -1434,6 +1440,9 @@
       "Star": [
         "Označit hvězdičkou"
       ],
+      "Start free trial": [
+        "Spustit zkušební verzi zdarma"
+      ],
       "Start import": [
         "Spustit import"
       ],
@@ -1592,6 +1601,9 @@
       ],
       "Upgrade now": [
         "Navýšit nyní"
+      ],
+      "Upload": [
+        "Nahrát"
       ],
       "Upload and share files": [
         "Nahrát a sdílet soubory"
@@ -4163,12 +4175,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Chcete-li i nadále přijímat a odesílat zprávy Gmailu v aplikaci ${ BRAND_NAME }, znovu prosím propojte své účty."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Chcete-li nadále používat ${ LUMO_SHORT_APP_NAME } v aplikaci ${ MAIL_APP_NAME }, přidejte si ji ke svému předplatnému."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Chcete-li pokračovat v používání ${ LUMO_SHORT_APP_NAME } v ${ MAIL_APP_NAME }, požádejte o přístup svého správce."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Pro pokračování v používání asistenta psaní, ho přidejte k vašemu předplatnému."
       ],
@@ -4778,6 +4784,9 @@
       "Failed loading group members": [
         "Načtení členů skupiny selhalo"
       ],
+      "Failed to create folder": [
+        "Vytvoření složky selhalo"
+      ],
       "Failed to encrypt attachment. Please try again.": [
         "Šifrování přílohy selhalo. Zkuste to prosím znovu."
       ],
@@ -4909,6 +4918,9 @@
       ],
       "No external key retrieved for user is valid for sending": [
         "Žádný externí klíč získaný pro uživatele není platný pro odeslání"
+      ],
+      "No file to upload": [
+        "Žádný soubor k nahrání"
       ],
       "No valid address found": [
         "Nebyla nalezena žádná platná adresa"
@@ -5219,14 +5231,23 @@
       "Unexpected error, we can't import the files": [
         "Neočekávaná chyba, soubory nelze importovat"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Neznámá strategie řešení konfliktů: ${ strategy }"
+      ],
       "Unknown error": [
         "Neznámá chyba"
       ],
       "Unknown error.": [
         "Neznámá chyba."
       ],
+      "Unknown location": [
+        "Neznámé umístění"
+      ],
       "Unknown payment token status": [
         "Neznámý stav platebního tokenu"
+      ],
+      "Upload failed": [
+        "Nahrávání selhalo"
       ],
       "Username must begin with a letter or digit": [
         "Uživatelské jméno musí začínat písmenem nebo číslicí"
@@ -5239,6 +5260,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Pomocí této metody se nám nepodařilo odeslat ověřovací kód."
+      ],
+      "We were not able to load some items": [
+        "Některé položky se nám nepodařilo načíst"
       ],
       "Wrong billing address": [
         "Nesprávná fakturační adresa"
@@ -5290,6 +5314,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Vyhledávání našlo příliš mnoho výsledků. Upřesněte hledání a zkuste to prosím znovu."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nerozšifrovatelné zařízení"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nerozšifrovatelný název"
       ]
     },
     "error": {
@@ -6809,6 +6839,12 @@
         "${ selectedContactsLength }/${ contactsLength } vybrané kontakty",
         "${ selectedContactsLength }/${ contactsLength } vybraných kontaktů",
         "${ selectedContactsLength }/${ contactsLength } vybraných kontaktů"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybrány",
+        "${ selectedCount } vybráno",
+        "${ selectedCount } vybráno"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } složka vybrána",
@@ -8365,7 +8401,7 @@
         "Je nám líto, tato zpráva neexistuje, nebo jí již vypršela platnost."
       ],
       "Star emails": [
-        "Označit e-maily"
+        "Označit e-maily hvězdičkou"
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Začněte ji sdílet s kontakty a používejte ji pro online služby."
@@ -8534,6 +8570,9 @@
       ],
       "This file is too large to preview": [
         "Tento soubor je pro náhled příliš velký"
+      ],
+      "This folder is empty": [
+        "Tato složka je prázdná"
       ],
       "This invitation is saved in a disabled calendar.": [
         "Tato pozvánka je uložena v deaktivovaném kalendáři."
@@ -8811,6 +8850,9 @@
       "Upload picture": [
         "Nahrát obrázek"
       ],
+      "Uploaded": [
+        "Nahrané"
+      ],
       "Uppercase and lowercase letters": [
         "Velká a malá písmena"
       ],
@@ -8840,6 +8882,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Číslo verze úspěšně zkopírováno do schránky"
+      ],
+      "View only": [
+        "Pouze prohlížení"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -9012,6 +9057,9 @@
       "You cannot reply from the invited address.": [
         "Nemůžete odpovídat z pozvané adresy."
       ],
+      "You cannot undo this action.": [
+        "Tuto akci nemůžete vzít zpět."
+      ],
       "You do not have any messages here": [
         "Zde nemáte žádné zprávy"
       ],
@@ -9071,9 +9119,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Nedal(a) jste e-mailu žádný předmět. Chcete ho i přesto odeslat?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Dosáhli jste 100 % kapacity vašeho úložiště. Zvažte uvolnění úložného prostoru nebo přejděte na vyšší tarif, abyste získali více prostoru pro vytváření nových zpráv."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Dosáhli jste maximálního počtu 5 odpovědí."
@@ -9980,6 +10025,9 @@
       "Folder name": [
         "Název složky"
       ],
+      "Folders": [
+        "Složky"
+      ],
       "Font family": [
         "Rodina písma"
       ],
@@ -10064,6 +10112,9 @@
       "Integrated 2FA authenticator": [
         "Integrované ověřování 2FA"
       ],
+      "Item #${ position }": [
+        "Položka č. ${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Klávesová zkratka: ${ shortcut }"
       ],
@@ -10133,6 +10184,9 @@
       "Message:": [
         "Zpráva:"
       ],
+      "Modified": [
+        "Upraveno"
+      ],
       "Move ${ sidebarElementName }": [
         "Přesunout ${ sidebarElementName }"
       ],
@@ -10159,6 +10213,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Musí mít alespoň ${ MIN_PASSWORD_LENGTH } znaků"
+      ],
+      "My files": [
+        "Moje soubory"
       ],
       "Name": [
         "Jméno"
@@ -10319,6 +10376,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ženeva"
       ],
+      "Search": [
+        "Hledat"
+      ],
       "Search in": [
         "Hledat v"
       ],
@@ -10334,11 +10394,17 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Sdílejte svou dostupnost na rezervačních stránkách v ${ CALENDAR_APP_NAME } a hostujte zabezpečené schůzky pomocí ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Sdíleno se mnou"
+      ],
       "Sign emails": [
         "Podepsat e-maily"
       ],
       "Signature": [
         "Podpis"
+      ],
+      "Size": [
+        "Velikost"
       ],
       "Size:": [
         "Velikost:"
@@ -12241,6 +12307,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" úspěšně vytvořena"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } byl vytvořen"
       ],
@@ -15750,6 +15819,9 @@
       "Collaborate on documents": [
         "Spolupracovat na dokumentech"
       ],
+      "Computers": [
+        "Počítače"
+      ],
       "Confirm recipient address?": [
         "Potvrdit adresu příjemce?"
       ],
@@ -15890,6 +15962,9 @@
       ],
       "Desktop": [
         "Desktop"
+      ],
+      "Devices": [
+        "Zařízení"
       ],
       "Disconnected from Gmail": [
         "Odpojeno od služby Gmail"
@@ -16203,6 +16278,9 @@
       "Multiple accounts, 1 private inbox": [
         "Více účtů, 1 soukromá doručená pošta"
       ],
+      "My files": [
+        "Moje soubory"
+      ],
       "Need more aliases?": [
         "Potřebujete více aliasů?"
       ],
@@ -16301,6 +16379,9 @@
       ],
       "Phone numbers": [
         "Telefonní čísla"
+      ],
+      "Photos": [
+        "Fotky"
       ],
       "Preview": [
         "Náhled"
@@ -16473,6 +16554,9 @@
       "Share your link": [
         "Sdílejte svůj odkaz"
       ],
+      "Shared with me": [
+        "Sdíleno se mnou"
+      ],
       "Sign in and grant access": [
         "Přihlaste se a povolte přístup"
       ],
@@ -16494,14 +16578,14 @@
       "Snooze:": [
         "Odložit:"
       ],
+      "Sort files/folders": [
+        "Seřadit soubory/složky"
+      ],
       "Start a new import": [
         "Zahájit nový import"
       ],
       "Start import process": [
         "Zahájit proces importu"
-      ],
-      "Storage capacity warning": [
-        "Varování ke kapacitě úložiště"
       ],
       "Subject missing": [
         "Chybí předmět"
@@ -16894,6 +16978,20 @@
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaky)",
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaků)",
         "Vyzkoušejte kratší uživatelské jméno (maximálně ${ n } znaků)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znak",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaky",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků",
+        "Název musí mít délku maximálně ${ MAX_NAME_LENGTH } znaků"
+      ],
+      "Name must not be empty": [
+        "Název nesmí být prázdný"
+      ],
+      "Name must not contain slashes (/)": [
+        "Název nesmí obsahovat lomítka (/)"
       ]
     },
     "Video control": {

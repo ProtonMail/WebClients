@@ -9,19 +9,19 @@
         "${ name } och ${ remainingCount } andra potentiella läckor har upptäckts. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } och 1 annan potentiell läcka upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "${ name } och 1 annan potentiell läcka upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "En potentiell läcka på ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Din information hittades i minst en dataläcka. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
+        "Din information hittades i minst en dataläcka. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärder. ${ link }"
       ]
     },
     "Action": {
@@ -191,16 +191,16 @@
         "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download a copy (as docx)": [
-        "Ladda ned en kopia (som docx)"
+        "Ladda ner en kopia (som docx)"
       ],
       "Download a copy (as xlsx)": [
-        "Ladda ned en kopia (som xlsx)"
+        "Ladda ner en kopia (som xlsx)"
       ],
       "Download debug information": [
-        "Ladda ned felsökningsinformation"
+        "Ladda ner felsökningsinformation"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Edit email address": [
         "Redigera e-postadress"
@@ -2179,13 +2179,13 @@
     },
     "Drawer tab, Action": {
       "Download for Linux": [
-        "Ladda ned för Linux"
+        "Ladda ner för Linux"
       ],
       "Download for macOS": [
-        "Ladda ned för macOS"
+        "Ladda ner för macOS"
       ],
       "Download for Windows": [
-        "Ladda ned för Windows"
+        "Ladda ner för Windows"
       ]
     },
     "drive:action": {
@@ -2290,7 +2290,7 @@
         "Kan inte lägga till foto i album utan ett giltigt namn"
       ],
       "Cannot download a folder": [
-        "Kan inte ladda ned en mapp"
+        "Kan inte ladda ner en mapp"
       ],
       "Cannot find move target": [
         "Kan inte hitta mål för flytt"
@@ -2703,7 +2703,7 @@
         "Den här filen har saknat kryptomaterial"
       ],
       "This file has no version available to download": [
-        "Denna fil har ingen version tillgänglig att ladda ned"
+        "Denna fil har ingen version tillgänglig att ladda ner"
       ],
       "This file version could not be uploaded": [
         "Denna filversion kunde inte laddas upp"
@@ -3316,7 +3316,7 @@
         "Nedgradera"
       ],
       "Download current logs": [
-        "Ladda ned nuvarande loggar"
+        "Ladda ner nuvarande loggar"
       ],
       "Each code can only be used once": [
         "Varje kod kan endast användas en gång"
@@ -3496,10 +3496,10 @@
         "Laddar ${ appName }"
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
-        "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+        "Laddar kalendern, vänta. Du kommer att omdirigeras till vår bokningsplattform Calendly i en ny flik."
       ],
       "Loading document...": [
-        "Laddar dokument…"
+        "Laddar dokument …"
       ],
       "Loading...": [
         "Laddar …"
@@ -3810,7 +3810,7 @@
         "Det här dokumentet har blivit för stort och dina senaste ändringar kunde inte sparas. Kopiera det arbete du behöver för att behålla det."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Download a copy to keep your work.": [
-        "Detta dokument har blivit för stort och dina senaste ändringar kunde inte sparas. Ladda ned en kopia för att behålla ditt arbete."
+        "Detta dokument har blivit för stort och dina senaste ändringar kunde inte sparas. Ladda ner en kopia för att behålla ditt arbete."
       ],
       "This document has lots of activity. Some features may be temporarily unavailable.": [
         "Detta dokument har mycket aktivitet. Vissa funktioner kan vara tillfälligt otillgängliga."
@@ -4042,7 +4042,7 @@
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
-        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
@@ -5429,7 +5429,7 @@
         "Tvinga utloggning från användares sessioner när användaruppgifterna tros ha äventyrats"
       ],
       "IMAP support is limited to the use of desktop apps (e.g., Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Cloud-based IMAP integrations are currently not supported.": [
-        "IMAP-stöd är begränsat till användning av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
+        "IMAP-stöd är begränsat till användningen av skrivbordsappar (t.ex. Outlook, Apple Mail, Thunderbird) via ${ MAIL_APP_NAME } Bridge. Molnbaserade IMAP-integreringar stöds för närvarande inte."
       ],
       "Increase or reallocate storage for a user": [
         "Öka eller omfördela lagringsutrymme för en användare"
@@ -7263,7 +7263,7 @@
         "Ladda ner ${ DRIVE_APP_NAME }-appar"
       ],
       "Download the app": [
-        "Ladda ned appen"
+        "Ladda ner appen"
       ],
       "Editing paused": [
         "Redigering pausad"
@@ -7594,7 +7594,7 @@
         "Vi har skickat dem en inbjudan att komma åt objektet."
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
-        "Din återställningsfil är föråldrad. Ladda ned en ny så att du fortfarande kan återställa dina data."
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."

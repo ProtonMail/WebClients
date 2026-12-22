@@ -1383,6 +1383,9 @@
       "Failed to update folder": [
         "Falha ao atualizar pasta"
       ],
+      "Failed to update members' access expiration.": [
+        "Erro ao atualizar a expiração de acesso de membros"
+      ],
       "Failed to update monitoring settings": [
         "Falha ao atualizar as configurações de monitoramento"
       ],
@@ -2657,6 +2660,12 @@
       "Medium Priority": [
         "Média prioridade"
       ],
+      "Members will lose access on ${ expirationDate }": [
+        "Os membros perderam o acesso em ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Expiração de acesso de membros atualizada"
+      ],
       "Monitoring settings successfully updated": [
         "As configurações de monitoramento foram atualizadas."
       ],
@@ -3090,6 +3099,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Basta usar ${ emailBold } na próxima vez que precisar de um alias: ele será ${ automaticallyBold } criado na primeira vez que receber um e-mail. Para ter um controle mais refinado, também é possível definir ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Alguns membros têm expiração de acesso"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Para iniciar o ${ PASS_APP_NAME } offline, será preciso informar sua senha do ${ BRAND_NAME }."
       ],
@@ -3385,6 +3397,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Ao enviar um e-mail a partir desse alias, o e-mail exibirá ${ emailSender } como remetente."
       ],
+      "When should members lose access?": [
+        "Quando os membros penderam o acesso?"
+      ],
       "You are about to create:": [
         "Você está prestes a criar:"
       ],
@@ -3402,6 +3417,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Você agora pode usar a segunda senha para acessar o ${ PASS_SHORT_APP_NAME } no modo off-line"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Você Pode configurar o acesso off-line em qualquer momento nas configurações do ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Você não pode alterar as caixas de entrada para este alias."
@@ -3485,6 +3503,9 @@
       ],
       "Your ${ PASS_APP_NAME } session is locked": [
         "Sua sessão no ${ PASS_APP_NAME } está bloqueada"
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Seu acesso será removido em ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Sua conta está restrita porque sua organização usa a autenticação de dois fatores. Ative a autenticação de dois fatores nas configurações da conta ou entre em contato com o administrador."

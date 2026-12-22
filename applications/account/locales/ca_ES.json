@@ -58,6 +58,9 @@
       "12-word phrase": [
         "Frase de 12 paraules"
       ],
+      "Access tokens": [
+        "Testimonis d'accés"
+      ],
       "Account events": [
         "Esdeveniments del compte"
       ],
@@ -79,6 +82,18 @@
       "Allow list": [
         "Llista de permesos"
       ],
+      "API access": [
+        "Accés a l'API"
+      ],
+      "API credits": [
+        "Crèdits de l'API"
+      ],
+      "API keys": [
+        "Claus d'API"
+      ],
+      "API usage": [
+        "Ús de l'API"
+      ],
       "App Store": [
         "App Store"
       ],
@@ -93,6 +108,9 @@
       ],
       "Automatic renewal": [
         "Renovació automàtica"
+      ],
+      "Automatic top-up": [
+        "Recàrrega automàtica"
       ],
       "Automatically delete data": [
         "Elimina automàticament les dades"
@@ -244,6 +262,9 @@
       "Linux desktop app": [
         "Aplicació d'escriptori per a Linux"
       ],
+      "Members": [
+        "Membres"
+      ],
       "Mnemonic": [
         "Mnemotècnic"
       ],
@@ -354,6 +375,12 @@
       ],
       "Telemetry": [
         "Telemetria"
+      ],
+      "Tokens": [
+        "Testimonis"
+      ],
+      "Top up": [
+        "Recarrega"
       ],
       "Trusted contact": [
         "Contacte de confiança"
@@ -854,6 +881,9 @@
       "Create an email address": [
         "Crea una adreça de correu electrònic"
       ],
+      "Create API key": [
+        "Crea una clau de l'API"
+      ],
       "Create calendar": [
         "Crea un calendari"
       ],
@@ -868,6 +898,9 @@
       ],
       "Create Gateway": [
         "Crea una passarel·la"
+      ],
+      "Create key": [
+        "Crea una clau"
       ],
       "Create label": [
         "Creu una etiqueta"
@@ -920,6 +953,9 @@
       "Delete": [
         "Elimina"
       ],
+      "Delete ${ token.Name }": [
+        "Elimina ${ token.Name }"
+      ],
       "Delete account": [
         "Elimina el compte"
       ],
@@ -943,6 +979,9 @@
       ],
       "Delete group": [
         "Elimina el grup"
+      ],
+      "Delete key": [
+        "Elimina la clau"
       ],
       "Delete link": [
         "Elimina l'enllaç"
@@ -1595,6 +1634,9 @@
       "Manage subscriptions": [
         "Gestiona les subscripcions"
       ],
+      "Manage users": [
+        "Gestiona usuaris"
+      ],
       "Manage users/addresses": [
         "Gestiona usuaris/adreces"
       ],
@@ -2029,6 +2071,9 @@
       ],
       "See plan features": [
         "Mostra les característiques del pla"
+      ],
+      "See where you’re signed in": [
+        "Vegeu on heu iniciat la sessió"
       ],
       "Select": [
         "Selecciona"
@@ -3145,6 +3190,9 @@
     "Badge for user sessions table": {
       "Current session": [
         "Sessió actual"
+      ],
+      "Update app to enable PQC support": [
+        "Actualitzeu l'aplicació per activar la compatibilitat amb PQC"
       ]
     },
     "bf2023: Action": {
@@ -4097,6 +4145,76 @@
         "Amplia"
       ]
     },
+    "collider_2025: Action": {
+      "Add user": [
+        "Afegeix un usuari"
+      ],
+      "Cancel": [
+        "Cancel·la"
+      ],
+      "Manage": [
+        "Gestiona"
+      ],
+      "Manage automatic top-up and spending limit": [
+        "Gestiona la recàrrega automàtica i el límit de despesa"
+      ],
+      "Save settings": [
+        "Desa les preferències"
+      ],
+      "Toggle API access for ${ member.name }": [
+        "Commuta l'accés a l'API per a ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Commuteu l'accés a l'API per a tothom"
+      ],
+      "Top up balance": [
+        "Recarrega el saldo"
+      ]
+    },
+    "collider_2025: Error": {
+      "A top-up is already in progress. Try again in a minute.": [
+        "Ja hi ha una recàrrega en curs. Torneu-ho a provar d'aquí a un minut."
+      ],
+      "API access could not be loaded.": [
+        "No s'ha pogut carregar l'accés a l'API."
+      ],
+      "Automatic top-up could not be saved. Please try again.": [
+        "No s'ha pogut desar la recàrrega automàtica. Torneu-ho a provar."
+      ],
+      "Could not load usage.": [
+        "No s'ha pogut carregar l'ús."
+      ],
+      "Could not retrieve your encryption key": [
+        "No s'ha pogut recuperar la clau de xifratge"
+      ],
+      "Failed to create API key": [
+        "No s'ha pogut crear la clau d'API"
+      ],
+      "Failed to delete API key": [
+        "No s'ha pogut eliminar la clau dl'API"
+      ],
+      "Failed to load API keys": [
+        "No s'han pogut carregar les claus d'API"
+      ],
+      "Limit must be a whole amount of at least ${ formattedSavedAmount }": [
+        "El límit ha de ser un nombre enter d'almenys ${ formattedSavedAmount }"
+      ],
+      "Name is required": [
+        "El nom és obligatori"
+      ],
+      "Name must be 191 characters or fewer": [
+        "El nom ha de tenir com a màxim 191 caràcters"
+      ],
+      "Only the organization's primary admin can change these settings.": [
+        "Només l'administrador principal de l'organització pot canviar aquestes preferències."
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "El llindar ha de ser una quantitat entera entre ${ formattedMinThreshold } i ${ formattedMaxThreshold }"
+      ],
+      "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
+        "L'import de la recàrrega ha de ser un nombre enter entre ${ formattedMinAmount } i ${ formattedMaxAmount }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Accés a models d'IA avançats"
@@ -4150,11 +4268,28 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "«${ tokenToDelete.Name }» deixarà de funcionar immediatament. Això no es pot desfer."
+      ],
+      "${ formattedCredits } credit": [
+        "${ formattedCredits } crèdit",
+        "${ formattedCredits } crèdits"
+      ],
+      "${ formattedSpent } of ${ formattedLimit } bought automatically this month": [
+        "S'han comprat automàticament ${ formattedSpent } de ${ formattedLimit } aquest mes"
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } és una IA que prioritza la privadesa i que us ajuda a fer més coses mantenint les vostres dades segures. Activeu-ne tot el potencial i gaudiu d'accés anticipat a noves característiques a mesura que s'introdueixin."
       ],
+      "About ${ estimatedDays } day left at current usage": [
+        "Amb l'ús actual, queda aproximadament ${ estimatedDays } dia",
+        "Amb l'ús actual, queden uns ${ estimatedDays } dies"
+      ],
       "Add ${ LUMO_APP_NAME }": [
         "Afegiu ${ LUMO_APP_NAME }"
+      ],
+      "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
+        "S'afegiran ${ formattedAmount } quan el saldo arribi a ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Seguretat avançada del compte i de la xarxa amb un sol pla"
@@ -4165,14 +4300,151 @@
       "AI assistant that respects your privacy": [
         "Assistent d'IA que respecta la vostra privacitat"
       ],
+      "API key creation is turned off for your organization.": [
+        "La creació de claus d'API està desactivada per a la vostra organització."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Demaneu a l'administrador de la vostra organització que us assigni una llicència de ${ LUMO_SHORT_APP_NAME } per a crear claus d'API."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Assigna una llicència de ${ LUMO_SHORT_APP_NAME } per a crear una clau d'API personal."
+      ],
+      "Balance unavailable": [
+        "Saldo no disponible"
+      ],
+      "Expired ${ date }": [
+        "Va caducar el ${ date }"
+      ],
+      "Expires ${ date }": [
+        "Caduca el ${ date }"
+      ],
+      "Expires today": [
+        "Caduca avui"
+      ],
+      "Expires tomorrow": [
+        "Caduca demà"
+      ],
       "High-speed chats and advanced AI features.": [
         "Xats d'alta velocitat i característiques d'IA avançades."
+      ],
+      "Keep API requests running when your balance gets low.": [
+        "Mantingueu les sol·licituds de l'API en funcionament quan el saldo baixi."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "menys de ${ formattedMinimum } crèdits"
+      ],
+      "Less than one day left at current usage": [
+        "Queda menys d'un dia amb l'ús actual"
+      ],
+      "Loading balance…": [
+        "S'està carregant el saldo…"
+      ],
+      "Loading usage…": [
+        "S'està carregant l'ús…"
+      ],
+      "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
+        "S'ha arribat al límit de despesa mensual. Les recàrregues automàtiques s'han posat en pausa fins al mes vinent."
+      ],
+      "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
+        "Límit de despesa mensual: s'han comprat automàticament ${ formattedSpent } de ${ formattedLimit } (${ limitSpentPercent }%)"
+      ],
+      "More than a year left at current usage": [
+        "Us queda més d'un any al ritme d'ús actual"
+      ],
+      "No longer active in the organization": [
+        "Ja no és actiu a l'organització"
+      ],
+      "No members match your search.": [
+        "Cap membre coincideix amb la cerca."
+      ],
+      "No monthly limit on automatic top-ups": [
+        "No hi ha límit mensual en les recàrregues automàtiques"
+      ],
+      "Not priced yet": [
+        "Encara no té preu"
       ],
       "Open source": [
         "De codi obert"
       ],
+      "Pause automatic top-ups until next month once they reach this amount.": [
+        "Posa en pausa les recàrregues automàtiques fins al mes vinent un cop arribin a aquest import."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitació pendent. No es pot fer servir l'API de ${ LUMO_APP_NAME } fins que no l'acceptin."
+      ],
       "Private video calls for the conversations that matter.": [
         "Videotrucades privades per a les converses importants."
+      ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "L'API de ${ LUMO_APP_NAME } està desactivada per a la vostra organització."
+      ],
+      "Top up from your default payment method when your balance runs low.": [
+        "Recarregueu des del mètode de pagament per defecte quan el saldo sigui baix."
+      ],
+      "Usage estimate unavailable": [
+        "L'estimació d'ús no està disponible"
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "La vostra organització ha desactivat la creació de claus de l'API. Poseu-vos en contacte amb l'administrador."
+      ]
+    },
+    "collider_2025: Label": {
+      "Admin": [
+        "Administrador/a"
+      ],
+      "All sources": [
+        "Totes les fonts"
+      ],
+      "API": [
+        "API"
+      ],
+      "API access for everyone": [
+        "Accés a l'API per a tothom"
+      ],
+      "Automatic top-up": [
+        "Recàrrega automàtica"
+      ],
+      "Balance used": [
+        "Saldo utilitzat"
+      ],
+      "Cached input": [
+        "Entrada en memòria cau"
+      ],
+      "Chat": [
+        "Xat"
+      ],
+      "Former and disabled members": [
+        "Membres antics i inhabilitats"
+      ],
+      "Limit": [
+        "Límit"
+      ],
+      "Member": [
+        "Membre"
+      ],
+      "Monthly spending limit": [
+        "Límit de despesa mensual"
+      ],
+      "Output": [
+        "Sortida"
+      ],
+      "Remaining balance": [
+        "Saldo restant"
+      ],
+      "Search members": [
+        "Cerca de membres"
+      ],
+      "Top up by": [
+        "Recarrega"
+      ],
+      "Uncached input": [
+        "Entrada no guardada en memòria cau"
+      ],
+      "Unknown member": [
+        "Membre desconegut"
+      ],
+      "When balance reaches": [
+        "Quan el saldo arribi a"
       ]
     },
     "collider_2025: Navigation": {
@@ -4181,6 +4453,116 @@
       ],
       "Conversations": [
         "Converses"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "S'ha eliminat la clau d'API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 any"
+      ],
+      "180 days": [
+        "180 dies"
+      ],
+      "30 days": [
+        "30 dies"
+      ],
+      "90 days": [
+        "90 dies"
+      ]
+    },
+    "collider_2025: Placeholder": {
+      "Search members": [
+        "Cerca de membres"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Actiu"
+      ],
+      "API requests are paused.": [
+        "Les sol·licituds de l'API estan en pausa."
+      ],
+      "API requests are paused. Top up your balance to resume requests.": [
+        "Les sol·licituds d'API estan pausades. Recarregueu el saldo per a reprendre les sol·licituds."
+      ],
+      "Automatic payments are off for your payment method.": [
+        "Els pagaments automàtics estan desactivats per al vostre mètode de pagament."
+      ],
+      "Automatic top-up failed.": [
+        "Ha fallat la recàrrega automàtica."
+      ],
+      "Automatic top-up failed. Update your payment method to resume automatic top-ups.": [
+        "Ha fallat la recàrrega automàtica. Actualitzeu el vostre mètode de pagament per a reprendre les recàrregues automàtiques."
+      ],
+      "Automatic top-up paused.": [
+        "S'ha posat en pausa la recàrrega automàtica."
+      ],
+      "Automatic top-up paused. Update your payment method to resume automatic top-ups.": [
+        "S'ha posat en pausa la recàrrega automàtica. Actualitzeu el vostre mètode de pagament per a reprendre les recàrregues automàtiques."
+      ],
+      "Expired": [
+        "Caducat"
+      ],
+      "Expiring soon": [
+        "Caducarà aviat"
+      ],
+      "The last payment did not go through.": [
+        "L'últim pagament no s'ha pogut completar."
+      ],
+      "Your API balance is running low.": [
+        "El vostre saldo de l'API s'està exhaurint."
+      ],
+      "Your API balance is running low. Top up your balance to avoid interruptions.": [
+        "El saldo de l'API s'està esgotant. Recarregueu el saldo per a evitar interrupcions."
+      ]
+    },
+    "collider_2025: Title": {
+      "Automatic top-up enabled": [
+        "Recàrrega automàtica activada"
+      ],
+      "Automatic top-up failed": [
+        "Ha fallat la recàrrega automàtica"
+      ],
+      "Automatic top-up off": [
+        "Recàrrega automàtica desactivada"
+      ],
+      "Automatic top-up paused": [
+        "S'ha posat en pausa la recàrrega automàtica"
+      ],
+      "Balance settings": [
+        "Configuració del saldo"
+      ],
+      "Create new API key": [
+        "Crea una clau d'API nova"
+      ],
+      "Delete API key?": [
+        "Voleu eliminar la clau d'API?"
+      ],
+      "No API keys yet": [
+        "Encara no hi ha cap clau d'API"
+      ],
+      "Your new API key": [
+        "La vostra clau d'API nova"
+      ]
+    },
+    "collider_2025: Unit": {
+      "credits": [
+        "crèdits"
+      ]
+    },
+    "collider_2025: Warning": {
+      "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
+        "La recàrrega automàtica requereix una targeta o PayPal establerts com a mètode de pagament per defecte amb els pagaments automàtics activats."
+      ],
+      "This is the only time you'll see this key. Copy it now.": [
+        "Aquesta és l'única vegada que veureu aquesta clau. Copieu-la ara."
+      ],
+      "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
+        "El vostre saldo de ${ formattedBalance } ha assolit el llindar; per tant, en desar es farà una recàrrega de ${ formattedAmount } de seguida."
       ]
     },
     "color": {
@@ -5637,9 +6019,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
         "El xifratge d'extrem a extrem de ${ BRAND_NAME } fa que només l'administrador us pugui desbloquejar les dades si perdeu la contrasenya."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
-        "${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName } gratis. ${ plan.todayPrice } avui.",
-        "${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName } gratis. ${ plan.todayPrice } avui."
+      "${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free. ${ todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts. ${ todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts. ${ todayPrice } avui."
       ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } al ${ DRIVE_APP_NAME } us permet treballar amb altres persones en un entorn segur i xifrat."
@@ -5683,6 +6065,9 @@
       "Available with ${ title }": [
         "Està disponible amb ${ title }"
       ],
+      "Back to Free, unless you upgrade": [
+        "Torneu al pla gratuït, tret que milloreu el pla"
+      ],
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Bloquegeu la capacitat de Google per crear el vostre perfil. Gmail no podrà veure què feu a ${ MAIL_APP_NAME }"
       ],
@@ -5692,9 +6077,9 @@
       "Bring over your files and folders from another provider.": [
         "Porteu els vostres fitxers i carpetes des d'un altre proveïdor."
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
-        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName }, gratis."
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_DAYS } day of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dia de ${ mailPlusName } gratuïts.",
+        "Porteu els vostres correus antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_DAYS } dies de ${ mailPlusName } gratuïts."
       ],
       "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
         "Porteu el correu electrònic, els calendaris i els contactes del vostre equip a ${ BRAND_NAME } en pocs passos amb l'assistent de migració."
@@ -5765,6 +6150,9 @@
       "For a seamless onboarding of your team to ${ BRAND_NAME }, import your data from Google, Outlook, and others.": [
         "Per a una incorporació fluida del vostre equip a ${ BRAND_NAME }, importeu les vostres dades de Google, Outlook i d'altres."
       ],
+      "Full ${ mailPlusName } access": [
+        "Accés complet a ${ mailPlusName }"
+      ],
       "Get notified if your password or other data was leaked from a third-party service.": [
         "Rebeu una notificació si la vostra contrasenya o altres dades s'han filtrat d'un servei de tercers."
       ],
@@ -5830,6 +6218,9 @@
       ],
       "Note that emails sent to this address, even from other ${ BRAND_NAME } addresses, will no longer be end-to-end encrypted.": [
         "Tingueu en compte que els correus electrònics enviats a aquesta adreça, fins i tot des d'altres adreces de ${ BRAND_NAME }, ja no seran xifrats d'extrem a extrem."
+      ],
+      "Nothing to cancel. Upgrade anytime.": [
+        "Res a cancel·lar. Milloreu el pla en qualsevol moment."
       ],
       "Once disconnected and disabled, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Un cop desconnectada i desactivada, ja no podreu enviar ni rebre correus com a ${ address.Email } a ${ BRAND_NAME }. Els correus electrònics enviats a aquesta adreça continuaran arribant a Gmail, però no a ${ MAIL_APP_NAME }."
@@ -5954,6 +6345,9 @@
       ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Hem començat a importar els vostres correus electrònics des de Gmail. Us avisarem quan hagi acabat."
+      ],
+      "We’ll remind you before it ends": [
+        "Us ho recordarem abans que acabi"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ens sap greu que marxeu. Si teniu un moment, us agrairíem molt que ens diguéssiu per què voleu cancel·lar la subscripció. Els vostres comentaris ens ajuden a fer que ${ BRAND_NAME } sigui millor per a tothom."
@@ -8547,6 +8941,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Els fitxers carregats no són claus privades vàlides. Verifiqueu-les i torneu-ho a provar."
       ],
+      "Usage couldn't be loaded. Try again later.": [
+        "No s'ha pogut carregar l'ús. Torneu-ho a provar més tard."
+      ],
       "Use an email on a domain configured for SSO": [
         "Feu servir un correu electrònic en un domini configurat per a l'SSO"
       ],
@@ -10725,9 +11122,9 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnologia d'encriptació de ${ BRAND_NAME } significa que ningú pot accedir a la vostra contrasenya, ni tan sols nosaltres."
       ],
-      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
-        "${ BYOE_FREE_TRIAL_MONTHS } mes gratuït",
-        "${ BYOE_FREE_TRIAL_MONTHS } mesos gratuïts"
+      "${ BYOE_FREE_TRIAL_DAYS } day free": [
+        "${ BYOE_FREE_TRIAL_DAYS } dia gratuït",
+        "${ BYOE_FREE_TRIAL_DAYS } dies gratuïts"
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } requereix una adreça de ${ BRAND_NAME } per a la sincronització segura d'esdeveniments i el xifratge. ${ claimAddressButton }."
@@ -11130,10 +11527,6 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } més",
         "+ ${ invisibleCount } més"
-      ],
-      "+ ${ plusAddresses } address and your own domain": [
-        "+ ${ plusAddresses } adreça i el vostre propi domini",
-        "+ ${ plusAddresses } adreces i el vostre propi domini"
       ],
       "1 device per user": [
         "1 dispositiu per usuari"
@@ -11671,6 +12064,12 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "En activar aquesta opció, només podreu iniciar la sessió amb el nom d'usuari, **${ username }**, o amb **${ firstEmail }**."
       ],
+      "Calls to the ${ LUMO_APP_NAME } API by your organization.": [
+        "Crides a l'API de ${ LUMO_APP_NAME } de la vostra organització."
+      ],
+      "Calls to the ${ TRANSLATE_APP_NAME } API by your organization. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Crides a l'API de ${ TRANSLATE_APP_NAME } de la vostra organització. Es paguen amb els mateixos crèdits que l'API de ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Can you access your active session?": [
         "Podeu accedir a la vostra sessió activa?"
       ],
@@ -11703,6 +12102,12 @@
       ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Els canvis en l'idioma i l'hora per defecte es reflecteixen al web. Per a canviar els paràmetres per defecte de les aplicacions mòbils, aneu a les preferències del dispositiu."
+      ],
+      "Characters are estimated from the tokens billed, at ${ ESTIMATED_CHARACTERS_PER_TOKEN } characters a token. The credits used are exact.": [
+        "Els caràcters s'estimen a partir dels testimonis facturats, a raó de ${ ESTIMATED_CHARACTERS_PER_TOKEN } caràcters per testimoni. Els crèdits utilitzats són exactes."
+      ],
+      "Characters translated and credits used by each member in the last 30 days, and who can use the API. Characters are estimated from the tokens billed.": [
+        "Caràcters traduïts i crèdits utilitzats per cada membre en els darrers 30 dies, i qui pot utilitzar l'API. Els caràcters s'estimen a partir dels testimonis facturats."
       ],
       "Check if your recovery phrase can be used to fully recover your account.": [
         "Comproveu que la frase de recuperació es pugui fer servir per recuperar completament el compte."
@@ -12192,6 +12597,12 @@
       ],
       "Enabling auto-deletion…": [
         "S'està activant la supressió automàtica…"
+      ],
+      "Enabling post-quantum protection requires having updated ${ BRAND_NAME } apps across all your devices. To get access, sign out of sessions on outdated apps, or update your apps. We recommend updating apps where possible. If you choose to sign out and turn on PQC, you will be locked out on that app/device until you upgrade your app.": [
+        "Per activar la protecció postquàntica, cal tenir actualitzades les aplicacions de ${ BRAND_NAME } en tots els vostres dispositius. Per obtenir-hi accés, tanqueu la sessió en les aplicacions desactualitzades o actualitzeu-les. Us recomanem actualitzar les aplicacions sempre que sigui possible. Si decidiu tancar la sessió i activar la PQC, us quedarà bloquejat l'accés en aquella aplicació o dispositiu fins que l'actualitzeu."
+      ],
+      "Enabling post-quantum protection requires the Private user setting on your account. To get access, edit your user in user management and turn on Private user.": [
+        "Per activar la protecció postquàntica, cal tenir activada la configuració Usuari privat al vostre compte. Per obtenir-hi accés, editeu el vostre usuari a la gestió d'usuaris i activeu Usuari privat."
       ],
       "Enabling recovery by phrase again will generate a new recovery phrase.": [
         "Si torneu a activar la recuperació per frase, es generarà una frase de recuperació nova."
@@ -12829,6 +13240,12 @@
       "Keys created": [
         "S'han creat les claus."
       ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API, the ${ TRANSLATE_APP_NAME } API included. Each key is shown only once, when you create it.": [
+        "Les claus donen als vostres scripts i eines accés a l'API de ${ LUMO_APP_NAME }, inclosa l'API de ${ TRANSLATE_APP_NAME }. Cada clau només es mostra una vegada, quan la creeu."
+      ],
+      "Keys give your scripts and tools access to the ${ LUMO_APP_NAME } API. Each key is shown only once, when you create it.": [
+        "Les claus donen als vostres scripts i eines accés a l'API de ${ LUMO_APP_NAME }. Cada clau només es mostra una vegada, quan la creeu."
+      ],
       "Know when it's done": [
         "Sapigueu quan ha acabat"
       ],
@@ -12910,6 +13327,12 @@
       "Loading ${ appName }": [
         "Carregant ${ appName }"
       ],
+      "Loading API keys…": [
+        "S'estan carregant les claus de l'API…"
+      ],
+      "Loading balance…": [
+        "S'està carregant el saldo…"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "S'està carregant el calendari, espereu. Se us redirigirà a la nostra plataforma de planificació Calendly en una pestanya nova."
       ],
@@ -12921,6 +13344,9 @@
       ],
       "Loading preview": [
         "S'està carregant la previsualització"
+      ],
+      "Loading usage…": [
+        "S'està carregant l'ús…"
       ],
       "Loading...": [
         "S'està carregant..."
@@ -13018,6 +13444,9 @@
       "More cards": [
         "Més targetes"
       ],
+      "More storage for your import": [
+        "Més espai d'emmagatzematge per a la importació"
+      ],
       "Multi-user support not enabled.": [
         "Suport multi-usuari no activat."
       ],
@@ -13071,6 +13500,9 @@
       ],
       "No addresses exist": [
         "No existeix cap adreça de correu electrònic"
+      ],
+      "No API calls in this period.": [
+        "No hi ha cap crida a l'API en aquest període."
       ],
       "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
         "Encara no hi ha cap desglossament de facturació. Els vostres desglossaments per període de facturació apareixeran aquí. Quan estiguin disponibles, els podreu descarregar com a CSV."
@@ -13213,6 +13645,9 @@
       "Only sign in on devices you trust": [
         "Inicieu sessió només en dispositius de confiança"
       ],
+      "Only the person who pays for the subscription can see the API balance.": [
+        "Només la persona que paga la subscripció pot veure el saldo de l'API."
+      ],
       "Only you can see the label": [
         "Només vós podeu veure l'etiqueta"
       ],
@@ -13320,6 +13755,9 @@
       "Password verified": [
         "S'ha verificat la contrasenya"
       ],
+      "Pay only for the characters you send to translate. Prices in credits per 1M characters.": [
+        "Pagueu només pels caràcters que envieu a traduir. Preus en crèdits per milió de caràcters."
+      ],
       "Payments are protected with TLS encryption and Swiss privacy laws.": [
         "Els pagaments estan protegits amb xifratge TLS i les lleis de privacitat suïsses."
       ],
@@ -13421,11 +13859,17 @@
       "Podcast": [
         "Podcast"
       ],
+      "Post-quantum protection can’t be enabled while an emergency access or data recovery is in progress.": [
+        "No es pot activar la protecció postquàntica mentre hi hagi un accés d'emergència o una recuperació de dades en curs."
+      ],
       "Predefined roles can't be deleted": [
         "Els rols predefinits no es poden eliminar"
       ],
       "Preference saved": [
         "S'ha desat la preferència."
+      ],
+      "Premium features from day one": [
+        "Característiques prèmium des del primer dia"
       ],
       "Preview": [
         "Vista prèvia"
@@ -14364,6 +14808,12 @@
       "Today": [
         "Avui"
       ],
+      "Tokens and credits used by each member in the last 30 days, and who can use the API.": [
+        "Testimonis i crèdits utilitzats per cada membre en els darrers 30 dies, i qui pot utilitzar l'API."
+      ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "Recarregueu el saldo de l'API ${ LUMO_SHORT_APP_NAME }. L'ús de l'API es deduirà d'aquest saldo."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Recarregeu el compte amb crèdits que podeu utilitzar per a subscriure-us a un nou pla o per a renovar l'actual. Obteniu un crèdit per cada ${ i18nCurrency } gastat."
       ],
@@ -14426,6 +14876,9 @@
       ],
       "Unknown app": [
         "Aplicació desconeguda"
+      ],
+      "Unlimited folders and labels": [
+        "Nombre il·limitat de carpetes i etiquetes"
       ],
       "Unlock streaming with VPN Plus.": [
         "Desbloquegeu l'estríming amb VPN Plus"
@@ -15231,6 +15684,12 @@
       "Your browser blocked the new tab.": [
         "El navegador ha bloquejat la pestanya nova."
       ],
+      "Your calls to the ${ LUMO_APP_NAME } API.": [
+        "Les vostres crides a l'API de ${ LUMO_APP_NAME }."
+      ],
+      "Your calls to the ${ TRANSLATE_APP_NAME } API. They're paid from the same credits as the ${ LUMO_SHORT_APP_NAME } API.": [
+        "Les vostres crides a l'API de ${ TRANSLATE_APP_NAME }. Es paguen amb els mateixos crèdits que l'API de ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Les vostres dades estan a punt per ser importades des de ${ importedEmailAddressStrong } al vostre compte de ${ BRAND_NAME }."
       ],
@@ -15281,6 +15740,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "El vostre Gmail es connecta a aquesta adreça de ${ MAIL_APP_NAME }"
+      ],
+      "Your Gmail mailbox: ${ mailboxSize }": [
+        "La vostra bústia de Gmail: ${ mailboxSize }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "És possible que el vostre Google Drive estigui buit o que només contingui fitxers no compatibles."
@@ -16257,6 +16719,12 @@
       "Anything that needs your attention, plus emails from disabled categories": [
         "Tot allò que necessiti la vostra atenció, a més dels correus electrònics de les categories desactivades"
       ],
+      "API access": [
+        "Accés a l'API"
+      ],
+      "API key": [
+        "Clau de l'API"
+      ],
       "App password": [
         "Contrasenya de l'aplicació"
       ],
@@ -16440,6 +16908,15 @@
       "Category": [
         "Categoria"
       ],
+      "Characters": [
+        "Caràcters"
+      ],
+      "Characters in": [
+        "Caràcters d'entrada"
+      ],
+      "Characters out": [
+        "Caràcters de sortida"
+      ],
       "Choose a name for the generated certificate file": [
         "Trieu un nom per al fitxer de certificat generat"
       ],
@@ -16571,6 +17048,9 @@
       ],
       "Create password": [
         "Crea una contrasenya"
+      ],
+      "Created": [
+        "Creat"
       ],
       "Credits": [
         "Crèdits"
@@ -16813,6 +17293,9 @@
       "Expires": [
         "Expira"
       ],
+      "Expires in": [
+        "Caduca en"
+      ],
       "File": [
         "Fitxer"
       ],
@@ -16845,9 +17328,6 @@
       ],
       "Free": [
         "Gratuït"
-      ],
-      "Free trial": [
-        "Prova gratuïta"
       ],
       "Free VPN included": [
         "S'inclou VPN gratuïta"
@@ -16945,6 +17425,12 @@
       "Inherit color from parent folder": [
         "Hereta el color de la carpeta principal"
       ],
+      "Input": [
+        "Entrada"
+      ],
+      "Input tokens": [
+        "Testimonis d'entrada"
+      ],
       "Integrated 2FA authenticator": [
         "Autenticador de doble factor (2FA) integrat"
       ],
@@ -16986,6 +17472,9 @@
       ],
       "Key": [
         "Clau"
+      ],
+      "Key name": [
+        "Nom de la clau"
       ],
       "Key strength": [
         "Fortalesa de la clau"
@@ -17088,6 +17577,9 @@
       ],
       "Maximum number of words": [
         "Nombre màxim de paraules"
+      ],
+      "Member": [
+        "Membre"
       ],
       "Members without 2FA": [
         "Membres sense 2FA"
@@ -17281,6 +17773,9 @@
       "Other amount": [
         "Una altra quantitat"
       ],
+      "Output tokens": [
+        "Testimonis de sortida"
+      ],
       "Parent domain and subdomains (default)": [
         "Domini principal i subdominis (per defecte)"
       ],
@@ -17316,6 +17811,9 @@
       ],
       "Pending": [
         "Pendent"
+      ],
+      "Period": [
+        "Període"
       ],
       "Phone number": [
         "Número de telèfon"
@@ -17627,6 +18125,9 @@
       "Statement": [
         "Declaració"
       ],
+      "Status": [
+        "Estat"
+      ],
       "Sticky labels": [
         "Etiquetes fixes"
       ],
@@ -17702,6 +18203,9 @@
       "Token name": [
         "Nom del testimoni"
       ],
+      "Tokens": [
+        "Testimonis"
+      ],
       "Total": [
         "Total"
       ],
@@ -17731,6 +18235,9 @@
       ],
       "Unlimited logins and devices": [
         "Nombre il·limitat d'inicis de sessió i de dispositius"
+      ],
+      "Unlocks free trial": [
+        "Desbloqueja la prova gratuïta"
       ],
       "Updates": [
         "Actualitzacions"
@@ -19341,8 +19848,8 @@
       "Back": [
         "Torna"
       ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Torna a ${ MEET_SHORT_APP_NAME }"
+      "Back to ${ appName }": [
+        "Torna a ${ appName }"
       ],
       "Back to calendar": [
         "Torna al Calendari"
@@ -21089,6 +21596,15 @@
       "Label as...": [
         "Etiqueta com a…"
       ],
+      "Last 30 days": [
+        "Els darrers 30 dies"
+      ],
+      "Last 7 days": [
+        "Els darrers 7 dies"
+      ],
+      "Last 90 days": [
+        "Els darrers 90 dies"
+      ],
       "Left to Right": [
         "D'esquerra a dreta"
       ],
@@ -21139,6 +21655,9 @@
       ],
       "Plain text": [
         "Text sense format"
+      ],
+      "Previous 30 days": [
+        "Els darrers 30 dies"
       ],
       "Push notifications": [
         "Notificacions automàtiques"
@@ -22448,6 +22967,9 @@
       "Data retention": [
         "Conservació de dades"
       ],
+      "Devices": [
+        "Dispositius"
+      ],
       "Domain names": [
         "Noms de domini"
       ],
@@ -22459,6 +22981,9 @@
       ],
       "No permission": [
         "Sense permís"
+      ],
+      "Organization filters": [
+        "Filtres de l'organització"
       ],
       "Organization key": [
         "Clau de l'organització"
@@ -22536,6 +23061,83 @@
       ],
       "update": [
         "actualitza"
+      ]
+    },
+    "Permission description": {
+      "Add and verify domains, set a catch-all address": [
+        "Afegiu i verifiqueu dominis, i configureu una adreça per capturar-ho tot"
+      ],
+      "Choose which apps and features can be used": [
+        "Trieu quines aplicacions i funcions es poden utilitzar"
+      ],
+      "Control how long your organization's emails are kept": [
+        "Controleu quant de temps es conserven els correus electrònics de la vostra organització"
+      ],
+      "Create, edit and assign admin roles": [
+        "Creeu, editeu i assigneu rols d'administrador"
+      ],
+      "Manage groups of your organization": [
+        "Gestioneu els grups de la vostra organització"
+      ],
+      "Manage service accounts and their access": [
+        "Gestioneu els comptes de servei i el seu accés"
+      ],
+      "Manage shared ${ VPN_SHORT_APP_NAME } servers and who can use them": [
+        "Gestioneu els servidors compartits de ${ VPN_SHORT_APP_NAME } i qui els pot utilitzar"
+      ],
+      "Manage sites where ${ PASS_SHORT_APP_NAME } autofill is paused": [
+        "Gestioneu els llocs on l'autocompletat de ${ PASS_SHORT_APP_NAME } està en pausa"
+      ],
+      "Manage spam, block and allow lists for all members": [
+        "Gestioneu les llistes de correu brossa, bloqueig i autoritzats per a tots els membres"
+      ],
+      "Manage the key that protects your organization's data": [
+        "Gestioneu la clau que protegeix les dades de la vostra organització"
+      ],
+      "Manage users of your organization": [
+        "Gestioneu els usuaris de la vostra organització"
+      ],
+      "Manage who owns your organization's vaults": [
+        "Gestioneu qui és el propietari de les cambres cuirassades de la vostra organització"
+      ],
+      "See and remove the devices users sign in with": [
+        "Consulteu i suprimiu els dispositius amb què inicien la sessió els usuaris"
+      ],
+      "See connections and changes on your ${ VPN_SHORT_APP_NAME } gateways": [
+        "Consulteu les connexions i els canvis a les passarel·les de ${ VPN_SHORT_APP_NAME }"
+      ],
+      "See how your team uses ${ PASS_SHORT_APP_NAME }": [
+        "Vegeu com utilitza ${ PASS_SHORT_APP_NAME } el vostre equip"
+      ],
+      "See the password health and ${ PASS_SHORT_APP_NAME } usage": [
+        "Consulteu l'estat de les contrasenyes i l'ús de ${ PASS_SHORT_APP_NAME }"
+      ],
+      "See who signed in to your accounts and when": [
+        "Vegeu qui ha iniciat la sessió als vostres comptes i quan"
+      ],
+      "Set password rules and two-factor requirements": [
+        "Configureu les regles de contrasenya i els requisits d'autenticació en dos factors"
+      ],
+      "Set rules for vault creation, locking and sharing": [
+        "Establiu regles per crear, bloquejar i compartir cambres cuirassades"
+      ],
+      "Set the rules for passwords generated by members": [
+        "Establiu les regles per a les contrasenyes generades pels membres"
+      ],
+      "Set up ${ VPN_SHORT_APP_NAME } gateways, add servers and assign users": [
+        "Configureu les passarel·les de ${ VPN_SHORT_APP_NAME }, afegiu servidors i assigneu usuaris"
+      ],
+      "Set up single sign-on with your identity provider": [
+        "Configureu l'inici de sessió únic amb el vostre proveïdor d'identitat"
+      ],
+      "Set your organization's name, logo and branding": [
+        "Configureu el nom, el logotip i la identitat visual de la vostra organització"
+      ],
+      "Sync users from your identity provider automatically": [
+        "Sincronitzeu els usuaris del proveïdor d'identitat automàticament"
+      ],
+      "Update the encryption keys of users": [
+        "Actualitzeu les claus de xifratge dels usuaris"
       ]
     },
     "Permission section": {
@@ -22622,6 +23224,9 @@
       ],
       "e.g. https://idp.example.com/XXXXX": [
         "p. ex. https://idp.example.com/XXXXX"
+      ],
+      "e.g. My automation script": [
+        "p. ex. El meu script d'automatització"
       ],
       "E.g., ": [
         "Ex., "
@@ -22902,8 +23507,8 @@
       ]
     },
     "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Cal que actualitzeu totes les aplicacions de ${ BRAND_NAME }**: les claus noves no funcionaran en versions anteriors de les aplicacions."
+      "**Update all ${ BRAND_NAME } apps to maintain account access**: enabling this means that you will not be able to sign in on older app versions.": [
+        "**Actualitzeu totes les aplicacions de ${ BRAND_NAME } per mantenir l'accés al compte**: si ho activeu, no podreu iniciar la sessió en versions anteriors de l'aplicació."
       ]
     },
     "PQC key generation": {
@@ -26953,6 +27558,9 @@
       "Fingerprint copied to clipboard": [
         "Empremta digital copiada al porta-retalls"
       ],
+      "Funds added": [
+        "S'han afegit fons"
+      ],
       "Gift code applied": [
         "Codi regal aplicat"
       ],
@@ -27655,6 +28263,9 @@
       "Add filter": [
         "Afegeix un filtre"
       ],
+      "Add funds": [
+        "Afegeix fons"
+      ],
       "Add new company": [
         "Afegeix una empresa nova"
       ],
@@ -27745,6 +28356,12 @@
       "Anytime, anywhere access": [
         "Accés en qualsevol moment i des de qualsevol lloc"
       ],
+      "API keys": [
+        "Claus d'API"
+      ],
+      "API usage": [
+        "Ús de l'API"
+      ],
       "App": [
         "Applicació"
       ],
@@ -27807,6 +28424,9 @@
       ],
       "Backup and export": [
         "Còpia de seguretat i exportació"
+      ],
+      "Balance": [
+        "Saldo"
       ],
       "Billing cycle": [
         "Cicle de facturació"
@@ -28798,6 +29418,9 @@
       "Managers": [
         "Gestors"
       ],
+      "Members": [
+        "Membres"
+      ],
       "Messages": [
         "Missatges"
       ],
@@ -28983,6 +29606,9 @@
       ],
       "Pause list": [
         "Llista de pausa"
+      ],
+      "Pay as you go": [
+        "Pagament per ús"
       ],
       "Pay invoice": [
         "Paga la factura"
@@ -29431,9 +30057,6 @@
       "Stay secure and connected anywhere": [
         "Manteniu-vos segur i connectat a tot arreu"
       ],
-      "Storage for your import": [
-        "Emmagatzematge per a la vostra importació"
-      ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Reforceu la seguretat a tots els vostres dispositius amb ${ passPlusPlanName }. ${ upgradeButton }"
       ],
@@ -29521,6 +30144,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
+      ],
+      "Today": [
+        "Avui"
       ],
       "Troubleshoot with ${ LUMO_SHORT_APP_NAME }": [
         "Resolució de problemes amb ${ LUMO_SHORT_APP_NAME }"
@@ -29716,6 +30342,9 @@
       ],
       "WireGuard configuration": [
         "Configuració del WireGuard"
+      ],
+      "With free trial": [
+        "Amb prova gratuïta"
       ],
       "With your ${ BRAND_NAME } Account, you get access to all ${ BRAND_NAME } apps": [
         "Amb el vostre compte de ${ BRAND_NAME } obtindreu accés a totes les aplicacions de ${ BRAND_NAME }"

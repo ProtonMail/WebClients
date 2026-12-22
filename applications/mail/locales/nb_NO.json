@@ -93,6 +93,9 @@
       "Add email": [
         "Legg til e-post"
       ],
+      "Add filter": [
+        "Legg til filter"
+      ],
       "Add group": [
         "Legg til gruppe"
       ],
@@ -367,6 +370,9 @@
       "Copy version number to clipboard": [
         "Kopier versjonsnummeret til utklippstavlen"
       ],
+      "Create": [
+        "Opprett"
+      ],
       "Create a booking page": [
         "Opprett en bestillingsside"
       ],
@@ -405,6 +411,12 @@
       ],
       "Create new password": [
         "Opprett nytt passord"
+      ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "Nåværende søk: ${ parts }. Endre søk"
       ],
       "Custom": [
         "Tilpasset"
@@ -851,7 +863,7 @@
         "Lær hvordan dette fungerer"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Least read": [
         "Minst lest"
@@ -976,6 +988,9 @@
       "More info: ${ safeTitle }": [
         "Mer informasjon: ${ safeTitle }"
       ],
+      "More options": [
+        "Flere valg"
+      ],
       "More options for accounts": [
         "Flere alternativer for kontoer"
       ],
@@ -1054,6 +1069,9 @@
       "New chat": [
         "Ny chat"
       ],
+      "New folder": [
+        "Ny mappe"
+      ],
       "New message": [
         "Ny melding"
       ],
@@ -1098,9 +1116,6 @@
       ],
       "Open": [
         "Åpne"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Åpne ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Åpne innstillingene for ${ CALENDAR_APP_NAME }"
@@ -1219,8 +1234,8 @@
       "Remove": [
         "Fjern"
       ],
-      "Remove ${ attachmentName }": [
-        "Fjern ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "Fjern ${ file.name }"
       ],
       "Remove button": [
         "Fjern knapp"
@@ -1341,6 +1356,12 @@
       ],
       "Search message content": [
         "Søk i meldingsinnhold"
+      ],
+      "Search messages": [
+        "Søk i meldinger"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "Søker etter ${ folderName }. Endre mappe"
       ],
       "See business plans": [
         "Se planer for virksomheter"
@@ -1528,6 +1549,9 @@
       "Star": [
         "Stjernemerk"
       ],
+      "Start free trial": [
+        "Start gratis prøveperiode"
+      ],
       "Start import": [
         "Start importen"
       ],
@@ -1700,6 +1724,9 @@
       "Upgrade now": [
         "Oppgrader nå"
       ],
+      "Upload": [
+        "Last opp"
+      ],
       "Upload and share files": [
         "Last opp og del filer"
       ],
@@ -1717,6 +1744,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
       ],
       "Use a different card": [
         "Bruk et annet kort"
@@ -2003,6 +2033,11 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     },
     "Alert": {
@@ -4179,10 +4214,6 @@
       "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
         "Blokker Googles mulighet til å profilere deg. Gmail kan ikke se hva du gjør i ${ MAIL_APP_NAME }"
       ],
-      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
-        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
-        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
-      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurer dette først for å aktivere organisasjonen din og tilpasse e-postadressen din."
       ],
@@ -4329,12 +4360,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "For å fortsette å motta og sende Gmail-meldinger i ${ BRAND_NAME }, må du koble til kontoene dine på nytt."
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Legg til ${ LUMO_SHORT_APP_NAME } i abonnementet ditt for å fortsette å bruke det i ${ MAIL_APP_NAME }."
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "For å fortsette å bruke ${ LUMO_SHORT_APP_NAME } i ${ MAIL_APP_NAME }, be om tilgang fra administratoren din."
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Hvis du vil fortsette å bruke skriveassistenten, legg den til i abonnementet ditt."
       ],
@@ -4353,11 +4378,8 @@
       "To start, give your organization a name.": [
         "For å starte, gi organisasjonen din et navn."
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Hvis du vil bruke ${ LUMO_SHORT_APP_NAME } i ${ MAIL_APP_NAME }, må du legge det til i abonnementet."
-      ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Hvis du vil bruke ${ LUMO_SHORT_APP_NAME } i ${ MAIL_APP_NAME }, må du be om tilgang fra administratoren din."
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "Oppgrader til ${ LUMO_SHORT_APP_NAME } for å bruke skriveassistenten og mer."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Slå på beskyttelse mot e-postsporere for å forhindre at annonsører og andre sporer din plassering og pålogget aktivitet."
@@ -4756,6 +4778,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan ikke koble til den eksterne kontoen"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "${ error.message } for <${ email }>. Du kan legge til en annen nøkkel eller deaktivere kryptering for denne kontakten for å løse problemet."
       ],
@@ -4934,6 +4959,9 @@
       "Could not unlock this item": [
         "Kunne ikke låse opp dette elementet"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunne ikke lese denne filen fra enheten din. Den kan ha blitt flyttet eller slettet, eller nettleseren har mistet tilgangen til den. Slipp den igjen, eller last den opp med Last opp-knappen."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Det er ikke tillatt å opprette dokumenter i elementer som ikke er mapper."
       ],
@@ -5013,6 +5041,9 @@
       ],
       "Failed loading group members": [
         "Kunne ikke laste inn gruppemedlemmer"
+      ],
+      "Failed to create folder": [
+        "Kunne ikke opprette mappe"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Kunne ikke dekryptere bokmerkenøkkelen: ${ message }"
@@ -5225,6 +5256,9 @@
       ],
       "No file data was received. Please try again.": [
         "Ingen fildata ble mottatt. Prøv på nytt."
+      ],
+      "No file to upload": [
+        "Ingen fil å laste opp"
       ],
       "No valid address found": [
         "Ingen gyldig adresse funnet"
@@ -5464,6 +5498,9 @@
       "Something went wrong while fetching available domains": [
         "Noe gikk galt under henting av tilgjengelige domener"
       ],
+      "Something went wrong, please try again later": [
+        "Noe gikk galt. Prøv igjen senere"
+      ],
       "Something went wrong. Please try again.": [
         "Noe gikk galt. Forsøk igjen."
       ],
@@ -5543,6 +5580,9 @@
       "This action cannot be performed": [
         "Denne handlingen kan ikke utføres"
       ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "Dette vedlegget kan ikke lagres i ${ DRIVE_APP_NAME }."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dette feltet overskrider maksimalt tillatt ${ maximumLength } tegn."
       ],
@@ -5609,14 +5649,26 @@
       "Unexpected error, we can't import the files": [
         "Uventet feil, vi kan ikke importere filene"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Ukjent konfliktstrategi: ${ strategy }"
+      ],
       "Unknown error": [
         "Ukjent feil"
       ],
       "Unknown error.": [
         "Ukjent feil."
       ],
+      "Unknown location": [
+        "Ukjent plassering"
+      ],
       "Unknown payment token status": [
         "Ukjent status for betalingstoken"
+      ],
+      "Upload failed": [
+        "Opplasting mislyktes"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
@@ -5635,6 +5687,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Vi kunne ikke sende en bekreftelseskode med denne metoden."
+      ],
+      "We were not able to load some items": [
+        "Vi kunne ikke laste inn enkelte elementer"
       ],
       "Wrong billing address": [
         "Feil faktureringsadresse"
@@ -5706,6 +5761,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Søket samsvarte med for mange resultater. Begrens søket, og prøv på nytt."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Enhet som ikke kan dekrypteres"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Navn som ikke kan dekrypteres"
       ]
     },
     "error": {
@@ -6423,7 +6484,7 @@
         "Fortsett å bruke ${ MAIL_APP_NAME } for å oppdage flere måter ${ BRAND_NAME } beskytter personvernet ditt på og forenkler e-post."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Protection from trackers": [
         "Beskyttelse mot sporere"
@@ -7181,6 +7242,10 @@
         "${ selectedContactsLength }/${ contactsLength } kontakt valgt",
         "${ selectedContactsLength }/${ contactsLength } kontakter valgt"
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } valgt",
+        "${ selectedCount } valgt"
+      ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } mappe valgt",
         "${ selectedFoldersCountLocalized } mapper valgt"
@@ -7191,6 +7256,9 @@
       ],
       "${ storage } storage": [
         "${ storage } lagringsplass"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } ulest",
@@ -7384,6 +7452,9 @@
       "All (${ totalFoldersCount } label)": [
         "(${ totalFoldersCount } etikett)",
         "Alle (${ totalFoldersCount } etiketter)"
+      ],
+      "All filters removed": [
+        "Alle filtre er fjernet"
       ],
       "All messages from this mailing list will be marked as read.": [
         "Alle meldinger fra denne e-postlisten vil bli merket som lest."
@@ -7948,9 +8019,6 @@
       "Encrypt message": [
         "Krypter melding"
       ],
-      "Encrypted": [
-        "Kryptert"
-      ],
       "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
         "Krypterer og lagrer ${ count } fil i ${ DRIVE_SHORT_APP_NAME }. Dette fortsetter selv om du forlater denne e-posten.",
         "Krypterer og lagrer ${ count } filer i ${ DRIVE_SHORT_APP_NAME }. Dette fortsetter selv om du forlater denne e-posten."
@@ -8279,10 +8347,10 @@
         "Store importer kan ta flere dager."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about the writing assistant": [
-        "Lær mer om skriveassistenten"
+        "Les mer om skriveassistenten"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -9094,6 +9162,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Lagringsfunksjoner støttes ikke i denne nettleseren, vi trenger denne støtten for å aktivere søk etter meldingsinnhold."
       ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
       "Subject": [
         "Emne"
       ],
@@ -9256,6 +9327,9 @@
       ],
       "This file is too large to preview": [
         "Denne filen er for stor til å forhåndsvises"
+      ],
+      "This folder is empty": [
+        "Denne mappen er tom"
       ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "Denne Gmail-adressen er registrert med en annen ${ BRAND_NAME }-konto (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } KI og andre). Vi jobber med å gjøre denne tilkoblingen sømløs, men foreløpig må du utføre noen få steg."
@@ -9573,6 +9647,9 @@
       "Upload picture": [
         "Last opp bilde"
       ],
+      "Uploaded": [
+        "Lastet opp"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Laster opp ${ announced.name } til ${ DRIVE_SHORT_APP_NAME }"
       ],
@@ -9605,6 +9682,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versjonsnummeret ble kopiert til utklippstavlen"
+      ],
+      "View only": [
+        "Vis bare"
       ],
       "View request": [
         "Vis forespørsel"
@@ -9757,6 +9837,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "Du kan legge den til som et vedlegg eller vise den innebygd i e-postteksten."
       ],
@@ -9800,6 +9883,9 @@
       ],
       "You cannot reply from the invited address.": [
         "Du kan ikke svare fra den inviterte adressen."
+      ],
+      "You cannot undo this action.": [
+        "Du kan ikke angre denne handlingen."
       ],
       "You do not have any messages here": [
         "Du har ingen meldinger her"
@@ -9854,9 +9940,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Du har ikke angitt noe emne for e-posten din. Ønsker du å sende meldingen uansett?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Du har nådd 100% av lagringskapasiteten. Vurder å frigjøre plass eller oppgradere kontoen din med ekstra lagringsplass for å skrive nye meldinger."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Du har nådd maksimalt antall 5 svar."
@@ -9986,6 +10069,9 @@
       ],
       "Your email address was exposed:": [
         "E-postadressen din ble eksponert:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -10695,6 +10781,9 @@
       "Current context": [
         "Gjeldende kontekst"
       ],
+      "Custom date range": [
+        "Tilpasset datoperiode"
+      ],
       "Date": [
         "Dato"
       ],
@@ -10845,6 +10934,9 @@
       "Folder name": [
         "Mappenavn"
       ],
+      "Folders": [
+        "Mapper"
+      ],
       "Font family": [
         "Skriftfamilie"
       ],
@@ -10853,9 +10945,6 @@
       ],
       "Forwards to": [
         "Videresendes til"
-      ],
-      "Free trial": [
-        "Gratis prøveperiode"
       ],
       "Frequency": [
         "Frekvens"
@@ -10947,6 +11036,9 @@
       "Integrated 2FA authenticator": [
         "Integrert 2FA-autentisering"
       ],
+      "Item #${ position }": [
+        "Element #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "Tastatursnarvei: ${ shortcut }"
       ],
@@ -11034,6 +11126,9 @@
       "Model": [
         "Modell"
       ],
+      "Modified": [
+        "Endret"
+      ],
       "Move ${ sidebarElementName }": [
         "Flytt ${ sidebarElementName }"
       ],
@@ -11063,6 +11158,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "Må minst ha ${ MIN_PASSWORD_LENGTH } tegn"
+      ],
+      "My files": [
+        "Mine filer"
       ],
       "Name": [
         "Navn"
@@ -11250,6 +11348,9 @@
       "Scrollable content": [
         "Rullbart innhold"
       ],
+      "Search": [
+        "Søk"
+      ],
       "Search in": [
         "Søk i"
       ],
@@ -11265,6 +11366,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Del tilgjengeligheten din med bestillingssider i ${ CALENDAR_APP_NAME }, og arranger sikre møter med ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Delt med meg"
+      ],
       "Sieve script": [
         "Sieve-skript"
       ],
@@ -11276,6 +11380,9 @@
       ],
       "Single messages": [
         "Enkeltmeldinger"
+      ],
+      "Size": [
+        "Størrelse"
       ],
       "Size:": [
         "Størrelse:"
@@ -11718,10 +11825,10 @@
         "Etiketter"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more.": [
-        "Lær mer."
+        "Les mer."
       ],
       "Less": [
         "Mindre"
@@ -11886,7 +11993,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -13265,6 +13372,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" opprettet"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } opprettet"
       ],
@@ -14581,6 +14691,9 @@
       "Search parent folder": [
         "Søk i overordnet mappe"
       ],
+      "Search…": [
+        "Søk …"
+      ],
       "Select": [
         "Velg"
       ],
@@ -14954,6 +15067,38 @@
         "Ingen uleste meldinger funnet"
       ]
     },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "Siste 30 dager"
+      ],
+      "Last 7 days": [
+        "Siste 7 dager"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count } filter",
+        "${ count } filtre"
+      ],
+      "Date:": [
+        "Dato:"
+      ],
+      "Has attachments": [
+        "Har vedlegg"
+      ],
+      "Label:": [
+        "Etikett:"
+      ],
+      "Remove ${ label }": [
+        "Fjern ${ label }"
+      ],
+      "Starred": [
+        "Stjernemerket"
+      ]
+    },
     "Section": {
       "Org setup and account security": [
         "Konfigurasjon av organisasjon og kontosikkerhet"
@@ -15241,7 +15386,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -16014,7 +16159,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -16893,6 +17038,9 @@
       "Collaborate on documents": [
         "Samarbeid på dokumenter"
       ],
+      "Computers": [
+        "Datamaskiner"
+      ],
       "Confirm recipient address?": [
         "Bekrefte mottakeradressen?"
       ],
@@ -17023,6 +17171,9 @@
       ],
       "Desktop": [
         "Skrivebord"
+      ],
+      "Devices": [
+        "Enheter"
       ],
       "Disconnected from Gmail": [
         "Frakoblet fra Gmail"
@@ -17360,6 +17511,9 @@
       "Multiple accounts, 1 private inbox": [
         "Flere kontoer, 1 privat innboks"
       ],
+      "My files": [
+        "Mine filer"
+      ],
       "Need more aliases?": [
         "Trenger du flere aliaser?"
       ],
@@ -17462,6 +17616,9 @@
       "Phone numbers": [
         "Telefonnumre"
       ],
+      "Photos": [
+        "Bilder"
+      ],
       "Preview": [
         "Forhåndsvis"
       ],
@@ -17555,6 +17712,9 @@
       "Schedule send:": [
         "Planlegg sending:"
       ],
+      "Search results": [
+        "Søketreff"
+      ],
       "Security center": [
         "Sikkerhetssenter"
       ],
@@ -17618,6 +17778,9 @@
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
       ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
+      ],
       "Set up your family account": [
         "Konfigurer familiekontoen din"
       ],
@@ -17635,6 +17798,9 @@
       ],
       "Share your link": [
         "Del koblingen din"
+      ],
+      "Shared with me": [
+        "Delt med meg"
       ],
       "Sign in and grant access": [
         "Logg på og gi tilgang"
@@ -17660,6 +17826,9 @@
       "Snooze:": [
         "Slumre:"
       ],
+      "Sort files/folders": [
+        "Sorter filer/mapper"
+      ],
       "Special offer": [
         "Spesialtilbud"
       ],
@@ -17668,9 +17837,6 @@
       ],
       "Start import process": [
         "Start importprosessen"
-      ],
-      "Storage capacity warning": [
-        "Advarsel om lagringskapasitet"
       ],
       "Subject missing": [
         "Emne mangler"
@@ -18103,6 +18269,18 @@
       "Try a shorter username (${ n } character max)": [
         "Prøv et kortere brukernavn (maks ${ n } tegn)",
         "Prøv et kortere brukernavn (maks ${ n } tegn)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Navnet må maksimalt bestå av ${ MAX_NAME_LENGTH } tegn",
+        "Navnet må maksimalt bestå av ${ MAX_NAME_LENGTH } tegn"
+      ],
+      "Name must not be empty": [
+        "Navnet kan ikke være tomt"
+      ],
+      "Name must not contain slashes (/)": [
+        "Navn må ikke inneholde skråstreker (/)"
       ]
     },
     "Video control": {

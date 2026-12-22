@@ -93,6 +93,9 @@
       "Add email": [
         "メールアドレスを追加"
       ],
+      "Add filter": [
+        "フィルタを追加"
+      ],
       "Add group": [
         "グループを追加"
       ],
@@ -158,6 +161,9 @@
       ],
       "At most ${ maxContacts } contact is allowed per contact group": [
         "1つの連絡先グループごとに最大で${ maxContacts }件の連絡先が許可されています。"
+      ],
+      "Attach from ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }から追加"
       ],
       "Attach screenshot(s)": [
         "スクリーンショットを添付"
@@ -309,6 +315,9 @@
       "Connect to video conferencing": [
         "ビデオ会議に接続"
       ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
       "Connect your email": [
         "メールを接続する"
       ],
@@ -366,6 +375,9 @@
       "Copy version number to clipboard": [
         "バージョン番号をクリップボードにコピー"
       ],
+      "Create": [
+        "作成"
+      ],
       "Create a booking page": [
         "予約ページを作成"
       ],
@@ -404,6 +416,12 @@
       ],
       "Create new password": [
         "新しいパスワードを作成する"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
+      ],
+      "Current search: ${ parts }. Change search": [
+        "現在の検索: ${ parts } 検索を変更"
       ],
       "Custom": [
         "カスタム"
@@ -846,6 +864,9 @@
       "Least read": [
         "既読数が少ない順"
       ],
+      "Let's go": [
+        "はじめよう"
+      ],
       "Load": [
         "読み込み"
       ],
@@ -963,6 +984,9 @@
       "More info: ${ safeTitle }": [
         "詳細: ${ safeTitle }"
       ],
+      "More options": [
+        "詳細設定を表示"
+      ],
       "More options for accounts": [
         "アカウントのその他のオプション"
       ],
@@ -1041,6 +1065,9 @@
       "New chat": [
         "新しいチャット"
       ],
+      "New folder": [
+        "新規フォルダー"
+      ],
       "New message": [
         "新しいメッセージ"
       ],
@@ -1082,9 +1109,6 @@
       ],
       "Open": [
         "開く"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } を開く"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } の設定を開く"
@@ -1200,8 +1224,8 @@
       "Remove": [
         "削除"
       ],
-      "Remove ${ attachmentName }": [
-        "${ attachmentName } を削除"
+      "Remove ${ file.name }": [
+        "${ file.name } を削除"
       ],
       "Remove button": [
         "ボタンを削除"
@@ -1322,6 +1346,12 @@
       ],
       "Search message content": [
         "メッセージ内容の検索"
+      ],
+      "Search messages": [
+        "メッセージを検索"
+      ],
+      "Searching in ${ folderName }. Change folder": [
+        "${ folderName }内を検索しています。フォルダを変更"
       ],
       "See business plans": [
         "ビジネスプランを表示"
@@ -1509,6 +1539,9 @@
       "Star": [
         "スターを付ける"
       ],
+      "Start free trial": [
+        "無料トライアルを開始"
+      ],
       "Start import": [
         "インポート開始"
       ],
@@ -1680,6 +1713,9 @@
       "Upgrade now": [
         "今すぐアップグレード"
       ],
+      "Upload": [
+        "アップロード"
+      ],
       "Upload and share files": [
         "ファイルをアップロードして共有"
       ],
@@ -1697,6 +1733,9 @@
       ],
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "データプライバシーのために${ VPN_SHORT_APP_NAME }を使用する"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
       ],
       "Use a different card": [
         "別のカードを使用"
@@ -1818,6 +1857,16 @@
     "Action Modal": {
       "Trust key": [
         "信頼された鍵"
+      ]
+    },
+    "Action: attachment": {
+      "Remove ${ attachmentName }": [
+        "${ attachmentName }を削除"
+      ]
+    },
+    "Action: calendar widget": {
+      "Open ${ CALENDAR_APP_NAME }": [
+        "${ CALENDAR_APP_NAME }を開く"
       ]
     },
     "Action: rename folder": {
@@ -1960,6 +2009,11 @@
       ],
       "Writing assistant seats": [
         "執筆アシスタントシート"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
       ]
     },
     "Alert": {
@@ -2352,6 +2406,9 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "以前のインポートの重複はスキップされます。Easy Switchの設定で元に戻すか、古いメールをインポートします。"
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "最新のメールから順にインポートされます。すでにインポート済みのメールが再度コピーされることはありません。"
       ]
@@ -4122,6 +4179,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "最初に組織を有効にし、メールアドレスをカスタマイズするように設定してください。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM、ウェブサイト、プリンターなどを接続。"
       ],
@@ -4176,6 +4236,9 @@
       "Get notified if your password or other data was leaked from a third-party service.": [
         "他社のサービスからパスワードやその他のデータが漏洩した場合に通知を受け取ります。"
       ],
+      "Google can't profile you here": [
+        "ここではGoogleはあなたをプロファイルできません"
+      ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "チームが機密性の高いビジネスおよびクライアント情報のパスワードを安全に保管できるよう支援します。"
       ],
@@ -4206,6 +4269,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "${ senderEmailAddress }からのメールは今後一切受信しません。"
       ],
+      "No ads, no trackers": [
+        "広告もトラッカーもなし"
+      ],
       "No ads. No trackers": [
         "広告もトラッカーも一切ありません"
       ],
@@ -4217,6 +4283,12 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }内からGmailの閲覧、返信、最新情報の確認が行えます"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "${ MAIL_APP_NAME }で新しいGmailのメールを受け取る。古いメールはGmailに残ります。"
+      ],
+      "request access from your admin": [
+        "Lumo執筆アシスタントを使用するには、管理者にアクセスをリクエストしてください。"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
         "メールを右クリックして「移動先」を選択するか、別のカテゴリにドラッグ＆ドロップしてください。今後、類似のメールは自動的にそちらに振り分けられます。"
@@ -4254,11 +4326,11 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "${ BRAND_NAME }でGmailメッセージの送受信を続けるには、アカウントを再接続してください。"
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME }で${ LUMO_SHORT_APP_NAME }を引き続き利用するには、サブスクリプションに追加してください。"
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを引き続き使用するには、${ requestAccessFromAdmin }。"
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME } で ${ LUMO_SHORT_APP_NAME } を引き続き利用するには、管理者にアクセス権を申請してください。"
+      "To continue to use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを引き続き使用するには、サブスクリプションを追加してください。"
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "執筆アシスタントを引き続き使用するには、サブスクリプションを追加してください。"
@@ -4278,11 +4350,14 @@
       "To start, give your organization a name.": [
         "まず、組織に名前を付けてください。"
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME }内で${ LUMO_SHORT_APP_NAME }を使うには、サブスクリプションに追加しましょう。"
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, ${ requestAccessFromAdmin }.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを使用するには、${ requestAccessFromAdmin }。"
       ],
-      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME }内で${ LUMO_SHORT_APP_NAME }を使うには、管理者にアクセスを頼んでください。"
+      "To use the ${ LUMO_SHORT_APP_NAME } writing assistant, add it to your subscription.": [
+        "${ LUMO_SHORT_APP_NAME }執筆アシスタントを使用するには、サブスクリプションを追加してください。"
+      ],
+      "To use the writing assistant and more, upgrade to ${ LUMO_SHORT_APP_NAME }.": [
+        "執筆アシスタントなどをさらに利用するには、${ LUMO_SHORT_APP_NAME } にアップグレードしましょう。"
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "メール トラッカー保護をオンにして、広告主などがお客様の位置情報やオンライン アクティビティを追跡しないようにします。"
@@ -4365,6 +4440,9 @@
       "Your account and data recovery methods are set.": [
         "アカウントとデータの回復手段が設定されています。"
       ],
+      "Your emails come with you": [
+        "あなたのメールはあなたとともに"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "お客様の無料の${ MAIL_APP_NAME }アカウントはストレージ容量が限られているため、直近のGmailメッセージから${ newUserStorageText }分のみインポートされます。"
       ],
@@ -4376,6 +4454,9 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "あなたのプランでは、合計${ MAX_SYNC_PAID_USER }件のGmailアドレスをサポートしています。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "すでに 10 個のエリアスを作成しました。${ BRAND_NAME }Unlimitedで無制限のエイリアスと 500 GBのストレージを獲得しましょう。"
@@ -4671,6 +4752,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } から外部アカウントに接続できません"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
       "${ error.message } for <${ email }>. You can add another key or disable encryption for this contact to resolve the issue.": [
         "<${ email }> で次のエラーが発生しました: ${ error.message }。この連絡先にほかのキーを追加するか、暗号化を無効にすることで問題は解決します。"
       ],
@@ -4761,6 +4845,9 @@
       "Cannot move item without a valid name, please rename the item first": [
         "有効な名前がないアイテムは移動できません。まずアイテムの名前を変更してください"
       ],
+      "Cannot send an empty message. Message is not sent.": [
+        "空メッセージを送ることはできません。メッセージは送信されていません。"
+      ],
       "Cannot set expiration longer than retention policy allows.": [
         "保持ポリシーで許可されているよりも長い有効期限を設定することはできません。"
       ],
@@ -4845,6 +4932,12 @@
       "Could not unlock this item": [
         "このアイテムをアンロックできませんでした"
       ],
+      "Couldn't save to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME }に保存できませんでした"
+      ],
+      "Couldn't save “${ shownFileName }” to ${ DRIVE_APP_NAME }": [
+        "「${ shownFileName }」は${ DRIVE_APP_NAME }に保存できませんでした"
+      ],
       "Creating documents in non-folders is not allowed": [
         "フォルダー以外の場所にドキュメントを作成することはできません"
       ],
@@ -4922,6 +5015,9 @@
       ],
       "Failed loading group members": [
         "グループメンバーの読み込みに失敗しました"
+      ],
+      "Failed to create folder": [
+        "フォルダーの作成に失敗しました"
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "ブックマークキーの復号に失敗しました: ${ message }"
@@ -5132,6 +5228,9 @@
       ],
       "No file data was received. Please try again.": [
         "ファイルデータを受け取っていません。再度お試しください。"
+      ],
+      "No file to upload": [
+        "アップロードするファイルがありません"
       ],
       "No valid address found": [
         "有効なアドレスが見つかりません"
@@ -5367,6 +5466,9 @@
       "Something went wrong while fetching available domains": [
         "利用可能なドメインのフェッチ中にエラーが発生しました"
       ],
+      "Something went wrong, please try again later": [
+        "問題が発生しました。後ほど再度お試しください。"
+      ],
       "Something went wrong. Please try again.": [
         "何か問題が発生しました。もう一度お試しください。"
       ],
@@ -5390,6 +5492,9 @@
       ],
       "That action can't be performed on emails in this folder": [
         "このフォルダ内のメールに対して、そのアクションを実行することはできません。"
+      ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
       ],
       "The amount due has changed. Please try again.": [
         "金額が変更されました。もう一度やり直してください。"
@@ -5447,6 +5552,9 @@
       ],
       "This action cannot be performed": [
         "このアクションを行うことはできません"
+      ],
+      "This attachment can't be saved to ${ DRIVE_APP_NAME }.": [
+        "この添付ファイルは${ DRIVE_APP_NAME }に保存できません。"
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "このフィールドは${ maximumLength }文字の最大値を超えています。"
@@ -5514,14 +5622,26 @@
       "Unexpected error, we can't import the files": [
         "予期しないエラーが発生したため、ファイルをインポートできません"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "不明な競合解決戦略: ${ strategy }"
+      ],
       "Unknown error": [
         "原因不明なエラーが発生しました"
       ],
       "Unknown error.": [
         "不明なエラーが発生しました。"
       ],
+      "Unknown location": [
+        "不明な場所"
+      ],
       "Unknown payment token status": [
         "支払いトークンの状態が不明です。"
+      ],
+      "Upload failed": [
+        "アップロードに失敗しました"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
       ],
       "Username must begin with a letter or digit": [
         "ユーザー名は英字か数字で始めなければいけません"
@@ -5538,8 +5658,17 @@
       "Verification keys for ${ signatureType } are not available": [
         "${ signatureType } の検証鍵を利用できません"
       ],
+      "We couldn't get the attachment from ${ MAIL_APP_NAME }.": [
+        "添付ファイルを${ MAIL_APP_NAME }から取得できませんでした。"
+      ],
       "We couldn’t send a verification code using this method.": [
         "この方法を使用して認証コードを送信することはできません。"
+      ],
+      "We hit a snag while encrypting your file.": [
+        "ファイルの暗号化中に問題が発生しました。"
+      ],
+      "We were not able to load some items": [
+        "一部のアイテムを読み込めませんでした"
       ],
       "Wrong billing address": [
         "請求先住所を変更"
@@ -5586,6 +5715,9 @@
       "You must set a name": [
         "名前を設定してください"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
+      ],
       "You reached the maximum number of connected addresses": [
         "連携可能なアドレス数の上限に達しました"
       ],
@@ -5606,6 +5738,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "一致する項目が多すぎるため、検索対象をより絞り込んでもう一度お試しください。"
+      ],
+      "“${ shownFileName }” can't be saved to ${ DRIVE_APP_NAME }.": [
+        "「${ shownFileName }」は${ DRIVE_APP_NAME }に保存できません。"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ 復号不可のデバイス"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ 復号できない名前"
       ]
     },
     "error": {
@@ -6847,6 +6988,9 @@
       "${ contactEmailsLength } Member": [
         "${ contactEmailsLength } 人のメンバー"
       ],
+      "${ contactGroupName } (${ numberOfContacts } member)": [
+        "${ contactGroupName } (${ numberOfContacts }人)"
+      ],
       "${ contactGroupName } (${ numberOfSelectedContacts }/${ numberOfContactsInGroup } member)": [
         "${ contactGroupName }(${ numberOfSelectedContacts }/${ numberOfContactsInGroup }人のメンバー)"
       ],
@@ -6922,6 +7066,12 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } のロゴ"
       ],
+      "${ label } filter added": [
+        "${ label }フィルタが追加されました"
+      ],
+      "${ label } filter removed": [
+        "${ label }フィルタは削除されました"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } には ${ BRAND_NAME } Scribe 執筆アシスタントが搭載されています"
       ],
@@ -6951,6 +7101,9 @@
       ],
       "${ n } unread conversation": [
         "${ n } 件の未読の会話"
+      ],
+      "${ n } unread message": [
+        "${ n } 件の未読メッセージ"
       ],
       "${ name } in ${ parentName }": [
         "${ parentName } 内の ${ name }"
@@ -7015,6 +7168,9 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength } / ${ contactsLength } 件の連絡先が選択されました"
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }個が選択済み"
+      ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } 件のフォルダーを選択済み"
       ],
@@ -7023,6 +7179,9 @@
       ],
       "${ storage } storage": [
         "${ storage } ストレージ"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
       ],
       "${ subscription.UnreadMessageCount } unread": [
         "${ subscription.UnreadMessageCount } 件が未読"
@@ -7141,6 +7300,9 @@
       "Account successfully updated": [
         "アカウントが正常に更新されました。"
       ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "${ count }ドメインでメールを受信できるよう、${ MAIL_APP_NAME }を有効化しましょう。"
+      ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
         "${ domainName }でメールを受信できるよう、${ MAIL_APP_NAME }を有効化しましょう。${ activateLink }"
       ],
@@ -7200,6 +7362,9 @@
       ],
       "All (${ totalFoldersCount } label)": [
         "すべて (${ totalFoldersCount } 件のラベル)"
+      ],
+      "All filters removed": [
+        "すべてのフィルターを解除しました"
       ],
       "All messages from this mailing list will be marked as read.": [
         "このメーリングリストからのすべてのメッセージは、既読としてマークされます。"
@@ -7410,6 +7575,9 @@
       ],
       "Change your theme": [
         "テーマを変更する"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "気が変わりましたか？${ unsubscribedLink }で見つけることができます。"
       ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "${ LUMO_SHORT_APP_NAME } とチャットして、メールの検索、閲覧、整理、下書きを作成できます。"
@@ -8545,6 +8713,9 @@
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "ニュースレターや迷惑メールの配信リストから、${ hideMyEmailAliasesLink }で自分のメールアドレスを守りましょう。"
       ],
+      "Protect your emails against future quantum computers by turning on post-quantum encryption.": [
+        "将来の量子コンピュータに対抗するため、ポスト量子暗号化を有効にしてメールを保護してください。"
+      ],
       "Public sharing of documents is not yet supported.": [
         "ドキュメントの公開共有はまだサポートされていません。"
       ],
@@ -8878,6 +9049,9 @@
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "ストレージ機能はこのブラウザではサポートされていません。コンテンツの検索を有効にするためには、このサポートが必要です。"
       ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
       "Subject": [
         "件名"
       ],
@@ -8943,6 +9117,9 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "ご登録ありがとうございます。安全なブラウジングをお楽しみください！"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "月に約 ${ emailCount } 通のメールが減り、過去のメールはここに残ります。"
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "このページを離れると入力したデータの下書きは保存されません。"
@@ -9033,6 +9210,9 @@
       ],
       "This file is too large to preview": [
         "このファイルは、非常に大きいためプレビューできません"
+      ],
+      "This folder is empty": [
+        "このフォルダーは空です"
       ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "この Gmail アドレスは、別の ${ BRAND_NAME } アカウント（${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ WALLET_SHORT_APP_NAME }、${ LUMO_SHORT_APP_NAME } AI など）に登録されています。現在、シームレスに連携できるよう改善を進めておりますが、現時点ではいくつかの手順を実行していただく必要があります。"
@@ -9126,6 +9306,9 @@
       ],
       "This message will expire tomorrow at ${ value }": [
         "このメッセージの有効期限は明日の ${ value } までです"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
       ],
       "This only needs to be done once.": [
         "一度だけ行えばいい操作です。"
@@ -9349,6 +9532,9 @@
       "Upload picture": [
         "写真をアップロード"
       ],
+      "Uploaded": [
+        "アップロード完了"
+      ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name }を${ DRIVE_SHORT_APP_NAME }へアップロード中"
       ],
@@ -9367,6 +9553,9 @@
       "Use keyboard shortcuts to manage your email faster.": [
         "キーボードショートカットを使ってメールを素早く管理します。"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
       "Users": [
         "ユーザー"
       ],
@@ -9381,6 +9570,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "バージョン番号がクリップボードにコピーされました"
+      ],
+      "View only": [
+        "閲覧のみ"
       ],
       "View request": [
         "リクエストを表示"
@@ -9529,6 +9721,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } プランに含まれるストレージを超えるストレージを使用しています。 ダウングレードするには、データを削除してください。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
       "You can add it as an attachment or display it inline in your mail body.": [
         "添付ファイルを追加するか、メール内に直接インラインで表示させることができます。"
       ],
@@ -9570,6 +9765,9 @@
       ],
       "You cannot reply from the invited address.": [
         "招待されたアドレスから返信することはできません。"
+      ],
+      "You cannot undo this action.": [
+        "この操作は取り消すことができません。"
       ],
       "You do not have any messages here": [
         "ここにはメッセージがありません"
@@ -9619,14 +9817,14 @@
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "このメールには件名がありません。このままメッセージを送信しますか？"
       ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "ストレージ容量の100%に達しました。新しいメッセージを作成するには、ストレージ容量を少し空けるか、容量追加のためにアップグレードしましょう。"
-      ],
       "You have reached the maximum number of 5 replies.": [
         "返信数の上限（5件）に達しました。"
       ],
       "You may be redirected to your bank’s website.": [
         "銀行のウェブサイトに移動する場合があります。"
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
       ],
       "You selected **${ checked } conversation** in your ${ categoryLabel } category": [
         "${ categoryLabel } カテゴリで **${ checked } 件の会話** を選択しました"
@@ -9664,6 +9862,9 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "${ trialEndsOnFormatted }より前にキャンセルした場合、請求はされません。"
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "${ MAIL_APP_NAME }を有効化するまで、${ count }ドメインにメールは届きません。設定→ドメイン名からいつでも有効化できます。"
+      ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "${ MAIL_APP_NAME }を有効化するまで、${ domainName }にメールは届きません。設定→ドメイン名からいつでも有効化できます。"
       ],
@@ -9700,6 +9901,12 @@
       "You've unsubscribed from ${ name }.": [
         "${ name }の購読を解除しました。"
       ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount }件のメーリングリストの購読を解除しました。過去のメールはそのまま残ります。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount }件のメーリングリストの購読を解除しました。"
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "あなたの ${ BRAND_NAME } アカウントは、現在停止されています。28 日が経過すると、メールが受信トレイに届かなくなり、Drive の共有リンクがブロックされ、新しいファイルをアップロードできなくなります。通常のサービスを再開するには、未払いの請求をお支払いください。"
       ],
@@ -9726,6 +9933,9 @@
       ],
       "Your email address was exposed:": [
         "メールアドレスが漏洩しました:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
       ],
       "Your email will only be used for this one-time verification.": [
         "メールアドレスは、この一度限りの認証にのみ使用されます。"
@@ -9807,6 +10017,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "お客様のサブスクリプションは${ renewalTime }に自動的に更新されます。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "トライアルは${ timeRemaining }に終了します。"
@@ -10377,6 +10590,9 @@
       "Confirm password": [
         "パスワードの確認"
       ],
+      "Connect and import": [
+        "接続とインポート"
+      ],
       "Contacts": [
         "連絡先"
       ],
@@ -10418,6 +10634,9 @@
       ],
       "Current context": [
         "現在のコンテキスト"
+      ],
+      "Custom date range": [
+        "カスタム期間"
       ],
       "Date": [
         "日付"
@@ -10668,6 +10887,9 @@
       "Integrated 2FA authenticator": [
         "2要素認証システムの統合"
       ],
+      "Item #${ position }": [
+        "アイテム #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "キーボードショートカット: ${ shortcut }"
       ],
@@ -10709,6 +10931,9 @@
       ],
       "Let our AI help with this request": [
         "AIにこのリクエストを手伝ってもらう"
+      ],
+      "Limited-time offer": [
+        "期間限定オファー"
       ],
       "Location": [
         "場所"
@@ -10752,6 +10977,9 @@
       "Model": [
         "モデル"
       ],
+      "Modified": [
+        "更新日時"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } を移動"
       ],
@@ -10781,6 +11009,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "少なくとも ${ MIN_PASSWORD_LENGTH } 文字以上でなければなりません"
+      ],
+      "My files": [
+        "マイファイル"
       ],
       "Name": [
         "名前"
@@ -10968,6 +11199,9 @@
       "Scrollable content": [
         "スクロール可能なコンテンツ"
       ],
+      "Search": [
+        "検索"
+      ],
       "Search in": [
         "検索対象"
       ],
@@ -10983,6 +11217,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "${ CALENDAR_APP_NAME }で予約ページと利用可能な時間を共有し、${ MEET_APP_NAME }で安全な会議をホストしましょう。"
       ],
+      "Shared with me": [
+        "自分と共有"
+      ],
       "Sieve script": [
         "Sieve スクリプト"
       ],
@@ -10994,6 +11231,9 @@
       ],
       "Single messages": [
         "個別メッセージ表示"
+      ],
+      "Size": [
+        "サイズ"
       ],
       "Size:": [
         "サイズ:"
@@ -11039,6 +11279,9 @@
       ],
       "Strong password": [
         "強力なパスワード"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ],
       "Subject:": [
         "件名:"
@@ -12874,6 +13117,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "「${ ellipsedName }」を作成しました"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } が作成されました"
       ],
@@ -13227,6 +13473,9 @@
       ],
       "iOS": [
         "iOS"
+      ],
+      "Just exploring for now": [
+        "今はただ探索中です"
       ],
       "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
         "今のメールはそのまま使い、より高いプライバシーが必要なメールには${ BRAND_NAME }を使う"
@@ -13755,6 +14004,9 @@
       "Edit billing address": [
         "請求先アドレスを編集"
       ],
+      "Expiry": [
+        "有効期限"
+      ],
       "Got it": [
         "分かりました"
       ],
@@ -14172,6 +14424,9 @@
       "Search parent folder": [
         "親フォルダーを検索"
       ],
+      "Search…": [
+        "検索…"
+      ],
       "Select": [
         "選択してください"
       ],
@@ -14231,6 +14486,9 @@
       ],
       "Your organization name": [
         "あなたの組織の名前"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ],
       "yourdomain.com": [
         "yourdomain.com"
@@ -14535,6 +14793,61 @@
       ],
       "No unread messages found": [
         "未読メッセージは見つかりませんでした"
+      ]
+    },
+    "Search date": {
+      "${ name }: ${ day }": [
+        "${ name }: ${ day }"
+      ],
+      "Last 30 days": [
+        "過去30日間"
+      ],
+      "Last 7 days": [
+        "過去7日間"
+      ]
+    },
+    "Search filter": {
+      "${ count } filter": [
+        "${ count }件のフィルター"
+      ],
+      "Category": [
+        "カテゴリー"
+      ],
+      "Category:": [
+        "カテゴリー："
+      ],
+      "Custom range": [
+        "カスタム期間"
+      ],
+      "Custom range…": [
+        "カスタム期間…"
+      ],
+      "Date": [
+        "日付"
+      ],
+      "Date:": [
+        "日付:"
+      ],
+      "Has attachment": [
+        "添付ファイルあり"
+      ],
+      "Has attachments": [
+        "添付ファイルあり"
+      ],
+      "Label": [
+        "ラベル"
+      ],
+      "Label:": [
+        "ラベル:"
+      ],
+      "Remove ${ label }": [
+        "${ label }を削除"
+      ],
+      "Starred": [
+        "スター付き"
+      ],
+      "Unread": [
+        "未読"
       ]
     },
     "Section": {
@@ -16403,8 +16716,14 @@
       "Collaborate on documents": [
         "ドキュメントの共同編集"
       ],
+      "Computers": [
+        "コンピューター"
+      ],
       "Confirm recipient address?": [
         "宛先のアドレスを確認しますか?"
+      ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
       ],
       "Connect a Gmail address": [
         "Gmail アドレスを接続する"
@@ -16459,6 +16778,9 @@
       ],
       "Create new group": [
         "新しいグループを作成"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
       ],
       "Currency": [
         "通貨"
@@ -16529,6 +16851,9 @@
       "Desktop": [
         "デスクトップ"
       ],
+      "Devices": [
+        "デバイス"
+      ],
       "Disconnected from Gmail": [
         "Gmailから切断しました"
       ],
@@ -16537,6 +16862,9 @@
       ],
       "Distraction-free emailing": [
         "自由なメール送信"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
       ],
       "Don't give spam a chance": [
         "迷惑メールを送らせない"
@@ -16591,6 +16919,9 @@
       ],
       "Enable message content search": [
         "メッセージ内容の検索を有効化"
+      ],
+      "Encryption built for tomorrow": [
+        "明日を見据えた暗号化"
       ],
       "Enhance security with 2FA": [
         "2要素認証でセキュリティを強化"
@@ -16862,6 +17193,9 @@
       "Multiple accounts, 1 private inbox": [
         "複数のアカウント、1つのプライベート受信トレイ"
       ],
+      "My files": [
+        "マイファイル"
+      ],
       "Need more aliases?": [
         "もっとエイリアスが必要ですか？"
       ],
@@ -16963,6 +17297,9 @@
       ],
       "Phone numbers": [
         "電話番号"
+      ],
+      "Photos": [
+        "写真"
       ],
       "Preview": [
         "プレビュー"
@@ -17141,6 +17478,9 @@
       "Share your link": [
         "リンクを共有"
       ],
+      "Shared with me": [
+        "私と共有中"
+      ],
       "Sign in and grant access": [
         "サインインして権限を付与"
       ],
@@ -17165,6 +17505,9 @@
       "Snooze:": [
         "スヌーズ:"
       ],
+      "Sort files/folders": [
+        "ファイル・フォルダーの並べ替え"
+      ],
       "Special offer": [
         "特別オファー"
       ],
@@ -17173,9 +17516,6 @@
       ],
       "Start import process": [
         "インポートを開始"
-      ],
-      "Storage capacity warning": [
-        "ストレージ容量の警告"
       ],
       "Subject missing": [
         "件名がありません"
@@ -17362,6 +17702,9 @@
       ],
       "Your shorter address is now ready": [
         "短いアドレスの準備ができました"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ]
     },
     "Title header for keys table": {
@@ -17604,6 +17947,17 @@
       ],
       "Try a shorter username (${ n } character max)": [
         "もっと短いユーザ名にしてください (${ n } 文字以内)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "名前は${ MAX_NAME_LENGTH }文字以内で入力してください"
+      ],
+      "Name must not be empty": [
+        "名前を入力してください"
+      ],
+      "Name must not contain slashes (/)": [
+        "名前にスラッシュ (/) を含めることはできません。"
       ]
     },
     "Video control": {

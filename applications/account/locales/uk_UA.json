@@ -458,6 +458,9 @@
       "Create Gateway": [
         "Створити мережевий шлюз"
       ],
+      "Create key": [
+        "Створити ключ"
+      ],
       "Create label": [
         "Створити мітку"
       ],
@@ -503,6 +506,9 @@
       "Delete": [
         "Видалити"
       ],
+      "Delete ${ token.Name }": [
+        "Видалити ${ token.Name }"
+      ],
       "Delete account": [
         "Видалити обліковий запис"
       ],
@@ -520,6 +526,9 @@
       ],
       "Delete group": [
         "Видалити групу"
+      ],
+      "Delete key": [
+        "Видалити ключ"
       ],
       "Delete link": [
         "Видалити посилання"
@@ -3325,6 +3334,37 @@
         "Розгорнути"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Скасувати"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not load usage.": [
+        "Не вдалося завантажити інформацію про використання."
+      ],
+      "Could not retrieve your encryption key": [
+        "Не вдалося отримати ваш ключ шифрування"
+      ],
+      "Failed to create API key": [
+        "Не вдалося створити API-ключ"
+      ],
+      "Failed to delete API key": [
+        "Не вдалося видалити API-ключ"
+      ],
+      "Failed to load API keys": [
+        "Не вдалося завантажити API-ключі"
+      ],
+      "Name is required": [
+        "Назва є обов’язковою"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Назва має містити не більше ніж 191 символ"
+      ],
+      "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
+        "Поріг повинен бути цілим числом у межах від ${ formattedMinThreshold } до ${ formattedMaxThreshold }"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Доступ до передових моделей ШІ"
@@ -3393,8 +3433,17 @@
       "AI assistant that respects your privacy": [
         "Помічник зі штучним інтелектом, який поважає вашу приватність"
       ],
+      "Expires tomorrow": [
+        "Термін дії закінчується завтра"
+      ],
       "High-speed chats and advanced AI features.": [
         "Високошвидкісні чати та передові функції ШІ."
+      ],
+      "Loading usage…": [
+        "Завантаження даних про використання…"
+      ],
+      "Not priced yet": [
+        "Ціна ще не визначена"
       ],
       "Open source": [
         "Відкритий програмний код"
@@ -3403,12 +3452,72 @@
         "Приватні відеодзвінки для важливих розмов."
       ]
     },
+    "collider_2025: Label": {
+      "Admin": [
+        "Адміністратор"
+      ],
+      "Member": [
+        "Учасник"
+      ],
+      "Output": [
+        "Вивід"
+      ],
+      "Unknown member": [
+        "Невідомий учасник"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Назад до розмов"
       ],
       "Conversations": [
         "Розмови"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "API-ключ видалено"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 рік"
+      ],
+      "180 days": [
+        "180 днів"
+      ],
+      "30 days": [
+        "30 днів"
+      ],
+      "90 days": [
+        "90 днів"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Активний"
+      ],
+      "Expired": [
+        "Протермінований"
+      ],
+      "Expiring soon": [
+        "Термін дії скоро закінчується"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Створити новий API-ключ"
+      ],
+      "No API keys yet": [
+        "Ще немає жодного API-ключа"
+      ],
+      "Your new API key": [
+        "Ваш новий API-ключ"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Цей ключ відображається лише один раз. Скопіюйте його зараз."
       ]
     },
     "color": {
@@ -14172,6 +14281,9 @@
       "Create password": [
         "Створити пароль"
       ],
+      "Created": [
+        "Створено"
+      ],
       "Credits": [
         "Кредити"
       ],
@@ -14391,6 +14503,9 @@
       "Expires": [
         "Термін дії"
       ],
+      "Expires in": [
+        "Термін дії закінчується через"
+      ],
       "File": [
         "Файл"
       ],
@@ -14540,6 +14655,9 @@
       ],
       "Key": [
         "Ключ"
+      ],
+      "Key name": [
+        "Назва ключа"
       ],
       "Key strength": [
         "Надійність ключа"
@@ -15095,6 +15213,9 @@
       ],
       "Statement": [
         "Відомість"
+      ],
+      "Status": [
+        "Статус"
       ],
       "Sticky labels": [
         "Липкі мітки"
@@ -16682,9 +16803,6 @@
       ],
       "Back": [
         "Назад"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Повернутися до ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Назад до календаря"
@@ -19605,6 +19723,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "наприклад, https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "наприклад, Мій скрипт автоматизації"
+      ],
       "E.g., ": [
         "Наприклад, "
       ],
@@ -19863,11 +19984,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "Покращити до ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Ви повинні оновити всі програми ${ BRAND_NAME }**: ваші нові ключі не працюватимуть у старіших версіях програм."
       ]
     },
     "PQC key generation": {
@@ -25312,6 +25428,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Керуйте файлами на різних пристроях у Windows, Mac, Android та iOS."
+      ],
+      "Members": [
+        "Учасники"
       ],
       "Messages": [
         "Повідомлення"

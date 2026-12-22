@@ -500,6 +500,9 @@
       "Create Gateway": [
         "إنشاء بوابة"
       ],
+      "Create key": [
+        "إنشاء مفتاح"
+      ],
       "Create label": [
         "إنشاء تسمية"
       ],
@@ -548,6 +551,9 @@
       "Delete": [
         "احذف"
       ],
+      "Delete ${ token.Name }": [
+        "حذف ${ token.Name }"
+      ],
       "Delete account": [
         "حذف الحساب"
       ],
@@ -568,6 +574,9 @@
       ],
       "Delete group": [
         "حذف المجموعة"
+      ],
+      "Delete key": [
+        "حذف المفتاح"
       ],
       "Delete link": [
         "حذف الرابط"
@@ -2063,8 +2072,8 @@
       ],
       "${ ips } dedicated VPN servers": [
         "لا يوجد خادم VPN مخصص ${ ips }",
-        "خادم VPN مخصص واحد ${ ips }",
-        "خادمان VPN مخصصان ${ ips }",
+        " ${ ips } خادم VPN مخصص",
+        "${ ips } خادما VPN مخصصان",
         "${ ips } خوادم VPN مخصصة",
         "${ ips } خادم VPN مخصص",
         "${ ips } خادم VPN مخصص"
@@ -2127,7 +2136,7 @@
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيصان لـ ${ MEET_APP_NAME }",
         "${ seats } تراخيص لـ ${ MEET_APP_NAME }",
-        "${ seats } ترخيصاً لـ ${ MEET_APP_NAME }",
+        "${ seats } ترخيصًا لـ ${ MEET_APP_NAME }",
         "${ seats } ترخيص لـ ${ MEET_APP_NAME }"
       ],
       "${ seats } writing assistant seats": [
@@ -2676,7 +2685,7 @@
         "${ n } شهر",
         "${ n } شهران",
         "${ n } أشهر",
-        "${ n } شهراً",
+        "${ n } شهرًا",
         "${ n } شهر"
       ],
       "${ n } years": [
@@ -3396,7 +3405,7 @@
         "VPN خاص وفائق السرعة"
       ],
       "Up to ${ numberOfUsers } users": [
-        "ما يصل إلى ${ numberOfUsers } مستخدمًا",
+        "ما يصل إلى ${ numberOfUsers } مستخدمًا ",
         "${ numberOfUsers } مستخدم",
         "ما يصل إلى ${ numberOfUsers } مستخدمين",
         "ما يصل إلى ${ numberOfUsers } مستخدم",
@@ -3416,7 +3425,7 @@
       "${ n } months": [
         "${ n } شهر",
         "${ n } شهر",
-        "شهران (${ n })",
+        "${ n } شهران",
         "${ n } أشهر",
         "${ n } شهرًا",
         "${ n } شهر"
@@ -3455,7 +3464,7 @@
         "المجموع الفرعي لـ ${ cycle } شهر",
         "المجموع الفرعي لـ ${ cycle } شهور",
         "المجموع الفرعي لـ ${ cycle } أشهر",
-        "المجموع الفرعي لـ ${ cycle } شهراً",
+        "المجموع الفرعي لـ ${ cycle } شهرًا",
         "المجموع الفرعي لـ ${ cycle } شهر"
       ],
       "Summary": [
@@ -3479,6 +3488,31 @@
       ],
       "Expand": [
         "توسيع"
+      ]
+    },
+    "collider_2025: Action": {
+      "Cancel": [
+        "إلغاء"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "تعذر استرداد مفتاح التشفير الخاص بك"
+      ],
+      "Failed to create API key": [
+        "فشل في إنشاء مفتاح واجهة برمجة التطبيقات"
+      ],
+      "Failed to delete API key": [
+        "فشل في حذف مفتاح واجهة برمجة التطبيقات"
+      ],
+      "Failed to load API keys": [
+        "فشل تحميل واجهة برمجة التطبيقات (API)"
+      ],
+      "Name is required": [
+        "الاسم مطلوب"
+      ],
+      "Name must be 191 characters or fewer": [
+        "يجب ألا يتجاوز الاسم 191 حرفًا"
       ]
     },
     "collider_2025: feature": {
@@ -3534,8 +3568,19 @@
       ]
     },
     "collider_2025: Info": {
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "سيتوقف \"${ tokenToDelete.Name }\" عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء."
+      ],
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } هو ذكاء اصطناعي يضع الخصوصية أولاً، ويساعدك على إنجاز المزيد مع الحفاظ على أمان بياناتك. أطلق العنان لإمكاناته الكاملة واستمتع بالوصول المبكر إلى الميزات الجديدة فور تقديمها."
+      ],
+      "About ${ estimatedDays } days left at current usage": [
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي",
+        "متبقٍ نحو ${ estimatedDays } من الأيام وفقًا لمعدل الاستخدام الحالي"
       ],
       "Add ${ LUMO_APP_NAME }": [
         "إضافة ${ LUMO_APP_NAME }"
@@ -3549,14 +3594,52 @@
       "AI assistant that respects your privacy": [
         "مساعد الذكاء الاصطناعي الذي يحترم خصوصيتك"
       ],
+      "API key creation is turned off for your organization.": [
+        "تم إيقاف إنشاء مفاتيح واجهة برمجة التطبيقات (API keys) لمؤسستك."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "اطلب من مسؤول مؤسستك تخصيص مقعد لك في ${ LUMO_SHORT_APP_NAME } لتتمكن من إنشاء مفاتيح API."
+      ],
+      "Expired ${ date }": [
+        "انتهت الصلاحية في ${ date }"
+      ],
+      "Expires ${ date }": [
+        "تنتهي الصلاحية في ${ date }"
+      ],
+      "Expires today": [
+        "تنتهي صلاحيته اليوم"
+      ],
+      "Expires tomorrow": [
+        "تنتهي صلاحيتها غدا"
+      ],
       "High-speed chats and advanced AI features.": [
         "دردشات عالية السرعة وميزات ذكاء اصطناعي متقدمة."
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "أقل من ${ formattedMinimum } من الأرصدة"
+      ],
+      "Loading usage…": [
+        "جاري تحميل بيانات الاستخدام..."
+      ],
+      "No longer active in the organization": [
+        "لم يعد نشطًا في المؤسسة"
       ],
       "Open source": [
         "مفتوح المصدر"
       ],
       "Private video calls for the conversations that matter.": [
         "مكالمات فيديو خاصة للمحادثات المهمة."
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "لقد قامت مؤسستك بإيقاف إنشاء مفاتيح واجهة برمجة التطبيقات (API keys). يرجى التواصل مع المسؤول."
+      ]
+    },
+    "collider_2025: Label": {
+      "Former and disabled members": [
+        "الأعضاء السابقون والأعضاء المعطّلة حساباتهم"
+      ],
+      "Output": [
+        "المخرجات"
       ]
     },
     "collider_2025: Navigation": {
@@ -3565,6 +3648,67 @@
       ],
       "Conversations": [
         "محادثات"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "تم حذف مفتاح API"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "سنة واحدة"
+      ],
+      "180 days": [
+        "180 يوما"
+      ],
+      "30 days": [
+        "30 يوما"
+      ],
+      "90 days": [
+        "90 يوما"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "نشط"
+      ],
+      "API requests are paused.": [
+        "تم إيقاف طلبات واجهة برمجة التطبيقات مؤقتًا."
+      ],
+      "Automatic top-up failed.": [
+        "فشلت تعبئة الرصيد التلقائية."
+      ],
+      "Automatic top-up paused.": [
+        "تم إيقاف تعبئة الرصيد التلقائية مؤقتًا."
+      ],
+      "Expired": [
+        "منتهية الصلاحية"
+      ],
+      "Expiring soon": [
+        "تنتهي صلاحيتها قريبا"
+      ],
+      "Your API balance is running low.": [
+        "رصيد واجهة برمجة التطبيقات (API) الخاص بك منخفض."
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "قم بإنشاء مفتاح API جديد"
+      ],
+      "Delete API key?": [
+        "حذف مفتاح API؟"
+      ],
+      "No API keys yet": [
+        "لا توجد مفاتيح API حتى الآن"
+      ],
+      "Your new API key": [
+        "مفتاح API الجديد الخاص بك"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "هذه هي المرة الوحيدة التي سترى فيها هذا المفتاح. انسخها الآن."
       ]
     },
     "color": {
@@ -6765,10 +6909,10 @@
       ],
       "You reached the maximum of ${ limit } emergency contacts.": [
         "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
-        "تم الوصول إلى الحد الأقصى وهو جهة اتصال واحدة للطوارئ (${ limit }).",
-        "تم الوصول إلى الحد الأقصى وهو جهتا اتصال للطوارئ (${ limit }).",
-        "تم الوصول إلى الحد الأقصى وهو ${ limit } جهات اتصال للطوارئ.",
-        "تم الوصول إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهتا اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهات اتصال للطوارئ.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ.",
         "لقد وصلت إلى الحد الأقصى وهو ${ limit } جهة اتصال للطوارئ."
       ],
       "You will be notified when someone requests emergency access.": [
@@ -7922,10 +8066,10 @@
     "Export calendar": {
       "${ totalProcessed }/${ totalToProcess } events exported": [
         "لم يتم تصدير أي أحداث ${ totalProcessed }/${ totalToProcess }",
-        "تم تصدير حدث واحد من ${ totalProcessed }/${ totalToProcess }",
-        "تم تصدير حدثين من ${ totalProcessed }/${ totalToProcess }",
-        "تم تصدير ${ totalProcessed }/${ totalToProcess } أحداث",
-        "تم تصدير ${ totalProcessed }/${ totalToProcess } حدثًا",
+        " تم تصدير ${ totalProcessed }/${ totalToProcess } حدث",
+        " تم تصدير ${ totalProcessed }/${ totalToProcess } حدثين",
+        " تم تصدير ${ totalProcessed }/${ totalToProcess } حدثين",
+        " تم تصدير ${ totalProcessed }/${ totalToProcess } حدثين",
         "تم تصدير ${ totalProcessed }/${ totalToProcess } حدثين"
       ],
       "Calendar successfully exported. You can now save the ICS file.": [
@@ -8069,10 +8213,10 @@
         "معلق"
       ],
       "Pending invitations": [
-        "لا توجد دعوات معلقة",
-        "دعوة واحدة معلقة",
-        "دعوتان معلقتان",
-        "دعوات معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
+        "دعوة معلقة",
         "دعوة معلقة",
         "دعوة معلقة"
       ],
@@ -8510,6 +8654,16 @@
       ],
       "Security keys": [
         "مفاتيح الأمان"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security keys, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها.",
+        "عند استخدام أكثر من ${ maxReliableSecurityKeyLength } من مفاتيح الأمان، قد يفشل تسجيل الدخول على الإصدارات الأقدم من macOS وiOS، على سبيل المثال في متصفحي Safari وFirefox. إذا حدث ذلك، فأزل مفاتيح الأمان الذي لم تعد تستخدمها."
       ]
     },
     "file size format": {
@@ -9587,6 +9741,14 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } يحتاج إلى إذنك ل ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات",
+        "الوصول إلى ${ areas } من الصفحات"
+      ],
       "${ boldName } will be set as default calendar.": [
         "سيتم تعيين ${ boldName } تقويمًا افتراضيًا."
       ],
@@ -9639,6 +9801,46 @@
         "${ calendarsToBeMergedCount } تقويمًا مدمجًا",
         "${ calendarsToBeMergedCount } تقويمات مدمجة"
       ],
+      "${ changes } permissions": [
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات",
+        "${ changes } من الأذونات"
+      ],
+      "${ changes }/${ total } permissions": [
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات",
+        "${ changes }/${ total } من الأذونات"
+      ],
+      "${ count } groups": [
+        "${ count } من المجموعات",
+        "${ count } مجموعة",
+        "مجموعتان (${ count })",
+        "${ count } مجموعات",
+        "${ count } مجموعةً",
+        "${ count } مجموعة"
+      ],
+      "${ count } users": [
+        "${ count } من المستخدمين",
+        "${ count } مستخدم",
+        "مستخدمان (${ count })",
+        "${ count } مستخدمين",
+        "${ count } مستخدمًا",
+        "${ count } مستخدم"
+      ],
+      "${ count } users connected": [
+        "${ count } من المستخدمين المتصلين",
+        "${ count } مستخدم متصل",
+        "مستخدمان متصلان (${ count })",
+        "${ count } مستخدمين متصلين",
+        "${ count } مستخدمًا متصلًا",
+        "${ count } مستخدم متصل"
+      ],
       "${ countriesCount } countries enabled": [
         "${ countriesCount } من البلدان المفعلة",
         "تم تفعيل بلد واحد (${ countriesCount })",
@@ -9651,7 +9853,7 @@
         "${ current } من ${ total }"
       ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
-        "${ DataLockedText }، ولكن يمكن استعادتها باستخدام ${ RecoveryContactsLink }:"
+        "${ DataLockedText }، ولكن يمكن استعادتها باستخدام ${ RecoveryContactsLink }:\n"
       ],
       "${ discountPercent }% discount": [
         "خصم ${ discountPercent }%"
@@ -9675,6 +9877,22 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: معاينة منخفضة الدقة"
+      ],
+      "${ groupCount } groups selected": [
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات",
+        "تم تحديد ${ groupCount } من المجموعات"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }",
+        "تم تحديد ${ groupPart } و${ userPart }"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } من أفراد عائلتك يستخدمون المصادقة الثنائية.",
@@ -9883,6 +10101,14 @@
         "${ remainingAddresses.length } عنوانًا إضافيًا",
         "${ remainingAddresses.length } عنوانًا إضافيًا"
       ],
+      "${ requestCount } new sign-ins to your ${ BRAND_NAME } account need your approval.": [
+        "${ requestCount } من عمليات تسجيل الدخول الجديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عمليتا تسجيل دخول جديدتان إلى حسابك في ${ BRAND_NAME } تحتاجان إلى موافقتك.",
+        "${ requestCount } عمليات تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك.",
+        "${ requestCount } عملية تسجيل دخول جديدة إلى حسابك في ${ BRAND_NAME } تحتاج إلى موافقتك."
+      ],
       "${ resultsCount } results found": [
         "عُثر على ${ resultsCount } من النتائج",
         "تم العثور على نتيجة واحدة (${ resultsCount })",
@@ -9939,8 +10165,8 @@
         "لم يتم العثور على أي مستخدم ${ total }",
         "تم العثور على مستخدم واحد (${ total })",
         "تم العثور على مستخدمين اثنين (${ total })",
-        "تم العثور على ${ total } مستخدمين",
-        "تم العثور على ${ total } مستخدمًا",
+        "تم العثور على ${ total } مستخدمين.",
+        "تم العثور على ${ total } مستخدمًا.",
         "تم العثور على ${ total } مستخدم."
       ],
       "${ url } added.": [
@@ -9948,6 +10174,14 @@
       ],
       "${ url } deleted.": [
         "تم حذف ${ url }."
+      ],
+      "${ userCount } users selected": [
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين",
+        "تم تحديد ${ userCount } من المستخدمين"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "يُخفي ${ VPN_SHORT_APP_NAME } حركة المرور الخاصة بك. ويُخفي ${ PASS_SHORT_APP_NAME } هويتك\n— مع عناوين **hide-my-email** غير محدودة و**تنبيهات الويب المظلم** إذا تم تسريب بياناتك في أي وقت."
@@ -10703,11 +10937,11 @@
         "جارٍ إنشاء خوادم البوابة: ${ serverNumber }/${ total }"
       ],
       "Creating gateway with ${ total } servers": [
-        "لا يتم إنشاء أي بوابة لعدم وجود خوادم (${ total })",
-        "جارٍ إنشاء بوابة باستخدام خادم واحد (${ total })",
-        "جارٍ إنشاء بوابة باستخدام خادمين (${ total })",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادمين",
         "جارٍ إنشاء بوابة باستخدام ${ total } خوادم",
-        "جارٍ إنشاء بوابة باستخدام ${ total } خادمًا",
+        "جارٍ إنشاء بوابة باستخدام ${ total } خادم",
         "جارٍ إنشاء بوابة باستخدام ${ total } خوادم"
       ],
       "Creating your account": [
@@ -12861,6 +13095,9 @@
       "To work properly, each filter must contain at least a name and a valid Sieve script. You can ${ link }.": [
         "لكي يعمل كل مرشح بشكل صحيح، يجب أن يحتوي على اسم ونص برمجى Sieve صالحين على الأقل. يمكن ${ link }."
       ],
+      "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
+        "اشحن رصيد واجهة API الخاصة بـ ${ LUMO_SHORT_APP_NAME }. يُخصم استخدام واجهة API من هذا الرصيد."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "اشحن حسابك بأرصدة يمكنك استخدامها للاشتراك في خطة جديدة أو تجديد خطتك الحالية. حصل على رصيد واحد مقابل كل ${ i18nCurrency } يتم إنفاقه."
       ],
@@ -13202,6 +13439,14 @@
       ],
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "باستخدام ${ AUTHENTICATOR_APP_NAME }، يمكنك:"
+      ],
+      "With ${ groupUserCount } users assigned to the role via a group": [
+        "مع عدم تعيين أي مستخدم (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدم واحد (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين مستخدمَين (${ groupUserCount }) لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمين لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدمًا لهذا الدور عبر مجموعة",
+        "مع تعيين ${ groupUserCount } مستخدم لهذا الدور عبر مجموعة"
       ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "مع خطة ${ boldProfessionalPlan }، يمكن شراء ${ boldDedicatedServers } للمؤسسة، وإعداد ${ boldGateways } للتحكم في المستخدمين الذين يمكنهم الوصول إليها."
@@ -14862,6 +15107,9 @@
       "Create password": [
         "إنشاء كلمة مرور"
       ],
+      "Created": [
+        "أنشأت"
+      ],
       "Credits": [
         "الرصيد"
       ],
@@ -15098,6 +15346,9 @@
       "Expires": [
         "انتهاء الصلاحية"
       ],
+      "Expires in": [
+        "تنتهي في"
+      ],
       "File": [
         "الملف"
       ],
@@ -15130,9 +15381,6 @@
       ],
       "Free": [
         "مجاني"
-      ],
-      "Free trial": [
-        "تجربة مجانية"
       ],
       "Free VPN included": [
         "يتضمن VPN مجاني"
@@ -15253,6 +15501,9 @@
       ],
       "Key": [
         "مفتاح"
+      ],
+      "Key name": [
+        "اسم المفتاح"
       ],
       "Key strength": [
         "قوة المفتاح"
@@ -15837,6 +16088,9 @@
       ],
       "Statement": [
         "بيان"
+      ],
+      "Status": [
+        "الحالة"
       ],
       "Sticky labels": [
         "التسميات الثابتة"
@@ -16678,6 +16932,24 @@
         "يتتبع جميع محاولات المصادقة"
       ]
     },
+    "lumo_2026: feature": {
+      "API access, with ${ credits } credits a month": [
+        "الوصول إلى API، مع ${ credits } من الأرصدة شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا",
+        "الوصول إلى API، مع رصيدين (${ credits }) شهريًا",
+        "الوصول إلى API، مع ${ credits } أرصدة شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيدًا شهريًا",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا"
+      ],
+      "API access, with ${ credits } credits a month per user": [
+        "الوصول إلى API، مع ${ credits } من الأرصدة شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا لكل مستخدم",
+        "الوصول إلى API، مع رصيدين (${ credits }) شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } أرصدة شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيدًا شهريًا لكل مستخدم",
+        "الوصول إلى API، مع ${ credits } رصيد شهريًا لكل مستخدم"
+      ]
+    },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
         "يمكنك حماية أعمالك بالكامل. احصل على الإصدار الاحترافي من ${ LUMO_SHORT_APP_NAME } مع جميع تطبيقات ${ BRAND_NAME } للأعمال والميزات المميزة."
@@ -16807,9 +17079,9 @@
     },
     "Maximum calendar links reached warning": {
       "You can create up to ${ MAX_LINKS_PER_CALENDAR } links per calendar. To create a new link to this calendar, delete one from the list below.": [
-        "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يجب حذف رابط من القائمة أدناه.",
+        "يمكنك إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، احذف رابطًا من القائمة أدناه.",
         "يمكن إنشاء رابط واحد (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يجب حذف رابط من القائمة أدناه.",
-        "يمكن إنشاء رابطين (${ MAX_LINKS_PER_CALENDAR }) كحد أقصى لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يجب حذف رابط من القائمة أدناه.",
+        "يمكنك إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، احذف رابطًا من القائمة أدناه.",
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } روابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكن إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابطًا لكل تقويم. لإنشاء رابط جديد لهذا التقويم، يرجى حذف أحد الروابط من القائمة أدناه.",
         "يمكنك إنشاء ما يصل إلى ${ MAX_LINKS_PER_CALENDAR } رابط لكل تقويم. لإنشاء رابط جديد لهذا التقويم، احذف رابطًا من القائمة أدناه."
@@ -16818,10 +17090,10 @@
     "Maximum shared calendar members reached alert": {
       "You have reached the maximum of ${ MAX_CALENDAR_MEMBERS } members.": [
         "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو.",
-        "تم الوصول إلى الحد الأقصى وهو عضو واحد (${ MAX_CALENDAR_MEMBERS }).",
-        "تم الوصول إلى الحد الأقصى وهو عضوان (${ MAX_CALENDAR_MEMBERS }).",
-        "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } أعضاء.",
-        "تم الوصول إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضوًا.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضوان.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } أعضاء.",
+        "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضوًا.",
         "لقد وصلت إلى الحد الأقصى وهو ${ MAX_CALENDAR_MEMBERS } عضو."
       ]
     },
@@ -16848,7 +17120,7 @@
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }",
         "${ seats } مقاعد في ${ MEET_APP_NAME }",
-        "${ seats } مقعداً في ${ MEET_APP_NAME }",
+        "${ seats } مقعدًا في ${ MEET_APP_NAME }",
         "${ seats } مقعد في ${ MEET_APP_NAME }"
       ]
     },
@@ -16949,8 +17221,8 @@
         "اجتماعات فيديو، لا يوجد مشاركين (${ n })",
         "اجتماعات فيديو، مشارك واحد (${ n })",
         "اجتماعات فيديو، مشاركان (${ n })",
-        "اجتماعات فيديو، ${ n } مشاركون",
-        "اجتماعات فيديو، ${ n } مشاركاً",
+        "اجتماعات فيديو، ${ n } مشاركين",
+        "اجتماعات فيديو، ${ n } مشاركًا",
         "اجتماعات فيديو، ${ n } مشارك"
       ],
       "VPN with ad-blocker and malware protection": [
@@ -17438,9 +17710,6 @@
       ],
       "Back": [
         "رجوع"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "العودة إلى ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "العودة إلى التقويم"
@@ -20608,6 +20877,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "على سبيل المثال https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "على سبيل المثال برنامج التشغيل الآلي الخاص بي"
+      ],
       "E.g., ": [
         "مثال، "
       ],
@@ -20852,11 +21124,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "الترقية إلى ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**يجب تحديث جميع تطبيقات ${ BRAND_NAME }**: لن تعمل المفاتيح الجديدة على إصدارات التطبيقات الأقدم."
       ]
     },
     "PQC key generation": {
@@ -22747,9 +23014,9 @@
       "${ maxAddresses } extra email addresses for you": [
         "${ maxAddresses } من عناوين بريد إلكتروني إضافية",
         "${ maxAddresses } عنوان بريد إلكتروني إضافي لك",
-        "عنوانا بريد إلكتروني إضافيان (${ maxAddresses }) لك",
-        "${ maxAddresses } عناوين بريد إلكتروني إضافية",
-        "${ maxAddresses } عنوان بريد إلكتروني إضافي",
+        "${ maxAddresses } عنوانا بريد إلكتروني إضافيان لك",
+        "${ maxAddresses } عناوين بريد إلكتروني إضافية لك",
+        "${ maxAddresses } عنوان بريد إلكتروني إضافيًا لك",
         "${ maxAddresses } عنوان بريد إلكتروني إضافي لك"
       ],
       "${ maxCalendars } calendars": [
@@ -23853,6 +24120,22 @@
       ]
     },
     "Status": {
+      "${ count } active sessions": [
+        "${ count } من الجلسات النشطة",
+        "${ count } جلسة نشطة",
+        "جلستان نشطتان (${ count })",
+        "${ count } جلسات نشطة",
+        "${ count } جلسة نشطة",
+        "${ count } جلسة نشطة"
+      ],
+      "${ count } data breaches": [
+        "${ count } من خروقات البيانات",
+        "${ count } خرق للبيانات",
+        "خرقان للبيانات (${ count })",
+        "${ count } خروقات للبيانات",
+        "${ count } خرقًا للبيانات",
+        "${ count } خرق للبيانات"
+      ],
       "${ count } people": [
         "أشخاص (${ count })",
         "شخص واحد (${ count })",
@@ -24864,6 +25147,9 @@
       "Fingerprint copied to clipboard": [
         "تم نسخ بصمة الإصبع إلى الحافظة"
       ],
+      "Funds added": [
+        "الأموال المضافة"
+      ],
       "Gift code applied": [
         "تم تطبيق رمز الهدية"
       ],
@@ -25559,6 +25845,9 @@
       ],
       "Add filter": [
         "إضافة تصفية"
+      ],
+      "Add funds": [
+        "إضافة أموال"
       ],
       "Add new servers": [
         "إضافة خوادم جديدة"
@@ -26561,6 +26850,9 @@
       "Managers": [
         "المديرون"
       ],
+      "Members": [
+        "الأعضاء"
+      ],
       "Messages": [
         "الرسائل"
       ],
@@ -27103,9 +27395,6 @@
       ],
       "Stay secure and connected anywhere": [
         "البقاء آمنًا ومتصلاً في أي مكان"
-      ],
-      "Storage for your import": [
-        "مساحة التخزين لبياناتك المستوردة"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "عزز الحماية على جميع أجهزتك باستخدام ${ passPlusPlanName }. ${ upgradeButton }"
@@ -28230,11 +28519,11 @@
         "الترقية إلى ${ passPlusPlanName } للحصول على عدد غير محدود من الأسماء المستعارة لـ hide-my-email"
       ],
       "Upgrade to ${ planName } to connect up to ${ n } devices to the VPN at once": [
-        "الترقية إلى ${ planName } لتوصيل ما يصل إلى ${ n } جهاز بالـ VPN في وقت واحد",
+        "قم بالترقية إلى ${ planName } لربط ما يصل إلى ${ n } أجهزة بشبكة VPN في الوقت نفسه",
         "الترقية إلى ${ planName } لتوصيل جهاز واحد (${ n }) بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل جهازين (${ n }) بالـ VPN في وقت واحد",
         "الترقية إلى ${ planName } لتوصيل حتى ${ n } أجهزة بالـ VPN في وقت واحد",
-        "الترقية إلى ${ planName } لتوصيل حتى ${ n } جهازًا بالـ VPN في وقت واحد",
+        "قم بالترقية إلى ${ planName } لربط ما يصل إلى ${ n } أجهزة بشبكة VPN في الوقت نفسه",
         "قم بالترقية إلى ${ planName } لربط ما يصل إلى ${ n } أجهزة بشبكة VPN في الوقت نفسه"
       ]
     },

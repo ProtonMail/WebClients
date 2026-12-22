@@ -444,6 +444,9 @@
       "Create Gateway": [
         "Gumawa ng Gateway"
       ],
+      "Create key": [
+        "Gumawa ng key"
+      ],
       "Create label": [
         "Gumawa ng label"
       ],
@@ -489,6 +492,9 @@
       "Delete": [
         "I-delete"
       ],
+      "Delete ${ token.Name }": [
+        "I-delete ang ${ token.Name }"
+      ],
       "Delete account": [
         "I-delete ang account"
       ],
@@ -506,6 +512,9 @@
       ],
       "Delete group": [
         "I-delete ang pangkat"
+      ],
+      "Delete key": [
+        "I-delete ang key"
       ],
       "Delete link": [
         "I-delete ang link"
@@ -3173,6 +3182,31 @@
         "I-expand"
       ]
     },
+    "collider_2025: Action": {
+      "Cancel": [
+        "Kanselahin"
+      ]
+    },
+    "collider_2025: Error": {
+      "Could not retrieve your encryption key": [
+        "Hindi makuha ang encryption key"
+      ],
+      "Failed to create API key": [
+        "Hindi magawa ang API key"
+      ],
+      "Failed to delete API key": [
+        "Bigo sa pag-delete ng API key"
+      ],
+      "Failed to load API keys": [
+        "Hindi ma-load ang mga API key"
+      ],
+      "Name is required": [
+        "Kinakailangan ang pangalan"
+      ],
+      "Name must be 191 characters or fewer": [
+        "Dapat ay 191 character o mas kaunti ang pangalan"
+      ]
+    },
     "collider_2025: feature": {
       "Access to advanced AI models": [
         "Access sa mga advanced na AI model"
@@ -3241,8 +3275,14 @@
       "AI assistant that respects your privacy": [
         "AI assistant na gumagalang sa privacy"
       ],
+      "Expires tomorrow": [
+        "Mag-e-expire bukas"
+      ],
       "High-speed chats and advanced AI features.": [
         "High-speed na mga chat at advanced na AI feature."
+      ],
+      "Loading usage…": [
+        "Dina-load ang paggamit..."
       ],
       "Open source": [
         "Open source"
@@ -3251,12 +3291,63 @@
         "Mga pribadong video call para sa mga pag-uusap na mahalaga."
       ]
     },
+    "collider_2025: Label": {
+      "Output": [
+        "Output"
+      ]
+    },
     "collider_2025: Navigation": {
       "Back to conversations": [
         "Bumalik sa mga pag-uusap"
       ],
       "Conversations": [
         "Mga pag-uusap"
+      ]
+    },
+    "collider_2025: Notification": {
+      "API key deleted": [
+        "Na-delete na ang API key"
+      ]
+    },
+    "collider_2025: Option": {
+      "1 year": [
+        "1 taon"
+      ],
+      "180 days": [
+        "180 araw"
+      ],
+      "30 days": [
+        "30 araw"
+      ],
+      "90 days": [
+        "90 araw"
+      ]
+    },
+    "collider_2025: Status": {
+      "Active": [
+        "Aktibo"
+      ],
+      "Expired": [
+        "Nag-expire"
+      ],
+      "Expiring soon": [
+        "Malapit nang mag-expire"
+      ]
+    },
+    "collider_2025: Title": {
+      "Create new API key": [
+        "Gumawa ng bagong API key"
+      ],
+      "No API keys yet": [
+        "Wala pang mga API key"
+      ],
+      "Your new API key": [
+        "Bagong API key"
+      ]
+    },
+    "collider_2025: Warning": {
+      "This is the only time you'll see this key. Copy it now.": [
+        "Ito lang ang pagkakataon na makikita ang key na ito. Kopyahin ito ngayon."
       ]
     },
     "color": {
@@ -13441,6 +13532,9 @@
       "Create password": [
         "Gumawa ng password"
       ],
+      "Created": [
+        "Ginawa"
+      ],
       "Credits": [
         "Mga Credit"
       ],
@@ -13658,6 +13752,9 @@
       "Expires": [
         "Mag-e-expire"
       ],
+      "Expires in": [
+        "Mag-e-expire sa"
+      ],
       "File": [
         "File"
       ],
@@ -13807,6 +13904,9 @@
       ],
       "Key": [
         "Key"
+      ],
+      "Key name": [
+        "Pangalan ng key"
       ],
       "Key strength": [
         "Lakas ng key"
@@ -14360,6 +14460,9 @@
       ],
       "Statement": [
         "Statement"
+      ],
+      "Status": [
+        "Status"
       ],
       "Sticky labels": [
         "Mga sticky label"
@@ -15839,9 +15942,6 @@
       ],
       "Back": [
         "Bumalik"
-      ],
-      "Back to ${ MEET_SHORT_APP_NAME }": [
-        "Bumalik sa ${ MEET_SHORT_APP_NAME }"
       ],
       "Back to calendar": [
         "Bumalik sa kalendaryo"
@@ -18633,6 +18733,9 @@
       "e.g. https://idp.example.com/XXXXX": [
         "hal. https://idp.example.com/XXXXX"
       ],
+      "e.g. My automation script": [
+        "hal. Automation script"
+      ],
       "E.g., ": [
         "Hal., "
       ],
@@ -18866,11 +18969,6 @@
       ],
       "Upgrade to ${ upsellPlanTitle }": [
         "I-upgrade sa ${ upsellPlanTitle }"
-      ]
-    },
-    "PQC compatibility warning": {
-      "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
-        "**Kailangang i-update ang lahat ng ${ BRAND_NAME } app**: hindi gagana ang mga bagong key sa mas lumang mga bersyon ng app."
       ]
     },
     "PQC key generation": {
@@ -24011,6 +24109,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Pamahalaan ang mga file sa mga device sa Windows, Mac, Android, at iOS."
+      ],
+      "Members": [
+        "Mga Miyembro"
       ],
       "Messages": [
         "Mga Mensahe"

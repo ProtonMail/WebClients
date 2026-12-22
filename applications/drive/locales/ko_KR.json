@@ -243,6 +243,9 @@
       "Connect to video conferencing": [
         "화상 회의에 연결하기"
       ],
+      "Connect your domain": [
+        "나의 도메인 연결"
+      ],
       "Contact group": [
         "연락처 그룹"
       ],
@@ -308,6 +311,9 @@
       ],
       "Create new text file": [
         "새 텍스트 파일 만들기"
+      ],
+      "Create subdomain": [
+        "서브도메인 생성"
       ],
       "Customize": [
         "맞춤화"
@@ -770,6 +776,9 @@
       ],
       "Open navigation": [
         "탐색 열기"
+      ],
+      "Pause": [
+        "일시 중지"
       ],
       "Pay": [
         "결제"
@@ -1236,6 +1245,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "데이터 개인정보 보호를 위해 ${ VPN_SHORT_APP_NAME } 사용하기"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 서브도메인 사용"
+      ],
       "Use a different card": [
         "다른 카드 사용"
       ],
@@ -1404,6 +1416,11 @@
       ],
       "Writing assistant seats": [
         "글쓰기 도우미 이용 권한"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }의 복사본"
       ]
     },
     "Alert": {
@@ -2895,6 +2912,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "먼저 구성하여 조직을 활성화한 뒤 이메일 주소를 사용자화하세요."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM, 웹 사이트, 프린터 등에 연렬하세요."
       ],
@@ -3273,6 +3293,9 @@
     "Error": {
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } 외부 계정에 연결할 수 없었습니다."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
       ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME }가 업데이트 되었습니다. 페이지를 새로고침해 주십시오."
@@ -5086,6 +5109,9 @@
       "${ storage } storage": [
         "저장공간 ${ storage }"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "무료 체험이 ${ timeRemaining }일 남았습니다. 접근 권한을 상실하지 않으려면 ${ addPaymentMethodLink }. ${ learnMoreLink }"
       ],
@@ -6394,6 +6420,9 @@
       "Storage almost full": [
         "저장공간이 거의 가득 찼습니다."
       ],
+      "Subdomains can't be changed after creation.": [
+        "서브도메인은 생성 후에는 변경할 수 없습니다."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "다음 주소를 사용하여 보증금을 제출하거나 QR 코드를 스캔하세요. 보증금은 확인 후 사용자의 계좌에 반영될 예정입니다."
       ],
@@ -6507,6 +6536,9 @@
       ],
       "This month": [
         "이번 달"
+      ],
+      "This name can't be changed later.": [
+        "이 이름은 나중에 변경할 수 있습니다."
       ],
       "This sign-in request is no longer pending": [
         "로그인 요청이 더 이상 대기 중이지 않습니다."
@@ -6838,6 +6870,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } 플랜에 포함된 저장 공간보다 더 많이 사용하고 계십니다. 다운그레이드를 진행하려면 일부 데이터를 지우거나 완전 삭제하세요."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "나중에 설정에서 도메인이나 서브도메인을 추가할 수 있습니다."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "기존 ${ BRAND_NAME } 캘린더에 불러온 캘린더를 병합할 수도 있습니다."
       ],
@@ -6961,6 +6996,9 @@
       "Your email address was exposed:": [
         "사용자의 이메일 주소가 노출되었습니다:"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "회원님의 이메일 주소가 @yoursubdomain.${ apex }(으)로 끝납니다. 아래에 회원님의 조직에 딱 맞는 이름으로 입력하세요."
+      ],
       "Your email will only be used for this one-time verification.": [
         "회원님의 이메일 주소는 이번 인증에만 사용됩니다."
       ],
@@ -7053,6 +7091,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "사용자의 구독이 ${ renewalTime }에 자동으로 갱신됩니다."
+      ],
+      "Your team's email addresses will end in:": [
+        "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "무료 체험이 ${ timeRemaining }에 종료됩니다."
@@ -7787,6 +7828,9 @@
       ],
       "Strong password": [
         "강력한 비밀번호"
+      ],
+      "Subdomain name": [
+        "서브도메인 이름"
       ],
       "Subscription options": [
         "구독 옵션"
@@ -9956,6 +10000,9 @@
       "File attachments (up to 10GB)": [
         "파일 첨부 (최대 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } 없음"
+      ],
       "Team policies": [
         "팀 정책"
       ]
@@ -12047,6 +12094,9 @@
       "Computers": [
         "컴퓨터"
       ],
+      "Confirm your subdomain": [
+        "내 서브도메인 확인"
+      ],
       "Confirmation required": [
         "최종 확인 필요"
       ],
@@ -12190,6 +12240,9 @@
       ],
       "Disconnected from Gmail": [
         "Gmail 연결 해제됨"
+      ],
+      "Do you already own a domain?": [
+        "이미 도메인을 소유하고 계신가요?"
       ],
       "Downgrade account": [
         "계정 다운그레이드"
@@ -12931,6 +12984,9 @@
       ],
       "Your shorter address is now ready": [
         "짧은 주소가 준비되었습니다"
+      ],
+      "Your subdomain is ready": [
+        "서브도메인이 준비되었습니다"
       ],
       "Your welcome actions": [
         "환영 보너스"

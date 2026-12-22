@@ -697,6 +697,9 @@
       "Saving passkey...": [
         "Захаванне ключа доступу..."
       ],
+      "Scan QR code from the current page": [
+        "Сканіраваць QR-код з бягучай старонкі"
+      ],
       "Section name": [
         "Назва раздзела"
       ],
@@ -726,6 +729,9 @@
       ],
       "Set extra password": [
         "Задаць дадатковы пароль"
+      ],
+      "Set up offline access": [
+        "Наладзіць пазасеткавы доступ"
       ],
       "Setup 2FA": [
         "Наладжванне 2ФА"
@@ -2090,6 +2096,9 @@
       "2FA code copied to clipboard": [
         "Коды 2ФА скапіяваны ў буфер абмену"
       ],
+      "2FA secret key added.": [
+        "Сакрэтны ключ 2ФА дададзены."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "Паспрабуйце прэміяльныя функцыі праграмы на працягу 7 дзён бясплатна. Толькі на працягу першага тыдня выкарыстання ${ BRAND_NAME }."
       ],
@@ -2101,6 +2110,9 @@
       ],
       "A passkey for \"${ username }\" will be saved and available on devices where ${ PASS_APP_NAME } is installed.": [
         "Ключ доступу для \"${ username }\" будзе захаваны і даступны на прыладах з усталяваным ${ PASS_APP_NAME }."
+      ],
+      "Access expires in ${ remaining }": [
+        "Доступ міне праз ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Доступ паспяхова пацверджаны"
@@ -2672,6 +2684,9 @@
       "Medium Priority": [
         "Сярэдні прыярытэт"
       ],
+      "Members' access expiration updated": [
+        "Тэрмін дзеяння доступу ўдзельнікаў абноўлены"
+      ],
       "Monitoring settings successfully updated": [
         "Налады назірання паспяхова абноўлены"
       ],
@@ -3107,6 +3122,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "У наступны раз, калі вам спатрэбіцца псеўданім, проста скарыстайцеся электроннай поштай ${ emailBold }: яна будзе створана ${ automaticallyBold } пасля таго, як вы першы раз атрымаеце ліст. Вы таксама можаце вызначыць ${ rulesHyperLink } для больш дэтальнага кантролю."
       ],
+      "Some members have an access expiration": [
+        "Некаторыя ўдзельнікі маюць доступ з абмежаваным тэрмінам дзеяння"
+      ],
       "Successfully exported all your items": [
         "Усе вашы элементы паспяхова экспартаваны"
       ],
@@ -3296,6 +3314,12 @@
       "Update login": [
         "Абнавіць запіс уваходу"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Абноўлена ўдзельнікаў: ${ updated } з ${ payload.targetCount }",
+        "Абноўлена ўдзельнікаў: ${ updated } з ${ payload.targetCount }",
+        "Абноўлена ўдзельнікаў: ${ updated } з ${ payload.targetCount }",
+        "Абноўлена ўдзельнікаў: ${ updated } з ${ payload.targetCount }"
+      ],
       "Updated item": [
         "Абноўленыя элементы"
       ],
@@ -3379,6 +3403,9 @@
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Пры адпраўцы ліста з гэтага псеўданіма ў якасці адпраўніка будзе адлюстравана электронная пошта ${ emailSender }."
+      ],
+      "When should members lose access?": [
+        "Калі ўдзельнікі павінны згубіць доступ?"
       ],
       "You are about to create:": [
         "Вы збіраецеся стварыць:"
@@ -5981,6 +6008,9 @@
       ],
       "Set up 2FA for more security": [
         "Наладзьце 2ФА для большай бяспекі"
+      ],
+      "Set up offline access": [
+        "Наладзіць пазасеткавы доступ"
       ],
       "Settings": [
         "Налады"

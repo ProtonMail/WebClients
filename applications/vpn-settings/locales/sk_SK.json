@@ -42,6 +42,9 @@
       "Active sessions": [
         "Aktívne relácie"
       ],
+      "Admin permissions": [
+        "Oprávnenia správcu"
+      ],
       "Advanced account protection": [
         "Pokročilá ochrana účtu"
       ],
@@ -87,6 +90,9 @@
       "Connected addresses": [
         "Prepojené adresy"
       ],
+      "Connected apps": [
+        "Pripojené aplikácie"
+      ],
       "Connection events": [
         "Udalosti pripojenia"
       ],
@@ -107,6 +113,9 @@
       ],
       "Desktop and mobile apps": [
         "Desktopové a mobilné aplikácie"
+      ],
+      "Digital legacy": [
+        "Digitálne dedičstvo"
       ],
       "Downgrade to Free": [
         "Znížiť na Free"
@@ -267,6 +276,9 @@
       "Trusted contact": [
         "Dôveryhodný kontakt"
       ],
+      "Trusted contacts": [
+        "Dôveryhodné kontakty"
+      ],
       "Upgrade plan": [
         "Zvýšiť úroveň plánu"
       ],
@@ -315,6 +327,9 @@
       ],
       "Activate": [
         "Aktivovať"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Aktivovať ${ PROTON_SENTINEL_NAME }"
       ],
       "Activate organization key": [
         "Aktivovať kľúč organizácie"
@@ -538,6 +553,9 @@
       "Connect to video conferencing": [
         "Pripojiť sa k videokonferencii"
       ],
+      "Connect your domain": [
+        "Pripojiť vlastnú doménu"
+      ],
       "Connected": [
         "Pripojené"
       ],
@@ -595,6 +613,9 @@
       "Create folder": [
         "Vytvoriť priečinok"
       ],
+      "Create gateway": [
+        "Vytvoriť bránu"
+      ],
       "Create Gateway": [
         "Vytvoriť bránu"
       ],
@@ -606,6 +627,9 @@
       ],
       "Create recovery phrase": [
         "Vytvorte obnovovaciu frázu"
+      ],
+      "Create subdomain": [
+        "Vytvoriť subdoménu"
       ],
       "Create users": [
         "Vytvoriť používateľov"
@@ -1294,6 +1318,9 @@
       "Review": [
         "Skontrolovať"
       ],
+      "Review & create": [
+        "Skontrolovať a vytvoriť"
+      ],
       "Review changes": [
         "Skontrolovať zmeny"
       ],
@@ -1344,6 +1371,9 @@
       ],
       "Search settings": [
         "Nastavenia vyhľadávania"
+      ],
+      "Search users": [
+        "Hľadať používateľov"
       ],
       "Secure account": [
         "Zabezpečte účet"
@@ -1423,11 +1453,17 @@
       "Set up a custom domain": [
         "Nastavte vlastnú doménu"
       ],
+      "Set up a domain": [
+        "Nastaviť doménu"
+      ],
       "Set up account recovery": [
         "Nastaviť obnovenie účtu"
       ],
       "Set up email forwarding": [
         "Nastavenie preposielania emailov"
+      ],
+      "Set up emergency access": [
+        "Nastaviť núdzový prístup"
       ],
       "Set up recovery": [
         "Nastaviť obnovenie"
@@ -1642,6 +1678,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Používajte ${ VPN_SHORT_APP_NAME } na ochranu osobných údajov"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Použiť subdoménu ${ BRAND_NAME }"
+      ],
       "Use a different card": [
         "Použiť inú kartu"
       ],
@@ -1761,6 +1800,9 @@
     "Action for user session": {
       "Revoke": [
         "Zrušiť"
+      ],
+      "Revoke session of ${ appName }": [
+        "Odvolať reláciu aplikácie ${ appName }"
       ]
     },
     "Action subscription": {
@@ -2016,6 +2058,11 @@
     "Admin": {
       "admin": [
         "správca"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kópia – ${ translatedName }"
       ]
     },
     "Admin roles onboarding": {
@@ -3910,8 +3957,17 @@
       "Delete domain?": [
         "Vymazať doménu?"
       ],
+      "Delete subdomain?": [
+        "Vymazať subdoménu?"
+      ],
+      "It may take some time before you can reclaim this subdomain.": [
+        "Môže chvíľu trvať, kým budete môcť túto subdoménu znova získať."
+      ],
       "Please note that if you delete this domain ${ domainName }, all the addresses associated with it will be disabled.": [
         "Upozorňujeme, že ak vymažete doménu ${ domainName }, všetky s ňou spojené adresy budú deaktivované."
+      ],
+      "Please note that if you delete this subdomain ${ domainName }, all the addresses associated with it will be disabled.": [
+        "Upozorňujeme, že ak vymažete subdoménu ${ domainName }, všetky adresy, ktoré sú s ňou spojené, budú deaktivované."
       ]
     },
     "Delete group prompt": {
@@ -3951,6 +4007,9 @@
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Pridajte priečinky a súbory do ${ DRIVE_APP_NAME } a pozvite členov tímu na prezeranie alebo úpravu."
       ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Pridávajte odkazy na videokonferencie do udalostí v ${ CALENDAR_APP_NAME }"
+      ],
       "Also included": [
         "Zahŕňa aj"
       ],
@@ -3966,14 +4025,26 @@
       "Bring over your files and folders from another provider.": [
         "Preneste si svoje súbory a priečinky od iného poskytovateľa."
       ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Pomocou asistenta migrácie presuniete emaily, kalendáre a kontakty tímu do ${ BRAND_NAME } v niekoľkých krokoch."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Vytvorte si dôveryhodnú a rozpoznateľnú značku pomocou profesionálnych emailových adries vo vašej vlastnej doméne."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Najprv nakonfigurujte túto možnosť, aby ste aktivovali svoju organizáciu a prispôsobili svoju emailovú adresu."
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Pripojte vlastnú doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME } a aktivujte organizáciu hneď."
+      ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Prepojte svoj účet ${ BRAND_NAME } s inou službou."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Pripojte svoj CRM, webovú stránku, tlačiarne a ďalšie."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Určite, ktoré prihlasovacie údaje možno použiť na prístup k vášmu účtu."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Vytvorte Zoom stretnutie a jedným kliknutím pridajte podrobnosti o pripojení k udalosti."
@@ -4050,6 +4121,9 @@
       "Methods that include both password reset and data recovery.": [
         "Metódy, ktoré zahŕňajú obnovenie hesla aj obnovenie údajov."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitorovanie a pokročilá obrana proti útokom."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Väčšinu problémov je možné vyriešiť za pár minút pomocou našich podrobných návodov."
       ],
@@ -4065,8 +4139,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Po odpojení už nebudete môcť ako ${ address.Email } v službe ${ BRAND_NAME } odosielať ani prijímať emaily. Emaily odoslané na túto adresu budú naďalej prichádzať do Gmailu, nie však do aplikácie ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Chráňte prístup k účtu a dostávajte upozornenia na podozrivú aktivitu."
+      ],
+      "Review where and how your account has been used.": [
+        "Pozrite si, kde a ako sa váš účet používal."
+      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Nastavte účty pre všetkých používateľov a pozvite ich, aby sa pripojili k službe ${ BRAND_NAME }."
+      ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Zdieľať záznamy o chybách so spoločnosťou ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Zdieľať údaje o výkone a štatistiky používania so spoločnosťou ${ BRAND_NAME }"
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Zjednodušte si synchronizáciu a plánovanie pomocou zdieľaných kalendárov."
@@ -4125,6 +4211,12 @@
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Je nám ľúto, že odchádzate. Ak máte chvíľku, veľmi by sme ocenili, keby ste nám povedali, prečo chcete zrušiť odber. Vaša spätná väzba nám pomáha vylepšovať ${ BRAND_NAME } pre všetkých."
       ],
+      "Where you're signed in": [
+        "Kde ste prihlásení"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Vďaka núdzovému prístupu môžete rozhodnúť, čo bude s vašimi údajmi, ak sa vám niečo stane, a vybrať dôveryhodné kontakty, ktoré budú môcť bezpečne získať prístup k vášmu účtu ${ BRAND_NAME }, keď vy nebudete môcť."
+      ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Môžete importovať udalosti vo formáte iCal (ICS súbor). Tento súbor by mal mať maximálnu veľkosť ${ MAX_IMPORT_FILE_SIZE_STRING } a maximálne ${ MAX_IMPORT_EVENTS_STRING } udalostí. Ak je váš súbor väčší, prosím rozdeľte ho na menšie súbory."
       ],
@@ -4154,6 +4246,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Váš bezplatný ${ MAIL_APP_NAME } účet má obmedzenú kapacitu úložiska, preto naimportujeme len vašich najnovších emailov z Gmailu."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Budú ju používať emailové adresy vášho tímu, napríklad meno@vasadomena.com."
       ]
     },
     "description": {
@@ -4229,6 +4324,9 @@
       ]
     },
     "Domain label": {
+      "DNS managed by ${ BRAND_NAME }": [
+        "DNS spravuje ${ BRAND_NAME }"
+      ],
       "Verified": [
         "Overené"
       ]
@@ -5094,6 +5192,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } sa nedokáže pripojiť k vášmu externému účtu."
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Subdomény ${ BRAND_NAME } momentálne nie sú dostupné. Skúste to znova neskôr alebo pripojte doménu, ktorú vlastníte."
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }. Môžete tiež pozrieť, čo hovorí naša ${ statusPageLink }"
       ],
@@ -5553,6 +5654,12 @@
       "Tab closed": [
         "Karta zatvorená"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "Táto subdoména je obsadená. Vyberte inú."
+      ],
+      "The administrator's approval expired before the new password was set": [
+        "Platnosť schválenia od správcu vypršala skôr, ako bolo nastavené nové heslo"
+      ],
       "The amount due has changed. Please try again.": [
         "Čiastka na zaplatenie sa zmenila. Skúste to znova, prosím."
       ],
@@ -5684,6 +5791,9 @@
       ],
       "Use an email on a domain configured for SSO": [
         "oužite email na doméne nakonfigurovanej pre SSO"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Použite malé písmená, číslice a spojovníky."
       ],
       "Username must begin with a letter or digit": [
         "Používateľské meno musí začínať písmenom alebo číslom"
@@ -6474,6 +6584,9 @@
       "Touch your security key to continue.": [
         "Ak chcete pokračovať, dotknite sa bezpečnostného kľúča."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Použite fyzický kľúč U2F alebo FIDO2"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Použite odtlačok prsta, rozpoznanie tváre, PIN alebo uzamknutie obrazovky tohto zariadenia"
       ],
@@ -6746,6 +6859,9 @@
       "App": [
         "Aplikácia"
       ],
+      "Assigned to": [
+        "Priradené"
+      ],
       "Best deal": [
         "Najlepšia ponuka"
       ],
@@ -6758,6 +6874,9 @@
       "Device": [
         "Zariadenie"
       ],
+      "Device and app": [
+        "Zariadenie a aplikácia"
+      ],
       "Domain": [
         "Doména"
       ],
@@ -6769,6 +6888,9 @@
       ],
       "IP address": [
         "IP adresa"
+      ],
+      "IP, location and ISP": [
+        "IP adresa, poloha a ISP"
       ],
       "Key type": [
         "Typ kľúča"
@@ -6793,6 +6915,9 @@
       ],
       "Protection": [
         "Ochrana"
+      ],
+      "Role": [
+        "Rola"
       ],
       "Save big on the best ${ VPN_APP_NAME } deals": [
         "Ušetrite množstvo peňazí na najlepších ponukách ${ VPN_APP_NAME }"
@@ -7255,6 +7380,12 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "Aplikácia ${ appName } potrebuje Váš súhlas, aby mohla ${ enableDesktopNotifications }."
       ],
+      "${ areas } page access": [
+        "Prístup k stránkam: ${ areas }",
+        "Prístup k stránkam: ${ areas }",
+        "Prístup k stránkam: ${ areas }",
+        "Prístup k stránkam: ${ areas }"
+      ],
       "${ BRAND_NAME } Business plans give your team all the collaboration tools they need to be productive and organized in their work, while safeguarding your business.": [
         "${ BRAND_NAME } plán Business poskytuje vášmu tímu všetky nástroje na spoluprácu, ktoré potrebuje na produktívnu a organizovanú prácu, a zároveň chráni vašu firmu."
       ],
@@ -7290,6 +7421,18 @@
         "${ calendarsToBeMergedCount } zlúčené kalendáre",
         "${ calendarsToBeMergedCount } zlúčených kalendárov",
         "${ calendarsToBeMergedCount } zlúčených kalendárov"
+      ],
+      "${ changes } permission": [
+        "${ changes } oprávnenie",
+        "${ changes } oprávnenia",
+        "${ changes } oprávnení",
+        "${ changes } oprávnení"
+      ],
+      "${ changes }/${ total } permission": [
+        "Oprávnenia: ${ changes }/${ total }",
+        "Oprávnenia: ${ changes }/${ total }",
+        "Oprávnenia: ${ changes }/${ total }",
+        "Oprávnenia: ${ changes }/${ total }"
       ],
       "${ count } group": [
         "${ count } skupina",
@@ -7341,6 +7484,18 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: náhľad v nízkom rozlíšení"
+      ],
+      "${ groupCount } group selected": [
+        "Vybrané skupiny: ${ groupCount }",
+        "Vybrané skupiny: ${ groupCount }",
+        "Vybrané skupiny: ${ groupCount }",
+        "Vybrané skupiny: ${ groupCount }"
+      ],
+      "${ groupPart } and ${ userPart } selected": [
+        "Vybrané: ${ groupPart } a ${ userPart }",
+        "Vybrané: ${ groupPart } a ${ userPart }",
+        "Vybrané: ${ groupPart } a ${ userPart }",
+        "Vybrané: ${ groupPart } a ${ userPart }"
       ],
       "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } of your family members use two-factor authentication.": [
         "${ hasTwoFAMembersLength }/${ canHaveTwoFAMembersLength } člen vašej rodiny používa dvojstupňové overenie.",
@@ -7552,6 +7707,9 @@
       "${ storage } storage": [
         "${ storage } úložisko"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "Subdoména ${ subdomain } je vaša. Použite ju na vytvorenie adries tímu. Vlastnú doménu môžete pripojiť neskôr, keď budete pripravení."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Zostáva vám ešte ${ timeRemaining } v rámci skúšobnej doby. Kliknite na ${ addPaymentMethodLink }, aby ste neprišli o prístup. ${ learnMoreLink }"
       ],
@@ -7563,6 +7721,12 @@
         "${ total } nájdení používatelia",
         "${ total } nájdených používateľov",
         "${ total } nájdených používateľov"
+      ],
+      "${ userCount } user selected": [
+        "Vybraní používatelia: ${ userCount }",
+        "Vybraní používatelia: ${ userCount }",
+        "Vybraní používatelia: ${ userCount }",
+        "Vybraní používatelia: ${ userCount }"
       ],
       "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity\n— unlimited **hide-my-email aliases** and **dark-web alerts** if your data is ever leaked.": [
         "${ VPN_SHORT_APP_NAME } skryje vašu internetovú aktivitu. ${ PASS_SHORT_APP_NAME } skryje vašu identitu\n— neobmedzený počet **hide-my-emailaliasov ** a **upozornení z dark webu** v prípade úniku vašich údajov."
@@ -7680,6 +7844,9 @@
       ],
       "Account successfully updated": [
         "Účet bol úspešne aktualizovaný"
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Aktivujte ${ PROTON_SENTINEL_NAME } a začnite sledovať polohu, poskytovateľa internetu a podozrivú aktivitu."
       ],
       "active": [
         "aktívne"
@@ -7804,6 +7971,9 @@
       "All users": [
         "Všetci používatelia"
       ],
+      "All users selected": [
+        "Sú vybraní všetci používatelia"
+      ],
       "All your changes will be lost.": [
         "Všetky vaše zmeny budú stratené."
       ],
@@ -7852,6 +8022,9 @@
       "Amount below minimum (${ amount }).": [
         "Suma nižšia ako minimum (${ amount })."
       ],
+      "An admin role is a group of admin permissions that you can assign to the members of your organization.": [
+        "Rola správcu je skupina oprávnení správcu, ktorú môžete priradiť členom organizácie."
+      ],
       "An administrator denied your password reset. Contact your administrator if the problem persists.": [
         "Správca zamietol resetovanie vášho hesla. Ak problém pretrváva, kontaktujte správcu."
       ],
@@ -7869,6 +8042,9 @@
       ],
       "Are you sure you want to cancel editing the group?": [
         "Skutočne chcete zrušiť úpravu skupiny?"
+      ],
+      "Are you sure you want to delete the role ${ roleName }?": [
+        "Naozaj chcete vymazať rolu ${ roleName }?"
       ],
       "Are you sure you want to discard your changes?": [
         "Naozaj chcete zahodiť všetky zmeny?"
@@ -7896,6 +8072,9 @@
       ],
       "Ask your organization admin to setup Gateways.": [
         "Požiadajte správcu organizácie o nastavenie brány."
+      ],
+      "Assigned directly": [
+        "Priradené priamo"
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Najmenej ${ BETTER_PASSWORD_LENGTH } znakov"
@@ -7959,6 +8138,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Od ${ GATEWAY_NAME_MIN } do ${ GATEWAY_NAME_MAX } znakov"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Cena za prvých 6 mesiacov je ${ monthlyDiscountedPriceElement }, pri predĺžení zmluvy sa cena mení na ${ monthlyRenewalPriceElement }."
@@ -8061,6 +8243,18 @@
       ],
       "Configure SAML authentication for your organization through an identity provider like Okta, Microsoft Azure, or Google Identity Platform. This will enable SAML for the whole organization.": [
         "Nakonfigurujte overovanie SAML pre svoju organizáciu prostredníctvom poskytovateľa identít, napríklad Okta, Microsoft Azure alebo Google Identity Platform. Týmto sa umožní SAML pre celú organizáciu."
+      ],
+      "Connect a custom domain or use a ${ BRAND_NAME } subdomain to add users": [
+        "Ak chcete pridať používateľov, pripojte vlastnú doménu alebo použite subdoménu ${ BRAND_NAME }"
+      ],
+      "Connect a custom domain to add users": [
+        "Ak chcete pridať používateľov, pripojte vlastnú doménu"
+      ],
+      "Connect a domain or claim a ${ BRAND_NAME } subdomain to add users.": [
+        "Ak chcete pridať používateľov, pripojte doménu alebo si vyžiadajte subdoménu ${ BRAND_NAME }."
+      ],
+      "Connect a domain to add users.": [
+        "Ak chcete pridať používateľov, pripojte doménu."
       ],
       "Connection data will be available in around 1 hour.": [
         "Údaje o pripojení budú k dispozícii približne o 1 hodinu."
@@ -8422,6 +8616,12 @@
       "Ensure your organization is always protected": [
         "Zabezpečte, aby bola vaša organizácia vždy chránená"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Zadajte časovo obmedzené jednorazové heslo z aplikácie"
+      ],
+      "Enter a valid gateway name to continue": [
+        "Ak chcete pokračovať, zadajte platný názov brány"
+      ],
       "Enter code": [
         "Zadajte kód"
       ],
@@ -8668,6 +8868,9 @@
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Ak ste nedávno obnovili heslo, môžete kliknúť na ${ recoveryMethodLink } a odomknúť si svoje údaje. Ak sa táto správa zobrazuje kvôli staršej obnove hesla, môžete zabrániť jej opätovnému zobrazovaniu."
       ],
+      "If your account is managed by an organization, contact your administrator to reset your password.": [
+        "Ak váš účet spravuje organizácia, požiadajte správcu o resetovanie hesla."
+      ],
       "If your organization has public figures, handles sensitive data, or may be targeted in cyber attacks, you are highly encouraged to enable ${ PROTON_SENTINEL_NAME } for everyone in your organization.": [
         "Ak vaša organizácia zamestnáva známe osobnosti, spracováva citlivé údaje alebo môže byť terčom kybernetických útokov, dôrazne odporúčame aktivovať ${ PROTON_SENTINEL_NAME } pre všetkých členov vašej organizácie."
       ],
@@ -8821,6 +9024,9 @@
       "Let's get started by pressing the New group button above": [
         "Začnime stlačením vyššie uvedeného tlačidla Nová skupina"
       ],
+      "Letters, digits, and dashes only": [
+        "Len písmená, číslice a spojovníky"
+      ],
       "Link copied to clipboard": [
         "Odkaz bol skopírovaný do schránky"
       ],
@@ -8865,6 +9071,9 @@
       ],
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not setup properly.": [
         "Veľké emailové služby môžu odmietnuť alebo filtrovať vaše emaily ako spam, ak chýba alebo nie je správne nastavený SPF/DKIM/DMARC."
+      ],
+      "Make a change to continue": [
+        "Ak chcete pokračovať, vykonajte zmenu"
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Uistite sa, že ste ${ addARecoveryMethod }, aby ste sa mohli dostať späť do svojho účtu, ak zabudnete heslo."
@@ -8959,6 +9168,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Zatiaľ žiadne udalosti. Ak chcete začať načítavať udalosti, povoľte monitor účtu."
+      ],
       "No gateways": [
         "Žiadne brány"
       ],
@@ -8977,6 +9189,9 @@
       "No results found": [
         "Nenájdené žiadne výsledky"
       ],
+      "No servers selected": [
+        "Nie sú vybrané žiadne servery"
+      ],
       "No service accounts match your search.": [
         "Vyhľadávaniu nezodpovedajú žiadne servisné účty."
       ],
@@ -8986,6 +9201,12 @@
       "No single sign-on": [
         "Žiadne jednotné prihlásenie"
       ],
+      "No spaces": [
+        "Bez medzier"
+      ],
+      "No users or groups selected": [
+        "Nie sú vybraní žiadni používatelia ani skupiny"
+      ],
       "None selected": [
         "Nevybraté"
       ],
@@ -8994,6 +9215,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Nenašlo sa to správne? Vyberte si svojho poskytovateľa zo zoznamu."
+      ],
+      "Not recorded": [
+        "Nezaznamenané"
       ],
       "Number of dedicated servers in the organization": [
         "Počet dedikovaných serverov v organizácii"
@@ -9033,6 +9257,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otvorte príručku s odporúčanými akciami a užitočnými odkazmi."
+      ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Otvorte ${ dnsSettingsLink } a pridajte záznamy"
       ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Otvorte svoju aktívnu reláciu v prehliadači a prejdite do časti **Nastavenia → Všetky nastavenia → Obnovenie → Nastavenia obnovenia hesla.**"
@@ -9124,6 +9351,9 @@
       "Periodically prompts you to verify your ${ BRAND_NAME } password to ensure you don't forget it. You'll be asked less frequently over time.": [
         "Systém vás bude pravidelne vyzývať, aby ste si overili heslo k službe ${ BRAND_NAME }, aby ste ho nezabudli. Časom sa táto výzva bude zobrazovať čoraz menej často."
       ],
+      "Pick at least one dedicated server to continue": [
+        "Ak chcete pokračovať, vyberte aspoň jeden vyhradený server"
+      ],
       "Please add a password for the user on row": [
         "Pridajte heslo pre používateľa na riadku",
         "Pridajte heslá pre používateľov na riadkoch",
@@ -9184,6 +9414,9 @@
       "Podcast": [
         "Podcast"
       ],
+      "Predefined roles can't be deleted": [
+        "Preddefinované roly nie je možné vymazať"
+      ],
       "Preference saved": [
         "Nastavenie uložené"
       ],
@@ -9232,6 +9465,12 @@
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Pošlite ${ mobileConfigArtifact } na každý spravovaný Mac pomocou vášho MDM."
       ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Kde a ako aktualizovať DNS u poskytovateľa ${ providerName }, sa dočítate ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Kde a ako aktualizovať DNS, sa dočítate ${ guideLink }."
+      ],
       "Reading connections…": [
         "Načítavajú sa pripojenia…"
       ],
@@ -9279,6 +9518,12 @@
       ],
       "Registering your subscription…": [
         "Registrácia vášho predplatného…"
+      ],
+      "Remove some servers from the countries that are over their limit": [
+        "Odstráňte niektoré servery z krajín, ktoré prekročili limit"
+      ],
+      "Remove some servers to stay within the servers you have available": [
+        "Odstráňte niektoré servery, aby ste neprekročili počet dostupných serverov"
       ],
       "Request a phone call": [
         "Požiadať o telefonický hovor"
@@ -9334,6 +9579,9 @@
       "Select a group to view its members and settings.": [
         "Vyberte skupinu, aby ste si mohli prezrieť jej členov a nastavenia."
       ],
+      "Select at least one user or group to continue": [
+        "Ak chcete pokračovať, vyberte aspoň jedného používateľa alebo skupinu"
+      ],
       "Select one or multiple user affiliations": [
         "Vyberte jednu alebo viacero používateľských príslušností"
       ],
@@ -9372,6 +9620,9 @@
       ],
       "Session timed out": [
         "Relácia vypršala"
+      ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Platnosť relácií vyprší po 60 dňoch nečinnosti."
       ],
       "Set up a custom domain to use service accounts": [
         "Ak chcete používať servisné účty, nastavte si vlastnú doménu"
@@ -9439,8 +9690,14 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Používatelia SSO sa nemôžu prihlásiť na zariadeniach, na ktorých je vynútené vždy zapnuté pripojenie."
       ],
+      "Start monitoring the dark web": [
+        "Začať monitorovať dark web"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Začnite ju zdieľať s kontaktmi a používajte ju na online služby."
+      ],
+      "Starts with a letter": [
+        "Začína sa písmenom"
       ],
       "Storage allocated to other users in this organisation": [
         "Úložisko pridelené iným používateľom v tejto organizácii"
@@ -9453,6 +9710,9 @@
       ],
       "Storage used by this user": [
         "Úložisko používané týmto používateľom"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Subdomény po vytvorení nie je možné zmeniť."
       ],
       "Submit": [
         "Odoslať"
@@ -9643,11 +9903,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Táto správa sa nedostane k tímu podpory, ak máte problém s našou službou alebo potrebujete ďalšie kroky z našej strany ${ supportLink }."
       ],
+      "This name can't be changed later.": [
+        "Tento názov neskôr nebude možné zmeniť."
+      ],
       "This page will continue to the next step.": [
         "Táto stránka bude pokračovať ďalším krokom."
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Toto heslo sa používa na prihlásenie do vášho účtu ${ BRAND_NAME }"
+      ],
+      "This role can't be edited": [
+        "Túto rolu nie je možné upraviť"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Táto služba nie je k dispozícii pre používateľov, ktorí sa prihlasujú pomocou jednotného prihlásenia."
@@ -9684,6 +9950,9 @@
       ],
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Týmto natrvalo vymažete dáta a všetky emailové adresy spojené s týmto používateľom."
+      ],
+      "This will permanently delete your account and all of its data.": [
+        "Týmto natrvalo vymažete svoj účet a všetky jeho údaje."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Tým zamietnete zariadenie **${ name }**, ktoré sa **${ date }** pokúsilo prihlásiť k vášmu ${ BRAND_NAME } účtu."
@@ -9742,6 +10011,9 @@
       "To create your first user group, go to": [
         "Pre vytvorenie vašej prvej skupiny používateľov prejdite do"
       ],
+      "To create your first user group, go to ${ groupsLink }.": [
+        "Ak chcete vytvoriť prvú skupinu používateľov, prejdite sem: ${ groupsLink }."
+      ],
       "To decrypt and view your locked data after a password reset, select a recovery method.": [
         "Ak chcete dešifrovať a prezerať uzamknuté údaje po obnovení hesla, vyberte spôsob obnovenia."
       ],
@@ -9796,6 +10068,9 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Ak chcete zabezpečiť svoje internetové pripojenie, stiahnite a nainštalujte si aplikáciu ${ VPN_APP_NAME } pre svoje zariadenie a pripojte sa k serveru."
       ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Ak chcete začať sledovať podrobnú aktivitu účtu, povoľte ${ PROTON_SENTINEL_NAME }."
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Doplňte si účet kreditmi, ktoré môžete použiť na predplatenie nového plánu alebo obnovenie aktuálneho plánu. Za každé minuté ${ i18nCurrency } získate jeden kredit."
       ],
@@ -9844,6 +10119,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Jedinečné ID vygenerované poskytovateľom identity, zvyčajne vo forme URL adresy, ktorá obsahuje názov poskytovateľa identity (napr. https://idp.example.com/XXXXX)."
       ],
+      "Unique name": [
+        "Jedinečný názov"
+      ],
       "Unknown app": [
         "Neznáma aplikácia"
       ],
@@ -9886,6 +10164,9 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Zvýšte úroveň pre prístup k ${ monitorLink }."
       ],
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Zvýšte úroveň plánu a získajte ${ PROTON_SENTINEL_NAME }"
+      ],
       "Upload your completed CSV file to create accounts": [
         "Nahrajte vyplnený súbor CSV a vytvorte účty"
       ],
@@ -9906,6 +10187,9 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Použite existujúcu emailovú adresu alebo si vytvorte bezplatnú adresu ${ protonDomain }."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Použite len písmená, číslice a spojovníky."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Použite najlepší server podľa aktuálneho zaťaženia a umiestnenia: ${ formattedBestServerName }"
@@ -10111,6 +10395,12 @@
       "With ${ AUTHENTICATOR_APP_NAME }, you can:": [
         "S ${ AUTHENTICATOR_APP_NAME } môžete:"
       ],
+      "With ${ groupUserCount } user assigned to the role via a group": [
+        "Používatelia s rolou priradenou cez skupinu: ${ groupUserCount }",
+        "Používatelia s rolou priradenou cez skupinu: ${ groupUserCount }",
+        "Používatelia s rolou priradenou cez skupinu: ${ groupUserCount }",
+        "Používatelia s rolou priradenou cez skupinu: ${ groupUserCount }"
+      ],
       "With a ${ boldProfessionalPlan } plan, you can purchase ${ boldDedicatedServers } for your organization, and set up ${ boldGateways } to control which users can access them.": [
         "S plánom ${ boldProfessionalPlan } si môžete zakúpiť ${ boldDedicatedServers } pre vašu organizáciu a nastaviť ${ boldGateways }, aby ste mohli kontrolovať, ktorí používatelia k nim majú prístup."
       ],
@@ -10185,6 +10475,9 @@
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Využívate viac úložiska než je zahrnuté v pláne ${ downgradedPlanName }. Vymažte alebo odstráňte údaje, aby ste mohli plán znížiť, prosím."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Doménu alebo subdoménu môžete pridať neskôr v Nastaveniach."
       ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Importované kalendáre môžete tiež zlúčiť s existujúcimi ${ BRAND_NAME } kalendármi."
@@ -10315,6 +10608,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "Súkromný kľúč organizácie musíte aktivovať pomocou hesla záložného kľúča organizácie, ktoré vám poskytol správca organizácie."
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Na overenie vlastníctva musíte mať prístup k nastaveniam DNS tejto domény."
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Aby ste mohli pridať PayPal ako platobnú metódu, musíte ho mať prepojený s platobnou kartou alebo bankovým účtom."
       ],
@@ -10332,6 +10628,9 @@
       ],
       "You will need a ${ BRAND_NAME } address to use ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "Ak chcete používať ${ MAIL_APP_NAME } a ${ CALENDAR_APP_NAME }, budete potrebovať adresu ${ BRAND_NAME }"
+      ],
+      "You will not be able to reactivate this account.": [
+        "Tento účet už nebude možné znova aktivovať."
       ],
       "You will not be asked for a one-time code or a security key.": [
         "Zadanie jednorazového kódu alebo bezpečnostného kľúča nebude požadované."
@@ -10399,6 +10698,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "Aktivita účtu je viditeľná tu: ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Váš účet má aspoň jednu faktúru po splatnosti. Váš prístup bude čoskoro obmedzený. ${ payInvoiceLink }"
       ],
@@ -10411,11 +10713,17 @@
       "Your account was successfully updated with this promotion": [
         "Váš účet bol úspešne aktualizovaný touto akciovou ponukou"
       ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "Platnosť schválenia od správcu vypršala skôr, ako ste nastavili nové heslo. Začnite odznova a požiadajte správcu, aby resetovanie hesla znova schválil."
+      ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "Váš profil zariadenia s vždy zapnutou VPN je pripravený na nasadenie."
       ],
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "Vaše údaje sú pripravené na import z ${ importedEmailAddressStrong } do vášho účtu ${ BRAND_NAME }."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Vaše emailové adresy budú končiť na ＠vasasubdomena.${ apex }. Nižšie zadajte jedinečný názov organizácie."
       ],
       "Your email will only be used for this one-time verification.": [
         "Váš email bude použitý iba pre toto jednorazové overenie."
@@ -10477,6 +10785,9 @@
       "Your phone number will only be used for this one-time verification.": [
         "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
       ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "Váš plán nezahŕňa funkciu ${ DARK_WEB_MONITORING_NAME }. Požiadajte správcu o zvýšenie úrovne plánu."
+      ],
       "Your profile and changes to it will be visible to other ${ BRAND_NAME } users.": [
         "Váš profil a zmeny v ňom budú viditeľné pre ostatných ${ BRAND_NAME } používateľov."
       ],
@@ -10498,11 +10809,17 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každý mesiac."
       ],
+      "Your session stays active until you sign out or change your password.": [
+        "Relácia zostane aktívna, kým sa neodhlásite alebo nezmeníte heslo."
+      ],
       "Your storage": [
         "Vaše úložisko"
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Vaše predplatné sa automaticky obnoví dňa ${ renewalTime }."
+      ],
+      "Your team's email addresses will end in:": [
+        "Emailové adresy vášho tímu budú končiť na:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Vaše skúšobné obdobie končí ${ timeRemaining }."
@@ -10809,6 +11126,9 @@
       "Advanced": [
         "Pokročilé"
       ],
+      "All users": [
+        "Všetci používatelia"
+      ],
       "Allow": [
         "Povoliť"
       ],
@@ -10853,6 +11173,9 @@
       ],
       "Apply policy to": [
         "Uplatniť pravidlá na"
+      ],
+      "Apply to": [
+        "Použiť na"
       ],
       "Ask members to set up 2FA": [
         "Požiadajte členov, aby si nastavili 2FA"
@@ -11043,6 +11366,12 @@
       "Date": [
         "Dátum"
       ],
+      "Dedicated servers": [
+        "Vyhradené servery"
+      ],
+      "Dedicated servers (${ serverCount })": [
+        "Vyhradené servery (${ serverCount }"
+      ],
       "Default language": [
         "Predvolený jazyk"
       ],
@@ -11195,6 +11524,9 @@
       ],
       "Gateway name": [
         "Názov brány"
+      ],
+      "Gateway name requirements": [
+        "Požiadavky na názov brány"
       ],
       "Get the deal": [
         "Využiť ponuku"
@@ -11631,6 +11963,9 @@
       "Special characters": [
         "Špeciálne znaky"
       ],
+      "Specific users": [
+        "Konkrétni používatelia"
+      ],
       "Start date": [
         "Dátum začiatku"
       ],
@@ -11651,6 +11986,9 @@
       ],
       "Strong password": [
         "Silné heslo"
+      ],
+      "Subdomain name": [
+        "Názov subdomény"
       ],
       "Subscription options": [
         "Možnosti predplatného"
@@ -11821,6 +12159,11 @@
         "Pre"
       ]
     },
+    "Label for a Proton subdomain": {
+      "This subdomain is provided by ${ BRAND_NAME }, and its DNS records are managed for you.": [
+        "Túto subdoménu poskytuje ${ BRAND_NAME } a jej záznamy DNS sú spravované za vás."
+      ]
+    },
     "Label for adding a new custom domain": {
       "Add a domain that you own to your ${ MAIL_APP_NAME } account.": [
         "Pridajte doménu, ktorú vlastníte, do svojho účtu ${ MAIL_APP_NAME }."
@@ -11910,6 +12253,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "nastavenia DNS u poskytovateľa ${ providerName }"
+      ],
+      "Account monitor": [
+        "Monitor účtu"
+      ],
       "activity monitor": [
         "monitoru aktivity"
       ],
@@ -12252,6 +12601,15 @@
       ],
       "Enable detailed events": [
         "Povoliť podrobné udalosti"
+      ],
+      "Records the IP addresses for each event": [
+        "Zaznamenáva IP adresy pri každej udalosti"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Sledujte IP adresy, polohu, poskytovateľa internetu a podozrivú aktivitu"
+      ],
+      "Tracks all authentication attempts": [
+        "Sleduje všetky pokusy o overenie"
       ]
     },
     "lumo_2026: feature": {
@@ -12670,6 +13028,9 @@
     "Message": {
       "Connect your custom domain to ${ BRAND_NAME } to set up custom email addresses (e.g., you@yourcompany.com). Our wizard will guide you through the process.": [
         "Prepojte vašu vlastnú doménu s ${ BRAND_NAME }, aby ste vytvorili vlastné emailové adresy (napr. vy@vasafirma.com). Náš sprievodca vás prevedie celým postupom."
+      ],
+      "Don't have a domain? Claim a subdomain on ${ apex } (e.g., yourcompany.${ apex }).": [
+        "Nemáte doménu? Vyžiadajte si subdoménu na doméne ${ apex } (napr. vasafirma.${ apex })."
       ],
       "View ${ PASS_APP_NAME } activity across your organization.": [
         "Zobraziť aktivitu ${ PASS_APP_NAME } v rámci vašej organizácie."
@@ -14985,6 +15346,9 @@
       "Edit billing address": [
         "Upraviť fakturačnú adresu"
       ],
+      "Expiry": [
+        "Vypršanie platnosti"
+      ],
       "Got it": [
         "Rozumiem"
       ],
@@ -15275,20 +15639,135 @@
       ]
     },
     "Permission": {
+      "${ PASS_SHORT_APP_NAME } policies permissions": [
+        "Oprávnenia pre zásady ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Access control": [
+        "Riadenie prístupu"
+      ],
+      "Activity monitor - ${ PASS_APP_NAME }": [
+        "Monitor aktivity – ${ PASS_APP_NAME }"
+      ],
+      "Activity monitor - ${ VPN_SHORT_APP_NAME } Gateways": [
+        "Monitor aktivity – Brány ${ VPN_SHORT_APP_NAME }"
+      ],
+      "Activity monitor - Account": [
+        "Monitor aktivity – Účet"
+      ],
+      "Admin roles": [
+        "Roly správcov"
+      ],
+      "Customization": [
+        "Prispôsobenie"
+      ],
+      "Data retention": [
+        "Uchovávanie údajov"
+      ],
+      "Domain names": [
+        "Názvy domén"
+      ],
+      "Gateways": [
+        "Brány"
+      ],
+      "Groups": [
+        "Skupiny"
+      ],
       "No permission": [
         "Žiadne oprávnenie"
+      ],
+      "Organization key": [
+        "Kľúč organizácie"
       ],
       "Organization only": [
         "Len z organizácie"
       ],
+      "Password generation rule": [
+        "Pravidlo generovania hesiel"
+      ],
+      "Pause list": [
+        "Zoznam pozastavených"
+      ],
       "Receive from all": [
         "Prijímať od všetkých"
+      ],
+      "Reports": [
+        "Prehľady"
+      ],
+      "SAML configuration": [
+        "Konfigurácia SAML"
+      ],
+      "SCIM configuration": [
+        "Konfigurácia SCIM"
+      ],
+      "Security policies": [
+        "Bezpečnostné zásady"
       ],
       "Send to all": [
         "Poslať všetkým"
       ],
+      "Service accounts": [
+        "Servisné účty"
+      ],
       "Setup incomplete": [
         "Nastavenie nebolo dokončené"
+      ],
+      "Shared servers": [
+        "Zdieľané servery"
+      ],
+      "User keys": [
+        "Kľúče používateľa"
+      ],
+      "Users": [
+        "Používatelia"
+      ],
+      "Vault ownership": [
+        "Vlastníctvo trezoru"
+      ]
+    },
+    "Permission action": {
+      "assign": [
+        "priradiť"
+      ],
+      "can approve password reset": [
+        "môže schváliť resetovanie hesla"
+      ],
+      "create": [
+        "vytvoriť"
+      ],
+      "delete": [
+        "vymazať"
+      ],
+      "enable or disable accounts": [
+        "povoliť alebo deaktivovať účty"
+      ],
+      "export": [
+        "exportovať"
+      ],
+      "impersonation": [
+        "zosobnenie"
+      ],
+      "read": [
+        "čítať"
+      ],
+      "update": [
+        "aktualizovať"
+      ]
+    },
+    "Permission section": {
+      "Mail": [
+        "Mail"
+      ],
+      "Monitoring": [
+        "Monitorovanie"
+      ],
+      "Organization settings": [
+        "Nastavenia organizácie"
+      ],
+      "Other": [
+        "Ostatné"
+      ],
+      "User management": [
+        "Správa používateľov"
       ]
     },
     "Placeholder": {
@@ -15448,6 +15927,9 @@
       "Your organization name": [
         "Názov vašej organizácie"
       ],
+      "your-organization": [
+        "vasa-organizacia"
+      ],
       "yourdomain.com": [
         "vasadomena.com"
       ],
@@ -15572,6 +16054,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Neznáme"
       ],
       "Yahoo": [
         "Yahoo"
@@ -17757,6 +18242,18 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } aktívna relácia",
+        "${ count } aktívne relácie",
+        "${ count } aktívnych relácií",
+        "${ count } aktívnych relácií"
+      ],
+      "${ count } data breach": [
+        "${ count } únik údajov",
+        "${ count } úniky údajov",
+        "${ count } únikov údajov",
+        "${ count } únikov údajov"
+      ],
       "${ count } person": [
         "${ count } osoba",
         "${ count } osoby",
@@ -17765,6 +18262,9 @@
       ],
       "... waiting": [
         "... čaká sa"
+      ],
+      "Activate": [
+        "Aktivovať"
       ],
       "Add a phone number": [
         "Pridať telefónne číslo"
@@ -17787,6 +18287,9 @@
       "Disabled": [
         "Deaktivované"
       ],
+      "Enable": [
+        "Povoliť"
+      ],
       "Enabled": [
         "Povolené"
       ],
@@ -17804,6 +18307,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Posledná zmena ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Posledná udalosť: ${ date }"
+      ],
+      "No events yet": [
+        "Zatiaľ žiadne udalosti"
       ],
       "Not saved": [
         "Neuložené"
@@ -18670,6 +19179,12 @@
       "Problem reported": [
         "Problém nahlásený"
       ],
+      "Role created": [
+        "Rola bola vytvorená"
+      ],
+      "Role deleted": [
+        "Rola bola vymazaná"
+      ],
       "Service account deleted": [
         "Servisný účet bol vymazaný"
       ],
@@ -19054,6 +19569,9 @@
       "Account and password": [
         "Účet a heslo"
       ],
+      "Account monitor and security logs": [
+        "Monitor účtu a bezpečnostné záznamy"
+      ],
       "Account recovery": [
         "Obnovenie účtu"
       ],
@@ -19123,6 +19641,9 @@
       "Add external address?": [
         "Pridať externú adresu?"
       ],
+      "Add new servers": [
+        "Pridať nové servery"
+      ],
       "Add PayPal payment method": [
         "Pridať PayPal platobnú metódu"
       ],
@@ -19152,6 +19673,9 @@
       ],
       "Add users to \"${ policyName }\"": [
         "Pridať používateľov do \"${ policyName }\""
+      ],
+      "Admin roles": [
+        "Roly správcov"
       ],
       "Advanced configuration": [
         "Rozšírená konfigurácia"
@@ -19191,6 +19715,9 @@
       ],
       "Apply gift code": [
         "Použiť darčekový kód"
+      ],
+      "Approval expired": [
+        "Platnosť schválenia vypršala"
       ],
       "Approve changes": [
         "Schváliť zmeny"
@@ -19306,6 +19833,9 @@
       "Confirm": [
         "Potvrdiť"
       ],
+      "Confirm your subdomain": [
+        "Potvrďte subdoménu"
+      ],
       "Connect apps and devices": [
         "Pripojenie aplikácií a zariadení"
       ],
@@ -19381,6 +19911,9 @@
       "Create your ${ BRAND_NAME } address": [
         "Vytvorte si adresu ${ BRAND_NAME }"
       ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Vytvorte si subdoménu ${ BRAND_NAME }"
+      ],
       "Created": [
         "Vytvorené"
       ],
@@ -19423,6 +19956,9 @@
       "Dashboard": [
         "Prehľad"
       ],
+      "Data and privacy": [
+        "Údaje a súkromie"
+      ],
       "Data collection": [
         "Zber údajov"
       ],
@@ -19464,6 +20000,9 @@
       ],
       "Delete account": [
         "Zmazať účet"
+      ],
+      "Delete admin role?": [
+        "Vymazať rolu správcu?"
       ],
       "Delete from list?": [
         "Vymazať zo zoznamu?"
@@ -19536,6 +20075,9 @@
       ],
       "Disconnected from Gmail": [
         "Odpojené od Gmailu"
+      ],
+      "Do you already own a domain?": [
+        "Už vlastníte doménu?"
       ],
       "Domain names": [
         "Názvy domén"
@@ -19819,14 +20361,23 @@
       "Main password": [
         "Hlavné heslo"
       ],
+      "Make a plan for your digital legacy": [
+        "Naplánujte si digitálne dedičstvo"
+      ],
       "Make your business stand out": [
         "Nechajte svoju firmu vyniknúť"
+      ],
+      "Members": [
+        "Členovia"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Presuňte svoju organizáciu do ${ BRAND_NAME }"
       ],
       "Minicalendar": [
         "Minikalendár"
+      ],
+      "Moving from ${ displayName }?": [
+        "Prechádzate zo služby ${ displayName }?"
       ],
       "Multi-user support": [
         "Podpora viacerých používateľov"
@@ -20056,11 +20607,20 @@
       "Restore administrator privileges": [
         "Obnoviť oprávnenia správcu"
       ],
+      "Restrict sign-in": [
+        "Obmedziť prihlasovanie"
+      ],
       "Restrict sign-in?": [
         "Obmedziť prihlásenie?"
       ],
       "Reverse charge not supported": [
         "Obrátené zdanenie nie je podporované"
+      ],
+      "Review changes": [
+        "Skontrolovať zmeny"
+      ],
+      "Review new gateway": [
+        "Skontrolovať novú bránu"
       ],
       "Revoke certificate?": [
         "Zrušiť certifikát?"
@@ -20121,6 +20681,9 @@
       ],
       "Set up email forwarding": [
         "Nastaviť preposielanie emailov"
+      ],
+      "Set up your email domain": [
+        "Nastavte si emailovú doménu"
       ],
       "Set up your organization": [
         "Nastaviť svoju organizáciu"
@@ -20203,6 +20766,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Začnite chrániť svoje zariadenia pomocou aplikácie ${ VPN_APP_NAME }."
       ],
+      "Started at": [
+        "Začiatok"
+      ],
       "State": [
         "Stav"
       ],
@@ -20256,6 +20822,9 @@
       ],
       "Third-party apps and services": [
         "Aplikácie a služby tretích strán"
+      ],
+      "Threat protection": [
+        "Ochrana pred hrozbami"
       ],
       "To preview this spreadsheet, download it.": [
         "Pre zobrazenie ukážky tejto tabuľky si ju stiahnite."
@@ -20455,11 +21024,17 @@
       "Your referrals": [
         "Vaše odporúčania"
       ],
+      "Your sessions": [
+        "Vaše relácie"
+      ],
       "Your shorter address is now ready": [
         "Vaša skrátená adresa je pripravená"
       ],
       "Your storage": [
         "Vaše úložisko"
+      ],
+      "Your subdomain is ready": [
+        "Vaša subdoména je pripravená"
       ],
       "Your subscriptions": [
         "Vaše predplatné"
@@ -20624,6 +21199,12 @@
       "Edit label names": [
         "Upraviť názvy štítkov"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Ak chcete vidieť tieto informácie, povoľte ${ PROTON_SENTINEL_NAME }"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Ak chcete vidieť IP adresu, povoľte podrobné udalosti"
+      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Adresa URL koncového bodu od poskytovateľa identity (napr. https://idp.example.com/sso/saml)"
       ],
@@ -20671,6 +21252,9 @@
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Zdrojová IP adresa a poskytovateľ internetových služieb (ISP)"
+      ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Zdrojová IP adresa, približná poloha a poskytovateľ internetových služieb (ISP)"
       ],
       "People who trust you to request access to their account": [
         "Ľudia, ktorí vám dôverujú, že môžete požiadať o prístup k ich účtu"
@@ -21634,6 +22218,9 @@
       ],
       "Skip verification?": [
         "Preskočiť overenie?"
+      ],
+      "Switch off the proxy status of these records to DNS Only (grey cloud), so DKIM records work with ${ cloudflareName }.": [
+        "Prepnite stav proxy týchto záznamov na DNS Only (sivý oblak), aby záznamy DKIM fungovali so službou ${ cloudflareName }."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Nastavenie dátumu a času na vašom zariadení nie sú synchronizované. ${ learnMore }"

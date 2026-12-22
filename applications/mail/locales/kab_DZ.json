@@ -55,6 +55,9 @@
       "Add email": [
         "Rnu imayl"
       ],
+      "Add filter": [
+        "Rnu astay"
+      ],
       "Add group": [
         "Rnu agraw"
       ],
@@ -258,6 +261,9 @@
       ],
       "Copy password to clipboard": [
         "Nɣel awal uffir ɣer tecfawt"
+      ],
+      "Create": [
+        "Asnulfu"
       ],
       "Create a new contact group": [
         "Snulfu-d agraw n unermes amaynut"
@@ -670,6 +676,9 @@
       "More info: ${ safeTitle }": [
         "Ugar n telɣut: ${ safeTitle }"
       ],
+      "More options": [
+        "Ugar n textiriyin"
+      ],
       "More search options": [
         "Ugar n textiṛiyin n unadi"
       ],
@@ -730,6 +739,9 @@
       "Never show": [
         "Ur d-skan ara akk"
       ],
+      "New folder": [
+        "Akaram amaynut"
+      ],
       "New message": [
         "Izen amaynut"
       ],
@@ -768,9 +780,6 @@
       ],
       "Open": [
         "Ldi"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "Ldi ${ CALENDAR_APP_NAME }"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Ldi iɣewwaren n ${ CALENDAR_APP_NAME }"
@@ -855,9 +864,6 @@
       ],
       "Remove": [
         "Kkes"
-      ],
-      "Remove ${ attachmentName }": [
-        "Kkes ${ attachmentName }"
       ],
       "Remove encryption": [
         "Kkes awgelhen"
@@ -1072,6 +1078,9 @@
       "Star": [
         "Itri"
       ],
+      "Start free trial": [
+        "Bdu aneɛruḍ baṭel"
+      ],
       "Start import": [
         "Bdu taktert"
       ],
@@ -1179,6 +1188,9 @@
       ],
       "Upgrade now": [
         "Sali aswir tura"
+      ],
+      "Upload": [
+        "Sali"
       ],
       "Upload picture": [
         "Sali-d tugna"
@@ -4638,6 +4650,10 @@
         "${ selectedCalendarsTotal } seg ${ providerCalendars.length } n uwitay",
         "${ selectedCalendarsTotal } seg ${ providerCalendars.length } n yiwitayen"
       ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } yettwafernen",
+        "${ selectedCount } yettwafernen"
+      ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } d ukaram yettwefrenn",
         "${ selectedFoldersCountLocalized } d ikaramen yettwefrenn"
@@ -5531,6 +5547,9 @@
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
         "Imayl-agi yecceḍ deg usekyed n usesteb n taɣult-is. Ahat beddlen-t neɣ wwin-t s tuccḍa aniɣer nniḍen."
       ],
+      "This folder is empty": [
+        "Akaram-agi d ilem"
+      ],
       "This invitation is saved in a disabled calendar.": [
         "Leɛraḍa-agi tettwasekles deg uwitay yensan."
       ],
@@ -5688,6 +5707,9 @@
       "Upload picture": [
         "Sili tugna"
       ],
+      "Uploaded": [
+        "Yuli"
+      ],
       "URL link": [
         "Aseɣwen URL"
       ],
@@ -5711,6 +5733,9 @@
       ],
       "Version ${ appVersion }": [
         "Lqem ${ appVersion }"
+      ],
+      "View only": [
+        "Sken kan"
       ],
       "Visa Secure logo": [
         "Alugu n Visa Secure"
@@ -5790,6 +5815,9 @@
       "You cannot reply from the invited address.": [
         "Ur tezmireḍ ara ad terreḍ seg yimayl n uncad."
       ],
+      "You cannot undo this action.": [
+        "Ur tezmireḍ ara ad tesfesxeḍ tigawt-a."
+      ],
       "You do not have any messages here": [
         "Ur teɛiḍ ula d izen da"
       ],
@@ -5825,9 +5853,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "Ur as-tmuddeḍ ara akk i yimayl-inek asentel. Tebɣiḍ ad tazneḍ izen ɣas akken?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "Tessawḍeḍ 100% seg tezmert-ik·im n uklas. Wali ad d-teslelliḍ kra n tallunt neɣ leqqem amiḍan-ik·im s tallunt n uklas n zzyada i wakken ad taruḍiznan imaynuten."
       ],
       "You have reached the maximum number of 5 replies.": [
         "Tessawḍeḍ amḍan afellay n 5 n tririyin."
@@ -6564,6 +6589,9 @@
       "Message:": [
         "Izen:"
       ],
+      "Modified": [
+        "Yettwabeddel"
+      ],
       "Move ${ sidebarElementName }": [
         "Senkez ${ sidebarElementName }"
       ],
@@ -6575,6 +6603,9 @@
       ],
       "Move to Inbox": [
         "Awi ar tanaka n urmas"
+      ],
+      "My files": [
+        "Ifuyla-inu"
       ],
       "Name": [
         "Isem"
@@ -6687,6 +6718,9 @@
       "Reveal password": [
         "Sken awal uffir"
       ],
+      "Search": [
+        "Nadi"
+      ],
       "Search in": [
         "Anadi deg"
       ],
@@ -6699,6 +6733,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "Bḍu astufu-ik s yisebtar n tuṭṭfa n yisuhar deg ${ CALENDAR_APP_NAME }, yerna suddes timliliyin tuɣlisin s ${ MEET_APP_NAME }."
       ],
+      "Shared with me": [
+        "Yebḍa yid-i"
+      ],
       "Sieve script": [
         "Sekles askript"
       ],
@@ -6707,6 +6744,9 @@
       ],
       "Signature": [
         "Azmul"
+      ],
+      "Size": [
+        "Tiddi"
       ],
       "Size:": [
         "Teɣzi:"
@@ -9213,6 +9253,9 @@
       "Clearing data": [
         "Asfaḍ n isefka"
       ],
+      "Computers": [
+        "Iselkimen"
+      ],
       "Confirm recipient address?": [
         "Sentem tansa n uɣerwaḍ?"
       ],
@@ -9313,6 +9356,9 @@
       ],
       "Desktop": [
         "Tanarit"
+      ],
+      "Devices": [
+        "Ibenkan"
       ],
       "Don't give spam a chance": [
         "Ur ttmuddu ara tagnit i yispamen"
@@ -9510,6 +9556,9 @@
       "Moving a scheduled message": [
         "Asenkez n yizen yettusɣawsen"
       ],
+      "My files": [
+        "Ifuyla-inu"
+      ],
       "Network error": [
         "Tuccḍa n uẓeṭṭa"
       ],
@@ -9566,6 +9615,9 @@
       ],
       "Phone numbers": [
         "Uṭṭunen n tiliɣṛi"
+      ],
+      "Photos": [
+        "Tiwlafin"
       ],
       "Preview": [
         "Taskant"
@@ -9696,6 +9748,9 @@
       "Settings": [
         "Iɣewwaren"
       ],
+      "Shared with me": [
+        "Yebḍa yid-i"
+      ],
       "Sign in and grant access": [
         "Qqen, tmuddeḍ anekcum"
       ],
@@ -9708,14 +9763,14 @@
       "Snooze:": [
         "Ales:"
       ],
+      "Sort files/folders": [
+        "Smizzwer ifuyla/ikaramen"
+      ],
       "Start a new import": [
         "Bdu aktar amaynut"
       ],
       "Start import process": [
         "Bdu akala n uktar"
-      ],
-      "Storage capacity warning": [
-        "Alɣu ɣeg tallunt n uḥraz"
       ],
       "Subject missing": [
         "Ixuṣ usentel"
@@ -9929,6 +9984,15 @@
       "Password must contain at least ${ MIN_PASSWORD_LENGTH } character": [
         "Awal uffir ilaq ad isɛu ma drus ${ MIN_PASSWORD_LENGTH } n usekkil",
         "Awal uffir ilaq ad isɛu ma drus ${ MIN_PASSWORD_LENGTH } n yisekkilen"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n usekkil deg teɣzi ma aṭas",
+        "Isem ilaq ad yili ${ MAX_NAME_LENGTH } n yisekkilen deg teɣzi ma aṭas"
+      ],
+      "Name must not be empty": [
+        "Isem ur ilaq ara ad yili d ilem"
       ]
     },
     "Video control": {

@@ -296,6 +296,9 @@
       "More options for accounts": [
         "Altre opzioni per gli account"
       ],
+      "New folder": [
+        "Nuova cartella"
+      ],
       "New key": [
         "Nuova chiave"
       ],
@@ -400,6 +403,9 @@
       ],
       "Save": [
         "Salva"
+      ],
+      "Save here": [
+        "Salva qui"
       ],
       "Scroll to bottom": [
         "Scorri in fondo"
@@ -5851,9 +5857,6 @@
       "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
         "${ basic } non include il set di skill. Effettua l'upgrade a ${ plus } per i set di skill, un utilizzo doppio rispetto al piano Basic e una generazione d'immagini estesa."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } chat di ${ total } preparata",
         "${ completed } chat di ${ total } preparate"
@@ -7465,10 +7468,6 @@
       ],
       "ESE": [
         "ESE"
-      ],
-      "Every ${ cycle } month": [
-        "Ogni ${ cycle } mese",
-        "Ogni ${ cycle } mesi"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Ogni ${ dayName } alle ${ timeLabel }"
@@ -9704,9 +9703,6 @@
       "Start from a template": [
         "Crea da un modello"
       ],
-      "Subscription": [
-        "Abbonamento"
-      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Insegna a ${ LUMO_SHORT_APP_NAME } come lavori"
       ],
@@ -10943,6 +10939,16 @@
         "Il tuo abbonamento ${ PLAN_NAMES[PLANS.PASS] } ha un prezzo speciale di ${ price } all'anno. Effettuando il downgrade a un piano gratuito, perderai definitivamente lo sconto, anche se eseguirai nuovamente l'upgrade in futuro."
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } cartella",
+        "${ count } cartelle"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } elemento",
+        "${ itemCount } elementi"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Cronologia estesa della versione"
@@ -11085,6 +11091,9 @@
       "Failed to add the files. Try again.": [
         "Impossibile aggiungere i file. Riprova."
       ],
+      "Failed to create folder": [
+        "Impossibile creare la cartella"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Impossibile decifrare chiave preferita: ${ message }"
       ],
@@ -11129,6 +11138,9 @@
       ],
       "Failed to load the membership data": [
         "Impossibile caricare i dati dell'iscrizione"
+      ],
+      "Failed to open folder": [
+        "Impossibile aprire la cartella"
       ],
       "Failed to upload ${ name }": [
         "Impossibile caricare ${ name }"
@@ -11331,6 +11343,9 @@
       ],
       "Something went wrong": [
         "Qualcosa è andato storto"
+      ],
+      "Something went wrong, please try again later": [
+        "Si è verificato un errore, si prega di riprovare più tardi."
       ],
       "Something went wrong. Please try again.": [
         "Qualcosa è andato storto. Riprova."
@@ -11658,10 +11673,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marchio ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ itemCount } item": [
-        "${ itemCount } elemento",
-        "${ itemCount } elementi"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } include l'assistente di scrittura ${ BRAND_NAME } Scribe."
       ],
@@ -11807,6 +11818,9 @@
       ],
       "content from outside sources": [
         "contenuto proveniente da fonti esterne"
+      ],
+      "Could not check folder permissions": [
+        "Impossibile verificare le autorizzazioni della cartella"
       ],
       "Country code": [
         "Codice nazione"
@@ -12007,6 +12021,12 @@
       "No Drive documents are loaded for inspection in this session.": [
         "Nessun documento Drive caricato per l'ispezione in questa sessione."
       ],
+      "No folders here": [
+        "Qui non ci sono cartelle"
+      ],
+      "No other folders here": [
+        "Non ci sono altre cartelle qui"
+      ],
       "No payment is required at this time.": [
         "Al momento non è richiesto alcun pagamento."
       ],
@@ -12027,6 +12047,9 @@
       ],
       "Number of dedicated VPN servers in the organization": [
         "Numero di server VPN dedicati nell'organizzazione"
+      ],
+      "Open a folder first": [
+        "Apri prima una cartella"
       ],
       "Open a folder of this device to upload into it": [
         "Apri una cartella di questo dispositivo per caricarvi i file."
@@ -12153,6 +12176,9 @@
       "This folder is empty": [
         "Questa cartella è vuota"
       ],
+      "This folder is view only": [
+        "Questa cartella è di sola lettura"
+      ],
       "This information is zero-access encrypted.": [
         "Le tue informazioni sono crittografate a conoscenza zero."
       ],
@@ -12240,6 +12266,9 @@
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "La verifica aprirà una nuova scheda, disabilita qualsiasi blocco pop-up. Non ti verrà addebitato nulla. Qualsiasi importo utilizzato per verificare la tua carta sarà immediatamente rimborsato."
+      ],
+      "View only": [
+        "Solo visualizzazione"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -12614,6 +12643,9 @@
       "Name": [
         "Nome"
       ],
+      "Navigation": [
+        "Navigazione"
+      ],
       "Notification": [
         "Notifica"
       ],
@@ -12856,6 +12888,9 @@
       "Assets": [
         "Asset"
       ],
+      "Back to my plan": [
+        "Torna al mio piano"
+      ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Si comporta come se il backend avesse rifiutato un messaggio per questa chat: mostra il toast, sostituisce la finestra di composizione con “Avvia nuova chat” e salva il blocco su IndexedDB in modo che rimanga attivo anche dopo il ricaricamento della pagina. La funzione “Sblocca” lo rimuove da entrambi."
       ],
@@ -12967,6 +13002,9 @@
       "Last token": [
         "Ultimo token"
       ],
+      "Loading plans…": [
+        "Caricamento dei piani…"
+      ],
       "Local storage (IndexedDB)": [
         "Archiviazione locale (IndexedDB)"
       ],
@@ -13036,6 +13074,9 @@
       "On screen · ${ visibleRange }": [
         "Sullo schermo ·${ visibleRange }"
       ],
+      "Only changes what the app shows. Requests still run on your real plan, and reloading the page ends the preview.": [
+        "Viene modificato solo ciò che l'app mostra. Le richieste continuano a essere eseguite in base al tuo piano effettivo e, ricaricando la pagina, l'anteprima termina."
+      ],
       "Open a chat to inspect its rows.": [
         "Apri una chat per visualizzarne le righe."
       ],
@@ -13072,6 +13113,15 @@
       "Personal": [
         "Personale"
       ],
+      "Plan": [
+        "Piano"
+      ],
+      "Plan preview": [
+        "Anteprima del piano"
+      ],
+      "Plans": [
+        "Tariffe"
+      ],
       "Positioning": [
         "Localizzazione"
       ],
@@ -13083,6 +13133,9 @@
       ],
       "Preview empty usage": [
         "Anteprima dell'utilizzo vuoto"
+      ],
+      "Preview plan": [
+        "Anteprima del piano"
       ],
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "Visualizza un'anteprima della scheda «Passa a un piano superiore per lavorare con file più grandi» utilizzando un file di esempio.\n- Scheda nel compositore: viene mostrata sopra il campo di inserimento, come quando si allega un file troppo grande. L'invio del messaggio viene bloccato finché la scheda è attiva.\n- Nella chat: la scheda viene mostrata sotto la conversazione quando l'invio viene interrotto prima della lettura del file oppure quando viene fornita una risposta senza aver letto il file per intero (aprire prima una conversazione).\n- Nascosta per gli account Plus.\n- Non viene mantenuta tra le sessioni."
@@ -13161,6 +13214,9 @@
       ],
       "Show sample usage": [
         "Mostra un esempio di utilizzo"
+      ],
+      "Showing": [
+        "Visualizzazione"
       ],
       "Simulate $50 purchase": [
         "Simula un acquisto di 50 dollari"
@@ -13281,6 +13337,9 @@
       ],
       "Yes": [
         "Sì"
+      ],
+      "Your real plan": [
+        "Il tuo piano reale"
       ]
     },
     "lumo: Test Renderer": {
@@ -13328,6 +13387,9 @@
       "Admins manage access and API credits": [
         "Gli amministratori gestiscono l'accesso e i crediti API"
       ],
+      "API access": [
+        "Accesso alle API"
+      ],
       "API access, with ${ credits } credit a month": [
         "Accesso all'API, con ${ credits } credito al mese",
         "Accesso all'API, con ${ credits } crediti al mese"
@@ -13335,6 +13397,12 @@
       "API access, with ${ credits } credit a month per user": [
         "Accesso all'API, con ${ credits } credito al mese per utente",
         "Accesso all'API, con ${ credits } crediti al mese per utente"
+      ],
+      "API access, with included monthly credits": [
+        "Accesso all'API, con crediti mensili inclusi"
+      ],
+      "Daily messages with the Max model": [
+        "Messaggi giornalieri con il modello Max"
       ],
       "Everything in Basic, and:": [
         "Tutte le funzionalità del piano base, più:"
@@ -13348,8 +13416,14 @@
       "Extended image generation": [
         "Generazione di immagini estesa"
       ],
+      "Image generation": [
+        "Generazione immagine"
+      ],
       "Includes:": [
         "Include:"
+      ],
+      "Larger context window": [
+        "Finestra di contesto più larga"
       ],
       "Limited image generation": [
         "Generazione di immagini limitata"
@@ -13360,20 +13434,44 @@
       "Limited Skills, Projects, and scheduled tasks": [
         "Competenze, progetti e attività pianificate limitati"
       ],
+      "Maximum context window": [
+        "Finestra di contesto massima"
+      ],
       "Maximum image generation": [
         "Generazione massima di immagini"
+      ],
+      "Maximum scheduled tasks": [
+        "Numero massimo di attività pianificate"
       ],
       "Maximum Skills and Projects": [
         "Competenze e progetti al massimo livello"
       ],
+      "Maximum usage": [
+        "Utilizzo massimo"
+      ],
       "More image generation": [
         "Generazione di ulteriori immagini"
+      ],
+      "More scheduled tasks": [
+        "Più attività pianificate"
+      ],
+      "More Skills and Projects": [
+        "Più Skill e Progetti"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Ulteriori competenze, progetti e attività pianificate"
       ],
       "More usage": [
         "Ulteriori utilizzi"
+      ],
+      "Scheduled tasks": [
+        "Attività programmate"
+      ],
+      "Skills and Projects": [
+        "Skill e Progetti"
+      ],
+      "Unlimited Skills and Projects": [
+        "Skill e progetti illimitati"
       ]
     },
     "lumo_2026: Info": {
@@ -13388,6 +13486,14 @@
       ],
       "For teams and organizations": [
         "Per i team e le organizzazioni"
+      ],
+      "The best of ${ LUMO_SHORT_APP_NAME }, at no extra cost": [
+        "Il meglio di ${ LUMO_SHORT_APP_NAME }, senza costi aggiuntivi"
+      ]
+    },
+    "lumo_2026: Title": {
+      "Using ${ LUMO_SHORT_APP_NAME } for work?": [
+        "Utilizzi ${ LUMO_SHORT_APP_NAME } per lavoro?"
       ]
     },
     "lumo_2026:Title": {
@@ -14314,6 +14420,11 @@
         "Supporto per ${ n } domini email personalizzati"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "Creato con successo \"${ ellipsedName }\""
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Alcune immagini non sono state caricate a causa di nomi di file duplicati nell'attuale selezione."
@@ -14844,6 +14955,9 @@
       ],
       "Main street 12": [
         "Via Mario Greppi 12"
+      ],
+      "New folder": [
+        "Nuova cartella"
       ],
       "Organization name": [
         "Nome dell'organizzazione"
@@ -15726,6 +15840,9 @@
       "Reverse charge not supported": [
         "Inversione contabile non supportata"
       ],
+      "Save to folder": [
+        "Salva nella cartella"
+      ],
       "Select a plan": [
         "Seleziona un piano"
       ],
@@ -15916,6 +16033,18 @@
       "Try a shorter username (${ n } character max)": [
         "Prova un nome utente più corto (massimo ${ n } carattere)",
         "Prova un nome utente più corto (massimo ${ n } caratteri)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Il nome deve essere lungo al massimo ${ MAX_NAME_LENGTH } carattere",
+        "Il nome deve essere lungo al massimo ${ MAX_NAME_LENGTH } caratteri"
+      ],
+      "Name must not be empty": [
+        "Il nome non può essere vuoto"
+      ],
+      "Name must not contain slashes (/)": [
+        "Il nome non deve contenere barre (/)"
       ]
     },
     "Visionary upsell": {

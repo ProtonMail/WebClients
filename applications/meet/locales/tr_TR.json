@@ -5,6 +5,10 @@
   },
   "contexts": {
     "Accessibility": {
+      "${ hiddenCount } more participant": [
+        "${ hiddenCount } katılımcı daha",
+        "${ hiddenCount } katılımcı daha"
+      ],
       "(opens in new tab)": [
         "(yeni sekmede açılır)"
       ],
@@ -19,6 +23,9 @@
       ],
       "camera on": [
         "Kamera açık"
+      ],
+      "hand raised": [
+        "el kaldırıldı"
       ],
       "host": [
         "görüşme sahibi"
@@ -519,6 +526,9 @@
       "Hide participants": [
         "Katılımcıları gizle"
       ],
+      "Hide preview": [
+        "Ön izlemeyi gizle"
+      ],
       "Hide timezones": [
         "Saat dilimlerini gizle"
       ],
@@ -650,6 +660,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "${ senderName } kullanıcısının anmasını sohbette aç"
+      ],
+      "Open picture-in-picture": [
+        "Resim içinde resim olarak aç"
       ],
       "Open whiteboard": [
         "Beyaz tahtayı aç"
@@ -3952,6 +3965,9 @@
       "Show live captions?": [
         "Canlı alt yazılar görüntülensin mi?"
       ],
+      "Showing your preview may create an infinite mirror effect.": [
+        "Ön izlemenizi göstermeniz sonsuz bir ayna etkisi yaratabilir."
+      ],
       "Sign in": [
         "Oturum aç"
       ],
@@ -4260,6 +4276,9 @@
       ],
       "You’re in ${ roomLabel }": [
         "${ roomLabel } odasındasınız"
+      ],
+      "You’re sharing your screen": [
+        "Ekranınızı paylaşıyorsunuz"
       ],
       "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
         "Toplantıda kalan son kişisiniz. Ayrıldığında yazı tahtası silinecek."

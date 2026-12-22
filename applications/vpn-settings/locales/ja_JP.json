@@ -33,6 +33,9 @@
       ]
     },
     "account_search_index": {
+      "Members": [
+        "メンバー"
+      ],
       "Onboarding checklist": [
         "初期設定チェックリスト"
       ],
@@ -283,6 +286,9 @@
       "Connect to video conferencing": [
         "ビデオ会議に接続"
       ],
+      "Connect your domain": [
+        "ドメインを接続"
+      ],
       "Connected": [
         "接続済み"
       ],
@@ -348,6 +354,9 @@
       ],
       "Create recovery phrase": [
         "回復フレーズを作成"
+      ],
+      "Create subdomain": [
+        "サブドメインを作成"
       ],
       "Create users": [
         "ユーザーを作成"
@@ -1303,6 +1312,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "データプライバシーのために${ VPN_SHORT_APP_NAME }を使用する"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを使用"
+      ],
       "Use a different card": [
         "別のカードを使用"
       ],
@@ -1617,6 +1629,11 @@
     "Admin": {
       "admin": [
         "管理者"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }のコピー"
       ]
     },
     "Admin roles onboarding": {
@@ -3417,6 +3434,9 @@
       "Configure this first to activate your organization and customize your email address.": [
         "最初に組織を有効にし、メールアドレスをカスタマイズするように設定してください。"
       ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "所有するドメインを接続するか、${ BRAND_NAME }サブドメインを取得してすぐに組織をアクティブにしてください。"
+      ],
       "Connect your CRM, website, printers, and more.": [
         "CRM、ウェブサイト、プリンターなどを接続。"
       ],
@@ -3590,6 +3610,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "お客様の無料の${ MAIL_APP_NAME }アカウントはストレージ容量が限られているため、直近のGmailメールのみがインポートされます。"
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "チームのメールアドレスは、you@yourdomain.com のようになります。"
       ]
     },
     "description": {
@@ -4462,6 +4485,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } から外部アカウントに接続できません"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }サブドメインは現在利用できません。後ほど再度お試しいただくか、お持ちの独自ドメインを接続してください。"
+      ],
       "${ errorMessage }. You can also check our ${ statusPageLink }": [
         "${ errorMessage }。必要に応じて${ statusPageLink }も確認してください。"
       ],
@@ -4885,6 +4911,9 @@
       "Tab closed": [
         "タブが閉じられました"
       ],
+      "That subdomain is taken. Choose a different one.": [
+        "そのサブドメインは取得されています。別の名前にしてください。"
+      ],
       "The administrator's approval expired before the new password was set": [
         "新しいパスワードが設定される前に管理者の承認の有効期限が切れました"
       ],
@@ -5008,6 +5037,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "アップロードされたファイルは有効な秘密鍵ではありません。確認して再度お試しください。"
       ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "小文字の英字、数字、ハイフンを使用してください。"
+      ],
       "Username must begin with a letter or digit": [
         "ユーザー名は英字か数字で始めなければいけません"
       ],
@@ -5061,6 +5093,9 @@
       ],
       "You must set a name": [
         "名前を設定してください"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "メール、カレンダー、連絡先をインポートするには${ BRAND_NAME }アドレスが必要です。"
       ],
       "You reached the maximum number of connected addresses": [
         "連携可能なアドレス数の上限に達しました"
@@ -6629,6 +6664,9 @@
       ],
       "${ storage } storage": [
         "${ storage } ストレージ"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }はあなたのものです。これを使ってチームアドレスを作成してください。必要であれば、後で独自ドメインに接続することもできます。"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "トライアル期間は残り ${ timeRemaining } です。アクセス権を失わないよう、${ addPaymentMethodLink } を行ってください。${ learnMoreLink }"
@@ -8286,6 +8324,9 @@
       "Storage used by this user": [
         "ストレージはこのユーザーによって使われています"
       ],
+      "Subdomains can't be changed after creation.": [
+        "サブドメインは作成後変更はできません。"
+      ],
       "Submit": [
         "送信"
       ],
@@ -8447,6 +8488,9 @@
       ],
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "このメッセージはサポートチームに届きません、サービスに関する問題や、当社からのさらなる対応が必要な場合は、${ supportLink } をご利用ください。"
+      ],
+      "This name can't be changed later.": [
+        "この名前は後から変更できません。"
       ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "このパスワードは、お客様の ${ BRAND_NAME } アカウントへのログインに使用されます"
@@ -8682,6 +8726,9 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "既存のメールを使用するか、無料の${ protonDomain }アドレスを作成してください。"
       ],
+      "Use letters, numbers, and hyphens only.": [
+        "文字、数字、ハイフンだけを使用してください。"
+      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "負荷や所在地を考慮した最適なサーバーを使用: ${ formattedBestServerName }"
       ],
@@ -8901,6 +8948,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "${ downgradedPlanName } プランに含まれるストレージを超えるストレージを使用しています。 ダウングレードするには、データを削除してください。"
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "後ほど設定でドメインやサブドメインを追加できます。"
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "存在する ${ BRAND_NAME } カレンダーにインポートしたカレンダーを結合することもできます。"
       ],
@@ -9012,6 +9062,9 @@
       "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
         "バックアップしてある組織用の鍵のパスワードで、組織用の秘密鍵を有効化する必要があります。"
       ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "このドメインの所有権を確認するには、DNS設定を操作する必要があります。"
+      ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "支払い方法として PayPal を追加するには、クレジットカードまたは銀行口座が PayPal アカウントにリンクされている必要があります。"
       ],
@@ -9108,6 +9161,9 @@
       "Your data is ready to import from ${ importedEmailAddressStrong } to your ${ BRAND_NAME } account.": [
         "データは ${ importedEmailAddressStrong } から ${ BRAND_NAME } アカウントにインポートできる状態です。"
       ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "あなたのメールアドレスは@yoursubdomain.${ apex }で終わります。以下に組織の固有の名前を入力してください。"
+      ],
       "Your email will only be used for this one-time verification.": [
         "メールアドレスは、この一度限りの認証にのみ使用されます。"
       ],
@@ -9176,6 +9232,9 @@
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "お客様のサブスクリプションは${ renewalTime }に自動的に更新されます。"
+      ],
+      "Your team's email addresses will end in:": [
+        "チームメールアドレスは次で終わります:"
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "トライアルは${ timeRemaining }に終了します。"
@@ -10257,6 +10316,9 @@
       ],
       "Strong password": [
         "強力なパスワード"
+      ],
+      "Subdomain name": [
+        "サブドメイン名"
       ],
       "Subscription options": [
         "サブスクリプションのオプション"
@@ -13118,6 +13180,9 @@
       "Edit billing address": [
         "請求先アドレスを編集"
       ],
+      "Expiry": [
+        "有効期限"
+      ],
       "Got it": [
         "分かりました"
       ],
@@ -13550,6 +13615,9 @@
       ],
       "Your organization name": [
         "あなたの組織の名前"
+      ],
+      "your-organization": [
+        "あなたの組織"
       ],
       "yourdomain.com": [
         "yourdomain.com"
@@ -16927,6 +16995,9 @@
       "Amount due": [
         "支払い総額"
       ],
+      "API keys": [
+        "API キー"
+      ],
       "App": [
         "アプリ"
       ],
@@ -17038,6 +17109,9 @@
       "Confirm": [
         "確認"
       ],
+      "Confirm your subdomain": [
+        "サブドメインを確認"
+      ],
       "Connect apps and devices": [
         "アプリとデバイスを接続"
       ],
@@ -17109,6 +17183,9 @@
       ],
       "Create your ${ BRAND_NAME } address": [
         "${ BRAND_NAME } アドレスを作成"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME }サブドメインを作成"
       ],
       "Created": [
         "作成済み"
@@ -17241,6 +17318,9 @@
       ],
       "Disconnected from Gmail": [
         "Gmailから切断しました"
+      ],
+      "Do you already own a domain?": [
+        "すでにドメインを所有していますか？"
       ],
       "Domain names": [
         "ドメイン名"
@@ -17505,6 +17585,9 @@
       ],
       "Make your business stand out": [
         "ビジネスの存在感を高める"
+      ],
+      "Members": [
+        "メンバー"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "お客様の組織を${ BRAND_NAME }に移行する"
@@ -18093,6 +18176,9 @@
       ],
       "Your storage": [
         "あなたのストレージ"
+      ],
+      "Your subdomain is ready": [
+        "サブドメインが利用可能になりました"
       ],
       "Your subscriptions": [
         "あなたのサブスクリプション"

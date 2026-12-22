@@ -87,6 +87,9 @@
       "Add email": [
         "ईमेल जोड़ें"
       ],
+      "Add filter": [
+        "फिल्टर जोड़ें"
+      ],
       "Add group": [
         "ग्रुप जोड़ें"
       ],
@@ -360,6 +363,9 @@
       ],
       "Copy version number to clipboard": [
         "संस्करण संख्या को क्लिपबोर्ड पर कॉपी करें"
+      ],
+      "Create": [
+        "बनाएँ"
       ],
       "Create a booking page": [
         "एक बुकिंग पेज बनाएं"
@@ -952,6 +958,9 @@
       "More info: ${ safeTitle }": [
         "और जानकारी: ${ safeTitle }"
       ],
+      "More options": [
+        "अधिक विकल्प"
+      ],
       "More options for accounts": [
         "खातों के लिए अधिक विकल्प"
       ],
@@ -1030,6 +1039,9 @@
       "New chat": [
         "नई चैट"
       ],
+      "New folder": [
+        "नया फ़ोल्डर"
+      ],
       "New message": [
         "नया संदेश"
       ],
@@ -1068,9 +1080,6 @@
       ],
       "Open": [
         "खोलें"
-      ],
-      "Open ${ CALENDAR_APP_NAME }": [
-        "${ CALENDAR_APP_NAME } खोलें"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "${ CALENDAR_APP_NAME } सेटिंग खोलें"
@@ -1180,8 +1189,8 @@
       "Remove": [
         "हटाएं"
       ],
-      "Remove ${ attachmentName }": [
-        "निकालें ${ attachmentName }"
+      "Remove ${ file.name }": [
+        "${ file.name } को हटाएं"
       ],
       "Remove button": [
         "बटन हटाएं"
@@ -1480,6 +1489,9 @@
       "Star": [
         "स्टार"
       ],
+      "Start free trial": [
+        "मुफ्त ट्रायल शुरू करें"
+      ],
       "Start import": [
         "आयात शुरू करें"
       ],
@@ -1644,6 +1656,9 @@
       ],
       "Upgrade now": [
         "अभी अपग्रेड करें"
+      ],
+      "Upload": [
+        "अपलोड करें"
       ],
       "Upload and share files": [
         "फाइलें अपलोड और शेयर करें"
@@ -4219,12 +4234,6 @@
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "${ BRAND_NAME } में Gmail संदेश प्राप्त करना और भेजना जारी रखने के लिए, कृपया अपने खाते फिर से कनेक्ट करें।"
       ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "${ MAIL_APP_NAME } में ${ LUMO_SHORT_APP_NAME } का उपयोग जारी रखने के लिए, इसे अपनी सदस्यता में जोड़ें।"
-      ],
-      "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "${ MAIL_APP_NAME } में ${ LUMO_SHORT_APP_NAME } का उपयोग जारी रखने के लिए, अपने एडमिन से एक्सेस का अनुरोध करें।"
-      ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "लेखन सहायक का उपयोग जारी रखने के लिए, इसे अपनी सदस्यता में जोड़ें।"
       ],
@@ -4884,6 +4893,9 @@
       "Failed loading group members": [
         "ग्रुप के सदस्यों को लोड करने में विफल"
       ],
+      "Failed to create folder": [
+        "फोल्डर बनाने में विफल"
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "बुकमार्क कुंजी डीक्रिप्ट करने में असफल: ${ message }"
       ],
@@ -5083,6 +5095,9 @@
       ],
       "No file data was received. Please try again.": [
         "कोई फाइल डेटा प्राप्त नहीं हुआ। कृपया दोबारा कोशिश करें।"
+      ],
+      "No file to upload": [
+        "अपलोड करने के लिए कोई फाइल नहीं है"
       ],
       "No valid address found": [
         "कोई मान्य पता नहीं मिला"
@@ -5310,6 +5325,9 @@
       "Something went wrong while fetching available domains": [
         "उपलब्ध डोमेन लाते समय कुछ गलत हो गया"
       ],
+      "Something went wrong, please try again later": [
+        "कुछ गलत हो गया है, कृपया बाद में दोबारा प्रयास करें।"
+      ],
       "Something went wrong. Please try again.": [
         "कुछ गलती हो गई। कृपया पुनः प्रयास करें।"
       ],
@@ -5455,14 +5473,23 @@
       "Unexpected error, we can't import the files": [
         "अनपेक्षित गड़बड़ी, हम फाइलें आयात नहीं कर सकते"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "अज्ञात संघर्ष रणनीति: ${ strategy }"
+      ],
       "Unknown error": [
         "अज्ञात गड़बड़ी"
       ],
       "Unknown error.": [
         "अज्ञात त्रुटि।"
       ],
+      "Unknown location": [
+        "अज्ञात स्थान"
+      ],
       "Unknown payment token status": [
         "अज्ञात भुगतान टोकन स्थिति"
+      ],
+      "Upload failed": [
+        "अपलोड विफल"
       ],
       "Username must begin with a letter or digit": [
         "यूज़रनेम अक्षर या अंक से शुरू होना चाहिए"
@@ -5481,6 +5508,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "हम इस पद्धति का उपयोग करके सत्यापन कोड नहीं भेज सके।"
+      ],
+      "We were not able to load some items": [
+        "हम कुछ आइटम लोड नहीं कर पाए"
       ],
       "Wrong billing address": [
         "गलत बिलिंग पता"
@@ -5549,6 +5579,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "आपकी खोज का मिलान बहुत अधिक परिणामों से हुआ. कृपया अपनी खोज सीमित करें और पुन: प्रयास करें।"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ डिक्रिप्ट न होने योग्य डिवाइस"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ डिक्रिप्ट न किया जा सकने वाला नाम"
       ]
     },
     "error": {
@@ -6982,6 +7018,10 @@
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
         "${ selectedContactsLength }/${ contactsLength } संपर्क चुना गया",
         "${ selectedContactsLength }/${ contactsLength } संपर्क चुने गए"
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } चयनित",
+        "${ selectedCount } चयनित"
       ],
       "${ selectedFoldersCountLocalized } folder selected": [
         "${ selectedFoldersCountLocalized } फोल्डर का चयन किया",
@@ -8960,6 +9000,9 @@
       "This file is too large to preview": [
         "यह फाइल प्रीव्यू करने के लिए बहुत बड़ी है"
       ],
+      "This folder is empty": [
+        "ये फोल्डर खाली है"
+      ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
         "ये Gmail पता किसी दूसरे ${ BRAND_NAME } खाते (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI और अन्य) के साथ रजिस्टर्ड है। हम इस कनेक्शन को सहज बनाने पे काम कर रहे हैं, लेकिन फिलहाल आपको कुछ कदम उठाने होंगे।"
       ],
@@ -9261,6 +9304,9 @@
       "Upload picture": [
         "तस्वीर अपलोड करें"
       ],
+      "Uploaded": [
+        "अपलोड हो चुका है"
+      ],
       "Uppercase and lowercase letters": [
         "बड़े और छोटे अक्षर"
       ],
@@ -9290,6 +9336,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "संस्करण संख्या सफलतापूर्वक क्लिपबोर्ड पर कॉपी हो गई है"
+      ],
+      "View only": [
+        "सिर्फ देखे"
       ],
       "Visa Secure logo": [
         "Visa सेक्योर लोगो"
@@ -9465,6 +9514,9 @@
       "You cannot reply from the invited address.": [
         "आप आमंत्रित पते से जवाब नहीं दे सकते।"
       ],
+      "You cannot undo this action.": [
+        "आप इस क्रिया को पूर्ववत नहीं कर सकते।"
+      ],
       "You do not have any messages here": [
         "आपके पास यहां कोई संदेश नहीं है"
       ],
@@ -9518,9 +9570,6 @@
       ],
       "You have not given your email any subject. Do you want to send the message anyway?": [
         "आपके ईमेल में कोई विषय नहीं है। क्या फिर भी संदेश भेजना है?"
-      ],
-      "You have reached 100% of your storage capacity. Consider freeing up some space or upgrading your account with additional storage space to compose new messages.": [
-        "आप अपनी भंडारण क्षमता का 100% तक पहुँच चुके हैं। नए संदेशों की रचना के लिए कुछ स्थान खाली करने या अतिरिक्त संग्रहण स्थान के साथ अपने खाते को अपग्रेड करने पर विचार करें।"
       ],
       "You have reached the maximum number of 5 replies.": [
         "आप अधिकतम 5 उत्तरों तक पहुँच चुके हैं।"
@@ -10466,6 +10515,9 @@
       "Folder name": [
         "फोल्डर नाम"
       ],
+      "Folders": [
+        "फोल्डर"
+      ],
       "Font family": [
         "फॉन्ट परिवार"
       ],
@@ -10565,6 +10617,9 @@
       "Integrated 2FA authenticator": [
         "एकीकृत 2FA ऑथेंटिकेटर"
       ],
+      "Item #${ position }": [
+        "आइटम #${ position }"
+      ],
       "Keyboard shortcut: ${ shortcut }": [
         "कीबोर्ड शॉर्टकट: ${ shortcut }"
       ],
@@ -10646,6 +10701,9 @@
       "Model": [
         "मॉडल"
       ],
+      "Modified": [
+        "बदलें गए"
+      ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } ले जाएं"
       ],
@@ -10675,6 +10733,9 @@
       ],
       "Must have at least ${ MIN_PASSWORD_LENGTH } characters": [
         "कम से कम ${ MIN_PASSWORD_LENGTH } अक्षर होने चाहिए"
+      ],
+      "My files": [
+        "मेरी फाइलें"
       ],
       "Name": [
         "नाम"
@@ -10859,6 +10920,9 @@
       "Row": [
         "पंक्ति"
       ],
+      "Search": [
+        "खोजें"
+      ],
       "Search in": [
         "की खोज में"
       ],
@@ -10874,6 +10938,9 @@
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
         "${ CALENDAR_APP_NAME } में बुकिंग पेजों के साथ अपनी उपलब्धता शेयर करें, और ${ MEET_APP_NAME } के साथ सुरक्षित बैठकें आयोजित करें।"
       ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
       "Sieve script": [
         "Sieve स्क्रिप्ट"
       ],
@@ -10885,6 +10952,9 @@
       ],
       "Single messages": [
         "अलग संदेश"
+      ],
+      "Size": [
+        "साइज़"
       ],
       "Size:": [
         "साइज़:"
@@ -12719,6 +12789,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" सफलतापूर्वक बनाया गया"
+      ],
       "${ Filter.Name } created": [
         "${ Filter.Name } बनाया गया"
       ],
@@ -16124,6 +16197,9 @@
       "Collaborate on documents": [
         "दस्तावेज़ों पर सहयोग करें"
       ],
+      "Computers": [
+        "कंप्यूटर"
+      ],
       "Confirm recipient address?": [
         "प्राप्तकर्ता का पता पुष्ट करें?"
       ],
@@ -16254,6 +16330,9 @@
       ],
       "Desktop": [
         "डेस्कटॉप"
+      ],
+      "Devices": [
+        "डिवाइस"
       ],
       "Disconnected from Gmail": [
         "Gmail से डिस्कनेक्ट हो गया"
@@ -16577,6 +16656,9 @@
       "Multiple accounts, 1 private inbox": [
         "एकाधिक खाते, 1 प्राइवेट इन्बॉक्स"
       ],
+      "My files": [
+        "मेरी फ़ाइलें"
+      ],
       "Need more aliases?": [
         "क्या और अधिक छद्म चाहिए?"
       ],
@@ -16676,6 +16758,9 @@
       "Phone numbers": [
         "फोन नंबर"
       ],
+      "Photos": [
+        "तस्वीरें"
+      ],
       "Preview": [
         "प्रीव्यू करें"
       ],
@@ -16769,6 +16854,9 @@
       "Schedule send:": [
         "शेड्यूल भेजें:"
       ],
+      "Search results": [
+        "खोज परिणाम"
+      ],
       "Security center": [
         "सुरक्षा केंद्र"
       ],
@@ -16850,6 +16938,9 @@
       "Share your link": [
         "अपना लिंक शेयर करें"
       ],
+      "Shared with me": [
+        "मेरे साथ साझा किया गया"
+      ],
       "Sign in and grant access": [
         "साइन-इन करें और पहुंच प्रदान करें"
       ],
@@ -16871,14 +16962,14 @@
       "Snooze:": [
         "स्नूज़ करें:"
       ],
+      "Sort files/folders": [
+        "फाइलें/फ़ोल्डर क्रमबद्ध करें"
+      ],
       "Start a new import": [
         "एक नया आयात शुरू करें"
       ],
       "Start import process": [
         "आयात प्रक्रिया शुरू करें"
-      ],
-      "Storage capacity warning": [
-        "भंडारण क्षमता चेतावनी"
       ],
       "Subject missing": [
         "विषय गायब"
@@ -17272,6 +17363,18 @@
       "Try a shorter username (${ n } character max)": [
         "ज़रा छोटा यूज़रनेम आज़माएं (${ n } अक्षर ज़्यादा-से-ज़्यादा)",
         "ज़रा छोटा यूज़रनेम आज़माएं (${ n } अक्षर ज़्यादा-से-ज़्यादा)।"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "नाम ज़्यादा-से-ज़्यादा ${ MAX_NAME_LENGTH } वर्ण लंबा हो सकता है",
+        "नाम ज़्यादा-से-ज़्यादा ${ MAX_NAME_LENGTH } वर्ण लंबा हो सकता है"
+      ],
+      "Name must not be empty": [
+        "नाम खाली नहीं होना चाहिए"
+      ],
+      "Name must not contain slashes (/)": [
+        "नाम में स्लैश (/) नहीं होना चाहिए"
       ]
     },
     "Video control": {

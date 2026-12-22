@@ -578,6 +578,9 @@
       "Loading Zoom configuration": [
         "Cargando la configuración de Zoom"
       ],
+      "Log in now": [
+        "Iniciar sesión ahora"
+      ],
       "Make this participant optional": [
         "Hacer opcional a este participante"
       ],
@@ -934,6 +937,9 @@
       ],
       "Subscribe now": [
         "Suscríbase ahora"
+      ],
+      "Switch accounts": [
+        "Cambiar de cuenta"
       ],
       "Switch or add account": [
         "Cambiar o agregar cuenta"
@@ -4606,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirme su reserva"
+      ],
+      "Log in to confirm": [
+        "Iniciar sesión para confirmar"
       ]
     },
     "Google Meet": {
@@ -6008,6 +6017,10 @@
       "Recovery information will remain on this device unless you select to delete it.": [
         "La información de recuperación se mantendrá en este dispositivo a menos que la elimine."
       ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Le redirigiremos al inicio de sesión en ${ remaining } segundo",
+        "Le redirigiremos al inicio de sesión en ${ remaining } segundos"
+      ],
       "Referral link copied to your clipboard": [
         "Enlace de referencia copiado al portapapeles"
       ],
@@ -6166,6 +6179,9 @@
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Esta reserva se realizó a través de ${ CALENDAR_APP_NAME }, parte de la suite de productos de privacidad de ${ BRAND_NAME }."
       ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este correo electrónico no pertenece a la cuenta en la que ha iniciado sesión. ${ switchAccountButton } para usarlo."
+      ],
       "This event has been updated by the organizer. Would you like to change your answer only for this occurrence in this series?": [
         "Este evento ha sido actualizado por el organizador. ¿Quiere cambiar la respuesta sólo para este evento en la serie?"
       ],
@@ -6228,6 +6244,9 @@
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Para ayudarle a recordar su contraseña, le solicitaremos que la ingrese periódicamente. Se reducirá la frecuencia conforme pasa el tiempo."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para asegurarse de que nadie reserve a nombre de otra persona, inicie sesión con la cuenta propietaria de esta dirección."
       ],
       "To re-sign your contacts, we need to check every contact against the list of encryption keys available in your account. If no match is found, your contact will be re-signed with the primary encryption key.": [
         "Para volver a firmar los contactos, necesitamos verificar cada contacto contra la lista de claves de cifrado disponibles en la cuenta. Si no se encuentra ninguna coincidencia, el contacto volverá a estar firmado con la clave de cifrado principal."
@@ -9705,6 +9724,9 @@
       ],
       "Edit billing address": [
         "Editar dirección de facturación"
+      ],
+      "Expiry": [
+        "Vencimiento"
       ],
       "Got it": [
         "Entiendo"

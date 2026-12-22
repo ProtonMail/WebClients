@@ -318,6 +318,9 @@
       "Create new text file": [
         "Opprett ny tekstfil"
       ],
+      "Create subdomain": [
+        "Opprett underdomene"
+      ],
       "Customize": [
         "Tilpass"
       ],
@@ -633,10 +636,10 @@
         "Senere"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more.": [
-        "Lær mer."
+        "Les mer."
       ],
       "Leave": [
         "Forlat"
@@ -793,6 +796,9 @@
       ],
       "Open navigation": [
         "Åpne navigasjonsmeny"
+      ],
+      "Pause": [
+        "Pause"
       ],
       "Pay": [
         "Betal"
@@ -1265,6 +1271,9 @@
       "Use ${ VPN_SHORT_APP_NAME } for data privacy": [
         "Bruk ${ VPN_SHORT_APP_NAME } for personvern"
       ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "Bruk et ${ BRAND_NAME }-underdomene"
+      ],
       "Use a different card": [
         "Bruk et annet kort"
       ],
@@ -1452,6 +1461,11 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "Kopi av ${ translatedName }"
       ]
     },
     "Alert": {
@@ -3340,6 +3354,9 @@
       "${ BRAND_NAME } can't connect to your external account": [
         "${ BRAND_NAME } kan ikke koble til den eksterne kontoen"
       ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME }-underdomener er utilgjengelige akkurat nå. Prøv på nytt senere, eller koble til et domene du eier."
+      ],
       "${ DRIVE_APP_NAME } has updated. Please refresh the page.": [
         "${ DRIVE_APP_NAME } er oppdatert. Oppfrisk siden."
       ],
@@ -4068,6 +4085,9 @@
       ],
       "Upload failed": [
         "Opplasting mislyktes"
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Bruk små bokstaver, tall og bindestreker."
       ],
       "Username must begin with a letter or digit": [
         "Brukernavn må begynne med en bokstav eller ett tall"
@@ -5232,6 +5252,9 @@
       "${ storage } storage": [
         "${ storage } lagringsplass"
       ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } er underdomenet ditt. Bruk det til å opprette teamadresser. Du kan koble til dine egne domener senere når du er klar."
+      ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } igjen av prøveperioden. ${ addPaymentMethodLink } for å unngå å miste tilgang. ${ learnMoreLink }"
       ],
@@ -5990,7 +6013,7 @@
         "Forrige uke"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Finn ut hva du kan gjøre ${ dataLeakedLink }"
@@ -6562,6 +6585,9 @@
       "Storage almost full": [
         "Lagringsplassen er nesten full"
       ],
+      "Subdomains can't be changed after creation.": [
+        "Underdomener kan ikke endres etter opprettelse."
+      ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Send inn et innskudd ved å bruke følgende adresse eller skann QR-koden. Innskuddet ditt vil gjenspeiles i kontoen din etter bekreftelse."
       ],
@@ -7021,6 +7047,9 @@
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Du bruker mer lagringsplass enn det som er inkludert i en ${ downgradedPlanName }-plan. Slett eller fjern data for å nedgradere."
       ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Du kan legge til et domene eller underdomene senere i Innstillinger."
+      ],
       "You can also merge imported calendars with existing ${ BRAND_NAME } calendars.": [
         "Du kan også slå sammen importerte kalendere med eksisterende ${ BRAND_NAME }-kalendere."
       ],
@@ -7154,6 +7183,9 @@
       ],
       "Your email address was exposed:": [
         "E-postadressen din ble eksponert:"
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "E-postadressene dine slutter på @yoursubdomain.${ apex }. Angi et unikt navn for organisasjonen din nedenfor."
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
@@ -8227,7 +8259,7 @@
         "hvis dataene dine er lekket"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Pay invoice": [
         "Betal faktura"
@@ -8306,7 +8338,7 @@
     },
     "locked_state_storage_banner: info": {
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
         "For å fortsette å bruke ${ BRAND_NAME }, må du sørge for at premiumfunksjonene dine ikke lenger er i bruk, eller oppgradere abonnementsplanen din."
@@ -11342,7 +11374,7 @@
         "Skjønner"
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ]
     },
     "session_recovery:in_progress:info": {
@@ -11979,7 +12011,7 @@
         "Hold teamet ditt trygt på farten med appene våre for nett, iOS, Android, Windows, Mac og Linux."
       ],
       "Learn more": [
-        "Lær mer"
+        "Les mer"
       ],
       "Learn more about our impact": [
         "Finn ut mer om innvirkningen vår"
@@ -13172,6 +13204,9 @@
       ],
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
+      ],
+      "Set up your email domain": [
+        "Konfigurer e-postdomenet ditt"
       ],
       "Set up your organization": [
         "Konfigurer organisasjonen din"

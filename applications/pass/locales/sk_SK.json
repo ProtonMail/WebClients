@@ -619,6 +619,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Odstrániť všetky odkazy s vypršanou platnosťou (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Odstrániť dátum vypršania"
+      ],
       "Remove link": [
         "Odstrániť odkaz"
       ],
@@ -700,11 +703,17 @@
       "Set access level": [
         "Nastaviť úroveň prístupu"
       ],
+      "Set expiration": [
+        "Nastaviť vypršanie platnosti"
+      ],
       "Set expiration time": [
         "Nastaviť čas pre vypršanie platnosti"
       ],
       "Set extra password": [
         "Nastaviť dodatočné heslo"
+      ],
+      "Set up offline access": [
+        "Nastaviť prístup offline"
       ],
       "Setup 2FA": [
         "Nastaviť 2FA"
@@ -738,6 +747,9 @@
       ],
       "Show more": [
         "Zobraziť viac"
+      ],
+      "Show passwords": [
+        "Zobraziť heslá"
       ],
       "Sign in in the app instead": [
         "Radšej sa prihlásiť v aplikácii"
@@ -1357,6 +1369,9 @@
       "Failed to update folder": [
         "Priečinok sa nepodarilo aktualizovať"
       ],
+      "Failed to update members' access expiration.": [
+        "Platnosť prístupu členov sa nepodarilo aktualizovať."
+      ],
       "Failed to update monitoring settings": [
         "Zlyhala aktualizácia nastavení monitorovania"
       ],
@@ -1840,6 +1855,12 @@
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "K dispozícii je nová verzia ${ PASS_APP_NAME }. Aktualizujte a využívajte najnovšie funkcie a opravy chýb."
       ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Technicky zdatný používateľ by ich aj tak mohol získať zo svojho zariadenia, preto pri odobratí prístupu zmeňte heslá."
+      ],
+      "Access expires in ${ remaining }": [
+        "Platnosť prístupu vyprší o ${ remaining }"
+      ],
       "Access successfully confirmed": [
         "Prístup bol úspešne potvrdený"
       ],
@@ -2179,6 +2200,9 @@
       "Expires in": [
         "Vyprší za"
       ],
+      "Expires in ${ remaining }": [
+        "Platnosť vyprší o ${ remaining }"
+      ],
       "Expires on ${ formattedDate }": [
         "Vyprší o ${ formattedDate }"
       ],
@@ -2341,6 +2365,9 @@
       "Item successfully unpinned": [
         "Položka bola úspešne odopnutá"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Majte prístup k údajom v ${ PASS_SHORT_APP_NAME } aj v režime offline alebo keď sú servery ${ BRAND_NAME } nedostupné."
+      ],
       "Latest breach on ${ formattedDate }": [
         "Posledný únik údajov dňa ${ formattedDate }"
       ],
@@ -2379,6 +2406,12 @@
       ],
       "Medium Priority": [
         "Stredná priorita"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "Členovia stratia prístup dňa ${ expirationDate }"
+      ],
+      "Members' access expiration updated": [
+        "Platnosť prístupu členov bola aktualizovaná"
       ],
       "Monitoring settings successfully updated": [
         "Nastavenia monitorovania boli úspešne aktualizované"
@@ -2473,6 +2506,9 @@
       "Only aliases are shown": [
         "Zobrazujú sa len aliasy"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Platí len pre členov, ktorí nie sú správcami. Správcovia si prístup ponechajú natrvalo."
+      ],
       "Only cards are shown": [
         "Zobrazujú sa len karty"
       ],
@@ -2514,6 +2550,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Heslo na uzamknutie bolo úspešne zaregistrované. Použite ho na odomknutie ${ PASS_APP_NAME }"
+      ],
+      "Passwords hidden": [
+        "Heslá skryté"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Heslá staršie ako ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } týždeň sa automaticky odstránia z histórie.",
@@ -2779,6 +2818,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Keď budete nabudúce potrebovať alias, jednoducho použite ${ emailBold }: pri prvom prijatí emailu sa vytvorí ${ automaticallyBold }. Ak chcete mať detailnejšiu kontrolu, môžete definovať aj ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Niektorí členovia majú prístup s obmedzenou platnosťou"
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Na spustenie ${ PASS_APP_NAME } v režime offline budete vaše ${ BRAND_NAME } heslo."
       ],
@@ -2890,6 +2932,9 @@
       "This mailbox will use your previous email.": [
         "Táto schránka bude používať váš predchádzajúci email."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Týka sa to len používateľov s rolou Čitateľ. Editori a správcovia vidia heslá vždy."
+      ],
       "This operation is irreversible.": [
         "Táto operácia je nezvratná."
       ],
@@ -2980,6 +3025,12 @@
       "Unverified": [
         "Neoverený"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
+        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
+        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }",
+        "Aktualizovaní členovia: ${ updated } z ${ payload.targetCount }"
+      ],
       "Updated item": [
         "Aktualizovaná položka"
       ],
@@ -3034,6 +3085,9 @@
       "Viewer": [
         "Čitateľ"
       ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Používatelia s rolou Čitateľ môžu naďalej používať automatické vypĺňanie. Heslá však nemôžu zobraziť ani skopírovať."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Máme problém so synchronizáciou údajov do vášho lokálneho úložiska. Uistite sa, prosím, že máte dostatok miesta na disku pre správne fungovanie ${ PASS_SHORT_APP_NAME }."
       ],
@@ -3061,6 +3115,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Pri odosielaní emailu z tohto aliasu bude ako odosielateľ uvedený email ${ emailSender }."
       ],
+      "When should members lose access?": [
+        "Kedy majú členovia stratiť prístup?"
+      ],
       "You are about to create:": [
         "Chystáte sa vytvoriť:"
       ],
@@ -3078,6 +3135,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Teraz môžete použiť svoje druhé heslo na prístup k ${ PASS_SHORT_APP_NAME } offline"
+      ],
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Prístup offline môžete kedykoľvek nastaviť v nastaveniach ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Nemôžete zmeniť schránku pre tento alias."
@@ -3159,6 +3219,9 @@
       ],
       "You're invited to a vault.": [
         "Dostali ste pozvánku do trezora."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Váš prístup bude odobratý dňa ${ expirationDate }"
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Váš účet je obmedzený, pretože vaša organizácia vynútila dvojstupňové overenie. Povoľte dvojstupňové overenie v nastaveniach účtu alebo kontaktujte svojho správcu."
@@ -3349,6 +3412,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "Platnosť prístupu vyprší"
+      ],
+      "Access settings": [
+        "Nastavenia prístupu"
       ],
       "Access tokens": [
         "Prístupové tokeny"
@@ -3556,6 +3625,9 @@
       ],
       "Custom": [
         "Vlastné"
+      ],
+      "Custom date…": [
+        "Vlastný dátum…"
       ],
       "Custom expiration (minutes)": [
         "Vlastná exspirácia (minúty)"
@@ -3788,6 +3860,15 @@
       "Imported on : ": [
         "Importované: "
       ],
+      "In 1 day": [
+        "O 1 deň"
+      ],
+      "In 1 month": [
+        "O 1 mesiac"
+      ],
+      "In 1 week": [
+        "O 1 týždeň"
+      ],
       "In the past week": [
         "Za posledných 7 dní"
       ],
@@ -3940,6 +4021,9 @@
       ],
       "Middle name": [
         "Stredné meno"
+      ],
+      "Mixed": [
+        "Rôzne"
       ],
       "Modified": [
         "Upravené"
@@ -4186,6 +4270,9 @@
       ],
       "Seed Phrase": [
         "Seed fráza"
+      ],
+      "Select a date": [
+        "Vyberte dátum"
       ],
       "Select a domain": [
         "Vyberte doménu"
@@ -5119,6 +5206,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access expiration": [
+        "Platnosť prístupu"
+      ],
       "Access tokens are not included in your plan": [
         "Prístupové tokeny nie sú súčasťou vášho plánu"
       ],
@@ -5581,6 +5671,9 @@
       "Select the default domain for aliases": [
         "Vyberte predvolenú doménu pre aliasy"
       ],
+      "Set expiration time": [
+        "Nastaviť čas vypršania"
+      ],
       "Set extra password": [
         "Nastaviť dodatočné heslo"
       ],
@@ -5589,6 +5682,9 @@
       ],
       "Set up 2FA for more security": [
         "Nastavte 2FA pre zvýšenie bezpečnosti"
+      ],
+      "Set up offline access": [
+        "Nastaviť prístup offline"
       ],
       "Settings": [
         "Nastavenia"

@@ -296,6 +296,9 @@
       "More options for accounts": [
         "Hesaplar için diğer seçenekler"
       ],
+      "New folder": [
+        "Yeni klasör"
+      ],
       "New key": [
         "Yeni anahtar"
       ],
@@ -400,6 +403,9 @@
       ],
       "Save": [
         "Kaydet"
+      ],
+      "Save here": [
+        "Buraya kaydet"
       ],
       "Scroll to bottom": [
         "En alta kaydır"
@@ -2519,7 +2525,7 @@
         "Her uç nokta OpenAI istemci kütüphaneleriyle uyumludur."
       ],
       "Every request needs your API key in the Authorization header. Keys belong to your account. Delete them in ${ apiKeysLink }.": [
-        "Her isteğin Authorization süt bilgisinde API anahtarınızın bulunması gerekir. Anahtarlar hesabınıza aittir. Bunları ${ apiKeysLink } adresinden silebilirsiniz."
+        "Her isteğin Authorization üst bilgisinde API anahtarınızın bulunması gerekir. Anahtarlar hesabınıza aittir. Bunları ${ apiKeysLink } adresinden silebilirsiniz."
       ],
       "Every request needs your API key in the Authorization header. Keys belong to your account. Manage keys after you sign in.": [
         "Her isteğin Authorization üst bilgisinde API anahtarınızın bulunması gerekir. Anahtarlar hesabınıza aittir. Oturum açtıktan sonra anahtarlarınızı yönetebilirsiniz."
@@ -5851,9 +5857,6 @@
       "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
         "${ basic } Yetenek setlerini içermez. Yetenek setleri, 2 kat daha fazla Basic kullanımı ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
       ],
-      "${ cadence } · ${ price }": [
-        "${ cadence } · ${ price }"
-      ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } / ${ total } sohbet hazırlandı",
         "${ completed } / ${ total } sohbet hazırlandı"
@@ -7466,10 +7469,6 @@
       "ESE": [
         "DGD"
       ],
-      "Every ${ cycle } month": [
-        "Her ${ cycle } ayda bir",
-        "Her ${ cycle } ayda bir"
-      ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Her ${ dayName } günü ${ timeLabel } saatinde"
       ],
@@ -8688,9 +8687,6 @@
         "${ urlCount } adres",
         "${ urlCount } adres"
       ],
-      "Analysed a file": [
-        "Dosya analiz edildi"
-      ],
       "Analysing a file": [
         "Dosya analiz ediliyor",
         "Dosyalar analiz ediliyor"
@@ -8719,9 +8715,6 @@
       ],
       "Checked prices": [
         "Fiyatlara bakıldı"
-      ],
-      "Checked the weather": [
-        "Hava durumu kontol edildi"
       ],
       "Checked the weather in ${ location }": [
         "${ location } konumundaki hava durumuna bakıldı"
@@ -8858,9 +8851,6 @@
       ],
       "Licking the notes into shape": [
         "Notlar yalanarak şekillendiriliyor"
-      ],
-      "Looked at your image": [
-        "Görselinize bakıldı"
       ],
       "Looked things up online": [
         "Çevrim içi bilgilere bakıldı"
@@ -9712,9 +9702,6 @@
       ],
       "Start from a template": [
         "Bir kalıp ile başlayın"
-      ],
-      "Subscription": [
-        "Abonelik"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "${ LUMO_SHORT_APP_NAME } uygulamasına nasıl çalıştığınızı öğretin"
@@ -10952,6 +10939,16 @@
         "${ PLAN_NAMES[PLANS.PASS] } aboneliğinizi yıllık ${ price } özel fiyatı ile kullanıyorsunuz. Free tarifesine geçtikten sonra, gelecekte yeniden tarifenizi yükseltseniz bile indirim hakkınızı kalıcı olarak kaybedersiniz."
       ]
     },
+    "Drive picker": {
+      "${ count } folder": [
+        "${ count } klasör",
+        "${ count } klasör"
+      ],
+      "${ itemCount } item": [
+        "${ itemCount } öğe",
+        "${ itemCount } öğe"
+      ]
+    },
     "driveplus2024: Deal details": {
       "Extended version history": [
         "Ayrıntılı sürüm geçmişi"
@@ -11094,6 +11091,9 @@
       "Failed to add the files. Try again.": [
         "Dosyalar eklenemedi. Lütfen tekrar deneyin."
       ],
+      "Failed to create folder": [
+        "Klasör oluşturulamadı."
+      ],
       "Failed to decrypt bookmark key: ${ message }": [
         "Yer imi anahtarının şifresi çözülemedi: ${ message }"
       ],
@@ -11138,6 +11138,9 @@
       ],
       "Failed to load the membership data": [
         "Üyelik verileri yüklenemedi"
+      ],
+      "Failed to open folder": [
+        "Klasör açılamadı"
       ],
       "Failed to upload ${ name }": [
         "${ name } yüklenemedi"
@@ -11340,6 +11343,9 @@
       ],
       "Something went wrong": [
         "Bir sorun çıktı"
+      ],
+      "Something went wrong, please try again later": [
+        "Bir sorun çıktı. Lütfen bir süre sonra yeniden deneyin"
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
@@ -11667,10 +11673,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markası"
       ],
-      "${ itemCount } item": [
-        "${ itemCount } öğe",
-        "${ itemCount } öğe"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } içinde ${ BRAND_NAME } Scribe yazma yardımcısı bulunur"
       ],
@@ -11816,6 +11818,9 @@
       ],
       "content from outside sources": [
         "dış kaynaklardan içerik"
+      ],
+      "Could not check folder permissions": [
+        "Klasör izinleri kontrol edilemedi"
       ],
       "Country code": [
         "Ülke kodu"
@@ -12016,6 +12021,12 @@
       "No Drive documents are loaded for inspection in this session.": [
         "Bu oturumda incelenmek üzere herhangi bir Drive belgesi yüklenmemiş."
       ],
+      "No folders here": [
+        "Burada klasör yok"
+      ],
+      "No other folders here": [
+        "Burada başka klasör yok"
+      ],
       "No payment is required at this time.": [
         "Şu anda herhangi bir ödeme gerekmiyor."
       ],
@@ -12036,6 +12047,9 @@
       ],
       "Number of dedicated VPN servers in the organization": [
         "Kuruluşunuza ayrılmış VPN sunucusu sayısı"
+      ],
+      "Open a folder first": [
+        "Önce bir klasör açın"
       ],
       "Open a folder of this device to upload into it": [
         "Bu aygıttaki bir klasörü açın ve içine dosya yükleyin"
@@ -12162,6 +12176,9 @@
       "This folder is empty": [
         "Bu klasör boş"
       ],
+      "This folder is view only": [
+        "Bu klasör yalnızca görüntülenebilir"
+      ],
       "This information is zero-access encrypted.": [
         "Bu bilgiler sıfır erişim şifrelemesi ile korunuyor."
       ],
@@ -12249,6 +12266,9 @@
       ],
       "Verification will open a new tab, please disable any popup blockers. You will not be charged. Any amount used to verify the card will be refunded immediately.": [
         "Doğrulama için yeni bir sekme açılacak. Lütfen açılır pencere engelleyicileri kapatın. Ödeme alınmayacak. Kartı doğrulamak için kullanılan herhangi bir miktar hemen geri ödenir."
+      ],
+      "View only": [
+        "Yalnızca görüntüleme"
       ],
       "Visa Secure logo": [
         "Visa Secure logosu"
@@ -12623,6 +12643,9 @@
       "Name": [
         "Ad"
       ],
+      "Navigation": [
+        "Gezinme"
+      ],
       "Notification": [
         "Bildirim"
       ],
@@ -12865,6 +12888,9 @@
       "Assets": [
         "Varlıklar"
       ],
+      "Back to my plan": [
+        "Tarifeme geri dön"
+      ],
       "Behaves as if the backend refused a message for this chat: shows the toast, replaces the composer with \"Start new chat\", and saves the lock to IndexedDB so it survives a reload. Unlock removes it from both.": [
         "Arka uç bu sohbet için bir iletiyi reddettiymiş gibi davranır: Anlık bildirimi gösterir, oluşturucuyu \"Yeni sohbet başlat\" ile değiştirir ve kilidi IndexedDB içine kaydeder. Böylece yeniden yüklemekten kurtulur. Kilidi açmak ikisinden de kaldırır."
       ],
@@ -12976,6 +13002,9 @@
       "Last token": [
         "Son belirteç"
       ],
+      "Loading plans…": [
+        "Tarifeler yükleniyor…"
+      ],
       "Local storage (IndexedDB)": [
         "Yerel depolama alanı (IndexedDB)"
       ],
@@ -13045,6 +13074,9 @@
       "On screen · ${ visibleRange }": [
         "Ekranda · ${ visibleRange }"
       ],
+      "Only changes what the app shows. Requests still run on your real plan, and reloading the page ends the preview.": [
+        "Yalnızca uygulamanın gösterdiği içeriği değiştirir. İstekler hâlâ gerçek tarifeniz üzerinden gerçekleştirilir ve sayfayı yeniden yüklediğinizde ön izleme sona erer."
+      ],
       "Open a chat to inspect its rows.": [
         "Satırları incelemek için bir sohbet penceresi açın."
       ],
@@ -13081,6 +13113,15 @@
       "Personal": [
         "Kişisel"
       ],
+      "Plan": [
+        "Tarife"
+      ],
+      "Plan preview": [
+        "Plan ön izlemesi"
+      ],
+      "Plans": [
+        "Tarifeler"
+      ],
       "Positioning": [
         "Konumlandırma"
       ],
@@ -13092,6 +13133,9 @@
       ],
       "Preview empty usage": [
         "Boşalma kullanımı ön izlemesi"
+      ],
+      "Preview plan": [
+        "Tarifeyi ön izle"
       ],
       "Previews the \"Upgrade to work with larger files\" card with a sample file. Composer card: shown above the composer as when a large file is attached, and Send is held back while it is on. In chat: the card under the conversation, for a send stopped before reading or a reply given without reading the whole file (open a conversation first). Hidden for Plus accounts. Not persisted.": [
         "\"Daha büyük dosyalarla çalışabilmek için tarifeniziyükseltin\" kartının ön izlemesini örnek bir dosya görüntüler. Oluşturucu kartı: Büyük bir dosya eklendiğinde oluşturucunun üstünde görüntülenir ve kart açıkken Gönder işlemi bekletilir. Sohbet içinde: Okunmadan durdurulan bir gönderim veya dosyanın tümü okunmadan verilen bir yanıt için sohbetin altında yer alan kart (önce bir sohbeti açın). Plus hesaplarında gizlidir. Kalıcı değildir."
@@ -13170,6 +13214,9 @@
       ],
       "Show sample usage": [
         "Kullanım örneğini görüntüle"
+      ],
+      "Showing": [
+        "Gösteriliyor"
       ],
       "Simulate $50 purchase": [
         "50 dolarlık bir satın almayı taklit et"
@@ -13290,6 +13337,9 @@
       ],
       "Yes": [
         "Evet"
+      ],
+      "Your real plan": [
+        "Asıl tarifeniz"
       ]
     },
     "lumo: Test Renderer": {
@@ -13337,6 +13387,9 @@
       "Admins manage access and API credits": [
         "Erişimi ve API kredilerini yöneticiler yönetir"
       ],
+      "API access": [
+        "API erişimi"
+      ],
       "API access, with ${ credits } credit a month": [
         "Ayda ${ credits } kredi ile API erişimi",
         "Ayda ${ credits } kredi ile API erişimi"
@@ -13344,6 +13397,12 @@
       "API access, with ${ credits } credit a month per user": [
         "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
         "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
+      ],
+      "API access, with included monthly credits": [
+        "API erişimi, aylık krediler dahil"
+      ],
+      "Daily messages with the Max model": [
+        "Max modeliyle günlük mesajlar"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -13357,8 +13416,14 @@
       "Extended image generation": [
         "Genişletilmiş görsel oluşturma"
       ],
+      "Image generation": [
+        "Görsel oluşturma"
+      ],
       "Includes:": [
         "İçindekiler:"
+      ],
+      "Larger context window": [
+        "Daha geniş bağlam penceresi"
       ],
       "Limited image generation": [
         "Sınırlı görsel oluşturma"
@@ -13369,20 +13434,44 @@
       "Limited Skills, Projects, and scheduled tasks": [
         "Sınırlı sayıda yetenek, proje ve zamanlanmış görev"
       ],
+      "Maximum context window": [
+        "Maksimum bağlam penceresi"
+      ],
       "Maximum image generation": [
         "En fazla görsel oluşturma"
+      ],
+      "Maximum scheduled tasks": [
+        "Maksimum planlanmış görev"
       ],
       "Maximum Skills and Projects": [
         "En fazla yetenek ve projeler"
       ],
+      "Maximum usage": [
+        "Maksimum kullanım"
+      ],
       "More image generation": [
         "Daha fazla görsel oluşturma"
+      ],
+      "More scheduled tasks": [
+        "Daha fazla planlanmış görev"
+      ],
+      "More Skills and Projects": [
+        "Daha fazla Yetenek ve Proje"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Daha fazla yetenek, proje ve zamanlanmış görev"
       ],
       "More usage": [
         "Daha fazla kullanım"
+      ],
+      "Scheduled tasks": [
+        "Planlanmış görevler"
+      ],
+      "Skills and Projects": [
+        "Yetenekler ve Projeler"
+      ],
+      "Unlimited Skills and Projects": [
+        "Sınırsız Yetenek ve Projeler"
       ]
     },
     "lumo_2026: Info": {
@@ -13397,6 +13486,14 @@
       ],
       "For teams and organizations": [
         "Ekipler ve kuruluşlar için"
+      ],
+      "The best of ${ LUMO_SHORT_APP_NAME }, at no extra cost": [
+        "${ LUMO_SHORT_APP_NAME } uygulamasının en iyileri, ek ücret ödemeden"
+      ]
+    },
+    "lumo_2026: Title": {
+      "Using ${ LUMO_SHORT_APP_NAME } for work?": [
+        "${ LUMO_SHORT_APP_NAME } uygulamasını iş için mi kullanıyorsunuz?"
       ]
     },
     "lumo_2026:Title": {
@@ -14323,6 +14420,11 @@
         "${ n } özel e-posta etki alanı desteği"
       ]
     },
+    "Notification": {
+      "\"${ ellipsedName }\" created successfully": [
+        "\"${ ellipsedName }\" eklendi"
+      ]
+    },
     "Notification for duplicate filenames in the current upload": {
       "Some images were not uploaded due to duplicate filenames in the current selection.": [
         "Bazı görseller, geçerli seçimdeki yinelenen dosya adları nedeniyle yüklenmedi."
@@ -14853,6 +14955,9 @@
       ],
       "Main street 12": [
         "12. cadde"
+      ],
+      "New folder": [
+        "Yeni klasör"
       ],
       "Organization name": [
         "Kuruluş adı"
@@ -15735,6 +15840,9 @@
       "Reverse charge not supported": [
         "Tersine KDV uygulaması desteklenmiyor"
       ],
+      "Save to folder": [
+        "Klasöre kaydet"
+      ],
       "Select a plan": [
         "Bir tarife seçin"
       ],
@@ -15925,6 +16033,18 @@
       "Try a shorter username (${ n } character max)": [
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)",
         "Daha kısa bir kullanıcı adı deneyin (en fazla ${ n } karakter)"
+      ]
+    },
+    "Validation Error": {
+      "Name must be ${ MAX_NAME_LENGTH } character long at most": [
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir",
+        "Ad en fazla ${ MAX_NAME_LENGTH } karakter uzunluğunda olabilir"
+      ],
+      "Name must not be empty": [
+        "Ad boş olamaz"
+      ],
+      "Name must not contain slashes (/)": [
+        "Ad içinde bölü karakteri bulunmamalıdır (/)"
       ]
     },
     "Visionary upsell": {
