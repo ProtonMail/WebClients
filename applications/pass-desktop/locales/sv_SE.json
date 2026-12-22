@@ -9,19 +9,19 @@
         "${ name } och ${ remainingCount } andra potentiella läckor har upptäckts. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
       ],
       "${ name } and 1 other potential leak detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "${ name } och 1 annan potentiell läcka upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "${ name } och 1 annan potentiell läcka upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential ${ name } leak was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
+        "En potentiell läcka på ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer. ${ link }"
       ],
       "Your information was found in at least one data leak. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "Din information hittades i minst en dataläcka. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärder. ${ link }"
+        "Din information hittades i minst en dataläcka. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärder. ${ link }"
       ]
     },
     "Action": {
@@ -350,16 +350,16 @@
         "Klar"
       ],
       "Download for Linux": [
-        "Ladda ned för Linux"
+        "Ladda ner för Linux"
       ],
       "Download for macOS": [
-        "Ladda ned för macOS"
+        "Ladda ner för macOS"
       ],
       "Download for Windows": [
-        "Ladda ned för Windows"
+        "Ladda ner för Windows"
       ],
       "Download this CSV template": [
-        "Ladda ned denna CSV-mall"
+        "Ladda ner denna CSV-mall"
       ],
       "Duplicate": [
         "Duplicera"
@@ -701,7 +701,7 @@
         "Försök igen"
       ],
       "Right click and download this CSV": [
-        "Högerklicka och ladda ned denna CSV"
+        "Högerklicka och ladda ner denna CSV"
       ],
       "Save": [
         "Spara"
@@ -1248,7 +1248,7 @@
         "Utgångstiden måste vara mellan 1 timme och 1 år"
       ],
       "Failed loading group members": [
-        "Misslyckades att ladda gruppmedlemmar"
+        "Misslyckades med att ladda gruppmedlemmar"
       ],
       "Failed removing the invite.": [
         "Misslyckades ta bort inbjudan."
@@ -1321,7 +1321,7 @@
         "Misslyckades att ladda domäninställningar."
       ],
       "Failed to load item history": [
-        "Misslyckades att ladda objekthistorik"
+        "Misslyckades med att ladda objekthistorik"
       ],
       "Failed to load token actions": [
         "Misslyckades att ladda token-åtgärder"
@@ -2125,7 +2125,7 @@
         "Domän: ${ domainPath } eller @"
       ],
       "Download pass-cli from ${ passCliLink }.": [
-        "Ladda ned pass-cli från ${ passCliLink }."
+        "Ladda ner pass-cli från ${ passCliLink }."
       ],
       "Drop file here to upload": [
         "Släpp fil här för att ladda upp"
@@ -2777,10 +2777,10 @@
         "Återställer kastade objekt …"
       ],
       "Scan to download": [
-        "Skanna för att ladda ned"
+        "Skanna för att ladda ner"
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Skanna för att ladda ned ${ PASS_APP_NAME } för iOS och Android"
+        "Skanna för att ladda ner ${ PASS_APP_NAME } för iOS och Android"
       ],
       "Secure links": [
         "Säkra länkar"
@@ -3683,7 +3683,7 @@
         "Påminn mig inte igen"
       ],
       "Download logs": [
-        "Ladda ned loggar"
+        "Ladda ner loggar"
       ],
       "Driver License": [
         "Körkort"
@@ -4791,10 +4791,10 @@
         "Vill du ta bort alla filer?"
       ],
       "Download": [
-        "Ladda ned"
+        "Ladda ner"
       ],
       "Download file": [
-        "Ladda ned fil"
+        "Ladda ner fil"
       ],
       "Due to a limitation on Firefox, ${ PASS_APP_NAME } needs to be re-opened in a new window before you can upload files.": [
         "På grund av en begränsning på Firefox måste ${ PASS_APP_NAME } öppnas igen i ett nytt fönster innan du kan ladda upp filer."
@@ -4812,7 +4812,7 @@
         "Filbilagor"
       ],
       "If enabled, all your files will be downloaded when exporting. This may take some time depending on your internet connection.": [
-        "Om detta är aktiverat kommer alla dina filer att laddas ned när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
+        "Om detta är aktiverat kommer alla dina filer att laddas ner när du exporterar. Detta kan ta lite tid beroende på din internetanslutning."
       ],
       "If your data contains file attachments, they will not be imported.": [
         "Om dina data innehåller filbilagor kommer de inte att importeras."
@@ -4830,7 +4830,7 @@
         "Öppna nytt fönster för att ladda upp filer"
       ],
       "Please be patient while your files are being downloaded.": [
-        "Ha tålamod medan dina filer laddas ned."
+        "Ha tålamod medan dina filer laddas ner."
       ],
       "Remove all files": [
         "Ta bort alla filer"

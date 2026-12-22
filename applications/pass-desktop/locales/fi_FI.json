@@ -95,7 +95,7 @@
         "Käytä elinikäistä etukoodia"
       ],
       "Authenticate": [
-        "Todenna"
+        "Tunnistaudu"
       ],
       "Autotype": [
         "Automaattitäyttö"
@@ -128,7 +128,7 @@
         "Peru joukkovalinta"
       ],
       "Cancel email change": [
-        "Peruuta sähköpostiosoitteen vaihtaminen"
+        "Peru sähköpostiosoitteen vaihto"
       ],
       "Change": [
         "Muuta"
@@ -1052,7 +1052,7 @@
         "Kutsuja ei voida tällä hetkellä lähettää"
       ],
       "Could not confirm this invite at the moment": [
-        "Kutsun vahvistus ei nyt onnistunut"
+        "Kutsua ei voitu juuri nyt vahvistaa."
       ],
       "Could not leave item.": [
         "Kohteesta ei voitu poistua."
@@ -1104,7 +1104,7 @@
         "Havaittiin ${ errors.length } virheellinen CSV-rivi"
       ],
       "Domain could not be verified. Please make sure you added the correct DNS records": [
-        "Verkkotunnusta ei voitu vahvistaa. Varmista, että olet lisännyt oikeat DNS-tietueet"
+        "Verkkotunnusta ei voitu vahvistaa. Varmista, että olet lisännyt oikeat DNS-tietueet."
       ],
       "Editing item failed": [
         "Kohteen muokkaus epäonnistui"
@@ -1149,7 +1149,7 @@
         "Yhteystiedon estäminen epäonnistui"
       ],
       "Failed to cancel mailbox change": [
-        "Postilaatikon vaihtamisen peruminen epäonnistui"
+        "Postilaatikon vaihdon peruminen epäonnistui"
       ],
       "Failed to change mailbox": [
         "Postilaatikon vaihtaminen epäonnistui"
@@ -2465,7 +2465,7 @@
         "Kopioi painamalla Enter-näppäintä"
       ],
       "Protected by ${ PROTON_SENTINEL_LINK }, our advanced account protection program": [
-        "Suojana on ${ PROTON_SENTINEL_LINK }, edistynyt tilinsuojausohjelmamme"
+        "Edistyneen tilisuojausohjelmamme ${ PROTON_SENTINEL_LINK }in suojaama"
       ],
       "Ranked by field (title first, then username or email, website, notes) and match precision (exact, starts with, contains).": [
         "Järjestys kentän (ensin otsikko, sitten käyttäjätunnus tai sähköpostiosoite, verkkosivusto, muistiinpanot) ja vastaavuustarkkuuden (tarkka, alkaa merkeillä, sisältää) mukaan."
@@ -2911,10 +2911,10 @@
         "Et enää saa ilmoitusta tähän sähköpostiosoitteeseen liittyvistä tietomurroista."
       ],
       "You will no longer have access to sharing, 2FA and other advanced features in ${ PASS_APP_NAME }": [
-        "Teillä ei ole enää pääsyä jakamiseen, 2FA-tunnistautumiseen ja muihin erityisominaisuuksiin sovelluksessa ${ PASS_APP_NAME }"
+        "Et voi enää käyttää jakamista, kaksivaiheista tunnistautumista ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
       ],
       "You will no longer have access to sharing, 2FA, credit card and other advanced features in ${ PASS_APP_NAME }": [
-        "Et voi enää käyttää jakamista, 2FA:ta, maksukortteja ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
+        "Et voi enää käyttää jakamista, kaksivaiheista tunnistautumista, maksukortteja ja muita ${ PASS_APP_NAME }in edistyneitä ominaisuuksia"
       ],
       "You will use this PIN to unlock ${ PASS_APP_NAME } once it auto-locks after a period of inactivity.": [
         "Tällä PIN-koodilla voit avata ${ PASS_APP_NAME }in sen lukkiuduttua toimettomuuden seuraksena automaattisesti."
@@ -4312,7 +4312,7 @@
     },
     "new_plans: feature": {
       "Advanced account protection": [
-        "Edistynyt tilin suojaus"
+        "Edistynyt tilisuojaus"
       ],
       "SSH agent": [
         "SSH-agentti"
@@ -4631,7 +4631,7 @@
         "Syötä vahvistuskoodi, jonka lähetimme toiseen laitteeseesi."
       ],
       "If you didn't make this request, cancel it now.": [
-        "Jos et tehnyt tätä pyyntöä, peruuta se nyt."
+        "Jos et tehnyt tätä pyyntöä, peru se nyt."
       ],
       "Invalid confirmation code": [
         "Virheellinen vahvistuskoodi"
@@ -4875,7 +4875,7 @@
         "Selaimen käyttöoikeus tarvitaan"
       ],
       "Cancel changing your email?": [
-        "Perutaanko sähköpostiosoitteesi vaihtaminen?"
+        "Perutaanko sähköpostiosoitteesi vaihto?"
       ],
       "Change mailbox email": [
         "Vaihda postilaatikon sähköpostiosoitetta"
