@@ -467,8 +467,12 @@ export class FileBrowser {
     }
 
     async verifyThumbnail(locator: PageLocator) {
-        // http on the Vitest dev server.
-        await this.driver.expect.attribute(locator, 'src', /blob:https:\/\//, {
+        const origin = this.driver.vitestBrowserOrigin;
+        const pattern =
+            origin && /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(origin)
+                ? new RegExp(`^blob:(?:https://|${escape(origin)}/)`)
+                : /^blob:https:\/\//;
+        await this.driver.expect.attribute(locator, 'src', pattern, {
             message: 'Thumbnail should be present',
         });
     }
