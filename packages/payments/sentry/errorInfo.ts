@@ -1,4 +1,4 @@
-import { isMessageBusResponseFailure } from '@proton/chargebee/lib/types';
+import { type MessageBusResponseFailure, isMessageBusResponseFailure } from '@proton/chargebee/lib/types';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 
@@ -10,7 +10,10 @@ export interface PaymentErrorInfo {
     name: string;
     message: string;
     extra: Record<string, unknown>;
+    tags?: Record<string, string>;
 }
+
+export type GatewayAwareFailure = MessageBusResponseFailure & { paymentGateway?: string };
 
 const MAX_MESSAGE_LENGTH = 250;
 
@@ -39,7 +42,7 @@ const getApiErrorInfo = (error: ApiError): PaymentErrorInfo => {
  * not worth the risk. Call sites that want it pass it themselves, as `getBin` does.
  */
 const getMessageBusErrorInfo = (failure: any): PaymentErrorInfo => {
-    const { error, type, correlationId } = failure;
+    const { error, type, correlationId, paymentGateway } = failure;
 
     return {
         name: firstNonEmptyString(error?.code, error?.name, error?.type) ?? 'ChargebeeError',
@@ -54,6 +57,7 @@ const getMessageBusErrorInfo = (failure: any): PaymentErrorInfo => {
             chargebeeErrorType: error?.type,
             chargebeeErrorDetail: error?.detail,
         },
+        tags: typeof paymentGateway === 'string' ? { paymentGateway } : undefined,
     };
 };
 

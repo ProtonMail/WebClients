@@ -154,6 +154,7 @@ export function tracePaymentError(exception: unknown, options: PaymentsCaptureOp
         withPaymentScope(options, (scope) => {
             scope.setFingerprint(['payments', options.component, info.name, info.message]);
             scope.setExtras(info.extra);
+            scope.setTags(info.tags ?? {});
             traceError(toCapturableError(exception, info));
         });
     });
@@ -172,6 +173,7 @@ export function capturePaymentMessage(message: string, options: PaymentsCaptureO
 
             if (info) {
                 scope.setExtras(info.extra);
+                scope.setTags(info.tags ?? {});
             }
 
             captureMessage(info ? `${message} – ${info.name}: ${info.message}` : message);
