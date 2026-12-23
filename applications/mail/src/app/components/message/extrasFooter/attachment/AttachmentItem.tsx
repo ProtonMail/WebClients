@@ -7,6 +7,7 @@ import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ProgressRing } from '@proton/charts/ProgressRing';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
 import useAppLink from '@proton/components/components/link/useAppLink';
+import { getDriveNodePath } from '@proton/drive/public/nodes';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { WithLoading } from '@proton/hooks/useLoading';
@@ -101,8 +102,8 @@ const AttachmentItem = ({
     // Gated: a forward draft in the composer reuses the original attachments' IDs
     const saving = canSaveToDrive && driveSave?.status === 'saving';
     const savingPercentage = driveSave?.status === 'saving' ? driveSave.percentage : undefined;
-    const savedDrivePath = canSaveToDrive && driveSave?.status === 'saved' ? driveSave.drivePath : undefined;
-    const isSavedToDrive = savedDrivePath !== undefined;
+    const savedNodeUid = canSaveToDrive && driveSave?.status === 'saved' ? driveSave.nodeUid : undefined;
+    const isSavedToDrive = savedNodeUid !== undefined;
     const appLink = useAppLink();
     const busy = loading || saving;
     // Synchronous lock: every control on the chip (icon, name, secondary and Save to Drive buttons) can trigger an action,
@@ -191,11 +192,11 @@ const AttachmentItem = ({
     };
 
     const handleOpenInDrive = () => {
-        if (savedDrivePath === undefined || actionInProgressRef.current) {
+        if (savedNodeUid === undefined || actionInProgressRef.current) {
             return;
         }
 
-        appLink(savedDrivePath, APPS.PROTONDRIVE, true);
+        appLink(getDriveNodePath(savedNodeUid), APPS.PROTONDRIVE, true);
     };
 
     const getDriveButtonTitle = () => {

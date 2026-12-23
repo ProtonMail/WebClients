@@ -20,7 +20,7 @@ describe('useAreAllAttachmentsSavedToDrive', () => {
                 useCallback: () => useAreAllAttachmentsSavedToDrive(attachmentsToCheck),
                 init: (store) => {
                     savedIDs.forEach((attachmentID) =>
-                        store.dispatch(attachmentDriveSavesActions.saved({ attachmentID, drivePath: '/file' }))
+                        store.dispatch(attachmentDriveSavesActions.saved({ attachmentID, nodeUid: 'volume~file' }))
                     );
                 },
             });

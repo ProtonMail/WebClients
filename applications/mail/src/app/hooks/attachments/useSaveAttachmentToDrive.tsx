@@ -113,7 +113,7 @@ export const useSaveAttachmentToDrive = (message: MessageState) => {
         };
 
         const savedFile: SavedDriveFile = await saveToDrive(client, file, onProgress);
-        dispatch(attachmentDriveSavesActions.saved({ attachmentID, drivePath: savedFile.drivePath }));
+        dispatch(attachmentDriveSavesActions.saved({ attachmentID, nodeUid: savedFile.nodeUid }));
         return savedFile;
     };
 

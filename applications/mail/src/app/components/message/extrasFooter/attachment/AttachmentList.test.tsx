@@ -362,8 +362,8 @@ describe('AttachmentsList', () => {
                 const { getByTestId, queryByRole, container } = await mailTestRender(list(), {
                     preloadedState: {
                         attachmentDriveSaves: {
-                            ID3: { status: 'saved', drivePath: '/volume/archive' },
-                            ID4: { status: 'saved', drivePath: '/volume/photo' },
+                            ID3: { status: 'saved', nodeUid: 'volume~archive' },
+                            ID4: { status: 'saved', nodeUid: 'volume~photo' },
                         },
                     },
                 });
@@ -382,8 +382,8 @@ describe('AttachmentsList', () => {
                 const { getByTestId, queryAllByTestId } = await mailTestRender(list(), {
                     preloadedState: {
                         attachmentDriveSaves: {
-                            ID3: { status: 'saved', drivePath: '/volume/archive' },
-                            ID4: { status: 'saved', drivePath: '/volume/photo' },
+                            ID3: { status: 'saved', nodeUid: 'volume~archive' },
+                            ID4: { status: 'saved', nodeUid: 'volume~photo' },
                         },
                     },
                 });
@@ -397,7 +397,7 @@ describe('AttachmentsList', () => {
                 const { getAllByTestId, getByRole, getByTestId, queryByTestId } = await mailTestRender(list(), {
                     preloadedState: {
                         attachmentDriveSaves: {
-                            ID3: { status: 'saved', drivePath: '/volume/archive' },
+                            ID3: { status: 'saved', nodeUid: 'volume~archive' },
                             ID4: { status: 'failed' },
                         },
                     },
@@ -414,7 +414,7 @@ describe('AttachmentsList', () => {
             it('with one attachment, so no Save all, a saved attachment shows no line under it, only its open icon', async () => {
                 const { getByTestId, queryByTestId } = await mailTestRender(list({ attachments: [archive] }), {
                     preloadedState: {
-                        attachmentDriveSaves: { ID3: { status: 'saved', drivePath: '/volume/archive' } },
+                        attachmentDriveSaves: { ID3: { status: 'saved', nodeUid: 'volume~archive' } },
                     },
                 });
 
@@ -470,7 +470,7 @@ describe('AttachmentsList', () => {
             });
 
             it("with nothing saving, there's no line", async () => {
-                const { queryByText } = await renderList({ ID3: { status: 'saved', drivePath: '/volume/file' } });
+                const { queryByText } = await renderList({ ID3: { status: 'saved', nodeUid: 'volume~file' } });
 
                 expect(queryByText(/Encrypting and saving/)).toBe(null);
             });
@@ -479,7 +479,7 @@ describe('AttachmentsList', () => {
                 mockUseFlag(false);
                 const { queryByTestId, queryByText } = await renderList({
                     ID3: { status: 'saving', percentage: 25 },
-                    ID4: { status: 'saved', drivePath: '/volume/file' },
+                    ID4: { status: 'saved', nodeUid: 'volume~file' },
                 });
 
                 expect(queryByTestId('attachment-drive-save-row')).toBe(null);
@@ -501,7 +501,7 @@ describe('AttachmentsList', () => {
                         preloadedState: {
                             attachmentDriveSaves: {
                                 ID3: { status: 'saving', percentage: 25 },
-                                ID4: { status: 'saved', drivePath: '/volume/file' },
+                                ID4: { status: 'saved', nodeUid: 'volume~file' },
                             },
                         },
                     }
@@ -535,9 +535,7 @@ describe('AttachmentsList', () => {
                 });
 
                 act(() => {
-                    store.dispatch(
-                        attachmentDriveSavesActions.saved({ attachmentID: 'ID3', drivePath: '/volume/file' })
-                    );
+                    store.dispatch(attachmentDriveSavesActions.saved({ attachmentID: 'ID3', nodeUid: 'volume~file' }));
                 });
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
 

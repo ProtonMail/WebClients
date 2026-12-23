@@ -5,14 +5,14 @@ import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 
 /**
  * `percentage` is undefined until known, while the file is still being prepared.
- * `drivePath` is the saved file's path in Drive, for Open in Drive.
+ * `nodeUid` is the saved file's ID in Drive, to open it there.
  * A failed save keeps the ID of its error message, so a retry can close it. `signatureAccepted` is set once the
  * person saves despite the signature warning, and kept through retries so they aren't asked again.
  * `isFromSaveAll` marks a save that Save all started, so its button can show it's busy, also after leaving the email.
  */
 export type AttachmentDriveSaveState =
     | { status: 'saving'; percentage?: number; signatureAccepted?: boolean; isFromSaveAll?: boolean }
-    | { status: 'saved'; drivePath: string }
+    | { status: 'saved'; nodeUid: string }
     | { status: 'failed'; notificationID?: number; signatureAccepted?: boolean };
 
 /** Saves to Drive by attachment ID. Kept in memory only, for this visit. */
@@ -50,9 +50,9 @@ const attachmentDriveSavesSlice = createSlice({
             }
             save.signatureAccepted = true;
         },
-        saved: (state, action: PayloadAction<{ attachmentID: string; drivePath: string }>) => {
-            const { attachmentID, drivePath } = action.payload;
-            state[attachmentID] = { status: 'saved', drivePath };
+        saved: (state, action: PayloadAction<{ attachmentID: string; nodeUid: string }>) => {
+            const { attachmentID, nodeUid } = action.payload;
+            state[attachmentID] = { status: 'saved', nodeUid };
         },
         failed: (state, action: PayloadAction<{ attachmentID: string; notificationID?: number }>) => {
             const { attachmentID, notificationID } = action.payload;

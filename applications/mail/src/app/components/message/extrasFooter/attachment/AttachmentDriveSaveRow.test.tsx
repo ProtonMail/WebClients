@@ -34,7 +34,7 @@ describe('AttachmentDriveSaveRow', () => {
     });
 
     it('shows nothing once saved, as the open icon on the attachment shows it', async () => {
-        const { queryByTestId } = await renderRow({ status: 'saved', drivePath: '/volume/file' });
+        const { queryByTestId } = await renderRow({ status: 'saved', nodeUid: 'volume~file' });
 
         expect(queryByTestId('attachment-drive-save-row')).toBe(null);
     });
