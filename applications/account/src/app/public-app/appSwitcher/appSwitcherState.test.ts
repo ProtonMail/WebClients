@@ -1,6 +1,6 @@
 import type { MockedFunction } from 'vitest';
 
-import { queryAvailableAppsWithTiers, unauthenticatedApps } from '@proton/account/availableApps/apps';
+import { queryAvailableAppsWithTiers, unauthenticatedSwitcherApps } from '@proton/account/availableApps/apps';
 import { Product } from '@proton/shared/lib/ProductEnum';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -27,7 +27,7 @@ describe('getAppSwitcherState', () => {
 
         const { availableApps } = await getAppSwitcherState({ session: getSession(), api: vi.fn() as Api });
 
-        expect(availableApps.map(({ app }) => app)).toEqual(unauthenticatedApps);
+        expect(availableApps.map(({ app }) => app)).toEqual(unauthenticatedSwitcherApps);
     });
 
     it('leaves the forbidden apps out of that list, since the app switcher shows them disabled', async () => {

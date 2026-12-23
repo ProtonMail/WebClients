@@ -52,6 +52,13 @@ describe('getAvailableAppsFromResponse', () => {
             { app: APPS.PROTONMAIL, tier: 'Professional' },
         ]);
     });
+
+    it('lists Translate with the tier of Lumo, which it comes with', () => {
+        expect(getAvailableAppsFromResponse([{ Product: 'Lumo', Tier: 'Plus' }])).toEqual([
+            { app: APPS.PROTONLUMO, tier: 'Plus' },
+            { app: APPS.PROTONTRANSLATE, tier: 'Plus' },
+        ]);
+    });
 });
 
 describe('fetchAvailableApps', () => {

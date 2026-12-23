@@ -20,7 +20,8 @@ export interface App {
 
 /**
  * Every app the available apps can list needs one, so a missing one doesn't build. Their order is the list's, before
- * the user's plan and account move apps.
+ * the user's plan and account move apps. Take a new app's ring and shadow colours from its own logo, not from another
+ * app's values.
  */
 const getAppConfigs = (): Record<AvailableAppName, Omit<App, 'name' | 'tier' | 'isForbidden'>> => {
     return {
@@ -82,10 +83,23 @@ const getAppConfigs = (): Record<AvailableAppName, Omit<App, 'name' | 'tier' | '
                 return c('app-switcher_2025').t`Private AI assistant`;
             },
             style: {
-                '--gradient-hover': 'linear-gradient(45deg, rgb(255 172 46 / 0.5) 0%, rgb(109 74 255 / 0.5) 67.31%)',
-                '--shadow-color-1': 'rgb(241 190 154 / 0.2)',
-                '--shadow-color-2': 'rgb(233 179 165 / 0.4)',
-                '--shadow-color-3': 'rgb(218 158 182 / 0.5)',
+                '--gradient-hover':
+                    'linear-gradient(45deg, rgb(255 172 46 / 0.5) 0%, rgb(109 74 255 / 0.5) 38%, rgb(74 45 197 / 0.5) 100%)',
+                '--shadow-color-1': 'rgb(65 41 163 / 0.1)',
+                '--shadow-color-2': 'rgb(74 45 197 / 0.2)',
+                '--shadow-color-3': 'rgb(255 172 46 / 0.15)',
+            } as CSSProperties,
+        },
+        [APPS.PROTONTRANSLATE]: {
+            description: () => {
+                // translator: Description for Proton Translate. As concise as possible, under 20 characters please
+                return c('app-switcher_2025').t`Private translation`;
+            },
+            style: {
+                '--gradient-hover': 'linear-gradient(37deg, rgb(71 226 218 / 0.5) 0%, rgb(96 68 231 / 0.5) 100%)',
+                '--shadow-color-1': 'rgb(14 102 157 / 0.1)',
+                '--shadow-color-2': 'rgb(96 68 231 / 0.2)',
+                '--shadow-color-3': 'rgb(71 226 218 / 0.3)',
             } as CSSProperties,
         },
         [APPS.PROTONDRIVE]: {
