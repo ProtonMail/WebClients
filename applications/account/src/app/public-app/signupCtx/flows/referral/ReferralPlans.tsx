@@ -8,18 +8,20 @@ import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentCont
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { ACCOUNT_PATHS } from '../../../../accountPaths';
+import { useSignup } from '../../context/SignupContext';
 import { getReferrerName } from '../../helpers/signupSearchParams';
 import * as signupSearchParams from '../../helpers/signupSearchParams';
+import { SignupHeader } from '../../shared/layout/SignupHeader';
 import { Footer } from './components/Layout/Footer';
-import Header from './components/Layout/Header';
-import Layout from './components/Layout/Layout';
 import { Wrapper } from './components/Layout/Wrapper';
 import PlanSelector from './components/PlanSelector/PlanSelector';
+import ReferralLayout from './components/ReferralLayout';
 import { getReferralSignupHrefFromPlanIDs } from './helpers/path';
 import { REFERRAL_DEFAULT_PLAN, type SupportedReferralPlans, getReferralSelectedPlan } from './helpers/plans';
 
 const ReferralPlans = () => {
     const payments = usePaymentOptimistic();
+    const { loginUrl } = useSignup();
     const history = useHistory();
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
@@ -44,8 +46,8 @@ const ReferralPlans = () => {
     }, [payments.initializationStatus.triggered, payments.selectedPlan.name]);
 
     return (
-        <Layout>
-            <Header showSignIn />
+        <ReferralLayout>
+            <SignupHeader signInHref={loginUrl} />
 
             <Wrapper>
                 <main className="flex flex-column justify-center items-center w-full">
@@ -82,7 +84,7 @@ const ReferralPlans = () => {
             </Wrapper>
 
             <Footer />
-        </Layout>
+        </ReferralLayout>
     );
 };
 

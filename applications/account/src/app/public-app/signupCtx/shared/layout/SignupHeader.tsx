@@ -7,6 +7,7 @@ import ProtonLogo from '@proton/components/components/logo/ProtonLogo';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 interface SignupHeaderProps {
+    /** The app whose logo is shown. Without it, the generic Proton logo is shown */
     app?: APP_NAMES;
     /** When set, the header shows the "Already have an account? Sign in" link to this path */
     signInHref?: string;

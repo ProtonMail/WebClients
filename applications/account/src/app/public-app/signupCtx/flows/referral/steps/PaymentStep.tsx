@@ -24,13 +24,13 @@ import noop from '@proton/utils/noop';
 
 import { usePaypalFirstSort } from '../../../../signup/usePaypalFirstSort';
 import { useSignup } from '../../../context/SignupContext';
-import { Aside } from '../components/Layout/Aside';
+import { SignupAside } from '../../../shared/layout/SignupAside';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import { SignupMain } from '../../../shared/layout/SignupMain';
 import { Footer } from '../components/Layout/Footer';
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
-import { Main } from '../components/Layout/Main';
 import { Wrapper } from '../components/Layout/Wrapper';
 import { PricingCard } from '../components/PricingCard/PricingCard';
+import ReferralLayout from '../components/ReferralLayout';
 import { useIsVPNPlanWithoutTrialVariant } from '../helpers/useIsVPNPlanWithoutTrialVariant';
 import { useShouldStartTrial } from '../helpers/useShouldStartTrial';
 
@@ -217,11 +217,11 @@ const PaymentStep = ({ onPaymentTokenProcessed, onBack }: Props) => {
     );
 
     return (
-        <Layout>
-            <Header />
+        <ReferralLayout>
+            <SignupHeader />
 
             <Wrapper marginTop="5vh">
-                <Main>
+                <SignupMain>
                     <Button
                         onClick={onBack}
                         shape="ghost"
@@ -235,13 +235,13 @@ const PaymentStep = ({ onPaymentTokenProcessed, onBack }: Props) => {
                     </Button>
 
                     {paymentsForm}
-                </Main>
-                <Aside>
+                </SignupMain>
+                <SignupAside>
                     <PricingCard step="payment" />
-                </Aside>
+                </SignupAside>
             </Wrapper>
             <Footer />
-        </Layout>
+        </ReferralLayout>
     );
 };
 
