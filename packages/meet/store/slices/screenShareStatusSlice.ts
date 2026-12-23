@@ -6,14 +6,21 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import type { MeetState } from '../rootReducer';
 import { selectParticipantName } from './participants/participantsSlice';
 
+interface LocalCapture {
+    trackId: string;
+    isTab: boolean;
+}
+
 export interface ScreenShareStatusState {
     participantScreenSharingIdentity: string | null;
-    isLocalPreviewVisible: boolean;
+    lastLocalTrackId: string | null;
+    localPreview: 'alwaysVisible' | 'visible' | 'hidden';
 }
 
 export const initialState: ScreenShareStatusState = {
     participantScreenSharingIdentity: null,
-    isLocalPreviewVisible: false,
+    lastLocalTrackId: null,
+    localPreview: 'hidden',
 };
 
 const slice = createSlice({
@@ -22,30 +29,42 @@ const slice = createSlice({
     reducers: {
         setParticipantScreenShare: (state, action: PayloadAction<string | null>) => {
             state.participantScreenSharingIdentity = action.payload;
-            state.isLocalPreviewVisible = false;
+        },
+        setLocalCapture: (state, action: PayloadAction<LocalCapture>) => {
+            state.lastLocalTrackId = action.payload.trackId;
+            state.localPreview = action.payload.isTab ? 'alwaysVisible' : 'hidden';
         },
         toggleLocalScreenSharePreview: (state) => {
-            state.isLocalPreviewVisible = !state.isLocalPreviewVisible;
+            if (state.localPreview !== 'alwaysVisible') {
+                state.localPreview = state.localPreview === 'hidden' ? 'visible' : 'hidden';
+            }
         },
         resetScreenShareStatus: () => initialState,
     },
 });
 
 export const updateParticipantScreenShare =
-    (participantIdentity: string | null): ThunkAction<void, MeetState, ProtonThunkArguments, UnknownAction> =>
+    (
+        participantIdentity: string | null,
+        localCapture: LocalCapture | undefined
+    ): ThunkAction<void, MeetState, ProtonThunkArguments, UnknownAction> =>
     (dispatch, getState) => {
-        if (getState().screenShareStatus.participantScreenSharingIdentity === participantIdentity) {
-            return;
+        const { participantScreenSharingIdentity, lastLocalTrackId } = getState().screenShareStatus;
+        if (localCapture && localCapture.trackId !== lastLocalTrackId) {
+            dispatch(slice.actions.setLocalCapture(localCapture));
         }
-
-        dispatch(slice.actions.setParticipantScreenShare(participantIdentity));
+        if (participantScreenSharingIdentity !== participantIdentity) {
+            dispatch(slice.actions.setParticipantScreenShare(participantIdentity));
+        }
     };
 
 export const selectIsLocalScreenShare = (state: MeetState) =>
     state.screenShareStatus.participantScreenSharingIdentity !== null &&
     state.screenShareStatus.participantScreenSharingIdentity === state.participants.localParticipantIdentity;
 export const selectIsLocalScreenSharePreviewHidden = (state: MeetState) =>
-    selectIsLocalScreenShare(state) && !state.screenShareStatus.isLocalPreviewVisible;
+    selectIsLocalScreenShare(state) && state.screenShareStatus.localPreview === 'hidden';
+export const selectCanToggleLocalScreenSharePreview = (state: MeetState) =>
+    selectIsLocalScreenShare(state) && state.screenShareStatus.localPreview !== 'alwaysVisible';
 export const selectIsScreenShare = (state: MeetState) => !!state.screenShareStatus.participantScreenSharingIdentity;
 export const selectScreenSharingParticipantIdentity = (state: MeetState) =>
     state.screenShareStatus.participantScreenSharingIdentity;
