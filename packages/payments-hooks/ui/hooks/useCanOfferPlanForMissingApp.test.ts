@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -16,8 +16,8 @@ import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { useCanOfferPlanForMissingApp } from './useCanOfferPlanForMissingApp';
 
-vi.mock('@proton/account/subscription/hooks', () => ({
-    useSubscription: vi.fn(),
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
+    useAllSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
@@ -29,12 +29,8 @@ vi.mock('@proton/account/user/hooks', () => ({
 }));
 
 const mockAccount = ({ isFree, subscriptions }: { isFree: boolean; subscriptions: Subscription[] }) => {
-    const [first, ...others] = subscriptions;
     vi.mocked(useUser).mockReturnValue([{ isFree } as UserModel, false]);
-    vi.mocked(useSubscription).mockReturnValue([
-        first ? { ...first, SecondarySubscriptions: others } : undefined,
-        false,
-    ] as ReturnType<typeof useSubscription>);
+    vi.mocked(useAllSubscriptions).mockReturnValue([subscriptions, false]);
 };
 
 describe('useCanOfferPlanForMissingApp', () => {
@@ -102,7 +98,7 @@ describe('useCanOfferPlanForMissingApp', () => {
 
     it('reports loading while the subscriptions load', () => {
         mockAccount({ isFree: true, subscriptions: [] });
-        vi.mocked(useSubscription).mockReturnValue([undefined, true] as ReturnType<typeof useSubscription>);
+        vi.mocked(useAllSubscriptions).mockReturnValue([undefined, true]);
 
         const { result } = renderHook(() => useCanOfferPlanForMissingApp(APPS.PROTONMAIL, PLANS.MAIL));
 

@@ -22,15 +22,17 @@ export const toSubscriptionList = (subscription: MaybeFreeSubscription | null | 
 
 export const createMultiSubscriptionContext = ({
     lumoMultiSubscriptions,
-    subscription,
     entitlementCatalog,
+    ...source
 }: {
     lumoMultiSubscriptions: boolean;
-    subscription: MaybeFreeSubscription | null | undefined;
     entitlementCatalog: EntitlementCatalog | undefined;
-}): MultiSubscriptionContext => ({
+} & (
+    | { subscriptions: Subscription[] }
+    | { subscription: MaybeFreeSubscription | null | undefined }
+)): MultiSubscriptionContext => ({
     lumoMultiSubscriptions: lumoMultiSubscriptions && entitlementCatalog !== undefined,
-    subscriptions: toSubscriptionList(subscription),
+    subscriptions: 'subscriptions' in source ? source.subscriptions : toSubscriptionList(source.subscription),
     entitlementCatalog,
 });
 

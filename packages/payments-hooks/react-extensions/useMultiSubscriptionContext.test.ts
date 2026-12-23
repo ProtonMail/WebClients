@@ -1,9 +1,9 @@
 import { renderHook } from '@testing-library/react';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalogWhen } from '@proton/account/entitlementCatalog/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
-import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { createMultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import {
     getPurchaseOutcome,
@@ -16,16 +16,16 @@ import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { useMultiSubscriptionContext } from './useMultiSubscriptionContext';
 
-vi.mock('@proton/account/subscription/hooks', () => ({
-    useSubscription: vi.fn(),
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
+    useAllSubscriptions: vi.fn(),
 }));
 
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
     useEntitlementCatalogWhen: vi.fn(),
 }));
 
-const mockStoreSubscription = (subscription: MaybeFreeSubscription) => {
-    vi.mocked(useSubscription).mockReturnValue([subscription, false] as ReturnType<typeof useSubscription>);
+const mockStoreSubscriptions = (subscriptions: Subscription[]) => {
+    vi.mocked(useAllSubscriptions).mockReturnValue([subscriptions, false]);
 };
 
 const mockCatalogInStore = (isInStore: boolean) => {
@@ -44,7 +44,7 @@ describe('useMultiSubscriptionContext', () => {
     });
 
     it('does not load the catalog for a free user', () => {
-        mockStoreSubscription(FREE_SUBSCRIPTION);
+        mockStoreSubscriptions([]);
         mockCatalogInStore(false);
 
         const { result } = renderHook(() => useMultiSubscriptionContext());
@@ -54,7 +54,7 @@ describe('useMultiSubscriptionContext', () => {
     });
 
     it('gives a free user the same purchase answers as with the catalog', () => {
-        mockStoreSubscription(FREE_SUBSCRIPTION);
+        mockStoreSubscriptions([]);
         mockCatalogInStore(false);
         const withCatalog = createMultiSubscriptionContext({
             lumoMultiSubscriptions: true,
@@ -82,7 +82,7 @@ describe('useMultiSubscriptionContext', () => {
 
     it('loads the catalog for a user with a subscription and passes it on', () => {
         const mail = buildSubscription(PLANS.MAIL);
-        mockStoreSubscription(mail);
+        mockStoreSubscriptions([mail]);
         mockCatalogInStore(true);
 
         const { result } = renderHook(() => useMultiSubscriptionContext());
@@ -94,7 +94,7 @@ describe('useMultiSubscriptionContext', () => {
 
     it('does not load the catalog when the caller passes one', () => {
         const mail = buildSubscription(PLANS.MAIL);
-        mockStoreSubscription(mail);
+        mockStoreSubscriptions([mail]);
         mockCatalogInStore(false);
 
         const { result } = renderHook(() => useMultiSubscriptionContext(mail, multiSubscriptionTestCatalog));
