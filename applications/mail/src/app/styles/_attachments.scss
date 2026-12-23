@@ -75,6 +75,10 @@
 .message-attachmentSecondaryAction--with-save {
 	min-inline-size: rem(72);
 
+	&.message-attachmentSecondaryAction--with-move {
+		min-inline-size: rem(108);
+	}
+
 	.message-attachmentSecondaryAction-buttons {
 		position: absolute;
 		inset-block: 0;

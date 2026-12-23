@@ -37,10 +37,10 @@ describe('SavedToDriveNotification', () => {
         screen.getByText('File saved securely to Proton Drive');
     });
 
-    it('Open in Drive opens the file and closes the message', () => {
+    it('Open file opens the file and closes the message', () => {
         const { onOpenInDrive, onClose } = renderNotification('invoice.pdf');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
 
         expect(onOpenInDrive).toHaveBeenCalledTimes(1);
         expect(onClose).toHaveBeenCalledTimes(1);
