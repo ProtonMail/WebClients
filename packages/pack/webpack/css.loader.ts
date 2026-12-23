@@ -57,7 +57,7 @@ export default ({ browserslist, noLogicalScss }: Pick<WebpackOptions, 'browsersl
                 },
             },
         },
-    ].filter(Boolean);
+    ];
 
     const miniLoader = {
         loader: MiniCssExtractPlugin.loader,
