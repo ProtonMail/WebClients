@@ -280,7 +280,7 @@ interface Props {
 }
 
 /**
- * Plan selection of the VpnSignupThreePlans experiment: Free, VPN Plus and Proton Unlimited cards
+ * Plan selection of the three plans page: Free, VPN Plus and Proton Unlimited cards
  * with a shared billing cycle.
  */
 const ThreePlansSelector = ({

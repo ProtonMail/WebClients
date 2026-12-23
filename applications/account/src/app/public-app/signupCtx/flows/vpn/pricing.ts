@@ -26,7 +26,7 @@ export const getVpnPlanToCheck = ({
 
 /**
  * The plans the cycle selector, the upsell toggle and the VPN+Pass bundle upsell show prices for, and the Proton
- * Unlimited card of the VpnSignupThreePlans experiment
+ * Unlimited card of the three plans page
  */
 const getVpnPlanIDsToShow = (planIDs: PlanIDs, withProtonUnlimited: boolean) =>
     [
