@@ -165,10 +165,11 @@ export function handleWebContents(contents: WebContents) {
         return event.preventDefault();
     });
 
-    contents.on("did-fail-load", (_event, errorCode, errorDescription, validatedURL) => {
-        logger().error("did-fail-load", errorCode, errorDescription, validatedURL);
+    contents.on("did-fail-load", (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+        logger().error("did-fail-load", errorCode, errorDescription, validatedURL, { isMainFrame });
 
-        if (!isCurrentContent()) {
+        // The web apps handle their own iframe failures, so the page itself may still work.
+        if (!isMainFrame || !isCurrentContent()) {
             return;
         }
 

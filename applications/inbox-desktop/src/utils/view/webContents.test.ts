@@ -1,9 +1,10 @@
-import type { WebContents, WindowOpenHandlerResponse } from "electron";
+import type { WebContents, WebContentsView, WindowOpenHandlerResponse } from "electron";
 
 import { clearOAuthSession, isOAuthWindow, startOAuthSession } from "../oauthSession";
 import { openExternalRedirect } from "../openExternal/openExternal";
 import { handleWebContents } from "./webContents";
-import { showView } from "./viewManagement";
+import { showNetworkErrorPage, showView } from "./viewManagement";
+import { getCurrentView, getWebContentsViewName } from "./viewState";
 
 vi.mock("../../store/urlStore", () => ({
     getAppURL: () => ({
@@ -24,6 +25,8 @@ vi.mock("../log", () => {
 });
 vi.mock("./viewManagement", () => ({
     showView: vi.fn(),
+    showNetworkErrorPage: vi.fn(),
+    IGNORED_NET_ERROR_CODES: [-3],
 }));
 vi.mock("./viewState", () => ({
     getCurrentView: vi.fn(() => null),
@@ -200,5 +203,42 @@ describe("handleWebContents URL rules", () => {
         expect(view.openWindow(IN_APP_URL)).toEqual({ action: "deny" });
         expect(showView).toHaveBeenCalledWith("calendar", IN_APP_URL);
         expect(openExternalRedirect).not.toHaveBeenCalled();
+    });
+});
+
+describe("handleWebContents load failures", () => {
+    const failLoad = ({ errorCode, isMainFrame }: { errorCode: number; isMainFrame: boolean }) => {
+        const view = createHandledWebContents();
+        vi.mocked(getCurrentView).mockReturnValue({ webContents: view.webContents } as unknown as WebContentsView);
+        vi.mocked(getWebContentsViewName).mockReturnValue("mail");
+
+        view.emit("did-fail-load", {}, errorCode, "ERR", "https://account.proton.me/storage.html", isMainFrame);
+    };
+
+    beforeEach(() => {
+        vi.mocked(showNetworkErrorPage).mockClear();
+    });
+
+    afterEach(() => {
+        vi.mocked(getCurrentView).mockReturnValue(undefined);
+        vi.mocked(getWebContentsViewName).mockReturnValue(null);
+    });
+
+    it("shows the network error page when the main frame fails", () => {
+        failLoad({ errorCode: -106, isMainFrame: true });
+
+        expect(showNetworkErrorPage).toHaveBeenCalledExactlyOnceWith("mail");
+    });
+
+    it("keeps the page when only an iframe fails", () => {
+        failLoad({ errorCode: -106, isMainFrame: false });
+
+        expect(showNetworkErrorPage).not.toHaveBeenCalled();
+    });
+
+    it("ignores an aborted main frame load", () => {
+        failLoad({ errorCode: -3, isMainFrame: true });
+
+        expect(showNetworkErrorPage).not.toHaveBeenCalled();
     });
 });
