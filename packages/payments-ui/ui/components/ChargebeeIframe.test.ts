@@ -512,11 +512,11 @@ describe('card setup timeout report', () => {
 });
 
 describe('ChargebeeIframe color scheme', () => {
-    it('should keep the iframe in the normal color scheme so the browser does not paint an opaque backdrop on dark pages', () => {
+    it('should keep the iframe in the light color scheme of its document so the browser does not paint an opaque backdrop on dark pages', () => {
         const CardForm = () => createElement(ChargebeeIframe, { type: 'card', iframeHandles: useCbIframe() });
         render(createElement(CardForm));
 
-        expect(screen.getByTestId('chargebee-iframe').style.colorScheme).toBe('normal');
+        expect(screen.getByTestId('chargebee-iframe').style.colorScheme).toBe('light');
     });
 });
 
