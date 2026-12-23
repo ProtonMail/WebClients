@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import type { ButtonLikeShape } from '@proton/atoms/Button/ButtonLike';
+import { Time } from '@proton/atoms/Time/Time';
 import type { ThemeColorUnion } from '@proton/colors/types';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
@@ -8,7 +9,6 @@ import { hasBundle } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
-import Time from '../../../../components/time/Time';
 import type { Upsell } from '../helpers/dashboard-upsells';
 import UpsellPanelV2 from './UpsellPanelV2';
 import SaveLabel from './components/SaveLabel';

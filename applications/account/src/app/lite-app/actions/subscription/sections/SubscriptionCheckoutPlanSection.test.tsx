@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { addMonths, fromUnixTime } from 'date-fns';
 
-import { getReadableTime } from '@proton/components/components/time/Time';
+import { getReadableTime } from '@proton/atoms/Time/Time';
 import { usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { getOptimisticCheckResult } from '@proton/payments/core/checkout';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';

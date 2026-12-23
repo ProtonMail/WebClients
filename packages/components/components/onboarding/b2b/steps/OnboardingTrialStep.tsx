@@ -6,6 +6,7 @@ import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
+import { Time } from '@proton/atoms/Time/Time';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
 import chronometerSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-chronometer.svg';
@@ -18,7 +19,6 @@ import useActiveBreakpoint from '../../../../hooks/useActiveBreakpoint';
 import ModalTwoContent from '../../../modalTwo/ModalContent';
 import ModalTwoFooter from '../../../modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../modalTwo/ModalHeader';
-import Time from '../../../time/Time';
 
 interface Props {
     onNext: () => void;

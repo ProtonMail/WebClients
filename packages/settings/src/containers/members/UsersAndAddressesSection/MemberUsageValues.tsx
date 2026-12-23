@@ -1,7 +1,7 @@
 import { isToday, isYesterday } from 'date-fns';
 import { c } from 'ttag';
 
-import TimeIntl from '@proton/components/components/time/TimeIntl';
+import { TimeIntl } from '@proton/atoms/TimeIntl/TimeIntl';
 import type { MemberLastConnection } from '@proton/shared/lib/api/members';
 
 const NO_VALUE = '-';

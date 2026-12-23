@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { Time } from '@proton/atoms/Time/Time';
 import { UserIdentity } from '@proton/atoms/UserIdentity/UserIdentity';
 import Alert from '@proton/components/components/alert/Alert';
 import Info from '@proton/components/components/link/Info';
@@ -8,7 +9,6 @@ import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
-import Time from '@proton/components/components/time/Time';
 import type { B2BAuthLog } from '@proton/shared/lib/authlog/AuthLog';
 
 import { NoEventsInfo } from '../b2bDashboard/NoEventsInfo';

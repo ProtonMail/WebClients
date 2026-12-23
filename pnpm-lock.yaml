@@ -6552,6 +6552,9 @@ importers:
       '@proton/utils':
         specifier: workspace:^
         version: link:../utils
+      date-fns:
+        specifier: 'catalog:'
+        version: 4.4.0
       lodash:
         specifier: 'catalog:'
         version: 4.18.1

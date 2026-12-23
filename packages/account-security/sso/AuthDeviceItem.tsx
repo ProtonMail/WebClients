@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import Time from '@proton/components/components/time/Time';
+import { Time } from '@proton/atoms/Time/Time';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBrandBrave } from '@proton/icons/icons/IcBrandBrave';
 import { IcBrandChrome } from '@proton/icons/icons/IcBrandChrome';

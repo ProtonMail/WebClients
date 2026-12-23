@@ -3,9 +3,8 @@ import { render } from '@testing-library/react';
 import { LastActivityValue, LastConnectionValue } from './MemberUsageValues';
 
 // Isolate the relative-day + gateway logic from TimeIntl's locale formatting.
-vi.mock('@proton/components/components/time/TimeIntl', () => ({
-    __esModule: true,
-    default: ({ children }: { children: number }) => <span>{`time:${children}`}</span>,
+vi.mock('@proton/atoms/TimeIntl/TimeIntl', () => ({
+    TimeIntl: ({ children }: { children: number }) => <span>{`time:${children}`}</span>,
 }));
 
 const DAY = 24 * 60 * 60;

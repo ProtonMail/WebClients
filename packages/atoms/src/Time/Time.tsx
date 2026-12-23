@@ -34,8 +34,6 @@ export const getReadableTime = ({ format, value, sameDayFormat, options }: OwnPr
     return readableTime(getValue(value), { locale: dateLocale, sameDayFormat, format, ...options });
 };
 
-const Time = ({ children, sameDayFormat, format, options, ...rest }: Props) => {
+export const Time = ({ children, sameDayFormat, format, options, ...rest }: Props) => {
     return <time {...rest}>{getReadableTime({ value: children, sameDayFormat, format, options })}</time>;
 };
-
-export default Time;

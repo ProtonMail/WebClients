@@ -3,13 +3,13 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { Time } from '@proton/atoms/Time/Time';
 import Price from '@proton/components/components/price/Price';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
-import Time from '@proton/components/components/time/Time';
 import type { TransactionsHook } from '@proton/components/containers/invoices/useTransactions';
 import { getTransactionPDF } from '@proton/payments/core/api/api';
 import type { Transaction } from '@proton/payments/core/interface';

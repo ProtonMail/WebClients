@@ -2,6 +2,7 @@ import type { FC } from 'react';
 
 import { c } from 'ttag';
 
+import { Time } from '@proton/atoms/Time/Time';
 import Info from '@proton/components/components/link/Info';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
@@ -9,7 +10,6 @@ import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import Time from '@proton/components/components/time/Time';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import type { MonitorReport } from '../../../lib/organization/types';

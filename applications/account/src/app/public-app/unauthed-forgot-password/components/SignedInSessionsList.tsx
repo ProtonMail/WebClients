@@ -1,7 +1,7 @@
 import { Scroll } from '@proton/atoms/Scroll/Scroll';
+import { Time } from '@proton/atoms/Time/Time';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
-import Time from '@proton/components/components/time/Time';
 import { IcDesktop } from '@proton/icons/icons/IcDesktop';
 import type { ExistingSession } from '@proton/shared/lib/api/reset';
 

@@ -4,9 +4,9 @@ import { addDays, getUnixTime } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import { Time } from '@proton/atoms/Time/Time';
 import Info from '@proton/components/components/link/Info';
 import Price from '@proton/components/components/price/Price';
-import Time from '@proton/components/components/time/Time';
 import {
     PlanCardFeatureList,
     PlanCardFeaturesIntro,

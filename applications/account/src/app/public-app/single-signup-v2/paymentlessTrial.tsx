@@ -2,7 +2,7 @@ import { addDays, getUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import Time from '@proton/components/components/time/Time';
+import { Time } from '@proton/atoms/Time/Time';
 import { ProtonPlanCustomizer } from '@proton/components/containers/payments/planCustomizer/ProtonPlanCustomizer';
 import { ADDON_PREFIXES, PLANS, TRIAL_DURATION_DAYS, TRIAL_MAX_USERS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
