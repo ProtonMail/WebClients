@@ -28,6 +28,7 @@ import type {
 import { SpaceType, getSpaceDek } from '../../types';
 import { mapEmpty, mapIds, mapLength } from '../../util/collections';
 import { syncArtifactAssetRequest } from '../slices/artifactAssetSync';
+import { setAttachmentDeleted } from '../slices/attachmentLoadingState';
 import { reloadReduxRequest, stopRootSaga, unloadReduxRequest } from '../slices/core';
 import {
     addAttachment,
@@ -35,11 +36,9 @@ import {
     indexAttachmentRequest,
     locallyDeleteAttachmentFromLocalRequest,
     locallyDeleteAttachmentFromRemoteRequest,
-    locallyRefreshFilledAttachmentFromRemoteRequest,
     locallyRefreshShallowAttachmentFromRemoteRequest,
     pullAttachmentFailure,
     pullAttachmentRequest,
-    pullAttachmentSuccess,
     pushAttachmentFailure,
     pushAttachmentNeedsRetry,
     pushAttachmentNoop,
@@ -112,10 +111,8 @@ import {
     logPushAttachmentFailure,
     logPushAttachmentNoop,
     logPushAttachmentSuccess,
-    processPullAttachmentResult,
     pullAttachment,
     pushAttachment,
-    refreshFilledAttachmentFromRemote,
     refreshShallowAttachmentFromRemote,
     retryPushAttachment,
     softDeleteAttachmentFromLocal,
@@ -349,7 +346,11 @@ function* loadReduxFromIdb(): SagaIterator {
                 [dbApi, dbApi.getAttachmentById],
                 attachmentId
             );
-            if (!serializedAttachment || serializedAttachment.deleted) continue;
+            if (!serializedAttachment) continue;
+            if (serializedAttachment.deleted) {
+                yield put(setAttachmentDeleted(attachmentId));
+                continue;
+            }
             const { id, spaceId } = serializedAttachment;
             const spaceDek = spaceId === undefined ? undefined : spaceDekMap[spaceId];
             if (!spaceDek) {
@@ -565,11 +566,9 @@ export function* rootSaga(opts?: { crashIfErrors: boolean }) {
         function*() { yield takeEvery(pushAttachmentNoop, logPushAttachmentNoop)},
         function*() { yield takeEvery(pushAttachmentNeedsRetry, retryPushAttachment)},
         function*() { yield takeEvery(pullAttachmentRequest, dedupSameId(pullAttachment))},
-        function*() { yield takeEvery(pullAttachmentSuccess, processPullAttachmentResult)},
         function*() { yield takeEvery(pullAttachmentFailure, logPullAttachmentFailure)},
         function*() { yield takeEvery(locallyDeleteAttachmentFromLocalRequest, softDeleteAttachmentFromLocal)},
         function*() { yield takeEvery(locallyDeleteAttachmentFromRemoteRequest, softDeleteAttachmentFromRemote)},
-        function*() { yield takeEvery(locallyRefreshFilledAttachmentFromRemoteRequest, refreshFilledAttachmentFromRemote)},
         function*() { yield takeEvery(locallyRefreshShallowAttachmentFromRemoteRequest, refreshShallowAttachmentFromRemote)},
         function*() { yield takeEvery(indexAttachmentRequest, indexAttachment)},
         function*() { yield takeEvery(unindexAttachmentRequest, unindexAttachment)},

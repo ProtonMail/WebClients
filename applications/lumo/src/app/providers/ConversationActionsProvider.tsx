@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 import { ComposerPreInputPortalProvider } from '../components/Composer/ComposerPreInputPortal';
+import { QueuedSendScopeContext } from '../components/Composer/hooks/useQueuedComposerSend';
 import type {
     HandleEditMessage,
     HandleRegenerateMessage,
@@ -62,6 +63,7 @@ export const ConversationActionsProvider = ({
     messageChain,
     messageChainRef,
 }: ConversationActionsProviderProps) => {
+    const queuedScope = useState<string>();
     return (
         <ConversationActionsContext.Provider
             value={{
@@ -79,7 +81,9 @@ export const ConversationActionsProvider = ({
                 messageChainRef,
             }}
         >
-            <ComposerPreInputPortalProvider>{children}</ComposerPreInputPortalProvider>
+            <QueuedSendScopeContext.Provider value={queuedScope}>
+                <ComposerPreInputPortalProvider>{children}</ComposerPreInputPortalProvider>
+            </QueuedSendScopeContext.Provider>
         </ConversationActionsContext.Provider>
     );
 };

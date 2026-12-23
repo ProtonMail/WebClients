@@ -91,7 +91,6 @@ const ConversationPageComponentInner = () => {
     const space = useLumoSelector(selectSpaceByConversationId(curConversationId));
 
     // ** Derived values **
-    const isProcessingAttachment = provisionalAttachments.some((a) => a.processing);
     const reduxLoadedFromIdb = useLumoSelector((state) => state.initialization.reduxLoadedFromIdb);
     const {
         modal: recoveryModal,
@@ -118,6 +117,7 @@ const ConversationPageComponentInner = () => {
 
     const {
         messageChain,
+        attachmentRestore,
         handleSendMessage,
         handleSendArtifactAction,
         handleSendAskUserQuestionsToolResponse,
@@ -137,6 +137,7 @@ const ConversationPageComponentInner = () => {
         provisionalAttachments,
         navigateCallback,
     });
+    const isProcessingAttachment = attachmentRestore.blocked || provisionalAttachments.some((a) => a.processing);
 
     const isDecrypting = useConversationDecryptionGate({
         conversationId: curConversationId,

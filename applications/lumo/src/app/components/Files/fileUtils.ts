@@ -4,7 +4,7 @@ import { countAttachmentToken, getFileSizeLevel } from '../../llm/utils';
 import { useLumoSelector } from '../../redux/hooks';
 import { selectAttachmentById } from '../../redux/selectors';
 import type { Attachment } from '../../types';
-import { mimeToHuman } from '../../util/filetypes';
+import { isFileTypeSupported, mimeToHuman } from '../../util/filetypes';
 
 // Shared hook for file item data
 export const useFileItemData = (file: any, attachment?: Attachment) => {
@@ -18,7 +18,7 @@ export const useFileItemData = (file: any, attachment?: Attachment) => {
 
     // Memoize expensive token calculations
     const { tokenSize, sizeLevel } = React.useMemo(() => {
-        if (!fullAttachment || fullAttachment.processing || !fullAttachment.markdown) {
+        if (!fullAttachment || fullAttachment.processing) {
             return { tokenSize: 0, sizeLevel: 'small' as const };
         }
         const tokens = fullAttachment.tokenCount ?? countAttachmentToken(fullAttachment);
@@ -32,8 +32,12 @@ export const useFileItemData = (file: any, attachment?: Attachment) => {
     const PREVIEW_TOKEN_LIMIT = 150000;
     const isTooLargeForPreview = tokenSize > PREVIEW_TOKEN_LIMIT;
 
-    // Can view if has content, not processing, no error, and not too large for preview
-    const canView = hasContent && !file.processing && !file.error && !isTooLargeForPreview;
+    const canLoadContent =
+        file.messageId &&
+        fullAttachment?.markdown === undefined &&
+        !fullAttachment?.data &&
+        isFileTypeSupported(file.filename, mimeTypeIcon);
+    const canView = (hasContent || canLoadContent) && !file.processing && !file.error && !isTooLargeForPreview;
 
     return {
         fullAttachment,

@@ -197,31 +197,19 @@ const UserMessage = ({
     const { nativeComposer: lumoNativeComposerEnabled } = useLumoFlags();
     const { isWebSearchButtonToggled } = useWebSearch();
 
-    // Get full attachment data from Redux (shallow attachments in message only contain ID and basic metadata)
     const allAttachments = useLumoSelector(selectAttachments);
-
-    // Only show manually uploaded attachments to THIS message
-    // Exclude auto-retrieved files (both Drive files and project files retrieved via RAG)
-    // We check BOTH the shallow attachment (from message) AND full attachment (from Redux)
-    // because the autoRetrieved flag may only exist on the shallow attachment
-    const manualAttachments = (message.attachments || [])
-        .map((shallowAttachment) => {
-            const fullAttachment = allAttachments[shallowAttachment.id];
-            // Check autoRetrieved on both shallow and full attachment
-            const isAutoRetrieved = shallowAttachment.autoRetrieved || fullAttachment?.autoRetrieved;
-
-            if (isAutoRetrieved) {
-                return null; // Exclude auto-retrieved files (Drive or project files)
-            }
-
-            // Exclude assistant-generated attachments
-            if (fullAttachment?.role === 'assistant') {
-                return null;
-            }
-
-            return fullAttachment || null;
-        })
-        .filter(Boolean) as Attachment[];
+    const loading = useLumoSelector((state) => state.attachmentLoadingState);
+    const manualAttachments = (message.attachments ?? []).filter((file) => {
+        const attachment = allAttachments[file.id];
+        return (
+            !loading[file.id]?.deleted &&
+            !file.autoRetrieved &&
+            !attachment?.autoRetrieved &&
+            file.role !== 'assistant' &&
+            attachment?.role !== 'assistant' &&
+            (attachment || loading[file.id])
+        );
+    });
 
     const hasAttachments = manualAttachments.length > 0;
     const isArtifactActionMessage = Boolean(message.artifactAction);
@@ -289,10 +277,11 @@ const UserMessage = ({
         >
             {hasAttachments && (!isCollapsed || isEditing) && (
                 <div className={clsx('overflow-x-auto flex-nowrap w-full max-w-full flex flex-row gap-3 pb-1')}>
-                    {manualAttachments.map((attachment) => (
+                    {manualAttachments.map((file) => (
                         <AttachmentFileCard
-                            key={attachment.id}
-                            attachment={attachment}
+                            key={file.id}
+                            attachment={allAttachments[file.id] ?? file}
+                            restoring={loading[file.id]?.loading}
                             readonly
                             onView={onOpenFilePreview}
                             className="shrink-0"
@@ -315,8 +304,9 @@ const UserMessage = ({
                             messageContent={messageContent || ''}
                             isGenerating={isGenerating}
                             handleEditMessage={(newContent) => {
-                                void handleEditMessage(message, newContent, isWebSearchButtonToggled);
-                                setIsEditing(false);
+                                void handleEditMessage(message, newContent, isWebSearchButtonToggled, () =>
+                                    setIsEditing(false)
+                                );
                             }}
                             handleCancel={() => setIsEditing(false)}
                         />

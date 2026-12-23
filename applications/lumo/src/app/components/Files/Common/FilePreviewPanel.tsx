@@ -5,7 +5,13 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 
 import { useLumoDispatch, useLumoSelector } from '../../../redux/hooks';
-import { selectAttachments, selectAttachmentsBySpaceId } from '../../../redux/selectors';
+import {
+    selectAttachmentLoadingStateOptional,
+    selectAttachmentById,
+    selectAttachmentsBySpaceId,
+    selectRemoteIdFromLocal,
+} from '../../../redux/selectors';
+import { pullAttachmentRequest } from '../../../redux/slices/core/attachments';
 import { attachmentDataCache } from '../../../services/attachmentDataCache';
 import { SearchService } from '../../../services/search/searchService';
 import type { Attachment, SpaceId } from '../../../types';
@@ -13,7 +19,7 @@ import { Role } from '../../../types';
 import { isAttachmentRemovedFromProjectKnowledge, storeAttachmentInRedux } from '../../../util/attachmentHelpers';
 import { isFileTypeSupported, mimeToHuman } from '../../../util/filetypes';
 import { isPastedContentAttachment, updatePastedContentAttachment } from '../../../util/pastedContentHelper';
-import { fillAttachmentFromSearchIndex } from '../../../util/resolveProjectFiles';
+import { fillAttachmentFromSearchIndex, isIndexBackedAttachment } from '../../../util/resolveProjectFiles';
 import { extractSpreadsheetTableSections, parseCSVContent } from '../../../util/spreadsheetTableContent';
 import { useNativeComposerVisibilityApi } from '../../Composer/hooks/useNativeComposerVisibilityApi';
 import { LumoIcon } from '../../LumoIcon/LumoIcon';
@@ -39,9 +45,26 @@ export const FilePreviewPanel = ({ attachment: attachmentProp, onBack, onClose, 
     const dispatch = useLumoDispatch();
     const userId = useLumoSelector((state) => state.user?.value?.ID);
     // Always read the latest version from Redux so the panel reflects edits made via Save.
-    const attachments = useLumoSelector(selectAttachments);
+    const storedAttachment = useLumoSelector(selectAttachmentById(attachmentProp.id));
     const spaceAttachments = useLumoSelector(selectAttachmentsBySpaceId(spaceId));
-    const attachmentFromStore = attachments[attachmentProp.id] ?? attachmentProp;
+    const remoteId = useLumoSelector(selectRemoteIdFromLocal('attachment', attachmentProp.id));
+    const attachmentFromStore = storedAttachment ?? attachmentProp;
+    const { id, markdown, data, processing, error } = attachmentFromStore;
+    const cachedData = useLumoSelector(() => attachmentDataCache.getData(id));
+    const cachedPreview = useLumoSelector(() => attachmentDataCache.getImagePreview(id));
+    const loadingState = useLumoSelector(selectAttachmentLoadingStateOptional(id));
+    const isIndexBacked = isIndexBackedAttachment(attachmentProp) || isIndexBackedAttachment(attachmentFromStore);
+    const isDeleted = loadingState?.deleted;
+    const needsDownload =
+        !isIndexBacked &&
+        remoteId &&
+        spaceId &&
+        markdown === undefined &&
+        !data &&
+        !cachedData &&
+        !processing &&
+        !error &&
+        !isDeleted;
     const [hydratedAttachment, setHydratedAttachment] = useState<Attachment | null>(null);
     const attachment = hydratedAttachment ?? attachmentFromStore;
     const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -61,10 +84,16 @@ export const FilePreviewPanel = ({ attachment: attachmentProp, onBack, onClose, 
     }, [attachmentProp.id]);
 
     useEffect(() => {
-        if (attachmentFromStore.markdown?.trim() || attachmentFromStore.processing || attachmentFromStore.error) {
+        if (needsDownload && spaceId) {
+            dispatch(pullAttachmentRequest({ id, spaceId }));
+        }
+    }, [dispatch, id, needsDownload, spaceId]);
+
+    useEffect(() => {
+        if (!isIndexBacked || isDeleted || !userId || !spaceId) {
             return;
         }
-        if (!userId || !spaceId) {
+        if (attachmentFromStore.markdown?.trim() || attachmentFromStore.processing || attachmentFromStore.error) {
             return;
         }
 
@@ -84,7 +113,7 @@ export const FilePreviewPanel = ({ attachment: attachmentProp, onBack, onClose, 
         return () => {
             cancelled = true;
         };
-    }, [attachmentFromStore, dispatch, spaceId, userId]);
+    }, [attachmentFromStore, dispatch, isDeleted, isIndexBacked, spaceId, userId]);
 
     const handleStartEdit = () => {
         setDraft(attachment.markdown ?? '');
@@ -127,24 +156,21 @@ export const FilePreviewPanel = ({ attachment: attachmentProp, onBack, onClose, 
         attachment.filename?.toLowerCase().endsWith('.xlsx') ||
         attachment.filename?.toLowerCase().endsWith('.xls');
 
+    const imageData = isImage ? (cachedData ?? attachment.data ?? cachedPreview ?? attachment.imagePreview) : undefined;
     useEffect(() => {
-        if (isImage) {
-            const data = attachmentDataCache.getData(attachment.id);
-            const preview = attachmentDataCache.getImagePreview(attachment.id);
-            const imageData = data || preview;
-            if (imageData) {
-                const blob = new Blob([imageData], { type: attachmentMimeType });
-                const url = URL.createObjectURL(blob);
-                setImageUrl(url);
-                return () => URL.revokeObjectURL(url);
-            }
+        if (!imageData) {
+            setImageUrl(null);
+            return;
         }
-    }, [isImage, attachment, attachmentMimeType]);
+        const url = URL.createObjectURL(new Blob([imageData], { type: attachmentMimeType }));
+        setImageUrl(url);
+        return () => URL.revokeObjectURL(url);
+    }, [imageData, attachmentMimeType]);
 
     const hasContent = !!(attachment.markdown && attachment.markdown.trim() !== '');
-    const hasError = attachment.error;
+    const hasError = attachment.error || (!isIndexBacked && loadingState?.error);
     const isUnsupported = !isFileTypeSupported(attachment.filename, attachment.mimeType);
-    const isProcessing = attachment.processing;
+    const isProcessing = attachment.processing || (!isIndexBacked && loadingState?.loading);
     const wasRemovedFromProjectKnowledge = useMemo(
         () => isAttachmentRemovedFromProjectKnowledge(attachment, spaceAttachments, spaceId),
         [attachment, spaceAttachments, spaceId]
