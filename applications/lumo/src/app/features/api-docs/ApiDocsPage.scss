@@ -233,12 +233,22 @@ im.$media-expressions: $media-expressions;
 		overflow-wrap: anywhere;
 	}
 
+	// Not the flex-1 utility: its 0 basis, with the min-block-size: 0 that .flex gives its children,
+	// collapses the description to no height once the row is a column, so it overlaps the next row.
+	&__description {
+		flex: 1 1 0;
+	}
+
 	@media (width <= 640px) {
 		flex-direction: column;
 		gap: var(--lumo-space-8);
 
 		&__name {
 			inline-size: auto;
+		}
+
+		&__description {
+			flex: none;
 		}
 	}
 }
