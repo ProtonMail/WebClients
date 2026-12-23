@@ -11,7 +11,10 @@ import type { Mock } from 'vitest';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import { PermissionsModalType } from '@proton/meet/store/slices/deviceManagementSlice/types';
-import { screenShareStatusReducer } from '@proton/meet/store/slices/screenShareStatusSlice';
+import {
+    screenShareStatusReducer,
+    toggleLocalScreenSharePreview,
+} from '@proton/meet/store/slices/screenShareStatusSlice';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 import { isChrome, isFirefox, isMac, isMobile } from '@proton/shared/lib/helpers/browser';
 
@@ -30,12 +33,15 @@ const mockRoom = {
     off: vi.fn(),
 };
 
+const createMockScreenShareTrack = () => ({
+    on: vi.fn(),
+    off: vi.fn(),
+    mediaStreamTrack: { getSettings: () => ({}) },
+});
+
 const mockTracks = [
     {
-        track: {
-            on: vi.fn(),
-            off: vi.fn(),
-        },
+        track: createMockScreenShareTrack(),
         kind: Track.Kind.Video,
         source: Track.Source.ScreenShare,
         isMuted: false,
@@ -168,6 +174,34 @@ describe('useCurrentScreenShare', () => {
         // @ts-ignore
         global.navigator.mediaDevices = originalMediaDevices;
         vi.resetModules();
+    });
+
+    it('preserves a revealed window across republication and keeps a new tab always visible', () => {
+        const createTrack = (id: string, displaySurface: string) => ({
+            ...createMockScreenShareTrack(),
+            mediaStreamTrack: { id, getSettings: () => ({ displaySurface }) },
+        });
+        const track = createTrack('window-1', 'window');
+        const room = createRoomSharingTrack(track);
+        useRoomContextMock.mockReturnValue(room);
+        renderUseCurrentScreenShare();
+        const getPreview = () => store.getState().screenShareStatus.localPreview;
+        expect(getPreview()).toBe('hidden');
+
+        store.dispatch(toggleLocalScreenSharePreview());
+        expect(getPreview()).toBe('visible');
+
+        room.localParticipant.getTrackPublication.mockReturnValue(undefined);
+        act(() => emitRoomEvent('localTrackUnpublished'));
+        room.localParticipant.getTrackPublication.mockReturnValue({ track });
+        act(() => emitRoomEvent('localTrackPublished'));
+        expect(getPreview()).toBe('visible');
+
+        room.localParticipant.getTrackPublication.mockReturnValue(undefined);
+        act(() => emitRoomEvent('localTrackUnpublished'));
+        room.localParticipant.getTrackPublication.mockReturnValue({ track: createTrack('tab-1', 'browser') });
+        act(() => emitRoomEvent('localTrackPublished'));
+        expect(getPreview()).toBe('alwaysVisible');
     });
 
     it('should allow for stopping the screen share', () => {
@@ -540,10 +574,7 @@ describe('useCurrentScreenShare', () => {
     });
 
     it('should listen for track ended event and call onScreenShareEnded', () => {
-        const mockTrack = {
-            on: vi.fn(),
-            off: vi.fn(),
-        };
+        const mockTrack = createMockScreenShareTrack();
 
         useRoomContextMock.mockReturnValue(createRoomSharingTrack(mockTrack));
         useLocalParticipantMock.mockReturnValue({
@@ -558,10 +589,7 @@ describe('useCurrentScreenShare', () => {
     });
 
     it('should clean up track ended event listener when track changes', () => {
-        const mockTrack1 = {
-            on: vi.fn(),
-            off: vi.fn(),
-        };
+        const mockTrack1 = createMockScreenShareTrack();
 
         useRoomContextMock.mockReturnValue(createRoomSharingTrack(mockTrack1));
         useLocalParticipantMock.mockReturnValue({
@@ -575,10 +603,7 @@ describe('useCurrentScreenShare', () => {
         expect(mockTrack1.on).toHaveBeenCalledWith('ended', onScreenShareEnded);
 
         // Change to a different track
-        const mockTrack2 = {
-            on: vi.fn(),
-            off: vi.fn(),
-        };
+        const mockTrack2 = createMockScreenShareTrack();
 
         useRoomContextMock.mockReturnValue(createRoomSharingTrack(mockTrack2));
         rerender();

@@ -1,14 +1,13 @@
 import type { AutomaticPictureInPicture } from '@proton/meet/store/slices/settings';
 import type { PictureInPictureTrigger } from '@proton/meet/telemetry/events';
 
+import type { ScreenShareSurface } from '../../utils/getLocalScreenShareSurface';
 import { AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS } from './automaticPictureInPictureTriggers';
 
 export type AutomaticPictureInPictureTrigger = Extract<
     PictureInPictureTrigger,
     'screen_share_start' | 'browser_media_control' | 'window_blur'
 >;
-
-export type ScreenShareSurface = 'tab' | 'windowOrScreen';
 
 export const opensPictureInPictureAutomatically = ({
     setting,
