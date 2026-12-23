@@ -1,12 +1,13 @@
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
+import { srpAuth } from '@proton/shared/lib/srp';
 import { addApiMock, apiMock, clearApiMocks } from '@proton/test-api/vitest/api';
 
 import type { SignupContextSubscriptionData } from '../../signupCtx/context/helpers/handleSetupUser';
 import { handleSetupUser as handleSetupUserSignupCtx } from '../../signupCtx/context/helpers/handleSetupUser';
 import type { SignupCacheResult, SubscriptionData } from '../interfaces';
 import { SignupType } from '../interfaces';
-import { handleSetupUser as handleSetupUserLegacy } from './signupActions';
+import { handleSetupUser as handleSetupUserLegacy, handleSetupOrg } from './signupActions';
 
 vi.mock('@proton/shared/lib/srp', () => ({
     srpAuth: vi.fn(async () => ({ json: async () => ({ UID: 'uid', AccessToken: 'token' }) })),
@@ -16,6 +17,16 @@ vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', () => ({
 }));
 vi.mock('@proton/key-transparency/shared/createPreAuthKTVerifier', () => ({
     createPreAuthKTVerifier: () => ({ preAuthKTVerify: vi.fn(), preAuthKTCommit: vi.fn(async () => {}) }),
+}));
+vi.mock('@proton/shared/lib/keys/getDecryptedUserKeys', () => ({
+    getDecryptedUserKeysHelper: vi.fn(async () => [{ privateKey: {} }]),
+}));
+vi.mock('@proton/shared/lib/keys/organizationKeys', () => ({
+    generatePasswordlessOrganizationKey: vi.fn(async () => ({
+        encryptedToken: 'token',
+        signature: 'signature',
+        privateKeyArmored: 'key',
+    })),
 }));
 
 const subscribeUrl = 'payments/v5/subscription';
@@ -197,5 +208,81 @@ describe('signup subscription creation', () => {
 
             expect(getSubscribeCalls()).toHaveLength(0);
         });
+    });
+});
+
+describe('handleSetupOrg', () => {
+    const setupOrg = (Subscribed: number) =>
+        handleSetupOrg({
+            api: apiMock,
+            user: { ID: 'user-id', Subscribed } as any,
+            password: 'password',
+            keyPassword: 'key-password',
+            orgName: 'org',
+        });
+    const getCalls = (url: string) => apiMock.mock.calls.filter(([config]) => config.url === url);
+
+    beforeEach(() => {
+        addApiMock('core/v4/members', () => ({ Members: [{ ID: 'member-id', Self: 1 }], Total: 1 }));
+        addApiMock('core/v4/organizations/name', () => ({}), 'put');
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('sets up the organization right away when the user already pays', async () => {
+        await setupOrg(1);
+
+        expect(getCalls('core/v4/users')).toHaveLength(0);
+        expect(srpAuth).toHaveBeenCalledTimes(1);
+    });
+
+    it('waits for the subscription to be applied before setting up the organization', async () => {
+        vi.useFakeTimers();
+        let userFetches = 0;
+        addApiMock('core/v4/users', () => ({ User: { ID: 'user-id', Subscribed: ++userFetches < 3 ? 0 : 1 } }));
+
+        const promise = setupOrg(0);
+        // Checks at 0, 5 and 10 s
+        await vi.advanceTimersByTimeAsync(9000);
+        expect(getCalls('core/v4/organizations/name')).toHaveLength(0);
+        await vi.advanceTimersByTimeAsync(1000);
+        await promise;
+
+        expect(userFetches).toBe(3);
+        expect(getCalls('core/v4/organizations/name')).toHaveLength(1);
+        expect(srpAuth).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps waiting when fetching the user fails', async () => {
+        vi.useFakeTimers();
+        let userFetches = 0;
+        addApiMock('core/v4/users', () => {
+            if (++userFetches === 1) {
+                throw new Error('Network error');
+            }
+            return { User: { ID: 'user-id', Subscribed: 1 } };
+        });
+
+        const promise = setupOrg(0);
+        await vi.advanceTimersByTimeAsync(5000);
+        await promise;
+
+        expect(userFetches).toBe(2);
+        expect(getCalls('core/v4/organizations/name')).toHaveLength(1);
+        expect(srpAuth).toHaveBeenCalledTimes(1);
+    });
+
+    it('still tries to set up the organization when the subscription never shows up', async () => {
+        vi.useFakeTimers();
+
+        const promise = setupOrg(0);
+        // Checks at 0, 5, … 30 s, then gives up after one more interval
+        await vi.advanceTimersByTimeAsync(35_000);
+        await promise;
+
+        expect(getCalls('core/v4/users')).toHaveLength(7);
+        expect(srpAuth).toHaveBeenCalledTimes(1);
     });
 });
