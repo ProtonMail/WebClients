@@ -559,6 +559,7 @@ const VpnSignup = ({
         coupon: signupParameters.coupon,
         trial: signupParameters.trial,
         preSelectedPlan: signupParameters.preSelectedPlan,
+        urlVariant: signupParameters.vpn2024SignupExperimentVariant,
     });
 
     const planToCheck = {
