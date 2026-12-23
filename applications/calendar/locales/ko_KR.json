@@ -1045,6 +1045,18 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "회원님의 데스크톱 앱 무료 체험 기간이 ${ formattedEndDate }에 종료됩니다. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "나의 도메인 연결"
+      ],
+      "Create subdomain": [
+        "서브도메인 생성"
+      ],
+      "Switch accounts": [
+        "계정 전환"
+      ],
+      "Use a ${ BRAND_NAME } subdomain": [
+        "${ BRAND_NAME } 서브도메인 사용"
       ]
     },
     "action": {
@@ -3133,6 +3145,9 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "곧 세부사항이 담긴 보안 이메일이 발송됩니다."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "지금 바로 조직을 활성화하려면 회원님이 소유하는 도메인을 연결하ㅓ나 ${ BRAND_NAME } 서브도메인을 받아보세요."
       ]
     },
     "description": {
@@ -3977,6 +3992,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Zoom 연결이 만료되었습니다. 계속하려면 재연결하십시오."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "${ BRAND_NAME } 서브도메인을 지금 사용할 수 없습니다. 나중에 다시 시도하거나 내가 소유한 도메인을 연결할 수 있습니다."
       ]
     },
     "error": {
@@ -6413,6 +6431,27 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "예약 슬롯 한도에 도달했습니다 (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain }(은)는 이제 회원님의 서브도메인입니다. 팀의 주소를 생성하려면 계속 사용하세요. 나중에 내가 가지고 있는 도메인을 연결할 수도 있습니다."
+      ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "관리자에게 플랜을 업그레이드하거나 ${ CALENDAR_APP_NAME }의 예약 페이지 사이드바에서 페이지를 삭제하도록 요청하십시오."
+      ],
+      "Subdomains can't be changed after creation.": [
+        "서브도메인은 생성 후에는 변경할 수 없습니다."
+      ],
+      "This name can't be changed later.": [
+        "이 이름은 나중에 변경할 수 없습니다."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "나중에 설정에서 도메인이나 서브도메인을 추가할 수 있습니다."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "회원님의 이메일 주소가 @yoursubdomain.${ apex }(으)로 끝납니다. 아래에 회원님의 조직에 딱 맞는 이름으로 입력하세요."
+      ],
+      "Your team's email addresses will end in:": [
+        "회원님 팀의 이메일 주소가 다음으로 끝납니다:"
       ]
     },
     "info": {
@@ -7177,6 +7216,9 @@
       ],
       "Zoom meeting": [
         "Zoom 화상 회의"
+      ],
+      "Subdomain name": [
+        "서브도메인 이름"
       ]
     },
     "label": {
@@ -11999,6 +12041,15 @@
       ],
       "Your shorter address is now ready": [
         "짧은 주소가 준비되었습니다"
+      ],
+      "Confirm your subdomain": [
+        "내 서브도메인 확인"
+      ],
+      "Do you already own a domain?": [
+        "이미 도메인을 소유하고 계신가요?"
+      ],
+      "Your subdomain is ready": [
+        "서브도메인이 준비되었습니다"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12262,6 +12313,12 @@
     "Visionary upsell": {
       "Password vaults": [
         "비밀번호 금고"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "2014년에 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }을 가능하게 해준 크라우드펀딩 후원자들의 이름을 따서 지어진 특별 플랜. 모든 유료 ${ BRAND_NAME } 서비스를 하나의 플랜인 Visionary에서 누려보세요."
+      ],
+      "Subscribers only": [
+        "구독자 특전"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -12652,6 +12709,11 @@
       ],
       "Passcode:": [
         "비밀번호:"
+      ]
+    },
+    "Admin role name": {
+      "Copy of ${ translatedName }": [
+        "${ translatedName }의 복사본"
       ]
     }
   }

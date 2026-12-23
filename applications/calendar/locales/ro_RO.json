@@ -1083,6 +1083,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Perioada de încercare a versiunii pentru desktop se încheie ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Log in now": [
+        "Autentificare acum"
+      ],
+      "Switch accounts": [
+        "Schimbare cont"
       ]
     },
     "action": {
@@ -4659,6 +4665,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmare rezervare"
+      ],
+      "Log in to confirm": [
+        "Conectați-vă pentru a confirma"
       ]
     },
     "Google Meet": {
@@ -6744,6 +6753,17 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Ați atins limita locurilor de rezervare (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Se va redirecționa la autentificare peste ${ remaining } secundă",
+        "Se va redirecționa la autentificare peste ${ remaining } secunde",
+        "Se va redirecționa la autentificare peste ${ remaining } de secunde"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Această adresă de e-mail nu aparține contului în care v-ați conectat. ${ switchAccountButton } pentru a o utiliza."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Pentru a vă asigura că nimeni nu efectuează o rezervare în numele altei persoane, autentificați-vă folosind contul căruia îi aparține această adresă."
       ]
     },
     "info": {

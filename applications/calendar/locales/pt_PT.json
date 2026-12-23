@@ -1067,6 +1067,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "A sua avaliação gratuita da aplicação para desktop termina em ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Connect your domain": [
+        "Interligue o seu domínio"
+      ],
+      "Log in now": [
+        "Inicie a sessão agora"
+      ],
+      "Switch accounts": [
+        "Mudar de conta"
       ]
     },
     "action": {
@@ -3201,6 +3210,12 @@
       ],
       "You’ll get a secure email with the details shortly.": [
         "Em breve, irá receber uma mensagem segura com os detalhes."
+      ],
+      "Connect a domain you own, or claim a ${ BRAND_NAME } subdomain to activate your organization right away.": [
+        "Interligue o seu próprio domínio, ou reivindique um subdomínio do ${ BRAND_NAME } para ativar a sua organização de imediato."
+      ],
+      "Your team's email addresses will use it, like you@yourdomain.com.": [
+        "Os endereços de correio eletrónico da sua equipa irão utilizá-lo, tal como you@yourdomain.com."
       ]
     },
     "description": {
@@ -4060,6 +4075,12 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "A sua ligação ao Zoom expirou. Volte a ligar-se para continuar."
+      ],
+      "${ BRAND_NAME } subdomains are unavailable right now. Please try again later, or connect a domain you own.": [
+        "Os subdomínios de ${ BRAND_NAME } seta indisponíveis agora. Por favor, tente novamente mais tarde, ou interligue o seu próprio domínio."
+      ],
+      "Use lowercase letters, numbers, and hyphens.": [
+        "Utilize letras minúsculas, números, e hífenes."
       ]
     },
     "error": {
@@ -4570,6 +4591,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirme o seu agendamento"
+      ],
+      "Log in to confirm": [
+        "Inicie a sessão para confirmar"
       ]
     },
     "Google Meet": {
@@ -6571,6 +6595,40 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Atingiu o limite de vagas de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ subdomain } is yours. Use it to create team addresses. You can connect your own domain later, whenever you're ready.": [
+        "${ subdomain } é seu. Utilize-o para criar endereços de equipa. Pode interligar o seu próprio domínio mais tarde, quando estiver pronto"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Se perder o acesso à sua aplicação de autenticação, pode utilizar um dos 16 códigos de recuperação da cópia de segurança fornecidos quando configurou a autenticação de dois fatores. ${ learnMoreLink }"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundo",
+        "A redirecioná-lo para o início de sessão em ${ remaining } segundos"
+      ],
+      "Subdomains can't be changed after creation.": [
+        "Os subdomínios não podem ser alterados depois da criação."
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Este ''e-mail'' não pertence à conta em que se autenticou. ${ switchAccountButton } para o utilizar."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Para garantir que ninguém faz uma reserva em nome de outra pessoa, inicie a sessão com a conta que é titular deste endereço."
+      ],
+      "Use letters, numbers, and hyphens only.": [
+        "Utilize apenas letras, números, e hífenes."
+      ],
+      "You can add a domain or subdomain later in Settings.": [
+        "Pode adicionar um domínio ou subdomínio mais tarde nas \"Definições\"'."
+      ],
+      "You must control this domain's DNS settings to verify ownership.": [
+        "Tem de controlar as definições de DNS deste domínio para verificar a propriedade."
+      ],
+      "Your email addresses will end in @yoursubdomain.${ apex }. Enter a unique name for your organization below.": [
+        "Os seus endereços de correio eletrónico irão terminar em @yoursubdomain.${ apex }. Insira em baixo um nome único para a sua organização."
+      ],
+      "Your team's email addresses will end in:": [
+        "Os endereços de correio eletrónico da equipa irão terminar em:"
       ]
     },
     "info": {
@@ -9173,6 +9231,9 @@
       ],
       "Your subscription renews soon": [
         "A sua subscrição renova em breve."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Última oportunidade para obter o seu primeiro mês do ${ plan } a este preço."
       ]
     },
     "Offer fearue": {
@@ -9317,6 +9378,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Mudou de ideias depois do período de testes?** Cancele dentro de 30 dias do seu primeiro pagamento e nós iremos reembolsar o tempo não utilizado."
       ]
     },
     "Option": {
@@ -10056,6 +10120,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "your-organization": [
+        "a-sua-organização"
       ]
     },
     "Placeholder for contact group name": {
@@ -12432,6 +12499,9 @@
       ],
       "Your subdomain is ready": [
         "O seu subdomínio está pronto"
+      ],
+      "Create your ${ BRAND_NAME } subdomain": [
+        "Crie o seu subdomínio do ${ BRAND_NAME }"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

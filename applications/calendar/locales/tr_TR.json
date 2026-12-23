@@ -1079,6 +1079,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Bilgisayar uygulamasını ücretsiz deneme süreniz ${ formattedEndDate } tarihinde sona erecek. ${ upgradeButton }"
+      ],
+      "Log in now": [
+        "Şimdi oturum aç"
+      ],
+      "Switch accounts": [
+        "Hesap değiştir"
       ]
     },
     "action": {
@@ -1897,6 +1903,9 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ],
+      "More daily chats": [
+        "Daha fazla günlük sohbet"
       ]
     },
     "collider_2025: Info": {
@@ -1914,6 +1923,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
+      ],
+      "Privacy-first AI assistant": [
+        "Gizlilik öncelikli yapay zeka asistanı"
       ]
     },
     "colon": {
@@ -4606,6 +4618,9 @@
     "Form": {
       "Confirm your booking": [
         "Rezervasyonunuzu onaylayın"
+      ],
+      "Log in to confirm": [
+        "Onaylamak için oturum açın"
       ]
     },
     "Google Meet": {
@@ -6649,6 +6664,22 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Rezervasyon aralığı sayısı sınırına ulaştınız (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } trafiğinizi gizler. ${ PASS_SHORT_APP_NAME } kimliğinizi gizler, sınırsız sayıda Hide-my-email takma ad sunar ve verileriniz sızdırılırsa dark web uyarıları gönderir."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email takma adlar ve dark web uyarıları"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "${ remaining } saniye içinde oturum açma sayfasına yönlendirileceksiniz",
+        "${ remaining } saniye içinde oturum açma sayfasına yönlendirileceksiniz"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Bu e-posta adresi oturum açtığınız hesaba ait değil. Kullanmak için ${ switchAccountButton } düğmesine tıklayın."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Başka birinin adına rezervasyon yapılmasını önlemek için bu adresin sahibi olan hesapla oturum açın."
       ]
     },
     "info": {
@@ -7425,6 +7456,9 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "Optional add-ons": [
+        "İsteğe bağlı eklentiler"
       ]
     },
     "label": {
@@ -7876,6 +7910,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Deneme süresi boyunca en fazla ${ TRIAL_MAX_MEET_SEATS } tane ${ MEET_SHORT_APP_NAME } koltuğunuz olabilir."
+      ],
+      "End-to-end encrypted video calls": [
+        "Uçtan uca şifrelenmiş görüntülü görüşmeler"
       ]
     },
     "Message": {

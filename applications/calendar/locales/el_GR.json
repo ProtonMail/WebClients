@@ -1079,6 +1079,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Η δωρεάν δοκιμή της εφαρμογής για υπολογιστές λήγει στις ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Log in now": [
+        "Συνδεθείτε τώρα"
+      ],
+      "Switch accounts": [
+        "Αλλαγή λογαριασμού"
       ]
     },
     "action": {
@@ -4606,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Επιβεβαιώστε την κράτησή σας"
+      ],
+      "Log in to confirm": [
+        "Συνδεθείτε για επιβεβαίωση"
       ]
     },
     "Google Meet": {
@@ -6649,6 +6658,16 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Έχετε φτάσει στο όριο των διαθέσιμων θέσεων κράτησης (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Μεταφορά στη σελίδα σύνδεσης σε ${ remaining } δευτερόλεπτο",
+        "Μεταφορά στη σελίδα σύνδεσης σε ${ remaining } δευτερόλεπτα"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Αυτή η διεύθυνση ηλεκτρονικού ταχυδρομείου δεν ανήκει στον λογαριασμό στον οποίο έχετε συνδεθεί. ${ switchAccountButton } για να το χρησιμοποιήσετε."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Για να διασφαλίσετε ότι κανείς δεν πραγματοποιεί κράτηση στο όνομα κάποιου άλλου, συνδεθείτε με τον λογαριασμό στον οποίο αντιστοιχεί αυτή η διεύθυνση."
       ]
     },
     "info": {

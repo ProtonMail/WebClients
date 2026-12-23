@@ -956,6 +956,15 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Az asztali alkalmazás ingyenes kipróbálásának vége: ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Disable auto-add ${ MEET_APP_NAME } links feature": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolása"
+      ],
+      "Switch accounts": [
+        "Fiókváltás"
+      ],
+      "Turn off auto-add": [
+        "Automatikus hozzáadás kikapcsolása"
       ]
     },
     "action": {
@@ -1256,7 +1265,7 @@
         "Probléma az alkalmazással"
       ],
       "Authenticator problem": [
-        "Azonosító hiba"
+        "Probléma az Authenticatorral"
       ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
@@ -5922,6 +5931,9 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Továbbra is megtekintheti saját fiókadatait, de az összes felhasználói fiók eltávolításra kerül a szervezetéből."
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Új foglalási oldal hozzáadásához távolítson el egy meglévőt a ${ CALENDAR_APP_NAME } Foglalási oldalak oldalsávjából."
       ]
     },
     "info": {
@@ -6609,6 +6621,9 @@
       ],
       "Zoom meeting": [
         "Zoom találkozó"
+      ],
+      "Securely share parts of your schedule through a booking page you can send to anyone.": [
+        "Napirendje részleteinek biztonságos megosztása egy foglalási oldalon, amit bárkinek elküldhet."
       ]
     },
     "Label for contact group color": {
@@ -10270,6 +10285,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Sikeresen lemondta az előfizetését."
+      ],
+      "Auto-add ${ MEET_APP_NAME } links disabled": [
+        "Automatikus ${ MEET_APP_NAME } link hozzáadás kikapcsolva"
       ]
     },
     "Suffix": {
@@ -10439,7 +10457,7 @@
         "A(z) ${ feature } mostantól aktív"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "${ LUMO_SHORT_APP_NAME } író segéd"
+        "${ LUMO_SHORT_APP_NAME } írási segéd"
       ],
       "Account recovery": [
         "Fiók helyreállítás"

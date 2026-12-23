@@ -1079,6 +1079,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Votre essai gratuit de l'application de bureau se termine le ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Log in now": [
+        "Connectez-vous maintenant"
+      ],
+      "Switch accounts": [
+        "Changer de compte"
       ]
     },
     "action": {
@@ -1897,6 +1903,9 @@
       ],
       "Zero-access encryption": [
         "Chiffrement zéro accès"
+      ],
+      "More daily chats": [
+        "Plus de discussions quotidiennes"
       ]
     },
     "collider_2025: Info": {
@@ -1914,6 +1923,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Appels vidéo privés pour les conversations qui comptent."
+      ],
+      "Privacy-first AI assistant": [
+        "Assistant IA axé sur la confidentialité"
       ]
     },
     "colon": {
@@ -4606,6 +4618,9 @@
     "Form": {
       "Confirm your booking": [
         "Confirmez votre réservation"
+      ],
+      "Log in to confirm": [
+        "Connectez-vous pour confirmer"
       ]
     },
     "Google Meet": {
@@ -6649,6 +6664,22 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Vous avez atteint la limite de créneaux de réservation (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })."
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } masque votre trafic. ${ PASS_SHORT_APP_NAME } masque votre identité, avec des alias hide-my-email illimités et des alertes dark web en cas de fuite de vos données."
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Alias « hide-my-email » et alertes dark web"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Redirection vers la page de connexion dans ${ remaining } seconde",
+        "Redirection vers la page de connexion dans ${ remaining } secondes"
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Cette adresse e-mail n'appartient pas au compte actuel. ${ switchAccountButton } pour l'utiliser."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Afin que personne ne réserve au nom d'un tiers, connectez-vous avec le compte propriétaire de cette adresse."
       ]
     },
     "info": {
@@ -7425,6 +7456,9 @@
       ],
       "Zoom meeting": [
         "Réunion Zoom"
+      ],
+      "Optional add-ons": [
+        "Modules complémentaires facultatifs"
       ]
     },
     "label": {
@@ -7876,6 +7910,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Vous pouvez bénéficier de jusqu’à ${ TRIAL_MAX_MEET_SEATS } accès à ${ MEET_SHORT_APP_NAME } pendant la période d’essai."
+      ],
+      "End-to-end encrypted video calls": [
+        "Appels vidéo chiffrée de bout en bout"
       ]
     },
     "Message": {

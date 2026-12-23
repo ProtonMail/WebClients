@@ -1079,6 +1079,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "La tua prova gratuita dell'applicazione desktop termina ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Log in now": [
+        "Accedi ora"
+      ],
+      "Switch accounts": [
+        "Cambia account"
       ]
     },
     "action": {
@@ -4606,6 +4612,9 @@
     "Form": {
       "Confirm your booking": [
         "Conferma la tua prenotazione"
+      ],
+      "Log in to confirm": [
+        "Accedi per confermare."
       ]
     },
     "Google Meet": {
@@ -6649,6 +6658,16 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Hai raggiunto il limite di slot di prenotazione (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Redirecting you to the login in ${ remaining } second": [
+        "Reindirizzamento alla pagina di accesso tra ${ remaining } secondo.",
+        "Reindirizzamento alla pagina di accesso tra ${ remaining } secondi."
+      ],
+      "This email doesn't belong to the account you're signed in to. ${ switchAccountButton } to use it.": [
+        "Questo indirizzo email non è associato all'account a cui hai effettuato l'accesso. ${ switchAccountButton } per utilizzarlo."
+      ],
+      "To make sure nobody books in someone else's name, log in with the account that owns this address.": [
+        "Per evitare che qualcuno effettui prenotazioni a nome di un'altra persona, accedi con l'account associato a questo indirizzo."
       ]
     },
     "info": {
