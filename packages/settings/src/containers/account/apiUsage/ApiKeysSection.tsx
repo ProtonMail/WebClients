@@ -4,14 +4,14 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
-import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { useLumoPlanState } from '@proton/lumo-plans/useLumoPlanState';
 import {
@@ -123,15 +123,19 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
     };
 
     return (
-        <SettingsSectionWide>
-            <SettingsParagraph>{getIntro(app)}</SettingsParagraph>
-            {notice && <p className="mt-0 mb-4 color-weak">{notice}</p>}
-            {canCreate && (
-                <Button color="norm" className="mb-4" onClick={() => setCreateModalOpen(true)}>
-                    {c('Action').t`Create API key`}
-                </Button>
-            )}
-            {getList()}
+        <>
+            <DashboardGridSectionHeader title={c('Title').t`API keys`} subtitle={getIntro(app)} />
+            <DashboardCard>
+                <DashboardCardContent>
+                    {notice && <p className="mt-0 mb-4 color-weak">{notice}</p>}
+                    {canCreate && (
+                        <Button color="norm" className="mb-4" onClick={() => setCreateModalOpen(true)}>
+                            {c('Action').t`Create API key`}
+                        </Button>
+                    )}
+                    {getList()}
+                </DashboardCardContent>
+            </DashboardCard>
 
             {renderCreateModal && <CreateApiKeyModal {...createModalProps} onCreated={reload} />}
             {tokenToDelete && (
@@ -161,7 +165,7 @@ const ApiKeysSection = ({ app, isOrganizationAdmin }: { app: ApiUsageApp; isOrga
                     </p>
                 </Prompt>
             )}
-        </SettingsSectionWide>
+        </>
     );
 };
 

@@ -21,8 +21,8 @@ vi.mock('./ApiMembersSection', () => ({ default: () => null }));
 
 /** The usage section with the page's data, as the page gives it */
 const UsageSection = ({ app }: { app: ApiUsageApp }) => {
-    const { isOrganizationAdmin, summary } = useApiUsagePageData();
-    return <ApiUsageSection app={app} summary={summary} isOrganizationAdmin={isOrganizationAdmin} />;
+    const { summary } = useApiUsagePageData();
+    return <ApiUsageSection app={app} summary={summary} />;
 };
 vi.mock('@proton/lumo-usage/ApiTokenUsageChart', () => ({
     ApiTokenUsageChart: ({ days }: { days: { date: string; apiOutputTokens?: number }[] }) => (

@@ -1,14 +1,18 @@
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
-import type { SectionConfig } from '@proton/components/containers/layout/interface';
+import {
+    type SectionConfig,
+    SettingsCardMaxWidth,
+    SettingsLayoutVariant,
+} from '@proton/components/containers/layout/interface';
 import { getIsLumoOrganizationAdmin } from '@proton/lumo-plans/lumoPlanState';
 import { useApiUsageSummary } from '@proton/lumo-usage/useApiUsageSummary';
 
 import ApiBalanceSection from './ApiBalanceSection';
 import ApiKeysSection from './ApiKeysSection';
 import ApiMembersSection from './ApiMembersSection';
-import ApiUsageSection from './ApiUsageSection';
+import ApiUsageSection, { getApiUsageIntro } from './ApiUsageSection';
 import type { ApiUsageApp } from './apiUsageApp';
 
 /**
@@ -28,8 +32,12 @@ const ApiUsageSettings = ({ app, config }: { app: ApiUsageApp; config: SectionCo
     const { isOrganizationAdmin, summary } = useApiUsagePageData();
     // The children follow the order of the section's subsections, which decide which are shown
     return (
-        <PrivateMainSettingsArea config={config}>
-            <ApiUsageSection app={app} summary={summary} isOrganizationAdmin={isOrganizationAdmin} />
+        <PrivateMainSettingsArea
+            config={{ ...config, description: getApiUsageIntro(app, isOrganizationAdmin) }}
+            variant={SettingsLayoutVariant.Card}
+            maxWidth={SettingsCardMaxWidth.Medium}
+        >
+            <ApiUsageSection app={app} summary={summary} />
             <ApiBalanceSection summary={summary} />
             <ApiKeysSection app={app} isOrganizationAdmin={isOrganizationAdmin} />
             <ApiMembersSection app={app} summary={summary} />

@@ -847,6 +847,7 @@ export const getAccountAppRoutes = ({
                 subsections: [
                     {
                         id: 'api-usage-overview',
+                        variant: SettingsLayoutVariant.Card,
                         keywords: [
                             c('account_search_index').t`API usage`,
                             c('account_search_index').t`API credits`,
@@ -856,6 +857,7 @@ export const getAccountAppRoutes = ({
                     {
                         text: c('Title').t`Balance`,
                         id: 'api-balance',
+                        variant: SettingsLayoutVariant.Card,
                         available: showApiBalance,
                         keywords: [
                             c('account_search_index').t`API credits`,
@@ -866,11 +868,18 @@ export const getAccountAppRoutes = ({
                     {
                         text: c('Title').t`API keys`,
                         id: 'api-keys',
+                        // The section draws its own header, with its description, and its card
+                        invisibleTitle: true,
+                        variant: SettingsLayoutVariant.Card,
+                        hasOwnCard: true,
                         keywords: [c('account_search_index').t`API keys`, c('account_search_index').t`Access tokens`],
                     },
                     {
                         text: c('Title').t`Members`,
                         id: 'api-members',
+                        invisibleTitle: true,
+                        variant: SettingsLayoutVariant.Card,
+                        hasOwnCard: true,
                         available: isLumoOrganizationAdmin,
                         keywords: [c('account_search_index').t`API access`, c('account_search_index').t`Members`],
                     },
