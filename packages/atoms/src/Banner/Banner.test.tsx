@@ -39,6 +39,21 @@ describe('<Banner />', () => {
         expect(strongElement).toHaveTextContent('Important');
     });
 
+    it('renders lists in a content wrapper that accepts block elements', () => {
+        const { getByRole } = render(
+            <Banner contentWrapperClassName="banner-content">
+                <p>Check these settings:</p>
+                <ul>
+                    <li>Time zone</li>
+                </ul>
+            </Banner>
+        );
+
+        expect(getByRole('list').parentElement?.tagName).toBe('DIV');
+        expect(getByRole('list').parentElement).toHaveClass('banner-content');
+        expect(getByRole('listitem')).toHaveTextContent('Time zone');
+    });
+
     it('should render element with text content Text', () => {
         const { container } = render(<Banner>Text</Banner>);
 

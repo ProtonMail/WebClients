@@ -268,15 +268,18 @@ export const OXLINT_BASE_RESTRICTIONS: Restrictions = {
 // Not clean on every client yet. A client opts in by listing the id in `rollout`, so adding one here never breaks a
 // client that has not migrated. Once every client lists an id, move the entry to BASE and delete the id from the
 // client configs.
-//
-// Available ids:
-//   '<package>-barrel'         bans importing from the package root, so every import uses the full path
-//                                bad:  import { Foo } from '@proton/account';
-//                                good: import Foo from '@proton/account/path/to/Foo';
-//                              Ids: none right now, every barrel ban is in the base list
 // ---------------------------------------------------------------------------------------------------------------------
 
-const ROLLOUT_RESTRICTIONS = {} satisfies Record<string, Restrictions>;
+const ROLLOUT_RESTRICTIONS = {
+    'deprecated-alert': {
+        paths: [
+            {
+                name: '@proton/components/components/alert/Alert',
+                message: 'Use Banner from @proton/atoms/Banner/Banner instead.',
+            },
+        ],
+    },
+} satisfies Record<string, Restrictions>;
 
 export type RolloutId = keyof typeof ROLLOUT_RESTRICTIONS;
 
