@@ -983,6 +983,7 @@ overrides:
   picomatch@^2.2.1: 2.3.2
   picomatch@^2.2.2: 2.3.2
   picomatch@^2.3.1: 2.3.2
+  parse5@7.3.0: 8.1.1
   plist@3.1.0: 3.1.1
   plist@^3.0.0: 3.1.1
   plist@^3.0.5: 3.1.1
@@ -23287,8 +23288,8 @@ packages:
   credit-card-type@10.1.2:
     resolution: {integrity: sha512-fP9vlyeYSHfKbIdE6IOR63YivTXMy0ZqyEkBhHxuAbvpltepe+zJmQ34A2Va7zJ8J7ZaB5IMAdD+1YJOmsajJA==}
 
-  cron-parser@5.10.0:
-    resolution: {integrity: sha512-izNAxJyRWUP8ljBoDSub5WyrVOUlT4SLGShswE7eoRBpp6QUsSycYxLBMJlbshgPBMcPT/nrfgjNY2918ayv2A==}
+  cron-parser@5.11.0:
+    resolution: {integrity: sha512-xdyeE3iQWwgRPaS3DJfVD/ZJ5doAdR6xZ8nSXxwWhfupKAUJ32kJKSYGycYl7BWNWoZUXsXKnizs/GcR2DkHyA==}
     engines: {node: '>=18'}
 
   cross-dirname@0.1.0:
@@ -24095,10 +24096,6 @@ packages:
 
   entities@4.5.0:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
-    engines: {node: '>=0.12'}
-
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
     engines: {node: '>=0.12'}
 
   entities@7.0.1:
@@ -25095,8 +25092,8 @@ packages:
   hast-util-from-html-isomorphic@2.0.0:
     resolution: {integrity: sha512-zJfpXq44yff2hmE0XmwEOzdWin5xwH+QIhMLOScpX91e/NSGPsAzNCvLQDIEPyO2TXi+lBmU6hjLIhV8MwP2kw==}
 
-  hast-util-from-html@2.0.3:
-    resolution: {integrity: sha512-CUSRHXyKjzHov8yKsQjGOElXy/3EKpyX56ELnkHH34vDVw1N1XSQ1ZcAvTyAPtGqLTuKP/uxM+aLkSPqF/EtMw==}
+  hast-util-from-html@2.1.0:
+    resolution: {integrity: sha512-873p9AuH93gBnATbH8rU3YvjTKxyrIeWd/M9tiLMzn3G82Os0xhQurctfnbYUSrDXoyjbJGpJ2qmTpefMw7ZaQ==}
 
   hast-util-from-parse5@8.0.3:
     resolution: {integrity: sha512-3kxEVkEKt0zvcZ3hCRYI8rqrgwtlIOFMWkbclACvjlDw8Li9S2hk/d51OI0nr/gIpdMHNepwgOKqZ/sy0Clpyg==}
@@ -27594,9 +27591,6 @@ packages:
 
   parse5@4.0.0:
     resolution: {integrity: sha512-VrZ7eOd3T1Fk4XWNXMgiGBK/z0MG48BWG2uQNU4I72fkQuKUTZpl+u9k+CxEG0twMVzSmXEEz12z5Fnw1jIQFA==}
-
-  parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
   parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
@@ -35478,7 +35472,7 @@ snapshots:
       '@netlify/api': 15.1.8
       '@netlify/headers-parser': 10.1.1
       '@netlify/redirect-parser': 16.1.1
-      cron-parser: 5.10.0
+      cron-parser: 5.11.0
       deepmerge: 4.3.1
       dot-prop: 9.0.0
       execa: 8.0.1
@@ -35582,7 +35576,7 @@ snapshots:
       '@netlify/dev-utils': 6.1.2
       '@netlify/functions': 7.0.0
       '@netlify/zip-it-and-ship-it': 16.8.0(encoding@0.1.13)(supports-color@11.0.0)
-      cron-parser: 5.10.0
+      cron-parser: 5.11.0
       decache: 4.6.2
       is-stream: 4.0.1
       jwt-decode: 4.0.0
@@ -42052,7 +42046,7 @@ snapshots:
 
   credit-card-type@10.1.2: {}
 
-  cron-parser@5.10.0:
+  cron-parser@5.11.0:
     dependencies:
       luxon: 3.7.2
 
@@ -42915,8 +42909,6 @@ snapshots:
 
   entities@4.5.0: {}
 
-  entities@6.0.1: {}
-
   entities@7.0.1: {}
 
   entities@9.0.0: {}
@@ -43409,7 +43401,7 @@ snapshots:
       favicons: 7.3.1(@types/node@26.6.12)
       find-root: 1.1.0
       parse-author: 2.0.0
-      parse5: 7.3.0
+      parse5: 8.1.1
       webpack: 5.113.0(@swc/core@1.16.31(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(webpack-cli@7.3.3)
     optionalDependencies:
       html-webpack-plugin: 5.6.8(webpack@5.113.0)
@@ -44181,15 +44173,15 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-from-dom: 5.0.1
-      hast-util-from-html: 2.0.3
+      hast-util-from-html: 2.1.0
       unist-util-remove-position: 5.0.0
 
-  hast-util-from-html@2.0.3:
+  hast-util-from-html@2.1.0:
     dependencies:
       '@types/hast': 3.0.5
       devlop: 1.1.0
       hast-util-from-parse5: 8.0.3
-      parse5: 7.3.0
+      parse5: 8.1.1
       vfile: 6.0.3
       vfile-message: 4.0.3
 
@@ -46673,7 +46665,7 @@ snapshots:
       comment-json: 5.0.0
       content-type: 3.1.1
       cookie: 2.0.2
-      cron-parser: 5.10.0
+      cron-parser: 5.11.0
       debug: 4.4.3(supports-color@11.0.0)
       decache: 4.6.2
       dotenv: 17.4.2
@@ -47434,10 +47426,6 @@ snapshots:
       parse5: 8.1.1
 
   parse5@4.0.0: {}
-
-  parse5@7.3.0:
-    dependencies:
-      entities: 6.0.1
 
   parse5@8.1.1:
     dependencies:

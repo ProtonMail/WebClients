@@ -482,6 +482,21 @@ ignore:
           type: npm
           version: 7.0.0
 
+    ## plist@3.1.1 (via @electron/osx-sign, @electron/universal and @electron/packager in the
+    ## Electron Forge desktop builds)
+    # Accepted risk, temporary: patched only in plist 5.0.1. @electron/osx-sign 2.7.3 (first on plist ^5)
+    # was published on 2026-12-23, inside the repository's minimumReleaseAge window, and
+    # @electron/universal still requires plist ^3. Desktop build tooling only: it parses the
+    # repository's own Info.plist and entitlements while signing, never untrusted input.
+    # Remove once the Electron packages resolve plist >=5.0.1.
+    - vulnerability: GHSA-rwwr-mcmf-whxp
+      reason: >-
+          Accepted: uncontrolled recursion in the binary plist parser; desktop build tooling parsing the repository's own plist files only; patched only in 5.0.1, which @electron/osx-sign 2.7.3 (published 2026-12-23, within minimumReleaseAge) and @electron/universal do not resolve yet.
+      package:
+          name: plist
+          type: npm
+          version: 3.1.1
+
     ## Rust
 
     ## glib@0.18.5 (via tauri 2.11 -> gtk-rs 0.18 stack in applications/authenticator)
