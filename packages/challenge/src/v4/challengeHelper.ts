@@ -84,3 +84,22 @@ export const getStyleSrcsData = (styleSrcUrls: string[]) => {
         return results.join('');
     });
 };
+
+const COLOR_SCHEME_REGEX = /^(normal|(only\s+)?(light|dark)(\s+(light|dark))?)$/;
+
+/**
+ * Mirrors the parent's declared color scheme (`<meta name="color-scheme">`) into the frame.
+ * When the frame's color scheme differs from the parent's, browsers paint an opaque canvas behind the
+ * frame (white for light), which shows up as a light box on dark themes.
+ */
+export const getColorSchemeStyle = () => {
+    const colorScheme = document
+        .querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
+        ?.content.trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    if (!colorScheme || !COLOR_SCHEME_REGEX.test(colorScheme)) {
+        return '';
+    }
+    return `:root { color-scheme: ${colorScheme}; }`;
+};
