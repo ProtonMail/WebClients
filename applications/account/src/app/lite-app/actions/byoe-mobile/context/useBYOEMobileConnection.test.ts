@@ -2,7 +2,8 @@ import { act, renderHook } from '@testing-library/react';
 
 import { buildAddress } from '@proton/account/testing/buildAddress';
 import type { ReconnectBYOEAddressResult } from '@proton/activation/src/byoe/reconnectBYOEAddress.interface';
-import type { OAuthCallbackResult } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
+import type { OAuthCallbackResult, OAuthRedirectState } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
+import { readOAuthCallback, storeOAuthRedirectState } from '@proton/activation/src/byoe/useOAuthRedirectFlow.helpers';
 import type { ImportToken } from '@proton/activation/src/interface';
 import { trackAccountImportBYOEError } from '@proton/activation/src/telemetry/accountImportFlow';
 import { ADDRESS_FLAGS, ADDRESS_STATUS } from '@proton/shared/lib/constants';
@@ -53,6 +54,7 @@ const disconnectedAddress = buildAddress({
 });
 const connectedAddress = buildAddress({
     ID: 'active-id',
+    Email: 'Alex@gmail.com',
     Status: ADDRESS_STATUS.STATUS_ENABLED,
     Flags: ADDRESS_FLAGS.BYOE,
 });
@@ -75,7 +77,7 @@ const setup = () => {
 const getReconnectCallback = (
     type: 'code' | 'error',
     reconnectAddressID = disconnectedAddress.ID
-): Exclude<OAuthCallbackResult, { type: 'none' }> => {
+): Extract<OAuthCallbackResult, { type: 'code' | 'error' }> => {
     const state = { uid: 'uid', importEmails: false, reconnectAddressID };
     return type === 'code' ? { type: 'code', code: 'google-code', state } : { type: 'error', state };
 };
@@ -281,7 +283,7 @@ describe('useBYOEMobileConnection reconnection', () => {
         const getCallback = (state: {
             redirect?: string;
             autoConnect?: boolean;
-        }): Exclude<OAuthCallbackResult, { type: 'none' }> => ({
+        }): Extract<OAuthCallbackResult, { type: 'code' }> => ({
             type: 'code',
             code: 'google-code',
             state: { uid: 'uid', importEmails: true, ...state },
@@ -374,6 +376,81 @@ describe('useBYOEMobileConnection reconnection', () => {
             expect(result.current.error).toEqual({ type: 'unsupported-account' });
             expect(mockTrackConnectFailed).toHaveBeenCalledWith('token-failed');
             expect(setStatus).toHaveBeenLastCalledWith('idle');
+        });
+    });
+
+    describe('connection resumed after the page was loaded again', () => {
+        const getResumedCallback = (
+            state: Partial<OAuthRedirectState>
+        ): Extract<OAuthCallbackResult, { type: 'resumed' }> => ({
+            type: 'resumed',
+            state: {
+                uid: 'uid',
+                importEmails: true,
+                redirect: 'protonmail://connect-gmail/complete',
+                autoConnect: true,
+                ...state,
+            },
+        });
+
+        beforeEach(() => {
+            sessionStorage.clear();
+        });
+
+        it('hands the user back to the app when the interrupted connection created the address', async () => {
+            const { result, setStatus } = setup();
+
+            await act(() =>
+                result.current.handleOAuthCallback(getResumedCallback({ knownAddressIDs: [disconnectedAddress.ID] }))
+            );
+
+            expect(mockReplaceUrl).toHaveBeenCalledWith(
+                'protonmail://connect-gmail/complete?status=success&email=Alex%40gmail.com'
+            );
+            expect(mockTrackConnectSucceeded).toHaveBeenCalled();
+            expect(setStatus).not.toHaveBeenCalledWith('idle');
+            expect(mockConnectBYOEAddressWithCode).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['no new address', { knownAddressIDs: [disconnectedAddress.ID, connectedAddress.ID] }],
+            ['no address snapshot', { knownAddressIDs: undefined }],
+        ])('offers to try again from the page when there is %s', async (_, state) => {
+            const { result, setStatus } = setup();
+
+            await act(() => result.current.handleOAuthCallback(getResumedCallback(state)));
+
+            expect(mockReplaceUrl).not.toHaveBeenCalled();
+            expect(result.current.error).toEqual({ type: 'unknown' });
+            expect(mockTrackConnectFailed).toHaveBeenCalledWith('unknown');
+            expect(setStatus).toHaveBeenLastCalledWith('idle');
+            expect(result.current.getLastImportEmails()).toBe(true);
+        });
+
+        it('leaves a reconnection on the page, without using any code', async () => {
+            const { result, setStatus } = setup();
+
+            await act(() =>
+                result.current.handleOAuthCallback(getResumedCallback({ reconnectAddressID: disconnectedAddress.ID }))
+            );
+
+            expect(mockReconnectWithCode).not.toHaveBeenCalled();
+            expect(result.current.error).toBeNull();
+            expect(setStatus).toHaveBeenLastCalledWith('idle');
+        });
+
+        it('settles the attempt, so a later reload does not resume it again', async () => {
+            storeOAuthRedirectState({ uid: 'uid', importEmails: true, sessionUID: 'session', knownAddressIDs: [] });
+            const callback = readOAuthCallback(new URLSearchParams('code=google-code&state=uid'));
+            mockConnectBYOEAddressWithCode.mockResolvedValue({ status: 'failure', reason: { type: 'unknown' } });
+            const { result } = setup();
+
+            if (callback.type !== 'code') {
+                throw new Error('Expected an OAuth code callback');
+            }
+            await act(() => result.current.handleOAuthCallback(callback));
+
+            expect(readOAuthCallback(new URLSearchParams('action=byoe-mobile'))).toEqual({ type: 'none' });
         });
     });
 });
