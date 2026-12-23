@@ -138,6 +138,12 @@ describe('tracePaymentError', () => {
         expect(collectTags()).toMatchObject({ flow: 'subscription-modal', component: 'subscription-container' });
     });
 
+    it('should tag the gateway of the failing payment intent', () => {
+        tracePaymentError({ ...chargebeeFailure, paymentGateway: 'checkout_com' }, { component: 'edit-card-modal' });
+
+        expect(collectTags()).toMatchObject({ paymentGateway: 'checkout_com', component: 'edit-card-modal' });
+    });
+
     it('should attach the structured detail of the payload as extras', () => {
         tracePaymentError(chargebeeFailure, { component: 'subscription-container', subscription });
 
@@ -234,6 +240,16 @@ describe('capturePaymentMessage', () => {
             'ChargebeeClientError',
             'Payments: Unhandled Chargebee error',
         ]);
+    });
+
+    it('should tag the gateway of the failing payment intent', () => {
+        capturePaymentMessage(
+            'Payments: Unhandled Chargebee error',
+            { component: 'chargebee-iframe' },
+            { ...chargebeeFailure, paymentGateway: 'stripe' }
+        );
+
+        expect(collectTags()).toMatchObject({ paymentGateway: 'stripe' });
     });
 
     it('should leave a causeless message untouched', () => {

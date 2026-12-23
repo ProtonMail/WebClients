@@ -33,6 +33,27 @@ describe('getPaymentErrorInfo', () => {
         });
     });
 
+    it('should tag the gateway of the failing payment intent', () => {
+        const failure = {
+            status: 'failure',
+            type: 'chargebee-submit-response',
+            error: { code: 'ChargebeeClientError', name: 'invalid_request', message: 'Payment intent is consumed' },
+            paymentGateway: 'checkout_com',
+        };
+
+        expect(getPaymentErrorInfo(failure).tags).toEqual({ paymentGateway: 'checkout_com' });
+    });
+
+    it('should not tag a gateway when the failure carries none', () => {
+        const failure = {
+            status: 'failure',
+            type: 'chargebee-submit-response',
+            error: { code: 'ChargebeeClientError', message: 'declined' },
+        };
+
+        expect(getPaymentErrorInfo(failure).tags).toBeUndefined();
+    });
+
     it('should not forward the untyped data payload of a failure', () => {
         const failure = {
             status: 'failure',

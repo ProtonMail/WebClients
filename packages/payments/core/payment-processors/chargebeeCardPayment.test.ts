@@ -61,6 +61,43 @@ describe('fetchPaymentToken error contract', () => {
         expect(processor.fetchedPaymentToken).toBe(null);
     });
 
+    it('rejects a gateway technical failure unflagged so that a broken gateway reaches Sentry', async () => {
+        const gatewayFailure: any = {
+            status: 'failure',
+            error: {
+                name: paymentAttemptRefusedChargebeeErrorName,
+                code: 'ChargebeeClientError',
+                detail: {
+                    error_category: 'request_invalid',
+                    decline_code: 'processing_channel_id_required',
+                    error_cause_id: 'gateway.technical.invalid_request_error',
+                },
+            },
+        };
+        mockedCreateToken.mockRejectedValue(gatewayFailure);
+
+        await expect(buildProcessor().fetchPaymentToken()).rejects.toBe(gatewayFailure);
+        expect(gatewayFailure.ignore).toBeUndefined();
+    });
+
+    it('keeps ignoring a card decline that carries its decline cause', async () => {
+        const declineError: any = {
+            status: 'failure',
+            error: {
+                name: paymentAttemptRefusedChargebeeErrorName,
+                code: 'card_declined',
+                detail: {
+                    decline_code: 'insufficient_funds',
+                    error_cause_id: 'gateway.transaction_processing.insufficient_funds',
+                },
+            },
+        };
+        mockedCreateToken.mockRejectedValue(declineError);
+
+        await expect(buildProcessor().fetchPaymentToken()).rejects.toBe(declineError);
+        expect(declineError.ignore).toBe(true);
+    });
+
     it('rejects unexpected errors unflagged', async () => {
         const unexpectedError: Error & { ignore?: boolean } = new Error('boom');
         mockedCreateToken.mockRejectedValue(unexpectedError);

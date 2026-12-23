@@ -41,6 +41,13 @@ class InvalidAddressDataError extends InvalidDataError {
     }
 }
 
+const GATEWAY_TECHNICAL_ERROR_CAUSE_PREFIX = 'gateway.technical.';
+
+const isGatewayTechnicalFailure = (detail: unknown): boolean => {
+    const errorCauseId = (detail as { error_cause_id?: unknown } | undefined)?.error_cause_id;
+    return typeof errorCauseId === 'string' && errorCauseId.startsWith(GATEWAY_TECHNICAL_ERROR_CAUSE_PREFIX);
+};
+
 export class InvalidChargebeeCardDataError extends InvalidDataError {
     constructor(message?: string) {
         super(message);
@@ -227,10 +234,15 @@ export class ChargebeeCardPaymentProcessor extends PaymentProcessor<ChargebeeCar
     }
 
     private mustIgnoreError(error: any): boolean {
-        return (
-            isMessageBusResponseFailure(error) &&
-            (error.error?.name === chargebeeValidationErrorName ||
-                error.error.name === paymentAttemptRefusedChargebeeErrorName)
-        );
+        if (!isMessageBusResponseFailure(error)) {
+            return false;
+        }
+
+        const { name, detail } = error.error ?? {};
+        if (name === chargebeeValidationErrorName) {
+            return true;
+        }
+
+        return name === paymentAttemptRefusedChargebeeErrorName && !isGatewayTechnicalFailure(detail);
     }
 }
