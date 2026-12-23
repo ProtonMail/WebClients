@@ -398,6 +398,7 @@ enum MeetFeatureFlag {
     MeetH264 = 'MeetH264',
     MeetHiddenParticipantWarning = 'MeetHiddenParticipantWarning',
     MeetHigherBitrate = 'MeetHigherBitrate',
+    MeetInfiniteMirrorFix = 'MeetInfiniteMirrorFix',
     MeetJoinTelemetry = 'MeetJoinTelemetry',
     MeetLiveCaptions = 'MeetLiveCaptions',
     MeetLogMlsRelatedEvents = 'MeetLogMlsRelatedEvents',

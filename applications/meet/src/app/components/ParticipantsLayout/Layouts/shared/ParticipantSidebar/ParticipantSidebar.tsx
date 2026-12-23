@@ -18,6 +18,8 @@ import {
     selectSidebarPageCount,
     setPage as setPageAction,
 } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
+import { selectIsLocalScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
+import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { Pagination } from '../../../../../atoms/Pagination/Pagination';
@@ -31,12 +33,15 @@ import './ParticipantSidebar.scss';
 
 export const ParticipantSidebar = () => {
     const dispatch = useMeetDispatch();
+    const infiniteMirrorFix = useFlag('MeetInfiniteMirrorFix');
 
     const page = useMeetSelector(selectPage);
     const pageCount = useMeetSelector(selectSidebarPageCount);
     const participantSideBarOpen = useMeetSelector(selectParticipantSideBarOpen);
     const showsScreenShareInSidebar = useMeetSelector(selectShowsScreenShareInSidebar);
+    const isLocalScreenShare = useMeetSelector(selectIsLocalScreenShare);
     const switchTileSource = useMeetSelector(selectSwitchTileSource);
+    const hasPreviewControls = infiniteMirrorFix && showsScreenShareInSidebar && isLocalScreenShare;
 
     const sidebarParticipants = useSidebarPagedParticipants();
 
@@ -82,7 +87,8 @@ export const ParticipantSidebar = () => {
                 {pageCount > 1 && (
                     <div
                         className={clsx(
-                            'participant-sidebar__pagination-container absolute flex justify-center items-center w-full z-up',
+                            'participant-sidebar__pagination-container flex justify-center items-center w-full z-up',
+                            hasPreviewControls ? 'shrink-0' : 'absolute',
                             !participantSideBarOpen && 'inactive'
                         )}
                     >
