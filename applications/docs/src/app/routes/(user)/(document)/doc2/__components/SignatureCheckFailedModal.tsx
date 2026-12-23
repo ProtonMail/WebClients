@@ -1,6 +1,6 @@
 import { Row } from '@proton/atoms/Row/Row'
 import Form from '@proton/components/components/form/Form'
-import Radio from '@proton/components/components/input/Radio'
+import { Radio } from '@proton/atoms/Radio/Radio'
 import ModalTwo from '@proton/components/components/modalTwo/Modal'
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent'
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter'

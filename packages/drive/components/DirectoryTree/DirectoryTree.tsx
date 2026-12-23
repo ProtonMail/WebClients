@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
-import Radio from '@proton/components/components/input/Radio';
+import { Radio } from '@proton/atoms/Radio/Radio';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { MimeFolder } from '@proton/file-icons/icons/MimeFolder';
 import { IcChevronUp } from '@proton/icons/icons/IcChevronUp';

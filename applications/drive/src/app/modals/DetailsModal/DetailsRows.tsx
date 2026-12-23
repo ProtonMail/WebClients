@@ -1,5 +1,5 @@
 import { Row } from '@proton/atoms/Row/Row';
-import TimeIntl from '@proton/components/components/time/TimeIntl';
+import { TimeIntl } from '@proton/atoms/TimeIntl/TimeIntl';
 import humanSize, { bytesSize } from '@proton/shared/lib/helpers/humanSize';
 
 import { FileName } from '../../legacy/components/FileName';
