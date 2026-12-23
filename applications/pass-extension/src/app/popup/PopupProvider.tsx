@@ -39,7 +39,7 @@ export const PopupProvider: FC<PropsWithChildren<Props>> = ({ children, ready })
     const store = useStore<State>();
     const { status, booted } = useAppState();
     const { tabId } = useExtensionContext();
-    const { navigate, selectItem } = useNavigationActions();
+    const { navigate, selectItem, getCurrentLocation } = useNavigationActions();
 
     const [initialized, setInitialized] = useState<boolean>(false);
     const sync = useSelector(selectRequestInFlight(syncRequest()));
@@ -63,7 +63,11 @@ export const PopupProvider: FC<PropsWithChildren<Props>> = ({ children, ready })
             return selectItem(draft.shareId, draft.itemId, { hash: 'draft', mode: 'replace', view: 'edit', filters });
         }
 
+        const bootPathname = getCurrentLocation().pathname;
+
         if (selectedItem) selectItem(selectedItem.shareId, selectedItem.itemId, { filters });
+        /** An expanded popup boots on its target route (`popup.html#/u/4/monitor`): keep it */
+        else if (bootPathname !== '/') navigate(bootPathname, { mode: 'replace', filters });
         else {
             /** The popup boots on `/`, never on the local root path (`/u/4/`), so
              * the item scope resolves to `undefined` and the vault selector shows

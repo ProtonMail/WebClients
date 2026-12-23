@@ -24,7 +24,7 @@ import type { PassThemeService } from '../Layout/Theme/ThemeService';
 
 export interface PopupController {
     /** Opens popup in new window */
-    expand: (subpath?: string) => void;
+    expand: (pathname?: string) => void;
     /** `true` if popup is opened in a new window */
     expanded: boolean;
 }
