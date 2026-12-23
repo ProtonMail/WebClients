@@ -25,12 +25,12 @@ import noop from '@proton/utils/noop';
 
 import { usePaypalFirstSort } from '../../../../signup/usePaypalFirstSort';
 import { useSignup } from '../../../context/SignupContext';
-import { Aside } from '../components/Layout/Aside';
-import { Footer } from '../components/Layout/Footer';
-import Header from '../components/Layout/Header';
-import Layout from '../components/Layout/Layout';
-import { Main } from '../components/Layout/Main';
-import { Wrapper } from '../components/Layout/Wrapper';
+import { SignupAside } from '../../../shared/layout/SignupAside';
+import { SignupFooter } from '../../../shared/layout/SignupFooter';
+import { SignupHeader } from '../../../shared/layout/SignupHeader';
+import { SignupMain } from '../../../shared/layout/SignupMain';
+import { SignupWrapper } from '../../../shared/layout/SignupWrapper';
+import MeetB2CPlanLayout from '../components/MeetB2CPlanLayout';
 import { PricingCard } from '../components/PricingCard/PricingCard';
 
 interface Props {
@@ -209,11 +209,11 @@ const PaymentStep = ({ onPaymentTokenProcessed, onBack }: Props) => {
     );
 
     return (
-        <Layout>
-            <Header />
+        <MeetB2CPlanLayout>
+            <SignupHeader />
 
-            <Wrapper minHeight="calc(100vh - 4.25rem - 3.85rem)">
-                <Main>
+            <SignupWrapper minHeight="calc(100vh - 4.25rem - 3.85rem)">
+                <SignupMain>
                     <Button
                         onClick={onBack}
                         shape="ghost"
@@ -227,13 +227,13 @@ const PaymentStep = ({ onPaymentTokenProcessed, onBack }: Props) => {
                     </Button>
 
                     {paymentsForm}
-                </Main>
-                <Aside>
+                </SignupMain>
+                <SignupAside>
                     <PricingCard step="payment" />
-                </Aside>
-            </Wrapper>
-            <Footer />
-        </Layout>
+                </SignupAside>
+            </SignupWrapper>
+            <SignupFooter />
+        </MeetB2CPlanLayout>
     );
 };
 
