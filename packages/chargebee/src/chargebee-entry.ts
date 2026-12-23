@@ -35,9 +35,6 @@ import type {
     SetPaymentIntentEvent,
 } from './message-bus';
 import { createMessageBus, getMessageBus } from './message-bus';
-import cardTemplateString from './templates/card.html?raw';
-import idealTemplateString from './templates/ideal.html?raw';
-import warningIcon from './templates/warningicon.html?raw';
 import { trackFocus } from './ui-utils';
 
 export const FALLBACK_EMAIL: string = 'fallback@payments.protontech.ch';
@@ -153,8 +150,26 @@ function getChargebeeFormWrapper(): HTMLElement {
     return chargebeeFormWrapper;
 }
 
-function setTemplate(template: string) {
-    getChargebeeFormWrapper().innerHTML = template;
+type TemplateId =
+    | 'card-template'
+    | 'paypal-template'
+    | 'ideal-template'
+    | 'apple-pay-template'
+    | 'google-pay-template'
+    | 'warning-icon-template';
+
+function cloneTemplate(templateId: TemplateId): Element {
+    const template = document.getElementById(templateId);
+    const root = template instanceof HTMLTemplateElement ? template.content.firstElementChild : null;
+    if (!root) {
+        throw new Error(`Template ${templateId} not found`);
+    }
+
+    return root.cloneNode(true) as Element;
+}
+
+function setTemplate(templateId: TemplateId) {
+    getChargebeeFormWrapper().replaceChildren(cloneTemplate(templateId));
 }
 
 function getCssVariable(name: ChargebeeCssVariable): string {
@@ -175,15 +190,13 @@ function setCssVariables(cssVariablesOverride?: ChargebeeCssVariables) {
 }
 
 function hideError(element: HTMLDivElement) {
-    element.innerHTML = '';
+    element.replaceChildren();
 }
 
 function renderError(element: HTMLDivElement, error: string) {
-    element.innerHTML = warningIcon;
-
     const errorSpan = document.createElement('span');
     errorSpan.textContent = error;
-    element.appendChild(errorSpan);
+    element.replaceChildren(cloneTemplate('warning-icon-template'), errorSpan);
 }
 
 function getTranslation(key: keyof CbCardConfig['translations']): string {
@@ -255,7 +268,7 @@ function getSharedOptions() {
 }
 
 async function renderCreditCardForm() {
-    setTemplate(cardTemplateString);
+    setTemplate('card-template');
     setCardFormRenderMode();
     setCssVariables();
 
@@ -392,7 +405,7 @@ async function renderCreditCardForm() {
 
             const iconErrorElement = document.createElement('div');
             iconErrorElement.classList.add('icon-error');
-            iconErrorElement.innerHTML = warningIcon;
+            iconErrorElement.appendChild(cloneTemplate('warning-icon-template'));
             inputElement.appendChild(iconErrorElement);
         }
     }
@@ -583,7 +596,7 @@ async function renderCreditCardForm() {
 }
 
 async function renderIdeal() {
-    setTemplate(idealTemplateString);
+    setTemplate('ideal-template');
 
     const cbInstance = getChargebeeInstance();
     await cbInstance.load('ideal');
@@ -792,7 +805,7 @@ async function renderPaymentButton<T extends ButtonIframeType>(type: T, hooks: P
     const selector = `#${containerId}`;
     addCheckpoint(`rendering_${checkpointPrefix}`);
 
-    setTemplate(`<div id="${containerId}"></div>`);
+    setTemplate(`${type}-template`);
     await hooks.beforeLoad?.();
 
     const handler = await getChargebeeInstance().load(type);

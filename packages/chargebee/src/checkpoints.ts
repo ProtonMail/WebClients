@@ -1,4 +1,4 @@
-export const chargebeeWrapperVersion = '1.10.1';
+export const chargebeeWrapperVersion = '1.10.2';
 
 export type Checkpoint = {
     name: string;
