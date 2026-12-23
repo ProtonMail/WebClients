@@ -102,7 +102,7 @@ export const getConfig = (webpackOptions: WebpackOptions): Configuration => {
                 ...getCssLoaders(loaderOptions),
                 ...getAssetsLoaders(),
             ],
-            strictExportPresence: true, // Make missing exports an error instead of warning
+            parser: { javascript: { exportsPresence: 'error' } }, // Make missing exports an error instead of warning
         },
         optimization: getOptimizations(webpackOptions),
         output: {

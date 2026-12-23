@@ -40,7 +40,7 @@ const config: Configuration = {
         aggregateTimeout: 600,
     },
     module: {
-        strictExportPresence: true, // Make missing exports an error instead of warning
+        parser: { javascript: { exportsPresence: 'error' } }, // Make missing exports an error instead of warning
         rules: [...getJsLoaders(loaderOptions), ...getCssLoaders(loaderOptions), ...getAssetsLoaders()],
     },
     resolve: {

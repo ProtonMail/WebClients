@@ -215,7 +215,7 @@ const config: Configuration = {
             : {}),
     },
     module: {
-        strictExportPresence: true,
+        parser: { javascript: { exportsPresence: 'error' } },
         rules: [
             {
                 /** @protontech ML packages ship unbundled but are declared as ESM modules
