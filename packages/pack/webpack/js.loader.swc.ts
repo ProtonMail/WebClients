@@ -33,7 +33,6 @@ const getSwcLoader = ({ browserslist, isProduction = false, hasReactRefresh = tr
                 parser: {
                     syntax: 'typescript',
                     tsx: true,
-                    dynamicImport: true,
                 },
                 transform: {
                     react: {
