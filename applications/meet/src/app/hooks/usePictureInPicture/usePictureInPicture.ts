@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useRoomContext } from '@livekit/components-react';
-import type { LocalParticipant, Room } from 'livekit-client';
-import { ConnectionState, Track } from 'livekit-client';
+import type { Room } from 'livekit-client';
+import { ConnectionState } from 'livekit-client';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -25,6 +25,7 @@ import { useCameraTrackSubscriptionManager } from '../../contexts/CameraTrackSub
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
 import { useSortedParticipants } from '../../contexts/ParticipantsProvider/SortedParticipantsProvider';
 import { addSpecialCharactersForMessageDisplay } from '../../utils/addSpecialCharactersForMessageDisplay';
+import { getLocalScreenShareSurface } from '../../utils/getLocalScreenShareSurface';
 import { mirrorDocumentStyles } from '../../utils/mirrorDocumentStyles';
 import { useDocumentPictureInPicture } from '../useDocumentPictureInPicture';
 import { useLatest } from '../useLatest';
@@ -34,7 +35,6 @@ import { PiPSessionManager } from './PiPSessionManager';
 import { AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS } from './automaticPictureInPictureTriggers';
 import {
     type AutomaticPictureInPictureTrigger,
-    type ScreenShareSurface,
     opensPictureInPictureAutomatically,
 } from './opensPictureInPictureAutomatically';
 import { isDrawablePiPTile } from './types';
@@ -44,16 +44,6 @@ import { usePiPRenderer } from './usePiPRenderer';
 import { usePiPTracks } from './usePiPTracks';
 
 const PICTURE_IN_PICTURE_WINDOW_SIZE = { width: 306, height: 571 };
-
-const getLocalScreenShareSurface = (localParticipant: LocalParticipant): ScreenShareSurface | undefined => {
-    const screenShareTrack = localParticipant.getTrackPublication(Track.Source.ScreenShare)?.track;
-
-    if (!screenShareTrack) {
-        return undefined;
-    }
-
-    return screenShareTrack.mediaStreamTrack.getSettings().displaySurface === 'browser' ? 'tab' : 'windowOrScreen';
-};
 
 const isAnyoneSharingScreen = (room: Room) =>
     [room.localParticipant, ...room.remoteParticipants.values()].some(

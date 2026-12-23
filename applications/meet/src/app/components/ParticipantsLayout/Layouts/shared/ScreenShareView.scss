@@ -2,6 +2,50 @@
 	background: black;
 }
 
+.screen-share-preview {
+	container: screen-share-preview / size;
+
+	.screen-share-video {
+		opacity: 0.15;
+
+		@media (prefers-reduced-motion: reduce) {
+			opacity: 0;
+		}
+	}
+
+	.screen-share-preview-icon,
+	.screen-share-preview-medium,
+	.screen-share-preview-large {
+		display: none;
+	}
+
+	@container screen-share-preview (min-width: 9rem) and (min-height: 5rem) {
+		.screen-share-preview-icon {
+			display: block;
+		}
+	}
+
+	@container screen-share-preview (min-width: 20rem) and (min-height: 12rem) {
+		.screen-share-preview-short {
+			display: none;
+		}
+
+		.screen-share-preview-medium {
+			display: inline;
+		}
+	}
+
+	@container screen-share-preview (min-width: 35rem) and (min-height: 20rem) {
+		.screen-share-preview-icon {
+			display: none;
+		}
+
+		.screen-share-preview-large {
+			display: inline-block;
+		}
+	}
+}
+
 .screen-share-label {
 	background-color: var(--transparent-background);
 	backdrop-filter: blur(1.5rem);
