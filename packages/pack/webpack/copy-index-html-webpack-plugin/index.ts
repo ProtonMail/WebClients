@@ -19,8 +19,8 @@ export default class CopyIndexHtmlWebpackPlugin {
                 },
                 (assets) => {
                     const targetFilename = 'index.html';
-                    const [assetName, source] = Object.entries(assets).find(([key]) => key === targetFilename) || [];
-                    if (!assetName || !source) {
+                    const source = assets[targetFilename];
+                    if (!source) {
                         return;
                     }
                     const files = this.handle(source.source().toString());
