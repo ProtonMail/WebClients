@@ -96,7 +96,7 @@ const config: Configuration = {
             chunkFilename: `${assetsFolder}/[name].css`,
         }),
         new DefinePlugin({
-            /** ProtonConfigV2 (see `packages/pack/webpack/plugins.js`) */
+            /** ProtonConfigV2 (see `packages/pack/webpack/plugins.ts`) */
             ...Object.fromEntries(
                 Object.entries(webpackOptions.defineWebpackConfig).map(([key, value]) => [
                     `process.env.${key}`,

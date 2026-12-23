@@ -11,7 +11,7 @@ const quote = (files) => files.map((file) => JSON.stringify(file)).join(' ');
  * @type {import('lint-staged').Configuration}
  */
 export default {
-    '(*.ts|*.tsx|*.js)': (files) => {
+    '(*.ts|*.tsx|*.js|*.mts)': (files) => {
         const oxlintFiles = files.filter((file) => usesOxlint(path.dirname(file)));
         return [
             ...(oxlintFiles.length ? [`oxlint --fix --max-warnings=0 ${quote(oxlintFiles)}`] : []),
@@ -20,7 +20,7 @@ export default {
     },
     '*.scss': ['oxfmt --write --no-error-on-unmatched-pattern', 'stylelint --fix --allow-empty-input'],
     '*.css': 'oxfmt --write --no-error-on-unmatched-pattern',
-    '(!(package).json|*.md|*.mdx|*.html|*.mjs|*.mts|*.cjs|*.cts|*.jsx|*.yml|*.yaml|*.toml)':
+    '(!(package).json|*.md|*.mdx|*.html|*.mjs|*.cjs|*.cts|*.jsx|*.yml|*.yaml|*.toml)':
         'oxfmt --write --no-error-on-unmatched-pattern',
     'package.json': [() => 'pnpm run check:constraints', 'sort-package-json'],
     'ci/bin/drive-release/drive-release': 'ci/bin/drive-release/check-binary-platform.sh',

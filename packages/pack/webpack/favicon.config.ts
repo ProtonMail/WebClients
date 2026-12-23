@@ -3,7 +3,7 @@ const offsetIcon = {
     background: false,
 };
 
-module.exports = {
+export default {
     developerName: 'Proton AG',
     developerURL: 'https://github.com/ProtonMail/WebClients',
     background: '#fff',

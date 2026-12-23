@@ -5105,6 +5105,9 @@ importers:
       terser-webpack-plugin:
         specifier: 'catalog:'
         version: 5.6.1(@swc/core@1.16.31(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(webpack@5.113.0)
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.16
       wait-on:
         specifier: 'catalog:'
         version: 9.5.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
@@ -9417,6 +9420,9 @@ importers:
       terser-webpack-plugin:
         specifier: 'catalog:'
         version: 5.6.1(@swc/core@1.16.31(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(webpack@5.113.0)
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.16
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'

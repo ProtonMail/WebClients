@@ -12,7 +12,7 @@ import type { Reporter } from 'vitest/reporters';
 
 import { sharedVitestConfig } from '@proton/vitest-config/shared';
 
-// Themes are imported as strings, as the RAW_TEXT rule in packages/pack/webpack/css.loader.js does.
+// Themes are imported as strings, as the RAW_TEXT rule in packages/pack/webpack/css.loader.ts does.
 const rawThemes = (): Plugin => ({
     name: 'proton-raw-themes',
     enforce: 'pre',

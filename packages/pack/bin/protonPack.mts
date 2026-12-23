@@ -1,28 +1,32 @@
 #!/usr/bin/env node
-const fs = require('fs').promises;
-const { execa } = require('execa');
-const path = require('path');
-const { Command, InvalidArgumentError, Option } = require('commander');
-const portfinder = require('portfinder');
-const { styleText } = require('node:util');
+import { Command, InvalidArgumentError, Option } from 'commander';
+import { execa, type Options } from 'execa';
+import fs from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { styleText } from 'node:util';
+import portfinder from 'portfinder';
 
+import type { ProtonPackOptions } from '../lib/interface';
+
+const require = createRequire(import.meta.url);
 const webpackCli = require.resolve('webpack-cli/bin/cli.js');
 
-const parseApi = (api) => {
+const parseApi = (api: string) => {
     if (!api.startsWith('http') && !api.startsWith('/api')) {
         throw new InvalidArgumentError('Must start with http or /api.');
     }
     return api;
 };
 
-const parsePublicPath = (publicPath) => {
+const parsePublicPath = (publicPath: string) => {
     if (!publicPath.startsWith('/') || !publicPath.endsWith('/')) {
         throw new InvalidArgumentError('Must start and end with a forward slash.');
     }
     return publicPath;
 };
 
-const parsePort = (port) => {
+const parsePort = (port: string) => {
     const portNumber = Number(port);
     if (!Number.isInteger(portNumber) || portNumber <= 0) {
         throw new InvalidArgumentError('Must be a positive integer.');
@@ -88,7 +92,7 @@ const legacyFlags = {
     '--optimizeAssets': undefined,
 };
 
-const warnLegacyFlag = (legacyFlag, replacement) => {
+const warnLegacyFlag = (legacyFlag: string, replacement: string | undefined) => {
     const advice = replacement ? `use ${replacement}` : 'it does nothing, remove it';
     // eslint-disable-next-line no-console
     console.warn(
@@ -99,7 +103,7 @@ const warnLegacyFlag = (legacyFlag, replacement) => {
     );
 };
 
-const getLegacyAlias = (legacyFlag, replacement) => {
+const getLegacyAlias = (legacyFlag: string, replacement: Option | undefined) => {
     if (!replacement) {
         return new Option(legacyFlag).hideHelp();
     }
@@ -116,7 +120,7 @@ const getLegacyAlias = (legacyFlag, replacement) => {
     return alias;
 };
 
-const addLegacyAliases = (command) => {
+const addLegacyAliases = (command: Command) => {
     Object.entries(legacyFlags).forEach(([legacyFlag, replacementFlag]) => {
         const replacement = command.options.find((option) => option.long === replacementFlag);
         if (replacementFlag && !replacement) {
@@ -128,19 +132,19 @@ const addLegacyAliases = (command) => {
     });
 };
 
-const addOptions = (command, options) => {
+const addOptions = (command: Command, options: Option[]) => {
     options.forEach((option) => command.addOption(option));
     addLegacyAliases(command);
     return command;
 };
 
-const getWebpackArgs = (options, extraWebpackArgs) => [
+const getWebpackArgs = (options: Partial<ProtonPackOptions>, extraWebpackArgs: string[]) => [
     '--env',
     `protonPackOptions=${JSON.stringify(options)}`,
     ...extraWebpackArgs,
 ];
 
-const run = (file, args, options) => {
+const run = (file: string, args: string[], options: Options) => {
     // eslint-disable-next-line no-console
     console.log(styleText('cyan', [file, ...args].join(' ')), '\n');
     return execa(file, args, options);
@@ -153,7 +157,7 @@ addOptions(program.command('build').description('create an optimized production 
     ...buildOptions(),
 ])
     .argument('[webpackArgs...]', 'passed on to webpack')
-    .action(async (extraWebpackArgs, options) => {
+    .action(async (extraWebpackArgs: string[], options: Partial<ProtonPackOptions>) => {
         // eslint-disable-next-line no-console
         console.log(styleText('magenta', 'Creating a production build...\n'));
 
@@ -164,7 +168,7 @@ addOptions(program.command('build').description('create an optimized production 
             ['--progress', `--output-path=${outputPath}`, ...getWebpackArgs(options, extraWebpackArgs)],
             { stdio: 'inherit' }
         );
-        await run(path.resolve(__dirname, '../scripts/validate.sh'), [outputPath], { stdio: 'inherit' });
+        await run(path.resolve(import.meta.dirname, '../scripts/validate.sh'), [outputPath], { stdio: 'inherit' });
         const dotFiles = await Promise.all(
             ['.htaccess', '.well-known'].map(async (file) => {
                 try {
@@ -182,7 +186,7 @@ addOptions(program.command('build').description('create an optimized production 
 
 addOptions(program.command('dev-server').description('run locally'), [...sharedOptions(), ...devServerOptions()])
     .argument('[webpackArgs...]', 'passed on to webpack')
-    .action(async (extraWebpackArgs, options) => {
+    .action(async (extraWebpackArgs: string[], options: Partial<ProtonPackOptions> & { port: number }) => {
         // eslint-disable-next-line no-console
         console.log(styleText('magenta', 'Starting development server...\n'));
 

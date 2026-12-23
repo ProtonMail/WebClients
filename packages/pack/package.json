@@ -4,7 +4,7 @@
     "license": "MIT",
     "author": "Proton AG",
     "bin": {
-        "proton-pack": "./bin/protonPack.js"
+        "proton-pack": "./bin/protonPack.mts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",

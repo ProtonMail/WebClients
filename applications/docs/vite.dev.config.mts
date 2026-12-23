@@ -14,7 +14,7 @@ const appDir = import.meta.dirname
 
 const readJson = (file: string) => JSON.parse(readFileSync(path.join(appDir, file), 'utf8'))
 
-// What @proton/pack defines for the webpack dev server (packages/pack/lib/config.ts and webpack/plugins.js).
+// What @proton/pack defines for the webpack dev server (packages/pack/lib/config.ts and webpack/plugins.ts).
 const protonConfig = {
   API_URL: '/api',
   APP_NAME: readJson('package.json').name,
@@ -32,7 +32,7 @@ const protonConfig = {
   VERSION_PATH: '/assets/version.json',
 }
 
-// Stylesheets that webpack loads as strings instead of injecting them (packages/pack/webpack/css.loader.js).
+// Stylesheets that webpack loads as strings instead of injecting them (packages/pack/webpack/css.loader.ts).
 const STYLESHEET_AS_STRING = /\.theme\.css$|\.raw\.scss$/
 
 // src/app.ejs without the favicons and meta tags. The client reads its config from #configData.

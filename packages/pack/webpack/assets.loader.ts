@@ -1,4 +1,4 @@
-module.exports = () => [
+export default () => [
     {
         /**
          * oneOf takes the first matching rule instead of applying every match.
