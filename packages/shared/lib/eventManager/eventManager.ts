@@ -54,6 +54,11 @@ type EventManagerConfig<EventResult> = EventManagerConfigBase<EventResult> &
 
 type SubscribeFn<Arguments extends any[], R = void> = (listener: Listener<Arguments, R>) => () => void;
 
+/** Context of the event loop call that received the events, passed to the listeners along with them. */
+export interface EventLoopCallContext {
+    trigger: EventLoopTrigger;
+}
+
 export type EventManager<EventResult> = {
     setEventID: (eventID: string) => void;
     getEventID: () => string | undefined;
@@ -61,7 +66,7 @@ export type EventManager<EventResult> = {
     stop: () => void;
     call: (trigger?: EventLoopTrigger) => Promise<void>;
     reset: () => void;
-    subscribe: SubscribeFn<[EventResult]>;
+    subscribe: SubscribeFn<[EventResult, EventLoopCallContext]>;
     /**
      * Polls at the given intervals instead of the regular ones, when they are longer, until called
      * again with undefined. Meant for when another channel already signals new events, so that
@@ -126,7 +131,7 @@ const createEventManager = <EventResult = DefaultEventResult>({
     onProcessingStart,
     onProcessingEnd,
 }: EventManagerConfig<EventResult>): EventManager<EventResult> => {
-    const listeners = createListeners<[EventResult]>();
+    const listeners = createListeners<[EventResult, EventLoopCallContext]>();
 
     if (!initialEventID && !getLatestEventID) {
         throw new Error('eventID must be provided.');
@@ -345,7 +350,7 @@ const createEventManager = <EventResult = DefaultEventResult>({
                 // Start timing for v5 event processing (data received, starting processing)
                 onProcessingStart?.();
 
-                await Promise.all(listeners.notify(result)).catch(noop);
+                await Promise.all(listeners.notify(result, { trigger })).catch(noop);
 
                 const { nextEventID, more } = parseResults(result);
                 setEventID(nextEventID);

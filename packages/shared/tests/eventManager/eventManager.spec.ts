@@ -98,6 +98,34 @@ describe('event manager', () => {
         eventManager.reset();
     });
 
+    it('should pass the trigger of the call to the listeners', async () => {
+        const getEvents = mockApi([
+            { EventID: '2', More: 0 },
+            { EventID: '3', More: 0 },
+        ]);
+
+        const eventManager = createEventManager({
+            eventID: '1',
+            getEvents,
+            timeoutIntervalsState: createMockTimeoutIntervalsState({ foreground: 1000, background: 1000 }),
+        });
+        const onSuccess = vi.fn();
+        const unsubscribe = eventManager.subscribe(onSuccess);
+
+        await eventManager.call('Connect');
+        await eventManager.call();
+
+        expect(getEvents).toHaveBeenNthCalledWith(
+            1,
+            expect.objectContaining({ params: expect.objectContaining({ Trigger: 'Ping' }) })
+        );
+        expect(onSuccess).toHaveBeenNthCalledWith(1, { EventID: '2', More: 0 }, { trigger: 'Connect' });
+        expect(onSuccess).toHaveBeenNthCalledWith(2, { EventID: '3', More: 0 }, { trigger: 'Code' });
+
+        unsubscribe();
+        eventManager.reset();
+    });
+
     it('should call getLatestEventID to get the event ID when it is not passed', async () => {
         const getEvents = mockApi([
             { EventID: '2', More: 0 },

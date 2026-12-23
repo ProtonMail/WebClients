@@ -31,6 +31,7 @@ import { GlobalModalProvider } from './containers/globalModals/GlobalModalProvid
 import ChecklistsProvider from './containers/onboardingChecklist/provider/ChecklistsProvider';
 import { MailDriveProvider } from './drive/MailDriveProvider';
 import { useInboxDesktopHeartbeat } from './hooks/useInboxDesktopHeartbeat';
+import { useMessageDeliveryDelayMetric } from './metrics/messageDelivery/useMessageDeliveryDelayMetric';
 import MailAppShell from './router/MailAppShell';
 import { extraThunkArguments } from './store/thunk';
 
@@ -59,7 +60,11 @@ const MainContainer: FunctionComponent = () => {
         logger.debug(`API Status`, apiStatus);
     }, [apiStatus]);
 
-    useEventNotifier({ types: EVENT_NOTIFIER_LOOP_TYPES, debug: logger.debug });
+    const { isPingOMaticEnabled, activeTransport } = useEventNotifier({
+        types: EVENT_NOTIFIER_LOOP_TYPES,
+        debug: logger.debug,
+    });
+    useMessageDeliveryDelayMetric({ isPingOMaticEnabled, activeTransport });
 
     useInboxDesktopHeartbeat();
     useInboxDesktopMetrics();
