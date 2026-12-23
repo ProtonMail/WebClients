@@ -1,4 +1,4 @@
-import { queryAvailableAppsWithTiers, unauthenticatedApps } from '@proton/account/availableApps/apps';
+import { queryAvailableAppsWithTiers, unauthenticatedSwitcherApps } from '@proton/account/availableApps/apps';
 import { getForbiddenApps } from '@proton/shared/lib/apps/apps';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { getOrganization } from '@proton/shared/lib/organization/api';
@@ -24,7 +24,9 @@ export const getAppSwitcherState = async ({
         queryAvailableAppsWithTiers({ api, user: session.data.User }).catch(() => {
             // Without the forbidden apps, which the app switcher shows disabled
             const forbiddenApps = getForbiddenApps(session.data.User);
-            return unauthenticatedApps.filter((app) => !forbiddenApps.has(app)).map((app) => ({ app, tier: null }));
+            return unauthenticatedSwitcherApps
+                .filter((app) => !forbiddenApps.has(app))
+                .map((app) => ({ app, tier: null }));
         }),
     ]);
     return {

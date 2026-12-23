@@ -16,7 +16,9 @@ const productsToApps: Record<OrganizationSettingsAllowedProduct, APP_NAMES[]> = 
     [Product.Pass]: [APPS.PROTONPASS],
     [Product.Wallet]: [APPS.PROTONWALLET],
     [Product.VPN]: [APPS.PROTONVPN_SETTINGS],
-    [Product.Lumo]: [APPS.PROTONLUMO],
+    // Translate isn't a product: the API checks it as Lumo. Only a user's own forbidden products read these apps; an
+    // organization blocking Lumo already leaves both out of the available apps.
+    [Product.Lumo]: [APPS.PROTONLUMO, APPS.PROTONTRANSLATE],
     [Product.Meet]: [APPS.PROTONMEET],
     [Product.Authenticator]: [APPS.PROTONAUTHENTICATOR],
     [Product.Spaces]: [APPS.PROTONSPACES],
