@@ -123,7 +123,6 @@ export const getConfig = (webpackOptions: WebpackOptions): Configuration => {
                     : `${assetsFolder}/[name].chunk.js`;
                 const chunkName = pathData?.chunk?.name;
                 if (chunkName && (chunkName.startsWith('date-fns/') || chunkName.startsWith('locales/'))) {
-                    // @ts-ignore
                     const strippedChunkName = chunkName.replaceAll(/-index-js|-json/g, '');
                     return result.replace('[name]', strippedChunkName);
                 }
