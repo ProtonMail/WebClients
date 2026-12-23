@@ -1924,6 +1924,12 @@
       ],
       "Yes, organize it": [
         "Da, razvrstaj poruke"
+      ],
+      "Check email": [
+        "Provjeri poruku"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Spremi sve u aplikaciju ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -3008,6 +3014,9 @@
       ],
       "Zero-access encryption": [
         "Šifriranje nultog pristupa"
+      ],
+      "More daily chats": [
+        "Više razgovora dnevno"
       ]
     },
     "collider_2025: Info": {
@@ -3025,6 +3034,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Privatni videopozivi za razgovore koji su važni."
+      ],
+      "Privacy-first AI assistant": [
+        "Asistent s umjetnom inteligencijom kojem je privatnost na prvom mjestu"
       ]
     },
     "color": {
@@ -6036,6 +6048,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Naziv koji se ne može dešifrirati"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "U aplikaciji ${ DRIVE_SHORT_APP_NAME } nema dovoljno prostora za spremanje ovih privitaka. Oslobodite prostor u aplikaciji ${ DRIVE_SHORT_APP_NAME } i pokušajte ponovno."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "U aplikaciji ${ DRIVE_SHORT_APP_NAME } nema dovoljno prostora za spremanje ovih privitaka. Oslobodite prostor u aplikaciji ${ DRIVE_SHORT_APP_NAME } ili zatražite više prostora od administratora."
       ]
     },
     "error": {
@@ -10680,6 +10698,15 @@
       ],
       "Your team's email addresses will end in:": [
         "Adrese e-pošte vašeg tima završavat će na:"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } skriva Vaš internetski promet. ${ PASS_SHORT_APP_NAME } skriva Vaš identitet uz neograničen broj pseudonima za skrivanje adrese e-pošte (hide-my-email) i upozorava Vas ako Vaši podaci dospiju na dark web."
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Želite li ipak spremiti ove privitke?"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Pseudonimi za skrivanje adrese e-pošte (hide-my-email) i upozorenja o curenju podataka na dark webu"
       ]
     },
     "info": {
@@ -12123,6 +12150,12 @@
       ],
       "Write-chain drain after last line": [
         "Dovršetak reda zapisivanja nakon posljednjeg retka"
+      ],
+      "Open ${ row.name }": [
+        "Otvori „${ row.name }”"
+      ],
+      "Optional add-ons": [
+        "Neobavezni dodaci"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12715,6 +12748,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Tijekom probnog razdoblja možete imati najviše ${ TRIAL_MAX_MEET_SEATS } licenci za ${ MEET_SHORT_APP_NAME }."
+      ],
+      "End-to-end encrypted video calls": [
+        "End-to-end šifrirani videopozivi"
       ]
     },
     "Message": {
@@ -17137,6 +17173,11 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "Datoteka „${ shownFileName }” sigurno je spremljena u ${ DRIVE_APP_NAME }"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } datoteka sigurno je spremljena u aplikaciju ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } datoteke sigurno su spremljene u aplikaciju ${ DRIVE_APP_NAME }",
+        "${ savedFileCount } datoteka sigurno je spremljeno u aplikaciju ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18578,6 +18619,9 @@
       ],
       "Your subdomain is ready": [
         "Vaša je poddomena spremna"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "Sigurnosna provjera – ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Title header for keys table": {
@@ -19024,6 +19068,9 @@
       ],
       "This action is irreversible. Please enter the word ${ boldDanger } in the field to proceed.": [
         "Ova je radnja nepovratna. Za nastavak u polje unesite riječ ${ boldDanger }."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Provjera potpisa ovih privitaka nije uspjela. I dalje ih možete spremiti u aplikaciju ${ DRIVE_APP_NAME }, ali moguće je da ih je netko neovlašteno izmijenio."
       ]
     },
     "WeekDay": {
@@ -19703,6 +19750,100 @@
       ],
       "VPN devices at once": [
         "Uređaji istodobno povezani s VPN-om"
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "Otvori ${ DRIVE_SHORT_APP_NAME }"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Upozorenja koja prikazuje ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Nazivi privitaka"
+      ],
+      "Be careful": [
+        "Budite oprezni"
+      ],
+      "Be careful with this email": [
+        "Budite oprezni s ovom porukom"
+      ],
+      "Busy": [
+        "Zauzeto"
+      ],
+      "Busy right now": [
+        "Usluga je trenutačno zauzeta"
+      ],
+      "Checking this email": [
+        "Provjera poruke u tijeku"
+      ],
+      "Checks": [
+        "Što se provjerava"
+      ],
+      "Couldn't check": [
+        "Provjera nije uspjela"
+      ],
+      "Couldn't check this email": [
+        "Ovu poruku nije bilo moguće provjeriti"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Rezultat može biti pogrešan. Čak i ako se ništa ne otkrije, poruka i dalje može biti opasna."
+      ],
+      "Likely phishing": [
+        "Vjerojatan pokušaj krađe identiteta"
+      ],
+      "Likely scam": [
+        "Vjerojatno je riječ o prijevari"
+      ],
+      "No clear signs": [
+        "Nema jasnih znakova"
+      ],
+      "No clear signs of a scam": [
+        "Nema jasnih znakova prijevare"
+      ],
+      "Not sure": [
+        "Nejasan rezultat"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Niste sigurni je li ova poruka pouzdana? Neka je provjeri ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "Not sure about this one": [
+        "Nije jasno je li ova poruka sigurna"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Zahtjevi za novac, lozinke ili hitno postupanje"
+      ],
+      "Sent encrypted.": [
+        "Poruka se šalje u šifriranom obliku."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Došlo je do pogreške. Pokušajte ponovno za koji trenutak."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Rezultat provjere može biti pogrešan. Nikad ga nemojte smatrati dokazom da je poruka sigurna."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Ova poruka sadržava skrivene upute za alate umjetne inteligencije. To je čest trik pri pokušaju krađe identiteta."
+      ],
+      "This looks like a scam": [
+        "Ovo izgleda kao prijevara"
+      ],
+      "This looks like phishing": [
+        "Ovo izgleda kao pokušaj krađe identiteta"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Provjera obično traje nekoliko sekundi. Ako zatvorite ovaj prozor, provjera će se prekinuti."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Trenutačno je u tijeku previše provjera ili ste dosegnuli ograničenje broja provjera. Pokušajte ponovno poslije."
+      ],
+      "Where the links go": [
+        "Kamo vode poveznice"
+      ],
+      "Who sent it": [
+        "Tko je poslao poruku"
       ]
     }
   }

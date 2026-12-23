@@ -1883,6 +1883,12 @@
       ],
       "Use a ${ BRAND_NAME } subdomain": [
         "Verwende eine ${ BRAND_NAME }-Subdomain"
+      ],
+      "Check email": [
+        "E-Mail überprüfen"
+      ],
+      "Save all to ${ DRIVE_APP_NAME }": [
+        "Alle speichern in ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -2982,6 +2988,9 @@
       ],
       "Zero-access encryption": [
         "Zero-Access Verschlüsselung"
+      ],
+      "More daily chats": [
+        "Mehr tägliche Unterhaltungen"
       ]
     },
     "collider_2025: Info": {
@@ -2999,6 +3008,9 @@
       ],
       "Private video calls for the conversations that matter.": [
         "Private Videoanrufe für die Unterhaltungen, die wichtig sind."
+      ],
+      "Privacy-first AI assistant": [
+        "Datenschutzorientierter KI-Assistent"
       ]
     },
     "color": {
@@ -5967,6 +5979,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Nicht genügend Speicherplatz in ${ DRIVE_SHORT_APP_NAME }, um diese Anhänge zu speichern. Gib Speicherplatz in ${ DRIVE_SHORT_APP_NAME } frei und versuche es erneut."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save these attachments. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Nicht genügend Speicherplatz in ${ DRIVE_SHORT_APP_NAME }, um diese Anhänge zu speichern. Gib Speicherplatz in ${ DRIVE_SHORT_APP_NAME } frei oder wende dich an deinen Administrator, um mehr Speicherplatz zu erhalten."
       ]
     },
     "error": {
@@ -10482,6 +10500,15 @@
       ],
       "Your team's email addresses will end in:": [
         "Die E-Mail-Adressen deines Teams haben künftig folgende Endung:"
+      ],
+      "${ VPN_SHORT_APP_NAME } hides your traffic. ${ PASS_SHORT_APP_NAME } hides your identity, with unlimited hide-my-email aliases and dark-web alerts if your data is ever leaked.": [
+        "${ VPN_SHORT_APP_NAME } verbirgt deinen Datenverkehr. ${ PASS_SHORT_APP_NAME } verbirgt deine Identität mit unbegrenzten Hide-my-email Aliasen und Dark-Web-Warnungen, falls deine Daten je nach außen gelangen."
+      ],
+      "Do you want to save these attachments anyway?": [
+        "Möchtest du diese Anhänge trotzdem speichern?"
+      ],
+      "Hide-my-email aliases and dark-web alerts": [
+        "Hide-my-email-Aliasse und Dark-Web-Warnungen"
       ]
     },
     "info": {
@@ -11914,6 +11941,12 @@
       ],
       "Unlocks free trial": [
         "Ermöglicht eine kostenlose Testphase"
+      ],
+      "Open ${ row.name }": [
+        "${ row.name } öffnen"
+      ],
+      "Optional add-ons": [
+        "Optionale Add-ons"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12562,6 +12595,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
+      ],
+      "End-to-end encrypted video calls": [
+        "Ende-zu-Ende-verschlüsselte Video-Anrufe"
       ]
     },
     "Message": {
@@ -16980,6 +17016,10 @@
       ],
       "“${ shownFileName }” saved securely to ${ DRIVE_APP_NAME }": [
         "„${ shownFileName }“ wurde sicher in ${ DRIVE_APP_NAME } gespeichert"
+      ],
+      "${ savedFileCount } file saved securely to ${ DRIVE_APP_NAME }": [
+        "${ savedFileCount } Dokument wurde sicher in ${ DRIVE_APP_NAME } gespeichert",
+        "${ savedFileCount } Dokumente wurden sicher in ${ DRIVE_APP_NAME } gespeichert"
       ]
     },
     "Success notification": {
@@ -18373,6 +18413,9 @@
       ],
       "Your subdomain is ready": [
         "Deine Subdomain ist eingerichtet"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Safety Check": [
+        "${ LUMO_SHORT_APP_NAME } Sicherheitscheck"
       ]
     },
     "Title header for keys table": {
@@ -18869,6 +18912,9 @@
       ],
       "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
         "Die Signatur des Anhangs konnte nicht verifiziert werden. Sie können ihn trotzdem unter ${ DRIVE_APP_NAME } speichern, er könnte aber manipuliert worden sein."
+      ],
+      "These attachments' signatures failed verification. You can still save them to ${ DRIVE_APP_NAME }, but they might have been tampered with.": [
+        "Die Signaturen dieser Anhänge konnte nicht verifiziert werden. Du kannst sie trotzdem unter ${ DRIVE_APP_NAME } speichern, sie könnten aber manipuliert worden sein."
       ]
     },
     "WeekDay": {
@@ -19231,6 +19277,100 @@
       ],
       "Name must not contain slashes (/)": [
         "Name darf keine Schrägstriche (/) enthalten."
+      ]
+    },
+    "Action: saved to Drive message": {
+      "Open ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } öffnen"
+      ]
+    },
+    "Lumo safety check": {
+      "${ BRAND_NAME }'s warnings": [
+        "Warnhinweise von ${ BRAND_NAME }"
+      ],
+      "Attachment names": [
+        "Namen der Anhänge"
+      ],
+      "Be careful": [
+        "Sei vorsichtig"
+      ],
+      "Be careful with this email": [
+        "Behandle diese E-Mail mit Vorsicht"
+      ],
+      "Busy": [
+        "Ausgelastet"
+      ],
+      "Busy right now": [
+        "Derzeit nicht verfügbar"
+      ],
+      "Checking this email": [
+        "Diese E-Mail wird überprüft"
+      ],
+      "Checks": [
+        "Überprüfungen"
+      ],
+      "Couldn't check": [
+        "Prüfung nicht möglich"
+      ],
+      "Couldn't check this email": [
+        "Diese E-Mail konnte nicht überprüft werden"
+      ],
+      "It can be wrong. If nothing is found, the email may still be unsafe.": [
+        "Das Prüfergebnis könnte falsch sein. Auch wenn keine Auffälligkeiten gefunden werden, kann die E-Mail dennoch nicht vertrauenswürdig sein."
+      ],
+      "Likely phishing": [
+        "Wahrscheinlich Phishing"
+      ],
+      "Likely scam": [
+        "Wahrscheinlich Betrug"
+      ],
+      "No clear signs": [
+        "Keine eindeutigen Anzeichen"
+      ],
+      "No clear signs of a scam": [
+        "Keine eindeutigen Anzeichen für Betrug"
+      ],
+      "Not sure": [
+        "Unsicher"
+      ],
+      "Not sure about this email? Let ${ LUMO_SHORT_APP_NAME } take a look.": [
+        "Du bist dir bei dieser E-Mail nicht sicher? Lass ${ LUMO_SHORT_APP_NAME } einen Blick darauf werfen."
+      ],
+      "Not sure about this one": [
+        "Bei dieser E-Mail bin ich mir nicht sicher"
+      ],
+      "Requests for money, passwords or quick action": [
+        "Aufforderungen zu Geldzahlungen, Passwörtern oder schnellem Handeln"
+      ],
+      "Sent encrypted.": [
+        "Verschlüsselt gesendet."
+      ],
+      "Something went wrong. Try again in a moment.": [
+        "Ein Fehler ist aufgetreten. Bitte versuche es in Kürze erneut."
+      ],
+      "This check can be wrong. Never take it as proof that an email is safe.": [
+        "Diese Prüfung kann fehlerhaft sein. Betrachte ein positives Prüfergebnis niemals als Beweis dafür, dass eine E-Mail vertrauenswürdig ist."
+      ],
+      "This email has hidden instructions aimed at AI tools. That is a common phishing trick.": [
+        "Diese E-Mail enthält versteckte Anweisungen, die sich an KI-Tools richten. Das ist eine gängige Phishing-Masche"
+      ],
+      "This looks like a scam": [
+        "Es könnte sich um einen Betrugsversuch handeln"
+      ],
+      "This looks like phishing": [
+        "Es könnte sich um einen Phishing-Versuch handeln"
+      ],
+      "This usually takes a few seconds. Closing this window stops the check.": [
+        "Das dauert normalerweise nur wenige Sekunden. Beim Schließen dieses Fensters wird die Überprüfung abgebrochen."
+      ],
+      "Too many checks at the moment, or you've reached your limit for now. Try again later.": [
+        "Momentan werden zu viele Überprüfungen durchgeführt oder du hast dein aktuelles Nutzungslimit erreicht. Versuche es später erneut"
+      ],
+      "Where the links go": [
+        "Wohin die Links führen"
+      ],
+      "Who sent it": [
+        "Wer ist der Absender"
       ]
     }
   }
