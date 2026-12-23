@@ -342,6 +342,9 @@ catalogs:
     '@sentry/browser':
       specifier: ^7.120.4
       version: 7.120.4
+    '@sentry/cli':
+      specifier: ^1.77.3
+      version: 1.77.3
     '@sentry/electron':
       specifier: ^7.20.2
       version: 7.20.2
@@ -3164,6 +3167,9 @@ importers:
       '@proton/vitest-config':
         specifier: workspace:^
         version: link:../../packages/vitest-config
+      '@sentry/cli':
+        specifier: 'catalog:'
+        version: 1.77.3(encoding@0.1.13)(supports-color@11.0.0)
       '@sentry/electron':
         specifier: 'catalog:'
         version: 7.20.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(supports-color@11.0.0)

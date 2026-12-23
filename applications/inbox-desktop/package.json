@@ -70,6 +70,7 @@
         "@proton/oxlint-config": "workspace:^",
         "@proton/types": "workspace:^",
         "@proton/vitest-config": "workspace:^",
+        "@sentry/cli": "catalog:",
         "@sentry/electron": "catalog:",
         "@types/lodash": "catalog:",
         "@types/node": "catalog:",

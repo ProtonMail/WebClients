@@ -10,7 +10,6 @@ import {
 } from "@sentry/electron/main";
 
 import { appSession, updateSession } from "./electronSession/partitions";
-import pkg from "../../package.json";
 import { app } from "electron";
 import { getAppID } from "../store/idStore";
 import { DESKTOP_FEATURES } from "../ipc/ipcConstants";
@@ -19,6 +18,7 @@ import Logger, { LogMessage, Transport } from "electron-log";
 import { getAppURL } from "../store/urlStore";
 import { sentryLogger } from "./log";
 import { isProdEnv } from "./isProdEnv";
+import { getSentryDist, getSentryRelease } from "./sentryRelease";
 
 const MAX_TAG_KEY_LENGTH = 32;
 
@@ -40,7 +40,6 @@ export async function initializeSentry() {
     const appID = await getAppID();
     const mailURL = new URL(getAppURL().mail);
     const environment = mailURL.hostname.replace(/^mail\./i, "");
-    const release = `${pkg.name}@${pkg.version}+${app.isPackaged ? "packaged" : "unpackaged"}`;
     const dsn = process.env.DESKTOP_SENTRY_DSN.replace("sentry", `mail-api.proton.me/core/v4/reports/sentry`);
 
     const debug = !isProdEnv();
@@ -88,7 +87,8 @@ export async function initializeSentry() {
         // opt-in reporting, so volume is already controlled at call sites. If we hit Sentry rate limits we should consider toggling this.
         sampleRate: 1.0,
         environment,
-        release,
+        release: getSentryRelease(app.isPackaged),
+        dist: getSentryDist(),
         integrations: (defaultIntegrations) => {
             const disabledIntegrations = new Set([
                 // Intercepts will-quit to send session-end envelope, delaying app exit.

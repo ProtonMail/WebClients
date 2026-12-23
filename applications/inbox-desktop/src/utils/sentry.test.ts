@@ -68,6 +68,25 @@ describe("beforeSend", () => {
     });
 });
 
+describe("release and dist", () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it("sends the release and dist that the source maps are uploaded under", async () => {
+        vi.clearAllMocks();
+        vi.stubEnv("DESKTOP_SENTRY_DSN", "https://key@sentry/123");
+        vi.stubEnv("IDA_TAG", "ida-123");
+        vi.stubEnv("IS_SNAP", undefined);
+
+        await initializeSentry();
+
+        const options = (init as Mock).mock.calls[0][0];
+        expect(options.release).toBe("test@1.0.0+unpackaged");
+        expect(options.dist).toBe(`ida-123-${process.platform}`);
+    });
+});
+
 describe("Sentry transport", () => {
     beforeEach(() => {
         vi.clearAllMocks();
