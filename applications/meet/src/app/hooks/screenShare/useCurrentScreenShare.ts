@@ -20,6 +20,7 @@ import { useVariant } from '@proton/unleash/useVariant';
 
 import { screenShareQuality } from '../../qualityConstants';
 import { findScreenShare } from '../../utils/findScreenShare';
+import { getLocalScreenShareSurface } from '../../utils/getLocalScreenShareSurface';
 import { isWindows10 } from '../../utils/isWindows10';
 import { supportsRestrictOwnAudio } from '../../utils/supportsRestrictOwnAudio';
 import { useStableCallback } from '../useStableCallback';
@@ -88,7 +89,15 @@ export function useCurrentScreenShare({
     });
 
     useScreenShareRoomEvents(() => {
-        dispatch(updateParticipantScreenShare(findScreenShare(room)?.participantIdentity ?? null));
+        const screenShare = findScreenShare(room);
+        const localCapture =
+            screenShare && screenShare.participantIdentity === room.localParticipant.identity
+                ? {
+                      trackId: screenShare.track.mediaStreamTrack.id,
+                      isTab: getLocalScreenShareSurface(room.localParticipant) === 'tab',
+                  }
+                : undefined;
+        dispatch(updateParticipantScreenShare(screenShare?.participantIdentity ?? null, localCapture));
     });
 
     const startScreenShare = useStableCallback(async () => {

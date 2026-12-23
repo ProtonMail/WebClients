@@ -8,8 +8,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
 import { IcMeetScreenShare } from '@proton/icons/icons/IcMeetScreenShare';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
-import { ParticipantsLayouts, selectParticipantsLayout } from '@proton/meet/store/slices/layoutSlice';
 import {
+    selectCanToggleLocalScreenSharePreview,
     selectIsLocalScreenShare,
     selectIsLocalScreenSharePreviewHidden,
     toggleLocalScreenSharePreview,
@@ -21,9 +21,11 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { SecurityShield } from '../../../../atoms/SecurityShield/SecurityShield';
+import { useMeetContext } from '../../../../contexts/MeetContext';
 import { useScreenShareLabel } from '../../../../hooks/screenShare/useScreenShareLabel';
 import { useScreenShareVideo } from '../../../../hooks/screenShare/useScreenShareVideo';
 import { findScreenShare } from '../../../../utils/findScreenShare';
+import { focusMeetingControlsToolbar } from '../../../../utils/focusMeetingControlsToolbar';
 
 import './ScreenShareView.scss';
 
@@ -40,10 +42,12 @@ export const ScreenShareView = ({ isCompact = false }: { isCompact?: boolean }) 
     const [isRefreshingScreenShare, setIsRefreshingScreenShare] = useState(false);
 
     const dispatch = useMeetDispatch();
-    const isGallery = useMeetSelector(selectParticipantsLayout) === ParticipantsLayouts.Gallery;
+    const { stopScreenShare } = useMeetContext();
     const isLocalScreenShare = useMeetSelector(selectIsLocalScreenShare);
+    const canTogglePreview = useMeetSelector(selectCanToggleLocalScreenSharePreview);
     const isLocalPreviewHidden = useMeetSelector(selectIsLocalScreenSharePreviewHidden);
     const isPreviewHidden = infiniteMirrorFix && isLocalPreviewHidden;
+    const buttonSize = isCompact ? 'small' : 'medium';
 
     const handleRefreshScreenShareTrack = async () => {
         const publication = findScreenShare(room)?.publication;
@@ -73,44 +77,71 @@ export const ScreenShareView = ({ isCompact = false }: { isCompact?: boolean }) 
     };
 
     return (
-        <div className="w-full h-full relative">
+        <div className={clsx('w-full h-full relative', isPreviewHidden && 'screen-share-preview bg-norm')}>
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
                 ref={videoRef}
                 className={clsx(
-                    'screen-share-video w-full h-full object-contain',
-                    isPreviewHidden ? 'hidden' : 'block'
+                    'screen-share-video block w-full h-full object-contain',
+                    isPreviewHidden && 'pointer-events-none'
                 )}
+                aria-hidden={isPreviewHidden || undefined}
                 playsInline
             />
-            {infiniteMirrorFix && isLocalScreenShare && (
+            {infiniteMirrorFix && canTogglePreview && (
                 <div
                     className={clsx(
                         'absolute',
-                        isPreviewHidden && 'inset-0 flex flex-column flex-nowrap items-center justify-center gap-3',
-                        !isCompact && isPreviewHidden && 'text-center p-2',
+                        isPreviewHidden &&
+                            'inset-0 flex flex-column flex-nowrap items-center justify-center gap-2 text-center px-1',
                         isCompact && !isPreviewHidden && 'bottom-0 w-full flex justify-center pb-1',
                         !isCompact && !isPreviewHidden && 'top-0 right-0 m-2'
                     )}
                 >
-                    {isPreviewHidden && isCompact && isGallery && (
-                        <IcMeetScreenShare size={8} className="shrink-1 min-h-0" aria-hidden="true" />
-                    )}
-                    {isPreviewHidden && !isCompact && (
+                    {isPreviewHidden && (
                         <>
-                            <span className="text-xl text-semibold">{c('Info').t`You’re sharing your screen`}</span>
-                            <span className="color-weak">
-                                {c('Info').t`Showing your preview may create an infinite mirror effect.`}
+                            <IcMeetScreenShare size={8} className="screen-share-preview-icon" aria-hidden="true" />
+                            <span className="screen-share-preview-medium text-xl text-semibold text-wrap-balance">
+                                {c('Info').t`You’re sharing your screen`}
+                            </span>
+                            <span
+                                className="screen-share-preview-large max-w-custom text-wrap-balance"
+                                style={{ '--max-w-custom': '28rem' }}
+                            >
+                                {c('Info')
+                                    .t`Others can already see your screen. Showing your preview may create an infinite mirror effect.`}
                             </span>
                         </>
                     )}
-                    <Button
-                        className={isPreviewHidden ? 'primary' : 'secondary'}
-                        size={isCompact ? 'small' : 'medium'}
-                        onClick={() => dispatch(toggleLocalScreenSharePreview())}
-                    >
-                        {isPreviewHidden ? c('Action').t`Show preview` : c('Action').t`Hide preview`}
-                    </Button>
+                    <div className="flex justify-center gap-2">
+                        <Button
+                            className={isPreviewHidden ? 'primary' : 'secondary'}
+                            size={buttonSize}
+                            onClick={() => dispatch(toggleLocalScreenSharePreview())}
+                        >
+                            {isPreviewHidden ? (
+                                <>
+                                    <span className="screen-share-preview-short">{c('Action').t`Show preview`}</span>
+                                    <span className="screen-share-preview-medium">{c('Action')
+                                        .t`Show preview anyway`}</span>
+                                </>
+                            ) : (
+                                c('Action').t`Hide preview`
+                            )}
+                        </Button>
+                        {isPreviewHidden && (
+                            <Button
+                                className="screen-share-preview-large secondary"
+                                size={buttonSize}
+                                onClick={() => {
+                                    focusMeetingControlsToolbar();
+                                    stopScreenShare();
+                                }}
+                            >
+                                {c('Action').t`Stop sharing`}
+                            </Button>
+                        )}
+                    </div>
                 </div>
             )}
             {!isCompact && (
