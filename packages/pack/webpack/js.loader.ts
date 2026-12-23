@@ -1,6 +1,8 @@
-const { excludeNodeModulesExcept, excludeFiles, createRegex } = require('./helpers/regex');
-const { TRANSPILE_EXCLUDE_FILES, TRANSPILE_NODE_MODULES } = require('./constants');
-const path = require('path');
+import path from 'path';
+
+import type { JsLoaderOptions } from '../lib/interface';
+import { TRANSPILE_EXCLUDE_FILES, TRANSPILE_NODE_MODULES } from './constants';
+import { excludeNodeModulesExcept, excludeFiles, createRegex } from './helpers/regex';
 
 const coreJsVersion = require('core-js/package.json').version;
 
@@ -27,7 +29,7 @@ const UNSUPPORTED_JS_LOADER = [
     },
 ];
 
-const getBabelLoader = ({ browserslist, isProduction = false, hasReactRefresh = true } = {}) => {
+const getBabelLoader = ({ browserslist, isProduction = false, hasReactRefresh = true }: JsLoaderOptions) => {
     const babelReactRefresh = hasReactRefresh ? [require.resolve('react-refresh/babel')] : [];
 
     return {
@@ -78,7 +80,7 @@ const getBabelLoader = ({ browserslist, isProduction = false, hasReactRefresh = 
     };
 };
 
-const getJsLoader = (options) => {
+export const getJsLoader = (options: JsLoaderOptions) => {
     return {
         test: /\.js$|\.tsx?$|\.mjs$/,
         exclude: createRegex(
@@ -89,7 +91,7 @@ const getJsLoader = (options) => {
     };
 };
 
-const getJsLoaders = (options) => {
+export const getJsLoaders = (options: JsLoaderOptions) => {
     return [
         {
             test: /(unsupported|pre)\.ts$/,
@@ -98,5 +100,3 @@ const getJsLoaders = (options) => {
         getJsLoader(options),
     ];
 };
-
-module.exports = { getJsLoader, getJsLoaders };

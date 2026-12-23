@@ -1,8 +1,10 @@
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+
+import type { WebpackOptions } from '../lib/interface';
 
 const RAW_TEXT = /.*\.theme\.css|\.raw\.scss$/;
 
-const handleUrlResolve = (url) => {
+const handleUrlResolve = (url: string) => {
     // Transparent image, included through write
     if (url.includes('host.png')) {
         return false;
@@ -10,7 +12,7 @@ const handleUrlResolve = (url) => {
     return true;
 };
 
-module.exports = ({ browserslist, noLogicalScss }) => {
+export default ({ browserslist, noLogicalScss }: Pick<WebpackOptions, 'browserslist' | 'noLogicalScss'>) => {
     const plugins = [
         require('autoprefixer')({
             overrideBrowserslist: browserslist,

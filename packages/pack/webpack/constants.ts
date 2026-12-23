@@ -1,4 +1,4 @@
-const TRANSPILE_NODE_MODULES = [
+export const TRANSPILE_NODE_MODULES = [
     '@protontech/crypto',
     '@protontech/logger',
     '@protontech/proton-apps',
@@ -26,9 +26,4 @@ const TRANSPILE_NODE_MODULES = [
     'chart.js',
     'client-zip',
 ];
-const TRANSPILE_EXCLUDE_FILES = ['mailparser.js'];
-
-module.exports = {
-    TRANSPILE_EXCLUDE_FILES,
-    TRANSPILE_NODE_MODULES,
-};
+export const TRANSPILE_EXCLUDE_FILES = ['mailparser.js'];

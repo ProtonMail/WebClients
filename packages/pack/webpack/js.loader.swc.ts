@@ -1,7 +1,9 @@
-const path = require('path');
+import type { EnvConfig } from '@swc/core';
+import path from 'path';
 
-const { excludeNodeModulesExcept, excludeFiles, createRegex } = require('./helpers/regex');
-const { TRANSPILE_EXCLUDE_FILES, TRANSPILE_NODE_MODULES } = require('./constants');
+import type { JsLoaderOptions } from '../lib/interface';
+import { TRANSPILE_EXCLUDE_FILES, TRANSPILE_NODE_MODULES } from './constants';
+import { excludeNodeModulesExcept, excludeFiles, createRegex } from './helpers/regex';
 
 /** SWC injects core-js imports into the files it transpiles, which may belong to packages that don't
  * declare core-js. Resolve them to the copy whose version `env.coreJs` targets. */
@@ -16,17 +18,17 @@ const getUnsupportedLoader = () => {
     };
 };
 
-const getSwcLoader = ({ browserslist, isProduction = false, hasReactRefresh = true } = {}) => {
+const getSwcLoader = ({ browserslist, isProduction = false, hasReactRefresh = true }: JsLoaderOptions) => {
+    const env: EnvConfig = {
+        coreJs: require('core-js/package.json').version,
+        mode: 'entry',
+        targets: browserslist,
+        shippedProposals: true /* needed for typed-array base64 and hex functions */,
+    };
     return {
         loader: require.resolve('swc-loader'),
         options: {
-            /** @type {import('@swc/core').EnvConfig} */
-            env: {
-                coreJs: require('core-js/package.json').version,
-                mode: 'entry',
-                targets: browserslist,
-                shippedProposals: true /* needed for typed-array base64 and hex functions */,
-            },
+            env,
             jsc: {
                 parser: {
                     syntax: 'typescript',
@@ -44,7 +46,7 @@ const getSwcLoader = ({ browserslist, isProduction = false, hasReactRefresh = tr
     };
 };
 
-const getJsLoader = (options) => {
+export const getJsLoader = (options: JsLoaderOptions) => {
     return {
         test: /\.m?js$|\.tsx?$/,
         exclude: createRegex(
@@ -56,15 +58,13 @@ const getJsLoader = (options) => {
     };
 };
 
-const getJsLoaders = (options) => {
+export const getJsLoaders = (options: JsLoaderOptions) => {
     return [
         {
             test: /(unsupported|pre)\.ts$/,
-            use: getUnsupportedLoader(options),
+            use: getUnsupportedLoader(),
             resolve: coreJsResolve,
         },
         getJsLoader(options),
     ];
 };
-
-module.exports = { getJsLoader, getJsLoaders };

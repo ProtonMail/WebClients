@@ -5,9 +5,11 @@
  * to ensure heavy markdown/syntax highlighting libraries are lazy-loaded.
  */
 
-const getOptimizations = require('@proton/pack/webpack/optimization');
+import type { Configuration, Module } from 'webpack';
 
-module.exports = (webpackOptions) => {
+import getOptimizations from '@proton/pack/webpack/optimization';
+
+export default (webpackOptions: Parameters<typeof getOptimizations>[0]): NonNullable<Configuration['optimization']> => {
     const baseOptimization = getOptimizations(webpackOptions);
 
     return {
@@ -43,20 +45,20 @@ module.exports = (webpackOptions) => {
                 // Default vendors - but ensure markdown packages don't end up here
                 defaultVendors: {
                     ...baseOptimization.splitChunks.cacheGroups.defaultVendors,
-                    test: (module) => {
+                    test: (module: Module) => {
                         // Exclude markdown/syntax highlighter packages from default vendors
-                        if (!module.resource) return false;
+                        const resource = 'resource' in module ? module.resource : undefined;
 
-                        const isNodeModule = /[\\/]node_modules[\\/]/.test(module.resource);
-                        if (!isNodeModule) return false;
+                        const isNodeModule = typeof resource === 'string' && /[\\/]node_modules[\\/]/.test(resource);
 
                         // Exclude markdown rendering packages
                         const isMarkdownPackage =
+                            typeof resource === 'string' &&
                             /[\\/](react-markdown|remark-gfm|remark-math|rehype-katex|katex|react-syntax-highlighter|refractor|prismjs)[\\/]/.test(
-                                module.resource
+                                resource
                             );
 
-                        return !isMarkdownPackage;
+                        return isNodeModule && !isMarkdownPackage;
                     },
                 },
             },

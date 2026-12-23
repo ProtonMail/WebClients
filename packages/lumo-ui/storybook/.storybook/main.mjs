@@ -1,10 +1,14 @@
 import { createRequire } from 'node:module';
 import TerserPlugin from 'terser-webpack-plugin';
+import { register } from 'tsx/cjs/api';
 
 const require = createRequire(import.meta.url);
-const { getJsLoader } = require('@proton/pack/webpack/js.loader.swc');
-const getCssLoaders = require('@proton/pack/webpack/css.loader');
-const getAssetsLoaders = require('@proton/pack/webpack/assets.loader');
+// tsx's scoped require adds ?namespace= to resolved loader paths, which webpack passes to the loaders as options.
+const unregister = register();
+const { getJsLoader } = require('@proton/pack/webpack/js.loader.swc.ts');
+const getCssLoaders = require('@proton/pack/webpack/css.loader.ts').default;
+const getAssetsLoaders = require('@proton/pack/webpack/assets.loader.ts').default;
+unregister();
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 function addCatalogInteractionStates(cssLoaders) {

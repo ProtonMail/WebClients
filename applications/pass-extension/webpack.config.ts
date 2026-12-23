@@ -9,7 +9,7 @@ import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 
 import getAssetsLoaders from '@proton/pack/webpack/assets.loader';
 import getCssLoaders from '@proton/pack/webpack/css.loader';
-import { getJsLoader } from '@proton/pack/webpack/js.loader.swc.js';
+import { getJsLoader } from '@proton/pack/webpack/js.loader.swc';
 import getOptimizations from '@proton/pack/webpack/optimization';
 import { coreJsUint8ArrayFromBase64Rule, sideEffectsRule, zipJSRule } from '@proton/pass/utils/webpack/rules';
 
@@ -321,7 +321,7 @@ const config: Configuration = {
         captureCompilation,
         new webpack.EnvironmentPlugin({ NODE_ENV: ENV }),
         new webpack.DefinePlugin({
-            /** ProtonConfigV2 (see `packages/pack/webpack/plugins.js`) */
+            /** ProtonConfigV2 (see `packages/pack/webpack/plugins.ts`) */
             ...Object.fromEntries(
                 Object.entries(webpackOptions.defineWebpackConfig).map(([key, value]) => [
                     `process.env.${key}`,

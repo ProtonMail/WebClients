@@ -3,7 +3,7 @@ import HtmlWebpackPlugin from 'html-webpack-plugin';
 import type { Compiler } from 'webpack';
 
 export default class HtmlEditWebpackPlugin {
-    constructor(private handle: (node: HtmlTagObject) => HtmlTagObject) {}
+    constructor(private handle: (node: HtmlTagObject) => HtmlTagObject | null) {}
 
     apply(compiler: Compiler) {
         // afterPlugins and thisCompilation for compatibility with the SRI plugin so that it's run after it

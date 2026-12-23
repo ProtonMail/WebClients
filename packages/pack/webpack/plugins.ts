@@ -1,29 +1,35 @@
-const fs = require('fs');
-const path = require('path');
-const webpack = require('webpack');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const FaviconsWebpackPlugin = require('favicons-webpack-plugin');
-const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
-const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
-const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity');
-const SentryCliPlugin = require('@sentry/webpack-plugin');
-const PostCssLogicalWebpackPlugin = require('./postcss-logical-webpack-plugin').default;
-const WriteWebpackPlugin = require('./write-webpack-plugin').default;
-const HtmlEditWebpackPlugin = require('./html-edit-webpack-plugin').default;
-const RetryChunkLoadWebpackPlugin = require('./retry-chunk-load-webpack-plugin').default;
-const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
-const { WebpackInvalidation: WebpackInvalidationPlugin } = require('./benchmark-apps-build/WebpackInvalidation');
+import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
+import SentryCliPlugin from '@sentry/webpack-plugin';
+import CopyWebpackPlugin from 'copy-webpack-plugin';
+import FaviconsWebpackPlugin from 'favicons-webpack-plugin';
+import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
+import fs from 'fs';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import path from 'path';
+import webpack from 'webpack';
+import { SubresourceIntegrityPlugin } from 'webpack-subresource-integrity';
 
-const defaultFaviconConfig = require('./favicon.config');
+import type { WebpackOptions } from '../lib/interface';
+import { WebpackInvalidation as WebpackInvalidationPlugin } from './benchmark-apps-build/WebpackInvalidation';
+import { getIndexChunks } from './entries';
+import defaultFaviconConfig from './favicon.config';
+import HtmlEditWebpackPlugin from './html-edit-webpack-plugin';
+import PostCssLogicalWebpackPlugin from './postcss-logical-webpack-plugin';
+import RetryChunkLoadWebpackPlugin from './retry-chunk-load-webpack-plugin';
+import WriteWebpackPlugin from './write-webpack-plugin';
+
+const {
+    BundleAnalyzerPlugin,
+}: {
+    BundleAnalyzerPlugin: new (options: { excludeAssets: string }) => webpack.WebpackPluginInstance;
+} = require('webpack-bundle-analyzer');
 const faviconConfig = require(path.resolve('./favicon.config.js'));
-const { getIndexChunks } = require('../webpack/entries');
 
 const { CI, CI_SERVER_HOST } = process.env;
 const isProtonCI = Boolean(CI) && (CI_SERVER_HOST || '').includes('protontech.ch');
 
-module.exports = ({
+export default ({
     isProduction,
     isRelease,
     publicPath,
@@ -40,7 +46,7 @@ module.exports = ({
     benchmarkBuild,
     prependAsyncCss,
     ignoreCssOrderWarning,
-}) => {
+}: WebpackOptions & { cssName: string }) => {
     let WebpackCollectMetricsPlugin;
 
     if (isProtonCI) {
@@ -91,7 +97,14 @@ module.exports = ({
                 configFile: 'sentry.properties',
                 // This prevents build to fail if any issue happened
                 errorHandler: (err, invokeErr, compilation) => {
-                    compilation.warnings.push('Sentry CLI Plugin: ' + err.message);
+                    if (
+                        compilation &&
+                        typeof compilation === 'object' &&
+                        'warnings' in compilation &&
+                        Array.isArray(compilation.warnings)
+                    ) {
+                        compilation.warnings.push('Sentry CLI Plugin: ' + err.message);
+                    }
                 },
                 release: buildData.version,
             }),
@@ -115,7 +128,7 @@ module.exports = ({
                 { from: 'src/.htaccess' },
                 // Fix max file limit if the folder does not exist
                 fs.existsSync('public') && { from: 'public', noErrorOnMissing: true },
-            ].filter(Boolean),
+            ].filter((value) => !!value),
         }),
 
         new MiniCssExtractPlugin({
@@ -131,7 +144,7 @@ module.exports = ({
                       insert: function (linkTag) {
                           const firstStylesheet = document.head.querySelector('link[rel="stylesheet"]');
                           if (firstStylesheet) {
-                              firstStylesheet.parentNode.insertBefore(linkTag, firstStylesheet);
+                              firstStylesheet.parentNode?.insertBefore(linkTag, firstStylesheet);
                           } else {
                               document.head.appendChild(linkTag);
                           }
@@ -171,7 +184,6 @@ module.exports = ({
         new FaviconsWebpackPlugin({
             logo: path.resolve(faviconConfig.logo),
             logoMaskable: path.resolve(faviconConfig.logoMaskable),
-            cache: path.resolve('./node_modules/.cache'),
             favicons: {
                 version: buildData.version,
                 ...defaultFaviconConfig,
@@ -187,7 +199,7 @@ module.exports = ({
                       // Remove the integrity and crossorigin attributes for these files because we don't
                       // want to validate them since we may override the server response on these assets
                       // for certain scenarios.
-                      if (/\.(css|png|svg|ico|json)(?:\?.+)?$/.test(src)) {
+                      if (typeof src === 'string' && /\.(css|png|svg|ico|json)(?:\?.+)?$/.test(src)) {
                           if (tag.attributes.integrity || tag.attributes.crossorigin) {
                               delete tag.attributes.integrity;
                               delete tag.attributes.crossorigin;
@@ -199,18 +211,19 @@ module.exports = ({
             : []),
 
         new HtmlEditWebpackPlugin((tag) => {
+            const href = tag.tagName === 'link' && typeof tag.attributes.href === 'string' ? tag.attributes.href : '';
             // Remove the favicon.ico tag that the FaviconsWebpackPlugin generates because:
             // 1) We want it to be listed before the .svg icon that we manually inject
             // 2) We want it to have the sizes="any" attribute because of this chrome bug
             // https://twitter.com/subzey/status/1417099064949235712
-            if (tag.tagName === 'link' && tag.attributes.href.endsWith('favicon.ico')) {
+            if (href.endsWith('favicon.ico')) {
                 return null;
             }
             // With enabling the loadManifestWithCredentials option in the FaviconsWebpackPlugin the
             // crossorigin attribute for the manifest.json link is added correctly, however the SRI
             // plugin removes it and replaces it with SRI attributes. This plugin adds back the use-credentials
             // crossorigin attribute for the manifest link.
-            if (tag.tagName === 'link' && tag.attributes.href.endsWith('manifest.webmanifest')) {
+            if (href.endsWith('manifest.webmanifest')) {
                 tag.attributes.crossorigin = 'use-credentials';
             }
             return tag;
@@ -243,5 +256,5 @@ module.exports = ({
 
         isProtonCI && new WebpackCollectMetricsPlugin(buildData),
         benchmarkBuild && new WebpackInvalidationPlugin(),
-    ].filter(Boolean);
+    ].filter((value) => !!value);
 };

@@ -83,7 +83,7 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         test: /\.js$/,
         include: /[\\/]node_modules[\\/]@excalidraw[\\/]excalidraw[\\/]/,
         resolve: { fullySpecified: false },
-        use: path.resolve(__dirname, 'webpack/excalidrawFontFallbackLoader.js'),
+        use: path.resolve(__dirname, 'webpack/excalidrawFontFallbackLoader.ts'),
     });
 
     return {

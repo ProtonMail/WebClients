@@ -92,3 +92,9 @@ export interface AppConfig {
     clientType?: number;
     clientSecret?: string;
 }
+
+export interface JsLoaderOptions {
+    browserslist?: string;
+    isProduction?: boolean;
+    hasReactRefresh?: boolean;
+}

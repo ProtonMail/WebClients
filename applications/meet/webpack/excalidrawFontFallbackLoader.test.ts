@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const excalidrawFontFallbackLoader: (source: string) => string = require('./excalidrawFontFallbackLoader.js');
+const excalidrawFontFallbackLoader: (source: string) => string = require('./excalidrawFontFallbackLoader.ts');
 
 const distDirectory = join(dirname(require.resolve('@excalidraw/excalidraw')), '..');
 

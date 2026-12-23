@@ -7,15 +7,14 @@ import 'webpack-dev-server';
 import { parseResource } from 'webpack/lib/util/identifier';
 
 import type { WebpackOptions } from './lib/interface';
+import getAssetsLoaders from './webpack/assets.loader';
+import getCssLoaders from './webpack/css.loader';
 import { getEntries } from './webpack/entries';
+import * as jsBabelLoader from './webpack/js.loader';
+import * as jsSwcLoader from './webpack/js.loader.swc';
+import getOptimizations from './webpack/optimization';
+import getPlugins from './webpack/plugins';
 import { getReadinessSetupMiddlewares } from './webpack/readiness';
-
-const jsBabelLoader = require('./webpack/js.loader');
-const jsSwcLoader = require('./webpack/js.loader.swc');
-const getCssLoaders = require('./webpack/css.loader');
-const getAssetsLoaders = require('./webpack/assets.loader');
-const getPlugins = require('./webpack/plugins');
-const getOptimizations = require('./webpack/optimization');
 
 export { addDevEntry } from './webpack/entries';
 
