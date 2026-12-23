@@ -21,8 +21,8 @@ const getFolderViewItemFromUid = async (uid: string, folder: FolderViewData) => 
 export const subscribeToFolderEvents = (treeEventScopeId: string) => {
     getBusDriver().subscribeSdkEventsScope(treeEventScopeId, 'folders');
 
-    // Events come one node at a time: writing each node on its own makes React
-    // throw "Maximum update depth exceeded" when many arrive together.
+    // Loads are not awaited, so many can end in the same task: writing each
+    // node on its own chains renders.
     const addedItems = createIntervalBuffer<{ item: FolderViewItem; folderUid: string }>((added) => {
         const { folder, setItems } = useFolderStore.getState();
         // The user may have opened another folder since.
@@ -37,10 +37,10 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
             addedItems.push({ item, folderUid: folder.uid });
         }
     };
-    const removeItem = (uid: string) => {
+    const removeItems = (uids: string[]) => {
         // A waiting item must not come back after its removal.
         addedItems.drain();
-        useFolderStore.getState().removeItem(uid);
+        useFolderStore.getState().removeItems(uids);
     };
 
     const unsubscribeFromEvents = getBusDriver().subscribe(BusDriverEventName.ALL, async (event) => {
@@ -57,24 +57,23 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
                     store.updateItem(item.uid, { name: item.newName });
                 }
                 break;
+            case BusDriverEventName.DELETED_NODES:
             case BusDriverEventName.TRASHED_NODES:
-                for (const uid of event.uids) {
-                    removeItem(uid);
-                }
+                removeItems(event.uids);
                 break;
             case BusDriverEventName.RESTORED_NODES:
                 for (const item of event.items) {
                     if (item.parentUid === folder.uid) {
                         void addItem(item.uid, folder);
                     } else {
-                        removeItem(item.uid);
+                        removeItems([item.uid]);
                     }
                 }
                 break;
             case BusDriverEventName.MOVED_NODES:
                 for (const item of event.items) {
                     if (item.parentUid !== folder.uid) {
-                        removeItem(item.uid);
+                        removeItems([item.uid]);
                     } else {
                         void addItem(item.uid, folder);
                     }
@@ -86,7 +85,7 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
                     if (item.parentUid === folder.uid && !item.isTrashed) {
                         void addItem(item.uid, folder);
                     } else {
-                        removeItem(item.uid);
+                        removeItems([item.uid]);
                     }
                 }
                 break;
@@ -95,13 +94,8 @@ export const subscribeToFolderEvents = (treeEventScopeId: string) => {
                     if (item.parentUid === folder.uid && !item.isTrashed) {
                         void addItem(item.uid, folder);
                     } else {
-                        removeItem(item.uid);
+                        removeItems([item.uid]);
                     }
-                }
-                break;
-            case BusDriverEventName.DELETED_NODES:
-                for (const uid of event.uids) {
-                    removeItem(uid);
                 }
                 break;
         }

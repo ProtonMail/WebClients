@@ -5,7 +5,7 @@ import { UnsubscribeFromEventsSourceError } from '@protontech/drive-sdk/dist/int
 import metrics from '@proton/metrics/metricsInstance';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
-import { ScopeEvents, type ScopeEventsClient } from './ScopeEvents';
+import { type ScopeEvent, ScopeEvents, type ScopeEventsClient } from './ScopeEvents';
 import { sendErrorReport } from './errorHandling';
 
 vi.mock('../../../sdk', () => vi.importActual('@protontech/drive-sdk'));
@@ -31,6 +31,13 @@ const nodeEvent = (eventId: string, treeEventScopeId = OWN): DriveEvent => ({
     isShared: false,
     treeEventScopeId,
     eventId,
+});
+
+const deletion = (eventId: string): DriveEvent => ({
+    type: DriveEventType.NodeDeleted,
+    eventId,
+    nodeUid: eventId,
+    treeEventScopeId: OWN,
 });
 
 const fastForward = (eventId: string, treeEventScopeId = OWN): DriveEvent => ({
@@ -74,7 +81,7 @@ function setup() {
         iterateEvents: vi.fn((_scope: string, _cursor?: string, _signal?: AbortSignal) => iterate([])),
     };
     const getOwnTreeEventScopeId = vi.fn(async () => OWN);
-    const onEvent = vi.fn(async (_event: DriveEvent) => {});
+    const onEvent = vi.fn(async (_event: ScopeEvent) => {});
 
     const events = new ScopeEvents({
         client: client as unknown as ScopeEventsClient,
@@ -244,6 +251,38 @@ describe('ScopeEvents', () => {
     });
 
     describe('polling', () => {
+        it('splits a long run of deletions at 500 and delivers the remainder', async () => {
+            const { events, onEvent, tick, nextIteration } = setup();
+            events.subscribe('folders');
+            await flush();
+            const uids = Array.from({ length: 501 }, (_, i) => String(i));
+            nextIteration(uids.map(deletion));
+            await tick();
+
+            expect(onEvent.mock.calls.map(([event]) => event)).toEqual([
+                { type: DriveEventType.NodeDeleted, nodeUids: uids.slice(0, 500), eventId: '499' },
+                { type: DriveEventType.NodeDeleted, nodeUids: ['500'], eventId: '500' },
+            ]);
+        });
+
+        it('groups deletions in order and retries an interrupted batch from the last delivered cursor', async () => {
+            const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
+            events.subscribe('folders');
+            await flush();
+            nextIteration([deletion('a'), deletion('b'), nodeEvent('c'), deletion('d'), new Error('Interrupted')]);
+            await tick();
+            nextIteration([deletion('d'), deletion('e')]);
+            await tick();
+            await tick();
+
+            expect(onEvent.mock.calls.map(([event]) => event)).toEqual([
+                { type: DriveEventType.NodeDeleted, nodeUids: ['a', 'b'], eventId: 'b' },
+                nodeEvent('c'),
+                { type: DriveEventType.NodeDeleted, nodeUids: ['d', 'e'], eventId: 'e' },
+            ]);
+            expect(cursorsUsed()).toEqual([undefined, 'c', 'e']);
+        });
+
         it('starts from the latest event, then continues from the cursor', async () => {
             const { events, onEvent, tick, nextIteration, cursorsUsed } = setup();
             events.subscribe('folders');

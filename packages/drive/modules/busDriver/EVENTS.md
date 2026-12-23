@@ -28,6 +28,7 @@ How Drive Web learns about changes made elsewhere (other tabs, devices, people),
     Nothing in Drive calls `iterateEvents`, `getEventScheduler` or the deprecated `subscribeToTreeEvents` outside BusDriver, except the search module's own subscription, until search moves to the shared polling. Outside Drive, Lumo still uses the deprecated subscriptions until it moves to `iterateEvents` (!33173), and Docs polls its open document itself (see "Other apps").
 
 8. **Every SDK event type is handled.** The `switch` in `BusDriver.handleSdkEvent` lists each `DriveEventType` and ends with a `never` check, so a new type fails to compile instead of being ignored.
+9. **Consecutive deletions in one poll share a DELETED_NODES event.** A batch ends at 500 nodes, before any other event, or at the end of the poll. Its cursor is the last deletion delivered.
 
 ## Model
 

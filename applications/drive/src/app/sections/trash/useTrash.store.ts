@@ -60,7 +60,7 @@ interface TrashStore {
 
     setItems: (items: TrashItem[]) => void;
     updateItem: (uid: string, updates: Partial<TrashItem>) => void;
-    removeItem: (uid: string) => void;
+    removeItems: (uids: readonly string[]) => void;
     clearAll: () => void;
 
     getItem: (uid: string) => TrashItem | undefined;
@@ -113,15 +113,16 @@ export const useTrashStore = create<TrashStore>((set, get) => {
                 return { items };
             }),
 
-        removeItem: (uid: string) =>
+        removeItems: (uids: readonly string[]) =>
             set((state) => {
+                if (!uids.some((uid) => state.items.has(uid))) {
+                    return state;
+                }
                 const items = new Map(state.items);
-                items.delete(uid);
-                const sortedItemUids = new Set<string>();
-                for (const id of state.sortedItemUids) {
-                    if (id !== uid) {
-                        sortedItemUids.add(id);
-                    }
+                const sortedItemUids = new Set(state.sortedItemUids);
+                for (const uid of uids) {
+                    items.delete(uid);
+                    sortedItemUids.delete(uid);
                 }
                 return { items, sortedItemUids };
             }),
