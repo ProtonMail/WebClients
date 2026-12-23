@@ -29,7 +29,10 @@
     <meta name="twitter:image" content="{{= ogImage }}">
     <meta name="twitter:image:alt" content="The shiny {{= appName }} logo">
 
+    {{ // iOS pushes the page down under the Smart App Banner, which hides the pay button of the signup mobile checkout }}
+    {{ if (!/(^|\/)signup$/.test(pathname)) { }}
     <meta name="apple-itunes-app" content="app-id=1437005085">
+    {{ } }}
     <meta name="google-play-app" content="app-id=ch.protonvpn.android">
 
     <meta name="google" content="notranslate">
