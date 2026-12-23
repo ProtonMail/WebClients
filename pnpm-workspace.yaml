@@ -60,6 +60,7 @@ catalog:
     '@oxlint/plugins': 1.98.0
     '@pdfme/common': ^6.1.13
     '@pdfme/schemas': ^6.1.13
+    '@pinyin-pro/data': ^1.3.1
     # ci-base and the tests image install this version, through ci/bin/playwright-version.sh. Keep
     # `playwright` and the Playwright images in ci/jobs on the same version.
     '@playwright/test': ^1.65.0
@@ -186,6 +187,7 @@ catalog:
     oxlint-tsgolint: 7.0.2009
     papaparse: ^5.7.2
     path-browserify: ^1.0.1
+    pinyin-pro: ^3.29.5
     playwright: ^1.65.0
     postcss: ^8.5.35
     pptx-svg: ^0.6.10

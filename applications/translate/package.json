@@ -19,6 +19,7 @@
     "dependencies": {
         "@cantoo/pdf-lib": "catalog:",
         "@embedpdf/pdfium": "catalog:",
+        "@pinyin-pro/data": "catalog:",
         "@proton/account": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/atoms": "workspace:^",
@@ -51,6 +52,7 @@
         "heic-to": "catalog:",
         "hyphenopoly": "catalog:",
         "onnxruntime-web": "catalog:",
+        "pinyin-pro": "catalog:",
         "pptx-svg": "catalog:",
         "react": "catalog:react19",
         "react-dom": "catalog:react19",

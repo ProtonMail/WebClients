@@ -78,6 +78,12 @@
 		transition: color 0.15s ease-out;
 	}
 
+	&__pinyin {
+		padding-inline-end: var(--lumo-space-40);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
 	&__working {
 		inline-size: 1.75rem;
 		block-size: 1.75rem;
