@@ -71,7 +71,14 @@ export interface ComposerMessageHost {
      */
     useUpdateDefaultFont: () => (font: { fontFaceId?: string; fontSize?: number }, onSuccess?: () => void) => void;
     useContactGroups: () => [ContactGroup[] | undefined, boolean];
-    useDriveFilePicker: () => { openDriveFilePicker?: () => void };
+    /**
+     * `getAttachmentsUsage` counts the email's attachments plus those still uploading, at the time it's called.
+     * `addAttachments` adds files through the composer's own path, with its limits and image question.
+     */
+    useDriveFilePicker: (composer: {
+        getAttachmentsUsage: () => { count: number; bytes: number };
+        addAttachments: (files: File[]) => void;
+    }) => { openDriveFilePicker?: () => void };
     EncryptionStatusIcon: ComponentType<EncryptionStatusIconProps>;
     AttachmentList: ComponentType<AttachmentListProps>;
 }

@@ -2,6 +2,7 @@ import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto
 import { logger } from '@protontech/logger';
 import { c } from 'ttag';
 
+import type { CreateNotificationOptions } from '@proton/app-context/notifications/interfaces';
 import { generateCid, isEmbeddable } from '@proton/mail-message/helpers/message/messageEmbeddeds';
 import type {
     MessageState,
@@ -246,29 +247,59 @@ export const isAttachmentSizeExceeded = (usedBytes: number, addedBytes: (number 
 };
 
 /**
+ * How many attachments the email holds and their bytes, counting the files still uploading.
+ * A missing size counts as zero.
+ */
+export const getAttachmentsUsage = (message: MessageState, pendingUploadFiles: File[] = []) => {
+    const attachments = getAttachments(message.data);
+    const attachmentsBytes = attachments.reduce((acc, attachment) => acc + (attachment.Size || 0), 0);
+    const pendingBytes = pendingUploadFiles.reduce((acc, file) => acc + file.size, 0);
+    return { count: attachments.length + pendingUploadFiles.length, bytes: attachmentsBytes + pendingBytes };
+};
+
+/**
  * Is current attachments plus eventual files to upload will exceed the max size
  */
 const isSizeExceeded = (message: MessageState, files: File[] = []) => {
-    const attachments = getAttachments(message.data);
-    const attachmentsSize = attachments.reduce((acc, attachment) => acc + (attachment.Size || 0), 0);
-    const filesSizes = files.map((file) => {
-        return file.size;
-    });
-    return isAttachmentSizeExceeded(attachmentsSize, filesSizes);
+    return isAttachmentSizeExceeded(
+        getAttachmentsUsage(message).bytes,
+        files.map((file) => file.size)
+    );
 };
 
 /**
  * Is current attachments plus eventual files to upload will exceed the max count
  */
 const isCountExceeded = (message: MessageState, files: File[] = [], attachmentsLengthLimit: number) => {
-    const attachments = getAttachments(message.data);
-    const attachmentsCount = attachments.length + files.length;
+    return getAttachmentsUsage(message, files).count > attachmentsLengthLimit;
+};
 
-    return attachmentsCount > attachmentsLengthLimit;
+type CreateNotification = (options: CreateNotificationOptions) => void;
+
+export const notifyAttachmentCountExceeded = (
+    createNotification: CreateNotification,
+    attachmentsCountLimit: number
+) => {
+    /*
+     * translator: attachmentsCountLimit is the number of attachments maximum that we can have in a message
+     * Example : Maximum number of attachments (100) exceeded.
+     */
+    createNotification({
+        type: 'error',
+        text: c('Error').t`Maximum number of attachments (${attachmentsCountLimit}) exceeded`,
+    });
+};
+
+export const notifyAttachmentSizeExceeded = (createNotification: CreateNotification) => {
+    const readableAttachmentMaxSize = shortHumanSize(ATTACHMENT_MAX_SIZE);
+    createNotification({
+        type: 'error',
+        text: c('Error').t`Attachments are limited to ${readableAttachmentMaxSize}`,
+    });
 };
 
 interface CheckSizeAndLengthOptions {
-    createNotification: any;
+    createNotification: CreateNotification;
     message: MessageState;
     files: File[];
     pendingUploadFiles?: File[];
@@ -287,22 +318,11 @@ export const checkSizeAndLength = ({
     const countExceeded = isCountExceeded(message, totalFiles, attachmentsCountLimit);
 
     if (countExceeded) {
-        /*
-         * translator: attachmentsCountLimit is the number of attachments maximum that we can have in a message
-         * Example : Maximum number of attachments (100) exceeded.
-         */
-        createNotification({
-            type: 'error',
-            text: c('Error').t`Maximum number of attachments (${attachmentsCountLimit}) exceeded`,
-        });
+        notifyAttachmentCountExceeded(createNotification, attachmentsCountLimit);
     }
 
     if (sizeExcedeed) {
-        const readableAttachmentMaxSize = shortHumanSize(ATTACHMENT_MAX_SIZE);
-        createNotification({
-            type: 'error',
-            text: c('Error').t`Attachments are limited to ${readableAttachmentMaxSize}`,
-        });
+        notifyAttachmentSizeExceeded(createNotification);
     }
 
     return sizeExcedeed || countExceeded;

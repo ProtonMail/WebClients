@@ -1,10 +1,11 @@
 import type { MessageStateWithData, PublicPrivateKey } from '@proton/mail-message/store/messages/messagesTypes';
+import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import type { Packets } from '@proton/shared/lib/interfaces/mail/crypto';
 import { ATTACHMENT_DISPOSITION } from '@proton/shared/lib/mail/constants';
 import { encryptAttachment } from '@proton/shared/lib/mail/send/attachments';
 
 import { upload as uploadHelper } from '../upload';
-import { upload } from './attachmentUploader';
+import { checkSizeAndLength, getAttachmentsUsage, upload } from './attachmentUploader';
 
 vi.mock('@proton/shared/lib/mail/send/attachments', () => ({ encryptAttachment: vi.fn() }));
 vi.mock('../upload', () => ({ upload: vi.fn() }));
@@ -71,6 +72,80 @@ describe('attachmentUploader upload', () => {
             attachment,
             packets,
             addressID: 'address-id',
+        });
+    });
+});
+
+const messageWithAttachments = (attachments: Partial<Attachment>[]) => {
+    return { ...message, data: { ...message.data, Attachments: attachments as Attachment[] } } as MessageStateWithData;
+};
+
+const fileOfBytes = (bytes: number) => {
+    return new File(['x'.repeat(bytes)], 'file.txt', { type: 'text/plain' });
+};
+
+describe('getAttachmentsUsage', () => {
+    it("counts the email's attachments plus the files still uploading, and their bytes, a missing size as zero", () => {
+        const usage = getAttachmentsUsage(messageWithAttachments([{ Size: 1000 }, {}]), [fileOfBytes(5)]);
+
+        expect(usage).toEqual({ count: 3, bytes: 1005 });
+    });
+});
+
+describe('checkSizeAndLength', () => {
+    const attachmentsOfSize = (count: number, size: number) => {
+        return Array.from({ length: count }, () => ({ Size: size }));
+    };
+
+    it("shows 'Maximum number of attachments (100) exceeded' over the count", () => {
+        const createNotification = vi.fn();
+
+        const exceeded = checkSizeAndLength({
+            createNotification,
+            message: messageWithAttachments(attachmentsOfSize(99, 1)),
+            files: [fileOfBytes(1)],
+            pendingUploadFiles: [fileOfBytes(1)],
+            attachmentsCountLimit: 100,
+        });
+
+        expect(exceeded).toBe(true);
+        expect(createNotification).toHaveBeenCalledWith({
+            type: 'error',
+            text: 'Maximum number of attachments (100) exceeded',
+        });
+    });
+
+    it("with the encrypted-outside reply limit it shows 'Maximum number of attachments (10) exceeded'", () => {
+        const createNotification = vi.fn();
+
+        checkSizeAndLength({
+            createNotification,
+            message: messageWithAttachments(attachmentsOfSize(10, 1)),
+            files: [fileOfBytes(1)],
+            attachmentsCountLimit: 10,
+        });
+
+        expect(createNotification).toHaveBeenCalledWith({
+            type: 'error',
+            text: 'Maximum number of attachments (10) exceeded',
+        });
+    });
+
+    it("shows 'Attachments are limited to 24 MB' over the size", () => {
+        const createNotification = vi.fn();
+
+        const exceeded = checkSizeAndLength({
+            createNotification,
+            message: messageWithAttachments([{ Size: 25000000 }]),
+            files: [fileOfBytes(1)],
+            attachmentsCountLimit: 100,
+        });
+
+        expect(exceeded).toBe(true);
+        expect(createNotification).toHaveBeenCalledTimes(1);
+        expect(createNotification).toHaveBeenCalledWith({
+            type: 'error',
+            text: 'Attachments are limited to 24 MB',
         });
     });
 });

@@ -18,6 +18,7 @@ import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
+import { useHandler } from '@proton/hooks/useHandler';
 import { IcPaperPlane } from '@proton/icons/icons/IcPaperPlane';
 import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { IcTextStyle } from '@proton/icons/icons/IcTextStyle';
@@ -37,6 +38,8 @@ import lumoIcon from '@proton/styles/assets/img/lumo/lumo-cat-icon.svg';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
+import type { PendingUpload } from '../../../../attachments/uploadTypes';
+import { getAttachmentsUsage } from '../../../../helpers/attachment/attachmentUploader';
 import { useComposerMessageHost } from '../../../../host/composerMessageHost';
 import { useComposerDispatch } from '../../../../store/hooks';
 import { useComposerAssistantProvider } from '../../../assistant/provider/ComposerAssistantProvider';
@@ -63,6 +66,7 @@ interface Props {
     editorMetadata: EditorMetadata;
     loadingScheduleCount: boolean;
     message: MessageState;
+    pendingUploads: PendingUpload[];
     onAddAttachments: (files: File[]) => void;
     onChange: MessageChange;
     onSwitchToPlainText: (getEditorContent: () => string) => void;
@@ -94,6 +98,7 @@ const ComposerActions = ({
     editorMetadata,
     loadingScheduleCount,
     message,
+    pendingUploads,
     onAddAttachments,
     onChange,
     onSwitchToPlainText,
@@ -125,7 +130,16 @@ const ComposerActions = ({
     const { sendShowAssistantReport } = useAssistantTelemetry();
     const { isAssistantLockedBehindUpsell } = useAssistantSubscriptionStatus();
     const { useDriveFilePicker } = useComposerMessageHost();
-    const { openDriveFilePicker } = useDriveFilePicker();
+    const getAttachmentsUsageNow = useHandler(() => {
+        return getAttachmentsUsage(
+            message,
+            pendingUploads.map((pendingUpload) => pendingUpload.file)
+        );
+    });
+    const { openDriveFilePicker } = useDriveFilePicker({
+        getAttachmentsUsage: getAttachmentsUsageNow,
+        addAttachments: onAddAttachments,
+    });
     const titleAttachFromDrive = c('Action').t`Attach from ${DRIVE_APP_NAME}`;
 
     const { pureAttachmentsCount, attachmentsCount } = message.data?.Attachments

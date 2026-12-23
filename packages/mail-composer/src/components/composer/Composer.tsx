@@ -512,6 +512,7 @@ const Composer = (
                     editorMetadata={metadata}
                     loadingScheduleCount={loadingScheduleCount}
                     message={modelMessage}
+                    pendingUploads={pendingUploads}
                     onAddAttachments={handleAddAttachmentsStart}
                     onChange={handleChange}
                     onSwitchToPlainText={handleSwitchToPlainText}
